@@ -1,0 +1,955 @@
+{
+  "packId": "world-obj-occult-zombie-oz04",
+  "title": "K-오컬트 OZ04 — K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차 (30종)",
+  "summary": "Carbon Medium 1-pass 3/4 K-오컬트 RPG objects (K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차, 30 sprites)",
+  "description": "K-오컬트 OZ04 (K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차), 30 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "occult_zombie",
+    "K-오컬트",
+    "oz04",
+    "3/4",
+    "object-gen-v2",
+    "퇴마",
+    "생존자",
+    "은신처",
+    "심야",
+    "골목",
+    "포장마차"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/occult-zombie.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "oz-w04-exo-alt",
+      "name": "노란 부적·붉은 초·오방기 차린 퇴마 의식 굿당 제단",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "노란 부적·붉은 초·오방기 차린 퇴마 의식 굿당 제단 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Ornate dark-wood Korean shaman exorcism ritual altar decked with yellow talismans, brass bowls, and red candles.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "노란 부적·붉은 초·오방기 차린 퇴마 의식 굿당 제단"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "oz-w04-exo-flg",
+      "name": "오방색 천 나부끼는 퇴마 의식 대나무 깃대 세트",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "오방색 천 나부끼는 퇴마 의식 대나무 깃대 세트 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Cluster of bamboo shamanic five-direction ritual flags in crimson, yellow, blue, white, and black.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "오방색 천 나부끼는 퇴마 의식 대나무 깃대 세트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "oz-w04-exo-brz",
+      "name": "푸른 영혼 연기 피어오르는 대형 청동 퇴마 향로",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "푸른 영혼 연기 피어오르는 대형 청동 퇴마 향로 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Three-legged dark-bronze Korean ritual incense burner venting eerie pale-cyan spirit smoke.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "푸른 영혼 연기 피어오르는 대형 청동 퇴마 향로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w04-exo-bel",
+      "name": "부적·칠성검·방울 진열된 퇴마사 장비 탁자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "부적·칠성검·방울 진열된 퇴마사 장비 탁자 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Dark lacquered exorcist preparation table holding brass shaman bells, ritual blade, salt bowl, and talismans.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "부적·칠성검·방울 진열된 퇴마사 장비 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w04-exo-shn",
+      "name": "붉은 새끼줄·부적 봉인된 골목 성황당 돌무더기",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "붉은 새끼줄·부적 봉인된 골목 성황당 돌무더기 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Sacred Korean roadside stone cairn shrine draped with crimson-and-yellow cloth strips and paper seals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "붉은 새끼줄·부적 봉인된 골목 성황당 돌무더기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w04-exo-dor",
+      "name": "수십 장 노란 부적 덕지덕지 붙은 봉인된 철제 문",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "수십 장 노란 부적 덕지덕지 붙은 봉인된 철제 문 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Rusted apartment steel door plastered thick with overlapping glowing yellow Korean exorcism talisman seals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "수십 장 노란 부적 덕지덕지 붙은 봉인된 철제 문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w04-exo-cab",
+      "name": "주사·부적종이·향 다발 보관된 퇴마 공방 서랍장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "주사·부적종이·향 다발 보관된 퇴마 공방 서랍장 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Antique dark-wood Korean apothecary chest overflowing with crimson cinnabar inkpots, brushes, and talismans.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "주사·부적종이·향 다발 보관된 퇴마 공방 서랍장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w04-exo-mir",
+      "name": "금 간 청동 팔괘경·붉은 실 묶인 퇴마 벽면 거울",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "금 간 청동 팔괘경·붉은 실 묶인 퇴마 벽면 거울 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Wall-mounted octagonal bronze Bagua exorcism mirror wrapped in crimson protective thread.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "금 간 청동 팔괘경·붉은 실 묶인 퇴마 벽면 거울"
+      ],
+      "block": []
+    },
+    {
+      "id": "oz-w04-exo-lnt",
+      "name": "붉은 한지 갓 씌운 심야 골목 점집 초롱 등불",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 한지 갓 씌운 심야 골목 점집 초롱 등불 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Glowing crimson Korean paper shaman-house wall lantern hung on an iron alley bracket.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "붉은 한지 갓 씌운 심야 골목 점집 초롱 등불"
+      ],
+      "block": []
+    },
+    {
+      "id": "oz-w04-exo-cir",
+      "name": "바닥에 소금·붉은 주사로 그린 원형 퇴마 결계진",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "바닥에 소금·붉은 주사로 그린 원형 퇴마 결계진 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Flat protective circular salt ring and crimson cinnabar talisman sigil drawn on dark concrete.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "바닥에 소금·붉은 주사로 그린 원형 퇴마 결계진"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "oz-w04-bnk-rad",
+      "name": "배터리 연결된 생존자 비상 단파 무전기 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "배터리 연결된 생존자 비상 단파 무전기 테이블 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Cluttered folding table holding a glowing green military HAM radio, hand mic, walkie-talkies, and city map.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "배터리 연결된 생존자 비상 단파 무전기 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w04-bnk-shf",
+      "name": "생수·라면·통조림·구급함 가득한 생존 보급 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "생수·라면·통조림·구급함 가득한 생존 보급 선반 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Steel wire warehouse shelf stacked with blue water jugs, instant noodle boxes, canned food, and medkits.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "생수·라면·통조림·구급함 가득한 생존 보급 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w04-bnk-bar",
+      "name": "책상·철조망·모래주머니 엮은 실내 좀비 방어 바리케이드",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "책상·철조망·모래주머니 엮은 실내 좀비 방어 바리케이드 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Reinforced improvised zombie barricade built from overturned desks, barbed wire, and sandbags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "책상·철조망·모래주머니 엮은 실내 좀비 방어 바리케이드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w04-bnk-bed",
+      "name": "야전 침대·침낭·손전등 놓인 생존자 휴식 구역",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "야전 침대·침낭·손전등 놓인 생존자 휴식 구역 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Olive canvas folding camp cot with rumpled sleeping bag, baseball bat, and glowing flashlight.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "야전 침대·침낭·손전등 놓인 생존자 휴식 구역"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w04-bnk-wep",
+      "name": "야구방망이·빠루·산탄총 정돈된 생존자 무기대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "야구방망이·빠루·산탄총 정돈된 생존자 무기대 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Improvised wooden crate rack holding barbed-wire bat, red crowbar, fire axe, and shotgun.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "야구방망이·빠루·산탄총 정돈된 생존자 무기대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w04-bnk-gen",
+      "name": "전선 이어 붙인 은신처 소형 휴대용 가솔린 발전기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "전선 이어 붙인 은신처 소형 휴대용 가솔린 발전기 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Compact red-and-black portable emergency fuel generator wired to a glowing worklight strip.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "전선 이어 붙인 은신처 소형 휴대용 가솔린 발전기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w04-bnk-map",
+      "name": "감염 구역·탈출로 표시된 벽걸이 서울 지도 보드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "감염 구역·탈출로 표시된 벽걸이 서울 지도 보드 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Wall-mounted city district map pinned with red yarn quarantine lines and yellow evacuation notes.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "감염 구역·탈출로 표시된 벽걸이 서울 지도 보드"
+      ],
+      "block": []
+    },
+    {
+      "id": "oz-w04-bnk-trp",
+      "name": "빈 깡통·줄 연결한 좀비 침입 경보 트립와이어",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "빈 깡통·줄 연결한 좀비 침입 경보 트립와이어 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Low wooden stakes strung with taut wire and dangling tin cans for zombie perimeter alert.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "빈 깡통·줄 연결한 좀비 침입 경보 트립와이어"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "oz-w04-bnk-med",
+      "name": "항바이러스 주사기·붕대·소독약 놓인 응급 처치 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "항바이러스 주사기·붕대·소독약 놓인 응급 처치 카트 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Rolling stainless emergency trolley holding green vaccine vials, gauze rolls, and alcohol bottles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "항바이러스 주사기·붕대·소독약 놓인 응급 처치 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w04-bnk-bld",
+      "name": "은신처 복도 바닥 붉은 경고 스프레이·발자국 자국",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "은신처 복도 바닥 붉은 경고 스프레이·발자국 자국 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Flat gritty dark-concrete stain with faded crimson spray-painted DANGER warning and bootprints.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "은신처 복도 바닥 붉은 경고 스프레이·발자국 자국"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "oz-w04-aly-poj",
+      "name": "주황 천막 아래 김 나는 한국 심야 어묵 포장마차",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "주황 천막 아래 김 나는 한국 심야 어묵 포장마차 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Iconic glowing warm-orange tarp Korean late-night pojangmacha street-food cart with steaming skewers and stools.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "주황 천막 아래 김 나는 한국 심야 어묵 포장마차"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "oz-w04-aly-tel",
+      "name": "형광등 깜빡이는 낡은 유리 공중전화 부스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "형광등 깜빡이는 낡은 유리 공중전화 부스 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Weathered teal-and-glass Korean street payphone booth illuminated by a flickering cool-white interior light.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "형광등 깜빡이는 낡은 유리 공중전화 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w04-aly-vnd",
+      "name": "밤골목 밝히는 찌그러진 캔커피·음료 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "밤골목 밝히는 찌그러진 캔커피·음료 자판기 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Weathered Korean street beverage vending machine glowing eerie pale-blue fluorescent display light.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "밤골목 밝히는 찌그러진 캔커피·음료 자판기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w04-aly-tbl",
+      "name": "파란 플라스틱 의자·소주병 놓인 골목 야외 간이탁자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "파란 플라스틱 의자·소주병 놓인 골목 야외 간이탁자 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Round folding stainless alley table surrounded by red-and-blue plastic stools and green glass bottles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "파란 플라스틱 의자·소주병 놓인 골목 야외 간이탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w04-aly-lmp",
+      "name": "전선 얽히고 전단지 덕지덕지 붙은 콘크리트 전봇대",
+      "w": 2,
+      "h": 5,
+      "type": "prop",
+      "description": "전선 얽히고 전단지 덕지덕지 붙은 콘크리트 전봇대 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Weathered gray concrete Korean utility pole plastered with faded flyers and glowing amber streetlamp.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "전선 얽히고 전단지 덕지덕지 붙은 콘크리트 전봇대"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "oz-w04-aly-bin",
+      "name": "종량제 봉투·폐박스 수북이 쌓인 심야 골목 쓰레기장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "종량제 봉투·폐박스 수북이 쌓인 심야 골목 쓰레기장 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Alleyway pile of tied translucent garbage bags, flattened cardboard boxes, and rusted plastic crates.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "종량제 봉투·폐박스 수북이 쌓인 심야 골목 쓰레기장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w04-aly-mtr",
+      "name": "배달통 달린 골목 주차 붉은 배달 오토바이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "배달통 달린 골목 주차 붉은 배달 오토바이 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Compact red Korean delivery scooter parked on kickstand with dented silver rear metal food box.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "배달통 달린 골목 주차 붉은 배달 오토바이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w04-aly-ac",
+      "name": "녹슨 철제 거치대 위 2단 벽걸이 에어컨 실외기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "녹슨 철제 거치대 위 2단 벽걸이 에어컨 실외기 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Stacked weathered cream-gray apartment AC condenser boxes mounted on rusted alley steel brackets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "녹슨 철제 거치대 위 2단 벽걸이 에어컨 실외기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w04-aly-sgn",
+      "name": "붉은 네온 깜빡이는 골목 24시·여관 세로 간판",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "붉은 네온 깜빡이는 골목 24시·여관 세로 간판 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Vertical weathered wall-mounted Korean alley neon signboard glowing vivid crimson and amber.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "붉은 네온 깜빡이는 골목 24시·여관 세로 간판"
+      ],
+      "block": []
+    },
+    {
+      "id": "oz-w04-aly-pdl",
+      "name": "네온빛 반사하는 빗물 고인 심야 아스팔트 웅덩이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "네온빛 반사하는 빗물 고인 심야 아스팔트 웅덩이 (K-오컬트 · K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차) — Flat dark rainwater alley asphalt puddle reflecting subtle crimson and cyan neon streaks.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz04_exorcism_bunker_nightmarket",
+        "퇴마",
+        "생존자",
+        "은신처",
+        "심야",
+        "골목",
+        "포장마차",
+        "네온빛 반사하는 빗물 고인 심야 아스팔트 웅덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

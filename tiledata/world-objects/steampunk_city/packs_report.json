@@ -1,0 +1,21 @@
+{
+  "schema": "oprn-store-pack/1",
+  "world": "steampunk_city",
+  "totalPacks": 1,
+  "totalSprites": 30,
+  "totalTiles": 222,
+  "packs": [
+    {
+      "category": "sp01_clockwork_airship_brassworks",
+      "packId": "world-obj-steampunk-city-sp01",
+      "nameKo": "스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장",
+      "sprites": 30,
+      "tiles": 222,
+      "sheetSize": [
+        384,
+        160
+      ],
+      "distDir": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/dist-pack"
+    }
+  ]
+}

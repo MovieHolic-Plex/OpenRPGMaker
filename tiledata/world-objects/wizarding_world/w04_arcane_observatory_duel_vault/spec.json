@@ -1,0 +1,3555 @@
+{
+  "packId": "world-obj-wizarding-world-w04",
+  "title": "마법 학교 W04 — 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 마법 학교 RPG objects (마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실, 100 sprites)",
+  "description": "마법 학교 W04 (마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "wizarding_world",
+    "마법 학교",
+    "w04",
+    "3/4",
+    "object-gen-v2",
+    "마법",
+    "학교",
+    "천문탑",
+    "결투장",
+    "마법은행",
+    "기숙사",
+    "휴게실"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "wz-w04-ast-tel",
+      "name": "황동 톱니 천문탑 대형 천체망원경",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "황동 톱니 천문탑 대형 천체망원경 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Ornate brass-and-mahogany wizard observatory refractor telescope mounted on geared iron pier.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "황동 톱니 천문탑 대형 천체망원경"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w04-ast-orr",
+      "name": "빛나는 행성 도는 마법 천구의 오러리",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "빛나는 행성 도는 마법 천구의 오러리 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Enchanted rotating brass planetary orrery on oak pedestal with luminous gold-and-cyan orbs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "빛나는 행성 도는 마법 천구의 오러리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-ast-glb",
+      "name": "별자리 빛나는 청색 천구 의기 받침",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "별자리 빛나는 청색 천구 의기 받침 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Midnight-blue celestial star globe etched with glowing golden zodiac constellations in brass cradle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "별자리 빛나는 청색 천구 의기 받침"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-ast-dsk",
+      "name": "성도·깃펜·모래시계 놓인 점성술 연구 책상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "성도·깃펜·모래시계 놓인 점성술 연구 책상 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Dark-oak astronomer desk covered with rolled star charts, brass dividers, quill, and crystal inkpot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "성도·깃펜·모래시계 놓인 점성술 연구 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-ast-chr",
+      "name": "별무늬 벨벳 천문탑 회전 연구 의자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "별무늬 벨벳 천문탑 회전 연구 의자 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Carved walnut wizard observatory chair upholstered in navy star-patterned velvet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "별무늬 벨벳 천문탑 회전 연구 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-ast-map",
+      "name": "벽부착 발광 12궁 황도 별자리 대형 성도",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "벽부착 발광 12궁 황도 별자리 대형 성도 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Framed deep-indigo celestial wall map glittering with golden constellation lines.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "벽부착 발광 12궁 황도 별자리 대형 성도"
+      ],
+      "block": []
+    },
+    {
+      "id": "wz-w04-ast-clk",
+      "name": "달의 위상 표시하는 마법 천문 괘종시계",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "달의 위상 표시하는 마법 천문 괘종시계 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Tall dark-wood magical astronomical clock showing glowing silver lunar phases and brass pendulum.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "달의 위상 표시하는 마법 천문 괘종시계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-ast-lnt",
+      "name": "부유하는 별빛 유리구슬 천문탑 스탠드등",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "부유하는 별빛 유리구슬 천문탑 스탠드등 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Twisted wrought-iron lamp stand suspending a floating glowing cyan starlight glass orb.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "부유하는 별빛 유리구슬 천문탑 스탠드등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-ast-shf",
+      "name": "점성술 두루마리·렌즈 가득한 천문 서가",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "점성술 두루마리·렌즈 가득한 천문 서가 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Tall carved astronomy bookshelf packed with scroll tubes, brass spyglasses, and star almanacs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "점성술 두루마리·렌즈 가득한 천문 서가"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-ast-flr",
+      "name": "천문탑 바닥 황동 상감 12궁 성좌 원반",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "천문탑 바닥 황동 상감 12궁 성좌 원반 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Flat dark-slate observatory floor inlaid with gleaming brass celestial zodiac rings.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "천문탑 바닥 황동 상감 12궁 성좌 원반"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w04-dul-dmy",
+      "name": "마법 주문 연습용 짚·갑옷 결투 훈련 인형",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "마법 주문 연습용 짚·갑옷 결투 훈련 인형 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Scorched wizard dueling practice mannequin wearing iron cuirass on spinning wooden post.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "마법 주문 연습용 짚·갑옷 결투 훈련 인형"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-dul-pod",
+      "name": "마법 결투 심판용 황금 지팡이 연단",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마법 결투 심판용 황금 지팡이 연단 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Carved crimson-draped magic dueling referee podium holding brass bell and glowing score crystal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "마법 결투 심판용 황금 지팡이 연단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-dul-rck",
+      "name": "결투용 마법 지팡이·망토 보관 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "결투용 마법 지팡이·망토 보관 거치대 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Velvet-lined walnut wand rack displaying six carved dueling wands and folded practice capes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "결투용 마법 지팡이·망토 보관 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-dul-trp",
+      "name": "날개 달린 황금 마법 결투 우승 성배",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "날개 달린 황금 마법 결투 우승 성배 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Stepped marble plinth displaying an ornate gleaming gold winged wizard tournament trophy cup.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "날개 달린 황금 마법 결투 우승 성배"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-dul-bnr",
+      "name": "기숙사 4색 문장 걸린 마법 결투장 깃대",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "기숙사 4색 문장 걸린 마법 결투장 깃대 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Tall brass-topped ceremonial tournament banner pole flying crimson-and-gold house heraldry.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "기숙사 4색 문장 걸린 마법 결투장 깃대"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w04-dul-shd",
+      "name": "빛나는 청록 마법 결계 기둥 2개 세트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "빛나는 청록 마법 결계 기둥 2개 세트 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Pair of runic stone dueling-ring boundary pillars projecting a shimmering cyan ward spark.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "빛나는 청록 마법 결계 기둥 2개 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-dul-blc",
+      "name": "붉은 벨벳 방석 깔린 결투장 목재 관람석",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 벨벳 방석 깔린 결투장 목재 관람석 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Two-tier carved oak wizard arena spectator bench cushioned with crimson velvet pads.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "붉은 벨벳 방석 깔린 결투장 목재 관람석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-dul-brz",
+      "name": "보라·황금 불꽃 타오르는 결투장 석조 화로",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "보라·황금 불꽃 타오르는 결투장 석조 화로 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Fluted stone tournament brazier crackling with bright magical cyan-and-gold sparks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "보라·황금 불꽃 타오르는 결투장 석조 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-dul-crst",
+      "name": "교차 지팡이·방패 벽부착 결투 클럽 문장",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "교차 지팡이·방패 벽부착 결투 클럽 문장 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Wall-mounted gilded wooden dueling club shield crest with crossed wands and laurel.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "교차 지팡이·방패 벽부착 결투 클럽 문장"
+      ],
+      "block": []
+    },
+    {
+      "id": "wz-w04-dul-rng",
+      "name": "결투장 바닥 발광 황금 룬 결투 경계선",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "결투장 바닥 발광 황금 룬 결투 경계선 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Flat glowing golden-rune rectangular dueling lane chalked on polished flagstones.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "결투장 바닥 발광 황금 룬 결투 경계선"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w04-bnk-dsk",
+      "name": "황동 창살·천칭 갖춘 마법 은행 높은 창구",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "황동 창살·천칭 갖춘 마법 은행 높은 창구 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Tall polished-marble and mahogany wizard bank teller desk with brass grille, ledger, and gold scales.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "황동 창살·천칭 갖춘 마법 은행 높은 창구"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w04-bnk-dor",
+      "name": "거대 톱니·열쇠구멍 원형 마법 금고 문",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "거대 톱니·열쇠구멍 원형 마법 금고 문 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Massive circular riveted brass-and-iron subterranean wizard vault door with interlocking gears.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "거대 톱니·열쇠구멍 원형 마법 금고 문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-bnk-crt",
+      "name": "금화·보석 궤짝 실은 지하 금고 광산 수레",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "금화·보석 궤짝 실은 지하 금고 광산 수레 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Riveted iron underground vault track cart loaded with gleaming gold galleon sacks and chests.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "금화·보석 궤짝 실은 지하 금고 광산 수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-bnk-pil",
+      "name": "산처럼 쌓인 황금 주화·은화 마법 금고 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "산처럼 쌓인 황금 주화·은화 마법 금고 더미 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Glittering vault hoard of stacked gold coins, emerald goblets, and ruby-set crowns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "산처럼 쌓인 황금 주화·은화 마법 금고 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-bnk-saf",
+      "name": "마법 룬 자물쇠 잠긴 철제 개인 대여 금고함",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "마법 룬 자물쇠 잠긴 철제 개인 대여 금고함 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Tall dark-iron wizard safe-deposit cabinet glowing tiny cyan security runes on brass locks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "마법 룬 자물쇠 잠긴 철제 개인 대여 금고함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-bnk-scl",
+      "name": "보석·금괴 감정용 정밀 황동 보석 저울대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "보석·금괴 감정용 정밀 황동 보석 저울대 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Marble appraiser stand holding gleaming brass jewel scales, magnifying glass, and gold ingots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "보석·금괴 감정용 정밀 황동 보석 저울대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-bnk-chd",
+      "name": "수정 촛불 빛나는 마법 은행 웅장한 촛대 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "수정 촛불 빛나는 마법 은행 웅장한 촛대 기둥 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Tall polished-brass wizard bank floor candelabrum holding crystal globes filled with warm flame.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "수정 촛불 빛나는 마법 은행 웅장한 촛대 기둥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w04-bnk-bnc",
+      "name": "대리석·녹색 가죽 마법 은행 로비 대기 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대리석·녹색 가죽 마법 은행 로비 대기 벤치 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Carved white-marble bank lobby bench topped with tufted emerald leather cushion.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "대리석·녹색 가죽 마법 은행 로비 대기 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-bnk-key",
+      "name": "벽부착 수백 개 황금 금고 열쇠 보관 보드",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "벽부착 수백 개 황금 금고 열쇠 보관 보드 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Framed velvet-backed vault-keeper key board hung with rows of gleaming antique brass keys.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "벽부착 수백 개 황금 금고 열쇠 보관 보드"
+      ],
+      "block": []
+    },
+    {
+      "id": "wz-w04-bnk-mos",
+      "name": "은행 대리석 바닥 황금 용·천칭 모자이크",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "은행 대리석 바닥 황금 용·천칭 모자이크 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Flat inlaid white-marble and gold-leaf wizard bank floor medallion emblem.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "은행 대리석 바닥 황금 용·천칭 모자이크"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w04-com-fpl",
+      "name": "초록 플루 불꽃 타오르는 기숙사 대벽난로",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "초록 플루 불꽃 타오르는 기숙사 대벽난로 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Grand carved stone wizard common-room hearth blazing vivid magical emerald travel flames.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "초록 플루 불꽃 타오르는 기숙사 대벽난로"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w04-com-sof",
+      "name": "금실 술 장식 진홍 벨벳 휴게실 대형 소파",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "금실 술 장식 진홍 벨벳 휴게실 대형 소파 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Plush tufted crimson-velvet common room Chesterfield sofa with gold tassel cushions.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "금실 술 장식 진홍 벨벳 휴게실 대형 소파"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-com-chs",
+      "name": "조각 말 스스로 움직이는 마법사 체스 테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "조각 말 스스로 움직이는 마법사 체스 테이블 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Carved walnut wizard chess table topped with marble checkered board and sculpted stone pieces.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "조각 말 스스로 움직이는 마법사 체스 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-com-chr",
+      "name": "벽난로 앞 푹신한 윙백 가죽 독서 안락의자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "벽난로 앞 푹신한 윙백 가죽 독서 안락의자 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — High-backed dark-leather wizard wingback reading armchair beside a small footstool.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "벽난로 앞 푹신한 윙백 가죽 독서 안락의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-com-tbl",
+      "name": "양피지·깃펜·호박주스 놓인 원형 과제 탁자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "양피지·깃펜·호박주스 놓인 원형 과제 탁자 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Round oak dormitory study table cluttered with parchment essays, quills, and pumpkin-juice goblets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "양피지·깃펜·호박주스 놓인 원형 과제 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-com-prt",
+      "name": "금테 액자 속 움직이는 마법사 교장 초상화",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "금테 액자 속 움직이는 마법사 교장 초상화 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Ornate gilded frame wall portrait of a bearded robed wizard holding a glowing lantern.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "금테 액자 속 움직이는 마법사 교장 초상화"
+      ],
+      "block": []
+    },
+    {
+      "id": "wz-w04-com-trp",
+      "name": "기숙사 점수 모래 차오르는 4색 보석 모래시계",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "기숙사 점수 모래 차오르는 4색 보석 모래시계 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Grand brass-framed wizard house-points display holding four giant hourglasses of ruby, emerald, gold, and sapphire.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "기숙사 점수 모래 차오르는 4색 보석 모래시계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-com-bnt",
+      "name": "기숙사 공지·분실물 붙은 붉은 벨벳 게시판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "기숙사 공지·분실물 붙은 붉은 벨벳 게시판 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Framed burgundy-felt dormitory noticeboard pinned with curling parchment announcements.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "기숙사 공지·분실물 붙은 붉은 벨벳 게시판"
+      ],
+      "block": []
+    },
+    {
+      "id": "wz-w04-com-owl",
+      "name": "부엉이 편지 놓이는 기숙사 창가 원목 횃대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "부엉이 편지 놓이는 기숙사 창가 원목 횃대 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Carved wooden owlery perch stand holding a snowy owl clutching a wax-sealed parchment letter.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "부엉이 편지 놓이는 기숙사 창가 원목 횃대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-com-rug",
+      "name": "기숙사 사자·별 문장 직조 대형 원형 러그",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "기숙사 사자·별 문장 직조 대형 원형 러그 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Flat woven deep-crimson and gold-bordered wizard common-room floor carpet.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "기숙사 사자·별 문장 직조 대형 원형 러그"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w04-alc-stl",
+      "name": "보글거리는 다단 유리 나선 마법약 증류 장치",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "보글거리는 다단 유리 나선 마법약 증류 장치 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Complex brass-and-glass alchemical distillation rack bubbling luminous emerald and violet potions.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "보글거리는 다단 유리 나선 마법약 증류 장치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-alc-cld",
+      "name": "청록 연기 피어오르는 대형 황금발 마법 가마솥",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "청록 연기 피어오르는 대형 황금발 마법 가마솥 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Heavy pewter wizard cauldron on clawed brass legs simmering glowing cyan elixir over embers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "청록 연기 피어오르는 대형 황금발 마법 가마솥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-alc-cab",
+      "name": "발광 약병·용비늘·깃털 가득한 연금 재료장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "발광 약병·용비늘·깃털 가득한 연금 재료장 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Tall dark-oak apothecary shelving unit packed with glowing vials, dried roots, and specimen jars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "발광 약병·용비늘·깃털 가득한 연금 재료장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-alc-tbl",
+      "name": "유발·막자·저울·비법서 놓인 연금술 조제대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "유발·막자·저울·비법서 놓인 연금술 조제대 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Stained stone-top alchemy workbench scattered with brass mortar, open grimoire, and smoking flasks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "유발·막자·저울·비법서 놓인 연금술 조제대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-alc-cry",
+      "name": "유리 돔 안 자라나는 발광 마력 수정 배양기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "유리 돔 안 자라나는 발광 마력 수정 배양기 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Brass-rimmed glass bell jar pedestal nurturing glowing cyan and magenta mana crystals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "유리 돔 안 자라나는 발광 마력 수정 배양기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-alc-frn",
+      "name": "현자의 돌 제련용 벽돌 마법 연금 화로",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "현자의 돌 제련용 벽돌 마법 연금 화로 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Domed gothic brick alchemical crucible furnace radiating molten golden-orange heat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "현자의 돌 제련용 벽돌 마법 연금 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-alc-rck",
+      "name": "건조 약초·맨드레이크 매단 연금술 건조 선반",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "건조 약초·맨드레이크 매단 연금술 건조 선반 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Timber apothecary rack hung with bundled luminous herbs, silver leaves, and potion pouches.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "건조 약초·맨드레이크 매단 연금술 건조 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-alc-crt",
+      "name": "색색 포션 병 적재한 황동 바퀴 시약 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "색색 포션 병 적재한 황동 바퀴 시약 카트 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Two-tier brass-and-oak rolling lab trolley carrying neatly racked red, blue, and emerald potions.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "색색 포션 병 적재한 황동 바퀴 시약 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-alc-bks",
+      "name": "쇠사슬로 묶인 금서 거치된 석조 독서대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "쇠사슬로 묶인 금서 거치된 석조 독서대 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Carved stone lectern holding a massive iron-clasped ancient alchemy tome radiating faint glow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "쇠사슬로 묶인 금서 거치된 석조 독서대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-alc-cir",
+      "name": "연구실 바닥 분필로 그린 발광 연성 마법진",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "연구실 바닥 분필로 그린 발광 연성 마법진 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Flat glowing golden-and-cyan geometric transmutation circle inscribed on stone lab floor.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "연구실 바닥 분필로 그린 발광 연성 마법진"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w04-brm-hop",
+      "name": "황금 링 3개 솟은 마법 빗자루 경기장 골대",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "황금 링 3개 솟은 마법 빗자루 경기장 골대 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Tall gleaming brass-ringed aerial broom-sport goal hoop tower mounted on carved stone base.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "황금 링 3개 솟은 마법 빗자루 경기장 골대"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w04-brm-rck",
+      "name": "고급 경주용 마법 빗자루 5자루 거치 선반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "고급 경주용 마법 빗자루 5자루 거치 선반 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Polished oak stadium equipment rack holding five sleek birch-twig flying racing brooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "고급 경주용 마법 빗자루 5자루 거치 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-brm-chs",
+      "name": "가죽 공·황금 날개 공 담긴 경기장 장비 궤짝",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "가죽 공·황금 날개 공 담긴 경기장 장비 궤짝 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Open leather-strapped broom-sport equipment chest containing red balls, iron bludgers, and golden orb.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "가죽 공·황금 날개 공 담긴 경기장 장비 궤짝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-brm-scb",
+      "name": "기숙사별 점수 표시하는 마법 경기장 대형 점수판",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "기숙사별 점수 표시하는 마법 경기장 대형 점수판 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Timber-and-brass wizard stadium scoreboard tower displaying glowing house scores and banners.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "기숙사별 점수 표시하는 마법 경기장 대형 점수판"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w04-brm-tnt",
+      "name": "선수 휴식용 줄무늬 천막 경기장 대기 부스",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "선수 휴식용 줄무늬 천막 경기장 대기 부스 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Pointed crimson-and-gold striped medieval-style wizard team pavilion tent with wooden bench.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "선수 휴식용 줄무늬 천막 경기장 대기 부스"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w04-brm-bnr",
+      "name": "바람에 휘날리는 경기장 높이 솟은 깃발탑",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "바람에 휘날리는 경기장 높이 솟은 깃발탑 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Tall striped tournament pennant pole fluttering vibrant emerald-and-gold house streamers.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "바람에 휘날리는 경기장 높이 솟은 깃발탑"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w04-brm-wrp",
+      "name": "빗자루 손질용 왁스·도구 놓인 정비 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "빗자루 손질용 왁스·도구 놓인 정비 작업대 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Wooden broom-maintenance bench cluttered with twig shears, polish tins, and leather straps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "빗자루 손질용 왁스·도구 놓인 정비 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-brm-hrn",
+      "name": "경기 중계용 대형 황동 확성기 심판 스탠드",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "경기 중계용 대형 황동 확성기 심판 스탠드 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Tall timber commentator lectern fitted with a giant brass acoustic megaphone horn.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "경기 중계용 대형 황동 확성기 심판 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-brm-bnc",
+      "name": "선수들이 앉는 경기장 사이드 원목 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "선수들이 앉는 경기장 사이드 원목 벤치 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Sturdy dark-oak locker bench lined with leather goalkeeper gloves and flying goggles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "선수들이 앉는 경기장 사이드 원목 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-brm-mrk",
+      "name": "잔디 경기장 중앙 흰색 원형 시작 구역선",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "잔디 경기장 중앙 흰색 원형 시작 구역선 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Flat painted crisp white circular center-field start ring on lush stadium turf.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "잔디 경기장 중앙 흰색 원형 시작 구역선"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w04-cre-nst",
+      "name": "불꽃 무늬 신비한 용의 알 품은 돌둥지 화덕",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "불꽃 무늬 신비한 용의 알 품은 돌둥지 화덕 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Warm stone-and-straw magical creature nest cradling two speckled glowing crimson dragon eggs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "불꽃 무늬 신비한 용의 알 품은 돌둥지 화덕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-cre-owl",
+      "name": "하얀 부엉이들 앉아 쉬는 다단 목재 부엉이 횃대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "하얀 부엉이들 앉아 쉬는 다단 목재 부엉이 횃대 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Tall multi-level carved timber owlery roost tree occupied by snowy and tawny messenger owls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "하얀 부엉이들 앉아 쉬는 다단 목재 부엉이 횃대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-cre-cag",
+      "name": "빛나는 요정·신수 보호용 황금 창살 대형 새장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "빛나는 요정·신수 보호용 황금 창살 대형 새장 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Ornate domed gilded-brass magical menagerie cage housing glowing tiny blue pixies.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "빛나는 요정·신수 보호용 황금 창살 대형 새장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-cre-tgh",
+      "name": "황금 사과·건초 가득한 그리핀 사육장 여물통",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "황금 사과·건초 가득한 그리핀 사육장 여물통 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Heavy carved stone magical-beast paddock trough brimming with fresh hay and golden fruit.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "황금 사과·건초 가득한 그리핀 사육장 여물통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-cre-trk",
+      "name": "내부가 끝없이 넓은 가죽·황동 신수 탐험 트렁크",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "내부가 끝없이 넓은 가죽·황동 신수 탐험 트렁크 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Weathered brass-buckled leather magizoologist expedition trunk cracked slightly with warm glow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "내부가 끝없이 넓은 가죽·황동 신수 탐험 트렁크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-cre-fnc",
+      "name": "룬 돌기둥 연결한 마법 생물 방목장 목책",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "룬 돌기둥 연결한 마법 생물 방목장 목책 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Sturdy timber magical paddock fence anchored by rune-carved boundary stone posts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "룬 돌기둥 연결한 마법 생물 방목장 목책"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-cre-bth",
+      "name": "불사조 깃털·진주 놓인 신비한 불사조 황금 횃대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "불사조 깃털·진주 놓인 신비한 불사조 황금 횃대 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Gilded carved wooden phoenix perch stand accented with glowing amber-red feathers and ash bowl.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "불사조 깃털·진주 놓인 신비한 불사조 황금 횃대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-cre-crt",
+      "name": "신수 먹이·물약·솔 실은 사육사 목재 손수레",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "신수 먹이·물약·솔 실은 사육사 목재 손수레 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Wooden creature-keeper garden cart carrying meat buckets, grooming brushes, and healing vials.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "신수 먹이·물약·솔 실은 사육사 목재 손수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-cre-sgn",
+      "name": "위험 마법 생물 주의 그림 그려진 목재 경고판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "위험 마법 생물 주의 그림 그려진 목재 경고판 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Weathered timber paddock signpost painted with a fiery dragon silhouette warning icon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "위험 마법 생물 주의 그림 그려진 목재 경고판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-cre-fpt",
+      "name": "진흙길에 찍힌 거대 그리핀·유니콘 발자국",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "진흙길에 찍힌 거대 그리핀·유니콘 발자국 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Flat muddy paddock ground impression of giant taloned griffin tracks and silver sparkles.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "진흙길에 찍힌 거대 그리핀·유니콘 발자국"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w04-trn-crt",
+      "name": "트렁크·부엉이 새장·빗자루 실은 마법역 짐수레",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "트렁크·부엉이 새장·빗자루 실은 마법역 짐수레 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Brass-and-iron luggage trolley piled with leather school trunk, owl cage, and wrapped broomstick.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "트렁크·부엉이 새장·빗자루 실은 마법역 짐수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-trn-clk",
+      "name": "주철 아치 매달린 빅토리아풍 마법역 쌍면 시계",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "주철 아치 매달린 빅토리아풍 마법역 쌍면 시계 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Ornate black wrought-iron station archway pillar suspending a glowing round Roman-numeral clock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "주철 아치 매달린 빅토리아풍 마법역 쌍면 시계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-trn-tkt",
+      "name": "아치형 창문·황동 창살 마법역 목재 매표 부스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "아치형 창문·황동 창살 마법역 목재 매표 부스 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Warm mahogany Victorian magic-station ticket kiosk with glowing window, schedule board, and bell.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "아치형 창문·황동 창살 마법역 목재 매표 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-trn-lmp",
+      "name": "녹색 주철 기둥 위 3구 마법역 가스 가로등",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "녹색 주철 기둥 위 3구 마법역 가스 가로등 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Tall Victorian dark-iron railway platform lamp post topped with three glowing amber gas globes.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "녹색 주철 기둥 위 3구 마법역 가스 가로등"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w04-trn-bnc",
+      "name": "주철 팔걸이·원목 슬랫 마법 기차역 대기 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "주철 팔걸이·원목 슬랫 마법 기차역 대기 벤치 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Classic Victorian cast-iron and varnished oak train-platform passenger bench.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "주철 팔걸이·원목 슬랫 마법 기차역 대기 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-trn-sgn",
+      "name": "비밀 플랫폼 번호 새겨진 주철 역명 현판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "비밀 플랫폼 번호 새겨진 주철 역명 현판 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Hanging crimson-and-gold enameled iron railway platform number sign on ornate scroll bracket.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "비밀 플랫폼 번호 새겨진 주철 역명 현판"
+      ],
+      "block": []
+    },
+    {
+      "id": "wz-w04-trn-cnd",
+      "name": "개구리 초콜릿·사탕 가득한 열차 간식 카트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "개구리 초콜릿·사탕 가득한 열차 간식 카트 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Ornate brass-railed sweets trolley heaped with colorful magic candy boxes, pumpkin pasties, and jars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "개구리 초콜릿·사탕 가득한 열차 간식 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-trn-lug",
+      "name": "스티커 붙은 가죽 트렁크·모자상자 쌓인 짐더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "스티커 붙은 가죽 트렁크·모자상자 쌓인 짐더미 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Stack of brass-cornered student leather trunks, striped hatbox, and tied book bundle on platform.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "스티커 붙은 가죽 트렁크·모자상자 쌓인 짐더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-trn-bar",
+      "name": "주철·적벽돌 마법역 플랫폼 기둥·안전 난간",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "주철·적벽돌 마법역 플랫폼 기둥·안전 난간 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Red-brick railway platform column joined to decorative black wrought-iron barrier railing.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "주철·적벽돌 마법역 플랫폼 기둥·안전 난간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-trn-lin",
+      "name": "플랫폼 가장자리 황금 테두리 승차 안전선",
+      "w": 4,
+      "h": 1,
+      "type": "prop",
+      "description": "플랫폼 가장자리 황금 테두리 승차 안전선 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Flat painted crimson-and-gold warning safety strip along stone station platform edge.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "플랫폼 가장자리 황금 테두리 승차 안전선"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w04-sec-arm",
+      "name": "도끼창 든 중세 판금 마법 학교 수호 갑주",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "도끼창 든 중세 판금 마법 학교 수호 갑주 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Polished steel full-plate medieval wizard-castle knight armor gripping a tall halberd on stone plinth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "도끼창 든 중세 판금 마법 학교 수호 갑주"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-sec-gar",
+      "name": "회랑 난간 위 날개 펼친 석조 가고일 조각상",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "회랑 난간 위 날개 펼친 석조 가고일 조각상 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Weathered gothic limestone perched gargoyle statue crouching atop a carved castle pedestal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "회랑 난간 위 날개 펼친 석조 가고일 조각상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-sec-mir",
+      "name": "황금 문자 새겨진 거대 마법 소망의 거울",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "황금 문자 새겨진 거대 마법 소망의 거울 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Monumental ornate gold-framed standing magic mirror glowing soft radiant cyan-white mist.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "황금 문자 새겨진 거대 마법 소망의 거울"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w04-sec-shf",
+      "name": "쇠사슬·경고등 걸린 도서관 금서 구역 철제 서가",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "쇠사슬·경고등 걸린 도서관 금서 구역 철제 서가 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Iron-grated dark-oak restricted library bookcase chained shut over eerie glowing ancient grimoires.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "쇠사슬·경고등 걸린 도서관 금서 구역 철제 서가"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-sec-pen",
+      "name": "기억 실타래 소용돌이치는 석조 기억의 대야",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "기억 실타래 소용돌이치는 석조 기억의 대야 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Rune-etched carved stone pedestal basin swirling with luminous silvery-cyan memory wisps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "기억 실타래 소용돌이치는 석조 기억의 대야"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-sec-cnd",
+      "name": "공중에 떠 있는 촛불 무리·철제 마법 촛대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "공중에 떠 있는 촛불 무리·철제 마법 촛대 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Floating cluster of warm flickering cream wax candles hovering above a carved gothic floor base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "공중에 떠 있는 촛불 무리·철제 마법 촛대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-sec-tap",
+      "name": "용과 마법사 수놓인 벽걸이 중세 대형 태피스트리",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "용과 마법사 수놓인 벽걸이 중세 대형 태피스트리 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Rich woven crimson-and-gold gothic wall tapestry depicting a golden dragon and castle towers.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "용과 마법사 수놓인 벽걸이 중세 대형 태피스트리"
+      ],
+      "block": []
+    },
+    {
+      "id": "wz-w04-sec-gat",
+      "name": "스핑크스 조각 달린 비밀 회랑 철제 아치문",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "스핑크스 조각 달린 비밀 회랑 철제 아치문 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Ornate wrought-iron secret corridor archway gate crowned with twin carved gold crest finials.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "스핑크스 조각 달린 비밀 회랑 철제 아치문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-sec-trp",
+      "name": "금화·마법 유물 숨겨진 비밀 벽감 석조 궤짝",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "금화·마법 유물 숨겨진 비밀 벽감 석조 궤짝 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Ancient rune-sealed stone reliquary coffer glowing warm amber along its hairline lid seam.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "금화·마법 유물 숨겨진 비밀 벽감 석조 궤짝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-sec-crk",
+      "name": "비밀 통로 바닥 빛나는 숨겨진 석조 발판 스위치",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "비밀 통로 바닥 빛나는 숨겨진 석조 발판 스위치 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Flat carved stone floor tile glowing subtle cyan edge runes indicating a hidden passage trigger.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "비밀 통로 바닥 빛나는 숨겨진 석조 발판 스위치"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w04-grd-tre",
+      "name": "은빛 잎사귀 빛나는 마법 정원 거대 버드나무",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "은빛 잎사귀 빛나는 마법 정원 거대 버드나무 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Ancient gnarled wizard-grounds weeping willow tree with cascading irregular jagged emerald-and-silver foliage clusters.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "은빛 잎사귀 빛나는 마법 정원 거대 버드나무"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w04-grd-fnt",
+      "name": "유니콘 조각·청록 물줄기 마법 정원 분수대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "유니콘 조각·청록 물줄기 마법 정원 분수대 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Carved white-marble academy courtyard fountain crowned with a rearing unicorn statue and sparkling water.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "유니콘 조각·청록 물줄기 마법 정원 분수대"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w04-grd-pot",
+      "name": "맨드레이크·발광 꽃 심어진 온실 테라코타 화분대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "맨드레이크·발광 꽃 심어진 온실 테라코타 화분대 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Cedar greenhouse bench lined with terracotta pots sprouting leafy mandrakes and glowing blue blossoms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "맨드레이크·발광 꽃 심어진 온실 테라코타 화분대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-grd-gze",
+      "name": "덩굴 장미 감긴 주철·유리 마법 정원 아치 파빌리온",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "덩굴 장미 감긴 주철·유리 마법 정원 아치 파빌리온 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Delicate wrought-iron Victorian conservatory gazebo arch entwined with blooming crimson roses.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "덩굴 장미 감긴 주철·유리 마법 정원 아치 파빌리온"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w04-grd-shb",
+      "name": "부엉이 모양으로 전지된 마법 정원 토피어리 관목",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "부엉이 모양으로 전지된 마법 정원 토피어리 관목 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Layered serrated-leaf sculpted garden topiary shrub trimmed into a charming perched owl silhouette.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "부엉이 모양으로 전지된 마법 정원 토피어리 관목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-grd-lnt",
+      "name": "요정 불빛 담긴 주철 마법 정원 가로등 기둥",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "요정 불빛 담긴 주철 마법 정원 가로등 기둥 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Curved wrought-iron garden path lamppost holding a glass lantern glowing bright cyan fairy light.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "요정 불빛 담긴 주철 마법 정원 가로등 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-grd-bnc",
+      "name": "이끼 낀 석조 조각 마법 정원 곡선 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼 낀 석조 조각 마법 정원 곡선 벤치 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Carved curved limestone wizard garden bench accented with scrolling ivy leaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "이끼 낀 석조 조각 마법 정원 곡선 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-grd-sun",
+      "name": "황동 천문 반지 올린 정원 석조 해시계 기둥",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황동 천문 반지 올린 정원 석조 해시계 기둥 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Moss-touched carved marble garden sundial pillar topped with a gleaming brass gnomon ring.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "황동 천문 반지 올린 정원 석조 해시계 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-grd-msh",
+      "name": "정원 그늘 아래 피어난 형광 보라 마법 버섯",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "정원 그늘 아래 피어난 형광 보라 마법 버섯 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Cluster of bioluminescent violet-and-cyan spotted magic mushrooms growing by mossy roots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "정원 그늘 아래 피어난 형광 보라 마법 버섯"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w04-grd-stp",
+      "name": "별자리 문양 새겨진 정원 석조 디딤돌 3개",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "별자리 문양 새겨진 정원 석조 디딤돌 3개 (마법 학교 · 마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실) — Flat trio of carved moonlight-gray garden stepping stones etched with tiny golden stars.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w04_arcane_observatory_duel_vault",
+        "마법",
+        "학교",
+        "천문탑",
+        "결투장",
+        "마법은행",
+        "기숙사",
+        "휴게실",
+        "연금술",
+        "연구실",
+        "별자리 문양 새겨진 정원 석조 디딤돌 3개"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

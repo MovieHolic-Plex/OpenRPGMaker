@@ -2,32 +2,30 @@
   "world": "farm_valley",
   "dry": false,
   "categories": [
-    "fm01_crops_orchard_greenhouse",
-    "fm02_village_shops_craft",
-    "fm03_ranch_forest_mine_harbor"
+    "fm04_winery_festival_apiary"
   ],
   "gate": {
-    "bundle_open": 300,
+    "bundle_open": 30,
     "owner_waiver": {
-      "batch": "owner-world-obj-farm-valley-fm01-fm03-2026-12-11",
+      "batch": "owner-world-obj-farm-valley-topoff-fm04-2026-12-11",
       "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
-      "count": 300
+      "count": 30
     }
   },
-  "kits_before": 186,
-  "kits_after": 486,
-  "kits_added": 300,
-  "tileGroups_added": 3,
-  "tiles_before": 3551,
-  "tiles_after": 5377,
-  "cells_baked": 1826,
+  "kits_before": 486,
+  "kits_after": 516,
+  "kits_added": 30,
+  "tileGroups_added": 1,
+  "tiles_before": 5377,
+  "tiles_after": 5592,
+  "cells_baked": 215,
   "sheet_size_before": [
     768,
-    1184
+    1808
   ],
   "sheet_size_after": [
     768,
-    1808
+    1872
   ],
   "prior_tiles_changed": 0
 }

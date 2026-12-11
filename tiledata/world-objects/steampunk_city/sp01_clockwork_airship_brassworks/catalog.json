@@ -1,0 +1,269 @@
+{
+  "code": "SP01",
+  "slug": "sp01_clockwork_airship_brassworks",
+  "nameKo": "스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장",
+  "count": 30,
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "batches": {
+    "sp01_b01": {
+      "title": "증기 기관·황동 보일러·톱니바퀴 프레스·공방 작업대 (10)",
+      "items": [
+        {
+          "id": "sp-w01-eng-blr",
+          "nameKo": "압력계·구리 파이프 달린 대형 황동 증기 보일러",
+          "w": 3,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Riveted copper-and-brass Victorian steam boiler furnace glowing hot coals with pressure dials and steam valve."
+        },
+        {
+          "id": "sp-w01-eng-grs",
+          "nameKo": "맞물려 도는 대형 황동 시계태엽 기어 어셈블리",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Interlocking gleaming brass-and-iron clockwork gearwheel mechanism mounted on heavy cast-iron frame."
+        },
+        {
+          "id": "sp-w01-eng-dsk",
+          "nameKo": "청사진·고글·톱니 부품 놓인 발명가 황동 작업대",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluttered steampunk inventor mahogany workbench with cyan blueprint scroll, brass goggles, and precision gears."
+        },
+        {
+          "id": "sp-w01-eng-tsl",
+          "nameKo": "청록 번개 튀는 구리 코일 대형 테슬라 발전기",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Tall brass-and-copper spiral Tesla coil tower crackling bright luminous cyan electric arcs at its sphere."
+        },
+        {
+          "id": "sp-w01-eng-aut",
+          "nameKo": "정비 거치대 위 황동 태엽 오토마톤 집사 로봇",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Articulated gleaming brass-and-enamel Victorian clockwork automaton standing in a wooden calibration frame."
+        },
+        {
+          "id": "sp-w01-eng-prs",
+          "nameKo": "증기 피스톤 구동되는 주철 대형 단조 프레스기",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Heavy cast-iron and brass steam-powered industrial stamping press with twin vertical pressure cylinders."
+        },
+        {
+          "id": "sp-w01-eng-pip",
+          "nameKo": "압력 밸브·증기 새는 구리 배관 매니폴드 유닛",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Bundled polished-copper steam pipes fitted with red wheel valves, glass gauges, and pale steam puffs."
+        },
+        {
+          "id": "sp-w01-eng-cab",
+          "nameKo": "진공관·렌즈·태엽 보관된 유리문 발명품 캐비닛",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Dark-walnut and brass glass-front workshop cabinet filled with glowing vacuum tubes, gears, and lenses."
+        },
+        {
+          "id": "sp-w01-eng-clk",
+          "nameKo": "톱니바퀴 속 보이는 대형 벽걸이 황동 스켈레톤 시계",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ornate wall-mounted steampunk brass open-gear skeleton clock with Roman numerals and pendulum.",
+          "hang": true
+        },
+        {
+          "id": "sp-w01-eng-grd",
+          "nameKo": "공방 바닥 황동 리벳·철제 증기 배수 격자판",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat riveted cast-iron and brass floor grate venting subtle wisps of pale steam.",
+          "decal": true
+        }
+      ]
+    },
+    "sp01_b02": {
+      "title": "비행선 도크 계류탑·프로펠러·항법 콘솔·화물 기중기 (10)",
+      "items": [
+        {
+          "id": "sp-w01-air-mst",
+          "nameKo": "황동 도르래·밧줄 감긴 비행선 계류 철탑 기둥",
+          "w": 3,
+          "h": 5,
+          "formClass": "C",
+          "brief": "Tall lattice iron-and-brass sky-dock airship mooring mast topped with glowing amber beacon and cables."
+        },
+        {
+          "id": "sp-w01-air-prp",
+          "nameKo": "목재·황동 날개 거대 비행선 예비 프로펠러 거치대",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Sturdy timber hangar cradle displaying a massive varnished-mahogany and brass-tipped four-blade airship propeller."
+        },
+        {
+          "id": "sp-w01-air-hlm",
+          "nameKo": "나침반·고도계·레버 갖춘 비행선 황동 조타 콘솔",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Polished brass-and-teak airship bridge helm pedestal with spoked wheel, throttle levers, and glowing dials."
+        },
+        {
+          "id": "sp-w01-air-tnk",
+          "nameKo": "황동 밴드 묶인 고압 부양 에테르 가스 탱크 3열",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Riveted copper-and-slate pressurized lifting-gas cylinder bank with glowing cyan pressure sight-tubes."
+        },
+        {
+          "id": "sp-w01-air-crn",
+          "nameKo": "증기 윈치 구동되는 하늘항구 황동 화물 기중기",
+          "w": 3,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Swiveling cast-iron and brass steam cargo crane hoisting a strapped leather mail trunk over deck."
+        },
+        {
+          "id": "sp-w01-air-skf",
+          "nameKo": "소형 프로펠러·날개 달린 1인용 증기 정찰 스키프",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact brass-and-canvas personal steampunk sky-skiff craft with brass nose propeller and leather seat."
+        },
+        {
+          "id": "sp-w01-air-gnd",
+          "nameKo": "도크 정박 중인 가죽 시트·황동 난간 소형 곤돌라",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Timber-and-brass open airship passenger gondola resting on dock chocks with hanging sandbags."
+        },
+        {
+          "id": "sp-w01-air-map",
+          "nameKo": "구름 항로·등압선 그려진 비행선 항법 대형 지구본",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ornate brass gimbaled aerial navigation globe marked with crimson airship trade routes."
+        },
+        {
+          "id": "sp-w01-air-sgn",
+          "nameKo": "비행선 출도착 시간표 표시하는 기계식 플립 보드",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wall-mounted dark-wood and brass split-flap mechanical airship departure schedule board.",
+          "hang": true
+        },
+        {
+          "id": "sp-w01-air-pad",
+          "nameKo": "하늘항구 도크 바닥 황동 나침반 계류 구역 표시",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Flat riveted brass-and-slate circular airship dock mooring target emblem.",
+          "decal": true
+        }
+      ]
+    },
+    "sp01_b03": {
+      "title": "빅토리아 증기 거리 가스등·증기차·시계탑·카페·자동판매기 (10)",
+      "items": [
+        {
+          "id": "sp-w01-cty-car",
+          "nameKo": "구리 보일러·가죽 지붕 클래식 증기 마차 자동차",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Polished burgundy-and-brass Victorian steam horseless carriage with spoked wheels, lanterns, and smokestack."
+        },
+        {
+          "id": "sp-w01-cty-lmp",
+          "nameKo": "아치형 주철·황동 장식 스팀펑크 쌍등 가스 가로등",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Tall ornate dark-iron and brass streetlamp branching into twin warm-glowing etched glass gas globes."
+        },
+        {
+          "id": "sp-w01-cty-fnt",
+          "nameKo": "황동 톱니·수증기 뿜는 빅토리아 광장 분수대",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Sculpted limestone-and-brass steampunk city square fountain spouting sparkling turquoise water arcs."
+        },
+        {
+          "id": "sp-w01-cty-ksk",
+          "nameKo": "신문·시계 부품 파는 돔 지붕 빅토리아 거리 키오스크",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Green-patina copper-domed Victorian newsstand booth stacked with gazettes, pocket watches, and brass lamp."
+        },
+        {
+          "id": "sp-w01-cty-vnd",
+          "nameKo": "황동 파이프·레버 달린 자동 증기 에스프레소 자판기",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Ornate mahogany-and-brass clockwork coin-op street coffee brewer venting pale steam puffs."
+        },
+        {
+          "id": "sp-w01-cty-tel",
+          "nameKo": "구리 지붕·유리창 붉은 공중 전신·음성관 부스",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Classic crimson-and-brass pneumatic telegraph and voice-tube street booth with glowing top lantern."
+        },
+        {
+          "id": "sp-w01-cty-bnc",
+          "nameKo": "황동 기어 팔걸이 빅토리아 거리 원목 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Curved wrought-iron and varnished oak steampunk boulevard bench accented with brass gear scrolls."
+        },
+        {
+          "id": "sp-w01-cty-box",
+          "nameKo": "황동 엠블럼 부착된 원통형 증기 우편·기송관함",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tall crimson cast-iron Victorian pillar postbox fitted with gleaming brass pneumatic mail chute."
+        },
+        {
+          "id": "sp-w01-cty-caf",
+          "nameKo": "황동 파라솔·찻주전자 차린 거리 테라스 카페 탁자",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Wrought-iron Victorian bistro table shaded by a striped burgundy parasol with brass samovar tea set."
+        },
+        {
+          "id": "sp-w01-cty-mnh",
+          "nameKo": "증기 새어 나오는 황동 톱니 문양 도로 맨홀 뚜껑",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat round embossed brass-and-iron steampunk street manhole cover venting faint pale steam.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

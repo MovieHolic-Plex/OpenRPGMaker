@@ -1,0 +1,4507 @@
+{
+ "schema": "oprn-object-gate-owner-waiver/1",
+ "id": "owner-world-obj-sf-station-topoff-sf04-2026-12-11",
+ "owner": "구워도 되고 앞으로는 전부 오너 면제다 (2026-11-12 상시 면제 · world-balance Phase 3L top-off sf_station SF04 90종)",
+ "decidedAt": "2026-12-11",
+ "recordedBy": "world-balance-coordinator (owner standing waiver 2026-11-12)",
+ "contexts": [
+  "bundle",
+  "shared"
+ ],
+ "items": [
+  {
+   "pixelSha256": "ffa0667cd6c04084e1ab7cadc951f38d137ef0951f53b5e7a4ec077fa7398aa4",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-pod",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "2b14c2ee4c98ecca",
+     "6311b93701eb9b8a",
+     "8de8e2498cff3bf1",
+     "9cf76d71126e1ee0",
+     "ef4795d5b1e16374",
+     "f7ab8a30b436fba5"
+    ],
+    "24": [
+     "22677fa998cf995c",
+     "279e9c6436bffc34",
+     "3ea003aa6d7f75ee",
+     "4376dda6561b6fea",
+     "453aa6c7427a162c",
+     "6b53715c4aaba116",
+     "790e6d78388259d9",
+     "7e3c1f6f33f6eaae",
+     "86760ae683a52f7a",
+     "db03cce568b6f029",
+     "ed7414b5f5fdfa99",
+     "fc88cfee09374c38"
+    ],
+    "32": [
+     "674e4165e9c00ca7",
+     "6e7b004a21d4c47c",
+     "ac83d2cc734e211f",
+     "ea745cb988d9430f"
+    ],
+    "48": [
+     "2879a4e518a13f24",
+     "7d39c0e6e2abb2ac",
+     "8f9ee6735166850a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "95db1c84f83a6c117b49e5c6349a98da6641a47d2560cd5b2213b8227bc8df27",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-bed",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0da0f495c990c7bf",
+     "36d73177f8f3ba4a",
+     "9ab627060503eb6b",
+     "ae2fc8979a5ec597",
+     "d911ee4920731324",
+     "e3e4f4f168a12309"
+    ],
+    "24": [
+     "475876519cd48f8c",
+     "5876858963c57b9c",
+     "5c62e47e191d2890",
+     "65de478b5ad72acb",
+     "9af17a6c7c7c3dd9",
+     "a578104f29ca8ad9",
+     "ac3cc46a21ff384d",
+     "afeb53f51c3dfe07"
+    ],
+    "32": [
+     "55dfde72a3ed4fc0",
+     "6334626872f974c3",
+     "6c4cc34708e9c2a2",
+     "86e63e0684d03550",
+     "8917d0b91dd467c4",
+     "8c0afadebf3a0816"
+    ],
+    "48": [
+     "b339b7bfc9623272",
+     "c5fc0c980ba46220"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "300361b1ce3b134fc5d15b2e716eeb9037c609d2be794157383775ab01924533",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-con",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "03db08139357a20c",
+     "3ad160ffa045219d",
+     "4b9e9e17575720a8",
+     "86e41c4d2cceda5a",
+     "ae77ffa9ed8acb11",
+     "d0e6a018e1639501"
+    ],
+    "24": [
+     "0f3325016a3e438c",
+     "26edac5bd37ccf5e",
+     "35252180d51c97ff",
+     "6ff9ab869c218a3f",
+     "791534f388dbf27c",
+     "b1029812678e8b91",
+     "bcfac59992c26557",
+     "cfcff12416e9b77b"
+    ],
+    "32": [
+     "22efabe8d696f5b7",
+     "2f16e514653105ba",
+     "409905d583d23ca9",
+     "7391905673e09b6b",
+     "7e19bc28818a4ad1",
+     "e83ac4d2f7e57953"
+    ],
+    "48": [
+     "a532f790a1dc8596",
+     "bbde826bc7ca6950"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ac46e2c40d5f3c434ffb91cef6ada9e577ed779e9f51e567cecb8e87b984d414",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-tnk",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "284c5ad8f1163b9f",
+     "5fed59c349e22c34",
+     "60e579ebdb4dfca5",
+     "723a0cd99d7aedaf",
+     "8beb152926e73d77",
+     "901cbd0d183b6ec3",
+     "d0fe50b8b40661db",
+     "ddd4552c73ca513a",
+     "eedabd9911e53828"
+    ],
+    "24": [
+     "2669d991a871eec9",
+     "8a24e8d85c75bb2a",
+     "9657d91ddadcdbc8",
+     "a11ea06f779a31c2"
+    ],
+    "32": [
+     "072154443ef6220d",
+     "14336644ea0f94c1",
+     "14782edcbe0f13d4",
+     "18d4c010fc056356",
+     "2b8e4ded727c03b0",
+     "38c888f370dd6d3a",
+     "3e89fc48aa800181",
+     "3f9dcd61043f3ee2",
+     "434a9fde64196aef",
+     "5c9f6dada104d7e5",
+     "702cfb6503d431f3",
+     "71ec8f825abe41ff",
+     "752c9c2194dba140",
+     "75324f4e0427992c",
+     "89250fc3c2c8edc6",
+     "8a15f07418f68ba3",
+     "9c9545e604d487ce",
+     "b2c6c35569e9f1ff",
+     "c60ef51ab7131735",
+     "db6a5bdc398e1d59",
+     "e37c6a527d451ac5",
+     "f6fa4f5d57f6aaeb",
+     "f75270baa91133d5",
+     "f7edb99968ca06b2"
+    ],
+    "48": [
+     "068fb752c50cd3c0"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "687891340c9ffc89dc5e2b34a274b0d0c7fe7fe933dd414961ad77152effee4d",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-lkr",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "37843e87e3c0d7e2",
+     "6aa5488b6781685e",
+     "97a2261b4b372aed",
+     "c8dec5061dda70de",
+     "dc5b5f9c3eb009ee",
+     "e893db122981bffd"
+    ],
+    "24": [
+     "3140188c0ab0a2bb",
+     "42b6c663870f9c54",
+     "53fc03e5e49a7c61",
+     "61c150f453b8f576",
+     "65e0734cc0514d79",
+     "8f618c10c2931c15",
+     "ae9239ac7413116b",
+     "c7329e0811abb1dd",
+     "caf07f7004814cac",
+     "dc80617ae28b02ba",
+     "ea94ebcb80e41581",
+     "ebd5a3fbfe36d17a"
+    ],
+    "32": [
+     "075ee29a9d6024bc",
+     "31a724ad9981cfb3",
+     "761538008bf2cd7d",
+     "81bc71ee953fdd7c"
+    ],
+    "48": [
+     "033cc492b105d043",
+     "22d05c58d42227dc",
+     "b84b1f2dc161390a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f024dee164568a36f0e5f8900a31effd6952a4555defb1ca1f893ef798592da6",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-crt",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "50a0f7b9320f4d37",
+     "670de84a928aa742",
+     "9cf3d910d195a221",
+     "ad956714b7b19526"
+    ],
+    "24": [
+     "05d3cb92123400cd",
+     "11491b27f268bc2b",
+     "146d4c41781d2696",
+     "147434b3ad40edff",
+     "1c767cea89f601f8",
+     "247a14d0421e7cdd",
+     "2c34b09da2ba60b4",
+     "30714c9bd137327e",
+     "440d30c1234e71c4",
+     "576036b83e76dc91",
+     "586b84397161e146",
+     "59df753638eeb0a1",
+     "6306c0f19d739c04",
+     "6a75f87b092f6e86",
+     "7120d107d78a5b64",
+     "78bc6f8be85b3bce",
+     "8b96e7ee8cdb08d2",
+     "8d4c79969a1ddef7",
+     "93052ee09e01044f",
+     "93d4ddb0be00aca9",
+     "a761b83410b8fb4a",
+     "acccb1fe4036a363",
+     "d458f891e010f0e8",
+     "fc74acdb7e83dc6d"
+    ],
+    "32": [
+     "ab1ff1bf5f1e774e"
+    ],
+    "48": [
+     "005f5aa77cdb1d95",
+     "097787832c1153ed",
+     "0cdb9710bdbc6fc2",
+     "319cbf048e0c2392",
+     "7c37bd83bc52c1d6",
+     "df2eb7fc57a8b53d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "bd76815f9857e9110ce00632384674214e74c50c3d1714531f586f4808f8b32f",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-scn",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1ea3d5b3cdee199f",
+     "53f46f6df6ff4072",
+     "62222e1271844f56",
+     "78f3fa0ae42dddd2",
+     "b9ae56badab10ec4",
+     "d763801f6902a7b1",
+     "edc92c5848da5bf8",
+     "fceaa7438a70a382",
+     "fcece4e775df532b"
+    ],
+    "24": [
+     "01689a502ba0b857",
+     "03ec7adc056335ee",
+     "90b136cea32bfbdf",
+     "cdcb83e0a0a7043f"
+    ],
+    "32": [
+     "002db3d96a9f5343",
+     "008b0e51467a06d3",
+     "0e503bad41cff4ce",
+     "1618d46a1a14b62c",
+     "258fb4cb941428f0",
+     "432372ccb0f31771",
+     "5846e777c1e83344",
+     "601c9ab4d23eff39",
+     "649c9c3d4d2e3b6d",
+     "75f0332931526d17",
+     "78124cde293e53d4",
+     "829a35ab46ad94ec",
+     "840a4a6052613374",
+     "9185d38e60b8fac5",
+     "9dee96193a4d2059",
+     "a0411621e4ca1aaa",
+     "b82771ba72f66476",
+     "c3e25fcb14a32481",
+     "c7c467ba314dc1b8",
+     "c943866199585c4d",
+     "ce68eeb83759c59e",
+     "d673c53b584d1a05",
+     "e5c3e03928de5643",
+     "f223dfe8d6431110"
+    ],
+    "48": [
+     "2fc180d38636af94"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0214580329b0eeb6772f5cc0ce0e71c14d9a54e1e9c4a73c38976810605fc89c",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-pip",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "037a13393bad34fa",
+     "038d946baf4bc662",
+     "3d1d5deb276005f5",
+     "827f73fbcb9c61bc",
+     "a41d0dd343980796",
+     "edfbe764ba220d24"
+    ],
+    "24": [
+     "108493dc54c165e8",
+     "231e9f1af737bf47",
+     "5f2387720a9c044b",
+     "606f8f4741678d07",
+     "a1d5dd614b32dba0",
+     "b6564effcfee34da",
+     "dc5da5f02728fb13",
+     "df50a7e0840288a3"
+    ],
+    "32": [
+     "19e4786da86aa133",
+     "4adc530363430550",
+     "50f81180d7990a0f",
+     "6677be602996edc3",
+     "a922041504229f56",
+     "dc1cf3b0df88893f"
+    ],
+    "48": [
+     "4212d8252da42ef1",
+     "b00b72bded12f55c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b737c247e8bee16b5e07997c5d7cd4a75c6149c5d08977df641e6b94076cb812",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-mon",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3246e8adf1f79427",
+     "3e194506c6d95cdf",
+     "4111dcce158e1e31",
+     "4eadc4623961c208",
+     "8db74a0369d1217e",
+     "d269c6eeeff52b54"
+    ],
+    "24": [
+     "096db7f5b9e6d39f",
+     "37d1c26f11e3257c",
+     "6532669443394dc9",
+     "6dffb67339023634",
+     "a0146b2cb0224837",
+     "a1fab9e1e2ce4f49",
+     "c102cdac713c496e",
+     "ffbe50bcf72757d9"
+    ],
+    "32": [
+     "06fef7d6c2bb28f9",
+     "2f16c9649224d7d7",
+     "2f2f5cd699b30451",
+     "33ec60118b96e43c",
+     "a15c26a772ffe08b",
+     "f331675bac8155ee"
+    ],
+    "48": [
+     "1c59cdc2bae944be",
+     "fccd808c5dfe256b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "64dd65ae143f3771ee82a684ceac864a6ea9fa23edb545fd18b63fc6e19669b2",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-grd",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "6a0b23e930c76e9a",
+     "6a1e3daba99bcfb3",
+     "72146e9a97d1fcc1",
+     "8afccada6b4e908c",
+     "8cfa6d4586104d15",
+     "9a1385f5aa3f6ff0"
+    ],
+    "24": [
+     "05948b7707bae53b",
+     "2586b102221fc9d9",
+     "345abded887493bc",
+     "8541ded6119e1b0a",
+     "8b172b33d569f1e7",
+     "8b905b023bf91819",
+     "b63e522f5f45a849",
+     "d40468893b6351cc"
+    ],
+    "32": [
+     "105b661f12ca4077",
+     "5210f7dd5cbb8675",
+     "64cce9664545e307",
+     "745fca012271045b",
+     "a35c4518a769c0df",
+     "bd3ce1e049cec6ce"
+    ],
+    "48": [
+     "442af5dd3962e3e1",
+     "80f4b792b4ad4c33"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3cd69a52a237fa470947c0f5533d14e501cfd733c7e2862465429796f1f049c7",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-cor",
+   "width": 48,
+   "height": 80,
+   "cells": {
+    "16": [
+     "03b21068bd1bbefb",
+     "1850ad716ba6a63b",
+     "1bfea1ea1e67f984",
+     "1c981f401e6ade4d",
+     "21d8cf76e4ee0475",
+     "3082a6496c02e7d9",
+     "325771a30787c735",
+     "58ba1bcdea28c50b",
+     "8268df946981a706",
+     "8d99ab82363ce89e",
+     "9467390c50a4ffd7",
+     "9aea423a3cda8116",
+     "aa88adcddf0d1be8",
+     "db564cae469aefd2",
+     "ecef1d631eafb6c0"
+    ],
+    "24": [
+     "030407cf1d37447c",
+     "06217182264552a5",
+     "193925b1c4c695e3",
+     "1c07a21ecb578b38",
+     "1c64a577aa69cf92",
+     "27accd8740491c93",
+     "2aad3789c7f842cf",
+     "5679cdfd792151ca",
+     "6515656d8e5e3901",
+     "887c2ca7678b093c",
+     "af994a117ce53852",
+     "bae54eecc3658dca",
+     "c8e724a95e0159ef",
+     "d051d70cbc10877f",
+     "d22c60bcf906ab68",
+     "ff6500159d2e1085"
+    ],
+    "32": [
+     "043e735d631da0b6",
+     "0f1ef14400516145",
+     "19579df81a6feaf9",
+     "1998d9acb070421d",
+     "1de7a364831894f5",
+     "213324e2ff3a1097",
+     "25568449395a706e",
+     "3fb8d85ee82fe787",
+     "441f7aa6208e3447",
+     "4e9cfc9ac57dc1f9",
+     "5197b62169d4396d",
+     "5aed99bf99acd39c",
+     "5b0347dc3585f259",
+     "5f58408962bf73ce",
+     "65b20ade774f75e7",
+     "8044f82ef473ff8f",
+     "80e8941ca8b7f3dd",
+     "89487a42af0a86f5",
+     "93153bfb9bcdab1a",
+     "9bf28475eaf768bf",
+     "a287472cd5eda83f",
+     "a7b04caf141388e0",
+     "a8fc81a655266f53",
+     "a901caf9c5034a21",
+     "b6fcedbfb9932e01",
+     "bb02f2fcffd98087",
+     "c34a2b82dc393576",
+     "ca2c37a7b980fa31",
+     "cd1c41b56041cdc4",
+     "cea6f1ee4db6de77",
+     "d5dcab2d4a0a5932",
+     "d83972b4fefbce7d",
+     "e3639968bce85074",
+     "e99d17c9ec4d8c9a",
+     "f65b20d917e3f953",
+     "f9f4abb8ca73ea48"
+    ],
+    "48": [
+     "8c85f4946cd24304",
+     "943709ff1388d599",
+     "958837cbaed5dec0",
+     "a46b28777e1e6e84"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "bc92970d11e76ed2f94ff220b54fe4b027cd27386f6318b2fb6a6c00a278a60a",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-cll",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3b1c5c48df1129b4",
+     "559abce7a00df97c",
+     "92445ed22a76fc79",
+     "a50ec385b6985bdf",
+     "bfa8f1faa17fe4ab",
+     "f2e0177217c9f91d"
+    ],
+    "24": [
+     "0b432f34df7f14fb",
+     "0d313379049a4099",
+     "3266b3ea67a90cd2",
+     "a1ca3e8c91d70c93",
+     "a925f8bb56867a34",
+     "d0bd7a8fd915c7f6",
+     "d9e77712dff8d661",
+     "e1aadb52105f8378"
+    ],
+    "32": [
+     "15e9b06e21bf6228",
+     "74af8f885708d918",
+     "811cee32775f264d",
+     "8ab7ba1f273dcbcb",
+     "e87d9b3592ea255e",
+     "eda0c13238602400"
+    ],
+    "48": [
+     "68b9f0844871b67a",
+     "e8f7a5f89fe0b1f5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6880494865e98a620770d7cda790fd76334bc5cdf8706e067acb3d504b17e9ec",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-con",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4144a3a85537e24c",
+     "4ef04af3fecaf4dc",
+     "57f7bb9a2df2ec41",
+     "7899608823efa70f",
+     "875113a80b020f3b",
+     "a58aef3f2ac58a92",
+     "e23d837bcb9fcd33",
+     "f2bc3b7faff95e2d"
+    ],
+    "24": [
+     "0d89d1147ea14424",
+     "0d95b95ec1e4e997",
+     "176ea681d24d4374",
+     "1c31a6d96a3da4ba",
+     "291f669d70e839ff",
+     "36b3e3c0e3b2e80e",
+     "3a088fa2170077c3",
+     "446c7cf3a3462b95",
+     "45791ff928f84533",
+     "48982373a43cd83e",
+     "4b842b7f6a4fb86d",
+     "4fd54167b149304b",
+     "53f5fb4bf690c4e6",
+     "586e1fdf04a44748",
+     "5c3ffe5089533e41",
+     "60a77a26c469f715",
+     "64db8cc5fa601c18",
+     "6c92d606f855a840",
+     "718ef8022aafbbf7",
+     "7c786d1e2c85f141",
+     "9657aa26ae757c85",
+     "9e8b79bef0861357",
+     "a05b74027153bbf2",
+     "a46900a086c2ffa0",
+     "abc0145b1862de76",
+     "bede766ef030901b",
+     "d1e784e904f597ef",
+     "d29a39e57ef0ae2b",
+     "dc32496d4fa8ecf7",
+     "e47977e6050d0b0e",
+     "e9d1f2cb0170cd29",
+     "edf7609857999b71",
+     "f60b9b5045c7a3a9",
+     "f8173877b1ba3259"
+    ],
+    "32": [
+     "11ee962cb876c76a",
+     "6eef342909db778d"
+    ],
+    "48": [
+     "07d0491fc0d8621f",
+     "0ce14b4ecf366935",
+     "0e2e90bc1735b1be",
+     "18308c01b37504e9",
+     "583d63f82d7e7582",
+     "615023ce1b87b1c9",
+     "720a87c4393e04a4",
+     "c43d7115bf32ac4c",
+     "ccf36399917a1f59",
+     "d7eb3b118b201752",
+     "f46893c90295a752",
+     "fe5964344e33c248"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "556b3266dca3893b75e7805d58fb53a00e9cf4a7efcab4fe92eb2767e5db132c",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-gen",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "137ab456feaab2f0",
+     "3074f68e550144ea",
+     "564c57f534938730",
+     "5b06a1b9d76cc042",
+     "738797070077bb0f",
+     "990145f68a4ccce0",
+     "be47cf0e88260425",
+     "d39eeb061abb36ac",
+     "da988566a62f27f6"
+    ],
+    "24": [
+     "5a5506307ed19eae",
+     "760a477b515c1384",
+     "7e250f77c2b6885f",
+     "e0033d1d8d9e021e"
+    ],
+    "32": [
+     "02769d392b2d3f8b",
+     "0df465df81567a7a",
+     "17a6329760661645",
+     "184711542ee6eb1e",
+     "1a3d959a55bb3b73",
+     "322817706b49d8b5",
+     "39b8ec7e1c5917f8",
+     "4b8d7822deacc9d3",
+     "56eefa9740c50162",
+     "5ca364d4065f30c8",
+     "661ebe7c6a53dded",
+     "679bde2bfef05897",
+     "74c00d84218424e0",
+     "76ada16a0b8058bd",
+     "79a3c5592be19467",
+     "85bf647cbdeed715",
+     "886c8f2cae35a921",
+     "91daa058e11b443b",
+     "b8a4348772bb8e3e",
+     "beeececcb293911c",
+     "c1128c4fd72b1699",
+     "cb1e701e1b1d2882",
+     "d84b3c410bf45872",
+     "e69e08a620d11f34"
+    ],
+    "48": [
+     "500885846162a982"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f638f1f924dd51b5d054b9f90f7dc707323017a309c05910982338bac343b298",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-cnd",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0315f1514fba49cd",
+     "16206737367c0c59",
+     "2d8c6bf3c8a9857f",
+     "316f9cb15cbb9714",
+     "317635eace7f0412",
+     "717c8d7713df4ba4",
+     "d9a4f848f2a23590",
+     "dd82828f8c322ec9"
+    ],
+    "24": [
+     "033c5615d01f7e07",
+     "03498a15b468e3c3",
+     "0424d59d998ce11f",
+     "04d4d9d3a228632b",
+     "16c7805dab5c40f2",
+     "22ed19a089e5f226",
+     "324405b0b1900996",
+     "3876dfc0bac2e2b4",
+     "3b6d5f670fb4fb60",
+     "3c16070949845ec7",
+     "518d2298a4405e00",
+     "55ab3d48b21a5ea1",
+     "7194ee75e523de99",
+     "77952067201c83f6",
+     "79d40637ef953941",
+     "915706a5c510ecb3",
+     "93af474f952cc596",
+     "9680fd04dedba936",
+     "9945a83ec8fdd7c9",
+     "a12f11f08148aa3d",
+     "a36c09a6c40ec624",
+     "a60fb3816825a1f6",
+     "af046e4de5231ba4",
+     "b523b3777d2b598b",
+     "bdb323a3757648fb",
+     "c5da3e87852589c8",
+     "cdb69891ed194037",
+     "cefb8762af6ac7b4",
+     "d2677d9b10f7b82a",
+     "d4527426f06bc2f8",
+     "d5c6a06cd5f7576b",
+     "e0beb0fea54cb737",
+     "e1efc1e6c0ad1da7",
+     "e80690d729961b5e",
+     "edcf032871427099",
+     "fc7b9ae7567cdaf9"
+    ],
+    "32": [
+     "5c5029cde64f1dbb",
+     "6172bc6474cecfe1"
+    ],
+    "48": [
+     "036d0a8f339b731d",
+     "0a0cdc21d37c74f4",
+     "0d07417926797ed9",
+     "189d68149950efc2",
+     "4a671488a4618671",
+     "4cbad8d722d5fa67",
+     "6aa20bab6196499d",
+     "72685cd2e86034c1",
+     "87ef3120431adfc8",
+     "9e5803c51e9ecb09",
+     "f2620a53e6b5bdc9",
+     "f6e6e4299a4823dd"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "774c708c0394e82f2b3ccf884fb7abbaa7fa3af7e077389d1cfa08b781076295",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-bat",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "13cc14d18fa82d7a",
+     "240c79cacc11b0ab",
+     "4c65021f7c5f7238",
+     "6aba9d86198e52ed",
+     "badaab06d8a478a6",
+     "e7dfef487c327716"
+    ],
+    "24": [
+     "03843f1c4b3debbf",
+     "41d8582512b73e67",
+     "5e92380602cc883d",
+     "9d822d4855288c69",
+     "c19c626ea13c5602",
+     "dc3851dcaab7e2c4",
+     "e33134c1e1edbd39",
+     "feb67b3ab2821f28"
+    ],
+    "32": [
+     "47470ed9cd6e0c2a",
+     "6028042e49ca70fa",
+     "a680cbdcc87016b0",
+     "bd13b88731a10979",
+     "d3bd0e0efbf76164",
+     "ddce8a2852f79774"
+    ],
+    "48": [
+     "0f025b9d6abef9e0",
+     "cac2c289e49d9431"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2aac0002ec5f5f662110ff5a6101c9e51dd295c3af60a18b09412b897a4f40e8",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-arm",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "16db46e87eaafbc3",
+     "2892f8ab8c54aeac",
+     "451eeda33c20407e",
+     "60e1dc8aa5de13a3",
+     "81c84ede6f746261",
+     "a95a3bd950af75d2"
+    ],
+    "24": [
+     "20c89c165b9152cb",
+     "4c3d2adddf94a0fb",
+     "59c94cb317f34ec2",
+     "6a28db1866270619",
+     "6b0d7c4ff890fdb1",
+     "8e3572683056da24",
+     "9855a2ecb76f7033",
+     "a2cb22ff22cbba87",
+     "a36627fdc3b34770",
+     "e334da2f9e99bc4f",
+     "f1d449eb5e5072dc",
+     "f22ec3f60c1e7e85"
+    ],
+    "32": [
+     "47ec9cc0756abe29",
+     "5bc9cb7e9425bb84",
+     "9f43a5a993022dd0",
+     "de8e3653f2117749"
+    ],
+    "48": [
+     "0e34a0298a0f4733",
+     "a3db995808ddf6ee",
+     "e5e765b2fb6ccc4d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a55f4472109a664e7545a65edc55117405de6f26bafdc422cbef8192c9ed32f5",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-rad",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1dbbb0392f39654b",
+     "37caa3835337a45e",
+     "5ac27ff92b585a80",
+     "a1ec24ada33b4235",
+     "a4bfc9dd97b76c1c",
+     "e24f6bdfca9d2842"
+    ],
+    "24": [
+     "0c44ce63aad59881",
+     "18764d1f3dbd79df",
+     "6b44ef17f6d65a47",
+     "7e2a090bd0eba643",
+     "96e69dd9049dcb1b",
+     "c263308198ad5354",
+     "c67742105d937ad2",
+     "cc35eec0b8c84f06",
+     "d95e2e09441de6c4",
+     "f4928130c3acbf6d",
+     "f51fee7f6259eaf6",
+     "f73a770bd6929e08"
+    ],
+    "32": [
+     "4ddd59ac503dc528",
+     "59b4454c1978b23a",
+     "a6d4e709371e32d3",
+     "ad4223da90b7e3a3"
+    ],
+    "48": [
+     "133838f37494f709",
+     "8fd4780b245bd87b",
+     "f028754ba1663409"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5b8795285deacf1266a6e0919ee215d78b4b62e784cae4f67eceb4c193ad9e2a",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-sgn",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "9fa9560fbdcd92ce",
+     "cd2650c777bbc901"
+    ],
+    "24": [
+     "1a255c5c418edf1b",
+     "1e9112f8f4c15bdc",
+     "1ef8f2479203248e",
+     "231a2ad68d89084c",
+     "93447e034b9a6c70",
+     "a438a01e4daa57ce",
+     "aa69d3720aa284a7",
+     "aedcd293289089e5",
+     "b3c4d5eae302982c",
+     "bef7256c739ab584",
+     "c742e20df527e04a",
+     "f3f287c5f689441d"
+    ],
+    "32": [
+     "b92fff49c53f7823",
+     "cdc5ad8723090031"
+    ],
+    "48": [
+     "04ffe38b9eb694cf",
+     "1dd977eb42d52214",
+     "27ac416378139ab7",
+     "76ad576656ff450a",
+     "d6e6ba64beae23d2",
+     "ebbed04b9d0bf013"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6ad0957826b7bc7213040bf79e7e6cd8bb05f18c9ccace8db6ff78865af006c8",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-hz",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "62e4b8563c99680f",
+     "6f0880c1836781b8",
+     "795a67ed203c28b5",
+     "88c4fb3f7275d21c",
+     "df05d6466520bf41",
+     "e3cf5b58c90f0795"
+    ],
+    "24": [
+     "12904312cc033707",
+     "7ec62e9b7ce1fa10",
+     "8e5a3e0c26196ae3",
+     "a2fe78c0d61edba4",
+     "a45fe03a7dbf95b3",
+     "b40b297f9c1be63c",
+     "eca393dfa6d4c58c",
+     "fa39e20cb4117194"
+    ],
+    "32": [
+     "49894a1af3606d5b",
+     "541ed418c797bba9",
+     "af5cf59f460ed4f6",
+     "cefe06c4692a3dde",
+     "ddaf55ead3a50751",
+     "e3f8fefa7a37e64b"
+    ],
+    "48": [
+     "832ed1713356e87f",
+     "8c7a34e0346ef890"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "99b21fd44be2e7b9dc114a94eb414f8b72bebceb19115348eea5c797e5ef4b55",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-tnk",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "2a989cadf8b49f44",
+     "673746ed6fec26cb",
+     "849e462389d5f4f8",
+     "ab26ddae273a56a6",
+     "d00c42c7d3fe74f3",
+     "d727269bc82f6f7c"
+    ],
+    "24": [
+     "14717593e1f50fa4",
+     "1cc69e0a1b03ae0d",
+     "21fc7082a2b2878b",
+     "2f564357dd7b84ef",
+     "408dc644b79b9649",
+     "4631a0af559374fc",
+     "a15f48eb01659464",
+     "a99fba45b831591c",
+     "b5ef69a6a168baba",
+     "c6850df167bbeba1",
+     "f6afa692466258d5",
+     "fd74819361e88fe7"
+    ],
+    "32": [
+     "1a27323747d820aa",
+     "3b6fba54331b87e9",
+     "5bd82377cefc9edd",
+     "6885e2fc0a37fc7f"
+    ],
+    "48": [
+     "844bbbabd117c931",
+     "adddba20bb025985",
+     "df36a8fb8b629538"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "08d4c517098ad2c22adc62ff0c393c88d876fa930cf4b2ee2106b80965f21ade",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-hyd",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "2adf4b343d589ac6",
+     "2e4706b9d0c54810",
+     "3ff14046bf7965da",
+     "4688059b2c74a432",
+     "b14f846e1c5841bc",
+     "e4e0e7274e7fc387",
+     "e621a546b1f67239",
+     "f1b555a20ab3b90a",
+     "f5899f7b1ff06f33"
+    ],
+    "24": [
+     "28b5e6fc38ba8316",
+     "918f4621ebf6f941",
+     "b15ec03ca96ad758",
+     "fe8957028d325de8"
+    ],
+    "32": [
+     "0fb85e58eb3a452f",
+     "1b7a632374f08b46",
+     "21218caaf0f2af2e",
+     "25ad399522b1b039",
+     "2e9c223c76484522",
+     "3066cd855ae474af",
+     "6489a96f230c8cbf",
+     "70badf966d248c9f",
+     "771f9d0d54fc6696",
+     "7b3fc6e197e3bed2",
+     "8a0fced4acda54a2",
+     "8a225d33c2366885",
+     "8c284a02567345a9",
+     "96f0cb2e50edf54a",
+     "9cbabcb0816212af",
+     "9e66be457123e3d0",
+     "a294df5dce657739",
+     "a590c952decb4bb7",
+     "b5bf19048b8b4e61",
+     "b7e555cd08002291",
+     "c485a3dcb51e6edb",
+     "d80e98e1ba969c33",
+     "d884e251826dfb39",
+     "d89f92c1b136bf87"
+    ],
+    "48": [
+     "d23cc7875067d48a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2cd4d30a850e706a6bd357d00a8d7e44d332833dcf88f9b69f3a8f0e4653866e",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-tbl",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2a38ef85ab897409",
+     "68d52c53f0d18c6a",
+     "a6ab27471742b450",
+     "b458a72bbc4ed6cd",
+     "c3c25e16d55b3a0c",
+     "cf5b6027392c452a",
+     "e1c3f827b702419b",
+     "fd041e8e97656aa2"
+    ],
+    "24": [
+     "0aef4a1c3281cffa",
+     "16cf6827c1bbad17",
+     "1dac6efc83cf990f",
+     "1f5f7281d49e9c18",
+     "247a39e926dad44f",
+     "2ca5d4374b51d50c",
+     "3505b328c5f5f87c",
+     "3696c1144264380d",
+     "3d9adbbb005355e9",
+     "46a549ae80d24a50",
+     "49e8afbdc7ed7c98",
+     "506637d58649fff1",
+     "5e4bf4f2a79cdb6c",
+     "66ae28a2f3ab280a",
+     "67cb91abe2d56405",
+     "6a44e9c3e0a9a7ea",
+     "79988b8161bd5286",
+     "85fe02a6ec1b7d99",
+     "87af4381c8947501",
+     "89abf15bbc4b600c",
+     "8a8a779c2f6411a4",
+     "8cbfa877bae3c54f",
+     "9b556a20ed33fbd3",
+     "a668fc20ac435c1c",
+     "b953531329f39ca8",
+     "c05be5191082c296",
+     "cb647cca4c69e3eb",
+     "cf07170c9efeb800",
+     "d119755ded42bbc2",
+     "d6c879c70e8db7f4",
+     "de1e8f109e401a68",
+     "ec939906fcb079f2",
+     "ef062462ce4ae4c3",
+     "f0abb9645f015fd5",
+     "f67d17a125c3eb1d",
+     "fa69143ab3c33699"
+    ],
+    "32": [
+     "0dbb4e01c589f624",
+     "b4a3c15bb363d0a4"
+    ],
+    "48": [
+     "024acf3bad196669",
+     "1f3f87d109ebc6f1",
+     "2acbe1d90b5966ca",
+     "402e1c095cd35cca",
+     "606c23243e335c53",
+     "b61d4888a20fb325",
+     "b645943f86e87fc3",
+     "db0c3b8616ffe0ec",
+     "e400865e0739b425",
+     "f6069b032f99be3b",
+     "f60a3bb6ea18ad81",
+     "ffdd7f5da5369811"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "bb9fec11384d61e47c8fdba09fda0c0e8815709ef7c550606155be53560a07ed",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-dom",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0e616b396da5f162",
+     "56a116593d6838d6",
+     "834d3537ac77d859",
+     "9cebe532c748fe63",
+     "cdc6b1fed98e4338",
+     "dcc74605e057ad6b"
+    ],
+    "24": [
+     "542d537e94cd8544",
+     "5f582fb5f97b8d7f",
+     "6a157cdb4da575d2",
+     "72424e3f66c02e07",
+     "a7cca6c5945be1ed",
+     "bfaa07c49027d69a",
+     "c40777da6339d4a4",
+     "d42e45e743089873"
+    ],
+    "32": [
+     "134bd2e486c6fe71",
+     "232d45975b1894a4",
+     "3bfd9cacafc74273",
+     "62d337e7f3c273cd",
+     "8b1c0085eecf1c35",
+     "da3f12a84ab57972"
+    ],
+    "48": [
+     "840c2d9e064776cd",
+     "c23dcaa4e72667f8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "018cc50796947922c0d5ca4ce570f851c2d6c738d036f06a5102cd126fb68c1d",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-dna",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "350a800f7778d7ad",
+     "553e0f812352d0a7",
+     "5ce107a34253d46f",
+     "96c5b98bf6c91319",
+     "dc8e6927e0bd8f0d",
+     "ec07e50dc6b11443"
+    ],
+    "24": [
+     "032172b31bf19c06",
+     "1259611620ef20fb",
+     "570afdcc397a00eb",
+     "93f0a45854b5a7ac",
+     "9c0c876874ebd54e",
+     "b30eb29cde6c4785",
+     "be1b0cd2ce1c3413",
+     "c818824d1c9d5812",
+     "ce07c0b67831b115",
+     "e35ac6c6f76ba0c8",
+     "ea69e5c359edf900",
+     "fc4fecd035c5b33d"
+    ],
+    "32": [
+     "1f9568552cf86b28",
+     "7a09c414c5669ef5",
+     "a77b6662e037a284",
+     "b2682255082e6d67"
+    ],
+    "48": [
+     "974b1f8fab2ba8d5",
+     "bf32389e9e9bbfa6",
+     "bf53d4654ee9d19c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a841c6156f45adced0d2bee6dba567b2570a2f09aaef682ebc8ae157f4b0c4c7",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-cab",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "049b0d5068265a76",
+     "61c64827d234497f",
+     "6e3ec4f0c20b47c3",
+     "7d9b20fe7182985d",
+     "8a18e3d42d055f6e",
+     "e7c92a79cf235cff"
+    ],
+    "24": [
+     "03153d4b67a1f10c",
+     "10cd2cc2b73db101",
+     "19f878b9bf3f783e",
+     "2764234445184f5e",
+     "36e36cac9746ed51",
+     "439f1d715f0f6a16",
+     "55dc0a0a253a1580",
+     "64b3f052776f3d68",
+     "81d00ad9aab5eb8a",
+     "8fa6ca05334cc1a1",
+     "d0587ec250472bce",
+     "d923ca362e889eab"
+    ],
+    "32": [
+     "0fac7665e3ec7a12",
+     "268dacd3d41b02d7",
+     "eed187e7ac9e90ab",
+     "fada77e888649978"
+    ],
+    "48": [
+     "065991b5ddb88ab1",
+     "6ee5aa25d94bba48",
+     "d2e355b9c9521d75"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7dbaf48962d9c0e33131934c16f35193f08a187675e53f05263b0014bfc86ec5",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-bot",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "5796f24b6f21430e",
+     "8387d85d1c33fd1a",
+     "e6509e1913bcf4ef",
+     "f5f3b38151ff335c"
+    ],
+    "24": [
+     "037b2663229c8440",
+     "06f4f948b38bbc9d",
+     "18c50163d8b58fb2",
+     "28a349a592a65501",
+     "2c6a58d33193e6ad",
+     "62cb5a9824096700",
+     "758a252bc2c5f038",
+     "78a05febdb2ad16f",
+     "7923edf61c6b8803",
+     "8bbf28b2c438ff98",
+     "8d33e12e3e43234c",
+     "951f5a5c3cb74eba",
+     "974f6cb3abcbe8e5",
+     "9b5e35c0749bf0f0",
+     "a5a0e96c22d6afda",
+     "a5e8798dc96799d5",
+     "ad0a8517b3648d57",
+     "ade5b22a7faa1991",
+     "dbdeb43e2366a4c0",
+     "e013757e1304b140",
+     "e5f9d21bfd54a424",
+     "edf7221e03a6fbfc",
+     "fe7cd03d9c0bfc73"
+    ],
+    "32": [
+     "d65c706ff97bedc8"
+    ],
+    "48": [
+     "0a5f5aabb7ee0e1d",
+     "6a60f792f3144405",
+     "c576a9f01ceda78d",
+     "d33a866690ca7891",
+     "eda96f7ebf685c42",
+     "f15e8523843b0288"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "96d40e2d6483de65197906a3cef337bcb8810c95f96af5281fbf6c627655ab4a",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-shw",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "321dbdde73afdbb5",
+     "3eac6ed3507709aa",
+     "8cf70fddd9d88910",
+     "ad74fe21692513b4",
+     "ca8b0952e281cf35",
+     "f4bc5ea784102c0b"
+    ],
+    "24": [
+     "1d03a69bf0c73b5b",
+     "230d646fbbb7a3d2",
+     "43be04671db516fe",
+     "68204e94cdd5c65b",
+     "98c4c912cc44b9dd",
+     "98e9c097a90440dc",
+     "bfa58a09109b4427",
+     "ccb776e62c573aa6",
+     "dd23103bcf213b5e",
+     "dde8da91c9fdfe8b",
+     "ee2a7b7fb10169ef",
+     "fab7c8f6f9d22a1c"
+    ],
+    "32": [
+     "03bd81ce7ed2a715",
+     "1dd0fde8a8f7cc4d",
+     "e0f09c758cb1b699",
+     "f57eadafe00e8e80"
+    ],
+    "48": [
+     "0b303d1cb9d1cefe",
+     "f78021d95edcbc0a",
+     "fe201efbaa140b01"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9d4580adf2b00cfefc8817e15f20e7f189349591908c2e01438da6355e786ca0",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-mon",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1fa50c3509287ef0",
+     "20a53b29061bf065",
+     "426ee2ae08905b19",
+     "6c7f79614bc80cd8",
+     "e6e28e1f94aac451",
+     "f461e6278f1de0a2"
+    ],
+    "24": [
+     "01446bc15dccedf7",
+     "166ae4dc06caa63c",
+     "39b5a022db86b64c",
+     "72abe765291db7f7",
+     "95ba9ad752c6e79c",
+     "a35ca0c0fd47b365",
+     "b960ae25d3665caa",
+     "d8939746415722fb"
+    ],
+    "32": [
+     "9040662c8c9e6877",
+     "a04b0444840367aa",
+     "bd93467619e70dbc",
+     "ca6a3f8f5d74ec92",
+     "d205b2e126f40c2f",
+     "df2e9fe851075f3b"
+    ],
+    "48": [
+     "7a35ea970e7a928e",
+     "ca6b35494d1a88c5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "784afe9a47d04312a65ba90ffd8899e5e330d15fdfe7f73e9307aef3dbc0e084",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-spl",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "6693c84c8bc177c4",
+     "768bb5f75a54904c",
+     "8836398306e1a878",
+     "ada871592f828117"
+    ],
+    "24": [
+     "05127eb0b3f9d751",
+     "05f36c0e24539377",
+     "08598b6611b53c7e",
+     "1bc9d5c1a4393a2d",
+     "2273593d7cf992ab",
+     "29b0632b70d0c019",
+     "3552946c2e6a096e",
+     "45102da3ca59e530",
+     "55cac3e648f782c8",
+     "55f45ed4a66ba344",
+     "813e8ea1a84027e3",
+     "935ede30771fb2e5",
+     "b4514e0835d70b6d",
+     "bd394e5e78d24fe9",
+     "e05d6cbdb4f1fa79"
+    ],
+    "32": [
+     "d90b974fa93e8298"
+    ],
+    "48": [
+     "305d1584ac940722",
+     "3b75c77564404e5f",
+     "622e73bfaa7e426e",
+     "9ddfcde04e5c45ac",
+     "b202845e9413bb68",
+     "dc5452a69a47bae6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6651495fa7b73c8cef3717d113efa6ea521961b8cddc657be26414b100afe4f0",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-hol",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "058f69fad7b5aee4",
+     "086b05773eb969d0",
+     "0ae15259969db63f",
+     "283fb6a5ba26f7ad",
+     "4ead920e837a340b",
+     "6264e42d13e9632d",
+     "649809aab5a67c5f",
+     "670095e35f4a79da",
+     "6e29d302dddf7b97",
+     "79f657f22ce00072",
+     "aa96964058ddf525",
+     "f14b65e8073a199b"
+    ],
+    "24": [
+     "08faa4a78d4862d0",
+     "1da7a6542877cd94",
+     "31997acfa9df091f",
+     "44b5e1931cb8e01f",
+     "4fda8be3119f8e48",
+     "50a69a00237190db",
+     "765805c7a5459e6f",
+     "76bc639bc82ffd22",
+     "772a15eeb76c0e43",
+     "830575319f20ab20",
+     "8dc4740e12aaceac",
+     "95fc400fda09d03e",
+     "a6421661e228ef7c",
+     "b195538fb69dd43b",
+     "d22fdd000580da26",
+     "d44c74cec5615296",
+     "d69ebefec836d92b",
+     "f1d259ef46156efe"
+    ],
+    "32": [
+     "466d9d5db0f04010",
+     "482b8004e30b6df5",
+     "5a6464f7570e5ed0",
+     "7334f286fb21a906",
+     "796a427c6ad81a5b",
+     "97ec5aca94837733",
+     "dfe45b45b370c8db",
+     "e55272359640547b"
+    ],
+    "48": [
+     "171b08550221b2f8",
+     "34d6b4cca3b6f4d2",
+     "53717da7fc9e560e",
+     "6a5a00937702621a",
+     "caf29dfeb5e8091c",
+     "d83416adef221b51"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7c0ae8ef2cd8ddafbe44e9a1d2023d6f19932d3e22076ef8d865c182897d648f",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-chr",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "539941f0395a5124",
+     "826a3c726ad8e347",
+     "8a2d69d61d29be02",
+     "ff865c07491144b2"
+    ],
+    "24": [
+     "0793328443d830d0",
+     "171351a7e7c58dee",
+     "1f10fd0e764c57b4",
+     "23fa2b791c162116",
+     "2781a9b93c873e71",
+     "2fa4e69291fb9d63",
+     "33cef53f4585ae50",
+     "4f07536636f351f3",
+     "50366516e4176bf1",
+     "51023e67052f348e",
+     "6eb2b2a5302401de",
+     "82546a567fbbf576",
+     "88185d32f7125c9a",
+     "884de3390c12f0ff",
+     "a583676e4077c002",
+     "a6922da7aa908666",
+     "b8b72de2bf55c1cd",
+     "c1f344504e679b8f",
+     "cbb41b8e36cfe715",
+     "d902bf09b20841a2",
+     "dbbfb54d97788f6c",
+     "e66a9c1b753cc1d4",
+     "f97f937cf316217b",
+     "ff6c5f4ba8058a0b"
+    ],
+    "32": [
+     "7e4eaaf8b90970ff"
+    ],
+    "48": [
+     "3676b852082bb5d1",
+     "42e7154db4cd37bc",
+     "4da02e8b09636d2a",
+     "6f7fe9c5e43a8cc6",
+     "83522d308e7ea020",
+     "f71450ef1fdf0f53"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "51ac4f67ef1f08ec5c702e49cb25c77f7d9f003ffb68f6ca0de614da0d3c4d9c",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-nav",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "257f26b038a1aa98",
+     "275ff0f493f274d6",
+     "3c7acff5b927066e",
+     "4a7af27d78b52bb3",
+     "6f5137f9c63c8437",
+     "c622c49caa73d686",
+     "cc9e939171703f21",
+     "d8205b1eca8d1f39"
+    ],
+    "24": [
+     "041f29fe114ab148",
+     "090e4578d4e2a0cf",
+     "0a590b35280ac21b",
+     "0ee1f3e5ebda864f",
+     "1068ad3bfb29cd2c",
+     "196dd60d418ea6eb",
+     "1d1748207f3245f9",
+     "1f5222b07e2d50a8",
+     "20dbb8bc7af617c8",
+     "21c63d90165b64f9",
+     "26eb6201b3f924d5",
+     "3b792723056221a8",
+     "4046e05ac6d5bfdf",
+     "417832d7f9652ad9",
+     "440a82fda6455530",
+     "498ba7d3104d3593",
+     "4a13d7d5c1e6bfdd",
+     "57bb2f8f24991fd3",
+     "5cf8210c93edb279",
+     "5f538f71836737d9",
+     "67d014ef3eebd7a3",
+     "6a18b685ff0782b3",
+     "6b167435934994db",
+     "85978d9e77e2c45a",
+     "961959bab432152c",
+     "9ac9405f740fb33f",
+     "9e5a360e5a49be28",
+     "9fd75e1621a24028",
+     "a1e2c6bea20f3b54",
+     "a73091ea683d6947",
+     "afa1742990835530",
+     "cb4a2867ca53f0aa",
+     "cffedda668941ee9",
+     "da647e59c2017d5f",
+     "f69a3e1cb506dc34",
+     "ff00e3e1960a2c0d"
+    ],
+    "32": [
+     "1d0ce7c46d834180",
+     "72fc680c0990f044"
+    ],
+    "48": [
+     "0191d0f0a3cf7ad1",
+     "04e5b8bed7127bbb",
+     "133bd80a46e23baa",
+     "153041cb485eae75",
+     "3c7c0e541338ac40",
+     "5157934b314d169d",
+     "95222a52b0f905cd",
+     "a5ffecc609b4d4b7",
+     "a85bb2e71bc47942",
+     "e9dc25a2c6d63f85",
+     "eda9497286bddeb6",
+     "ffd6947752e982b0"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7e1f38ad7ef0f69b36203115390ac3ffbe338e07f73348a6dc349c843dd634cd",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-tac",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "03f3969e783d443d",
+     "508b84e4a3f862a8",
+     "862fead1b187e065",
+     "e0c2abd6c91f6236",
+     "e7bdfc9fd5d9a946",
+     "ea36b05868755d9e"
+    ],
+    "24": [
+     "30e9aca8b6633b8c",
+     "5f82e78f7fdc8e50",
+     "66fec2d3837cf22c",
+     "972ca3d344bf5c96",
+     "9c596f2a8682c18a",
+     "cc4085903649328f",
+     "d03062f42bc1b792",
+     "e7dfac7dff5dc8e2"
+    ],
+    "32": [
+     "29f6093b759cbe2d",
+     "3f417c05e690d0d6",
+     "40e475c9704c3122",
+     "b8b95beb4d236a61",
+     "e8767c30dd67f127",
+     "fc577348bd9cdb7b"
+    ],
+    "48": [
+     "4352b1242f6c93bc",
+     "b8d068c244634bdd"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f1453d9c61cc24c6b6ae2423b979df72579807d652058c0809db5e5f7f6ccfb7",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-com",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0079f87977477d4a",
+     "2528b3e2c8c22c84",
+     "3fcac31647a9fb0b",
+     "7c285d569d92626d",
+     "9c95d7bb110c452a",
+     "f7ef538cbd0df8a5"
+    ],
+    "24": [
+     "58ff29c456908f6f",
+     "7958d38c74ed679d",
+     "a8577883834e0ab3",
+     "b3ead0c3297b601e",
+     "d10f7f3bc48e5878",
+     "d1ef46e6408483e4",
+     "e366ca5c4130082d",
+     "f4515417931f761a"
+    ],
+    "32": [
+     "432d060a3dc0485f",
+     "8c4fb216318ed712",
+     "9c078c9dfa02fc78",
+     "f95c01bd5029880d",
+     "fe14142d5904c013",
+     "fe46f7675f327450"
+    ],
+    "48": [
+     "830c57d60782e449",
+     "bcba270904344306"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f44917ef5f37357b88a6539b68c0f747b4a20fb7388246048424f4d9cf60efde",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-scr",
+   "width": 80,
+   "height": 48,
+   "cells": {
+    "16": [
+     "3797cf63b3680de3",
+     "4989d30d65e6dfec",
+     "4e73d7a1e9e1d336",
+     "5e68da21b6b65714",
+     "7511d95a9a1c2a5a",
+     "7cbfb3f379c1ce78",
+     "844979dd862057f5",
+     "92cc502b422b0adc",
+     "960d276d99ef4505",
+     "a1b1f7b910819395",
+     "a38f9a3b7d3cb9ee",
+     "b7ce09394321397e",
+     "bd918af7bf1347cc",
+     "d6ce7dd4db260d00",
+     "f22ab23417b40d5c"
+    ],
+    "24": [
+     "0f2edcb80f434cdc",
+     "1178354903267e39",
+     "2d1af05eb4cf5f0e",
+     "2ead32812d9c3e63",
+     "30bcc27660ffb059",
+     "33c4bd0b5884406d",
+     "34f62c5c29bb5469",
+     "3faffeaeec15c1d4",
+     "4075bef365d87070",
+     "477f008b6c744b76",
+     "4f8c777e648a0234",
+     "73be67e773d65afa",
+     "76185add68dc69ae",
+     "86599ac672ef6c01",
+     "8c186a8ad53bd0df",
+     "93cd1c5109e70928",
+     "9bebfdec74a7bfdf",
+     "a8f1a48f16675aa9",
+     "b63d8f5ee75d7cd3",
+     "c009d110813fcfe3",
+     "ce3d9448aa516d71",
+     "d1e07561590e61dd",
+     "edee626f174ea3fd",
+     "f8d8deb120a427ac"
+    ],
+    "32": [
+     "075b06e8162f1529",
+     "09a1cf3f927b154d",
+     "0f5c97d838957ec4",
+     "13615588b5d1b401",
+     "1ad7f4c6414c7d13",
+     "23264d5191835e4b",
+     "2550b2a0997af2f9",
+     "2f710b184f5be571",
+     "331bcd6aac3d4744",
+     "447521b66919d390",
+     "4f43e44021586d35",
+     "534c04c6ba97dc9e",
+     "604b46ac59d74991",
+     "6b3f3120ec6a3a41",
+     "6fcba64d5358b92d",
+     "752b2875d62f5b20",
+     "79ee345b1d1a14a6",
+     "846942309d3dc1cb",
+     "88a5ae91545e0199",
+     "91bf9a223a0fbd63",
+     "979e6b26168d77b0",
+     "a12ba7f98d8e5b01",
+     "a59c7c7f5001811a",
+     "ace16471dd6e5d29",
+     "ae2635f59b62de4d",
+     "b2039a1675823735",
+     "b27835584b51e6b8",
+     "b6ec1d68805af7f7",
+     "bc0a43c08bcc9c94",
+     "ceb110fc0e3dab73",
+     "d56fd001fedd1e72",
+     "dace15389fd30552",
+     "dc2389d6bf7acf18",
+     "ddd98235dbe44402",
+     "e0a229423cd5ebeb",
+     "fc9fdc51609e96ab"
+    ],
+    "48": [
+     "46786adea1683058",
+     "6a1bba20e9e5aa0f",
+     "6d0da64d8e366940",
+     "8249953b4a271fcf",
+     "bcdf643e6c27f363",
+     "c547c4efe2bcce4f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "29218c0280783314f3f4703b3dd601e5ac5db253e6dca6e29ec819948532d7eb",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-pod",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "17f66710eafaa85e",
+     "2b9f50195550f97c",
+     "38298ddcbab34624",
+     "423f185828d2b0a2",
+     "50a49ad526d19f16",
+     "7e0d738583192864",
+     "8bbc68a964d03210",
+     "b982efccd5bfb885",
+     "f093e8b64d72eb57"
+    ],
+    "24": [
+     "8009def2107397fd",
+     "a8c229af5ffc4978",
+     "b1abb7dfb72e5717",
+     "bc5271f21e91b5b3"
+    ],
+    "32": [
+     "03e9ca6f2027b8c8",
+     "32d6b1de2f7288e5",
+     "3756309dd7d6ba20",
+     "3d4e931a07184bfb",
+     "405e18e25477ac72",
+     "4515d8009252dcfa",
+     "51ea5064a51e87da",
+     "52ed0c1764b78f7f",
+     "597acfcfecd00454",
+     "59ee1483be58aedb",
+     "63ea1fcd385c2b9d",
+     "7d6ad0c3aa9b410a",
+     "81cab566163ff63f",
+     "8e26b33f8c17d231",
+     "92bfc36970b2b709",
+     "9549190ed6ffa880",
+     "986fa5c5227697af",
+     "ad021c92e6c58811",
+     "ae70dcdba3e863be",
+     "c68227f4711df79b",
+     "c7f3a73bf69c79ee",
+     "d608333ec7c28a70",
+     "ef88896ae9bb4465",
+     "fcdc3a3711883d1f"
+    ],
+    "48": [
+     "217e9ac4ddf78b9f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "30281d34701737cc542a54ebcf5bc260a3ddd806bca113a6544e6a2b24b006f6",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-map",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1407c04a5cdb21e4",
+     "51a3b1e23ca3f5b4",
+     "7341a94a7f823aa5",
+     "89ead18307a997ee",
+     "d8f549a52f551331",
+     "ecf1395ef930db9b"
+    ],
+    "24": [
+     "0cfc00b9f2410cd0",
+     "20383e28d8a97e01",
+     "2c2193cf4ec43a17",
+     "358adab3ad195f58",
+     "3a68e8693a48a44d",
+     "5cb929d18ca20e50",
+     "8ded9213de79542b",
+     "a791981065789f3f",
+     "b13e6ee9b7548d6a",
+     "b40b01ab9b2397c6",
+     "b45a96e2c4384b89",
+     "bc2cc0c544403525"
+    ],
+    "32": [
+     "1b7476fb4f8be78e",
+     "6cf76477473bcecc",
+     "92e2004171e23489",
+     "e726a0190e17c5d7"
+    ],
+    "48": [
+     "305b06c61aeb26e0",
+     "4ec5aadf68c0a153",
+     "bb9197b4f5c03a6b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "59d6cebd56beb684d281394b32858752ef19f6b2895ea5fefdca0b08c468cce4",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-drd",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "01478f41f5030813",
+     "7e10f1b958c97ab6"
+    ],
+    "24": [
+     "0ac53c2c0e9ee9be",
+     "42931ccfd47d6cd2",
+     "43b6e00c417eacb7",
+     "4e9e3eb741d77caa",
+     "545a2ab4ba448d6f",
+     "5a5d62392d357262",
+     "90cec23b18e2768c",
+     "a42a533a7df7fe47",
+     "ae4ec4e23725ba15",
+     "bc5de3e49664e01e",
+     "d7c5d3e844ea895f",
+     "dadb6c0709117f0f"
+    ],
+    "32": [
+     "1b3c10e4cf6c817e",
+     "71f360b6b81cf2d0",
+     "e8f088a5b9fa67b8"
+    ],
+    "48": [
+     "3018d8bc49853025",
+     "4b94f27000de35e2",
+     "770758a09275f5b5",
+     "b29770963ee2d858",
+     "e3b3d69183818949",
+     "f284a3183f81038b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "18a3f89b62ebd32b50339db7fa6220fe66131f6faee205dd9c3d5ebd5b39f573",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-flr",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4e2b76375362c8c8",
+     "4e70ae119a2fafcd",
+     "5f10bc1fec6eb739",
+     "6ed48750d1a6788d",
+     "9c6d79930b9a4100",
+     "d2f58bd508241721",
+     "d60eeb47010db321",
+     "de7178d17624697d"
+    ],
+    "24": [
+     "030e6f9c9a1c2b32",
+     "0e7291d1e1758001",
+     "1198a31e831a85c4",
+     "178cec2c3f32eb38",
+     "181af255e0fd77de",
+     "1a7cca8439063048",
+     "23698c2170736d25",
+     "26bcd32454f78054",
+     "29a4f9831c0689ea",
+     "2d7c5a39b83cdd6c",
+     "2f824508af225429",
+     "3e4bbefc14a67b0c",
+     "49c3c4ecb472caa7",
+     "4ba39ebd00c679f4",
+     "4e8c11636abde318",
+     "5754dd342a73b8be",
+     "5ba96d79b43b15c6",
+     "5c9f34daadd4e8ef",
+     "5e42ea284173c19d",
+     "6163da5c1ee28522",
+     "6387745f86211bbd",
+     "664e2e6b43498150",
+     "6d917218ef424bf1",
+     "788ed88ee63561c0",
+     "7b3cfd42c0e30cdc",
+     "91bde07e944ec94b",
+     "97d9e92d54a7c8cb",
+     "9dce236b5fea7b38",
+     "aff33b94db5e63fa",
+     "b2ac754b3cc7a06d",
+     "b8f57e30dc7eb870",
+     "b99177da41cbb38a",
+     "df56919d71973e9f",
+     "e4f455337f2fbe8b",
+     "f27092e3f28b9ec2",
+     "faf055ba7c0e39db"
+    ],
+    "32": [
+     "33f404ac0df78529",
+     "d9a15147a7fed485"
+    ],
+    "48": [
+     "119583dbce300d8e",
+     "2c2aae9985e0c223",
+     "2fd884b2a9786699",
+     "81362dec901f5517",
+     "8f21ba28ead05de4",
+     "9169a1bc702eb9df",
+     "a0456ef50dce97ff",
+     "ab2b642fc5f2f0bc",
+     "b2c5fcc5567fb4c9",
+     "c17b77bae1c0f222",
+     "e2bd9f788123f8b5",
+     "ecb03b2e31ee4a89"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ca2f9e8d4235ab0e7db661de3ead0f54cf64e5ef5f063c8cedb04ac5f701e16b",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-fgt",
+   "width": 80,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0209f03bb5087219",
+     "1dcc53a2cd75b60c",
+     "2161854a27ecd4f9",
+     "4334d052a7dfaf8f",
+     "4f74e1328f8a67e8",
+     "5fa7488e09952fa5",
+     "76cca6add6640297",
+     "78ea0d71b8c92c6f",
+     "801349acc36b72ec",
+     "b1f3720fa83451b8",
+     "d4b9c624cf2a6e9c",
+     "dd58cfcf3b3a302c",
+     "eb7d068c8de73db2",
+     "f2553cfc63fb4428"
+    ],
+    "24": [
+     "058aefb357790620",
+     "103c479188d91916",
+     "1d57cde38ccf2693",
+     "25e38ca28dbde8f0",
+     "288846b18b9bec45",
+     "2effe4563d15e122",
+     "338a197275a0425c",
+     "4bc52eea004c6541",
+     "4c1f358b2505a176",
+     "5f19aa5b89903e8d",
+     "5f3748c9c9688832",
+     "5f991a4cc5e204f6",
+     "61156c7509494ffc",
+     "7741a6a98e6135cf",
+     "7b2996cea137aafb",
+     "adeee3e3b8514b59",
+     "b6800c1990d5471f",
+     "dbc52cabf931fbd3",
+     "e4d7ea34daf93708",
+     "ea7f155b76b7d00a",
+     "ef8e9bade0204e51",
+     "efecd901d8a60660",
+     "f973350c2f4d60ef",
+     "fd70bd4dcbdc1ba4"
+    ],
+    "32": [
+     "03d90ebfd7dbe5fd",
+     "0d16b41d646a816d",
+     "12fef74583974753",
+     "13defe75968801de",
+     "172001c2c6ba425c",
+     "1829c35509e98306",
+     "23661dcdf22605cd",
+     "2daec4ee2c30850c",
+     "343a8b4beb23f13d",
+     "34ee555b39a00190",
+     "370bd076feeccc2b",
+     "4581cb83ce837dca",
+     "474ab239dc1e00a2",
+     "5a24dc7865d5b3cf",
+     "62fdfe354df468f2",
+     "673d1dd7ede9a6e3",
+     "6ba1bc9f03b099aa",
+     "71ffa09acadd93f5",
+     "83c528c27a92083b",
+     "85bd28f407255df0",
+     "8b22f5e959332b33",
+     "8baa1543f49b9ba4",
+     "90fd1ae384e69232",
+     "9ad8e0fcbacd8c8b",
+     "a6cf9922dd8613bf",
+     "a8279c7945c60ff1",
+     "b186df3fa5a46605",
+     "bbc6bd735ab12251",
+     "bd7339cd8b75c649",
+     "cb395bcbc7a8acf5",
+     "d4f046d461ec3729",
+     "f44b4cc3b694c0d0",
+     "fbb1b384612fab36",
+     "fd0ba1d3bacfc81c"
+    ],
+    "48": [
+     "119d8eaa1020dfbd",
+     "2a2be37f07f9cc22",
+     "330d344b0fdd5ef9",
+     "35b596bc05f2329c",
+     "43c3eb9a5a83c89a",
+     "afe28938d6bddae7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2f9d8916ff2d9279c334413d6862631eed75a0466d17cb3ec74597ce0ced34f0",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-lif",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0a07307aafaea1f2",
+     "172dc509e84d54c5",
+     "bac8b7283c5cb64a",
+     "db7f86c54b0ccadd",
+     "e494a97036ada4fa",
+     "e6603cdd4d26b889"
+    ],
+    "24": [
+     "0a3ac95479f66791",
+     "895921f375fadd09",
+     "9054b5b33d5e3fdc",
+     "9c08a98bcdaa148d",
+     "b9cf7eacf2b342bf",
+     "c94ea7023fa9f3e6",
+     "f33143cac09109d4",
+     "fea4c4100a2fa7de"
+    ],
+    "32": [
+     "1785c0d4253cc501",
+     "19ae4520f781e4f6",
+     "4c741463eba72e69",
+     "5847469785819570",
+     "8adf278523edfa2a",
+     "e978b61e60134be5"
+    ],
+    "48": [
+     "47ef3e3b60a76b47",
+     "9432e8c81ed30eb1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "de1e1e8624183e39f846c3dabcb2ad2bbd5b25835d51f82dc431baf25dd89dd7",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-fue",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "38dd0b2172ec168b",
+     "3b344c789a5ed112",
+     "61949becce9ad958",
+     "9c43d759625e84c7",
+     "b4a304935c69d13b",
+     "baa10fd0f50f8a31"
+    ],
+    "24": [
+     "17310779e4c46318",
+     "2345d1c5f509da2c",
+     "23c252af241b199f",
+     "2b0842036b8e5e0e",
+     "57cd542876dea74e",
+     "61b062e53a25aa9b",
+     "68eb080dbe05ff68",
+     "a7cb82aba3804b2b",
+     "b5d0fbea53f37031",
+     "e18263792fac2105",
+     "ed9f305e437ba1ce",
+     "f8540f449f18821b"
+    ],
+    "32": [
+     "51a28409754c1765",
+     "8aee7536dc9a78a1",
+     "a21fff8a0cfafcf0",
+     "a929b865cd58ee1d"
+    ],
+    "48": [
+     "53abe3fb5a2ba061",
+     "dfb9c824b89b1ac6",
+     "e7477ae5aa4ac999"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5a18873625828c11c1643ced7f5f3272f5fb09505fefc29dce5f5d6ec26ebf09",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-crn",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "44d8fdba15502532",
+     "4e36f45bfd9e6f5c",
+     "516cc07ac9af8f4d",
+     "53a5fa4d162ba63c",
+     "542118f78f765a26",
+     "573de833ed4d2238",
+     "6225dfb6ea17c0a6",
+     "7f7d47f2d29b15a4",
+     "93c879c42769e12e",
+     "afde66107b04b13b",
+     "d351bd032bfb183e",
+     "f63cd1b9fc30bd44"
+    ],
+    "24": [
+     "0608db7a06fcec73",
+     "06bd4fd8774a28f6",
+     "07bb5782c5143d5f",
+     "0a1ae64b473983e4",
+     "26d623a4daf9b555",
+     "3ed4f671364871c1",
+     "60f27d199eb2ce66",
+     "6e3206d7681b3ade",
+     "788f7d312d3dab84",
+     "879771f79d3c82e5",
+     "9f0c24d148a8b347",
+     "b2d4138d86e27b01",
+     "c56c512020a96681",
+     "d341b1c536411207",
+     "dc49252f94b3f038",
+     "e514fb4a74d2f243",
+     "ebd987535f72a99b",
+     "ecb0ccd744c957de"
+    ],
+    "32": [
+     "0b104c2afb499359",
+     "1ea5728a5d22889d",
+     "41499d9c5ca53f17",
+     "6674f983fe8cf808",
+     "d566b0e464c5e4cc",
+     "d6d3bded52b0ef71",
+     "e03b102203b0c44c",
+     "eba2c985e2194f78"
+    ],
+    "48": [
+     "41c8bcf01542b4f4",
+     "7c0f281306721bca",
+     "b33b2fee78b1b18d",
+     "efab8c2a0f09d719",
+     "f4862eb74a1a60cc",
+     "fe4fb243e7046c31"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "02da2aa77c11da3713064ecf18479bf9d4d6313e37c9163f0f8c719f811ea89a",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-ctr",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "351b8c1cecf44e2d",
+     "6298a3cb30ef493b",
+     "72de8c6038e6161c",
+     "73b022e303002f9f",
+     "d837b0f17abb9fd5",
+     "f26b277a42f34bd5"
+    ],
+    "24": [
+     "4e04bf5423e16c34",
+     "5c56dcc3ced69d8a",
+     "6074d80cccae23a5",
+     "6a58aacf69db3b3b",
+     "8e774edc5281686c",
+     "d42924b4c73bd2d4",
+     "ec7b2174388a88f3",
+     "feea4d296afacb05"
+    ],
+    "32": [
+     "512beb22ec503f8a",
+     "7b805fd67dc0b218",
+     "80fbe379ab1b9023",
+     "dca73de04c6c3308",
+     "e32372c1885cf738",
+     "e59a685a25b860de"
+    ],
+    "48": [
+     "39051074e03dfd0c",
+     "c9a468501d59e328"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6145969493b08a5bfae9ed4249c02bf01f69ab08808eb31590a059c129bfa24a",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-tol",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2bd6cb967d075e6d",
+     "3ae55614593c1b25",
+     "75a923745bde46e5",
+     "cc17b5c5d16daf73"
+    ],
+    "24": [
+     "04dafd1653cce01a",
+     "060a8277414922f0",
+     "1aa998a6263d70b2",
+     "4b8cf8d0d1182182",
+     "60d0af12b3329c2f",
+     "62d2f11095e965f1",
+     "63d5d4501033dba7",
+     "6ac5289baa1b293e",
+     "72d2e9e45d0301b2",
+     "74c60e8eab1acf99",
+     "871f186ba5b4fec1",
+     "8c34eb0a0259466a",
+     "8cb73c634b3abf2d",
+     "963094adf222e1c1",
+     "9645c36c5f62560b",
+     "aa15474888104029",
+     "c7701b1ab9e710ad",
+     "cdbf283291d9413a",
+     "ce8d2acaf9f88ea7",
+     "d58047da6762550b",
+     "d61fcf5677bf90ba",
+     "df206e46b8456488",
+     "e0bb1e660d7b885e",
+     "f6f4f8254a2f9392"
+    ],
+    "32": [
+     "f21cf532a0bb5e61"
+    ],
+    "48": [
+     "4636fb5fd5dcf8c2",
+     "7c6d5ceb1d5da2a0",
+     "95f028366b0a4b07",
+     "9f30e2ef71a4745c",
+     "f221f6f1fb1768e0",
+     "fd3480518b17590c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f29583b92a00281e6d999faf48352ca0f04cce6b4c9a82927a394105d6f3c0a0",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-bcn",
+   "width": 16,
+   "height": 48,
+   "cells": {
+    "16": [
+     "8090e6fddd4514cb",
+     "ac2d84eda84a9a7f",
+     "c3fdf39d215806b8"
+    ],
+    "24": [
+     "0cca5500b25370f7",
+     "3c267d67f996dde4",
+     "4320b4f36bc681ed",
+     "bbcdf17c04934bb9",
+     "d69c294263132feb",
+     "e48ac06efb189ff7"
+    ],
+    "32": [
+     "09d9091c171d1143",
+     "1db04bf5fa2e16de",
+     "2fc4200c2c9f4ea0",
+     "683e0b678eda8aae",
+     "b9c46f05b6809b88",
+     "b9ec44b10e245180",
+     "c7ac5e5151d4ab0b",
+     "d3ced3910a1a4965",
+     "d79726de7e57c12f",
+     "de26a7a80e4c016b",
+     "f44f8e7d3b4d0fbc",
+     "fbdb36916478d065"
+    ],
+    "48": [
+     "28a88160349fe232",
+     "88cd67bad549bf8a",
+     "e28cd847afc77fbf"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "bbd414f20e95991f4dbc697a235bc1b4df8021f7fe61c3fe0c86dfa68a948e5e",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-mch",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0cef7b31451e2eba",
+     "493bc80e65e4bb1d",
+     "567c1e9762231b8f",
+     "7061a64df943887f",
+     "81a34739624e1832",
+     "947bcb25a9d79141",
+     "977e4016813aa87e",
+     "a3e030fdfba05b4d",
+     "c6fd7a6bc013e21b"
+    ],
+    "24": [
+     "10dc590ae9eecc68",
+     "2e8ca090ea906409",
+     "52e377c31328ebd5",
+     "cf8fb8fa934092b6"
+    ],
+    "32": [
+     "002b1674cbd5d163",
+     "07a9b6d37a59da31",
+     "07af03b60e74c02b",
+     "0965e7c08dc15c3a",
+     "0fea8c73157ede6d",
+     "112b9abc3f06aace",
+     "143897c8de445b55",
+     "14543aaa7e686753",
+     "2f578761224760b5",
+     "50f8e01c67eba306",
+     "57a9315f0620d89a",
+     "6a217ebaa061c2ca",
+     "71260c5f2459c341",
+     "7a7b9cbfdfc135c5",
+     "86695ab5147ad42b",
+     "9bb1b0603c6b35be",
+     "9e2058dceee29188",
+     "b0f2651c1862e24d",
+     "c74f8c611a766bf0",
+     "c95c96bcb54c48bd",
+     "de940e709e2c5ba4",
+     "e81c763343027e65",
+     "f7d1311af8a52629",
+     "fde30a8a5f22979f"
+    ],
+    "48": [
+     "e6db344e88f61b13"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e751032d6ceb2581352672df34daf7d2cbf16c7f931ceca27e3f10b6c1772384",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-bar",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "20130b8408ee6fe5",
+     "30d16f067276f2a9",
+     "37ee7a5b012ac027",
+     "3aaa64f4ccc60746",
+     "812523b2063cd626",
+     "d4ea421e8ef67489"
+    ],
+    "24": [
+     "44fc7df37e50b8cc",
+     "708fb3bfdc9a7565",
+     "a6b48716aaf2d07a",
+     "a90b0cea386f6407",
+     "bf29ad6505dc502a",
+     "dba3b6a12b959901",
+     "e3affc9cbeb7113b",
+     "e85ee67688ed1f83"
+    ],
+    "32": [
+     "854780d665d79fa8",
+     "b431aff22f596fcc",
+     "b4d741d56f2f8e85",
+     "bc33206321de3cbe",
+     "c4b87a898fc4193e",
+     "fc46da483300d3ce"
+    ],
+    "48": [
+     "383b038af5de4a75",
+     "6d044a6ee2fe4974"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f91a01d5f70bb3fbc334375d3872af5397ba8c04a9792c05db50772694fbce2c",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-pad",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "10ea3e1ec6bef15c",
+     "161ddfa05bc32a06",
+     "17d7347c255c15d4",
+     "1af52e15ed6b204d",
+     "1d7e4c7bde5a5615",
+     "2918d85090499bfc",
+     "3526c2425b94807b",
+     "57ef7b531e113f3f",
+     "b9b3e5f923253d60",
+     "cbe0289058e0938b",
+     "cee11d2a501f03ee",
+     "f42d3f1270a019e1"
+    ],
+    "24": [
+     "011b8a5c3f71b3a9",
+     "07b0b1854b831b05",
+     "2ac35168775e9568",
+     "309e24f2dcb49c63",
+     "32047aea6dd96864",
+     "4659262e48a1997c",
+     "4f5382b8357aa4d2",
+     "62c44512ef6880e9",
+     "70fc5a8c7fee572b",
+     "89ee33f072884761",
+     "90983b94db3f1a04",
+     "93a8b34007cb2f9b",
+     "a31ff2a36357121e",
+     "c27675508eb7a709",
+     "c601ca777eec49ad",
+     "c8e188516b1f7ffa",
+     "d25a55b60ebcec66",
+     "ed817bb795bb5002"
+    ],
+    "32": [
+     "28834e7268784e86",
+     "340e98c6a30dc833",
+     "36b9615d5a1e8941",
+     "64e343a4488789e1",
+     "7c3f96c485d15ea1",
+     "916350fb50a75f2a",
+     "a144ce16ccf5ce6d",
+     "e483b0bc66ea70e8"
+    ],
+    "48": [
+     "2eae24c6244ba5b7",
+     "a922d080187a76e6",
+     "b4209dd9c51a5ff9",
+     "d4f5c7702c0d8d8e",
+     "e8417c5f9e2b26c4",
+     "e9c2bd00de6f2c90"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "71240a3b05a3266fac3580763b41b76fae548bf93e4330790106f7e55da8c46c",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-rck",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "11d1ff43cd53ecdd",
+     "2694e6b8102f177c",
+     "39ba50225110059a",
+     "6b71f9d3d534b5e2",
+     "95f8f464efc903aa",
+     "a9de847be171a772",
+     "b310218a0b2643f8",
+     "ce9bb08bed2724f5",
+     "f567c110768c2054"
+    ],
+    "24": [
+     "8bd71bd49f2f12d9",
+     "a6eba742438ac372",
+     "d19a6c0f65c33046",
+     "fbcc1c2553bef92f"
+    ],
+    "32": [
+     "0e228cf3361fe8da",
+     "1b7fd28e6fda9623",
+     "39f4d4549c0aa9e6",
+     "414b438157da5de4",
+     "462623b5bf2ba97c",
+     "4cb7dcfc8c78c417",
+     "59ee6686162f56d4",
+     "687ceca09ad9c921",
+     "72481c61ac2a7314",
+     "7b91ab4db9a0ce28",
+     "7c7e76a25c656990",
+     "8b5c5ef375222407",
+     "a6d5086a968c0b58",
+     "afb58114150de6ad",
+     "b6ad1cbb5d71eae5",
+     "cc19e48208aa9686",
+     "ced57e6f0d25252e",
+     "dc2cf054be28d8c4",
+     "f6b9b7183ac1d70a",
+     "f7979412ab5096bf",
+     "f92ec0d0aeb44fd9",
+     "f96c5107ad37cc63",
+     "fb60e709a53150ab",
+     "fdcd7e507ae1e2d7"
+    ],
+    "48": [
+     "368b7f05460e5653"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ada08c6f9e00dc4a757617d64ba8f8b838e5c6bce984e76b5f3d228bba2b7f95",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-tur",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0812fed3978e08d5",
+     "31b92521b3728372",
+     "bbc0a3c93774c3c6",
+     "d02d029562b92e00"
+    ],
+    "24": [
+     "0a6a671d3acbcbd5",
+     "0e8ec37f2c3e5585",
+     "12dee94024dfccc3",
+     "14f3ae8c9bb98462",
+     "287d434e21ec30a7",
+     "38463111b341b047",
+     "4e535d91351a3f08",
+     "74f05b56d058e024",
+     "7723693e97097eb4",
+     "7a4bcca7c7118d6b",
+     "7d0f5f2dd098dadd",
+     "8d88150acfe378a4",
+     "99797691808edc75",
+     "a023356b8c36df0d",
+     "b46f38967f337797",
+     "b5931ce82b777421",
+     "c55c70e2b5a9ea81",
+     "d5344af12efebbfa",
+     "e25eb943bbcd43e7",
+     "e7717f7cf39b253a",
+     "ef9ea00b5eef16bc",
+     "f2a5bb1ae5c9f1d0",
+     "f6c5d7808cbc070f",
+     "fa7c8ce5e0268984"
+    ],
+    "32": [
+     "13321010a2878a0b"
+    ],
+    "48": [
+     "122a1a7cecbcf2f2",
+     "1d8e6011168560d1",
+     "33432751b4c63e5e",
+     "96622a679955ea2b",
+     "b03467fd2c313469",
+     "bfc5803cdbfb3011"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "af1721d1a234a5e0a8507ae9c5a14787348688c1d25c277628d4480e0f1dd2e5",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-arm",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1d9b23e1afe9888f",
+     "5d31dde4cf1ab63a",
+     "6a8844afc50f0bde",
+     "77d60e06797a7a6b",
+     "8ee55ed7288be7cd",
+     "bfa7c2c08c70e16d"
+    ],
+    "24": [
+     "110bdfdde9e7ae3f",
+     "13ef2fe365809ffd",
+     "2e84af8a9c75da6b",
+     "406aa81033eb82a3",
+     "6b0f0c242da61df1",
+     "78d9059222e250f6",
+     "7ece6f11dc101274",
+     "85bc9449c372a83c",
+     "aef3da5a76b87a3b",
+     "b378a14d7232ca7b",
+     "e34d83a8e97ebaa5",
+     "f9b3120301050d7c"
+    ],
+    "32": [
+     "1479efe0e28f5703",
+     "598379d5392fec51",
+     "7bd51df203bcb9fb",
+     "c62ce961bd2fe074"
+    ],
+    "48": [
+     "1db1e9352274e995",
+     "9a0e45abed3f51ed",
+     "d1834921def62c3f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a8d6ed55ff1a24db06de2c097f3730b104e0a42bfb010838011251e73647c61c",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-cel",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0903ca9652ed659e",
+     "151de3fc61ca1008",
+     "1b29c922e3e092eb",
+     "451e95e90bc616fa",
+     "85ee65be5b98763c",
+     "ce2f9ac006efa49d",
+     "dbf970fc5f716297",
+     "f3a908c0d37c1460",
+     "f3b1e30064169188"
+    ],
+    "24": [
+     "547982fb1ecacf85",
+     "8abb784135e9aeb2",
+     "966bccd711949685",
+     "ed4cf78d73f7c2ea"
+    ],
+    "32": [
+     "0287fc63ee8a9447",
+     "0494d3d56877fa99",
+     "0bbdcdfacd4e0860",
+     "11c1b095a31cc8c9",
+     "16bfa06a58124d0e",
+     "1ef81a4eb0ea593a",
+     "2ce8746a526a6e40",
+     "4feebf7706bebf6f",
+     "54553f1028947da8",
+     "5507d24fdb0518a1",
+     "7748f10cfa44b5ec",
+     "85e8d39744177f5a",
+     "9e835f187efc15ff",
+     "9f7f863b1698c881",
+     "a81d0d5b05508890",
+     "af44e8f6f2351019",
+     "be26c7b0cda3699d",
+     "bed8fb40879de6c4",
+     "e04b4993e7724169",
+     "e7162fd9a2e4849e",
+     "e8df95f061c02d6c",
+     "f5ee63460f97d666",
+     "f67ca9ed1f14cf15",
+     "f882abdfeb7f3325"
+    ],
+    "48": [
+     "71cad78ed9be8b02"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "69160985bdbb547df792ebf7432f116459aff1c2d8987b277fec1b13dca54a8c",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-dsk",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "169440732ce54004",
+     "48361c31da759cd5",
+     "486f6affa50b76d3",
+     "5117442dac5248c6",
+     "7fdd3f961623e98c",
+     "eb7841c741872597"
+    ],
+    "24": [
+     "5e9c7cd43cc2cf20",
+     "75d9430852899464",
+     "976c3cfbf5d6ecf6",
+     "9a7967d8a31d6792",
+     "ab34a0b2cb89fccd",
+     "b0e66be8cdcc9e5e",
+     "d5f1b8f10b038fc5",
+     "e1df6407159316a8"
+    ],
+    "32": [
+     "139cc39fcebad85e",
+     "8671847bda164b6b",
+     "be4ff022ac1f0710",
+     "c40cb652bca84d53",
+     "d1a2bf36ec296aa8",
+     "d75b0915198878d1"
+    ],
+    "48": [
+     "13453bb42e56e255",
+     "837cc95f73ac8197"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3c7ff0ef812197f6f28c04f8d1dbf75d1c5a28ac8bc2b3c98cea2b1d203bd51e",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-drn",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "5358dea5a965d854",
+     "6b7aea07083d35a5",
+     "91f56ed9c1f34291",
+     "959e6b286d110219"
+    ],
+    "24": [
+     "0173ec325229644d",
+     "0974fd3217acc65f",
+     "0f6e233530dda61d",
+     "104f64b3531729ad",
+     "129c174d8633d3fa",
+     "15bfb874899c82de",
+     "1a4c3b99a28ac909",
+     "2d33377b597e9ea2",
+     "2d477eccbeb01854",
+     "38df1b5ddfdfbd31",
+     "45d358f762f7a5ca",
+     "5ada6c001d37a145",
+     "6310b127c20fb474",
+     "68c0b520efec294c",
+     "78102fded461b3d9",
+     "90cdee5f2b1790e2",
+     "97c29543b36d7a94",
+     "a75f15ed71d2822c",
+     "c121dee38ef70096",
+     "c6ada05fac7cb6b5",
+     "c94dabe4528a42ff",
+     "fcfcb3746de338f5",
+     "fe02d9edc4e89f08",
+     "fe9fc024e6895c20"
+    ],
+    "32": [
+     "fa3d1dce777517d2"
+    ],
+    "48": [
+     "00e55d95574b8ebd",
+     "4c17f3fdb0f94184",
+     "a1eb285a1ce297e8",
+     "c58f475f0ae5d085",
+     "c7e6289798302ff8",
+     "df967f7055a06744"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "135f597c108baadadbc94e155c0ac22fc347161e7d6e39fe1dd2d5ea5c2fa2d0",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-tgt",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "4d441df2e1d1b67d",
+     "5ce3be86566c1d82",
+     "6e435f0e2bb5151f",
+     "a5428b8847565fc8",
+     "c3f68b0fe614b103",
+     "da1cc4223da4c9c1"
+    ],
+    "24": [
+     "2fe643884a224f4b",
+     "3192ae4d6ed7236d",
+     "35ca1b992a7f9a78",
+     "36ca99acb8ece3c2",
+     "39169a5159b979d0",
+     "4ed3358e251982fa",
+     "75104072486f51f7",
+     "7d75793c1f620163",
+     "7e37b06bde5b076b",
+     "87ceee962fdc192d",
+     "9eef5510c0635f2c",
+     "cf109caf089280c2"
+    ],
+    "32": [
+     "4bb5c652a1fd0ba1",
+     "4d6b1b3588b0efff",
+     "512eb17be8c24254",
+     "7adfd456f71914a0"
+    ],
+    "48": [
+     "8cdbd2c0eac13e16",
+     "984fec534b29f0e2",
+     "ded00c10051eed09"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4dc72e644fba587f6d0be723b66a3fa22146adc1f9db5659f82e905e607eb3a0",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-box",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0c97a812cf0118de",
+     "13d77f1dc82b3142",
+     "1a48b4cd3bf49743",
+     "b73d36deed871039"
+    ],
+    "24": [
+     "006dd00bfea7303e",
+     "24b1dc180f6c81b8",
+     "3803f21aca3f58b4",
+     "42b62ddd79fcc5ab",
+     "44ee079678234012",
+     "4a60d9fdbe8bab02",
+     "57b0f5fd944055fa",
+     "599a1e68c8cbc09f",
+     "71e60604ff0c901f",
+     "7b8d3ea4a5d585ab",
+     "89a100e13b799a92",
+     "8df0082fa83948a1",
+     "953748d94441a480",
+     "9d7290c4e6354fb1",
+     "b0cbac892db8ed2b",
+     "b1af30d3167b47a8",
+     "b5a5aae908b717d2",
+     "cd1793b4c3875109",
+     "cef0175826dc4a95",
+     "df9133e52037a30c",
+     "e99417aa5505bf55",
+     "ef752d68a9bd1c07",
+     "f54d9ae09965e0b6",
+     "f635e345f1e7673e"
+    ],
+    "32": [
+     "a8badd6562ac51e0"
+    ],
+    "48": [
+     "1089789177083749",
+     "641155aeca9ed5aa",
+     "7e7bd18fcea9e355",
+     "91ba3225a2e60322",
+     "92d232be663cb493",
+     "b94f3966564ffaa6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4c61e9c3f1edad678a4cf97399f2a99575ef2f9f01b4d89ff1183441a7455b84",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-cam",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "92542313f1c91696",
+     "f5a12c15e453147d"
+    ],
+    "24": [
+     "245064708680bc35",
+     "4ca66213ebc1f6e1",
+     "695dbafc8310dcfb",
+     "75aced0e7459551a",
+     "91e1c2c4031265d4",
+     "926beb4ea8210c3a",
+     "9ab2dd852e15942a",
+     "a262b6813482bc06",
+     "bc06f6f8e2162725",
+     "c88b5fc802ec612c",
+     "cacae6b4a6f30ae7",
+     "eee2d5531eca532d"
+    ],
+    "32": [
+     "84ba05f852ea3978",
+     "901262c668d14e3f",
+     "ba3cb1fd0df480ef"
+    ],
+    "48": [
+     "4d1583be8557380f",
+     "509d4956cd3d1101",
+     "961c173129b8e611",
+     "cce60124d10dbcd8",
+     "e85bb2d745f9b9b1",
+     "eaa4d8b65aca707f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2e79c458579302daa7522adcda2245cac66cd91c9c827602cc52132f6189abcd",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-bar",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1b922aa2be3cd9b8",
+     "1c068f8bff401ede",
+     "2d9c6d03a46a69c0",
+     "6c704ca44a2bdd20",
+     "6dbbee3ed3515f65",
+     "eded6034b03883b7"
+    ],
+    "24": [
+     "0028b75b1041f859",
+     "0c4f9a0798bbd315",
+     "2cb14aef51bd40d5",
+     "45a4256485fb8ad1",
+     "4c01b375da53560e",
+     "5c3b2532e79e4d76",
+     "bd6577fba84bd210",
+     "f5a240d4b1e6994b"
+    ],
+    "32": [
+     "25cd94baed1585e9",
+     "28ea4e80880e57ef",
+     "622bd32bdcf79ffb",
+     "68fe5e92ef369115",
+     "ba471970f8b231e4",
+     "e87926a7e5ac948d"
+    ],
+    "48": [
+     "6240349761cd48d9",
+     "c19c2e4439378968"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "520cf05c2f7371dd78ff4eb01db3912776d8b4e2470f1e1b6fb3f6e288aaaac7",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-bdt",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "5691665e8b2451ee",
+     "64bc7584b12082c0",
+     "65b39088582e6d96",
+     "7d658db1583481f8",
+     "8096ce0ebbe3f022",
+     "c041d412c0fec341",
+     "cdb4f6ee96170552",
+     "d1c35331c1af441b",
+     "f3da7b3518e283d1"
+    ],
+    "24": [
+     "36f8b0c76bd31601",
+     "abadfb2bfa993687",
+     "b34e56926b4125a6",
+     "c4e2fa5b67c97c29"
+    ],
+    "32": [
+     "02737c0428495355",
+     "0aed94c6699a91b8",
+     "0b78616db6c18f16",
+     "1a6b0d557cda90be",
+     "2e2fdf32de20ca2d",
+     "4fc1adb02e5f6716",
+     "5fd5f4fcf7528d11",
+     "6dde2dbf1339d8a6",
+     "70eb941b0068ceb1",
+     "72cf389b7625b379",
+     "824cf6b19704d399",
+     "85fbfd2c0072a041",
+     "925753eb264a8e40",
+     "98f41d1653ab4e4a",
+     "a32f6000e4802ff9",
+     "b6fcbeb07daf9d13",
+     "b94b5a7e2bea6631",
+     "c698b69080e896b8",
+     "ca5e59ff38cd97be",
+     "cecf62a446d4baf7",
+     "cf327287539b3c75",
+     "d8bea305dc66d0eb",
+     "e9a2fe6e096da748",
+     "f0e9f968e319d92c"
+    ],
+    "48": [
+     "9573cfa94a71a67d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a260c34be8a88842d9d8c5b5e2d0a3452978f5763474b35386f227b81912f803",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-rep",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "14d1c50caa0819ce",
+     "64d0dbeac0a3b3d7",
+     "90a8d8794deb47b9",
+     "9894cc930c1bc6e8",
+     "a805f805552f6966",
+     "e362bd0a01ee50c2"
+    ],
+    "24": [
+     "4fa0ecaae22fd656",
+     "65724528f371b106",
+     "74952166f287a92f",
+     "798f4849ee4ac3f0",
+     "7f21d3eb18aa1757",
+     "8ca134ca26949206",
+     "a55a5bee0e401420",
+     "a6628e0f250ac652",
+     "a972d4188be6a2f3",
+     "cf60bdbce6fd85ac",
+     "d2c1e47338247e04",
+     "d47b5fdfb4d7923f"
+    ],
+    "32": [
+     "51f83f11cbf6e1cf",
+     "7a0697d4074dc115",
+     "d010a66a30455267",
+     "f345e5735c031e23"
+    ],
+    "48": [
+     "0fc590d57ba4702f",
+     "9a0030077788740b",
+     "aa3d008f0cdd073a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ac0a010e7171ef08842007e7f0c4880f074980b6a3abacdf3263574a27eb37b7",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-tbl",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1db9cb7c8073b8d1",
+     "3a3a32fa3aabb97b",
+     "790293cae56457a4",
+     "b1596fcc8a65f840",
+     "bf5fa401e6679ac7",
+     "d79e93bd4aedc10e",
+     "ec58f35a21fa3167",
+     "f7aa48332f13f5c0"
+    ],
+    "24": [
+     "035043658d91169d",
+     "03bade92f6a29da5",
+     "09a7b774e2b19c44",
+     "1154f8d5d9b0a3de",
+     "265e1ee0b48d369f",
+     "27d2ab150e1ec604",
+     "2a3733ac77d99fec",
+     "2ff087f8ff25ca53",
+     "325bc3a9a0d7307a",
+     "3b1ccb8a9cc3e4a9",
+     "3f2f9121f64b2f42",
+     "404f5a8a575d4484",
+     "4b3a4ec1b855729a",
+     "6676cc4c99537b01",
+     "68386f59c49d19fd",
+     "6a6f88dde48a26c1",
+     "6b57e6da154f67b4",
+     "89ad4947cfb4eab0",
+     "8bd15aaf4b067abb",
+     "9226a5b7ab77ae7a",
+     "98bdf55a3a68db9a",
+     "a684d01d4688925a",
+     "bd241205e9375660",
+     "bf2967d037db90fb",
+     "c0d29804f370caa4",
+     "c6f32a2be0fbc4c8",
+     "d13367631fa3f828",
+     "d14f787f35b60ca9",
+     "d39f8fbe179871f7",
+     "deba545931c46591",
+     "e44dc8b343182dfa",
+     "e5da17d48d2e7b77",
+     "eeff46f422335795",
+     "f1336a09e418cc89",
+     "f7aef08bebdb98a5",
+     "f838e7af02beba2f"
+    ],
+    "32": [
+     "5a1d68efc2611c54",
+     "ac6ed83cf62eb76f"
+    ],
+    "48": [
+     "04b65b042923fee5",
+     "04e9706f95916e93",
+     "058c4a449da441b1",
+     "0674a4652b0683ab",
+     "45bdb4354004bd9c",
+     "58ccb876a3c6b649",
+     "6a7b02f158e3638b",
+     "78537d40ef41ef58",
+     "9a7a55a9897f8425",
+     "ecb4b0cccafe87ad",
+     "f2bf47ee49b6e2af",
+     "fa69d3e0b31587b1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d4346a82a701188450216ff2293571207dc00d265005f221dfdff07b84cef95b",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-sof",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "50000081b0857802",
+     "8ee3957463f36e58",
+     "a36ad8351da60439",
+     "da826ab54cce3a37",
+     "e8d4b7a6c10f1874",
+     "f25b272f07fbabc4"
+    ],
+    "24": [
+     "070faeea28adaf83",
+     "45375fda5a62a5a6",
+     "47ada5cf4f6fc09d",
+     "6b5f423f6f7a7b3e",
+     "7403451f7a06d78e",
+     "ae5b74332c06386f",
+     "cc208948bd8fce68",
+     "f14086ed0c155cd3"
+    ],
+    "32": [
+     "3b2b67ba46a97a95",
+     "5ec7a677f5efa96e",
+     "a56d57562b4a720f",
+     "bdbdb0532a6fb475",
+     "be38a174152852bd",
+     "d3e519d59e65f5b3"
+    ],
+    "48": [
+     "1f69cfadd95b3189",
+     "ec9d0757efdd01ff"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0345070e795b311b0bf0c7ffa5b454539004903496583cfc5c447913fcdeaae7",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-vnd",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "17f340aa750a964b",
+     "270ca81847f8ac1a",
+     "58801882fc9ef7f4",
+     "727bf788f63ff6b0",
+     "76737d37965bd4b6",
+     "77ac7677b800dc50"
+    ],
+    "24": [
+     "01da4b0781b733a2",
+     "0604ef52a1e510aa",
+     "25a85fd921a01215",
+     "49e03861375b977f",
+     "6d4310d05f55cf9d",
+     "70b63d5c6d0b09fd",
+     "72c0400015157431",
+     "7d875edb3c98605b",
+     "a24b92f6591f316b",
+     "fa2f035e89ce5f79",
+     "fc28c055280f32f0",
+     "fc8bb40d03af0116"
+    ],
+    "32": [
+     "8681167cbb3c2063",
+     "a154f2b379634772",
+     "c849a1e3422079bc",
+     "e59c26d58e72450b"
+    ],
+    "48": [
+     "712d4357c1ee3a9c",
+     "8138723b7de9d932",
+     "8866cb3ebd30419c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d33a2b6cf8227855e6a01ff4407b512404609a5180f62bf6d5e37ac9613d2d7e",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-dsk",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "029851f3ee2b5766",
+     "2a1ce0b7e4954a5d",
+     "392f69cffaaadd97",
+     "b519eec05f85a044",
+     "c301a9130cdafc8c",
+     "cff14a38b41fc66f"
+    ],
+    "24": [
+     "4389116038387a53",
+     "66fbe431b32c6554",
+     "85ac3c34422a44d6",
+     "85b01ac4c418561e",
+     "ce55874ac8a69884",
+     "d3ae31604c0f80cf",
+     "ede0875cf70042e1",
+     "f9b71c6f26fee077"
+    ],
+    "32": [
+     "2000852b5f82c1da",
+     "5e4b4042d31cda95",
+     "79ee51a151d12b5e",
+     "8482a462e378ff40",
+     "c70a173847f3a7c1",
+     "c718086b37379716"
+    ],
+    "48": [
+     "2938e2f6ef8e6a46",
+     "7f39102fda1cf93f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2b797d52f49045f3798b95bae4ad629b747fbbc829cde6243286de4970214906",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-gym",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "31ffe434c0d5a276",
+     "63a1aebeeefd82ac",
+     "95ee42fb7ec2d149",
+     "a14730145667e179",
+     "ceb3bcdb9265d780",
+     "cfdca071e5d69a4c"
+    ],
+    "24": [
+     "085f9efe5bfb83b7",
+     "4bad5c43d17f3fdd",
+     "7448025b7926acca",
+     "8f41928e2d943b4b",
+     "91fab698b9813311",
+     "a9bc2c4147af6678",
+     "f64c5c7eb938ae63"
+    ],
+    "32": [
+     "0e0005ae99c7c010",
+     "11b5dce7b762542b",
+     "42bedd086f0349be",
+     "53f52917693a8bef",
+     "716c796b4d7efe89",
+     "f6411c4b7e9c02ba"
+    ],
+    "48": [
+     "84d12ca17a80eacf",
+     "cb4fb687785969c4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "71bb5444f61dd8cb1b25d438319965df4b1a8ae35d19eba2bdf6627d8b5b0a39",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-plt",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "059712b8ae97e120",
+     "6a9e514416ca36d8",
+     "88c5f2329184dd28",
+     "cd98d8a5e1571880",
+     "ec67074cc056f034",
+     "fc3ae2df2d6c9392"
+    ],
+    "24": [
+     "01027a7072448b27",
+     "2f7ad4bc751c0b45",
+     "309c64a0c9c11dcb",
+     "3665d9ea2ba0acbf",
+     "5b66a7091a39f379",
+     "7623d69f764f093a",
+     "7d1605301787b002",
+     "8757173f921576d0",
+     "9ac3c267a1af9e6a",
+     "c61c533ece0127e9",
+     "dc122021e2cb222c",
+     "dfdba97190143be8"
+    ],
+    "32": [
+     "18ed9025a64392d1",
+     "2108bdbe4f0c2409",
+     "9289f658097dfc47",
+     "b7d7e3e27a3cefa6"
+    ],
+    "48": [
+     "8e1301f22a9f6132",
+     "d8d4a9eb39839d8a",
+     "df177c985131e90e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "671c48eb38245c2a81478efeb028ee5a7c7fa00c4980b66606abdf872d272a99",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-win",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0e3c339982ce2506",
+     "4a8b659d779da1bf",
+     "7969cf6234e3dfb4",
+     "854816ccc0e4d7f6",
+     "b4e4113159ea21e5",
+     "ed8c7e95d6d182bc",
+     "f9d22086ec2d7f06",
+     "fea1291b205bb61b"
+    ],
+    "24": [
+     "137b830abbe031bf",
+     "14aad9acf03181de",
+     "3627484c09224482",
+     "3776c120e631cece",
+     "39b61415834a2972",
+     "3cda0c49f7baea00",
+     "3fa5cb429c97fa29",
+     "4101c62da823d58f",
+     "4956de648f028354",
+     "51e33b60dbb00569",
+     "55a3d45065792553",
+     "55d5047319119f9d",
+     "5688cb3b60918444",
+     "5c2fdf5d3159fb79",
+     "620987d5079f5ba5",
+     "673a2e59e83db6c8",
+     "71f5063746443e72",
+     "740c64a053add5a1",
+     "786b5841b893069b",
+     "813ab00c5be21a64",
+     "8b051e4c64be2a17",
+     "969af806672d3f98",
+     "9dacfd4e1934da5a",
+     "a9782b7121d63606",
+     "aa00beedc561a10a",
+     "b40ed35785799291",
+     "ba4ffe0c944ca3ca",
+     "bfd74dcc04172b9f",
+     "c674fa109e46f76e",
+     "cec2b7e13f8e0cbf",
+     "d0b29c482d2ed521",
+     "d662cd0cc8f0f663",
+     "d98ab349d365b2b9",
+     "e4e273df9c368798",
+     "e6a41397514962a4",
+     "fd6469a941ab9c7c"
+    ],
+    "32": [
+     "5cfccdbc65a40864",
+     "b6582b42f6141f6f"
+    ],
+    "48": [
+     "022e342c2181086d",
+     "12d8ae8cce7dee17",
+     "20b8a5990dfd22ee",
+     "2a949f2a28c2e228",
+     "30363683ceb969ce",
+     "366f577fa1f0b8b5",
+     "470920d12b415764",
+     "5157807339417ab9",
+     "7ceaf610ef988118",
+     "a5a54dd67a352951",
+     "aa5a6927d63f3c96",
+     "d05e814829dbbf59"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2ee9016e832f830660de862caecbcab3d21879ed6a60a30fc595b9b347383f87",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-rug",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "02ba34830fb8ef3a",
+     "15bde180bea58df4",
+     "356ca7e1e52efc57",
+     "4e2854682ef5df92",
+     "a55f2449287910f6",
+     "ab23289168f271e0"
+    ],
+    "24": [
+     "33f93abed3a31fa4",
+     "9084449a1503cb3e",
+     "a6aef1351440198e",
+     "c5c07b9444a85c02",
+     "f05ce24f94b58c62",
+     "f143fc6b1d243131",
+     "f9e8f7bde8db4493",
+     "fe57a0a5226c8604"
+    ],
+    "32": [
+     "2da9041e425e6893",
+     "3eae870640eac6cf",
+     "6b066f3c5265e990",
+     "705c87a90fae507e",
+     "7532172d203d194a",
+     "cbabf2e438b91532"
+    ],
+    "48": [
+     "43acf35d9f1c453a",
+     "6342c195ed546f55"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5bd7d2c0f4871c067518cae671838d24d364dc63a39863b2ed1f26e561992e14",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-drl",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "15c3ce732f70dd50",
+     "340707c99b08029a",
+     "3b98cd9725e87521",
+     "6793487a5270366e",
+     "69cd288c28e41b2b",
+     "7aada4d309cc70a3",
+     "a8c34ac8dbaba159",
+     "cfde54a70d7a5b63",
+     "f6ee2d589ed47991"
+    ],
+    "24": [
+     "008081358114021b",
+     "2a153e22f44059fb",
+     "4cce43dc46b7df31",
+     "d8e040f0d7a54943"
+    ],
+    "32": [
+     "04fbe2b32efddcaa",
+     "2c5a56a9b524dd7e",
+     "2c8d3a5fdf4340fa",
+     "2d526cb789470775",
+     "3ceb68050df3f07e",
+     "3ea7c6b30dacb985",
+     "4072c86269c4bb42",
+     "451c6391c7963ffd",
+     "4abb0e5c91ab9291",
+     "4cf415f989043c61",
+     "5e73c4ba6b81e6e8",
+     "5e97fc1d06b6b963",
+     "64e5b1d3c4ff52bb",
+     "7122c08ee1dbf899",
+     "7307fc82d1422409",
+     "7b9e54d62e7fdfe3",
+     "8543f6f78fdf8aa6",
+     "8fc8bdc362761688",
+     "947dd55b373db74f",
+     "a8814189df42f0cf",
+     "b17d7d4c623a796d",
+     "b5d197ca5d7da685",
+     "e638e603596f97ae",
+     "fa17063b53d43fb8"
+    ],
+    "48": [
+     "d3078b92f225cf79"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ac4ce1cfb7c4b936fe7fb0953827bf5525ea8e1e7efcb6978b7db6672d20ed5c",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-sml",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0603c4e2cee0cf0d",
+     "0ad790ebddc4d5a4",
+     "10d204f34c9873bc",
+     "a0d3e7517d0f4406",
+     "bf6547233727f1fe",
+     "cf38199b3cd914c8",
+     "e9165c4570167db8",
+     "eb5a7f7f668b025a",
+     "ec24045819bf044d"
+    ],
+    "24": [
+     "0f1bfbfca068bc8f",
+     "0f5f18c0fa43676c",
+     "60b888ac775a003c",
+     "b30aa62b2fdf6d75"
+    ],
+    "32": [
+     "0bfa469e2c1556db",
+     "0d5b3a2bbd846b1a",
+     "21ce84646cd4ff6e",
+     "296bfc079e5dd34e",
+     "2a59076c4ef583bf",
+     "4a070771ad5f87b6",
+     "4f8c23cb9fde9805",
+     "7b30bea28848ada1",
+     "7d1e0d942a3c806c",
+     "810514463c773c44",
+     "878fa7ffa9fb0073",
+     "8b844c8404f7f2b7",
+     "96e8b6bfd4503750",
+     "9735f8c791126c31",
+     "a834de4c8afca8a3",
+     "ae1331d005ab5550",
+     "c03dade9e5789d52",
+     "c65b0c1ca4728c7d",
+     "c78ebfe4aa155761",
+     "ca90a2a05196e730",
+     "cedf0e7d9ae5ce4c",
+     "e4aca828a89ce4b3",
+     "e681536efed636a7",
+     "f4fb66d221fefdc9"
+    ],
+    "48": [
+     "4d23fe2a88724824"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b8e2900431eac6988906c08eaeef768abd97142088cb6618cc9fe7a2f56e3049",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-hop",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3b09ac45de986b7f",
+     "609767fc3815ea77",
+     "9368356110e06452",
+     "9e33564e5b02b4b5",
+     "c90db6649b23c607",
+     "d5e518ad7ab90a6c"
+    ],
+    "24": [
+     "040293296e0c8370",
+     "110cb24df2124270",
+     "405b6f89234ddb6a",
+     "765c753c7cce9975",
+     "b63eadb87c47c701",
+     "bfafe6ee7974ead2",
+     "c4cd3148a48dc334",
+     "e752ccb6c9d86843"
+    ],
+    "32": [
+     "182b277db553be44",
+     "4b7888498ec9dfc0",
+     "4eab7545bcf46abc",
+     "73691bcda49d0590",
+     "a221dfedf4ff73e8",
+     "f95321c820c1154b"
+    ],
+    "48": [
+     "7714ee77eb2a9358",
+     "e64f08ae08c59958"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ed7bf1b8ef9b2a201e7eefc814d73fc0cf9d5b12beeca113ab2b9e786c754ec8",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-cnv",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "03998d690854fe37",
+     "08a0ea641f4d0367",
+     "1b646a1f50d1dfcc",
+     "5563379611e4fe40",
+     "5d8cc40dbb6e1b81",
+     "8d158bbed5ed2dd7",
+     "d089c1725d6ad3e5",
+     "e7075ba46ad24f22"
+    ],
+    "24": [
+     "0036bf9377523d1a",
+     "00a595720242de95",
+     "0da8c30b67f50b84",
+     "20016ea7c8150d59",
+     "208c927bf141c312",
+     "29a9aec811433412",
+     "3ab380f0c4a266d5",
+     "3c5e6000d710c43c",
+     "432cc80320608e32",
+     "43ed6b74805304cd",
+     "45c691a41dda6e6d",
+     "4f4aed7cf15bd9a2",
+     "5bdbc0799341492a",
+     "643e836b0e98773b",
+     "67494d6f79c907b2",
+     "70579bc1e49a9fb7",
+     "77fcb5eeefa7fa52",
+     "9747e4a2a513848c",
+     "9fba62df674e82ca",
+     "9fffede8d8c8c1aa",
+     "a011db6d2bb3bfeb",
+     "ad73ead09c291391",
+     "aeb382175f0dd74e",
+     "ba2837a8ce6860bd",
+     "bf25954535491fa2",
+     "c6cdc4b5d68cd153",
+     "e11507ce8e8c550e",
+     "e64a958341ec17dc",
+     "eb60885d89ddf4a8",
+     "ebd2d7680965b263",
+     "ecac062ed9aae3ea",
+     "f05a69dcc9e1052d",
+     "f120ea9dd2ea380a",
+     "f4f71c98f20ff94e"
+    ],
+    "32": [
+     "4e32ba49ffb6926d",
+     "b4ddd7e076e51be6"
+    ],
+    "48": [
+     "1b2f0737187c6af0",
+     "21903121c092937c",
+     "2ce7208aa545a9a2",
+     "33ba98ecb99e5d78",
+     "4ffba3a3159e029a",
+     "6bb37958b74bfb51",
+     "842c3f9a8f50c8d4",
+     "9b4d320e23c563fb",
+     "9e9eaea19574fb65",
+     "c24aed75e485ce5d",
+     "c49e6dc5ba1da032",
+     "fbb26bd8f1ff29b5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0c30f4cd2d594d780601e6cd57e6ed26a85e04ef0f21d58cf664214828f38c6b",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-rck",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "072e88115983809d",
+     "2f9cde8e2cb3b2ce",
+     "3b67441e223b72b0",
+     "846d2a5066c8a0dc",
+     "ba96083eec84ef08",
+     "d022f8e485ec4acc"
+    ],
+    "24": [
+     "112430e357bc537e",
+     "59a0c1c876abbe3b",
+     "8ac2c57d0efe1754",
+     "9373b8f4cb0b36c9",
+     "9f093058556a7561",
+     "a72e1a136866862d",
+     "a84da4282a740514",
+     "be16b471a394c54e"
+    ],
+    "32": [
+     "723d1b4afc56c45d",
+     "a3c10f22c02c971a",
+     "ba32b8c3530e8394",
+     "d10a1bd92885d4e7",
+     "ecee7e0f62fefb65",
+     "f8972fbc337e016e"
+    ],
+    "48": [
+     "1a54d45c39fa8f24",
+     "7e4e82f9c366a1ba"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "273207e20b1d105154378128b1e428a886dec10431ca1ae4f1dbe6b06c9ac8fb",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-bot",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "50d10a8a61c7236c",
+     "9d2fb297dbc2a57b",
+     "a17887cedc706a16",
+     "b5344f11fa32de3e"
+    ],
+    "24": [
+     "1060bb0e20b848a7",
+     "1526128800b082a3",
+     "1de08f584faadfaa",
+     "3ca93481c065e510",
+     "442121283b0b9655",
+     "482b238e50ca0719",
+     "49add028b212b4ba",
+     "5f88e094a2b28d12",
+     "6578b2ed791b211f",
+     "7519d573eff8467f",
+     "75cc01f2d372f6bc",
+     "7959e8ed47d73c21",
+     "7cfc635b237d3dcb",
+     "7d0d99826dc6f623",
+     "89732079af89ccee",
+     "8c0f1eb9e5d08ceb",
+     "c8e6b515ac565fc7",
+     "d4870b57bef79b84",
+     "d6f588318c06e2b9",
+     "dd8fa39467527385",
+     "ef97468fcac96088",
+     "f7995404d7a8a994",
+     "fbe53694a32723be"
+    ],
+    "32": [
+     "4bf1799fb7e0b43b"
+    ],
+    "48": [
+     "0959f0c7201ebd18",
+     "2fde3f6277609451",
+     "4f78f0f3d9ff2b45",
+     "51a1e18764fd07b4",
+     "deb36ea882ed5fd7",
+     "f98ba1e92feaf444"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "bdeb9e92d16c91bcaa0be47fba49889e0d643a735f727a03aca3a1af7d8de400",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-ing",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "5a0a778ba414fc40",
+     "6385aba90c1ec7de",
+     "78d029041656c8eb",
+     "d220e2ea2e7f51aa"
+    ],
+    "24": [
+     "019a5e3ad7c8e5b1",
+     "045151d4fb61efd7",
+     "1c354c46dc4d907e",
+     "3645686e98e4d111",
+     "3920b45293f5280e",
+     "42102b69a4687f32",
+     "49b2d9dd78372b18",
+     "61098e99edaf36b3",
+     "65dc0e363c0d8694",
+     "8ba94dd9dfce14b6",
+     "94c96298a5328a1c",
+     "96fc19026bf383c5",
+     "c6da53915083b436",
+     "cbc448d85c9ef4be",
+     "e6ed480fb5d3ab3b",
+     "e7758ac23c9c8302",
+     "f2c76a36adb94e2c",
+     "f388ec64da62033b"
+    ],
+    "32": [
+     "df49e45d53ddc5ff"
+    ],
+    "48": [
+     "144fc2308aff7665",
+     "19a422d1eac01839",
+     "318e44b3cb6a0512",
+     "5830ae284a03ab17",
+     "79e2d1fd31cdf69f",
+     "7e0e7cad301c25c6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "941e1faa941f99964e44c2c3cc66c15f2315ef46226f6bae6b58f4e7bf4743a3",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-lgt",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "167315be9ae4b2bc",
+     "3a704bc6c673defb",
+     "62990ed46147fd5f",
+     "8359af7731c5731e",
+     "953112233503f4c0",
+     "ce55fb9e74f567cf"
+    ],
+    "24": [
+     "00527797de241473",
+     "221c31b4e11fa5e4",
+     "2664ee2867a42c9d",
+     "4a920e5e0abc1a5c",
+     "5ec6ad964a665a85",
+     "7cad01a6d4b5860d",
+     "80d6a40fc2920a5a",
+     "8603a5a4c2921ab0",
+     "99f57445d1cafec1",
+     "a10ce4072272b06e",
+     "d04584f008e7edfa",
+     "fd66b45c212c5949"
+    ],
+    "32": [
+     "0edc8e250242ccb4",
+     "6418487ea4dfbe28",
+     "b1ecc1386e3f3d19",
+     "f8d8118ad7e48ae7"
+    ],
+    "48": [
+     "37b0caa9f83e62c8",
+     "382957d765753206",
+     "e11ef359bedae3a5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f309b1d41dc374a1d8d733a881e4c5ff18704fb074d6120e788c4d7beab7f50c",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-tnk",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "143318f706ccc8bd",
+     "1fb0d6ca12bef458",
+     "4bcb52b4fb8944db",
+     "8b232b93e9a18a8d"
+    ],
+    "24": [
+     "0db83597b7f15535",
+     "26c9a5ec0566d5ef",
+     "2988eab50af25ecc",
+     "2f585cc405bb5610",
+     "35852910511e3162",
+     "403c6de97bc15653",
+     "40d014caf90a89f8",
+     "4b2b74e407f93ce7",
+     "4f7f7f75ec147ce2",
+     "611b9d4f068b4168",
+     "6b01d2dd99cfea04",
+     "6b51c1dacaf64d52",
+     "75298fc0ed77b552",
+     "7e3db8accedb9b0a",
+     "80646bed45eea68f",
+     "8e3fcf5836c83521",
+     "90aaa5d557fcb7dc",
+     "9c2213e2df108aec",
+     "a4974f7d1e26022a",
+     "a8e5e5ecca92ea5e",
+     "c1e74188f1c53e25",
+     "cb2e8fb57b24d847",
+     "e923796b1aa1dc40",
+     "fc7b01688b039755"
+    ],
+    "32": [
+     "c3989feda1e6ad06"
+    ],
+    "48": [
+     "1479d70f9b681e6a",
+     "8755543054c26b9d",
+     "8bb35b7a96c7290a",
+     "b7fd7e297cdab8f0",
+     "e46efdae341dbea6",
+     "eff08b241634da9b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "595b86d79e94181ea6d8513ea00f082153864d4c3d381302faf42df42f438623",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-deb",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0db849fc7ac4ac88",
+     "25b77f2fff74a3b6",
+     "8532178855eebcd1",
+     "95716eae0b347fa5",
+     "c9e0125d45722bdc",
+     "ce166818925b0a86"
+    ],
+    "24": [
+     "01e400c534c0baec",
+     "1014c3c9004d10dc",
+     "3f0490591b4481c2",
+     "4eb7cece631fc3eb",
+     "95f681b1670c1318",
+     "c197b4655b185fcb",
+     "cd35d65cfa2b52ae"
+    ],
+    "32": [
+     "16840e17308db215",
+     "49902c58ed7f5fb2",
+     "4b2304d8a473d687",
+     "4c6c788860907a86",
+     "b7da092b8623aad6",
+     "d2252d48872a8a6e"
+    ],
+    "48": [
+     "45cb5b877a75f0c3",
+     "77f311f153b8f3ae"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8f4c2b4fa5be745d0002f038014365a7233037eeb9a90b7a30aad047c7862c3e",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-ant",
+   "width": 48,
+   "height": 80,
+   "cells": {
+    "16": [
+     "1601037b7336bcb6",
+     "1fc34d3c1626db0f",
+     "4743a61597f22a39",
+     "6a4d39598fe39a3d",
+     "6ac0f3668be94d43",
+     "81c765b88353da81",
+     "9f55a4e530ab7745",
+     "aa841850f04bc19c",
+     "aaafc49a375f1ae2",
+     "aec35c212672c15c",
+     "d1eb041ab2cbb87b",
+     "d836fcdeb88c4e63",
+     "f167beff10b9b452",
+     "f38a9bb30a344f93",
+     "ffa11512e64665ec"
+    ],
+    "24": [
+     "10ab9331c03dcbff",
+     "1bba28e0e95f2702",
+     "1f91d03e167baba0",
+     "271e8935c25a425f",
+     "2cb59acda9391c75",
+     "4718958774d48b89",
+     "6e1bff871a5e4c21",
+     "7a9caf556a754ca2",
+     "7cdab64bb9ceba33",
+     "8b700ebfb6af9569",
+     "9eb6c1161f7dfc36",
+     "a983cebecd31f3f9",
+     "ab5b6e208f4b1070",
+     "b2daf2798aa8ba9b",
+     "b6e5fd1b6c5209e7",
+     "f174b5a8752b182b"
+    ],
+    "32": [
+     "1eff75e82dd80f9b",
+     "1f63138def311c29",
+     "2007bb23962dec08",
+     "28869807f2445728",
+     "2949d9e61f74813a",
+     "2dc30446197e1406",
+     "30eda939bd3e395e",
+     "344724748f0747f0",
+     "3b767f4679c2d32f",
+     "3ef8fb689e4ced17",
+     "4ce922389b5778fe",
+     "4fae2d93bdd5ad9e",
+     "50d77febd53b7dc8",
+     "5d913e5b893ef810",
+     "691fe079d1ecda32",
+     "6cdd1cec3d438ee8",
+     "6da8b35b35c8bd2c",
+     "6e238f40ba140ce2",
+     "7072d43ce937f88f",
+     "7bc6563f866864fe",
+     "884c1beefd5eb4ea",
+     "8b1f54e367d71b0b",
+     "8d47d3c51fe31805",
+     "8edaf8e701cb17e0",
+     "989fdfd2eb883748",
+     "9b6651bc1d29ac62",
+     "9ea8a7c250096d4d",
+     "a8697724cc6ae0a6",
+     "a957843b59472e93",
+     "b43ac2607ea54341",
+     "c1c1f940c9aa6fd7",
+     "c5c22b8f8fc87d16",
+     "ce73f68384956904",
+     "cef70eaa6a32ec6b",
+     "f06fd386b11ba617",
+     "fb6388f9a3df9a22"
+    ],
+    "48": [
+     "145029d8002612dd",
+     "54ebf888889d0564",
+     "7563131354b367e8",
+     "e5fa33fda4f22416"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "09fe8738f16e9f03cdf753a36e79bb18630cd7342a00e1f26fc8e0ec92b50ffb",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-ksk",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "5721f9cf828afe2b",
+     "7524d92dfba73844",
+     "a97c8c95a70e7cf8",
+     "d331c21b2310ad78",
+     "d497812ee6c42da5",
+     "e39e88e5c0b75c0a"
+    ],
+    "24": [
+     "1e0a9e44c18caf39",
+     "7214a05460519d72",
+     "7284f5ddfabd97da",
+     "8df61d70a83d6043",
+     "969cb7082e8ef111",
+     "98c38967c2e52954",
+     "c1ba263eb629aecd",
+     "c9ac28997fb18269",
+     "cc941054c25d5ff1",
+     "da0448f0b3121122",
+     "dedf0d39e868c5f4",
+     "fd7329240df6a049"
+    ],
+    "32": [
+     "0f4dc27efd686b9a",
+     "191633a0c15cff4b",
+     "1d832d8e90b5467f",
+     "834f4f2175203fcb"
+    ],
+    "48": [
+     "a766afd69642aabf",
+     "f6460043210cecdf",
+     "fba14fa6fdc6d8e1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "82ab8a80b9251d8a4c22725aafb3d39ad15a4e530d4f2f1a145443d10ee00555",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-rep",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0275112a3aff2f16",
+     "25396083d21f5285",
+     "2636ff115bbe1dfe",
+     "2735afb4b41b08dd",
+     "8d73d430bf350114",
+     "affa21c93dc48cc9"
+    ],
+    "24": [
+     "33c2b87193cf5ecb",
+     "34e2800881634abc",
+     "72c91493d2e5ac07",
+     "8d5948dcadd62574",
+     "cef4ce98994ff928",
+     "d77bb0fbfedf8b73",
+     "e3ad43fd255360f6",
+     "e6f1b354087417fc"
+    ],
+    "32": [
+     "13d90825b34c65f8",
+     "33655c657920ca51",
+     "434d1ca9ac1340fd",
+     "6335e35143b5765f",
+     "cb54e617ac5134de",
+     "e467e13d097e13c0"
+    ],
+    "48": [
+     "3adab28d0d09efef",
+     "b3e738455eced32f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ebc88b4a37a8824455ec487fdc757159fc77a69817f46b2d3a29ffcf8b64a056",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-trd",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1320a5f03d48b358",
+     "2b62cfd8a89a70f1",
+     "2f2d47f36eb875cc",
+     "6eaae5dacc6b3ad8",
+     "71a5f249056d4a8c",
+     "8ce434fdf619ebfb",
+     "d010ee43361adfd7",
+     "d1644ba87e2fe336"
+    ],
+    "24": [
+     "0154deb86b38ec7b",
+     "047a682a371588b5",
+     "0565d149dd9700b0",
+     "1d3289aaf4aa9dbb",
+     "3043db40ba802f0e",
+     "3857e133e5c1270e",
+     "38e8197e161b8628",
+     "39460f83591e0fb4",
+     "4c49810565356076",
+     "4fe03fc31539d6df",
+     "514d77dd22925d60",
+     "584eaf90168211c1",
+     "61ae9e1184e7a4ac",
+     "6c3824c7d17eee6c",
+     "7c95f0a47992d655",
+     "7d917f93be5276d6",
+     "89f99c999b1540ea",
+     "8ee32ff341333dd9",
+     "8f90e2d15f32b9b5",
+     "9dc30a541f94b632",
+     "a64b0e772c9ff0ad",
+     "a715e8d2dbb0cd97",
+     "b0ec7dee02c1224f",
+     "b133b8acf4f21d30",
+     "ba654ff2bd277a81",
+     "beb8f424c4d29659",
+     "c231463062baf177",
+     "c5e6d2b145056f61",
+     "d16f3c566fdb66c3",
+     "d5fa0252b057a7e7",
+     "d62ca4165b565323",
+     "d6a1fcbc9f1c00d4",
+     "dfc58292a19beb19",
+     "e64a958341ec17dc",
+     "f59ec4f4c97ad3eb"
+    ],
+    "32": [
+     "7f4c81c3acf2b824",
+     "d83b981d8c59c408"
+    ],
+    "48": [
+     "0b10295648f07c2f",
+     "0b1e56ea77ef5aa4",
+     "1ecbde9881c044fa",
+     "2846c37106163b7c",
+     "2c29dbd003f3f8f0",
+     "40e6c95613bd364a",
+     "5085d49ff7457a79",
+     "805ef8d3adea5e8f",
+     "82e8b6c104a08cde",
+     "83ca397895cd56dd",
+     "8dde46f1795948b0",
+     "e703a90b7f89ed24"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "20ed7c60efc3910140427ea7e3f1a48de6b571ef75d9626299b05f90fe8f70ad",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-mon",
+   "width": 48,
+   "height": 64,
+   "cells": {
+    "16": [
+     "082a89acbe95f8f8",
+     "099ac3579e2ae0e6",
+     "254edcb77fb1d944",
+     "2a5ed20e6e94490f",
+     "35dee423b32494f7",
+     "38e92fde65d5aeab",
+     "4d6fb09a3ac609ed",
+     "6755ba67c5231a7b",
+     "85daffab029724b4",
+     "8b7d6d71a9756f02",
+     "bd7f8725d427ee4c",
+     "f1ca662be21e1f54"
+    ],
+    "24": [
+     "02c1e64c4d4dadd1",
+     "1fd303a470564057",
+     "501a8a1fb1465dfa",
+     "68768ba7e2f2a37e",
+     "6cb8def434dcd98a",
+     "769e55ba9b6a35c1",
+     "95a99b57ee80934c",
+     "b73712d6e725c1c7",
+     "c1f48b7a19bf0527",
+     "c60d686322c29b8e",
+     "df89286e11faad54",
+     "eada9d6d5f27e5af"
+    ],
+    "32": [
+     "0289ab31a8b5a172",
+     "095738b1cc6bbd68",
+     "4089c3ace9d66449",
+     "5b93817b4b6f0bbb",
+     "810673bf4c85c9f8",
+     "9d055813dc922042",
+     "adc735e5d317fab4",
+     "b1352a3ea9969ade",
+     "b72c0d806793b950",
+     "e0751027069d2b8d",
+     "ed1d028147fe58e6",
+     "f61cbda5abec2b50"
+    ],
+    "48": [
+     "3f76645486457e11",
+     "8c6ffb04582355b8",
+     "b49ebdb0143907f7",
+     "eaeec0602cddb8e6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "56d9851d088cd7439956a1be1de41e6d352edc7ab43f25e83eaf3aa85749f218",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-bnc",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0a1c67b32680b43e",
+     "0cc54d894318b784",
+     "1499e362bbbfeb8f",
+     "50194c61d5b8a232",
+     "88aa59de99062945",
+     "9e715267fa8f109e"
+    ],
+    "24": [
+     "1903b8c1a91d8571",
+     "3b76f7aa6fbeba89",
+     "4eed19407b3168af",
+     "6cdb2c778723bfe8",
+     "85254dbcc738247b",
+     "c56baa15fc67bc2f",
+     "ebc51a8ec703e826",
+     "edbd9510289ea9f4"
+    ],
+    "32": [
+     "0ae78ae755c4c388",
+     "5a3db3c09c6f74eb",
+     "746750ba900312af",
+     "ab369f5b13c79b55",
+     "e09af45af8610098",
+     "e641f0dd49c119ee"
+    ],
+    "48": [
+     "76c2cd506fe0311b",
+     "d592572e306bd727"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7c0f7a01d7bcfb52826976840913ffb5f2803db842454e22eb82e5dcb5f76829",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-bin",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "9f75257d8d48bf98",
+     "a4492b6b48934c22",
+     "b54e7b2424011f12",
+     "caceb6443aabd07a"
+    ],
+    "24": [
+     "0454db0275ec0b5f",
+     "0577002e18cb0da7",
+     "2e31042bb3257c11",
+     "2e7e45f3885ba5b8",
+     "368fdc6c5aa6d6a1",
+     "4b17e8fba4a6a795",
+     "6000d54c77568723",
+     "618b12b9a1773211",
+     "78c9e33ff2bf601d",
+     "8814c4c62bd00eb3",
+     "8d804f37c36899c2",
+     "8ea1aabebe75af49",
+     "8f3c0c69f598825e",
+     "9e5368f461efeea7",
+     "a66bf0a5e59252e2",
+     "a7342d3061da0a10",
+     "afd1a4653bf17c2f",
+     "c60bef73f7fffc1d",
+     "c6c278872dc20cf2",
+     "d4e3fd471a93ba36",
+     "db8dae3f5e9bd9ed",
+     "e837bc80bc622418",
+     "e9776398883f356c",
+     "efe35535ccd7940d"
+    ],
+    "32": [
+     "faaf28113c185a12"
+    ],
+    "48": [
+     "5831a426c2e730ea",
+     "73c5a708b625cfaa",
+     "7d8c7c2f198e3a7d",
+     "84a0274028964f70",
+     "9d2b3f454f371b21",
+     "fd9d8e1f2ca4030c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "79b81ac2f46eeba62c87734004fe672546776d8c39c6e84cbe84b534c494abfd",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-gat",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0c464d42c734c9ad",
+     "2e7bd17ece46a196",
+     "3a45abd9d57240f5",
+     "a33a2f569c320096",
+     "dc5a0940f480be4b",
+     "e4eac421b2b3fd7d"
+    ],
+    "24": [
+     "1351a1803065f0ca",
+     "4f316ffeb34442a3",
+     "676f32d9b2395c7d",
+     "9116d703089ef15d",
+     "a001d1f8b0ab0834",
+     "a8d569ed9e2ed57c",
+     "ac6ea90b59e19d0f",
+     "fd5c42408fb00680"
+    ],
+    "32": [
+     "56bf15458863ba2c",
+     "7f6cef3d804aeae2",
+     "82052d901493d498",
+     "a3a85b9f6a331dea",
+     "a79a22020e9050dc",
+     "c92c22f13d5f8d62"
+    ],
+    "48": [
+     "79ddba4c2efb2296",
+     "ccb921bebb16513c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "880bd40909964f96274ef425c422bf544b4340a555b230a93ba99b8ef76a573f",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-sgn",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "09128306654f6fbc",
+     "4227d7ae952276c7",
+     "724c6e88f96102aa",
+     "8bd42d15452edfba",
+     "9991f602ad9b38fd",
+     "c2be305abcd9100a"
+    ],
+    "24": [
+     "00cd05b8e7938e74",
+     "2b0f605e0c60c79d",
+     "6619bf7ed65cbcec",
+     "941185170388dd34",
+     "9ed1f88f0d656b90",
+     "d30a2d669718cc6d",
+     "d42b8b2c775958fd",
+     "f9e1298cc8499a06"
+    ],
+    "32": [
+     "00581728ca179838",
+     "66763930cf37f748",
+     "7da61ef866e75f7b",
+     "8d6d62a4cd6c0561",
+     "d9791f67d66230c5",
+     "ddac7304879a0f04"
+    ],
+    "48": [
+     "4a5c916aa9ec563c",
+     "7eb66f2c21b6d04f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1ad93d8314d4f580c09948014c7f67531cc0e97d7cac78052e0f1038477777db",
+   "kind": "other",
+   "label": "sf_station/sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-flr",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "07a373d5b1f7ed52",
+     "19001a83b3825e3a",
+     "9fa9af49b803c4b0",
+     "b55c6c7789911b49",
+     "c7ba486474afd635",
+     "f06112c8f2d9bfc7"
+    ],
+    "24": [
+     "00f57e7cd98d42a9",
+     "2e4011c54c6532de",
+     "38de9d2ea13cf1aa",
+     "656befd0c9ca0293",
+     "8749984aa4ebf208",
+     "9382edc11e9c44e4",
+     "c39d4365bf7a5e5c",
+     "e61e22358e67564a"
+    ],
+    "32": [
+     "012a790dc890972a",
+     "3da11292d634441f",
+     "81eb1302ecb50553",
+     "ae7e62409ce43c40",
+     "b2d13cc0b5e55ec5",
+     "f1dac4f26b21ef26"
+    ],
+    "48": [
+     "0399a146a529e0e2",
+     "43d56af1e95ee989"
+    ]
+   }
+  }
+ ]
+}

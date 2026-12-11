@@ -1,0 +1,2712 @@
+{
+ "schema": "oprn-object-gate-owner-waiver/1",
+ "id": "owner-world-obj-wasteland-ruins-topoff-wl05-2026-12-11",
+ "owner": "구워도 되고 앞으로는 전부 오너 면제다 (2026-11-12 상시 면제 · world-balance Phase 3L top-off wasteland_ruins WL05 50종)",
+ "decidedAt": "2026-12-11",
+ "recordedBy": "world-balance-coordinator (owner standing waiver 2026-11-12)",
+ "contexts": [
+  "bundle",
+  "shared"
+ ],
+ "items": [
+  {
+   "pixelSha256": "465c39d9c50033aa9ed3557db357476f22c4585e21bf631859829fe7ca2dbae4",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-cnv-bgy",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "024fa5b7fdc3f987",
+     "0b52ce8cb7386ce5",
+     "151204199a17634b",
+     "3394a1e314a6448f",
+     "54ee1d3b927e6802",
+     "67fe6c444345a30a",
+     "c6e4ccc08368714a",
+     "d3c282192f00fe16"
+    ],
+    "24": [
+     "04b5beab057c40b0",
+     "0978393717852752",
+     "172554094aa95e4a",
+     "18a00c76df2e5ed0",
+     "240e698ae12676d2",
+     "38ceafdb51f93be7",
+     "3f040c9432e84a5f",
+     "40045a4d3fd54fbe",
+     "56893db7af8a42da",
+     "5ee7892b162fd8fd",
+     "61b16c47be84d77c",
+     "61fd6ab7757e969d",
+     "6e27608b2afb56dc",
+     "70ac2fe43fb3e128",
+     "778d62f38eac38d5",
+     "7ef525b5537d5fe8",
+     "82b872332500e6fa",
+     "879f98f695df17be",
+     "8962dbcc2ee37c6f",
+     "a0eca5f4295befba",
+     "a3274e0f633a6873",
+     "a7409fd8aefbd224",
+     "b7941cf8b0ad8321",
+     "ba45c48784295217",
+     "c48be790d40d6213",
+     "c4aef737df5bc732",
+     "caa8005da010318e",
+     "cb9f813618161fe2",
+     "e0c6217fe8fdbb04",
+     "ea0ea5590a1e3360",
+     "ebf57468aee1b543",
+     "edbe0afe6c5380f9",
+     "f1943fd15ace23d4",
+     "f94f3dff210fa657"
+    ],
+    "32": [
+     "87757aab022e9ce8",
+     "d53e30c96e5041a2"
+    ],
+    "48": [
+     "0cf461796b44ee77",
+     "11005819214f1564",
+     "145cb73f5dfe0f33",
+     "1f6816e9f902351c",
+     "252bfc40916885b9",
+     "3e2828d438fef5c7",
+     "5b474c89843e44cc",
+     "62afa7eca8539009",
+     "c483e6003cb0d7e3",
+     "e9527f009d154cd3",
+     "f08343fd9be5ab3d",
+     "fefc0bf9290bd763"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "437fd140890f8350702b5157a7dd0f9dc692935ea2871e3824d487d48e9c5d08",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-cnv-trk",
+   "width": 80,
+   "height": 48,
+   "cells": {
+    "16": [
+     "054dba437a012586",
+     "07decfeccc7c2383",
+     "0c58f8b161d38f75",
+     "233f9f91ec456f44",
+     "2b9ac2db80409ad4",
+     "4165e9b76179902f",
+     "53162e2e09558f4e",
+     "63759f3d862fdebd",
+     "6b0bca7e10e649a3",
+     "b37447248d95e5ae",
+     "c004e34cd8d72ca5",
+     "de7ac4c7e3a6b182",
+     "ee48ca3d1d2cdc19",
+     "f6f7f64fd496732f",
+     "fa3c9943690889c2"
+    ],
+    "24": [
+     "02c2cf2a262b26fa",
+     "0d201487b4c2d2aa",
+     "232b0b73c964172d",
+     "2f1385355859fc24",
+     "444320385cc5026d",
+     "53d203f4cd041f83",
+     "55dee57dfd8bb91e",
+     "5670c5fc5e368a62",
+     "61177eacb5a93dfc",
+     "619857d6ae7c6148",
+     "66e467fa2034e77d",
+     "6c842ca51b71ffe7",
+     "7af6360694423db6",
+     "7ccddaa0bf41ef53",
+     "8252a4aba3aa1947",
+     "8a61c861e4d93bf7",
+     "a0b4e8fdd171b3e9",
+     "a1cd6cc740966347",
+     "c670ff79947286bf",
+     "c767cc09965091e7",
+     "cb21f19cfb3c48c0",
+     "df7efc35b80b4fca",
+     "e26d087bd3ac2a92"
+    ],
+    "32": [
+     "067037a2d3cb5f49",
+     "0bdb459f44af3111",
+     "3cae670398ab564a",
+     "3cdfe0ea2a2674b0",
+     "4d7e0ebdf4c6cfbf",
+     "550a9cf24f48e03b",
+     "577a3ab9c3262a69",
+     "5b9e8ea0244bca3f",
+     "69bd0edd0f229676",
+     "7bde45c7e06fdf8d",
+     "7f8737a40e39d72e",
+     "80e646377963dc96",
+     "8b7640fe23db109b",
+     "8fb8dfa8182653fa",
+     "96fe61f02144dc35",
+     "9a6a18bcdc97f4e8",
+     "9c27ea5a5409f45e",
+     "ab396409023da8ab",
+     "acf6301de263819f",
+     "b644377d7ac55a32",
+     "b7ee9c3a979696bd",
+     "c02407be4530be50",
+     "c74cb142f4885014",
+     "c7651bce162cfa99",
+     "c7e04b058e5ff8ed",
+     "cc00b69a7fbc6ed8",
+     "d0a0841858393c36",
+     "d85e05bef8667dc4",
+     "d8ba87894f3882c5",
+     "e69eba01752d1569",
+     "eaa2df5f6bbeaf61",
+     "f157bebf40479ad8",
+     "f1aaae7e253ce712",
+     "f2b0e209b357f957",
+     "f418e3243324feed",
+     "fd1d2a85e32c08fe"
+    ],
+    "48": [
+     "09e9cd773a7d5ea9",
+     "872522fd2512d628",
+     "ad3b643087b87676",
+     "aea6afd9c86b68a3",
+     "c76739a97cd3eaa9",
+     "ead0132639a82cc8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "531068764c0b0fd8304a8e668a977adbd243b889c32accb52a01eb29435fbe48",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-cnv-mtr",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "8b048017885393a9",
+     "8e7777b1eafd5163",
+     "92184939156379fa",
+     "b823aaef083652f7",
+     "cbf3528e331f67aa",
+     "cc7b19f995bf2ea2"
+    ],
+    "24": [
+     "492df01323a45fbb",
+     "6ae417e95ad6e673",
+     "92313fd7f8d5be17",
+     "b8c483805fc58070",
+     "e90e341a503e2591",
+     "fad7a93a57d10050",
+     "fdbf0bf43fa29158"
+    ],
+    "32": [
+     "01da063e61cfacd8",
+     "7d197a7d47080cc6",
+     "8aef34986a85ba53",
+     "d0adc22c3513faea",
+     "d9d2923c7d96260c",
+     "f97da7978f189b56"
+    ],
+    "48": [
+     "3becc6b44726d93d",
+     "5b2e7e19c36407a6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d8e8c75fc3436fac65ab33008a221cb78ff7e2069b1977c72c251a36931ae144",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-cnv-fue",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "4bd95c4610b42233",
+     "53b23554884953d9",
+     "7c648e6894e2c76f",
+     "84ee5041e846171d",
+     "c2176f75b1a7275d",
+     "c7fb664fad366812",
+     "e9ab5af20bf24a9b",
+     "f313aa1f4de75f10",
+     "f8c0743a6a039e33"
+    ],
+    "24": [
+     "3f2049334639387b",
+     "40607622c26fd176",
+     "c3e385140f64df2e",
+     "fa47b030ec9ff894"
+    ],
+    "32": [
+     "05980e9d6a5a9b67",
+     "15268739866bb035",
+     "2f37eb5d03a1cc0e",
+     "398d0ab7fb3be715",
+     "3edfad340e9a5e4d",
+     "40ac1ade48c23637",
+     "486d75ae2802a136",
+     "67446fa3e3272fb2",
+     "6e983a64bc2c3e94",
+     "800103d273700dfa",
+     "9cdc959e4bdff46e",
+     "abfc1bc47c275f41",
+     "aec712c650b55565",
+     "b60719962175b57f",
+     "bfdf8d47c08eba86",
+     "c424054d39f10dee",
+     "c4deffd758f81370",
+     "c89fedb9e7046d56",
+     "d81943c1b3a13b98",
+     "db21301cf77e921a",
+     "dbc34e66b8a5cdee",
+     "dd95fdd9f6e59bec",
+     "e9247566c875c4c3",
+     "f43982b9227d9578"
+    ],
+    "48": [
+     "3019443ca083cf14"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0b96d5e98cd4b49b3fcc8fddb60192881d03e27c805f853619da2c8bfe369c0b",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-cnv-tir",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "123c1791ed542dba",
+     "14554689a344dcfc",
+     "3484d93d698e11b6",
+     "3de5c9a95e87a41c",
+     "a3ce4aa890d8289a",
+     "a7191961f05d4213"
+    ],
+    "24": [
+     "02788dad60c35a28",
+     "1974de2b692c4971",
+     "783bce2f42279dbd",
+     "7b7a8a439f68e2b8",
+     "81642e17209d7921",
+     "a4b5efead26722e3",
+     "bbc6fe7ee482f8b6",
+     "f8836f8ae5cb497c"
+    ],
+    "32": [
+     "105710a7b42776d3",
+     "5010b4b8ed82b179",
+     "518a407200178b8c",
+     "7ea94cb092280ad0",
+     "940e4e671712edc0",
+     "e5dd696b05a90e77"
+    ],
+    "48": [
+     "69a9be50291ae7cc",
+     "82219a5cfcc86fc6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "13a320c96b6d56ebc64acd4c461385c4b56c1ffc04d1ac1121b3d377d35d8ef4",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-cnv-eng",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "274ad9190bd240cb",
+     "5f30d1d6ac32b29a",
+     "6dcff487e696c249",
+     "be4e28c6f3e4d4a8",
+     "c5f517dc77592848",
+     "ffb789db2486860e"
+    ],
+    "24": [
+     "0129383b54efffe3",
+     "15a544a007e6e782",
+     "2d6c8b450c949ca6",
+     "368f32d7c238cfad",
+     "3e652ccb67e6afac",
+     "43925155afa301d1",
+     "483d606a88926dca",
+     "5e6a44edfb1ed6e1",
+     "8ebfda321a4e88b6",
+     "99c1659f7f81dafc",
+     "adead39d3eee5a9c",
+     "d9a80aeb284ccba3"
+    ],
+    "32": [
+     "20eca9f9c52521d0",
+     "4463eb7533c7eadf",
+     "ab62edef154dc681",
+     "ab6dff8ed7dfcbad"
+    ],
+    "48": [
+     "1a1d5ad6e9e1bd31",
+     "e8fadace1d21faee",
+     "f5d23c80d622b632"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a04632bcb2f772dfd0490c8e2be38cab1382ea72986e7c61fef020dd1234ce2f",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-cnv-wld",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "13f340a0393b5125",
+     "228c5cd18164b688",
+     "475af2267147352a",
+     "c27c2f9d79d063d9"
+    ],
+    "24": [
+     "055176d0f7c03fc4",
+     "0af94ef53ca20839",
+     "0bc3e893fb5d9f22",
+     "13cce67151b9279c",
+     "1e43bc78eb66114e",
+     "33abc8a6c9018776",
+     "3aeaacc1003fb12d",
+     "40820215af36e5e7",
+     "64c5dea12a14300e",
+     "68f746a194c89605",
+     "79196781d14df509",
+     "79f9bf64a17c91e9",
+     "826b9c1ba0ae883c",
+     "98beb3122cb5c5dc",
+     "b7eef61544c9986f",
+     "bad3f52a9c2d7dec",
+     "c80e33fa42c9bb72",
+     "c898573b58ed541a",
+     "cd46d831b5c7f0f7",
+     "d20a4479b62f58ad",
+     "e40ea621a6a4a50e",
+     "f26a27ccad5d0101"
+    ],
+    "32": [
+     "2c442da32f1afdb8"
+    ],
+    "48": [
+     "283bfaf3198abe5d",
+     "4bbc9e4209d19bbc",
+     "772f3dbb17a389dd",
+     "8b1b3d6e74352513",
+     "fa90cb828b12bc3f",
+     "fe6f3379bad21a20"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4c98a0cde479f71564bf77ec4bf5fe06eef3a4f770822f81e0c53c52f349711c",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-cnv-bar",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0152367d8e7ebde2",
+     "163e7a3dda7b5f23",
+     "1b7fe8f37bd0021e",
+     "52b6938acfbbea10",
+     "5631f4b8bec291a2",
+     "85687dd0fddb08fc"
+    ],
+    "24": [
+     "0234500d7a4c377f",
+     "0410acc6a5de28e3",
+     "237eb80b6b0feadc",
+     "4d308172c06c5b97",
+     "4f8ddf67640c36a2",
+     "6df0500c7f6e2850",
+     "c48f537d4869c6f2",
+     "e2787a0fc00c9edd"
+    ],
+    "32": [
+     "0d85d6ced5d53145",
+     "1a8719dd1c85ac9c",
+     "639b622b92718b76",
+     "7bd2ac6956451ed8",
+     "dd865b453464cc28",
+     "fc3b9d47d2a67114"
+    ],
+    "48": [
+     "b448c0832deac25b",
+     "db728c78404d783d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "558db712628e6ade814b6813418c603c98ae8b9a6c7652da5337eb0d7caf9885",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-cnv-sgn",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0bca13cc7ac2a5b5",
+     "1d05c8466881cf11",
+     "1d24b81d1c7a741d",
+     "57cbd8237e0e88da",
+     "7eddce7a5b833357",
+     "d427024e69515788"
+    ],
+    "24": [
+     "0ad5803237f2d2ee",
+     "3f6ba1cc3fb3fcc3",
+     "41aa7d4677ae329a",
+     "42d8b03330064484",
+     "4e4a4bfe8dcbe8bf",
+     "63bffe419672fa0c",
+     "697d03ac862010dc",
+     "76db4ef2505deea8",
+     "7e34f19e7df291b4",
+     "7f2e94f29f0d2e54",
+     "e2da77541c549bbc",
+     "f2627ac80e779c4a"
+    ],
+    "32": [
+     "0205908ae2760206",
+     "214105e3360d35f3",
+     "cbc42ebd2cf8a8c8",
+     "ea2b600a89eb6d4e"
+    ],
+    "48": [
+     "02d5b941cff8a3d3",
+     "3075db869c4646f2",
+     "d7677e6a3014525a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "dcf112041f3a05d4e0aaf8030a1fe0194369338f66b19611a1e56f5b41609166",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-cnv-oil",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "35cb6199b734eb74",
+     "3af7ef2421464757",
+     "56a6f540d7ca7044",
+     "701d79ddbf416ee4",
+     "c05c70876ad8d43a",
+     "e3be0cc14a34308d"
+    ],
+    "24": [
+     "0746b521504fe6a1",
+     "4d88d896167511d6",
+     "57bfa05fca378f4a",
+     "83751476a95e9d38",
+     "e304181094a6f9b0",
+     "f8c0b6b121c537fa",
+     "fc42aad6cfb1c2dd"
+    ],
+    "32": [
+     "64ca1e666983c8ca",
+     "7c930b0ff2b8e9d4",
+     "c6cab472e334b327",
+     "ca9a09bf87e00da2",
+     "ca9af8eb2a206d9b",
+     "ed6afea2df8e2ae1"
+    ],
+    "48": [
+     "6f10079530a8663c",
+     "e5e03b9c7a35e48e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "113827c3ae6872c6d00a5c61d382d0ecf1b4066e778107cd8fde8e525440888f",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-oas-wtr",
+   "width": 48,
+   "height": 64,
+   "cells": {
+    "16": [
+     "1dc339e511db1325",
+     "3568d8cdbe8f4693",
+     "35a5e1275771f29b",
+     "48de9a3707fc3099",
+     "5eed8f428ccf438c",
+     "66901d9fa915f77f",
+     "827df0349c0615a1",
+     "83fc81a28bc65e5a",
+     "84293d76893760c6",
+     "88793841794d0403",
+     "9e14aa0484d0a151",
+     "dcc879bed68afd31"
+    ],
+    "24": [
+     "0398c438bd5391c3",
+     "392c441ad2cb712f",
+     "538e2089b83c11cb",
+     "5d708a85707bb42b",
+     "602cdd85bf2a2930",
+     "70f255516ec3e0f9",
+     "7edc7759d3c21f7a",
+     "82768f3c5bb875e6",
+     "a7b91f668b51d1bb",
+     "b3de9e579b03e960",
+     "c67f4a17275e838e",
+     "e2cf354855aa1e0c"
+    ],
+    "32": [
+     "20807e454f3d20e9",
+     "3f170e61fb4d577c",
+     "73107ecf006a7136",
+     "76943df119483205",
+     "80bffc1eee45e8db",
+     "86b845dd3ee3efef",
+     "87fecfa27abe801b",
+     "a8390b5b34920e62",
+     "b1a957a107bc611f",
+     "bda8512e77dd5b39",
+     "dd2d1d702be6d3b6",
+     "e402c60f09a5abfd"
+    ],
+    "48": [
+     "1aadfd69ea4adfc2",
+     "5aab817ece5895ca",
+     "c802f8f0a77f28fb",
+     "f403a406bf61169f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1510969c983c13bbef25716f8126beaf23ebc64f5dd17e36a23567c9a2afbcb0",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-oas-wnd",
+   "width": 48,
+   "height": 80,
+   "cells": {
+    "16": [
+     "054786303858e058",
+     "0aacab1c828339e3",
+     "19392d677b271729",
+     "1d6a3325857b2d9d",
+     "1eda3d1839c25009",
+     "2e548e786bbb04ed",
+     "2ee6383985e791a2",
+     "3e6af65d6112dc51",
+     "5d03c3ae68e618d8",
+     "90ceac4bf81f7b9b",
+     "a26dbe8004095190",
+     "a3a6a3b14ce705d8",
+     "af95c0b989505baa",
+     "b7b19a8e3d2aa504",
+     "ef51f3110579d890"
+    ],
+    "24": [
+     "0972d60ccae95991",
+     "19342db8f3e9c865",
+     "1b04a9ce7df9c8f3",
+     "1be6b981d1f75667",
+     "41c767382a0e88a2",
+     "43c0683795d07fd7",
+     "633f12f866a2f91c",
+     "6aa2f84ad7f6e492",
+     "77f04d4fc0c02ebb",
+     "7eef27f1559d4dc5",
+     "9b002586b7f5e76e",
+     "9e846541c05c5b2b",
+     "b27b7d4db102496e",
+     "bb071737f3fd7d4c",
+     "cd9bf62e78277bef",
+     "f484dab876cd8c9e"
+    ],
+    "32": [
+     "03fd6557178bc42c",
+     "128db76bea742509",
+     "136bf2fdfa2db317",
+     "15b20515e8a9abf9",
+     "175c4c31697c5367",
+     "18274179fc89a987",
+     "1e4bf357a0c59869",
+     "2816339770a8fc4d",
+     "2d668411d20c6b67",
+     "3a1b6447faeec529",
+     "47553f609e063221",
+     "4a4e6cb67a39e400",
+     "5e5749591ed91eea",
+     "627479cc936c3dd9",
+     "644146ce3dc482ab",
+     "6506e3a2737a05c1",
+     "668ad36b11699a2f",
+     "73e42dd82f5827dd",
+     "78d38849663c49f6",
+     "811100aa467cdc63",
+     "8e02bd56b681038e",
+     "9cbbea977bdbb787",
+     "a50d0870b44160d5",
+     "afbbcbc2001db8f5",
+     "bcbc544257d7b256",
+     "bd84f27cbedbeef3",
+     "beaaddb2b276c838",
+     "bff05313252b885a",
+     "c3e9de8b37fbf930",
+     "c7ed946266a15113",
+     "d2e590dae6eb29d0",
+     "d531ab3781df24c7",
+     "db413db5b4a9338a",
+     "e4a9b57930aa01e9",
+     "ea44974756173f3b",
+     "fe06cdc5dc3b56f7"
+    ],
+    "48": [
+     "966d7927193aac24",
+     "999d6049f3bd6865",
+     "a720e800d3e6896e",
+     "dacc407878bcacf4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e8d66963e059da78d991cfac3810a09fe5be9d9ceec88127475bd17edac296e2",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-oas-sol",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "82f912fd7fc89ed2",
+     "862c50e006b63abc",
+     "c239b8ba628b7ada",
+     "f15ecca7af044f8a",
+     "f88ed1c81db450a7",
+     "fbdce70c35ee5159"
+    ],
+    "24": [
+     "2906efcbfb162731",
+     "2e0c3cfe5f6dd619",
+     "3eb550d65f8f1f77",
+     "4480e7698e34ea7b",
+     "50ef71c227e0e23e",
+     "7d1248796a9189b9",
+     "95fba257e25a6a13",
+     "e1937354157dc7bf"
+    ],
+    "32": [
+     "1019ae9ba20970ef",
+     "364f1006b57ce10d",
+     "52e88651e3922d78",
+     "783ba1a69fe40b31",
+     "bf428b0d56083c1b",
+     "d860cc69db9c9069"
+    ],
+    "48": [
+     "0f377b42d1374600",
+     "68e2cd296b2d237c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "55810484f68866d1974d14ad0204b19cc18015157ade49c494980e44ade6abe6",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-oas-grh",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "342b37d5b661d211",
+     "3d7ea9e2e4f959ea",
+     "86f9dcd380228afe",
+     "9cdd4cec354bc27d",
+     "da6b555f9b084965",
+     "e43cb6f27f81d29a",
+     "f0c18d9ccd7bc7a1",
+     "f54013cc0b42122a"
+    ],
+    "24": [
+     "04ae6bef893916f5",
+     "04c28df62aa9e619",
+     "0571a443a7249a5a",
+     "1626fbc018e3378e",
+     "215fadcc5d0211e8",
+     "30e45efd2735e284",
+     "3661c5c602d479fd",
+     "41968905311a9b39",
+     "476f9d67a67389ca",
+     "4fa482beb4504f4d",
+     "5c6cd09042acdd10",
+     "5df5a1234839aae2",
+     "5dfd6f1e0865cf0c",
+     "5e0050343b8f5530",
+     "6f38a410c571dbc8",
+     "772b2abcb3ffa7e3",
+     "7f0cab2b7cbb738e",
+     "815c8c5c66a1658a",
+     "8f276cbfa5ec10d9",
+     "9242888c9ff2c5a1",
+     "988248a596c39c54",
+     "aa9f65a5dffde501",
+     "c4d3b3261a7f4c41",
+     "cd58be11f2d74bc2",
+     "cf44efd9595bf8fd",
+     "cfa58175812dd02d",
+     "d55911b700fc154b",
+     "e294b0098a17cd95",
+     "e3a4463748da6fc4",
+     "edb68444df262d59",
+     "ee302455a77b27e1",
+     "f1122bfc9ad8e616",
+     "f13b18eea85aa9ff",
+     "f2a7439c211ea657",
+     "f2dd2919ebb56160",
+     "fe3f7a6447b9184d"
+    ],
+    "32": [
+     "5d70486370021d80",
+     "8d9f8541466aeaf5"
+    ],
+    "48": [
+     "2b8d781a40a2b161",
+     "40e68161bc189ca4",
+     "54f8bbae8fe3ea24",
+     "76481ea1175dc81e",
+     "80778b88adafa58c",
+     "97e8fcc8258c2df1",
+     "a294f119276ad001",
+     "a3036f72fd912fff",
+     "a701deb8931edbf1",
+     "bd51e2eff65a75e4",
+     "c8e0121da202c383",
+     "cdc5138568044e68"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0bc1b06854ce75144fe822127f93ee6f6b0bf6e5fe686963451a8c67c52e62f9",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-oas-cac",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "4b843aff741910e9",
+     "73db1ab0cc4859dc",
+     "768ce127eae6d48d",
+     "89e45d4ab5d081d9",
+     "acd9ae8add902598",
+     "f88d74c6c427bb64"
+    ],
+    "24": [
+     "01f8624b1b084747",
+     "322b07acb515d0f1",
+     "5364ad2b6a524e08",
+     "5bae8b6c9de1e27c",
+     "685a7918b68b9de1",
+     "6e249b839c863145",
+     "7c904c69a7efae41",
+     "98d3398b349dbec2",
+     "9b404dd8f8cbf0e6",
+     "9fc3a4204606ff5e",
+     "b6bb358266b5fdb0",
+     "fbc31c905e161b8b"
+    ],
+    "32": [
+     "18bd6df7ec7e450f",
+     "89e71a98e91ac477",
+     "cf7f48c1606a96a8",
+     "f37e14a1a546d542"
+    ],
+    "48": [
+     "1e99aed923f45685",
+     "47d5295944060466",
+     "59503686630a47bc"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f59e37f4fdd992f881bb2573a3e7e79bf3a2c6500b0b6a8d9addb5be67909a63",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-oas-tre",
+   "width": 64,
+   "height": 64,
+   "cells": {
+    "16": [
+     "16139641a6a7f306",
+     "25d610b03baae3d2",
+     "296176d424d3b674",
+     "3a786df645c68906",
+     "4c38bac99ef8936b",
+     "5cd479fa3a9dcec3",
+     "61561f2795d45329",
+     "67c069c3a6cd80ed",
+     "7ccf96d1bddcfd50",
+     "9c6625a86a11c496",
+     "b47f1b6ca973e2fe",
+     "d50b849ce39f58bc",
+     "f172ae06dc9a9c84",
+     "f3d65418d52a02d6",
+     "f7e4c57fdd709301",
+     "faf5c985e820e4b2"
+    ],
+    "24": [
+     "02ad172d5d375672",
+     "03c9bd109e49b958",
+     "090598c892c17145",
+     "0c5f8ce9e19fbe45",
+     "0c7f13a59be1ebad",
+     "0d3338aa019476c4",
+     "0e07ac56928c63c0",
+     "11e10336ea512638",
+     "172d0905321f24c7",
+     "17e0d0128cdf2184",
+     "297899b1be369f92",
+     "2b3469dae8564062",
+     "2cab5eb5b128288c",
+     "2d54c40c6b030aa3",
+     "2dea29d79a0cff2b",
+     "3681eb239c2ad3ed",
+     "3936c8ba07660230",
+     "3a360a6157d71689",
+     "40e5a0b853b2073f",
+     "427b5560b08964f5",
+     "52a0a5333108a3b2",
+     "56b2d6f76217db2b",
+     "5e6d8a70922d9d4c",
+     "5f4b42ebf7222c91",
+     "628ec5a40fdb0b1d",
+     "62d93fa51254d508",
+     "64925eeb706ca9f7",
+     "66f444056753b12e",
+     "687b0d3e6a0cc330",
+     "6b0b8d13f5afb85b",
+     "6fe7d05796927720",
+     "701c709283b0e592",
+     "73a1cd7a5821c403",
+     "75e5ca4c4c086dee",
+     "7dffe2e7feb85022",
+     "8b1dc0cdad47617c",
+     "8babf55db15d9190",
+     "8d5f5511f2cd7021",
+     "907128493588b88a",
+     "91763e02095d7062",
+     "97ab4654f031e51c",
+     "98278651e1344051",
+     "98bcf29486d8c88f",
+     "a8b62b3f58469f24",
+     "ad18f11e2ad974b7",
+     "bba8d85a17ba7e13",
+     "c86bd68f49904419",
+     "c9eae7860063171f",
+     "d2b4524af187a076",
+     "d91a82b894f849c6",
+     "e31fa6d2a1f3e823",
+     "ed751501f022894b",
+     "f37f0dc7f98cfe63",
+     "f7f12c07572bde05"
+    ],
+    "32": [
+     "6e5d8c945079c6a3",
+     "850f93ab5e51e6c4",
+     "a32018c01b828fbe",
+     "e77f214cac7b9c2e"
+    ],
+    "48": [
+     "050aa97f0ca5884d",
+     "2384cf760656651b",
+     "25139a0b631f3300",
+     "2a28ff8b67d7f281",
+     "2b7e15cdae3ca178",
+     "2bfe3f893038c86e",
+     "4337c4984191450a",
+     "52ea779b855a9afa",
+     "589affc70ff4860c",
+     "767a99ff64a7b6c3",
+     "7f410e17d63b8597",
+     "887f3d612ce474e0",
+     "9049353e5df49eca",
+     "b31fdf7449c30004",
+     "b3da153d0835fb28",
+     "b3ef2b7e2e926aa2",
+     "ba27cc48244dd109",
+     "bd09e771a195f4c9",
+     "c4cc20955e1a4a51",
+     "c76a7a121cb1e576",
+     "d5a3b75990f91ea7",
+     "e193675e419d0960",
+     "f137594ca754f5e6",
+     "fa4df6c7679308ba"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8c1e70acc6f693b4a66f87b5872be71a94d51d741e98afee768b66c2cdb6f425",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-oas-pmp",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "06c49fda8f848d04",
+     "1a95f8f306940cae",
+     "711837310a92bf98",
+     "8b283cddcad04651"
+    ],
+    "24": [
+     "0007f5ff7dd4e293",
+     "0b23a7d6c86690ad",
+     "0d6ce0bff72acd4b",
+     "26a3b013e56e5697",
+     "2ffc25a5200b4ac0",
+     "31284454b9dd9078",
+     "32fcd5d28dffd599",
+     "392b80d4b7548c73",
+     "57754dd7c371541d",
+     "78b9c8df66a548b1",
+     "8e32e8e9043a5354",
+     "9002e62e1182974e",
+     "95295b5ce9492315",
+     "960bad0f279451c0",
+     "9b1ff1642176deff",
+     "9d93dcc3887f6819",
+     "a67bc9d521313b7f",
+     "a7c1b3d9700b20f2",
+     "d484d076b093d82f",
+     "eaefd9f472de52ee",
+     "ef43e677d4118044",
+     "fcf4aba768c60759"
+    ],
+    "32": [
+     "24441e1cd11a5e49"
+    ],
+    "48": [
+     "0e67b7f6b852a3a1",
+     "4dd75da25516c81f",
+     "997a1ffc840b99fd",
+     "ae7802319f31c2dc",
+     "b06764a32e085e40",
+     "c10dcd4c45d72228"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "eb4d246a354b3b3d7b31b7b625fa823bb41b51bdb502c847652159f49f41b580",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-oas-dry",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "5dffe10ed1e9764e",
+     "74f6a98bda974d7a",
+     "8c50b3bf810fe695",
+     "9ca1cd45415b8fa6",
+     "a8d3b9a2f9b9b47a",
+     "c2ad79663ce2aa49"
+    ],
+    "24": [
+     "014397389fa51793",
+     "02520757ce4a83a0",
+     "1bed343df27ec2a7",
+     "2ff64e4e90de0df2",
+     "3352851e4abb009a",
+     "55b84cbf072286e1",
+     "81eb0200de3f5eb1",
+     "f25c7accdb2ae276"
+    ],
+    "32": [
+     "0cfc2568ffdceeec",
+     "abc1aee737979271",
+     "b1a57d7478c49849",
+     "bdc555673f300a4b",
+     "e04e9f95fc693593",
+     "fe227aa63e287a2d"
+    ],
+    "48": [
+     "2278b02eece8c1f6",
+     "feb67a7dcd606f8d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "fa7885d954d4e4bddb7c30ecc6fe899ad10a62b6987002f14ef39d5e720dfa9a",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-oas-bth",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "03f9c7d93ddd95b8",
+     "08666947aa8df29a",
+     "25339fb8bf4e4d43",
+     "71ced258bd637108",
+     "95d7d825744fa38b",
+     "9fe3b34116bb31bf",
+     "a90e20e4c4270bf6",
+     "f542af746c6ee6be",
+     "fc4c837298e096ea"
+    ],
+    "24": [
+     "1f0d9d2164715287",
+     "48b69bc2c4848db6",
+     "5c82c634e904c435",
+     "8c2622662bf67ddf"
+    ],
+    "32": [
+     "007296a72b9c6a0c",
+     "00f654c0d875117d",
+     "042b86e2f8b9ca59",
+     "0d2ad9c4e975e94a",
+     "1ca113d502711f72",
+     "2cfdcf629e59625a",
+     "32f6657e7aff773f",
+     "39741cc871f57401",
+     "3c1dbfea01e31619",
+     "4b276fe2968db1fc",
+     "654bd9de8f3f8be6",
+     "6b063e7fe92e643a",
+     "8f8afcb5906b708e",
+     "a64dec0d9085b03c",
+     "adc3cb27366e4fbc",
+     "b58c9f302ef74d60",
+     "b67227fdcc389ac3",
+     "c564a2d13ea5f9c1",
+     "c6473cb228635767",
+     "dd836b50d7ca52ea",
+     "ec2c94dca8b52f29",
+     "f73e79d6c0929d8b",
+     "f882f387351feaad",
+     "ffb99a51ad27c4ad"
+    ],
+    "48": [
+     "e7ac691a67f54369"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e65079a89f1c5c65f672f903a880f0b825b3ba77e645cd8dbd0727d8c36ac8e1",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-oas-pdl",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "04c7788459ea9aaa",
+     "374972eb37eb1080",
+     "5339e1a7a3726b55",
+     "8892e5df9f6313ba",
+     "e82687fe5a234206",
+     "f4853e92f5d2b171"
+    ],
+    "24": [
+     "505527c53ee9e5d0",
+     "52f5539a09acc8b6",
+     "558910872c7a39bd",
+     "744758eb126df705",
+     "8ef1ba0bc9990e8c",
+     "9e0558edcf9bd6f2",
+     "bfc760f105634c9c",
+     "eb419cfb6b314b9c"
+    ],
+    "32": [
+     "356bccc63d740c48",
+     "6780f2675c34aefa",
+     "bc5d40aa7a4a589d",
+     "c8f0c83ca7b70c32",
+     "d2342dacd05d0090",
+     "ef213ba0abed8a86"
+    ],
+    "48": [
+     "424f42616084f7ed",
+     "425e800bcefedc29"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "eb2b1c5c9e755ccc9b33827ff21b9da0f83571cfa2fa3e09ddf52631f683f9f2",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-rad-twr",
+   "width": 48,
+   "height": 80,
+   "cells": {
+    "16": [
+     "0c042659d457e8b4",
+     "12eb5268a40bd775",
+     "14d02b9afef4fa3b",
+     "19d78195161ea212",
+     "213f7f70f4842154",
+     "25b946fb853b258a",
+     "275971f86d8175cc",
+     "88972d41a1708e65",
+     "8fadfb0ada2f142d",
+     "a014dc69f4570a28",
+     "d5f9b3b436e18ba5",
+     "d60ee160b2a98ac0",
+     "d9dea4404df3a2ac",
+     "e70f0cf1ec2e93da",
+     "fc89682710a6afc1"
+    ],
+    "24": [
+     "079d9a88512137a2",
+     "0ba5bed82480703f",
+     "2bbb0be854b23026",
+     "324d0f898be45bd0",
+     "34b5718b66d98095",
+     "4ecb6ba9fe9e1ef2",
+     "6d8157f80f660b30",
+     "79fc8417730b692b",
+     "8b6fcdd87d9475e4",
+     "90dae7462bfdb5a8",
+     "adf1ada88c0b5bc4",
+     "d40de82dc26b3228",
+     "dd7dd13dbd43e2a4",
+     "df22d85690dc45d9",
+     "f0dea9bc50454455",
+     "f1ba7454d259bf01"
+    ],
+    "32": [
+     "018a18a6592df597",
+     "030477130ec40f3a",
+     "055d445c9099ea06",
+     "18709bb0c0aadce0",
+     "209a0593771ea415",
+     "362e893c97fec4da",
+     "38920ce81d43c0dd",
+     "40534dd9fba3b554",
+     "43b841ff48005996",
+     "4db7c28a26d1f974",
+     "54e6a2ef251addb5",
+     "55660cc22028405f",
+     "56ecb513af41221d",
+     "5b2bfa067406ac90",
+     "5bc15013ff7fcef7",
+     "5fecbcdb334cc5d4",
+     "640b2dc418d68bb2",
+     "65b563aeb5d8792b",
+     "7706718828ab1afe",
+     "86417195c84b0cb6",
+     "9e084d53bbaec715",
+     "a65e0e489d1c9c51",
+     "b362cc124914e3d0",
+     "b3ea25d259a966ac",
+     "b8438a68b61aa14b",
+     "c4ed7af476d68fad",
+     "c7a721eb81e12968",
+     "ca4e25bf1cd8ef43",
+     "cba8a51031ce101f",
+     "da0fcb8a7650ae1d",
+     "e92cf282dae9c3ab",
+     "efb1b868c99f69e0",
+     "f239788198953ef1",
+     "f619ca7d6a7123ca",
+     "f8cebb67326e5150",
+     "f9fefacfe6e7deb1"
+    ],
+    "48": [
+     "0c9240ca16bed0a6",
+     "10b787b07ffe7c24",
+     "18481a016a3ed176",
+     "9eefa885c1cc1c9b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d8e8885529bf59b741903ad09e9d7ba629f055117191a081e3a705303b3465c5",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-rad-dsk",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1051ad41322c733b",
+     "54c8b72166950fff",
+     "5974aad7c4bab8a4",
+     "858818a2890f2e25",
+     "ac601e4e6c6f2293",
+     "d8846ce2834626e4",
+     "e26606700181de5d",
+     "fc0ce938e5bb2a68"
+    ],
+    "24": [
+     "0290d0773fffe623",
+     "032a7f8ab0488ab3",
+     "08df681bf8879bec",
+     "0bcda1a85dc502bb",
+     "100f5ca470105829",
+     "12c701b2b2fda68d",
+     "1860197c22b2e9fc",
+     "193dc88719824106",
+     "1b9ccdb32db05538",
+     "339037dae1db03ef",
+     "34722ff51c68dd0f",
+     "3486d5b9627d0d8e",
+     "373bf5cdb4a96e46",
+     "3c8d692a0d90412c",
+     "4b6e259d8f852e51",
+     "643ff6953cf23b12",
+     "72c30f930874d8cd",
+     "734a9c60bc372782",
+     "7df4b980dd8498f1",
+     "9f2ca5ad65bb966a",
+     "a5897089a4e30359",
+     "a892b68607299541",
+     "a8a09a12c39b19e8",
+     "ab3757ce5b545333",
+     "adec0824512d3a41",
+     "be3db51f97fde1cc",
+     "c537294d920d4752",
+     "ced6933a6ae13d87",
+     "cf1be9eb24f9cf37",
+     "d52048ffe8ebcd0d",
+     "d817579f96b6b98d",
+     "e76209115eefcf25",
+     "ee5d34cc4ef08c89"
+    ],
+    "32": [
+     "24fbf038742be91c",
+     "5e87241f2cc413a3"
+    ],
+    "48": [
+     "0a21f02a035e60f4",
+     "0f3e996dbf3a3ba0",
+     "145f5a3d1443368b",
+     "36434b7a360d0f62",
+     "748597c08a390d5e",
+     "834ef9026900ca0b",
+     "972367d1d724cb85",
+     "99f12af588b3a178",
+     "ab8e50d9aa95face",
+     "b0a46f51c2291f5c",
+     "daac147c294a302e",
+     "e70dc16fdf84fad1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "145f95d04d3c485cb3f0c344133c933252db525c532411893ba9a15a4ad1dff9",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-rad-dsh",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "28bed4d90809d32c",
+     "3687943e3e4a3471",
+     "497590fa065aa5ce",
+     "4b62c6c9ae6514c6",
+     "7a2903150fb84fc9",
+     "8120e2c95ec342aa",
+     "afc5bab3c0b5161f",
+     "e0cf2455162eada3",
+     "e95823a68957ef9e"
+    ],
+    "24": [
+     "45bdfad502a4c90c",
+     "663107bdc01e5349",
+     "d30d8ae71da0091b",
+     "f48797ef9d0ea8c0"
+    ],
+    "32": [
+     "03a24638ebbab35e",
+     "0aaa23799ae9ada4",
+     "11e8d6b179493df5",
+     "19f8f4fef2a8292f",
+     "2a649956a0d288d2",
+     "2b40c0fb894635af",
+     "305fca5dcb723a07",
+     "33f97e5355b1858c",
+     "3f2d6857d70732e7",
+     "6ea0759ad4b1d321",
+     "74732cb21e1c7797",
+     "75036e5bc9ca916e",
+     "81afae85715dac83",
+     "81ccb9e68d67f3de",
+     "8bb53cd464a3bf6e",
+     "9ea7dc435d8792a1",
+     "b121a05ab754bd02",
+     "b35a2e45b0bad939",
+     "b9c30ddef97cc7ca",
+     "c9be073a7425e824",
+     "caa2925cdf3d34ed",
+     "d13f785794709fb0",
+     "fc0ff6eec3f638ad",
+     "ffbc2d601c0182a0"
+    ],
+    "48": [
+     "60af3a432a205a9b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0f55270e6b57ccd9a302a2137d2886b4fcaf4123ebfb7c25fe2e55a0753a5a8e",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-rad-gen",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "15dc9fdaac7e15d0",
+     "1dea163934a6b5df",
+     "29eafbf8498efaa8",
+     "8d1dd65a52f16ef9",
+     "a30f384c558a5ccf",
+     "b6dae9a8c02b4e28"
+    ],
+    "24": [
+     "0f12dc6ed784e8e9",
+     "34a87771c1d4209f",
+     "68611575a31b3bc4",
+     "787c142675e2affa",
+     "7b2a26bd541ab334",
+     "9eb5f7b7ba19c015",
+     "ac575cf89ed6f5ea",
+     "fca050e9d8c37538"
+    ],
+    "32": [
+     "010f318a4fd224a0",
+     "0c735ea340582423",
+     "4c6d32d87ef06a21",
+     "7e00cce548d12143",
+     "8067beeec6e935b4",
+     "9e74d5463ebe2eb1"
+    ],
+    "48": [
+     "5cea09b72cb02e20",
+     "fe6cfdb6b244ca8c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f90b1b7d00842d199873885c7da9d199fc49272e37b18c05e9adffef726b6eb9",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-rad-map",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "18bae8b0931f53c2",
+     "42d8dabc7b4e51ae",
+     "5c74ac8249c2bc45",
+     "650d23e424eef4a7",
+     "7c94ee3d51390ee2",
+     "c77cc079171d3bb3"
+    ],
+    "24": [
+     "025fa52c2d314d31",
+     "0becf50264a1ed4b",
+     "15c70aae6a3ffcfa",
+     "47f6b10df134740d",
+     "8f6afa3c81a7482d",
+     "9763f45bf3c8b951",
+     "d6a918a27f23da16",
+     "f4ac4bd35c9b7ea5"
+    ],
+    "32": [
+     "21e6570d061048f2",
+     "417ea45a81bdd971",
+     "7f69be0a796bd909",
+     "93ee3e9e12485549",
+     "b9a2d6260140ec2f",
+     "cdb3082d3487ec70"
+    ],
+    "48": [
+     "0e5d53193c13d9dc",
+     "37c5ab13819abe9f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "62b795d01912ff60de71ec31394679e133a81a7615cb01b24849f930c075edef",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-rad-bat",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "142be2df7762a0f2",
+     "3d64a70051d6b01e",
+     "b7f6eb60c13ab71d",
+     "ce030ec929f2cca1"
+    ],
+    "24": [
+     "0710b1c6a982c506",
+     "144240d7bf340ac6",
+     "196b29197268e06c",
+     "1d5b8574730b9800",
+     "381fb885c9364432",
+     "3fe4010182f0fddc",
+     "424397c5bbe1fa9e",
+     "4a0f0967a9c75616",
+     "5e39fc40e78a6111",
+     "7a11ce27af9f8dec",
+     "7c77035f37a8e722",
+     "8af0fc20d6e8b24e",
+     "a65a9f5438d26af7",
+     "ae1c1211bdebe360",
+     "b588cb5006e46989",
+     "bd217374a03b6a9d",
+     "cd59012133f7fa96",
+     "d9b553da187b2aec",
+     "de41876a120319aa",
+     "e34a8dcf8023c982",
+     "e50e534c8d3046a0",
+     "eb7cd42d7d301150",
+     "ed648c5a6b1a5bbd",
+     "edd0b33a71e2eb1d"
+    ],
+    "32": [
+     "7b38b8c8a4835b49"
+    ],
+    "48": [
+     "1bed86a6a3865832",
+     "27a970a2a30f2ffd",
+     "37172c1e61ccef30",
+     "900f37734ac51f9a",
+     "b4f5d0209ea2fd36",
+     "c5f3b2394bce1327"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c1480f14a0c4127d9858bfedb1f00f147fabbe3799bc160d5ff44deefdab9015",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-rad-spk",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "21e536b4b002f9e4",
+     "3a132b8469a314ef",
+     "5e177ac78f95d5bc",
+     "9234f1475bb33616",
+     "b3b0775795596f65",
+     "b5d12f25f8e5f797",
+     "ba60279ab1d0db0b",
+     "da5dc383db4933e6"
+    ],
+    "24": [
+     "01b5020e853628a0",
+     "02fdeae4a98c49bc",
+     "080aa26aa4c19460",
+     "0c1431cb5557116e",
+     "0d88796352cbd86f",
+     "1e57f205bf3d077b",
+     "25c3d3c78e0d2b5b",
+     "2de9d37ddfc0a35b",
+     "32e26b89d39164c3",
+     "39e60149dd20a626",
+     "3b1eca2921cb720b",
+     "4ecba078706f61fa",
+     "5358b26593b399bd",
+     "55225ba16679b4d2",
+     "5c63111f873d7b5c",
+     "5d187097346de065",
+     "612a63c9ee60747b",
+     "636c9a532fc7376f",
+     "688420cf47a6759c",
+     "6acd3b90ce0b92a1",
+     "7df3510e60649510",
+     "82ca26cbca2ba2e3",
+     "8530898313a4059f",
+     "98063058fdc6ee39",
+     "9afd6839b872fee8",
+     "a132619467347686",
+     "a1a9c28c64251ca4",
+     "a44fae795099b106",
+     "a93a251761beeb94",
+     "cd36ba238210c9b1",
+     "ce2c37a67d34b81b",
+     "da5f9e922a6a2a4c",
+     "f77f283eb9e6885b",
+     "fd38a711ca8d226a",
+     "ffc663d8ed50e9c1"
+    ],
+    "32": [
+     "0082ab69ae6106e2",
+     "7085748197469433"
+    ],
+    "48": [
+     "293d0c2e5c54658c",
+     "29972604ba5dbe29",
+     "3a5bbb70ded01b63",
+     "3cbe55ca42b21785",
+     "7b2e4ef8dc64f8d9",
+     "904956abeea0e7cd",
+     "bcf9f51e04db9342",
+     "d1f20f4a285de88c",
+     "d476b9c027cdd6a3",
+     "dd501b6f9fbfa1da",
+     "e58ede7514c91b48",
+     "ffa152b2d33be3de"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a657e49f0d088933ec3a3f24b31fd0cd5714de8593552c66c1c94a1e14b148e3",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-rad-rec",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1631a8ad7d4798f0",
+     "4417b8bb7d94eb8d",
+     "7f0a8de3dc375983",
+     "91a3007fb4440afa",
+     "99f65526440b16bb",
+     "a2be85d10156bd89"
+    ],
+    "24": [
+     "01fbdf6a63dfb263",
+     "104256942be8fe31",
+     "4c90f6868aa51e13",
+     "58af5df72f7ef3b0",
+     "78e191f92e8c3c62",
+     "89454d73931988d1",
+     "8fe9c3ae97f4b79e",
+     "a55f9ac04cb9a5b5",
+     "c57af6754d24aa69",
+     "d48886b041deca9d",
+     "df3a626ac3bc7cae",
+     "edc373cd64f3b8e9"
+    ],
+    "32": [
+     "4c574cfdf22c63b5",
+     "522f1f731bf6cad7",
+     "7d7248d62a331abf",
+     "9028f779693489a2"
+    ],
+    "48": [
+     "8009b6abfdddd5e0",
+     "a2134a79479bb932",
+     "b150bc1cf6e2ee48"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "789466327e01ade2e02f222d8ed66e4072fcafe0a6735d2de9d89c395b0847b1",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-rad-mon",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "6524ff09f8d78acc",
+     "82fa3567736dc4c1",
+     "a7e6036facdc3be2",
+     "d7488d65bfe7d1fb"
+    ],
+    "24": [
+     "0123295a14c1420d",
+     "06f5ce302ebd229c",
+     "1af92d1299f2c998",
+     "4c20907d7abc35de",
+     "5bc2f5612abd4464",
+     "698a98ce6075fa31",
+     "74b4632a8c52dbc5",
+     "781a663b1eee14e7",
+     "7927c20755b288ee",
+     "7a72c68c48c70b3c",
+     "7cb265f93bafd294",
+     "8f51d8e0e34dc891",
+     "9b83a1e79b3c7746",
+     "9d26f1f6ee5474c9",
+     "a69fc71f0ff70b6d",
+     "c57840f227b49a5d",
+     "ca3674e7b2cfebff",
+     "d44bc454f7ee83fb",
+     "d498173259aea0c3",
+     "dab95762614bc08c",
+     "de1d6e85b5cc1271",
+     "e2cdccf99007d870",
+     "e9a2e134f88aa1db",
+     "f53cf699669c8364"
+    ],
+    "32": [
+     "3b0f9fa0b55a00a9"
+    ],
+    "48": [
+     "21b39ce4b6068551",
+     "230f49be990dc910",
+     "3a3d55f034b56a7f",
+     "5df594e373d136bf",
+     "96096e13d6aa9b97",
+     "a0dc897a778a8a9f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7a65f2a0983ee18d44714089599666f368378598239240fe793d050f08ed7bd2",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-rad-wir",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2053c6f8f0a75175",
+     "34dbbb0cc1a0e55f",
+     "a972274edc5d5ade",
+     "bc92c87ea635a2fc",
+     "e5f5eda391951757",
+     "fdd4e723f2f9a716"
+    ],
+    "24": [
+     "037b2259d5c23b93",
+     "43de8a69d5a4b173",
+     "7fecf5e8f726e427",
+     "9660f184a7362d8b",
+     "bbe555d7bdef453a"
+    ],
+    "32": [
+     "3e47d00ccc9c302c",
+     "67710af599f85738",
+     "76d3b6898c0b0949",
+     "9200dfb41f114825",
+     "d527bd8f87a2f82b",
+     "ef66e314982347e7"
+    ],
+    "48": [
+     "21839fd57b32199d",
+     "cde661d8b8b4a079"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "aa2768bbdbce71a5c7abca13c3bcab7ff7734c1dfa2fdaac5ab671699235ca98",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-arn-cge",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "17ba8458c862d187",
+     "41941f6fd1c8e24d",
+     "52f3696c1acff189",
+     "68591afa96d74e0f",
+     "849c0fd99a79f292",
+     "8d936e9b85cf61e1",
+     "b95d83ccc1dcdb26",
+     "bba8bce3493bad9b",
+     "cd4dc1f145e7a5ea"
+    ],
+    "24": [
+     "6d7cb176498d1e94",
+     "b1974074fd8c2076",
+     "cc50c16f19e4b8f7",
+     "e3a66f0af51829b0"
+    ],
+    "32": [
+     "1ba7cf7342e1512f",
+     "1d255a4494682d02",
+     "1fe9c46a03773ea8",
+     "31ff78d1e8b49469",
+     "374a1b78dffde75b",
+     "3f760feb2813c86c",
+     "50c87f57f1c933f7",
+     "56c882b1aa88bb9d",
+     "67980dde8fe03448",
+     "6cc6b93771a1cae0",
+     "7958a4e69c22da07",
+     "7ea4c366abb36f0a",
+     "839c7bc5086cfb3c",
+     "8582b7c3b4ee7093",
+     "8fb297cfd207b55d",
+     "91b51ac56f3eb163",
+     "94b51a095280aab8",
+     "9af26d1bc7288b71",
+     "9fdabdbce365752e",
+     "cfe332547445aeea",
+     "d12988bf5bd3d42b",
+     "e8c8449ccf00ce91",
+     "f1f6e24c3d515b6a",
+     "f5b5729a2cc78d9f"
+    ],
+    "48": [
+     "ab518e890c720f69"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3e0459b905bc4c78e74da7d7293cc7ee01cda4e0d9da73b09cf429697acbe180",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-arn-brz",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "3fe17076260dec68",
+     "5ee232cd7114aa38",
+     "951e553f529b43c4",
+     "b08fa26b40c75150",
+     "e235df51a164c487",
+     "edac73e3db21ffbe"
+    ],
+    "24": [
+     "02a5866a9778e549",
+     "03310b9fdc7ddeb1",
+     "06c0090803789f81",
+     "3c07257fba584df2",
+     "7e106fb723cec6a6",
+     "90c93f7f1da341aa",
+     "a30d8a23fc7af8f3",
+     "bbc0ab67e9e8f571",
+     "bf07af7264214eb5",
+     "e21429ae986ae48e",
+     "e7e86aa9052feadd",
+     "f8aba55f44580461"
+    ],
+    "32": [
+     "044b707b277ca0a7",
+     "9e60eab7e4a4ac21",
+     "b1953be56780b2e2",
+     "e8b969c8c34e88e9"
+    ],
+    "48": [
+     "4e19fe679588e285",
+     "8b4512b1c49aca3e",
+     "f593593ab61a5e8e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "12f2483bdc554589a717541c9eaf20ddc7d683734e12322488a0664f840454e8",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-arn-thr",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "2c06df1303d59652",
+     "49946ca2dd46c169",
+     "4f1b1a83d6988c40",
+     "664fc08b64399082",
+     "6ab9cfb5e1fe9125",
+     "959ad8f3b4571301",
+     "aea2a32d768327c1",
+     "eae51f3b56a5a434",
+     "f62af0dc23ac8389"
+    ],
+    "24": [
+     "169b86a66eb2ef00",
+     "22eb663c54331de7",
+     "ccf06577bcb25f48",
+     "d8e82c02b732eb60"
+    ],
+    "32": [
+     "0b724ab9464be90f",
+     "234191c4f52928ae",
+     "28a8a90d20989dd5",
+     "2ca53a8441b66456",
+     "34c71fe2cbd2f840",
+     "39f9bb92f04cc178",
+     "4088ecfa3270ab9b",
+     "4c05e3e304d87b0c",
+     "4e3069dc352d5f79",
+     "4ea74fa31784e99c",
+     "4f6579265f1f9f56",
+     "51675de28e565f6d",
+     "5b9d46b327b3e8c6",
+     "60bfba8664a263a2",
+     "6643d0703811c2d5",
+     "6db645983d4e414c",
+     "75479b7e054624cf",
+     "ac890b8349702548",
+     "b18b1c357d935b3c",
+     "b94a0a9eef22fc00",
+     "c32d2e244f084bbf",
+     "eba3a626322d90e9",
+     "f2ab3243a4083fb5",
+     "f3d9f7a071925017"
+    ],
+    "48": [
+     "4e555e1d9ea2e06f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "246e12216bb231701c241581a24b5511719b37f77cd33ea93d83b09cb85d93d9",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-arn-rck",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3810333c587ab31a",
+     "6f728be180e0152a",
+     "779147933e0be67b",
+     "93996da79fdeb156"
+    ],
+    "24": [
+     "05e91e1c7490f45e",
+     "1a7baf0da0a36c07",
+     "2bfed3bd159efb0b",
+     "2c262a91f37f1ae3",
+     "3447c8d47b239b18",
+     "36f9c6c8d391979e",
+     "400ca9eb41763fc5",
+     "467e40d0b3ac60e2",
+     "49403c83ced691ec",
+     "4d92f54b35ab4850",
+     "7f1b166641434e52",
+     "88f1d6a67e307666",
+     "9e9035a3d0f59911",
+     "a42bdff69d7fb643",
+     "a7a50ee497bde168",
+     "a8319a46f31e005b",
+     "b0211a243c9e1763",
+     "c1048d9232c7396d",
+     "c6a3d82b7e2900f4",
+     "df4f7898cfb6fb55",
+     "e152818958264d4c",
+     "e28fd22fbf5df390",
+     "e64f3c7c4506ae83"
+    ],
+    "32": [
+     "0886caed4c4aea17"
+    ],
+    "48": [
+     "11c0b72c2c96f013",
+     "2b7e5b2c39922dc5",
+     "8c0e9d495203227b",
+     "aa63604c085246e7",
+     "cb82f57fda1fb906",
+     "ecba431760a9b9a4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1859d7a8642c838c16bf5ef087eb0b9eeac5e2888a502ae18c0c01a39d8a891d",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-arn-gon",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "3346110cefee2469",
+     "3fbe10035c0c31cc",
+     "55d1a3c8fd3485ea",
+     "6665b748b5b2e334",
+     "810982389c5fe3cd",
+     "d4a7ccdf06304acd"
+    ],
+    "24": [
+     "36ad92e7bc9e5b01",
+     "4a18adeace864260",
+     "5aa654bf13262bee",
+     "638474fcd32b2033",
+     "708ae5669fa9e73b",
+     "8d44dacf0a6e7a20",
+     "a4cc07572967749f",
+     "c3ea07d239a12f2b",
+     "dffa4e221e5e48d3",
+     "ecacf3adcbbc0007",
+     "f051209c4f9b4cec",
+     "fa7cf10f26d17d23"
+    ],
+    "32": [
+     "0380228e38476acf",
+     "1123b14e57d638c0",
+     "21e6e3da4a215252",
+     "2382b2a2981f2cc3"
+    ],
+    "48": [
+     "4f390c49113cb1cf",
+     "4f5fd312b64232e1",
+     "837fa80e90e72832"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "cc4b1cd0e68c5b0b625d3412c299141d90fe58adf4a531743607dfd655144442",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-arn-blc",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "11caf80a94e8bab0",
+     "5ab4b430ce4ffc85",
+     "5de89c9697deaaa1",
+     "80692da04fea1a40",
+     "80f30cbc775f61e4",
+     "bf0a614cdd8b6d86",
+     "c5010af1a89899a6",
+     "e013dac7c10b4c30"
+    ],
+    "24": [
+     "0c07690a6e196842",
+     "10289831ad4730b4",
+     "107e6f75045656e8",
+     "14d32efacb10c132",
+     "157756df3a4378a0",
+     "1f0482df6caf3b65",
+     "243ada7b88693410",
+     "3a3e262aa8b69806",
+     "4184a1629cbc897e",
+     "4b17abf318b41442",
+     "59d7c0639044120e",
+     "5c278607fb2826df",
+     "67065ec25a81b981",
+     "6fab022bf7849ed4",
+     "948ede2c79014f28",
+     "94cc0d30a0b32bf4",
+     "952688f8a8e6fa18",
+     "963bfda1835265bf",
+     "9a731d24cc37625e",
+     "a1fab9807bda5ecc",
+     "a23821d899061f61",
+     "a41fdf33c202b39a",
+     "ac30fba27c066c6d",
+     "b1b667bddf76ee48",
+     "bb3cbdeb57216cbb",
+     "c71aa4709a357577",
+     "cc5566c4950762b1",
+     "ce6b7885248b9157",
+     "ce6db12c7c791242",
+     "d7b205cd85943af6",
+     "db4192d04ee084a7",
+     "de8058e7523a1f06",
+     "e0425de8a1b435ec",
+     "eaca48b80cf5e3e0",
+     "f2ed60ece80061a7",
+     "fbcb7b1e3fe6f15b"
+    ],
+    "32": [
+     "1ddb52826848d5ac",
+     "6e36b6980cf09a1b"
+    ],
+    "48": [
+     "1cb917469ef3d124",
+     "2872d0208ef297f3",
+     "469b797c1ede62f2",
+     "5757f9be230e9ad4",
+     "67bcb03436a7d34e",
+     "82bd0227a15c4ad4",
+     "9e0ee5155dcd804d",
+     "a64f9d68f090402e",
+     "ba2bea213374b143",
+     "d16b3eb56c2d9a37",
+     "d7ddfbe3f444847f",
+     "e313ecf1f93209f8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c1e711bfdc25030a996aef394ecce67bfd5c7322eddd77e955c846749d4ada1d",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-arn-tot",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "24fb13a268381e26",
+     "30d1cd1fd5cf986a",
+     "3188715889562e27",
+     "3fadb9d6e55dfad6",
+     "58569e6f602ee672",
+     "6565cebf9a715f28",
+     "72044a829a094fa1",
+     "aee94cf58c96989f"
+    ],
+    "24": [
+     "0de2e89bb08cb2b0",
+     "1034ea93ae18c7c0",
+     "1229b692a32a6feb",
+     "17dc9099c23f366d",
+     "1a810712ae4ee3f0",
+     "1afb694ab9289efa",
+     "2908b8a495f813f3",
+     "29c4265b23a3cc82",
+     "2c36cf05ed33efce",
+     "37826856e57ce2a7",
+     "434b5438ce7ebb31",
+     "45575a966e8b1690",
+     "4e1e3d7c90f9e9ce",
+     "521c589ac3a51242",
+     "53809cc34e8b9fb2",
+     "5f5babd67bd053e0",
+     "69e643c80eab5a84",
+     "766e40ea6a9881b2",
+     "8e93e4069177b2e5",
+     "a17112b9c6d0fb45",
+     "a5e06a05556c29c9",
+     "abf0907e84907e4b",
+     "b365fb1ceefe481b",
+     "b9f4c2c3d6cc95f5",
+     "bb7eac75f660cd61",
+     "bc87efa8df0a46a9",
+     "c55789ebd0335c8a",
+     "c7daf0643a1ebef3",
+     "d4154de0f8bb91a4",
+     "d73e19ac7d25d8be",
+     "dc8f6e535be16fe0",
+     "ef7fcb3c2d75cf71",
+     "f43e0d66bb763328",
+     "fb5513a4b09d65c6",
+     "fe54547f61b8e736",
+     "ff7f9bbba2358209"
+    ],
+    "32": [
+     "a7931f144ea19481",
+     "e37ecb2b2ab28a37"
+    ],
+    "48": [
+     "19df05a8ae234f20",
+     "273e15f62f4a0ff3",
+     "415c081143071a60",
+     "4c6afc22da150840",
+     "8a4a1b9cf606e694",
+     "9118a656286ac587",
+     "9d0fc1316feba296",
+     "9f50a77081b12779",
+     "afa6b9e6c27b90f3",
+     "c5fe085d189de145",
+     "cd71c77926bf7146",
+     "de9a9d65837002e0"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d9c0eb4a430598d415eedaf42496f35f8fa786bb179f3ab3ae9211e2af83a433",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-arn-bth",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1212ca172d4199c2",
+     "63c0f177eef7e149",
+     "88b65ac9729b3d99",
+     "c7ca0d55ac59b068",
+     "d8edce43d7883de1",
+     "ff237424ede745a8"
+    ],
+    "24": [
+     "22b387efa930b405",
+     "475ca7439bedaf34",
+     "539dc73a6b632f60",
+     "82a40553072379dd",
+     "9749c418e2c3cf34",
+     "b7266f0ed92fcbcd",
+     "e786655576d1f575"
+    ],
+    "32": [
+     "0ca0ca9d602d2755",
+     "2f8f6b8d6e7a4ad2",
+     "8dbb706760ed849b",
+     "cf5896b0f9e97ba5",
+     "ec1e623776527e3c",
+     "ed85e3952ae1fc27"
+    ],
+    "48": [
+     "1cbb509cb1332525",
+     "37b0914642e9ad68"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2e4c6ea6e7277797098276fcc4a01ab2f0cfac083a869ccf6cd671799c171c83",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-arn-lgt",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "04d192736664fcb0",
+     "2ff23cf4f477251b",
+     "31faaa104ba76a30",
+     "4072d77aa9189b25",
+     "522dbd6513244307",
+     "710e1538d4de9de5",
+     "7e9193a73bfcd109",
+     "9b93488db48cc9f5"
+    ],
+    "24": [
+     "2ac6d9187511bbfd",
+     "2cd71a467e944c88",
+     "2dc00c69e136b944",
+     "33d9ba699411ac8a",
+     "3a05b83485d2bb05",
+     "4dbf696aecfaa151",
+     "5f851c2f379ab51a",
+     "67d1bad1625631b6",
+     "6cf77927cedf25d0",
+     "702a0e2b6018a63b",
+     "72bb9354a0a2e24b",
+     "7ad5bbb2459d800d",
+     "7e96da84f08911d5",
+     "7ea0e8a26721de9f",
+     "805d20ea98c755e5",
+     "858e6bf56dca03e4",
+     "9457b4d61d067455",
+     "9a19e7b6933425a7",
+     "9df6592dd9dfc53d",
+     "9f83790a2fbc2e59",
+     "a477249defea45bd",
+     "ab6d03fa4174128f",
+     "ad50b0a28e0df6b8",
+     "b178c5f9108dc43a",
+     "b859ee018b0769fe",
+     "b97aa7d887ca57ff",
+     "be4ba56c484bb6b3",
+     "c81b4ed38186def8",
+     "cb9827d6236124ca",
+     "d2befacf3855658e",
+     "d4614a0380b22692",
+     "d8bf379d0fd9c11b",
+     "e6cae992bde2db4c",
+     "f504ef18295e9c2a"
+    ],
+    "32": [
+     "228722ff5836baa4",
+     "f5e714bdc76b405a"
+    ],
+    "48": [
+     "10e93070f10d4299",
+     "3d39d42d491c7594",
+     "440c6bb82daadb30",
+     "56c2e9d45eb78d6b",
+     "70ad2be475b68c5b",
+     "836176a2bc29c4d9",
+     "8f10be8c901282f8",
+     "96009c0939d084f5",
+     "96e4c0e91ba219cb",
+     "a4f808364be3184d",
+     "b2b566cd01765c96",
+     "e6cb80ef628044f7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "dc1bbeffa3188f8b176d597be2a077265acb6a1845b231c01129a14607780791",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-arn-mrk",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "065f62585e3760dd",
+     "2240015e9422ccad",
+     "4c6145871ba67f61",
+     "4e9cfa1195880e06",
+     "5a455b23612c4a50",
+     "8ad996d0c699800f",
+     "93d98170730e544f",
+     "aeae8454a54b2cf2",
+     "b4d9adf30d93e9b0",
+     "c8d40fd8f14f773e",
+     "e5807d3d467a243d",
+     "ecaf51e55be2d61c"
+    ],
+    "24": [
+     "22f110dd77114bb0",
+     "265f77a0b6e8099f",
+     "350d34a20d307ab0",
+     "48242c47a6736f29",
+     "4995964f373ac36a",
+     "4ed97fcd2f589f63",
+     "7419bb0f05b7f952",
+     "7780187e0212d4ec",
+     "7d9c39d7386cfc37",
+     "9034f260085d1bb0",
+     "ae2905deeb7a6637",
+     "bd18d0e03a12f4f3",
+     "c6d8ea96e9c4a047",
+     "d8542459209451b4",
+     "db6b5f1018e021b8",
+     "ddcc32413d05cd81",
+     "ebeebedb7349faa7",
+     "fa6f142f2410eaf5"
+    ],
+    "32": [
+     "0c7adda248491850",
+     "2b97b64c07c399ea",
+     "2d10a628716be76d",
+     "2d42b99dc70b7149",
+     "3a79fc408d75d39f",
+     "3e0846a1db1011e5",
+     "47de3f81cb286133",
+     "a94fdb254bf9c6b5"
+    ],
+    "48": [
+     "087c529919aa20e2",
+     "1fc99f467a8c72aa",
+     "2eba3fb8d39e0ace",
+     "36d25c2bccfd7b9f",
+     "69b7dce917fb707d",
+     "9384868ef7e1c1f2"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "05f3ec813060025a53f2375a1e5a16a7eda273ca150e9e29e9786653b33f993c",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-bnk-bar",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "314adcf68a6e0a3b",
+     "39c29e7919c389f1",
+     "4288af136448e2ff",
+     "668594e962b80f83",
+     "ba47612ce2a443fa",
+     "c61ffe3f386cfa16",
+     "ebf7ff595f000b51",
+     "f58b3b6e51a000fe"
+    ],
+    "24": [
+     "0649664c9f0f1c08",
+     "120b7b316fa2aff5",
+     "1688b2811eb43456",
+     "1d1c9fdbf50d9868",
+     "1d2b3e6eb49dd4f9",
+     "2179894c5b5a0237",
+     "22b9fd545cd640a1",
+     "37cdf05a14399a11",
+     "3cd3904336e1a7a5",
+     "405ec25f17476192",
+     "4313df279cb69984",
+     "5bd71f41ca156be0",
+     "5d781d11a0fce033",
+     "62ff381beef4b357",
+     "6f5158c032d177a0",
+     "7b624c1c41432597",
+     "80fb4894082b4474",
+     "89397547dabfd71e",
+     "991bc16dce00be95",
+     "9af7a215bddd2d85",
+     "9cff8955dd1183a3",
+     "9dcc7931273c10b0",
+     "a458d1e27c0ef39f",
+     "b20d54f57ca6c577",
+     "b31139fa1d9e5453",
+     "b326a6208c3ea5e4",
+     "b686cf9b8e933511",
+     "c6a1ccf6b43e59e7",
+     "d19d64e4781736e0",
+     "d2e13940f276bbe5",
+     "dca45fb31b2762e4",
+     "dfcc642040e25432",
+     "ec3c691fa4eb2e89",
+     "fbd863f728a5957e"
+    ],
+    "32": [
+     "24eb350638870b24",
+     "e165f6a024139ce2"
+    ],
+    "48": [
+     "0e5091903eb88da3",
+     "47c9520eec641c8b",
+     "4bdcc7d9f8d7840c",
+     "5404cc5ea4c986a7",
+     "561debd50f797e82",
+     "5e66585ebd33e008",
+     "728c75fa72acdca7",
+     "74e69b9d5e72aef2",
+     "7692c6c785f2b452",
+     "8aab56582959953d",
+     "96146c3a9a896b16",
+     "f4b0e99d4a5ade43"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "42d1a0afaa7efbd85356a0148a790df2127797fcda586247898887268295018e",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-bnk-dor",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "06c95731e40b761d",
+     "24d8a6fbbe86096d",
+     "31d02495f0438828",
+     "497479db8594d694",
+     "834f6672c7de6a5a",
+     "8e5f01a51b7a327f",
+     "c18e82515ebed6c1",
+     "d8bd535e0f7fa82f",
+     "dab8bead0f019f6e"
+    ],
+    "24": [
+     "060f35a234f30d0b",
+     "705df8a9388b1279",
+     "b0ad15ac51bcc79d",
+     "cf635c518834802f"
+    ],
+    "32": [
+     "285243985be745d2",
+     "2bfb98abfc98c770",
+     "2f60971acc044456",
+     "34bdc5da8238aa5b",
+     "42cb437236706d19",
+     "46371759b59a0590",
+     "4e0ab7b63ae7bfc8",
+     "71a3e38d4bfee66e",
+     "7449e7a55dddd729",
+     "8671df68688dd357",
+     "86af0c462fcdddaa",
+     "905de0d9f0fbabe4",
+     "911bb9dd93254acb",
+     "9962079790c979db",
+     "a49ba460b6bc1712",
+     "ab1c500fc85422f3",
+     "cd1fe76e33843cd2",
+     "d9b3b05591cd51c1",
+     "daac435cce3d93e0",
+     "e36df291b1147fe2",
+     "e710d0cbf5e6bca7",
+     "e815ab9218818f9c",
+     "e9f16b40b4acbc44",
+     "f1816df93824c51b"
+    ],
+    "48": [
+     "b31865e970c43010"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c102429439e47566da9d68a5b087a62b483ef54515f48aaf78a87fb9f1857792",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-bnk-med",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "237a59ec00e3f389",
+     "457f5145acc177a9",
+     "7c3a2d252daf44bb",
+     "a70e5bae3cbf445a",
+     "be3566ceee67ace9",
+     "ef803dd75c956a50"
+    ],
+    "24": [
+     "683250c8aa93a5fb",
+     "84b5b59f4d6a8aef",
+     "88005842f4c3d62b",
+     "8f8d555639d0d818",
+     "b8b0762e0adc8117",
+     "c8b3c3f6e3262e58",
+     "e008f6c000df1a08",
+     "fb3913ccb90823b4"
+    ],
+    "32": [
+     "04e73ba5b1c6183c",
+     "0f0ef1add9ab43e0",
+     "2e984b7280862bad",
+     "4a1f9d758fa849f3",
+     "d72550a7fc85cb91",
+     "f28ca3ed2deaf2ec"
+    ],
+    "48": [
+     "004b4b9d07225842",
+     "f080e960bf537bd1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "381295ffa2c9762d481179b384f194e502810660a80b8678c18f8e13f2531c12",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-bnk-trd",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "32568b22a1842e69",
+     "65624be793f7eda4",
+     "851206f031eb588e",
+     "bb5c061cb84efc3e",
+     "c8bef8c6b32de38d",
+     "e72325b522d59f25"
+    ],
+    "24": [
+     "2651e4ceb9c442a9",
+     "40fb364b716c7f32",
+     "4988b90d596f3623",
+     "5425c690e117fb8b",
+     "5b45c753066c2089",
+     "7c2a204273c6aad9",
+     "d642026b2c852c49",
+     "e00a2fc23ffcb51a"
+    ],
+    "32": [
+     "2ac858d992d93ffa",
+     "4de81c81e11e9847",
+     "6a2ecc708f681c79",
+     "6bf46adc089eadcd",
+     "a27fb49dc2de14c2",
+     "a2e3aaf3fb085c1c"
+    ],
+    "48": [
+     "b7d2d678ece127fa",
+     "d2d250ccfb07c8ea"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2f8c576fbd8fe107d9b43dba443012cc1f9ec6830cc7af31ac56663867e025b6",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-bnk-fir",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0f38515b43769489",
+     "211d7dd5d64907f9",
+     "45bd8c51236bcc95",
+     "66b60299144bf620"
+    ],
+    "24": [
+     "08d2ecb8f061dbae",
+     "0a71b6a95f3d9a09",
+     "0d7caa6704a65ea6",
+     "110a0e83387e4610",
+     "14cb3b9da8764eff",
+     "1bdcd8fc3b98440f",
+     "2c785132eeef3347",
+     "2e6cf4d8a2f025bd",
+     "344064f686fd815f",
+     "34a46e2b6d95a073",
+     "3e7be7c776d4de0f",
+     "48f291f5383438e7",
+     "4fc63128b6c1492f",
+     "5935681c57a92ba7",
+     "5ddbb93c62e9c42b",
+     "5fb8efdf7a7c90da",
+     "85831d6ff29c99bf",
+     "93cb4b418c3995d3",
+     "9b71ce0b0d8953b0",
+     "cd8414ebbb20932d",
+     "d3b96170707a6ba3",
+     "ecab5813c141b83b",
+     "faf653c0c0c385ef"
+    ],
+    "32": [
+     "a0eeae651b81a867"
+    ],
+    "48": [
+     "62a49836f71a71be",
+     "94abda1246e60023",
+     "a1aa57bdea691224",
+     "e9bf2548c38974d8",
+     "f8da7055dd8fe611",
+     "ff8224b87d3803a7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f9f3f89d1cb7cb50d5b9b8420ce7cc3a001567a44bc5a196453806710f623e5a",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-bnk-bed",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "31570e63198a18bf",
+     "3c75a03f25631922",
+     "44f94440cb1128a0",
+     "63d6c8a8df2d8b01",
+     "8c174581f49b6ca6",
+     "a2f02309a525119b",
+     "b4b266df3d138179",
+     "e271322fa6bce33b",
+     "e5985a29dd6f1dd7"
+    ],
+    "24": [
+     "3e61e3758a969b73",
+     "ab6b8b42d07af21d",
+     "e8efdba999575ba6",
+     "f36c47c93e4ac67d"
+    ],
+    "32": [
+     "0279c3c8d1875dbf",
+     "18398899f27b17bb",
+     "18a74265ec7dc015",
+     "1dd58e9a55bd4748",
+     "23e74d9cdd26533f",
+     "2612f12194fa6431",
+     "2ff55c475b061bbc",
+     "3e3446a7ab02764e",
+     "43aa97267073e505",
+     "50d33e867036676a",
+     "69987775db949cfa",
+     "70345fcd4e4da858",
+     "741f5699323532fb",
+     "88104593ea9e1404",
+     "99c2987c8687f3cf",
+     "9cde1a70d67573a7",
+     "a64fed74bdfad37c",
+     "ae6a605b7e7644c8",
+     "b9311acb6ac81bf7",
+     "bcc1fd14f8c93cd5",
+     "e1466609aee55f08",
+     "ee2eeaeebe1e614c",
+     "f34707775d5766e8",
+     "f3a9da19bbd67166"
+    ],
+    "48": [
+     "7fc7519f02c58fb4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "10164adecb9bcfa314fbab6a9d15f39e547b9b6001de027e6bd4020164d6ab46",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-bnk-lkr",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "2008a383794ad039",
+     "465b441c027c8f52",
+     "6a2d9f335591ed0c",
+     "715d3d9d8fee1756",
+     "93565e91d67bf2d1",
+     "f46d49b59478661b"
+    ],
+    "24": [
+     "12bed1e638e1cfa6",
+     "1ab623bcd52c47f6",
+     "1ef9ba9693ab4c04",
+     "22abe5ee84774f48",
+     "258ded04f64330db",
+     "2c4851ae990b4759",
+     "403cab53f7e762ed",
+     "652ce2f2b4de425d",
+     "6963c8586b4622ec",
+     "70874dc38683515f",
+     "b891db54b36302e6",
+     "c686b2ec25a1219e"
+    ],
+    "32": [
+     "a2eb0764dec28fe4",
+     "b55e4c79c09a4333",
+     "ce33d220b53ac9c2",
+     "ef49bf201bbeec12"
+    ],
+    "48": [
+     "1b1f58b2c9740629",
+     "48de22fb8c3cf791",
+     "5bbb579d6a613306"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "fffbd740a87ed0678ec97749d96d0ec4d404bcf8f6841d3ce4968ad9604ee95f",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-bnk-fil",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "16b36dfc72cd2a14",
+     "3fabc28de0534439",
+     "a829568a32f9f9c5",
+     "c72d06f067a436f4",
+     "e04bc27a6ab22ed8",
+     "e186268cccf4c351"
+    ],
+    "24": [
+     "1bde8688f2f9ca7e",
+     "3691ea2cf394ff4d",
+     "7a91b73f29f9fa83",
+     "7b831929e070b642",
+     "89d743bab5725157",
+     "a783f91dbd696c90",
+     "b1e4d9e15bb4a624",
+     "bd4c133990c55524"
+    ],
+    "32": [
+     "4c0fdf8f07e7fb56",
+     "5561013d9732492f",
+     "5cbbf2a0675223a3",
+     "81468990f20cae26",
+     "8eb7ceeaa09adae1",
+     "ffa75f88f35bca70"
+    ],
+    "48": [
+     "95515c0280fb0614",
+     "e45b5861d96c0531"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "01f44ef3ab50d68e0baf2128b425eabc9448c3a10cd5ea8d99f6778be6f79435",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-bnk-bnt",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1cf19a2f9e973dab",
+     "1f219d728123769a",
+     "388f8f564a59ea66",
+     "3fdf88b5a01430c0",
+     "55296e3c173c8308",
+     "ec1ec94929fc49db"
+    ],
+    "24": [
+     "0fe1e896de613eff",
+     "5415ed50731803dc",
+     "8989f872e6e03d60",
+     "9fd9aceb219be8fa",
+     "adb35869dd383ed3",
+     "d88e9ecc675ee5b1",
+     "dfae847c338b963d",
+     "e4cd7605b423c653"
+    ],
+    "32": [
+     "321de8a16e00616f",
+     "433661f373fd6f58",
+     "515bfcf707e55694",
+     "7564d7ec90ceeca2",
+     "81b3ef8281d4e122",
+     "9ffed703534eac44"
+    ],
+    "48": [
+     "4c31e844590f29cb",
+     "7b34b05eda37353a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7012719c31b7be166a17486bdf1f946552691ce963a159fce5eaad73229ad6af",
+   "kind": "other",
+   "label": "wasteland_ruins/wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-bnk-rug",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0722c356a5679033",
+     "362dbd79e316c563",
+     "69523138628c559f",
+     "7b21eb11b84658f5",
+     "cef242e503808a42",
+     "cffbaaeaecc44610"
+    ],
+    "24": [
+     "0ab18dd0d6dfd5c8",
+     "1d7b5bf49c3da9e0",
+     "3753171a97ed9c77",
+     "73846f9e1e97e9f4",
+     "898bd6f7f4f7277b",
+     "91f7fdd57e9ef1aa",
+     "bec9e0fa63708ef4",
+     "cc8af77e4aa66bb1"
+    ],
+    "32": [
+     "0307e04c9a1892ff",
+     "1993af6a8e7813e1",
+     "2a9725cfb325ef20",
+     "2cb4078b8f94c58c",
+     "e5469d6f1fd956e0",
+     "f97bbd186491ffc2"
+    ],
+    "48": [
+     "3c8bed76a95552a8",
+     "f2737965dd9a37ed"
+    ]
+   }
+  }
+ ]
+}

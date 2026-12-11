@@ -1,0 +1,1130 @@
+{
+ "schema": "oprn-object-gate-owner-waiver/1",
+ "id": "owner-world-obj-murim-wuxia-topoff-mu04-2026-12-11",
+ "owner": "구워도 되고 앞으로는 전부 오너 면제다 (2026-11-12 상시 면제 · world-balance Phase 3L top-off murim_wuxia MU04 20종)",
+ "decidedAt": "2026-12-11",
+ "recordedBy": "world-balance-coordinator (owner standing waiver 2026-11-12)",
+ "contexts": [
+  "bundle",
+  "shared"
+ ],
+ "items": [
+  {
+   "pixelSha256": "1bac6e223478d1e2f62091814e57f8c28e506446a26a64eaa2367ecfcf8a893e",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-frg-kil",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "08ba8b8e6195c365",
+     "0967da5aeeb1e696",
+     "4689584c7633b8dd",
+     "6cc0f84152cecd6e",
+     "71faec04a79279b2",
+     "9cb80e58127587c9",
+     "b1c1b176b135bc9f",
+     "f15266e86b44157a",
+     "ff9a5fe189040e9c"
+    ],
+    "24": [
+     "0e1508aa3ddd32a8",
+     "37c264f50d4bf773",
+     "3f8e3c6286f6d87a",
+     "3fc71f170dd86108"
+    ],
+    "32": [
+     "1146fbc32c54bcea",
+     "137b59695f07075d",
+     "2d31803f0b112175",
+     "3229b4b9df2956f5",
+     "397c82b266a7c0c6",
+     "467bd8cbe88b4972",
+     "49ab22d5e4d6c852",
+     "4a45157b0509f86a",
+     "5498077241c6f16d",
+     "55e7df3a7b6eabb5",
+     "8092eccae9249680",
+     "80d0d47f3d303316",
+     "854622ae3e91800d",
+     "866d15010dacf1eb",
+     "a05e2ba2fe02bb41",
+     "a282a24c5e0ab452",
+     "ba8654fd25751126",
+     "c7de52983bf7d32a",
+     "c9b1205f1a507909",
+     "c9b86195a7d034e7",
+     "d18f7dc8aadba936",
+     "e0cff7bae08463b8",
+     "f06e01ce909f6c75",
+     "f2c818d993dce645"
+    ],
+    "48": [
+     "7025df45d33e3765"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "59552b94dbb100f8ffecde495e6c7808719daac000b052fc647de3c8ebf46142",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-frg-rck",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0d5655472903c686",
+     "193198ffc41984d0",
+     "1d63adff41091cc0",
+     "5c83e4ac87adf94d",
+     "b7fedb2ac6a7ed35",
+     "e4adf46c5d9ed138",
+     "edd51637a76afa33",
+     "f24dd6a9577060f9",
+     "fff40497372aa957"
+    ],
+    "24": [
+     "40f1924dd54743d6",
+     "69805d7a7c70e658",
+     "8de257247b935b0b",
+     "a6ad026ca3d54881"
+    ],
+    "32": [
+     "0b8c8ebfbb0c101d",
+     "11a086d31ca54d54",
+     "1b318acd45214625",
+     "1b62c4315176361f",
+     "242c8196d67267f5",
+     "25080a95831197cf",
+     "316339d6343bbbcf",
+     "38b98199ebc23bde",
+     "3d93329a3bfc6bb9",
+     "4ea58250871a1723",
+     "59debaf86a69d4d0",
+     "5dcb21baa80c80fe",
+     "6163056dba3f0a27",
+     "67eb6bbc97a7e7ae",
+     "7770a6c538a9727b",
+     "7ec52b77329f86f5",
+     "89c5ab260cd10ecd",
+     "8b938170ad6e9c12",
+     "972ce0f3949e4b20",
+     "abe826d48a83065c",
+     "c56e560621132a61",
+     "d322ebebe7be7a96",
+     "d9e13c57b4a6a55d",
+     "ebb4a5bca824da17"
+    ],
+    "48": [
+     "5097ddff5b593d03"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7da7c4f27016075b730cc1e629c220cac775c3a63af5310e898d7f0df03b355d",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-frg-anv",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "00132547d42f6ef5",
+     "b45a5004e5beda92",
+     "e51c160e89d05fcd",
+     "f2bc03c57b764b12"
+    ],
+    "24": [
+     "0337b1a36197a70a",
+     "2de00a0b0d11b1e0",
+     "37df68c89dea3c46",
+     "39d1349eabeb9cd8",
+     "3cff25f024f01757",
+     "3ff448f1ef4b80f2",
+     "4b22775167c4f004",
+     "569d859078a3b95b",
+     "69f0412b00753407",
+     "7c643899268f3fce",
+     "7d3d065be9778b58",
+     "7eee2d243d64f3e0",
+     "8d1e4d2f85fb0955",
+     "8deed0907f1ea20f",
+     "90f00fb6dbd1bd69",
+     "a4ca0016d2e44e26",
+     "b2311b91943908e6",
+     "b957ae8fa3529eb4",
+     "bca4ae02692aa1cd",
+     "e1212aece8bfa1fc",
+     "e75935b4ef670353",
+     "f0ecc6f53f99f04f",
+     "f23dc18d26f75a7c"
+    ],
+    "32": [
+     "398607eaff2ee5fd"
+    ],
+    "48": [
+     "268ee6aca7bcf873",
+     "2c3a26de7f943444",
+     "3d48d79c710c1450",
+     "7f16e0d542477b23",
+     "a5fd9a1f5c2ba086",
+     "a7b7bb3477458aa2"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "70fe07f71af21f905e98478f5c91f94623d3e7e723a3cb3f7a0031b394af20dd",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-frg-swd",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1c74d320213c1576",
+     "204b541666e25253",
+     "246fd9fa9091c591",
+     "6c4973585377c958",
+     "9fd945619d3dc7f7",
+     "b5df39c16410b6a7"
+    ],
+    "24": [
+     "0d8849ee5aa22ce4",
+     "3e312760e18bc117",
+     "4adfeb9263c1eded",
+     "4f0ee3801d95e1fb",
+     "5649b9698e646c54",
+     "87c8b182a74d7496",
+     "933a47e152d2a7ac",
+     "b26815573c377c41",
+     "b9edc4ce3132c400",
+     "f73cdde2b82d6b4a"
+    ],
+    "32": [
+     "253001edb186205a",
+     "984fcd883531ac4c",
+     "cab0875c05d9c3fc",
+     "caeb2e1a21f2bd62"
+    ],
+    "48": [
+     "198c4ffd835485ee",
+     "476f733beb04f794",
+     "eebcc0684f32d9c5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "430824ea5f32f220c4cc5f05fdc535bdc953fc0fc1a7f530ba4f4c4c18373116",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-frg-drm",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "001a1504fbd4ea09",
+     "035290a4db8c559b",
+     "1507f6e7f795863b",
+     "69d09e94a822087f",
+     "9b400edec59605ba",
+     "b61d1bf0dd2ed0fb",
+     "be7c9b876ef9f035",
+     "c85eef4509f0c7ff",
+     "f37720a39616a706"
+    ],
+    "24": [
+     "01ac3797fcd84ac4",
+     "4fa810386340960c",
+     "6d3e7aaf5cc08104",
+     "fd2bf6d36a0a0434"
+    ],
+    "32": [
+     "0b31a26034c6a65f",
+     "10a35feb8c0e7a17",
+     "36cc837558ce0e6c",
+     "49108349f89da2ac",
+     "5245ac484f38c645",
+     "531774b8b0eecd67",
+     "5c2ca4b59090861d",
+     "64e4c844a57124bb",
+     "68e94b308944e69b",
+     "6a1f286b828b1b14",
+     "6b7a732f23ba8674",
+     "83627b14450726ca",
+     "88cc64c44f702845",
+     "92adf6ed18318351",
+     "aa6a421e00eab9ae",
+     "aaee700206fca495",
+     "b7822c8e0546b8f0",
+     "c52a1bb67eef4375",
+     "c598189614a8286c",
+     "cbb4d316392572d8",
+     "e111bd9bfc4d5189",
+     "e73c7aaa9525bfd5",
+     "f20a4f80bfd47009",
+     "fa962a579d2c671e"
+    ],
+    "48": [
+     "ba9703a409685d93"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "cf1954071340baae02a5c06d2f5a22cc53806c2431ca831ae0e10dc325cad496",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-frg-bnr",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "0d20e3ea00030bbc",
+     "37823bf4a4094eaf",
+     "38a7cd265b242fc3",
+     "4cdc2e80007ac328",
+     "665872a39fd2fbba",
+     "7ffd35e9e81442f8",
+     "ae628e2769488472",
+     "e88fe8cee3c1b3c8"
+    ],
+    "24": [
+     "013adb46be875825",
+     "07ba53a067c906c7",
+     "0e8dcd794c78c843",
+     "157d5e537d7490bd",
+     "248808fe81ce0dc5",
+     "265a71cee439e1f2",
+     "27ce25f2309b140a",
+     "2ff00c433666d0d0",
+     "382c04bca1d7562a",
+     "39e277a3009e5c04",
+     "3a5ac7b83d84b0c1",
+     "471a5e53c3d797b0",
+     "4ccb48f09d42e00c",
+     "612a8d92fb2875a2",
+     "653d771467009a7b",
+     "6a9eccfe9c9fa4ec",
+     "80bb2df063178421",
+     "86774bfec51aeea0",
+     "8fd888b1cef3c94d",
+     "921f44bd4f9899ae",
+     "9d274afc932a1739",
+     "9f1d2f94cbd2b37e",
+     "a4e6132744abcd1f",
+     "a5532e1b3eae59f4",
+     "a7bac36571d4881f",
+     "afc349b6b1c53a65",
+     "bb294f5419d460c7",
+     "c470270ba211b299",
+     "c580aff6c56d0641",
+     "db865151aa113261",
+     "e26c4419ff03ce42",
+     "ec3e505b013413c7",
+     "f24614087ecb34c7",
+     "f76db097db7f2240"
+    ],
+    "32": [
+     "baf91caa1537cd31",
+     "fa456f5770725c3f"
+    ],
+    "48": [
+     "1037feb1240b9128",
+     "42cd772de4bf5efa",
+     "474ff504cb76e7b0",
+     "644319d85716156d",
+     "67939edbfc1415d4",
+     "7d757069c3375931",
+     "9ef811ffac5ee723",
+     "b8b62175fe7044e5",
+     "c0c3c8ae7b6393d4",
+     "c6208e09202e2665",
+     "d03f8b57cff270a6",
+     "d4786f1ff4dbd8d5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7693e0316b6bf930edd864156c3ec348c98e33ee6d3e7b49cf349570a92b674b",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-frg-stl",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "2bf2dd2583419add",
+     "3026da3c65b3e04a",
+     "4f257284690c5ea7",
+     "6d96abf7c5c03493",
+     "94ca4ea0aed87766",
+     "c1e02ad79e14c92b",
+     "cf9503ea5b85c842",
+     "f91c28fda8a28bb7"
+    ],
+    "24": [
+     "0a0fb1b92f89a98f",
+     "10fb82e09b1c865a",
+     "2c870cd5a93cff1c",
+     "2d3d044ba90a01fe",
+     "2edc7ec48afb7dbd",
+     "31c61359085b568d",
+     "4cd38099408bb1d2",
+     "4e31195bfaf1cfd8",
+     "50cbc7bb9b7969f3",
+     "544a87ea09dc57bc",
+     "58cf6c4cc80c5ce3",
+     "5ba3b09e61701914",
+     "5ef995564d8c24f7",
+     "878bbf24ace5226d",
+     "8c2abf71556a4017",
+     "9066305acf131d72",
+     "9945962cb59d3d48",
+     "9ac8ba1dcd6ee968",
+     "9d14b5fb8a3d45d9",
+     "a25b1f32be8c3b86",
+     "a5275f113f4b2d08",
+     "a6a9e41561c97324",
+     "aa4b8d97db79c1b6",
+     "b749b8a3c51e6e59",
+     "bb90a1b72c0da9b1",
+     "c477b15618b39c9c",
+     "cd7b78226f015508",
+     "d02e32ee4a09f251",
+     "d641b71bcad12294",
+     "da8111b3b5203ad8",
+     "df26062f8041a573",
+     "dfe9df6eeb52d254",
+     "e909741d1a7a140e",
+     "ef11e7fcc359cff2"
+    ],
+    "32": [
+     "3f91d60549d1dd69",
+     "d15a540148419983"
+    ],
+    "48": [
+     "12d5be2908027986",
+     "273e2b3eaa4dd856",
+     "3602dbe8abf77c6b",
+     "6f755a3ebaa158cc",
+     "7a94c3002cb22869",
+     "a6babbb6fe606c0a",
+     "c1cd0bba8ee6c810",
+     "c742f08d7da8c057",
+     "ce3c97e946735b0a",
+     "d42c9598db0c1a91",
+     "d4ca4f4f2781d172",
+     "f2116dd6d6aa4679"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e853b98472b9dce2af3b4e00038ae8fab4ebd922f66cb0dad9939c8e82a9ccc0",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-frg-dmy",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0cd77c486fd4e297",
+     "10085d5207c9c494",
+     "1c0413c7a0a17d75",
+     "4fbfad645b7653d2",
+     "5c1c5d4707648e85",
+     "816751217b9f5c1f"
+    ],
+    "24": [
+     "12c06bface10d64f",
+     "1f8198fdb7555594",
+     "44be7995ec94be2a",
+     "552275606d040b27",
+     "5697acaf7ad6bfdb",
+     "5ace34dc82297380",
+     "778bd36208aca844",
+     "beb79918134084b9",
+     "d4862b9fe9cb7cd0",
+     "deb0d9dd6052a2e8",
+     "e6449083669d34d1",
+     "ecbec4aa7ce4de20"
+    ],
+    "32": [
+     "ab0783a227b8e490",
+     "c3982c0a14b7892d",
+     "c5232483a7dcaa41",
+     "cd2913e5aaf02405"
+    ],
+    "48": [
+     "2d86ad7000782106",
+     "947c4c1f35d054e3",
+     "a6524664a241c3fe"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "56c078d7fcc02d30443a2d7dc5043ed94fceb7a5ab7a70e5d93820f0543ecbbe",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-frg-med",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "25d99e0359d15b7f",
+     "7c3944736310eb7b",
+     "8d1797b81702c6c4",
+     "d2b461c59aa6f2ed",
+     "d874dc04fac2894b",
+     "f64bb0bc9a41867c"
+    ],
+    "24": [
+     "36cdefb20cd10537",
+     "7f6ec26736ee5156",
+     "96c651eaec629c16",
+     "9ed6483032141b8f",
+     "cdfe9f67470ff77e",
+     "d32da880894c027d",
+     "fccbef8864266d06",
+     "ff93dd81574b216b"
+    ],
+    "32": [
+     "002da8d0fcaa695b",
+     "12499c408b2cc0e7",
+     "5436714953565bc0",
+     "902b76b36f1fed45",
+     "b9e19337930f611a",
+     "d3b84cc094bc2c5c"
+    ],
+    "48": [
+     "30aaf2c08466dd9e",
+     "4bf9d94e4e8eb7c0"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e316f3326fba34f98dbeaf10fa50b03b75591ef3035a66568d994a868dfa0268",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-frg-yin",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "09f7097609272bd4",
+     "208d9675114a7951",
+     "440d154f0ab46cac",
+     "607e0ad517173ded",
+     "63718b5b6b5e95d9",
+     "856d7a36330baad0",
+     "91bb4a40e5572585",
+     "a0f85ee3d1bf9f94",
+     "b38a0272ede570fe",
+     "c8aaa387f539fb49",
+     "e16196645c482e1e",
+     "e27354703cca4bb6"
+    ],
+    "24": [
+     "35c1297c7bd8bd3b",
+     "3a308f62bbcbc432",
+     "4a3d6c80ecafe563",
+     "523cd7b0472ce9d9",
+     "57cefb32dc6f2540",
+     "68d0adf5d61947b0",
+     "7b151ab872841e53",
+     "838d80d98bb1f21f",
+     "8670cdd22e09b4a8",
+     "87372014eba4d79c",
+     "97650a980e79cc3b",
+     "98623063e9c0090f",
+     "a669466383cd65f4",
+     "d9748ceedd10480e",
+     "e60d08f64a1c23e0",
+     "ea330e03de8f9d6d",
+     "f0933843883c5834",
+     "fa4f65ebb6baf547"
+    ],
+    "32": [
+     "192f99198615300b",
+     "1c3d5f644ccc2157",
+     "2db6ba751cc784c0",
+     "35367a095054932c",
+     "69944bd5c656fc75",
+     "8788b3fbcd94f69c",
+     "f141feb1e5f2b55b",
+     "f35e352bafa8e26b"
+    ],
+    "48": [
+     "88d44c1330a1a900",
+     "92bc10d9da471d70",
+     "edc75b262105e29a",
+     "f86e90946fd70661",
+     "fcc24b8b80026115",
+     "fdb264176d05964a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "393a095ace480aedfface5ae75b0025f879a03e6cd93018d5319e770666ce872",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-pav-qng",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "13e7ac37df63be0b",
+     "62ba0c6fec47a318",
+     "6c8e86ded69aab7e",
+     "85339604ddd2b1f3",
+     "8a873144a4cb5669",
+     "a40018a79617b2db"
+    ],
+    "24": [
+     "0ad74346da3fb8a7",
+     "0c405ba3533ab791",
+     "0eb56d2ddd6de65e",
+     "614c75c8f95cc0d5",
+     "7222e8f0613848b6",
+     "b71751c87253399c",
+     "c6ed3095716a239f",
+     "fd4290bab4d6b272"
+    ],
+    "32": [
+     "0f6754969c67cb2e",
+     "60086892136e05ec",
+     "af66bc7825cb8e33",
+     "e26ab9d4b7b6d132",
+     "e421b4fe1f3bc18a",
+     "fc11180c96593541"
+    ],
+    "48": [
+     "9f788af6bd675737",
+     "b65ae17d5cabaaab"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e49c3fc3d6a4df4c151d1f029c7a57912cccfae19f3fd0cb14e0af633061a95d",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-pav-go",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "081e56ff0219e9c7",
+     "14e945d575ec79c4",
+     "239fa313ecb4b162",
+     "30c318e2c8abbad6",
+     "6185b29a5070bfc5",
+     "7b27f6c9eadf6bdc"
+    ],
+    "24": [
+     "154cefe6abe29def",
+     "3d8d57e262bde885",
+     "55793d9576e9d99d",
+     "68f40c22ab78226a",
+     "6c890cad20b8ff1e",
+     "b2907a3dec06bcef",
+     "e2b395a13bb3e1c7",
+     "f0e8634e6a30cfd4"
+    ],
+    "32": [
+     "21e158da16a63077",
+     "48fb1f62b0a09e48",
+     "53e8a816c3d85656",
+     "8f8a0f4c8e9ee969",
+     "cafdfaddbc53326a",
+     "ec44aeccaa97a54e"
+    ],
+    "48": [
+     "58eb41ffe3056f33",
+     "ee2caf576c0ae5cc"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a1f5e47591d67b570e0aad5772ced4acd4c6aae189a5ce18e755aa39e8c8c82b",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-pav-shf",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "08168be3c0808380",
+     "1e6bff0aa11be2c5",
+     "2da76623fc621ca2",
+     "36136a7986844c7c",
+     "4914d5e9e82e6e00",
+     "51898b3bd51f930e",
+     "6bca15449fcb8f97",
+     "719a9540662ffaf6",
+     "f6c78e83a5997e91"
+    ],
+    "24": [
+     "018313ae17978a13",
+     "3c5ec6fb88be1071",
+     "d4d4e0bf2424f691",
+     "e39b0e6dc8df987e"
+    ],
+    "32": [
+     "06f3835b24d983a6",
+     "16dd5d7dcce05e8b",
+     "1b790efb5911d426",
+     "25c46899b220197d",
+     "27dc8a10c2784ffd",
+     "4ac0976c807c28ce",
+     "5012aea4ee3fe67f",
+     "50165188f57198f8",
+     "5d2ad237c8f6a032",
+     "5dd26773bc111412",
+     "6159d1405e10171e",
+     "6bcc4789dbb4367d",
+     "7b7fa0f06dd39c52",
+     "820b88c708deb7c0",
+     "8bbb24873e0e9958",
+     "91a130ceff148302",
+     "926d609d8687cae6",
+     "92fea83aa4279963",
+     "968db90d3cc318e5",
+     "c1447123d2a0824d",
+     "c958132c3c20aa2a",
+     "de780bec61367139",
+     "f402b4940d1f046c",
+     "ff5c8641118ec691"
+    ],
+    "48": [
+     "57d403804be47b53"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "92ac305ccaae0b4bd15089b1726d1c8d38c80e5cfe6fe42e60f85a3bb10554e8",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-pav-inc",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "b3976a6bfc5dc8e2",
+     "c290cba788a38306",
+     "c4ff5200ae71785d",
+     "dcf9d13e4e13a968",
+     "e592f395c153b7bb",
+     "ff04243f2e366ee1"
+    ],
+    "24": [
+     "158d4866f5d6da9a",
+     "15a8900e3ef962f8",
+     "198ddb6e4f64e721",
+     "1a7fb81f9f16ed1c",
+     "1a83d1114ab7743f",
+     "3341ea50d4913fd7",
+     "373d651fbce850c1",
+     "61b04816b759440b",
+     "6a2d4df630dccc50",
+     "713a05886d322ea4",
+     "e5990af80b04d07a",
+     "f79df9548c347d9a"
+    ],
+    "32": [
+     "3820465685920417",
+     "4d582214d2010f98",
+     "92c8f492449bdcca",
+     "d3e7375594439a0c"
+    ],
+    "48": [
+     "02dd2b4c89ac50fe",
+     "9dbbb29fa3a0dae0",
+     "b2ff0fd8e0ea57ee"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6ca8a523dc3061eb760c36a8815d8c60effa3d86a8ee693650fa10371274e9d9",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-pav-lnt",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "8f36e02642878718",
+     "9b663b322012655f",
+     "9cc39efe34446154",
+     "b420e7b801d357cb",
+     "b5caf966f1a4420e",
+     "bdffca9e5fd87590"
+    ],
+    "24": [
+     "0430ccd02a234f05",
+     "083127ccd3e57981",
+     "106bb7c379d90937",
+     "19861a22d5a90d9a",
+     "3010b5953e1488cc",
+     "41205aadbb9a389f",
+     "4567fd97da2d3c40",
+     "68cba5b2307a3c0a",
+     "8b3c3c506eaa38a1",
+     "b750db76fc7aa808",
+     "d4f724d5d3c79a25",
+     "f51189d72be1d3c5"
+    ],
+    "32": [
+     "04c6268432e52e34",
+     "077fcbb073e261c5",
+     "1232fa70371084d6",
+     "9b1c483b4456595d"
+    ],
+    "48": [
+     "6c7d966eaa40b19f",
+     "a969168e36c8d953",
+     "c5c69789a2a6b409"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "42999a64febef8b8df50ce0cd595a8746555c03ed008fd29857cd110855817a6",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-pav-bmb",
+   "width": 48,
+   "height": 80,
+   "cells": {
+    "16": [
+     "089a50e2c2d601d4",
+     "0cfa875c46a3f369",
+     "15a6f02b2d9a085a",
+     "2b367fa22a2aeab4",
+     "38cf36f61e72e7f4",
+     "3ef542390ff61407",
+     "4699b373a75999f2",
+     "7202df4808bbf201",
+     "77af4efecd34b814",
+     "8b6b230ce77526df",
+     "9e65746c926a0f45",
+     "abb391a34e2c188f",
+     "c75e0d94108f4a45",
+     "dc3ac18820fe8d6b",
+     "e2e693a33145b256"
+    ],
+    "24": [
+     "0ceaae6f6bb8a54a",
+     "13391cb705b49713",
+     "16b2fecb13b14746",
+     "2b6f2900a35f7ec9",
+     "4dc4f72c2683a438",
+     "59f98bfd7c8c102b",
+     "610efecf5c0c595f",
+     "63024ba93d0842c4",
+     "6eb13e41824959e0",
+     "81bc32846a305014",
+     "9830222cac761f34",
+     "ca060c7757ce0b2e",
+     "d27b4648110dfdbb",
+     "decbcec12f4aa873",
+     "efe483d01f9cf2b9",
+     "f48d51b31e6e0c55"
+    ],
+    "32": [
+     "05e5c1ce4eac8ab5",
+     "15d3ee99bb58b19c",
+     "1c3d2832e01358e2",
+     "1c4003b9837d44a5",
+     "2493327bb431ca48",
+     "25081d96be72ac90",
+     "2e07266da041b035",
+     "33130c80ebcdfa6f",
+     "33c4f6d0b7f26dc5",
+     "359d8e65dd783386",
+     "3bf5f10857ebdb09",
+     "4197bf7129a4d71d",
+     "48e1be4dd91e4c45",
+     "4d50fd52c29700d5",
+     "4e0a9a6f6a6592db",
+     "4e9619961fa3f27a",
+     "4f1d33d2fc6627df",
+     "6880da7feb7da8ce",
+     "707610489fa48a77",
+     "77644bb5bd4be542",
+     "79d6e07545a39f8a",
+     "7cbdf54d18c59169",
+     "8145b4d6795b282c",
+     "9f739f326c712fb8",
+     "a0ac36c8aedd814a",
+     "b14725531189b7d1",
+     "b4709dbe6772a25c",
+     "c24b6491ade66c08",
+     "c448f522568bfdb5",
+     "de4f31cae4f1e2dc",
+     "e0ac11f3d2354dcc",
+     "e130ade26118fc2d",
+     "e36adb64bbd5779f",
+     "f32bc7886aa0e84e",
+     "f7726fdf9a8af611",
+     "fbd22db2c4190b8d"
+    ],
+    "48": [
+     "561f8dda8e7fe7f3",
+     "8917b440da2c79a0",
+     "cf3d7209b33a0587",
+     "f3b39667e8c35e82"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "613a3e63e88ff1493e7f6663cb9d81e993760a96f13d5a7521dfb6c765d1a27c",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-pav-pin",
+   "width": 64,
+   "height": 64,
+   "cells": {
+    "16": [
+     "02e6c61ebb17fb4c",
+     "07c0acb93b07c34a",
+     "5545ec34fd6df080",
+     "72d4069c7e54200a",
+     "7dc3d15bd14e964f",
+     "866b00f5d3cd86ed",
+     "90ff3e73993f1fc1",
+     "9d5f3405b3bd182b",
+     "9fdb8244fa3199ff",
+     "a8744f06b657a79f",
+     "b7f1c20f1e03d423",
+     "c52cd8fd5ac51af0",
+     "d4788801d653d512",
+     "d4d9d5f41dfb436f",
+     "f5df6676bd991f37"
+    ],
+    "24": [
+     "050d0244ddd97167",
+     "08a3b79501866db4",
+     "09692a7f0e741975",
+     "09a9f856607c5244",
+     "10133f586e2f5348",
+     "1cb93e0e24c3f218",
+     "1e7d6c413cca49ae",
+     "21a82bda4cada025",
+     "2ca9016a9b78bf6c",
+     "31d87ab9553eb805",
+     "34053b4c0c6d1c63",
+     "3ba53662dd284f85",
+     "41606546154bb1f0",
+     "425b170e09aab4ef",
+     "4514402d2f14f405",
+     "49870677f3ed9252",
+     "4b18a693d1464fae",
+     "4be5e751693c4745",
+     "4e6ad89673c0d1f0",
+     "4ea5c19f3f51e6df",
+     "4eb8ce2026b65b40",
+     "54838f66d1e5c91e",
+     "5595aa52ea0ae14d",
+     "5871fab97f14d466",
+     "599b3b7a4859c255",
+     "5b55a3ad27c608b0",
+     "5db3c2537bc1f923",
+     "5e27727645f02d6c",
+     "741d35198f158924",
+     "74fad4c6e3cabd15",
+     "862c54e3ab139065",
+     "870e9ca7695751be",
+     "87716eb9415e10db",
+     "8b020f9a287bda4b",
+     "8bc85c3689ff54f0",
+     "91ac0faf2318c683",
+     "9821a7bea9cdcf82",
+     "99d69fafb6f59637",
+     "a48e1ae78e2f8ce3",
+     "a76942f9798c8691",
+     "acdea390175f365a",
+     "ad5232bc96358931",
+     "b2044b7ed94b6aad",
+     "bf5648f021f3164a",
+     "cccf79e0ac054695",
+     "d2218f5bbc65f448",
+     "d2a30f890f767b4e",
+     "d40f1215d0f00a35",
+     "da1495d3fe59d8e4",
+     "e2550c39dbea3ed3",
+     "e75880c52f0fc295",
+     "e9a82a2adeef97df",
+     "ebe7c7cad23958fb"
+    ],
+    "32": [
+     "15c2c453d6d73b19",
+     "77b605e2a5f348c3",
+     "c5e53a1432af63d7",
+     "df3822e8569d4065"
+    ],
+    "48": [
+     "0a60a2bb572fe71c",
+     "0ceee03e03232408",
+     "1cb20bfc18700cb1",
+     "25bd9417908dead0",
+     "2c2457fbe62fa398",
+     "2c4ca81bde528801",
+     "3edd4cfde73a6011",
+     "5929e7d4578548c9",
+     "6edc049b668582a9",
+     "87dedbdc8675d83b",
+     "97340ad23fcd2518",
+     "97f68f74582cd62a",
+     "a249e4b8619b43b7",
+     "a59a58e896591c0e",
+     "be5998bfbd68d1a9",
+     "c5dac792dff0ca4f",
+     "c6cfa04b4477d134",
+     "cd8af139b6a75193",
+     "d17ffc41ce06b3e7",
+     "d94c15de0305c21a",
+     "ddefb18403eea3b9",
+     "df9054b545550bd3",
+     "f4650b0a1f13f862"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "abd80dd649f67d9142a70a22d313094ad4dc4e0406694b98ab5b623b8c04e71f",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-pav-brg",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "373115d0c7bbbe2f",
+     "4230b3380d5760c8",
+     "4cec67c7d0010909",
+     "9970a745afb8cd6b",
+     "acd4cbfe90af963b",
+     "dc98e1ff88eb3b0d",
+     "fbf5a84597823508",
+     "fee70154646cf5f8"
+    ],
+    "24": [
+     "03af29b4fc3006f4",
+     "06fb4327553ae81e",
+     "2a623730fac1944f",
+     "3c176b01a8c1deec",
+     "4264cd5e8b348fd4",
+     "439545f023c65a0f",
+     "4468acdc7642bf77",
+     "490fb0a50bf67f38",
+     "492c6b6b22aeaecb",
+     "4b9d40b88b289e16",
+     "4d1bbc0866721b8d",
+     "4ef52c4941ede013",
+     "5aa26ec4cb0c156e",
+     "5b979cd7c325320b",
+     "644d445230de1f07",
+     "6d31ba0d47ef8b03",
+     "72d7fb8509e956e7",
+     "83c8cf1b4fc225f3",
+     "98db6dc5cd201ca4",
+     "9b57bf21bb57ccba",
+     "9c34d5305e9defea",
+     "a1a7cec63fd18f8a",
+     "a842dfb9ba3b3bc0",
+     "b34a0ed1c4ec6e69",
+     "ba832a91e7580c3a",
+     "c9cea415d992283c",
+     "cfe96e48dd103295",
+     "d08cd1b94c0f6f08",
+     "d853f09a623de44a",
+     "d943f3f181f56768",
+     "dd9ae943491afc24",
+     "f04a97fcc7b377a4",
+     "f16cd6a8b6542ef7",
+     "f3f688663b36b859",
+     "f932d7ca7898f3dc",
+     "fc02b37aaac976ba"
+    ],
+    "32": [
+     "5ba7b0767dae7521",
+     "7ac5937fe7558b64"
+    ],
+    "48": [
+     "1fb46da6a9039f1e",
+     "247c97e8ce33f061",
+     "416d2233d6df9f3c",
+     "4487cc46ca330c7f",
+     "55bef29eed197f30",
+     "61be7cf0f9bf6771",
+     "675fc5d88e35ef70",
+     "793b927b64e760d8",
+     "941896d091268982",
+     "a4a6f57bcbd6ae15",
+     "b6ec5d5041ebf7dd",
+     "ed40025d99d53f34"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0776f6b5fbaea5ee853d95399d0443db0860869b045e98a729e7d84969b94148",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-pav-scr",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "20f78873bdeb1209",
+     "3e4c12675255acc7",
+     "77ea7eb8ccc01ee4",
+     "791f14a56fdcd329",
+     "83f3c300ccf361e6",
+     "95f41a3fe1644af3"
+    ],
+    "24": [
+     "13cedba143b6a2ef",
+     "1b970a381ef4f1f2",
+     "219b2294026671fa",
+     "3823a71604685da9",
+     "502d0edcd15f0cea",
+     "69b2649895cd5932",
+     "7a4ac10d3ec247ed",
+     "87aafb9ad1459f81",
+     "91f0afa0d53b87c5",
+     "930dd93ac58a477e",
+     "bffa33f52600b896",
+     "f27791cb962801bc"
+    ],
+    "32": [
+     "254a85591b70fd6d",
+     "77080f9e94cc13db",
+     "84131265b4a6faaf",
+     "c2cc315a20f60ea3"
+    ],
+    "48": [
+     "ca6e8608b435cdbd",
+     "d4f6cc55a10820b3",
+     "ec549bb43b892336"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6eb2a56a71a6babe6dbdd5c7746642c2437442e87101af2a1ae70a742f4c67b2",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-pav-ltx",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2cc63cb5bb52bc1f",
+     "50cf1157506fdbfd",
+     "6b60501268b3c6e4",
+     "800c668d63b47435",
+     "db39fcd51b066b2e",
+     "ec3527d4cc85444a"
+    ],
+    "24": [
+     "2b0bd2108073d4d1",
+     "3de7098f62b0b364",
+     "51c88981f5cb86fe",
+     "783e74a1dec117ab",
+     "7dab3dd9a568059e",
+     "96cef987d685dbf8",
+     "e10198a1088963f7",
+     "f9c952007ea3400e"
+    ],
+    "32": [
+     "308495c2b67c3c82",
+     "465a94fd01d3aec4",
+     "66664b002134d2e1",
+     "8361e4996afc4602",
+     "e7a6644cd8ff5896",
+     "eac2a879dd7a8f40"
+    ],
+    "48": [
+     "5965fc6b1e52f243",
+     "c03a210a6ae12349"
+    ]
+   }
+  }
+ ]
+}

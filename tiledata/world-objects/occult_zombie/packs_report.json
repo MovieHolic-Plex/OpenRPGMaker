@@ -1,9 +1,9 @@
 {
   "schema": "oprn-store-pack/1",
   "world": "occult_zombie",
-  "totalPacks": 3,
-  "totalSprites": 300,
-  "totalTiles": 2005,
+  "totalPacks": 4,
+  "totalSprites": 330,
+  "totalTiles": 2187,
   "packs": [
     {
       "category": "oz01_shaman_alley_market_subway",
@@ -40,6 +40,18 @@
         464
       ],
       "distDir": "tiledata/world-objects/occult_zombie/oz03_barricade_shelter_vehicles/dist-pack"
+    },
+    {
+      "category": "oz04_exorcism_bunker_nightmarket",
+      "packId": "world-obj-occult-zombie-oz04",
+      "nameKo": "K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차",
+      "sprites": 30,
+      "tiles": 182,
+      "sheetSize": [
+        384,
+        128
+      ],
+      "distDir": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/dist-pack"
     }
   ]
 }

@@ -1,1805 +1,605 @@
 {
-  "note": "object-gate owner-waive manifest for owner-world-obj-wizarding-w01-w03-2026-12-11 (300 Carbon Medium 1-pass wizarding_world sprites).",
+  "note": "object-gate owner-waive manifest for owner-world-obj-wizarding-world-topoff-w04-2026-12-11 (100 Carbon Medium 1-pass wizarding_world sprites).",
   "items": [
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b01/pieces/wz-w01-hall-high-table.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b01/pieces/wz-w04-ast-tel.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-hall-high-table"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-tel"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b01/pieces/wz-w01-hall-house-bench.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b01/pieces/wz-w04-ast-orr.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-hall-house-bench"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-orr"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b01/pieces/wz-w01-hall-owl-lectern.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b01/pieces/wz-w04-ast-glb.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-hall-owl-lectern"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-glb"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b01/pieces/wz-w01-hall-candelabra.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b01/pieces/wz-w04-ast-dsk.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-hall-candelabra"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-dsk"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b01/pieces/wz-w01-hall-feast-roast.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b01/pieces/wz-w04-ast-chr.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-hall-feast-roast"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-chr"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b01/pieces/wz-w01-hall-dessert-tr.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b01/pieces/wz-w04-ast-map.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-hall-dessert-tr"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-map"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b01/pieces/wz-w01-hall-hourglass.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b01/pieces/wz-w04-ast-clk.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-hall-hourglass"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-clk"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b01/pieces/wz-w01-hall-goblet-rack.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b01/pieces/wz-w04-ast-lnt.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-hall-goblet-rack"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-lnt"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b01/pieces/wz-w01-hall-brazier.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b01/pieces/wz-w04-ast-shf.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-hall-brazier"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-shf"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b01/pieces/wz-w01-hall-velvet-rug.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b01/pieces/wz-w04-ast-flr.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-hall-velvet-rug"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-flr"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b02/pieces/wz-w01-pot-brass-still.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b02/pieces/wz-w04-dul-dmy.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-pot-brass-still"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-dmy"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b02/pieces/wz-w01-pot-iron-cauld.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b02/pieces/wz-w04-dul-pod.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-pot-iron-cauld"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-pod"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b02/pieces/wz-w01-pot-ingredient-cb.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b02/pieces/wz-w04-dul-rck.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-pot-ingredient-cb"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-rck"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b02/pieces/wz-w01-pot-mortar-desk.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b02/pieces/wz-w04-dul-trp.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-pot-mortar-desk"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-trp"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b02/pieces/wz-w01-pot-vial-rack.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b02/pieces/wz-w04-dul-bnr.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-pot-vial-rack"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-bnr"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b02/pieces/wz-w01-pot-crystal-vat.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b02/pieces/wz-w04-dul-shd.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-pot-crystal-vat"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-shd"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b02/pieces/wz-w01-pot-cauld-stack.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b02/pieces/wz-w04-dul-blc.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-pot-cauld-stack"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-blc"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b02/pieces/wz-w01-pot-herb-dry.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b02/pieces/wz-w04-dul-brz.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-pot-herb-dry"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-brz"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b02/pieces/wz-w01-pot-sink-basin.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b02/pieces/wz-w04-dul-crst.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-pot-sink-basin"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-crst"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b02/pieces/wz-w01-pot-spill-dc.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b02/pieces/wz-w04-dul-rng.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-pot-spill-dc"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-rng"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b03/pieces/wz-w01-cls-chalkboard.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b03/pieces/wz-w04-bnk-dsk.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-cls-chalkboard"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-dsk"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b03/pieces/wz-w01-cls-prof-desk.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b03/pieces/wz-w04-bnk-dor.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-cls-prof-desk"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-dor"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b03/pieces/wz-w01-cls-student-dk.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b03/pieces/wz-w04-bnk-crt.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-cls-student-dk"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-crt"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b03/pieces/wz-w01-cls-cage-stand.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b03/pieces/wz-w04-bnk-pil.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-cls-cage-stand"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-pil"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b03/pieces/wz-w01-cls-dark-cabinet.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b03/pieces/wz-w04-bnk-saf.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-cls-dark-cabinet"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-saf"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b03/pieces/wz-w01-cls-skeleton-md.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b03/pieces/wz-w04-bnk-scl.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-cls-skeleton-md"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-scl"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b03/pieces/wz-w01-cls-wand-target.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b03/pieces/wz-w04-bnk-chd.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-cls-wand-target"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-chd"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b03/pieces/wz-w01-cls-map-easel.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b03/pieces/wz-w04-bnk-bnc.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-cls-map-easel"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-bnc"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b03/pieces/wz-w01-cls-quill-cart.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b03/pieces/wz-w04-bnk-key.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-cls-quill-cart"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-key"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b03/pieces/wz-w01-cls-chalk-rune.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b03/pieces/wz-w04-bnk-mos.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-cls-chalk-rune"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-mos"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b04/pieces/wz-w01-lib-tall-shelf.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b04/pieces/wz-w04-com-fpl.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-lib-tall-shelf"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-fpl"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b04/pieces/wz-w01-lib-rolling-ldr.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b04/pieces/wz-w04-com-sof.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-lib-rolling-ldr"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-sof"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b04/pieces/wz-w01-lib-study-table.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b04/pieces/wz-w04-com-chs.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-lib-study-table"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-chs"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b04/pieces/wz-w01-lib-scroll-rack.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b04/pieces/wz-w04-com-chr.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-lib-scroll-rack"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-chr"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b04/pieces/wz-w01-lib-chain-lect.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b04/pieces/wz-w04-com-tbl.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-lib-chain-lect"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-tbl"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b04/pieces/wz-w01-lib-book-pile.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b04/pieces/wz-w04-com-prt.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-lib-book-pile"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-prt"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b04/pieces/wz-w01-lib-card-cat.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b04/pieces/wz-w04-com-trp.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-lib-card-cat"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-trp"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b04/pieces/wz-w01-lib-librarian-d.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b04/pieces/wz-w04-com-bnt.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-lib-librarian-d"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-bnt"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b04/pieces/wz-w01-lib-iron-gate.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b04/pieces/wz-w04-com-owl.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-lib-iron-gate"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-owl"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b04/pieces/wz-w01-lib-parchment-dc.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b04/pieces/wz-w04-com-rug.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-lib-parchment-dc"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-rug"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b05/pieces/wz-w01-ast-telescope.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b05/pieces/wz-w04-alc-stl.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-ast-telescope"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-stl"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b05/pieces/wz-w01-ast-orrery.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b05/pieces/wz-w04-alc-cld.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-ast-orrery"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-cld"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b05/pieces/wz-w01-ast-star-globe.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b05/pieces/wz-w04-alc-cab.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-ast-star-globe"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-cab"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b05/pieces/wz-w01-ast-chart-table.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b05/pieces/wz-w04-alc-tbl.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-ast-chart-table"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-tbl"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b05/pieces/wz-w01-ast-crystal-tbl.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b05/pieces/wz-w04-alc-cry.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-ast-crystal-tbl"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-cry"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b05/pieces/wz-w01-ast-tea-divine.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b05/pieces/wz-w04-alc-frn.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-ast-tea-divine"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-frn"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b05/pieces/wz-w01-ast-astrolabe.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b05/pieces/wz-w04-alc-rck.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-ast-astrolabe"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-rck"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b05/pieces/wz-w01-ast-incense-std.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b05/pieces/wz-w04-alc-crt.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-ast-incense-std"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-crt"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b05/pieces/wz-w01-ast-zodiac-rug.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b05/pieces/wz-w04-alc-bks.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-ast-zodiac-rug"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-bks"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b05/pieces/wz-w01-ast-moon-clock.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b05/pieces/wz-w04-alc-cir.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-ast-moon-clock"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-cir"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b06/pieces/wz-w01-com-fireplace.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b06/pieces/wz-w04-brm-hop.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-com-fireplace"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-hop"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b06/pieces/wz-w01-com-red-sofa.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b06/pieces/wz-w04-brm-rck.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-com-red-sofa"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-rck"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b06/pieces/wz-w01-com-grn-sofa.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b06/pieces/wz-w04-brm-chs.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-com-grn-sofa"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-chs"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b06/pieces/wz-w01-com-blu-chair.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b06/pieces/wz-w04-brm-scb.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-com-blu-chair"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-scb"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b06/pieces/wz-w01-com-ylw-chair.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b06/pieces/wz-w04-brm-tnt.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-com-ylw-chair"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-tnt"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b06/pieces/wz-w01-com-chess-tbl.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b06/pieces/wz-w04-brm-bnr.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-com-chess-tbl"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-bnr"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b06/pieces/wz-w01-com-notice-bd.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b06/pieces/wz-w04-brm-wrp.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-com-notice-bd"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-wrp"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b06/pieces/wz-w01-com-tea-table.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b06/pieces/wz-w04-brm-hrn.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-com-tea-table"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-hrn"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b06/pieces/wz-w01-com-gramophone.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b06/pieces/wz-w04-brm-bnc.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-com-gramophone"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-bnc"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b06/pieces/wz-w01-com-banner-red.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b06/pieces/wz-w04-brm-mrk.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-com-banner-red"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-mrk"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b07/pieces/wz-w01-drm-grn-bed.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b07/pieces/wz-w04-cre-nst.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-drm-grn-bed"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-nst"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b07/pieces/wz-w01-drm-blu-bed.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b07/pieces/wz-w04-cre-owl.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-drm-blu-bed"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-owl"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b07/pieces/wz-w01-drm-ylw-bed.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b07/pieces/wz-w04-cre-cag.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-drm-ylw-bed"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-cag"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b07/pieces/wz-w01-drm-trunk.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b07/pieces/wz-w04-cre-tgh.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-drm-trunk"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-tgh"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b07/pieces/wz-w01-drm-wardrobe.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b07/pieces/wz-w04-cre-trk.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-drm-wardrobe"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-trk"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b07/pieces/wz-w01-drm-study-dk.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b07/pieces/wz-w04-cre-fnc.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-drm-study-dk"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-fnc"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b07/pieces/wz-w01-drm-owl-cage.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b07/pieces/wz-w04-cre-bth.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-drm-owl-cage"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-bth"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b07/pieces/wz-w01-drm-vanity.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b07/pieces/wz-w04-cre-crt.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-drm-vanity"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-crt"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b07/pieces/wz-w01-drm-woodstove.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b07/pieces/wz-w04-cre-sgn.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-drm-woodstove"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-sgn"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b07/pieces/wz-w01-drm-bedside-rg.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b07/pieces/wz-w04-cre-fpt.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-drm-bedside-rg"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-fpt"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b08/pieces/wz-w01-adm-hm-desk.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b08/pieces/wz-w04-trn-crt.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-adm-hm-desk"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-crt"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b08/pieces/wz-w01-adm-phoenix-pr.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b08/pieces/wz-w04-trn-clk.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-adm-phoenix-pr"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-clk"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b08/pieces/wz-w01-adm-hat-stool.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b08/pieces/wz-w04-trn-tkt.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-adm-hat-stool"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-tkt"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b08/pieces/wz-w01-adm-hosp-bed.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b08/pieces/wz-w04-trn-lmp.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-adm-hosp-bed"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-lmp"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b08/pieces/wz-w01-adm-hosp-scr.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b08/pieces/wz-w04-trn-bnc.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-adm-hosp-scr"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-bnc"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b08/pieces/wz-w01-adm-med-cart.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b08/pieces/wz-w04-trn-sgn.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-adm-med-cart"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-sgn"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b08/pieces/wz-w01-adm-knight-arm.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b08/pieces/wz-w04-trn-cnd.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-adm-knight-arm"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-cnd"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b08/pieces/wz-w01-adm-gargoyle.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b08/pieces/wz-w04-trn-lug.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-adm-gargoyle"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-lug"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b08/pieces/wz-w01-adm-portrait.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b08/pieces/wz-w04-trn-bar.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-adm-portrait"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-bar"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b08/pieces/wz-w01-adm-mirror.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b08/pieces/wz-w04-trn-lin.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-adm-mirror"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-lin"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b09/pieces/wz-w01-cor-arch-win.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b09/pieces/wz-w04-sec-arm.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-cor-arch-win"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-arm"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b09/pieces/wz-w01-cor-torch-br.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b09/pieces/wz-w04-sec-gar.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-cor-torch-br"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-gar"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b09/pieces/wz-w01-cor-pillar.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b09/pieces/wz-w04-sec-mir.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-cor-pillar"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-mir"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b09/pieces/wz-w01-cor-trophy-cs.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b09/pieces/wz-w04-sec-shf.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-cor-trophy-cs"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-shf"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b09/pieces/wz-w01-cor-stone-bn.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b09/pieces/wz-w04-sec-pen.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-cor-stone-bn"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-pen"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b09/pieces/wz-w01-cor-pedestal.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b09/pieces/wz-w04-sec-cnd.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-cor-pedestal"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-cnd"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b09/pieces/wz-w01-cor-clock-wall.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b09/pieces/wz-w04-sec-tap.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-cor-clock-wall"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-tap"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b09/pieces/wz-w01-cor-coat-rack.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b09/pieces/wz-w04-sec-gat.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-cor-coat-rack"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-gat"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b09/pieces/wz-w01-cor-urn-plant.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b09/pieces/wz-w04-sec-trp.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-cor-urn-plant"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-trp"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b09/pieces/wz-w01-cor-stone-rug.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b09/pieces/wz-w04-sec-crk.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-cor-stone-rug"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-crk"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b10/pieces/wz-w01-rit-duel-stage.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b10/pieces/wz-w04-grd-tre.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-rit-duel-stage"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-tre"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b10/pieces/wz-w01-rit-rune-altar.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b10/pieces/wz-w04-grd-fnt.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-rit-rune-altar"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-fnt"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b10/pieces/wz-w01-rit-orb-pillar.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b10/pieces/wz-w04-grd-pot.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-rit-orb-pillar"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-pot"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b10/pieces/wz-w01-rit-relic-case.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b10/pieces/wz-w04-grd-gze.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-rit-relic-case"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-gze"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b10/pieces/wz-w01-rit-grimoire-p.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b10/pieces/wz-w04-grd-shb.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-rit-grimoire-p"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-shb"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b10/pieces/wz-w01-rit-ward-stone.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b10/pieces/wz-w04-grd-lnt.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-rit-ward-stone"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-lnt"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b10/pieces/wz-w01-rit-brazier-bl.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b10/pieces/wz-w04-grd-bnc.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-rit-brazier-bl"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-bnc"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b10/pieces/wz-w01-rit-crystal-cl.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b10/pieces/wz-w04-grd-sun.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-rit-crystal-cl"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-sun"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b10/pieces/wz-w01-rit-circle-lg.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b10/pieces/wz-w04-grd-msh.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-rit-circle-lg"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-msh"
     },
     {
-      "png": "tiledata/world-objects/wizarding_world/w01_academy_classrooms_library/w01_b10/pieces/wz-w01-rit-scorch-dc.png",
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b10/pieces/wz-w04-grd-stp.png",
       "kind": "other",
       "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w01_academy_classrooms_library/wz-w01-rit-scorch-dc"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b01/pieces/wz-w02-wnd-box-wall.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-wnd-box-wall"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b01/pieces/wz-w02-wnd-craft-bn.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-wnd-craft-bn"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b01/pieces/wz-w02-wnd-cushion.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-wnd-cushion"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b01/pieces/wz-w02-wnd-core-rack.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-wnd-core-rack"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b01/pieces/wz-w02-wnd-wood-bin.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-wnd-wood-bin"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b01/pieces/wz-w02-wnd-measure.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-wnd-measure"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b01/pieces/wz-w02-wnd-sign-hang.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-wnd-sign-hang"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b01/pieces/wz-w02-wnd-display-w.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-wnd-display-w"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b01/pieces/wz-w02-wnd-spark-urn.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-wnd-spark-urn"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b01/pieces/wz-w02-wnd-shaving-dc.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-wnd-shaving-dc"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b02/pieces/wz-w02-sw-candy-jar.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-sw-candy-jar"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b02/pieces/wz-w02-sw-cake-case.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-sw-cake-case"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b02/pieces/wz-w02-sw-choco-frog.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-sw-choco-frog"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b02/pieces/wz-w02-sw-lollipop.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-sw-lollipop"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b02/pieces/wz-w02-sw-fudge-cnt.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-sw-fudge-cnt"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b02/pieces/wz-w02-sw-taffy-pull.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-sw-taffy-pull"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b02/pieces/wz-w02-sw-soda-fnt.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-sw-soda-fnt"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b02/pieces/wz-w02-sw-cafe-tbl.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-sw-cafe-tbl"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b02/pieces/wz-w02-sw-cart-sweet.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-sw-cart-sweet"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b02/pieces/wz-w02-sw-sugar-dc.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-sw-sugar-dc"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b03/pieces/wz-w02-cl-robe-rack.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-cl-robe-rack"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b03/pieces/wz-w02-cl-mannequin.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-cl-mannequin"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b03/pieces/wz-w02-cl-hat-tree.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-cl-hat-tree"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b03/pieces/wz-w02-cl-fabric-sh.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-cl-fabric-sh"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b03/pieces/wz-w02-cl-sewing-tb.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-cl-sewing-tb"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b03/pieces/wz-w02-cl-fit-stool.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-cl-fit-stool"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b03/pieces/wz-w02-cl-scarf-bin.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-cl-scarf-bin"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b03/pieces/wz-w02-cl-boot-rack.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-cl-boot-rack"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b03/pieces/wz-w02-cl-iron-board.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-cl-iron-board"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b03/pieces/wz-w02-cl-button-box.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-cl-button-box"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b04/pieces/wz-w02-bk-book-cart.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-bk-book-cart"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b04/pieces/wz-w02-bk-cage-book.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-bk-cage-book"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b04/pieces/wz-w02-bk-quill-std.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-bk-quill-std"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b04/pieces/wz-w02-bk-parch-bin.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-bk-parch-bin"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b04/pieces/wz-w02-bk-checkout.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-bk-checkout"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b04/pieces/wz-w02-bk-owl-desk.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-bk-owl-desk"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b04/pieces/wz-w02-bk-mail-sort.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-bk-mail-sort"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b04/pieces/wz-w02-bk-parcel-pl.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-bk-parcel-pl"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b04/pieces/wz-w02-bk-owl-post.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-bk-owl-post"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b04/pieces/wz-w02-bk-press-mch.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-bk-press-mch"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b05/pieces/wz-w02-jk-firework.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-jk-firework"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b05/pieces/wz-w02-jk-jack-box.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-jk-jack-box"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b05/pieces/wz-w02-jk-balloon.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-jk-balloon"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b05/pieces/wz-w02-jk-puppet-th.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-jk-puppet-th"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b05/pieces/wz-w02-jk-mask-rack.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-jk-mask-rack"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b05/pieces/wz-w02-jk-dung-bin.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-jk-dung-bin"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b05/pieces/wz-w02-jk-music-box.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-jk-music-box"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b05/pieces/wz-w02-jk-jester-st.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-jk-jester-st"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b05/pieces/wz-w02-jk-bunting.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-jk-bunting"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b05/pieces/wz-w02-jk-confetti.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-jk-confetti"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b06/pieces/wz-w02-pub-bar-cnt.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-pub-bar-cnt"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b06/pieces/wz-w02-pub-back-bar.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-pub-back-bar"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b06/pieces/wz-w02-pub-keg-rack.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-pub-keg-rack"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b06/pieces/wz-w02-pub-booth.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-pub-booth"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b06/pieces/wz-w02-pub-round-tb.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-pub-round-tb"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b06/pieces/wz-w02-pub-hearth.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-pub-hearth"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b06/pieces/wz-w02-pub-dartboard.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-pub-dartboard"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b06/pieces/wz-w02-pub-inn-desk.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-pub-inn-desk"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b06/pieces/wz-w02-pub-signpost.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-pub-signpost"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b06/pieces/wz-w02-pub-crate-bt.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-pub-crate-bt"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b07/pieces/wz-w02-bnk-counter.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-bnk-counter"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b07/pieces/wz-w02-bnk-scale.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-bnk-scale"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b07/pieces/wz-w02-bnk-vault-dr.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-bnk-vault-dr"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b07/pieces/wz-w02-bnk-minecart.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-bnk-minecart"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b07/pieces/wz-w02-bnk-gold-pile.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-bnk-gold-pile"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b07/pieces/wz-w02-bnk-treasure.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-bnk-treasure"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b07/pieces/wz-w02-bnk-pillar.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-bnk-pillar"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b07/pieces/wz-w02-bnk-rope-post.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-bnk-rope-post"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b07/pieces/wz-w02-bnk-ledger.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-bnk-ledger"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b07/pieces/wz-w02-bnk-rail-dc.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-bnk-rail-dc"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b08/pieces/wz-w02-qd-broom-dsp.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-qd-broom-dsp"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b08/pieces/wz-w02-qd-broom-rk.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-qd-broom-rk"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b08/pieces/wz-w02-qd-ball-chest.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-qd-ball-chest"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b08/pieces/wz-w02-qd-gear-rack.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-qd-gear-rack"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b08/pieces/wz-w02-qd-polish-tb.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-qd-polish-tb"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b08/pieces/wz-w02-qd-jersey-mn.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-qd-jersey-mn"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b08/pieces/wz-w02-qd-trophy-pd.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-qd-trophy-pd"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b08/pieces/wz-w02-qd-hoop-mini.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-qd-hoop-mini"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b08/pieces/wz-w02-qd-flag-rack.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-qd-flag-rack"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b08/pieces/wz-w02-qd-snitch-cs.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-qd-snitch-cs"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b09/pieces/wz-w02-pt-owl-perch.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-pt-owl-perch"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b09/pieces/wz-w02-pt-cat-tower.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-pt-cat-tower"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b09/pieces/wz-w02-pt-toad-tank.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-pt-toad-tank"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b09/pieces/wz-w02-pt-feed-sacks.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-pt-feed-sacks"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b09/pieces/wz-w02-pt-cage-wall.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-pt-cage-wall"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b09/pieces/wz-w02-pt-apoth-bin.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-pt-apoth-bin"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b09/pieces/wz-w02-pt-scale-cnt.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-pt-scale-cnt"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b09/pieces/wz-w02-pt-dragon-egg.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-pt-dragon-egg"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b09/pieces/wz-w02-pt-herb-cart.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-pt-herb-cart"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b09/pieces/wz-w02-pt-feather-dc.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-pt-feather-dc"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b10/pieces/wz-w02-st-gas-lamp.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-st-gas-lamp"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b10/pieces/wz-w02-st-carriage.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-st-carriage"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b10/pieces/wz-w02-st-chestnut.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-st-chestnut"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b10/pieces/wz-w02-st-kiosk.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-st-kiosk"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b10/pieces/wz-w02-st-signpost.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-st-signpost"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b10/pieces/wz-w02-st-snow-bench.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-st-snow-bench"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b10/pieces/wz-w02-st-bollard.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-st-bollard"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b10/pieces/wz-w02-st-snowman.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-st-snowman"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b10/pieces/wz-w02-st-clock-post.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-st-clock-post"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w02_diagon_hogsmeade_shops/w02_b10/pieces/wz-w02-st-cobble-dc.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w02_diagon_hogsmeade_shops/wz-w02-st-cobble-dc"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b01/pieces/wz-w03-hrb-mandrake.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-hrb-mandrake"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b01/pieces/wz-w03-hrb-venom-pl.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-hrb-venom-pl"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b01/pieces/wz-w03-hrb-glow-lily.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-hrb-glow-lily"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b01/pieces/wz-w03-hrb-soil-bin.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-hrb-soil-bin"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b01/pieces/wz-w03-hrb-tier-rack.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-hrb-tier-rack"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b01/pieces/wz-w03-hrb-water-can.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-hrb-water-can"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b01/pieces/wz-w03-hrb-devil-sn.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-hrb-devil-sn"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b01/pieces/wz-w03-hrb-seed-cab.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-hrb-seed-cab"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b01/pieces/wz-w03-hrb-rain-bar.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-hrb-rain-bar"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b01/pieces/wz-w03-hrb-dirt-dc.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-hrb-dirt-dc"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b02/pieces/wz-w03-fst-ancient-tr.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-fst-ancient-tr"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b02/pieces/wz-w03-fst-pine-dark.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-fst-pine-dark"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b02/pieces/wz-w03-fst-glow-mush.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-fst-glow-mush"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b02/pieces/wz-w03-fst-hollow-lg.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-fst-hollow-lg"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b02/pieces/wz-w03-fst-spider-wb.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-fst-spider-wb"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b02/pieces/wz-w03-fst-fairy-rg.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-fst-fairy-rg"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b02/pieces/wz-w03-fst-moon-bush.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-fst-moon-bush"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b02/pieces/wz-w03-fst-moss-rock.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-fst-moss-rock"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b02/pieces/wz-w03-fst-lantern-tr.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-fst-lantern-tr"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b02/pieces/wz-w03-fst-root-dc.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-fst-root-dc"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b03/pieces/wz-w03-cr-hippo-nest.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-cr-hippo-nest"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b03/pieces/wz-w03-cr-paddock-fn.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-cr-paddock-fn"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b03/pieces/wz-w03-cr-paddock-gt.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-cr-paddock-gt"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b03/pieces/wz-w03-cr-meat-trough.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-cr-meat-trough"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b03/pieces/wz-w03-cr-saddle-rk.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-cr-saddle-rk"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b03/pieces/wz-w03-cr-crate-beast.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-cr-crate-beast"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b03/pieces/wz-w03-cr-unicorn-sh.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-cr-unicorn-sh"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b03/pieces/wz-w03-cr-niffler-br.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-cr-niffler-br"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b03/pieces/wz-w03-cr-hay-stack.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-cr-hay-stack"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b03/pieces/wz-w03-cr-claw-dc.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-cr-claw-dc"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b04/pieces/wz-w03-lk-pier-sec.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-lk-pier-sec"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b04/pieces/wz-w03-lk-rowboat.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-lk-rowboat"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b04/pieces/wz-w03-lk-dock-lamp.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-lk-dock-lamp"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b04/pieces/wz-w03-lk-stone-br.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-lk-stone-br"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b04/pieces/wz-w03-lk-reeds.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-lk-reeds"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b04/pieces/wz-w03-lk-lilypads.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-lk-lilypads"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b04/pieces/wz-w03-lk-boathouse-r.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-lk-boathouse-r"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b04/pieces/wz-w03-lk-mer-statue.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-lk-mer-statue"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b04/pieces/wz-w03-lk-shore-rock.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-lk-shore-rock"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b04/pieces/wz-w03-lk-ripples-dc.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-lk-ripples-dc"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b05/pieces/wz-w03-st-scoreboard.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-st-scoreboard"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b05/pieces/wz-w03-st-commentary.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-st-commentary"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b05/pieces/wz-w03-st-banner-red.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-st-banner-red"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b05/pieces/wz-w03-st-banner-grn.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-st-banner-grn"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b05/pieces/wz-w03-st-banner-blu.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-st-banner-blu"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b05/pieces/wz-w03-st-banner-ylw.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-st-banner-ylw"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b05/pieces/wz-w03-st-locker.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-st-locker"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b05/pieces/wz-w03-st-team-bench.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-st-team-bench"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b05/pieces/wz-w03-st-chalk-box.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-st-chalk-box"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b05/pieces/wz-w03-st-pitch-ln.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-st-pitch-ln"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b06/pieces/wz-w03-grd-hedge-w.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-grd-hedge-w"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b06/pieces/wz-w03-grd-hedge-ar.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-grd-hedge-ar"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b06/pieces/wz-w03-grd-topiary.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-grd-topiary"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b06/pieces/wz-w03-grd-sundial.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-grd-sundial"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b06/pieces/wz-w03-grd-gazebo.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-grd-gazebo"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b06/pieces/wz-w03-grd-rose-arch.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-grd-rose-arch"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b06/pieces/wz-w03-grd-stone-bn.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-grd-stone-bn"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b06/pieces/wz-w03-grd-birdbath.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-grd-birdbath"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b06/pieces/wz-w03-grd-flowerbed.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-grd-flowerbed"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b06/pieces/wz-w03-grd-step-dc.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-grd-step-dc"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b07/pieces/wz-w03-hut-pumpkin-p.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-hut-pumpkin-p"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b07/pieces/wz-w03-hut-woodpile.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-hut-woodpile"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b07/pieces/wz-w03-hut-scarecrow.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-hut-scarecrow"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b07/pieces/wz-w03-hut-well.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-hut-well"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b07/pieces/wz-w03-hut-doghouse.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-hut-doghouse"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b07/pieces/wz-w03-hut-cauldron.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-hut-cauldron"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b07/pieces/wz-w03-hut-wheelbar.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-hut-wheelbar"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b07/pieces/wz-w03-hut-washline.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-hut-washline"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b07/pieces/wz-w03-hut-stone-wl.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-hut-stone-wl"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b07/pieces/wz-w03-hut-straw-dc.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-hut-straw-dc"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b08/pieces/wz-w03-ruin-arch.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-ruin-arch"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b08/pieces/wz-w03-ruin-obelisk.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-ruin-obelisk"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b08/pieces/wz-w03-ruin-pillar-b.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-ruin-pillar-b"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b08/pieces/wz-w03-ruin-altar.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-ruin-altar"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b08/pieces/wz-w03-ruin-waystone.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-ruin-waystone"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b08/pieces/wz-w03-ruin-wall.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-ruin-wall"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b08/pieces/wz-w03-ruin-statue.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-ruin-statue"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b08/pieces/wz-w03-ruin-brazier.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-ruin-brazier"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b08/pieces/wz-w03-ruin-chest.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-ruin-chest"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b08/pieces/wz-w03-ruin-slab-dc.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-ruin-slab-dc"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b09/pieces/wz-w03-stn-trolley.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-stn-trolley"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b09/pieces/wz-w03-stn-clock.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-stn-clock"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b09/pieces/wz-w03-stn-bench.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-stn-bench"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b09/pieces/wz-w03-stn-sign.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-stn-sign"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b09/pieces/wz-w03-stn-lamp.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-stn-lamp"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b09/pieces/wz-w03-stn-ticket.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-stn-ticket"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b09/pieces/wz-w03-stn-signal.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-stn-signal"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b09/pieces/wz-w03-stn-coal-bin.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-stn-coal-bin"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b09/pieces/wz-w03-stn-water-cr.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-stn-water-cr"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b09/pieces/wz-w03-stn-track-dc.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-stn-track-dc"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b10/pieces/wz-w03-cmp-wiz-tent.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-cmp-wiz-tent"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b10/pieces/wz-w03-cmp-grn-tent.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-cmp-grn-tent"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b10/pieces/wz-w03-cmp-campfire.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-cmp-campfire"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b10/pieces/wz-w03-cmp-log-seat.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-cmp-log-seat"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b10/pieces/wz-w03-cmp-supply.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-cmp-supply"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b10/pieces/wz-w03-cmp-post-sgn.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-cmp-post-sgn"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b10/pieces/wz-w03-cmp-picnic.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-cmp-picnic"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b10/pieces/wz-w03-cmp-leaves.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-cmp-leaves"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b10/pieces/wz-w03-cmp-snow-pt.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-cmp-snow-pt"
-    },
-    {
-      "png": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/w03_b10/pieces/wz-w03-cmp-flower-p.png",
-      "kind": "other",
-      "chipset": "wizarding_world",
-      "label": "wizarding_world/world_objects/w03_herbology_forest_grounds/wz-w03-cmp-flower-p"
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-stp"
     }
   ]
 }

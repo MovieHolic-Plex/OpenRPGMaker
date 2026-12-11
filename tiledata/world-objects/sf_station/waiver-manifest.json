@@ -1,1805 +1,545 @@
 {
-  "note": "object-gate owner-waive manifest for owner-world-obj-sf-station-sf01-sf03-2026-12-11 (300 Carbon Medium 1-pass sf_station sprites).",
+  "note": "object-gate owner-waive manifest for owner-world-obj-sf-station-topoff-sf04-2026-12-11 (90 Carbon Medium 1-pass sf_station sprites).",
   "items": [
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b01/pieces/sf-w01-cmd-chair.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b01/pieces/sf-w04-cry-pod.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-cmd-chair"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-pod"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b01/pieces/sf-w01-cmd-helm.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b01/pieces/sf-w04-cry-bed.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-cmd-helm"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-bed"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b01/pieces/sf-w01-cmd-tact-tbl.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b01/pieces/sf-w04-cry-con.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-cmd-tact-tbl"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-con"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b01/pieces/sf-w01-cmd-comms.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b01/pieces/sf-w04-cry-tnk.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-cmd-comms"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-tnk"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b01/pieces/sf-w01-cmd-radar.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b01/pieces/sf-w04-cry-lkr.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-cmd-radar"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-lkr"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b01/pieces/sf-w01-cmd-alert.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b01/pieces/sf-w04-cry-crt.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-cmd-alert"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-crt"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b01/pieces/sf-w01-cmd-dais.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b01/pieces/sf-w04-cry-scn.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-cmd-dais"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-scn"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b01/pieces/sf-w01-cmd-datapad.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b01/pieces/sf-w04-cry-pip.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-cmd-datapad"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-pip"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b01/pieces/sf-w01-cmd-glass-rl.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b01/pieces/sf-w04-cry-mon.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-cmd-glass-rl"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-mon"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b01/pieces/sf-w01-cmd-deck-dc.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b01/pieces/sf-w04-cry-grd.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-cmd-deck-dc"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-grd"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b02/pieces/sf-w01-med-biobed.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b02/pieces/sf-w04-rct-cor.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-med-biobed"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-cor"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b02/pieces/sf-w01-med-autodoc.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b02/pieces/sf-w04-rct-cll.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-med-autodoc"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-cll"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b02/pieces/sf-w01-med-mri.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b02/pieces/sf-w04-rct-con.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-med-mri"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-con"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b02/pieces/sf-w01-med-drug-cab.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b02/pieces/sf-w04-rct-gen.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-med-drug-cab"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-gen"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b02/pieces/sf-w01-med-cart.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b02/pieces/sf-w04-rct-cnd.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-med-cart"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-cnd"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b02/pieces/sf-w01-med-desk.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b02/pieces/sf-w04-rct-bat.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-med-desk"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-bat"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b02/pieces/sf-w01-med-decon.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b02/pieces/sf-w04-rct-arm.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-med-decon"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-arm"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b02/pieces/sf-w01-med-tank.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b02/pieces/sf-w04-rct-rad.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-med-tank"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-rad"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b02/pieces/sf-w01-med-screen.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b02/pieces/sf-w04-rct-sgn.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-med-screen"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-sgn"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b02/pieces/sf-w01-med-cross-dc.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b02/pieces/sf-w04-rct-hz.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-med-cross-dc"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-hz"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b03/pieces/sf-w01-cryo-pod-h.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b03/pieces/sf-w04-xen-tnk.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-cryo-pod-h"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-tnk"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b03/pieces/sf-w01-cryo-bank.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b03/pieces/sf-w04-xen-hyd.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-cryo-bank"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-hyd"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b03/pieces/sf-w01-cryo-mon.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b03/pieces/sf-w04-xen-tbl.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-cryo-mon"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-tbl"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b03/pieces/sf-w01-cryo-coolant.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b03/pieces/sf-w04-xen-dom.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-cryo-coolant"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-dom"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b03/pieces/sf-w01-lab-micro.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b03/pieces/sf-w04-xen-dna.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-lab-micro"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-dna"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b03/pieces/sf-w01-lab-centri.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b03/pieces/sf-w04-xen-cab.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-lab-centri"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-cab"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b03/pieces/sf-w01-lab-glovebx.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b03/pieces/sf-w04-xen-bot.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-lab-glovebx"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-bot"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b03/pieces/sf-w01-lab-xeno-jar.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b03/pieces/sf-w04-xen-shw.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-lab-xeno-jar"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-shw"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b03/pieces/sf-w01-lab-hazard.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b03/pieces/sf-w04-xen-mon.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-lab-hazard"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-mon"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b03/pieces/sf-w01-lab-frost-dc.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b03/pieces/sf-w04-xen-spl.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-lab-frost-dc"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-spl"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b04/pieces/sf-w01-hyd-bed-l.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b04/pieces/sf-w04-brg-hol.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-hyd-bed-l"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-hol"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b04/pieces/sf-w01-hyd-tower.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b04/pieces/sf-w04-brg-chr.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-hyd-tower"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-chr"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b04/pieces/sf-w01-hyd-dome.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b04/pieces/sf-w04-brg-nav.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-hyd-dome"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-nav"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b04/pieces/sf-w01-hyd-tank.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b04/pieces/sf-w04-brg-tac.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-hyd-tank"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-tac"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b04/pieces/sf-w01-hyd-tree.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b04/pieces/sf-w04-brg-com.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-hyd-tree"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-com"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b04/pieces/sf-w01-hyd-seed.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b04/pieces/sf-w04-brg-scr.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-hyd-seed"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-scr"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b04/pieces/sf-w01-hyd-bot.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b04/pieces/sf-w04-brg-pod.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-hyd-bot"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-pod"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b04/pieces/sf-w01-hyd-bench.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b04/pieces/sf-w04-brg-map.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-hyd-bench"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-map"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b04/pieces/sf-w01-hyd-crate.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b04/pieces/sf-w04-brg-drd.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-hyd-crate"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-drd"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b04/pieces/sf-w01-hyd-grate-dc.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b04/pieces/sf-w04-brg-flr.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-hyd-grate-dc"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-flr"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b05/pieces/sf-w01-ai-core.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b05/pieces/sf-w04-hng-fgt.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-ai-core"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-fgt"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b05/pieces/sf-w01-ai-rack-lg.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b05/pieces/sf-w04-hng-lif.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-ai-rack-lg"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-lif"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b05/pieces/sf-w01-ai-term.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b05/pieces/sf-w04-hng-fue.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-ai-term"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-fue"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b05/pieces/sf-w01-ai-cable.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b05/pieces/sf-w04-hng-crn.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-ai-cable"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-crn"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b05/pieces/sf-w01-ai-cool.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b05/pieces/sf-w04-hng-ctr.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-ai-cool"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-ctr"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b05/pieces/sf-w01-ai-holo-ar.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b05/pieces/sf-w04-hng-tol.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-ai-holo-ar"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-tol"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b05/pieces/sf-w01-ai-vault.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b05/pieces/sf-w04-hng-bcn.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-ai-vault"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-bcn"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b05/pieces/sf-w01-ai-workst.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b05/pieces/sf-w04-hng-mch.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-ai-workst"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-mch"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b05/pieces/sf-w01-ai-drone.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b05/pieces/sf-w04-hng-bar.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-ai-drone"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-bar"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b05/pieces/sf-w01-ai-laser.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b05/pieces/sf-w04-hng-pad.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-ai-laser"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-pad"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b06/pieces/sf-w01-eng-warp.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b06/pieces/sf-w04-arm-rck.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-eng-warp"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-rck"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b06/pieces/sf-w01-eng-gen.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b06/pieces/sf-w04-arm-tur.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-eng-gen"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-tur"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b06/pieces/sf-w01-eng-pipe.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b06/pieces/sf-w04-arm-arm.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-eng-pipe"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-arm"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b06/pieces/sf-w01-eng-panel.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b06/pieces/sf-w04-arm-cel.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-eng-panel"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-cel"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b06/pieces/sf-w01-eng-bench.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b06/pieces/sf-w04-arm-dsk.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-eng-bench"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-dsk"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b06/pieces/sf-w01-eng-cell.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b06/pieces/sf-w04-arm-drn.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-eng-cell"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-drn"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b06/pieces/sf-w01-eng-vent.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b06/pieces/sf-w04-arm-tgt.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-eng-vent"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-tgt"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b06/pieces/sf-w01-eng-crane.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b06/pieces/sf-w04-arm-box.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-eng-crane"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-box"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b06/pieces/sf-w01-eng-drum.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b06/pieces/sf-w04-arm-cam.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-eng-drum"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-cam"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b06/pieces/sf-w01-eng-haz-dc.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b06/pieces/sf-w04-arm-bar.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-eng-haz-dc"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-bar"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b07/pieces/sf-w01-qtr-capsule.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b07/pieces/sf-w04-hab-bdt.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-qtr-capsule"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-bdt"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b07/pieces/sf-w01-qtr-bunk.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b07/pieces/sf-w04-hab-rep.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-qtr-bunk"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-rep"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b07/pieces/sf-w01-qtr-locker.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b07/pieces/sf-w04-hab-tbl.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-qtr-locker"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-tbl"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b07/pieces/sf-w01-qtr-desk.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b07/pieces/sf-w04-hab-sof.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-qtr-desk"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-sof"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b07/pieces/sf-w01-qtr-sofa.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b07/pieces/sf-w04-hab-vnd.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-qtr-sofa"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-vnd"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b07/pieces/sf-w01-qtr-table.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b07/pieces/sf-w04-hab-dsk.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-qtr-table"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-dsk"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b07/pieces/sf-w01-qtr-shower.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b07/pieces/sf-w04-hab-gym.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-qtr-shower"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-gym"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b07/pieces/sf-w01-qtr-ward.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b07/pieces/sf-w04-hab-plt.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-qtr-ward"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-plt"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b07/pieces/sf-w01-qtr-plant.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b07/pieces/sf-w04-hab-win.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-qtr-plant"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-win"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b07/pieces/sf-w01-qtr-rug-dc.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b07/pieces/sf-w04-hab-rug.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-qtr-rug-dc"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-rug"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b08/pieces/sf-w01-mes-repli.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b08/pieces/sf-w04-min-drl.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-mes-repli"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-drl"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b08/pieces/sf-w01-mes-table.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b08/pieces/sf-w04-min-sml.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-mes-table"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-sml"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b08/pieces/sf-w01-mes-bar.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b08/pieces/sf-w04-min-hop.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-mes-bar"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-hop"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b08/pieces/sf-w01-mes-stool.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b08/pieces/sf-w04-min-cnv.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-mes-stool"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-cnv"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b08/pieces/sf-w01-mes-coffee.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b08/pieces/sf-w04-min-rck.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-mes-coffee"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-rck"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b08/pieces/sf-w01-mes-tray.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b08/pieces/sf-w04-min-bot.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-mes-tray"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-bot"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b08/pieces/sf-w01-mes-cooler.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b08/pieces/sf-w04-min-ing.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-mes-cooler"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-ing"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b08/pieces/sf-w01-mes-booth.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b08/pieces/sf-w04-min-lgt.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-mes-booth"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-lgt"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b08/pieces/sf-w01-mes-juke.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b08/pieces/sf-w04-min-tnk.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-mes-juke"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-tnk"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b08/pieces/sf-w01-mes-spill-dc.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b08/pieces/sf-w04-min-deb.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-mes-spill-dc"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-deb"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b09/pieces/sf-w01-arm-suit.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b09/pieces/sf-w04-hub-ant.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-arm-suit"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-ant"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b09/pieces/sf-w01-arm-rack.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b09/pieces/sf-w04-hub-ksk.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-arm-rack"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-ksk"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b09/pieces/sf-w01-arm-crate.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b09/pieces/sf-w04-hub-rep.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-arm-crate"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-rep"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b09/pieces/sf-w01-arm-bench.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b09/pieces/sf-w04-hub-trd.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-arm-bench"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-trd"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b09/pieces/sf-w01-arm-turret.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b09/pieces/sf-w04-hub-mon.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-arm-turret"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-mon"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b09/pieces/sf-w01-arm-shield.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b09/pieces/sf-w04-hub-bnc.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-arm-shield"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-bnc"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b09/pieces/sf-w01-arm-target.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b09/pieces/sf-w04-hub-bin.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-arm-target"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-bin"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b09/pieces/sf-w01-arm-brief.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b09/pieces/sf-w04-hub-gat.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-arm-brief"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-gat"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b09/pieces/sf-w01-arm-barric.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b09/pieces/sf-w04-hub-sgn.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-arm-barric"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-sgn"
     },
     {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b09/pieces/sf-w01-arm-cell-dc.png",
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b09/pieces/sf-w04-hub-flr.png",
       "kind": "other",
       "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-arm-cell-dc"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b10/pieces/sf-w01-cor-bulkhd.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-cor-bulkhd"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b10/pieces/sf-w01-cor-eva-rk.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-cor-eva-rk"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b10/pieces/sf-w01-cor-bench.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-cor-bench"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b10/pieces/sf-w01-cor-kiosk.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-cor-kiosk"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b10/pieces/sf-w01-cor-trash.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-cor-trash"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b10/pieces/sf-w01-cor-window.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-cor-window"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b10/pieces/sf-w01-cor-pillar.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-cor-pillar"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b10/pieces/sf-w01-cor-sign.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-cor-sign"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b10/pieces/sf-w01-cor-exting.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-cor-exting"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf01_bridge_medbay_lab/sf01_b10/pieces/sf-w01-cor-guide-dc.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf01_bridge_medbay_lab/sf-w01-cor-guide-dc"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b01/pieces/sf-w02-hng-fighter.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-hng-fighter"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b01/pieces/sf-w02-hng-loader.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-hng-loader"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b01/pieces/sf-w02-hng-fuel.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-hng-fuel"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b01/pieces/sf-w02-hng-gantry.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-hng-gantry"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b01/pieces/sf-w02-hng-beacon.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-hng-beacon"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b01/pieces/sf-w02-hng-engine.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-hng-engine"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b01/pieces/sf-w02-hng-tug.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-hng-tug"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b01/pieces/sf-w02-hng-cabinet.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-hng-cabinet"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b01/pieces/sf-w02-hng-hose.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-hng-hose"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b01/pieces/sf-w02-hng-pad-dc.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-hng-pad-dc"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b02/pieces/sf-w02-crg-cont-bl.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-crg-cont-bl"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b02/pieces/sf-w02-crg-cont-or.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-crg-cont-or"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b02/pieces/sf-w02-crg-pallet.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-crg-pallet"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b02/pieces/sf-w02-crg-stack.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-crg-stack"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b02/pieces/sf-w02-crg-scan.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-crg-scan"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b02/pieces/sf-w02-crg-scale.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-crg-scale"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b02/pieces/sf-w02-crg-shelf.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-crg-shelf"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b02/pieces/sf-w02-crg-desk.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-crg-desk"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b02/pieces/sf-w02-crg-bar.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-crg-bar"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b02/pieces/sf-w02-crg-track-dc.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-crg-track-dc"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b03/pieces/sf-w02-mch-bay.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-mch-bay"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b03/pieces/sf-w02-mch-torso.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-mch-torso"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b03/pieces/sf-w02-mch-arm.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-mch-arm"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b03/pieces/sf-w02-mch-bot-st.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-mch-bot-st"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b03/pieces/sf-w02-mch-drone-rk.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-mch-drone-rk"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b03/pieces/sf-w02-mch-weld.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-mch-weld"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b03/pieces/sf-w02-mch-diag.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-mch-diag"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b03/pieces/sf-w02-mch-armor.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-mch-armor"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b03/pieces/sf-w02-mch-core.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-mch-core"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b03/pieces/sf-w02-mch-oil-dc.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-mch-oil-dc"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b04/pieces/sf-w02-out-rover.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-out-rover"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b04/pieces/sf-w02-out-drill.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-out-drill"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b04/pieces/sf-w02-out-habitat.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-out-habitat"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b04/pieces/sf-w02-out-relay.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-out-relay"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b04/pieces/sf-w02-out-solar.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-out-solar"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b04/pieces/sf-w02-out-atmo.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-out-atmo"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b04/pieces/sf-w02-out-beacon.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-out-beacon"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b04/pieces/sf-w02-out-ore-cr.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-out-ore-cr"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b04/pieces/sf-w02-out-fence.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-out-fence"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b04/pieces/sf-w02-out-tire-dc.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-out-tire-dc"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b05/pieces/sf-w02-xno-crystal.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-xno-crystal"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b05/pieces/sf-w02-xno-monolith.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-xno-monolith"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b05/pieces/sf-w02-xno-flora.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-xno-flora"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b05/pieces/sf-w02-xno-arch.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-xno-arch"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b05/pieces/sf-w02-xno-egg.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-xno-egg"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b05/pieces/sf-w02-xno-geyser.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-xno-geyser"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b05/pieces/sf-w02-xno-wreck.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-xno-wreck"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b05/pieces/sf-w02-xno-console.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-xno-console"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b05/pieces/sf-w02-xno-boulder.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-xno-boulder"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b05/pieces/sf-w02-xno-crater-dc.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-xno-crater-dc"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b06/pieces/sf-w02-mkt-noodle.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-mkt-noodle"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b06/pieces/sf-w02-mkt-vend-a.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-mkt-vend-a"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b06/pieces/sf-w02-mkt-vend-b.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-mkt-vend-b"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b06/pieces/sf-w02-mkt-holo-ad.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-mkt-holo-ad"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b06/pieces/sf-w02-mkt-stall.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-mkt-stall"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b06/pieces/sf-w02-mkt-phone.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-mkt-phone"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b06/pieces/sf-w02-mkt-atm.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-mkt-atm"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b06/pieces/sf-w02-mkt-sign-v.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-mkt-sign-v"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b06/pieces/sf-w02-mkt-bench.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-mkt-bench"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b06/pieces/sf-w02-mkt-grate-dc.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-mkt-grate-dc"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b07/pieces/sf-w02-sec-gate.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-sec-gate"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b07/pieces/sf-w02-sec-desk.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-sec-desk"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b07/pieces/sf-w02-sec-cell.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-sec-cell"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b07/pieces/sf-w02-sec-cctv.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-sec-cctv"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b07/pieces/sf-w02-sec-stasis.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-sec-stasis"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b07/pieces/sf-w02-sec-turret.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-sec-turret"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b07/pieces/sf-w02-sec-bollard.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-sec-bollard"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b07/pieces/sf-w02-sec-locker.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-sec-locker"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b07/pieces/sf-w02-sec-sign.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-sec-sign"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b07/pieces/sf-w02-sec-scan-dc.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-sec-scan-dc"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b08/pieces/sf-w02-trn-bike.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-trn-bike"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b08/pieces/sf-w02-trn-car.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-trn-car"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b08/pieces/sf-w02-trn-bus.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-trn-bus"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b08/pieces/sf-w02-trn-stop.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-trn-stop"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b08/pieces/sf-w02-trn-charge.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-trn-charge"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b08/pieces/sf-w02-trn-ticket.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-trn-ticket"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b08/pieces/sf-w02-trn-turnst.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-trn-turnst"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b08/pieces/sf-w02-trn-board.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-trn-board"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b08/pieces/sf-w02-trn-luggage.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-trn-luggage"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b08/pieces/sf-w02-trn-lane-dc.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-trn-lane-dc"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b09/pieces/sf-w02-cyb-chair.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-cyb-chair"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b09/pieces/sf-w02-cyb-limb.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-cyb-limb"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b09/pieces/sf-w02-cyb-vrpod.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-cyb-vrpod"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b09/pieces/sf-w02-cyb-arcade.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-cyb-arcade"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b09/pieces/sf-w02-cyb-sim.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-cyb-sim"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b09/pieces/sf-w02-cyb-repair.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-cyb-repair"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b09/pieces/sf-w02-cyb-chip.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-cyb-chip"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b09/pieces/sf-w02-cyb-mirror.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-cyb-mirror"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b09/pieces/sf-w02-cyb-sofa.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-cyb-sofa"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b09/pieces/sf-w02-cyb-grid-dc.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-cyb-grid-dc"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b10/pieces/sf-w02-ext-dish.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-ext-dish"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b10/pieces/sf-w02-ext-thrust.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-ext-thrust"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b10/pieces/sf-w02-ext-rad.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-ext-rad"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b10/pieces/sf-w02-ext-hatch.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-ext-hatch"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b10/pieces/sf-w02-ext-mast.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-ext-mast"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b10/pieces/sf-w02-ext-tank.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-ext-tank"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b10/pieces/sf-w02-ext-light.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-ext-light"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b10/pieces/sf-w02-ext-rail.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-ext-rail"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b10/pieces/sf-w02-ext-box.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-ext-box"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf02_hangar_cargo_outpost/sf02_b10/pieces/sf-w02-ext-vent-dc.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf02_hangar_cargo_outpost/sf-w02-ext-vent-dc"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b01/pieces/sf-w03-plz-fnt.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-plz-fnt"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b01/pieces/sf-w03-plz-statue.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-plz-statue"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b01/pieces/sf-w03-plz-planter.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-plz-planter"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b01/pieces/sf-w03-plz-lamp.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-plz-lamp"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b01/pieces/sf-w03-plz-bench.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-plz-bench"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b01/pieces/sf-w03-plz-kiosk.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-plz-kiosk"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b01/pieces/sf-w03-plz-info.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-plz-info"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b01/pieces/sf-w03-plz-tree.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-plz-tree"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b01/pieces/sf-w03-plz-bot.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-plz-bot"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b01/pieces/sf-w03-plz-tile-dc.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-plz-tile-dc"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b02/pieces/sf-w03-obs-scope.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-obs-scope"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b02/pieces/sf-w03-obs-desk.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-obs-desk"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b02/pieces/sf-w03-obs-globe.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-obs-globe"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b02/pieces/sf-w03-obs-wall.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-obs-wall"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b02/pieces/sf-w03-obs-rack.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-obs-rack"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b02/pieces/sf-w03-obs-chair.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-obs-chair"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b02/pieces/sf-w03-obs-table.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-obs-table"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b02/pieces/sf-w03-obs-server.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-obs-server"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b02/pieces/sf-w03-obs-clock.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-obs-clock"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b02/pieces/sf-w03-obs-grid-dc.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-obs-grid-dc"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b03/pieces/sf-w03-ind-smelt.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-ind-smelt"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b03/pieces/sf-w03-ind-conv.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-ind-conv"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b03/pieces/sf-w03-ind-press.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-ind-press"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b03/pieces/sf-w03-ind-silo.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-ind-silo"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b03/pieces/sf-w03-ind-pipe-v.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-ind-pipe-v"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b03/pieces/sf-w03-ind-robot.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-ind-robot"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b03/pieces/sf-w03-ind-ctrl.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-ind-ctrl"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b03/pieces/sf-w03-ind-ingot.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-ind-ingot"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b03/pieces/sf-w03-ind-fence.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-ind-fence"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b03/pieces/sf-w03-ind-spark-dc.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-ind-spark-dc"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b04/pieces/sf-w03-vip-bed.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-vip-bed"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b04/pieces/sf-w03-vip-sofa.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-vip-sofa"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b04/pieces/sf-w03-vip-desk.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-vip-desk"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b04/pieces/sf-w03-vip-shelf.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-vip-shelf"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b04/pieces/sf-w03-vip-bar.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-vip-bar"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b04/pieces/sf-w03-vip-bath.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-vip-bath"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b04/pieces/sf-w03-vip-table.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-vip-table"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b04/pieces/sf-w03-vip-lamp.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-vip-lamp"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b04/pieces/sf-w03-vip-art.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-vip-art"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b04/pieces/sf-w03-vip-rug-dc.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-vip-rug-dc"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b05/pieces/sf-w03-apt-check.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-apt-check"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b05/pieces/sf-w03-apt-seat.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-apt-seat"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b05/pieces/sf-w03-apt-gate.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-apt-gate"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b05/pieces/sf-w03-apt-belt.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-apt-belt"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b05/pieces/sf-w03-apt-duty.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-apt-duty"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b05/pieces/sf-w03-apt-cafe.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-apt-cafe"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b05/pieces/sf-w03-apt-rope.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-apt-rope"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b05/pieces/sf-w03-apt-map.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-apt-map"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b05/pieces/sf-w03-apt-cart.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-apt-cart"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b05/pieces/sf-w03-apt-path-dc.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-apt-path-dc"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b06/pieces/sf-w03-gym-tread.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-gym-tread"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b06/pieces/sf-w03-gym-press.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-gym-press"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b06/pieces/sf-w03-gym-bike.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-gym-bike"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b06/pieces/sf-w03-gym-rack.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-gym-rack"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b06/pieces/sf-w03-gym-locker.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-gym-locker"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b06/pieces/sf-w03-gym-water.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-gym-water"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b06/pieces/sf-w03-gym-bench.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-gym-bench"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b06/pieces/sf-w03-gym-mirror.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-gym-mirror"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b06/pieces/sf-w03-gym-box.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-gym-box"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b06/pieces/sf-w03-gym-mat-dc.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-gym-mat-dc"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b07/pieces/sf-w03-und-pipe.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-und-pipe"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b07/pieces/sf-w03-und-comp.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-und-comp"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b07/pieces/sf-w03-und-scrap.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-und-scrap"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b07/pieces/sf-w03-und-gen.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-und-gen"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b07/pieces/sf-w03-und-bed.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-und-bed"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b07/pieces/sf-w03-und-barrel.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-und-barrel"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b07/pieces/sf-w03-und-vent.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-und-vent"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b07/pieces/sf-w03-und-cage.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-und-cage"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b07/pieces/sf-w03-und-light.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-und-light"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b07/pieces/sf-w03-und-pdl-dc.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-und-pdl-dc"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b08/pieces/sf-w03-mus-ship.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-mus-ship"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b08/pieces/sf-w03-mus-suit.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-mus-suit"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b08/pieces/sf-w03-mus-meteor.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-mus-meteor"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b08/pieces/sf-w03-mus-holo.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-mus-holo"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b08/pieces/sf-w03-mus-relic.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-mus-relic"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b08/pieces/sf-w03-mus-bench.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-mus-bench"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b08/pieces/sf-w03-mus-pod.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-mus-pod"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b08/pieces/sf-w03-mus-shelf.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-mus-shelf"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b08/pieces/sf-w03-mus-rope.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-mus-rope"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b08/pieces/sf-w03-mus-plq-dc.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-mus-plq-dc"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b09/pieces/sf-w03-pir-map.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-pir-map"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b09/pieces/sf-w03-pir-stash.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-pir-stash"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b09/pieces/sf-w03-pir-rig.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-pir-rig"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b09/pieces/sf-w03-pir-safe.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-pir-safe"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b09/pieces/sf-w03-pir-bar.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-pir-bar"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b09/pieces/sf-w03-pir-gun.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-pir-gun"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b09/pieces/sf-w03-pir-drone.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-pir-drone"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b09/pieces/sf-w03-pir-chair.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-pir-chair"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b09/pieces/sf-w03-pir-crate.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-pir-crate"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b09/pieces/sf-w03-pir-mark-dc.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-pir-mark-dc"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b10/pieces/sf-w03-emg-pod.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-emg-pod"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b10/pieces/sf-w03-emg-med.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-emg-med"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b10/pieces/sf-w03-emg-bar.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-emg-bar"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b10/pieces/sf-w03-emg-cone.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-emg-cone"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b10/pieces/sf-w03-emg-spark.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-emg-spark"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b10/pieces/sf-w03-emg-debris.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-emg-debris"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b10/pieces/sf-w03-emg-flare.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-emg-flare"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b10/pieces/sf-w03-emg-kit.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-emg-kit"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b10/pieces/sf-w03-emg-sign.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-emg-sign"
-    },
-    {
-      "png": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/sf03_b10/pieces/sf-w03-emg-crk-dc.png",
-      "kind": "other",
-      "chipset": "sf_station",
-      "label": "sf_station/world_objects/sf03_orbital_plaza_industry/sf-w03-emg-crk-dc"
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-flr"
     }
   ]
 }

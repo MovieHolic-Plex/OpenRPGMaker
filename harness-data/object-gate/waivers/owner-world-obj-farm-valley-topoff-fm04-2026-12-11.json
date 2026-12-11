@@ -1,0 +1,1553 @@
+{
+ "schema": "oprn-object-gate-owner-waiver/1",
+ "id": "owner-world-obj-farm-valley-topoff-fm04-2026-12-11",
+ "owner": "구워도 되고 앞으로는 전부 오너 면제다 (2026-11-12 상시 면제 · world-balance Phase 3L top-off farm_valley FM04 30종)",
+ "decidedAt": "2026-12-11",
+ "recordedBy": "world-balance-coordinator (owner standing waiver 2026-11-12)",
+ "contexts": [
+  "bundle",
+  "shared"
+ ],
+ "items": [
+  {
+   "pixelSha256": "50994da9fe058d80fcbe2ffaf3e5ff13b444d5383e1036483b08439cd08f6a9f",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-win-prs",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "3f869c9db6f57022",
+     "5c255b3f2ce9334b",
+     "79ec2abc586ab0bc",
+     "8f387628d243a482",
+     "ac7c4d006d99c40d",
+     "d45aa212c41a8e89"
+    ],
+    "24": [
+     "01f282e64fc4c91f",
+     "0ca9a38996eb9502",
+     "134b6b7016f489de",
+     "237ecf10cb62263a",
+     "4fd1575b8f837c50",
+     "7e1beddfa629bdde",
+     "912ae2e689f045d6",
+     "97a8bbef8d1a5bb0",
+     "a6862b5c4bdbc2ce",
+     "a71f9161e401a669",
+     "c7ebeb7f943e9e7f",
+     "e56c4eea6519ff2a"
+    ],
+    "32": [
+     "1e0a8421c280e61e",
+     "67bdf8f71874babe",
+     "7fa198eafb96ce82",
+     "d1df6251f6cf6eb6"
+    ],
+    "48": [
+     "06006c8a9e1ef34a",
+     "5626ec7c0634bd0b",
+     "baf08b58855da707"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "529c2a73c43393db1eb1a76762a6292eaaa24ceb0bb863a490f526dc1ac1300f",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-win-keg",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "159b63c5972aa87e",
+     "4d293fc71ace6c2a",
+     "85043a7e6f2d706e",
+     "8cbdb09d1001753a",
+     "a29edc68c44af04e",
+     "b7fe30f5753e53d4"
+    ],
+    "24": [
+     "014399a6552a4f86",
+     "12d73272bf511c72",
+     "42bf8193947700be",
+     "501ab6496ed68b8b",
+     "8ffb1aa33bf2bfd1",
+     "9aa9484f05a05b54",
+     "9e1d068570707346",
+     "e611d21fb7656945"
+    ],
+    "32": [
+     "22b707f8e5856fca",
+     "2c6784d25cf65867",
+     "4e2fff0b629c58eb",
+     "8c176030f78fd8a2",
+     "90582b6de4d17a2d",
+     "b6133eb00c216aaf"
+    ],
+    "48": [
+     "5d9e9b1437d8ddf8",
+     "ca0c5dc58020fe16"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "de71eaccd94af006de5480850682f5b47694652c477e3d10d2cd3cef740be48c",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-win-arc",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "22b831a88ab30a4f",
+     "3829cbf350206588",
+     "5228e442ee6efc4a",
+     "5f6ff3c497445527",
+     "65d42d046d1d4ff3",
+     "6c6957001d8f1646",
+     "6dba416861339a2a",
+     "89aa4e17cab501f8",
+     "949f4273c8845b76",
+     "a28dae62784fd592",
+     "b018a67cdfa1c558",
+     "f0365a84876e6ca1"
+    ],
+    "24": [
+     "02a0c33357eac656",
+     "1dc7f012d7914623",
+     "201ea2d4c4bbe5bd",
+     "2110a016a60a2e9c",
+     "21c981b967220c61",
+     "2318ba4f138e3344",
+     "35d97c5aeed43a24",
+     "4f3799677814f669",
+     "5abeb8306f8a93d2",
+     "6626397ced041dd2",
+     "6bd74663786a679f",
+     "713a1bea023bc065",
+     "7946714a7c65e579",
+     "9fe76233f609d281",
+     "a77b79a736abbb8d",
+     "f8ba7487e83c49c0",
+     "faa88103a252b576"
+    ],
+    "32": [
+     "1423d7d99bdf3fad",
+     "449e800118e73e9e",
+     "4b47170b0eebd347",
+     "4baea1445e8ff05b",
+     "679843a026bfe1c0",
+     "6d77cfee27bdbb54",
+     "937441341a7d2f89",
+     "a39645ab411f23b2"
+    ],
+    "48": [
+     "324c5a6c467b108c",
+     "4059b47c94653698",
+     "832eeed6fc93cdbe",
+     "bb8c5ef2dc60dc08",
+     "c097378f6e2b6cf0",
+     "f5e827a1cb1676fa"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "735d5c3908800fb0bdbb7364de20288820251acbc7473f72102a0044f97822d2",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-win-bar",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "401ecfddfb76ea95",
+     "487b16f870a7e4f1",
+     "9f56c6c935194235",
+     "a6b38b7983c5ffee",
+     "ac4134eeffc8b8f3",
+     "cc126142ec661c43",
+     "e7465cd793aaa9e4",
+     "f43647d36ccbf297"
+    ],
+    "24": [
+     "02535bf0039d65f2",
+     "08f3ffb85afd7de2",
+     "0a3ca658a6f1133c",
+     "0a6613dd2ce3cd4d",
+     "11646cb5f1979145",
+     "17617b99ec178d57",
+     "18e47c58b46f8e69",
+     "1bbedaab919320cc",
+     "203194fa8b1d56ad",
+     "2e099fd2f666e7f9",
+     "34e0d53b16505e7f",
+     "35e3f1b6eabcfcc1",
+     "37be8bfdfbfee079",
+     "42053693d37dc365",
+     "433777fe522bff76",
+     "45d9a181d11420e5",
+     "4efb907320e3d6f6",
+     "617d4b47e571653a",
+     "62a402519df0929f",
+     "7941798161070c78",
+     "7fa7016d0b401a74",
+     "81e44545542b72eb",
+     "8dfb28d0d0387e93",
+     "907932dbf077e32e",
+     "9ce7587a4fecf704",
+     "a646bb89ae6a21bd",
+     "af8775db2a4c62d9",
+     "c15b53b8f9d4cf6e",
+     "c79d5f6102999877",
+     "d2517c1ab89bdcec",
+     "d5a48be6606e5061",
+     "d7d695a0198a5771",
+     "dc71a8e3f458f3d8",
+     "df01d9e59309493b",
+     "eb1b3b52ae11edbe",
+     "fee3e77ceaca4392"
+    ],
+    "32": [
+     "77f46ae4a7dbb796",
+     "fedc4ecc749c42d0"
+    ],
+    "48": [
+     "14de6a7577891856",
+     "198964ddfe99e796",
+     "3442c2d640de8785",
+     "37d964fcedbb2c63",
+     "57d80ee5c5376f89",
+     "80e5c7ec7a7359ca",
+     "970aa8fcc0f1d403",
+     "ad8a746f7ebdcf0a",
+     "d65a721dd8a7732f",
+     "e075ea120830291c",
+     "ec9027109d718bac",
+     "fdff9c8901d98852"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f6e714a2447d5d20bb3d492713211510c84ab206142a1d2fd27360da5d68caa1",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-win-shf",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "49a8a7641949586e",
+     "5efa4114734a6c29",
+     "69e8d74890e4043f",
+     "6bde4dfcea7e8849",
+     "90378a130303c21a",
+     "b25127f0e1a28c35",
+     "c280e9e1c2708f1e",
+     "d74cca897ef968a3",
+     "e0a66aa324f637de"
+    ],
+    "24": [
+     "2bfb98b579dea389",
+     "30ad67ee6555ab22",
+     "3f209308a1c19c62",
+     "47056f7f577ed9a8"
+    ],
+    "32": [
+     "0fe1c1ab0b0e766e",
+     "1445ff47d2b02862",
+     "284bc035dc3a4d4a",
+     "2918f66c32cd27ce",
+     "2a1ed8b9ba09fa4b",
+     "3ed473edb0b27e45",
+     "472b282122276aca",
+     "64f1d466dd702f33",
+     "765adf8bbd431938",
+     "76ebe4b757a94844",
+     "76eee2854bebd2ea",
+     "7785598018c4ddd6",
+     "a3429436ec41f483",
+     "a969b8c43d6a77c2",
+     "aad6878d6cdc252c",
+     "c5fa10829bc8beb5",
+     "d1e616d3a8171f2a",
+     "d59d5e6c5534efd2",
+     "debafef4a9b90b9c",
+     "e7e8cb8ead6a38c5",
+     "ea984031f3b87273",
+     "ecc050095465fa9b",
+     "edc0b25cfcb26e5f",
+     "fac47d5c62776b17"
+    ],
+    "48": [
+     "ce5a067d0be64947"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6808e7267075c58f708c92444031c12809916acdc83ca6b3fc2a055b1f763230",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-win-vat",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "36d83545c81db4aa",
+     "6afba50784d41338",
+     "8baaed08a382f708",
+     "ab82e5e145d9cc2e"
+    ],
+    "24": [
+     "035e4265a9c7ca5f",
+     "131e25b47604b4f1",
+     "1453a95644b45111",
+     "29bf62e87c6be752",
+     "411d3e64c7981d7e",
+     "458fcd3c47bb05e6",
+     "480a968a3ca993d1",
+     "4ddd6af44da78fad",
+     "5750d83fce20a053",
+     "6799f543c89973e5",
+     "695845d2ff8d417b",
+     "6ddcf295f6662ad9",
+     "894d5699aee5dad3",
+     "8e8dd7510fe1b2d2",
+     "94c2b3a83449f643",
+     "957c4482f9ebbcf9",
+     "a7daff7a105f9dd9",
+     "ae11a9fc0754afe1",
+     "b47fb7436f256ff3",
+     "d019aae235f2647f",
+     "d693df8339860e1e",
+     "e89b43e1592fc68a",
+     "f05b7e517135071f",
+     "f5302ce4ba89a5ea"
+    ],
+    "32": [
+     "c40f9ae9b9e64fb8"
+    ],
+    "48": [
+     "27fa6b1970543a98",
+     "3d58b8a0d799e480",
+     "795642f7b9512860",
+     "ae4a9ae67e918b38",
+     "cbe2a279549e6347",
+     "ee5c1b394eefd6bc"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8bbff2633ca87ba88aabedb010f03844ab8ec8c4540dc6b5541a538490f43f40",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-win-crt",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0d1c1d5cbd612a74",
+     "13c56044619b5f8f",
+     "2e0eb1666a853296",
+     "2e2bd60dc3598848",
+     "758dba90ad5b31f6",
+     "cb4f13b96e84a32d"
+    ],
+    "24": [
+     "0e5096b954e58e29",
+     "0f5dd80b46fede4b",
+     "326e2ff13d468a70",
+     "4358df753695d2e3",
+     "6a6b1daf642d0ac3",
+     "b000a1351fc3c5c0",
+     "b9a65e33546e3101",
+     "f3fff554314332ee"
+    ],
+    "32": [
+     "1cbcea64abc82048",
+     "77d174cd02a5df74",
+     "83aab41a23543db7",
+     "8d71294af66e8af8",
+     "a478e134ed419474",
+     "f811506c23acb0ce"
+    ],
+    "48": [
+     "9041cdc23a13502a",
+     "d86a8f4b18cbe860"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4a8da4799fe8b94e1b57ef42f0abb9a0d40cf8982b0464c3f2f6954395838883",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-win-chs",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "03421701184905bd",
+     "06d55d2e7fa952e4",
+     "102169bfddee3e8b",
+     "3c6980778ef9ae53",
+     "4ba9e7f62f2e26df",
+     "639180ac3bb11c28",
+     "67fd14813a368c0f",
+     "ab986e485db8d942",
+     "d77d01edef425cae"
+    ],
+    "24": [
+     "16aa3b59aae15333",
+     "39dce636e0cd85e2",
+     "b43812978d0590a0",
+     "cc7c14d5282299e9"
+    ],
+    "32": [
+     "0527419ed559b99e",
+     "0b23dcd84a4aa27d",
+     "0e30b618db82596f",
+     "1c5af55b9a20e290",
+     "22c41572f228ab42",
+     "2bd9debf83a8a622",
+     "49ed1f1d9585971d",
+     "4ec62188b3939711",
+     "5078b4b777aeb040",
+     "668f766e175f58cf",
+     "6c4ed40c07d31527",
+     "7c0df6c0a6f296c2",
+     "8aca4d0899d025df",
+     "997e5f65da3b1b10",
+     "9b647bb03035d33f",
+     "9ccca4d9f13c9ecb",
+     "bb7c6c62b1e4863b",
+     "cd7326ff4ab07139",
+     "d255c51d4de4e83e",
+     "d7416ea9eba15db7",
+     "d81e756f6314b119",
+     "e09543b5621e7b64",
+     "e839b53e26793f1b",
+     "ed9c6dcd4de82062"
+    ],
+    "48": [
+     "2d4c3460bbf2edbe"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "07b95b7ba3024308ee6a88bd73ce726d8ad59a72318bd33a15f47752590eba05",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-win-jam",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0b0bfc5909ad6b41",
+     "1fb5b7d11d66e823",
+     "7b185f06c6fe8fca",
+     "7de3956dfdaa8088",
+     "9e91cb5b0b31e705",
+     "f6ce06cbb27f5968"
+    ],
+    "24": [
+     "1bfb13da56844280",
+     "1e4632dbaed5153c",
+     "1ee5c96bd33ef783",
+     "3c16de05a89eeb61",
+     "52f6b1a25f5949f5",
+     "552ab9a3b2145415",
+     "874505364d329d84",
+     "ea88b764a0e19880"
+    ],
+    "32": [
+     "109c6ad47690e4b4",
+     "31877ccaa2d4ed4a",
+     "3f445fa53f49404a",
+     "4d241ede5016c7ac",
+     "7696413ec4d95c2f",
+     "bb95affedce02125"
+    ],
+    "48": [
+     "3002e9a14bfd6218",
+     "5692a665b162e498"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1e34c0b55ad8381f58f2781988042e8877d96bdcdaa06731f2d99e021be0ede4",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-win-mat",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2dd2cc2af17d9946",
+     "3b3ff17f904078bc",
+     "af6665145b90ce79",
+     "c89643ee4a446287",
+     "eb16b853478b78f2",
+     "ee9cbf9c3540229b"
+    ],
+    "24": [
+     "3257b4ed9a9d2f7a",
+     "444cd3b72c754064",
+     "51ee6089e05a8997",
+     "567cbefd231767b0",
+     "623e54caf4b7dadc",
+     "7d718089deb04b31",
+     "e314c408eb9dc22b",
+     "e83b1316eddced8d"
+    ],
+    "32": [
+     "2b929a4eed54aeb4",
+     "459090edbad0ebc1",
+     "7f7d0aa86f632f30",
+     "81fa5b89e5602320",
+     "ab3539a2da33c951",
+     "f6083ef892e2c447"
+    ],
+    "48": [
+     "0d529d4aadf54d2f",
+     "cc8fa7c4b729377f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "25c5f780ceeb4a284cb8d0d5a0bce29886dac442db7bfdd6daee6fe9754a70fc",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-fst-pmp",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "19ddd1e323fdd5ec",
+     "55719928fa29f98a",
+     "621a9e8d1be3233b",
+     "98294be101bdb483",
+     "ba6fe9cd1d7ab130",
+     "ed71991766e010af"
+    ],
+    "24": [
+     "0dc9f366023e098e",
+     "11ba83f809a8ad9a",
+     "3e51551edb346a0e",
+     "414ba60df5f2a8c5",
+     "433b37b6fafe31ca",
+     "5379c2cc4b2b1341",
+     "87a89d6590b55e9d",
+     "dcf4d8a7e7c6c068"
+    ],
+    "32": [
+     "035b4e623b19f8a8",
+     "0a0f22e309f25ef1",
+     "27d67d216b9ec6ac",
+     "3f09f430dcef721d",
+     "52f9ad44027cdc72",
+     "caf2302a2efc8a23"
+    ],
+    "48": [
+     "161217381741d53e",
+     "371c099fd279497b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d526531aa4aac6774e7b463873feb4709df43b5f053e3181cb08b9ae1f15c588",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-fst-stg",
+   "width": 80,
+   "height": 48,
+   "cells": {
+    "16": [
+     "00bb53c3e50026c6",
+     "285e48275bc4bf5b",
+     "34f90c37951f162f",
+     "419330bdbf7c21da",
+     "55f173774b5c5aa9",
+     "6e4fe2dac4201d4e",
+     "74c41d3ef4bd4d3f",
+     "94973c3781bfda08",
+     "9d1955c27d63ce6e",
+     "9e906f8e7f7f2ff2",
+     "a4a3160609014a19",
+     "a6a13dd0fd6ac6fc",
+     "c1cbe90591cc4a21",
+     "df029e09bffac108",
+     "dfccc1ebf7701cfe"
+    ],
+    "24": [
+     "0f811b190a8b5711",
+     "25c8dc9c1fbe5629",
+     "28224cdf9959ac8f",
+     "2a62f89bbc283541",
+     "2fb634b8c575d3d0",
+     "3c31323e2c2e4118",
+     "57bcf3373b3d3399",
+     "64e72d83e703560e",
+     "6b389be7970cb7b0",
+     "7d0eaf766ae6da43",
+     "838e1f921e271cd7",
+     "9b0e99cca6f995eb",
+     "a17fe929154cbcce",
+     "a37152ca2de070e1",
+     "a401b2815e5a796e",
+     "a56fa809c19c535c",
+     "a76e057b78958a9c",
+     "a8b088fc1ed5f25d",
+     "ae95ae6f52b0e143",
+     "b6def64bd070628b",
+     "dfd20bf42661189c",
+     "e1ee3319b9aaa7d4",
+     "f76939542896b520",
+     "fbc551158387b2de"
+    ],
+    "32": [
+     "03093f2bd924a32a",
+     "04cd83f33d61c1d7",
+     "0c3ff02164a8ea46",
+     "136be16958d46f9a",
+     "1431db8ab1c67cf4",
+     "1a1ac0ee5246e6cc",
+     "1d58ededdeb8000e",
+     "24bf7d37d172c2dd",
+     "327f1675fdabaffa",
+     "3f0dc2b670745290",
+     "4c6ef7f954cede54",
+     "563394dcf9d09b78",
+     "5b12af196bc1e369",
+     "62968f2117f30937",
+     "64df4419dd126c23",
+     "68f6b2a79edaec1b",
+     "72c6be47970d7fcb",
+     "7415706647f01a21",
+     "89f861b8540d2043",
+     "8e544bd0e2dc7f8d",
+     "970796b70e20d068",
+     "9962b566f3061be5",
+     "9ef0b59f6baa0e39",
+     "b71f122bb1b7f6a9",
+     "b8ee712c3dced990",
+     "bbe6fb027eabe3a5",
+     "d169bab3d258b338",
+     "d80fe21b6fa5abcf",
+     "d833607aa404426c",
+     "ee6e0afbc9c1ed97",
+     "f1c55f40d2ac1948",
+     "f67cfa2b8c087d9d",
+     "f734fad72ff1f44b",
+     "f75322e939b5c2b4",
+     "fcc4af6be7a3cef1",
+     "fcd42f9f135d9b87"
+    ],
+    "48": [
+     "0e14a721d01460e4",
+     "213cec9f59723fa9",
+     "22d80881e0e97744",
+     "4ba264dacf229353",
+     "6821a61f912abccc",
+     "e8a72b28d775a562"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "780aefe0d326d7a5268dc11d3c930b59111e452137d1fdbe9ecbdb64997e4e26",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-fst-pie",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "374d63acdc515988",
+     "4eb09c9e0d7f676d",
+     "ab0b53fd64bdbdc4",
+     "aea9984d37df0d3b",
+     "b63e923f3ba4e3b3",
+     "b9e4328d67b4853f"
+    ],
+    "24": [
+     "0721f639d6269f68",
+     "3f0ad42e345a6dde",
+     "447b6070e6366051",
+     "60918daf29f07264",
+     "8b2b69e6d3b8ffd5",
+     "b32816ff7e8ec455",
+     "c056de9275eb5250"
+    ],
+    "32": [
+     "60cf2d52c333b3db",
+     "b1cbb336b9f1f50f",
+     "ca4959f3a80bcac3",
+     "e28168723975f8c6",
+     "f0e5581211e34fcd",
+     "fa81d197538af92d"
+    ],
+    "48": [
+     "a708fe73b020d24f",
+     "d72d9304673c2d5b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "57f26ff9bc09ea6c1e99c7fba487e585dafdd7d41eb74997bdfc5a45bafc36da",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-fst-apl",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "36ca068b2e72ab81",
+     "696c0ec0bb0aa9ec",
+     "86f97d5d5be8613b",
+     "891898397e6028e5"
+    ],
+    "24": [
+     "0d0a191a4269c2d4",
+     "0e0f8b7962e163b1",
+     "24c5da2419842bef",
+     "30b2218cfe617ea9",
+     "3826f453f66d6c67",
+     "43664fcdcde290b3",
+     "45a7aaf768d6610d",
+     "463a639c7497fadb",
+     "5a8bba8f80c6f256",
+     "70a9b77cba6fbf88",
+     "8abab5afb5aba651",
+     "9207521452624bdb",
+     "93219645a146c8da",
+     "a1615dcb6d83e590",
+     "aa807a6b4ef95d0d",
+     "acc6099d7021d54b",
+     "aeebf985abb70a2e",
+     "b5f237087cf1db68",
+     "c6ea92eaa366a255",
+     "d2cc06ed693c605a",
+     "e41f3f32ffeb8835",
+     "e5e4436825ab3602",
+     "e6abee523f481624",
+     "f7f209bc11b61e87"
+    ],
+    "32": [
+     "ed4595bc7f19b8ee"
+    ],
+    "48": [
+     "12760e02186e4d64",
+     "492bcce694f893b7",
+     "73c58c4016f40ce4",
+     "8523f5031bb80af0",
+     "ad9090e418b93d82",
+     "d6a46563af579cc7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6973f3d1d83e0d2339cf4bf18e7556577bac8e657edf30743ba182143d27d5c8",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-fst-arc",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "00d109e9b320828a",
+     "04c2937ab4c21c86",
+     "1652f2b12aa94c9d",
+     "66652e325496dc0f",
+     "a0d1e7d68cfce05a",
+     "c425799a57d507e1",
+     "c4483291ee3a04c2",
+     "d19f923a1b4d3c3c",
+     "d250048c41c7c6cb",
+     "edda4d8321dd3424",
+     "f4e6d99ab339b9bd",
+     "f8e78985e58e93c5"
+    ],
+    "24": [
+     "00680e40a9001282",
+     "177127b8a46e17b1",
+     "42175e99d7a5b26e",
+     "46e7d9bbeb5b894c",
+     "511096e33bf381d1",
+     "5b43f7af5596ee51",
+     "5ed5d1a17487e0bf",
+     "67d75bd746bb9b3f",
+     "6998933decb9416f",
+     "6baedea5eeab7415",
+     "7e177217d9165b79",
+     "b51ff7a08f8e021f",
+     "b82b56a48aa0637c",
+     "c3904345716fe883",
+     "d2cad7f5064678ea",
+     "d4ddcb2f560a1101",
+     "dc0808297f1c87dd"
+    ],
+    "32": [
+     "4c54f88926d31097",
+     "56cf80a1ebc29fe1",
+     "60b026b91fb06ed9",
+     "61a6bba512fff64f",
+     "d04194d904b354ce",
+     "f57270b1b0e08c17",
+     "fd82a33f3a3531bf",
+     "fefa33cab10a1742"
+    ],
+    "48": [
+     "088abc72f36d7bc6",
+     "337083f85782eec2",
+     "3ce06137e4826a4a",
+     "50fe7136f11b1ba9",
+     "5be74cd9db768e25",
+     "7552fb1babe7cb90"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "997ea66bdcf5cfe93e1dab1669c1f189d169d462b052db3d988ff75a5eeb6d35",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-fst-cdr",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0e61e08f1e90c239",
+     "12ab7c83ee757378",
+     "305f41b88d01dde7",
+     "33931101503bb102",
+     "3b946543b834ffe7",
+     "7383bf7e6a8b05cb",
+     "8f560e216eeadbc4",
+     "addd8399e8c4e766",
+     "cc3b2368b95ee30a"
+    ],
+    "24": [
+     "163ac7a504f2aafe",
+     "1901486acedef868",
+     "94ca59dbd065a58d",
+     "b2d90437e514ed4d"
+    ],
+    "32": [
+     "0c6210654b871143",
+     "25f7c0532fab16b1",
+     "4354742e5b9bf991",
+     "4af61e221632dfe9",
+     "590ef215793923ef",
+     "6a1fe561a102f925",
+     "714db14046e2e34f",
+     "8544b87545ab0f11",
+     "8a17955d92821b4c",
+     "957f4f5715ec3a75",
+     "96cfc461d0913986",
+     "a49a29a015ac9778",
+     "b4da0d014cada684",
+     "b7b134b326119215",
+     "bfa65566c3067d19",
+     "c81f2b4d04813ac0",
+     "c8e53e1555764ec3",
+     "cd2dfe78a72271bf",
+     "cedb71a2e2efeb94",
+     "cfe409962caeee49",
+     "d6d6d2bdcd7a64b4",
+     "f0a0305c746a9d0b",
+     "f264e184158c5a98",
+     "fd749cccc5e7efe2"
+    ],
+    "48": [
+     "124d31f7ae7875d6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "bcf0fd17b141810e6df51ed8cf480ed0a126ba966f5cf4314b897c7c5e5f7258",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-fst-whl",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "4b88a90fc47a9007",
+     "915d57224be622f7",
+     "96198073b80aa3d4",
+     "a3d44134df8783e7",
+     "d3a765fcd4f5e613",
+     "dfa89c7a2b23a8e2"
+    ],
+    "24": [
+     "0dc81a84a8999a24",
+     "1c3fef1dfad7f4f4",
+     "333721b64b5e17c1",
+     "3875e2e5b351ccc4",
+     "4add8952d9536cb3",
+     "564ff0f6274dff9d",
+     "964e9e6680e99a0b",
+     "d2e16109c52972ee",
+     "d7456f38ec1907b3",
+     "df25c03f452f131b",
+     "e9258aa71a7868fe",
+     "fc934ee02d1f5ac9"
+    ],
+    "32": [
+     "392313d91b93ff38",
+     "3b7fb619457da4e3",
+     "d651b3f89bba3fe5",
+     "e3cc406d5ae9e7d1"
+    ],
+    "48": [
+     "5681b6234924dc54",
+     "81c881939284e1f6",
+     "df8408a8890d76da"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3ae8454bc2f444533c75ba961db97233be9eca14ff8c4106c301f5dcbe970077",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-fst-wgn",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "08801c301428185f",
+     "09f4a81d10a99c6d",
+     "4fccf566f503e78b",
+     "6a55a674d6db9e8a",
+     "7b08f4f4e7ee0924",
+     "9fdf56dc7c1bf898",
+     "c51b96b612859c42",
+     "efca1cbcf7e990b0"
+    ],
+    "24": [
+     "06a042bef874ed52",
+     "0e313ad9c4783096",
+     "1beeee0ad94522ce",
+     "1e2c385f6719fabb",
+     "22e68e3e9bd3be06",
+     "27ff92dd82d1b85e",
+     "3b50891c2dd8b371",
+     "460c3e28ab4c0d38",
+     "4b8d17c957b49e09",
+     "525fdd6845f0c6e2",
+     "5ba3c66701140c5d",
+     "61471dcc01962c0d",
+     "68cd7d6643d49ac6",
+     "6affce0c7849899e",
+     "6b43dac775b68c08",
+     "6bb9fa62cc58bd14",
+     "7f3fe1ad8b019043",
+     "8199582b44983ade",
+     "86a8e27eb712ed5e",
+     "878dc1b1ff2d22c4",
+     "974ef5c09bf05fa8",
+     "a6a541c7e925a122",
+     "a8852047cb22b9ba",
+     "bd4ddc21bce115e6",
+     "c87957cbe3e436e5",
+     "ca64cfc32c662ab4",
+     "caf36f9e0f69c8e6",
+     "cdc95a2f4e6816cd",
+     "d43968afcabdb061",
+     "e03e43139354e61e",
+     "e23c4915e6496868",
+     "e36b9f89915c2fd9",
+     "e44f855ec95d6064",
+     "e4f20b1f43ba0bbc",
+     "f9f87348cc188e73",
+     "fc1cb9a0a2483c81"
+    ],
+    "32": [
+     "24e66223ae61db10",
+     "7b620d959ab58e3e"
+    ],
+    "48": [
+     "4ff55d1f48274e49",
+     "55c6770cac34e901",
+     "5c2a41c2942eb31a",
+     "5efb101f1b09f3cf",
+     "7088223e77a85d81",
+     "8757973f4f07692d",
+     "9370455be871e3c9",
+     "9a0bfd1140ebf4bb",
+     "d597dc9149976d7c",
+     "d7b0c4c6f4d1e33d",
+     "f729f4a96537ecbc",
+     "ff659df9f7f6d86d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "116b8a402526931372c4cee4626c126adb70376d8ecba7cd133e319e782abc75",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-fst-scr",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "19d84c0897e9dc17",
+     "2e0e1090551b6e7d",
+     "320a86495d57f446",
+     "913fd48688224cf3",
+     "cacfcaecec216669",
+     "ddf077b58c74d643"
+    ],
+    "24": [
+     "255f92e232c55e71",
+     "258f468643429ab0",
+     "2cfcc0f51d1758fc",
+     "7029518bcad694fb",
+     "7c4a20b82596d2f9",
+     "7f613c4ecf646430",
+     "83d57c05232d7063",
+     "8b5ddbf50608a96f",
+     "a8e5157d6259f831",
+     "b074dccdd69207e5",
+     "ea82f81ababc5e9e"
+    ],
+    "32": [
+     "29d8d3b73f58d4ea",
+     "3d9d1304861b1cae",
+     "84dc77f2039ef213",
+     "9d0f7de86e7f0f26"
+    ],
+    "48": [
+     "925b04400c466929",
+     "b6f5359330bd2b78",
+     "e359df29d43321f9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "19ee83fa2497d4c9ea2c3490b7c5bdc3c975a9adc4e329b019f5b141d997a178",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-fst-pet",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "16d83dfd1bd78099",
+     "5922cb111709a761",
+     "7bad435ee4c69181",
+     "91b87a95a44d8f32",
+     "b84b0c23fa7a9810",
+     "f951ab9cdc8d51aa"
+    ],
+    "24": [
+     "2f972e762749bcf3",
+     "5bb08198e60aa725",
+     "8aeed22a82512c56",
+     "8c9ad39a98d30c27",
+     "d190e80cb969004d",
+     "d69b8c7d53b543c1",
+     "e06fe6a18e684c30",
+     "e5d21f909978314c"
+    ],
+    "32": [
+     "0bb72f672b3bc08c",
+     "0bc768e1b5c24cfa",
+     "2c01aab6d0f3ac8e",
+     "a7633eb8f66d49d0",
+     "d9a664d1c85cf9d6",
+     "f203dce57f911e61"
+    ],
+    "48": [
+     "05f5616ab1f9a785",
+     "dfad71c2594633df"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c06d0ae9d05d3404050705783e8c0985e5edb51f23a19de1ed8a98dc622ed0f7",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-api-hve",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1b4c15ccfe8b391a",
+     "1db6e5477e218d2f",
+     "2d17af823a241f17",
+     "3a9199b818f66543",
+     "4c2e011f384bc3e8",
+     "877f6d40b805af39"
+    ],
+    "24": [
+     "0c62d8fa174eea15",
+     "24f85b25c5ccb9ca",
+     "2c8d5d2f721ab0d5",
+     "4c4b4d5e6ba26672",
+     "53292e285641d5eb",
+     "af84317932d774a9",
+     "c46e77c2a8eae01d",
+     "c83399be9956b349"
+    ],
+    "32": [
+     "06f8388bb2e596fb",
+     "50c3b4e17d3fefed",
+     "ab4a2575faaf178c",
+     "b63f1856fee3c9b0",
+     "be376a37a1b78612",
+     "f11148f71e91a826"
+    ],
+    "48": [
+     "2c1aa1011317af94",
+     "bb7e665d08adb8e4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7a8061801683095bcda88633a1448bf1e314b87f7a6530608b5bae22117800ee",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-api-ext",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "16b9397deee912de",
+     "5face1710b1b9e77",
+     "d4ed3b37f547253b",
+     "eecf532a07b44b64"
+    ],
+    "24": [
+     "021ff21450106793",
+     "1c27eecf518fb514",
+     "563e24394b10a189",
+     "59e7c721109e827e",
+     "5fe3d5d160e831f8",
+     "6288ca64014b6573",
+     "70767a2efb25c86c",
+     "78d12cf0680aeb90",
+     "78ed66910ff3dc08",
+     "853d2381bccbb919",
+     "8a2fb8fdf62bce67",
+     "9aed4c02e1d30a79",
+     "9ea387e68631e1ab",
+     "a7ef3ce1cf07718c",
+     "ba8243751b715746",
+     "c3c537a73bd24799",
+     "cf0e84b383c722b1",
+     "d500fb4164e6c40a",
+     "dbd3f3d056902307",
+     "e7b7ba6982c57cca",
+     "f217e004f46ba158",
+     "fa0331b85c209768",
+     "fb947c068f395af2",
+     "fc449dd3c4d5ded9"
+    ],
+    "32": [
+     "559008597465587e"
+    ],
+    "48": [
+     "281c113cac02e346",
+     "4227ab3dac209e6d",
+     "53b78a98ad3413f5",
+     "8b25e845252a1a3f",
+     "ac40b8610a306fbb",
+     "e116da52ef7f5b1a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d7b40cb6b253873cb44ad3a1a0b9c4a38445ea82628f93ec6cd455d1b7b7cb67",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-api-flw",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "00a73e5ddb9fd060",
+     "0de4bc1430ac54dc",
+     "1f559803767d2aff",
+     "64575decd524fe5e",
+     "8df0ff50cb444b7e",
+     "c96fc33d33aa842b"
+    ],
+    "24": [
+     "3881a49efdc81a40",
+     "49a418155c4f654a",
+     "75e31bdf6fbdee08",
+     "8288cd0ab3274de3",
+     "878b939d324dc4b0",
+     "901b824608e632e9",
+     "b9556ee55180cfc1",
+     "c0b881ec9a6b27b8"
+    ],
+    "32": [
+     "04bbeec0ab133484",
+     "1c87e5e69f66e7c1",
+     "21cf64e1fb554f39",
+     "228d27c5269cf27f",
+     "31872004078a9268",
+     "5379e19b316914f2"
+    ],
+    "48": [
+     "8d22cb39a42b33f9",
+     "b21edd7ac6dbca95"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "73808a8d0ed070c6dc81f390b1ea38ab71ee1d73f7d84315686782f1da9e5faa",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-api-dck",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "51ce0d4c4f67e95f",
+     "5a8ae2a397529885",
+     "cfb23ee990434607",
+     "facc2f6cdcaf48c6"
+    ],
+    "24": [
+     "00ae9b9abc15bfd1",
+     "2478ee745775f7bb",
+     "2db3fb5cc55053ae",
+     "2f78e72eed116afb",
+     "3739955cd581cf69",
+     "5477a58429faf5fd",
+     "5d5c18cac2795c84",
+     "79154ae6337af556",
+     "7abf3799a16d7ceb",
+     "7d10d45d070b89b2",
+     "82c59a7a72dd41d0",
+     "8c1d9cf5df3015fd",
+     "a046a44fb860f6e2",
+     "a31baf9434bdab61",
+     "a34ba164bb2b462e",
+     "a70bf2b89906944a",
+     "b391333ed3ff4516",
+     "c4bb5e4481584398",
+     "cf9660ad960f3545",
+     "d64ae7f6ce502f79",
+     "d7cde87bc49654df",
+     "dd3a002ff831204a",
+     "e85200fa0a795b77",
+     "ff173d2195202b1f"
+    ],
+    "32": [
+     "07407d899835e789"
+    ],
+    "48": [
+     "09bbbe435b64c7bf",
+     "666424c4055aa3f3",
+     "7029a495ca29420f",
+     "b9a416e734b720e7",
+     "d9f4a219bc4e8670",
+     "e0a67c98da25ae6e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "56070e9d07ab63550424ccf0a78affed722da57b7da7521d1e501f885da27019",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-api-swg",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "01744f6c07c515da",
+     "18eeea4651aaf5b7",
+     "3f53e151c50c6072",
+     "4451aabc63f23564",
+     "48fd2ef1018411a4",
+     "53cc625d83dc4ce6",
+     "b5bf6175d7baf521",
+     "ecc5c85a85a69014",
+     "fe3d8e263da7c915"
+    ],
+    "24": [
+     "646383a4e1d7ae5c",
+     "74507d9760365df9",
+     "b5c7bec134a913f2",
+     "dc349009505da550"
+    ],
+    "32": [
+     "10b45dc0302c4f99",
+     "2274130f01032793",
+     "2a9d2cd288d3ce33",
+     "2c6a8464cef9c9a9",
+     "4953fd1b7b82c23d",
+     "4ee55dffb6cde7ea",
+     "5c410c4af128ac0a",
+     "5fff05b12ef88d26",
+     "62d180633b2e4e95",
+     "743497782ed5daa0",
+     "74974113112fcfdb",
+     "7e3befd998cc8d42",
+     "804644d772c1dc12",
+     "84b39acfacdc592b",
+     "889d11a315038349",
+     "8b08c4f03a0c529a",
+     "8daa7043bf6d57b6",
+     "8f9938d4cd96b235",
+     "95dd9a9840bc7642",
+     "aaefdf9bf5bf3a87",
+     "b9731178adad022a",
+     "ce9df427c9ced707",
+     "e3851eac3c9b8241",
+     "f2048f28d6098977"
+    ],
+    "48": [
+     "857b49957169fea4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "99593b670ec1494bbbb31a162951dd4be5121bb23df455e06dbf902639c25be1",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-api-brh",
+   "width": 16,
+   "height": 48,
+   "cells": {
+    "16": [
+     "306d3c88b64a92d8",
+     "69912f0b8971cf55",
+     "a413087f63b00cb2"
+    ],
+    "24": [
+     "2b7f254b25f9872b",
+     "54bca843e1a2ecbf",
+     "842525af9926101c",
+     "aa8f0c0d1999b1c8",
+     "e040121838851212",
+     "ff510b10dcf59327"
+    ],
+    "32": [
+     "03adf45d346d68a3",
+     "485056259ac43682",
+     "5760530ea04c95a4",
+     "5c878814a5b9b2b8",
+     "738785f121c102ac",
+     "92982b3b33007c81",
+     "a59b3d8a69ef0857",
+     "ac630bd0e7d3f1d4",
+     "b400c60c392c797c",
+     "eff86eb52e7ea33f",
+     "f4e91ef90d546727",
+     "ff60188b5abcdc62"
+    ],
+    "48": [
+     "38e5f9638417f651",
+     "ae20291e1162ba1f",
+     "ec60ee996d09b9ff"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f96d9895197b23223f6facc13d261cc15c23131019f3fd09b01976001b86f6be",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-api-pnd",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1157fbeb1e55e353",
+     "7bd89d604e79393c",
+     "c9af7dfdb4679a84",
+     "d7570160382efeca",
+     "e907c4f5fba1d350",
+     "f7e20b71960af671"
+    ],
+    "24": [
+     "1fea24224ca526f1",
+     "2433285e7e8b8986",
+     "6d63d32bb9890eb2",
+     "7325130b15b3cdc0",
+     "75ce35497ca6d593",
+     "b3d40c2098577505",
+     "ce3ef28564359a25",
+     "e0e0abbcb5e6f233"
+    ],
+    "32": [
+     "092c1db1c85822a8",
+     "0f3f3dd42d4bfb63",
+     "3d911edb35330010",
+     "bffa4a0706e22866",
+     "e9f03e40965ee82c",
+     "fa0b88ce18307478"
+    ],
+    "48": [
+     "09350166b0964356",
+     "b0d9193d9c274249"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e6c48717ee4570ec3bd7ce60aa91925e0bafc3600f61d739091e17e6cb435a6f",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-api-pot",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1d7621b4f51167fa",
+     "4dd3a538439ec6c0",
+     "65c47b964cfafd8f",
+     "f961b606760d53e0",
+     "fdcca8fe12236740",
+     "ff6085ee83b94fdf"
+    ],
+    "24": [
+     "107b09af4d3a9709",
+     "2021d6ce488b305e",
+     "443b7014071c09c2",
+     "b2fed9f0ae48f1c2",
+     "bcf64668c00127eb",
+     "c8da6daae76ffbe7",
+     "d7501a166eb71394",
+     "d8611ac591b8287e"
+    ],
+    "32": [
+     "533635ce1f3a1bb6",
+     "54f6af552bf5b91c",
+     "77f8e03cb8de879e",
+     "7f4ac0a7ffbffcb0",
+     "83388689cbc5d280",
+     "9f21b6350cda097e"
+    ],
+    "48": [
+     "b46dd728a02b43ad",
+     "ba63655353d1d849"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9cc40d03f807e89d629fa82e07f3f2cd2cd174b27e5c1d075873bf4d5189799a",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-api-tre",
+   "width": 64,
+   "height": 64,
+   "cells": {
+    "16": [
+     "011fc9f1c6d029ac",
+     "0d9aecbe01176646",
+     "55900a7204708e4c",
+     "69cc33511b1bb13a",
+     "894bcf4f6ab007aa",
+     "90e82eec00f88732",
+     "bc0b8e3bc6ef55a9",
+     "bf1457791b31aab0",
+     "d7d9dffcdcb4e336",
+     "dd4d11f27cc176a7",
+     "de5abe027619882c",
+     "e19c1d3f5d0a1843",
+     "e3343fa2c1bdc70c",
+     "e641c2221099ff7a",
+     "feb3d21f3f983a03"
+    ],
+    "24": [
+     "0109b3d371974720",
+     "0c00c512834e1c5d",
+     "0d55de16474624fb",
+     "108f8f1ac90d93e1",
+     "1784623bc8406284",
+     "1c0d2714f38e7745",
+     "1c19c935d23737f8",
+     "1e40331337e3f800",
+     "204e484db27d3036",
+     "24346096c40a1b15",
+     "2614d9a4af4b9e6f",
+     "271856fcb4914c09",
+     "2a594b16bdc113f7",
+     "316f9d9a88716ab2",
+     "334662f5032c49eb",
+     "356bfc4424d3f62f",
+     "37368e2481c65ace",
+     "39333b354267bc24",
+     "3db3c58b166ebf5b",
+     "3ff1a4bad7288f95",
+     "40198e1afcd0f909",
+     "4581189a33436a18",
+     "530127381e0a90ae",
+     "540d1762e080436d",
+     "55a332dff1ed68d1",
+     "58137801873bec84",
+     "5e5283080c7f533b",
+     "60b6b8ad4e02d956",
+     "6260d6f96cf61a21",
+     "642ecb953ec4fa76",
+     "682277b5bfa0ca07",
+     "6a931ec6731f58ca",
+     "6b08281b6983f12b",
+     "6df15b6032451095",
+     "6e0df0dd47afe4c0",
+     "77c1f966d1974f82",
+     "8d3c02d597a543f0",
+     "93c5f6ac48faeb07",
+     "93e927340f3a67aa",
+     "9d31c8e9926cf0b7",
+     "a23ef0bd13e1192d",
+     "a39bc3d03af0234e",
+     "a47e66c2b7cd4857",
+     "abfba1f26244542f",
+     "addfb12a9da98da9",
+     "ae30964c34e5c3fc",
+     "b27c42e5ca077947",
+     "bf35d7d470df21c2",
+     "c12f18bf4c3a1885",
+     "dac59ebafac49a16",
+     "dad0b2fe666c373b",
+     "ebba839b86d6b6f8",
+     "f6c2cd36b47ce71e"
+    ],
+    "32": [
+     "0269c1db49f8b6ff",
+     "04b5ad5444001b47",
+     "3989935be451e673",
+     "da28dd92b73114fb"
+    ],
+    "48": [
+     "107af0ee6a5b9ff1",
+     "41396f3f4a10257f",
+     "450c1f6f36e8d54a",
+     "4835497601c635d7",
+     "493aa7aa2ce16a47",
+     "5f65269c03b04bda",
+     "68bfdd1659babec8",
+     "7c25b5486b85bd5e",
+     "7cc60da8a96185ec",
+     "7dd7e021c14f3114",
+     "896f15975bdb8862",
+     "a51dee035b245438",
+     "a892ff487f5e5b7e",
+     "ab3e5354a2ac281b",
+     "af61d42b2cec0fc2",
+     "b43d2bc688213199",
+     "b5cdbc0863233bf7",
+     "d301bb8ba5540920",
+     "d7bc859b28ca87cc",
+     "da19828d5621ae8f",
+     "f25eeab35a2faf6e",
+     "f6bf0544313b3f74",
+     "fff329fccf7e13f7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "33a87fd61adc522588b458a30dbd9b7f1f0d5954b78eb32260937a046fde8414",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-api-stp",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "49ebf0aa1d76b90e",
+     "56f6c94a68636ef6",
+     "5c98021cf72bcc45",
+     "6237f9ea1fc16afc",
+     "9e37451b36a247ef",
+     "dc097c7c2837f4b2"
+    ],
+    "24": [
+     "01f2262ffe162f8c",
+     "3621117979bac7e5",
+     "741b4075e95c18be",
+     "819193ec6a03cc5a",
+     "cbe1d2a67375dc4b",
+     "d0398f5c0a591136",
+     "dfb48aa09aa58f61"
+    ],
+    "32": [
+     "0bd8b06fc40403b5",
+     "0f002a76f87b0d3e",
+     "3dc1ca89c6a63c48",
+     "471b83d8b85d6f68",
+     "65ae933764c153bf",
+     "8d73c06b6131e907"
+    ],
+    "48": [
+     "744931221bb50239",
+     "aaf49b9828bc1537"
+    ]
+   }
+  }
+ ]
+}

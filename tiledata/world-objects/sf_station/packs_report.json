@@ -1,9 +1,9 @@
 {
   "schema": "oprn-store-pack/1",
   "world": "sf_station",
-  "totalPacks": 3,
-  "totalSprites": 300,
-  "totalTiles": 1832,
+  "totalPacks": 4,
+  "totalSprites": 390,
+  "totalTiles": 2443,
   "packs": [
     {
       "category": "sf01_bridge_medbay_lab",
@@ -40,6 +40,18 @@
         416
       ],
       "distDir": "tiledata/world-objects/sf_station/sf03_orbital_plaza_industry/dist-pack"
+    },
+    {
+      "category": "sf04_cryo_reactor_xenolab_fleet",
+      "packId": "world-obj-sf-station-sf04",
+      "nameKo": "SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구",
+      "sprites": 90,
+      "tiles": 611,
+      "sheetSize": [
+        384,
+        416
+      ],
+      "distDir": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/dist-pack"
     }
   ]
 }

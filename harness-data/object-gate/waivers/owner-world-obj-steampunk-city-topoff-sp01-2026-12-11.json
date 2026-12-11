@@ -1,0 +1,1632 @@
+{
+ "schema": "oprn-object-gate-owner-waiver/1",
+ "id": "owner-world-obj-steampunk-city-topoff-sp01-2026-12-11",
+ "owner": "구워도 되고 앞으로는 전부 오너 면제다 (2026-11-12 상시 면제 · world-balance Phase 3L top-off steampunk_city SP01 30종)",
+ "decidedAt": "2026-12-11",
+ "recordedBy": "world-balance-coordinator (owner standing waiver 2026-11-12)",
+ "contexts": [
+  "bundle",
+  "shared"
+ ],
+ "items": [
+  {
+   "pixelSha256": "d5b01fbe2ce14c271ec33e63c7a353e3767524080cf2ba78bba4a9d56a5ff857",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-eng-blr",
+   "width": 48,
+   "height": 64,
+   "cells": {
+    "16": [
+     "0c3f4a177ce78796",
+     "33edffb30006f194",
+     "3dbab9dd01ed04eb",
+     "4b278d6c95be3d2c",
+     "4df8377290cf718f",
+     "5ccfbe58b999e135",
+     "89a25293b783bf89",
+     "9909036bb14a6e96",
+     "ad432d03b410f623",
+     "d6139e5e9881b862",
+     "e30efb90a54f1b0b",
+     "e5af2050429d8766"
+    ],
+    "24": [
+     "2e5e4580a4aa818e",
+     "32dd9d2e706b0ae6",
+     "3f8844723aefb119",
+     "43db9f0c05775941",
+     "6e1e94c5114440f6",
+     "837314ffa174536b",
+     "a0b2fd541d3829e0",
+     "aba2b4c6c85b4a1f",
+     "dcd907bbb12bae32",
+     "e098c8f797067ebd",
+     "e135956f0104db89",
+     "f03808ec7d698efb"
+    ],
+    "32": [
+     "0308d6222f4a3d1e",
+     "1185af481bf4d0c5",
+     "1d0384e43e003e4b",
+     "40d96c694b846f20",
+     "62180c367fee3c2e",
+     "623baafa5e0cca2e",
+     "7bb78421f7428584",
+     "8966a5cc782c2397",
+     "a600ee9dec439fd8",
+     "c4db1a297dbd5719",
+     "d937cd87303ed409",
+     "daffc9f6a146b5a5"
+    ],
+    "48": [
+     "2f8272727588aa72",
+     "5f2e0c4d8c462c4f",
+     "9fcb5ce4e93f860f",
+     "b16eca46151d9d53"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6dffc8d165b90c4d9776d321605abcee5654176b31afd0ec264d95bc8750cef1",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-eng-grs",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "03361ddff6501209",
+     "2c7a024bcd4692eb",
+     "5ed6b0edf413df43",
+     "74691f32139e3ee2",
+     "8ced22cac22b92ab",
+     "99c712c464b6b05b",
+     "b849b5efcaa396e5",
+     "c71841a972f07cea",
+     "e3a0bf7c97f2340c"
+    ],
+    "24": [
+     "b9b41d8eb0b4bb96",
+     "c9b9924e113641c9",
+     "cf543614dfaf61de",
+     "d13dc5e75849e45a"
+    ],
+    "32": [
+     "08a59387f625a5db",
+     "24a369071f6f7b72",
+     "24b28b10fe6caa51",
+     "27648c13c4f58a37",
+     "36cd218967cd61cb",
+     "445dfbffe33424d0",
+     "454996646adfdee1",
+     "508cc1d6c1f2aa7e",
+     "57d23e377ef53d38",
+     "57d814de62198bd3",
+     "58639d6c49f42b2e",
+     "594a5b15f897df87",
+     "5d8f4a600dfedcca",
+     "9cb26ea704959ade",
+     "a701b1c1dbc5c8e1",
+     "b13c80e53c737c4a",
+     "b3f1ff66dd150e2e",
+     "b6881b95d2402aaa",
+     "b87901882b7abc7a",
+     "c2baabda974e9e10",
+     "d4e2ede5fe44c050",
+     "dd7edea39e149b06",
+     "e04b593b8fa55c2c",
+     "e5160bab7beb8115"
+    ],
+    "48": [
+     "a3578327ca6e580d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "29724e791034946c75b22d2ae0cdcd9c6c100eb15484039a4a61e8d4c7b90d4e",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-eng-dsk",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "013d3ad389626442",
+     "15079d821bd7bef8",
+     "49c889fdf3ab1962",
+     "7f047da0ac43ca26",
+     "933883f87f155846",
+     "9e71611f53469733",
+     "d3889c5715a676c7",
+     "f4faa12acdb676be"
+    ],
+    "24": [
+     "03891b84cb25b7e0",
+     "096ef208caf56f3e",
+     "0d26548855d30bba",
+     "0fc600def5ef7ad1",
+     "141a17dfb5fcc0ad",
+     "1c24e3cc57e929de",
+     "1f3aa8ef5eccfc38",
+     "236da759dc1a8133",
+     "2ca75a2b403ce118",
+     "2e2e2832ed1158d1",
+     "2f6a76d219870acd",
+     "38eb636548e5b3df",
+     "471eb7341a24e820",
+     "531b800a18326aad",
+     "678c51e8205f9ab6",
+     "68c239be3ff73fd5",
+     "6cf000692619dcd4",
+     "7d2915f9a5d9892a",
+     "8d9841d1d981e08f",
+     "8f09dd5b9cf63a7a",
+     "8f2e3aca6cb08904",
+     "9e721a30bfc4f785",
+     "ab1d4cd5e4cc73ac",
+     "b0c0b799c7ba20b0",
+     "bdacc16696eea91d",
+     "be796ca794371cc5",
+     "c7ca48eb15e4c80f",
+     "c9e400497ef4f8c4",
+     "dc3ec1f3d42ad0ea",
+     "ea9496fc203f385f",
+     "f0f22d72637602e8",
+     "f1decce6dc39c14b",
+     "f6d07cb5ad6bb9dc",
+     "fc3523917b7e77a7"
+    ],
+    "32": [
+     "45dd90f151c83a2f",
+     "c476430da0f5fd16"
+    ],
+    "48": [
+     "0097fc37e26021a9",
+     "0bd7e196d44cdb96",
+     "22b11402a7dfdc87",
+     "301cddf305e9488d",
+     "37db819efecae057",
+     "4f07a76cc97360b4",
+     "6a7d6fc84427c75f",
+     "6e611ba6011911cd",
+     "783d79cfca0fdf48",
+     "98ac926b9efeb945",
+     "b2d7b65218e98491",
+     "d253d03f94574cea"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d13ef80127ababaf124707e1f0f0f66ad150879de724c1b0bbf0789d0521867e",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-eng-tsl",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "396da0fb08e57ca6",
+     "66fa4b92f4e72200",
+     "80abbf9cb02e30e5",
+     "91225ea199a540b5",
+     "91d61b4b5ecf66c4",
+     "a10e8c38282cf581",
+     "c4066e85bff8a3f7",
+     "f3558b083c90209f"
+    ],
+    "24": [
+     "02456ada647d92fa",
+     "0dda6565d1608bd9",
+     "131e066c539cce8a",
+     "17305df8621bbe49",
+     "1a0091bb4f461b75",
+     "1c45785896c16598",
+     "238379ce12960155",
+     "256a5aa06c291ba0",
+     "3ccde287a23048be",
+     "404cb9609ae86aad",
+     "457eed9a40478415",
+     "4588316fbfb1a477",
+     "467e290286b96bd8",
+     "5cecb30d0cf21c26",
+     "6e82f07a62d407ee",
+     "7a81db914349a73a",
+     "86cc16e81b12713a",
+     "96236d04da6219b6",
+     "9675d94aaff1ff9b",
+     "9c5946b0d1228e26",
+     "a25d54a05a846c06",
+     "a6ab1b85ef6b1618",
+     "a9296c3ad43fa752",
+     "b744937a32d368f8",
+     "c68ed2537152b258",
+     "c829763a3e439547",
+     "d1904e6b54c48d4d",
+     "d5a48b37c82aa4d9",
+     "d5d259574bc683ef",
+     "d7de62a5fc6d9537",
+     "d8f78361686cebc0",
+     "e1b6d581975e67bd",
+     "e961de6f4422b40c",
+     "efb93ea1214e68d0",
+     "f76180bcdcf08f77",
+     "fdbee5e65539060e"
+    ],
+    "32": [
+     "9c8e5aa1a22033c4",
+     "b91e6de1bb3f91af"
+    ],
+    "48": [
+     "05274caf8b45aee1",
+     "0a7b585c047a9d10",
+     "0ba45b95e95a0305",
+     "28d2a92a86c7080b",
+     "304d5a6b32694d4e",
+     "7659bee6aa210ed7",
+     "91dce9b8bc809238",
+     "9f089ff4545120c3",
+     "ad5725bad85603d6",
+     "c398d6c6be08c5af",
+     "d417e7441daeb6f7",
+     "d81da6253083bbb7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f6ee0a2f1c9d0e7bd65bab8c663dfc59e40cc03f11932d29827670ef39e7dad9",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-eng-aut",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "2798bb6c7e68ca7d",
+     "6d5fad9e097e6737",
+     "a0dbce87a791fe76",
+     "d2ce2433e604d16b",
+     "e378bec06f6aac0a",
+     "e6e4c7bb331f165f"
+    ],
+    "24": [
+     "05ac71528d395308",
+     "0dd7ad0f646986e9",
+     "197ec80ddc3bcfea",
+     "55c74681b93532c9",
+     "61144c5650d5e999",
+     "6177cdeda191985f",
+     "845097d862faed14",
+     "9f6460e8f47366b2",
+     "a78df87a56a9eb27",
+     "d89f5c5d9f29520b",
+     "e60e6ed5359f05c7",
+     "feb16e0f26bb9ad9"
+    ],
+    "32": [
+     "382fb8f4be21944b",
+     "d2c8b42054f53aaf",
+     "f8fbeaea78e001bd",
+     "fb99fccfc6714039"
+    ],
+    "48": [
+     "14c534ed1da5e3d9",
+     "54215be703748779",
+     "ba466566f472e7fe"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b4f54d57a4608631a37e6b6d2180de76623a6139a72f9d6498a549c6036ff188",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-eng-prs",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "380a9d45d204c0ec",
+     "3ac1d303388681f4",
+     "4a38e7700bd23e95",
+     "749a8b78467f20ad",
+     "843d002bf3310b8d",
+     "96ea5df4fcf42246",
+     "97f508650a898d78",
+     "c00279e8c1a9930c",
+     "cf4721512784c34b"
+    ],
+    "24": [
+     "2be7a0e3070b6a7e",
+     "4e7a09fc7b3ff121",
+     "70766cc9ace7bb84",
+     "7d05bcb50dcd6a52"
+    ],
+    "32": [
+     "10d08f748e612be9",
+     "1542c4521f2e7772",
+     "17d718f14227da95",
+     "1880c9abb62efa43",
+     "1db11ec9dc5409a5",
+     "1f18fd0252d90b76",
+     "221222c9a6ca098e",
+     "25241730d3b8cee5",
+     "2c31da6d187148b6",
+     "4baaa909f896d311",
+     "53710d28254ac7e8",
+     "645f7331c4b75ee4",
+     "66f97b27653fbe03",
+     "864ef11ee7e9fe55",
+     "86e388f8b0e6dbad",
+     "8eb15c2b967d5334",
+     "96d6494b8b22f49f",
+     "a30640fa68ef3488",
+     "a7224cbe8724c436",
+     "aded6ad5fa06e311",
+     "cd6d9547254cf16d",
+     "e325ae3a0183bc5d",
+     "e41fd40693c677cb",
+     "e465b3177cc96348"
+    ],
+    "48": [
+     "e737e799b8a5615c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6512413f0b27fbb30df42c48d8b729a989d1cab7ad7b1c15f4f4c6ad931d2e55",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-eng-pip",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "05d77348fb7512af",
+     "499ed542d99996ee",
+     "4beaff66f6185f49",
+     "55ebf01283047263",
+     "60fbb593b2bfaccf",
+     "afc40af8abcc121a"
+    ],
+    "24": [
+     "0109b1d9ad367773",
+     "2a528938c34fc275",
+     "32213733e2807a87",
+     "8e5e2ce74617f1a2",
+     "bb18ddde6ebaabb0",
+     "c1845115648a0f8d",
+     "c37802e466e4c340",
+     "cd67e89365216a4e"
+    ],
+    "32": [
+     "0f9f6cea0dca11d1",
+     "2aa0d527c18c995c",
+     "56ca12a640ab2f6b",
+     "73475b5685ec9ab2",
+     "a905af23de3892a6",
+     "e951a3a19006d60f"
+    ],
+    "48": [
+     "3e82b1530e2c85cf",
+     "42820607c5753f65"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b201c15200141f7b78fd474ef4eefb6eda53abac5d515c6af38b3aa5771cb5cd",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-eng-cab",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "4960342b75f88e6b",
+     "5cdb86be11c0dd72",
+     "b3b14c959e83c2c2",
+     "b905172daa3409a7",
+     "d3c73969f5c8ad91",
+     "e7befca088078e48"
+    ],
+    "24": [
+     "17a679ce1e02cac4",
+     "26ae7568d3699a4c",
+     "39e734c5185e6a45",
+     "654f370ba91c438d",
+     "6d5bd764284a4b65",
+     "6dc39c5f45eeedf2",
+     "a24ec643199bd61b",
+     "b71705ad940cc0e6",
+     "c0a46bd84f6fffe7",
+     "d6fa692b174db4f9",
+     "f9a0054b7cee17f4",
+     "fa6805c32c634d9b"
+    ],
+    "32": [
+     "0f72d5ecda0ffb3d",
+     "565b0781e72c4d17",
+     "84defed55e00adb3",
+     "ba4a3e1edcd5b32b"
+    ],
+    "48": [
+     "33312fb52dbafa6d",
+     "3531ca61f783ecdf",
+     "6563f084ecdee061"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5a722411ae23a67954ff5645486b63b5009bafbf62121e1a7983964fd9899aa6",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-eng-clk",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0d9a12e7245634f5",
+     "755e3b7b185c231e",
+     "a63fb0c7f70ed9ca",
+     "b345e4c925f71730"
+    ],
+    "24": [
+     "19159a28ab3a2e9d",
+     "28a541666e8a80e8",
+     "2ed7a83a274d3132",
+     "4509a83c102890be",
+     "52cb947c3ad1df6b",
+     "6a22afe67586c4f5",
+     "6e736c590e12992e",
+     "71bddc2b23f20d09",
+     "726f6708c2623385",
+     "7849d7c6019337a2",
+     "8438b49b39a92841",
+     "914b5d513492b5f8",
+     "a0fa3eaa79b361a9",
+     "a751e0ff144b8e2a",
+     "b9209f6a28c257c8",
+     "bae8a143ac1d2a15",
+     "bfe3eb793b359c87",
+     "c12172e4f759f420",
+     "c7e11fdee52c439a",
+     "c948895f7f83b690",
+     "e3a21458e4b9d915",
+     "e80df7820d73e162"
+    ],
+    "32": [
+     "c12eb6121064c3f1"
+    ],
+    "48": [
+     "28b9f91a4f9b7a36",
+     "2e1f106e84f00a26",
+     "470bc6433631cd61",
+     "51f07af8b692a9ba",
+     "72a8c7c966a0de07",
+     "7db49a2921f1c32f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8d496b0f5cbf8c804e28491bd5472b7e0b76049cc29be6be04e41f41930d3020",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-eng-grd",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "052c2dee73606e0c",
+     "2e89a44e4fff4add",
+     "5cee6d9098aa74a7",
+     "91e8cbb0ea457a5a",
+     "cdaac1b18991013d",
+     "de42ee7634d6ad2f"
+    ],
+    "24": [
+     "0d1757588a14ac06",
+     "38aafe2c5f909dbe",
+     "4c934172f42261dc",
+     "720643e658f83070",
+     "a36696c4b5bd8b35",
+     "a7e88c84c400a94b",
+     "d11a729273692be9",
+     "fb42a43eb377b00a"
+    ],
+    "32": [
+     "3651a5c43f73b440",
+     "676fb065abcd6087",
+     "77642930c5b66f05",
+     "946ab9a5dc8dc631",
+     "a4cfa7868533b059",
+     "e220e82e7e884462"
+    ],
+    "48": [
+     "72d6e9336bdc36d1",
+     "7bf6c1902ac481e4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "05165d4f1489b306ae2507a671ae9657e161b2c61b3c8422838255959c97c77e",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-air-mst",
+   "width": 48,
+   "height": 80,
+   "cells": {
+    "16": [
+     "0c6c6f91e89dae83",
+     "1458f49be0ec062b",
+     "15725c15671b1d5f",
+     "1700c24dbc2e1b3a",
+     "19762198fb4a1f43",
+     "19d9c8bc91f6b3cf",
+     "1bb330243776c1ff",
+     "2332934132bdd6d8",
+     "64751f47573c314a",
+     "9ae2085a4b5bc470",
+     "9e29a9431fee06fe",
+     "a942d7e8abde8609",
+     "abc97b0252fc7b98",
+     "f2b5d327f50ad29d",
+     "f4dc4845d1d49ef6"
+    ],
+    "24": [
+     "0f289f0a318e5a5b",
+     "100eb7e7be91d660",
+     "13496f1381f927f9",
+     "1a74954c41d984fe",
+     "3f04028b730e0374",
+     "4a2be3a7e218ec12",
+     "51f85f8a41dbf9da",
+     "94066e2306772b7e",
+     "969e251f5cb8b708",
+     "a0c3ea6170d17511",
+     "a712132741a3a2c8",
+     "b743ff9733a5a4a8",
+     "beb0b122fa76afe7",
+     "e7347a226e303b74",
+     "ec29c62039208cbe",
+     "f59f5c4d014b3a52"
+    ],
+    "32": [
+     "049301ff5542eb06",
+     "0df095c919ed57cd",
+     "27635f952e85ef94",
+     "379b416755e35b86",
+     "37a298ce454d6908",
+     "3fa7e7623b23d978",
+     "5659e055f0a52fdd",
+     "594190330c7e39f2",
+     "5e563a51f3070285",
+     "612fafcf980f016b",
+     "67694ae58a3d1bb2",
+     "6c90acc3946ffe18",
+     "716a66a3be0155da",
+     "78c6b27c3dfca667",
+     "7e8467d5bcd3070d",
+     "860166894ea9cc25",
+     "8fad53bc23978977",
+     "9630ebdf0cd6212b",
+     "9af7fa6fab42a5f4",
+     "9b7b7a1f34561ad4",
+     "a5cd2ef675f7a73c",
+     "ac023ebf21860e08",
+     "b3961f1afb1a07b6",
+     "bfc4cc2b506b5e25",
+     "c597385bd3bae889",
+     "c6505cb5528260a5",
+     "d67b374cc52e1e86",
+     "d88f8ca7f657f68c",
+     "dbadf6f682d88ca5",
+     "e41e9a7c899b2097",
+     "e76d2aa79c387113",
+     "edc1e8bc45c176a0",
+     "f0a11445a711b631",
+     "f37b965de05058bd",
+     "f3cc94aab25692e5",
+     "fd4c71a30ea0ee39"
+    ],
+    "48": [
+     "0ef89a3d9ed784ea",
+     "3d1603550cc9227a",
+     "ab149213696670b0",
+     "c1d37eef0cea4180"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "178695b51fa187be684ef7a741ec93cd6061fc1d6325c32801aa6bfed2a1e5a8",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-air-prp",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "237626f160efdb8b",
+     "3d492fe929a66651",
+     "42813a6bab87b1cd",
+     "5bb54b5b55db6e7e",
+     "7aa297ff672b7dc6",
+     "c2537713dfc1b633",
+     "c399d8ec40c9e7c8",
+     "d37c60514c693ba6",
+     "f885aef8c348230c"
+    ],
+    "24": [
+     "5dd1d77850ad6b37",
+     "5f71c26c3c4e834d",
+     "b7e5782537d021c5",
+     "bb31594549f17880"
+    ],
+    "32": [
+     "0daa12b1c67990eb",
+     "120a3b27e5388e2b",
+     "37396bb5530317ef",
+     "4a9338203d7b4bbb",
+     "55f7232862b7effc",
+     "5ffe242e58690bdc",
+     "6437f737f53805ff",
+     "8172a36af5756f17",
+     "87f4db7c75878f3c",
+     "89221956b12cf878",
+     "8a1c1b6c61c96acb",
+     "a13bb4abff45fb7c",
+     "a833e4b3ec561249",
+     "b66f23289da45fc8",
+     "ba3a9e8dadeeb3a0",
+     "bc3ca072f7d32c0f",
+     "cbe3e050f5b0eb81",
+     "cde6987d9253cfeb",
+     "cf44e935b9d10d63",
+     "d4db6c6bdd2c7795",
+     "dd1884e2dc51a048",
+     "e730e6bc20b7b6ee",
+     "ef873fe9302ed35b",
+     "fbff653c8cc5a8f8"
+    ],
+    "48": [
+     "d759b85050b85400"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "61a61c29a1ba052742e298ac3f5a7d952dca17d217c394b8e1c7833313cec1a2",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-air-hlm",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "48eaa6838c5cd22a",
+     "5c9bdc16c155ceb6",
+     "84e0999e2c948736",
+     "a1a2bf2d1e22007d",
+     "c36e6e2a843d5a44",
+     "fe9b4ab8a85795b3"
+    ],
+    "24": [
+     "116bcd0dcd0eeaaa",
+     "1e61cbe2e320820b",
+     "37381c58f912ca8c",
+     "3abc32fa3143d0e3",
+     "4c3c0458b51aaf0d",
+     "5eaf14f9ef000d16",
+     "792b2f3c2b80ce3f",
+     "cf1d61c5ef9fe5ba"
+    ],
+    "32": [
+     "1d87ebdf2de2b42a",
+     "5fa2b7bfc884a73f",
+     "75cfe946ee67fece",
+     "d2c14314c3d1da40",
+     "d92eabe84d917f45",
+     "f4c86732b2536aaa"
+    ],
+    "48": [
+     "9fd3e8841c310de7",
+     "e13f29cf37ba646a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "bb9f863f1b6cb7229d2ef59bc8cd700e78b556cd1713bcafb05a1983a2f4d82b",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-air-tnk",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2ff6b3a36f8d05a9",
+     "4f6c3002ffcb7e10",
+     "71f51d41bc6028bf",
+     "abb0f432848f2349",
+     "d67f9a470c3004a1",
+     "ea90e4cf56539363"
+    ],
+    "24": [
+     "114669e6f7df5185",
+     "772361be8363077b",
+     "8af57f2d6358f3a6",
+     "972a1c9c82d33c71",
+     "a75815f7ce2f6f64",
+     "b7efd75e4f597867",
+     "b7fc0f4f3ab39305",
+     "ea6604545f2674e3"
+    ],
+    "32": [
+     "0b91736ea4878e33",
+     "2d26446964495f6e",
+     "2f031bf87f34951c",
+     "7fa918dccf3dea90",
+     "c8b4c916f28bfac9",
+     "cdc73f42b70c74bb"
+    ],
+    "48": [
+     "6943bfb602c3436a",
+     "8a7cb9e09f79d5da"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a478735e0fd02221cd3e200bd2673014019b85c50749a425a328683d40ca7d93",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-air-crn",
+   "width": 48,
+   "height": 64,
+   "cells": {
+    "16": [
+     "04b59ffad06375ad",
+     "14646560aa2cb470",
+     "23ac4ba1e6403198",
+     "471a54f599c5c12d",
+     "53fadb8bf51329af",
+     "98d6c75b343ef6ab",
+     "99eca214f9736668",
+     "b89e66288d4b2457",
+     "cc0215a72b100b13",
+     "d502d739d318d1b3",
+     "eef066b876065b19",
+     "f0f2b7f262f1c49d"
+    ],
+    "24": [
+     "19461787f7be2a46",
+     "19791c69e9adaafb",
+     "5aeac9130cf609a2",
+     "5bd66830224077db",
+     "60cad5bc12a3d977",
+     "66ec7420e17355c2",
+     "b46606838048234d",
+     "b491020f0a648488",
+     "ba5086552688f1c9",
+     "c1fe92b4eeade51c",
+     "dbe183c1efb0105e",
+     "dbee366e4d087fab"
+    ],
+    "32": [
+     "1a197e08419da1bc",
+     "20080cccd21d670f",
+     "661bd4a83ced5292",
+     "7059e12ffdba4cea",
+     "7eef5f739fc31d09",
+     "84f7826208cccab7",
+     "935f67076e985851",
+     "a7c47b2d1db13feb",
+     "addd3eee189469bc",
+     "af7f11c40c9e5d4d",
+     "b4579d535a26e38b",
+     "c450103cbf9911c4"
+    ],
+    "48": [
+     "8574ccc127505650",
+     "d6e7532a6e41fd04",
+     "e2dc180e585b7f6b",
+     "fda8f6cf357c8382"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ce2dae71d8ef9cb7f75195121697b45f81106373ece6b9eb6a26d43210d3a4f1",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-air-skf",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "203effb679276bd9",
+     "267dd312d11fb35c",
+     "3c9004d445fa74f7",
+     "4d19a3b049b7f7a8",
+     "96c8e90876762cda",
+     "b82e4d5e620e320c",
+     "e9309e4535e6f28d",
+     "fdbc2d5a60a9403d"
+    ],
+    "24": [
+     "05236ebd88eb2e1b",
+     "0bd95e3e64b32dcd",
+     "0d169816e0743cfe",
+     "0d79077f2f2b17e3",
+     "100a019d4d268cd6",
+     "1a36feebfe0cc09c",
+     "2ffeee4891787186",
+     "3160b4128d3b386f",
+     "36a2b7b502b60dfc",
+     "3c06e2214f99a10b",
+     "3c1d576e13126515",
+     "3e508c7e1768a1d4",
+     "4074cf287e30b5f6",
+     "41d3df472b4e14fd",
+     "4d1465eaf8d23940",
+     "576f1c0675457e13",
+     "5b0e8ffa0ddf2f3a",
+     "679d049930f82109",
+     "73919f8c9d7dc6c9",
+     "75920af5ee37452b",
+     "8662b09d78de26dc",
+     "8d1aae4c06db3b74",
+     "8e84eb7764ecfa79",
+     "90628ffe07c438df",
+     "9c792bbebe909d27",
+     "aca2522c17199d5f",
+     "b3209e07de101376",
+     "b3a731d204db9278",
+     "be3a2434ec6b7bad",
+     "becc805f14d62c4e",
+     "c59fad0587fb9432",
+     "d6f27f9861c7e578",
+     "dc68749104712576",
+     "dd5213a35986df9b",
+     "e7c3e650044e3a94",
+     "f60799946267c7f6"
+    ],
+    "32": [
+     "2fe893dc9a172b6c",
+     "8560f267e5b24a7e"
+    ],
+    "48": [
+     "052d62b2e5798834",
+     "074c5725d4346b49",
+     "1d33213823cd6458",
+     "2a3e187ed6459182",
+     "2b7f9da386575894",
+     "33b2e37f315f9ded",
+     "436ef4c820570a72",
+     "61174ac1a7bddc2c",
+     "7d38164b92e42dc0",
+     "a1e3f82648b1de13",
+     "b9d5eb4a8eb455d5",
+     "edc8d40df393b05f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c5f755e4ab939204c98228471b2bced7ad5f2431a29451c6ee479c4a368f233e",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-air-gnd",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "35446fa545d4966e",
+     "58ba9d344662e89b",
+     "904dbf777d0c204b",
+     "9a0928779c20262a",
+     "a52e71a4d02a3003",
+     "ae340e3b563d6699",
+     "f1ec81f1d4a7de33",
+     "f2a3efb1ef4c3cc2"
+    ],
+    "24": [
+     "18ea3eb1d1d53e1c",
+     "1fb9342f722ad8f3",
+     "24dd84923320c2f3",
+     "253c42d88455bae0",
+     "38f92abafea618b7",
+     "3af3f073430b06fb",
+     "41cd65eb1cef5a3b",
+     "4df819dc7776d3a8",
+     "5783ce9f84faade9",
+     "5ad5c353c6cb292f",
+     "5ce971332b4c22af",
+     "5efe6f363ff388ab",
+     "68c6cddd1e69b3bc",
+     "6b302374dbd4a411",
+     "6bce05eae7377dc8",
+     "715226df881ab03f",
+     "7e35d45c68cd3867",
+     "8194975c6970384e",
+     "84cd57b19e883ab6",
+     "8a2f067b81abfda8",
+     "8c3142010a4948cb",
+     "8e016e22497917ef",
+     "91943c6c96c69126",
+     "92528adbad2da949",
+     "9e22bc618ea7bc78",
+     "ad67d8f5b32f4aec",
+     "b5500c5113cb6dc3",
+     "b8d159a57bc68980",
+     "ba17acbbd55af436",
+     "c5ea8fa36d207037",
+     "c711c17a1ad8f919",
+     "c7918753d7dbdf97",
+     "d050abce87149272",
+     "e6ef0fbf420736a0",
+     "ec47ab0249d50545",
+     "f96d4b774cdfde46"
+    ],
+    "32": [
+     "922955c8181d931c",
+     "e7fea30383f93736"
+    ],
+    "48": [
+     "02e20760fc5a6ef7",
+     "0c0213aebd0b0561",
+     "453adc5ad57c4843",
+     "5eb35289f8114a19",
+     "695b3b32221df52f",
+     "6e5864690d383e09",
+     "763492b36e48b118",
+     "883fd14cba6a4ee0",
+     "d57cd626a58145e7",
+     "d94f78557c9d9c86",
+     "e44eaaf7ac7cca5e",
+     "f88148c4e972c909"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ffa613922c84276baa59cb1a0d1f9c377e574ee8c291a77241e03e280ebf169b",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-air-map",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "23420d3db40075bf",
+     "7cd0a3efc956b542",
+     "af08ae23e9a01bf5",
+     "f1e6bf2bedbe22d2"
+    ],
+    "24": [
+     "049a5a06356c27ee",
+     "173aa33b67949f8b",
+     "2cfcae61db3f5665",
+     "3cf31084a09234f4",
+     "3ebb084a5cd82004",
+     "41885974722f03ce",
+     "596ab1506bcb71c0",
+     "5a691bde532f2090",
+     "5b23e5829f29f850",
+     "5d45be469c41c2be",
+     "7580aba479847d53",
+     "761faa098eb6dc74",
+     "7ec2fa9662d2ab33",
+     "87109e60ad027259",
+     "93d2243c0b96d07b",
+     "a23d05f60237a016",
+     "ada8dbb1683db008",
+     "b26ff33eb3705799",
+     "bdf790efa1043818",
+     "c26e17cae7c0ed21",
+     "ce4369560d8b1a90",
+     "e9fcbfee25adeb8b"
+    ],
+    "32": [
+     "0fdd6f07cac993ce"
+    ],
+    "48": [
+     "0430b4674ed1c19e",
+     "09f00385c57d5e60",
+     "15a769d423521c6a",
+     "4d863fffd9d194fc",
+     "583645f235ea240c",
+     "c7dca263f204e5e5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "914e641f04fee0e3b417cbcf7a2160536b98f50e18d521e37c0c2b4dacb46995",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-air-sgn",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4a5b41ea5e106931",
+     "6b19b8e66230c538",
+     "75182b069bf61871",
+     "7b0ff4d2eb5e3168",
+     "b8d4d209c0490afa",
+     "daf9df8ab1ad4ef1"
+    ],
+    "24": [
+     "2d981cfa5091ac59",
+     "32be1d2a173fb88b",
+     "52f65603e62a511c",
+     "6762be9e9fc9b429",
+     "7402f7f1f2386691",
+     "b231c64d531f2ede",
+     "c553f4dc16e60247",
+     "ff2cfdc84c6415e6"
+    ],
+    "32": [
+     "007c44acb9f11172",
+     "22a5bef3f2238e8d",
+     "2da050519bd2d1d1",
+     "8bcea831fdd20b72",
+     "a0fc41df15ee39ca",
+     "d2b708f267ec1968"
+    ],
+    "48": [
+     "1fb6922ad962fc61",
+     "d3e7adfc50ab1659"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "cad3d89f3917ee1855e9964193ef14af3d2cec25e26224cbf41e6d15e284128e",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-air-pad",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "151126da5b437284",
+     "185a6a837d22eb5b",
+     "2cb3ca0aaa6e66b7",
+     "3f8afafe5469ee8c",
+     "40c0a855be7286c8",
+     "4ec542ea341b58ac",
+     "97de7053f470e4d1",
+     "dc8614e58414dd7b",
+     "f4d34ce22aebd14c"
+    ],
+    "24": [
+     "9c8a5f954d7aef90",
+     "b716179d8b070a58",
+     "b71ecaea067b059c",
+     "cd64a1722704d91a"
+    ],
+    "32": [
+     "261f90deea8a4042",
+     "34d648b9f51b41d1",
+     "3ada64171bdacb80",
+     "55e69dc15dfaa8a8",
+     "578afb3dc16ce4e2",
+     "5dff31771494758b",
+     "621bd8eed59a5abb",
+     "6bf55f512213b954",
+     "6bf911ff167a16e3",
+     "6e98448116d378de",
+     "7bc2e5aabad21b16",
+     "7dbf7caac1956f1d",
+     "86e6c40a060dcaca",
+     "930cf17cc7cd9b66",
+     "9414c212fd946439",
+     "9732c108e02c4ca4",
+     "97cc5de91967cd81",
+     "98ab5417f5ae256c",
+     "aededda0b08099a5",
+     "baef6ee1c6a6c023",
+     "d38a27de210f69aa",
+     "f01cc36529d27471",
+     "f4e8a78dfd40130d",
+     "fd12a4be7fc78ca6"
+    ],
+    "48": [
+     "b4ee5f9bb9b4c1b8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ed1e281255c1c0fa9a1399cef5c93bd544457969e9000191c88b3027360b9a23",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-cty-car",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "186a1017145675db",
+     "22eef7fb37ef49ac",
+     "2d2cd7fdddfc5120",
+     "317af3e6d55839b9",
+     "344785df6b0a1750",
+     "35aca7e5de5c1ae7",
+     "4688b12374fe6f8d",
+     "d26fe6522286a1f2"
+    ],
+    "24": [
+     "14b87575bfef2151",
+     "19196c06893981ed",
+     "27bb0e3a379de6b9",
+     "32c0900d2bc7b384",
+     "3f28b0b61cc05238",
+     "4509a83c102890be",
+     "5067c2d68d48ebd0",
+     "53732997b365d155",
+     "54ebe917665eb693",
+     "6c80ebd912d33603",
+     "6d30151a0b3b77ba",
+     "712e34b3f6bb653e",
+     "7726dfd40d9d2093",
+     "78e3aa920f96d456",
+     "7a245d931027c549",
+     "7b1993ff903d2694",
+     "7c31bc8e033ee2b3",
+     "8a8939f2ff1e7ea0",
+     "90c18012bff33f75",
+     "9cd9f38a4bef3922",
+     "9f3525d3c87d0079",
+     "a1ee4c0ae3f48b7e",
+     "a2653823011bf793",
+     "a60f4628c82bc1fe",
+     "a888984d5f995627",
+     "ac436de03cc2a6f2",
+     "c21031a98dbaa1f9",
+     "c333d5271352b000",
+     "d1ba03cb5772a7e9",
+     "d1f461e5e7ef031e",
+     "dec28a4e643edf18",
+     "e71141179b0f83c7",
+     "e96df88149b12ac1",
+     "feb42bf499b3cfcc"
+    ],
+    "32": [
+     "2aadedbd121b1c59",
+     "ef35724310428bf4"
+    ],
+    "48": [
+     "2c410af16d5e3e7a",
+     "8d64350832ce9f1d",
+     "9bec90227288f063",
+     "a29d2c373a4c0413",
+     "a7873b97e8efdb90",
+     "ac29d05b555df250",
+     "b99abb0abf83ba3e",
+     "bf967b23f65b105f",
+     "c1ccfcf1821dedae",
+     "f05314e0f762629b",
+     "f35b6f7ba5e43117",
+     "fbdcd34f362e99b1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "fa67b9daf02dc6f5d89db41386b4f89bfb98ffbd5843c76fea5cbfaea10605cb",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-cty-lmp",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "0cf02a7c7caf5551",
+     "653bc5a9a6f49624",
+     "7c37b36e91ccdd75",
+     "8ebcb26773de7614",
+     "935c69eca955cedc",
+     "b0044c93b78b00f8",
+     "d1ec0362e5aa9f06",
+     "d684229f2433e6b8"
+    ],
+    "24": [
+     "112092797defdf5b",
+     "179c84559fdcfed2",
+     "1def858512f6d33b",
+     "1f16131ec65772eb",
+     "250935bb5b34052a",
+     "334494b299471ccd",
+     "3944ac7e6288f0a0",
+     "5d2ad4e9810764d4",
+     "681ea228c848a628",
+     "6b3d66234427b032",
+     "6b9f70829146abbf",
+     "729696de78d09a95",
+     "7ae2eef5e76e3bc0",
+     "851095fd2377f924",
+     "8a600be7d683cb41",
+     "9108c6068ba2b07b",
+     "91ddc2eec74a5486",
+     "93ee8ea836e38306",
+     "9b1c1ffdc8055e52",
+     "aaf2a7fab66b5c0d",
+     "b1061689de573a76",
+     "b1dac43f7ea43b7a",
+     "b2ee07318d9c7b1a",
+     "b46fb51662c77005",
+     "b8d165a884e65043",
+     "d123c6ea2f5cc263",
+     "d26baa4f004e687b",
+     "d4cca905107f986b",
+     "e3874d564e17c278",
+     "e8cc08ff3664d396",
+     "f2f31554a36506a1",
+     "fea5ff578a78ab5d"
+    ],
+    "32": [
+     "0e451b3a0a5829f3",
+     "d5c01846f4960a74"
+    ],
+    "48": [
+     "095a12b5463b2330",
+     "2b33e7902251df22",
+     "456df204c6d20cc4",
+     "53171696a8f5efe9",
+     "6c669c7929daa623",
+     "73f8ba3c57bb93ae",
+     "7fd2d91548464c3c",
+     "8f4008b5ee94c758",
+     "93f0fb7949a985c8",
+     "c0299979602fde46",
+     "d3b8c905a1c881e8",
+     "e1e4f178c94bdd89"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "22deecd0a99163be8c70ce2f419469286b11c00b3297240c78c4fd4f23ee8b75",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-cty-fnt",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "08abf48d3b05a3dc",
+     "12d511ded50bedd2",
+     "3e5a15165b0a9888",
+     "82e6266776ad9f07",
+     "9a901487aff1cf6e",
+     "a1d4de56d5829d3f",
+     "ea45624b6229d6d5"
+    ],
+    "24": [
+     "3a945cadc1f97e64",
+     "6a4536819e650e87",
+     "9d5d9ed96ee9926e",
+     "a72cf3502548e1b9"
+    ],
+    "32": [
+     "005e4104519bf029",
+     "092aa9b80356c7e7",
+     "268feb3af026dfae",
+     "27b2aeab75674a05",
+     "380631622701bd7e",
+     "3ca1bf0c36debd09",
+     "4ea48697b795e489",
+     "542764792056bd8a",
+     "5896b5856f68a8b5",
+     "594c6882a2cecd6f",
+     "7f9bc82b56952597",
+     "83bd4a207592c264",
+     "9f59848f3cd86853",
+     "a0dd85203cfabcb9",
+     "a2a83d6011ff35f2",
+     "b349261342f2ccb0",
+     "b612b5bb276a953d",
+     "d7dc96eacb75adbb",
+     "d90c8c7d5b53c69e",
+     "e0dd450ee58e7844",
+     "e3d4f17ec424d7ad",
+     "fa5b2cb6e9eaea4a"
+    ],
+    "48": [
+     "84ae763f99bfc02b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f57d77140a65aba85b46d66d4e37f213463d7d3b1cb0f122fc9b0d9c355bf968",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-cty-ksk",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "076e28e13adc8b63",
+     "28cd561ab0e01010",
+     "2e1469f5c654f631",
+     "a84e8c6e8c2c2230",
+     "c064c0e2fac51e36",
+     "d0124c2113e79a34",
+     "d2e3b95443c75970",
+     "d4e41199f2021a50",
+     "ed0c35a197172747"
+    ],
+    "24": [
+     "483d8d9a4a02de8b",
+     "7ec05f5bbefa9319",
+     "8caae1f75f7eabb1",
+     "9b208b99037ee008"
+    ],
+    "32": [
+     "00992b46e50e9180",
+     "05f120b264ec823e",
+     "05fd0f9f97021f15",
+     "0f98c3125e21d278",
+     "1845b564f6db38d6",
+     "18aba3871e46baf1",
+     "1f921089be03f52c",
+     "2038dd3a3d95e423",
+     "252b235515667b65",
+     "43320c908a59199e",
+     "443714c8b026e559",
+     "51a76313bedd0470",
+     "7dcf3961d4b92e21",
+     "7df11abe0fc2e2ca",
+     "860a5b6133444013",
+     "8a5f31045694d753",
+     "9738ebc86ea0c4cc",
+     "9b897430e56a09fb",
+     "afd7be21f8a4a9e5",
+     "d14da26391afe3b1",
+     "d48f8d7fdcd59cd0",
+     "d6cb8ebbface3a5e",
+     "deecc16584287478",
+     "feb2ddac7e5c7b63"
+    ],
+    "48": [
+     "840ac83832e8f6c1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b66cf080ddae02dd763cec34e880a749d10aadfa6a784d13df375e78a78abdec",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-cty-vnd",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "235694b82cd958a0",
+     "2d465e24e66643a3",
+     "85b50bcf7f69be81",
+     "91b94915ce464ade",
+     "d4cb256ee3e52b46",
+     "f9e1556a91dff6d1"
+    ],
+    "24": [
+     "02bd6e6e80413291",
+     "212a8b9ac7dc7c04",
+     "37e8a375bc513df4",
+     "38742154fb8c78a4",
+     "54af801298967299",
+     "6864da7c77be9266",
+     "9926251f5f9ab9ef",
+     "b42f40bea0109d01",
+     "b6db9ed7e62bd405",
+     "bbfd96d74ec13e00",
+     "d78f558ae849ca84",
+     "fac80dbcdec9ec45"
+    ],
+    "32": [
+     "1aeb4a297d6b58d3",
+     "88b1fcdb4a2bbdb9",
+     "b829ab9246195257",
+     "d653f60bbc3eb4d8"
+    ],
+    "48": [
+     "55d9e99913f06351",
+     "9cbf516c47b102f4",
+     "ec5923827db5f73d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b315ba3f8fb0738b9af1f55c728d794c7615789be6144419e32ef808873de2cd",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-cty-tel",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "2e039c77430fb8a3",
+     "3a09253fb487c05d",
+     "91f104ec92146d10",
+     "9217307114537d62",
+     "9fd8d1fa9bf33b32",
+     "f35df9b07ea9831c"
+    ],
+    "24": [
+     "4b0b1a4727a5e435",
+     "5959d7232c8dba02",
+     "5e4618c1327a882b",
+     "67a71d04bbbf738e",
+     "807d1a406bba7801",
+     "8085b191a68ea75c",
+     "8a25ba016622a792",
+     "9176a304ec8c334e",
+     "9935237d3561411d",
+     "bff63066372ed5df",
+     "d49d975666b70812",
+     "ed9cb0c787b26913"
+    ],
+    "32": [
+     "0d940e72ed0e888a",
+     "a40058573c052231",
+     "c41769872dd66a98",
+     "ca651296404b483f"
+    ],
+    "48": [
+     "594784514ee1aab5",
+     "d6544a6d85f3e4f8",
+     "eec6fff372d0b167"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c05d2dc902a2a73288be693f5b00a9bf5486998aad0ef63d02af32519ae79dde",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-cty-bnc",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0def792957a5aebb",
+     "9d27489559c1a4d1",
+     "baafbd7bd33d8d2b",
+     "c18548cadc03452b",
+     "c2c3b381040285c3",
+     "ec52cf8f37f0273a"
+    ],
+    "24": [
+     "040661dec5d0f134",
+     "220973daceca250a",
+     "6b146ef766c39098",
+     "7d75477707710e12",
+     "8045ade4d9357b61",
+     "9a2242cb04f236be",
+     "aef86306fbb432b4",
+     "f52a233e2ee2c867"
+    ],
+    "32": [
+     "2abb0c3f1f038bed",
+     "2e25b8a417cd66e2",
+     "487450ec3a2737e8",
+     "69afb20f200cc465",
+     "754cc36ac225fd28",
+     "e4482dd9248b0b95"
+    ],
+    "48": [
+     "9ca5e5fe35108895",
+     "a505d9f74c765df4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7e3e63a21a7f3c54508c8e10afb881f8277eb276943e9db485e2c5692cbdbc46",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-cty-box",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3c0ec5842c87245c",
+     "58a6304d0d5b8e01"
+    ],
+    "24": [
+     "0705ec9fd57c8ad8",
+     "0a615fd3b78baccf",
+     "119dcf873ea07911",
+     "1cf849d5a6d4f679",
+     "304bdb15b8dbda7a",
+     "6360e20a836c3b3d",
+     "69a809f143c43e69",
+     "70f6c96894fa2257",
+     "74b532c30d6a3c9d",
+     "8fd1e47a0426229b",
+     "98ac28ea8d10fa30",
+     "daa355f8e86d8639"
+    ],
+    "32": [
+     "8a54a2367c09ec75",
+     "9a42a41b0c38ac08",
+     "ed3e25f5a9f990f4"
+    ],
+    "48": [
+     "16ae9ab0ee8fccd0",
+     "3bfbd29921afdc64",
+     "527ddc13aa695b50",
+     "86efca8ba9adf94a",
+     "a26b2c29d8c6ee8b",
+     "c13bf384ca0b38d9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d93c5e3527f4197545333b2f2035b29f3c62525a18efcb7012b113fa417df928",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-cty-caf",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "33274cca6fc851aa",
+     "4015412ed9de0d21",
+     "6a010b2807d981e0",
+     "76e9c077fe1eec42",
+     "80852152138be8c8",
+     "a5fb0da51025a69e",
+     "c05833fc06f5771e",
+     "e3660746d55870ec",
+     "e99cd81faf094ba4"
+    ],
+    "24": [
+     "65499862b02a0548",
+     "df413eaf6796cdbd",
+     "e65df3f56b90c7bd",
+     "f650e6e83d4cd658"
+    ],
+    "32": [
+     "04200694c61f4a0a",
+     "073cb3f9467f50ab",
+     "10437b413f316940",
+     "1381eb1e12e7d27c",
+     "41a9f34e8f1c51ae",
+     "431ef3a1384f540e",
+     "49f48ec1c0528a75",
+     "4ce4f0f187115fc4",
+     "4da081757837d985",
+     "5515ca2c3d495d24",
+     "627045e670aabc4d",
+     "6588094b1343a06c",
+     "6915b9c286423a59",
+     "725601fcddbff143",
+     "799a8094736f6e62",
+     "81c868e8744da0c2",
+     "aa1a2f693d4819d4",
+     "ab7cdb6b89824fb8",
+     "b27a3dac082f4261",
+     "b45153169215b481",
+     "d0b1f5f693d0aa84",
+     "d30537ebc8bc002f",
+     "dcdb15f9dd4d2e40",
+     "f9b3462134d97354"
+    ],
+    "48": [
+     "fd6d9d5627183799"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8049be0cc11ae0e84eca5e998e628f8139e69f3de2f1f5a13de4041a52c3355b",
+   "kind": "other",
+   "label": "steampunk_city/steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-cty-mnh",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1b495b30ee5e6b43",
+     "53fc7a2004ec7b98",
+     "87530b40f20d9d71",
+     "aa6b81db377db0ed"
+    ],
+    "24": [
+     "02d332b4e2540dab",
+     "268cb5a7cc0714fd",
+     "27be14dec36e04a7",
+     "324ce2b6584cca17",
+     "4288a4965c02a0fe",
+     "4cce7027e3c71846",
+     "4ecf5e19bee1afbc",
+     "5c426ae53d91be6e",
+     "5eddd98baa4f9316",
+     "916df00a0e1ccfba",
+     "9ff6ee5b5ef771de",
+     "a121dc5e05f70f97",
+     "a18dbb3679869846",
+     "a82260aad02667d6",
+     "ad72df733a003978",
+     "bea10d537008ca6b",
+     "c62a0711e838785f",
+     "cac6ab8bd9c96d4e",
+     "cc62fb2c19c27cfb",
+     "d20aac5dcf449afa",
+     "e4f7d12f8e7e7c99",
+     "e5cbe81b2a552466",
+     "fadb1479b690a887",
+     "feba0a2244b88201"
+    ],
+    "32": [
+     "53d2afc4787cf702"
+    ],
+    "48": [
+     "0d5543ec46a71f2b",
+     "4de946adb8a682dd",
+     "6a5cd1ba730520a0",
+     "77aed96785cb383a",
+     "a34acd1ec8e9eecd",
+     "c57ea75bb4257c19"
+    ]
+   }
+  }
+ ]
+}

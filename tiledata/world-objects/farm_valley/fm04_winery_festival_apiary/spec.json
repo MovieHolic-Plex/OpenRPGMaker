@@ -1,0 +1,1070 @@
+{
+  "packId": "world-obj-farm-valley-fm04",
+  "title": "농장·목장 FM04 — 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원 (30종)",
+  "summary": "Carbon Medium 1-pass 3/4 농장·목장 RPG objects (농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원, 30 sprites)",
+  "description": "농장·목장 FM04 (농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원), 30 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "farm_valley",
+    "농장·목장",
+    "fm04",
+    "3/4",
+    "object-gen-v2",
+    "농장",
+    "계곡",
+    "와이너리",
+    "치즈숙성",
+    "수확축제",
+    "양봉",
+    "정원"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/farm-valley.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "fm-w04-win-prs",
+      "name": "보라 포도 즙 짜는 원목 나사식 와인 압착기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "보라 포도 즙 짜는 원목 나사식 와인 압착기 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Traditional slatted-oak screw vineyard grape press dripping rich purple wine must into wooden vat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "보라 포도 즙 짜는 원목 나사식 와인 압착기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w04-win-keg",
+      "name": "황동 꼭지 달린 2단 숙성 오크 와인통 거치대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "황동 꼭지 달린 2단 숙성 오크 와인통 거치대 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Sturdy timber cellar rack cradling four banded oak wine barrels with gleaming brass taps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "황동 꼭지 달린 2단 숙성 오크 와인통 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w04-win-arc",
+      "name": "잘 익은 포도송이 주렁주렁 달린 목재 포도 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "잘 익은 포도송이 주렁주렁 달린 목재 포도 아치 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Rustic cedar vineyard pergola arbor draped with irregular leafy green grapevine clusters and purple grapes.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "잘 익은 포도송이 주렁주렁 달린 목재 포도 아치"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w04-win-bar",
+      "name": "와인병·잔·치즈 플래터 차린 농장 와이너리 시음대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "와인병·잔·치즈 플래터 차린 농장 와이너리 시음대 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Warm oak vineyard tasting counter displaying dark-green wine bottles, ruby goblets, and golden cheese.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "와인병·잔·치즈 플래터 차린 농장 와이너리 시음대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w04-win-shf",
+      "name": "빈티지 와인병 가지런히 꽂힌 벌집형 원목 와인랙",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "빈티지 와인병 가지런히 꽂힌 벌집형 원목 와인랙 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Floor-to-ceiling diamond-grid oak wine cellar rack stocked with crimson-sealed bottles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "빈티지 와인병 가지런히 꽂힌 벌집형 원목 와인랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w04-win-vat",
+      "name": "포도 수북이 담긴 대형 목재 발효 통·나무 국자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "포도 수북이 담긴 대형 목재 발효 통·나무 국자 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Wide iron-hooped oak fermentation vat brimming with crushed purple vineyard grapes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "포도 수북이 담긴 대형 목재 발효 통·나무 국자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w04-win-crt",
+      "name": "포도 바구니 가득 실은 농장 수확용 목재 손수레",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "포도 바구니 가득 실은 농장 수확용 목재 손수레 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Weathered wooden vineyard harvest cart loaded with wicker baskets overflowing with purple and green grapes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "포도 바구니 가득 실은 농장 수확용 목재 손수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w04-win-chs",
+      "name": "노란 둥근 수제 치즈 숙성시키는 4단 원목 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "노란 둥근 수제 치즈 숙성시키는 4단 원목 선반 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Pine dairy aging rack lined with plump golden-waxed farmhouse cheese wheels and cloth wraps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "노란 둥근 수제 치즈 숙성시키는 4단 원목 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w04-win-jam",
+      "name": "딸기·복숭아·꿀 유리병 진열된 농가 가공품 가판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "딸기·복숭아·꿀 유리병 진열된 농가 가공품 가판 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Gingham-trimmed farm-store display stand stocked with bright red strawberry jam, peach, and honey jars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "딸기·복숭아·꿀 유리병 진열된 농가 가공품 가판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w04-win-mat",
+      "name": "포도 덩굴 문양 직조된 와이너리 현관 코이어 매트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "포도 덩굴 문양 직조된 와이너리 현관 코이어 매트 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Flat woven natural coir doormat printed with a purple grape-cluster farm emblem.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "포도 덩굴 문양 직조된 와이너리 현관 코이어 매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w04-fst-pmp",
+      "name": "황금 리본 달린 우승 후보 초대형 호박 전시대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "황금 리본 달린 우승 후보 초대형 호박 전시대 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Hay-covered wooden farm-fair prize podium showcasing a colossal ribbed orange harvest pumpkin with blue ribbon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "황금 리본 달린 우승 후보 초대형 호박 전시대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w04-fst-stg",
+      "name": "건초·가랜드 장식된 시골 수확축제 목재 공연무대",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "건초·가랜드 장식된 시골 수확축제 목재 공연무대 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Festive timber harvest-festival bandstand decorated with colorful bunting flags, pumpkins, and straw bales.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "건초·가랜드 장식된 시골 수확축제 목재 공연무대"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w04-fst-pie",
+      "name": "갓 구운 애플·호박 파이 심사 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "갓 구운 애플·호박 파이 심사 테이블 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Checkered-cloth country fair baking contest table lined with golden lattice apple pies and prize ribbons.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "갓 구운 애플·호박 파이 심사 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w04-fst-apl",
+      "name": "붉은 사과 동동 띄운 축제 사과 물기 나무통 게임",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 사과 동동 띄운 축제 사과 물기 나무통 게임 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Wide hooped oak harvest-festival tub filled with sparkling water and bobbing red orchard apples.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "붉은 사과 동동 띄운 축제 사과 물기 나무통 게임"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w04-fst-arc",
+      "name": "밀짚·옥수수·등불 장식한 수확축제 환영 아치문",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "밀짚·옥수수·등불 장식한 수확축제 환영 아치문 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Timber farm-festival entrance arch bound with golden wheat sheaves, autumn leaves, and warm string lights.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "밀짚·옥수수·등불 장식한 수확축제 환영 아치문"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w04-fst-cdr",
+      "name": "따뜻한 사과주·도넛 파는 줄무늬 축제 간식 부스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "따뜻한 사과주·도넛 파는 줄무늬 축제 간식 부스 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Red-and-cream striped autumn farm-fair booth serving hot spiced apple cider mugs and cinnamon donuts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "따뜻한 사과주·도넛 파는 줄무늬 축제 간식 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w04-fst-whl",
+      "name": "행운의 농산물 경품 돌리는 축제 원목 룰렛판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "행운의 농산물 경품 돌리는 축제 원목 룰렛판 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Colorful painted wooden harvest-fair prize wheel mounted on a sturdy tripod stand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "행운의 농산물 경품 돌리는 축제 원목 룰렛판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w04-fst-wgn",
+      "name": "건초·호박·아이들 태우는 축제 건초마차 트레일러",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "건초·호박·아이들 태우는 축제 건초마차 트레일러 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Festive wooden hayride wagon packed with golden straw bales, sunflowers, and autumn bunting.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "건초·호박·아이들 태우는 축제 건초마차 트레일러"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w04-fst-scr",
+      "name": "축제 호박머리 장식한 유쾌한 가을 허수아비",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "축제 호박머리 장식한 유쾌한 가을 허수아비 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Cheerful harvest-festival scarecrow sporting a smiling carved pumpkin head, flannel shirt, and straw hat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "축제 호박머리 장식한 유쾌한 가을 허수아비"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w04-fst-pet",
+      "name": "축제 광장 바닥 흩뿌려진 해바라기 꽃잎·지푸라기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "축제 광장 바닥 흩뿌려진 해바라기 꽃잎·지푸라기 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Flat festive country-fair scatter of golden straw wisps, autumn leaves, and sunflower petals.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "축제 광장 바닥 흩뿌려진 해바라기 꽃잎·지푸라기"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w04-api-hve",
+      "name": "파스텔 지붕 3단 목재 양봉 벌통·꿀단지 세트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "파스텔 지붕 3단 목재 양봉 벌통·꿀단지 세트 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Three charming painted pastel-blue, cream, and yellow wooden farm beehives beside golden honey pots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "파스텔 지붕 3단 목재 양봉 벌통·꿀단지 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w04-api-ext",
+      "name": "원심 분리로 꿀 짜내는 양봉장 수동 꿀 채밀기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "원심 분리로 꿀 짜내는 양봉장 수동 꿀 채밀기 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Cylindrical tin-and-wood hand-crank honey extractor drum dripping bright golden honey into a jar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "원심 분리로 꿀 짜내는 양봉장 수동 꿀 채밀기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w04-api-flw",
+      "name": "해바라기·라벤더 만발한 양봉장 밀원 꽃밭 화단",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "해바라기·라벤더 만발한 양봉장 밀원 꽃밭 화단 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Raised timber garden bed blooming tall golden sunflowers and fragrant purple lavender spikes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "해바라기·라벤더 만발한 양봉장 밀원 꽃밭 화단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w04-api-dck",
+      "name": "연못가 목재 경사로 달린 아담한 오리 집 오두막",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "연못가 목재 경사로 달린 아담한 오리 집 오두막 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Cute shingled cedar floating-edge pond duck house with tiny slatted ramp and white duck.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "연못가 목재 경사로 달린 아담한 오리 집 오두막"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w04-api-swg",
+      "name": "꽃덩굴 감긴 시골 정원 2인용 원목 그네 의자",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "꽃덩굴 감긴 시골 정원 2인용 원목 그네 의자 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Charming white-painted wooden garden A-frame swing bench entwined with pink climbing roses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "꽃덩굴 감긴 시골 정원 2인용 원목 그네 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w04-api-brh",
+      "name": "형형색색 새집 3개 달린 정원 원목 새집 기둥",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "형형색색 새집 3개 달린 정원 원목 새집 기둥 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Tall rustic garden post topped with three cozy painted wooden songbird houses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "형형색색 새집 3개 달린 정원 원목 새집 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w04-api-pnd",
+      "name": "수련·금붕어 노니는 정원 석조 작은 연못 분수",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "수련·금붕어 노니는 정원 석조 작은 연못 분수 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Fieldstone-rimmed farmhouse garden koi pond with lily pads, trickling bamboo spout, and orange fish.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "수련·금붕어 노니는 정원 석조 작은 연못 분수"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w04-api-pot",
+      "name": "모종·물뿌리개·삽 정돈된 정원 분갈이 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "모종·물뿌리개·삽 정돈된 정원 분갈이 작업대 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Cedar garden potting bench stacked with clay seedling pots, green watering can, and seed packets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "모종·물뿌리개·삽 정돈된 정원 분갈이 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w04-api-tre",
+      "name": "붉은 체리 주렁주렁 열린 농장 과수원 체리나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "붉은 체리 주렁주렁 열린 농장 과수원 체리나무 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Lush farmyard orchard cherry tree with clustered irregular multi-lobed green foliage and bright red cherries.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "붉은 체리 주렁주렁 열린 농장 과수원 체리나무"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w04-api-stp",
+      "name": "꽃잎 흩날린 정원 통나무 원형 디딤돌 3개",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "꽃잎 흩날린 정원 통나무 원형 디딤돌 3개 (농장·목장 · 농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원) — Flat trio of sliced-oak round garden stepping logs bordered with clover and tiny white daisies.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm04_winery_festival_apiary",
+        "농장",
+        "계곡",
+        "와이너리",
+        "치즈숙성",
+        "수확축제",
+        "양봉",
+        "정원",
+        "꽃잎 흩날린 정원 통나무 원형 디딤돌 3개"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}
