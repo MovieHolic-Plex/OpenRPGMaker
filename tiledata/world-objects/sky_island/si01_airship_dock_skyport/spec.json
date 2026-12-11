@@ -1,0 +1,4290 @@
+{
+  "packId": "world-obj-sky-island-si01",
+  "title": "하늘섬 SI01 — 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 하늘섬 RPG objects (비공정 부두·하늘항구·정비창·풍력 설비·항공 교역, 100 sprites)",
+  "description": "하늘섬 SI01 (비공정 부두·하늘항구·정비창·풍력 설비·항공 교역), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "sky_island",
+    "하늘섬",
+    "si01",
+    "3/4",
+    "object-gen-v2",
+    "비공정",
+    "부두",
+    "하늘항구",
+    "정비창",
+    "풍력",
+    "설비",
+    "항공"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/sky-island.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "si-w01-dck-mst",
+      "name": "황동·삼나무 비공정 계류 탑",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "황동·삼나무 비공정 계류 탑 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Tall riveted brass-and-cedar airship mooring mast with glowing cyan docking beacon and wind vane.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "황동·삼나무 비공정 계류 탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-dck-pmp",
+      "name": "에테르 결정 연료 충전 펌프",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "에테르 결정 연료 충전 펌프 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Brass pressurized aether fuel dispenser cradling a glowing teal crystal cylinder and flexible hose.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "에테르 결정 연료 충전 펌프"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-dck-gnk",
+      "name": "접이식 비공정 탑승 목제 현문",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "접이식 비공정 탑승 목제 현문 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Railed cedar airship boarding gangplank edged with brass hinges and safety lanterns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "접이식 비공정 탑승 목제 현문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-dck-bol",
+      "name": "황동 날개 비공정 계류 말뚝쌍",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황동 날개 비공정 계류 말뚝쌍 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Heavy marble-and-brass skyport mooring bollards wrapped with thick cream docking cables.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "황동 날개 비공정 계류 말뚝쌍"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-dck-wnd",
+      "name": "줄무늬 천공 풍향 자루 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "줄무늬 천공 풍향 자루 기둥 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Tall timber dock post flying a billowing sky-blue-and-white striped windsock and brass anemometer.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "줄무늬 천공 풍향 자루 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-dck-tkt",
+      "name": "하늘항구 승선권 매표 부스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "하늘항구 승선권 매표 부스 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Ornate cream-and-blue wooden skyport ticket kiosk with arched window and schedule board.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "하늘항구 승선권 매표 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-dck-bcn",
+      "name": "구름 안개 유도 선착장 등불대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "구름 안개 유도 선착장 등불대 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Brass harbour beacon stanchion pulsing with bright cyan aether guide light.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "구름 안개 유도 선착장 등불대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-dck-lgg",
+      "name": "여행자 트렁크·모자상자 카트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "여행자 트렁크·모자상자 카트 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Brass-railed skyport luggage trolley loaded with leather suitcases and labeled parcels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "여행자 트렁크·모자상자 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-dck-anc",
+      "name": "구름 부두 쇠사슬 중량 닻",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "구름 부두 쇠사슬 중량 닻 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Heavy forged iron-and-brass sky-anchor coiled beside thick anchor chain on deck.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "구름 부두 쇠사슬 중량 닻"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-dck-sgn",
+      "name": "항로 출발 시간표 목제 안내판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "항로 출발 시간표 목제 안내판 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Arched skyport flight-departure noticeboard framed in blue-and-gold trim.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "항로 출발 시간표 목제 안내판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-eng-prp",
+      "name": "대형 목제·황동 비공정 프로펠러",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "대형 목제·황동 비공정 프로펠러 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Massive four-blade mahogany-and-brass airship propeller resting upright on a workshop cradle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "대형 목제·황동 비공정 프로펠러"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-eng-cor",
+      "name": "발광 에테르 부유 엔진 코어",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "발광 에테르 부유 엔진 코어 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Spherical brass-ribbed levitation engine housing a luminous cyan-blue aether crystal heart.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "발광 에테르 부유 엔진 코어"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-eng-bnk",
+      "name": "항공 정비사 황동 부품 작업대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "항공 정비사 황동 부품 작업대 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Heavy oak hangar workbench spread with blueprints, brass gears, wrenches, and crystal gauges.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "항공 정비사 황동 부품 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-eng-hoist",
+      "name": "비공정 엔진 인양 삼각 기중기",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "비공정 엔진 인양 삼각 기중기 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Braced timber-and-iron gantry hoist suspending a heavy brass turbine casing by chain.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "비공정 엔진 인양 삼각 기중기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-eng-tnk",
+      "name": "가압 에테르 가스 저장 탱크",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "가압 에테르 가스 저장 탱크 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Horizontal riveted copper-and-steel gas cylinder mounted on wooden chocks with pressure dial.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "가압 에테르 가스 저장 탱크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-eng-tlr",
+      "name": "스패너·리벳 공구 바퀴 수레",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "스패너·리벳 공구 바퀴 수레 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Rolling iron-and-wood hangar tool cart stocked with calipers, oil cans, and brass rivets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "스패너·리벳 공구 바퀴 수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-eng-fin",
+      "name": "수리 중인 비공정 방향타 날개",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "수리 중인 비공정 방향타 날개 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Ribbed cream-canvas and cedar airship tailfin resting on twin timber sawhorses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "수리 중인 비공정 방향타 날개"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-eng-wel",
+      "name": "에테르 아크 용접기·실린더대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "에테르 아크 용접기·실린더대 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Wheeled brass welding caddy with twin blue-tinted pressure bottles and coiled torch hose.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "에테르 아크 용접기·실린더대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-eng-prt",
+      "name": "예비 톱니바퀴·밸브 부품 상자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "예비 톱니바퀴·밸브 부품 상자 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Open slatted crate overflowing with gleaming brass cogwheels, pipes, and gauge dials.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "예비 톱니바퀴·밸브 부품 상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-eng-oil",
+      "name": "윤활유·도료 드럼통 묶음",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "윤활유·도료 드럼통 묶음 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Cluster of three sky-blue and brass-hooped hangar lubricant casks with hand pump.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "윤활유·도료 드럼통 묶음"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-crg-crn",
+      "name": "선착장 회전식 화물 크레인",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "선착장 회전식 화물 크레인 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Tall braced cedar-and-brass skyport dock crane hoisting a netted cargo crate over the edge.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "선착장 회전식 화물 크레인"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-crg-brg",
+      "name": "소형 부유 수정 화물 바지선",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "소형 부유 수정 화물 바지선 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Compact flat-deck hovering sky-barge rimmed with glowing blue lift stones and strapped crates.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "소형 부유 수정 화물 바지선"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-crg-aet",
+      "name": "밀봉 에테르 광석 저장 통 3종",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "밀봉 에테르 광석 저장 통 3종 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Trio of brass-bound pressurized blue-glowing aether ore barrels strapped to a skid.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "밀봉 에테르 광석 저장 통 3종"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-crg-stk",
+      "name": "하늘항구 방수포 화물 상자더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "하늘항구 방수포 화물 상자더미 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Neatly stacked wooden sky-freight crates partly draped in sky-blue waterproof canvas.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "하늘항구 방수포 화물 상자더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-crg-scl",
+      "name": "대형 항공 화물 중량 저울대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대형 항공 화물 중량 저울대 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Platform brass-and-oak cargo scale with tall balance beam for airship weight clearance.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "대형 항공 화물 중량 저울대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-crg-net",
+      "name": "로프 그물 묶음 보급품 꾸러미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "로프 그물 묶음 보급품 꾸러미 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Tightly cinched rope sling bundle of barrels, flour sacks, and mail pouches ready for lift.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "로프 그물 묶음 보급품 꾸러미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-crg-mal",
+      "name": "항공 우편 행낭·우체통 세트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "항공 우편 행낭·우체통 세트 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Winged-emblem navy sky-mail postbox beside plump leather airmail courier bags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "항공 우편 행낭·우체통 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-crg-dly",
+      "name": "에테르 수정 운반 손수레",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "에테르 수정 운반 손수레 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Two-wheeled wooden hand truck carrying a glowing cyan sky-crystal chunk in padded cradle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "에테르 수정 운반 손수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-crg-pdr",
+      "name": "구름 부두 화물 적재 팔레트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "구름 부두 화물 적재 팔레트 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Low slatted cargo pallet loaded with banded silk bales and brass canisters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "구름 부두 화물 적재 팔레트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-crg-off",
+      "name": "세관 검수원 간이 나무 책상",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "세관 검수원 간이 나무 책상 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Small dockside customs desk with manifest ledger, inkwell, brass stamp, and oil lamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "세관 검수원 간이 나무 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-nav-tbl",
+      "name": "운해 항로 대형 천공 해도탁자",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "운해 항로 대형 천공 해도탁자 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Broad mahogany navigation table spread with sky-island archipelago maps, compass, and brass dividers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "운해 항로 대형 천공 해도탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-nav-lht",
+      "name": "백대리석·황동 천공 등대 탑",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "백대리석·황동 천공 등대 탑 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Sleek white-marble and azure sky-lighthouse crowned with a radiant rotating cyan crystal lens.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "백대리석·황동 천공 등대 탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-nav-sem",
+      "name": "하늘항구 깃발 신호기 타워",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "하늘항구 깃발 신호기 타워 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Tall wooden semaphore signal mast with hinged painted blue-and-gold signaling arms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "하늘항구 깃발 신호기 타워"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-nav-bar",
+      "name": "황동 기압·기류 관측 콘솔",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "황동 기압·기류 관측 콘솔 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Polished brass-and-cedar meteorological cabinet fitted with twin barometer dials and mercury tube.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "황동 기압·기류 관측 콘솔"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-nav-hlm",
+      "name": "전망대 비공정 목제 조타륜대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "전망대 비공정 목제 조타륜대 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Ornate brass-spoked skyship helm wheel mounted in front of a glowing compass binnacle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "전망대 비공정 목제 조타륜대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-nav-glb",
+      "name": "부유섬 입체 구름 지구의",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "부유섬 입체 구름 지구의 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Carved wooden floor stand cradling a rotating blue-and-gold floating-island globe.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "부유섬 입체 구름 지구의"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-nav-rad",
+      "name": "에테르 공명 무선 전신대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "에테르 공명 무선 전신대 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Brass-coil aether telegraph desk with glowing cyan resonator crystal and Morse key.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "에테르 공명 무선 전신대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-nav-clk",
+      "name": "하늘항구 대형 시계 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "하늘항구 대형 시계 기둥 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Tall white-marble and brass skyport plaza clock pillar displaying a crisp sky-blue dial.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "하늘항구 대형 시계 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-nav-bin",
+      "name": "전망대 고정 황동 쌍안경대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "전망대 고정 황동 쌍안경대 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Pedestal-mounted twin brass lookout binoculars aimed out over the cloud sea.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "전망대 고정 황동 쌍안경대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-nav-flg",
+      "name": "항구 기상 깃발 보관 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "항구 기상 깃발 보관 거치대 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Slotted wooden signal-flag locker filled with colorful rolled maritime sky pennants.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "항구 기상 깃발 보관 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-fly-gld",
+      "name": "접이식 깃털 날개 글라이더",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "접이식 깃털 날개 글라이더 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Lightweight cream-and-gold winged personal sky-glider resting on a wooden launch stand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "접이식 깃털 날개 글라이더"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-fly-bal",
+      "name": "정박된 소형 열기구 바구니",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "정박된 소형 열기구 바구니 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Woven wicker gondola tethered below the lower pastel-blue-and-gold striped balloon skirt.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "정박된 소형 열기구 바구니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-fly-skf",
+      "name": "1인승 경량 구름 스키프 보트",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "1인승 경량 구름 스키프 보트 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Sleek curved white-and-blue wooden cloud-runner skiff with twin brass side thrusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "1인승 경량 구름 스키프 보트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-fly-jet",
+      "name": "개인용 에테르 비행팩 거치대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "개인용 에테르 비행팩 거치대 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Brass hangar rack holding winged personal aether thruster packs and aviator helmets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "개인용 에테르 비행팩 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-fly-par",
+      "name": "낙하산·안전하네스 보관 걸이",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "낙하산·안전하네스 보관 걸이 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Timber wall-frame rack hung with packed silk sky-chutes, goggles, and leather harnesses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "낙하산·안전하네스 보관 걸이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-fly-lnc",
+      "name": "글라이더 발진 경사 레일대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "글라이더 발진 경사 레일대 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Angled cedar-and-brass catapult launch track positioned at an island cliff edge.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "글라이더 발진 경사 레일대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-fly-ktt",
+      "name": "바람 타는 대형 정찰 연 거치대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "바람 타는 대형 정찰 연 거치대 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Wooden reel and folded azure diamond scout-kite framed with light bamboo spars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "바람 타는 대형 정찰 연 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-fly-win",
+      "name": "열기구 계류 로프 윈치 드럼",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "열기구 계류 로프 윈치 드럼 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Heavy brass-geared timber capstan winch holding taut cream balloon tether rope.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "열기구 계류 로프 윈치 드럼"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-fly-gog",
+      "name": "비행사 고글·가죽재킷 스탠드",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "비행사 고글·가죽재킷 스탠드 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Wooden valet stand dressed with aviator scarf, leather flight coat, and brass goggles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "비행사 고글·가죽재킷 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-fly-buo",
+      "name": "부유 항로 안내 공중 부표",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "부유 항로 안내 공중 부표 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Tethered spherical white-and-cyan hovering sky-buoy glowing softly above its stone anchor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "부유 항로 안내 공중 부표"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-inn-bar",
+      "name": "비행사 라운지 구름 바 카운터",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "비행사 라운지 구름 바 카운터 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Curved cream-marble and cedar sky-inn bar lined with brass taps and crystal goblets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "비행사 라운지 구름 바 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-inn-tbl",
+      "name": "테라스 하늘색 파라솔 테이블",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "테라스 하늘색 파라솔 테이블 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Round terrace cafe table shaded by a striped azure-and-cream sun umbrella with teacups.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "테라스 하늘색 파라솔 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-inn-sof",
+      "name": "구름 쿠션 벨벳 라운지 소파",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "구름 쿠션 벨벳 라운지 소파 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Plush powder-blue cushioned cedar lounge sofa trimmed with gold tassels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "구름 쿠션 벨벳 라운지 소파"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-inn-bed",
+      "name": "천공 여관 캐노피 침대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "천공 여관 캐노피 침대 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Airy four-poster white-and-wood inn bed draped with sheer sky-blue curtains.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "천공 여관 캐노피 침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-inn-fpl",
+      "name": "백대리석 아치 벽난로",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "백대리석 아치 벽난로 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Elegant white-marble skyport lounge hearth glowing with warm amber embers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "백대리석 아치 벽난로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-inn-keg",
+      "name": "하늘과실주 황동 오크통 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "하늘과실주 황동 오크통 거치대 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Polished cedar cider cask with brass spigot and stacked ceramic mugs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "하늘과실주 황동 오크통 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-inn-sgn",
+      "name": "날개 잔 모양 여관 입간판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "날개 잔 모양 여관 입간판 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Ornate wrought-brass street bracket sign displaying a golden winged chalice.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "날개 잔 모양 여관 입간판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-inn-chr",
+      "name": "등나무 구름 테라스 안락의자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "등나무 구름 테라스 안락의자 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Curved woven-rattan deck armchair topped with a fluffy cream pillow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "등나무 구름 테라스 안락의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-inn-tea",
+      "name": "구름차·다과 은쟁반 이동식 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "구름차·다과 은쟁반 이동식 카트 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Two-tier brass tea trolley carrying a porcelain teapot, scones, and sky-berry tarts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "구름차·다과 은쟁반 이동식 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-inn-rug",
+      "name": "구름·별 문양 라운지 직조 러그",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "구름·별 문양 라운지 직조 러그 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Flat sky-blue and cream woven rug embroidered with gold compass stars.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "구름·별 문양 라운지 직조 러그"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w01-mkt-blu",
+      "name": "청백 줄무늬 천공 잡화 노점",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "청백 줄무늬 천공 잡화 노점 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Breezy sky-blue-and-white awning market stall stocked with compasses, potions, and fabrics.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "청백 줄무늬 천공 잡화 노점"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-mkt-gld",
+      "name": "황금 차양 에테르 수정 노점",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "황금 차양 에테르 수정 노점 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Gold-and-cream canopy bazaar booth displaying glowing cyan crystals and brass trinkets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "황금 차양 에테르 수정 노점"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-mkt-frt",
+      "name": "하늘 과수원 열매·꽃 노점",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "하늘 과수원 열매·꽃 노점 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Wooden sky-market stand piled with golden cloud-peaches, berries, and flower bouquets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "하늘 과수원 열매·꽃 노점"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-mkt-fth",
+      "name": "희귀 깃털·비단 망토 진열대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "희귀 깃털·비단 망토 진열대 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Ornate wooden display rack draped with iridescent wing-feathers and azure silk scarves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "희귀 깃털·비단 망토 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-mkt-pot",
+      "name": "에테르 영약·유리병 진열 수레",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "에테르 영약·유리병 진열 수레 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Canopied apothecary barrow glittering with cyan, gold, and pink glass potion vials.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "에테르 영약·유리병 진열 수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-mkt-bak",
+      "name": "따뜻한 구름빵·파이 가판대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "따뜻한 구름빵·파이 가판대 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Cream-clothed bakery counter stacked with golden braided loaves and berry pies.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "따뜻한 구름빵·파이 가판대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-mkt-crt",
+      "name": "구름솜·하늘비단 원단 바구니",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "구름솜·하늘비단 원단 바구니 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Woven willow baskets overflowing with fluffy white cloud-cotton and azure silk bolts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "구름솜·하늘비단 원단 바구니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-mkt-chm",
+      "name": "바람종·유리 풍경 판매 걸이",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "바람종·유리 풍경 판매 걸이 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Tall wooden market frame hung with shimmering crystal prisms and brass wind chimes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "바람종·유리 풍경 판매 걸이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-mkt-bnc",
+      "name": "장터 분재·화분 진열 계단대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "장터 분재·화분 진열 계단대 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Stepped wooden florist stand holding potted sky-lilies and mini cloud-trees.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "장터 분재·화분 진열 계단대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-mkt-mat",
+      "name": "장터 모서리 직물 깔개·쿠션",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "장터 모서리 직물 깔개·쿠션 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Flat patterned azure market carpet with low floor cushions.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "장터 모서리 직물 깔개·쿠션"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w01-wnd-mil",
+      "name": "백대리석·돛날 천공 풍차 탑",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "백대리석·돛날 천공 풍차 탑 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Sleek white-stone and timber sky-windmill crowned with four broad cream canvas sails.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "백대리석·돛날 천공 풍차 탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-wnd-cnd",
+      "name": "구름 수증기 포집 응축 탑",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "구름 수증기 포집 응축 탑 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Tall copper-mesh and brass cloud-catcher frame dripping pure cyan water into a stone cistern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "구름 수증기 포집 응축 탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-wnd-sal",
+      "name": "회전식 수직 바람 포집 돛대",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "회전식 수직 바람 포집 돛대 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Slender brass-and-wood vertical Savonius wind turbine spinning sky-blue sail scoops.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "회전식 수직 바람 포집 돛대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-wnd-trn",
+      "name": "풍력 동력 전달 황동 기어박스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "풍력 동력 전달 황동 기어박스 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Stout stone-mounted brass bevel-gear housing transferring windmill shaft power.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "풍력 동력 전달 황동 기어박스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-wnd-cst",
+      "name": "빗물·구름수 대형 대리석 수조",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "빗물·구름수 대형 대리석 수조 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Clean white-marble rainwater reservoir brimming with crystal-clear cyan sky-water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "빗물·구름수 대형 대리석 수조"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-wnd-pmp",
+      "name": "풍력 구동 청동 물펌프 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "풍력 구동 청동 물펌프 기둥 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Ornate brass wind-driven water pump pouring sparkling water into a trough.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "풍력 구동 청동 물펌프 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-wnd-sol",
+      "name": "태양석 집광 황동 반사경",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "태양석 집광 황동 반사경 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Tilted gilded-brass parabolic sun-mirror focusing golden light onto a central crystal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "태양석 집광 황동 반사경"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-wnd-bat",
+      "name": "에테르 축전 수정 실린더 뱅크",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "에테르 축전 수정 실린더 뱅크 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Rack of four upright glowing cyan crystal energy capacitors framed in copper.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "에테르 축전 수정 실린더 뱅크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-wnd-pip",
+      "name": "황동 에테르 도관 아치 배관",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "황동 에테르 도관 아치 배관 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Arched overhead brass conduit pipe carrying glowing blue aether tubing between posts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "황동 에테르 도관 아치 배관"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-wnd-van",
+      "name": "날개 조각 대형 황동 풍향계",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "날개 조각 대형 황동 풍향계 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Ornamental gilded wing-shaped weathervane perched atop a carved marble finial.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "날개 조각 대형 황동 풍향계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-def-can",
+      "name": "선회식 황동 대공 에테르포",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "선회식 황동 대공 에테르포 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Swivel-mounted brass sky-defense cannon inlaid with glowing cyan focus rings on marble ring.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "선회식 황동 대공 에테르포"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-def-bal",
+      "name": "하늘성벽 대형 깃털 화살 쇠뇌",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "하늘성벽 대형 깃털 화살 쇠뇌 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Polished cedar-and-brass repeating sky-ballista loaded with cyan-tipped bolts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "하늘성벽 대형 깃털 화살 쇠뇌"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-def-bar",
+      "name": "백대리석·황동 성벽 방풍 흉벽",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "백대리석·황동 성벽 방풍 흉벽 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Carved white-marble sky-citadel crenellated parapet wall accented with gold relief.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "백대리석·황동 성벽 방풍 흉벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-def-amm",
+      "name": "에테르 포탄·수정 탄약 궤짝",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "에테르 포탄·수정 탄약 궤짝 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Open navy-and-brass munition chest packed with glowing spherical cyan aether shells.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "에테르 포탄·수정 탄약 궤짝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-def-shd",
+      "name": "천공 경비대 마법 방벽 투사기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "천공 경비대 마법 방벽 투사기 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Carved marble pylon projecting a crisp shimmering translucent cyan ward plane.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "천공 경비대 마법 방벽 투사기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-def-bnr",
+      "name": "천공 날개 문양 청금 군기대",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "천공 날개 문양 청금 군기대 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Tall gilded spear pole flying an azure-and-gold winged sky-guard standard.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "천공 날개 문양 청금 군기대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-def-box",
+      "name": "하늘성문 백색 경비 초소 부스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "하늘성문 백색 경비 초소 부스 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Domed white-marble and blue-tile sky-guard sentry pavilion with golden finial.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "하늘성문 백색 경비 초소 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-def-brz",
+      "name": "하늘성벽 청록 성화 봉화대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "하늘성벽 청록 성화 봉화대 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Tall white-marble pedestal brazier blazing with luminous cyan-gold signal flame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "하늘성벽 청록 성화 봉화대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-def-rck",
+      "name": "천공 창·원형방패 경비 거치대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "천공 창·원형방패 경비 거치대 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Marble-and-brass weapon rack holding gilded winged halberds and azure kite shields.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "천공 창·원형방패 경비 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-def-hrn",
+      "name": "비공정 침입 경보 황동 나팔탑",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "비공정 침입 경보 황동 나팔탑 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Twin flared brass klaxon alarm horns mounted on a cranked marble turret post.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "비공정 침입 경보 황동 나팔탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-str-lmp",
+      "name": "백대리석·황동 천공 가로등",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "백대리석·황동 천공 가로등 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Graceful curved brass streetlamp atop a fluted marble post holding a glowing crystal globe.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "백대리석·황동 천공 가로등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-str-bnc",
+      "name": "백대리석 날개 팔걸이 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "백대리석 날개 팔걸이 벤치 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Carved white-marble and cedar sky-plaza bench with winged scroll armrests.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "백대리석 날개 팔걸이 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-str-rln",
+      "name": "백대리석·황동 절벽 안전 난간",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "백대리석·황동 절벽 안전 난간 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Horizontal carved white-marble balustrade topped with polished brass handrail.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "백대리석·황동 절벽 안전 난간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-str-plt",
+      "name": "백대리석 꽃화분 가로수 화단",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "백대리석 꽃화분 가로수 화단 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Fluted white-marble square planter brimming with azure sky-blossoms and trailing ivy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "백대리석 꽃화분 가로수 화단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-str-sgn",
+      "name": "하늘섬 부유구역 황동 이정표",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "하늘섬 부유구역 황동 이정표 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Gilded multi-arrow skyport signpost pointing toward docks, sanctuary, and market.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "하늘섬 부유구역 황동 이정표"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-str-brd",
+      "name": "청금 지붕 천공 광장 게시판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "청금 지붕 천공 광장 게시판 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Blue-tiled roofed marble plaza bulletin board pinned with parchment sky-bounties.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "청금 지붕 천공 광장 게시판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-str-bol",
+      "name": "에테르 수정 박힌 광장 경계석",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "에테르 수정 박힌 광장 경계석 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Short fluted white-marble bollard crowned with a softly glowing cyan crystal cap.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "에테르 수정 박힌 광장 경계석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-str-urn",
+      "name": "황금 띠 장식 대리석 대형 화병",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "황금 띠 장식 대리석 대형 화병 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Classical white-marble plaza urn accented with gold leaf trim and sky-lilies.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "황금 띠 장식 대리석 대형 화병"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-str-arc",
+      "name": "꽃덩굴 감긴 백대리석 광장 아치",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "꽃덩굴 감긴 백대리석 광장 아치 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Graceful white-marble plaza archway draped with pale pink-and-cyan sky-roses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "꽃덩굴 감긴 백대리석 광장 아치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w01-str-bin",
+      "name": "황동 띠 장식 백색 거리 휴지통",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "황동 띠 장식 백색 거리 휴지통 (하늘섬 · 비공정 부두·하늘항구·정비창·풍력 설비·항공 교역) — Tidy fluted cream-and-brass skyport street receptacle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si01_airship_dock_skyport",
+        "비공정",
+        "부두",
+        "하늘항구",
+        "정비창",
+        "풍력",
+        "설비",
+        "항공",
+        "교역",
+        "황동 띠 장식 백색 거리 휴지통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  ]
+}

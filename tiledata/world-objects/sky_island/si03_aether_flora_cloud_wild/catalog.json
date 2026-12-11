@@ -1,0 +1,872 @@
+{
+  "code": "SI03",
+  "slug": "si03_aether_flora_cloud_wild",
+  "nameKo": "부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/sky-island.json",
+  "batches": {
+    "si03_b01": {
+      "title": "황금잎·은빛잎·창공 벚꽃 천공 거목군 (10)",
+      "items": [
+        {
+          "id": "si-w03-tre-gld",
+          "nameKo": "황금빛 잎 천공 신목 거목",
+          "w": 4,
+          "h": 6,
+          "formClass": "A",
+          "brief": "Towering pale-barked celestial tree crowned with sunlit golden-amber clustered multi-lobed foliage clouds."
+        },
+        {
+          "id": "si-w03-tre-blm",
+          "nameKo": "만개한 천공 연분홍 꽃나무",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Graceful twisted pale-wood sky-blossom tree bursting with layered pink-and-cream multi-lobed flower puffs."
+        },
+        {
+          "id": "si-w03-tre-slv",
+          "nameKo": "은빛·하늘빛 잎 에테르 자작나무",
+          "w": 3,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Slender luminous white-bark tree with clustered shimmering cyan-and-silver multi-lobed leaf crowns."
+        },
+        {
+          "id": "si-w03-tre-emr",
+          "nameKo": "풍성한 하늘섬 에메랄드 거목",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Lush sunlit sky-island oak with gnarled roots and deep tiered emerald multi-lobed canopy."
+        },
+        {
+          "id": "si-w03-tre-tws",
+          "nameKo": "쌍둥이 벚꽃·황금잎 하늘나무",
+          "w": 5,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Twin intertwined sky-trees blending clustered pink blossom clouds with bright emerald foliage."
+        },
+        {
+          "id": "si-w03-tre-sap",
+          "nameKo": "빛나는 어린 에테르 묘목",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Young sky-island sapling with irregular clustered pale-teal and emerald leaf tufts."
+        },
+        {
+          "id": "si-w03-tre-aet",
+          "nameKo": "수정 열매 맺힌 천공 신수",
+          "w": 4,
+          "h": 6,
+          "formClass": "A",
+          "brief": "Ancient white-barked tree with clustered emerald crowns studded with glowing cyan fruit."
+        },
+        {
+          "id": "si-w03-tre-cli",
+          "nameKo": "절벽 가장자리 기울어진 하늘나무",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Windswept leaning cliff-edge sky-tree with streaming multi-lobed sunlit foliage."
+        },
+        {
+          "id": "si-w03-tre-aut",
+          "nameKo": "노을빛 단풍 천공 단풍나무",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Radiant sunset-orange and crimson sky-maple built from overlapping scalloped leaf clusters."
+        },
+        {
+          "id": "si-w03-tre-hol",
+          "nameKo": "속 빈 에테르 이끼 천공 고목",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Weathered hollow sky-tree trunk sprouting lush emerald moss and clustered side boughs."
+        }
+      ]
+    },
+    "si03_b02": {
+      "title": "바람에 날리는 하늘 버들·에테르 소나무·구름 나무군 (10)",
+      "items": [
+        {
+          "id": "si-w03-flr-wil",
+          "nameKo": "바람에 흩날리는 하늘 버드나무",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Graceful weeping sky-willow with cascading pale-teal and emerald multi-lobed leaf curtains."
+        },
+        {
+          "id": "si-w03-flr-pin",
+          "nameKo": "층상 구름수관 천공 소나무",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Sculptural wind-sculpted sky-pine with horizontal tiered emerald needle pads and pale bark."
+        },
+        {
+          "id": "si-w03-flr-cld",
+          "nameKo": "솜사탕 구름잎 천공 솜나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Whimsical sky-island cotton tree topped with billowy cream-and-powder-blue multi-lobed puffs."
+        },
+        {
+          "id": "si-w03-flr-cyp",
+          "nameKo": "길쭉한 천공 정원 사이프러스",
+          "w": 2,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Slender spire-shaped sky-cypress composed of crisp dark-emerald tufted foliage tiers."
+        },
+        {
+          "id": "si-w03-flr-plm",
+          "nameKo": "부채잎 천공 바람 야자수",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Curved slender sky-palm crowned with arching pale-emerald feathery frond sprays."
+        },
+        {
+          "id": "si-w03-flr-hed",
+          "nameKo": "꽃 핀 하늘섬 생울타리 조각",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Lush irregular flowering emerald garden hedge studded with tiny sky-blue and pink blooms."
+        },
+        {
+          "id": "si-w03-flr-bsh",
+          "nameKo": "황금 열매 달린 구름 관목",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Clustered round sky-meadow shrub dotted with bright golden sun-berries."
+        },
+        {
+          "id": "si-w03-flr-ros",
+          "nameKo": "파란 장미 피어난 덩굴 관목",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Leafy emerald bush blooming with radiant cyan-blue celestial roses."
+        },
+        {
+          "id": "si-w03-flr-top",
+          "nameKo": "날개 모양으로 깎은 정원 토피어리",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornamental manicured emerald shrub sculpted into twin rising wings inside a marble pot."
+        },
+        {
+          "id": "si-w03-flr-bmb",
+          "nameKo": "하늘빛 마디 천공 대나무 군락",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Slender clustered pale-teal sky-bamboo stalks topped with airy feathery leaf sprays."
+        }
+      ]
+    },
+    "si03_b03": {
+      "title": "천공 발광 꽃밭·구름 솜덤불·민들레·부유 포자 식물 (10)",
+      "items": [
+        {
+          "id": "si-w03-bot-dln",
+          "nameKo": "거대 부유 민들레 솜털 군락",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Oversized sunlit giant sky-dandelions with fluffy cream seed puffs drifting upward."
+        },
+        {
+          "id": "si-w03-bot-flw",
+          "nameKo": "발광 하늘빛 클로버 꽃밭",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Lush patch of glowing cyan sky-blossoms and bright emerald clover tufts."
+        },
+        {
+          "id": "si-w03-bot-cld",
+          "nameKo": "구름 솜뭉치 초원 덤불",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Soft cottony white cloud-tuft plants blooming with tiny golden star flowers."
+        },
+        {
+          "id": "si-w03-bot-msh",
+          "nameKo": "하늘빛 발광 구름 버섯 군락",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluster of translucent sky-blue and cream luminescent meadow mushrooms."
+        },
+        {
+          "id": "si-w03-bot-lil",
+          "nameKo": "순백 천공 나리꽃 다발",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tall graceful white-and-gold trumpet sky-lilies rising from slender green blades."
+        },
+        {
+          "id": "si-w03-bot-ltn",
+          "nameKo": "빛나는 등불열매 덩굴 덤불",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Arching vine shrub suspending glowing golden-amber lantern-shaped sky-fruits."
+        },
+        {
+          "id": "si-w03-bot-frn",
+          "nameKo": "은빛 이슬 맺힌 천공 고사리",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Delicate frosted blue-green radiating sky-ferns glistening with tiny dewdrops."
+        },
+        {
+          "id": "si-w03-bot-spg",
+          "nameKo": "부유 포자 피어오르는 꽃봉오리",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cupped pink-and-gold sky-bloom releasing tiny bright glowing pollen motes."
+        },
+        {
+          "id": "si-w03-bot-hyd",
+          "nameKo": "파스텔 하늘색 수국 꽃덤불",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rich mound of clustered sky-blue and pastel-pink hydrangea flower spheres."
+        },
+        {
+          "id": "si-w03-bot-grs",
+          "nameKo": "바람에 눕는 은빛 억새풀 군락",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Swaying plumes of sunlit silver-cream highland sky-grass."
+        }
+      ]
+    },
+    "si03_b04": {
+      "title": "공중 부유 암석·수정 박힌 하늘 바위·부유 징검돌 (10)",
+      "items": [
+        {
+          "id": "si-w03-rck-flt",
+          "nameKo": "공중 부유 미니 하늘섬 바위",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Levitation rock islet capped with emerald grass, trailing vines, and glowing blue crystal beneath."
+        },
+        {
+          "id": "si-w03-rck-cry",
+          "nameKo": "에테르 수정 박힌 백색 바위",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sunlit pale limestone boulder studded with protruding glowing cyan levitation crystals."
+        },
+        {
+          "id": "si-w03-rck-stp",
+          "nameKo": "공중 뜬 부유 징검 바위 3종",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Three staggered small moss-topped stone disks hovering softly above faint blue sparkles."
+        },
+        {
+          "id": "si-w03-rck-arc",
+          "nameKo": "천연 구름바위 하늘 아치",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wind-carved pale limestone natural arch draped in emerald grass and trailing flowers."
+        },
+        {
+          "id": "si-w03-rck-spi",
+          "nameKo": "뾰족한 백색 구름바위 첨탑",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Sculpted pale-cream weathered sky-rock pinnacle wrapped in wind-carved flutes."
+        },
+        {
+          "id": "si-w03-rck-clt",
+          "nameKo": "이끼·꽃 덮인 하늘 바위군",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluster of sunlit pale grey-cream boulders accented with emerald moss and tiny blooms."
+        },
+        {
+          "id": "si-w03-rck-chn",
+          "nameKo": "쇠사슬로 묶어둔 부유 암석",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Hovering crystal-veined rock tethered safely to the ground by heavy forged iron chains."
+        },
+        {
+          "id": "si-w03-rck-bnc",
+          "nameKo": "이끼 낀 평평한 하늘 바위 턱",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Broad sun-warmed pale stone outcrop overlooking the cloud horizon."
+        },
+        {
+          "id": "si-w03-rck-orb",
+          "nameKo": "작은 부유 자갈 맴도는 자석석",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Crackling blue-veined lodestone boulder surrounded by tiny orbiting pebbles."
+        },
+        {
+          "id": "si-w03-rck-hol",
+          "nameKo": "바람 구멍 뚫린 기암 괴석",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Curved porous wind-eroded white limestone monolith framing the blue sky."
+        }
+      ]
+    },
+    "si03_b05": {
+      "title": "하늘섬 절벽 폭포·구름 물웅덩이·무지개 샘·수변 갈대 (10)",
+      "items": [
+        {
+          "id": "si-w03-wat-fll",
+          "nameKo": "구름 속으로 떨어지는 하늘폭포",
+          "w": 3,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Mossy pale-stone cliff waterfall cascading frothy cyan water into billowing white mist."
+        },
+        {
+          "id": "si-w03-wat-pol",
+          "nameKo": "구름 비치는 맑은 천공 옹달샘",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Natural pale-stone sky-spring brimming with luminous azure water and sunlit lilies."
+        },
+        {
+          "id": "si-w03-wat-rnb",
+          "nameKo": "무지개 뜬 수정 폭포 바위",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Sparkling miniature sky-cascade framed by a delicate pastel rainbow mist arc."
+        },
+        {
+          "id": "si-w03-wat-stp",
+          "nameKo": "맑은 하늘 개울 징검돌 열",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Four smooth sun-bleached stepping stones across shallow sparkling cyan water.",
+          "decal": true
+        },
+        {
+          "id": "si-w03-wat-lot",
+          "nameKo": "하늘 연못 분홍·청색 수련군",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Broad emerald waterlily pads crowned with pink and pale-blue lotus blossoms.",
+          "decal": true
+        },
+        {
+          "id": "si-w03-wat-red",
+          "nameKo": "수변 하늘 갈대·창포 군락",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Slender emerald marsh reeds studded with bright golden-yellow iris blooms."
+        },
+        {
+          "id": "si-w03-wat-spg",
+          "nameKo": "바위 틈 솟아오르는 에테르 샘",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Crystal-rimmed limestone spring bubbling gently with glowing turquoise sky-water."
+        },
+        {
+          "id": "si-w03-wat-mos",
+          "nameKo": "물보라 젖은 이끼 수변 바위",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Glistening pale-stone riverbank rocks blanketed in bright lush green moss."
+        },
+        {
+          "id": "si-w03-wat-log",
+          "nameKo": "꽃 핀 이끼 낀 개울 통나무",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Fallen pale birch trunk bridging shallow water with tiny mushrooms and blue flowers."
+        },
+        {
+          "id": "si-w03-wat-cld",
+          "nameKo": "절벽 끝 피어오르는 흰 구름 뭉치",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Billowing sunlit white-and-powder-blue cumulus cloud bank hugging island edge.",
+          "decal": true
+        }
+      ]
+    },
+    "si03_b06": {
+      "title": "그리핀·하피·천공새 거대 둥지·깃털 토템·알 보금자리 (10)",
+      "items": [
+        {
+          "id": "si-w03-nst-grf",
+          "nameKo": "거대 그리핀 나뭇가지·황금 둥지",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Massive woven branch-and-feather griffin aerie cradling three cream-and-gold speckled eggs."
+        },
+        {
+          "id": "si-w03-nst-egg",
+          "nameKo": "빛나는 천공새 청록 알 둥지",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Soft mossy twig nest holding four luminous sky-blue spotted bird eggs."
+        },
+        {
+          "id": "si-w03-nst-prc",
+          "nameKo": "천공 길들인 그리핀 횃대 기둥",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Stout leather-wrapped cedar perch stand fitted with brass feed dish and tether ring."
+        },
+        {
+          "id": "si-w03-nst-tot",
+          "nameKo": "황금·창공 깃털 바람 토템",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Carved pale-wood tribal sky-totem adorned with sweeping azure and gold feathers."
+        },
+        {
+          "id": "si-w03-nst-fdr",
+          "nameKo": "백대리석 천공새 모이통 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate miniature marble dovecote feeder stocked with golden grain and tiny perches."
+        },
+        {
+          "id": "si-w03-nst-hs1",
+          "nameKo": "나무 위 소형 천공새집 3연속",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Charming stacked pastel-blue-roofed wooden sky-birdhouses mounted on a cedar post."
+        },
+        {
+          "id": "si-w03-nst-fth",
+          "nameKo": "떨어진 거대 순백 날개깃 다발",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluster of oversized glistening white-and-gold griffin plumes resting on grass."
+        },
+        {
+          "id": "si-w03-nst-cag",
+          "nameKo": "황금 돔 천공 전서구 새장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall ornate brass dome aviary cage on marble stand with open perch door."
+        },
+        {
+          "id": "si-w03-nst-shl",
+          "nameKo": "깨진 거대 천공알 껍질 무더기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Hatched sky-blue-and-cream speckled giant eggshell halves amid soft moss."
+        },
+        {
+          "id": "si-w03-nst-arc",
+          "nameKo": "깃털·리본 장식 하피 둥지 아치",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Twisted sun-bleached branch archway decorated with hanging feathers and shiny shells."
+        }
+      ]
+    },
+    "si03_b07": {
+      "title": "천공 계단식 농원·구름 밀밭·황금 과수·풍차 물레방아 (10)",
+      "items": [
+        {
+          "id": "si-w03-frm-wht",
+          "nameKo": "황금빛 하늘 밀밭 이삭 묶음",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dense golden sunlit sky-wheat patch rippling gently beside low stone edging."
+        },
+        {
+          "id": "si-w03-frm-tre",
+          "nameKo": "황금 복숭아 열린 과수원 나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Compact orchard tree with clustered emerald foliage heavy with glowing golden sky-peaches."
+        },
+        {
+          "id": "si-w03-frm-tre2",
+          "nameKo": "하늘 베리 덩굴 목제 시렁틀",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wooden garden trellis draped with lush vines bearing clusters of bright azure sky-berries."
+        },
+        {
+          "id": "si-w03-frm-box",
+          "nameKo": "백색 목제 하늘 텃밭 화단상자",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Raised cream-wood planter bed neatly rows of crisp sky-lettuce and pale carrots."
+        },
+        {
+          "id": "si-w03-frm-scr",
+          "nameKo": "날개 모자 쓴 하늘섬 허수아비",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cheerful straw-stuffed sky-farm scarecrow wearing a blue scarf and feathered sunhat."
+        },
+        {
+          "id": "si-w03-frm-hay",
+          "nameKo": "황금 짚단 묶음과 갈퀴",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sunlit golden straw bales leaning against a wooden pitchfork and harvest basket."
+        },
+        {
+          "id": "si-w03-frm-ghs",
+          "nameKo": "유리·황동 소형 하늘 온실상자",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Miniature brass-framed glass cold-frame greenhouse sheltering exotic glowing sky-herbs."
+        },
+        {
+          "id": "si-w03-frm-bkt",
+          "nameKo": "수확한 황금 과실 나무 바구니",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Pair of woven harvest baskets overflowing with golden cloud-peaches and sky-apples."
+        },
+        {
+          "id": "si-w03-frm-bee",
+          "nameKo": "파스텔 하늘색 목제 양봉 벌통",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tiered cream-and-azure wooden sky-apiary hive surrounded by tiny blooming clover."
+        },
+        {
+          "id": "si-w03-frm-whl",
+          "nameKo": "개울 옆 소형 목제 물레방아",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Charming cedar-and-brass waterwheel churning sparkling cyan sky-stream foam."
+        }
+      ]
+    },
+    "si03_b08": {
+      "title": "하늘섬 통나무·로프 현수교·절벽 전망대·바람 쉼터 (10)",
+      "items": [
+        {
+          "id": "si-w03-brg-rop",
+          "nameKo": "절벽 잇는 로프·널빤지 현수교",
+          "w": 5,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Swaying cedar-plank sky-suspension bridge strung with cream hemp cables and blue pennants."
+        },
+        {
+          "id": "si-w03-brg-dkk",
+          "nameKo": "절벽 돌출 목제 구름 전망대",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Cantilevered cedar observation balcony jutting over the clouds with brass rail and spyglass."
+        },
+        {
+          "id": "si-w03-brg-pav",
+          "nameKo": "천막 지붕 절벽 바람 쉼터",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Breezy four-post wooden lookout gazebo topped with billowing white-and-blue canvas sail."
+        },
+        {
+          "id": "si-w03-brg-swg",
+          "nameKo": "꽃덩굴 감긴 하늘나무 그네",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Charming timber swing frame hung with flower-twined ropes overlooking the sky."
+        },
+        {
+          "id": "si-w03-brg-pic",
+          "nameKo": "구름 초원 목제 피크닉 탁자",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sunlit cedar picnic table with attached benches, checkered blue cloth, and fruit basket."
+        },
+        {
+          "id": "si-w03-brg-cmp",
+          "nameKo": "절벽 야영 하늘색 삼각 텐트",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bright sky-blue and cream traveler's A-frame tent beside a small stone lantern."
+        },
+        {
+          "id": "si-w03-brg-fen",
+          "nameKo": "백색 목제 하늘 초원 울타리",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Clean whitewashed wooden sky-meadow fence trimmed with trailing sky-blossoms."
+        },
+        {
+          "id": "si-w03-brg-lad",
+          "nameKo": "부유섬 상하 연결 밧줄 사다리",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Sturdy timber-and-hemp rope ladder anchored to a brass cliff cleat."
+        },
+        {
+          "id": "si-w03-brg-bnc",
+          "nameKo": "절벽 전망 둥근 통나무 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered pale-cedar scenic bench flanked by potted sky-lilies."
+        },
+        {
+          "id": "si-w03-brg-zip",
+          "nameKo": "섬 사이 도르래 집라인 지주",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Braced timber-and-brass aerial cable stanchion with pulley trolley ready to glide."
+        }
+      ]
+    },
+    "si03_b09": {
+      "title": "천공 수정 동굴·하늘광석 노두·부유석 채굴기·광차 (10)",
+      "items": [
+        {
+          "id": "si-w03-min-flt",
+          "nameKo": "부유석 원석 발광 하늘 광맥",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Pale sky-rock seam pulsing with buoyant glowing cyan floatstone crystal veins."
+        },
+        {
+          "id": "si-w03-min-gld",
+          "nameKo": "태양석 황금 광맥 바위 노두",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sunlit limestone boulder veined with radiant golden-amber sunstone crystal clusters."
+        },
+        {
+          "id": "si-w03-min-crt",
+          "nameKo": "에테르 수정 가득한 황동 광차",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Brass-trimmed timber sky-mine cart heaped high with glowing cyan crystal chunks."
+        },
+        {
+          "id": "si-w03-min-drl",
+          "nameKo": "풍력·태엽 부유석 시추 리그",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Brass tripod quarry drill rig extracting glowing sky-crystal cores from pale rock."
+        },
+        {
+          "id": "si-w03-min-ent",
+          "nameKo": "수정 빛나는 하늘 광산 갱도문",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Timber-and-marble sky-quarry tunnel entrance lit by glowing crystal lanterns."
+        },
+        {
+          "id": "si-w03-min-pck",
+          "nameKo": "수정 채굴 곡괭이·망치 공구대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wooden quarry tool rack holding steel picks, stone chisels, and brass lanterns."
+        },
+        {
+          "id": "si-w03-min-cag",
+          "nameKo": "부유석 인양 황동 도르래 엘리베이터",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Open brass-and-wood mine hoist cage suspended on taut cable beside a crank wheel."
+        },
+        {
+          "id": "si-w03-min-stk",
+          "nameKo": "잘라낸 백대리석 석재 블록더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Freshly quarried crisp white-marble building blocks strapped on wooden skids."
+        },
+        {
+          "id": "si-w03-min-cut",
+          "nameKo": "대리석·수정 절단 원형 톱대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Brass-geared quarry cutting bench slicing a pale marble slab with water trough."
+        },
+        {
+          "id": "si-w03-min-lmp",
+          "nameKo": "수정 동굴 발광 랜턴 기둥",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Slender brass-and-wood mine stanchion suspending a bright cyan crystal lamp."
+        }
+      ]
+    },
+    "si03_b10": {
+      "title": "구름 안개 패치·떨어진 깃털·꽃잎·부유암 그림자 데칼 (10)",
+      "items": [
+        {
+          "id": "si-w03-dec-cld",
+          "nameKo": "바닥 깔린 부드러운 흰 구름 안개",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat wispy white-and-powder-blue cloud vapor drifting gently over meadow grass.",
+          "decal": true
+        },
+        {
+          "id": "si-w03-dec-fth",
+          "nameKo": "초원 위 떨어진 하얀 깃털 산포",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Delicate scatter of gleaming white and golden sky-bird feathers on turf.",
+          "decal": true
+        },
+        {
+          "id": "si-w03-dec-ptl",
+          "nameKo": "바람에 날린 분홍 꽃잎 카펫",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Airy scatter of pastel pink and cream blossom petals across grass.",
+          "decal": true
+        },
+        {
+          "id": "si-w03-dec-clv",
+          "nameKo": "하늘빛 작은 꽃·클로버 잔디패치",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat emerald clover patch speckled with tiny sky-blue and white meadow daisies.",
+          "decal": true
+        },
+        {
+          "id": "si-w03-dec-pdl",
+          "nameKo": "푸른 하늘 비치는 맑은 물웅덩이",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Crystal-clear reflective rainwater puddle mirroring bright sky-blue and white clouds.",
+          "decal": true
+        },
+        {
+          "id": "si-w03-dec-pbl",
+          "nameKo": "백색 자갈·수정 조각 오솔길",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat stepping scatter of smooth white limestone pebbles and tiny cyan chips.",
+          "decal": true
+        },
+        {
+          "id": "si-w03-dec-pol",
+          "nameKo": "빛나는 황금 꽃가루 반짝임 패치",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Subtle shimmering golden-and-cyan fairy pollen motes resting on meadow turf.",
+          "decal": true
+        },
+        {
+          "id": "si-w03-dec-shd",
+          "nameKo": "공중 부유섬 둥근 구름 그림자",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Soft cool slate-blue circular ground shadow cast beneath a hovering rock.",
+          "decal": true
+        },
+        {
+          "id": "si-w03-dec-grs",
+          "nameKo": "바람결에 누운 연두 잔디 다발",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat sunlit windswept emerald grass tuft decal.",
+          "decal": true
+        },
+        {
+          "id": "si-w03-dec-rnb",
+          "nameKo": "이슬 맺힌 무지개빛 풀밭 자국",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Glistening pastel-tinted morning dew sheen across bright sky-meadow.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

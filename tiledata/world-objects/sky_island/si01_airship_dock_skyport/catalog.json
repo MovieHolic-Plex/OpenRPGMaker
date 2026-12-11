@@ -1,0 +1,861 @@
+{
+  "code": "SI01",
+  "slug": "si01_airship_dock_skyport",
+  "nameKo": "비공정 부두·하늘항구·정비창·풍력 설비·항공 교역",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/sky-island.json",
+  "batches": {
+    "si01_b01": {
+      "title": "비공정 계류 탑·에테르 연료 펌프·선착장 현문·풍향계 (10)",
+      "items": [
+        {
+          "id": "si-w01-dck-mst",
+          "nameKo": "황동·삼나무 비공정 계류 탑",
+          "w": 3,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Tall riveted brass-and-cedar airship mooring mast with glowing cyan docking beacon and wind vane."
+        },
+        {
+          "id": "si-w01-dck-pmp",
+          "nameKo": "에테르 결정 연료 충전 펌프",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Brass pressurized aether fuel dispenser cradling a glowing teal crystal cylinder and flexible hose."
+        },
+        {
+          "id": "si-w01-dck-gnk",
+          "nameKo": "접이식 비공정 탑승 목제 현문",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Railed cedar airship boarding gangplank edged with brass hinges and safety lanterns."
+        },
+        {
+          "id": "si-w01-dck-bol",
+          "nameKo": "황동 날개 비공정 계류 말뚝쌍",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy marble-and-brass skyport mooring bollards wrapped with thick cream docking cables."
+        },
+        {
+          "id": "si-w01-dck-wnd",
+          "nameKo": "줄무늬 천공 풍향 자루 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall timber dock post flying a billowing sky-blue-and-white striped windsock and brass anemometer."
+        },
+        {
+          "id": "si-w01-dck-tkt",
+          "nameKo": "하늘항구 승선권 매표 부스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate cream-and-blue wooden skyport ticket kiosk with arched window and schedule board."
+        },
+        {
+          "id": "si-w01-dck-bcn",
+          "nameKo": "구름 안개 유도 선착장 등불대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Brass harbour beacon stanchion pulsing with bright cyan aether guide light."
+        },
+        {
+          "id": "si-w01-dck-lgg",
+          "nameKo": "여행자 트렁크·모자상자 카트",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Brass-railed skyport luggage trolley loaded with leather suitcases and labeled parcels."
+        },
+        {
+          "id": "si-w01-dck-anc",
+          "nameKo": "구름 부두 쇠사슬 중량 닻",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy forged iron-and-brass sky-anchor coiled beside thick anchor chain on deck."
+        },
+        {
+          "id": "si-w01-dck-sgn",
+          "nameKo": "항로 출발 시간표 목제 안내판",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Arched skyport flight-departure noticeboard framed in blue-and-gold trim."
+        }
+      ]
+    },
+    "si01_b02": {
+      "title": "비공정 정비 격납고·프로펠러·엔진 코어·황동 공구대 (10)",
+      "items": [
+        {
+          "id": "si-w01-eng-prp",
+          "nameKo": "대형 목제·황동 비공정 프로펠러",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Massive four-blade mahogany-and-brass airship propeller resting upright on a workshop cradle."
+        },
+        {
+          "id": "si-w01-eng-cor",
+          "nameKo": "발광 에테르 부유 엔진 코어",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Spherical brass-ribbed levitation engine housing a luminous cyan-blue aether crystal heart."
+        },
+        {
+          "id": "si-w01-eng-bnk",
+          "nameKo": "항공 정비사 황동 부품 작업대",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy oak hangar workbench spread with blueprints, brass gears, wrenches, and crystal gauges."
+        },
+        {
+          "id": "si-w01-eng-hoist",
+          "nameKo": "비공정 엔진 인양 삼각 기중기",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Braced timber-and-iron gantry hoist suspending a heavy brass turbine casing by chain."
+        },
+        {
+          "id": "si-w01-eng-tnk",
+          "nameKo": "가압 에테르 가스 저장 탱크",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Horizontal riveted copper-and-steel gas cylinder mounted on wooden chocks with pressure dial."
+        },
+        {
+          "id": "si-w01-eng-tlr",
+          "nameKo": "스패너·리벳 공구 바퀴 수레",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rolling iron-and-wood hangar tool cart stocked with calipers, oil cans, and brass rivets."
+        },
+        {
+          "id": "si-w01-eng-fin",
+          "nameKo": "수리 중인 비공정 방향타 날개",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ribbed cream-canvas and cedar airship tailfin resting on twin timber sawhorses."
+        },
+        {
+          "id": "si-w01-eng-wel",
+          "nameKo": "에테르 아크 용접기·실린더대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wheeled brass welding caddy with twin blue-tinted pressure bottles and coiled torch hose."
+        },
+        {
+          "id": "si-w01-eng-prt",
+          "nameKo": "예비 톱니바퀴·밸브 부품 상자",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Open slatted crate overflowing with gleaming brass cogwheels, pipes, and gauge dials."
+        },
+        {
+          "id": "si-w01-eng-oil",
+          "nameKo": "윤활유·도료 드럼통 묶음",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluster of three sky-blue and brass-hooped hangar lubricant casks with hand pump."
+        }
+      ]
+    },
+    "si01_b03": {
+      "title": "하늘항구 화물 크레인·부유 화물선·에테르 통·보급 상자 (10)",
+      "items": [
+        {
+          "id": "si-w01-crg-crn",
+          "nameKo": "선착장 회전식 화물 크레인",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Tall braced cedar-and-brass skyport dock crane hoisting a netted cargo crate over the edge."
+        },
+        {
+          "id": "si-w01-crg-brg",
+          "nameKo": "소형 부유 수정 화물 바지선",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Compact flat-deck hovering sky-barge rimmed with glowing blue lift stones and strapped crates."
+        },
+        {
+          "id": "si-w01-crg-aet",
+          "nameKo": "밀봉 에테르 광석 저장 통 3종",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Trio of brass-bound pressurized blue-glowing aether ore barrels strapped to a skid."
+        },
+        {
+          "id": "si-w01-crg-stk",
+          "nameKo": "하늘항구 방수포 화물 상자더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Neatly stacked wooden sky-freight crates partly draped in sky-blue waterproof canvas."
+        },
+        {
+          "id": "si-w01-crg-scl",
+          "nameKo": "대형 항공 화물 중량 저울대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Platform brass-and-oak cargo scale with tall balance beam for airship weight clearance."
+        },
+        {
+          "id": "si-w01-crg-net",
+          "nameKo": "로프 그물 묶음 보급품 꾸러미",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tightly cinched rope sling bundle of barrels, flour sacks, and mail pouches ready for lift."
+        },
+        {
+          "id": "si-w01-crg-mal",
+          "nameKo": "항공 우편 행낭·우체통 세트",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Winged-emblem navy sky-mail postbox beside plump leather airmail courier bags."
+        },
+        {
+          "id": "si-w01-crg-dly",
+          "nameKo": "에테르 수정 운반 손수레",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Two-wheeled wooden hand truck carrying a glowing cyan sky-crystal chunk in padded cradle."
+        },
+        {
+          "id": "si-w01-crg-pdr",
+          "nameKo": "구름 부두 화물 적재 팔레트",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low slatted cargo pallet loaded with banded silk bales and brass canisters."
+        },
+        {
+          "id": "si-w01-crg-off",
+          "nameKo": "세관 검수원 간이 나무 책상",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Small dockside customs desk with manifest ledger, inkwell, brass stamp, and oil lamp."
+        }
+      ]
+    },
+    "si01_b04": {
+      "title": "하늘길 항법실·해도 탁자·기압계·통신 깃발·등대 (10)",
+      "items": [
+        {
+          "id": "si-w01-nav-tbl",
+          "nameKo": "운해 항로 대형 천공 해도탁자",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Broad mahogany navigation table spread with sky-island archipelago maps, compass, and brass dividers."
+        },
+        {
+          "id": "si-w01-nav-lht",
+          "nameKo": "백대리석·황동 천공 등대 탑",
+          "w": 3,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Sleek white-marble and azure sky-lighthouse crowned with a radiant rotating cyan crystal lens."
+        },
+        {
+          "id": "si-w01-nav-sem",
+          "nameKo": "하늘항구 깃발 신호기 타워",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall wooden semaphore signal mast with hinged painted blue-and-gold signaling arms."
+        },
+        {
+          "id": "si-w01-nav-bar",
+          "nameKo": "황동 기압·기류 관측 콘솔",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Polished brass-and-cedar meteorological cabinet fitted with twin barometer dials and mercury tube."
+        },
+        {
+          "id": "si-w01-nav-hlm",
+          "nameKo": "전망대 비공정 목제 조타륜대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ornate brass-spoked skyship helm wheel mounted in front of a glowing compass binnacle."
+        },
+        {
+          "id": "si-w01-nav-glb",
+          "nameKo": "부유섬 입체 구름 지구의",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved wooden floor stand cradling a rotating blue-and-gold floating-island globe."
+        },
+        {
+          "id": "si-w01-nav-rad",
+          "nameKo": "에테르 공명 무선 전신대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Brass-coil aether telegraph desk with glowing cyan resonator crystal and Morse key."
+        },
+        {
+          "id": "si-w01-nav-clk",
+          "nameKo": "하늘항구 대형 시계 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall white-marble and brass skyport plaza clock pillar displaying a crisp sky-blue dial."
+        },
+        {
+          "id": "si-w01-nav-bin",
+          "nameKo": "전망대 고정 황동 쌍안경대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Pedestal-mounted twin brass lookout binoculars aimed out over the cloud sea."
+        },
+        {
+          "id": "si-w01-nav-flg",
+          "nameKo": "항구 기상 깃발 보관 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Slotted wooden signal-flag locker filled with colorful rolled maritime sky pennants."
+        }
+      ]
+    },
+    "si01_b05": {
+      "title": "천공 글라이더·열기구·구름 보트·비행 장비 거치대 (10)",
+      "items": [
+        {
+          "id": "si-w01-fly-gld",
+          "nameKo": "접이식 깃털 날개 글라이더",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Lightweight cream-and-gold winged personal sky-glider resting on a wooden launch stand."
+        },
+        {
+          "id": "si-w01-fly-bal",
+          "nameKo": "정박된 소형 열기구 바구니",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Woven wicker gondola tethered below the lower pastel-blue-and-gold striped balloon skirt."
+        },
+        {
+          "id": "si-w01-fly-skf",
+          "nameKo": "1인승 경량 구름 스키프 보트",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sleek curved white-and-blue wooden cloud-runner skiff with twin brass side thrusters."
+        },
+        {
+          "id": "si-w01-fly-jet",
+          "nameKo": "개인용 에테르 비행팩 거치대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Brass hangar rack holding winged personal aether thruster packs and aviator helmets."
+        },
+        {
+          "id": "si-w01-fly-par",
+          "nameKo": "낙하산·안전하네스 보관 걸이",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Timber wall-frame rack hung with packed silk sky-chutes, goggles, and leather harnesses."
+        },
+        {
+          "id": "si-w01-fly-lnc",
+          "nameKo": "글라이더 발진 경사 레일대",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Angled cedar-and-brass catapult launch track positioned at an island cliff edge."
+        },
+        {
+          "id": "si-w01-fly-ktt",
+          "nameKo": "바람 타는 대형 정찰 연 거치대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wooden reel and folded azure diamond scout-kite framed with light bamboo spars."
+        },
+        {
+          "id": "si-w01-fly-win",
+          "nameKo": "열기구 계류 로프 윈치 드럼",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy brass-geared timber capstan winch holding taut cream balloon tether rope."
+        },
+        {
+          "id": "si-w01-fly-gog",
+          "nameKo": "비행사 고글·가죽재킷 스탠드",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wooden valet stand dressed with aviator scarf, leather flight coat, and brass goggles."
+        },
+        {
+          "id": "si-w01-fly-buo",
+          "nameKo": "부유 항로 안내 공중 부표",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tethered spherical white-and-cyan hovering sky-buoy glowing softly above its stone anchor."
+        }
+      ]
+    },
+    "si01_b06": {
+      "title": "하늘항구 여관·선술집·비행사 라운지·구름 테라스 (10)",
+      "items": [
+        {
+          "id": "si-w01-inn-bar",
+          "nameKo": "비행사 라운지 구름 바 카운터",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Curved cream-marble and cedar sky-inn bar lined with brass taps and crystal goblets."
+        },
+        {
+          "id": "si-w01-inn-tbl",
+          "nameKo": "테라스 하늘색 파라솔 테이블",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Round terrace cafe table shaded by a striped azure-and-cream sun umbrella with teacups."
+        },
+        {
+          "id": "si-w01-inn-sof",
+          "nameKo": "구름 쿠션 벨벳 라운지 소파",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Plush powder-blue cushioned cedar lounge sofa trimmed with gold tassels."
+        },
+        {
+          "id": "si-w01-inn-bed",
+          "nameKo": "천공 여관 캐노피 침대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Airy four-poster white-and-wood inn bed draped with sheer sky-blue curtains."
+        },
+        {
+          "id": "si-w01-inn-fpl",
+          "nameKo": "백대리석 아치 벽난로",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Elegant white-marble skyport lounge hearth glowing with warm amber embers."
+        },
+        {
+          "id": "si-w01-inn-keg",
+          "nameKo": "하늘과실주 황동 오크통 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Polished cedar cider cask with brass spigot and stacked ceramic mugs."
+        },
+        {
+          "id": "si-w01-inn-sgn",
+          "nameKo": "날개 잔 모양 여관 입간판",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate wrought-brass street bracket sign displaying a golden winged chalice."
+        },
+        {
+          "id": "si-w01-inn-chr",
+          "nameKo": "등나무 구름 테라스 안락의자",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Curved woven-rattan deck armchair topped with a fluffy cream pillow."
+        },
+        {
+          "id": "si-w01-inn-tea",
+          "nameKo": "구름차·다과 은쟁반 이동식 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Two-tier brass tea trolley carrying a porcelain teapot, scones, and sky-berry tarts."
+        },
+        {
+          "id": "si-w01-inn-rug",
+          "nameKo": "구름·별 문양 라운지 직조 러그",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat sky-blue and cream woven rug embroidered with gold compass stars.",
+          "decal": true
+        }
+      ]
+    },
+    "si01_b07": {
+      "title": "하늘 장터·날개깃·에테르 광석·구름 차양 노점 (10)",
+      "items": [
+        {
+          "id": "si-w01-mkt-blu",
+          "nameKo": "청백 줄무늬 천공 잡화 노점",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Breezy sky-blue-and-white awning market stall stocked with compasses, potions, and fabrics."
+        },
+        {
+          "id": "si-w01-mkt-gld",
+          "nameKo": "황금 차양 에테르 수정 노점",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Gold-and-cream canopy bazaar booth displaying glowing cyan crystals and brass trinkets."
+        },
+        {
+          "id": "si-w01-mkt-frt",
+          "nameKo": "하늘 과수원 열매·꽃 노점",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wooden sky-market stand piled with golden cloud-peaches, berries, and flower bouquets."
+        },
+        {
+          "id": "si-w01-mkt-fth",
+          "nameKo": "희귀 깃털·비단 망토 진열대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ornate wooden display rack draped with iridescent wing-feathers and azure silk scarves."
+        },
+        {
+          "id": "si-w01-mkt-pot",
+          "nameKo": "에테르 영약·유리병 진열 수레",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Canopied apothecary barrow glittering with cyan, gold, and pink glass potion vials."
+        },
+        {
+          "id": "si-w01-mkt-bak",
+          "nameKo": "따뜻한 구름빵·파이 가판대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cream-clothed bakery counter stacked with golden braided loaves and berry pies."
+        },
+        {
+          "id": "si-w01-mkt-crt",
+          "nameKo": "구름솜·하늘비단 원단 바구니",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Woven willow baskets overflowing with fluffy white cloud-cotton and azure silk bolts."
+        },
+        {
+          "id": "si-w01-mkt-chm",
+          "nameKo": "바람종·유리 풍경 판매 걸이",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall wooden market frame hung with shimmering crystal prisms and brass wind chimes."
+        },
+        {
+          "id": "si-w01-mkt-bnc",
+          "nameKo": "장터 분재·화분 진열 계단대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Stepped wooden florist stand holding potted sky-lilies and mini cloud-trees."
+        },
+        {
+          "id": "si-w01-mkt-mat",
+          "nameKo": "장터 모서리 직물 깔개·쿠션",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat patterned azure market carpet with low floor cushions.",
+          "decal": true
+        }
+      ]
+    },
+    "si01_b08": {
+      "title": "풍력 발전 풍차·바람 포집 돛·빗물 집수기·구름 응축기 (10)",
+      "items": [
+        {
+          "id": "si-w01-wnd-mil",
+          "nameKo": "백대리석·돛날 천공 풍차 탑",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Sleek white-stone and timber sky-windmill crowned with four broad cream canvas sails."
+        },
+        {
+          "id": "si-w01-wnd-cnd",
+          "nameKo": "구름 수증기 포집 응축 탑",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall copper-mesh and brass cloud-catcher frame dripping pure cyan water into a stone cistern."
+        },
+        {
+          "id": "si-w01-wnd-sal",
+          "nameKo": "회전식 수직 바람 포집 돛대",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Slender brass-and-wood vertical Savonius wind turbine spinning sky-blue sail scoops."
+        },
+        {
+          "id": "si-w01-wnd-trn",
+          "nameKo": "풍력 동력 전달 황동 기어박스",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Stout stone-mounted brass bevel-gear housing transferring windmill shaft power."
+        },
+        {
+          "id": "si-w01-wnd-cst",
+          "nameKo": "빗물·구름수 대형 대리석 수조",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Clean white-marble rainwater reservoir brimming with crystal-clear cyan sky-water."
+        },
+        {
+          "id": "si-w01-wnd-pmp",
+          "nameKo": "풍력 구동 청동 물펌프 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate brass wind-driven water pump pouring sparkling water into a trough."
+        },
+        {
+          "id": "si-w01-wnd-sol",
+          "nameKo": "태양석 집광 황동 반사경",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tilted gilded-brass parabolic sun-mirror focusing golden light onto a central crystal."
+        },
+        {
+          "id": "si-w01-wnd-bat",
+          "nameKo": "에테르 축전 수정 실린더 뱅크",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rack of four upright glowing cyan crystal energy capacitors framed in copper."
+        },
+        {
+          "id": "si-w01-wnd-pip",
+          "nameKo": "황동 에테르 도관 아치 배관",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Arched overhead brass conduit pipe carrying glowing blue aether tubing between posts."
+        },
+        {
+          "id": "si-w01-wnd-van",
+          "nameKo": "날개 조각 대형 황동 풍향계",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornamental gilded wing-shaped weathervane perched atop a carved marble finial."
+        }
+      ]
+    },
+    "si01_b09": {
+      "title": "천공 경비대 대공포·에테르 탄약·방풍 방벽·신호탑 (10)",
+      "items": [
+        {
+          "id": "si-w01-def-can",
+          "nameKo": "선회식 황동 대공 에테르포",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Swivel-mounted brass sky-defense cannon inlaid with glowing cyan focus rings on marble ring."
+        },
+        {
+          "id": "si-w01-def-bal",
+          "nameKo": "하늘성벽 대형 깃털 화살 쇠뇌",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Polished cedar-and-brass repeating sky-ballista loaded with cyan-tipped bolts."
+        },
+        {
+          "id": "si-w01-def-bar",
+          "nameKo": "백대리석·황동 성벽 방풍 흉벽",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved white-marble sky-citadel crenellated parapet wall accented with gold relief."
+        },
+        {
+          "id": "si-w01-def-amm",
+          "nameKo": "에테르 포탄·수정 탄약 궤짝",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Open navy-and-brass munition chest packed with glowing spherical cyan aether shells."
+        },
+        {
+          "id": "si-w01-def-shd",
+          "nameKo": "천공 경비대 마법 방벽 투사기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved marble pylon projecting a crisp shimmering translucent cyan ward plane."
+        },
+        {
+          "id": "si-w01-def-bnr",
+          "nameKo": "천공 날개 문양 청금 군기대",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall gilded spear pole flying an azure-and-gold winged sky-guard standard."
+        },
+        {
+          "id": "si-w01-def-box",
+          "nameKo": "하늘성문 백색 경비 초소 부스",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Domed white-marble and blue-tile sky-guard sentry pavilion with golden finial."
+        },
+        {
+          "id": "si-w01-def-brz",
+          "nameKo": "하늘성벽 청록 성화 봉화대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall white-marble pedestal brazier blazing with luminous cyan-gold signal flame."
+        },
+        {
+          "id": "si-w01-def-rck",
+          "nameKo": "천공 창·원형방패 경비 거치대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Marble-and-brass weapon rack holding gilded winged halberds and azure kite shields."
+        },
+        {
+          "id": "si-w01-def-hrn",
+          "nameKo": "비공정 침입 경보 황동 나팔탑",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Twin flared brass klaxon alarm horns mounted on a cranked marble turret post."
+        }
+      ]
+    },
+    "si01_b10": {
+      "title": "하늘항구 대리석 가로등·벤치·난간·이정표·게시판 (10)",
+      "items": [
+        {
+          "id": "si-w01-str-lmp",
+          "nameKo": "백대리석·황동 천공 가로등",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Graceful curved brass streetlamp atop a fluted marble post holding a glowing crystal globe."
+        },
+        {
+          "id": "si-w01-str-bnc",
+          "nameKo": "백대리석 날개 팔걸이 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved white-marble and cedar sky-plaza bench with winged scroll armrests."
+        },
+        {
+          "id": "si-w01-str-rln",
+          "nameKo": "백대리석·황동 절벽 안전 난간",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Horizontal carved white-marble balustrade topped with polished brass handrail."
+        },
+        {
+          "id": "si-w01-str-plt",
+          "nameKo": "백대리석 꽃화분 가로수 화단",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Fluted white-marble square planter brimming with azure sky-blossoms and trailing ivy."
+        },
+        {
+          "id": "si-w01-str-sgn",
+          "nameKo": "하늘섬 부유구역 황동 이정표",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Gilded multi-arrow skyport signpost pointing toward docks, sanctuary, and market."
+        },
+        {
+          "id": "si-w01-str-brd",
+          "nameKo": "청금 지붕 천공 광장 게시판",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Blue-tiled roofed marble plaza bulletin board pinned with parchment sky-bounties."
+        },
+        {
+          "id": "si-w01-str-bol",
+          "nameKo": "에테르 수정 박힌 광장 경계석",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Short fluted white-marble bollard crowned with a softly glowing cyan crystal cap."
+        },
+        {
+          "id": "si-w01-str-urn",
+          "nameKo": "황금 띠 장식 대리석 대형 화병",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Classical white-marble plaza urn accented with gold leaf trim and sky-lilies."
+        },
+        {
+          "id": "si-w01-str-arc",
+          "nameKo": "꽃덩굴 감긴 백대리석 광장 아치",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Graceful white-marble plaza archway draped with pale pink-and-cyan sky-roses."
+        },
+        {
+          "id": "si-w01-str-bin",
+          "nameKo": "황동 띠 장식 백색 거리 휴지통",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tidy fluted cream-and-brass skyport street receptacle."
+        }
+      ]
+    }
+  }
+}
