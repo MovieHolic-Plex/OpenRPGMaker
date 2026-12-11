@@ -1,0 +1,905 @@
+{
+  "note": "object-gate owner-waive manifest for owner-world-obj-wild-frontier-wf01-wf02-2026-12-11 (150 Carbon Medium 1-pass wild_frontier sprites).",
+  "items": [
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b01/pieces/wf-w01-stb-tgh.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-stb-tgh"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b01/pieces/wf-w01-stb-sdl.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-stb-sdl"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b01/pieces/wf-w01-stb-sgn.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-stb-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b01/pieces/wf-w01-stb-crt.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-stb-crt"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b01/pieces/wf-w01-stb-hit.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-stb-hit"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b01/pieces/wf-w01-stb-hay.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-stb-hay"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b01/pieces/wf-w01-stb-shw.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-stb-shw"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b01/pieces/wf-w01-stb-dsk.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-stb-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b01/pieces/wf-w01-stb-bed.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-stb-bed"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b01/pieces/wf-w01-stb-mat.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-stb-mat"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b02/pieces/wf-w01-cmp-pot.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-cmp-pot"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b02/pieces/wf-w01-cmp-tnt.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-cmp-tnt"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b02/pieces/wf-w01-cmp-rol.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-cmp-rol"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b02/pieces/wf-w01-cmp-log.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-cmp-log"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b02/pieces/wf-w01-cmp-spt.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-cmp-spt"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b02/pieces/wf-w01-cmp-wdr.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-cmp-wdr"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b02/pieces/wf-w01-cmp-dry.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-cmp-dry"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b02/pieces/wf-w01-cmp-map.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-cmp-map"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b02/pieces/wf-w01-cmp-lnt.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-cmp-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b02/pieces/wf-w01-cmp-ash.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-cmp-ash"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b03/pieces/wf-w01-trd-wgn.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-trd-wgn"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b03/pieces/wf-w01-trd-hrb.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-trd-hrb"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b03/pieces/wf-w01-trd-bow.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-trd-bow"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b03/pieces/wf-w01-trd-fod.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-trd-fod"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b03/pieces/wf-w01-trd-gem.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-trd-gem"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b03/pieces/wf-w01-trd-bag.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-trd-bag"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b03/pieces/wf-w01-trd-keg.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-trd-keg"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b03/pieces/wf-w01-trd-rug.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-trd-rug"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b03/pieces/wf-w01-trd-sgn.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-trd-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b03/pieces/wf-w01-trd-trk.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-trd-trk"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b04/pieces/wf-w01-out-twr.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-out-twr"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b04/pieces/wf-w01-out-bcn.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-out-bcn"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b04/pieces/wf-w01-out-bar.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-out-bar"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b04/pieces/wf-w01-out-tgt.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-out-tgt"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b04/pieces/wf-w01-out-rck.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-out-rck"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b04/pieces/wf-w01-out-flg.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-out-flg"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b04/pieces/wf-w01-out-bth.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-out-bth"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b04/pieces/wf-w01-out-hrn.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-out-hrn"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b04/pieces/wf-w01-out-bnt.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-out-bnt"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b04/pieces/wf-w01-out-sgn.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-out-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b05/pieces/wf-w01-crf-frg.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-crf-frg"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b05/pieces/wf-w01-crf-anv.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-crf-anv"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b05/pieces/wf-w01-crf-saw.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-crf-saw"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b05/pieces/wf-w01-crf-whl.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-crf-whl"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b05/pieces/wf-w01-crf-crt.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-crf-crt"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b05/pieces/wf-w01-crf-tan.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-crf-tan"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b05/pieces/wf-w01-crf-kil.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-crf-kil"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b05/pieces/wf-w01-crf-api.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-crf-api"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b05/pieces/wf-w01-crf-grn.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-crf-grn"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b05/pieces/wf-w01-crf-ore.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-crf-ore"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b06/pieces/wf-w01-hut-fpl.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-hut-fpl"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b06/pieces/wf-w01-hut-tbl.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-hut-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b06/pieces/wf-w01-hut-shf.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-hut-shf"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b06/pieces/wf-w01-hut-lom.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-hut-lom"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b06/pieces/wf-w01-hut-chr.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-hut-chr"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b06/pieces/wf-w01-hut-stf.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-hut-stf"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b06/pieces/wf-w01-hut-bth.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-hut-bth"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b06/pieces/wf-w01-hut-chs.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-hut-chs"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b06/pieces/wf-w01-hut-crp.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-hut-crp"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b06/pieces/wf-w01-hut-rug.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-hut-rug"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b07/pieces/wf-w01-riv-rft.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-riv-rft"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b07/pieces/wf-w01-riv-can.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-riv-can"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b07/pieces/wf-w01-riv-brg.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-riv-brg"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b07/pieces/wf-w01-riv-rod.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-riv-rod"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b07/pieces/wf-w01-riv-dry.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-riv-dry"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b07/pieces/wf-w01-riv-trp.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-riv-trp"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b07/pieces/wf-w01-riv-wel.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-riv-wel"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b07/pieces/wf-w01-riv-lnt.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-riv-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b07/pieces/wf-w01-riv-rck.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-riv-rck"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b07/pieces/wf-w01-riv-ltx.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-riv-ltx"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b08/pieces/wf-w01-mob-tot.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-mob-tot"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b08/pieces/wf-w01-mob-bar.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-mob-bar"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b08/pieces/wf-w01-mob-twr.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-mob-twr"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b08/pieces/wf-w01-mob-pit.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-mob-pit"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b08/pieces/wf-w01-mob-chs.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-mob-chs"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b08/pieces/wf-w01-mob-rck.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-mob-rck"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b08/pieces/wf-w01-mob-tnt.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-mob-tnt"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b08/pieces/wf-w01-mob-keg.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-mob-keg"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b08/pieces/wf-w01-mob-cag.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-mob-cag"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/wf01_b08/pieces/wf-w01-mob-bon.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-mob-bon"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b01/pieces/wf-w02-shr-alt.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-shr-alt"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b01/pieces/wf-w02-shr-pad.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-shr-pad"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b01/pieces/wf-w02-shr-obl.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-shr-obl"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b01/pieces/wf-w02-shr-st.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-shr-st"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b01/pieces/wf-w02-shr-arc.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-shr-arc"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b01/pieces/wf-w02-shr-brz.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-shr-brz"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b01/pieces/wf-w02-shr-orb.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-shr-orb"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b01/pieces/wf-w02-shr-pil.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-shr-pil"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b01/pieces/wf-w02-shr-stl.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-shr-stl"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b01/pieces/wf-w02-shr-sig.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-shr-sig"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b02/pieces/wf-w02-run-wal.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-run-wal"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b02/pieces/wf-w02-run-gdn.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-run-gdn"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b02/pieces/wf-w02-run-fnt.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-run-fnt"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b02/pieces/wf-w02-run-kng.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-run-kng"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b02/pieces/wf-w02-run-brg.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-run-brg"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b02/pieces/wf-w02-run-swd.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-run-swd"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b02/pieces/wf-w02-run-bel.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-run-bel"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b02/pieces/wf-w02-run-wgn.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-run-wgn"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b02/pieces/wf-w02-run-bnc.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-run-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b02/pieces/wf-w02-run-til.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-run-til"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b03/pieces/wf-w02-flr-red.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-flr-red"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b03/pieces/wf-w02-flr-gld.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-flr-gld"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b03/pieces/wf-w02-flr-oak.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-flr-oak"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b03/pieces/wf-w02-flr-ced.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-flr-ced"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b03/pieces/wf-w02-flr-apl.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-flr-apl"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b03/pieces/wf-w02-flr-hol.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-flr-hol"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b03/pieces/wf-w02-flr-shb.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-flr-shb"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b03/pieces/wf-w02-flr-flw.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-flr-flw"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b03/pieces/wf-w02-flr-msh.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-flr-msh"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b03/pieces/wf-w02-flr-lvf.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-flr-lvf"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b04/pieces/wf-w02-fey-pin.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-fey-pin"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b04/pieces/wf-w02-fey-rng.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-fey-rng"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b04/pieces/wf-w02-fey-shr.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-fey-shr"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b04/pieces/wf-w02-fey-fnt.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-fey-fnt"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b04/pieces/wf-w02-fey-lnt.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-fey-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b04/pieces/wf-w02-fey-cair.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-fey-cair"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b04/pieces/wf-w02-fey-hve.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-fey-hve"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b04/pieces/wf-w02-fey-trp.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-fey-trp"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b04/pieces/wf-w02-fey-drg.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-fey-drg"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b04/pieces/wf-w02-fey-glw.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-fey-glw"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b05/pieces/wf-w02-cyn-ore.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-cyn-ore"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b05/pieces/wf-w02-cyn-spr.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-cyn-spr"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b05/pieces/wf-w02-cyn-pil.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-cyn-pil"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b05/pieces/wf-w02-cyn-bon.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-cyn-bon"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b05/pieces/wf-w02-cyn-brg.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-cyn-brg"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b05/pieces/wf-w02-cyn-zpl.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-cyn-zpl"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b05/pieces/wf-w02-cyn-bdr.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-cyn-bdr"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b05/pieces/wf-w02-cyn-gys.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-cyn-gys"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b05/pieces/wf-w02-cyn-lad.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-cyn-lad"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b05/pieces/wf-w02-cyn-crk.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-cyn-crk"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b06/pieces/wf-w02-frm-wnd.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-frm-wnd"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b06/pieces/wf-w02-frm-scr.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-frm-scr"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b06/pieces/wf-w02-frm-pmp.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-frm-pmp"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b06/pieces/wf-w02-frm-fnc.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-frm-fnc"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b06/pieces/wf-w02-frm-gat.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-frm-gat"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b06/pieces/wf-w02-frm-mlk.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-frm-mlk"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b06/pieces/wf-w02-frm-wtr.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-frm-wtr"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b06/pieces/wf-w02-frm-wgn.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-frm-wgn"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b06/pieces/wf-w02-frm-box.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-frm-box"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b06/pieces/wf-w02-frm-stp.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-frm-stp"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b07/pieces/wf-w02-exp-bln.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-exp-bln"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b07/pieces/wf-w02-exp-gld.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-exp-gld"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b07/pieces/wf-w02-exp-tel.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-exp-tel"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b07/pieces/wf-w02-exp-dsk.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-exp-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b07/pieces/wf-w02-exp-crn.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-exp-crn"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b07/pieces/wf-w02-exp-chs.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-exp-chs"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b07/pieces/wf-w02-exp-flg.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-exp-flg"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b07/pieces/wf-w02-exp-snd.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-exp-snd"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b07/pieces/wf-w02-exp-bnc.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-exp-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/wf02_b07/pieces/wf-w02-exp-cmp.png",
+      "kind": "other",
+      "chipset": "wild_frontier",
+      "label": "wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-exp-cmp"
+    }
+  ]
+}

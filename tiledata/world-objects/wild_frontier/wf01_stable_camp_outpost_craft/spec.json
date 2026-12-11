@@ -1,0 +1,2864 @@
+{
+  "packId": "world-obj-wild-frontier-wf01",
+  "title": "야생의 대지 WF01 — 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소 (80종)",
+  "summary": "Carbon Medium 1-pass 3/4 야생의 대지 RPG objects (야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소, 80 sprites)",
+  "description": "야생의 대지 WF01 (야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소), 80 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "wild_frontier",
+    "야생의 대지",
+    "wf01",
+    "3/4",
+    "object-gen-v2",
+    "야생의",
+    "대지",
+    "마구간",
+    "모험가",
+    "야영지",
+    "요리솥",
+    "교역마차"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "wf-w01-stb-tgh",
+      "name": "맑은 물·건초 가득한 통나무 마구간 여물통",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "맑은 물·건초 가득한 통나무 마구간 여물통 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Hewn timber frontier horse-stable watering and hay trough filled with golden straw and clear water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "맑은 물·건초 가득한 통나무 마구간 여물통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-stb-sdl",
+      "name": "가죽 안장·고삐 걸린 원목 말안장 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "가죽 안장·고삐 걸린 원목 말안장 거치대 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Sturdy oak saddle-horse rack draped with a stitched brown leather frontier riding saddle and bridle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "가죽 안장·고삐 걸린 원목 말안장 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-stb-sgn",
+      "name": "말머리 조각·깃발 걸린 마구간 안내 입간판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "말머리 조각·깃발 걸린 마구간 안내 입간판 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Carved wooden wild-frontier stable welcome signpost topped with a painted horse crest and hanging lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "말머리 조각·깃발 걸린 마구간 안내 입간판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-stb-crt",
+      "name": "건초더미·사과상자 실은 2륜 마구간 짐수레",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "건초더미·사과상자 실은 2륜 마구간 짐수레 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Weathered timber two-wheel frontier stable cart heaped with golden hay bales and red apples.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "건초더미·사과상자 실은 2륜 마구간 짐수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-stb-hit",
+      "name": "고삐 묶인 말뚝·물양동이 마구간 계류대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "고삐 묶인 말뚝·물양동이 마구간 계류대 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Rustic peeled-log frontier horse hitching rail post with coiled lead rope and wooden bucket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "고삐 묶인 말뚝·물양동이 마구간 계류대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-stb-hay",
+      "name": "밧줄로 묶인 거대 황금빛 마구간 건초 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "밧줄로 묶인 거대 황금빛 마구간 건초 더미 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Stacked twine-bound golden hay bales with a leaning iron-pronged pitchfork.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "밧줄로 묶인 거대 황금빛 마구간 건초 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-stb-shw",
+      "name": "편자·망치·화덕 갖춘 야외 말발굽 편자 작업대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "편자·망치·화덕 갖춘 야외 말발굽 편자 작업대 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Compact frontier farrier stump workbench holding curved iron horseshoes, rasp, and glowing shoeing tongs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "편자·망치·화덕 갖춘 야외 말발굽 편자 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-stb-dsk",
+      "name": "등불·말등록부 놓인 마구간 접수 카운터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "등불·말등록부 놓인 마구간 접수 카운터 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Canopy-shaded timber stable registration counter with horse ledger, brass bell, and carrot basket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "등불·말등록부 놓인 마구간 접수 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-stb-bed",
+      "name": "담요·가죽가방 놓인 마구간 여관 목재 침대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "담요·가죽가방 놓인 마구간 여관 목재 침대 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Cozy pine frontier inn bunk dressed with emerald-and-tan patchwork wool quilt and traveler pack.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "담요·가죽가방 놓인 마구간 여관 목재 침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-stb-mat",
+      "name": "말발굽 자국·건초 흩어진 마구간 흙바닥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "말발굽 자국·건초 흩어진 마구간 흙바닥 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Flat scatter of golden hay straws and pressed hoofprints on packed stable dirt.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "말발굽 자국·건초 흩어진 마구간 흙바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w01-cmp-pot",
+      "name": "붉은 불꽃 위 끓는 모험가 주철 야외 요리솥",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 불꽃 위 끓는 모험가 주철 야외 요리솥 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Iconic wide hammered-iron frontier cooking pot simmering bright stew over crackling timber campfire logs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "붉은 불꽃 위 끓는 모험가 주철 야외 요리솥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-cmp-tnt",
+      "name": "깃발 꽂힌 삼각 캔버스 모험가 야영 천막",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "깃발 꽂힌 삼각 캔버스 모험가 야영 천막 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Steep-pitched cream-and-forest-green canvas adventurer A-frame tent staked with guy ropes and lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "깃발 꽂힌 삼각 캔버스 모험가 야영 천막"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-cmp-rol",
+      "name": "모닥불 옆 펼쳐진 모험가 털가죽 침낭·배낭",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "모닥불 옆 펼쳐진 모험가 털가죽 침낭·배낭 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Unrolled quilted wool bedroll resting beside a buckled leather explorer rucksack and canteen.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "모닥불 옆 펼쳐진 모험가 털가죽 침낭·배낭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-cmp-log",
+      "name": "모닥불 둘러싼 도끼 꽂힌 장작 통나무 좌석",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "모닥불 둘러싼 도끼 꽂힌 장작 통나무 좌석 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Split-timber camp log bench beside a chopping stump with a steel hand-hatchet embedded on top.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "모닥불 둘러싼 도끼 꽂힌 장작 통나무 좌석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-cmp-spt",
+      "name": "통고기·버섯 굽는 삼각 나뭇가지 캠프 꼬치화덕",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "통고기·버섯 굽는 삼각 나뭇가지 캠프 꼬치화덕 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Tripod of lashed frontier branches roasting a sizzling meat haunch and mushrooms over glowing coals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "통고기·버섯 굽는 삼각 나뭇가지 캠프 꼬치화덕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-cmp-wdr",
+      "name": "지붕 덮인 건조 장작 적재 모험가 땔감 선반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "지붕 덮인 건조 장작 적재 모험가 땔감 선반 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Slatted timber firewood storage rack stacked neatly with split birch and oak campfire logs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "지붕 덮인 건조 장작 적재 모험가 땔감 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-cmp-dry",
+      "name": "젖은 망토·약초 말리는 야영지 나뭇가지 건조대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "젖은 망토·약초 말리는 야영지 나뭇가지 건조대 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Simple lashed sapling camp drying frame hung with a hooded green ranger cloak and herb bundles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "젖은 망토·약초 말리는 야영지 나뭇가지 건조대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-cmp-map",
+      "name": "나침반·단검 눌러둔 야영지 돌판 지도 탁자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "나침반·단검 눌러둔 야영지 돌판 지도 탁자 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Flat mossy boulder used as a frontier scouting table spread with an inked topographical map and compass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "나침반·단검 눌러둔 야영지 돌판 지도 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-cmp-lnt",
+      "name": "높은 나뭇가지 갈고리에 건 캠프 야간 등불대",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "높은 나뭇가지 갈고리에 건 캠프 야간 등불대 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Crooked timber camp lamp post suspending a warm glowing brass trail lantern above a packsack.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "높은 나뭇가지 갈고리에 건 캠프 야간 등불대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-cmp-ash",
+      "name": "식어버린 모닥불 잿더미·검게 탄 장작 잔해",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "식어버린 모닥불 잿더미·검게 탄 장작 잔해 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Flat ring of gray ash, charred wood embers, and campfire stones on grass.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "식어버린 모닥불 잿더미·검게 탄 장작 잔해"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w01-trd-wgn",
+      "name": "둥근 천막 덮개 씌운 행상인 덮개마차",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "둥근 천막 덮개 씌운 행상인 덮개마차 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Hooped cream-canvas covered frontier merchant wagon hung with pots, glowing lanterns, and supply barrels.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "둥근 천막 덮개 씌운 행상인 덮개마차"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w01-trd-hrb",
+      "name": "말린 약초·버섯·포션 병 가득한 들판 약초 노점",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "말린 약초·버섯·포션 병 가득한 들판 약초 노점 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Rustic wooden trailside herbalist stall stocked with emerald herbs, red mushrooms, and colored elixir vials.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "말린 약초·버섯·포션 병 가득한 들판 약초 노점"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-trd-bow",
+      "name": "활·화살통·방패 진열된 변방 무구 행상 가판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "활·화살통·방패 진열된 변방 무구 행상 가판 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Canvas-shaded frontier outfitter table displaying recurve bows, feathered arrow quivers, and wooden shields.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "활·화살통·방패 진열된 변방 무구 행상 가판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-trd-fod",
+      "name": "구운 고기·사과·치즈·꿀단지 여행식량 가판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "구운 고기·사과·치즈·꿀단지 여행식량 가판 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Roadside timber provision booth brimming with golden cheese wheels, honey jars, bread loaves, and berries.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "구운 고기·사과·치즈·꿀단지 여행식량 가판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-trd-gem",
+      "name": "호박·루비·광석 감정하는 보석 행상 탁자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "호박·루비·광석 감정하는 보석 행상 탁자 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Compact traveler gem-trader folding table glittering with amber chunks, sapphires, and brass scale.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "호박·루비·광석 감정하는 보석 행상 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-trd-bag",
+      "name": "산처럼 쌓인 등짐 행상인 배낭·물자 꾸러미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "산처럼 쌓인 등짐 행상인 배낭·물자 꾸러미 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Oversized strapped canvas-and-wicker wandering peddler pack stuffed with rugs, kettles, and scrolls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "산처럼 쌓인 등짐 행상인 배낭·물자 꾸러미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-trd-keg",
+      "name": "사과주·샘물 가득한 행상인 오크통·국자대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "사과주·샘물 가득한 행상인 오크통·국자대 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Pair of banded oak cider and freshwater travel barrels resting on timber chocks with tin cups.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "사과주·샘물 가득한 행상인 오크통·국자대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-trd-rug",
+      "name": "양털 담요·가죽 모피 걸어둔 변방 직물 거치대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "양털 담요·가죽 모피 걸어둔 변방 직물 거치대 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Wooden frame rack displaying patterned wool frontier blankets and tanned deer pelts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "양털 담요·가죽 모피 걸어둔 변방 직물 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-trd-sgn",
+      "name": "깃발·종 달린 행상인 쉼터 안내 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "깃발·종 달린 행상인 쉼터 안내 기둥 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Tall trailside merchant pennant pole flying a bright amber-and-teal trade banner with bell.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "깃발·종 달린 행상인 쉼터 안내 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-trd-trk",
+      "name": "흙길에 깊이 패인 행상인 마차 바퀴 자국",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "흙길에 깊이 패인 행상인 마차 바퀴 자국 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Flat parallel muddy wagon-wheel ruts and scattered pebbles pressed across a frontier dirt road.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "흙길에 깊이 패인 행상인 마차 바퀴 자국"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w01-out-twr",
+      "name": "사다리·깃발 갖춘 통나무 레인저 감시 망루",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "사다리·깃발 갖춘 통나무 레인저 감시 망루 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Stilted timber frontier ranger lookout watchtower with slatted parapet, ladder, and fluttering green pennant.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "사다리·깃발 갖춘 통나무 레인저 감시 망루"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w01-out-bcn",
+      "name": "언덕 위 거대 장작·철망 신호 봉화대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "언덕 위 거대 장작·철망 신호 봉화대 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Stone-platform frontier ridge warning beacon brazier stacked high with blazing orange signal flames.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "언덕 위 거대 장작·철망 신호 봉화대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-out-bar",
+      "name": "뾰족 통나무 엮은 초소 방어 목책 바리케이드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "뾰족 통나무 엮은 초소 방어 목책 바리케이드 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Rugged lashed sharpened-log frontier outpost palisade defense barrier reinforced with rope.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "뾰족 통나무 엮은 초소 방어 목책 바리케이드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-out-tgt",
+      "name": "화살 박힌 짚단 둥근 궁수 사격 과녁판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "화살 박힌 짚단 둥근 궁수 사격 과녁판 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Round coiled-straw frontier archery target painted with red-and-white rings pierced by three feathered arrows.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "화살 박힌 짚단 둥근 궁수 사격 과녁판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-out-rck",
+      "name": "창·검·방패 세워둔 초소 목재 무기 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "창·검·방패 세워둔 초소 목재 무기 거치대 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Heavy weathered timber ranger garrison rack holding steel spears, broadswords, and kite shields.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "창·검·방패 세워둔 초소 목재 무기 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-out-flg",
+      "name": "바람에 휘날리는 변방 기사단 문장 깃대",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "바람에 휘날리는 변방 기사단 문장 깃대 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Tall peeled-pine frontier garrison flagpole flying a royal-blue and gold crest swallowtail banner.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "바람에 휘날리는 변방 기사단 문장 깃대"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w01-out-bth",
+      "name": "지붕 달린 길목 통행 검문소 목재 초소",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "지붕 달린 길목 통행 검문소 목재 초소 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Small frontier road checkpoint timber booth with shingled awning, lantern, and drop-bar post.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "지붕 달린 길목 통행 검문소 목재 초소"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-out-hrn",
+      "name": "비상 경보용 거대 청동 뿔나팔·북 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "비상 경보용 거대 청동 뿔나팔·북 거치대 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Timber watchpost stand holding an oversized carved warhorn and hide-head alarm signal drum.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "비상 경보용 거대 청동 뿔나팔·북 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-out-bnt",
+      "name": "현상수배·마물 경보 붙은 지붕형 길목 게시판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "현상수배·마물 경보 붙은 지붕형 길목 게시판 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Shingled wooden trailhead ranger noticeboard covered with monster-hunt bounties and region maps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "현상수배·마물 경보 붙은 지붕형 길목 게시판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-out-sgn",
+      "name": "마을·신전·산맥 방향 4방향 목재 길잡이 표지",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "마을·신전·산맥 방향 4방향 목재 길잡이 표지 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Crossroads timber wayfinding signpost pointing four painted directional arrow boards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "마을·신전·산맥 방향 4방향 목재 길잡이 표지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-crf-frg",
+      "name": "돌벽 굴뚝·풀무 갖춘 야외 산장 대장간 화로",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "돌벽 굴뚝·풀무 갖춘 야외 산장 대장간 화로 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Fieldstone frontier blacksmith hearth glowing fiery coals with wooden hand-bellows and quenching barrel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "돌벽 굴뚝·풀무 갖춘 야외 산장 대장간 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-crf-anv",
+      "name": "쇠망치·집게 놓인 대장장이 모루·통나무 대좌",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "쇠망치·집게 놓인 대장장이 모루·통나무 대좌 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Forged iron anvil spiked onto an oak stump beside tongs, hammer, and glowing steel blade blank.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "쇠망치·집게 놓인 대장장이 모루·통나무 대좌"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-crf-saw",
+      "name": "거대 원목 통나무 켜는 제재소 목재 틀",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 원목 통나무 켜는 제재소 목재 틀 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Heavy timber logging trestle holding a massive felled cedar trunk and two-handed lumberjack saw.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "거대 원목 통나무 켜는 제재소 목재 틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-crf-whl",
+      "name": "시냇물 돌리는 이끼 낀 목재 물레방아 수차",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "시냇물 돌리는 이끼 낀 목재 물레방아 수차 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Weathered oak frontier mill waterwheel dripping sparkling cyan stream droplets over mossy paddles.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "시냇물 돌리는 이끼 낀 목재 물레방아 수차"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w01-crf-crt",
+      "name": "푸른 광석·호박 가득 실은 목재 광산 수레",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "푸른 광석·호박 가득 실은 목재 광산 수레 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Iron-strapped wooden frontier minecart loaded with glittering sapphire ore chunks and pickaxe.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "푸른 광석·호박 가득 실은 목재 광산 수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-crf-tan",
+      "name": "사슴가죽 팽팽히 맨 사냥꾼 가죽 무두질 틀",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "사슴가죽 팽팽히 맨 사냥꾼 가죽 무두질 틀 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Timber frontier hunter frame stretching a tanned hide tightly with perimeter leather thongs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "사슴가죽 팽팽히 맨 사냥꾼 가죽 무두질 틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-crf-kil",
+      "name": "연기 피어오르는 흙벽돌 숯가마 돔 화덕",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "연기 피어오르는 흙벽돌 숯가마 돔 화덕 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Beehive-shaped clay-and-stone charcoal burning kiln venting pale smoke over a glowing fire-door.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "연기 피어오르는 흙벽돌 숯가마 돔 화덕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-crf-api",
+      "name": "꿀벌 통 3개 나란히 놓인 들판 양봉 벌통대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "꿀벌 통 3개 나란히 놓인 들판 양봉 벌통대 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Slatted cedar bench holding three shingled wooden frontier beehives dripping golden honey.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "꿀벌 통 3개 나란히 놓인 들판 양봉 벌통대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-crf-grn",
+      "name": "페달 밟아 칼 가는 목재·석재 숫돌 연마기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "페달 밟아 칼 가는 목재·석재 숫돌 연마기 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Treadle-powered circular stone grindstone wheel mounted in an oak frame with water drip tin.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "페달 밟아 칼 가는 목재·석재 숫돌 연마기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-crf-ore",
+      "name": "바닥에 흩어진 반짝이는 철광석·수정 원석",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바닥에 흩어진 반짝이는 철광석·수정 원석 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Flat scatter of raw metallic iron chunks and glinting mineral pebbles on rocky trail.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "바닥에 흩어진 반짝이는 철광석·수정 원석"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w01-hut-fpl",
+      "name": "통나무 장작 타오르는 강돌 산장 벽난로",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "통나무 장작 타오르는 강돌 산장 벽난로 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Cozy river-stone frontier cabin fireplace blazing warm orange embers with iron kettle and mantelpiece.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "통나무 장작 타오르는 강돌 산장 벽난로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-hut-tbl",
+      "name": "수프 냄비·빵·촛불 놓인 원목 산장 식탁",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "수프 냄비·빵·촛불 놓인 원목 산장 식탁 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Thick pine cabin dining table set with steaming ceramic stew bowl, crusty bread loaf, and tallow candle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "수프 냄비·빵·촛불 놓인 원목 산장 식탁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-hut-shf",
+      "name": "약초병·도자기·고서 꽂힌 시골 원목 찬장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "약초병·도자기·고서 꽂힌 시골 원목 찬장 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Rustic wooden frontier cottage cupboard filled with stoneware crocks, dried herbs, and leather journals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "약초병·도자기·고서 꽂힌 시골 원목 찬장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-hut-lom",
+      "name": "색실로 담요 짜는 목재 시골 수직 베틀 직조기",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "색실로 담요 짜는 목재 시골 수직 베틀 직조기 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Handcrafted timber frontier weaving loom strung with crimson-and-cream patterned wool cloth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "색실로 담요 짜는 목재 시골 수직 베틀 직조기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-hut-chr",
+      "name": "모피 담요 걸친 산장 원목 흔들의자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "모피 담요 걸친 산장 원목 흔들의자 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Curved-runner pine cabin rocking chair draped with a warm woven plaid blanket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "모피 담요 걸친 산장 원목 흔들의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-hut-stf",
+      "name": "모피·뿔·사냥활 걸린 벽면 사냥꾼 트로피 판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "모피·뿔·사냥활 걸린 벽면 사냥꾼 트로피 판 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Wall-mounted carved oak frontier plaque displaying curved stag antlers and a hunting bow.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "모피·뿔·사냥활 걸린 벽면 사냥꾼 트로피 판"
+      ],
+      "block": []
+    },
+    {
+      "id": "wf-w01-hut-bth",
+      "name": "나무 대야·주전자 놓인 산장 원목 세면대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "나무 대야·주전자 놓인 산장 원목 세면대 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Simple frontier wooden washstand holding a copper water pitcher, ceramic bowl, and folded linen.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "나무 대야·주전자 놓인 산장 원목 세면대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-hut-chs",
+      "name": "철제 경첩 달린 원목 모험가 장비 보관함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "철제 경첩 달린 원목 모험가 장비 보관함 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Sturdy iron-hinged cedar traveler storage chest secured with a brass clasp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "철제 경첩 달린 원목 모험가 장비 보관함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-hut-crp",
+      "name": "건조 옥수수·마늘·허브 묶어 건 천장 들보 걸이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "건조 옥수수·마늘·허브 묶어 건 천장 들보 걸이 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Hanging wooden ceiling rafter rack suspended with braided garlic, golden corn ears, and herbs.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "건조 옥수수·마늘·허브 묶어 건 천장 들보 걸이"
+      ],
+      "block": []
+    },
+    {
+      "id": "wf-w01-hut-rug",
+      "name": "곰·사슴 가죽 모양의 푹신한 산장 바닥 깔개",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "곰·사슴 가죽 모양의 푹신한 산장 바닥 깔개 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Flat warm tanned-pelt frontier cabin hearth floor rug laid neatly on wood planks.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "곰·사슴 가죽 모양의 푹신한 산장 바닥 깔개"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w01-riv-rft",
+      "name": "노와 돛대 묶인 통나무 강가 뗏목 배",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "노와 돛대 묶인 통나무 강가 뗏목 배 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Rope-lashed pine log frontier river raft equipped with a patched cloth sail and steering paddle.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "노와 돛대 묶인 통나무 강가 뗏목 배"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w01-riv-can",
+      "name": "강변에 끌어올린 자작나무 껍질 카누 보트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "강변에 끌어올린 자작나무 껍질 카누 보트 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Graceful curved birchbark frontier river canoe resting on shore with wooden paddle and creel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "강변에 끌어올린 자작나무 껍질 카누 보트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-riv-brg",
+      "name": "시냇물 건너는 밧줄 난간 통나무 보행 다리",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "시냇물 건너는 밧줄 난간 통나무 보행 다리 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Hand-hewn arched timber frontier creek footbridge with mossy log rails.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "시냇물 건너는 밧줄 난간 통나무 보행 다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-riv-rod",
+      "name": "낚싯대·어망·미끼통 세워둔 강가 낚시 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "낚싯대·어망·미끼통 세워둔 강가 낚시 거치대 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Shoreline forked-branch fishing stand propping bamboo rods beside a wicker creel and bait bucket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "낚싯대·어망·미끼통 세워둔 강가 낚시 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-riv-dry",
+      "name": "송어·연어 말리는 강가 삼각 목재 건조대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "송어·연어 말리는 강가 삼각 목재 건조대 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Riverside timber drying rack hung with freshly caught silver trout and pink salmon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "송어·연어 말리는 강가 삼각 목재 건조대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-riv-trp",
+      "name": "버드나무 가지로 엮은 강물 물고기 통발",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "버드나무 가지로 엮은 강물 물고기 통발 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Conical woven-willow river fish trap basket partially resting on wet river stones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "버드나무 가지로 엮은 강물 물고기 통발"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-riv-wel",
+      "name": "이끼 낀 돌담·두레박 지붕 개척지 식수 우물",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "이끼 낀 돌담·두레박 지붕 개척지 식수 우물 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Mossy fieldstone frontier village well topped with a cedar-shingle winch roof and oak bucket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "이끼 낀 돌담·두레박 지붕 개척지 식수 우물"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-riv-lnt",
+      "name": "강변 나루터 말뚝 위 붉은 유리 선착장 등불",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "강변 나루터 말뚝 위 붉은 유리 선착장 등불 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Weathered river-ferry mooring post topped with a warm glowing trail lantern and bell.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "강변 나루터 말뚝 위 붉은 유리 선착장 등불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-riv-rck",
+      "name": "이끼·물보라 젖은 계곡 둥근 강바위 무더기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼·물보라 젖은 계곡 둥근 강바위 무더기 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Cluster of smooth water-worn mossy granite river boulders splashed with sparkling cyan foam.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "이끼·물보라 젖은 계곡 둥근 강바위 무더기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-riv-ltx",
+      "name": "잔잔한 연못 위 수련 잎·하얀 수련꽃 군락",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "잔잔한 연못 위 수련 잎·하얀 수련꽃 군락 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Flat floating emerald river lily pads accented with blooming white-and-pink water lilies.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "잔잔한 연못 위 수련 잎·하얀 수련꽃 군락"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w01-mob-tot",
+      "name": "짐승 두개골·붉은 천 묶인 야생 부족 뼈토템",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "짐승 두개골·붉은 천 묶인 야생 부족 뼈토템 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Wild frontier goblin-camp totem pole lashed with horned beast skull, feathers, and tattered red cloth.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "짐승 두개골·붉은 천 묶인 야생 부족 뼈토템"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w01-mob-bar",
+      "name": "가시 통나무·방패 엮은 마물 야영지 가시 방책",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "가시 통나무·방패 엮은 마물 야영지 가시 방책 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Jagged spiked-branch monster camp barricade reinforced with looted dented shields and bones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "가시 통나무·방패 엮은 마물 야영지 가시 방책"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-mob-twr",
+      "name": "사다리·경보 뿔나팔 달린 마물 목재 망루",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "사다리·경보 뿔나팔 달린 마물 목재 망루 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Rickety crooked-timber monster lookout platform perched on lashed logs with lookout horn.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "사다리·경보 뿔나팔 달린 마물 목재 망루"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w01-mob-pit",
+      "name": "거대 통고기 굽는 마물 야영지 돌화덕 모닥불",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 통고기 굽는 마물 야영지 돌화덕 모닥불 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Wide scorched bone-rimmed monster camp firepit roasting a massive drumstick over fierce flames.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "거대 통고기 굽는 마물 야영지 돌화덕 모닥불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-mob-chs",
+      "name": "해골 자물쇠 채워진 야생 캠프 보물 상자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "해골 자물쇠 채워진 야생 캠프 보물 상자 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Heavy iron-studded monster-camp loot chest sealed with a glowing amber skull padlock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "해골 자물쇠 채워진 야생 캠프 보물 상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-mob-rck",
+      "name": "곤봉·뼈창·방패 세워둔 마물 무기 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "곤봉·뼈창·방패 세워둔 마물 무기 거치대 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Rough bone-and-timber camp weapon rack holding spiked clubs, stone axes, and crude bucklers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "곤봉·뼈창·방패 세워둔 마물 무기 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-mob-tnt",
+      "name": "짐승 가죽 기워 만든 원뿔형 마물 천막",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "짐승 가죽 기워 만든 원뿔형 마물 천막 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Patched brown-and-crimson animal-hide frontier bandit yurt tent topped with bone spikes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "짐승 가죽 기워 만든 원뿔형 마물 천막"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-mob-keg",
+      "name": "붉은 위험 표시 화약통·폭탄 상자 더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 위험 표시 화약통·폭탄 상자 더미 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Volatile stack of crimson-painted frontier blast barrels with coiled fuses and skull stencils.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "붉은 위험 표시 화약통·폭탄 상자 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-mob-cag",
+      "name": "통나무 엮어 만든 야생 포로 감금 목재 우리",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "통나무 엮어 만든 야생 포로 감금 목재 우리 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Crude lashed-log frontier camp prisoner cage secured with rusty iron chain.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "통나무 엮어 만든 야생 포로 감금 목재 우리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w01-mob-bon",
+      "name": "야영지 바닥 흩어진 짐승 뼈다귀·깨진 방패",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "야영지 바닥 흩어진 짐승 뼈다귀·깨진 방패 (야생의 대지 · 야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소) — Flat scatter of gnawed animal bones, cracked wood splinters, and soot smudges on dirt.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf01_stable_camp_outpost_craft",
+        "야생의",
+        "대지",
+        "마구간",
+        "모험가",
+        "야영지",
+        "요리솥",
+        "교역마차",
+        "감시초소",
+        "야영지 바닥 흩어진 짐승 뼈다귀·깨진 방패"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

@@ -1,0 +1,7990 @@
+{
+ "schema": "oprn-object-gate-owner-waiver/1",
+ "id": "owner-world-obj-wild-frontier-wf01-wf02-2026-12-11",
+ "owner": "구워도 되고 앞으로는 전부 오너 면제다 (2026-11-12 상시 면제 · world-balance Phase 3K wild_frontier 150종)",
+ "decidedAt": "2026-12-11",
+ "recordedBy": "world-balance-coordinator (owner standing waiver 2026-11-12)",
+ "contexts": [
+  "bundle",
+  "shared"
+ ],
+ "items": [
+  {
+   "pixelSha256": "08257148ea17af783d16874373e8619b5983613689b8c6fdeb93e062f2ec3a0a",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-stb-tgh",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "725a6abc574acf76",
+     "86590b4c61cb057e",
+     "97c5aab9be39347e",
+     "d4329568c0ff59b0",
+     "e8a02525803c556b",
+     "fc2909aed19c0338"
+    ],
+    "24": [
+     "0f9ce127d9321b78",
+     "5159de64de9bb95d",
+     "5808d90170b85eda",
+     "6eab5df577187385",
+     "c8ab6dacc685d589",
+     "dbe1c5681e130747",
+     "e95f78594d41b513",
+     "fea8d4d3d2f9a615"
+    ],
+    "32": [
+     "8a737e6abbcbf637",
+     "9216fa1a86ddc6fd",
+     "b4debd24987ffead",
+     "ce878747300d7b7c",
+     "d45a501883b1137a",
+     "f0c670a65daa4890"
+    ],
+    "48": [
+     "0adf7570df1408b3",
+     "3720e15dd6874965"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "29365ea5e8fe8bdcf7c806dd638c8b5f509723451a1cbe7c70c956b740f10a80",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-stb-sdl",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1ac76a205207972f",
+     "cf55f718bc463a58",
+     "dc069a91611ae6cb",
+     "e87ae3fe7bd96492"
+    ],
+    "24": [
+     "058f6aab520aeff5",
+     "0aed2290d1df75fa",
+     "1529561c6da126ee",
+     "3a78e6da9532f31e",
+     "46636a68c94d13c1",
+     "68f7a0042830734e",
+     "6cad041b2d86eb35",
+     "733edcfe0bdca77c",
+     "7522f6e40ad9681d",
+     "7f3f78f90c16ef39",
+     "95ce8a060eb4e268",
+     "96db5a378cc9d548",
+     "998bfc5d5ff12d50",
+     "9f1578b4a3f46dc9",
+     "b6e77827859f1b29",
+     "b77d2abbdbfe77fb",
+     "c690f9d10a24f4c1",
+     "ca116b726a2df9ef",
+     "cbbfe6a7536cb892",
+     "e6fe722cb806bdde",
+     "e7fb71c04a17348d",
+     "fb43932c1a257fe8"
+    ],
+    "32": [
+     "a381dc09635d8ec0"
+    ],
+    "48": [
+     "196c37d9ace50e3e",
+     "6e7e8552dc029d86",
+     "8a206c7ee512b94c",
+     "a8dd8067c68f2498",
+     "cd60696622b74ae2",
+     "f39fd2c3a6e75f05"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "01c63937d9d5f0e8499d338bd0759246e6c026e1e5b0d4a67ca2df4580009076",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-stb-sgn",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "531ec6759908f33d",
+     "7c48e31223326195",
+     "98f4f4902bfe7746",
+     "a34e4a30f14431a1",
+     "b65b98ada92077d9",
+     "f03e16731bccdf26"
+    ],
+    "24": [
+     "00d677f8756083ff",
+     "010bebc42ce7d302",
+     "030ae96540d8eab5",
+     "06413d2dfdea0c6a",
+     "2d22f28ca23c2267",
+     "40cb8e179155b81a",
+     "6d9bc081f508ccce",
+     "71f9d76f4bcdfb4f",
+     "8e49bb7a6a454c94",
+     "9034ac38af977899",
+     "c7732e1ef82057ce",
+     "fdcca7ed653e2450"
+    ],
+    "32": [
+     "7e7c79bd89fede21",
+     "8372faf3f37e074b",
+     "8e1cf644c6246600",
+     "9d154795f8751fd1"
+    ],
+    "48": [
+     "5d7b799f00c17341",
+     "8419a50d08cdc76f",
+     "8c6794991ece3925"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7da555bba28d2f7a77bb843d50a22c6cb569000afde782986d047c64e5bf6339",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-stb-crt",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "161dd1f4661025a8",
+     "1821dfeffb8f9358",
+     "19a353e37194d8c8",
+     "586d62b5b6322ff4",
+     "710bc2c7ec250ec2",
+     "c6bc2bfd4a672fd9"
+    ],
+    "24": [
+     "0f460cb7952e2441",
+     "232b85283300f162",
+     "2489ca6307ad6fb9",
+     "4ded54e8d32b5338",
+     "555f91b86f897f3d",
+     "8571041741474d06",
+     "99a3bc82754d043a",
+     "d2abfd4feefe255c"
+    ],
+    "32": [
+     "3555081ea9db2cb0",
+     "47d70a5dfb61ca23",
+     "bb70a2a910540416",
+     "c0dceca0f175519d",
+     "fa3571a4c547c756",
+     "fc55bb4b7486dfda"
+    ],
+    "48": [
+     "10ff89e567ea3f85",
+     "769e53bfc2910e1c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1faceeacd329ac83b1842bf9ae31c9f6aa39c09e9bb41f52935364b9d9662d47",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-stb-hit",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2e8d1a00a92a3c55",
+     "5904cf38ede37f49",
+     "6d7f3cd2669e2344",
+     "7e8c02258fa4e6cf",
+     "a6d52a0e7d48ae0a",
+     "cf5042cf83aebde3"
+    ],
+    "24": [
+     "0d0208464e725c50",
+     "32e68cd3d741abec",
+     "33d7e22fda842ac5",
+     "4123a1d619ab2bdc",
+     "4f562a5b4b717340",
+     "7336da85564ec67c",
+     "99eefca7582d3c89",
+     "bf82c534e4e55ba6"
+    ],
+    "32": [
+     "16749dd01ac63a3a",
+     "3489192f044d8255",
+     "b1c215b4bd4cda61",
+     "bc57d84bdfc2163d",
+     "c9b7600624c97f61",
+     "d4b27caea17d9154"
+    ],
+    "48": [
+     "63d39175711c0ba9",
+     "86f953e96288f943"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ffc4f81f6007c1987ed3004f273302a50ff738ebe1b6d66a23f54f3601e88757",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-stb-hay",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "00a56b6cb3142fdb",
+     "1fee6609501a705f",
+     "55668696dac3ba9f",
+     "69324362e12358ff",
+     "966988ab7c466ec6",
+     "e3464b5b4c39a905"
+    ],
+    "24": [
+     "0bf5edfcdca0bd6d",
+     "10d3dc2cdf87c3ff",
+     "131f3963770b1f71",
+     "5c2b94ecbf280487",
+     "7349b5f9ec49a36a",
+     "a8fe3e26d8fc28cd",
+     "bc172460b80f5ac9",
+     "e6923a0cd5edc752"
+    ],
+    "32": [
+     "47fae060202c87f0",
+     "4fba6d2efdc0cd03",
+     "8e7d8b850ce0aeb3",
+     "93e06aa31a3d6ec0",
+     "9da09761ac1a9401",
+     "c4d181dc3f2c990d"
+    ],
+    "48": [
+     "0d95145450e1329d",
+     "7e2cff64e6e1a1b6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7918ef2b326a2e89b05f9150973a8dda42fb6f1222ab636511c26dfa8459d0d3",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-stb-shw",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "02fdeff01da6f227",
+     "ba482e29abaa783f",
+     "c43af9513b7b171b",
+     "e74a1df44ef7aef1"
+    ],
+    "24": [
+     "0d33a8d5e34e6472",
+     "1345d32e3e21a928",
+     "1fe4dece0f06a30e",
+     "208c0fc6c50596ce",
+     "31a32971f190e5fb",
+     "349b716cd98e4c3b",
+     "3561fff856267639",
+     "3d7277b344803405",
+     "4883e47081e937f9",
+     "5632b845a23521b4",
+     "772ca9e075ca7791",
+     "8b74fbe1cfa3e1c5",
+     "8ff69211d0e24af5",
+     "9e399c98c2ada1db",
+     "a7a6144ccc56225d",
+     "ab28d7ff23bcafdb",
+     "c5bb1da5914f0984",
+     "d43c590c9cc4eeba",
+     "da1efef23f7663df",
+     "dbd7a62fa7954f17",
+     "dda4c642d55bdba9",
+     "e4d7dcf98add7be2"
+    ],
+    "32": [
+     "0f44285dd66ada21"
+    ],
+    "48": [
+     "2e6e0d2865ad4af9",
+     "7c493ff2d70daa77",
+     "9544675304288f3c",
+     "bc4fe4ff6a8a9131",
+     "e141169ae7fa4e54",
+     "fa9b47b4c092d9d4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5936668d011226d231806bfb390e389d280740f4e9f4083ee4da25d399903fdf",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-stb-dsk",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1f48f00c5c1e66fd",
+     "60320d2f28cb3df8",
+     "88879b409648433c",
+     "88e60ca29989bc7d",
+     "9ba158e9b6acc1f2",
+     "d63ef2c84022a38f"
+    ],
+    "24": [
+     "11a0aea739647879",
+     "1a15582cd4b474e6",
+     "1bfd496f429283fb",
+     "299936eac6a68265",
+     "52ca858517a62380",
+     "c4c2c83a6742e17e",
+     "d19cd931456711aa",
+     "ed0c30338da587f3"
+    ],
+    "32": [
+     "879de31663cd1fc6",
+     "9a07c94fb372335e",
+     "cebd4d562d25f4b9",
+     "d43ea33ba507eaf4",
+     "dfa0c1e5ae01b8d4",
+     "f7370514bc4e2a89"
+    ],
+    "48": [
+     "7e3f96efe84b809a",
+     "dc267f6d6b3ae8e4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "18365b9901a2fcca503d70a38549e7333f75fcd4d56b541e711c0202adfe6cbf",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-stb-bed",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "06d24cf1f1765576",
+     "0ec307bf647810c3",
+     "a0ec510c9a776df1",
+     "bd01a18cec4683f5",
+     "d4e5e44d47600b37",
+     "ec90aec61c58e0a8"
+    ],
+    "24": [
+     "038164a289781bcb",
+     "17f9a5c732681d86",
+     "205d74e62ce01bfc",
+     "34832016d2268dbc",
+     "377b9316a3baf084",
+     "5c0e46e01598cdad",
+     "7bfff94490e00816",
+     "a7aa64f716ac8186",
+     "d23ed716b24b20c5",
+     "e649c4b099f0d428",
+     "e7b0f245583b332d",
+     "f87814196978e1ce"
+    ],
+    "32": [
+     "2b4e94eb42ce0f62",
+     "32b16df0534aba6d",
+     "342954bc25df9301",
+     "479f036d58709b6c"
+    ],
+    "48": [
+     "921df43dc9a4af72",
+     "a9bb2fb67ece3a33",
+     "e173c465ce769a36"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6a172ba518d3f4530c8d00597c09315cfe8c0704206164096cd0c18d6269b707",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-stb-mat",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "02139b10224550c1",
+     "121060c907922dca",
+     "53d67a20e0e4f45e",
+     "7a441db29c0be60c",
+     "bae5aab153739066",
+     "e83d6d0a7ddfdf39"
+    ],
+    "24": [
+     "1db2ed47c333da96",
+     "3126794fe4d12e87",
+     "3debcaa1dee2ffcd",
+     "7f09c6e4aff3a190",
+     "8486fc90795a5fae",
+     "cb1e1593fceb78d7",
+     "ed7f7933e96550c7"
+    ],
+    "32": [
+     "73798a92a9b83077",
+     "8793013007b8d6b1",
+     "cb60b207d08c19c6",
+     "cd22ed69d2ea7422",
+     "d0597657a7d3a14e",
+     "f2a5645e180606d9"
+    ],
+    "48": [
+     "b42108fdd96ce624",
+     "f6aa606454702687"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0e10dc9a2b3cdd7a0e2b41b71a136dac3e350dbf85c01a8df7dc893d49495f53",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-cmp-pot",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "01fcc774e9508a24",
+     "2ac606ba7986410a",
+     "a22b9f4aa1b2f3ff",
+     "d1cc5b7a2fd78e2f"
+    ],
+    "24": [
+     "0e2cd5c736c740a4",
+     "18f9b655e452b4b8",
+     "1937250aff2e281b",
+     "23e87b44acecb5f9",
+     "2bc4325f479b08f4",
+     "38f6d49573129f98",
+     "4055d67da6b53395",
+     "5ad36bd570eede98",
+     "61b8f10fd8b8bb55",
+     "706ca11df762b41e",
+     "7e97d2ad28a0ee0d",
+     "8a0fae690ba95dae",
+     "8c8d08573319eebf",
+     "978f7ab4ab503db6",
+     "b7c4867fc9cd3e56",
+     "b7eb7257e7947ca5",
+     "c0c9c76257e6c766",
+     "c746352af130ca59",
+     "c7cb675e2fda1a6a",
+     "c9a4cdb715a5d9dd",
+     "f918554c05f67b8a",
+     "fc2cca8b7a092da4"
+    ],
+    "32": [
+     "a201acdeab1925ef"
+    ],
+    "48": [
+     "6ced286466fd1429",
+     "869aa05fbd3b2574",
+     "8e9690d847b8b714",
+     "a61a3772761617f8",
+     "ac3b068f348a1304",
+     "bb771189356f6547"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0895a058cf26d37949e1a4ceefa714a36623f13bd1e118cfdfa81348d5bc1ffc",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-cmp-tnt",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "01a5403c49b38ce7",
+     "2d1d9da1f7e8c69d",
+     "414aae2fded33beb",
+     "5e0e552f7c8b063b",
+     "7f56493eed8520b8",
+     "7fb3ef8a6a8ac819",
+     "c757f738aa718174",
+     "cf2b4547475582ad"
+    ],
+    "24": [
+     "3707b7a843470ae9",
+     "618360637f84c0d1",
+     "756a5bc6027429c8",
+     "ba65ce3d11b64a4b"
+    ],
+    "32": [
+     "049157fc02590757",
+     "061b20bb7beb3e65",
+     "0ac3e0a7a0497bea",
+     "18b2a543b657941a",
+     "1ba900d81bba8b0b",
+     "24e2872750e15e47",
+     "349cd0ffa83d4ecc",
+     "41272984f6875112",
+     "50c0e4dda9497bf1",
+     "6342e57fb173bcea",
+     "69b86984280b845e",
+     "82fc007b543d091a",
+     "9a5feda74d63b9c7",
+     "b899fc38a5418c5c",
+     "bd60f3973eb18cd7",
+     "c0e90db5f0e374ec",
+     "c1a821c17045f4d7",
+     "c51be09bef0b007e",
+     "d5704638de9d6388",
+     "d623370dc1688b8e",
+     "e9df35a58d70866d",
+     "f04aa15d7a949dee",
+     "f23ee55f09346764"
+    ],
+    "48": [
+     "545704d78f31ad1e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8a7e11e89705bdfe1f909a068108c65e3403fcac235af145a6b62d31b41265d3",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-cmp-rol",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1c342c2c938c6be8",
+     "568fab37883b8999",
+     "5c1baddefcd5314a",
+     "a367f650ab385e02"
+    ],
+    "24": [
+     "0ea8f16f51bb9115",
+     "209aff22b4672599",
+     "2c6bed5dfdc567f2",
+     "32d374d7811ea2e1",
+     "4634d861c2fca91f",
+     "4646adc2c1deb43a",
+     "4bd5ecc0874c2743",
+     "67b763d518c1056a",
+     "6c1b46465b7944dd",
+     "737f612d8ce632de",
+     "7881b8a5fc372349",
+     "7f119a459211aff8",
+     "9bb2c2bbc6399449",
+     "aad173649c51f82d",
+     "af338b7a456bdd26",
+     "c65dd70203e4b42c",
+     "cca636eaac40e355",
+     "e5b8b15da58ccf14",
+     "e9b496785c185de2",
+     "ebbfd32103889507",
+     "f653e648fe00864e",
+     "f6867387de7e311b"
+    ],
+    "32": [
+     "b6322ee9e2ed6e73"
+    ],
+    "48": [
+     "00e876817e1a0df7",
+     "03d57807bae79a2a",
+     "23fce3da4b04c034",
+     "6df143929702cebf",
+     "7d92f28fe3ff2282",
+     "84f6ad9752819396"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9b1aa100306e83ede6ef7f6887a893d2c93af44952e3a970374bbbc1ea98115f",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-cmp-log",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "25591876734e6202",
+     "3c4eb01fedb1eb2f",
+     "8aca581d415f5f2d",
+     "a19a4678a6bc7f5f",
+     "d929fe3a6b337259",
+     "dd3e9bcbcead1163"
+    ],
+    "24": [
+     "16d44a42525daa4d",
+     "57daba168ae0c41d",
+     "8aa8a05fd654944e",
+     "90547cff3e7785fa",
+     "bdc6a9ac6a038aef",
+     "c134d66942138e15",
+     "d65ad5c0332e1366"
+    ],
+    "32": [
+     "33b84ffaedad1531",
+     "45f1c69bc57aaa94",
+     "7c4abaa862ad208e",
+     "d413c8a0ddd070f5",
+     "d60cb5088877a1f0",
+     "e7bc7330f94ca58a"
+    ],
+    "48": [
+     "1f8605c25deccc9c",
+     "d0579c422b2c98c3"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4bf2bcbfdfc98e520b57b2837d0098aa5189f86f90ef4cbfe58ef15fc00057c2",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-cmp-spt",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2b4b3e2037184d15",
+     "6eb40c92dfbcd2b9",
+     "b363378fe7032cac",
+     "d435e8cb9020063e"
+    ],
+    "24": [
+     "152d4b09f3e50595",
+     "1d91c8b43b95b7a5",
+     "371f5ee2c77939c0",
+     "4700186c598c4636",
+     "53f9e05723217fbf",
+     "57e031a92e6703ad",
+     "5fb85d3719c1444e",
+     "61e8cdbbf77da786",
+     "7450e10f03877c74",
+     "87aa23dcb16e8fc1",
+     "a0bdafea7e4e40a3",
+     "a729d93838636f84",
+     "b197c298247ca490",
+     "baf519ce578dd087",
+     "cdcab82bba5b849c",
+     "ceb937da82c231bf",
+     "e4ca59eab3733afa",
+     "fcdd71e6eb08204d"
+    ],
+    "32": [
+     "9efa8f57073a8dca"
+    ],
+    "48": [
+     "1bf1ea760435dcd5",
+     "1e565adbe7d62380",
+     "2377b73de082b847",
+     "a058cc8ec01d2854",
+     "bd8a96265ce5b1dd",
+     "f17f34a3bbd4ef03"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0dff6aabfe4dc1d5eb56a11eb980c53fc30d76f94cfc39d094a660c1fa4dfb74",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-cmp-wdr",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "261dd30356a7a288",
+     "27fb28a42da7fb90",
+     "99f74af86e3483cf",
+     "a60352e044c902b1",
+     "a6248da014541d93",
+     "c1866b49ac75de8c"
+    ],
+    "24": [
+     "0a30781ae81df051",
+     "0d52ba2de0a6dfc0",
+     "5e49e53448548a2a",
+     "679f17e50145a087",
+     "8ec80d866800079b",
+     "ba73401fefd49a39",
+     "cd4d9d849c4b3120",
+     "d6e7eb0e26a51a6b"
+    ],
+    "32": [
+     "45128c02f53b5f69",
+     "a93d7bfd69b29d94",
+     "ae994086c8979d5b",
+     "c61410831467c1c9",
+     "d0ee111322913479",
+     "f9757854ce57e7d4"
+    ],
+    "48": [
+     "45af9be3a6ad797e",
+     "9387bad4942ec88b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "81467839b94847257032abd0fc3106975a123694cd276b14f5e81f0b784a13e7",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-cmp-dry",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0c5b599d7d6c39eb",
+     "2cf384c82f318dc5",
+     "612c4002de138fd3",
+     "b3bc0e9125105dc7"
+    ],
+    "24": [
+     "018eb1541f6ba423",
+     "03172d262f5eda80",
+     "08ee5ec0caf5f8de",
+     "124f006fc08f9e09",
+     "1692f5fd06e50b32",
+     "245f09c2314e8fe6",
+     "424ef378d32a1649",
+     "425dcc277db7f57b",
+     "4cdddcc1144aacfd",
+     "515b407429f0f458",
+     "59aa62c1c0796266",
+     "70ca1f0338d9a2e6",
+     "73ab9f63b4fa27a4",
+     "74bb466af9f44380",
+     "752f2749b3ee2203",
+     "8844d0d78286ec66",
+     "8b9dbd002a567412",
+     "a5b052970cd1c5f8",
+     "ae26396277f09852",
+     "bc53db9591dd1e53",
+     "be13858deb695c40",
+     "c1c387cb18225b21",
+     "e103c8dc1c4fc707",
+     "ef37f483fd96655e"
+    ],
+    "32": [
+     "8036cdf8f27e34cc"
+    ],
+    "48": [
+     "0f2880be781d6d13",
+     "2b410622d00bf061",
+     "4cca5fcb977ec503",
+     "5e52510af9511d25",
+     "84b482354913787c",
+     "9c0a4f6de46015ac"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "54fa7b10abe47fcb32eb270f7760ae3b2047b94a5d3ff63a955d86a2eb5dcf39",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-cmp-map",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2b8503a3638a5616",
+     "5c5e4d80f4ccfe89",
+     "8e977a84886b6b72",
+     "99d78730e0f971da"
+    ],
+    "24": [
+     "0241dc0f27614100",
+     "124629f5312006b9",
+     "13e6f83c08add3ff",
+     "14f06e38e81bbd00",
+     "16790bc34cf3a5bc",
+     "2af23ba01504cfed",
+     "3f289a3ed1b47d51",
+     "48c3429b5dd991e4",
+     "59abc613f841a57c",
+     "72a69539459ead10",
+     "7cc56e9ce7490034",
+     "7fc2269d6dacce20",
+     "88f51d79ece31876",
+     "89171d0ada756f15",
+     "a3bcdd468bbbc379",
+     "d3c77b17243d286d",
+     "dd7d125ea0da5ebf",
+     "e5555d451b602162",
+     "f232c4a7b7e2c295",
+     "f45a110e25691fc5",
+     "f4ae1a4c67a681d6",
+     "fa609f9ace42d67d"
+    ],
+    "32": [
+     "857ecc9685a15de6"
+    ],
+    "48": [
+     "3765d28b3b79aa42",
+     "6332676d48035f7f",
+     "c3118ef5f8fde62a",
+     "cd779c55da06a13a",
+     "dffae029d18189ad",
+     "ee365aed2414fe93"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "84a09c73888daed4f713a1cc2bbb29b2b49abde97a67b233b5525e87922ac56a",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-cmp-lnt",
+   "width": 16,
+   "height": 48,
+   "cells": {
+    "16": [
+     "084986ae85214680",
+     "3c4f04d40cc2efa0",
+     "c758700f77b3eb41"
+    ],
+    "24": [
+     "11f311ca64323f17",
+     "28db6dc64eb7f3dd",
+     "5de4eb6912f912e0",
+     "6df7737833e3cbf6",
+     "7e57e32f759db373",
+     "daa711e57d45df77"
+    ],
+    "32": [
+     "0726b2e410015e70",
+     "0850de517d75768d",
+     "097fdb16601673c4",
+     "0a138a935cbbd5f1",
+     "149c8c99edb9c569",
+     "17ff2c6f8ded1e76",
+     "60470829f585c86b",
+     "79d21e8827c1167c",
+     "94c711966f90ecb8",
+     "9874dfdd165de6ce",
+     "a1d6df69db20798b",
+     "a7227df22f04400f"
+    ],
+    "48": [
+     "1f1cd39bb3375255",
+     "4b1e060954d011cd",
+     "59aaa8169803c5b3"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "51a3aba880299cf97ebeb0174cb64966e98dd9619d8fb3d4136d21309cf39cea",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-cmp-ash",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "02798c16a7ae4c1c",
+     "27b759c639d0dee3",
+     "6ed6c959fa89d60e",
+     "81573ad7ac603614"
+    ],
+    "24": [
+     "07144593b9dec04e",
+     "5b024b18c7911e9d",
+     "5f509e97a08560d2",
+     "6bc4672b4c707be9",
+     "803182df30eeb482",
+     "96e95d90a5af6e79",
+     "9a2861fcd09d0334",
+     "a93962ef241593ea",
+     "e94400a994651d17",
+     "f4634e4f4bafd266",
+     "f5ee06cc7d6da9ca",
+     "fde22759fda9f0d8"
+    ],
+    "32": [
+     "e9b6818e6688ed79"
+    ],
+    "48": [
+     "04065432f9a3d0f3",
+     "780aff1283fc156a",
+     "78f101580b0e16f4",
+     "8a66ff056ba631f5",
+     "afd3d874b9835b1a",
+     "f0eac3d658453c9a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "226326ffadccb97cc6af15f62bbfd96059ee069298c7cc0e411d61b2bc78ab5c",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-trd-wgn",
+   "width": 80,
+   "height": 48,
+   "cells": {
+    "16": [
+     "07fa3a35700ba222",
+     "1ef0976fec405b3d",
+     "3675f7370e19d04c",
+     "3c134f773605cede",
+     "3df83841340b1419",
+     "5d52d98a4e002539",
+     "6542e3173bdfc404",
+     "977a9578e5d3bbfb",
+     "a93b2391f8dd8951",
+     "af29c61be86daa1c",
+     "b9d1653c623b108c",
+     "d988ada0138cec44",
+     "e0fb16375a043aa9",
+     "e48970ead22aca2b",
+     "ee68949c71961570"
+    ],
+    "24": [
+     "0aa7d3732995d62d",
+     "41184c23374a5d54",
+     "4d536895d5b33428",
+     "6a57d63a58e0091b",
+     "6a7e7bd7cc0bda3f",
+     "72b2acec43229a13",
+     "84f66ca6c1d20994",
+     "852c0730fecefab5",
+     "8b22313f3b7864b0",
+     "934c90f73ec520b8",
+     "a7803f1a9f840746",
+     "a7c3723f1a29bb96",
+     "aef80c03b1c4db1f",
+     "b3cfccab34d5be89",
+     "b7ac987f34aeaf5c",
+     "cc27b5bd9fe4cde9",
+     "dac1814ac961d108",
+     "dc9f6bd8608ca5eb",
+     "e07acd8b296784eb",
+     "e6ca6034c50cf933",
+     "ef63d3c1555ef9a9",
+     "ef8ae55b627355fc",
+     "f0ecde59e488c1fa"
+    ],
+    "32": [
+     "03a6f877277e6867",
+     "05bb895a0932634f",
+     "12c9fb6bee992c88",
+     "1416d2837c445065",
+     "15f2a7ebaf31e8c0",
+     "1a34567634384a54",
+     "1bc0db8cc65da6b5",
+     "1d84853433ed72fe",
+     "24b4a53ec390b1b5",
+     "25fd08f17fe63116",
+     "394c2fcb86a96f1c",
+     "3ca892a96d4732bc",
+     "3e4b8b41c808137c",
+     "6dfe2277d5d00b10",
+     "7782d69ef4ad47e0",
+     "77ac4af334712ff4",
+     "88073ee24e6b9532",
+     "887a7cbc842cfdc2",
+     "96c564b9faaa1423",
+     "a058fce1c80957b3",
+     "a2d4fde3c6d02ada",
+     "a75c2b1c482701db",
+     "aa09b08113a26ac8",
+     "af98a8e8629a5a28",
+     "b7638ef294856437",
+     "b8ba712bc545dfd9",
+     "bfe896a2ff2d8c06",
+     "c51123ad01ebe02d",
+     "cfffc295207a9bd8",
+     "d2d0982b762f992d",
+     "e0d5b831337cb5a6",
+     "e4b09b1f13a87655",
+     "eaef2c12e128b5dd",
+     "f0354b676985a9fd",
+     "f0638d305896a9ec",
+     "f975effcb053ce31"
+    ],
+    "48": [
+     "1131fe3524138ef1",
+     "632b3badfb0a2fae",
+     "abd5aa76029337ee",
+     "ad85ec3321298709",
+     "c62c55e70c789d84",
+     "f9ac42189c4a31c3"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "10272f136d35b87efd688878d4cd1b7f8c458d9c8705e0dfaec24b455e3749cc",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-trd-hrb",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3d960119957cac26",
+     "46528c83059abbcd",
+     "8920209eebecb84e",
+     "aa4d0d5765555361",
+     "e75102d69cf093e5",
+     "f483286e8c6a8344"
+    ],
+    "24": [
+     "56f4033da71868f7",
+     "5d4d42f6be60b21f",
+     "6e17a59d28aa0e6b",
+     "90541a5afc25b6c9",
+     "c724720ac24d8c1c",
+     "f1a033671087ad06",
+     "f82d19fe02075e9e",
+     "fb27c1f3f365a721"
+    ],
+    "32": [
+     "0fd8740f4ee3fbeb",
+     "5456187d5cc24d26",
+     "7724cfba9dea7413",
+     "8ad45cbc7d08de5b",
+     "99bfb08eafc09274",
+     "c1004d090f49377d"
+    ],
+    "48": [
+     "5d218efddf685a9c",
+     "89ee9cdb98fb8456"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5578775acafbd9227b20c75b94c2f0273362095daa26f0adb4d78076c483a240",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-trd-bow",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "9b06cf09b96a8ea9",
+     "a0b8826d2d0c811b",
+     "c22c6caf0dccb81b",
+     "cda96ba4d4ded641",
+     "d7fee3b2e4cd9636",
+     "ecba191e1e8ce181"
+    ],
+    "24": [
+     "0c981c9707a7e6d2",
+     "2c2e85e040c340ba",
+     "838031d7fa50f5e3",
+     "afbf071561f08e83",
+     "b24e5e766972b2d3",
+     "b6ca4c3572061b7f",
+     "d618f5297048f88c",
+     "f14029f04080757a"
+    ],
+    "32": [
+     "07c35c3a90c6674c",
+     "28214126032440e4",
+     "a5856d73d337b517",
+     "cc8e4187fc86223c",
+     "e20c40433e924179",
+     "e7a28aaad0e4b465"
+    ],
+    "48": [
+     "15232706d5615568",
+     "6461b6d5ed401179"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "73db54740aeb9d783178213c40f18633ed95d8251cd351390becf6cc25db8129",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-trd-fod",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "23453ff70f64c5a4",
+     "246efd8ff87fac30",
+     "692e805fb916df1b",
+     "99cf680423c53d14",
+     "9a0fd4aae3f16f62",
+     "d3e104044dacfb91"
+    ],
+    "24": [
+     "1cd8249903c21f92",
+     "275d3f52893cede9",
+     "4a63c2398a1a8ab4",
+     "a57547e0e2b152a8",
+     "c8f2174926e7e11d",
+     "d743ceb99cc5838f",
+     "e461405dc32bb4d6",
+     "f3dd4656385bf4bf"
+    ],
+    "32": [
+     "564053f8849c4634",
+     "99502e977a4cf19d",
+     "e320c8bbd6f51b0e",
+     "e9291494fb75d29b",
+     "eaf664138593bb15",
+     "fb2e954fee784614"
+    ],
+    "48": [
+     "61dea35d7a70efb8",
+     "e30dd9ec436679ed"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e736c0fb16ff1e9e0847f400d185efbe65395b7ed45c7ec6f3965699c7f591d0",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-trd-gem",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2acea5095e4b1cf4",
+     "3417ea997968a74a",
+     "53e819b10b0f3fe0",
+     "aa76519f45f2c44e"
+    ],
+    "24": [
+     "0c4c4989a25f71d7",
+     "0ea54d273897c8af",
+     "11df1ae54e028b39",
+     "2039e0d4362ea0bd",
+     "2425e7aa9c6af85d",
+     "29f993785a47d5b2",
+     "2ae11140ed954d36",
+     "2c309d7b9caa713f",
+     "4666394da13fba51",
+     "49c1d04e1ff9a16c",
+     "505d10943919e4ba",
+     "519909c527388e84",
+     "6f059493dfc04255",
+     "9fe4e11bf14473fa",
+     "a1f877cc20687e5a",
+     "b6007113262d7c57",
+     "b6f4ac794298629e",
+     "c22c4ad6cb34162f",
+     "c27239a3dd27131e",
+     "d95fd15b4149aa66",
+     "dcf7c71e66b744c4"
+    ],
+    "32": [
+     "0ed588b892ba1257"
+    ],
+    "48": [
+     "1f85a85176d7856a",
+     "2b076169b0b1756a",
+     "587ed077e7e1dc02",
+     "9c3d683a13864827",
+     "df0cb46152d8f260",
+     "f34077812035aeca"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7db61d6c360e621d9e082c7076039ddab6fe12447d04a511988b4d92aa39efea",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-trd-bag",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "18ee33460d4e85b0",
+     "92c34eff96d3e2fe",
+     "fbb73d6c2dfc68e5",
+     "fc248abf28725c51"
+    ],
+    "24": [
+     "20779e3c11088dc8",
+     "34fcb1db8d3cbf6e",
+     "352a718eb3465c90",
+     "444f5d408f466fb2",
+     "47e431d7b1187d4d",
+     "4a51c46c411a1dfd",
+     "5034831a4ad8babf",
+     "5ba22192a5870cfb",
+     "609538251fb29a9f",
+     "652d3306c7a4980e",
+     "6accba58d2049f10",
+     "6fe10f01ebd5e77d",
+     "7bb57fc782fefddc",
+     "9ecfa1509d83dadc",
+     "a2f54fc2fe6dbacf",
+     "aeb35032c620fd26",
+     "b4bcb58127d596f3",
+     "b4c6844f51f96113",
+     "bb222aa5c0c50df4",
+     "c18d938c2e291a8e",
+     "df68e005043ad750",
+     "e37eea36e7b6db8d",
+     "ee96b252095a79e3",
+     "f07f2dcb454f65b9"
+    ],
+    "32": [
+     "d46afcaa7e5ea0e2"
+    ],
+    "48": [
+     "00606f34df61383a",
+     "35801b1507f66326",
+     "8d9259a2fbcf1445",
+     "b66dc79425a24f61",
+     "c7ad492c05dc95c5",
+     "ed39379ba8274e9d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "88d9db51be20341e84e98c6034c98d5b3f3c1f42d381a1c817290fc3b8be4853",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-trd-keg",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2ee92fd6d5e97d58",
+     "9172e6c93c0dd273",
+     "c9f6d01379b882ee",
+     "f13d1134a9d67ee5"
+    ],
+    "24": [
+     "04add49c4d44acb8",
+     "0dcc9661a37fd289",
+     "1847e85185486918",
+     "26be8760ba521a93",
+     "2d35f139b7fb2fac",
+     "3052c8f9c0b3b7af",
+     "432475e966a2c8c1",
+     "55c2e391bd3a688c",
+     "5b9447b9c557f046",
+     "5cd6daca0851d1a5",
+     "709751f74c4355a3",
+     "718920c4afdebf36",
+     "7a1673f765a76d60",
+     "84a2b3fab5ee4879",
+     "8d2198574ae79a04",
+     "aa10e36f44d35f8d",
+     "b5b255fb33eff99e",
+     "b8b03a540bc56a80",
+     "b99fadb839fd3bfc",
+     "c7ccda859988d3d5",
+     "e0831a2916c2d0ff",
+     "e24c7a604a0df7b8",
+     "f0ecd5e1086f512c"
+    ],
+    "32": [
+     "a6807d9bc17d9bcf"
+    ],
+    "48": [
+     "2cfcaf931d448fc0",
+     "2fdf3dde4c883450",
+     "47b03b85c03f983c",
+     "6da4afaeeadc794c",
+     "b52716c271c5b86b",
+     "d88df510c8ad64c9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "28214959ffabaabe3ec2e6671274f3fa17854c99305be132e147a2ddcaf0c745",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-trd-rug",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "290b65c4b036490c",
+     "6286bbaa70d577e1",
+     "832b385b60c97752",
+     "a265db47fa4b13f8",
+     "a2f98296595d07f7",
+     "f302b3bd52210e0c"
+    ],
+    "24": [
+     "07f70b43848b3fe3",
+     "458091a1b956854f",
+     "89884f3d2b4533f1",
+     "90d0bb1c8e2faa8b",
+     "9bc300f4d915e185",
+     "aa3d642e81e389fd",
+     "b7e07efca9fbbe88",
+     "c68f6bd783ac74a6",
+     "c94daecda55059c1",
+     "e87646d27db74acf",
+     "f1aefa9ea6288c4f",
+     "f863457ba0a3ced8"
+    ],
+    "32": [
+     "a39a5787dedc8ec1",
+     "bbb02d4def3b2a3c",
+     "d86455c4e5d920ac",
+     "e41c3b663b61dc9c"
+    ],
+    "48": [
+     "566424c005e31764",
+     "7ad50cfc921a5a1b",
+     "9c491a4bef395bca"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3b933170f6ac548c4c74a07a5f451bcdca12b05ffe18e98a3f3c8573a90fc068",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-trd-sgn",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "22a7e960cea23222",
+     "2a7afb3cc5adf445",
+     "b8a654d4edb505c0",
+     "bbb20ebfde5be804",
+     "e0de256b621f25a0",
+     "fcc74a032e73e63d"
+    ],
+    "24": [
+     "026c1e70df8cc575",
+     "13bc4d65b7ecdd62",
+     "1be0cf457e429717",
+     "1c86872de93d3fae",
+     "3fdcd230192f2295",
+     "527743205b79bd6d",
+     "69525e5ff2e3b088",
+     "6bf286eaffba0f8d",
+     "84c0d75c7c0571ed",
+     "9b10723ed5d7d657",
+     "a3227ed4250fc2ca",
+     "e04e9786be538d30"
+    ],
+    "32": [
+     "57908b6f69f4fc87",
+     "82b1503208e17a90",
+     "d9865c231454650e",
+     "ef91b420862fa5c8"
+    ],
+    "48": [
+     "6de233264a8ecc85",
+     "c4b3cf0d3123ed40",
+     "f62b46e30ac938e2"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b39edfdf8d01f3b46b6afcb2a3217b65da33eba485de24379ed2b56d1a5ff30d",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-trd-trk",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "034306bad70a3d70",
+     "50a824a7c85988e7",
+     "82bc03cac7c2e52d",
+     "82e29464e2ff2d81",
+     "9355130f9bef8832",
+     "c21138e6fd2a592d",
+     "e4c35b8bc2c4389d",
+     "fd24c02c99893e54"
+    ],
+    "24": [
+     "048cb2f4a411a633",
+     "067e091a07774f7d",
+     "077d2f5746305601",
+     "07fd84b9ce1edd49",
+     "10c227bf4801bddf",
+     "19f6dfe79b3ddfca",
+     "1c913974594057c3",
+     "20051854e4a8ab12",
+     "217eeb9d515474ab",
+     "276290ef41276ce3",
+     "2a16d9dd625c2ac9",
+     "32a104a6dd4ef526",
+     "38319232e6cd83c1",
+     "3b2052cfc0472864",
+     "3ce6b77ffa2ad8df",
+     "41b8569a9b5189c3",
+     "452a9d55a5c72c80",
+     "4b1ff64098884aa3",
+     "4f82ce91f4d53340",
+     "5a7233b523448ba6",
+     "6727569f59415fe7",
+     "69bea4759290ee98",
+     "80daf500f7c0d380",
+     "83f6c8d37f9788ce",
+     "918b3b932bd885ad",
+     "9a9c90845cbf4653",
+     "a8c4a8b717bd032b",
+     "c70e4c8fbcf20aaf",
+     "ca67b0a6d5576ea8",
+     "ceba54811ba4e114",
+     "df444a0b68a16f72",
+     "e80ea6cd6338a2e0",
+     "efb61293225754bf",
+     "f78179039f58e7a8",
+     "f87cdc3680649d24",
+     "fa1a02b3bd3d03c7"
+    ],
+    "32": [
+     "665e8e9fec31e3c0",
+     "fb0cae7256692304"
+    ],
+    "48": [
+     "15db69173e510fb4",
+     "5efd13ca0f323d50",
+     "61729bdcc593c12d",
+     "66966925d8384943",
+     "89c8157dab0571e0",
+     "a2f81bb58f40784d",
+     "bc85f14c41ce7a25",
+     "cc12134ddb6d32a3",
+     "d69f951e70e9a01b",
+     "efe8906f89b7327e",
+     "f5295086f3bcab47",
+     "ff12479da62b816a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c1bbdf1e54c0c9b11b492baaf55687b223c29ead10527f2e924094e71ffb0f23",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-out-twr",
+   "width": 48,
+   "height": 80,
+   "cells": {
+    "16": [
+     "07a1f939e18af2eb",
+     "24947fea0c7b137d",
+     "2bbb218bda96538f",
+     "3e93446c79539d58",
+     "53a437ec1d834894",
+     "77f15960814a694b",
+     "9dcd72df5ea54355",
+     "9ebb2df79aabb577",
+     "9f0b6cd4332e815e",
+     "a38196d2c988cb1d",
+     "b1b434aa61024382",
+     "c3c0a8070340f50d",
+     "e2fbdd45211324e9",
+     "eddd48cf02dca862",
+     "ffa7bbd2b6e7884f"
+    ],
+    "24": [
+     "07821ccf873894fe",
+     "1daf0547d76512b8",
+     "23004a122e89d5c3",
+     "39c9d77703cbf77f",
+     "3a12287e53d3b78e",
+     "4b2811c496e6ab5f",
+     "56b7003bd944d7ea",
+     "6848d08c515238a6",
+     "a15cba0f79fd3d42",
+     "a860216e1167cce3",
+     "a8e05fd0b8abe0c7",
+     "c7c22e45053d636e",
+     "d409559232c5b964",
+     "dcb9313ba5885d89",
+     "dfa171013575ae44",
+     "f58d915a0461552a"
+    ],
+    "32": [
+     "071f771d9a0a2c22",
+     "14cb50e276750243",
+     "1ce92baa5e669592",
+     "29568482bb84079e",
+     "2ca59670e3e8acbe",
+     "32ae8a41b9502fbb",
+     "3e84bb76aae89b3c",
+     "4ce3eda2fefdb478",
+     "4dff296904c1a3ce",
+     "5ec7f2cee4535719",
+     "60ce2f9605d4b89d",
+     "63af2ded68f7d747",
+     "6f4fa6d2423c488f",
+     "735b805f415bb619",
+     "7884c9f0d234e324",
+     "7e97a0e46b389568",
+     "84476fcba1145844",
+     "891e97721fbc7edc",
+     "8ae4e002373322cb",
+     "8fbe4b05b30fcc62",
+     "90cb5d65c554ed57",
+     "95f2aac37ae2b839",
+     "a050d9154a056725",
+     "a404984afc3b4acb",
+     "a615a2a2d81abfb0",
+     "a8505845044215e1",
+     "aaedf907e55705c7",
+     "b534fafb1ea90c3e",
+     "c74ad0f636ca57a5",
+     "ce98a365fcae1552",
+     "eb5d96317134d6c3",
+     "ecd00a970cae8786",
+     "edf8dc2bd24b03f4",
+     "f24a1a9d63f99222",
+     "f834c45b6ab1bf5e",
+     "fc64768d95e7b12d"
+    ],
+    "48": [
+     "327baea6c6b0ea82",
+     "687d433ed0862844",
+     "738ae338e7f4aa90",
+     "fbb766130c444abb"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "959f5a988abe6fafe2db88c77e231fe8e3c539b77b08ad3fa1e822b85e77e423",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-out-bcn",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1ee1ca95433a9247",
+     "3cb3abbf76ee26e2",
+     "48e146d8534be69f",
+     "9a14b0a16122025a",
+     "9c3d024f829ee228",
+     "a608944e57a1651a",
+     "adf00e1bd190a9ef",
+     "cbb8ec0304a09ec1",
+     "dd02d405257a59e3"
+    ],
+    "24": [
+     "585ada2f47ecf1f8",
+     "78c5ee39dc4e40eb",
+     "79f5121945b220a1",
+     "a708a83cec3efc54"
+    ],
+    "32": [
+     "089a1531f7b641f3",
+     "0928e1cb0367e523",
+     "0b76f95964fad61a",
+     "139a286152db2d0b",
+     "27bd7ebb55b8590a",
+     "29f652ac701524a9",
+     "2c56ab20c4a5fb28",
+     "3258695a9a053627",
+     "3ffd88677524b6c8",
+     "5186690df19dbc4c",
+     "84c6f35b36a0a74a",
+     "90078b7cfaa75331",
+     "91775e7211f3b974",
+     "9c23ad71ddfe4c53",
+     "a07901c575890272",
+     "a234b28feca54504",
+     "a733985a435191d9",
+     "b7b217639d0d1d39",
+     "c15cd6e75e34aa78",
+     "c738ec52ae1d951a",
+     "cf00eb3f744bec91",
+     "ea3dfe9a9d204160",
+     "eb6cc6bc62ad5f22",
+     "eef5b79c9eb76a50"
+    ],
+    "48": [
+     "4c52f2430dd6bdfb"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f3a12b205116d0a0d9c5fbc49ebd913f6411c691b01993f7dfd07f75c89edba1",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-out-bar",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0c3bf29a40568252",
+     "130b4e4102e2d0c6",
+     "1dba299b79f553e4",
+     "1f7dff8ddea2ae4a",
+     "a1e24d2c45a57066",
+     "a42cdac70d4af764"
+    ],
+    "24": [
+     "159c5714611e8a18",
+     "16004f6b17417cf2",
+     "310e3bceebfd0c0a",
+     "44224b3fafbbf22f",
+     "678031d9e59b389f",
+     "9ce36bce831e89c8",
+     "ca955c9c9eb8de5a",
+     "e39049105ee15d39"
+    ],
+    "32": [
+     "3b0c8f14c02a6885",
+     "6892a5c155db058f",
+     "7e814e35836b884e",
+     "df1e285cbe566c4d",
+     "e4f15ea9b82d0e6e",
+     "f99726adf7a1bda7"
+    ],
+    "48": [
+     "27cd4041d0776d66",
+     "7137a87dec84c905"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3976e7c90af274ffecefc71b53845e8f6e1c841ecc5dea744b7d8096887cc1c2",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-out-tgt",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2dbf24e72504c811",
+     "398056023712ddf8",
+     "ac740406867d9d5d",
+     "ecf7a8b2d2417586"
+    ],
+    "24": [
+     "03025340cbe24e86",
+     "0d2d875c6477ca6f",
+     "0d419e372231b55d",
+     "1e86c343d06bb828",
+     "241b600e090436e6",
+     "2a81549474f740c7",
+     "2beb2f939c1325b8",
+     "6b68175716fbddfa",
+     "76bb741fc318bc5a",
+     "7e2cdcd04ef46478",
+     "80672a7d5928e16f",
+     "93c91844d8fbfd79",
+     "97aa976f3eb5af4f",
+     "97f92f1924062ff2",
+     "b4b5f278d1b516ab",
+     "b6c64bef2c68dc6b",
+     "c261da559970cd61",
+     "ca0496e5b782db99",
+     "d6830f6949c10b92",
+     "df3450a0ef739586",
+     "e72323cd954fba53",
+     "e7d56de78f9ecd67",
+     "ff784da6a76de7f2"
+    ],
+    "32": [
+     "93198fe6a69d4d22"
+    ],
+    "48": [
+     "13e45ba3a20295ac",
+     "2684db39db4de9b4",
+     "3bc6daee4a1f3af6",
+     "4c5bbce9cfd0e059",
+     "999a8bc537d09a8b",
+     "ae6a9860b4053bab"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f71198d5f2e74824b753cca06f42c1d9f61207320adfea7a68143e81014f9574",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-out-rck",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "447041a2a7a5e4cd",
+     "845db2eb011708b8",
+     "9905db9a2ff5eb67",
+     "9b5b3636cecd133f"
+    ],
+    "24": [
+     "017b548a42d06f83",
+     "02ef8d67f253f548",
+     "19bb8ccda82ad5a2",
+     "32e6b2beb1d95132",
+     "363ecb8f4b905297",
+     "3f8a2a58e287d625",
+     "4eb618a8ced2f5d2",
+     "532ea215d0e7e821",
+     "698d13fb4288b8a2",
+     "720ce3402d4e280d",
+     "755642a75b8ad81c",
+     "8047af0bbad96e8a",
+     "82f0be35619e680b",
+     "8710592647752924",
+     "8d157e9f1e4ecc98",
+     "9601fb7f5188f1a4",
+     "990a6eb59ac695a4",
+     "bdc9f3f525ec2e23",
+     "bf956e6845d5f99f",
+     "c96866e0d8e5cccf",
+     "caee4d22b59aba9a",
+     "e249a9c813a1c96f",
+     "edf0aff014d7c525"
+    ],
+    "32": [
+     "bc3b1dfe94cd4855"
+    ],
+    "48": [
+     "0c0e7d251d1cd614",
+     "0fbf84a4ee4a69f2",
+     "17cc61f64271b9f7",
+     "3cd5b93b09ad1638",
+     "9783748d33a74cb7",
+     "ce1fc8c7b4b0f37d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e14f9e9e85f61395b6e33c5b4d3ea8507f0e6914d3dc13b200ab63c6712c8914",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-out-flg",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "402e3f809216e401",
+     "5431a4ab1b992afc",
+     "6084f383979c4ceb",
+     "8aab3d79a2de2c25",
+     "946a9f8ff6944314",
+     "b854035828d4258e",
+     "c305e16def3ceaa0"
+    ],
+    "24": [
+     "0f1147dff13594aa",
+     "29bbab113df4c88a",
+     "35e0582c4f2b12db",
+     "39f1edbc1b445484",
+     "3bc1b9bc07663fc4",
+     "45159d4ad9179b46",
+     "483d4556aee1cb2d",
+     "4959db5870625060",
+     "50d3716f11ffbbb9",
+     "59068d14128c3a32",
+     "5c8f2fbca3d53097",
+     "60ba9106f6beaa1b",
+     "6f6188b7903c3f22",
+     "77617c9fabdd680d",
+     "7906966489afee35",
+     "9e05a49ff619e663",
+     "9eb652e732ff4827",
+     "9fba13a597f41340",
+     "b13b57ac98b0bd8c",
+     "b332831211bf087e",
+     "c398beb523a7961c",
+     "c4ad99517d75d719",
+     "c4efacfe9f195268",
+     "cc2b615aa23fc4dc",
+     "d6b4ff0c63c09dd8",
+     "d9732431f1799932",
+     "e0e73c6eef9b4623",
+     "e6bb3d3f219877d6",
+     "e85184ec5568c020",
+     "e8ccce1fc0dd1d82",
+     "fcc651f5194d6973"
+    ],
+    "32": [
+     "2daf0234a3984b48",
+     "52133f5dfb279b56"
+    ],
+    "48": [
+     "0afe11e7f57c44a9",
+     "4b9a5d0252bac844",
+     "51a2f9389f0c29b6",
+     "714d55fd66278500",
+     "75febb2e41b9e056",
+     "8f38383152744ab6",
+     "8f81cbb2c94143f1",
+     "9c7ebbb3e349fb88",
+     "a90c5a68e48c25c1",
+     "a926ad416c06ae18",
+     "ab2deac8820a6ec1",
+     "cf63cc54a8cebdbd"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0ca5e01b3667741f56cf791713c0ddabf29ddb4561abf74747bc6078cb0fbfa0",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-out-bth",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "2d9a714d45181a96",
+     "87c335ff95b5ed78",
+     "9aa2febc800431c0",
+     "9b8f401b1e51985d",
+     "a5c378a1423f14d0",
+     "a75984333372439e",
+     "bba18fc3c01e4720",
+     "de1d9d496827c703"
+    ],
+    "24": [
+     "41c5839a027afdf1",
+     "4f8682bb73edd843",
+     "753c6c4812bcf33c",
+     "b27e6308f1f9be61"
+    ],
+    "32": [
+     "0a2b645083baeffe",
+     "11684742018fa951",
+     "18cbf35169142d4f",
+     "1bed87a8f4e42bfc",
+     "1d90ff2f0aa08a95",
+     "225441d8e7bf9cb0",
+     "2c91f9e234d7b968",
+     "44d59acf925c8277",
+     "505cb36f34486fe6",
+     "56c648f46840c3e4",
+     "58cfa5194d41ffc7",
+     "5923fb552165e5bb",
+     "8ef65cd1843877c8",
+     "95918708ea4ecdb6",
+     "9bc3ffaf66cebb6f",
+     "9eeed5f75a43b5bb",
+     "ae3ca7164666ac51",
+     "b387447bf23bc0da",
+     "b61c96a669186212",
+     "e395fa1787c93998",
+     "eb69f86f49840d91",
+     "f35f085a70dcb4c0",
+     "f4d3215f9ca22558"
+    ],
+    "48": [
+     "c92e688b0fcfb0b8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b0cf67473f6efa9c7437293da1eb949f72ca4ca0a3cf0c67209a1b6a9e8b83a3",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-out-hrn",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "188c88880012a366",
+     "4ccaecf8326afead",
+     "97cd10a25cc4b2fd",
+     "e2fe14888d2bbee1"
+    ],
+    "24": [
+     "00b744d3a69a832e",
+     "1183091a6844d1aa",
+     "1ec3866b373fbb76",
+     "3d29978e2a7edc7d",
+     "42283ed6c65c6262",
+     "57679b36a3a19f9d",
+     "5c9157bd3d6cf1ad",
+     "6153b61d2a6ba274",
+     "653ef6fa09ec395e",
+     "657220dfb3ce55d8",
+     "6e7ad54359b87ff7",
+     "7ca6410f31aa802e",
+     "81ef8ec8a7336631",
+     "838a58bd5c96f14e",
+     "83e64461b83eaf17",
+     "aa8a2c622d00a6df",
+     "ad107bdda473ac6a",
+     "b0c0d4931fc54263",
+     "b577da28bdbcfd8a",
+     "b6ddfa8c416d42d3",
+     "b9b8b69201c040ad",
+     "c8c6d324922b8e96"
+    ],
+    "32": [
+     "fa5c6f2495c1c2c2"
+    ],
+    "48": [
+     "004644f41d397ad7",
+     "19ce3c5e9b9a4f80",
+     "83a4c20737d70e92",
+     "89bcd3aa9e4eeb6c",
+     "d17d19e6208efc2a",
+     "e1247c61c97386c7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "94855405862f283197d4bf50885cc51552d4298b126a85fcf8ba44138a823d85",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-out-bnt",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "2c1e49bdb38f6f7e",
+     "4c6d241e15abf26c",
+     "57ca1f703f952dd9",
+     "823a936aad259188",
+     "9e09c7701df01e4d",
+     "a89c4cd95bca5b49",
+     "b839ddbd0bc37a80",
+     "bb47c460071b24c6",
+     "f78e03c3d6d06ac2"
+    ],
+    "24": [
+     "30d491512a959675",
+     "5c3b58ad1d6b2cec",
+     "a4fc5a7f4ef17269",
+     "afd6a3d8163d93b6"
+    ],
+    "32": [
+     "04f5dda0501a023b",
+     "0e8de3a416116790",
+     "121d8d9322d25be2",
+     "159ffa1adb17db62",
+     "301c4eb83f66dc86",
+     "3cd2f66d383413a4",
+     "46cddfcbe28c7458",
+     "484633907e1e8168",
+     "4db1ad7d100cf323",
+     "56f6a1f0b4fa7fc6",
+     "5800298426c21b36",
+     "5e225fd4478b398f",
+     "64379e24a64a4b28",
+     "65fbccb2e373efa4",
+     "6a29f51116338073",
+     "8187d55c8af46ee5",
+     "84bec943cbdaefee",
+     "85458fa19f4f23b5",
+     "8ee85f70d94eac13",
+     "8f19a73086fab866",
+     "95a728622d9d55a9",
+     "ac6f8220cbfbfbd8",
+     "bb1887d8993b033d",
+     "d64c3e3f02f93343"
+    ],
+    "48": [
+     "0384ae6757d65749"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e6afa7c9f30c247e5cc795d07ece502936b5489d815ee621a2307342ef9abdb0",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-out-sgn",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "2fb3625d74a3955a",
+     "4eac2b659cc92698",
+     "76d370bf8888bdba",
+     "8a66eea56b58588b",
+     "8f6d3adef3d3463e",
+     "c7d3b0292c6406b2"
+    ],
+    "24": [
+     "0a2ce506acfd7d7c",
+     "344f1c38eaedee3d",
+     "3d1a22a546e2262e",
+     "54543fbb54cbd5ad",
+     "66851d2653678985",
+     "8fad85e32c2bad44",
+     "9e7db59e08b590ae",
+     "d2cc79db57f88d1a",
+     "deecff9b40b06276",
+     "eb6059fc3d054e56",
+     "ec6333d9df67f28b",
+     "f114cc8f610ec78a"
+    ],
+    "32": [
+     "3687b913788b4ea4",
+     "59e08309b9495531",
+     "66364daab0ff45f1",
+     "d1112f6eba50d0e6"
+    ],
+    "48": [
+     "0ef1d638fe3e8670",
+     "2ad09ccc6edae064",
+     "871a465760611a7f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f082214c350fc338017f058055ad40e90c2049579c94e03141f6f6899443189a",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-crf-frg",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "12373ba6d07a7ea5",
+     "1cad19485b0053bf",
+     "4cd077d061135c36",
+     "60a5cd26e53426ef",
+     "8018eaf0b0c00346",
+     "a97e07d17dcc736d",
+     "add21041d1ed9cc4",
+     "b8aa8f5e31c70fa0"
+    ],
+    "24": [
+     "66f7e7d1460fac7d",
+     "7a251c66a7740445",
+     "97c058389b703cc4",
+     "a5ba73bf25f18224"
+    ],
+    "32": [
+     "0579d66a0fc1e465",
+     "1bc2069b1916ef23",
+     "1d5fbc0490c7df6b",
+     "3a12b579f5c532c1",
+     "3bc934960de891fa",
+     "42fc0eb13dccb245",
+     "474c7cb83c66e981",
+     "587e3b194cb2cb87",
+     "59fb2839fc288604",
+     "5b7e0acd484ba14c",
+     "6251577e6c8b6fee",
+     "62cbf1ca91b41cea",
+     "7401b12bb44164ad",
+     "798cb98e2a3f729f",
+     "833377e15a808653",
+     "98a2be0eb6a05e04",
+     "9d7f688ef8e4c576",
+     "aa213f0ae3247a5d",
+     "c18458aa97e527db",
+     "c19d33469ed0d077",
+     "c5dd54992edaeabf",
+     "ec70e985df0f6005",
+     "fc09c080c33b4008"
+    ],
+    "48": [
+     "47cca8294bdc64f5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "53edea5bcd8707b9f401d71bd118173df43d0221d57e6e9945b2d5b3bca780ad",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-crf-anv",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3763b356007372d3",
+     "51e35860cad21d5c",
+     "5cf654650845c223",
+     "f32ea88e37a07aac"
+    ],
+    "24": [
+     "1fe4dece0f06a30e",
+     "270d9bf95f1af642",
+     "29c21baa57ecd1c7",
+     "32692dc31b8b3e13",
+     "33b34bb21e913cb4",
+     "3f11c9f67e3fda60",
+     "4fba35f1283fcbcd",
+     "541429f525e657d5",
+     "62d64a7636abd14e",
+     "7756aee913c04cf2",
+     "7c374c5d15d63cbd",
+     "7f082e6ec8ba3785",
+     "815e8d41f5ec396a",
+     "8c952ba3f0dc79c7",
+     "905a1eced16e47fe",
+     "93583681608fab8e",
+     "943da781199c04e6",
+     "9f9c2fd2a5900cbf",
+     "b52bee315b623483",
+     "c20451d6bb3b2030",
+     "c534ef02e21f1a11",
+     "cdbd9b6fa03b4e4a",
+     "ec84c32315f1b61b"
+    ],
+    "32": [
+     "0bbf7dc8f915572e"
+    ],
+    "48": [
+     "4af3cec240b1823b",
+     "4af4f0ce8cb96624",
+     "5b7e69b21867b139",
+     "5f6e95a23ce22ce5",
+     "6f12e8f2a2e65d12",
+     "d19c6f351a02c5ab"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f37a4367d16b40628f9610993aa483a73482a6b3b820da16aaa96c80a59718ad",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-crf-saw",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "25b27d062ab3c3d1",
+     "5e77fa6e438ff5e8",
+     "609d3aed9995a80a",
+     "6a3cfa123471accb",
+     "7fc9790f8f9bd40f",
+     "d3ccff6fa05de428",
+     "f1e51f88e5dcdf03",
+     "fc61eb9764778a72"
+    ],
+    "24": [
+     "004df33b2d64540d",
+     "0beb34a4cbd89ca3",
+     "14c480709c6ea027",
+     "17b37fe15b95803e",
+     "36f8825e73273108",
+     "381b77297a2bd567",
+     "3db85955492f729b",
+     "50b8d1cbaad90587",
+     "59b12183ed7b9145",
+     "611a1d7d8ffa711e",
+     "626a5a4520a9efe4",
+     "670f0975898e67c3",
+     "6adb61ff043237fb",
+     "6e31465903d68010",
+     "779e2a93d22ef035",
+     "8ba29c721a910dd9",
+     "8cec5161fc6d72a3",
+     "8e8ab91355471453",
+     "97de2785625e0404",
+     "9dc68d340ff876a0",
+     "9e71d8bb300bdc72",
+     "a3bf7b6dadf40272",
+     "a6dd406b63491b3c",
+     "bd126ab56dff380b",
+     "db414e9b149f4078",
+     "de2d7cc38b8a5449",
+     "e07e414f24b37b41",
+     "e67cc94beb30f517",
+     "f8020e0de8858f13",
+     "ff3b1c133b629da8"
+    ],
+    "32": [
+     "03917bd964e7f4d0",
+     "20262bee4ba72607"
+    ],
+    "48": [
+     "0617f1cdbcd67928",
+     "06c6cbe971af288d",
+     "0f43369d67e269a6",
+     "2b632efa8fd095d0",
+     "3055c40f45fd9192",
+     "54f3b78ccff53044",
+     "58c1a8b0cedebab0",
+     "ae32ddffbb9b3c5c",
+     "b17bec97de5d29ff",
+     "cf8dd23316c708c1",
+     "e52dbecf1a2433f2",
+     "fbc7fcefddf378ac"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "23eff089d692469e306134ba2d8cd741a367b594f8953993067340ec8db3820f",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-crf-whl",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "4805e17d63156fff",
+     "6104b3735cdd5a86",
+     "78dbe40e7cb563cb",
+     "8f8b149dc4fab0e4",
+     "bd68664c51a4960e",
+     "ec4e18df3a46e196",
+     "f34c2f4f368456f1",
+     "f8f9af965e533da0"
+    ],
+    "24": [
+     "05bccb0e1f2ae2fc",
+     "0d91626147267fdf",
+     "1681b09ac4872117",
+     "2468e94a876f8dec",
+     "2924faa48657fc6e",
+     "34147f7cb6695abb",
+     "39a8b2874f458e0e",
+     "470f236cb89e07df",
+     "4750b3c57d12cf07",
+     "607cddb8ee75a650",
+     "6096a2835d94b868",
+     "660f0e31f406a235",
+     "662d05e9f45676cb",
+     "6d2528a476972258",
+     "73e0f3aa47d5c3cf",
+     "7581cb1fcad96e8f",
+     "7581cf4e666dc477",
+     "813a2b0b851a8b59",
+     "820bd2ebacd93c85",
+     "93fe9ec14594e31e",
+     "9baf995e93faa663",
+     "9e013c64454ad90d",
+     "a2dcf69e6a5fa617",
+     "a617e74d36d260ff",
+     "b359865ad1a620d3",
+     "bbd18355b27765a5",
+     "c695e236acadbb7c",
+     "ca0429e64cc7270e",
+     "cb37b4f0f7940fea",
+     "d543de12bf68cba3",
+     "d5a938b2c21b0863",
+     "d75c5cd4b194f133",
+     "e19dea84af4f9e0e",
+     "efadba8a058138ea",
+     "fd6983ef8594fa9d"
+    ],
+    "32": [
+     "8ade1b88a95819f2",
+     "cde4f4292ff837d9"
+    ],
+    "48": [
+     "38adaa6881882d8b",
+     "57e3f6c89d73b0e4",
+     "58374f4bd5c5ad46",
+     "61a7be55fbfcbf9b",
+     "a3eccec083be2768",
+     "a9cd47e11efcd689",
+     "b8b828a590b2fd5f",
+     "e95f6f97a6e4423f",
+     "ec8e25a87620d27d",
+     "ed75e9e977fbc741",
+     "f40167aa4657ac04",
+     "fada9131c7733593"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4d22baa233ab5c61928f6e5c2168793b585045cb1edd15599de6c9ddf88478e5",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-crf-crt",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "5323e9dfc86e87ba",
+     "e8943b96ff03df0f",
+     "ed9c87d6daac0663",
+     "f0b6dfe03decadc5"
+    ],
+    "24": [
+     "189f2db8994a00f9",
+     "1c74c73fc909f5d2",
+     "2cd14c9ed00abfb6",
+     "2d385075ed9b2fc2",
+     "37e04de537f96b01",
+     "389dcf667c3c0f90",
+     "4ba2b07cadac726e",
+     "503fca9469c22163",
+     "55adec89ddf56cab",
+     "5c2d240205b05953",
+     "615599d87170286c",
+     "6a67f9e60d25af93",
+     "abe99287a251cc0f",
+     "ae2cf5b153d2ea97",
+     "aee4ce0c2f8ad11a",
+     "b784b4ef1e2e2368",
+     "bdf2b7470abf079e",
+     "c16013b00eadfba1",
+     "c46fd7560238933c",
+     "d94ee7acc51bc8fc",
+     "e5fcf24da0460f1f",
+     "f06b3a1a1028ff07"
+    ],
+    "32": [
+     "8021a6f942ec6512"
+    ],
+    "48": [
+     "2daa29be189cfc25",
+     "3452df0364bc422e",
+     "69f46314aa9b90cf",
+     "9a0884c2512bfb21",
+     "b2730a912055a0a5",
+     "f0552308e4e2429e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "98ce7cfda0054bd30195ab95c445b517518c57bca2391e299c3b5dad68839ce4",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-crf-tan",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "3f9018ada0e5390f",
+     "5a5c13fa15c09e51",
+     "63e7135ca0fb995a",
+     "82478e839638fe68",
+     "cc74652e7ff52c5b",
+     "dd2af72adca306f8"
+    ],
+    "24": [
+     "114f6f371ed96384",
+     "20eee41952c7dfb0",
+     "23a3e71f2c0b1ce0",
+     "39042d81b1379d6b",
+     "6011e9edf19a199b",
+     "80375fc3f5f7f083",
+     "902a38a9ed795631",
+     "92a483108b709d98",
+     "abb7517a7f4cbe34",
+     "dde5339d63f265eb",
+     "ea55a63f0b978b2d",
+     "f458723cf4d3ccaf"
+    ],
+    "32": [
+     "00184ee3dd632349",
+     "594be6912bbfae96",
+     "662175697788b42c",
+     "f3e4fe1b732e061c"
+    ],
+    "48": [
+     "688c4442144669d9",
+     "c08c372c262d1e36",
+     "dcae085a06b4f3aa"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b7a21407981cd8601edb44665eaea154f9ee17d449045bc6c0cfe8f11ca35499",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-crf-kil",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "044ee42a779885ef",
+     "5785c22f85ef38a5",
+     "5aac49526289c3ae",
+     "91a57dfa71bbf9b8",
+     "dcedd3a35b5bb250",
+     "f09c7f69d1e59159",
+     "f100707497ca1492",
+     "f18dfb562e43bc34",
+     "f5fb2396610d0032"
+    ],
+    "24": [
+     "1f08a5db5600b0ad",
+     "252e5cb414f266ff",
+     "d0373907aec56c11",
+     "f5e38d854c4d5667"
+    ],
+    "32": [
+     "0405bf180683545b",
+     "42b267abba7d30fb",
+     "5d40c29ce6c1c77b",
+     "69390b2c07bc0cac",
+     "6c78f9a27f6d0ba4",
+     "71bd7234b44f5228",
+     "74e3625315b85f94",
+     "767097406b1629fa",
+     "7c432440626a27c3",
+     "964b45b147626494",
+     "ab1bd20590053ae8",
+     "ad1b52d4375b326b",
+     "c4012b1ebf6e4b58",
+     "c6941aea9f8ceba6",
+     "ce9c70702e40e7f0",
+     "d284e02a00523bb0",
+     "d727ee7fb26a15c3",
+     "d78ba44b70c713d5",
+     "de703851fe7d7133",
+     "f0b8d8a10877a5f2",
+     "f5d58d19abea33ed",
+     "f871afd414602d75",
+     "f9e0333a6c708ca0",
+     "ffcd1a72b97274b0"
+    ],
+    "48": [
+     "9f260cbd9e0f296c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "474d291ffd5ad0f4a3a236413efe79cab9a0ed28d753f3c52d8f7e978769c354",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-crf-api",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1d1865999de12e20",
+     "1f3506daa0e658a9",
+     "5385528fc08703d2",
+     "82e54ad6eff7f116",
+     "b5ef7a38d90eacf0",
+     "e5415c04271e7059"
+    ],
+    "24": [
+     "0bbed1b44c9b1a14",
+     "131ecb0aee6ea9d9",
+     "14b5f244228b0de7",
+     "54c836fd818fe5ff",
+     "7adde53ca0460363",
+     "8cb4a569aaac21d6",
+     "e3b5c1cf4bdb38e4",
+     "fb39afeccbfd077d"
+    ],
+    "32": [
+     "109eb4e4977cc2f4",
+     "15ec6f52f18d4d92",
+     "8a47740255083751",
+     "c12a4310a5bcbc28",
+     "d524aeabde98e412",
+     "f85f55debfc4e35d"
+    ],
+    "48": [
+     "102335c5920b6400",
+     "11c40a97ac2a206a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a6ed7b9dcfdbfa04f7fce657f3d9aef43149dcb2ce8326dacb036bda02481a20",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-crf-grn",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "134bb8d5bd7f022c",
+     "32f9c0c0a8a9fc81",
+     "74af457af5842e2a",
+     "81c5086e1d26bf20"
+    ],
+    "24": [
+     "0a8c07c0f128e9d7",
+     "0be3c561e03f43bb",
+     "14f0de9883b75272",
+     "1f74e26a27f68738",
+     "29a3f25a77675d38",
+     "2dc828b729522ada",
+     "3634392fd87f36e3",
+     "5b7c67219750ab9e",
+     "61b1448f1b18ebdb",
+     "6692f60aad32cab6",
+     "749aee0bd2d290ae",
+     "77acb6268d20810b",
+     "807ac0c002bcf95c",
+     "8f1a2394397787d5",
+     "9ca0a2ab5607d6e4",
+     "adf6c1b6528b51b3",
+     "b259a603a108f61c",
+     "c6cc266e2f119964",
+     "d4184a559f319504",
+     "e0bc8385079e7f08",
+     "e0c16ecbc29ef8b4",
+     "f4000ac9199691ec",
+     "fd3460b52a2dceb9"
+    ],
+    "32": [
+     "25edf8ef01c1db3e"
+    ],
+    "48": [
+     "2dc4f82af32d3042",
+     "4fcdb07a21adf5a9",
+     "58a6b56e50de9c8f",
+     "af99bef1928cd01c",
+     "ec921ad70684f718",
+     "f220f6ffbaeeb9c6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f440f2cc58eeb171c7ac2d0c06500a9d767faabd2b4e5711aa23addb28ec3316",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-crf-ore",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4bdd327b98995c6e",
+     "5cb4a9a9742e292a",
+     "74e7e112f870a6a4",
+     "ee7c091fe4c1530a"
+    ],
+    "24": [
+     "1339ef61a7ab2d3f",
+     "4a5d7059ab9ef14c",
+     "550410dc559cfbc4",
+     "61c05b12adeeed55",
+     "7864971504712d04",
+     "99e9ca7315e9f6b4",
+     "a3b354f2a958ebb4",
+     "a9d09d9164b3501a",
+     "af3d1005c40a0857",
+     "bb9da16c4cba479f",
+     "c682668a9e5c8511",
+     "fd9d353072948c59"
+    ],
+    "32": [
+     "62c0b85e9f8cf5dc"
+    ],
+    "48": [
+     "02e439f6583b2732",
+     "2356754467d18448",
+     "58f1147363cfecb5",
+     "705e78dcd1db2a95",
+     "8c74aa09502d83ac",
+     "ade0bc47a8ff2e05"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3f90667de3a53f0cfa1004cec1fc272f3d5d3de54db68c0103e3b795c64307d0",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-hut-fpl",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "13ff7196e2d99926",
+     "19a214f40b9b270e",
+     "19c46bc2e35d0e78",
+     "482972bc266c5521",
+     "52a9ebd1500c5539",
+     "5593f5bc1cdfa07a",
+     "7e59bf68b58b6c64",
+     "934a8ce3decf4e99",
+     "a56a882a59524717"
+    ],
+    "24": [
+     "1b38c22d36c83038",
+     "387f39db626f0f71",
+     "47b85b6be91c4b0d",
+     "b13f5eb0cd0c0a55"
+    ],
+    "32": [
+     "0bc410ada3397a20",
+     "0bee2cc701ec0815",
+     "1803e3afdbffb5e5",
+     "19e8dfa0b56b8f08",
+     "1c851d16e1f4277f",
+     "239aa3da89ac6fca",
+     "274792f6ddffc575",
+     "30383b1cae2a97d1",
+     "4ff73b5d72148ff7",
+     "744c26b08bd7442a",
+     "9bd534b5b47c9e4a",
+     "9f263374486e69df",
+     "ab66f0733d851ca8",
+     "b26ac47c541c43e8",
+     "b396877b8e291f58",
+     "b409e3d65c18349b",
+     "b66f9dfe93665ee2",
+     "b6b23ec3f6d27c2f",
+     "c10430b0664fc51c",
+     "ce148b0f4bf06f46",
+     "d1be94a9d201b2ea",
+     "d65043061a35ec31",
+     "ec049ca834e4a97f",
+     "fc490346b683ebb2"
+    ],
+    "48": [
+     "f3248593d64510ee"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "53c601a7bc30ceea6cc9877628eb3cac58dcfcbef1ad6af737acd59740bddaed",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-hut-tbl",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "076482e830bc7c8e",
+     "29799a80ebae64ca",
+     "67c87234dda3648a",
+     "a589338d42b510f7",
+     "e596e196f7823b08",
+     "f716a0663edce5d2"
+    ],
+    "24": [
+     "0fd684c82ba0dec4",
+     "7de2483c908d4ffe",
+     "8c99f6406ef059aa",
+     "9744426ae18d2cc5",
+     "976f148a1ab566c4",
+     "d6333a1848bccb47",
+     "da5641502ca4fabf",
+     "f99d7fceee6aa0c3"
+    ],
+    "32": [
+     "3d6fd01940fa5d44",
+     "480aca07ad0d5dca",
+     "4879727455dbc4e6",
+     "6fade77073a806fe",
+     "76ffc68512e31cd7",
+     "b9282bd0cf61b16f"
+    ],
+    "48": [
+     "0495c14f37acbd56",
+     "e2420f77adb08d30"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d111931fdc7c1c2b25860e7691ed0d1a16b914f65319c7324ccbbb32148da154",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-hut-shf",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0f305892949e6e73",
+     "1226c7096351299a",
+     "15a811c98f27973b",
+     "2a3d360feaca7556",
+     "2e6d78d385298d0d",
+     "f7808cbc15407f74"
+    ],
+    "24": [
+     "01339b85e4310b70",
+     "1f3adef8a67e799e",
+     "2aec186dac2e15db",
+     "2d2098c3026611c5",
+     "631126bdfe05f70a",
+     "7a0a90167e6ab7ee",
+     "82b0751acedaa627",
+     "a02d3841d3ebd36f",
+     "e15d217d8382677f",
+     "eefdaef059b3af7c",
+     "f31297d0f58ae27a",
+     "f4402f6621a9b1b0"
+    ],
+    "32": [
+     "16cd79545c378737",
+     "75cae1f19214d878",
+     "cdd95c825fe1fbef",
+     "f263a944a89a7e12"
+    ],
+    "48": [
+     "0d5a2dcab13d9e75",
+     "0e48394df67712a3",
+     "630474805e0fa67e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "53078326bcc3d9bcdfd4ccf8289e16805a4cbad056b09870c13a3f4a8dc032dc",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-hut-lom",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "004647e3b84fe8e2",
+     "0e64b5ffccd7933d",
+     "29db74e341460a6e",
+     "63992736944622d8",
+     "8022fd5e1f39abe8",
+     "913c8999b42f72dc",
+     "9ebd84bb3d30c572",
+     "d47ab8d0dd751f45",
+     "f35163bb9526d132"
+    ],
+    "24": [
+     "0d86ca85bd15a111",
+     "584c2fedc6dc369e",
+     "b221865a4eb45f23",
+     "e119f0ad22d6d005"
+    ],
+    "32": [
+     "10ca93fb351f575c",
+     "279ace24aacc9af5",
+     "41e2975052640c1b",
+     "4e748f14a61fed1d",
+     "5cf8550a17ea4fcb",
+     "693ef038dec347f8",
+     "6b27a2b6727e00a3",
+     "6cb5ff46c24425fe",
+     "76cbdc3381de7336",
+     "7b76c1ec44a4f148",
+     "7c0079db428ca0c2",
+     "8246d4c48446e1ae",
+     "86d9e361eeaca469",
+     "8fab626d0ee3000b",
+     "bc88adb94f52df8c",
+     "be945e2dda1b4acd",
+     "c26de693cd6e3368",
+     "c556fa12cf0f9a62",
+     "c83a0945a59fb9d3",
+     "cab3594ad2de3924",
+     "e20797005a0968e2",
+     "f0078d5ee1afa096",
+     "fca070ab63085cea",
+     "fd24f149be68ebef"
+    ],
+    "48": [
+     "d283057236f9736c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6ef54f14fb9f34ee396b11e9b39dd3f11fd260a2e486779d6d2fbf629780183e",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-hut-chr",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "14a3a1d1c0fbfff4",
+     "66cf77eacc97e99c",
+     "9f31568a96866b47",
+     "ab8ced567c6335ed"
+    ],
+    "24": [
+     "076b67ec08848e13",
+     "2643cea2b14ca982",
+     "273ff986fb598b27",
+     "2e01a39a63bb3b96",
+     "3243dfca3b6e336a",
+     "362e2d36e4f456f5",
+     "4398b0e51d81df6f",
+     "467b77cede29b4ef",
+     "5b609ab2124156d0",
+     "5d14eefd2da10269",
+     "60a41f9da59e6314",
+     "6b3a5ae1f36db93a",
+     "6dd88d6d7d746799",
+     "8b93d5a05a04099a",
+     "8f1f12a2f3705699",
+     "9fcf6368573d61e5",
+     "a08135f571d0a8ea",
+     "acc78da001a9122c",
+     "cff19f2d0d4d06f1",
+     "e0f08167ed6bb1c7",
+     "ec9192d05480a5d4",
+     "f0d552a4d4e7311e",
+     "f9c51eae75cb5d63"
+    ],
+    "32": [
+     "17c6edc1fb1e699b"
+    ],
+    "48": [
+     "0477a62b45b1ada3",
+     "16c95b376d1c4dcb",
+     "67c07540d500f218",
+     "c71832b6f717afa1",
+     "e15ea3efde8d1faa",
+     "e2404cdaf3e81872"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0a8aec7575db61357f209701d4f9fa26e0805212d19f3f8de35293b8ed8f7899",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-hut-stf",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3f24cc3c7301f335",
+     "8c5c382600647164",
+     "afe5c9f9f7d7baf5",
+     "c8bc17c0e34c850d"
+    ],
+    "24": [
+     "0ef708648ad41166",
+     "134716662d0c31ec",
+     "14387fda80029a19",
+     "245fbb5991c8551f",
+     "26bbe4dbb40884bb",
+     "2c16ef8aca663c77",
+     "30c204d03739deca",
+     "34081248cda39d11",
+     "381d3890f10c80f3",
+     "6420639710704b42",
+     "6e33102aa0aead50",
+     "7e245882c69ce759",
+     "8483334b7e471f9f",
+     "9767b149bbbf4ee1",
+     "9c38a0e4e379ccea",
+     "a77229fa42f5d035",
+     "ab9add6db6377f1c",
+     "b3894c79bfafe520",
+     "cf14144b050be37a",
+     "d95c480af8300936",
+     "dd157622cb1b1e2d",
+     "e3b4cc517b8a71d9",
+     "e85ac29cdcdc161b",
+     "f230bf8e7da37eaa"
+    ],
+    "32": [
+     "937aa548d6742bb4"
+    ],
+    "48": [
+     "1669e2c090eb1f4a",
+     "1fc76110dacb5b0f",
+     "3560b690f79f8ec6",
+     "3f2e2fece0dd494c",
+     "492bdb63243bc78f",
+     "72f272e9ba949a7e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "82d3d028d58160c7a9f46bf658ff2bdd26ccb4342dd402174c39eb936f94cbc0",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-hut-bth",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "451b9102c555e9eb",
+     "a09d07af0bd2d370",
+     "d7d2cf097f79aea0",
+     "f8314f45c1e69e23"
+    ],
+    "24": [
+     "1782b439e7bafdcf",
+     "225634ae8355455a",
+     "22edd87e86291c9e",
+     "388940b2216b6084",
+     "3a1432b2c4c6d42e",
+     "3ea91574c86b43dd",
+     "45b2f6302f294638",
+     "4cf4d8cd658ef0c1",
+     "58ba29359c2fb0c6",
+     "626587a3d7697e1d",
+     "8cfd2364e16a5e2e",
+     "90fdc6f959a332be",
+     "916e8f24b59fba09",
+     "9d65fb3085c85195",
+     "a5f853190abb4307",
+     "b346e35781de76fe",
+     "b3ffa9393f986526",
+     "bc2167e23511f6ab",
+     "c71fce4139fe91ef",
+     "d268eef18f62b314",
+     "d97a6bad08b5345f",
+     "fb53c61ddb6c1035",
+     "fb829e8695e3e5bb",
+     "feed50c84334a59b"
+    ],
+    "32": [
+     "7bdbff554ef7bb51"
+    ],
+    "48": [
+     "3b5327a148816430",
+     "4f6e7fbd9b68e797",
+     "a154da9ab9fbcb2b",
+     "ae52704a237ba733",
+     "aedbca158f6c3d26",
+     "fee8b8a341b9e605"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "bdf1dd5d2dc69cb9c40436c6ce3f9517bed8293fe12c5e0682b72de0535039ad",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-hut-chs",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "517bf0cdcbd54cea",
+     "67801d8ff8591f3c",
+     "a19f0774ca5d2b28",
+     "a96a89791412604b"
+    ],
+    "24": [
+     "02cb815302a5ea37",
+     "22286d00c4e9ac35",
+     "2fba14837c01c00d",
+     "3eba180b33342c33",
+     "4e5dd97f127412e1",
+     "60c62ad0f24721e8",
+     "631069d3cde87a57",
+     "6da7fd4e4cc2beae",
+     "6fa6bbf34d886051",
+     "717256091783c3ee",
+     "71a618c10e1bc557",
+     "86355a5bb88a0cfc",
+     "88ae0ff0aca61770",
+     "a1d66af96f999db4",
+     "b4e7a1eea9120b8f",
+     "baead8e0eed3685c",
+     "bdee8cf34dc9639d",
+     "bffe0440a6818630",
+     "c14ec66d9fb69be1",
+     "e962eb7c56d66be7",
+     "f1b47fc06c56583d",
+     "f301b5a0afcf8096",
+     "f5981c934eeb28e3",
+     "f77222fb8bdaefe1"
+    ],
+    "32": [
+     "12446cf9b6bc5dac"
+    ],
+    "48": [
+     "14dbe62d24ff38c4",
+     "1b410677721cb625",
+     "37d037be2fefc085",
+     "a513da80522ace02",
+     "bbdd0e43932f9d7e",
+     "ce33c74bede57be8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6c6ca510043c86aa6c94c6fe5375f9202b8d0159d0749689e8429b7a2aa59412",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-hut-crp",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "958733d314f4f2f5",
+     "b2788a85a2dc9310",
+     "da6d95c17ab114c7",
+     "ebe0614c62429c2f"
+    ],
+    "24": [
+     "13d44c2e8006acbc",
+     "15c3eefd2900c06c",
+     "2c6064591d4b68ab",
+     "2e86e941d0d1844c",
+     "3521fce9592896a3",
+     "3526a307c8936724",
+     "38d191422585c77a",
+     "4240d20fb139a2b3",
+     "47d8037fda28b407",
+     "494a552d45bfcaa7",
+     "4cb9ab10c0dc3aa1",
+     "54ce4d7f3fbb0c21",
+     "56e3c53790eb2974",
+     "5ae10414f6f7eb95",
+     "8f8d29203b0cbc69",
+     "a70355281f80261b",
+     "a8d8b6db2ac82e98",
+     "b9379fe123269810",
+     "c97c4d525e5967d4",
+     "de858d643a94b5a1",
+     "e9004a12401183a5",
+     "ef0dabe7544a68e1",
+     "f7998b2c377c3083",
+     "f96d4b7e0c66a746"
+    ],
+    "32": [
+     "b47a97eea47b2699"
+    ],
+    "48": [
+     "3e4e084593c01639",
+     "4eeaf3da56cfab28",
+     "7612fa646ae1788d",
+     "77771deb6c869aaa",
+     "cfb0ac945c47e516",
+     "e2a3f6ee27f5b43a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "21ff908d48d69cc2ccd75b6e92688ffdde41704ee75958abae6be591a42d601c",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-hut-rug",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "07e41fa4bd528e05",
+     "43412cee318f8f68",
+     "6ed78f9134990939",
+     "79cd4ee074dac9de",
+     "864a9436fbc2b970",
+     "ef3aaebd9138d8f8"
+    ],
+    "24": [
+     "0018332677129b21",
+     "0386ac2bf81ce389",
+     "3098b63a34439e58",
+     "5d26167d9b796dcd",
+     "6be55c3061889e3c",
+     "728558f26047ea6f",
+     "79ddb4b8586c9725",
+     "fa9f084abbba12e2"
+    ],
+    "32": [
+     "300b753df83e20ba",
+     "3b0016bdfdecb7d4",
+     "3f0cfc4e96441265",
+     "6e9e5b1c4db07587",
+     "72924be86c09c799",
+     "95d2be73ac657b73"
+    ],
+    "48": [
+     "623116f4a2687ccf",
+     "94bc93d9a49fb25e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "cf5a467fcb31c198b2652be52c8ca6682af0bf9b742df1d444176692e12d66e1",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-riv-rft",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1865ee74ae9c8e8c",
+     "37e9b77f550dbedb",
+     "4fec658775eb2b29",
+     "56562991edc1539e",
+     "598954d0e7989da9",
+     "637e9c4763129e1b",
+     "831b922b014c3c39",
+     "995fd4bf3693e350",
+     "9b48b9e6146c0826",
+     "b5ca6b7ed970cada",
+     "f081bac2fd905f1c"
+    ],
+    "24": [
+     "019bc289e4b7ffdb",
+     "0f6041c1b5790db8",
+     "1401504b30981626",
+     "22726371fdb0ed15",
+     "249bd9e286e0fa5f",
+     "2e4f639b6ab547e4",
+     "504bac15988300cf",
+     "67b4ed05d06955dd",
+     "7fa6e705f529d1ef",
+     "84e799759ec9c766",
+     "86a828d3a5d51db6",
+     "944a7a2f9a5b2782",
+     "ace4f1db7fb775aa",
+     "b0aa57fde6a6390f",
+     "e80d97d094e4b9d8",
+     "eefef4c88a1e8c87",
+     "fef31116a0bb3c58"
+    ],
+    "32": [
+     "47eb7acce8a857a0",
+     "8d2f80557afa876f",
+     "a410f3c274be76f5",
+     "a8d213d09d0d1770",
+     "cfb8df5c4fef2ad9",
+     "d6cdddf58c87d262",
+     "efe45b50d031200e",
+     "fcad4573713207d8"
+    ],
+    "48": [
+     "460a2775da7a3f39",
+     "4ac5f7453f7730b8",
+     "5b7552cd0e24597c",
+     "80fe80f80336ffdc",
+     "8c38f90a6bab5747",
+     "d3e9220d4d9cc48b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "49c775415f43f15ef8d57649428646b2e7b922b9bef85a2018ea5ecb48309070",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-riv-can",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "079ba3d5eeb026ea",
+     "3cd8903c39a32f60",
+     "417ac8f2a480350e",
+     "9a4e4f824ccd10ee",
+     "b097ce064a1d6644",
+     "cda22eb9f7ac550b"
+    ],
+    "24": [
+     "3493c3829d8baee3",
+     "3f567effa5b6f8b5",
+     "496c903d41f1df57",
+     "9fa8debdd99f01cf",
+     "a76f3db4d3eca684",
+     "cdfd2e9b13ec5ada",
+     "d856e7231d458c4d",
+     "fffadfce2180058e"
+    ],
+    "32": [
+     "1799d81a56fc592e",
+     "45c7f6cf716170ca",
+     "6f1bb3b7a344fd2a",
+     "9617c9dec8d139c4",
+     "c2ed94014965c2d2",
+     "e963dd1735363ced"
+    ],
+    "48": [
+     "70dbbfa1e04464bd",
+     "b30aeef38248e19e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1df7bf99a9de04d97574816117a35fd5278a4fb68e21a1ece96ec7ceb6616185",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-riv-brg",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0daaeb2947701b4c",
+     "2710d21825727564",
+     "6e2e45ab08f29cc8",
+     "6f90a7225e51cbc1",
+     "d058c34d87d79020",
+     "e0f81193929e835f",
+     "edbdb1420b90b1e6",
+     "faac5757816dc143"
+    ],
+    "24": [
+     "037c4362c49c67c5",
+     "0387b3349a10c920",
+     "2bb598884f84fbc0",
+     "30e1c2470e5be7d4",
+     "3d820326eebd6077",
+     "3fa7f08047462089",
+     "5796b275e537748d",
+     "5ca195e29ce418d2",
+     "66372790b86b1388",
+     "68530dd651a4e480",
+     "68861a266ec347a1",
+     "69eab02834f84010",
+     "6a9699577529efe8",
+     "6e28c348b386320b",
+     "70d21f64ed08cf92",
+     "724a5b41fda1b736",
+     "7a31d87d1b77d8e4",
+     "7e14f2856ba39ea2",
+     "918c6997c62be4c9",
+     "924317e981723fa6",
+     "9ec26f6c8ec479cc",
+     "a00e9a6355137133",
+     "ab841be3db77883e",
+     "b26dec80343ce738",
+     "b5f017bcd5091259",
+     "b941580b0f90a6ab",
+     "cbf7d9bb203d2e45",
+     "dfc2368dac3fb60c",
+     "e09dd02e11bc42e8",
+     "e64db81ecead7b58",
+     "ef3e8d5e50df2e4b",
+     "f142d2514d8637d5",
+     "f6a7a6bd9a7c5a9c",
+     "f81a509976ee0a94",
+     "fb1416f173ad854d",
+     "fd818a4cfcb0505e"
+    ],
+    "32": [
+     "2aafb7b54adf43fb",
+     "4ac4e5194acf6ef0"
+    ],
+    "48": [
+     "00b68923eb5abb7b",
+     "12ed58361f8c8f3f",
+     "2453021e26b5292f",
+     "34f5b371d5c94f16",
+     "4569ed2cc4231d79",
+     "6218914c9cd28f71",
+     "6cd45bd429126704",
+     "818b4181cbbce9b0",
+     "860f9ed9831643d1",
+     "c5e55ff3513e2130",
+     "d42b440042d1964d",
+     "db4ba5e323fc8a63"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e0aea750a70bb9ab915b23957052db516f91bb04395049b13dea648f2b6b10f1",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-riv-rod",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2d65a0063a7060eb",
+     "3bf11455e40ba025",
+     "649d190b7dda28e2",
+     "d3a4a97e85ef3a66"
+    ],
+    "24": [
+     "14aa26b4aa6897a3",
+     "1c30d05f79abb92e",
+     "30282660491fc095",
+     "327fae240312aeac",
+     "3872c32268e6e8a8",
+     "5c289a6a035eaba4",
+     "60cd56bf6e70e4da",
+     "62cbcba7aa43b53c",
+     "6a8a18a15b34a7ac",
+     "8b647f059c5bfa19",
+     "8cd7e31ec523a195",
+     "906cf3d9565d04f5",
+     "937bec865a0d57fb",
+     "9afc66e7dd2dca8a",
+     "af0cf6c5db9c8fa2",
+     "b1f0966d644ac2d2",
+     "bafb4ff032b8483e",
+     "bb90533d179823ba",
+     "c0a9a4e44a53f79c",
+     "d55aff7899b88297",
+     "d63d0a461df5bd5f",
+     "e6a970e926404db8"
+    ],
+    "32": [
+     "7fa9c3d38bce26bb"
+    ],
+    "48": [
+     "3cb32b9acc18c594",
+     "3d0b1d0d4e500a96",
+     "5d6741865709c510",
+     "7342eb8b11fd1c44",
+     "8249ec27034aff89",
+     "e23e52424f3b10e1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "89069547e1dbb6c770b7ff8b353a43a4eb26fd8d3535cf997073e5f44a7c7662",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-riv-dry",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "5c9615c28dcaebb9",
+     "63560a2f57b8c5b6",
+     "a58b9efe1d258dcb",
+     "acff58191b924685",
+     "b685ccedd12aa475",
+     "c459dfeace8bb247"
+    ],
+    "24": [
+     "36ce75a0118b682d",
+     "50c58a33d3f5167e",
+     "55e7acb1c0d35b3f",
+     "571a28fdcc9b5dc1",
+     "a062fda68dc13d1e",
+     "a73996b6e1868996",
+     "b240e2935dcd9bb8",
+     "c0719f8325e249c6"
+    ],
+    "32": [
+     "24179e229d78deea",
+     "254f1683953126e7",
+     "8c5ddeb1e369b07e",
+     "9dc06acf8ba1aad9",
+     "b46cfeab0901dfe4",
+     "de8570f3d9c5336c"
+    ],
+    "48": [
+     "3cb1286bc13d2c2b",
+     "dfd1ea5a5bb413b1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "152993bc508243d4ce411096ebcb2025298980413ac85a80d9ded8d83ab365f6",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-riv-trp",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "48142cc3eaefefd7",
+     "90f56854f8cd945f",
+     "9f5606483c0369e2",
+     "ee10dccc1502d0ce"
+    ],
+    "24": [
+     "0939c0a4c3fe732e",
+     "24d134588f640d5c",
+     "3901a0f50728302b",
+     "51c452c50313fc6e",
+     "5962d097b30d120e",
+     "77296a66a7c8a6a6",
+     "802fe162ba69156f",
+     "8e9539e7f06018b5",
+     "923a6bc84cddc5f5",
+     "ab543637692c7d09",
+     "b103ebd669880e9f",
+     "b23ee1ae6b2585c7",
+     "b30279f927a053d2",
+     "b4546595ffd29221",
+     "cbe64ec1183dc6dd",
+     "eede3eb2ec3b787d",
+     "f67986fc0cc53e19",
+     "f9d6f30d8a185191"
+    ],
+    "32": [
+     "5c8e266559c226b6"
+    ],
+    "48": [
+     "586837c64e604825",
+     "60b300aba3f07ab8",
+     "821e5810392c1abb",
+     "9e7a54d18bca02c2",
+     "cd70b2808e01675b",
+     "ff9184507bcff64f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "908e77907b69f8290ee7d671be357f7a5c45ac9914e8d18009f9374c742b8b1d",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-riv-wel",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "10034b3ccb8d412b",
+     "35f07693905cf789",
+     "56341561f4b89be5",
+     "6724536cfc7010ca",
+     "7cbc4245feffa127",
+     "b1d8e46536a23ec6",
+     "d073e7130c677421",
+     "dcd9526fd84cc2a1",
+     "ffb2cd31241d0488"
+    ],
+    "24": [
+     "02f1d42a45ac4608",
+     "15948b4e55918cfc",
+     "d8224fccde217da7",
+     "f7ba544941e7cfa1"
+    ],
+    "32": [
+     "0017f1f75267557c",
+     "150a06152612cb9b",
+     "1d80db617260a310",
+     "26fe58e7b5434265",
+     "2f459ff2015af3ed",
+     "3fb881a8a3c1851f",
+     "464a274c15ba79d2",
+     "53a88db513ae9497",
+     "63255fe33d9753e2",
+     "6a671cf913d2dfd4",
+     "6a6a870a2f69c312",
+     "6aee98fb5ed0075e",
+     "6ea591edffc6a975",
+     "6fd5bdc6dfeacb0c",
+     "75630afb25c34c70",
+     "7a970a400af9d415",
+     "968dc7d3cd14b6fe",
+     "969091fe33343115",
+     "abc892124fd74008",
+     "aecaac4f7c357aa0",
+     "b0aa9a1e23138e03",
+     "c58938d5517ce79a",
+     "d783950e79c29276",
+     "eac154ff36313009"
+    ],
+    "48": [
+     "371c8863c1ac0517"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5c8b82f9e0bbbe2362ad736e6bc339adcef5ffe48d62b4398af3b9af0878ef62",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-riv-lnt",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "20aaacca56d50fbc",
+     "2eaaecc8fef88ffc",
+     "41e9329a6c6e931b",
+     "4d8aeb0b81932d82",
+     "5c30773c9b1b474a",
+     "f4264aab3e9f7633"
+    ],
+    "24": [
+     "14f45cd45d31c8dc",
+     "24bfc886392413d6",
+     "2e25b744cb66a8d4",
+     "337d2eef5e764a8e",
+     "3ccd53cc16fc3637",
+     "747e8471365b4586",
+     "8594f8c518ee3be9",
+     "a107633647621c45",
+     "afa8d6e8632a3753",
+     "c998916912e01298",
+     "f72b89bf3fc8053b"
+    ],
+    "32": [
+     "3c4c31ff55bbe12d",
+     "af54eab4a5ce89e9",
+     "c9e51f6f94364a54",
+     "cbf9c3a91f663e34"
+    ],
+    "48": [
+     "1deb417087a80ca5",
+     "f9e7506ec74cd2f6",
+     "fbf81ecbed47fef9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ddf53c45fb890f2200373ae52985d8da950697daaa192f65e972cab90ff8e6e7",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-riv-rck",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4b83a6a6b3b7f0b9",
+     "6b61b09b8f724ff3",
+     "95d90e93f0aef29d",
+     "97936c44a966efa6",
+     "dc70dcc44db15806",
+     "e7afd66afcb5467c"
+    ],
+    "24": [
+     "014d0ba419c5bdb9",
+     "0c075782336fc166",
+     "0f7a8caa12336e51",
+     "82c66f06aa3dfe2d",
+     "acbd6457e372c273",
+     "ae0092c065b4d431",
+     "c118bdc89e7ca460",
+     "d77f9e8858dca457"
+    ],
+    "32": [
+     "2b8bc8c2effe815c",
+     "5c62fe1391438a2f",
+     "a0d32bcb16252e6e",
+     "a4fb25ea7ca701d8",
+     "d2abc3e5eff35ae0",
+     "fae3a99630f702a7"
+    ],
+    "48": [
+     "64c80fbf797de864",
+     "e9281b133b08212e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3f3383c8ca99b2dc651471e5b0683bd9c0dd9e76c041ee14933f3fe6667e6883",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-riv-ltx",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0b8b3c204d89dc7f",
+     "52b0778d1e09ccf4",
+     "5d236325415275ee",
+     "625f8589dd5dad21",
+     "6f4a4a700b537348",
+     "d95e44b90e536ac4"
+    ],
+    "24": [
+     "20e59eca4f29e828",
+     "7549320a2be18fd5",
+     "7633006981ddf157",
+     "850e441ba329c94b",
+     "86b1879c370858bc",
+     "c92d7a4d9c147fdd",
+     "d8cc64f509668f58"
+    ],
+    "32": [
+     "0f5c792642d35520",
+     "2afe0433ad0368ca",
+     "8745a58129c5c52f",
+     "a1364b298d1b06a3",
+     "ceb2f1fe8bdd851a",
+     "f98a8e632bbc171d"
+    ],
+    "48": [
+     "7b39c37fb10cf2ca",
+     "806b9901e8f02174"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "dd6d99a9d659793297a50b3fb7801fb50eb9770f31902f6950027c9d4992ba75",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-mob-tot",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "0f9dc814cb9755a3",
+     "24ebb0dbad1591a8",
+     "378fe60a7e7ec06d",
+     "4869d3531c7d0d0e",
+     "59e6d25d92455c83",
+     "a6fc52af6fa03577",
+     "e077b8b7577f6257",
+     "e5a5d8f6d1f762cd"
+    ],
+    "24": [
+     "0568e1b510ca1c11",
+     "0f6706003b31d779",
+     "1068e0ceef9fa922",
+     "1790aefa1a1e9e8f",
+     "1add78505d92a94a",
+     "1d263aa785b4d559",
+     "2329f5de74f972d0",
+     "30795481391ca4f2",
+     "3a3faa61a084f3e6",
+     "3b1f4de958f05740",
+     "3bfb02eb81328dc4",
+     "3d07a5e1990cf8dd",
+     "44ca82a92f432953",
+     "52879d5d23f8b7cb",
+     "65621ab091886347",
+     "6757e6138fe24c8b",
+     "6c5ecd3e7c89c86e",
+     "6fe0986964cd64c5",
+     "762b731a61e71dc1",
+     "8a4381399dce22c9",
+     "8a75132bd899a2bd",
+     "920caafed886c309",
+     "935eb9d046580030",
+     "9c1bf9ae28d7feb3",
+     "9c94638015060ba6",
+     "b8dac39de0b97958",
+     "b969a35b3f42c6a9",
+     "c096fc6e60ae3214",
+     "d08b916af848e956",
+     "d37d58c29c65f4c0",
+     "e88a5dd3a5bcfb29",
+     "eb137fba6d5310be",
+     "ed9bcd4de4d62ebb",
+     "f36278cddd4e33af",
+     "f42c0862f4c92660",
+     "f798b8dbdea957e2"
+    ],
+    "32": [
+     "34f97d8224d3d376",
+     "3ca5086a3ef17d9f"
+    ],
+    "48": [
+     "029ed8528d6eea13",
+     "2eb0a5aa4e44b15e",
+     "336cafc14409f520",
+     "3aeffef7348c721b",
+     "490b719a3196b670",
+     "701c2b44329fa2d4",
+     "8ae4635e01dbe4b5",
+     "964ba2156cc77fcf",
+     "c249720af7602725",
+     "db39613cb44f8b87",
+     "ed978109a672119c",
+     "f55a2536e6814799"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "082071859c20d37bd7c6ed452a50709893e71dbdf14a4a405c4d15e92046b6fd",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-mob-bar",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2aaa68b9887feeba",
+     "38515ecc6467c609",
+     "60ab771dbec9b71e",
+     "a978302846dd4c07",
+     "bcb9b0b41459506a",
+     "bf81594ae95a1b99"
+    ],
+    "24": [
+     "01dc0a69bebe407c",
+     "2fe3a3382edc9776",
+     "302a0dab24881fb7",
+     "72177e25fc889985",
+     "a7a21463f3691475",
+     "ade4fbbad3a5414a",
+     "be8687cb72bb920c",
+     "fd92b2415191cfac"
+    ],
+    "32": [
+     "0a5840aae0870aeb",
+     "11ad7e4a044a6f6a",
+     "a9e269cfac379c04",
+     "b58fe5da3b420b53",
+     "d056928fd664ba46",
+     "e0f833a36a2784a3"
+    ],
+    "48": [
+     "009e3ae62073be30",
+     "26ba4ecafa38d75f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d7a8897034d8fdfcd1c0bfb19754db5c725d54caa8a1654bff3544844cec08fa",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-mob-twr",
+   "width": 48,
+   "height": 64,
+   "cells": {
+    "16": [
+     "0143d53fd926b44b",
+     "0768b472fe792aec",
+     "52d64c69fe933c3c",
+     "5e268186fbf46898",
+     "8bf9ad147b9db065",
+     "a63ec2f28504c20b",
+     "c2ab8285f54e1176",
+     "cc7abad4c981551d",
+     "ce153d54b27e460b",
+     "e6ebe70a07934f3d",
+     "eede3e8e534c62b1",
+     "f270d09dcbf4a3fb"
+    ],
+    "24": [
+     "01fa2bccc2fe8433",
+     "0a7e363052162e5e",
+     "0ab2834c10e231a3",
+     "0eb2babeec11b42b",
+     "128b0f74ef4f6e0c",
+     "14f2918c868445da",
+     "341c26b419a05bf6",
+     "3ab87e9a3b5f4a99",
+     "48b8be326ef17495",
+     "6d9630486ac41548",
+     "7bbe230f703371b0",
+     "ffa8c7af031c596d"
+    ],
+    "32": [
+     "2be85ad74e862784",
+     "5495460070dc094e",
+     "63f266d12e175279",
+     "85ba881b081b53aa",
+     "85f9ed5f709dcf04",
+     "99505075e401f8d2",
+     "abc14bbffc5481b5",
+     "cee47d2b94c91bc0",
+     "cfe26a2aa1b97381",
+     "d406d2861a062b3e",
+     "dd0bcb9ee29187d2",
+     "fe2d0996b1589114"
+    ],
+    "48": [
+     "066dd620871eea6c",
+     "26b95594c525e42c",
+     "566afd2a30b32829",
+     "a01ca983c6318a7a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a84ebd701f62ee0e7aaf0145b9827cd7298c4c1fe5a78ab10fa6d46c7081e610",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-mob-pit",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0e42c8e3f73d6926",
+     "1cbed73879412d13",
+     "88f5f57e903dbcdd",
+     "9299e258ca53ea8a",
+     "9bd8c0fc1e459403",
+     "f2d1904cd183d4ef"
+    ],
+    "24": [
+     "1571193421620177",
+     "443172a1d6e81e6e",
+     "51a932807356d102",
+     "be9150ab1ade9510",
+     "bf99ea7a26a2f2f6",
+     "e3b502e0fa1b1781",
+     "f5be770681aee7b1",
+     "fe1d31257644b39d"
+    ],
+    "32": [
+     "2c7764e1853a6bb7",
+     "30a382dd2cd8d26d",
+     "4f795b47d11aedc2",
+     "8835a28039cc2933",
+     "d2fc4823b3fedc6a",
+     "fed941e5d9d3d7c6"
+    ],
+    "48": [
+     "7ede50beca71132d",
+     "7f7542c950e192bb"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "76c1dd5e1ccff3f99bb0043dad83cdedc2655e558a064840535afd80dfc2bc9b",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-mob-chs",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "415ecf51871329b5",
+     "72db1c5ee9bac3c6",
+     "902c8d0766859428",
+     "9c66891d1b6a06dc"
+    ],
+    "24": [
+     "157974a38c73320c",
+     "1a15217b4c20a374",
+     "1c0f2fdafb267d22",
+     "1d795769dca28f7d",
+     "38f0c07482434116",
+     "4f7097d28657f6eb",
+     "508cd3b8721f1318",
+     "572cf325b5c4c9c5",
+     "6079ef363158c048",
+     "6e5f00a6085ec847",
+     "8e84c20a17bc9254",
+     "96f1788e62435d8f",
+     "9f61e680157656a7",
+     "a25ef24661c9f8ec",
+     "a97d43a29f5c5e02",
+     "ae74920b3bfeff71",
+     "b2336365c8a1d385",
+     "b6a86a0bfde70026",
+     "cabfaf1ce711a21b",
+     "d03cad816eff5f19",
+     "da474a85e5f4bb6e",
+     "daa116bd324bc94c",
+     "eb1af1ea5461ac98",
+     "f5c83293822fc45d"
+    ],
+    "32": [
+     "b29040dafcde85eb"
+    ],
+    "48": [
+     "5a7f2ca3ee32c5f1",
+     "61e1a90d67213258",
+     "85beac459af32d50",
+     "94fbb04275ec2788",
+     "d4212a45bfc38f85",
+     "fb852ae70c91dc33"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a1ea3e31429d6a3e67ba8b0fdb4bdb717580d7b17cf586fcece0a153c8c8ada6",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-mob-rck",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0a6ed7b788797dff",
+     "1dc3192e34401aa1",
+     "3eb35e4ea15a8e49",
+     "b461518ed17452af"
+    ],
+    "24": [
+     "031b4df3ffffedcb",
+     "2c284019e23f5959",
+     "2c99ea4836d89df7",
+     "2e4e7e6eb1a70306",
+     "2fefb1eba03ed042",
+     "4c379ebceae685e7",
+     "5583df16ba6872d6",
+     "6a32dc5a0657a040",
+     "7723929776a9eef0",
+     "8dd8256ac26bba1f",
+     "92c6f3c3770ba312",
+     "9a28c380255dd2e2",
+     "a0eb7cdee31bc744",
+     "a6467937d3266847",
+     "b1f6712850bbf05d",
+     "c4125fd73b8c22ed",
+     "c62bed7eae2da8a7",
+     "cb463c54790bc921",
+     "d6e51a1929d1072b",
+     "d9dae52ab19325f0",
+     "dcadfd6006f430e1",
+     "e29dfbfb014e246e",
+     "ee608bc4f98c7e64",
+     "f8a6e46902b7141c"
+    ],
+    "32": [
+     "831d75523a5c055f"
+    ],
+    "48": [
+     "6d6ad45f801582ec",
+     "9b4776f639173290",
+     "9ddb37a2c8826483",
+     "a11bacc8bd54ace4",
+     "ca091857eae86d65",
+     "daa6615af11bd095"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "feb79bd2aac4b31938be8086a617906dfc9e5ca642f3884e2165cb6319418efc",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-mob-tnt",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "02680e77ebb816f5",
+     "0da200a523b5e36d",
+     "0fe1d382aeb00ae3",
+     "2d43e14c35065461",
+     "32ae0cb081eeb341",
+     "5a0869c6c88f684a",
+     "8e0d51dbab11c88d",
+     "a6bf411a1ed727db",
+     "b879b2f0072eeb52"
+    ],
+    "24": [
+     "93a4bc332fe1e010",
+     "9e8473aca95262de",
+     "dea22d2861523b5c",
+     "f7faeaaabf477dba"
+    ],
+    "32": [
+     "001830a263298b77",
+     "01eedcd16ce2612f",
+     "034dc24b14881c65",
+     "35e655b229950421",
+     "3635fcc6b4d143b7",
+     "56232019783ff7f7",
+     "6a712f117fb5d116",
+     "80139253131383f2",
+     "8054fd3b67fd9613",
+     "806c1b68517829cb",
+     "85df7ac58ab74222",
+     "8c24b127d65b6647",
+     "9692ce0bbe0d599d",
+     "afd418aec01d0065",
+     "b7e31b59d3918074",
+     "d5a908dd756a945d",
+     "da1b452a947daebb",
+     "dbd7662bed50e6e9",
+     "dca370cb9bb13a5f",
+     "e1a9bed8072bb367",
+     "e3b42308b8e1dd73",
+     "e496b4574d3a7e39",
+     "e8c6e903a8b10148",
+     "eb13c634547b4309"
+    ],
+    "48": [
+     "b4e638c71eaf169b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4661881d53883e46b7d04331ca06053574c1872d50e1ee156766de33f0860f8f",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-mob-keg",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "18b412787fd47a1d",
+     "a1760d9c28aa783c",
+     "a6ffb993f49ecf0e",
+     "e1057a013e87c742"
+    ],
+    "24": [
+     "07bfb91756091db6",
+     "10913abac53824cd",
+     "118f5b8e94177132",
+     "146348868e7ff2d7",
+     "2acde4f4aa140a2e",
+     "2c5dbe9ba83930cd",
+     "319001d0b48843a7",
+     "3968442640931fa0",
+     "557065c928bc1898",
+     "59c82743aabeb18e",
+     "5c018826de6ce73d",
+     "6a965537a8eecde6",
+     "730236b8d974bfa9",
+     "8c348921e6f09059",
+     "8edec08cdac83843",
+     "95617a6ffafa2ed9",
+     "96c48cce382a08b2",
+     "a060bdfc8e10ecee",
+     "a744ffaf07179e65",
+     "bda791ae6c12b66d",
+     "d720976495a05152",
+     "f0e0d98245850255"
+    ],
+    "32": [
+     "36595beefa9d91b0"
+    ],
+    "48": [
+     "10a5b1901d8f33d8",
+     "1c11319588a6a788",
+     "2903733fdbeab262",
+     "9d596050c1e07350",
+     "c72e0b0c3ac8a546",
+     "fc144ddbca25519a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0f8a8b5086763eeb66d73c819f18a4d92c16d48958e5af7e83e69716323c22ac",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-mob-cag",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "011d733c923a2276",
+     "0bcb11aff80624d2",
+     "2b0f56d40c5e6605",
+     "38916e815dfa918c",
+     "61fbd9e49f5c460a",
+     "6776e31b288a4e21",
+     "e0ccfd0bad10c76b",
+     "f0da2991c94021b4",
+     "f7466742cccda553"
+    ],
+    "24": [
+     "3011c87ba038cab0",
+     "78377fc8271cce7b",
+     "b2bc6a8b79b3dd3b",
+     "f763354d584521fa"
+    ],
+    "32": [
+     "00a0167a6c0a2576",
+     "019fc23cd8791aee",
+     "0a21d4e1441ef117",
+     "0c148ba6222deafc",
+     "0c2a48245e4d26e0",
+     "43fa084aac74c15f",
+     "4797ad9d89169c45",
+     "4dba8ca2ba357bbb",
+     "5b50493f24293082",
+     "713d9fdf69088e70",
+     "72375dfc1c901f37",
+     "7f872531e947f5f0",
+     "853e0d317634c5d7",
+     "860e25d7da4b4f17",
+     "b6d34df350b17acd",
+     "b98fe3ab5f9d632f",
+     "c085ed48510701e4",
+     "c53bb185b6fb4983",
+     "d132fc37502cc1c6",
+     "df2f087f0adaa39a",
+     "e1eba4580b85447a",
+     "e2b8216fa7bdb92e",
+     "f393a91bddbdd389",
+     "f504b6f23de039b4"
+    ],
+    "48": [
+     "b698488772212c3a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0636e88db6286dfeff3a2f8355950a216e1e3eee892e4097f71a928624362c38",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf01_stable_camp_outpost_craft/wf-w01-mob-bon",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4e6242370065bd8a",
+     "6ee9aa0d225b3845",
+     "76d905d4208fd5bc",
+     "ae275253f8d96798",
+     "c95aa54ab60ee084",
+     "ef13627f17c09f4c"
+    ],
+    "24": [
+     "69116653018a26c8",
+     "724baf791ac55f55",
+     "78fc8533a1387b1b",
+     "b4e1058a8dc992eb",
+     "bd5ba961612f2070",
+     "e2f8a45ee5a00d80",
+     "e6a6e825fb65eb5e",
+     "f908266f91109d96"
+    ],
+    "32": [
+     "02199931c7677b1b",
+     "3ffcfdf03497a59d",
+     "5a2f97fd0966d90b",
+     "7a4506c7346b47de",
+     "afe766e5ea20c08b",
+     "f6b03dcb78d24369"
+    ],
+    "48": [
+     "81d070549fb5cf9f",
+     "e38e9b186b2ca9d4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "77ab45eb906da5d08718ffb835763fe8167ee98c3e7d654bd3a1465735dc477d",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-shr-alt",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "702f662959cd997c",
+     "9ec24e52d2c873ba",
+     "a2c4763fdcd504a8",
+     "b17de00ca3bca97c",
+     "bba534fec4b4f7ad",
+     "c66cd2c5515ce006",
+     "dbac1322e7a2ee44",
+     "ee3ca4a03806d40b",
+     "f9407b2d4638457b"
+    ],
+    "24": [
+     "07fc675758a68e0e",
+     "a70eb1980ee63dc9",
+     "bb7d333d75c4956f",
+     "dcd2426b6c6e1d80"
+    ],
+    "32": [
+     "08147422a1ce90cb",
+     "17d9b27bc226bf42",
+     "1ba67e59c0df3eb6",
+     "1e7ac208b71cc718",
+     "1faba136649b7dbe",
+     "215e4e41d6a84d3d",
+     "390d45adf29465d2",
+     "42602d4fbd89c250",
+     "42c6a3ef7523e44f",
+     "51c031fc9bbab8a4",
+     "5699937babe23090",
+     "5ccf05f00508b3fa",
+     "6d77a6cda4cb97da",
+     "7061eaf0375d5eb3",
+     "7958f852e34a70f5",
+     "7dfa2e478f3e4f67",
+     "8b486eb83fd6165a",
+     "a641c70522271241",
+     "aedc9c13bf5d1f08",
+     "b88ab31408124451",
+     "bde7bd8aa2fa4371",
+     "d8c6a8e99d94f877",
+     "f6595110ccf44005",
+     "f90461f5bf95c407"
+    ],
+    "48": [
+     "bfa08120020960eb"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "19ec671dccb12d859318b3bb2cc98be1af1f24fecb8bff2bf0328bf25da4081e",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-shr-pad",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "41fc8fdb16f17845",
+     "4d41e69e2504cc4c",
+     "90f646646a1e29c8",
+     "97707f3cb5b83322",
+     "b0b74cd39ab2e6a2",
+     "f4ea18ff368f6872"
+    ],
+    "24": [
+     "4990554ad297e66a",
+     "75f8c7514061c8a5",
+     "843f5b51e7da72ee",
+     "aac1e96c3d80cb27",
+     "b5e9dbbb87493799",
+     "c34bd25ebe729ce7",
+     "d15efc265aa4d2f1",
+     "eaeca701196292e3"
+    ],
+    "32": [
+     "059d614980695d87",
+     "690c856082289f0f",
+     "aa6f67623dc64df3",
+     "b453214810646f6b",
+     "b4e41bdcbecc1db9",
+     "fa023c255f982b41"
+    ],
+    "48": [
+     "5a8d438a7002997b",
+     "86628e0d7241eb69"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "21871b1a59669df4c85e6ad6377b97dabd9cf70674832f32fdb4247b75bc88d6",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-shr-obl",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "1d91549ac007e57b",
+     "60e3210e52f8f151",
+     "627108f28b13dcca",
+     "694d311da8853857",
+     "6d4ea7d4184d7419",
+     "bd542a1203e9e84e",
+     "e22c53f2a6f8c7be",
+     "fa61a4e232d9bd9f"
+    ],
+    "24": [
+     "02e8f623a4c3c677",
+     "094b40f69f29f847",
+     "1313c73cfc8ff542",
+     "293d6e60a44985da",
+     "37064251ad63af4f",
+     "41412a0a090e5808",
+     "4de4b195b5892cf7",
+     "55f47489ceb031ed",
+     "57376ec2431cc895",
+     "5cde586b56bd7b86",
+     "67122d78fd0c98f3",
+     "6f75963ed8822ca8",
+     "73d41e9a941de163",
+     "826ec38aa64580ce",
+     "87f232ec12dff15e",
+     "a82d7042b8c4daa6",
+     "a908b3d15d1b1f01",
+     "b768d0fa3f21e81f",
+     "b830ae2ced865d73",
+     "bdaba7d5c4a1cd67",
+     "c39a4a6c1257243b",
+     "cb97a6a188f4ad10",
+     "daa13bbfabf0c7dd",
+     "dbb3529a1c5a6736",
+     "e17cc88d27d91def",
+     "ec61dccdaf87f1ad",
+     "f3a71b22a5a0a9f0",
+     "fb6cd1a23771f5ea",
+     "fb74a6f2f0867394",
+     "fe907777ac037743"
+    ],
+    "32": [
+     "2c9849500b700151",
+     "5bc1ed740c34e82f"
+    ],
+    "48": [
+     "0efb580cc4d7ce1a",
+     "27a7e24f420c536d",
+     "33c85dd66cb15ab0",
+     "64cc15ec531ba38a",
+     "65679f17f76dfb83",
+     "657ac558a3f26135",
+     "66ddf8b8ec9cc466",
+     "8263d7899f351b5d",
+     "88f78f0290ee3b0d",
+     "a2e27c0356167818",
+     "b0843e9b9500350a",
+     "d1a0ca41282ac827"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5f052d40618d1a53a2725a1f44c7e48604154c6039c890c214f0c4d28d891b61",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-shr-st",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "2b2a20806850fc7e",
+     "4eb8d41947d789a5",
+     "af7cad174cbf9e6d",
+     "d95f7cdd38f32f5d",
+     "edceb7ab8dbf073b",
+     "f862f6bb4beefeae"
+    ],
+    "24": [
+     "0108ef2303ef7ff2",
+     "256bd06335069069",
+     "6f12e5cbeed2c91d",
+     "7262b311f22c671f",
+     "8e8a7d27474a5c82",
+     "9084df98d627dad2",
+     "9ac6321097d88b24",
+     "ad9c47b893a972d1",
+     "b2ebaeedbd1c6d07",
+     "c0ededad7f858a9a",
+     "efd4e4947f3d3f58",
+     "f178201c8ca3713e"
+    ],
+    "32": [
+     "4b80d0c271e6810b",
+     "4c87a8cd85e01e55",
+     "52c4737e9ce50ad3",
+     "838bcdf30b3ab459"
+    ],
+    "48": [
+     "58f05a671662fee5",
+     "b59c0539a10bd0af",
+     "e30e9c1e7afb1663"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "50209df3147e4b8355f4a29fbc8e9d0e3f5cdd970f87000f5c795e650ca14d3f",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-shr-arc",
+   "width": 64,
+   "height": 64,
+   "cells": {
+    "16": [
+     "04e45b7cc1c3e2c2",
+     "14486cd2f9b2a6d8",
+     "1955e4d36294117a",
+     "2850e044223740be",
+     "3bac3183a3655265",
+     "5608872e226cb0fe",
+     "591eba90c2a17df7",
+     "5d2362bbc93999ad",
+     "7ffec210f1738884",
+     "800cc4958a651cdc",
+     "9139fa131c7ce94c",
+     "9b86e91dd132e7b1",
+     "b532fa306b9c7d8d",
+     "be4910e03e5d057c",
+     "c40f857dd2830d7e",
+     "cc009636c00a5d11"
+    ],
+    "24": [
+     "086c0858b75a2552",
+     "108c41d3a1708fa2",
+     "11ce894e530267c6",
+     "14c222acd96c35ff",
+     "1685882b7230216d",
+     "1a78f9e8adc2f5f7",
+     "1ae079a568415e1f",
+     "2c950634332281cc",
+     "2cd51d2ad49e75be",
+     "34537fa192a986f7",
+     "3b7e05f7b1a04888",
+     "3ee72f9ced1b6989",
+     "485db11b21737da5",
+     "4e3347d28dfefccd",
+     "558cb51f3a2ca764",
+     "58e8f4a205407fa2",
+     "5cd20af22ba1b433",
+     "5fa49d67244017cb",
+     "5fcf147fb9e2fc53",
+     "62eb2dff98e3514e",
+     "68e11f27180dcc6e",
+     "6aa97677b486df1f",
+     "706e35d97a7e1467",
+     "7bc54667fc09c63b",
+     "7c5eb07517b96bc4",
+     "7ff79e050152ea8b",
+     "83a66e2da7a649f9",
+     "83eb3fdb11bc9dfa",
+     "85849f7f6dc011fb",
+     "92723734235ad2fd",
+     "99eaa7fdba1668f8",
+     "9b8d889638cbd466",
+     "9bca79cd536a65ee",
+     "9d6efd8cf1069d63",
+     "aab233ced67f1e65",
+     "ab21af467b81beb1",
+     "ac7427d7cd3f119d",
+     "b8b03f6b1c0f90e8",
+     "bb78f8df2f377099",
+     "bd1e0f7cda1c87fc",
+     "c2d723d3e8534034",
+     "c617d8a2ac2b79c5",
+     "cf7e6ca8f5e6db47",
+     "d4071060a7e67888",
+     "d4831bfe19b10d3a",
+     "d983726954771a1b",
+     "dc9887e3ba21eb6c",
+     "e0076ce4408f5d41",
+     "e43efd5b32c6f4a7",
+     "e4c2a7158c5dc1f2",
+     "e88a1590f5a752c8",
+     "eb187b766a7827bb",
+     "f04f5890f808dd21",
+     "fe36710c234a60a8"
+    ],
+    "32": [
+     "3c5de52c6671c4a7",
+     "7fb6a14d99b56108",
+     "a48f815a02e02012",
+     "e25db5c1a95c1900"
+    ],
+    "48": [
+     "01bbe4d98e98f0a7",
+     "01d1495c305360b2",
+     "11d6f332f1fe78fd",
+     "1850b7a587dedb17",
+     "1bceb1ed4a7481fc",
+     "1d9b63383354fc21",
+     "1df8c74343aa171e",
+     "3e00ca87e7046066",
+     "51e5bb8c3e4cb4cc",
+     "6bbfc7265e08e841",
+     "78c904f200c8e9ea",
+     "93317683c4484677",
+     "9396d8da65127dea",
+     "9c1fb9d22b4a4298",
+     "ad1be613d6c21d61",
+     "b4913f42abdd2ee4",
+     "c24b0a5538c6b502",
+     "cb000e330cbbbd4b",
+     "ce2f248b8eac8910",
+     "e6ba64074a19c790",
+     "e8c4ae1902c8959c",
+     "ee7c0723a3794752",
+     "f43e3a9af28faebc",
+     "fd0784576e122948"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ef9ded1be92923e7de23322cb884e8e5c2526981883b0570b9d6a1c549f1e7ec",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-shr-brz",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "5282f9d093a62383",
+     "81af79b4808fbe65",
+     "a5dada298e8046b0",
+     "d7df7ad27bc0e2d1"
+    ],
+    "24": [
+     "0954582873502434",
+     "11c0781a1ad3b66a",
+     "17be0b5902cb4af7",
+     "2554ec81630e496f",
+     "3917abb7131c6655",
+     "510d728f5595c5a4",
+     "66c96bffe33ba738",
+     "6ada5c1b71d3d780",
+     "6ce574e19d945de9",
+     "77afd3d22cce9975",
+     "7d96bfdee87fff15",
+     "8199bf7c1bc89230",
+     "a0cb76167bb0488e",
+     "ae8a02432ff21c4d",
+     "b3250191873388b0",
+     "c9190852aee6a05a",
+     "e6dad58b036a9888",
+     "e88e8e169cb5854d",
+     "f448c8e400d77aa3",
+     "f6ed84f3de872d67",
+     "f75215bfc11a3c3e",
+     "f8e1eec12e335ed8"
+    ],
+    "32": [
+     "1e9ef0e7a3ec7e1f"
+    ],
+    "48": [
+     "7a37d86a35030f86",
+     "85868e6b4f9a6437",
+     "c435601913006a58",
+     "c7ac351b4a09b14d",
+     "d917e23d4003bacc",
+     "dc2601f8011e6e54"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3009453ec23cee15326b59ce2e8dc0f4668d88fdad106c597197ad38dd31ecc0",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-shr-orb",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "055ac7e15a2ffaf5",
+     "af40919106b0d7b3",
+     "d3f6ec766ae3f2ac",
+     "dacbd65739a55b02"
+    ],
+    "24": [
+     "025e1ccc19133a7d",
+     "15a279d245b901bc",
+     "16174839d377017b",
+     "1e59c9d6130fbcf9",
+     "25125b7879019d52",
+     "2a43cca0537d9809",
+     "2da046c5e32dfd86",
+     "4b47b12aef88432b",
+     "572f321f1a8742eb",
+     "5fe53fae1535b2f9",
+     "6656ef8efdcc9cbc",
+     "673a1e3605f8d17c",
+     "696d237bfc8294f8",
+     "722a7b1b69909295",
+     "7278abeb664f35cc",
+     "7438a0ac5d8fc7e7",
+     "796ca08e0a92314b",
+     "7d1b3c8f54f1aac0",
+     "842ebec1a1cb6003",
+     "8b93e19f24d88ed6",
+     "bbdef723bb7d434a",
+     "de5cb33566a92dba"
+    ],
+    "32": [
+     "737f5aba30cbebd2"
+    ],
+    "48": [
+     "0283b8abd2e4eb86",
+     "39d05000e4a9d8f0",
+     "b65176d955ad59b9",
+     "bbd2fffb0e550cc0",
+     "d2ab163c6f62af53",
+     "fb96aa23081ac71b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "505f00f84a673c97deda9a309fc18251f27bd03d8c48402b93d75911738c5076",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-shr-pil",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "182753076f9e51e1",
+     "6d1857c9d41ab5c8",
+     "707df152540638bc",
+     "9cea7d49754e624d",
+     "af5bf64caa0f7ae8",
+     "cbd6e7c3cb00ae73"
+    ],
+    "24": [
+     "6053e808f39c12cd",
+     "6ccc88920eb58037",
+     "6f951f5afdd25a37",
+     "7b62ed84cf13abaf",
+     "7e8d4174004821a1",
+     "807937837dee9bf4",
+     "95241d0d6e2888b0",
+     "9e50dae1dd27086f",
+     "d0cea9a4a62ccff1",
+     "e1b3f868e24ae915",
+     "f63f49b01b2f05dd"
+    ],
+    "32": [
+     "63d4e3db0407609a",
+     "8ac7dbe9e7229cf1",
+     "d99b3105504e8343",
+     "dfe176e4d0375faa"
+    ],
+    "48": [
+     "014c7083d8b874c2",
+     "6c72063d49fa960b",
+     "76791369348227b8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e7794c2ea3fe164243a9b331a4ab1cc7e5c1607f1983bd6be5a00278e4e00ef7",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-shr-stl",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "3794275548f50ae5",
+     "8aa3570c4a6e565e",
+     "8c30026eac726e8e",
+     "d0149267d4276040",
+     "da1693584e3d0433",
+     "ed09a303b4c28b75"
+    ],
+    "24": [
+     "2fe7e2ba608ff553",
+     "304f6708f689d1c7",
+     "3b36b97cbd7f152c",
+     "401c6accdb2c68fb",
+     "4879f68031c91181",
+     "6b60e25e2a7bd2e9",
+     "a29192fe5ac3a152",
+     "aa8d5a21406fdc65",
+     "c2d347d7c3273eb1",
+     "c4cacf21d9cc8315",
+     "d7a2a834aaff995a",
+     "ed4714fe0ee36f2e"
+    ],
+    "32": [
+     "17fe0106a386752b",
+     "496effe33c191357",
+     "6e72573e2b4dc0a8",
+     "cf72e98fd340da92"
+    ],
+    "48": [
+     "0229ce4ee0569282",
+     "68ade50da6c2a595",
+     "7f6c2542893e6b5e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4122b30a81bf808b85e6224d3ea321ffcc5c5355fa55efe6ab03bb768de3a104",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-shr-sig",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "007335019b729bc7",
+     "423d59de5ddb3719",
+     "493c935e24e33535",
+     "77e4bcca1ad871b9",
+     "814dafea95f72c32",
+     "9cd21f2e09de14ed",
+     "b8e8fb0b0cb5fbcc",
+     "bc817a38cf672dc8",
+     "cb5928ecd0b28f50"
+    ],
+    "24": [
+     "29161dde6324f284",
+     "3ac3ac71aea2f67c",
+     "874de2750ff6badb",
+     "dedb059dcafe2c3e"
+    ],
+    "32": [
+     "004b976e32c7f3d7",
+     "04422532aaffcf01",
+     "0eae6cbb58e7f32f",
+     "1dc1e3bfbc826a9d",
+     "3fce002213c472fc",
+     "41b6082a60b895fc",
+     "42e44a08599c0879",
+     "48b7f2b81ec76658",
+     "51e17822775258e9",
+     "57b5c85fe354a6ec",
+     "5dcd0d26f3b76ba7",
+     "775ac126cc05360c",
+     "7967bd8e3a7afe2e",
+     "79f0b9200732b748",
+     "82bcdc5b91463011",
+     "881dc7e691c94824",
+     "9647bceb9fe7aa75",
+     "9ba3f38da77d4bf4",
+     "b312865a2fb588ef",
+     "c3390292b2ad3208",
+     "c3429ae55dd665ff",
+     "c588586ec07fec42",
+     "d98f6aacf827ba51",
+     "df19e252dc0a93cb"
+    ],
+    "48": [
+     "066bbf2597f38ece"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "04bac7a834b587314ead731bad6a605d6be44c1ebbc3232c630842e4422061fe",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-run-wal",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "28a830095760f66c",
+     "4f705dccbce5f3c6",
+     "5ca311054f79a722",
+     "8df60190bfa6b08d",
+     "97d43a0597a1a4c4",
+     "bc5367dc0daa332d",
+     "c9a52b150ffa30da",
+     "ccd8932d4c80c134",
+     "cf99beee5a4ae066",
+     "df9972a410e5ad3d",
+     "ecba5c7468f76a47"
+    ],
+    "24": [
+     "16e10cdc5504afb0",
+     "21ba0c7c95309691",
+     "238e916233f83932",
+     "29da36cda242e224",
+     "329c4595935494c0",
+     "57c45538bd7e1ecd",
+     "834980954e3ceebf",
+     "8ed21f6d64955a55",
+     "96f85406852e6da6",
+     "a6fc643e49dbbf42",
+     "af0b461f4001cc6a",
+     "c436c220ef83a9b2",
+     "cbf60788c98a6495",
+     "cf202fade0a6c665",
+     "d6203638d42cc761",
+     "dc29ec8cebfdc74a",
+     "eacd5a3678c2baf0",
+     "ffb657ff7ba29e4b"
+    ],
+    "32": [
+     "4087a6659ad4a271",
+     "43a7605af4d3bd86",
+     "589f7782ffd007d5",
+     "75c32f23af822c78",
+     "7c4430692fe8c6b9",
+     "a389294e291c1d2a",
+     "af939556985675a3",
+     "cf07e65dd2498f81"
+    ],
+    "48": [
+     "3156240c0a8c1c42",
+     "78fd63f350f32407",
+     "bbacb50ddcddb700",
+     "dfe1ce68eecb5e5b",
+     "ed0dc2eb74ee6cb8",
+     "ef160fce6aa92f79"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "cf7d701b84d75af5e749e093e4ec127b0f313557838c2c22709001b74084e362",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-run-gdn",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "4e5907a1c45e8552",
+     "516abcf4586bcc15",
+     "7ba6f0e806e0f4f8",
+     "a9681faa464685bf",
+     "be39b06276221e1a",
+     "c6a94d68628e8f04",
+     "d3bd795d296b5bbe",
+     "fca4b0ccd537a7ab"
+    ],
+    "24": [
+     "0d7c4a0f2ef6e223",
+     "21dc79c72b22800e",
+     "b288b424825f77e2",
+     "bfeaff7d9141155b"
+    ],
+    "32": [
+     "0856def751f26bd5",
+     "11b613a58d95beae",
+     "12df2d9de4ff0360",
+     "1e11a8bc5865a0f5",
+     "20e5c28a158ec6fc",
+     "229491e52c02f368",
+     "2c4239679681596d",
+     "2eb9a89a438be458",
+     "37a99f90f8e46a77",
+     "39b44454408c6f6a",
+     "402f778476ff1823",
+     "4166279d7193c11b",
+     "41a86ebe7479c9e2",
+     "453ff0b5bd456587",
+     "6b0aaa69ae0597b1",
+     "6cff7c7831f499c3",
+     "81474164bee234b5",
+     "c3a70a547df2b902",
+     "c45f4b1c3a82c4f7",
+     "c50d26c8a3628f56",
+     "e52eba74d1393a16",
+     "edda256796072051",
+     "f85d2ddad0e99639"
+    ],
+    "48": [
+     "50fcf1dab8302871"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5c5178eecaab8c193feca236c986be39c5319905b0d20bb8eb1944cbc2a27091",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-run-fnt",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "00c238807fc21734",
+     "157005f72483274b",
+     "369bef7e9366b722",
+     "58eed87d55900316",
+     "7cb1a366123e9bb2",
+     "b47d61f0c5c27900",
+     "ce034c2afca5c332",
+     "e21f2aa08ba8d292",
+     "e639b1ffdb425903"
+    ],
+    "24": [
+     "05c60bd6a649a9ae",
+     "15cda7d737c57a5e",
+     "299316086642eaf1",
+     "acd5635eed639c53"
+    ],
+    "32": [
+     "083cb9fe331a9ae2",
+     "09dc27f8f74c43e9",
+     "0a2dd0dc8f9b6a67",
+     "18e7e2735aab3a54",
+     "23c8abe92f933b27",
+     "2826ca48d72c3855",
+     "3f2d2cf6cf182a56",
+     "45c7b8f1a4b2cec7",
+     "50e06d3a7179380b",
+     "5e3b3bf5885e8369",
+     "69613a9f2055e0b2",
+     "7aedaca12ad5e4c4",
+     "7f4b87d2097df0f2",
+     "8372eba6b7ea4e61",
+     "91c13bf39784639b",
+     "9c2744d150000afd",
+     "a052993bacb452e1",
+     "b0f0b14534f68e26",
+     "d330800c01283dc7",
+     "d580dab0ee46b5af",
+     "e66247f0f1a4eb47",
+     "eab9bbb04ec305a5",
+     "ed3d7eac0e1bafd4",
+     "fbb67ba9f185bb4a"
+    ],
+    "48": [
+     "b50430976416c73d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "dcbb0e066eada72c82de807796ccadd73b2e9a928391bb9a86ecf7dffff22f93",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-run-kng",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "0b38f90f82ffac66",
+     "1df359528ff6898d",
+     "92d9e5de5d9a366d",
+     "c6180401885121ab",
+     "cb75c7bb39ba0862",
+     "db5d752b3b6da663",
+     "e20472cc8581d53e",
+     "f5bb2d4bdb931b25"
+    ],
+    "24": [
+     "03152b767000c9aa",
+     "192854008898740e",
+     "19a10d814fdeaf72",
+     "39d5107c5e16a36f",
+     "3e129b062c634700",
+     "45c7cf1f15097f18",
+     "4c1e8e0971c76a02",
+     "4dc597fea95fe6c8",
+     "5bc9acd40bda017d",
+     "629c7f1dcd3658b7",
+     "62f3201a7d5ba90c",
+     "64279096d2a0dca8",
+     "6741fc170b80e3c1",
+     "68151fd35df59903",
+     "6df602b988d7311d",
+     "70bc10195eab7c96",
+     "7eec4e3e4eabf204",
+     "819d9dbe6f41e568",
+     "8fbbc33e0cc5b14b",
+     "a4c0f3bf946fb90f",
+     "a6d550eb368d5f31",
+     "ad9035dd5f077f5c",
+     "b7bea76d14b3df3b",
+     "cecc9c06f94caed1",
+     "cf4a03eaaa96d702",
+     "d9db07492700ffa7",
+     "db298da780cf4ac5",
+     "e3c4e6af4f620bea",
+     "e447482cdb0a53d8",
+     "e5382a71742c7fe3",
+     "e9e59ea8b16d06dd",
+     "f1f0d91c6312d0cc",
+     "f9ee7d90c78f65c3"
+    ],
+    "32": [
+     "1cc60d2294baeda6",
+     "a10b70945b653fe8"
+    ],
+    "48": [
+     "11510475c7a64153",
+     "1e04678a8021d03c",
+     "1e3747c5f7be521a",
+     "1f6d20d889a94a9d",
+     "2adf233ed8767ecb",
+     "4fccf974f2007a1e",
+     "59d4b98a05a6b24b",
+     "66ab33dbfa84569b",
+     "839b700acd30110e",
+     "9589502f23707afc",
+     "d5f811dae1ff1adb",
+     "e128702d50cc0545"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "574d9decdb7ce1b101012e5af2a005fd2d5e84679e187f15449ab5ee2be919b5",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-run-brg",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "07c898b1027a515a",
+     "08616ce8680e58b1",
+     "393f94412c3b319e",
+     "67f63025ddf5f478",
+     "6ac6fe28e90205d5",
+     "ebe8d489a5696c96",
+     "ff24a8706c55a948"
+    ],
+    "24": [
+     "0954775ab879ce75",
+     "0c13acf15b948134",
+     "0e64dc5b07b7c183",
+     "118cf2b19b5102ba",
+     "119f3b034fe88e08",
+     "1ae4bbad92451d4d",
+     "1d64ea8c3a97b9f9",
+     "214977130e29b7fb",
+     "28cfd33cc5b11902",
+     "2e7811a36002d060",
+     "2efbda94895b472b",
+     "30e53a5a6e225719",
+     "377a71cc0c4acbbf",
+     "3bee460463e55d51",
+     "413ae52ecd515878",
+     "4745238701b42e37",
+     "4fa367677fd2c47f",
+     "5a5f406ae25b2d55",
+     "673109999e2175c9",
+     "6c06259b6deaa740",
+     "6f4b5e5a039edf84",
+     "8d63421ea3ca1872",
+     "8e1ce7ffb38b850d",
+     "9bf8e1389cc5558a",
+     "9ceeb1b094850ed0",
+     "9ef5ce12e5f92b9b",
+     "aedde03175678e4e",
+     "b973a096d2d71a5b",
+     "d61b59d21062f44b",
+     "e1b6a64cfde9fd59",
+     "e3ce3b0459de787f",
+     "eb0673b071e5744d",
+     "eec36f31fb557d05",
+     "f4b652637f2d09c0"
+    ],
+    "32": [
+     "44d4127509de24d7",
+     "4f6a456bf200ba43"
+    ],
+    "48": [
+     "025a39ba4b5d07c6",
+     "094ed0faff5d017b",
+     "0bdc518b2c4dc02a",
+     "2ed1524cd9e113ff",
+     "3fc5c2abdfe4f360",
+     "5dd2b2349e21322f",
+     "bc7f560fd9bb91b2",
+     "bc9c620dc1d46263",
+     "c420504698dd0289",
+     "d239e98b2bf03a74",
+     "d9248904aff95152",
+     "ff49173eb16e65ae"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a1e9a8a27734b683b4764a88fdd92726038e81e2952a6df84859547c1c956e96",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-run-swd",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "4248e77fc9995e53",
+     "858c021a7f9f9b75",
+     "a0a352d1e8679253",
+     "a85ca43668ae135c",
+     "bd4a872dd9e28eed",
+     "da39acb979904842"
+    ],
+    "24": [
+     "0de868bcd3b925a7",
+     "14e7dd1b079dcecf",
+     "24a9a17509557deb",
+     "310478349f9e4763",
+     "33219e92cd230ee8",
+     "590225f05db496a5",
+     "816f581e55f33496",
+     "a2b3e476b9f38b29",
+     "e0cf66ecd6679676",
+     "fd9780758a1a43ea"
+    ],
+    "32": [
+     "437e0ba9cd8126f4",
+     "823ee5d30e3ba224",
+     "87e5c13463e561e7",
+     "c8a80af1718de345"
+    ],
+    "48": [
+     "4e18e3acc3465ba5",
+     "e19a0cae5040cfa7",
+     "f3f0f46334158e93"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f79d00d14bec4d6b323a70b8c068e77e0b3fc555664cc82f1226ee456f10590b",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-run-bel",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "59dbb79fe97f7fd4",
+     "b5bf29c7811f3433",
+     "ef2c48dd2ba30be0",
+     "faa7a820a5647f3c"
+    ],
+    "24": [
+     "16b977c751c38e3b",
+     "29b890f05f82d931",
+     "2d0c028d25e8d3bc",
+     "2ec52e786973138b",
+     "377190e6f3c21b29",
+     "3c810cf2d33c8027",
+     "46fe326768f5673a",
+     "55275e08d7f0a246",
+     "55a0feda6a862117",
+     "628de635c8cd3c0e",
+     "6ab860821dadf2a7",
+     "73466284d2d7cfa4",
+     "7fb4fe16aef823d6",
+     "8b102b1320a34940",
+     "abd0b4257e21d334",
+     "b9624213f1262e98",
+     "c07acfd48f5ca61f",
+     "c748a7e01d9e8e1d",
+     "d750d1dcc88e5be8",
+     "e6df81d4f4574b56",
+     "fa20f05ad78e713b",
+     "faa9a9b1d9d0c997"
+    ],
+    "32": [
+     "3e96f94d18bc847e"
+    ],
+    "48": [
+     "227db0949e179631",
+     "64c9afb27e73c3db",
+     "72f5795b7f56d05b",
+     "ef3344d9b992f317",
+     "f18118048e708110",
+     "f46a748e5668c69a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d4c7ddf5c402946aa6d61ca6c6a7aef20c8f912d68c9b674fdc32dc52b6fa003",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-run-wgn",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "076913ff29597d67",
+     "2e32f16c3242a3ee",
+     "490e0a43ba0fe1b1",
+     "ae6d7120cf313329",
+     "c7fa58901b8d92ff",
+     "f5abc2bbddca3152"
+    ],
+    "24": [
+     "0098a3dce9205f25",
+     "069b86b73fde00c8",
+     "55c2e391bd3a688c",
+     "5c15bc44dd965e74",
+     "d38e0ac5463f9dea",
+     "eb4d482f34a3be97",
+     "f32055067929e263"
+    ],
+    "32": [
+     "07c7280c29259b87",
+     "1f1000d58c6c7028",
+     "32abb23fd2fe582e",
+     "51f69e7d24a9aa02",
+     "73b2227b9e3bc104",
+     "f5494713f68a6f6d"
+    ],
+    "48": [
+     "15466f1ea91dd3c9",
+     "254a25d496ebabc5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0c4689425a0fd8bc04137fdd27b7e7c4ad1cf0781ccea33db27fc73bcd752bfd",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-run-bnc",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "062e6604decebfac",
+     "0d715bb85c852bd6",
+     "3927fc35ddd64eea",
+     "743f30a1f90545d9",
+     "96815f63c1f5059c",
+     "97e2be8bbc6611b7"
+    ],
+    "24": [
+     "31b866add2141219",
+     "54ac9e970894931c",
+     "58d90bcece2a28c9",
+     "65cc8723814d6df2",
+     "86b8c7769a4173dd",
+     "b6ce36614087d908",
+     "cc0f60ff3f4ab1be",
+     "d01a827af6c2c2ab"
+    ],
+    "32": [
+     "1f98175ab5c144d4",
+     "5bb349524b952efa",
+     "79841c23284f8811",
+     "9dd7289d88f9258b",
+     "c8557054cbc78984",
+     "cec1d9ebc6ac3a4f"
+    ],
+    "48": [
+     "4fbfe7546927c92f",
+     "8a8c6012f7ae983d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ad644db9bc2f382209951ca0789152f0c6ef5342e6d952731852b4c8c45a8941",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-run-til",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "41ba9aa9b65b2151",
+     "4b596b7b37a6c09b",
+     "7d90500a660fbbf9",
+     "8ab0adf32659d7d3",
+     "999fe62639d00430",
+     "dce00e504900b26d"
+    ],
+    "24": [
+     "3cc959ce50a1f660",
+     "3e3113313663def3",
+     "6b8e30022016a2c2",
+     "a89024890c869fae",
+     "ca77e8223dfe530f",
+     "d23604b4fe4b01ea",
+     "f36ccfa563e609b0",
+     "fe82c5a899f5e7d5"
+    ],
+    "32": [
+     "203de58deb9b6806",
+     "452ab7e181e360f6",
+     "5545add08db8b5ac",
+     "c6dc9d4096756740",
+     "d371b5e8a32f0b14",
+     "dc86d4b7d4651965"
+    ],
+    "48": [
+     "1b6671d84e363a1e",
+     "e334e58a6a21266a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c16e4fb6e6570afe7ae760b1da04b71fe21e58b4092c09f40b195157f30cfefc",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-flr-red",
+   "width": 64,
+   "height": 64,
+   "cells": {
+    "16": [
+     "467130c706dbce4c",
+     "6603072ed6283208",
+     "6cc417bf81519da1",
+     "811d47e959d1ee72",
+     "a3964b589ef099ab",
+     "aa820a95c19dccf8",
+     "b0cf51f507f7fcd4",
+     "b25cddb5e9f381ce",
+     "b5545d74bece39d5",
+     "b96961c82d9ebe1e",
+     "bef265c4dcc31c98",
+     "ed6e1ebd7c9f5405",
+     "ee0d52cfbf6a4b8c",
+     "fe50dd2191b624ad",
+     "feff6617afd35e54"
+    ],
+    "24": [
+     "02249eafa3790c6d",
+     "04861b13eef46a4c",
+     "0df1b9055f748ee1",
+     "0f88e11f88af60fd",
+     "11eed4e13b400a6e",
+     "191c3aed9e68c543",
+     "218aff2054342409",
+     "23a760e0f0922256",
+     "24e0b7ce01191a56",
+     "2bcd25746f417bf2",
+     "2daebaa3c3a6cbc8",
+     "389244fe6847f73b",
+     "3f5ec771342bceee",
+     "491f42b6821f84ce",
+     "51392fa17368121d",
+     "569bbf353dd73a1d",
+     "60b28e93a516ec43",
+     "659c0036e64fac5d",
+     "6a76cd96a2cf4016",
+     "6ac9cd2f4703ffdb",
+     "6cf83ab7ccf0ec12",
+     "72e53d3eb83252ab",
+     "7511a75acaf94d0f",
+     "7ecc6cd637cf14d4",
+     "8021198c677bd6e1",
+     "90ce1792e0abfe0c",
+     "90e035a70d0bd983",
+     "91847fdb4427bdd2",
+     "921ac424667d42b3",
+     "a0f332db1f8e3855",
+     "ab0630b7cda400cf",
+     "aced4462ed9cdb77",
+     "b0c07e6a9b58a6e1",
+     "b11ddf0c2c5c0ca4",
+     "b2afb2284eb99549",
+     "b576155bd4ac7ea0",
+     "b5fd27fb8973ad8f",
+     "b8366b8428e22a5d",
+     "c63350839349d077",
+     "c78febb3b6d9feee",
+     "c82de6c8be7b05ff",
+     "d28132ae0454379d",
+     "d368600b079864e3",
+     "dd2044f671087ef5",
+     "ddfa3529364da32f",
+     "dfddd682914aa940",
+     "e7c0be6c38dd465d",
+     "eafa6da8259d4f86",
+     "ecf4a7f85d4cd929",
+     "f000ada0f3387d05",
+     "f7086f64c9596c65",
+     "f8e208f68736b291",
+     "fed23f3c3a2a9804"
+    ],
+    "32": [
+     "11b5e0650005f0e4",
+     "91478216e40c1c0a",
+     "dace1736d826c0b6",
+     "e16b0f845252cd4e"
+    ],
+    "48": [
+     "064bafac76ce2cfb",
+     "0a44f333c51ab5f0",
+     "100cfec05cecae56",
+     "11f70f0cd56a3800",
+     "427ad51bea8ecd16",
+     "5163793da5f584e4",
+     "5d1f614d80026010",
+     "5f30f490a033d619",
+     "6b902641e129a436",
+     "7b6f7402a92759df",
+     "819b065dc9715625",
+     "9a7a25f38c7d747a",
+     "a9c0b801780cd0ab",
+     "aa2c0969edc75d75",
+     "c2df6b2d8c4166d0",
+     "da83c911d345c4ac",
+     "e6fe36840b473beb",
+     "ebdfa3ff2e6921ac",
+     "f0591d697a0ed79d",
+     "f2aee4e40c5eb6bc",
+     "f444167612b8bfbf",
+     "f80783a4a90d82ec",
+     "ff087cd2b6266704"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "395bca58d3824e616d0e83c8085b64386f33ba9040d911071743606cfd163760",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-flr-gld",
+   "width": 64,
+   "height": 64,
+   "cells": {
+    "16": [
+     "080303e5ccc8b2bb",
+     "1202a1b03b402c4b",
+     "4ab8dace43b5a3ed",
+     "4f6cf5d9a50c7003",
+     "56e7f54840ee72b0",
+     "6b76f4f51cb40f67",
+     "8206419f738b3838",
+     "83d7c7606efe1fe4",
+     "9bc81ad0f0ef5af0",
+     "a1bf98406d7bb107",
+     "acb888c0091ba66b",
+     "b9b9a39c93b4750c",
+     "d3447f1ba5d40f1a",
+     "fc40d8988fae7be5"
+    ],
+    "24": [
+     "01f9b1c2651d0c3d",
+     "06d686df48e8d8dd",
+     "096c30e32b0a87c8",
+     "0c632c0ede90475b",
+     "10371f547613f8e5",
+     "14a41b96b9bdc66d",
+     "14cac7801ca75bf5",
+     "1948015798fa1596",
+     "198c7e5236d16329",
+     "19fcebade4860563",
+     "1e3798c8ec8ba057",
+     "21a51f302f9e7893",
+     "232f56ea01f4e8a6",
+     "2545463ffbe1393f",
+     "2f469d0563380713",
+     "31fa3eac977bbaf0",
+     "3881487d08bd375d",
+     "3bcd7a41e7dd01dd",
+     "44a5c4e677913c03",
+     "46f58560a9555952",
+     "4885ef363f25a7f7",
+     "520c149f7e77a51f",
+     "54b84239dad5b2d8",
+     "57a21517fdcbb23c",
+     "5ab8bd17824d071c",
+     "65ce1e1355986982",
+     "65f3feafd19cfa83",
+     "668e966b3ee040b3",
+     "697c18d9fdb7dcd5",
+     "6c57a5e2c7f7c428",
+     "7fb8efc8d7f81167",
+     "96e8c9124511d443",
+     "98617fb3f41b7820",
+     "9861b16f8877d83e",
+     "9bf762257106c5ea",
+     "9f30bcc313c554ee",
+     "a640464f3f6ea671",
+     "a6f37627766a440f",
+     "adff921d40a1400e",
+     "b72f344312237b1c",
+     "bb46f6b79047eaee",
+     "c17b5dbe175e92b4",
+     "c27c7117c44b530a",
+     "c6e78b58abe74c60",
+     "ce90501a03f38fc3",
+     "e5f074295c6e6f1f",
+     "e8857221ae8d3539",
+     "e8cd18ff91c0392c",
+     "efed2662967998fa",
+     "f74261fda76eb183",
+     "fa4c777762de9264"
+    ],
+    "32": [
+     "2039a1818cce1210",
+     "3ae51616a87d3f0d",
+     "3e6c0f77ad7d1dbd",
+     "e3a68771210a8306"
+    ],
+    "48": [
+     "013c642ac622037d",
+     "01e5cdc3092e5d73",
+     "271f8a60d4eab907",
+     "2d4de9dd8e7b063b",
+     "314341372da2ff76",
+     "3e027be8f50388f3",
+     "51ac79b23befee73",
+     "5888a86ceda82d7c",
+     "70a36ca74b281523",
+     "75aad87047919cc2",
+     "7c3f4a4eeaebe053",
+     "84fe518d599e4cc9",
+     "8f7f6c47985efce3",
+     "949eba1d5a20334b",
+     "9f179ec39eeb3363",
+     "a8dcff9ce0e3d06b",
+     "a9a01835c053bd1f",
+     "aa6f0d9663d8e6a5",
+     "aeb877f2cc4623d1",
+     "b9c8d7dc078acf56",
+     "c0f210e6aa4e2170",
+     "dee1bed3fb2b74d1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "696dd89fa615511be9b8507fbfe557aec91659336554ac23a5278dabac8aa0ee",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-flr-oak",
+   "width": 80,
+   "height": 80,
+   "cells": {
+    "16": [
+     "01343bde30f22969",
+     "039f64ec1fb77bbb",
+     "1194b65680c28909",
+     "1f3fc5df53bb258c",
+     "2f35d3bc342c048a",
+     "31684558c767b390",
+     "48a4248db1f79505",
+     "4f05b80fcf5c3e78",
+     "5533bdfe7be43c82",
+     "5a041c47b131b864",
+     "633090512c5f7f1e",
+     "777b650a1da8929c",
+     "87fa4d3a294f709b",
+     "8bdc1191579e4c15",
+     "8e7be41f3b222fef",
+     "962dba3f6d9fa41d",
+     "9eccf04961804d13",
+     "b1994f69238a1239",
+     "c85c0292b41df43f",
+     "cc74b2f58662e012",
+     "d94fca2be4c721c0",
+     "f1096bbe0aca185f",
+     "ff4711be9df318d0"
+    ],
+    "24": [
+     "0131b49239e1452d",
+     "048c2d01edc49060",
+     "085228c0af08adc9",
+     "0e12eab93438f743",
+     "0fd441f54db1b6fc",
+     "15c20cb5efe3f23f",
+     "1806e098834def2a",
+     "18cd14157b5cc5f4",
+     "21931c4b4e63046b",
+     "2419c942105e1ba4",
+     "2446674c417d28bc",
+     "26b8b67aee68d15f",
+     "281c9bbe6bd4d16b",
+     "2a352a0eca9c26ee",
+     "2b2eb5fd8af0e017",
+     "317efaabae31c26c",
+     "346cf69ba71c4d12",
+     "36ae4b3b8d3208a2",
+     "39368dd2a40b4121",
+     "399ef83eee4ff57c",
+     "3f7de24092400fac",
+     "4416d43f79a7ba6e",
+     "4545ea86c781ce89",
+     "45aa03d48c1ef50d",
+     "49d52bbaf30318af",
+     "4be69d98e9f29bf3",
+     "4f1ae2743d29870e",
+     "51b08f2ad8f810a9",
+     "55870d3419e0a406",
+     "5680694c963bc8e3",
+     "574bb14950ed6c8b",
+     "57fd24c903a5368c",
+     "5ce8905515d22ecf",
+     "5dba4ee64bbf776c",
+     "618a3d8859aa87ab",
+     "6459bba2afc7afc5",
+     "64be1d938f81d305",
+     "66f1731185cdd583",
+     "69147c94f655938d",
+     "6b1cad8624a2da59",
+     "6b5330164b32d858",
+     "6e0d273846e60081",
+     "6f918b7f89b33008",
+     "72484c372c9f7b3a",
+     "7c36038ac5b3ebc2",
+     "83fd46f5027b39fb",
+     "846d8f22f02e532b",
+     "8ea54776a4a55d49",
+     "8f8a1f6413c2c3e5",
+     "931152e4e682fb78",
+     "98831a43da4efab2",
+     "a0afe1125e374154",
+     "ab8f6ac05cba46bb",
+     "aca0577c8539cc16",
+     "b12c2c5f0820b814",
+     "c1b17b287f8e0296",
+     "c53f809fac622a8b",
+     "c607890f68760f28",
+     "c72db0357d85cbb4",
+     "ca91d9ff4558c021",
+     "cd9d7ac53b58cbf1",
+     "cf2f838d4e3e1fea",
+     "cfd410428d413154",
+     "d0c0d626b8338d1d",
+     "d0c8a029b53cd848",
+     "d30d43d193004698",
+     "d5e9096344abf0f9",
+     "d9a21667312cfbf1",
+     "e08a9bf679e51f4e",
+     "e252624669a85632",
+     "e8f6474c97ab8ce4",
+     "ea2dfa57720b073c",
+     "ec630bdff6af7e98",
+     "ec76f66fe8b2d969",
+     "edb80d7141b6251b",
+     "ee3ad1a3c1f81a8d",
+     "ef652964d171885f",
+     "f051575b8c171143",
+     "f0f87310c3152ad6",
+     "f3cc4ce979946adb"
+    ],
+    "32": [
+     "04876c22fd40528b",
+     "04ef49e35eae1370",
+     "061874810f5d37ba",
+     "0a4344ada5732bb2",
+     "112a75a2a3a42c99",
+     "27c38d125e7af12e",
+     "27cc7b96055e2aec",
+     "2c38f0425c867b66",
+     "2d90360d7c71c897",
+     "2fed8f2d372b1ac2",
+     "36b7adfb542d95ee",
+     "389c54d08a718104",
+     "3db8fd885faef421",
+     "40b764df6dbb98cb",
+     "44199870e37cb997",
+     "56cb8e4cc0c7a87a",
+     "58ebc3b297170790",
+     "5c092a722ee0e6c5",
+     "5ceb49395a5d2374",
+     "5e141545f13515b0",
+     "613a9281c1a5fe93",
+     "642369f3c6badffe",
+     "6dc10e945adefd6e",
+     "7a6419b81c385759",
+     "7eb5d28727ae8458",
+     "832f89b7bdf34202",
+     "8632378cac97631a",
+     "8c842774000164c6",
+     "8deb007c48c0f22f",
+     "90714c97e1c402a9",
+     "9425b7b831e5031c",
+     "997c842fdb1402d0",
+     "9a068eeebc8e2376",
+     "a2238e578c189f73",
+     "ab1959cc3982c06c",
+     "b14e209973bfa630",
+     "b68ff09ebb605eec",
+     "b71e27bb239dda2b",
+     "be6ec011ead8dc39",
+     "ce10bbc6145bb07a",
+     "d2e1cb3864856cbb",
+     "d30b225b0397b59f",
+     "d85b81d58a34c9b7",
+     "dbdfd8bb57b4cdf6",
+     "dd50601d4ed67ed7",
+     "dd56220d508b7b85",
+     "def65d01f4a88495",
+     "e1546592a726a0ae",
+     "e1a1a7f73524471d",
+     "e9354a273b56dba8",
+     "fc6446bb37038728",
+     "fcfbd1d3e5769093"
+    ],
+    "48": [
+     "0bdfe020f30cb011",
+     "0e137703868ff3e6",
+     "189c7662956324bd",
+     "193f9cde0a21dc96",
+     "280524f83c935fe5",
+     "3c4572d1784d7f44",
+     "3d9b68d3bd00c5b6",
+     "4093de760d0cc928",
+     "67fa1e6d446573e9",
+     "76d7958755caec73",
+     "7be737f3559bff3f",
+     "81026d6f21056dd9",
+     "820b6d43c010d1e0",
+     "c73b3a787ea66af2",
+     "ca0a49de503ca3db",
+     "caa6e8284cda3f40",
+     "cb976ed9c0e714c6",
+     "d236a017dbe4ae32",
+     "ee7231e63b532ad0",
+     "ef77a7ce599cc472",
+     "f09493ec4da741f7",
+     "f2a210452efc5c1d",
+     "f40fe5032c41026f",
+     "f9f12a9ef2677ea5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "867088ee242eee28e8f102489ef11376c4970697b6b56f484dd5ec8f0121f372",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-flr-ced",
+   "width": 48,
+   "height": 80,
+   "cells": {
+    "16": [
+     "20008277e3ba5b98",
+     "21f4b4d625f66435",
+     "30d90e8ce765a623",
+     "57c79ebedb0fb2c7",
+     "8fc45c51dde14254",
+     "9875ea226cebf843",
+     "a9f7253a32f0bade",
+     "b382ca891f042620",
+     "bbfe373ad7479f77",
+     "c360e48b05234e94",
+     "c8df61714fd18a23",
+     "d7264615cb94739c",
+     "f37494517bc4f66b",
+     "f3ae856921f86343"
+    ],
+    "24": [
+     "007d8193e92270cc",
+     "1b055573d76e65c7",
+     "1fa7a16203e74906",
+     "340df60966de71fa",
+     "353343ec012f73dc",
+     "430984e9f4f571b4",
+     "4df3356a3aec5e9f",
+     "6a6b98df492be03f",
+     "6d43aafef5331670",
+     "8446ff6af365d30f",
+     "85060db8830f2b64",
+     "8e94ab8aff339103",
+     "8f3f85d4773d47e4",
+     "b810546836d95911",
+     "ec0c0d3a76f2fdbc",
+     "f0eee697b213bfb4"
+    ],
+    "32": [
+     "01a81399629a03a7",
+     "06443ff389e93dfc",
+     "165b44d55860f2bc",
+     "1b021f60439f80d0",
+     "1db15e5049813084",
+     "2406e16d442da778",
+     "344f4748e2c841e2",
+     "3d5d29f0d95cc13e",
+     "451ad6185cc98473",
+     "506bd79eb2f02512",
+     "5e2aed19d8281a9d",
+     "7965e7ac43685868",
+     "7ba4c804bf40abc9",
+     "7ebe0bb67bcb220b",
+     "7ffae92fe5f70d3b",
+     "831d5615b153623d",
+     "87b32f1c9e326c5c",
+     "9447b83bc65ac0f1",
+     "96141839d0376ba6",
+     "99b8c8c98bcd784c",
+     "a56f1f3b8df9cdc0",
+     "a57f428e43a310c8",
+     "af64fe9ba28515d1",
+     "bc0fcc09ae455e65",
+     "c2362704dffa7eb9",
+     "c4420be0f05ecb14",
+     "cc2e2d26596f6e9b",
+     "cc35df8ad5ebb4b1",
+     "ccdd636178b8f080",
+     "d5f7f9a5235a4716",
+     "e52b15569403ea18",
+     "e7faa1ca4b046945",
+     "f0cddb033a6ad962",
+     "f34263da9ae8e5af",
+     "fcae487b2d9e9402"
+    ],
+    "48": [
+     "bbbbf31e25d3619a",
+     "ee8a362c8cb9bb00",
+     "f3c45ae736908ae4",
+     "fd52ac1f2a742323"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e7020ca5191186c6cc4e8d07851f32d4cd2d174aa1ad97ece4f8b78406730a82",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-flr-apl",
+   "width": 64,
+   "height": 64,
+   "cells": {
+    "16": [
+     "19439972873ec7c3",
+     "23ce2f59773b3324",
+     "36b0ff7e36a33a6d",
+     "5de822c7ef5348a8",
+     "657fb6614b4db975",
+     "6bcfc867cd94bc45",
+     "769d346c4b5e4c65",
+     "915d8f0bf47d2d87",
+     "a4f4aeddc1d0da8a",
+     "a617f0b9515aedfa",
+     "c0a473d9f11701b8",
+     "cb40d7a7958631aa",
+     "d317fe8c9e97fec9",
+     "dee0cb6c6cffcbf6",
+     "eed34c70e0e9675f",
+     "f8a6b3e8e19fe515"
+    ],
+    "24": [
+     "038d13cbec7e9e01",
+     "0ac0eb5c9f3f5aba",
+     "0b4aba0e31230869",
+     "0cf4d3c14f007972",
+     "1819490912c8a0ca",
+     "18b06c23f0770e34",
+     "24091f53839a4da5",
+     "24cc82c7db6d7437",
+     "2bb57e92a7d868a3",
+     "2ea8b0798cd993a6",
+     "3123412b617c024a",
+     "3b5c1f1386c1d5d2",
+     "3c37d84e48cc95e1",
+     "42251a674d5f4363",
+     "4bdc0aae724ee5f6",
+     "4fbb0576938e41e1",
+     "539a956ca25d787a",
+     "5b12dedaa64aaa4f",
+     "613f50d34aff9346",
+     "626219b14bfebca6",
+     "7493a20b83ae1478",
+     "76b19e9bd07ec1cc",
+     "7afd7f53427f5929",
+     "80dc4bf8174ebff2",
+     "91c73336ea4d1f10",
+     "92bb9a142f91876f",
+     "96200bb5f012b7b4",
+     "9f2fd84031b28a11",
+     "a5df965559e96392",
+     "a5fb7a68994b1446",
+     "b2d8ebfc36d13993",
+     "b447ef09a1cd0588",
+     "b7f7801af5a845b0",
+     "ba94844d1f9cdb94",
+     "be606cd8371853d7",
+     "c28fec4bf1614e0f",
+     "c354fa38a740f128",
+     "c491bcbe7444bcd6",
+     "ce2b384cf6853d53",
+     "d684053f0251310c",
+     "d95d11685010b692",
+     "da247ba9867249b9",
+     "dabb45471f1eea99",
+     "e05f861b9054cad9",
+     "e1c696a5c874b824",
+     "e7b3e8789a74c65f",
+     "ee0cc7a9a242f599",
+     "f076c5f9b7722a16",
+     "f6806706216c902d",
+     "fb680c8fd9d5ff4d",
+     "fc2793df9826ec85",
+     "fdb428bffff2db7d",
+     "fe3576d09b0aa8d1",
+     "ff63797feb5288ba"
+    ],
+    "32": [
+     "228781dd135d52de",
+     "22d78afec25fe5a4",
+     "2f5ad15f7f711b11",
+     "525e2ff04c0dde49"
+    ],
+    "48": [
+     "00c3ab840365804d",
+     "09b0e9fc04a66331",
+     "0cdcee63f7b7998d",
+     "1a9fd20bb5464ac3",
+     "1d27ea2758760c8a",
+     "2bb8aa4fc0d42866",
+     "35a80666600beeeb",
+     "3cd2f13b65a32cd7",
+     "45810cadd4e87910",
+     "492889f779f808b3",
+     "5a2b3181753a45bf",
+     "5eb374ba1118717f",
+     "68dd6907a55f3e36",
+     "771200f4bcc20a83",
+     "84a16c69ef0ec24c",
+     "8716766e78012689",
+     "93cdb575fc139055",
+     "9aea5821f3da5f56",
+     "9b0a7bfff80a316c",
+     "b096844cbc5dc02d",
+     "c7893f0f88866d03",
+     "e8815f6802d969d2",
+     "f0e89933956bf5f6",
+     "f659d2d01d855717"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "85e7ff7b3fc36b135b0249270d054b995fa0632ce179c4d42924d99e786505fe",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-flr-hol",
+   "width": 64,
+   "height": 64,
+   "cells": {
+    "16": [
+     "0be1c6103952eb41",
+     "1d8c9e22b23af1be",
+     "27039b508666acbf",
+     "3ff0e1d69ed4ce61",
+     "4aec67c6ad95c7c7",
+     "55ede09365d3bbfa",
+     "5eb84abe9a49311c",
+     "67538a84f97cc7d5",
+     "79a8e2ae3cdce44f",
+     "8532b4ef5b5cc6ed",
+     "8c8d5279adb1d8bf",
+     "a273df11c7f5770e",
+     "aeed6473a723921e",
+     "b3ac90b1d4022914",
+     "c32837c1cf809503",
+     "ea9890f4e3892c26"
+    ],
+    "24": [
+     "00f5dbe9ef3a225a",
+     "030738b1eb6e6f06",
+     "0b1e974de7c10971",
+     "13115e3b8cbe2518",
+     "13f69b2dd7489578",
+     "14b3f78ca880e60c",
+     "2389103bdcbb3d54",
+     "270c874cef2cdda9",
+     "2a75503270e75650",
+     "33cd55fc8b281286",
+     "372070421a64feb6",
+     "401a2f484acc4676",
+     "4d9edee7b8160b5e",
+     "51d5f81686116db3",
+     "51e4a2245cfbe47e",
+     "56415a636a92bb31",
+     "5df737358bff4a78",
+     "6554ff1bd347c363",
+     "66288d9722efe7e0",
+     "68a31dc5640e5716",
+     "6a3011e30baf4b29",
+     "6da81c97ec7159bf",
+     "70ef6a2cbe8df71c",
+     "7905add60ae979df",
+     "7abcfb7a2801c9e4",
+     "81d32f3551032ba0",
+     "82f6213a345f54a3",
+     "830507605338a562",
+     "87b4354369d0de1d",
+     "8b658b9a3327cf50",
+     "8c27e911788b8b86",
+     "8ee7b55a1f400d77",
+     "8f3ef6b7501c9ada",
+     "9d4c6859ef408463",
+     "a6667ae150cf32b1",
+     "a94bdd2d1e56baa0",
+     "b7a4de276ff907da",
+     "bfeb41f80ad65e98",
+     "c1d8f6ebdcda104a",
+     "c2564b0da20670d5",
+     "c8ebea3160096488",
+     "cd667dcbb731e891",
+     "cf96fc7230a436bd",
+     "dad4440723c51467",
+     "db873a19863acbf6",
+     "dbd0720c8967117a",
+     "dc1618d5a12c2b70",
+     "dc7abeb3058ffc72",
+     "e110d5c5d166164e",
+     "e2632b87867c5fa4",
+     "e4f527d474666f88",
+     "e66ed9975ca23833",
+     "e753a8403b55edcf",
+     "fd0cd85436e358dc"
+    ],
+    "32": [
+     "5c6ed3a9e22ec712",
+     "83196b2f684e6582",
+     "c99acd8b546a073f",
+     "dffacbee16f7c889"
+    ],
+    "48": [
+     "0bc0d7af4f75caad",
+     "2432250aa682a2fa",
+     "34d8f61489f3ae3e",
+     "37cc0b5f04174af4",
+     "3842a4267be0feb2",
+     "387778605fb781af",
+     "3f1a72423111fc17",
+     "50a69bb00604528e",
+     "6e7248f5a9e4fbed",
+     "7aa8d908f6bfc257",
+     "83ac39615ccbbde3",
+     "9965f387ceb2d99a",
+     "a331fa92c6f53f12",
+     "ad99ec9059e36ae3",
+     "b9ca80fa3374acc6",
+     "c8b41591bf5d2be3",
+     "d9d591a25f4ad0f8",
+     "e13b106ba03abab2",
+     "e46fd4fc0d856b06",
+     "ebadff546e546e67",
+     "ef8a3885ef3d7d42",
+     "f468e75476c9abd5",
+     "fc375ec4b1a2c386",
+     "fd01b61fea3cbd43"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "60902b572c2706e593dd884848e0d8f3f949124ee72496b0cb2aa3f17d005a11",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-flr-shb",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1f9c83cf40bf8fcf",
+     "2f7087870ebbc1b2",
+     "6a480d06285cb586",
+     "e745f37f1b57e9e3"
+    ],
+    "24": [
+     "00f1936cdf016059",
+     "09a68b89187ee19c",
+     "1bb0fa7a0bace173",
+     "40720d5753c0031a",
+     "441e040c3ee4f4b0",
+     "4c3773fb8fab4e57",
+     "50ec6bbfdfbd36fe",
+     "603378df32ae0b51",
+     "68c899732235b074",
+     "77054a32cf9ee638",
+     "851523b23dbb0d58",
+     "85ebb2450f54a87d",
+     "8f5c334d24d1975e",
+     "959a3522aea57e15",
+     "95c1e5620ea21761",
+     "965324b16d64129f",
+     "b618f779f1a3819d",
+     "d6e397b8a426a8d8",
+     "dadbb62af6bfa250",
+     "e38d2607cf4b2f49",
+     "e3d380b01785d284",
+     "ec46c81b49fba5d4"
+    ],
+    "32": [
+     "07a11fbcc5f3bbb3"
+    ],
+    "48": [
+     "04b917adfe6d5f5a",
+     "0a2a89d64405a918",
+     "36e4682bd88d3655",
+     "4a99be2602cd803e",
+     "8ee59a35ade8410d",
+     "cf48aa1fdc69d0c6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d33559abb3404f9dac5404c15f0b33605f255bd6ca9b1b219122681dc60d6dd3",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-flr-flw",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "33a922f2f6159b6f",
+     "43e775de066e2723",
+     "45866dddb09478b4",
+     "7df2004985a36fa9",
+     "92e709d4c12f8fa5",
+     "d4deb84025fa95a1"
+    ],
+    "24": [
+     "4354dbbc8e85cb1c",
+     "45f782b85c025373",
+     "6556c3efeef812e6",
+     "6f68aea4b63c43c2",
+     "8f8e6070e28d9cd6",
+     "cdfcf17b966a31a2"
+    ],
+    "32": [
+     "31e0e5edf3741f14",
+     "3ab2436d1ae85404",
+     "444c253b485363b7",
+     "7c358d6fc5b0b71a",
+     "bcc996ff41914d99",
+     "dc1518b168433fdc"
+    ],
+    "48": [
+     "509158abc92af1f8",
+     "8801e9d115f434c6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e8887bb07ffdad27111b38698fcda86815f32726893be431d196718fa212e1a2",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-flr-msh",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "033cf550e49b0016",
+     "10b3d2430e167a81",
+     "bdb18c813d0d9d0c",
+     "f59e1c9d316d3e9c"
+    ],
+    "24": [
+     "059436ec7d58909a",
+     "2183e897c6ea7a52",
+     "2a2edeaf4de72ba7",
+     "2c32328ac15a8108",
+     "2c5ca9ad3d1631de",
+     "3b6f86cd5cdecabe",
+     "4306bacf6392deac",
+     "46182b7bf01e6920",
+     "5f97effe5c35f119",
+     "6a91fbad6153fb80",
+     "72539a373bd0771d",
+     "7ba9e60fe41a405f",
+     "8558fd9c1a329fb9",
+     "9c752ab63b15884a",
+     "a8f721246b60e7d9",
+     "bc007a0c0e9d2b8f",
+     "bd778843ca76699c",
+     "cccd391208530be5",
+     "ce4f883359b84691",
+     "d97f8d8525c76d7f",
+     "e5f8d4d978c2aa9a",
+     "e61d1af6b5d3d54e",
+     "e934bd559f4e0cf5"
+    ],
+    "32": [
+     "224e8377040f3e4a"
+    ],
+    "48": [
+     "38a47c8318917d1f",
+     "6d2586fce359152c",
+     "73f383c83af115d7",
+     "869242de7f058a15",
+     "c9a5707067b07ccb",
+     "f01bd548915fdef5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4dea04714b99331a67c5fa010ffa4d6d19b5e77370a74461fd50bee68cd0707b",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-flr-lvf",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1298fd1001609200",
+     "22d9750fc70fd8f2",
+     "487b3e74d431c266",
+     "7e06111462a1594d",
+     "85cc8ad94cd51304",
+     "a2224a3d14e99d82"
+    ],
+    "24": [
+     "1869d05be79937a2",
+     "2a99f98f7f4779a0",
+     "335242478f4bd85d",
+     "45c259c1409cb581",
+     "932a9019d0580647",
+     "9b03ea3ad2a0873c"
+    ],
+    "32": [
+     "24cb74912109a2e6",
+     "87ecace6823e9ce5",
+     "8d323058b56dd9cf",
+     "b03011e4c2670078",
+     "be5119b2b19d74f1",
+     "ea7083dddac95a6f"
+    ],
+    "48": [
+     "bc2e4c3bb2a0d4b9",
+     "cf2706d0567e746f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ad10faed46d8a43400aeabd63d5b5c5e23e6a3281d0a834d4cd3993cf14050ee",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-fey-pin",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "40211134c5aef980",
+     "ff660ed6eb9f6811"
+    ],
+    "24": [
+     "0aec287318c268d0",
+     "1c2e51526aa021b6",
+     "1e6e0ce70fd9a2c2",
+     "2989be880be1aac7",
+     "370e712214b58896",
+     "726aa60de554fba4",
+     "730826b925d5b235",
+     "807e02a4684e6378",
+     "939bf5d40b81b6b2",
+     "9cc50bd5b2890464",
+     "b347cd1b4cccdf4b",
+     "b6ef74cc1370bf93"
+    ],
+    "32": [
+     "64e0f69025d362ff",
+     "98160a5058f0f16d",
+     "ffdc8808500a1714"
+    ],
+    "48": [
+     "36614342f079a4cc",
+     "66dd03b99a722db5",
+     "67b522ebc4143d36",
+     "9b6e7d9c4932dc54",
+     "a4ea1348e4c12814",
+     "db9a5ca43f3d393f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b02a02a58fd343baf0a9844953be0c0287a275039463022a6b557f42b9428b85",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-fey-rng",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "024a95ca72c9d024",
+     "300ee93895e8be34",
+     "40c601b17f50c189",
+     "675947f06f749a3c",
+     "73937b9e9eb3f36a",
+     "997da3527f337aea",
+     "d4f389465e909fb9",
+     "e3206adb817c31cd",
+     "ee031783fc467d32"
+    ],
+    "24": [
+     "65793fc61a3def95",
+     "6cefb23ff6f1bc79",
+     "e91ad0e8747adfeb",
+     "f7ee4ca5708aae45"
+    ],
+    "32": [
+     "038ff7423898849f",
+     "04903550f264a614",
+     "198ea05f6a766482",
+     "22391c25bebb1b75",
+     "2293b7d2fc529f97",
+     "42134f71eee60218",
+     "499ff3246b9a712a",
+     "4ebb727683079f06",
+     "5534122fcd947e47",
+     "6143201359feca2d",
+     "61a91773dbfa049f",
+     "7cda941ea5eb1637",
+     "84e9a0890918223e",
+     "9be4f9448bdbefab",
+     "9ee9dd5cb6bb38a2",
+     "a803ae23796615a7",
+     "af82449b791111ad",
+     "b79608482cd34328",
+     "b9f7d76872afaaea",
+     "ced046648a46f473",
+     "d11f0e871549bf7c",
+     "d35417efd7159552",
+     "e8fc2e085548fef7",
+     "fddd1e669d872453"
+    ],
+    "48": [
+     "477251e0a383e4e9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "427cf018b6b01c100449c6f651929dfe4726b24e3b03ffa2e4187c990cf6e373",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-fey-shr",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "146fdecd863122e2",
+     "14d230a805eb0e2d",
+     "83354f98691a36b4",
+     "a2edef8ac0187a46",
+     "d32cb792fcf20eae",
+     "f66802768983de87"
+    ],
+    "24": [
+     "47e134b32e5ff39a",
+     "71e45a03ed40a18d",
+     "ab555c316dc4bb1c",
+     "bf5e5d6522d5e7f1",
+     "c76fece5ea600023",
+     "f6220bd16673042d",
+     "fb92a983d530522b",
+     "fef8d7773283a353"
+    ],
+    "32": [
+     "54404b8f0f3da9d0",
+     "73fed08ed1ef4dd2",
+     "a78672ab962defd7",
+     "b0bd35edf8f3a1c2",
+     "e4191d5c105c965a",
+     "febbf60924f5211e"
+    ],
+    "48": [
+     "192b932e82e7cf28",
+     "ea0d192872f7be15"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "74d390ef7ab55afe60f8b1cb55433498c52da76ff590aeb1999730e5c5330c69",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-fey-fnt",
+   "width": 64,
+   "height": 64,
+   "cells": {
+    "16": [
+     "1fb00232a7f81ee7",
+     "24e0964b1909b68d",
+     "45761452fa2bfc5a",
+     "47a953f661ce0448",
+     "4efa570b4c15976c",
+     "940cf62eff2c7e5d",
+     "a38d0b556ca8f11d",
+     "bcdc9619fd444ca0",
+     "c1e5c12d0512f79f",
+     "c5e3ff527a875de6",
+     "d0d9671f5e4fc2df",
+     "da536b9f74da5176",
+     "ee2e86284394e9a8",
+     "f013024d8a5c8042"
+    ],
+    "24": [
+     "07348863e10c4a47",
+     "098446719917a2fa",
+     "09a0c267cfd9d06b",
+     "1a4f1595546debb7",
+     "1c90d519ab3257b7",
+     "1cf1df66e0e0be31",
+     "22bb8cf15fa4b805",
+     "24f895a34a8df6e1",
+     "2bbe7398ac2b307a",
+     "2e951419b10283ff",
+     "33f6acf237ee4563",
+     "3a56d02752107100",
+     "3aede9712fcbad49",
+     "43aa96e73aae104d",
+     "4c18233d4e191de8",
+     "5213971f2a91973f",
+     "52558fb8b835bbea",
+     "57c99e5cd004f68b",
+     "59f49b24608fb5f0",
+     "6464210719dbef1d",
+     "657601b0a90332ce",
+     "677d76c7a6a16f63",
+     "6a610833f02bcff6",
+     "6cfa77bbebd9919b",
+     "71c96891dcd5373d",
+     "84d30cbbb4578e15",
+     "86d542c8dd42d8a4",
+     "89a359277f0cf766",
+     "928e6ef87eca0b48",
+     "96ffc22da1cde488",
+     "99749397ab20792d",
+     "9e9a6517ded60e91",
+     "9f3559f1de71cdf8",
+     "a907c486dfe54063",
+     "b33002bf07453eac",
+     "b99880d68d161bae",
+     "b9ed098a2676b2aa",
+     "c03327fd7f6640c3",
+     "c3d270e501a2bccb",
+     "c70f31d03af75e0c",
+     "ce7733f8c5aef798",
+     "d04e637b76215f54",
+     "d39adacfa55da95e",
+     "decbafb85cb37de7",
+     "df378a32a9b650dc",
+     "ec48da60acac90f2",
+     "f10bb36dc7419bc7",
+     "f2ddd63208cb9e8e",
+     "f59e364ff904c3ba",
+     "f87af87de6a6d2ec",
+     "fac12286a639b117",
+     "fcceade277e09747"
+    ],
+    "32": [
+     "02958618a347aea9",
+     "513cd7f57917ba29",
+     "733791595065310f",
+     "931973d97d869b2a"
+    ],
+    "48": [
+     "1b3110e89717f5c4",
+     "2480c97d5a509260",
+     "2b2358ef3f7e1713",
+     "2c2c7c0c7630d7bb",
+     "3053f532177f47a7",
+     "33156fc93f3ddae7",
+     "3736a26d331b9390",
+     "452a3c7e0a67d38b",
+     "550e09b9edf57dfb",
+     "55ef3262ecc1509a",
+     "58dd638f50e877e3",
+     "6435ddc08f49cedf",
+     "753dfde1aa466b1f",
+     "7913e5267714e4fd",
+     "791933dd0547098e",
+     "7dcd41aaaf4468ee",
+     "8083b2684073cfb6",
+     "9877890805a2f64e",
+     "b0c046208abd1182",
+     "c4ac88edaf73eba6",
+     "e54cb5b94728df2e",
+     "fbec63c5000f82a9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "23769f157dca0717bc09eed846617294cfd80bb3a532937b94fd55df8cd37ec6",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-fey-lnt",
+   "width": 16,
+   "height": 48,
+   "cells": {
+    "16": [
+     "2082bbc2fa6cdc1c",
+     "8223d1e6e57aa52d",
+     "a8504689d9265995"
+    ],
+    "24": [
+     "226b43b64e7ff324",
+     "55bc4ce94da2bc5b",
+     "59d6b82dc91b88b0",
+     "a3ad13b9cda4c435",
+     "ba12d04358d59e3b",
+     "c5710ef0aeed7962"
+    ],
+    "32": [
+     "0eb8456169cbd5e1",
+     "47a4bcf2b6ce2107",
+     "537c7261aac27f29",
+     "78d52dde2eeebef3",
+     "7b68027b28f33fbe",
+     "7f001ceed475271e",
+     "838043519077defd",
+     "b0af249b04f1168a",
+     "bb0c67d8da245935",
+     "bca8e596f47e4c21",
+     "c156284074a24c0c",
+     "c28986cde1617812"
+    ],
+    "48": [
+     "009e0791ff41aab4",
+     "aef9cf7ab9bb8cf1",
+     "c870f87f24b58252"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c5b08a4d7ea6ae1f347e6f6fc35c272c4191708bfb4b3ae55d43ec5a1677dab7",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-fey-cair",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "177cd3828433d19b",
+     "2f7b1b7da2aa9e7f",
+     "3736be738b7afcc6",
+     "be4ed75982a19466",
+     "c79a6fda4e6bf712",
+     "dd4a30394517c0e9"
+    ],
+    "24": [
+     "07c468b455bd6ad4",
+     "0b412c436708bc90",
+     "15375c48755d0374",
+     "1a31059d7362eee0",
+     "5707755d3bb80535",
+     "629c88248518690a",
+     "80efcd1e95f1670b",
+     "80f13bd233137ff6",
+     "e298f354b252329f",
+     "eab6b3c698212867",
+     "ec80cbc9422bdd80"
+    ],
+    "32": [
+     "04c091086286565b",
+     "0db1a82c29b36450",
+     "219db3c17b62ae8b",
+     "94396187387f02c3"
+    ],
+    "48": [
+     "d9dd10c8e4dfb06d",
+     "f3b24fd5d01ad490",
+     "fa9805be5b3ced7c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9ad3414cc5ddbdb36503f6375a521d0f69922387b152806508c7d239c6e9b9c7",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-fey-hve",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "17143f25cd8e181b",
+     "c2a06a0840f51d04",
+     "ef31099a1720d2b3",
+     "f66d477271d46381"
+    ],
+    "24": [
+     "005547b748168fa1",
+     "06ac5dfdd58fb909",
+     "0ea00e2257d445bc",
+     "16aa57e9dab37bd4",
+     "3ae735a411f8d0e4",
+     "472bd257b5733e63",
+     "6bb3eeeb51633305",
+     "6d7e60e64b71466c",
+     "780d5ebb466050e8",
+     "88a89f9681d786ca",
+     "8c84e992f60fdae6",
+     "9248eeef7d6c7371",
+     "a5c54ff85ac2ba3b",
+     "a9039a5219a24861",
+     "b1a623fcd681a02b",
+     "b247b6836872cf62",
+     "b381b8d3a6a203d7",
+     "c1ccf28ddfdd97cc",
+     "c393ea3ceea26495",
+     "c3fbde1cbdeabd8f",
+     "e3210e89a3af9a20",
+     "e740c8fe3898385d",
+     "f2833967f659acdc",
+     "fafd3685b0577f4f"
+    ],
+    "32": [
+     "32ffa532fa362155"
+    ],
+    "48": [
+     "0dacdac160b01ea3",
+     "2f017e975ed6837f",
+     "4ac402061b09a0a1",
+     "6d180cd5c2ae0adf",
+     "7034d78afa190906",
+     "d979fad4966adbc4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "92911d4b8ef6b1231e0bc7719260c5774d87e06664d8c7c836f6ad98d25b1eff",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-fey-trp",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0e55b2733d48cebf",
+     "43d3c79c7e59f678",
+     "ad4ba58161987e6f",
+     "c4f3af42b055cea8"
+    ],
+    "24": [
+     "000b9e75336b19b4",
+     "0037c105ae32698e",
+     "01f713890a446a92",
+     "08bd09b322d9dd17",
+     "160c661b255b9c40",
+     "16a0eeac39ca8310",
+     "1a67f0f1d93a399e",
+     "2429935135cc9207",
+     "5c4604db52f763e6",
+     "69596253509407b5",
+     "70b51df6baaa0012",
+     "73751898bc2a0a8c",
+     "7e780c9bada1c778",
+     "9de5a645a5d77085",
+     "a1feac0ec78b7766",
+     "adf39334bffb153f",
+     "bd0629cbfd651a67",
+     "cc6224495e998920",
+     "d42db0727caed522",
+     "ddad8abd2688ebf5",
+     "f0db17b92d041d22",
+     "fa409f2ba6dfe7ff"
+    ],
+    "32": [
+     "8e31e6fb6f6f52b1"
+    ],
+    "48": [
+     "2432387b880e204a",
+     "8f81207127e11fcc",
+     "d89fc71863b1960d",
+     "eb7a5f949da160f2",
+     "fa6ff8f9b517fa45",
+     "fdc58baf71d01a58"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f8aceb293fbd4598cccdef94c63d36c814ebe0e1e39df6cce76dd849203591c5",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-fey-drg",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "287514af95c6a9b3",
+     "2f7036956f972590",
+     "362de9bf9bea6493",
+     "36d3e251f6e5b4bf",
+     "708f48d3f107ebe4",
+     "7973506e7301ca50",
+     "8dd4b4e3ba8bdc58",
+     "8dda1ff8b58581e7",
+     "a25f4a8193076f3e",
+     "aa2f5b000b91585a",
+     "b0fb2d9eabe4398d",
+     "ea1fbc2423b37adc"
+    ],
+    "24": [
+     "02cec5e6b6fd40bb",
+     "0eed4c4bc2af63bf",
+     "18de798e55c9d0c0",
+     "2b580a40f5ab3649",
+     "41ab2988063914f8",
+     "602270d4ce54110b",
+     "6502130393a9d906",
+     "72e23cbe76cc062e",
+     "7855baec3227b5b1",
+     "80d4d07132281315",
+     "8e55505721c7ba6f",
+     "9d2be5506e04d815",
+     "c04af4f7acd2b95b",
+     "cf8c6d3f752e2b63",
+     "d718d7efb4c638c7",
+     "e550dc58f596e5af",
+     "e77d824c2b931a4f",
+     "ecf21fb23d83c28d"
+    ],
+    "32": [
+     "048f17dd31dd6884",
+     "634bb35ce251b4ab",
+     "6bbfc26ad40c2279",
+     "7ce7d71be556bac5",
+     "83f3d7ae6fc9e2c1",
+     "a13e80fc81f900ed",
+     "c15edcc46a03243a",
+     "ca612af585ac64a1"
+    ],
+    "48": [
+     "287276c720955621",
+     "948d54ca5d0268c4",
+     "977e2de76c63c7ed",
+     "a99023a10e3fd12a",
+     "cfd297f71f054012",
+     "fbcb03d4c675053f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0ec5a6a6eaddbfe040b782000c6fc341f5c1d0645d0bccddd01a042c649a7d79",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-fey-glw",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "07fe231da1863363",
+     "1aa5c32ec1f9e30e",
+     "7f859c17e8dc6472",
+     "88dde8ab9b9eae57",
+     "a0c896684b6c789c",
+     "af69b8984af489aa",
+     "c16514ee3b1181fa",
+     "c2a3b8ea988277e9",
+     "d14d4c15afc1a6e2"
+    ],
+    "24": [
+     "3114e5e88d581a55",
+     "3bc9902d5e42942d",
+     "76cc61e6d5dfe3f7",
+     "e30ff0f9d278852b"
+    ],
+    "32": [
+     "03e89b1d8ce50e58",
+     "08fd71fac852587e",
+     "09e58c2c641ca817",
+     "0baff670207a13e4",
+     "0c135313be0e3c39",
+     "14f6abcd18da3744",
+     "179e194e61d50d4c",
+     "2308b94f769ddf94",
+     "3b6c7350403ebb2f",
+     "4eadb4dd8fe53e73",
+     "4f97d558d12245bf",
+     "5d1648d3c88de8dd",
+     "60159aec00f5947c",
+     "69711f3f1bc3850f",
+     "7e15bc5b38fc6bd3",
+     "830366d8fd8a5e42",
+     "9df4f4beefb18569",
+     "9f27ee49eb7771cd",
+     "b40ec046a15978e9",
+     "c7175f3318736710",
+     "d676b65860aea4b5",
+     "de3fec9920344be7",
+     "ef9e302c046423cd",
+     "f26e30b1def50658"
+    ],
+    "48": [
+     "101f3bc6ac979ce9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1294ae5b1e4909726307ee0fdceea372daa5b6b8e03f751f2a473ccb58546a36",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-cyn-ore",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "451d026c2e24578c",
+     "824edf00af9b9a44",
+     "9a3b74fc01791dc2",
+     "dd7ec7c167f2e7c8"
+    ],
+    "24": [
+     "0a316c33cb810a2d",
+     "0b8bbbb354494c00",
+     "17a87eb3c211e495",
+     "213ec2db8fc8f0f9",
+     "220e1a36a43fb30a",
+     "24565fa0c39705c0",
+     "2f18ecfdce6ebd2a",
+     "38c78fac79e903f0",
+     "55c3cb8200535f70",
+     "5713c40465b74292",
+     "5c7a22fa3cf6e2c8",
+     "69be94a3b4366be9",
+     "72bed8ba84ba5dd2",
+     "74a0fdc43943e514",
+     "8c03a880def39eaf",
+     "9620721f70a62b67",
+     "b4571789ff611d3c",
+     "d684da1cb7b0f361",
+     "eba2087742470adf",
+     "eeef27779053d4dd",
+     "f2b6cb00cce16926",
+     "f8dc30e19fe186dd"
+    ],
+    "32": [
+     "d4b6ad180c726c0c"
+    ],
+    "48": [
+     "782799b4eb4b9716",
+     "7fa91678bc3c0edc",
+     "91f9c19cf8e4f1e2",
+     "987d9ef4ae365a81",
+     "c52053d05371dca2",
+     "fd75d7ff9c55d943"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f408dd85f38ab17a4bf7b5ac8e6a9f0e1dd1703b08f2ea44d783f1407113a741",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-cyn-spr",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0e063c731bc42f43",
+     "17a66e13abe61f08",
+     "2f2d9f2b19ee887c",
+     "4c6b1550b58b749d",
+     "6263bd117ac8695f",
+     "66b24bb651a81712",
+     "9101d6c2ac4bf249",
+     "9b41c8d74f4ac6e1",
+     "c95c89bdcab89367",
+     "d7e606680fcdf283",
+     "e9d527cfc0fab554",
+     "f33b0919bb0af74e"
+    ],
+    "24": [
+     "074f2077bab2d953",
+     "0a7add07d3936312",
+     "1b626f05644fd8da",
+     "2e148093dbfa66f0",
+     "53c8caa4abdd3988",
+     "691743008d5d8b65",
+     "6cd6f939a98cdaa7",
+     "7068e380588e55fb",
+     "7a8e74c49e34466a",
+     "90b93acee46636db",
+     "933df72c531d6377",
+     "b57f8fe22cb8e993",
+     "b59025e790635195",
+     "ccddc88a802c780a",
+     "cd32f42d7c80557a",
+     "ec2bc672d553c0d9",
+     "eda5a50e260efcd6",
+     "fd46f5e513e59158"
+    ],
+    "32": [
+     "09f160f08ce6127e",
+     "0ef896936d62e80d",
+     "207486d5667ce7db",
+     "6da7d5942aad7182",
+     "6ff0bb35e7dd3d86",
+     "739b5ab7cae83939",
+     "9ac6fdce77f21042",
+     "c8ebc006de77daf0"
+    ],
+    "48": [
+     "03a811382ae5a8ee",
+     "2aa72c659f3dfa3b",
+     "8c292d8ad86c5d38",
+     "b3ece921d5637243",
+     "e6f3ce22b5af8afa",
+     "e735b7ae612d685f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "acc7cb4db2c955e5d7f8389e9a49714693df6b1e3be4ba94ca83ba159ff0dc1a",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-cyn-pil",
+   "width": 48,
+   "height": 64,
+   "cells": {
+    "16": [
+     "1913b5a2cb13a127",
+     "1f71664eb3ee15b0",
+     "326ded09556f94a2",
+     "579a5f13a717d47c",
+     "74fc3ea1e50ffa0b",
+     "95c1fbdd352a53ce",
+     "9a59ca784a853c07",
+     "cf2b5e5bd7dcc4a0",
+     "dd4f0346324e8371",
+     "ddab9758d8559018",
+     "ef800abab9bd33cd",
+     "f14bf48c0f0d81f1"
+    ],
+    "24": [
+     "0a00254e4ad57b3b",
+     "1789593f2672c68d",
+     "36ef9e03b2f911c1",
+     "49bd891d5100a96e",
+     "74c1d064415e9720",
+     "83369f6c4ab067b6",
+     "859f61934bb08381",
+     "971ec90b780e5ce1",
+     "a1f4388fdc6a273f",
+     "c76f970613b7dfe8",
+     "d8f371632d273454",
+     "dfff95b2abf2a6f3"
+    ],
+    "32": [
+     "07ad181da7d45ec5",
+     "0f7dc11a0a3fe793",
+     "440eb8b7d52404e4",
+     "6f438faf68588842",
+     "70db199ab21f0750",
+     "7805a2963a354086",
+     "78fae6e79584449a",
+     "9bd483fc567a0058",
+     "d27d54debf4a21c3",
+     "e090f90deb6c4e29",
+     "ed807e2da3eaa41f",
+     "f1c012446a0cfb10"
+    ],
+    "48": [
+     "6bc2cd5104a5772d",
+     "74174e89ebe9e3f3",
+     "ae1c60ceeb345c97",
+     "d0065ccfbe0733c3"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8a0ef8dbdf2080041044ab5eedeab52c8f54af8ffd8a1f84e0805bc9c7bc8965",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-cyn-bon",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "03810ab69a3cc938",
+     "19248ecc404aa648",
+     "2a942d6d2a6fa3b7",
+     "416a6fec3de13bbf",
+     "4217d8fe5faaabaf",
+     "5082f6f5217368c5",
+     "71e77716635f8d17",
+     "c91a2487f799c47c",
+     "d01dbca2c332e713",
+     "de1bb8c85a8c0093",
+     "e81b881c4c495c23"
+    ],
+    "24": [
+     "0ad9db788c227c55",
+     "0bde05acbf6ee875",
+     "1d02a4c12a2ca13f",
+     "1fd896dcc1a1316a",
+     "39d1ccde7890eb13",
+     "3fc2585112ed725b",
+     "4cd2a908300c5d34",
+     "674afc2e568fda17",
+     "67b1540947742c7b",
+     "6ab5c8ac6595a6c2",
+     "6cc4a2c9999d71b3",
+     "7da8eb0b28d0ba08",
+     "7e255f15110c004f",
+     "7ee8a27138653e4d",
+     "95af9da5b7e1b3df",
+     "bd3ebccaf2f41ca9",
+     "df4aa454c42837fd",
+     "fda91f596d446e0e"
+    ],
+    "32": [
+     "069fc305ff3dd4a4",
+     "1a3eb8df90b1c7da",
+     "47be50becc9c950f",
+     "6dc2514cb787f9cc",
+     "6eff91b3dfe1c951",
+     "761ea7f97ab244d2",
+     "b83d646f5b051179",
+     "bd0cdb05230b224a"
+    ],
+    "48": [
+     "20bd96dac5dff4ab",
+     "65e7a801e799de42",
+     "ae25892f54f7e20e",
+     "ae5a71d82fae27ba",
+     "af96efc488afb66a",
+     "d5425c9613583b5e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "93064ed62601925e273e03b2b3552bdacfc45e99466f62fa9557c0e60248984b",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-cyn-brg",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1eedd056f9b077c1",
+     "65b6a315040a142c",
+     "85b17857a753e009",
+     "9120a880ea995bd2",
+     "924c3caa82267b74",
+     "a400b7aac56ffa59",
+     "cb898c25a20c4bd8",
+     "dd35dc46c010b275"
+    ],
+    "24": [
+     "036efa6895a15ee7",
+     "0510da239a69193c",
+     "057de6e1a9d36f93",
+     "0741db9818801b68",
+     "1cc3abab4cf11dd2",
+     "1db0bca608f6c34c",
+     "1dc9da3447c8ee59",
+     "2f7f103e403bbfb8",
+     "3075454c48f7cee6",
+     "37af8ed7c05e6b59",
+     "380fa92c1931fc31",
+     "3b5b92c390cbdd24",
+     "41416089f367f561",
+     "4dafbf6e318a98bc",
+     "4eb7f592f4dfaab3",
+     "5b66c8e5f6ca534c",
+     "5f9fea9d9efb5d61",
+     "6febe82beb2695e3",
+     "73f0e8cb08a1464e",
+     "83d1a56f6585c0a5",
+     "857f52dfe1071d77",
+     "948d7cba512afa37",
+     "a0bc27a2e6dce8ad",
+     "a585a1409ce5d013",
+     "aa4590c4e761a4c8",
+     "abb298904673d60c",
+     "b351396fc9abe980",
+     "bc0063678eba5e9f",
+     "bdbf9e8fc81e7b72",
+     "c432d9244e79a89f",
+     "c8d203c3c6b19a79",
+     "d7298c81af18c96d",
+     "e01447e3250a6bfc",
+     "e140a3e0e599eae5",
+     "e82cc564989e34d1",
+     "f63b59c765c58324"
+    ],
+    "32": [
+     "030b69f85fdb597d",
+     "53f3cd9a25bb5d9e"
+    ],
+    "48": [
+     "10588c562c9bbcd0",
+     "1249ad6c3f437aac",
+     "1a98d881246d5ffb",
+     "25f72e78cc6561c6",
+     "26b1fa0318c6a032",
+     "293feae98fce6878",
+     "6992d95e110fec07",
+     "96bbe7671dced094",
+     "a482342ff3ab1ad2",
+     "a7663b0815a17d62",
+     "b2f67abde9aebc98",
+     "d1b7b3833bd5b4b1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d181d66139a7b7612b649b737924007b3bae1de2e41960763a33676b1972af1e",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-cyn-zpl",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "07123a97f6970e6c",
+     "206664d26aa03d4f",
+     "65831f3a87ac8b04",
+     "7039940cb73ce326",
+     "a095955d634a6bc2",
+     "c5ed78f1eb0659aa",
+     "cce9dcac2ef9e8a3",
+     "f4ea8a4f81a05f9e"
+    ],
+    "24": [
+     "01206e65714637a3",
+     "02b328d415f5121a",
+     "0b32743928ec92ae",
+     "0c7fb8fd5dae1cb5",
+     "1acc4481df79e83c",
+     "1da4b4c4294012a4",
+     "3f23d94fdba057c8",
+     "4081454035efc914",
+     "447dc0a42db55b22",
+     "48fc43bec9d4df5f",
+     "4cb7c424a8a2489d",
+     "540949130cd5ef62",
+     "5ac0033154467047",
+     "5b6133d381e1af46",
+     "643ec3bcec9d85d6",
+     "6d51d40fec4048d6",
+     "70ada0ca0fe124ba",
+     "733e3e397f6e3fb7",
+     "7e917630cc220c37",
+     "7eb762594f333efc",
+     "8c4dd0873bc4bc61",
+     "93da804545403414",
+     "97388f72ffeb08a4",
+     "9c340a4e06ef5564",
+     "a85aff21ea9f2cb1",
+     "ac3a164fa19a031b",
+     "c5ac89f3f43ddd1a",
+     "d3b6b1168d82c590",
+     "d52ff2e196777e85",
+     "e3fdc3d2abb45d7f",
+     "e434e149e189a6e9",
+     "e44894cefeb139a6",
+     "e96dc95873c5a5c6",
+     "f8faf77caf99142c",
+     "f98a89886400a2f0",
+     "fb2279478fc66c6d"
+    ],
+    "32": [
+     "55928f030e371343",
+     "7607e596684a30a8"
+    ],
+    "48": [
+     "3772b629cf98de88",
+     "4c54bcdad2266a55",
+     "578ef8190aab795d",
+     "783b3a965e8112c4",
+     "7a928c7ace6f80c5",
+     "93e3fe8537e2cb26",
+     "c76df150a1e01b88",
+     "de9f2591f8c82220",
+     "e8801426df7c6107",
+     "edea70aa27325a2d",
+     "f26a9d173a5849ed",
+     "f9752a72271aa05e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2fee52ab6524817ed940bcf87cdf5c699b2e4a3fa571d88c09c010bcad7f6c6c",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-cyn-bdr",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0278c013f26db5c9",
+     "56ffd6cb42627b25",
+     "574972bec1a3d146",
+     "dcc853123193c95c"
+    ],
+    "24": [
+     "1138e814cfcf3009",
+     "1ffaf7f565797f65",
+     "2cb76d956d67774b",
+     "33ab5deceeb38f67",
+     "53091e14b5b16f4d",
+     "5761ff4de6e2e69a",
+     "59fd9d82e3720b42",
+     "63ac0d37fef23fcd",
+     "7c012a27e611b8ad",
+     "7d0d09818f9a6b1a",
+     "847e62fef8626b6b",
+     "90274e96d886f10a",
+     "ad0530706c289532",
+     "b1e95e5b062cdbd9",
+     "b514aeb6131f8d51",
+     "b74df0ea1f5ef782",
+     "c24ca529e7237d5f",
+     "d8afe3ede072b503",
+     "db28dc3e74a9cf73",
+     "e8d1bab1fad60727",
+     "e9819248edd18cab",
+     "fdc1dda5b55b372b"
+    ],
+    "32": [
+     "847553db1c0ef707"
+    ],
+    "48": [
+     "0f40801ce6b62734",
+     "1c5180126282d60e",
+     "462295fc3540da71",
+     "5338e91151b2f5d4",
+     "bdadc092590d4371",
+     "c8d86f06427146b0"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "090455df4bdb37fed3ee8f6095578e4a429df15a2ff66c8e377363bf7e8c50ef",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-cyn-gys",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4fdb5519f08bcbba",
+     "576f3a6c8d6c3107",
+     "9b3074bb6851a409",
+     "f74d5d8d5163c21f"
+    ],
+    "24": [
+     "00770edf68dd475b",
+     "0ee627705466c4b5",
+     "1f23d11f574b6bb4",
+     "2895c59980114995",
+     "2be6f34738344136",
+     "41304beb1b568267",
+     "57658d43f788cd63",
+     "5ac6f9b35354d113",
+     "616a0940726bdde4",
+     "6570da615b9241cf",
+     "714775689b147e34",
+     "85924bfdf4a95b50",
+     "90fcc567432e64e5",
+     "92a9feb77116678e",
+     "940cce75683cc6a2",
+     "98c44f15cb2c0a5a",
+     "9ebf604f885374b1",
+     "a2d58048af54185f",
+     "bf2621d8091d762d",
+     "ca1176c35342fd17",
+     "d98210ba53a25a0c",
+     "f13d1a92c304c278",
+     "f4fbfd62c60bd78d",
+     "f87cff105b17f2b7"
+    ],
+    "32": [
+     "7fd9c156a36a57d6"
+    ],
+    "48": [
+     "1738a0db6ca8db24",
+     "85756702b2722fb6",
+     "a53f2daa25051887",
+     "b093202f025e893a",
+     "e6d51d5404f436a5",
+     "f7f0ae70e5a87e42"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "86a66d7865e5c36f96cd3457d746243428cf1c806314057e21a87b700f7c865c",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-cyn-lad",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0d8f9e2058ebed1b",
+     "2c40c8b1ed8bbc24",
+     "8ae71c1ea9941d0d",
+     "aaf5ed73ad97a79c",
+     "bb0be255e409a5e9",
+     "bd53d3fe46fb7ffe"
+    ],
+    "24": [
+     "1cab1034aa4a2c62",
+     "1e4996a7ba4950d3",
+     "331815cb3eb9f81d",
+     "3d01f5d1297a9ec7",
+     "3fda72eccedf6153",
+     "8065c8cbd0bc0fc5",
+     "8a115deda4d07cbb",
+     "a08beb40018742ab",
+     "c81e78c79c1a1794",
+     "e7a6aa4cdcc84f57",
+     "f38e47ac293dea84",
+     "fde51412e56637e5"
+    ],
+    "32": [
+     "9118c649897e0308",
+     "e710d3bbecb5ffbf",
+     "f796754fcd529ff7",
+     "f8d9777cbe2371f9"
+    ],
+    "48": [
+     "0bd3c9730410e671",
+     "2e5f04c0ecf7f9c7",
+     "600ebcd39f67b212"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0cc1f5b7fba7b389f05012bf11103c9ddc6d64108a9d9d2bbf47994e0859a54d",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-cyn-crk",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3027c4867901d6ed",
+     "6e2f635295a63fa8",
+     "7e21691570dfd7d7",
+     "94b16eca656516a2",
+     "ee52104bf97f1a49",
+     "ee77414d4f459028"
+    ],
+    "24": [
+     "33682030ace58305",
+     "3b1bcc633e95b6dd",
+     "9c446378e0bc5f72",
+     "b08e09cd4b9510bc",
+     "b30babb13e9e03d2",
+     "ccbd42952e655bca",
+     "f7e45ab9767c48f1"
+    ],
+    "32": [
+     "0241af0be013981b",
+     "31e07a967c1e952d",
+     "585d12ba86d31cd6",
+     "79cc01a6b147d967",
+     "e376dc7e1f30ded2",
+     "f9e2975ca030b6e2"
+    ],
+    "48": [
+     "5e7386aa35f566cb",
+     "c7df3ea24a15d946"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5ede9ece15c81a998aae31a8624763e54c4acc3cddd83a6db751af794014e60b",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-frm-wnd",
+   "width": 48,
+   "height": 80,
+   "cells": {
+    "16": [
+     "1135723e70f9d0e9",
+     "26e18d3a70de87ed",
+     "2cb0e44c2894a991",
+     "373fd24313852d6f",
+     "41a469e10e6e8e51",
+     "4babdc954fe3b1a2",
+     "4c619b0818861ea9",
+     "530e80aa64c727ae",
+     "7225801dad8b8076",
+     "75fdaeea7755e4a4",
+     "888f8683f74f41e7",
+     "9002d2af1c382a78",
+     "d8670b8ce15bde2b",
+     "da7796fb67004e66",
+     "eb1371111b5f57ee"
+    ],
+    "24": [
+     "06c7cd346532a6c1",
+     "14484760241ab05e",
+     "4c39796a8806ed4d",
+     "56fb93df5c60a260",
+     "8433299a843e185f",
+     "92bdf9e4f8804563",
+     "9a8bec9156fe5aba",
+     "a93ad7641371d954",
+     "b8836b213733e840",
+     "beb76f55b12753e8",
+     "bf0ad4f8520cb968",
+     "ced44a1007058709",
+     "d5c70e438db68277",
+     "dda2b6343afc67c0",
+     "e3c115227ca30d4d",
+     "f282a861efd81ca6"
+    ],
+    "32": [
+     "0a23d73507f4da8b",
+     "0a3f2c3c1fbe6d13",
+     "1a246574d2be9e3a",
+     "1c2dbf641ee2afc2",
+     "1d79e210849f6e17",
+     "2b84cfe6d041730e",
+     "347ece8248fedf28",
+     "3884546a970a4870",
+     "3cacb518e310c2e6",
+     "43741d2ed6cc3940",
+     "46d4502e6ca0cd3a",
+     "4fb623028bba51fd",
+     "54d92ba8d40ea92b",
+     "55ca0a40e6bcad3b",
+     "61ccdff85106c8f8",
+     "670006767d79cc12",
+     "6aed95274557c9e1",
+     "8526b25906eec163",
+     "8aac5eb801c46742",
+     "8aad8c547d015ccc",
+     "90278b5b5102b6b8",
+     "9876cd2f7aebdd61",
+     "a131240bf3f2e9c6",
+     "aaa22e7cbd874315",
+     "bbd3cf5fc6855cf7",
+     "bf40c73dca3c4110",
+     "ca2815b7249974fd",
+     "cccb659e90671f90",
+     "d4178f4f1d882265",
+     "d646982dc63b54e4",
+     "dfd083d816a049a2",
+     "f3f9d8e2ec47f234",
+     "f4bcd3f00ca6dc6e",
+     "f7dbeeebd71245ab",
+     "fc9e987aa2c076e5",
+     "fdac5d66cf3c0a33"
+    ],
+    "48": [
+     "03379716abb3c409",
+     "2d7c6566db764793",
+     "e43a4d8dbe18febe",
+     "f1f36fe4dd5d6e11"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4a131492fc34c4b5c4484bc644d57910726f4c16168a0b2728d0bf5b877c4248",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-frm-scr",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "05278b460b26aa1e",
+     "82af649c096bca7e",
+     "8c9d7bf8066d9998",
+     "91f227a6787d2988",
+     "9c078062b2492b92",
+     "e98cae9ba135b74f"
+    ],
+    "24": [
+     "2782f7f56e1d6577",
+     "2c33be21db3c80f1",
+     "3973e44cde8cb002",
+     "3a4a1998b4542a2e",
+     "432b57d2b3efe08b",
+     "65bc7d0ade95743a",
+     "6cb1fb83dafe1811",
+     "7dfde30f03f360df",
+     "97f502617b2af928",
+     "b1b3fbef78deb142",
+     "d6c24a2c53230a49",
+     "dd4976f4729bdabd"
+    ],
+    "32": [
+     "76ae2ff0c2852642",
+     "7e54b4c0b7beed6c",
+     "dabd858cec933448",
+     "de2a0c8cee088c9b"
+    ],
+    "48": [
+     "6669b07d0b8b8463",
+     "78a3401a0cee6c7b",
+     "84ad2b99bc101e8b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "323ab647df843a9c5c581091b396096511ffecc0ff7e8cb3d576c81a53d3be10",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-frm-pmp",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "03ca8c2a732893fd",
+     "16f7fa1749b3a740",
+     "943a8aeefbef709c",
+     "99fdbaad92b2e794",
+     "e70f9dcc2788cb4c",
+     "f9440ff623b8bdd8"
+    ],
+    "24": [
+     "0e2314b6c6ae7591",
+     "41784d508d84313b",
+     "4f00764116a7670a",
+     "5fa037342fd7c947",
+     "a2aa49a0fc358bd8",
+     "c6ac8eff08f0be87",
+     "c93759e7bf0c5bfc",
+     "ccc4073f1ede9846"
+    ],
+    "32": [
+     "528ddfea2af35a3b",
+     "628ba793ec49c56b",
+     "6353db20a946a2a7",
+     "989ca4cbb3db1d45",
+     "c13215ba6e3ec133",
+     "d31c028ddb2b65fa"
+    ],
+    "48": [
+     "12ec99ad896acbb6",
+     "58d61bb06b81803d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ccef4ca2acb211731c06346ffb0f08e6245c82cd4fb0b1a57f133377e1fa377a",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-frm-fnc",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0f025c6da2391c52",
+     "8f51901330081295",
+     "9381f9f0fe79ebd3",
+     "995ac9f164955092",
+     "be728d799e9cef18",
+     "f528bd03c7609c40"
+    ],
+    "24": [
+     "0dd158384c4ae5e8",
+     "751512737c09293e",
+     "8f008107ae36422f",
+     "a1120ae8e610005c",
+     "ceed702f1f271f01",
+     "dd3688c5abe71e14",
+     "e21d75af113477c4",
+     "ef056dace84da1fb"
+    ],
+    "32": [
+     "26db4531c9b11450",
+     "4155bac2e680cfbf",
+     "4521664cf4d3e3e5",
+     "639127a06fcc003d",
+     "c1a60aa3e4067dee",
+     "e03cc2235c65be51"
+    ],
+    "48": [
+     "55d0aaa22fd56077",
+     "f433e438bfc30ece"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6b3080b0f076cc3c80952747045707a7dce559f2850f43b12d018e3d24b19279",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-frm-gat",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "26b797773666456e",
+     "496f9ca913358757",
+     "858e9c7fbba2ac89",
+     "e3cad16f9442db65",
+     "e665df13472dad1f",
+     "f4019606e8a2d7b9"
+    ],
+    "24": [
+     "58f1c48b6d77b93d",
+     "683391d024dba66e",
+     "7b1b05034536ae5a",
+     "7e1341596a4f71d0",
+     "81a8cf3e57b8c569",
+     "b42dbbf488fa16c5",
+     "d4647a7c1bdae777",
+     "dc4db726839afd17"
+    ],
+    "32": [
+     "2cc2a917730e693f",
+     "74fe81f051e9f33d",
+     "7b4e971a344eac82",
+     "b8b943498a1c20c1",
+     "d845a1bca8ece3f7",
+     "f62918ca1bb11403"
+    ],
+    "48": [
+     "8264d6f1be98f764",
+     "b8cd6f257289008e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "88b1a3fe9dfdebfdfd77d3de080d823db40d07f69d8d6185eeed49c360d93642",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-frm-mlk",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2171f2961de54644",
+     "328b56921468eeab",
+     "3e1c1f6cb0e7e88f",
+     "b336668dd31d63aa"
+    ],
+    "24": [
+     "00c42448c4a07678",
+     "02a641bfbadfc9ec",
+     "13a9033ad29aef17",
+     "14cecf44a4bc432b",
+     "1826c78df7b3ca0a",
+     "1a322b5e3a8a3d87",
+     "471ad4bc72745994",
+     "4cc78508031d9172",
+     "59053275d5c7f1bd",
+     "5a88dec40618da63",
+     "5bd76136e5a16b92",
+     "630bd0ea666b068c",
+     "631e1fd0fc19a8f2",
+     "a1ffdb8e3cf145b1",
+     "b94931c8a6cf4816",
+     "bf647d1bcfb31af1",
+     "d04ce0188f06a3e7",
+     "e2b8f14f422844a1",
+     "e9cb456177760653",
+     "f524e5b7a61f8794",
+     "f999b3663a4ae767",
+     "fe19b604a3c9b88a",
+     "ffda1cdbf9ff384f"
+    ],
+    "32": [
+     "c77224e1a1ee9523"
+    ],
+    "48": [
+     "1950fe1f0ae8a867",
+     "46bcfe9af24dd9ac",
+     "4a38683ee85118cf",
+     "ae4ad6ddf05ef5e4",
+     "dc20340efed418af",
+     "f5923f9e524a1c1e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "af58c3faccc93ec9d2bd31a01c6a4a153241aa4a85e4b726ea19b68fac38d011",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-frm-wtr",
+   "width": 48,
+   "height": 64,
+   "cells": {
+    "16": [
+     "1701e4b29e17a2db",
+     "2623192c23a7b08f",
+     "45a2c5e2f6ed0b72",
+     "4a97255e5504dab9",
+     "651cbbcdac7c5199",
+     "6846d1b3da3d63b4",
+     "6e5f089803c826b2",
+     "91f266cd6325b613",
+     "cd70e6345e97d9dd",
+     "d51bec40d6b97320",
+     "db84efe58cb788d1",
+     "ea1d88db3e0f68cd"
+    ],
+    "24": [
+     "021ea6e780b9a2f0",
+     "157b39a33d726800",
+     "3902965ce9e70190",
+     "3b8a29767e1e340a",
+     "40d1a28a0eb226db",
+     "74578e79a0eb972b",
+     "853964f60c1c8d17",
+     "954022211e3a1473",
+     "a7aebd1a705a3ab2",
+     "b5817b2118c2de32",
+     "bc1dc16c3b468268",
+     "fb26e9d35fc40fce"
+    ],
+    "32": [
+     "0a85f87823c35d59",
+     "131e7d0256cd4edb",
+     "1d624d0a7847cf80",
+     "2637c8d25455af7b",
+     "381c500b2f5ad2fd",
+     "6e473a1efbaef7dd",
+     "a193671715c50667",
+     "bc4724d06f160c03",
+     "dfb0a6680278412a",
+     "e60c93c57f3f4f97",
+     "e62342aac2043a43",
+     "e998cc0b44e7b9db"
+    ],
+    "48": [
+     "19aa31b0272c9ae0",
+     "6e74185a5474cfb4",
+     "8be9480136fba82a",
+     "be49f965ab898a4f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ece1fe927b703a839ac77cd31754eb5561aedaebbc51c8926ff0413bdb2728a7",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-frm-wgn",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "13794797ec87ec55",
+     "1d763ada454764b3",
+     "5d3a9be302f00f19",
+     "81a041e6980665b8",
+     "8c2cd096bc9636da",
+     "ae96496f96a7f7dc"
+    ],
+    "24": [
+     "0d90ac35d9e0ea7e",
+     "3b096ad740a8190e",
+     "3cb5794f0e570f78",
+     "49b4804893d82f05",
+     "85acd2c60b76da0b",
+     "87c772a128d8bf80",
+     "9d107d0816ca1577",
+     "d54bfa398343a829"
+    ],
+    "32": [
+     "135f556bb8052196",
+     "2d198b712cd43dac",
+     "3d782014f308454c",
+     "67a9bed7b6a25675",
+     "e9765d6543f1bbbc",
+     "f6b2e7d32ab09558"
+    ],
+    "48": [
+     "9948e96cdda2f4c4",
+     "cf3d0d080bd52b78"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "93e1e790de25afb35f58bd67e9ddb84ca282b36c282d04a15584150324ad40c2",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-frm-box",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "803bbde5b11cba9a",
+     "deda2015b8a062ec"
+    ],
+    "24": [
+     "251f7ad2bc4c1f8d",
+     "3312c6256a6f5657",
+     "34cd23d4d48c3d60",
+     "3797b44375ced2d4",
+     "5af9dcd18287f119",
+     "891346f8e01d1c0e",
+     "97d23912da3676db",
+     "aa5b0c572e33f9cc",
+     "b4255f6905c5f815",
+     "ca4268cc1c4f5032",
+     "db0db8b2122144c0",
+     "fe5ef040b828904a"
+    ],
+    "32": [
+     "2dabda378ff9a95d",
+     "73747adf86f6b609",
+     "cb11982ce684646a"
+    ],
+    "48": [
+     "4aa65521203dfcec",
+     "5517243c6f86a42c",
+     "670fc22a4b889ee3",
+     "794239ded2f900d1",
+     "a4c90326d0958efc",
+     "a6178d4b86f99f60"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e35c06c717d1a46c57f2a7c3dcb82369006774bc8821a9e7549bd2d755e1a8b9",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-frm-stp",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "7f976ff2b68eed75",
+     "7fabc3d693f4052c",
+     "8591ee78311a9262",
+     "cd4b506dc6348234",
+     "cf0fef3f5cf2bf69",
+     "f4e0f151ac97bf8c"
+    ],
+    "24": [
+     "23c6c7fd8460a622",
+     "45e1d98f60d795cb",
+     "c74754dadc0c3c71",
+     "d7d4543303c3f163",
+     "e12feb3efe4167b4",
+     "faa799e2d993b671"
+    ],
+    "32": [
+     "26218a15890286e4",
+     "50240872749984c6",
+     "50a886915503dfdb",
+     "918c6d991857aff9",
+     "a8138aa97f41b4d4",
+     "bf504fbbaf7681d9"
+    ],
+    "48": [
+     "26bc201d38a36fa7",
+     "ada31256d8d83e58"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "fff76074bf53fd43623e0964783d6efb48b6610c1dc235c2d20947ccef5bd1e4",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-exp-bln",
+   "width": 48,
+   "height": 64,
+   "cells": {
+    "16": [
+     "1b7cf54966ae22b3",
+     "510daa6a9e8be0c2",
+     "69e0d89f72a8b28c",
+     "72b70ea0e2f36a94",
+     "79a64c6ecad540db",
+     "7c19136d55fe30b9",
+     "7ccf65c23d55e3a1",
+     "806d943dc3eccadc",
+     "a565c5691059977b",
+     "a79e53cd091dbafb",
+     "d9a2a846f740694b",
+     "e27acafe9303218a"
+    ],
+    "24": [
+     "152aa5ca6a4ad74d",
+     "1b3beebd510502d8",
+     "2b50e75037b1708c",
+     "3291aba05ad824ef",
+     "717f1cabb45186c3",
+     "7e3d18da914833de",
+     "8b577eaceaf0904d",
+     "9f80f6385d7420d2",
+     "b555b152da198dd6",
+     "c2e276b82f17801a",
+     "cfa1eded5ae9fecd",
+     "e8143868fdb79ccc"
+    ],
+    "32": [
+     "199bd3218eef94fa",
+     "42ebdf0f9db26d5e",
+     "501189ef57ebdcda",
+     "6e1e5aa9f621bbb5",
+     "71d7b860e70b5345",
+     "a12feb22391d56cc",
+     "c02d2edd707326bf",
+     "c6b9f3f33bb6d091",
+     "ce28aa80f681f4a3",
+     "d1d22b1389233801",
+     "e66225b69623b0a1",
+     "ef62d11afac149ba"
+    ],
+    "48": [
+     "56d201281c79a24b",
+     "7bb09208ead0a07c",
+     "7fd943be355e529f",
+     "f4dc4217efeadc7b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9ef7f37f01616f31cb5a7f30b5cbaf75ebb6f01e5841f8cf1a1149be892ef9d9",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-exp-gld",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0f6e1b7146865bb7",
+     "1c994423177eda2f",
+     "2adae94388dde03b",
+     "52a9fa963e7bc1df",
+     "f24f2937e1764794",
+     "fa39606bdd13b914"
+    ],
+    "24": [
+     "1013665e99595a78",
+     "15f3561556e2598d",
+     "3e76d8b4c544b367",
+     "45a7d6386d92d25e",
+     "8719b200bd5d9313",
+     "b4e3a559d8909b04",
+     "cc1ac80744acb615",
+     "e6dc70564222a11a"
+    ],
+    "32": [
+     "249b4af5457df862",
+     "2d2043a51077a71f",
+     "631ea0c0c5417ddd",
+     "8639f36dca4fba70",
+     "d91eb2ad47ffb77e",
+     "e3467fb33c7b3bbb"
+    ],
+    "48": [
+     "02c8fab0b91112f5",
+     "1252e1902a5bc571"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8c6243398d6c4b4dcb207b68c4b1cada5c2a4148c78c063e4a39ce9bcc8c4666",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-exp-tel",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "365d2eec52107dae",
+     "79a77f39ed68b1b0",
+     "d037b87fe47b368d",
+     "d19cc3b1e2b1264d",
+     "e28d8276bcb9f0ec",
+     "e535ec2543604b5b"
+    ],
+    "24": [
+     "129453b04260b424",
+     "704c0d5e62dbfd1d",
+     "805769562abb80cb",
+     "940e6a277c43569c",
+     "a026c27afaf15b6d",
+     "aef547b807c2c912",
+     "b65881d73dfdaac3",
+     "d0419042c59e901d",
+     "da4ab793a05d3bbb",
+     "e9f60592b2d772b7",
+     "f15f00fa2662554d",
+     "f3f4cc7564b31d56"
+    ],
+    "32": [
+     "14f59e0aefb5571a",
+     "53ea66346ba60dc7",
+     "b326c7b41e23ee7d",
+     "b82523359703b5cd"
+    ],
+    "48": [
+     "101bcb005520f7d0",
+     "71b7af130bc1ea7c",
+     "8ceaed10df416bab"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5a17b1b37bbedc2fa280d7e3de5e6b1b442999695f0707efd0d2856c956773f6",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-exp-dsk",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "49afbffc580bd2bc",
+     "4c9157d90b0e483d",
+     "a1c016bb7abd97f6",
+     "dff82b95a8fb3cb0",
+     "ec0509e2885b51aa",
+     "f6808b9f6b142e11"
+    ],
+    "24": [
+     "4457d58a59398d47",
+     "61bc40512979943d",
+     "849bb9c63c6505eb",
+     "8bfb5f32973113fe",
+     "967a5121921f205e",
+     "b07a5ae0ba535c35",
+     "e7171da8aa872482"
+    ],
+    "32": [
+     "1d1c180adaedf700",
+     "3ce889887c6ccf7e",
+     "d9bec08d31a52573",
+     "ddeb03bb2c0283a3",
+     "eb484c2ee245cf90",
+     "f83aa9dcb465f55f"
+    ],
+    "48": [
+     "711188819d61480a",
+     "7b38b14a3675a005"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "754d32939bea1c69090b881330a229ba234ffc427da638e8fb4c2302ebfef202",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-exp-crn",
+   "width": 48,
+   "height": 64,
+   "cells": {
+    "16": [
+     "28400877210260c2",
+     "36df11b9da40e5fe",
+     "413abee96ca5050e",
+     "5e437ddf9c095d68",
+     "6479058609a7fbd0",
+     "8644304182fa723c",
+     "a4a54972fa1a3564",
+     "b13cd2b978d0904d",
+     "bc64a8579cdba255",
+     "c9de596b00e514ef"
+    ],
+    "24": [
+     "08a773171f3a6bc5",
+     "3c61c93a4b314c16",
+     "59620023ccaa05a2",
+     "7da1cf74047bdbaa",
+     "8bbc5e5cbf7ca262",
+     "a12d2ca41b4c2972",
+     "aec12709997cb222",
+     "b31265d3935ebc98",
+     "b78e8b9778fec002",
+     "e526de83ea8a31f1",
+     "ee86e30f30b03f89",
+     "f8cfbbe329a1d3a7"
+    ],
+    "32": [
+     "1bfc9c1e14d07192",
+     "3a49e212b6e9206d",
+     "475a5691a14d3c57",
+     "57b76443974750c7",
+     "607bdc3193e8e213",
+     "793f8d20e7ccce35",
+     "8753e72b2b249eda",
+     "8ba8550e4edb30df",
+     "94f7adfcfa61e9fc",
+     "c6c4c79fb22fbac0",
+     "e32bacadc0591ba7",
+     "fce4e28a343d703d"
+    ],
+    "48": [
+     "21844541c26f72b8",
+     "83f3ac7938de5c15",
+     "acd202a86e245061",
+     "ecffda34542ed8c9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a431a49e27d03869dbeba1c7c442323219a86c50526ac4ea5a1ee5993ed1ba5c",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-exp-chs",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "263ba6d194f2e29d",
+     "957e844edfdc650c",
+     "d5adb4df86730a58",
+     "da2e5affb118f0ab"
+    ],
+    "24": [
+     "0073be31ff2d346d",
+     "010b9b89c6e37f70",
+     "0a7fc2de199b3967",
+     "0b04831cfa9b50a7",
+     "18795f92c6cec895",
+     "30c206041437c43e",
+     "31f1db59fb38cc33",
+     "42178f1c281ce633",
+     "4246128b4fcba021",
+     "48588a4fc6db069f",
+     "4861d2169abbac4c",
+     "4d8244a54827789e",
+     "5d0258628f95ca95",
+     "618e02eddc0239a0",
+     "6e83d78d206b06a2",
+     "94e1b154a1cf14d6",
+     "9b644808e1fe0c10",
+     "a9b3ab970091020b",
+     "abb431d30e3227ca",
+     "bec4b2fcdd1a5378",
+     "da0a7368307d2d2a",
+     "de043e38b4890363",
+     "ec132bc0c0edffd9",
+     "f5785b049abff73c"
+    ],
+    "32": [
+     "14b082f714d355a3"
+    ],
+    "48": [
+     "3ed80bdc2dfe7b40",
+     "52dadd0be770a5ca",
+     "68408bfbe99c3579",
+     "8ebf87fbba13818e",
+     "dfcc3cfbb0d8f497",
+     "ededa73d91469796"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7df36cb8eec36a949328f1816ec7140fdb92f7bf3290b14cca06ce2ddfc11397",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-exp-flg",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "06eedeb6dee86821",
+     "385cf1e327094933",
+     "54f695f933938564",
+     "74a8d222a0256517",
+     "b5b5ea9ecea4dc86",
+     "cb40bf621e390540"
+    ],
+    "24": [
+     "01fa333fe72590f7",
+     "1997f19506ea41e7",
+     "3a26069773c36491",
+     "47454e54a7517cae",
+     "7406042f8d5fb954",
+     "9b3b85ff516eb81d",
+     "9b9cd8446945cfeb",
+     "ab087aa8eaf7e06e",
+     "da286f21a96a1435",
+     "e9f1bf371f1d1a21",
+     "ef1851a97d10a07e"
+    ],
+    "32": [
+     "40739fee93e695f1",
+     "56876f3623f9526d",
+     "7280c6fb6480ec1b",
+     "a9bfc70bc46d9979"
+    ],
+    "48": [
+     "626b7bf0cde2ad00",
+     "9086d37c9a877d42",
+     "95283226432f34eb"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a5177f7c733c8d8dde1329cb5591cc3c270b89c7430ae2373c0c6abf4ebe7fb8",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-exp-snd",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "2d55d81d26daa64a",
+     "86a94c04970062f5",
+     "974ec3807ec4b3c0",
+     "c566b866c7c20f09",
+     "dcb822cd6f4820cc",
+     "e0ee716accd562f0"
+    ],
+    "24": [
+     "294b77ef117055f7",
+     "2e924cb18a30f215",
+     "3254977cf229065e",
+     "4732a8fe4efcda0b",
+     "574c039ec6148b38",
+     "7cd4e77d09bfe692",
+     "bd34828501ca9154",
+     "c308beed9c76525a",
+     "d03b650a3f9905f4",
+     "d68fc6e7ce2f6983",
+     "e923abfe0b7c8f97"
+    ],
+    "32": [
+     "1006c31d791255f2",
+     "2481105a3d1acf06",
+     "5aaeac4bb049ff20",
+     "e51d86597639f6b5"
+    ],
+    "48": [
+     "71836a05155a7600",
+     "952f0e77298c5ac5",
+     "c70397054c047fac"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "373d94bdd90caeb027db449ceaccc792fe917ac3f6bfd5d6ac8b4e7bbde5a5d3",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-exp-bnc",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "121db5f527308192",
+     "349436ea80338f84",
+     "500a14f510622fc3",
+     "8871d0fbd6806235",
+     "9c2e1698a91a256a",
+     "e6279bc809018ebe"
+    ],
+    "24": [
+     "2ab98c648809832c",
+     "314164d15421746c",
+     "33861278873ec7a8",
+     "60f6b4e7bf16cf28",
+     "6dece51ddb8a5c3f",
+     "778e5d6206284b10",
+     "96804cd2504bd6d0",
+     "db815c073899ccb5"
+    ],
+    "32": [
+     "5bf256d603ba0de1",
+     "7ed7933ed86c341c",
+     "8f809e586ad6e131",
+     "975a3cc3d2d062e9",
+     "dde8f1781a9337f3",
+     "e1ad10e5584982b8"
+    ],
+    "48": [
+     "c5678ddf9a1f6f4e",
+     "d7e5ada65cca9992"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9f68d2eaae649c87b89813d72e880df031d2cc1e516f1fbbb2a8cfb1b4990133",
+   "kind": "other",
+   "label": "wild_frontier/wild_frontier/world_objects/wf02_ancient_shrine_flora_highland/wf-w02-exp-cmp",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1bfa444b5bb26745",
+     "52a53f0a435b1e23",
+     "7596a052dc4611cf",
+     "8dae148d2b51b12e",
+     "a003eb4c3ada869c",
+     "a4336f1f60ab6e78",
+     "dbe24a918a5df661",
+     "e94ed7ebe7c651fe",
+     "f00766208ec32b7b"
+    ],
+    "24": [
+     "286edacf1f88f199",
+     "8b60537440278421",
+     "8c441ba28b3bedcc",
+     "dbece5cf68bbec0f"
+    ],
+    "32": [
+     "1306dd8b26d57254",
+     "1c62e7c3985fb48f",
+     "418e4f96221575b6",
+     "58ff58d638b31175",
+     "594b3e73f7c24a46",
+     "59a7ff2b0b50fdb1",
+     "6776a61b9556fee8",
+     "6d3c63d5d2b4325c",
+     "82ae924a9c2f2c1e",
+     "8403a3ec40a7db76",
+     "8b44f35fda1df26c",
+     "97d9e830d374c712",
+     "9f8c7d8fb0413264",
+     "a16a115361c82d7f",
+     "b69a3c92d4ffa0bf",
+     "bd2b9bfb8aa066d5",
+     "c3e3ef9acc2b3867",
+     "ca7c7511e442118a",
+     "cbb7de64fcacaeca",
+     "cf4638b726c210b2",
+     "cf5f06600fdf75ee",
+     "da844182153bfc73",
+     "e1284dfb77cf9ff7",
+     "f58780bf01a8c4a4"
+    ],
+    "48": [
+     "40122be0df2b469e"
+    ]
+   }
+  }
+ ]
+}
