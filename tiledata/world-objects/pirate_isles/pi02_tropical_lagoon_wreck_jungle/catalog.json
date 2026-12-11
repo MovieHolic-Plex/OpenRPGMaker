@@ -1,0 +1,880 @@
+{
+  "code": "PI02",
+  "slug": "pi02_tropical_lagoon_wreck_jungle",
+  "nameKo": "해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/pirate-isles.json",
+  "batches": {
+    "pi02_b01": {
+      "title": "열대 야자수·바나나나무·맹그로브·정글 수목 (10)",
+      "items": [
+        {
+          "id": "pi-w02-flr-plm",
+          "nameKo": "코코넛 매달린 굽은 열대 대형 야자나무",
+          "w": 4,
+          "h": 5,
+          "formClass": "C",
+          "brief": "Curved ringed-trunk tropical coconut palm tree crowned with irregular arching multi-frond jagged leaf clusters and coconuts."
+        },
+        {
+          "id": "pi-w02-flr-pl2",
+          "nameKo": "쌍둥이 줄기 해변 백사장 2그루 야자수",
+          "w": 4,
+          "h": 5,
+          "formClass": "C",
+          "brief": "Twin leaning beach palm trees with layered serrated palm frond plumes and flared sandy roots."
+        },
+        {
+          "id": "pi-w02-flr-ban",
+          "nameKo": "노란 바나나 송이 열린 열대 바나나나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Lush tropical banana tree with broad split notched emerald leaves and a hanging golden banana bunch."
+        },
+        {
+          "id": "pi-w02-flr-mng",
+          "nameKo": "공기뿌리 얽힌 해안 늪지 맹그로브 나무",
+          "w": 4,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Tangled stilt-rooted coastal mangrove tree crowned with irregular multi-lobed dark-green leafy clusters."
+        },
+        {
+          "id": "pi-w02-flr-bny",
+          "nameKo": "기근 늘어진 울창한 정글 거대 반얀나무",
+          "w": 5,
+          "h": 5,
+          "formClass": "C",
+          "brief": "Ancient island jungle banyan tree with cascading aerial roots and dense multi-tiered irregular foliage canopy."
+        },
+        {
+          "id": "pi-w02-flr-frn",
+          "nameKo": "울창한 열대 정글 대형 고사리 양치 덤불",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Spread of serrated arching emerald tropical jungle fern fronds radiating from a mossy crown."
+        },
+        {
+          "id": "pi-w02-flr-hib",
+          "nameKo": "붉은 히비스커스 만개한 열대 관목 덤불",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Irregular multi-lobed tropical hibiscus shrub dotted with vivid crimson-and-gold blossoms."
+        },
+        {
+          "id": "pi-w02-flr-bmb",
+          "nameKo": "마디 선명한 열대 섬 대나무 숲 군락",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Cluster of slender segmented jade bamboo stalks topped with jagged feathery leaf sprays."
+        },
+        {
+          "id": "pi-w02-flr-mns",
+          "nameKo": "구멍 뚫린 잎 무성한 몬스테라 정글 화초",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Lush tropical monstera plant cluster with split glossy heart-shaped jungle leaves."
+        },
+        {
+          "id": "pi-w02-flr-frd",
+          "nameKo": "백사장 위 떨어진 마른 야자잎·코코넛",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat scatter of fallen sun-dried palm fronds and split brown coconut husks on beach sand.",
+          "decal": true
+        }
+      ]
+    },
+    "pi02_b02": {
+      "title": "백사장·라군 산호초·조개·불가사리·해변 바위 (10)",
+      "items": [
+        {
+          "id": "pi-w02-bch-crl",
+          "nameKo": "분홍·주황 사슴뿔 산호초 얕은 라군 군락",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Vibrant shallow-water reef cluster of branching pink staghorn coral, orange brain coral, and turquoise sea anemones."
+        },
+        {
+          "id": "pi-w02-bch-rck",
+          "nameKo": "따개비·이끼 붙은 해안 현무암 바위 덩어리",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered volcanic coastal outcrop boulder encrusted with pale barnacles and wet sea moss."
+        },
+        {
+          "id": "pi-w02-bch-arc",
+          "nameKo": "파도에 깎인 천연 해안 바위 아치 기둥",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Wave-carved natural sandstone coastal sea-arch rock formation draped with emerald sea vines."
+        },
+        {
+          "id": "pi-w02-bch-clm",
+          "nameKo": "진주 품고 입 벌린 열대 대왕조개",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Oversized fluted giant reef clam resting open to reveal turquoise mantle and a gleaming white pearl."
+        },
+        {
+          "id": "pi-w02-bch-drf",
+          "nameKo": "파도에 밀려온 하얗게 바랜 거대 유목 통나무",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sun-bleached gnarled coastal driftwood log half-buried in warm golden sand with perched crab."
+        },
+        {
+          "id": "pi-w02-bch-tid",
+          "nameKo": "해초·소라게 노니는 해변 조수 웅덩이 바위",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat rocky coastal tidepool basin holding clear turquoise seawater, red starfish, and hermit crab.",
+          "decal": true
+        },
+        {
+          "id": "pi-w02-bch-tlt",
+          "nameKo": "모래톱 위 둥지 튼 바다거북 알 구덩이",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Shallow scooped beach sand nest holding white sea-turtle eggs beside flipper tracks.",
+          "decal": true
+        },
+        {
+          "id": "pi-w02-bch-str",
+          "nameKo": "모래사장 위 불가사리·소라껍데기 산포",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat beach scatter of orange starfish, pink conch shells, and spiral sand dollars.",
+          "decal": true
+        },
+        {
+          "id": "pi-w02-bch-snd",
+          "nameKo": "해적들이 쌓아둔 백사장 대형 모래성 장식",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Playful turreted beach sandcastle decorated with tiny scallop shells and a paper skull flag."
+        },
+        {
+          "id": "pi-w02-bch-fpt",
+          "nameKo": "백사장 보물쪽으로 이어진 해적 발자국·X표시",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat sandy footprints leading directly to a bold red driftwood-marked treasure X on beach.",
+          "decal": true
+        }
+      ]
+    },
+    "pi02_b03": {
+      "title": "난파선 잔해 부서진 선체·돛대·대포·유령선 조각 (10)",
+      "items": [
+        {
+          "id": "pi-w02-wrk-bow",
+          "nameKo": "모래에 절반 파묻힌 난파 범선 뱃머리 선체",
+          "w": 5,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Broken barnacle-encrusted wooden galleon bow shipwreck half-buried in beach sand with snapped bowsprit."
+        },
+        {
+          "id": "pi-w02-wrk-rib",
+          "nameKo": "갈비뼈처럼 솟은 썩은 난파선 목재 늑골 잔해",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Curved skeletal oak shipwreck hull ribs jutting out of wet coastal sand draped in kelp."
+        },
+        {
+          "id": "pi-w02-wrk-mst",
+          "nameKo": "찢어진 돛 얽힌 쓰러진 난파선 돛대 기둥",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Splintered fallen ship mainmast spar tangled with ragged cream sailcloth and rusted rigging."
+        },
+        {
+          "id": "pi-w02-wrk-whl",
+          "nameKo": "모래에 비스듬히 꽂힌 깨진 난파선 조타륜",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Half-submerged fractured wooden ship steering wheel encrusted with green seaweed and barnacles."
+        },
+        {
+          "id": "pi-w02-wrk-can",
+          "nameKo": "산호 뒤덮인 해변 난파선 녹슨 대포 잔해",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Corroded green-patina bronze ship cannon half-sunk in tidal sand amid splintered carriage wheels."
+        },
+        {
+          "id": "pi-w02-wrk-box",
+          "nameKo": "파도에 떠밀려온 부서진 해적 보급상자·럼병",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Waterlogged split shipwreck crate spilling green glass rum bottles, soggy charts, and gold coins."
+        },
+        {
+          "id": "pi-w02-wrk-anc",
+          "nameKo": "해초 감긴 거대 난파선 녹슨 철닻 잔해",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Monumental rusted iron galleon anchor embedded diagonally into beach rocks with trailing kelp."
+        },
+        {
+          "id": "pi-w02-wrk-fig",
+          "nameKo": "파도에 깎여 모래에 누운 난파선 해골 선수상",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered carved wooden pirate-queen figurehead washed ashore half-buried in tide sand."
+        },
+        {
+          "id": "pi-w02-wrk-row",
+          "nameKo": "밑창 깨진 채 뒤집힌 난파선 구명정 보트",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Capsized splintered ship lifeboat resting upside-down on beach with cracked ribs and barnacles."
+        },
+        {
+          "id": "pi-w02-wrk-plk",
+          "nameKo": "해변에 흩어진 부서진 선체 판자·쇠못 잔해",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat scatter of waterlogged broken ship hull planks, rusted iron nails, and frayed rope on sand.",
+          "decal": true
+        }
+      ]
+    },
+    "pi02_b04": {
+      "title": "해적 은신처 야영지 천막·모닥불·꼬치구이·해먹·보물삽 (10)",
+      "items": [
+        {
+          "id": "pi-w02-cmp-tnt",
+          "nameKo": "찢어진 돛 천으로 친 해적 은신처 야영 천막",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Makeshift pirate castaway camp tent rigged from patched cream ship sails, lashed oars, and rope stakes."
+        },
+        {
+          "id": "pi-w02-cmp-fir",
+          "nameKo": "생선·게 굽는 해변 돌둘레 모닥불 화덕",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ring of beach stones crackling with warm driftwood campfire flames roasting skewered fish on sticks."
+        },
+        {
+          "id": "pi-w02-cmp-hmk",
+          "nameKo": "두 말뚝 사이 매단 줄무늬 해변 야영 해먹",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Relaxed turquoise-and-cream striped woven cloth hammock slung between twin driftwood camp posts."
+        },
+        {
+          "id": "pi-w02-cmp-log",
+          "nameKo": "모닥불 둘러싼 유목 통나무 야영 걸상",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Smooth sun-bleached driftwood log camp bench notched to seat pirates around a beach fire."
+        },
+        {
+          "id": "pi-w02-cmp-dig",
+          "nameKo": "파헤친 모래 구덩이 속 반쯤 드러난 보물상자",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Freshly dug sandy treasure pit revealing the brass corner of a buried chest beside an iron shovel."
+        },
+        {
+          "id": "pi-w02-cmp-wat",
+          "nameKo": "빗물 모으는 야자잎 깔때기·오크 식수통",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Castaway rainwater catchment barrel topped with angled palm-frond funnel and wooden ladle."
+        },
+        {
+          "id": "pi-w02-cmp-tbl",
+          "nameKo": "뒤집힌 럼주통 위 보물지도 펼친 야영 탁자",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Improvised pirate camp barrel table weighted with a cutlass, spyglass, and candle over a treasure map."
+        },
+        {
+          "id": "pi-w02-cmp-trc",
+          "nameKo": "해골 장식 꽂은 해변 야영지 대나무 횃불",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall lashed bamboo island camp tiki torch blazing bright amber flame below a small bone charm."
+        },
+        {
+          "id": "pi-w02-cmp-sig",
+          "nameKo": "구조·신호용 연기 자욱한 해변 봉화대 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Stacked timber-and-palm-frond coastal signal pyre smoldering with glowing red embers and pale smoke."
+        },
+        {
+          "id": "pi-w02-cmp-rug",
+          "nameKo": "해변 모래 위 깐 해적 천막 직조 돗자리",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat woven reed-and-crimson-stripe island camp floor mat spread over beach sand.",
+          "decal": true
+        }
+      ]
+    },
+    "pi02_b05": {
+      "title": "정글 원주민·고대 섬 신전 토템·석상·제단·화로 (10)",
+      "items": [
+        {
+          "id": "pi-w02-tki-tot",
+          "nameKo": "형형색색 조각된 3단 열대 섬 티키 토템 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Tall carved dark-wood island tiki totem pole painted with turquoise, crimson, and gold spirit masks."
+        },
+        {
+          "id": "pi-w02-tki-st",
+          "nameKo": "이끼·덩굴 감긴 고대 정글 거대 석조 두상",
+          "w": 3,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Monumental weathered volcanic-stone island head monolith draped with emerald jungle vines and moss."
+        },
+        {
+          "id": "pi-w02-tki-alt",
+          "nameKo": "황금 성배·흑요석 놓인 정글 계단식 석조 제단",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Moss-covered carved sandstone island temple altar set with golden offering bowl and glowing emerald idol."
+        },
+        {
+          "id": "pi-w02-tki-brz",
+          "nameKo": "청록 불꽃 타오르는 고대 신전 석조 화로",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved volcanic-stone jungle temple fire bowl burning bright mystical turquoise flames."
+        },
+        {
+          "id": "pi-w02-tki-arc",
+          "nameKo": "뱀·태양 문양 조각된 정글 폐허 석조 아치문",
+          "w": 4,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Crumbling ancient jungle stone temple gateway arch engraved with sun glyphs and dangling roots."
+        },
+        {
+          "id": "pi-w02-tki-drm",
+          "nameKo": "가죽 씌운 원주민 의식용 대형 통나무 북",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Pair of carved ceremonial hollowed-log island drums with stretched hide heads and wooden beaters."
+        },
+        {
+          "id": "pi-w02-tki-msk",
+          "nameKo": "깃털·조개 장식 벽걸이 부족 의식 가면",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ornate painted wooden island spirit mask crowned with bright macaw feathers and cowrie shells.",
+          "hang": true
+        },
+        {
+          "id": "pi-w02-tki-plt",
+          "nameKo": "부서진 정글 신전 덩굴 얽힌 석조 기둥 잔해",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Fractured fluted sandstone jungle ruin column wrapped in flowering vines and golden moss."
+        },
+        {
+          "id": "pi-w02-tki-idl",
+          "nameKo": "황금 원숭이·태양 신상 안치된 석조 좌대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Stepped mossy jungle pedestal displaying a gleaming solid-gold sun-monkey treasure idol."
+        },
+        {
+          "id": "pi-w02-tki-glp",
+          "nameKo": "정글 신전 바닥에 새겨진 고대 태양 원형 부조",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Flat carved mossy-stone ancient island sun-calendar circular floor relief slab.",
+          "decal": true
+        }
+      ]
+    },
+    "pi02_b06": {
+      "title": "해적 비밀 동굴 보물산·해골·종유석·황금성배·수레 (10)",
+      "items": [
+        {
+          "id": "pi-w02-cav-hord",
+          "nameKo": "금화·보석·왕관 수북이 쌓인 거대 해적 보물산",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Gleaming mountain of gold doubloons, ruby goblets, jeweled crowns, and spilled chests in a treasure cave."
+        },
+        {
+          "id": "pi-w02-cav-skl",
+          "nameKo": "해적 모자 쓴 보물 지키는 해골 선원 유해",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Seated bleached pirate skeleton wearing a tattered tricorn hat clutching a rusty cutlass and treasure map."
+        },
+        {
+          "id": "pi-w02-cav-stl",
+          "nameKo": "물방울 맺힌 석회암 해식동굴 석순 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Layered wet limestone sea-cave stalagmite rock spire glistening with turquoise mineral streaks."
+        },
+        {
+          "id": "pi-w02-cav-chs",
+          "nameKo": "사슬로 봉인된 저주받은 청록빛 보물 궤짝",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dark iron-bound cursed pirate treasure chest wrapped in heavy chains oozing eerie glowing cyan mist."
+        },
+        {
+          "id": "pi-w02-cav-crt",
+          "nameKo": "금괴·보석 가득 실은 동굴 궤도 광산 수레",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rusted iron-wheeled cave smuggling minecart heaped high with gleaming gold bars and emerald gems."
+        },
+        {
+          "id": "pi-w02-cav-cry",
+          "nameKo": "푸른빛 발광하는 해식동굴 거대 수정 군락",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Jagged cluster of luminous translucent turquoise sea-cave crystals sprouting from dark basalt."
+        },
+        {
+          "id": "pi-w02-cav-lan",
+          "nameKo": "동굴 벽에 박힌 철제 갈고리 횃불·랜턴",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Iron piton driven into cave stone holding a warm flickering glass smugglers lantern.",
+          "hang": true
+        },
+        {
+          "id": "pi-w02-cav-bar",
+          "nameKo": "밀수 럼주·화약 숨겨둔 동굴 밧줄 그물망",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Hidden smuggler cavern stash of rum barrels and spice crates concealed under knotted canvas netting."
+        },
+        {
+          "id": "pi-w02-cav-bon",
+          "nameKo": "동굴 바닥에 흩어진 낡은 금화·해골·칼 조각",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat cave-floor scatter of scattered gold coins, broken blade hilt, and small sun-bleached bones.",
+          "decal": true
+        },
+        {
+          "id": "pi-w02-cav-pdl",
+          "nameKo": "동굴 바닥 빛나는 발광 플랑크톤 해수 웅덩이",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat shallow sea-cave saltwater puddle glowing softly with bioluminescent cyan flecks.",
+          "decal": true
+        }
+      ]
+    },
+    "pi02_b07": {
+      "title": "유령선·저주받은 해적 선실 유령타륜·청록등불·파이프오르간 (10)",
+      "items": [
+        {
+          "id": "pi-w02-ghs-org",
+          "nameKo": "해골 장식·청록빛 뿜는 유령선장 파이프오르간",
+          "w": 4,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Barnacle-encrusted gothic ghost-ship pipe organ with ivory keys, brass pipes, and eerie cyan spectral glow."
+        },
+        {
+          "id": "pi-w02-ghs-thr",
+          "nameKo": "산호·해골 조각된 저주받은 선장 옥좌",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Sinister dark-timber ghost-captain throne overgrown with pale barnacles, coral horns, and glowing eyes."
+        },
+        {
+          "id": "pi-w02-ghs-lnt",
+          "nameKo": "푸른 도깨비불 타오르는 유령선 철제 등불대",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Rusted iron ghost-ship deck lamp post radiating vivid spectral turquoise ghostly flame."
+        },
+        {
+          "id": "pi-w02-ghs-can",
+          "nameKo": "해초 뒤덮인 유령선 저주 대포",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Barnacle-armored blackened ghost galleon cannon venting glowing cyan ectoplasmic muzzle smoke."
+        },
+        {
+          "id": "pi-w02-ghs-tbl",
+          "nameKo": "유령 만찬 은식기·녹색 촛불 놓인 선실 탁자",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cobweb-draped cursed ship dining table set with tarnished silver goblets and spectral turquoise candles."
+        },
+        {
+          "id": "pi-w02-ghs-flg",
+          "nameKo": "해초 늘어진 찢어진 유령선 해골 깃발대",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Splintered black-wood ghost mast flying a glowing-eyed ragged spectral pirate banner."
+        },
+        {
+          "id": "pi-w02-ghs-bel",
+          "nameKo": "녹슨 사슬에 묶인 저주받은 유령선 종루",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Cracked verdigris-patina bronze ghost ship bell wrapped in seaweed and faint cyan mist."
+        },
+        {
+          "id": "pi-w02-ghs-mir",
+          "nameKo": "청록 안개 일렁이는 금테 저주받은 선실 거울",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tarnished gold-framed ghost captain cabin mirror swirling with eerie luminous cyan spectral ripples.",
+          "hang": true
+        },
+        {
+          "id": "pi-w02-ghs-hrg",
+          "nameKo": "청록빛 모래 흐르는 대형 해골 저주 모래시계",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ornate dark-iron and bone nautical hourglass pouring glowing spectral turquoise sand."
+        },
+        {
+          "id": "pi-w02-ghs-mst",
+          "nameKo": "갑판 위 피어오르는 저주받은 청록 안개 마법진",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat glowing cyan spectral compass-sigil mist patch creeping across dark ship deck planks.",
+          "decal": true
+        }
+      ]
+    },
+    "pi02_b08": {
+      "title": "열대 화산섬·용암 분화구·온천·흑요석 바위 (10)",
+      "items": [
+        {
+          "id": "pi-w02-vol-vnt",
+          "nameKo": "붉은 마그마 끓는 열대 화산 소형 용암 분출구",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Craggy dark-basalt island volcanic vent cone glowing molten orange-red lava in its crater rim."
+        },
+        {
+          "id": "pi-w02-vol-obs",
+          "nameKo": "날카롭게 솟은 화산섬 흑요석 바위 첨탑",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Jagged glossy obsidian volcanic rock spire catching sharp cyan-and-slate mineral specular highlights."
+        },
+        {
+          "id": "pi-w02-vol-gey",
+          "nameKo": "뜨거운 수증기 뿜는 화산섬 유황 간헐천 웅덩이",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sulfur-rimmed volcanic island hot spring pool bubbling cyan-white mineral water and rising steam."
+        },
+        {
+          "id": "pi-w02-vol-brg",
+          "nameKo": "용암 골짜기 건너는 쇠사슬·판자 화산 현수교",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Scorched wooden plank suspension footbridge hung on heavy iron chains over volcanic fissure."
+        },
+        {
+          "id": "pi-w02-vol-crn",
+          "nameKo": "화산암 깎아 만든 불의 신전 해골 화로 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Carved basalt island volcano temple pillar crowned with a roaring molten fire basin."
+        },
+        {
+          "id": "pi-w02-vol-chr",
+          "nameKo": "화산재 뒤덮인 검게 탄 정글 고사목 그루터기",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Charred twisted black volcanic deadwood tree stump with glowing ember cracks at its roots."
+        },
+        {
+          "id": "pi-w02-vol-fms",
+          "nameKo": "노란 유황 결정 솟은 화산 가스 분기공 바위",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Basalt volcanic fumarole mound crusted with bright golden sulfur crystals venting pale gas."
+        },
+        {
+          "id": "pi-w02-vol-cag",
+          "nameKo": "화산 광석 캐던 해적 광부의 곡괭이·수레",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Scorched wooden ore crate holding iron pickaxes, glowing ruby geodes, and brass miner lamp."
+        },
+        {
+          "id": "pi-w02-vol-crk",
+          "nameKo": "바닥 갈라진 용암빛 틈새 화산암 균열",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat jagged basalt ground fissure glowing fiery molten orange-yellow deep inside cracks.",
+          "decal": true
+        },
+        {
+          "id": "pi-w02-vol-ash",
+          "nameKo": "화산재·불씨 흩뿌려진 검은 자갈 바닥",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat patch of dark volcanic ash, pumice pebbles, and tiny glowing orange cinder flecks.",
+          "decal": true
+        }
+      ]
+    },
+    "pi02_b09": {
+      "title": "정글 현수교·나무위 망루·폭포 바위·밧줄 사다리 (10)",
+      "items": [
+        {
+          "id": "pi-w02-jng-brg",
+          "nameKo": "정글 계곡 잇는 밧줄·대나무 현수교 구간",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Swaying jungle rope-and-bamboo plank bridge lashed with knotted vine handrails."
+        },
+        {
+          "id": "pi-w02-jng-twr",
+          "nameKo": "야자나무 기둥 위 해적 정글 목재 망루",
+          "w": 3,
+          "h": 5,
+          "formClass": "C",
+          "brief": "Stilted timber pirate jungle lookout watchtower with thatched shade roof, rope ladder, and spyglass."
+        },
+        {
+          "id": "pi-w02-jng-trp",
+          "nameKo": "나뭇잎 위장된 정글 해적 밧줄 올가미 덫",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat coiled hemp snare trap hidden beneath scattered jungle palm leaves and twigs.",
+          "decal": true
+        },
+        {
+          "id": "pi-w02-jng-pnd",
+          "nameKo": "연꽃·폭포수 고인 정글 맑은 오아시스 연못",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Moss-rimmed emerald jungle spring pool with crystal turquoise water, lily pads, and red blossom."
+        },
+        {
+          "id": "pi-w02-jng-vin",
+          "nameKo": "절벽 벽면 타고 내린 굵은 정글 덩굴 사다리",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Sturdy knotted jungle vine-and-bamboo climbing ladder hanging down a rocky cliff face.",
+          "hang": true
+        },
+        {
+          "id": "pi-w02-jng-cch",
+          "nameKo": "바위 틈새 숨겨둔 해적 비상 식량·탄약 은닉함",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Moss-draped ironbound smuggler stash box tucked beside jungle ferns with rum flask and pistols."
+        },
+        {
+          "id": "pi-w02-jng-sgn",
+          "nameKo": "해골 말뚝 꽂힌 해적 영토 경고 정글 표지",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Crossed bamboo pirate territory warning stake topped with a weathered skull and crimson bandana."
+        },
+        {
+          "id": "pi-w02-jng-fng",
+          "nameKo": "정글 그늘 아래 피어난 형광 청록 버섯 군락",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluster of luminous turquoise-capped tropical jungle mushrooms sprouting around a mossy root."
+        },
+        {
+          "id": "pi-w02-jng-log",
+          "nameKo": "정글 시냇물 건너는 이끼 낀 거대 통나무 다리",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Fallen hollow mossy jungle tree trunk forming a natural footbridge with small bracket fungi."
+        },
+        {
+          "id": "pi-w02-jng-stp",
+          "nameKo": "정글 진흙길 위 평평한 이끼 디딤돌 3개",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat trio of moss-edged weathered jungle river stepping stones.",
+          "decal": true
+        }
+      ]
+    },
+    "pi02_b10": {
+      "title": "항해 천문대·지도제작실·등대 내부 기구 (10)",
+      "items": [
+        {
+          "id": "pi-w02-nav-tel",
+          "nameKo": "황동 대형 천체·해상 관측 망원경 삼각대",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Gleaming long brass maritime observatory telescope mounted on a geared mahogany tripod."
+        },
+        {
+          "id": "pi-w02-nav-orr",
+          "nameKo": "태양·행성 회전 황동 톱니 항해 천구의 오러리",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Intricate brass clockwork planetary orrery on circular walnut table showing golden sun and orbiting spheres."
+        },
+        {
+          "id": "pi-w02-nav-dsk",
+          "nameKo": "잉크병·제도기·두루마리 가득한 지도제작 책상",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Slanted wooden cartographer drafting desk covered in inked island charts, brass compass, and rulers."
+        },
+        {
+          "id": "pi-w02-nav-rck",
+          "nameKo": "해도 두루마리 꽂힌 벌집형 목재 지도 보관장",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Cubby-grid oak maritime chart cabinet stuffed with rolled parchment sea maps and wax-sealed tubes."
+        },
+        {
+          "id": "pi-w02-nav-frn",
+          "nameKo": "등대 꼭대기 거대 회전 황동 프레넬 등명기",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Grand multi-ringed brass-and-crystal lighthouse Fresnel lens beacon blazing brilliant golden light."
+        },
+        {
+          "id": "pi-w02-nav-clk",
+          "nameKo": "파도·조수 간만 표시하는 대형 황동 조석 시계",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wall-mounted ornate brass nautical tide-and-moon-phase clock with turquoise ocean dial.",
+          "hang": true
+        },
+        {
+          "id": "pi-w02-nav-bar",
+          "nameKo": "수은 기압계·풍향계 벽부착 항해 계기판",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Polished mahogany wall panel holding a brass marine barometer, thermometer, and wind dial.",
+          "hang": true
+        },
+        {
+          "id": "pi-w02-nav-mdl",
+          "nameKo": "유리 케이스 안 정교한 3본 돛대 범선 모형",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Glass-and-mahogany display case showcasing a finely rigged miniature three-masted galleon model."
+        },
+        {
+          "id": "pi-w02-nav-ast",
+          "nameKo": "좌대 위 회전 황동 아스트롤라베 항해 의기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Engraved gleaming brass mariner astrolabe and armillary rings mounted on a wooden plinth."
+        },
+        {
+          "id": "pi-w02-nav-bks",
+          "nameKo": "항해기·바다괴물 도감 꽂힌 선박 서재 책장",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall dark-oak maritime library bookcase packed with leather-bound pilot logs, atlases, and brass lanterns."
+        }
+      ]
+    }
+  }
+}
