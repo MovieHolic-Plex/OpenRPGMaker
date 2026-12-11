@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.599.0 — 2026-12-11
+
+### 주요 변경
+
+- **world-objects** — bake prehistoric PH01-PH04 +340 objects (270 -> 610) (#5893) (`0d7745d`)
+
+### 기능
+
+- **world-objects** — bake prehistoric PH01-PH04 +340 objects (270 -> 610) (#5893) (`0d7745d`)
+
 ## 0.598.0 — 2026-12-11
 
 ### 주요 변경
