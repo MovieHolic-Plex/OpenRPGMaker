@@ -6,6 +6,18 @@
 
 <!-- releases -->
 
+## 0.604.0 — 2026-12-11
+
+### 주요 변경
+
+- **world-objects** — bake gothic_manor GM01-GM04 +350 objects (295 -> 645) (#5903) (`c7f284f`)
+- **object-gen-v2** — Gemination 판타지 기물 r053 48종 (적대적 VQA 통과) (#5902) (`e418098`)
+
+### 기능
+
+- **world-objects** — bake gothic_manor GM01-GM04 +350 objects (295 -> 645) (#5903) (`c7f284f`)
+- **object-gen-v2** — Gemination 판타지 기물 r053 48종 (적대적 VQA 통과) (#5902) (`e418098`)
+
 ## 0.603.0 — 2026-12-11
 
 ### 주요 변경
