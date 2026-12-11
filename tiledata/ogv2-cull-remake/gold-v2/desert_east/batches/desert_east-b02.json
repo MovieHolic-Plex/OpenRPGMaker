@@ -1,0 +1,263 @@
+{
+  "batchId": "desert_east-b02",
+  "tileset": "desert_east",
+  "paletteAbs": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/desert_east/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/desert_east/batches/desert_east-b02.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/desert_east/qa/desert_east-b02",
+  "items": [
+    {
+      "id": "de-fountain-indoor",
+      "replacesKitId": "de-fountain-indoor",
+      "name": "대리석 실내 분수",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "사막·동양풍",
+        "실내",
+        "사막·동양풍",
+        "궁전",
+        "목욕탕",
+        "prop"
+      ],
+      "desc": "대리석 실내 분수. 사막·동양풍 실내, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "de-jars-rack",
+      "replacesKitId": "de-jars-rack",
+      "name": "물항아리 시렁",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "사막·동양풍",
+        "소품",
+        "사막·동양풍",
+        "항아리",
+        "우물",
+        "오아시스"
+      ],
+      "desc": "물항아리 시렁. 사막·동양풍 소품, 칸 2×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "de-parasol-reed",
+      "replacesKitId": "de-parasol-reed",
+      "name": "갈대 차양(그늘막)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "사막·동양풍",
+        "소품",
+        "사막·동양풍",
+        "그늘막",
+        "시장",
+        "오아시스"
+      ],
+      "desc": "갈대 차양(그늘막). 사막·동양풍 소품, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "de-rug-blue",
+      "replacesKitId": "de-rug-blue",
+      "name": "펼친 청색 메달리온 양탄자",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "사막·동양풍",
+        "소품",
+        "사막·동양풍",
+        "양탄자",
+        "깔개",
+        "궁전"
+      ],
+      "desc": "펼친 청색 메달리온 양탄자. 사막·동양풍 소품, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "de-rug-red",
+      "replacesKitId": "de-rug-red",
+      "name": "펼친 붉은 양탄자",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "사막·동양풍",
+        "소품",
+        "사막·동양풍",
+        "양탄자",
+        "바자르",
+        "깔개"
+      ],
+      "desc": "펼친 붉은 양탄자. 사막·동양풍 소품, 칸 2×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "de-sacks-spice",
+      "replacesKitId": "de-sacks-spice",
+      "name": "열린 향신료 자루",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "사막·동양풍",
+        "실내",
+        "사막·동양풍",
+        "가게",
+        "바자르",
+        "prop"
+      ],
+      "desc": "열린 향신료 자루. 사막·동양풍 실내, 칸 1×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "de-shaduf",
+      "replacesKitId": "de-shaduf",
+      "name": "두레박 장대(샤두프)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "사막·동양풍",
+        "소품",
+        "사막·동양풍",
+        "우물",
+        "오아시스",
+        "밭"
+      ],
+      "desc": "두레박 장대(샤두프). 사막·동양풍 소품, 칸 2×3, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "de-signpost",
+      "replacesKitId": "de-signpost",
+      "name": "이정표(무늬 없는 판)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "사막·동양풍",
+        "소품",
+        "사막·동양풍",
+        "이정표",
+        "길",
+        "prop"
+      ],
+      "desc": "이정표(무늬 없는 판). 사막·동양풍 소품, 칸 1×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "de-stele",
+      "replacesKitId": "de-stele",
+      "name": "비석(무늬 띠, 글자 없음)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "사막·동양풍",
+        "소품",
+        "사막·동양풍",
+        "비석",
+        "유적",
+        "prop"
+      ],
+      "desc": "비석(무늬 띠, 글자 없음). 사막·동양풍 소품, 칸 1×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "de-towel-rack",
+      "replacesKitId": "de-towel-rack",
+      "name": "수건걸이",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "사막·동양풍",
+        "실내",
+        "사막·동양풍",
+        "목욕탕",
+        "prop"
+      ],
+      "desc": "수건걸이. 사막·동양풍 실내, 칸 1×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    }
+  ]
+}

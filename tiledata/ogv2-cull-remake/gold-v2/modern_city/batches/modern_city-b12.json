@@ -1,0 +1,232 @@
+{
+  "batchId": "modern_city-b12",
+  "tileset": "modern_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/modern_city/batches/modern_city-b12.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/qa/modern_city-b12",
+  "items": [
+    {
+      "id": "mc-in-r10-home-umbrella-stand",
+      "replacesKitId": "mc-in-r10-home-umbrella-stand",
+      "name": "우산꽂이",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "집",
+        "현관"
+      ],
+      "desc": "빨강·남색·투명 우산을 꽂은 스테인리스 통.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-konbini-hot-snack",
+      "replacesKitId": "mc-in-r10-konbini-hot-snack",
+      "name": "핫스낵 온장고",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "편의점",
+        "핫스낵"
+      ],
+      "desc": "불 켜진 유리 상자 속 치킨·고로케·핫도그.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-konbini-oden",
+      "replacesKitId": "mc-in-r10-konbini-oden",
+      "name": "오뎅 조리대",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "편의점",
+        "오뎅"
+      ],
+      "desc": "칸 나뉜 스테인리스 냄비에 무·달걀·어묵, 위 뚜껑 걸이.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-baguette-basket",
+      "replacesKitId": "mc-in-r10-mart-baguette-basket",
+      "name": "바게트 바구니",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "베이커리",
+        "빵"
+      ],
+      "desc": "낮은 받침 위 바게트·롤빵을 꽂은 등나무 바구니.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-basket-stacker",
+      "replacesKitId": "mc-in-r10-mart-basket-stacker",
+      "name": "장바구니 스태커",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "장바구니"
+      ],
+      "desc": "바퀴 달린 받침에 파랑·주황 장바구니를 높이 쌓았다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-egg-tower",
+      "replacesKitId": "mc-in-r10-mart-egg-tower",
+      "name": "달걀 탑 매대",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "청과",
+        "달걀"
+      ],
+      "desc": "계단식 나무 받침에 흰·갈색 달걀판.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-flower-buckets",
+      "replacesKitId": "mc-in-r10-mart-flower-buckets",
+      "name": "꽃 양동이 매대",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "꽃"
+      ],
+      "desc": "계단 받침 위 튤립·장미·해바라기 양동이 셋.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-sample-cart",
+      "replacesKitId": "mc-in-r10-mart-sample-cart",
+      "name": "시식 코너 카트",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "시식"
+      ],
+      "desc": "줄무늬 파라솔 아래 핫플레이트와 이쑤시개 시식 컵.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-scale-station",
+      "replacesKitId": "mc-in-r10-mart-scale-station",
+      "name": "청과 계량대",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "청과"
+      ],
+      "desc": "전자 저울과 비닐봉지 롤을 올린 작은 스테인리스 대.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-self-checkout",
+      "replacesKitId": "mc-in-r10-mart-self-checkout",
+      "name": "셀프 계산대 키오스크",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "계산대"
+      ],
+      "desc": "터치 화면 기둥·스캐너 유리·카드 단말·봉투 선반.",
+      "source": "today-cull"
+    }
+  ]
+}

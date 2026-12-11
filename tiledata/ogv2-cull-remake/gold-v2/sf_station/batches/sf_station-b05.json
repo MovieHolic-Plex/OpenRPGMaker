@@ -1,0 +1,275 @@
+{
+  "batchId": "sf_station-b05",
+  "tileset": "sf_station",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/sf_station/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/sf_station/batches/sf_station-b05.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/sf_station/qa/sf_station-b05",
+  "items": [
+    {
+      "id": "sf-pipe-cluster",
+      "replacesKitId": "sf-pipe-cluster",
+      "name": "배관 다발(굵은 구리관 셋, 위에서 보이는 관 끝 원 + 위 고정 판 윗면 + 흰 밸브 바퀴 + 받침 상자)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "column",
+        "배관",
+        "기관실"
+      ],
+      "desc": "기관실 배관 기둥. 벽에 붙인다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-planter-box",
+      "replacesKitId": "sf-planter-box",
+      "name": "재배 상자(금속 테 + 흙 윗면 + 초록 잎 덩이)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "organic",
+        "식물",
+        "화분"
+      ],
+      "desc": "거주구 재배 상자.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-pod-car",
+      "replacesKitId": "sf-pod-car",
+      "name": "호버 포드(사다리꼴 지붕 윗면 + 유리 돔 캐노피 + 지붕 짐 받침대 + 짧은 옆판 + 밑 추진 빛 + 그림자)",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "네온 거리",
+        "줄B",
+        "structure",
+        "탈것",
+        "차"
+      ],
+      "desc": "세워 둔 호버 차. 왼쪽이 앞.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-porthole-planet",
+      "replacesKitId": "sf-porthole-planet",
+      "name": "벽 현창(둥근 금속 테 + 푸른 행성 가장자리)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "wall_mounted",
+        "현창",
+        "벽"
+      ],
+      "desc": "행성이 보이는 현창.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-porthole-star",
+      "replacesKitId": "sf-porthole-star",
+      "name": "벽 현창(둥근 금속 테 + 별이 보이는 우주)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "wall_mounted",
+        "현창",
+        "벽"
+      ],
+      "desc": "우주가 보이는 현창.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-power-conduit",
+      "replacesKitId": "sf-power-conduit",
+      "name": "전력 도관 상자(윗면 굵은 케이블 둘 + 번개 경고 램프)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "low_furniture",
+        "전력",
+        "기관실"
+      ],
+      "desc": "기관실 전력 분배 상자.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-radiator-panel",
+      "replacesKitId": "sf-radiator-panel",
+      "name": "방열 패널(눕힌 핀 판 윗면 + 받침 상자)",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "structure",
+        "방열",
+        "패널"
+      ],
+      "desc": "열 방출 패널.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-reactor",
+      "replacesKitId": "sf-reactor",
+      "name": "소형 반응로(띠 두른 원통 + 윗면 빛나는 코어 + 냉각관)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "round_body",
+        "반응로",
+        "기관실"
+      ],
+      "desc": "기관실 반응로 코어.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-rover",
+      "replacesKitId": "sf-rover",
+      "name": "달 탐사 로버(위에서 내려다본 넓은 흰 지붕 윗면 + 태양 전지판 + 조종석 유리 + 양옆으로 튀어나온 바퀴 넷 윗면 + 짧은 앞면 + 그림자)",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "structure",
+        "탈것",
+        "로버"
+      ],
+      "desc": "달 표면 탐사차. 왼쪽이 앞.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-server-rack",
+      "replacesKitId": "sf-server-rack",
+      "name": "서버 랙(밝은 회색 윗판 윗면·환기 격자 + 어두운 앞면 램프 칸 여섯 + 손잡이)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "tall_furniture",
+        "서버"
+      ],
+      "desc": "서버 랙. 벽에 붙인다.",
+      "source": "today-cull"
+    }
+  ]
+}

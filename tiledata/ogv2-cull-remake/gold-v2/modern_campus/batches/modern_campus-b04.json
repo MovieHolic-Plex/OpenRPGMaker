@@ -1,0 +1,232 @@
+{
+  "batchId": "modern_campus-b04",
+  "tileset": "modern_campus",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/modern_campus/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/modern_campus/batches/modern_campus-b04.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/modern_campus/qa/modern_campus-b04",
+  "items": [
+    {
+      "id": "mc-in-sc-key-box",
+      "replacesKitId": "mc-in-sc-key-box",
+      "name": "열쇠함",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "교무실",
+        "학교"
+      ],
+      "desc": "교무실 벽의 열린 철제 열쇠함 — 안에 고리 3단, 열쇠마다 색 꼬리표. 교실·특별교실 열쇠.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-sc-music-stand",
+      "replacesKitId": "mc-in-sc-music-stand",
+      "name": "보면대",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "음악실",
+        "학교"
+      ],
+      "desc": "검은 쇠 보면대 — 기울어진 악보 받침판(위에 흰 악보 한 장, 음표 없이 회색 줄), 가는 기둥, 세 갈래 다리.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-sc-scale",
+      "replacesKitId": "mc-in-sc-scale",
+      "name": "체중계(보건실)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "보건실",
+        "학교"
+      ],
+      "desc": "보건실 체중계 — 흰 발판 위에 가는 기둥, 맨 위 작은 표시창(녹색 빛 덩이, 숫자 없음). 신체검사용.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-sc-sink",
+      "replacesKitId": "mc-in-sc-sink",
+      "name": "세면대(학교)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "보건실",
+        "이과실",
+        "학교"
+      ],
+      "desc": "벽 붙이 흰 도기 세면대 — 위 벽에 작은 거울, 은색 수도꼭지, 아래 배수관과 받침. 손 씻는 곳.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-sc-tea-shelf",
+      "replacesKitId": "mc-in-sc-tea-shelf",
+      "name": "교무실 차 선반",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "교무실",
+        "학교"
+      ],
+      "desc": "교무실 차 선반 — 나무 찬장 위에 흰 전기 포트와 찻잔, 유리문 안에 찻잔·찻통이 줄지어 있다. 벽 붙이.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-sc-tv-stand",
+      "replacesKitId": "mc-in-sc-tv-stand",
+      "name": "교실 TV 받침",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "교실",
+        "학교"
+      ],
+      "desc": "교실 앞 구석의 바퀴 달린 쇠 받침 위 검은 평면 TV — 화면은 어두운 유리, 아래 선반에 기기. 높이 약 1.8m.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-sc-urinal",
+      "replacesKitId": "mc-in-sc-urinal",
+      "name": "학교 소변기",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "화장실",
+        "학교"
+      ],
+      "desc": "벽에 붙은 흰 도기 소변기 — 위 은색 물 내림 관, 길쭉한 몸통과 안쪽 그늘, 아래 배수 받침. 가로로 이어 놓는다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-sc-nurse-bed",
+      "replacesKitId": "mc-in-sc-nurse-bed",
+      "name": "보건실 침대",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "보건실",
+        "학교",
+        "침대"
+      ],
+      "desc": "보건실 1인 침대 1×2 — 흰 쇠 파이프 머리판(북쪽), 흰 베개·흰 시트, 하늘색 담요. 쉬는 학생용.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-sc-staff-desk",
+      "replacesKitId": "mc-in-sc-staff-desk",
+      "name": "교사 책상(교무실)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "교무실",
+        "학교",
+        "책상"
+      ],
+      "desc": "교무실 회색 철제 교사 책상 2칸 — 연녹 책상 매트, 왼쪽 서류 더미·책꽂이, 오른쪽 작은 모니터. 서로 마주 보는 섬으로 이어 붙인다. 윗면에 물건을 더 올린다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-sc-book-island",
+      "replacesKitId": "mc-in-sc-book-island",
+      "name": "양면 낮은 서가",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "도서실",
+        "학교",
+        "책장"
+      ],
+      "desc": "도서실 가운데 양면 낮은 서가 2칸 — 높이 1.2m, 윗면 나무판, 앞면 두 단에 책등. 섬처럼 바닥에 선다.",
+      "source": "today-cull"
+    }
+  ]
+}

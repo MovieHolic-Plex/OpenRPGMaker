@@ -1,0 +1,339 @@
+{
+  "batchId": "modern_city-b23",
+  "tileset": "modern_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/modern_city/batches/modern_city-b23.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/qa/modern_city-b23",
+  "items": [
+    {
+      "id": "mc-in-r11-tr-baggage-belt",
+      "replacesKitId": "mc-in-r11-tr-baggage-belt",
+      "name": "수하물 컨베이어(4×2)",
+      "w": 4,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "교통시설",
+        "공항",
+        "수하물"
+      ],
+      "desc": "고무 벨트 위를 도는 여행 가방들.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-dept-fountain",
+      "replacesKitId": "mc-in-r13-jumbo-dept-fountain",
+      "name": "아트리움 분수(3×3)",
+      "w": 3,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "분수",
+        "대형"
+      ],
+      "desc": "대리석 수반과 물결, 2단 돌 그릇 기둥, 수반으로 떨어지는 물줄기, 바닥 동전.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-hosp-surgical-rig",
+      "replacesKitId": "mc-in-r13-jumbo-hosp-surgical-rig",
+      "name": "수술대·무영등 세트(3×3)",
+      "w": 3,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "병원",
+        "병원",
+        "수술실",
+        "대형"
+      ],
+      "desc": "천장 붐에서 두 갈래 관절 팔로 내려온 LED 무영등 아래 파란 드레이프 수술대, 팔 받침과 기구 필드.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-mart-promo-pyramid",
+      "replacesKitId": "mc-in-r13-jumbo-mart-promo-pyramid",
+      "name": "특판 피라미드 아일랜드(3×3)",
+      "w": 3,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "특판",
+        "대형"
+      ],
+      "desc": "3단 원형 나무 단에 캔 피라미드와 상자 상품, 크롬 기둥 위 빨간 SALE 별 간판.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-rest-banquet-round",
+      "replacesKitId": "mc-in-r13-jumbo-rest-banquet-round",
+      "name": "원형 연회 테이블(3×3)",
+      "w": 3,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "카페·식당",
+        "식당",
+        "연회",
+        "대형"
+      ],
+      "desc": "바닥까지 늘어진 흰 식탁보, 유리 회전판의 요리, 8인 자리, 높은 꽃장식.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-lobby-tree-bench",
+      "replacesKitId": "mc-in-r13-jumbo-lobby-tree-bench",
+      "name": "올리브나무 원형 벤치(3×3)",
+      "w": 3,
+      "h": 5,
+      "block": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "로비·엘리베이터",
+        "로비",
+        "휴게",
+        "대형"
+      ],
+      "desc": "참나무 원형 벤치가 두른 돌 화분, 지붕처럼 솟은 올리브나무, 흙 속 업라이트.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-arcade-airhockey",
+      "replacesKitId": "mc-in-r13-jumbo-arcade-airhockey",
+      "name": "4인용 에어하키(4×3)",
+      "w": 4,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "오락시설",
+        "게임센터",
+        "에어하키",
+        "대형"
+      ],
+      "desc": "공기 구멍 흰 판과 파란 선·중앙 원, 빨간 범퍼, 네 변 골문, 퍽과 말렛 넷, 점수판.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-arcade-racing-twin",
+      "replacesKitId": "mc-in-r13-jumbo-arcade-racing-twin",
+      "name": "2인 레이싱 시뮬레이터(4×3)",
+      "w": 4,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "오락시설",
+        "게임센터",
+        "레이싱",
+        "대형"
+      ],
+      "desc": "체크무늬 RACE 마키 아래 3면 화면 콕핏 둘, 빨간 버킷 시트·핸들·페달, 가운데 동전 포드.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-bakery-deck-oven",
+      "replacesKitId": "mc-in-r13-jumbo-bakery-deck-oven",
+      "name": "3단 데크 오븐(4×3)",
+      "w": 4,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "카페·식당",
+        "빵집",
+        "오븐",
+        "대형"
+      ],
+      "desc": "스테인리스 후드, 벽돌 마감 몸체, 빵이 익는 유리문 3단, 온도 다이얼, 기대 둔 나무 필.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-home-sectional",
+      "replacesKitId": "mc-in-r13-jumbo-home-sectional",
+      "name": "ㄱ자 소파·러그 세트(4×3)",
+      "w": 4,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "집",
+        "거실",
+        "소파"
+      ],
+      "desc": "킬림 무늬 러그, 등·좌석 쿠션과 쿠션 베개를 올린 ㄱ자 패브릭 소파, 머그·잡지·리모컨을 둔 원형 탁자.",
+      "source": "today-cull"
+    }
+  ]
+}

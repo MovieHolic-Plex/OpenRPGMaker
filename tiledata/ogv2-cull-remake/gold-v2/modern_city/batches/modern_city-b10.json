@@ -1,0 +1,329 @@
+{
+  "batchId": "modern_city-b10",
+  "tileset": "modern_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/modern_city/batches/modern_city-b10.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/qa/modern_city-b10",
+  "items": [
+    {
+      "id": "mc-in-opus-train-longseat-n",
+      "replacesKitId": "mc-in-opus-train-longseat-n",
+      "replacesSpecId": "train-longseat-n",
+      "name": "전동차 롱시트(남쪽·북향)",
+      "w": 3,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "지하철",
+        "전동차",
+        "좌석"
+      ],
+      "desc": "객차 남쪽 벽을 따라 놓는 초록 모켓 긴 좌석 - 등받이가 보이고 북쪽 통로를 본다. 양 끝 스테인리스 칸막이.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-opus-dept-atrium-fountain",
+      "replacesKitId": "mc-in-opus-dept-atrium-fountain",
+      "name": "아트리움 분수",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "아트리움",
+        "분수"
+      ],
+      "desc": "대리석 둥근 수반, 가운데 기둥 분수와 물결 4프레임, 네 귀퉁이 화분.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-escalator-pair-down",
+      "replacesKitId": "mc-in-opus-escalator-pair-down",
+      "name": "에스컬레이터(▼ 하행)",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "에스컬레이터",
+        "하행"
+      ],
+      "desc": "북쪽 벽에 파묻힌 하행 에스컬레이터 — escalator-pair-up 과 같은 문틀·난간·간판 틀, 디딤판 윗면이 어두운 아래층으로 내려간다. 간판과 바닥 판에 주황 ▼. 상행 바로 옆에 붙여 한 군데에 둔다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-escalator-pair-up",
+      "replacesKitId": "mc-in-opus-escalator-pair-up",
+      "name": "에스컬레이터(▲ 상행)",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "에스컬레이터",
+        "상행"
+      ],
+      "desc": "북쪽 벽에 파묻힌 상행 에스컬레이터 — escalator-pair-down 과 같은 은색 문틀·유리 난간·검은 손잡이·간판 틀. 디딤판이 앞을 보며 밝은 위층 입구로 오르고, 간판과 바닥 판에 초록 ▲.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-gym-center-circle",
+      "replacesKitId": "mc-in-opus-gym-center-circle",
+      "name": "코트 센터 서클",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "학교·대학",
+        "체육관",
+        "코트 라인"
+      ],
+      "desc": "마루 코트의 흰 센터 서클과 하프 라인.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-mart-produce-island",
+      "replacesKitId": "mc-in-opus-mart-produce-island",
+      "name": "청과 진열 섬",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "마트",
+        "청과",
+        "과일"
+      ],
+      "desc": "나무 상자 섬 위 경사 진열판 — 사과·오렌지·청사과·바나나·가지·토마토 칸과 가격표 꽂이.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-subway-track-pit",
+      "replacesKitId": "mc-in-opus-subway-track-pit",
+      "name": "지하철 선로 구덩이",
+      "w": 4,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "지하철 선로 구덩이"
+      ],
+      "desc": "윗줄 노란 점자블록 승강장 끝, 그 아래 깊은 그림자, 자갈·콘크리트 침목·강철 레일 2줄. 통행 막음.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-restaurant-piano-stage",
+      "replacesKitId": "mc-in-opus-restaurant-piano-stage",
+      "name": "그랜드 피아노 무대",
+      "w": 4,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "피아노 무대",
+        "그랜드 피아노"
+      ],
+      "desc": "나무 단상 위 콘서트 그랜드 피아노 — 곡선 몸체, 받침대로 연 뚜껑 아래 금빛 향판·현, 흑백 건반과 악보대, 피아노 의자, 세 다리, 스탠드 마이크·조명 원, 금술 붉은 벨벳 무대 치마.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-gym-court-key-e",
+      "replacesKitId": "mc-in-opus-gym-court-key-e",
+      "name": "농구 코트 제한구역(동쪽)",
+      "w": 4,
+      "h": 5,
+      "block": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "학교·대학",
+        "체육관",
+        "농구",
+        "바닥 선"
+      ],
+      "desc": "동쪽 골대 앞 칠한 제한구역·자유투 원·3점 호 바닥 선.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-gym-court-key-w",
+      "replacesKitId": "mc-in-opus-gym-court-key-w",
+      "name": "농구 코트 제한구역(서쪽)",
+      "w": 4,
+      "h": 5,
+      "block": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "학교·대학",
+        "체육관",
+        "농구",
+        "바닥 선"
+      ],
+      "desc": "서쪽 골대 앞 칠한 제한구역·자유투 원·3점 호 바닥 선.",
+      "source": "today-cull"
+    }
+  ]
+}

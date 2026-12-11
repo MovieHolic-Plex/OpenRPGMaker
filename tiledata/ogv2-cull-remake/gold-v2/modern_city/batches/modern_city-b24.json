@@ -1,0 +1,376 @@
+{
+  "batchId": "modern_city-b24",
+  "tileset": "modern_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/modern_city/batches/modern_city-b24.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/qa/modern_city-b24",
+  "items": [
+    {
+      "id": "mc-in-r13-jumbo-hosp-mri",
+      "replacesKitId": "mc-in-r13-jumbo-hosp-mri",
+      "name": "MRI 촬영 장치(4×3)",
+      "w": 4,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "병원",
+        "병원",
+        "영상",
+        "대형"
+      ],
+      "desc": "깊은 원통 보어에 파란 LED 링, 덮개 판독창, 보어로 밀려 들어가는 쿠션 환자 침대와 받침.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-konbini-hot-food-island",
+      "replacesKitId": "mc-in-r13-jumbo-konbini-hot-food-island",
+      "name": "편의점 핫푸드 아일랜드(4×3)",
+      "w": 4,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "편의점",
+        "핫스낵",
+        "대형"
+      ],
+      "desc": "매단 가격표 아래 오뎅 냄비(무·달걀·곤약·어묵), 김 서린 찐빵 찜기, 호박색 램프 아래 가라아게 온장고, 집게·냅킨.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-lecture-tiered-desk",
+      "replacesKitId": "mc-in-r13-jumbo-lecture-tiered-desk",
+      "name": "계단식 강의 책상 블록(4×3)",
+      "w": 4,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "학교·대학",
+        "강의실",
+        "책상",
+        "대형"
+      ],
+      "desc": "불 켜진 계단 코를 사이에 둔 두 단의 참나무 연속 책상과 파란 접이 의자, 노트·노트북·필통, 좌석 번호판 끝판.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-officetel-studio-bed-desk",
+      "replacesKitId": "mc-in-r13-jumbo-officetel-studio-bed-desk",
+      "name": "로프트 침대·책상 모듈(4×3)",
+      "w": 4,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "오피스텔",
+        "침대",
+        "책상"
+      ],
+      "desc": "검은 철제 로프트 침대(매트리스·이불·베개·난간) 아래 참나무 책상과 모니터·스탠드·머그, 동쪽 사다리와 책장.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-arcade-dance-stage",
+      "replacesKitId": "mc-in-r13-jumbo-arcade-dance-stage",
+      "name": "댄스 리듬 게임 스테이지(4×3)",
+      "w": 4,
+      "h": 5,
+      "block": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "오락시설",
+        "게임센터",
+        "리듬게임",
+        "대형"
+      ],
+      "desc": "네온 마키, 화면 둘과 스피커 탑, 안전 바 아래 발판 둘(화살표 4개씩 점등).",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-dept-perfume-rotunda",
+      "replacesKitId": "mc-in-r13-jumbo-dept-perfume-rotunda",
+      "name": "원형 화장품 카운터·향수 탑(4×4)",
+      "w": 4,
+      "h": 5,
+      "block": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "화장품",
+        "향수"
+      ],
+      "desc": "금 테 대리석 원형 카운터와 핑크 래커 앞면, 둘레의 테스터·향수병, 가운데 조명 유리 향수 탑과 금관.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-council-oval-table",
+      "replacesKitId": "mc-in-r13-jumbo-council-oval-table",
+      "name": "타원형 회의 탁자(5×3)",
+      "w": 5,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "학교·대학",
+        "학생회",
+        "회의",
+        "대형"
+      ],
+      "desc": "녹색 가죽 상감 참나무 타원 상판, 명패·서류·구스넥 마이크·물병·노트북.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-hosp-nurse-command",
+      "replacesKitId": "mc-in-r13-jumbo-hosp-nurse-command",
+      "name": "원형 간호사 스테이션(5×3)",
+      "w": 5,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "병원",
+        "병원",
+        "간호",
+        "대형"
+      ],
+      "desc": "호두나무 접수 턱을 두른 곡면 데스크, 모니터 셋, 차트 꽂이, 호출 표시판, 매단 안내판.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-izakaya-u-bar",
+      "replacesKitId": "mc-in-r13-jumbo-izakaya-u-bar",
+      "name": "ㄷ자 야키토리 카운터(5×3)",
+      "w": 5,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "카페·식당",
+        "이자카야",
+        "카운터",
+        "대형"
+      ],
+      "desc": "숯불 그릴 구덩이를 두른 히노키 ㄷ자 카운터, 꼬치·연기·타레 항아리, 자리마다 접시·사케·맥주잔, 위 배기 후드.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-mart-seafood-island",
+      "replacesKitId": "mc-in-r13-jumbo-mart-seafood-island",
+      "name": "수산 아일랜드 쇼케이스(5×3)",
+      "w": 5,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "수산",
+        "대형"
+      ],
+      "desc": "곡면 유리 덮개 아래 얼음 위 고등어·도미·연어 토막·대게·조개·문어, 빨간 간판과 파란 LED 띠, 펜던트 등.",
+      "source": "today-cull"
+    }
+  ]
+}

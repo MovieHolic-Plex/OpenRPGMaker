@@ -1,0 +1,237 @@
+{
+  "batchId": "modern_city-b04",
+  "tileset": "modern_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/modern_city/batches/modern_city-b04.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/qa/modern_city-b04",
+  "items": [
+    {
+      "id": "mc-in-opus-music-amp",
+      "replacesKitId": "mc-in-opus-music-amp",
+      "name": "앰프 스택",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "학교·대학",
+        "음악실",
+        "앰프"
+      ],
+      "desc": "쌓아 올린 기타 앰프.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-park-pay-machine",
+      "replacesKitId": "mc-in-opus-park-pay-machine",
+      "name": "주차 정산기",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "주차장",
+        "주차장",
+        "정산기"
+      ],
+      "desc": "파란 주차 정산기.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-park-pillar",
+      "replacesKitId": "mc-in-opus-park-pillar",
+      "name": "주차장 기둥",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "주차장",
+        "주차장",
+        "기둥"
+      ],
+      "desc": "구역 글자와 노랑·검정 띠의 콘크리트 기둥.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-shrine-stone-lantern",
+      "replacesKitId": "mc-in-opus-shrine-stone-lantern",
+      "name": "석등",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "신사",
+        "신사",
+        "석등"
+      ],
+      "desc": "불 켜진 돌 등롱.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-studio-camera",
+      "replacesKitId": "mc-in-opus-studio-camera",
+      "name": "스튜디오 카메라",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "방송국",
+        "방송국",
+        "카메라"
+      ],
+      "desc": "삼각대 위 방송 카메라.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-subway-pillar-sign",
+      "replacesKitId": "mc-in-opus-subway-pillar-sign",
+      "name": "역 기둥 노선 안내",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "지하철",
+        "기둥",
+        "노선 안내"
+      ],
+      "desc": "흰 타일 기둥에 초록 노선 원 표지와 출구 방향 주황 띠.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-train-pole",
+      "replacesKitId": "mc-in-opus-train-pole",
+      "name": "손잡이 봉·손잡이",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "역 대합실",
+        "지하철",
+        "전동차",
+        "손잡이"
+      ],
+      "desc": "바닥에서 천장까지 선 스테인리스 봉과 노란 손잡이 두 개.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-mci-sofa-e",
+      "replacesKitId": "mc-in-opus-mci-sofa-e",
+      "replacesSpecId": "mci-sofa-e",
+      "name": "3인 소파(동향)",
+      "w": 1,
+      "h": 4,
+      "kind": "floor",
+      "tags": [
+        "소파",
+        "거실",
+        "라운지"
+      ],
+      "desc": "서쪽 벽에 등을 댄 남색 3인 소파(세로 3칸) - 오른쪽(동쪽) 탁자를 본다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-opus-mci-sofa-w",
+      "replacesKitId": "mc-in-opus-mci-sofa-w",
+      "replacesSpecId": "mci-sofa-w",
+      "name": "3인 소파(서향)",
+      "w": 1,
+      "h": 4,
+      "kind": "floor",
+      "tags": [
+        "소파",
+        "거실",
+        "라운지"
+      ],
+      "desc": "동쪽에 놓는 남색 3인 소파(세로 3칸) - 왼쪽(서쪽) 탁자를 본다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-opus-arcade-claw-machine",
+      "replacesKitId": "mc-in-opus-arcade-claw-machine",
+      "name": "인형뽑기 크레인 게임기",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "오락실",
+        "오락실",
+        "인형뽑기",
+        "크레인"
+      ],
+      "desc": "유리 부스 속 인형들과 집게가 보이는 핑크 네온 UFO 캐처.",
+      "source": "today-cull"
+    }
+  ]
+}

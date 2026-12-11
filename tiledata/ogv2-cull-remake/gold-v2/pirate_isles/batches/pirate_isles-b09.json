@@ -1,0 +1,254 @@
+{
+  "batchId": "pirate_isles-b09",
+  "tileset": "pirate_isles",
+  "paletteAbs": "harness/object-gen-v2/palettes/pirate-isles.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/batches/pirate_isles-b09.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/qa/pirate_isles-b09",
+  "items": [
+    {
+      "id": "pi-rowboat",
+      "replacesKitId": "pi-rowboat",
+      "name": "small wooden rowboat with two benches and oars, floating",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "배",
+        "other",
+        "배",
+        "노 젓는 배",
+        "물"
+      ],
+      "desc": "노 젓는 작은 배(가로대 둘·노). 부두 옆 물 위.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-rug-tavern",
+      "replacesKitId": "pi-rug-tavern",
+      "name": "red woven rectangular rug with gold diamond medallion, patterned border and frin",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "flat",
+        "술집",
+        "깔개"
+      ],
+      "desc": "붉은 직물 깔개(금빛 마름모 무늬·테두리·술 장식). 바닥 장식, 걸어 지나간다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-sacks",
+      "replacesKitId": "pi-sacks",
+      "name": "open burlap grain sack showing grain inside, with a closed sack behind",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "container",
+        "자루",
+        "항구"
+      ],
+      "desc": "곡식 자루(앞은 열려 곡식이 보이고 뒤는 묶음).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-sea-chest",
+      "replacesKitId": "pi-sea-chest",
+      "name": "sailor's sea chest with teal painted lid, iron corners and rope handles",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "box",
+        "선실",
+        "상자",
+        "배"
+      ],
+      "desc": "선원 궤짝(청록 칠 뚜껑·쇠 모서리·밧줄 손잡이). 침상 발치.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-sea-stack",
+      "replacesKitId": "pi-sea-stack",
+      "name": "rocky islet sea stack standing in the water with surf foam ring",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "바위",
+        "물"
+      ],
+      "desc": "물 위 바위섬(둘레 물거품). 얕은 물·깊은 물 위에만.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-shelf-hut",
+      "replacesKitId": "pi-shelf-hut",
+      "name": "tall bamboo shelf seen from above at 3/4 with clay pots, gourds and a basket, a",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "tall_furniture",
+        "오두막",
+        "선반",
+        "대나무"
+      ],
+      "desc": "대나무 선반(토기·박·바구니, 윗면에 물 박). 오두막 북벽에 붙인다. 아래 칸 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-shells",
+      "replacesKitId": "pi-shells",
+      "name": "scattered seashells and a starfish on the sand",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "debris",
+        "해변"
+      ],
+      "desc": "조개·불가사리(모래 위 잔해).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-ship-window",
+      "replacesKitId": "pi-ship-window",
+      "name": "stern-cabin leaded window: dark wood frame with small glass panes showing the se",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "wall_mounted",
+        "배",
+        "벽걸이",
+        "창문"
+      ],
+      "desc": "선미 선실 납틀 창(작은 유리 칸 너머 바다, 놋쇠 장식, 창턱). 선장실 벽 앞면 위에 겹쳐 놓는다(2칸 폭). 통행.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-signpost",
+      "replacesKitId": "pi-signpost",
+      "name": "square wooden signpost seen from above at an angle: thick post with flat light t",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "column",
+        "푯말",
+        "마을"
+      ],
+      "desc": "갈림길 푯말(빈 화살 판 셋, 글자 없음).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-skull-rock",
+      "replacesKitId": "pi-skull-rock",
+      "name": "large grey sea rock shaped like a skull with two dark hollow eyes, mossy top",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "바위",
+        "해적",
+        "보물"
+      ],
+      "desc": "해골 바위(눈구멍 둘 난 큰 바위, 이끼 윗면). 보물섬·동굴 곁 표식.",
+      "source": "today-cull"
+    }
+  ]
+}

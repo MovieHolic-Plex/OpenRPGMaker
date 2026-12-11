@@ -1,0 +1,249 @@
+{
+  "batchId": "jp_city-b21",
+  "tileset": "jp_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/jp_city/batches/jp_city-b21.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/qa/jp_city-b21",
+  "items": [
+    {
+      "id": "jp-in-ug-manhole-ladder",
+      "replacesKitId": "jp-in-ug-manhole-ladder",
+      "name": "맨홀 사다리(지상으로)",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "하수도",
+        "점검로",
+        "던전",
+        "맨홀",
+        "사다리",
+        "출구"
+      ],
+      "desc": "벽돌 벽에 박힌 ㄷ자 쇠 발판이 둥근 맨홀 수직 갱으로 오른다. 꼭대기 맨홀 뚜껑 구멍으로 희미한 빛 점. 발칸에서 올라가면 지상(위 맵)으로 나간다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-ug-refuge-niche",
+      "replacesKitId": "jp-in-ug-refuge-niche",
+      "name": "터널 대피 홈",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "지하철",
+        "터널",
+        "보선 통로",
+        "던전",
+        "대피 홈"
+      ],
+      "desc": "터널 벽에 파인 1칸 폭 대피 홈(待避所). 콘크리트 테두리 안쪽이 어둡게 들어가고 흰 반사 띠, 바닥에 한 단 높은 턱과 고인 물. 들어가 서지 않고 조사(숨긴 물건) 자리로 쓴다. 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-ug-fan",
+      "replacesKitId": "jp-in-ug-fan",
+      "name": "터널 환기팬",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "지하철",
+        "터널",
+        "보선 통로",
+        "던전",
+        "환기 기계실",
+        "환기팬"
+      ],
+      "desc": "벽에 박힌 사각 철 틀 속 큰 환기팬(지름 1.6m). 틀 윗면, 날개 넷과 가운데 축, 앞 보호 살, 볼트 밑 녹물 줄. 지금은 멈춰 있다. 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-ug-pump",
+      "replacesKitId": "jp-in-ug-pump",
+      "replacesSpecId": "ug-pump",
+      "name": "배수 펌프",
+      "w": 2,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "하수도",
+        "점검로",
+        "던전",
+        "기계실",
+        "대피실",
+        "던전"
+      ],
+      "desc": "콘크리트 받침 위 배수 펌프(2칸). 왼쪽은 냉각 지느러미가 있는 녹색 전동기 원통, 오른쪽은 회색 펌프 몸통과 위로 솟은 토출관·작은 압력계. 칠이 벗겨지고 녹이 슬었다. 막힘.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-ug-sluice",
+      "replacesKitId": "jp-in-ug-sluice",
+      "name": "수문",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "하수도",
+        "점검로",
+        "던전",
+        "수문"
+      ],
+      "desc": "양옆 쇠 홈 기둥 사이를 막은 녹슨 철 수문판(2칸). 위 보에 빨간 손잡이 바퀴와 축, 판에 가로 보강 줄·녹물·이끼, 아래 틈으로 물이 거품을 내며 흘러나온다. 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-umbrella-stand",
+      "replacesKitId": "jp-in-umbrella-stand",
+      "replacesSpecId": "umbrella-stand",
+      "name": "우산꽂이",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "현관",
+        "우산",
+        "소품"
+      ],
+      "desc": "우산 두 자루가 꽂힌 통(傘立て). 1×1, 위로 우산 손잡이가 솟는다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-washbasin",
+      "replacesKitId": "jp-in-washbasin",
+      "replacesSpecId": "washbasin",
+      "name": "세면대(거울·수납)",
+      "w": 1,
+      "h": 2,
+      "kind": "wall",
+      "tags": [
+        "탈의실",
+        "세면실"
+      ],
+      "desc": "세면화장대 1×2칸 캔버스 — 아래 세면볼·수납장, 위로 벽면에 오르는 거울. 탈의실 북쪽 벽 바로 아래.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-wh-item-crate-open",
+      "replacesKitId": "jp-in-wh-item-crate-open",
+      "replacesSpecId": "wh-item-crate-open",
+      "name": "열린 나무 상자(보물)",
+      "w": 1,
+      "h": 1,
+      "kind": "floor",
+      "tags": [
+        "항만 창고",
+        "倉庫",
+        "창고",
+        "던전",
+        "부두",
+        "지하상가"
+      ],
+      "desc": "뚜껑을 비껴 연 나무 상자. 속 노란 짚 사이로 쇠 물건 끝이 반짝인다. 뚜껑 널은 옆에 기대어 있다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-wh-guide-board",
+      "replacesKitId": "jp-in-wh-guide-board",
+      "replacesSpecId": "wh-guide-board",
+      "name": "지하상가 안내판(꺼짐)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "지하상가",
+        "地下街",
+        "던전",
+        "밤",
+        "안내판",
+        "지도"
+      ],
+      "desc": "서 있는 지하상가 층 안내판(불 꺼짐). 쇠 틀 속 검푸른 판에 가게 칸을 나눈 회색 선과 초록·노랑 길 선, 빨간 현재 위치 점(글자 없음). 유리에 금.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-wh-light-off",
+      "replacesKitId": "jp-in-wh-light-off",
+      "replacesSpecId": "wh-light-off",
+      "name": "매단 창고 등(꺼짐)",
+      "w": 1,
+      "h": 2,
+      "kind": "hang",
+      "tags": [
+        "항만 창고",
+        "倉庫",
+        "창고",
+        "던전",
+        "부두",
+        "조명"
+      ],
+      "desc": "긴 줄 끝에 매달린 꺼진 쇠 갓 창고 등. 갓 아래 알이 어둡고 갓 테에 먼지.",
+      "source": "prev-interior",
+      "place": "roof"
+    }
+  ]
+}

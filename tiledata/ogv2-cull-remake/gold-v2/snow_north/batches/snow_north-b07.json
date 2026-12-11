@@ -1,0 +1,91 @@
+{
+  "batchId": "snow_north-b07",
+  "tileset": "snow_north",
+  "paletteAbs": "harness/object-gen-v2/palettes/snow-north.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/snow_north/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/snow_north/batches/snow_north-b07.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/snow_north/qa/snow_north-b07",
+  "items": [
+    {
+      "id": "sn-weapon-rack",
+      "replacesKitId": "sn-weapon-rack",
+      "name": "벽 무기 걸이(둥근 방패 + 엇건 도끼 둘)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "설원",
+        "실내",
+        "회관",
+        "벽걸이",
+        "무기",
+        "실내"
+      ],
+      "desc": "벽 무기 걸이(둥근 방패 + 엇건 도끼 둘). 북방 설원 실내 실내, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "sn-well",
+      "replacesKitId": "sn-well",
+      "name": "우물(돌 둘레·눈 지붕·두레박)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "설원",
+        "야외 소품",
+        "우물",
+        "광장",
+        "물",
+        "prop"
+      ],
+      "desc": "우물(돌 둘레·눈 지붕·두레박). 북방 설원 야외 야외 소품, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "sn-woodpile",
+      "replacesKitId": "sn-woodpile",
+      "name": "장작더미(처마 지붕 밑, 단면 나이테)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "설원",
+        "야외 소품",
+        "장작",
+        "땔감",
+        "집",
+        "prop"
+      ],
+      "desc": "장작더미(처마 지붕 밑, 단면 나이테). 북방 설원 야외 야외 소품, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    }
+  ]
+}

@@ -1,0 +1,1651 @@
+{
+  "packId": "ogv2-gold-v2-sf-station",
+  "title": "sf_station Retired Objects Remake (61 items, object-gen-v2 Carbon Medium)",
+  "summary": "Option C Carbon Medium 1-pass remake of 61 retired non-building props/furniture in sf_station.",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "tileset": "sf_station",
+  "palette": "../../../../harness/object-gen-v2/palettes/hunter-gate.json",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "pieces",
+  "tags": [
+    "sf_station",
+    "remake",
+    "object-gen-v2",
+    "3/4",
+    "option-c"
+  ],
+  "items": [
+    {
+      "id": "sf-neon-sign-tower",
+      "replacesKitId": "sf-neon-sign-tower",
+      "name": "네온 간판 탑(위 두꺼운 덮개 윗면 5줄 + 램프 상자 앞면 도형 + 기둥 + 받침)",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "sf",
+        "네온 거리",
+        "줄B",
+        "box",
+        "간판",
+        "네온"
+      ],
+      "desc": "길가 세로 간판 탑. 맨 아래 칸만 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-console-desk",
+      "replacesKitId": "sf-console-desk",
+      "name": "조종 콘솔(윗면 화면 둘 + 자판 줄 + 앞면 눌린 패널)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "low_furniture",
+        "콘솔",
+        "계기"
+      ],
+      "desc": "함교 조종 책상. 벽을 등지고 놓는다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-cargo-crate",
+      "replacesKitId": "sf-cargo-crate",
+      "name": "화물 상자(주황 판 윗면 + 모서리 보강 + 위험 띠)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "box",
+        "화물"
+      ],
+      "desc": "화물 상자.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-reactor",
+      "replacesKitId": "sf-reactor",
+      "name": "소형 반응로(띠 두른 원통 + 윗면 빛나는 코어 + 냉각관)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "round_body",
+        "반응로",
+        "기관실"
+      ],
+      "desc": "기관실 반응로 코어.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-solar-array",
+      "replacesKitId": "sf-solar-array",
+      "name": "태양광 패널 열(기울어진 셀 판 + 반사 + 받침 상자)",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "structure",
+        "태양광",
+        "패널"
+      ],
+      "desc": "식민지 발전 패널.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-dish",
+      "replacesKitId": "sf-dish",
+      "name": "안테나 접시(판 받침 + 굵은 기둥 + 기울어진 흰 접시 + 수신기)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "structure",
+        "안테나",
+        "접시"
+      ],
+      "desc": "통신 접시.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-pod-car",
+      "replacesKitId": "sf-pod-car",
+      "name": "호버 포드(사다리꼴 지붕 윗면 + 유리 돔 캐노피 + 지붕 짐 받침대 + 짧은 옆판 + 밑 추진 빛 + 그림자)",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "네온 거리",
+        "줄B",
+        "structure",
+        "탈것",
+        "차"
+      ],
+      "desc": "세워 둔 호버 차. 왼쪽이 앞.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-server-rack",
+      "replacesKitId": "sf-server-rack",
+      "name": "서버 랙(밝은 회색 윗판 윗면·환기 격자 + 어두운 앞면 램프 칸 여섯 + 손잡이)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "tall_furniture",
+        "서버"
+      ],
+      "desc": "서버 랙. 벽에 붙인다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-bunk",
+      "replacesKitId": "sf-bunk",
+      "name": "이층 침대(밝은 위 칸 매트 윗면·담요 + 두꺼운 틀 앞면 + 그늘진 아래 칸 + 사다리 + 기둥)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "tall_furniture",
+        "침대",
+        "숙소"
+      ],
+      "desc": "승무원 이층 침대.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-docking-gate",
+      "replacesKitId": "sf-docking-gate",
+      "name": "도킹 게이트(둥근 도킹 고리 + 안쪽 해치 + 고정 집게 넷)",
+      "w": 4,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "round_body",
+        "도킹",
+        "고리"
+      ],
+      "desc": "우주선 도킹 고리.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-tube-h",
+      "replacesKitId": "sf-tube-h",
+      "name": "연결 통로 튜브(가로로 누운 가압 통로 + 유리 창 줄 + 이음 고리)",
+      "w": 4,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "structure",
+        "통로",
+        "튜브"
+      ],
+      "desc": "모듈 사이 가압 통로. 가로로 이어 붙인다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-tube-cross",
+      "replacesKitId": "sf-tube-cross",
+      "name": "통로 교차 허브(사방 통로가 만나는 가압 마디 + 윗면 해치)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "structure",
+        "통로",
+        "교차"
+      ],
+      "desc": "통로 교차점.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-shuttle",
+      "replacesKitId": "sf-shuttle",
+      "name": "착륙한 셔틀(흰 동체 윗면 + 조종석 유리 + 날개 + 착륙 다리 + 그림자)",
+      "w": 5,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "structure",
+        "탈것",
+        "셔틀"
+      ],
+      "desc": "착륙장에 내린 셔틀.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-fuel-tank",
+      "replacesKitId": "sf-fuel-tank",
+      "name": "연료 탱크(세운 원통 + 주황 띠 + 윗면 밸브 + 계량 창)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "round_body",
+        "탱크",
+        "연료"
+      ],
+      "desc": "연료 저장 탱크.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-gas-tank-pair",
+      "replacesKitId": "sf-gas-tank-pair",
+      "name": "가스 탱크 한 쌍(흰·시안 원통 둘 + 이음 배관)",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "round_body",
+        "탱크",
+        "가스"
+      ],
+      "desc": "가스 저장 탱크 둘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-solar-array-l",
+      "replacesKitId": "sf-solar-array-l",
+      "name": "대형 태양광 패널(두 장 + 셀 격자 + 받침 상자 둘)",
+      "w": 5,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "structure",
+        "태양광",
+        "패널"
+      ],
+      "desc": "대형 발전 패널.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-dish-small",
+      "replacesKitId": "sf-dish-small",
+      "name": "소형 안테나 접시(받침 상자 + 작은 흰 접시)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "structure",
+        "안테나",
+        "접시"
+      ],
+      "desc": "작은 통신 접시.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-antenna-mast",
+      "replacesKitId": "sf-antenna-mast",
+      "name": "안테나 마스트(세 단 굵은 탑 + 위험 띠 + 꼭대기 경고등)",
+      "w": 2,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "structure",
+        "안테나",
+        "마스트"
+      ],
+      "desc": "통신 마스트.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-radiator-panel",
+      "replacesKitId": "sf-radiator-panel",
+      "name": "방열 패널(눕힌 핀 판 윗면 + 받침 상자)",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "structure",
+        "방열",
+        "패널"
+      ],
+      "desc": "열 방출 패널.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-battery-bank",
+      "replacesKitId": "sf-battery-bank",
+      "name": "축전지 뱅크(윗면 전지 셀 넷 + 전극 + 충전 램프)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "box",
+        "전지",
+        "발전"
+      ],
+      "desc": "식민지 축전지 상자.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-oxygen-tank-row",
+      "replacesKitId": "sf-oxygen-tank-row",
+      "name": "산소 탱크 줄(받침판 + 흰 원통 셋 + 시안 띠 + 밸브)",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "round_body",
+        "탱크",
+        "산소"
+      ],
+      "desc": "생명 유지 산소 탱크.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-container",
+      "replacesKitId": "sf-container",
+      "name": "운송 컨테이너(주름 판 앞면 + 윗면 이음 + 문 잠금대)",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "box",
+        "컨테이너",
+        "화물"
+      ],
+      "desc": "화물 컨테이너.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-beacon",
+      "replacesKitId": "sf-beacon",
+      "name": "착륙 유도등 상자(낮은 상자 + 윗면 주황 렌즈 + 빛)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "box",
+        "비콘",
+        "램프"
+      ],
+      "desc": "착륙장 유도등.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-sign-chunky",
+      "replacesKitId": "sf-sign-chunky",
+      "name": "경고 표지 상자(깊은 윗면 + 주황 삼각 경고면 + 받침)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "box",
+        "표지",
+        "경고"
+      ],
+      "desc": "구역 경고 표지.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-barrier",
+      "replacesKitId": "sf-barrier",
+      "name": "위험 차단벽(노랑 윗면 + 노랑·검정 사선 앞면)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "box",
+        "방벽",
+        "위험"
+      ],
+      "desc": "통행 차단 방벽.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-vent-stack",
+      "replacesKitId": "sf-vent-stack",
+      "name": "배기 굴뚝(받침 상자 위 짧고 굵은 원통 + 어두운 입구)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "structure",
+        "환기",
+        "굴뚝"
+      ],
+      "desc": "선체 배기구.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-comms-relay",
+      "replacesKitId": "sf-comms-relay",
+      "name": "통신 중계기(넓은 장비 상자 윗면(환기 격자·안테나 받침) + 위를 향한 작은 접시 + 앞 램프 패널)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "structure",
+        "통신",
+        "중계"
+      ],
+      "desc": "통신 중계기.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-rover",
+      "replacesKitId": "sf-rover",
+      "name": "달 탐사 로버(위에서 내려다본 넓은 흰 지붕 윗면 + 태양 전지판 + 조종석 유리 + 양옆으로 튀어나온 바퀴 넷 윗면 + 짧은 앞면 + 그림자)",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "structure",
+        "탈것",
+        "로버"
+      ],
+      "desc": "달 표면 탐사차. 왼쪽이 앞.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-console-big",
+      "replacesKitId": "sf-console-big",
+      "name": "함교 주 조종 콘솔(윗면 화면 셋 + 자판 + 앞 패널 램프 줄)",
+      "w": 3,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "low_furniture",
+        "콘솔",
+        "함교"
+      ],
+      "desc": "함교 중앙 큰 콘솔. 벽을 향해 놓는다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-pilot-seat",
+      "replacesKitId": "sf-pilot-seat",
+      "name": "조종사 좌석(등받이 + 시안 쿠션 + 양옆 팔걸이 램프)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "seat",
+        "의자",
+        "조종석"
+      ],
+      "desc": "함교 조종석.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-crew-chair",
+      "replacesKitId": "sf-crew-chair",
+      "name": "승무원 의자(흰 셸 + 회청 쿠션)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "seat",
+        "의자"
+      ],
+      "desc": "승무원 일반 의자.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-captain-chair",
+      "replacesKitId": "sf-captain-chair",
+      "name": "함장 의자(높은 등받이 + 주황 쿠션 + 흰 팔걸이)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "seat",
+        "의자",
+        "함장"
+      ],
+      "desc": "함장석.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-stool",
+      "replacesKitId": "sf-stool",
+      "name": "둥근 걸상(시안 쿠션 윗면 + 흰 몸통)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "round_body",
+        "걸상"
+      ],
+      "desc": "식당·실험실 둥근 걸상.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-bench",
+      "replacesKitId": "sf-bench",
+      "name": "긴 벤치(쿠션 둘 + 금속 받침)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "seat",
+        "벤치"
+      ],
+      "desc": "복도·식당 긴 벤치.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-bed-single",
+      "replacesKitId": "sf-bed-single",
+      "name": "1인 침대(흰 베개 + 매트리스 + 접힌 남색 담요)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "low_furniture",
+        "침대"
+      ],
+      "desc": "숙소 1인 침대. 머리맡은 왼쪽.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-med-bed",
+      "replacesKitId": "sf-med-bed",
+      "name": "의무실 침대(흰 매트 + 연청 담요 + 머리맡 생체 화면)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "low_furniture",
+        "침대",
+        "의무실"
+      ],
+      "desc": "의무실 환자 침대. 머리맡은 위.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-med-scanner",
+      "replacesKitId": "sf-med-scanner",
+      "name": "의무실 링 스캐너(넓은 판 윗면 + 고리 몸체 앞면 + 시안 링 + 앞으로 나온 침대 윗면)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "structure",
+        "스캐너",
+        "의무실"
+      ],
+      "desc": "전신 스캐너. 침대가 앞으로 나온다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-med-cabinet",
+      "replacesKitId": "sf-med-cabinet",
+      "name": "의료 보관장(윗면 + 유리문 안 약병 칸 + 녹색 십자 램프)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "tall_furniture",
+        "보관장",
+        "의무실"
+      ],
+      "desc": "의무실 약품장. 벽에 붙인다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-cryo-pod",
+      "replacesKitId": "sf-cryo-pod",
+      "name": "냉동 수면 포드(넓은 윗판 윗면 6줄(환기·램프) + 서리 유리 앞문 + 받침 상태 램프)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "tall_furniture",
+        "냉동",
+        "포드"
+      ],
+      "desc": "선 냉동 수면 포드 하나. 벽에 붙인다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-cryo-bank",
+      "replacesKitId": "sf-cryo-bank",
+      "name": "냉동 수면 포드 세 기 묶음(공용 윗판 윗면 + 둥근 뚜껑 셋 + 서리 유리문 + 제어 띠)",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "tall_furniture",
+        "냉동",
+        "포드"
+      ],
+      "desc": "냉동 수면실 포드 열. 벽에 붙인다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-lab-bench",
+      "replacesKitId": "sf-lab-bench",
+      "name": "실험대(흰 상판 + 플라스크·시험관 꽂이·작은 화면 + 서랍 앞면)",
+      "w": 3,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "low_furniture",
+        "실험대",
+        "연구실"
+      ],
+      "desc": "연구실 긴 실험대.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-lab-sink-bench",
+      "replacesKitId": "sf-lab-sink-bench",
+      "name": "실험실 세면 작업대(눌린 스테인리스 싱크 + 꺾인 수전 + 문 앞면)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "low_furniture",
+        "싱크",
+        "연구실"
+      ],
+      "desc": "연구실 싱크대.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-centrifuge",
+      "replacesKitId": "sf-centrifuge",
+      "name": "원심분리기(흰 원통 + 윗면 투명 뚜껑 속 회전자 + 램프)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "round_body",
+        "원심분리기",
+        "연구실"
+      ],
+      "desc": "연구실 원심분리기.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-fume-hood",
+      "replacesKitId": "sf-fume-hood",
+      "name": "흄 후드 실험장(밝은 윗판 윗면 8줄 + 둥근 배기구 + 유리 가림창 속 기구 + 아래 수납)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "tall_furniture",
+        "흄후드",
+        "연구실"
+      ],
+      "desc": "연구실 흄 후드. 벽에 붙인다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-specimen-tank",
+      "replacesKitId": "sf-specimen-tank",
+      "name": "표본 수조(위에서 보이는 열린 용액 수면 타원 + 금속 테 + 초록 유리 원통 + 거품 + 받침)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "round_body",
+        "수조",
+        "표본"
+      ],
+      "desc": "연구실 표본 수조.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-analysis-console",
+      "replacesKitId": "sf-analysis-console",
+      "name": "분석 콘솔(윗면 화면 둘 + 시료병 받침 + 앞 램프 패널)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "low_furniture",
+        "콘솔",
+        "분석"
+      ],
+      "desc": "시료 분석 콘솔.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-holo-table",
+      "replacesKitId": "sf-holo-table",
+      "name": "홀로 테이블(낮은 원판 + 위에 떠 있는 시안 행성 홀로)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "low_furniture",
+        "홀로",
+        "탁자"
+      ],
+      "desc": "작전실 홀로 테이블.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-3d-printer",
+      "replacesKitId": "sf-3d-printer",
+      "name": "3D 프린터(유리 덮개 상자 + 출력 베드 위 물체 + 윗면 필라멘트 실패)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "box",
+        "프린터",
+        "공작"
+      ],
+      "desc": "공작실 3D 프린터.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-hydroponic-rack",
+      "replacesKitId": "sf-hydroponic-rack",
+      "name": "수경 재배 선반(보라 재배등 두 단 + 잎 덩이 + 물 트레이)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "tall_furniture",
+        "수경재배",
+        "식물"
+      ],
+      "desc": "수경 재배 선반. 벽에 붙인다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-planter-box",
+      "replacesKitId": "sf-planter-box",
+      "name": "재배 상자(금속 테 + 흙 윗면 + 초록 잎 덩이)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "organic",
+        "식물",
+        "화분"
+      ],
+      "desc": "거주구 재배 상자.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-locker",
+      "replacesKitId": "sf-locker",
+      "name": "개인 사물함(윗면 + 환기 틈 문 + 손잡이 + 이름 램프)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "tall_furniture",
+        "사물함"
+      ],
+      "desc": "승무원 사물함. 벽에 붙인다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-locker-row",
+      "replacesKitId": "sf-locker-row",
+      "name": "사물함 두 칸 열(윗면 + 문 둘)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "tall_furniture",
+        "사물함"
+      ],
+      "desc": "사물함 두 칸. 벽에 붙인다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-galley-counter",
+      "replacesKitId": "sf-galley-counter",
+      "name": "조리 카운터(솔결 스테인리스 상판 + 가열판 둘 + 냄비 + 아래 수납)",
+      "w": 3,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "low_furniture",
+        "주방",
+        "식당"
+      ],
+      "desc": "식당 조리대.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-galley-fridge",
+      "replacesKitId": "sf-galley-fridge",
+      "name": "식당 냉장고(윗면 + 위·아래 두 문 + 세로 손잡이 + 온도 램프)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "tall_furniture",
+        "냉장고",
+        "주방"
+      ],
+      "desc": "식당 냉장고. 벽에 붙인다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-shower-pod",
+      "replacesKitId": "sf-shower-pod",
+      "name": "샤워 포드(윗면 샤워 머리 + 반투명 유리문 물줄기 + 배수 받침)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "tall_furniture",
+        "샤워",
+        "위생"
+      ],
+      "desc": "위생실 샤워 포드. 벽에 붙인다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-sink-unit",
+      "replacesKitId": "sf-sink-unit",
+      "name": "세면대 유닛(흰 상판 + 눌린 세면볼 + 수전 + 아래 문)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "low_furniture",
+        "세면대",
+        "위생"
+      ],
+      "desc": "위생실 세면대.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-pipe-cluster",
+      "replacesKitId": "sf-pipe-cluster",
+      "name": "배관 다발(굵은 구리관 셋, 위에서 보이는 관 끝 원 + 위 고정 판 윗면 + 흰 밸브 바퀴 + 받침 상자)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "column",
+        "배관",
+        "기관실"
+      ],
+      "desc": "기관실 배관 기둥. 벽에 붙인다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-power-conduit",
+      "replacesKitId": "sf-power-conduit",
+      "name": "전력 도관 상자(윗면 굵은 케이블 둘 + 번개 경고 램프)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "low_furniture",
+        "전력",
+        "기관실"
+      ],
+      "desc": "기관실 전력 분배 상자.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-porthole-star",
+      "replacesKitId": "sf-porthole-star",
+      "name": "벽 현창(둥근 금속 테 + 별이 보이는 우주)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "wall_mounted",
+        "현창",
+        "벽"
+      ],
+      "desc": "우주가 보이는 현창.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-porthole-planet",
+      "replacesKitId": "sf-porthole-planet",
+      "name": "벽 현창(둥근 금속 테 + 푸른 행성 가장자리)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "wall_mounted",
+        "현창",
+        "벽"
+      ],
+      "desc": "행성이 보이는 현창.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-fire-extinguisher",
+      "replacesKitId": "sf-fire-extinguisher",
+      "name": "벽 소화기 상자(흰 케이스 + 주황 통 + 노즐)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "wall_mounted",
+        "소화기",
+        "벽"
+      ],
+      "desc": "벽 소화기.",
+      "source": "today-cull"
+    }
+  ]
+}

@@ -54,26 +54,34 @@ describe("retired objects", () => {
     // Explicit build spec retains retired entries for existing saves/templates.
     expect(effectiveSpec(jp)?.objects["fd-beer-crates"]).toBeDefined();
 
-    // Discovery/recommendation surfaces drop retired-only pieces (fd-beer-crates)
-    // while preserving in-place Carbon/ogv2-upgraded pieces (am-crane).
+    // Discovery/recommendation surfaces drop retired-only legacy pieces (fd-beer-crates)
+    // while surfacing their baked Carbon Medium gold-v2 replacement (jp-ogv2-in-fd-beer-crates)
+    // and preserving in-place Carbon/ogv2-upgraded pieces (am-crane).
     const listedBeer = LIST_HAND_INTERIOR_PARTS_TOOL.run(project, { tileset: "jp_city", query: "fd-beer-crates" });
-    expect(((listedBeer.data as { objects?: { id: string }[] }).objects ?? []).map((o) => o.id)).not.toContain("fd-beer-crates");
+    const listedBeerIds = ((listedBeer.data as { objects?: { id: string }[] }).objects ?? []).map((o) => o.id);
+    expect(listedBeerIds).not.toContain("fd-beer-crates");
+    expect(listedBeerIds).toContain("jp-ogv2-in-fd-beer-crates");
 
     const listedCrane = LIST_HAND_INTERIOR_PARTS_TOOL.run(project, { tileset: "jp_city", query: "am-crane" });
     expect(((listedCrane.data as { objects?: { id: string }[] }).objects ?? []).map((o) => o.id)).toContain("am-crane");
 
     const resolved = resolveInteriorSpec(project, { tileset: "jp_city" });
     expect(resolved?.spec.objects["fd-beer-crates"]).toBeUndefined();
+    expect(resolved?.spec.objects["jp-ogv2-in-fd-beer-crates"]).toBeDefined();
     expect(resolved?.spec.objects["am-crane"]).toBeDefined();
 
     const card = chipsetCatalog(jp, "이자카야") ?? "";
-    expect(card).not.toContain("fd-beer-crates");
+    expect(card).not.toMatch(/(?:^|[^a-z0-9-])fd-beer-crates\b/);
+    expect(card).toContain("jp-ogv2-in-fd-beer-crates");
     expect(card).toContain("am-crane");
 
     const tParts = tableParts(jp, effectiveSpec(jp)!, "이자카야", "맥주 상자");
     expect((tParts.items as string[]).some((line) => line.startsWith("fd-beer-crates |"))).toBe(false);
+    expect((tParts.items as string[]).some((line) => line.startsWith("jp-ogv2-in-fd-beer-crates |"))).toBe(true);
 
-    expect(existingMatches(project, jp, "맥주 상자").map((m) => m.id)).not.toContain("jp-in-fd-beer-crates");
+    const beerMatches = existingMatches(project, jp, "맥주 상자").map((m) => m.id);
+    expect(beerMatches).not.toContain("jp-in-fd-beer-crates");
+    expect(beerMatches).toContain("jp-ogv2-in-fd-beer-crates");
   });
 
   it("does not retire the same id in a tileset that is not listed", () => {

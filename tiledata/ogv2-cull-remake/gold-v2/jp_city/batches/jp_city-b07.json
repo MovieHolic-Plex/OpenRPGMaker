@@ -1,0 +1,247 @@
+{
+  "batchId": "jp_city-b07",
+  "tileset": "jp_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/jp_city/batches/jp_city-b07.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/qa/jp_city-b07",
+  "items": [
+    {
+      "id": "jp-in-gy-drawing-board",
+      "replacesKitId": "jp-in-gy-drawing-board",
+      "name": "그림 게시판",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "유치원",
+        "놀이방"
+      ],
+      "desc": "나무 틀 코르크 게시판에 아이들이 그린 색종이 그림(해·꽃·색 동그라미 — 사람·글자 없음)을 압정으로 붙였다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-h2-railing",
+      "replacesKitId": "jp-in-h2-railing",
+      "replacesSpecId": "h2-railing",
+      "name": "베란다 난간(콘크리트+유리)",
+      "w": 1,
+      "h": 1,
+      "kind": "floor",
+      "tags": [
+        "베란다",
+        "맨션",
+        "난간"
+      ],
+      "desc": "콘크리트 밑단과 유리판 난간. 한 줄로 이어 붙여 베란다 끝을 막는다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-hp-curtain-torn",
+      "replacesKitId": "jp-in-hp-curtain-torn",
+      "replacesSpecId": "hp-curtain-torn",
+      "name": "찢긴 칸막이 커튼",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "폐병원",
+        "병원",
+        "던전",
+        "병실",
+        "병동",
+        "진찰실"
+      ],
+      "desc": "이동식 레일에 걸린 누렇게 바랜 연녹 커튼 — 반쯤 찢겨 왼쪽 천만 너덜너덜 늘어지고 오른쪽은 레일과 쇠 다리만 남았다. 구멍과 얼룩. 통과 못 한다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-hp-debris",
+      "replacesKitId": "jp-in-hp-debris",
+      "replacesSpecId": "hp-debris",
+      "name": "잔해 더미",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "폐병원",
+        "병원",
+        "던전",
+        "잔해",
+        "폐허"
+      ],
+      "desc": "무너진 콘크리트 덩이와 천장판 조각, 녹슨 철근이 쌓인 잔해 더미 1칸. 지나갈 수 없다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-hp-item-keybox",
+      "replacesKitId": "jp-in-hp-item-keybox",
+      "replacesSpecId": "hp-item-keybox",
+      "name": "열쇠함",
+      "w": 1,
+      "h": 2,
+      "kind": "hang",
+      "tags": [
+        "폐병원",
+        "병원",
+        "던전",
+        "보물",
+        "열쇠",
+        "간호사 스테이션"
+      ],
+      "desc": "벽에 걸린 작은 쇠 열쇠함 — 문이 열려 있고 안쪽 고리 두 단에 색 꼬리표 달린 열쇠가 몇 개 남았다. 놋쇠 열쇠 하나가 반짝인다.",
+      "source": "prev-interior",
+      "place": "roof"
+    },
+    {
+      "id": "jp-in-hp-item-records",
+      "replacesKitId": "jp-in-hp-item-records",
+      "replacesSpecId": "hp-item-records",
+      "name": "진료 기록 상자",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "폐병원",
+        "병원",
+        "던전",
+        "단서",
+        "기록",
+        "창고"
+      ],
+      "desc": "뚜껑이 열린 골판지 상자에 누런 진료 기록 서류철이 빽빽이 꽂혀 몇 개는 비스듬히 솟았다. 단서를 찾는 자리. 글자 없음.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-hp-iv-stand",
+      "replacesKitId": "jp-in-hp-iv-stand",
+      "replacesSpecId": "hp-iv-stand",
+      "name": "링거 걸이",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "폐병원",
+        "병원",
+        "던전",
+        "병실",
+        "병동"
+      ],
+      "desc": "녹슨 쇠 링거 걸이 — 꼭대기 갈고리에 쭈그러진 빈 수액 봉지와 늘어진 관, 아래 바퀴 다섯 개 받침.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-hp-med-cart",
+      "replacesKitId": "jp-in-hp-med-cart",
+      "replacesSpecId": "hp-med-cart",
+      "name": "약 카트",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "폐병원",
+        "병원",
+        "던전",
+        "병동",
+        "간호사 스테이션",
+        "처치실"
+      ],
+      "desc": "녹슨 바퀴 달린 약 카트 — 윗면 쟁반 테두리 안에 쓰러진 약병 둘, 앞 서랍 세 단 중 한 단이 빠져 어두운 속이 보인다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-hp-monitor-cart",
+      "replacesKitId": "jp-in-hp-monitor-cart",
+      "replacesSpecId": "hp-monitor-cart",
+      "name": "모니터 카트",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "폐병원",
+        "병원",
+        "던전",
+        "수술실",
+        "병동"
+      ],
+      "desc": "바퀴 달린 생체 모니터 카트 — 금 간 꺼진 화면(어두운 유리에 흐린 녹색 줄 하나), 늘어진 전선, 아래 받침 선반과 녹슨 바퀴.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-hp-wheelchair",
+      "replacesKitId": "jp-in-hp-wheelchair",
+      "replacesSpecId": "hp-wheelchair",
+      "name": "버려진 휠체어",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "폐병원",
+        "병원",
+        "던전",
+        "병동",
+        "로비",
+        "복도"
+      ],
+      "desc": "먼지 쌓인 휠체어(남쪽을 향함) — 찢어진 감색 비닐 등받이·좌판, 양옆 큰 바퀴의 녹슨 테, 앞 발판과 작은 앞바퀴.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  ]
+}

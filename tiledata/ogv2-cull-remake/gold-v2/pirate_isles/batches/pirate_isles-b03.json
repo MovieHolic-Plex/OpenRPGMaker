@@ -1,0 +1,260 @@
+{
+  "batchId": "pirate_isles-b03",
+  "tileset": "pirate_isles",
+  "paletteAbs": "harness/object-gen-v2/palettes/pirate-isles.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/batches/pirate_isles-b03.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/qa/pirate_isles-b03",
+  "items": [
+    {
+      "id": "pi-cannon-int",
+      "replacesKitId": "pi-cannon-int",
+      "name": "naval deck cannon on a four-wheeled wooden truck carriage with breeching rope, a",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "other",
+        "대포",
+        "포갑판",
+        "배"
+      ],
+      "desc": "포갑판 함포(바퀴 넷 포가·제동 밧줄, 남쪽 겨눔). 배 포갑판 포문 앞(포구가 남쪽 벽을 향하게 북벽 쪽 대신 뱃전에). 2×2 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-cannonballs",
+      "replacesKitId": "pi-cannonballs",
+      "name": "low wooden tray holding a pyramid of iron cannonballs",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "other",
+        "대포",
+        "요새"
+      ],
+      "desc": "나무 받침 위 포탄 더미.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-canoe",
+      "replacesKitId": "pi-canoe",
+      "name": "outrigger canoe with a side float, floating",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "배",
+        "other",
+        "배",
+        "쪽배",
+        "물"
+      ],
+      "desc": "통나무 쪽배(아우트리거). 물 위·해변 물가.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-captain-bed",
+      "replacesKitId": "pi-captain-bed",
+      "name": "captain's large wooden bed seen from above at 3/4: carved headboard against the",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "low_furniture",
+        "선장실",
+        "침대",
+        "배"
+      ],
+      "desc": "선장 큰 침대(조각 머리판 = 북벽, 베개 둘, 금테 붉은 담요, 발판). 머리를 북벽에 붙인다. 2×2 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-captain-desk",
+      "replacesKitId": "pi-captain-desk",
+      "name": "captain's wooden writing desk with sea chart, quill in inkwell and oil lamp on t",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "low_furniture",
+        "선장실",
+        "책상",
+        "배"
+      ],
+      "desc": "선장 책상(윗면에 해도·깃펜·잉크병·기름등, 앞면 서랍 둘). 선장실 가운데나 창 앞. 2×2 전부 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-cargo-barrels",
+      "replacesKitId": "pi-cargo-barrels",
+      "name": "two-tier wooden rack holding four rum barrels lying on their sides, round ends f",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "frame",
+        "럼",
+        "통",
+        "선창"
+      ],
+      "desc": "두 단 럼통 시렁(누운 통 넷, 둥근 끝이 남쪽). 선창·술집 창고. 2×2 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-chair-ship",
+      "replacesKitId": "pi-chair-ship",
+      "name": "captain's high-backed wooden armchair with red leather seat cushion, back toward",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "seat",
+        "선장실",
+        "의자",
+        "배"
+      ],
+      "desc": "선장 의자(높은 등받이 = 북쪽, 붉은 가죽 방석, 팔걸이). 책상 북쪽에 두고 남쪽을 본다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-chest-big",
+      "replacesKitId": "pi-chest-big",
+      "name": "big ornate closed treasure chest seen from above at 3/4: deep domed lid with gol",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "box",
+        "보물",
+        "상자"
+      ],
+      "desc": "큰 장식 보물 상자(닫힘, 둥근 뚜껑·금 띠·큰 자물쇠). 보물 동굴·선장실. 2칸 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-chest-closed",
+      "replacesKitId": "pi-chest-closed",
+      "name": "closed wooden treasure chest seen from above at an angle: flat plank lid top fac",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "box",
+        "보물",
+        "상자"
+      ],
+      "desc": "닫힌 보물 상자(쇠 띠·금 자물쇠).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-chest-open",
+      "replacesKitId": "pi-chest-open",
+      "name": "open treasure chest overflowing with gold coins and jewels",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "container",
+        "보물",
+        "상자"
+      ],
+      "desc": "열린 보물 상자(금화·보석이 넘침).",
+      "source": "today-cull"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "batchId": "sengoku_edo-b03",
+  "tileset": "sengoku_edo",
+  "paletteAbs": "harness/object-gen-v2/palettes/sengoku-edo.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/sengoku_edo/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/sengoku_edo/batches/sengoku_edo-b03.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/sengoku_edo/qa/sengoku_edo-b03",
+  "items": [
+    {
+      "id": "se-tree-maple",
+      "replacesKitId": "se-tree-maple",
+      "name": "단풍나무(붉은 잎 수관)",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "소품·나무",
+        "나무",
+        "단풍",
+        "가을",
+        "절"
+      ],
+      "desc": "단풍나무(붉은 잎 수관). 전국·에도 소품·나무, 칸 3×3, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-tree-pine-small",
+      "replacesKitId": "se-tree-pine-small",
+      "name": "작은 소나무(정원 다듬은 솔)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "소품·나무",
+        "나무",
+        "소나무",
+        "정원",
+        "나무"
+      ],
+      "desc": "작은 소나무(정원 다듬은 솔). 전국·에도 소품·나무, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-tree-pine",
+      "replacesKitId": "se-tree-pine",
+      "name": "흑송(구부러진 줄기 + 층진 잎 판)",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "소품·나무",
+        "나무",
+        "소나무",
+        "정원",
+        "성"
+      ],
+      "desc": "흑송(구부러진 줄기 + 층진 잎 판). 전국·에도 소품·나무, 칸 3×3, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-tree-willow",
+      "replacesKitId": "se-tree-willow",
+      "name": "수양버들(강가, 늘어진 가지)",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "소품·나무",
+        "나무",
+        "버들",
+        "강가",
+        "해자"
+      ],
+      "desc": "수양버들(강가, 늘어진 가지). 전국·에도 소품·나무, 칸 3×3, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    }
+  ]
+}

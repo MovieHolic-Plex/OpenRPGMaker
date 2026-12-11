@@ -1,0 +1,235 @@
+{
+  "batchId": "sky_island-b01",
+  "tileset": "sky_island",
+  "paletteAbs": "harness/object-gen-v2/palettes/sky-island.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/sky_island/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/sky_island/batches/sky_island-b01.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/sky_island/qa/sky_island-b01",
+  "items": [
+    {
+      "id": "si-banner",
+      "replacesKitId": "si-banner",
+      "name": "깃발 기둥",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "섬 소품",
+        "깃발",
+        "광장",
+        "prop"
+      ],
+      "desc": "깃발 기둥. 하늘섬 섬 소품, 칸 1×3, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-barrel",
+      "replacesKitId": "si-barrel",
+      "name": "나무 통",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "섬 소품",
+        "통",
+        "짐",
+        "prop"
+      ],
+      "desc": "나무 통. 하늘섬 섬 소품, 칸 1×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-basin",
+      "replacesKitId": "si-basin",
+      "name": "세숫대",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "실내",
+        "오두막",
+        "prop"
+      ],
+      "desc": "세숫대. 하늘섬 실내, 칸 1×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-bed",
+      "replacesKitId": "si-bed",
+      "name": "침대(이불)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "실내",
+        "침대",
+        "오두막",
+        "prop"
+      ],
+      "desc": "침대(이불). 하늘섬 실내, 칸 1×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-beehive",
+      "replacesKitId": "si-beehive",
+      "name": "벌통",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "섬 소품",
+        "정원",
+        "밭",
+        "prop"
+      ],
+      "desc": "벌통. 하늘섬 섬 소품, 칸 1×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-bench",
+      "replacesKitId": "si-bench",
+      "name": "나무 벤치",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "섬 소품",
+        "의자",
+        "광장",
+        "prop"
+      ],
+      "desc": "나무 벤치. 하늘섬 섬 소품, 칸 2×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-birdbath",
+      "replacesKitId": "si-birdbath",
+      "name": "새 물그릇",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "섬 소품",
+        "광장",
+        "정원",
+        "prop"
+      ],
+      "desc": "새 물그릇. 하늘섬 섬 소품, 칸 1×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-bollard",
+      "replacesKitId": "si-bollard",
+      "name": "계류 말뚝",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "섬 소품",
+        "부두",
+        "비공정",
+        "밧줄",
+        "prop"
+      ],
+      "desc": "계류 말뚝. 하늘섬 섬 소품, 칸 1×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-bookshelf",
+      "replacesKitId": "si-bookshelf",
+      "name": "책장",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "실내",
+        "책",
+        "천문대",
+        "prop"
+      ],
+      "desc": "책장. 하늘섬 실내, 칸 1×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-bush",
+      "replacesKitId": "si-bush",
+      "name": "덤불",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "섬 소품",
+        "덤불",
+        "풀",
+        "나무",
+        "prop"
+      ],
+      "desc": "덤불. 하늘섬 섬 소품, 칸 1×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    }
+  ]
+}

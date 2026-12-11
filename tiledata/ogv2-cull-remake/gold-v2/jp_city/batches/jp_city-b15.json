@@ -1,0 +1,232 @@
+{
+  "batchId": "jp_city-b15",
+  "tileset": "jp_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/jp_city/batches/jp_city-b15.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/qa/jp_city-b15",
+  "items": [
+    {
+      "id": "jp-in-sc-tea-shelf",
+      "replacesKitId": "jp-in-sc-tea-shelf",
+      "replacesSpecId": "sc-tea-shelf",
+      "name": "교무실 차 선반",
+      "w": 1,
+      "h": 2,
+      "kind": "wall",
+      "tags": [
+        "교무실",
+        "학교"
+      ],
+      "desc": "교무실 차 선반 — 나무 찬장 위에 흰 전기 포트와 찻잔, 유리문 안에 찻잔·찻통이 줄지어 있다. 벽 붙이.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-sc-tv-stand",
+      "replacesKitId": "jp-in-sc-tv-stand",
+      "replacesSpecId": "sc-tv-stand",
+      "name": "교실 TV 받침",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "교실",
+        "학교"
+      ],
+      "desc": "교실 앞 구석의 바퀴 달린 쇠 받침 위 검은 평면 TV — 화면은 어두운 유리, 아래 선반에 기기. 높이 약 1.8m.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-sc-staff-desk",
+      "replacesKitId": "jp-in-sc-staff-desk",
+      "name": "교사 책상(교무실)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "교무실",
+        "학교",
+        "책상"
+      ],
+      "desc": "교무실 회색 철제 교사 책상 2칸 — 연녹 책상 매트, 왼쪽 서류 더미·책꽂이, 오른쪽 작은 모니터. 서로 마주 보는 섬으로 이어 붙인다. 윗면에 물건을 더 올린다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-sc-notice-board",
+      "replacesKitId": "jp-in-sc-notice-board",
+      "name": "교실 게시판",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "교실",
+        "복도",
+        "학교",
+        "게시판"
+      ],
+      "desc": "코르크 게시판 2칸 — 갈색 판에 색종이 네모(노랑·하늘·분홍·흰) 여러 장과 빨간 압정. 종이 위엔 회색 줄뿐, 글자 없음.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-sc-stairwell-down",
+      "replacesKitId": "jp-in-sc-stairwell-down",
+      "name": "학교 내려가는 계단통(쇠 난간)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "계단",
+        "학교",
+        "階段",
+        "난간"
+      ],
+      "desc": "위층 바닥에 뚫린 2×2 콘크리트 계단통 — 북·동·서 쇠 난간, 남쪽만 열린 입구. 디딤판이 북쪽으로 한 단씩 낮아지며 어두워지고 북쪽 끝은 검은 구멍 벽. 윗줄(구멍)은 막히고 아랫줄 두 칸을 밟는다. 내려가는 ",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-sh-fruit-box",
+      "replacesKitId": "jp-in-sh-fruit-box",
+      "name": "과일 상자",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "채소가게",
+        "과일",
+        "상자"
+      ],
+      "desc": "나무 과일 상자 한 칸. 위에서 본 사과·귤·레몬 덩이와 나무 널 앞면.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-sh-barber-mirror",
+      "replacesKitId": "jp-in-sh-barber-mirror",
+      "replacesSpecId": "sh-barber-mirror",
+      "name": "이발소 거울대",
+      "w": 1,
+      "h": 2,
+      "kind": "wall",
+      "tags": [
+        "이발소",
+        "거울"
+      ],
+      "desc": "벽 가득 큰 거울 + 아래 선반 한 칸. 거울에 비스듬한 하이라이트 두 줄, 선반 위에 빗·병 색 점. 옆으로 이어 붙는다(세로 틀 1px).",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-sh-barber-pole",
+      "replacesKitId": "jp-in-sh-barber-pole",
+      "name": "사인 폴",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "이발소",
+        "사인 폴",
+        "입구"
+      ],
+      "desc": "이발소 사인 폴. 유리 원통에 빨강·흰·파랑 빗금 줄이 감겨 있고 크롬 위·아래 뚜껑.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-sh-basket-shelf",
+      "replacesKitId": "jp-in-sh-basket-shelf",
+      "replacesSpecId": "sh-basket-shelf",
+      "name": "바구니 선반",
+      "w": 1,
+      "h": 2,
+      "kind": "wall",
+      "tags": [
+        "채소가게",
+        "선반",
+        "바구니"
+      ],
+      "desc": "나무 벽 선반 3단. 단마다 엮은 바구니에 채소·과일이 담겨 있다. 채소가게 북쪽 벽면.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-sh-book-crates",
+      "replacesKitId": "jp-in-sh-book-crates",
+      "replacesSpecId": "sh-book-crates",
+      "name": "책 상자 더미",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "서점",
+        "상자",
+        "책",
+        "뒷방"
+      ],
+      "desc": "서점 뒷방 책 상자 더미. 나무 상자 둘이 포개지고 위에 책 묶음이 얹혔다. 상자 앞판에 널 틈 줄.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  ]
+}

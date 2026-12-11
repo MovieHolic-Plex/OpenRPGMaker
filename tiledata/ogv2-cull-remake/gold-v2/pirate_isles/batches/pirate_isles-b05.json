@@ -1,0 +1,262 @@
+{
+  "batchId": "pirate_isles-b05",
+  "tileset": "pirate_isles",
+  "paletteAbs": "harness/object-gen-v2/palettes/pirate-isles.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/batches/pirate_isles-b05.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/qa/pirate_isles-b05",
+  "items": [
+    {
+      "id": "pi-fern",
+      "replacesKitId": "pi-fern",
+      "name": "low jungle fern",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "풀",
+        "고사리"
+      ],
+      "desc": "낮은 고사리(걸어 지나간다).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-fire-pit",
+      "replacesKitId": "pi-fire-pit",
+      "name": "stone-ringed cooking fire pit with a wooden tripod holding a hanging iron stew p",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "container",
+        "오두막",
+        "화덕",
+        "모닥불"
+      ],
+      "desc": "돌 두른 화덕 구덩이(나무 삼발이에 매단 쇠 국 냄비, 불씨). 오두막 가운데. 2×2 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-fireplace",
+      "replacesKitId": "pi-fireplace",
+      "name": "stone tavern fireplace with burning logs, a hanging iron kettle, mantel shelf wi",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "tall_furniture",
+        "술집",
+        "벽난로"
+      ],
+      "desc": "돌 벽난로(장작불·매단 쇠 주전자, 선반 위 촛불·병, 앞 화덕돌). 북벽에 붙인다. 2×2 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-fish-rack",
+      "replacesKitId": "pi-fish-rack",
+      "name": "low wooden fish drying table seen from above at an angle, split fish laid out on",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "frame",
+        "생선",
+        "마을"
+      ],
+      "desc": "생선 말리는 시렁(가로대 위 생선).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-fishing-boat",
+      "replacesKitId": "pi-fishing-boat",
+      "name": "small fishing boat with a short mast, furled sail and a pile of nets",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "배",
+        "structure",
+        "배",
+        "고깃배",
+        "물"
+      ],
+      "desc": "고깃배(짧은 돛대·말린 돛·그물 더미). 부두 옆 물 위.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-flagpole",
+      "replacesKitId": "pi-flagpole",
+      "name": "pirate flag on a short pole planted in a big square stone pedestal block seen fr",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "column",
+        "깃발",
+        "해적"
+      ],
+      "desc": "해적 깃대(넓은 돌 받침·검은 해골 깃발, 글자 없음). 요새·부두 광장.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-flowerbed",
+      "replacesKitId": "pi-flowerbed",
+      "name": "small bed of red and yellow tropical flowers",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "flat",
+        "꽃",
+        "마을"
+      ],
+      "desc": "열대 꽃밭(바닥, 걸어 지나간다). 집 앞.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-galley-shelf",
+      "replacesKitId": "pi-galley-shelf",
+      "name": "tall wooden kitchen shelf with clay pots, bowls and an iron pan, a water jug on",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "tall_furniture",
+        "주방",
+        "선반"
+      ],
+      "desc": "주방 선반(토기 항아리·사발·쇠 냄비, 위에 물병). 북벽에 붙인다. 아래 칸 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-galley-stove",
+      "replacesKitId": "pi-galley-stove",
+      "name": "cast iron galley stove with a stew pot and a kettle on top, glowing firebox door",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "tall_furniture",
+        "주방",
+        "화덕",
+        "배"
+      ],
+      "desc": "무쇠 주방 화덕(윗면에 국 냄비·주전자, 앞면 불구멍·오븐, 뒤 굴뚝 관). 북벽에 붙인다. 2×2 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-galley-table",
+      "replacesKitId": "pi-galley-table",
+      "name": "galley work table with a loaf of bread, a fish, a soup bowl and a knife on top",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "low_furniture",
+        "주방",
+        "탁자",
+        "배"
+      ],
+      "desc": "주방 일 탁자(빵·생선·국 사발·칼). 2칸 막힘.",
+      "source": "today-cull"
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "batchId": "steampunk_city-b01",
+  "tileset": "steampunk_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/steampunk_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/steampunk_city/batches/steampunk_city-b01.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/steampunk_city/qa/steampunk_city-b01",
+  "items": [
+    {
+      "id": "sp-bar-counter",
+      "replacesKitId": "sp-bar-counter",
+      "name": "선술집 바(놋쇠 난간 + 잔)",
+      "w": 4,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "tags": [
+        "스팀펑크",
+        "실내",
+        "선술집",
+        "바",
+        "실내",
+        "prop"
+      ],
+      "desc": "선술집 바(놋쇠 난간 + 잔). 스팀펑크 도시 실내 실내, 칸 4×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "sp-barrel-rack",
+      "replacesKitId": "sp-barrel-rack",
+      "name": "술통 받침대(받침 위 세운 술통 둘 + 꼭지)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "스팀펑크",
+        "실내",
+        "선술집",
+        "술통",
+        "지하 창고",
+        "실내"
+      ],
+      "desc": "술통 받침대(받침 위 세운 술통 둘 + 꼭지). 스팀펑크 도시 실내 실내, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "sp-bed",
+      "replacesKitId": "sp-bed",
+      "name": "무쇠 틀 침대(누비 이불, 머리판 북쪽)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "스팀펑크",
+        "실내",
+        "여관",
+        "객실",
+        "침대",
+        "실내"
+      ],
+      "desc": "무쇠 틀 침대(누비 이불, 머리판 북쪽). 스팀펑크 도시 실내 실내, 칸 2×3, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "sp-bench",
+      "replacesKitId": "sp-bench",
+      "name": "무쇠 다리 나무 벤치",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "스팀펑크",
+        "거리 소품",
+        "벤치",
+        "광장",
+        "공원",
+        "prop"
+      ],
+      "desc": "무쇠 다리 나무 벤치. 스팀펑크 도시 야외 거리 소품, 칸 2×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "sp-boiler",
+      "replacesKitId": "sp-boiler",
+      "name": "세운 보일러(리벳 원통 + 화실 문 불빛 + 압력계)",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "스팀펑크",
+        "실내",
+        "보일러실",
+        "보일러",
+        "기관실",
+        "실내"
+      ],
+      "desc": "세운 보일러(리벳 원통 + 화실 문 불빛 + 압력계) — 3프레임 반복(칸 3×3). 세운 보일러(리벳 원통 + 화실 문 불빛 + 압력계). 스팀펑크 도시 실내 실내, 칸 3×3, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "sp-bollard",
+      "replacesKitId": "sp-bollard",
+      "name": "계선주(무쇠 버섯 머리)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "스팀펑크",
+        "거리·마당 기물",
+        "계선주",
+        "부두",
+        "운하",
+        "prop"
+      ],
+      "desc": "계선주(무쇠 버섯 머리). 스팀펑크 도시 야외 거리·마당 기물, 칸 1×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "sp-bookshelf",
+      "replacesKitId": "sp-bookshelf",
+      "name": "책장",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "스팀펑크",
+        "실내",
+        "실험실",
+        "여관",
+        "서재",
+        "책장"
+      ],
+      "desc": "책장. 스팀펑크 도시 실내 실내, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "sp-buffer-stop",
+      "replacesKitId": "sp-buffer-stop",
+      "name": "선로 끝 차막이(나무 들보 + 빨강 완충기, 동서 선로 두 줄을 막는다)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "스팀펑크",
+        "거리·마당 기물",
+        "차막이",
+        "선로",
+        "측선",
+        "prop"
+      ],
+      "desc": "선로 끝 차막이(나무 들보 + 빨강 완충기, 동서 선로 두 줄을 막는다). 스팀펑크 도시 야외 거리·마당 기물, 칸 1×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "sp-chimney",
+      "replacesKitId": "sp-chimney",
+      "name": "독립 공장 굴뚝(그을린 벽돌 원통, 돌 받침)",
+      "w": 1,
+      "h": 5,
+      "block": [
+        [
+          0,
+          4
+        ]
+      ],
+      "tags": [
+        "스팀펑크",
+        "거리·마당 기물",
+        "굴뚝",
+        "공장",
+        "랜드마크",
+        "prop"
+      ],
+      "desc": "독립 공장 굴뚝(그을린 벽돌 원통, 돌 받침). 스팀펑크 도시 야외 거리·마당 기물, 칸 1×5, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "sp-clock-post",
+      "replacesKitId": "sp-clock-post",
+      "name": "거리 시계 기둥(무쇠 기둥 + 둥근 시계 북 — 넓은 녹청 뚜껑이 위에서 보인다)",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "스팀펑크",
+        "거리·마당 기물",
+        "시계",
+        "광장",
+        "거리",
+        "prop"
+      ],
+      "desc": "거리 시계 기둥(무쇠 기둥 + 둥근 시계 북 — 넓은 녹청 뚜껑이 위에서 보인다). 스팀펑크 도시 야외 거리·마당 기물, 칸 1×3, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    }
+  ]
+}

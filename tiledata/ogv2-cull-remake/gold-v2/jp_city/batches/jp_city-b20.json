@@ -1,0 +1,235 @@
+{
+  "batchId": "jp_city-b20",
+  "tileset": "jp_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/jp_city/batches/jp_city-b20.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/qa/jp_city-b20",
+  "items": [
+    {
+      "id": "jp-in-ug-hatch-down",
+      "replacesKitId": "jp-in-ug-hatch-down",
+      "name": "바닥 점검구(아래로 사다리)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "지하철",
+        "터널",
+        "보선 통로",
+        "던전",
+        "하수도",
+        "점검로"
+      ],
+      "desc": "바닥에 뚫린 사각 점검구. 노랑·검정 테두리 안으로 쇠 사다리 가로대가 어둠 속으로 내려간다. 밟으면 아래 맵(터널 아래층·하수 본관)으로 이동.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-ug-emergency-phone",
+      "replacesKitId": "jp-in-ug-emergency-phone",
+      "replacesSpecId": "ug-emergency-phone",
+      "name": "터널 비상 전화함",
+      "w": 1,
+      "h": 2,
+      "kind": "hang",
+      "tags": [
+        "지하철",
+        "터널",
+        "보선 통로",
+        "던전",
+        "비상 전화"
+      ],
+      "desc": "벽에 붙은 바랜 크림색 비상 전화함. 위에 빨간 표시등(켜짐), 빨간 띠, 문 안쪽에 검은 수화기 모양 덩이, 손잡이. 위로 쇠 배관. 조사하면 통화·단서.",
+      "source": "prev-interior",
+      "place": "roof"
+    },
+    {
+      "id": "jp-in-ug-grate",
+      "replacesKitId": "jp-in-ug-grate",
+      "name": "쇠창살 다리(물길 위)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "하수도",
+        "점검로",
+        "던전",
+        "다리",
+        "쇠창살"
+      ],
+      "desc": "물길 위에 걸친 녹슨 쇠창살 다리(1×2). 남북 쇠살 사이로 어두운 물이 보이고 양옆 테두리 철판. 밟고 물길을 건넌다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-ug-panel",
+      "replacesKitId": "jp-in-ug-panel",
+      "name": "배전반",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "기계실",
+        "대피실",
+        "던전",
+        "지하철",
+        "터널",
+        "보선 통로"
+      ],
+      "desc": "회색 철 배전반(1.8m). 윗면, 앞 가장자리 밝은 줄과 처마 그늘, 들어간 문짝에 빨강(켜짐)·초록 표시등, 노란 번개 삼각 표지(글자 없음), 손잡이, 아래 통풍 살, 밑동 녹. 전원을 켜고 끄는 장치로 쓴다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-ug-signal",
+      "replacesKitId": "jp-in-ug-signal",
+      "replacesSpecId": "ug-signal",
+      "name": "터널 신호기",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "지하철",
+        "터널",
+        "보선 통로",
+        "던전",
+        "신호기"
+      ],
+      "desc": "낮은 기둥 위 검은 판에 등 두 개 — 위 빨강 불이 켜지고 아래 초록은 꺼진 터널 신호기(1.6m). 등마다 검은 차양, 콘크리트 받침. 막힘.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-ug-track-crossing",
+      "replacesKitId": "jp-in-ug-track-crossing",
+      "name": "선로 건널목 판(보선용)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "지하철",
+        "터널",
+        "보선 통로",
+        "던전",
+        "건널목"
+      ],
+      "desc": "선로 위에 깐 보선원용 나무 건널목 판(1×2). 레일이 판 사이로 이어지고 양 끝에 노랑·검정 표시. 밟고 선로를 건넌다 — 선로 양쪽 통로를 고리로 잇는다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-ug-trash-pile",
+      "replacesKitId": "jp-in-ug-trash-pile",
+      "name": "쓰레기 더미",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "하수도",
+        "점검로",
+        "던전",
+        "지하철",
+        "터널",
+        "보선 통로"
+      ],
+      "desc": "떠내려와 쌓인 쓰레기 더미 — 검푸른·회색 비닐 봉지, 찌그러진 깡통, 비스듬한 나무 판. 뒤져 볼 수 있다. 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-ug-valve",
+      "replacesKitId": "jp-in-ug-valve",
+      "name": "배관 밸브(빨간 손잡이)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "하수도",
+        "점검로",
+        "던전",
+        "지하철",
+        "터널",
+        "보선 통로"
+      ],
+      "desc": "벽을 타고 내려오는 쇠 배관에 붙은 밸브. 빨간 둥근 손잡이(살 넷), 밸브 몸통, 오른쪽 작은 흰 압력계, 아래로 녹물. 돌려서 물길·수문을 여닫는 장치로 쓴다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-ug-door-steel",
+      "replacesKitId": "jp-in-ug-door-steel",
+      "name": "철문(열림 — 잠긴 문 자리)",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "기계실",
+        "대피실",
+        "던전",
+        "지하철",
+        "터널",
+        "보선 통로"
+      ],
+      "desc": "녹슨 두꺼운 철문이 문틀 서쪽에 젖혀 붙은 기계실 출입구. 문틀 위 노랑·검정 띠, 철 문턱. 가운데로 지나간다 — 잠금은 이 칸의 이벤트로 단다(열쇠를 얻기 전까지 막는다).",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-ug-ladder-up",
+      "replacesKitId": "jp-in-ug-ladder-up",
+      "name": "터널 벽 사다리(위로)",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "지하철",
+        "터널",
+        "보선 통로",
+        "던전",
+        "사다리",
+        "출구"
+      ],
+      "desc": "벽을 타고 위 갱도로 오르는 쇠 사다리와 등 보호 고리. 꼭대기는 어두운 수직 갱 입구, 발밑에 노랑·검정 표시. 발칸에서 위로 올라가면 위 맵으로 이동.",
+      "source": "today-cull"
+    }
+  ]
+}

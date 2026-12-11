@@ -1,0 +1,224 @@
+{
+  "batchId": "modern_campus-b03",
+  "tileset": "modern_campus",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/modern_campus/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/modern_campus/batches/modern_campus-b03.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/modern_campus/qa/modern_campus-b03",
+  "items": [
+    {
+      "id": "mc-in-pb-scale-height",
+      "replacesKitId": "mc-in-pb-scale-height",
+      "name": "신장·체중계",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "의원"
+      ],
+      "desc": "흰 발판에 눈금 기둥이 선 신장·체중계 — 기둥에 눈금 점과 붉은 슬라이더, 위에 작은 표시창.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-sc-chair-s",
+      "replacesKitId": "mc-in-sc-chair-s",
+      "name": "학교 나무 의자(남향)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "도서실",
+        "교실",
+        "학교",
+        "의자"
+      ],
+      "desc": "쇠 파이프 학교 의자 — 북쪽에 나무 등받이, 아래 나무 좌판. 남쪽 탁자를 보고 앉는다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-sc-desk-n",
+      "replacesKitId": "mc-in-sc-desk-n",
+      "name": "학생 책상·의자(북향)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "교실",
+        "학교",
+        "책상"
+      ],
+      "desc": "학생 책상과 의자 한 벌 — 위쪽에 위에서 보이는 밝은 나무 상판(나뭇결 한 줄)과 가는 쇠 다리, 남쪽에 나무 좌판과 어두운 등받이의 쇠 파이프 의자. 학생은 북쪽 칠판을 본다. 상판에 교과서를 올린다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-sc-lab-stool",
+      "replacesKitId": "mc-in-sc-lab-stool",
+      "name": "둥근 의자(이과실)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "이과실",
+        "학교",
+        "의자"
+      ],
+      "desc": "이과실 나무 둥근 의자 — 위에서 보이는 둥근 좌판(밝은 테), 다리 네 개와 가로대. 등받이 없음.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-sc-lib-counter",
+      "replacesKitId": "mc-in-sc-lib-counter",
+      "name": "대출 카운터",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "도서실",
+        "학교"
+      ],
+      "desc": "도서실 대출 카운터 — 나무 윗면, 앞에 남색 앞판(세로 홈). 윗면에 대출 장부·책을 올린다. 앞에 손님 자리 2줄.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-sc-podium",
+      "replacesKitId": "mc-in-sc-podium",
+      "name": "교단(敎壇)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "교실",
+        "학교"
+      ],
+      "desc": "칠판 앞 나무 교단 — 한 단 높은 판. 윗면 널, 남쪽에 짙은 앞 단(챌판). 밟는 무늬, 가로로 이어 깐다. 교탁은 그 바로 앞(남쪽) 칸.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-sc-staff-chair-n",
+      "replacesKitId": "mc-in-sc-staff-chair-n",
+      "name": "교무실 의자(북향)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "교무실",
+        "학교"
+      ],
+      "desc": "남색 천 사무 의자 — 등받이 뒤판이 남쪽, 북쪽 책상을 보고 앉는다. 다리 다섯 갈래 바퀴.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-sc-staff-chair-s",
+      "replacesKitId": "mc-in-sc-staff-chair-s",
+      "name": "교무실 의자(남향)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "교무실",
+        "학교"
+      ],
+      "desc": "남색 천 사무 의자 — 등받이가 북쪽, 남쪽 책상을 보고 앉는다. 다리 다섯 갈래 바퀴.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-sc-sunoko",
+      "replacesKitId": "mc-in-sc-sunoko",
+      "name": "스노코(나무 발판)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "현관",
+        "昇降口",
+        "학교"
+      ],
+      "desc": "昇降口의 나무 발판(すのこ) — 가로 널 네 장 사이로 어두운 틈. 신발을 벗고 올라서는 자리. 밟는 무늬, 가로로 이어 깐다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-sc-teacher-desk",
+      "replacesKitId": "mc-in-sc-teacher-desk",
+      "name": "교탁",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "교실",
+        "학교"
+      ],
+      "desc": "선생님 교탁 — 밝은 나무 윗면과 앞판(가운데 세로 홈). 윗면에 출석부·분필 상자를 올린다. 학생 책상들과 마주 본다.",
+      "source": "today-cull"
+    }
+  ]
+}

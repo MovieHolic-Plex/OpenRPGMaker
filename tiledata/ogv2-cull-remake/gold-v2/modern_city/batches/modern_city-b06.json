@@ -1,0 +1,272 @@
+{
+  "batchId": "modern_city-b06",
+  "tileset": "modern_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/modern_city/batches/modern_city-b06.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/qa/modern_city-b06",
+  "items": [
+    {
+      "id": "mc-in-opus-dept-perfume-island",
+      "replacesKitId": "mc-in-opus-dept-perfume-island",
+      "name": "향수 대리석 아일랜드",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "백화점",
+        "향수",
+        "화장품"
+      ],
+      "desc": "금장 선 두른 흰 대리석 매대 위 타원 화장 거울과 분홍·호박·하늘·보라 향수병, 시향 접시.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-hospital-med-cabinet",
+      "replacesKitId": "mc-in-opus-hospital-med-cabinet",
+      "name": "병원 의약품 유리장",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "병원",
+        "병원",
+        "약국",
+        "진료실"
+      ],
+      "desc": "초록 십자 표지와 유리문 속 약병·기구함이 보이는 흰색 병원 의약품장.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-koban-cell",
+      "replacesKitId": "mc-in-opus-koban-cell",
+      "name": "철창 유치장",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "파출소",
+        "파출소",
+        "유치장"
+      ],
+      "desc": "쇠창살 유치장 앞면.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-koban-wanted-board",
+      "replacesKitId": "mc-in-opus-koban-wanted-board",
+      "name": "수배 게시판",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "파출소",
+        "파출소",
+        "수배"
+      ],
+      "desc": "수배 전단이 붙은 코르크 게시판.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-lab-fume-hood",
+      "replacesKitId": "mc-in-opus-lab-fume-hood",
+      "name": "흄후드",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "학교·대학",
+        "실험실",
+        "흄후드"
+      ],
+      "desc": "유리 새시 흄후드.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-lab-reagent-shelf",
+      "replacesKitId": "mc-in-opus-lab-reagent-shelf",
+      "name": "시약 선반",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "학교·대학",
+        "실험실",
+        "시약"
+      ],
+      "desc": "시약병이 줄지어 놓인 선반.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-library-carrel",
+      "replacesKitId": "mc-in-opus-library-carrel",
+      "name": "스터디 램프 열람석",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "도서관",
+        "도서관",
+        "열람석"
+      ],
+      "desc": "칸막이와 초록 갓 램프의 열람석.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-manga-shelf",
+      "replacesKitId": "mc-in-opus-manga-shelf",
+      "name": "만화 서가",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "만화카페",
+        "서가"
+      ],
+      "desc": "흰 서가에 빽빽한 만화 단행본.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-mart-bakery-counter",
+      "replacesKitId": "mc-in-opus-mart-bakery-counter",
+      "name": "베이커리·시식 유리 진열대",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "베이커리",
+        "쇼케이스"
+      ],
+      "desc": "따뜻한 조명 아래 크루아상·케이크가 진열된 베이커리 유리 쇼케이스.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-mart-checkout-lane",
+      "replacesKitId": "mc-in-opus-mart-checkout-lane",
+      "name": "마트 계산대",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "마트 계산대"
+      ],
+      "desc": "검은 컨베이어(우유·사과), 금전등록기·카드 단말, POS 화면, 노란 3번 레인 표지, 빨간 줄 흰 전면.",
+      "source": "today-cull"
+    }
+  ]
+}

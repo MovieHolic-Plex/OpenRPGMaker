@@ -1,0 +1,232 @@
+{
+  "batchId": "jp_city-b14",
+  "tileset": "jp_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/jp_city/batches/jp_city-b14.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/qa/jp_city-b14",
+  "items": [
+    {
+      "id": "jp-in-pb-scale",
+      "replacesKitId": "jp-in-pb-scale",
+      "replacesSpecId": "pb-scale",
+      "name": "체중계(옛 다이얼식)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "목욕탕",
+        "센토"
+      ],
+      "desc": "옛 다이얼식 체중계 — 흰 발판 위로 어두운 기둥 몸통이 서고 큰 둥근 눈금판(둘레 눈금, 검은 바늘, 바늘 끝만 붉은 점). 십자 표시 없음.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-pb-scale-height",
+      "replacesKitId": "jp-in-pb-scale-height",
+      "replacesSpecId": "pb-scale-height",
+      "name": "신장·체중계",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "의원"
+      ],
+      "desc": "흰 발판에 눈금 기둥이 선 신장·체중계 — 기둥에 눈금 점과 붉은 슬라이더, 위에 작은 표시창.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-pb-water-dispenser",
+      "replacesKitId": "jp-in-pb-water-dispenser",
+      "replacesSpecId": "pb-water-dispenser",
+      "name": "냉온수기",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "의원",
+        "대기실"
+      ],
+      "desc": "흰 본체 위에 파란 큰 물통을 거꾸로 꽂은 냉온수기 — 빨강(온)·파랑(냉) 꼭지 둘과 컵 받침. 글자 없음.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-pb-waiting-sofa-n",
+      "replacesKitId": "jp-in-pb-waiting-sofa-n",
+      "replacesSpecId": "pb-waiting-sofa-n",
+      "name": "대기실 소파 3인(북향)",
+      "w": 3,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "의원"
+      ],
+      "desc": "연한 청회색 비닐 3인 소파. 북향을 보고 앉는다. 등받이 뒷면이 좌석을 가린다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-po-parcel-scale",
+      "replacesKitId": "jp-in-po-parcel-scale",
+      "replacesSpecId": "po-parcel-scale",
+      "name": "소포 창구(저울)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "우체국",
+        "창구",
+        "소포"
+      ],
+      "desc": "소포를 다는 창구 카운터 한 칸 — 상판에 넓은 은색 저울 판과 작은 어두운 표시창(숫자 없음, 초록 점). 아크릴 칸막이는 없다. 창구 카운터 줄에 이어 붙인다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-po-ticket-machine",
+      "replacesKitId": "jp-in-po-ticket-machine",
+      "replacesSpecId": "po-ticket-machine",
+      "name": "번호표 기계",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "우체국",
+        "로비",
+        "번호표"
+      ],
+      "desc": "받침대 위에 선 번호표 기계 — 흰 몸통, 빨강 머리판, 버튼 셋(색 점)과 표가 나오는 구멍. 숫자·글자 없음. 입구 들어와 창구 앞으로 가는 길 옆에 하나.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-po-bench-n",
+      "replacesKitId": "jp-in-po-bench-n",
+      "replacesSpecId": "po-bench-n",
+      "name": "대기 벤치 2인(북향)",
+      "w": 2,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "우체국",
+        "로비",
+        "대기"
+      ],
+      "desc": "감색 비닐 대기 벤치 2인용(2칸) — 북향을 보고 앉는다. 낮은 등받이 뒷면이 남쪽에 서서 좌석 앞을 가린다. 철 다리.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-po-writing-desk",
+      "replacesKitId": "jp-in-po-writing-desk",
+      "replacesSpecId": "po-writing-desk",
+      "name": "기재대(서서 쓰는 탁자)",
+      "w": 2,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "우체국",
+        "로비",
+        "기재대"
+      ],
+      "desc": "손님이 서서 서류를 쓰는 높은 탁자 2칸 — 연한 나무 상판, 뒤쪽 턱에 서류 꽂이(색 칸)·펜 꽂이 둘, 앞판 아래로 철 다리. 로비에 하나, 위에 봉투·우표를 놓는다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-sc-desk-n",
+      "replacesKitId": "jp-in-sc-desk-n",
+      "name": "학생 책상·의자(북향)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "교실",
+        "학교",
+        "책상"
+      ],
+      "desc": "학생 책상과 의자 한 벌 — 위쪽에 위에서 보이는 밝은 나무 상판(나뭇결 한 줄)과 가는 쇠 다리, 남쪽에 나무 좌판과 어두운 등받이의 쇠 파이프 의자. 학생은 북쪽 칠판을 본다. 상판에 교과서를 올린다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-sc-key-box",
+      "replacesKitId": "jp-in-sc-key-box",
+      "replacesSpecId": "sc-key-box",
+      "name": "열쇠함",
+      "w": 1,
+      "h": 2,
+      "kind": "hang",
+      "tags": [
+        "교무실",
+        "학교"
+      ],
+      "desc": "교무실 벽의 열린 철제 열쇠함 — 안에 고리 3단, 열쇠마다 색 꼬리표. 교실·특별교실 열쇠.",
+      "source": "prev-interior",
+      "place": "roof"
+    }
+  ]
+}

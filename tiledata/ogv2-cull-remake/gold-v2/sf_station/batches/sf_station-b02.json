@@ -1,0 +1,274 @@
+{
+  "batchId": "sf_station-b02",
+  "tileset": "sf_station",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/sf_station/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/sf_station/batches/sf_station-b02.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/sf_station/qa/sf_station-b02",
+  "items": [
+    {
+      "id": "sf-cargo-crate",
+      "replacesKitId": "sf-cargo-crate",
+      "name": "화물 상자(주황 판 윗면 + 모서리 보강 + 위험 띠)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "box",
+        "화물"
+      ],
+      "desc": "화물 상자.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-centrifuge",
+      "replacesKitId": "sf-centrifuge",
+      "name": "원심분리기(흰 원통 + 윗면 투명 뚜껑 속 회전자 + 램프)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "round_body",
+        "원심분리기",
+        "연구실"
+      ],
+      "desc": "연구실 원심분리기.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-comms-relay",
+      "replacesKitId": "sf-comms-relay",
+      "name": "통신 중계기(넓은 장비 상자 윗면(환기 격자·안테나 받침) + 위를 향한 작은 접시 + 앞 램프 패널)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "structure",
+        "통신",
+        "중계"
+      ],
+      "desc": "통신 중계기.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-console-big",
+      "replacesKitId": "sf-console-big",
+      "name": "함교 주 조종 콘솔(윗면 화면 셋 + 자판 + 앞 패널 램프 줄)",
+      "w": 3,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "low_furniture",
+        "콘솔",
+        "함교"
+      ],
+      "desc": "함교 중앙 큰 콘솔. 벽을 향해 놓는다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-console-desk",
+      "replacesKitId": "sf-console-desk",
+      "name": "조종 콘솔(윗면 화면 둘 + 자판 줄 + 앞면 눌린 패널)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "low_furniture",
+        "콘솔",
+        "계기"
+      ],
+      "desc": "함교 조종 책상. 벽을 등지고 놓는다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-container",
+      "replacesKitId": "sf-container",
+      "name": "운송 컨테이너(주름 판 앞면 + 윗면 이음 + 문 잠금대)",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "box",
+        "컨테이너",
+        "화물"
+      ],
+      "desc": "화물 컨테이너.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-crew-chair",
+      "replacesKitId": "sf-crew-chair",
+      "name": "승무원 의자(흰 셸 + 회청 쿠션)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "seat",
+        "의자"
+      ],
+      "desc": "승무원 일반 의자.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-cryo-bank",
+      "replacesKitId": "sf-cryo-bank",
+      "name": "냉동 수면 포드 세 기 묶음(공용 윗판 윗면 + 둥근 뚜껑 셋 + 서리 유리문 + 제어 띠)",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "tall_furniture",
+        "냉동",
+        "포드"
+      ],
+      "desc": "냉동 수면실 포드 열. 벽에 붙인다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-cryo-pod",
+      "replacesKitId": "sf-cryo-pod",
+      "name": "냉동 수면 포드(넓은 윗판 윗면 6줄(환기·램프) + 서리 유리 앞문 + 받침 상태 램프)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "tall_furniture",
+        "냉동",
+        "포드"
+      ],
+      "desc": "선 냉동 수면 포드 하나. 벽에 붙인다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-dish",
+      "replacesKitId": "sf-dish",
+      "name": "안테나 접시(판 받침 + 굵은 기둥 + 기울어진 흰 접시 + 수신기)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "structure",
+        "안테나",
+        "접시"
+      ],
+      "desc": "통신 접시.",
+      "source": "today-cull"
+    }
+  ]
+}

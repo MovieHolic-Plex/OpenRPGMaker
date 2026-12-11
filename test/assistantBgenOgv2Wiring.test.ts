@@ -231,7 +231,7 @@ describe("assistant wiring for building-gen (bgen) & object-gen-v2 (ogv2) kits",
       ["beodeul_city", "bd-v7-in-floating-candelabra"],
       ["murim_wuxia", "mu-w12-in-banquet-roundtable"],
       ["sengoku_edo", "se-ogv2-in-dais"],
-      ["modern_city", "mc-in-opus-dept-luxury-island"],
+      ["modern_city", "mc-ogv2-in-r10b-hosp-surgical-lamp"],
       ["atlas_biome_interior", "hand-interior:ogv2:shipping-bin"],
     ];
 
