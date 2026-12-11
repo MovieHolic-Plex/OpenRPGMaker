@@ -1,0 +1,1123 @@
+{
+  "packId": "world-obj-wasteland-ruins-wl04",
+  "title": "폐허·황무지 WL04 — 생존 제작대·고철 가구·구문명 유물 (30종)",
+  "summary": "Carbon Medium 1-pass 3/4 폐허·황무지 RPG objects (생존 제작대·고철 가구·구문명 유물, 30 sprites)",
+  "description": "폐허·황무지 WL04 (생존 제작대·고철 가구·구문명 유물), 30 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "wasteland_ruins",
+    "폐허·황무지",
+    "wl04",
+    "3/4",
+    "object-gen-v2",
+    "생존",
+    "제작대",
+    "고철",
+    "가구",
+    "구문명",
+    "유물"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/wasteland-ruins.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "wl-w04-crf-wpn",
+      "name": "무기 개조 제작대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "무기 개조 제작대 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Heavy wooden-and-steel gunsmith bench with pegboard, vise, and scope.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "무기 개조 제작대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w04-crf-arm",
+      "name": "방어구 용접 작업대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "방어구 용접 작업대 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Steel armor-crafting table with riveted plates, torch, and helmet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "방어구 용접 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w04-crf-chm",
+      "name": "화학·약품 조합 실험대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "화학·약품 조합 실험대 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Salvaged table holding glass flasks, burner, tubing, and pill jars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "화학·약품 조합 실험대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w04-crf-amm",
+      "name": "탄약 재장전 프레스대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "탄약 재장전 프레스대 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Compact bench mounted with red brass-casing reloading press and tins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "탄약 재장전 프레스대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w04-crf-lth",
+      "name": "가죽·천 재봉 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "가죽·천 재봉 작업대 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Manual sewing station with leather hides, spools, and awl tools.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "가죽·천 재봉 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w04-crf-sml",
+      "name": "고철 소형 용해로",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "고철 소형 용해로 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Brick-and-drum scrap smelter glowing with molten metal crucible.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "고철 소형 용해로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w04-crf-blp",
+      "name": "설계도 거치 이젤 보드",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "설계도 거치 이젤 보드 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Tilted drafting frame pinned with faded blue mechanical schematics.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "설계도 거치 이젤 보드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w04-crf-chg",
+      "name": "배터리·에너지 셀 충전기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "배터리·에너지 셀 충전기 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Compact salvaged charger dock with green-amber indicator LEDs.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "배터리·에너지 셀 충전기"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w04-crf-tol",
+      "name": "붉은 철제 공구함 캐비닛",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "붉은 철제 공구함 캐비닛 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Battered red rolling mechanic tool chest with chrome handles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "붉은 철제 공구함 캐비닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w04-crf-mat",
+      "name": "고무 공방 작업 매트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "고무 공방 작업 매트 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Flat ribbed rubber workshop floor mat decal with scattered bolts.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "고무 공방 작업 매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w04-hom-sof",
+      "name": "팔레트 목재 소파",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "팔레트 목재 소파 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Makeshift couch stacked from shipping pallets and patched cushions.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "팔레트 목재 소파"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w04-hom-stv",
+      "name": "드럼통 난로·연통",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "드럼통 난로·연통 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Compact iron drum heater with vertical stovepipe and warm grate.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "드럼통 난로·연통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w04-hom-tbl",
+      "name": "탄약 상자 커피 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "탄약 상자 커피 테이블 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Low table made of stenciled wooden crate with tin mug and lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "탄약 상자 커피 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w04-hom-wrd",
+      "name": "함석판 간이 옷장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "함석판 간이 옷장 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Corrugated metal locker-wardrobe hung with scrap leather straps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "함석판 간이 옷장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w04-hom-ham",
+      "name": "천막 해먹 침대 프레임",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "천막 해먹 침대 프레임 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Canvas hammock slung between two welded iron A-frame posts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "천막 해먹 침대 프레임"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w04-hom-frg",
+      "name": "구형 녹슨 냉장고",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "구형 녹슨 냉장고 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Rounded vintage refrigerator rusted and strapped shut with chain.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "구형 녹슨 냉장고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w04-hom-shf",
+      "name": "우유 상자 책장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "우유 상자 책장 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Stacked plastic crates and planks holding scavenged books and tins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "우유 상자 책장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w04-hom-lnd",
+      "name": "빨래줄·누더기 건조대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "빨래줄·누더기 건조대 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Rope clothesline strung between scrap poles with patched garments.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "빨래줄·누더기 건조대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w04-hom-lmp",
+      "name": "병 스탠드 탁상 램프",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "병 스탠드 탁상 램프 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Small end-crate holding a homemade bottle-and-wire warm lamp.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "병 스탠드 탁상 램프"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w04-hom-rug",
+      "name": "기워 만든 숙소 러그",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "기워 만든 숙소 러그 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Flat patchwork stitched fabric floor rug decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "기워 만든 숙소 러그"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w04-rel-arc",
+      "name": "전원 켜진 구문명 오락기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "전원 켜진 구문명 오락기 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Rare working pre-war arcade cabinet glowing softly amid dust.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "전원 켜진 구문명 오락기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w04-rel-col",
+      "name": "녹슨 콜라 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "녹슨 콜라 자판기 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Faded red vintage soda vending machine with cracked front glass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "녹슨 콜라 자판기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w04-rel-atm",
+      "name": "부서진 은행 ATM 기기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "부서진 은행 ATM 기기 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Pried-open concrete-mounted ATM terminal with dark screen.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "부서진 은행 ATM 기기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w04-rel-trf",
+      "name": "기울어진 사거리 신호등",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "기울어진 사거리 신호등 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Bent rusted steel traffic light pole with hanging yellow casing.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "기울어진 사거리 신호등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w04-rel-mal",
+      "name": "녹슨 구형 우체통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "녹슨 구형 우체통 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Weathered blue-and-rust street mailbox leaning on its base.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "녹슨 구형 우체통"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w04-rel-hyd",
+      "name": "부서진 빨간 소화전",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "부서진 빨간 소화전 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Chipped rusted cast-iron fire hydrant with cracked nozzle cap.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "부서진 빨간 소화전"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w04-rel-nws",
+      "name": "파손된 신문 판매함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "파손된 신문 판매함 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Row of two rusted street newspaper dispenser boxes.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "파손된 신문 판매함"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w04-rel-blb",
+      "name": "찢어진 대형 광고판 틀",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "찢어진 대형 광고판 틀 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Rusted steel billboard frame with peeling faded retro poster.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "찢어진 대형 광고판 틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w04-rel-clk",
+      "name": "멈춘 광장 시계탑 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "멈춘 광장 시계탑 기둥 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Corroded ornamental street clock post frozen at 11:55.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "멈춘 광장 시계탑 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w04-rel-man",
+      "name": "녹슨 거리 맨홀 뚜껑",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "녹슨 거리 맨홀 뚜껑 (폐허·황무지 · 생존 제작대·고철 가구·구문명 유물) — Flat embossed rusted cast-iron manhole cover decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl04_survival_gear_relics",
+        "생존",
+        "제작대",
+        "고철",
+        "가구",
+        "구문명",
+        "유물",
+        "녹슨 거리 맨홀 뚜껑"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

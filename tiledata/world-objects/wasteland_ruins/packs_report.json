@@ -1,0 +1,57 @@
+{
+  "schema": "oprn-store-pack/1",
+  "world": "wasteland_ruins",
+  "totalPacks": 4,
+  "totalSprites": 330,
+  "totalTiles": 2404,
+  "packs": [
+    {
+      "category": "wl01_scrap_town_bunker",
+      "packId": "world-obj-wasteland-ruins-wl01",
+      "nameKo": "고철 요새·살롱·차고·벙커·시장",
+      "sprites": 100,
+      "tiles": 710,
+      "sheetSize": [
+        384,
+        480
+      ],
+      "distDir": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/dist-pack"
+    },
+    {
+      "category": "wl02_ruined_city_factory",
+      "packId": "world-obj-wasteland-ruins-wl02",
+      "nameKo": "폐허 도시·제철소·발전소·지하철·군기지",
+      "sprites": 100,
+      "tiles": 757,
+      "sheetSize": [
+        384,
+        512
+      ],
+      "distDir": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/dist-pack"
+    },
+    {
+      "category": "wl03_desert_mutant_nomad",
+      "packId": "world-obj-wasteland-ruins-wl03",
+      "nameKo": "사막 유목민·개조 차량·변이 둥지·위성 잔해",
+      "sprites": 100,
+      "tiles": 738,
+      "sheetSize": [
+        384,
+        496
+      ],
+      "distDir": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/dist-pack"
+    },
+    {
+      "category": "wl04_survival_gear_relics",
+      "packId": "world-obj-wasteland-ruins-wl04",
+      "nameKo": "생존 제작대·고철 가구·구문명 유물",
+      "sprites": 30,
+      "tiles": 199,
+      "sheetSize": [
+        384,
+        144
+      ],
+      "distDir": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/dist-pack"
+    }
+  ]
+}
