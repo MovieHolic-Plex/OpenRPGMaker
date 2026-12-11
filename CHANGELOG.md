@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.598.0 — 2026-12-11
+
+### 주요 변경
+
+- **world-objects** — bake hunter_gate HG01-HG04 +330 objects (190 -> 520) (#5891) (`5bcdf87`)
+
+### 기능
+
+- **world-objects** — bake hunter_gate HG01-HG04 +330 objects (190 -> 520) (#5891) (`5bcdf87`)
+
 ## 0.597.0 — 2026-12-11
 
 ### 주요 변경
