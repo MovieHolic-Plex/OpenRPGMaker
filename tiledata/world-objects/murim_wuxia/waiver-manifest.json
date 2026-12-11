@@ -1,0 +1,1805 @@
+{
+  "note": "object-gate owner-waive manifest for owner-world-obj-murim-wuxia-mu01-mu03-2026-12-11 (300 Carbon Medium 1-pass murim_wuxia sprites).",
+  "items": [
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b01/pieces/mu-w01-hal-throne.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-hal-throne"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b01/pieces/mu-w01-hal-scrn.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-hal-scrn"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b01/pieces/mu-w01-hal-cens.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-hal-cens"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b01/pieces/mu-w01-hal-altar.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-hal-altar"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b01/pieces/mu-w01-hal-banner.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-hal-banner"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b01/pieces/mu-w01-hal-drum.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-hal-drum"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b01/pieces/mu-w01-hal-bell.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-hal-bell"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b01/pieces/mu-w01-hal-table.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-hal-table"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b01/pieces/mu-w01-hal-vase.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-hal-vase"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b01/pieces/mu-w01-hal-rug.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-hal-rug"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b02/pieces/mu-w01-doj-wood.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-doj-wood"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b02/pieces/mu-w01-doj-rack.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-doj-rack"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b02/pieces/mu-w01-doj-plm.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-doj-plm"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b02/pieces/mu-w01-doj-stone.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-doj-stone"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b02/pieces/mu-w01-doj-targ.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-doj-targ"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b02/pieces/mu-w01-doj-sand.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-doj-sand"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b02/pieces/mu-w01-doj-jar.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-doj-jar"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b02/pieces/mu-w01-doj-gong.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-doj-gong"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b02/pieces/mu-w01-doj-bnch.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-doj-bnch"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b02/pieces/mu-w01-doj-mat.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-doj-mat"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b03/pieces/mu-w01-lib-shelf.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-lib-shelf"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b03/pieces/mu-w01-lib-case.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-lib-case"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b03/pieces/mu-w01-lib-desk.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-lib-desk"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b03/pieces/mu-w01-lib-jar.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-lib-jar"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b03/pieces/mu-w01-lib-lad.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-lib-lad"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b03/pieces/mu-w01-lib-lamp.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-lib-lamp"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b03/pieces/mu-w01-lib-tab.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-lib-tab"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b03/pieces/mu-w01-lib-stat.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-lib-stat"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b03/pieces/mu-w01-lib-box.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-lib-box"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b03/pieces/mu-w01-lib-mat.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-lib-mat"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b04/pieces/mu-w01-grd-rock.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-grd-rock"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b04/pieces/mu-w01-grd-bamb.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-grd-bamb"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b04/pieces/mu-w01-grd-plum.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-grd-plum"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b04/pieces/mu-w01-grd-pine.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-grd-pine"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b04/pieces/mu-w01-grd-lnt.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-grd-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b04/pieces/mu-w01-grd-brdg.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-grd-brdg"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b04/pieces/mu-w01-grd-lotus.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-grd-lotus"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b04/pieces/mu-w01-grd-tbl.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-grd-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b04/pieces/mu-w01-grd-gate.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-grd-gate"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b04/pieces/mu-w01-grd-step.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-grd-step"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b05/pieces/mu-w01-med-mat.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-med-mat"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b05/pieces/mu-w01-med-jade.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-med-jade"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b05/pieces/mu-w01-med-inc.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-med-inc"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b05/pieces/mu-w01-med-scr.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-med-scr"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b05/pieces/mu-w01-med-tea.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-med-tea"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b05/pieces/mu-w01-med-qin.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-med-qin"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b05/pieces/mu-w01-med-braz.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-med-braz"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b05/pieces/mu-w01-med-lamp.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-med-lamp"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b05/pieces/mu-w01-med-wtr.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-med-wtr"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b05/pieces/mu-w01-med-flr.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-med-flr"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b06/pieces/mu-w01-drm-bed.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-drm-bed"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b06/pieces/mu-w01-drm-chest.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-drm-chest"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b06/pieces/mu-w01-drm-wash.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-drm-wash"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b06/pieces/mu-w01-drm-tbl.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-drm-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b06/pieces/mu-w01-drm-cauld.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-drm-cauld"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b06/pieces/mu-w01-drm-steam.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-drm-steam"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b06/pieces/mu-w01-drm-rack.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-drm-rack"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b06/pieces/mu-w01-drm-tub.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-drm-tub"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b06/pieces/mu-w01-drm-rice.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-drm-rice"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b06/pieces/mu-w01-drm-mat.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-drm-mat"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b07/pieces/mu-w01-dmn-thrn.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-dmn-thrn"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b07/pieces/mu-w01-dmn-braz.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-dmn-braz"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b07/pieces/mu-w01-dmn-alt.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-dmn-alt"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b07/pieces/mu-w01-dmn-flag.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-dmn-flag"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b07/pieces/mu-w01-dmn-cage.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-dmn-cage"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b07/pieces/mu-w01-dmn-stat.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-dmn-stat"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b07/pieces/mu-w01-dmn-rack.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-dmn-rack"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b07/pieces/mu-w01-dmn-caul.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-dmn-caul"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b07/pieces/mu-w01-dmn-pill.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-dmn-pill"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b07/pieces/mu-w01-dmn-sig.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-dmn-sig"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b08/pieces/mu-w01-gat-arch.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-gat-arch"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b08/pieces/mu-w01-gat-lion.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-gat-lion"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b08/pieces/mu-w01-gat-stel.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-gat-stel"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b08/pieces/mu-w01-gat-lamp.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-gat-lamp"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b08/pieces/mu-w01-gat-post.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-gat-post"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b08/pieces/mu-w01-gat-post2.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-gat-post2"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b08/pieces/mu-w01-gat-bell.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-gat-bell"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b08/pieces/mu-w01-gat-wall.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-gat-wall"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b08/pieces/mu-w01-gat-stair.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-gat-stair"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b08/pieces/mu-w01-gat-sign.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-gat-sign"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b09/pieces/mu-w01-esc-cart.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-esc-cart"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b09/pieces/mu-w01-esc-box.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-esc-box"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b09/pieces/mu-w01-esc-desk.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-esc-desk"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b09/pieces/mu-w01-esc-flag.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-esc-flag"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b09/pieces/mu-w01-esc-gold.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-esc-gold"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b09/pieces/mu-w01-esc-stab.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-esc-stab"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b09/pieces/mu-w01-esc-whip.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-esc-whip"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b09/pieces/mu-w01-esc-map.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-esc-map"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b09/pieces/mu-w01-esc-scale.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-esc-scale"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b09/pieces/mu-w01-esc-trk.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-esc-trk"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b10/pieces/mu-w01-gov-desk.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-gov-desk"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b10/pieces/mu-w01-gov-scr.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-gov-scr"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b10/pieces/mu-w01-gov-drum.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-gov-drum"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b10/pieces/mu-w01-gov-rack.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-gov-rack"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b10/pieces/mu-w01-gov-want.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-gov-want"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b10/pieces/mu-w01-gov-cage.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-gov-cage"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b10/pieces/mu-w01-gov-arch.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-gov-arch"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b10/pieces/mu-w01-gov-lnt.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-gov-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b10/pieces/mu-w01-gov-seal.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-gov-seal"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu01_sect_hall_dojo_courtyard/mu01_b10/pieces/mu-w01-gov-tile.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu01_sect_hall_dojo_courtyard/mu-w01-gov-tile"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b01/pieces/mu-w02-inn-cnt.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-inn-cnt"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b01/pieces/mu-w02-inn-wine.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-inn-wine"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b01/pieces/mu-w02-inn-tbl8.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-inn-tbl8"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b01/pieces/mu-w02-inn-tblr.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-inn-tblr"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b01/pieces/mu-w02-inn-keg.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-inn-keg"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b01/pieces/mu-w02-inn-flag.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-inn-flag"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b01/pieces/mu-w02-inn-menu.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-inn-menu"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b01/pieces/mu-w02-inn-tea.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-inn-tea"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b01/pieces/mu-w02-inn-part.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-inn-part"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b01/pieces/mu-w02-inn-rug.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-inn-rug"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b02/pieces/mu-w02-rm-bed.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-rm-bed"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b02/pieces/mu-w02-rm-van.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-rm-van"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b02/pieces/mu-w02-rm-pipa.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-rm-pipa"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b02/pieces/mu-w02-rm-lamp.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-rm-lamp"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b02/pieces/mu-w02-rm-tbl.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-rm-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b02/pieces/mu-w02-rm-ward.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-rm-ward"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b02/pieces/mu-w02-rm-scrn.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-rm-scrn"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b02/pieces/mu-w02-rm-pot.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-rm-pot"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b02/pieces/mu-w02-rm-rail.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-rm-rail"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b02/pieces/mu-w02-rm-rug.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-rm-rug"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b03/pieces/mu-w02-tea-stall.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-tea-stall"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b03/pieces/mu-w02-tea-nood.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-tea-nood"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b03/pieces/mu-w02-tea-bar.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-tea-bar"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b03/pieces/mu-w02-tea-tbl.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-tea-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b03/pieces/mu-w02-tea-cand.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-tea-cand"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b03/pieces/mu-w02-tea-roast.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-tea-roast"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b03/pieces/mu-w02-tea-umbr.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-tea-umbr"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b03/pieces/mu-w02-tea-jar.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-tea-jar"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b03/pieces/mu-w02-tea-ket.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-tea-ket"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b03/pieces/mu-w02-tea-mat.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-tea-mat"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b04/pieces/mu-w02-fge-furn.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-fge-furn"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b04/pieces/mu-w02-fge-anvl.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-fge-anvl"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b04/pieces/mu-w02-fge-qun.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-fge-qun"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b04/pieces/mu-w02-fge-rack.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-fge-rack"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b04/pieces/mu-w02-fge-arm.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-fge-arm"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b04/pieces/mu-w02-fge-grind.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-fge-grind"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b04/pieces/mu-w02-fge-ore.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-fge-ore"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b04/pieces/mu-w02-fge-work.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-fge-work"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b04/pieces/mu-w02-fge-coal.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-fge-coal"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b04/pieces/mu-w02-fge-ash.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-fge-ash"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b05/pieces/mu-w02-med-cab.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-med-cab"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b05/pieces/mu-w02-med-cnt.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-med-cnt"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b05/pieces/mu-w02-med-pot.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-med-pot"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b05/pieces/mu-w02-med-dry.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-med-dry"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b05/pieces/mu-w02-med-mill.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-med-mill"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b05/pieces/mu-w02-med-jar.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-med-jar"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b05/pieces/mu-w02-med-bed.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-med-bed"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b05/pieces/mu-w02-med-gord.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-med-gord"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b05/pieces/mu-w02-med-pest.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-med-pest"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b05/pieces/mu-w02-med-herb.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-med-herb"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b06/pieces/mu-w02-mkt-silk.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-mkt-silk"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b06/pieces/mu-w02-mkt-antq.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-mkt-antq"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b06/pieces/mu-w02-mkt-art.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-mkt-art"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b06/pieces/mu-w02-mkt-fruit.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-mkt-fruit"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b06/pieces/mu-w02-mkt-fish.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-mkt-fish"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b06/pieces/mu-w02-mkt-jade.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-mkt-jade"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b06/pieces/mu-w02-mkt-fan.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-mkt-fan"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b06/pieces/mu-w02-mkt-mask.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-mkt-mask"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b06/pieces/mu-w02-mkt-cart.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-mkt-cart"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b06/pieces/mu-w02-mkt-pave.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-mkt-pave"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b07/pieces/mu-w02-gam-dice.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-gam-dice"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b07/pieces/mu-w02-gam-mahj.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-gam-mahj"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b07/pieces/mu-w02-gam-cage.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-gam-cage"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b07/pieces/mu-w02-gam-rack.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-gam-rack"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b07/pieces/mu-w02-gam-chip.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-gam-chip"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b07/pieces/mu-w02-gam-ring.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-gam-ring"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b07/pieces/mu-w02-gam-lamp.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-gam-lamp"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b07/pieces/mu-w02-gam-safe.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-gam-safe"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b07/pieces/mu-w02-gam-sign.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-gam-sign"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b07/pieces/mu-w02-gam-rug.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-gam-rug"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b08/pieces/mu-w02-riv-boat.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-riv-boat"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b08/pieces/mu-w02-riv-samp.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-riv-samp"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b08/pieces/mu-w02-riv-pier.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-riv-pier"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b08/pieces/mu-w02-riv-net.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-riv-net"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b08/pieces/mu-w02-riv-bask.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-riv-bask"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b08/pieces/mu-w02-riv-cargo.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-riv-cargo"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b08/pieces/mu-w02-riv-will.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-riv-will"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b08/pieces/mu-w02-riv-pav.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-riv-pav"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b08/pieces/mu-w02-riv-lnt.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-riv-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b08/pieces/mu-w02-riv-reed.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-riv-reed"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b09/pieces/mu-w02-st-bar.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-st-bar"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b09/pieces/mu-w02-st-arch.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-st-arch"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b09/pieces/mu-w02-st-well.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-st-well"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b09/pieces/mu-w02-st-sedan.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-st-sedan"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b09/pieces/mu-w02-st-horse.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-st-horse"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b09/pieces/mu-w02-st-drum.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-st-drum"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b09/pieces/mu-w02-st-tree.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-st-tree"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b09/pieces/mu-w02-st-sign.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-st-sign"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b09/pieces/mu-w02-st-braz.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-st-braz"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b09/pieces/mu-w02-st-drain.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-st-drain"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b10/pieces/mu-w02-trn-stag.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-trn-stag"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b10/pieces/mu-w02-trn-rank.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-trn-rank"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b10/pieces/mu-w02-trn-seat.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-trn-seat"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b10/pieces/mu-w02-trn-prize.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-trn-prize"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b10/pieces/mu-w02-trn-drum.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-trn-drum"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b10/pieces/mu-w02-trn-flag.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-trn-flag"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b10/pieces/mu-w02-trn-reg.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-trn-reg"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b10/pieces/mu-w02-trn-inc.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-trn-inc"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b10/pieces/mu-w02-trn-bnch.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-trn-bnch"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu02_inn_teahouse_market/mu02_b10/pieces/mu-w02-trn-ring.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu02_inn_teahouse_market/mu-w02-trn-ring"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b01/pieces/mu-w03-clf-pav.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-clf-pav"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b01/pieces/mu-w03-clf-brdg.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-clf-brdg"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b01/pieces/mu-w03-clf-pine.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-clf-pine"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b01/pieces/mu-w03-clf-rock.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-clf-rock"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b01/pieces/mu-w03-clf-rail.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-clf-rail"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b01/pieces/mu-w03-clf-shrn.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-clf-shrn"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b01/pieces/mu-w03-clf-sign.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-clf-sign"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b01/pieces/mu-w03-clf-camp.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-clf-camp"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b01/pieces/mu-w03-clf-wtr.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-clf-wtr"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b01/pieces/mu-w03-clf-step.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-clf-step"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b02/pieces/mu-w03-alc-furn.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-alc-furn"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b02/pieces/mu-w03-alc-shelf.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-alc-shelf"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b02/pieces/mu-w03-alc-tbl.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-alc-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b02/pieces/mu-w03-alc-pill.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-alc-pill"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b02/pieces/mu-w03-alc-comp.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-alc-comp"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b02/pieces/mu-w03-alc-tali.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-alc-tali"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b02/pieces/mu-w03-alc-gord.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-alc-gord"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b02/pieces/mu-w03-alc-lamp.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-alc-lamp"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b02/pieces/mu-w03-alc-bell.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-alc-bell"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b02/pieces/mu-w03-alc-circ.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-alc-circ"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b03/pieces/mu-w03-tmb-swd.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-tmb-swd"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b03/pieces/mu-w03-tmb-wall.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-tmb-wall"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b03/pieces/mu-w03-tmb-sar.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-tmb-sar"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b03/pieces/mu-w03-tmb-door.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-tmb-door"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b03/pieces/mu-w03-tmb-stat.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-tmb-stat"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b03/pieces/mu-w03-tmb-mech.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-tmb-mech"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b03/pieces/mu-w03-tmb-lamp.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-tmb-lamp"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b03/pieces/mu-w03-tmb-chest.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-tmb-chest"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b03/pieces/mu-w03-tmb-skel.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-tmb-skel"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b03/pieces/mu-w03-tmb-trap.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-tmb-trap"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b04/pieces/mu-w03-hrm-tbl.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-hrm-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b04/pieces/mu-w03-hrm-well.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-hrm-well"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b04/pieces/mu-w03-hrm-fenc.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-hrm-fenc"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b04/pieces/mu-w03-hrm-herb.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-hrm-herb"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b04/pieces/mu-w03-hrm-wood.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-hrm-wood"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b04/pieces/mu-w03-hrm-jar.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-hrm-jar"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b04/pieces/mu-w03-hrm-rack.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-hrm-rack"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b04/pieces/mu-w03-hrm-bed.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-hrm-bed"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b04/pieces/mu-w03-hrm-plum.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-hrm-plum"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b04/pieces/mu-w03-hrm-path.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-hrm-path"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b05/pieces/mu-w03-tmp-pag.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-tmp-pag"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b05/pieces/mu-w03-tmp-bud.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-tmp-bud"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b05/pieces/mu-w03-tmp-drum.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-tmp-drum"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b05/pieces/mu-w03-tmp-inc.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-tmp-inc"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b05/pieces/mu-w03-tmp-lot.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-tmp-lot"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b05/pieces/mu-w03-tmp-scr.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-tmp-scr"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b05/pieces/mu-w03-tmp-don.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-tmp-don"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b05/pieces/mu-w03-tmp-gink.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-tmp-gink"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b05/pieces/mu-w03-tmp-bas.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-tmp-bas"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b05/pieces/mu-w03-tmp-flr.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-tmp-flr"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b06/pieces/mu-w03-psn-flw.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-psn-flw"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b06/pieces/mu-w03-psn-mush.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-psn-mush"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b06/pieces/mu-w03-psn-vat.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-psn-vat"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b06/pieces/mu-w03-psn-tree.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-psn-tree"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b06/pieces/mu-w03-psn-tabl.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-psn-tabl"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b06/pieces/mu-w03-psn-cage.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-psn-cage"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b06/pieces/mu-w03-psn-tot.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-psn-tot"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b06/pieces/mu-w03-psn-pool.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-psn-pool"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b06/pieces/mu-w03-psn-vine.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-psn-vine"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b06/pieces/mu-w03-psn-braz.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-psn-braz"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b07/pieces/mu-w03-ice-thrn.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-ice-thrn"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b07/pieces/mu-w03-ice-crys.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-ice-crys"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b07/pieces/mu-w03-ice-pine.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-ice-pine"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b07/pieces/mu-w03-ice-lot.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-ice-lot"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b07/pieces/mu-w03-ice-alt.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-ice-alt"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b07/pieces/mu-w03-ice-braz.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-ice-braz"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b07/pieces/mu-w03-ice-pill.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-ice-pill"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b07/pieces/mu-w03-ice-sled.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-ice-sled"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b07/pieces/mu-w03-ice-tent.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-ice-tent"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b07/pieces/mu-w03-ice-flr.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-ice-flr"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b08/pieces/mu-w03-des-tent.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-des-tent"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b08/pieces/mu-w03-des-rug.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-des-rug"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b08/pieces/mu-w03-des-palm.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-des-palm"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b08/pieces/mu-w03-des-well.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-des-well"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b08/pieces/mu-w03-des-cart.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-des-cart"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b08/pieces/mu-w03-des-hook.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-des-hook"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b08/pieces/mu-w03-des-ruin.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-des-ruin"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b08/pieces/mu-w03-des-sign.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-des-sign"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b08/pieces/mu-w03-des-jar.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-des-jar"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b08/pieces/mu-w03-des-mat.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-des-mat"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b09/pieces/mu-w03-war-tent.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-war-tent"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b09/pieces/mu-w03-war-map.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-war-map"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b09/pieces/mu-w03-war-bar.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-war-bar"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b09/pieces/mu-w03-war-ball.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-war-ball"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b09/pieces/mu-w03-war-drum.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-war-drum"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b09/pieces/mu-w03-war-rack.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-war-rack"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b09/pieces/mu-w03-war-braz.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-war-braz"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b09/pieces/mu-w03-war-med.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-war-med"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b09/pieces/mu-w03-war-supp.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-war-supp"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b09/pieces/mu-w03-war-crtr.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-war-crtr"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b10/pieces/mu-w03-man-tbl.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-man-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b10/pieces/mu-w03-man-wed.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-man-wed"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b10/pieces/mu-w03-man-gate.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-man-gate"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b10/pieces/mu-w03-man-crane.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-man-crane"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b10/pieces/mu-w03-man-bons.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-man-bons"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b10/pieces/mu-w03-man-lamp.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-man-lamp"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b10/pieces/mu-w03-man-fnt.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-man-fnt"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b10/pieces/mu-w03-man-chair.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-man-chair"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b10/pieces/mu-w03-man-cab.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-man-cab"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/mu03_b10/pieces/mu-w03-man-tile.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu03_cliff_pavilion_alchemy_tomb/mu-w03-man-tile"
+    }
+  ]
+}

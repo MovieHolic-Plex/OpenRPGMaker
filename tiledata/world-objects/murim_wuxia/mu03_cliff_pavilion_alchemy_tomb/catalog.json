@@ -1,0 +1,869 @@
+{
+  "code": "MU03",
+  "slug": "mu03_cliff_pavilion_alchemy_tomb",
+  "nameKo": "절벽 정자·연단실·검총·고찰·빙궁·사막",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/murim-wuxia.json",
+  "batches": {
+    "mu03_b01": {
+      "title": "절벽 정자·구름다리·운해 산길 (10)",
+      "items": [
+        {
+          "id": "mu-w03-clf-pav",
+          "nameKo": "절벽 위 육각 정자 난간·석탁(소형)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Graceful open cliffside pavilion base with crimson columns and grey curved roof tiles."
+        },
+        {
+          "id": "mu-w03-clf-brdg",
+          "nameKo": "쇠사슬·널빤지 절벽 흔들 구름다리 구간",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Dramatic iron-chain and weathered plank suspension bridge spanning a mountain gorge."
+        },
+        {
+          "id": "mu-w03-clf-pine",
+          "nameKo": "절벽 바위 틈 굽은 고목 해송(클러스터)",
+          "w": 4,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Wind-sculpted cliffside pine clinging to grey rock with rich layered needle clusters."
+        },
+        {
+          "id": "mu-w03-clf-rock",
+          "nameKo": "칼로 벤 듯한 기암 절벽 바위 기둥",
+          "w": 3,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Tall striated grey-blue mountain monolith streaked with moss and pine roots."
+        },
+        {
+          "id": "mu-w03-clf-rail",
+          "nameKo": "산길 절벽 가장자리 쇠사슬 석주 난간",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Carved granite cliffside bollards linked by drooping heavy iron safety chains."
+        },
+        {
+          "id": "mu-w03-clf-shrn",
+          "nameKo": "산신 모신 작은 돌 감실 사당·향",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Mossy carved stone mountain-spirit wayside shrine with red ribbon and incense."
+        },
+        {
+          "id": "mu-w03-clf-sign",
+          "nameKo": "절벽 협곡 나무 이정표·붉은 매듭",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered mountain trail signpost tied with fluttering crimson prayer ribbons."
+        },
+        {
+          "id": "mu-w03-clf-camp",
+          "nameKo": "강호 협객 산길 야영 천막·모닥불",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact canvas traveler lean-to beside a stone-ringed campfire and iron kettle."
+        },
+        {
+          "id": "mu-w03-clf-wtr",
+          "nameKo": "바위 틈 맑은 약수터 대나무 수통",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Clear mountain spring spilling through a bamboo pipe into a mossy stone pool."
+        },
+        {
+          "id": "mu-w03-clf-step",
+          "nameKo": "절벽 깎아 만든 가파른 석조 계단(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable carved grey mountain cliff stone steps edged with mossy tufts.",
+          "decal": true
+        }
+      ]
+    },
+    "mu03_b02": {
+      "title": "연단실·선단 화로·기문둔갑 진법 (10)",
+      "items": [
+        {
+          "id": "mu-w03-alc-furn",
+          "nameKo": "팔괘 문양 대형 청동 연단로(단약 화로)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Monumental ornate bronze Daoist alchemy furnace etched with Bagua symbols and warm embers."
+        },
+        {
+          "id": "mu-w03-alc-shelf",
+          "nameKo": "영초·천년설삼·단약병 4단 약재장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Lacquered alchemist rack glowing faintly with jade vials, lotus roots, and rare herbs."
+        },
+        {
+          "id": "mu-w03-alc-tbl",
+          "nameKo": "연단 배합 저울·막자사발·비방서 탁자",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wooden Daoist alchemy desk cluttered with mortar, cinnabar powder, and brass scales."
+        },
+        {
+          "id": "mu-w03-alc-pill",
+          "nameKo": "부적 붙인 청동 진법 기둥(진기석)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall carved stone formation pillar wrapped in yellow talisman strips glowing pale jade."
+        },
+        {
+          "id": "mu-w03-alc-comp",
+          "nameKo": "대형 황동 나경(풍수·기문 나침반) 받침대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Ornate rotating brass geomancer Luopan compass mounted on a carved rosewood pedestal."
+        },
+        {
+          "id": "mu-w03-alc-tali",
+          "nameKo": "노란 부적·주사(붉은 먹) 그리는 서안",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Daoist talisman drafting desk spread with yellow paper strips, cinnabar ink, and brush."
+        },
+        {
+          "id": "mu-w03-alc-gord",
+          "nameKo": "천년 영액 담은 초대형 옥빛 호리병",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Oversized luminous jade-glazed ceramic elixir gourd resting on a carved cradle."
+        },
+        {
+          "id": "mu-w03-alc-lamp",
+          "nameKo": "칠성등(일곱 불꽃 청동 등잔대)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stepped bronze Daoist ritual lamp stand holding seven glowing golden oil flames."
+        },
+        {
+          "id": "mu-w03-alc-bell",
+          "nameKo": "도사 의식용 방울·목어·칠성검 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Carved wooden stand holding a peach-wood sword, brass ritual bell, and wooden fish."
+        },
+        {
+          "id": "mu-w03-alc-circ",
+          "nameKo": "바닥 황금 팔괘 기문진법 원진(바닥)",
+          "w": 4,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Walkable luminous golden-jade Daoist Bagua formation inlaid into dark stone.",
+          "decal": true
+        }
+      ]
+    },
+    "mu03_b03": {
+      "title": "고대 무림 비경·검총·선인 석굴 (10)",
+      "items": [
+        {
+          "id": "mu-w03-tmb-swd",
+          "nameKo": "바위에 꽂힌 수십 자루 고검 검총(劍塚)",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Mossy mountain mound bristling with dozens of ancient weathered jian swords."
+        },
+        {
+          "id": "mu-w03-tmb-wall",
+          "nameKo": "절세 무공 검보 음각된 거대 석벽 비석",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Towering mossy granite cliff slab deeply carved with ancient glowing sword diagrams."
+        },
+        {
+          "id": "mu-w03-tmb-sar",
+          "nameKo": "고대 무림 고수 옥빛 석관·검",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Carved pale granite ancient master's sarcophagus resting on dragon-relief plinth."
+        },
+        {
+          "id": "mu-w03-tmb-door",
+          "nameKo": "태극 음양 회전 석문(기관 비밀문)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Massive recessed circular stone cave vault door carved with interlocking Taiji halves."
+        },
+        {
+          "id": "mu-w03-tmb-stat",
+          "nameKo": "검 쥔 고대 선인 풍화된 대형 석상",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Ancient mossy stone statue of a bearded sword immortal in flowing robes."
+        },
+        {
+          "id": "mu-w03-tmb-mech",
+          "nameKo": "청동 톱니·석판 기관 장치 발판대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Ancient carved stone mechanism plinth with patinated bronze rotating gears and lever."
+        },
+        {
+          "id": "mu-w03-tmb-lamp",
+          "nameKo": "꺼지지 않는 야명주 얹힌 청동 석등",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Slender bronze cave pedestal cradling a luminous pale-jade night-pearl orb."
+        },
+        {
+          "id": "mu-w03-tmb-chest",
+          "nameKo": "옥쇄 잠금 고대 청동 보물 석함",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Engraved bronze-and-jade ancient relic chest encrusted with cavern moss."
+        },
+        {
+          "id": "mu-w03-tmb-skel",
+          "nameKo": "가부좌 틀고 앉은 선인 유골·비급",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered robed ancient hermit remains seated serenely beside a gleaming jade scroll."
+        },
+        {
+          "id": "mu-w03-tmb-trap",
+          "nameKo": "바닥 기관 압력판·화살 구멍 석판(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable recessed square ancient stone trigger plate bordered by carved bronze trim.",
+          "decal": true
+        }
+      ]
+    },
+    "mu03_b04": {
+      "title": "은거 고수 초가집·대나무 오두막·텃밭 (10)",
+      "items": [
+        {
+          "id": "mu-w03-hrm-tbl",
+          "nameKo": "초가 마당 통나무 차탁·바둑판",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rustic cut-log courtyard table with inlaid wooden Go board and black-white stone bowls."
+        },
+        {
+          "id": "mu-w03-hrm-well",
+          "nameKo": "대나무 두레박 소박한 시골 돌우물",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Mossy fieldstone hermit well with simple bamboo crossbeam and wooden bucket."
+        },
+        {
+          "id": "mu-w03-hrm-fenc",
+          "nameKo": "엮은 대나무 울타리·싸립문 구간",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Hand-tied weathered bamboo garden fence and rustic twig wicket gate."
+        },
+        {
+          "id": "mu-w03-hrm-herb",
+          "nameKo": "은거 고수 영초·인삼 가꾸는 밭두둑",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Neat tilled mountain herb garden sprouting vibrant red-berried ginseng plants."
+        },
+        {
+          "id": "mu-w03-hrm-wood",
+          "nameKo": "처마 밑 쌓아둔 참나무 장작·도끼",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Neat stack of split firewood logs beside a chopping block with an embedded axe."
+        },
+        {
+          "id": "mu-w03-hrm-jar",
+          "nameKo": "약술·장 담근 옹기 장독대 4개",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stone terrace holding four glossy brown earthenware fermentation crocks."
+        },
+        {
+          "id": "mu-w03-hrm-rack",
+          "nameKo": "생선·약초·옥수수 매달린 나무 건조대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Simple timber A-frame drying rack hung with golden corn, dried fish, and herbs."
+        },
+        {
+          "id": "mu-w03-hrm-bed",
+          "nameKo": "대나무 평상·돗자리 마당 쉼터",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Elevated woven bamboo courtyard veranda platform with a straw pillow and gourd."
+        },
+        {
+          "id": "mu-w03-hrm-plum",
+          "nameKo": "마당 앞 분홍 복사꽃 복숭아나무(클러스터)",
+          "w": 4,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Blooming peach tree with rich multi-lobed pink blossom canopy and warm bark."
+        },
+        {
+          "id": "mu-w03-hrm-path",
+          "nameKo": "낙엽 흩날린 흙길 납작 돌디딤(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable rustic flat stones set into forest earth with scattered pink petals.",
+          "decal": true
+        }
+      ]
+    },
+    "mu03_b05": {
+      "title": "소림·고찰 불당·석탑·목어·연등 (10)",
+      "items": [
+        {
+          "id": "mu-w03-tmp-pag",
+          "nameKo": "5층 화강암 고찰 석탑(소형 조형)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Weathered five-tiered carved grey granite temple pagoda with graceful eaves."
+        },
+        {
+          "id": "mu-w03-tmp-bud",
+          "nameKo": "연화좌 위 금빛 불상·광배 좌대",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Serene gilded temple statue seated on a carved lotus pedestal with ornate halo."
+        },
+        {
+          "id": "mu-w03-tmp-drum",
+          "nameKo": "법고·대형 목어·운판 법구 세트",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved wooden fish percussion instrument beside a crimson temple Dharma drum."
+        },
+        {
+          "id": "mu-w03-tmp-inc",
+          "nameKo": "경내 대형 청동 보정 향로·연기",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Courtyard bronze incense cauldron brimming with glowing joss sticks and soft ash."
+        },
+        {
+          "id": "mu-w03-tmp-lot",
+          "nameKo": "연등 줄줄이 매달린 목재 연등 거치대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Timber festival frame hung with rows of warm glowing pink-and-gold lotus lanterns."
+        },
+        {
+          "id": "mu-w03-tmp-scr",
+          "nameKo": "회전하는 팔각 불경 윤장대 서가",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate octagonal lacquered revolving scripture bookcase with brass trim."
+        },
+        {
+          "id": "mu-w03-tmp-don",
+          "nameKo": "시주함 붉은 칠 목재 공양 궤짝",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Slotted red-and-gold lacquered temple offering box bound with brass corners."
+        },
+        {
+          "id": "mu-w03-tmp-gink",
+          "nameKo": "천년 고찰 황금빛 은행나무(클러스터)",
+          "w": 4,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Ancient temple ginkgo tree crowned with luminous layered golden leaf clusters."
+        },
+        {
+          "id": "mu-w03-tmp-bas",
+          "nameKo": "손 씻는 용머리 석조 감로수 수반",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Carved granite purification trough fed by a bronze dragon-head water spout."
+        },
+        {
+          "id": "mu-w03-tmp-flr",
+          "nameKo": "불당 앞 연꽃 양각 원형 석판(바닥)",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Walkable pale granite temple courtyard stone carved with a blooming lotus medallion.",
+          "decal": true
+        }
+      ]
+    },
+    "mu03_b06": {
+      "title": "만독곡·독초 정원·고독 항아리·해골숲 (10)",
+      "items": [
+        {
+          "id": "mu-w03-psn-flw",
+          "nameKo": "거대 발광 자줏빛 식인 독화(만다라화)",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Sinister oversized purple-and-crimson spotted poison flower oozing pale green nectar."
+        },
+        {
+          "id": "mu-w03-psn-mush",
+          "nameKo": "형광 연두빛 대형 독버섯 군락",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluster of plump spotted emerald-and-violet glowing cave toadstools on mossy soil."
+        },
+        {
+          "id": "mu-w03-psn-vat",
+          "nameKo": "독충·고독 배양하는 봉인 옹기 독단지",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Talisman-sealed dark ceramic venom urn venting eerie pale-green wisps."
+        },
+        {
+          "id": "mu-w03-psn-tree",
+          "nameKo": "보랏빛 독이끼 뒤덮인 고사목(클러스터)",
+          "w": 3,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Twisted dead grey swamp tree draped with creeping violet poison-moss clusters."
+        },
+        {
+          "id": "mu-w03-psn-tabl",
+          "nameKo": "독약 추출 유리 증류기·뱀병 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Dark wooden poison-maker bench crowded with coils, green vials, and specimen jars."
+        },
+        {
+          "id": "mu-w03-psn-cage",
+          "nameKo": "독사·전갈 가둔 대나무 밀폐 우리",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tightly woven bamboo reptile basket with red warning strip and glowing green eyes."
+        },
+        {
+          "id": "mu-w03-psn-tot",
+          "nameKo": "만독곡 경계 해골·부적 경고 토템",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ominous bamboo warning pole draped with weathered skulls and fluttering red rags."
+        },
+        {
+          "id": "mu-w03-psn-pool",
+          "nameKo": "보글거리는 에메랄드 독늪 웅덩이(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable shallow glowing toxic green swamp puddle rimmed with dark mud.",
+          "decal": true
+        },
+        {
+          "id": "mu-w03-psn-vine",
+          "nameKo": "가시 돋친 덩굴 얽힌 독가시 울타리",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tangled barrier of dark thorny brambles dotted with tiny magenta poison berries."
+        },
+        {
+          "id": "mu-w03-psn-braz",
+          "nameKo": "해독향 피우는 청동 구멍 뚫린 향구",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Pierced spherical bronze antidote-incense brazier releasing soothing pale-blue smoke."
+        }
+      ]
+    },
+    "mu03_b07": {
+      "title": "설산 북해빙궁·빙정·얼음 제단 (10)",
+      "items": [
+        {
+          "id": "mu-w03-ice-thrn",
+          "nameKo": "북해빙궁 투명 만년설 빙정 옥좌",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Faceted crystalline pale-blue ice palace throne sculpted with jagged frosty spires."
+        },
+        {
+          "id": "mu-w03-ice-crys",
+          "nameKo": "천년 한빙 거대 얼음 수정 군락",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Cluster of translucent sky-blue hexagonal ice crystals gleaming with white highlights."
+        },
+        {
+          "id": "mu-w03-ice-pine",
+          "nameKo": "눈 소복이 쌓인 설산 전나무(클러스터)",
+          "w": 4,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Evergreen alpine spruce laden with layered snowy-white bough clusters."
+        },
+        {
+          "id": "mu-w03-ice-lot",
+          "nameKo": "설산 영약 만년설련(얼음 연꽃) 바위",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Luminous translucent white-and-cyan snow lotus blooming atop a frosty boulder."
+        },
+        {
+          "id": "mu-w03-ice-alt",
+          "nameKo": "빙궁 한기 응축 원형 얼음 제단",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Carved frost-blue stone altar cradling a hovering glowing ice-qi orb."
+        },
+        {
+          "id": "mu-w03-ice-braz",
+          "nameKo": "따뜻한 모피 깔린 빙궁 놋쇠 화로",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Ornate silver-trimmed bronze brazier blazing warmly against icy floors."
+        },
+        {
+          "id": "mu-w03-ice-pill",
+          "nameKo": "고드름 매달린 조각 빙옥 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall fluted translucent pale-cyan ice column fringed with crisp icicles."
+        },
+        {
+          "id": "mu-w03-ice-sled",
+          "nameKo": "설산 물자 운반 나무 개썰매·모피짐",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Curved-runner wooden mountain sled loaded with fur-wrapped supply bundles."
+        },
+        {
+          "id": "mu-w03-ice-tent",
+          "nameKo": "설원 유목민 모피·펠트 원형 겔 텐트",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cozy white-and-indigo circular felt mountain yurt with timber frame and smoke vent."
+        },
+        {
+          "id": "mu-w03-ice-flr",
+          "nameKo": "빙궁 바닥 육각 눈결정 얼음 문양(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable crystalline pale-blue ice floor etched with a crisp snowflake medallion.",
+          "decal": true
+        }
+      ]
+    },
+    "mu03_b08": {
+      "title": "새외 사막·서역 오아시스·낙타 상단 (10)",
+      "items": [
+        {
+          "id": "mu-w03-des-tent",
+          "nameKo": "화려한 줄무늬 서역 상단 비단 천막",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Crimson-and-gold striped Silk Road merchant pavilion with tasseled awning."
+        },
+        {
+          "id": "mu-w03-des-rug",
+          "nameKo": "양탄자·향신료 포대 쌓인 서역 좌판",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Caravan market display piled with rolled Persian carpets and colorful spice bowls."
+        },
+        {
+          "id": "mu-w03-des-palm",
+          "nameKo": "오아시스 대추야자 나무(클러스터 잎)",
+          "w": 3,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Curved desert date palm crowned with rich clustered emerald fronds and golden fruit."
+        },
+        {
+          "id": "mu-w03-des-well",
+          "nameKo": "사막 돌 아치 오아시스 우물·물통",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sun-baked sandstone desert well with timber pulley and leather waterskins."
+        },
+        {
+          "id": "mu-w03-des-cart",
+          "nameKo": "비단·향료 실은 사막 상단 천막 수레",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Canvas-hooped desert caravan supply cart tied with water jugs and rugs."
+        },
+        {
+          "id": "mu-w03-des-hook",
+          "nameKo": "서역 찻집 쿠션·황동 주전자 좌석",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Plush patterned desert floor cushions surrounding a hammered brass tea tray."
+        },
+        {
+          "id": "mu-w03-des-ruin",
+          "nameKo": "모래 반쯤 파묻힌 고대 누란 석주 잔해",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Half-buried weathered sandstone ruin arch and broken carved column in sand."
+        },
+        {
+          "id": "mu-w03-des-sign",
+          "nameKo": "사막 오아시스 이정표·낙타 해골",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sun-bleached wooden desert trail marker beside dry desert scrub and stones."
+        },
+        {
+          "id": "mu-w03-des-jar",
+          "nameKo": "서역 포도주·향유 대형 토기 암포라",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cluster of tall painted terracotta desert amphora jars tied with braided rope."
+        },
+        {
+          "id": "mu-w03-des-mat",
+          "nameKo": "화려한 서역 기하학 양탄자(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ornate crimson, indigo, and gold woven Silk Road floor carpet.",
+          "decal": true
+        }
+      ]
+    },
+    "mu03_b09": {
+      "title": "무림맹 군영·전장·공성 방벽·지휘 막사 (10)",
+      "items": [
+        {
+          "id": "mu-w03-war-tent",
+          "nameKo": "무림맹주 지휘 군막 입구·깃발",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Large white-and-red martial-alliance command tent flanked by tall embroidered flags."
+        },
+        {
+          "id": "mu-w03-war-map",
+          "nameKo": "전장 지형 모래판(사반) 전략 탁자",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Framed timber war-table filled with sculpted terrain sand and miniature red/blue flags."
+        },
+        {
+          "id": "mu-w03-war-bar",
+          "nameKo": "전장 뾰족 목책(녹각)·방패 방벽",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sharpened timber battlefield palisade barricade backed by painted round shields."
+        },
+        {
+          "id": "mu-w03-war-ball",
+          "nameKo": "거대 목재 연노(쇠뇌) 공성 발사기",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy wheeled wooden repeating siege crossbow loaded with iron-tipped bolts."
+        },
+        {
+          "id": "mu-w03-war-drum",
+          "nameKo": "출진 대형 전고(전쟁 북) 수레",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Massive crimson battle drum mounted on a heavy iron-rimmed wooden war cart."
+        },
+        {
+          "id": "mu-w03-war-rack",
+          "nameKo": "전장 화살통·창·대형 궁시 보급 랙",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Field supply rack packed with bundled spears, recurve bows, and full quivers."
+        },
+        {
+          "id": "mu-w03-war-braz",
+          "nameKo": "군영 야간 경계 대형 쇠화로 봉화대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Elevated stone-and-iron signal beacon blazing bright orange with rising smoke."
+        },
+        {
+          "id": "mu-w03-war-med",
+          "nameKo": "야전 군의관 들것·붕대·약상자",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Canvas field stretcher resting beside red-crossed herbal poultice chests."
+        },
+        {
+          "id": "mu-w03-war-supp",
+          "nameKo": "군량미 가마니·건초 더미 보급소",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stacked military grain sacks and water casks under a small canvas tarp."
+        },
+        {
+          "id": "mu-w03-war-crtr",
+          "nameKo": "화약·장풍 맞은 전장 흙구덩이(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable scorched battlefield blast crater with cracked soil and broken arrows.",
+          "decal": true
+        }
+      ]
+    },
+    "mu03_b10": {
+      "title": "무림 저택 연회장·신방·정원 조각 (10)",
+      "items": [
+        {
+          "id": "mu-w03-man-tbl",
+          "nameKo": "명문세가 대연회 12인 원목 만찬상",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Lavish rosewood banquet table heaped with roast meats, wine ewers, and porcelain."
+        },
+        {
+          "id": "mu-w03-man-wed",
+          "nameKo": "붉은 희(囍)자 비단 혼례 신방 침대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate wedding canopy bed hung with crimson silk drapes and gold double-happiness motif."
+        },
+        {
+          "id": "mu-w03-man-gate",
+          "nameKo": "명문세가 정원 붉은 둥근 화창 담장",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "White estate courtyard wall with an octagonal lattice window and dark tile cap."
+        },
+        {
+          "id": "mu-w03-man-crane",
+          "nameKo": "정원 청동 학(선학) 한 쌍 조각상",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Graceful patinated bronze cranes poised on a carved stone garden plinth."
+        },
+        {
+          "id": "mu-w03-man-bons",
+          "nameKo": "대형 화분 철쭉·소나무 명품 분재대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved rosewood pedestal holding a glazed pot with a sculpted flowering bonsai."
+        },
+        {
+          "id": "mu-w03-man-lamp",
+          "nameKo": "대저택 회랑 황동 유리 6각 정원등",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall carved stone-and-brass courtyard lamp glowing warmly behind painted glass."
+        },
+        {
+          "id": "mu-w03-man-fnt",
+          "nameKo": "청석 잉어 조각 정원 연못 수반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tiered carved grey granite garden pool with jumping stone carp centerpiece."
+        },
+        {
+          "id": "mu-w03-man-chair",
+          "nameKo": "대가집 응접실 자단목 교의자 2석·찻상",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Pair of carved rosewood armchairs flanking a small marble-topped side tea table."
+        },
+        {
+          "id": "mu-w03-man-cab",
+          "nameKo": "진귀한 옥기·서책 보관 고급 다보격",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Intricate multi-tiered hardwood curio cabinet displaying jade bowls and scrolls."
+        },
+        {
+          "id": "mu-w03-man-tile",
+          "nameKo": "세가 정원 백자갈·청석 모자이크(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ornate courtyard pebble mosaic patterned with traditional auspicious clouds.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}
