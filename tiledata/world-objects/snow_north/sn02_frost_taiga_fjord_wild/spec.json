@@ -1,0 +1,4558 @@
+{
+  "packId": "world-obj-snow-north-sn02",
+  "title": "북방 설원 SN02 — 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 북방 설원 RPG objects (설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안, 100 sprites)",
+  "description": "북방 설원 SN02 (설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "snow_north",
+    "북방 설원",
+    "sn02",
+    "3/4",
+    "object-gen-v2",
+    "설원",
+    "타이가",
+    "침엽수",
+    "상고대",
+    "자작나무",
+    "온천",
+    "피오르"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/snow-north.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "sn-w02-tre-spr",
+      "name": "눈 소복한 거대 북방 가문비나무",
+      "w": 4,
+      "h": 6,
+      "type": "prop",
+      "description": "눈 소복한 거대 북방 가문비나무 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Towering Nordic spruce tree with tiered clustered multi-lobed deep-green boughs draped in heavy sunlit snow pillows.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "눈 소복한 거대 북방 가문비나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-tre-fir",
+      "name": "서리 낀 고산 은빛 전나무",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "서리 낀 고산 은빛 전나무 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Slender alpine silver fir built from layered frosty blue-green needle clusters and crisp snow caps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "서리 낀 고산 은빛 전나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-tre-pin",
+      "name": "바람에 휜 설원 적송 고목",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "바람에 휜 설원 적송 고목 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Windswept gnarled northern pine with twisted reddish trunk and broad clustered multi-lobed snowy needle clouds.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "바람에 휜 설원 적송 고목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-tre-tws",
+      "name": "쌍둥이 눈덮인 침엽수 군락",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "쌍둥이 눈덮인 침엽수 군락 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Twin huddled snow-laden spruce trunks sharing layered deep-emerald and white-capped boughs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "쌍둥이 눈덮인 침엽수 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-tre-sap",
+      "name": "눈 모자 쓴 어린 가문비 묘목",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "눈 모자 쓴 어린 가문비 묘목 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Compact young snow-dusted conifer sapling with irregular clustered dark-pine tufts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "눈 모자 쓴 어린 가문비 묘목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-tre-ced",
+      "name": "설원 거대 붉은 삼나무 고목",
+      "w": 4,
+      "h": 6,
+      "type": "prop",
+      "description": "설원 거대 붉은 삼나무 고목 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Ancient buttressed northern cedar with heavy snow-blanketed multi-lobed drooping foliage.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "설원 거대 붉은 삼나무 고목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-tre-lrc",
+      "name": "황금잎 남은 설원 낙엽송",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "황금잎 남은 설원 낙엽송 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Late-autumn northern larch blending warm golden-amber needle clusters with fresh white snow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "황금잎 남은 설원 낙엽송"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-tre-ded",
+      "name": "고드름 매달린 설원 백골 고목",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "고드름 매달린 설원 백골 고목 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Bleached frost-rimed dead conifer snag bristling with sparkling cyan icicles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "고드름 매달린 설원 백골 고목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-tre-clm",
+      "name": "눈덮인 전나무 3그루 수림",
+      "w": 5,
+      "h": 5,
+      "type": "prop",
+      "description": "눈덮인 전나무 3그루 수림 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Dense trio of staggered snow-capped northern conifers with deep indigo crevice shadows.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "눈덮인 전나무 3그루 수림"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-tre-bsh",
+      "name": "눈 쌓인 눈향나무 낮은 덤불",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "눈 쌓인 눈향나무 낮은 덤불 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Spreading alpine juniper shrub with clustered blue-green needles and crisp snow drifts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "눈 쌓인 눈향나무 낮은 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-brc-slv",
+      "name": "상고대 만발한 은자작나무",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "상고대 만발한 은자작나무 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Peeling white-barked northern birch crowned with delicate sparkling frost-coated multi-lobed branch clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "상고대 만발한 은자작나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-brc-row",
+      "name": "진홍 열매 달린 설원 마가목",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "진홍 열매 달린 설원 마가목 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Northern rowan tree dotted with vivid clusters of frost-rimmed crimson winter berries.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "진홍 열매 달린 설원 마가목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-brc-twg",
+      "name": "서리 꽃 핀 쌍둥이 자작나무",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "서리 꽃 핀 쌍둥이 자작나무 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Paired slender pale birch trunks arching gently under luminous ice-crystal frosted crowns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "서리 꽃 핀 쌍둥이 자작나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-brc-wil",
+      "name": "얼어붙은 물가 설원 버드나무",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "얼어붙은 물가 설원 버드나무 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Weeping streamside winter willow draped in icy pale-cyan hanging tendrils and snow tufts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "얼어붙은 물가 설원 버드나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-brc-hly",
+      "name": "눈 덮인 붉은 열매 호랑가시덤불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "눈 덮인 붉은 열매 호랑가시덤불 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Clustered dark-green holly bush speckled with bright scarlet berries and white snow caps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "눈 덮인 붉은 열매 호랑가시덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-brc-ald",
+      "name": "겨울 강가 붉은 오리나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "겨울 강가 붉은 오리나무 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Hardy northern alder tree with dark bark, tiny catkins, and snow-dusted irregular canopy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "겨울 강가 붉은 오리나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-brc-shb",
+      "name": "서리 맺힌 툰드라 관목 군락",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "서리 맺힌 툰드라 관목 군락 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Wind-sheared low Arctic willow and heather scrub tipped with glistening rime frost.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "서리 맺힌 툰드라 관목 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-brc-brr",
+      "name": "설원 눈딸기·월귤 관목",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "설원 눈딸기·월귤 관목 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Low evergreen winter cranberry bush studded with frosty ruby berries on snow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "설원 눈딸기·월귤 관목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-brc-asp",
+      "name": "겨울 황금빛 사시나무 고목",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "겨울 황금빛 사시나무 고목 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Pale-barked boreal aspen retaining clustered shimmering golden leaves dusted with frost.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "겨울 황금빛 사시나무 고목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-brc-hed",
+      "name": "눈 쌓인 겨울 산울타리 조각",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "눈 쌓인 겨울 산울타리 조각 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Trimmed evergreen northern hedge block rounded under a clean cushion of fresh snow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "눈 쌓인 겨울 산울타리 조각"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-rck-gnt",
+      "name": "눈 모자 쓴 거대 북방 화강암",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "눈 모자 쓴 거대 북방 화강암 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Massive faceted grey-blue granite boulder crowned with thick snow drift and icicle fringe.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "눈 모자 쓴 거대 북방 화강암"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-rck-clt",
+      "name": "서리 낀 화강암 바위 3인조",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "서리 낀 화강암 바위 3인조 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Cluster of three jagged frosted granite rocks dusted with windblown snow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "서리 낀 화강암 바위 3인조"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-rck-crg",
+      "name": "고드름 매달린 돌출 설원 암벽",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "고드름 매달린 돌출 설원 암벽 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Overhanging dark fjord cliff spur lined with glistening translucent cyan icicles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "고드름 매달린 돌출 설원 암벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-rck-stp",
+      "name": "눈 쌓인 거대 고목 그루터기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "눈 쌓인 거대 고목 그루터기 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Wide frozen cedar stump ringed by frosted roots and snow cushion.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "눈 쌓인 거대 고목 그루터기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-rck-log",
+      "name": "눈에 반쯤 묻힌 쓰러진 통나무",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "눈에 반쯤 묻힌 쓰러진 통나무 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Fallen mossy spruce log half-buried beneath wind-sculpted powder snow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "눈에 반쯤 묻힌 쓰러진 통나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-rck-pil",
+      "name": "설원 돌무더기 길잡이 탑",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "설원 돌무더기 길잡이 탑 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Tall stacked Nordic stone trail cairn capped with snow and tied with a red cloth strip.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "설원 돌무더기 길잡이 탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-rck-slb",
+      "name": "이끼·눈 반반 평평한 바위판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼·눈 반반 평평한 바위판 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Broad frost-dusted flat granite ledge edged with hardy green tundra lichen.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "이끼·눈 반반 평평한 바위판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-rck-spi",
+      "name": "뾰족한 빙설 바위 첨탑",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "뾰족한 빙설 바위 첨탑 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Sharp dark fjord rock spire streaked with vertical ice sheets and rime.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "뾰족한 빙설 바위 첨탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-rck-scr",
+      "name": "눈 섞인 산비탈 자갈 무더기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "눈 섞인 산비탈 자갈 무더기 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Frosted alpine scree heap of angular grey stones emerging through white drifts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "눈 섞인 산비탈 자갈 무더기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-rck-mos",
+      "name": "순록이끼 덮인 툰드라 바위",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "순록이끼 덮인 툰드라 바위 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Rounded northern rock blanketed in pale silvery-green reindeer moss and snow patches.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "순록이끼 덮인 툰드라 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-spa-big",
+      "name": "거대 눈바위 천연 노천 온천",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "거대 눈바위 천연 노천 온천 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Wide natural stone-rimmed snow hot spring glowing luminous teal with rising white steam wisps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "거대 눈바위 천연 노천 온천"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-spa-tub",
+      "name": "원형 삼나무 온천 통욕조",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "원형 삼나무 온천 통욕조 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Iron-hooped red cedar outdoor hot tub steaming warmly beneath a snow-dusted rim.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "원형 삼나무 온천 통욕조"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-spa-spt",
+      "name": "대나무·나무 홈통 온천수 토출구",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "대나무·나무 홈통 온천수 토출구 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Carved spruce spout pouring steaming emerald-cyan mineral spring water over mossy rocks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "대나무·나무 홈통 온천수 토출구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-spa-scr",
+      "name": "설원 온천 통나무 가림막",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "설원 온천 통나무 가림막 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Vertical cedar-plank outdoor windbreak screen dusted with snow and hung with towels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "설원 온천 통나무 가림막"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-spa-bkt",
+      "name": "온천 나무 양동이·바가지·수건대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "온천 나무 양동이·바가지·수건대 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Low cedar bench holding wooden bath buckets, dipper ladle, and folded warm white towels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "온천 나무 양동이·바가지·수건대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-spa-sau",
+      "name": "북방 사우나 증기 돌난로",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "북방 사우나 증기 돌난로 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Iron-caged sauna stove piled with glowing heated river stones emitting pale steam.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "북방 사우나 증기 돌난로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-spa-bnc",
+      "name": "사우나 2단 삼나무 평상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "사우나 2단 삼나무 평상 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Two-tier warm honey-cedar Nordic sauna bench with birch-twig whisk resting on top.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "사우나 2단 삼나무 평상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-spa-lan",
+      "name": "눈 쌓인 온천가 돌등롱",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "눈 쌓인 온천가 돌등롱 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Carved grey stone lantern glowing soft amber beside steaming hot spring mist.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "눈 쌓인 온천가 돌등롱"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-spa-plg",
+      "name": "온천 옆 얼음 냉수 통욕조",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "온천 옆 얼음 냉수 통욕조 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Chilled oak cold-plunge barrel filled with icy blue water and floating ice cubes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "온천 옆 얼음 냉수 통욕조"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-spa-stg",
+      "name": "온천 김 서린 이끼 징검돌",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "온천 김 서린 이끼 징검돌 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Warm wet dark flagstones melted clear of surrounding snow.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "온천 김 서린 이끼 징검돌"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w02-ice-hol",
+      "name": "얼음 호수 원형 낚시 구멍",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "얼음 호수 원형 낚시 구멍 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Crisp circular hole sawn through translucent blue lake ice showing dark rippling water.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "얼음 호수 원형 낚시 구멍"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w02-ice-shk",
+      "name": "얼음낚시 방풍 나무 오두막",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "얼음낚시 방풍 나무 오두막 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Compact snow-capped timber ice-fishing shanty with tiny warm window and stovepipe.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "얼음낚시 방풍 나무 오두막"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-ice-rod",
+      "name": "얼음 낚시대·모피 의자 세트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "얼음 낚시대·모피 의자 세트 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Folding fur-topped fishing stool beside short ice-fishing rods propped over a bucket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "얼음 낚시대·모피 의자 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-ice-aug",
+      "name": "얼음 뚫는 나선 송곳·얼음톱",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "얼음 뚫는 나선 송곳·얼음톱 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Hand-cranked iron ice auger and long serrated ice saw planted upright in snow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "얼음 뚫는 나선 송곳·얼음톱"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-ice-bkt",
+      "name": "은빛 연어 가득한 얼음 양동이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "은빛 연어 가득한 얼음 양동이 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Frosted timber bucket packed with crushed ice and glistening silver-blue Arctic char.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "은빛 연어 가득한 얼음 양동이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-ice-brz",
+      "name": "빙판 위 휴대용 숯불 난로",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "빙판 위 휴대용 숯불 난로 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Compact tripod iron ice-warmer stove glowing brightly over a wooden heat shield.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "빙판 위 휴대용 숯불 난로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-ice-sld",
+      "name": "낚시 장비 실은 소형 빙판 썰매",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "낚시 장비 실은 소형 빙판 썰매 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Light wooden sled carrying bait box, lantern, spare poles, and blanket roll.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "낚시 장비 실은 소형 빙판 썰매"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-ice-cut",
+      "name": "잘라낸 사각 얼음 블록 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "잘라낸 사각 얼음 블록 더미 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Translucent pale-cyan harvested ice blocks stacked neatly beside iron ice tongs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "잘라낸 사각 얼음 블록 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-ice-net",
+      "name": "얼음 밑 투망·부표 말뚝",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "얼음 밑 투망·부표 말뚝 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Red-painted wooden ice marker post coiled with frost-stiffened fishing line and net.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "얼음 밑 투망·부표 말뚝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-ice-tnt",
+      "name": "파란 천막 휴대용 얼음낚시 쉼터",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "파란 천막 휴대용 얼음낚시 쉼터 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Domed navy-and-cream insulated canvas ice-fishing shelter anchored to lake ice.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "파란 천막 휴대용 얼음낚시 쉼터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-dck-bol",
+      "name": "눈 쌓인 피오르 계류 말뚝쌍",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "눈 쌓인 피오르 계류 말뚝쌍 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Heavy frost-crusted timber dock pilings wrapped in thick frozen hemp mooring hawser.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "눈 쌓인 피오르 계류 말뚝쌍"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-dck-anc",
+      "name": "거대 녹슨 철제 바이킹 닻",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 녹슨 철제 바이킹 닻 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Forged iron-and-oak Nordic ship anchor resting on snow-dusted pier planks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "거대 녹슨 철제 바이킹 닻"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-dck-oar",
+      "name": "롱쉽 노 6자루 거치대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "롱쉽 노 6자루 거치대 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Long weathered timber rack holding six carved ash Viking ship oars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "롱쉽 노 6자루 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-dck-skf",
+      "name": "눈 덮인 소형 피오르 나룻배",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "눈 덮인 소형 피오르 나룻배 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Clinker-built wooden Nordic rowboat pulled ashore with snow piled along gunwales.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "눈 덮인 소형 피오르 나룻배"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-dck-crn",
+      "name": "부두 화물 인양 목제 크레인",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "부두 화물 인양 목제 크레인 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Swiveling snow-capped timber dock crane suspending a rope cargo net over the pier.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "부두 화물 인양 목제 크레인"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-dck-net",
+      "name": "서리 낀 어망·유리 부표 걸이",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "서리 낀 어망·유리 부표 걸이 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Pier-side drying posts draped with knotted fishing nets and pale-teal glass floats.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "서리 낀 어망·유리 부표 걸이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-dck-lgt",
+      "name": "피오르 등대 화로 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "피오르 등대 화로 기둥 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Stout stone-and-timber harbor beacon pillar blazing bright orange above icy waters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "피오르 등대 화로 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-dck-whl",
+      "name": "고래잡이 작살·밧줄 통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "고래잡이 작살·밧줄 통 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Iron-banded wharf tub bristling with barbed iron harpoons and coiled whale rope.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "고래잡이 작살·밧줄 통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-dck-crt",
+      "name": "부두 생선·모피 선적 화물더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "부두 생선·모피 선적 화물더미 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Snow-flecked stack of salted fish barrels, corded fur bales, and wax-sealed chests.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "부두 생선·모피 선적 화물더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-dck-plk",
+      "name": "얼음 낀 부두 통나무 잔교 조각",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "얼음 낀 부두 통나무 잔교 조각 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Weathered frost-rimmed wooden jetty deck segment framed by iced pilings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "얼음 낀 부두 통나무 잔교 조각"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-glc-flo",
+      "name": "떠다니는 대형 청빙 유빙판",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "떠다니는 대형 청빙 유빙판 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Faceted pale-cyan and snow-white drifting ice floe floating cleanly on dark water.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "떠다니는 대형 청빙 유빙판"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w02-glc-brg",
+      "name": "천연 빙하 얼음 아치 다리",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "천연 빙하 얼음 아치 다리 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Sculpted translucent blue-white natural glacier arch bridging a frozen chasm.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "천연 빙하 얼음 아치 다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-glc-fll",
+      "name": "완전히 얼어붙은 거대 빙폭",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "완전히 얼어붙은 거대 빙폭 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Towering frozen waterfall cascade locked into layered shimmering cyan icicle curtains.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "완전히 얼어붙은 거대 빙폭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-glc-arc",
+      "name": "고드름 주렁주렁 얼음 동굴 문",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "고드름 주렁주렁 얼음 동굴 문 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Natural frosty ice-and-granite archway hung with sharp translucent icicle teeth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "고드름 주렁주렁 얼음 동굴 문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-glc-brg2",
+      "name": "뾰족한 빙하 유빙 봉우리",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "뾰족한 빙하 유빙 봉우리 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Jagged crystalline blue-white mini iceberg spire rising sharply with deep shadows.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "뾰족한 빙하 유빙 봉우리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-glc-crv",
+      "name": "푸른 심연 빙하 크레바스 균열",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "푸른 심연 빙하 크레바스 균열 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Deep jagged navy-cyan glacier crevasse split across white snowfield.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "푸른 심연 빙하 크레바스 균열"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w02-glc-wal",
+      "name": "반투명 청빙 빙하 절벽 조각",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "반투명 청빙 빙하 절벽 조각 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Faceted vertical wall of dense turquoise-blue glacial ice topped with packed snow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "반투명 청빙 빙하 절벽 조각"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-glc-stp",
+      "name": "얼음 호수 징검 유빙 열",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "얼음 호수 징검 유빙 열 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Row of four small flat snowy ice floes forming a treacherous water crossing.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "얼음 호수 징검 유빙 열"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w02-glc-spg",
+      "name": "얼음 틈 솟는 맑은 빙하수샘",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "얼음 틈 솟는 맑은 빙하수샘 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Crystalline glacial meltwater pool rimmed by jagged cyan ice shelves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "얼음 틈 솟는 맑은 빙하수샘"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-glc-pdl",
+      "name": "거울처럼 맑은 빙판 웅덩이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거울처럼 맑은 빙판 웅덩이 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Smooth reflective sheet of clear blue frozen ice dusted at edges with frost.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "거울처럼 맑은 빙판 웅덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w02-wld-den",
+      "name": "눈 덮인 바위 밑 설원 늑대 굴",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "눈 덮인 바위 밑 설원 늑대 굴 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Shadowed snow-covered granite cave den flanked by scattered bones and paw tracks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "눈 덮인 바위 밑 설원 늑대 굴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-wld-owl",
+      "name": "자작나무 위 눈올빼미 둥지",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "자작나무 위 눈올빼미 둥지 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Frosted birch snag cradling a warm feather-and-twig snowy owl nest.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "자작나무 위 눈올빼미 둥지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-wld-ant",
+      "name": "눈에 반묻힌 순록 탈각 뿔쌍",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "눈에 반묻힌 순록 탈각 뿔쌍 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Shed weathered ivory reindeer antlers resting partially buried in fresh snow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "눈에 반묻힌 순록 탈각 뿔쌍"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-wld-fox",
+      "name": "설원 북극여우 눈속 작은 굴",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "설원 북극여우 눈속 작은 굴 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Cozy hollowed snowbank burrow entrance edged with tiny fox tracks and dry grass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "설원 북극여우 눈속 작은 굴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-wld-bvr",
+      "name": "얼어붙은 강가 비버 통나무 댐",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "얼어붙은 강가 비버 통나무 댐 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Tangled snow-capped beaver lodge and chewed birch dam across icy stream.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "얼어붙은 강가 비버 통나무 댐"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-wld-brr",
+      "name": "설원 곰 동면 바위 동굴 입구",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "설원 곰 동면 바위 동굴 입구 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Deep dark alpine bear hibernation cave framed by icicles and pine roots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "설원 곰 동면 바위 동굴 입구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-wld-skl",
+      "name": "설원 거대 늑대·엘크 두개골",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "설원 거대 늑대·엘크 두개골 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Frost-crusted bleached elk skull resting beside frozen heather.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "설원 거대 늑대·엘크 두개골"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-wld-trp",
+      "name": "사냥꾼 설원 덫·미끼 말뚝",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "사냥꾼 설원 덫·미끼 말뚝 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Wooden marker stake and iron jaw trap half-hidden in snowdrift.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "사냥꾼 설원 덫·미끼 말뚝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-wld-fdr",
+      "name": "야생 사슴용 눈숲 먹이대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "야생 사슴용 눈숲 먹이대 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Rustic forest timber post topped with salt block and bundled winter hay.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "야생 사슴용 눈숲 먹이대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-wld-clw",
+      "name": "곰 발톱 자국 남은 가문비나무",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "곰 발톱 자국 남은 가문비나무 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Scarred dark spruce trunk marked with deep claw gouges and snow cap.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "곰 발톱 자국 남은 가문비나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-trl-brg",
+      "name": "눈 쌓인 원목 통나무 계곡다리",
+      "w": 5,
+      "h": 2,
+      "type": "prop",
+      "description": "눈 쌓인 원목 통나무 계곡다리 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Rustic lashed-spruce footbridge dusted with snow and flanked by rope handrails.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "눈 쌓인 원목 통나무 계곡다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-trl-shl",
+      "name": "산악 등산객 돌·통나무 비박터",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "산악 등산객 돌·통나무 비박터 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Sturdy snow-covered stone-and-log mountain wind shelter with tiny fire ring.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "산악 등산객 돌·통나무 비박터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-trl-sgn",
+      "name": "눈보라 속 룬 목제 이정표",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "눈보라 속 룬 목제 이정표 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Frost-crusted timber trail signpost with two snow-capped arrow boards and lantern hook.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "눈보라 속 룬 목제 이정표"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-trl-av1",
+      "name": "눈사태 부러진 나무·바위 잔해",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "눈사태 부러진 나무·바위 잔해 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Chaotic mound of snapped spruce trunks, boulders, and tumbled packed snow blocks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "눈사태 부러진 나무·바위 잔해"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-trl-rop",
+      "name": "빙벽 등반 로프·말뚝 경계선",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "빙벽 등반 로프·말뚝 경계선 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Pair of red-flagged ice trail stakes linked by a taut frozen hemp guide rope.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "빙벽 등반 로프·말뚝 경계선"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-trl-stp",
+      "name": "눈길 깎아 만든 돌계단 조각",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "눈길 깎아 만든 돌계단 조각 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Three frost-dusted granite mountain steps leading upward through snow.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "눈길 깎아 만든 돌계단 조각"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w02-trl-crn",
+      "name": "고갯마루 천 깃발 돌무덤 탑",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "고갯마루 천 깃발 돌무덤 탑 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Weathered alpine stone summit cairn topped with fluttering red and blue marker flags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "고갯마루 천 깃발 돌무덤 탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-trl-bnc",
+      "name": "산길 전망대 눈덮인 통나무쉼터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "산길 전망대 눈덮인 통나무쉼터 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Split-log trailside bench with snow drift tucked beneath the seat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "산길 전망대 눈덮인 통나무쉼터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-trl-mil",
+      "name": "노르드 거리 표시 석조 이정석",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "노르드 거리 표시 석조 이정석 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Rounded frost-rimmed granite milestone engraved with crisp Norse runes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "노르드 거리 표시 석조 이정석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-trl-brz",
+      "name": "고갯길 여행자 온기 돌화덕",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "고갯길 여행자 온기 돌화덕 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Sheltered stone trailside warming stove venting glowing wood embers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "고갯길 여행자 온기 돌화덕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w02-dec-fpt",
+      "name": "눈 위 부츠 발자국 열",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "눈 위 부츠 발자국 열 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Crisp recessed boot footprints trailing across pure white powder snow.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "눈 위 부츠 발자국 열"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w02-dec-paw",
+      "name": "설원 늑대·곰 발자국 자국",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "설원 늑대·곰 발자국 자국 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Deep shadowed canine and bear paw prints pressed into snow.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "설원 늑대·곰 발자국 자국"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w02-dec-sld",
+      "name": "평행 썰매 날 지나간 자국",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "평행 썰매 날 지나간 자국 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Twin parallel grooved runner tracks carved smoothly through snowfield.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "평행 썰매 날 지나간 자국"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w02-dec-drf",
+      "name": "바람결 무늬 부드러운 눈더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "바람결 무늬 부드러운 눈더미 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Sculpted wind-rippled white snowdrift with cool pale-blue underside shadow.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "바람결 무늬 부드러운 눈더미"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w02-dec-crk",
+      "name": "방사형 호수 빙판 균열 무늬",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "방사형 호수 빙판 균열 무늬 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Crisp white star-shaped fracture network across clear blue lake ice.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "방사형 호수 빙판 균열 무늬"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w02-dec-ndl",
+      "name": "눈 위 떨어진 솔잎·솔방울",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "눈 위 떨어진 솔잎·솔방울 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Scatter of dark-green spruce needles and brown pine cones resting on snow.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "눈 위 떨어진 솔잎·솔방울"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w02-dec-frs",
+      "name": "바닥 퍼진 서리 결정 패치",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바닥 퍼진 서리 결정 패치 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Delicate crystalline cyan-white hoarfrost bloom over dark stone.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "바닥 퍼진 서리 결정 패치"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w02-dec-mel",
+      "name": "눈 녹아 드러난 진흙·자갈 패치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "눈 녹아 드러난 진흙·자갈 패치 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Thawed dark-earth and wet-pebble patch breaking through melting snow edge.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "눈 녹아 드러난 진흙·자갈 패치"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w02-dec-ang",
+      "name": "눈 위에 찍힌 눈천사 자국",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "눈 위에 찍힌 눈천사 자국 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Playful recessed snow-angel imprint pressed into soft winter powder.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "눈 위에 찍힌 눈천사 자국"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w02-dec-bld",
+      "name": "설원 사냥 흔적·부러진 화살",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "설원 사냥 흔적·부러진 화살 (북방 설원 · 설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안) — Snapped feathered arrow and scuff marks pressed into snow.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn02_frost_taiga_fjord_wild",
+        "설원",
+        "타이가",
+        "침엽수",
+        "상고대",
+        "자작나무",
+        "온천",
+        "피오르",
+        "해안",
+        "설원 사냥 흔적·부러진 화살"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

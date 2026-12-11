@@ -1,0 +1,867 @@
+{
+  "code": "SN01",
+  "slug": "sn01_nordic_meadhall_village",
+  "nameKo": "노르드 롱하우스·연회장·대장간·모피 공방·설원 마을",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/snow-north.json",
+  "batches": {
+    "sn01_b01": {
+      "title": "족장 롱하우스 옥좌·연회 장탁·용머리 조각 의자 (10)",
+      "items": [
+        {
+          "id": "sn-w01-hll-thr",
+          "nameKo": "용머리 조각 노르드 족장 옥좌",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "High-backed dark cedar jarl throne with carved Nordic dragon-head finials and thick wolf-fur drape."
+        },
+        {
+          "id": "sn-w01-hll-tbl",
+          "nameKo": "롱하우스 대형 연회 장탁",
+          "w": 5,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Long heavy spruce banquet table laid with pewter platters, roast meats, and carved drinking horns."
+        },
+        {
+          "id": "sn-w01-hll-bnc",
+          "nameKo": "모피 덮은 노르드 연회 긴의자",
+          "w": 3,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Sturdy hewn-timber feast bench lined with folded silver-grey sheepskin pelts."
+        },
+        {
+          "id": "sn-w01-hll-chr",
+          "nameKo": "룬 조각 팔걸이 족장 의자",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy knotwork-carved wooden armchair padded with red wool and pale fur."
+        },
+        {
+          "id": "sn-w01-hll-tap",
+          "nameKo": "노르드 붉은 용 태피스트리",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Woven crimson-and-gold Nordic wall tapestry depicting a sea serpent and rune border.",
+          "hang": true
+        },
+        {
+          "id": "sn-w01-hll-shd",
+          "nameKo": "벽걸이 원형 바이킹 방패쌍",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Pair of painted red-and-blue wooden round shields crossed behind iron axes on wall.",
+          "hang": true
+        },
+        {
+          "id": "sn-w01-hll-hrn",
+          "nameKo": "거대 뿔장식 연회 술잔 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved wooden stand displaying ornate brass-rimmed curved mead drinking horns."
+        },
+        {
+          "id": "sn-w01-hll-brz",
+          "nameKo": "롱하우스 중앙 쇠사슬 화로",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low wrought-iron hall fire trough glowing with warm birch embers and golden flame."
+        },
+        {
+          "id": "sn-w01-hll-pil",
+          "nameKo": "용비늘 조각 롱하우스 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Thick structural spruce hall pillar carved with intertwined Norse knotwork and iron bands."
+        },
+        {
+          "id": "sn-w01-hll-rug",
+          "nameKo": "곰가죽 노르드 연회장 깔개",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Sprawling shaggy dark-brown bear pelt laid flat before the hearth.",
+          "decal": true
+        }
+      ]
+    },
+    "sn01_b02": {
+      "title": "북방 벽난로·가마솥·장작대·겨울 침실 가구 (10)",
+      "items": [
+        {
+          "id": "sn-w01-hom-fpl",
+          "nameKo": "눈송이 무늬 돌 벽난로",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Stout stacked-granite Nordic hearth fireplace with blazing pine logs and warm stone mantle."
+        },
+        {
+          "id": "sn-w01-hom-cld",
+          "nameKo": "철제 삼각대 스튜 가마솥",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Blackened iron cauldron hung from wrought tripod simmering creamy stew over orange coals."
+        },
+        {
+          "id": "sn-w01-hom-bed",
+          "nameKo": "두꺼운 모피 이불 침상",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Box-framed Nordic spruce bed piled high with quilted red wool blankets and white furs."
+        },
+        {
+          "id": "sn-w01-hom-chs",
+          "nameKo": "철띠 보강 바이킹 보물궤",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Arched-lid dark oak sea chest bound in heavy riveted iron straps and ring handles."
+        },
+        {
+          "id": "sn-w01-hom-wdr",
+          "nameKo": "룬 문양 겨울 외투 옷장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall carved cedar wardrobe with iron hinges holding thick winter cloaks."
+        },
+        {
+          "id": "sn-w01-hom-log",
+          "nameKo": "실내 자작나무 장작 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wrought-iron log cradle neatly stacked with pale-barked split birch firewood."
+        },
+        {
+          "id": "sn-w01-hom-crb",
+          "nameKo": "양모 모피 아기 흔들요람",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved wooden Nordic rocking cradle lined with warm cream fleece."
+        },
+        {
+          "id": "sn-w01-hom-shf",
+          "nameKo": "주석 식기·꿀단지 벽선반",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Timber kitchen shelf lined with pewter mugs, stoneware honey crocks, and dried herbs.",
+          "hang": true
+        },
+        {
+          "id": "sn-w01-hom-lmp",
+          "nameKo": "고래기름 철제 촛대 스탠드",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall forged-iron floor candelabrum holding four glowing beeswax tallow candles."
+        },
+        {
+          "id": "sn-w01-hom-mat",
+          "nameKo": "노르드 기하학 양모 러그",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat woven indigo-and-crimson Scandinavian snowflake wool rug.",
+          "decal": true
+        }
+      ]
+    },
+    "sn01_b03": {
+      "title": "바이킹 대장간·화로·모루·룬 검 제작·방패 공방 (10)",
+      "items": [
+        {
+          "id": "sn-w01-frg-hrt",
+          "nameKo": "북방 돌벽 풀무 대장간 화로",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy stone blacksmith forge glowing white-orange with twin leather bellows attached."
+        },
+        {
+          "id": "sn-w01-frg-anv",
+          "nameKo": "거대 노르드 모루와 통나무받침",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Massive horned iron anvil spiked onto an iron-banded spruce stump beside forge hammer."
+        },
+        {
+          "id": "sn-w01-frg-qnc",
+          "nameKo": "김 오르는 담금질 얼음물통",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Iron-hooped oak quenching barrel venting pale steam with red-hot tongs resting on rim."
+        },
+        {
+          "id": "sn-w01-frg-wep",
+          "nameKo": "전투도끼·바이킹검 무기 진열대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy timber rack showcasing bearded axes, broadswords, and iron-rimmed spears."
+        },
+        {
+          "id": "sn-w01-frg-shd",
+          "nameKo": "원형 방패 철테 조립 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sturdy plank workbench with half-painted round shield, steel boss dome, and rivets."
+        },
+        {
+          "id": "sn-w01-frg-grn",
+          "nameKo": "페달식 대장간 회전 숫돌",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Circular wet sandstone grinding wheel mounted in wooden trough frame with hand crank."
+        },
+        {
+          "id": "sn-w01-frg-ing",
+          "nameKo": "강철·미스릴 주괴 적재 팔레트",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low timber skid stacked neatly with dark forged-iron and pale frosty steel ingots."
+        },
+        {
+          "id": "sn-w01-frg-arm",
+          "nameKo": "사슬갑옷·뿔투구 갑주 거치대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wooden T-stand fitted with riveted iron mail hauberk, fur mantle, and spectacle helm."
+        },
+        {
+          "id": "sn-w01-frg-col",
+          "nameKo": "목탄·철광석 눈덮인 야적함",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Timber bunker bin brimming with black forge charcoal dusted lightly with fresh snow."
+        },
+        {
+          "id": "sn-w01-frg-tlr",
+          "nameKo": "대장장이 집게·망치 벽걸이",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Timber tool board displaying forged tongs, sledges, chisels, and horseshoe pairs.",
+          "hang": true
+        }
+      ]
+    },
+    "sn01_b04": {
+      "title": "모피 무두질·양모 방적·털신·겨울 의복 공방 (10)",
+      "items": [
+        {
+          "id": "sn-w01-fur-frm",
+          "nameKo": "순록·늑대 가죽 대형 건조틀",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Snow-dusted cedar frame stretching a silver-grey wolf hide taut with leather cord."
+        },
+        {
+          "id": "sn-w01-fur-lom",
+          "nameKo": "북방 양모 태피스트리 수직 베틀",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Upright Nordic warp-weighted loom weaving crimson-and-cream winter geometric wool."
+        },
+        {
+          "id": "sn-w01-fur-spn",
+          "nameKo": "목제 양모 실잣기 물레",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved wooden spinning wheel with fluffy cream wool roving and wound yarn spindle."
+        },
+        {
+          "id": "sn-w01-fur-dye",
+          "nameKo": "남색·진홍 양모 염색 솥",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Twin steaming copper-and-iron dye vats tinted deep Nordic blue and berry red."
+        },
+        {
+          "id": "sn-w01-fur-rck",
+          "nameKo": "겨울 털외투·망토 걸이대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Stout timber rack hung with thick fur-trimmed winter parkas and hooded wool cloaks."
+        },
+        {
+          "id": "sn-w01-fur-bot",
+          "nameKo": "털부츠·장갑 재봉 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tailor bench littered with fur-lined winter boots, thick mittens, shears, and thread spools."
+        },
+        {
+          "id": "sn-w01-fur-pil",
+          "nameKo": "접어 쌓은 고급 모피 더미",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wooden crate piled high with silver-fox, white-hare, and brown-bear pelts."
+        },
+        {
+          "id": "sn-w01-fur-bsk",
+          "nameKo": "양털 뭉치·실타래 바구니",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Woven birch-bark baskets overflowing with carded cream fleece and dyed yarn skeins."
+        },
+        {
+          "id": "sn-w01-fur-vat",
+          "nameKo": "가죽 기름 먹임 오크통 구유",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Plank soaking trough holding seal-oil softening bath and draped rawhide strips."
+        },
+        {
+          "id": "sn-w01-fur-man",
+          "nameKo": "방한 가죽갑옷 재단 마네킹",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Timber dressmaker stand dressed in stitched reindeer-hide tunic with fur collar."
+        }
+      ]
+    },
+    "sn01_b05": {
+      "title": "설원 마을 선술집·꿀술 통·뿔잔·노래꾼 무대 (10)",
+      "items": [
+        {
+          "id": "sn-w01-tav-bar",
+          "nameKo": "노르드 꿀술 선술집 카운터",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Thick timber tavern counter lined with brass taps, pewter tankards, and dripping candles."
+        },
+        {
+          "id": "sn-w01-tav-keg",
+          "nameKo": "대형 꿀술(미드) 오크통 거치대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Stacked pair of massive iron-banded mead barrels resting on notched timber cradles."
+        },
+        {
+          "id": "sn-w01-tav-tbl",
+          "nameKo": "술잔·양고기 놓인 선술집 원탁",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sturdy round oak table set with foaming tankards, bread loaf, and bone-in ham."
+        },
+        {
+          "id": "sn-w01-tav-hrp",
+          "nameKo": "스칼드 음유시인 북방 하프대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low wooden bard platform holding a carved Nordic lyre, hand drum, and lantern."
+        },
+        {
+          "id": "sn-w01-tav-shf",
+          "nameKo": "선술집 병·오크통 뒤쪽 진열장",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall timber backbar cabinet packed with wax-sealed mead jugs and horn goblets."
+        },
+        {
+          "id": "sn-w01-tav-sgn",
+          "nameKo": "눈 쌓인 뿔잔 선술집 입간판",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wrought-iron snow-capped hanging tavern post featuring a painted golden drinking horn."
+        },
+        {
+          "id": "sn-w01-tav-stl",
+          "nameKo": "선술집 둥근 통나무 바 스툴",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Chunky three-legged spruce tavern barstool with worn seat."
+        },
+        {
+          "id": "sn-w01-tav-brz",
+          "nameKo": "선술집 야외 온기 숯불 화로",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cast-iron outdoor warming brazier glowing red-orange beneath falling snow."
+        },
+        {
+          "id": "sn-w01-tav-crg",
+          "nameKo": "꿀술 병·주전자 배달 상자",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Slatted pine crate compartmentalized with six stoneware winter ale bottles."
+        },
+        {
+          "id": "sn-w01-tav-trp",
+          "nameKo": "벽걸이 거대 순록 박제 장식",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Mounted dark-wood plaque showcasing a proud stag head with wide snow-white antlers.",
+          "hang": true
+        }
+      ]
+    },
+    "sn01_b06": {
+      "title": "설원 장터·얼음 저장고·건어물·훈제 연어 노점 (10)",
+      "items": [
+        {
+          "id": "sn-w01-mkt-ice",
+          "nameKo": "톱밥 덮인 얼음 블록 저장고",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy timber icebox packed with translucent blue glacier blocks and insulating straw."
+        },
+        {
+          "id": "sn-w01-mkt-slm",
+          "nameKo": "훈제 연어·대구 건조 걸이틀",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Snow-topped Nordic wooden A-frame rack hung with rows of split stockfish and orange salmon."
+        },
+        {
+          "id": "sn-w01-mkt-stl",
+          "nameKo": "청록 줄무늬 겨울 식료품 노점",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Snow-laden striped-canvas stall displaying root vegetables, salted pork, and cheese wheels."
+        },
+        {
+          "id": "sn-w01-mkt-fur",
+          "nameKo": "진홍 천막 모피·방한구 노점",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Market stall draped with red wool canopy selling fur cloaks, mittens, and antler crafts."
+        },
+        {
+          "id": "sn-w01-mkt-brw",
+          "nameKo": "따뜻한 꿀차·스튜 노천 가판대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Steaming outdoor wooden counter with copper kettle, ladles, and stacked clay mugs."
+        },
+        {
+          "id": "sn-w01-mkt-brl",
+          "nameKo": "소금 절임 청어 오크통 3종",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluster of three snow-dusted wooden brine barrels with one open showing silver fish."
+        },
+        {
+          "id": "sn-w01-mkt-crt",
+          "nameKo": "겨울 감자·순무 저장 나무상자",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sturdy plank produce crate brimming with pale winter turnips, onions, and frost-dusted cabbage."
+        },
+        {
+          "id": "sn-w01-mkt-scl",
+          "nameKo": "청동 추 노르드 시장 저울대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wooden counter stand supporting a forged brass hanging balance scale and iron weights."
+        },
+        {
+          "id": "sn-w01-mkt-wgn",
+          "nameKo": "눈 쌓인 상인 천막 화물 썰매",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Wide runner-mounted merchant sled loaded with banded chests and fur-wrapped bales."
+        },
+        {
+          "id": "sn-w01-mkt-brz",
+          "nameKo": "장터 중앙 대형 모닥불 난로",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy stone-ringed market fire pit keeping winter merchants warm with bright orange embers."
+        }
+      ]
+    },
+    "sn01_b07": {
+      "title": "북방 목공·썰매 제작·통나무 켜기·눈삽 공구 (10)",
+      "items": [
+        {
+          "id": "sn-w01-crp-saw",
+          "nameKo": "가문비 통나무 톱질 거치대",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Twin X-frame sawbucks holding a thick snow-flecked spruce trunk with two-man crosscut saw."
+        },
+        {
+          "id": "sn-w01-crp-sld",
+          "nameKo": "조립 중인 썰매 날 제작대",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carpenter workbench cradling steam-bent birch sled runners, wooden clamps, and shavings."
+        },
+        {
+          "id": "sn-w01-crp-stk",
+          "nameKo": "눈 지붕 씌운 제재 판재 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cross-stacked freshly milled spruce planks sheltered beneath a snow-laden timber lean-to."
+        },
+        {
+          "id": "sn-w01-crp-shv",
+          "nameKo": "나무 눈삽·얼음곡괭이 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Outdoor rack holding broad wooden snow shovels, ice chisels, and birch brooms."
+        },
+        {
+          "id": "sn-w01-crp-crv",
+          "nameKo": "용머리 뱃머리 조각 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy timber bench holding a half-carved Norse dragon figurehead with mallets and gouges."
+        },
+        {
+          "id": "sn-w01-crp-bkt",
+          "nameKo": "나무통 제작 箍(테) 조립틀",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Half-assembled oak stave barrel encircled by iron hoops and cooper's adze."
+        },
+        {
+          "id": "sn-w01-crp-tar",
+          "nameKo": "방수 송진·타르 가열 솥",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Iron pitch kettle simmering dark pine tar for waterproofing longship planks."
+        },
+        {
+          "id": "sn-w01-crp-log",
+          "nameKo": "눈 쌓인 거대 벌목 통나무더미",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Pyramid of freshly felled dark-bark spruce trunks capped with thick white snowdrifts."
+        },
+        {
+          "id": "sn-w01-crp-chp",
+          "nameKo": "장작 패는 도끼·통나무 블록",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wide snowy chopping stump with splitting maul buried in wood beside stacked billets."
+        },
+        {
+          "id": "sn-w01-crp-box",
+          "nameKo": "목수 연장과 대패 나무궤짝",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Open pine toolbox displaying hand saws, wooden planes, iron nails, and rope coils."
+        }
+      ]
+    },
+    "sn01_b08": {
+      "title": "순록 목장·눈덮인 울타리·건초 더미·겨울 여물통 (10)",
+      "items": [
+        {
+          "id": "sn-w01-rnc-fen",
+          "nameKo": "눈 쌓인 통나무 목장 울타리",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rustic split-rail Nordic timber paddock fence crowned with soft snow pillows."
+        },
+        {
+          "id": "sn-w01-rnc-gat",
+          "nameKo": "순록 목장 나무 출입문",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sturdy latched timber corral gate flanked by snow-capped cedar posts."
+        },
+        {
+          "id": "sn-w01-rnc-hay",
+          "nameKo": "눈 모자 쓴 원뿔 건초 더미",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall stacked golden-straw winter haystack capped with a thick blanket of white snow."
+        },
+        {
+          "id": "sn-w01-rnc-fed",
+          "nameKo": "지붕 달린 순록 겨울 먹이통",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Timber A-frame covered hay manger stuffed with dry lichen and golden fodder."
+        },
+        {
+          "id": "sn-w01-rnc-wat",
+          "nameKo": "얼음 살짝 낀 온수 돌 여물통",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Hollowed granite livestock trough steaming gently with floating ice shards."
+        },
+        {
+          "id": "sn-w01-rnc-shd",
+          "nameKo": "눈 덮인 소형 순록 축사 쉼터",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Open-front timber lean-to animal shelter with snow-heavy roof and straw floor."
+        },
+        {
+          "id": "sn-w01-rnc-mil",
+          "nameKo": "순록 젖 짜는 양동이·걸상",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wooden milk pail, three-legged milking stool, and coiled braided leather lasso."
+        },
+        {
+          "id": "sn-w01-rnc-hrn",
+          "nameKo": "순록 마구·방울 걸이 말뚝",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Timber hitching post draped with red-tasseled reindeer harness and brass sleigh bells."
+        },
+        {
+          "id": "sn-w01-rnc-slt",
+          "nameKo": "가축용 빙설 암염 덩어리대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Short snow-dusted wooden stand holding a large pale crystalline livestock salt lick."
+        },
+        {
+          "id": "sn-w01-rnc-dog",
+          "nameKo": "설원 썰매개 보온 통나무집",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cozy snow-roofed husky kennel padded with straw and heavy fur entry flap."
+        }
+      ]
+    },
+    "sn01_b09": {
+      "title": "북방 성채·요새 목책·화살통·봉화대·성문 소품 (10)",
+      "items": [
+        {
+          "id": "sn-w01-frt-bcn",
+          "nameKo": "설원 산정 대형 철제 봉화대",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Stone-and-timber signal watch tower basket roaring with bright orange-gold warning fire."
+        },
+        {
+          "id": "sn-w01-frt-cat",
+          "nameKo": "눈 쌓인 북방 통나무 투석기",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy spruce torsion catapult loaded with frosted boulders and iron-bound throwing arm."
+        },
+        {
+          "id": "sn-w01-frt-bal",
+          "nameKo": "빙하 방어 대형 노르드 쇠뇌",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Swivel-mounted fortified iron-and-timber ballista armed with a thick steel bolt."
+        },
+        {
+          "id": "sn-w01-frt-spk",
+          "nameKo": "얼음·말뚝 방어 바리케이드",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Crossed sharpened spruce stakes bound with iron chains and encrusted with icicles."
+        },
+        {
+          "id": "sn-w01-frt-bnr",
+          "nameKo": "까마귀 문양 북방 군기대",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall snow-dusted ash spear pole flying a crimson-and-navy Nordic raven war banner."
+        },
+        {
+          "id": "sn-w01-frt-qvr",
+          "nameKo": "불화살·창 거치 경비대 통",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Iron-bound pine barrel bristling with pitch-tipped fire arrows and iron spears."
+        },
+        {
+          "id": "sn-w01-frt-hrn",
+          "nameKo": "성벽 거대 경보 뿔나팔 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Timber parapet mount cradling an enormous iron-banded war horn."
+        },
+        {
+          "id": "sn-w01-frt-box",
+          "nameKo": "초병용 눈막이 보초 부스",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Narrow steep-roofed Nordic timber sentry box dusted with snow and lit by a hanging lantern."
+        },
+        {
+          "id": "sn-w01-frt-brz",
+          "nameKo": "성문 철제 용머리 화로 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved granite pillar topped with wrought-iron dragon fire bowl ablaze against the frost."
+        },
+        {
+          "id": "sn-w01-frt-chd",
+          "nameKo": "성벽 도르래 기름·돌 투하통",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy wooden parapet rack holding stacked drop-stones and iron pitch cauldron."
+        }
+      ]
+    },
+    "sn01_b10": {
+      "title": "설원 마을 거리등·눈사람·이정표·제설 장식 (10)",
+      "items": [
+        {
+          "id": "sn-w01-vil-lmp",
+          "nameKo": "눈 쌓인 철제 북방 가로등",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Curved wrought-iron street lamppost topped with snow cap and warm amber lantern glow."
+        },
+        {
+          "id": "sn-w01-vil-snm",
+          "nameKo": "빨간 목도리 북방 눈사람",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cheerful three-tier snowman wearing knitted red scarf, coal eyes, and pine-twig arms."
+        },
+        {
+          "id": "sn-w01-vil-bnc",
+          "nameKo": "눈 소복이 쌓인 통나무 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Hefty hewn-cedar village bench with crisp white snow pillow along backrest and seat."
+        },
+        {
+          "id": "sn-w01-vil-brd",
+          "nameKo": "지붕 달린 설원 마을 게시판",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Snow-capped steep-eaved timber noticeboard pinned with parchment quests and fur seals."
+        },
+        {
+          "id": "sn-w01-vil-chr",
+          "nameKo": "겨울 축제 리본·소나무 화환대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Festive Nordic Yule pole wrapped in evergreen boughs, red ribbons, and glowing lanterns."
+        },
+        {
+          "id": "sn-w01-vil-bel",
+          "nameKo": "눈보라 경보 마을 청동종대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Steep-roofed timber belfry frame housing a frost-rimmed bronze blizzard warning bell."
+        },
+        {
+          "id": "sn-w01-vil-fnt",
+          "nameKo": "고드름 맺힌 얼어붙은 돌분수",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tiered granite village fountain frozen into sparkling cyan icicle curtains."
+        },
+        {
+          "id": "sn-w01-vil-box",
+          "nameKo": "겨울 우편·배급 나무 보관함",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Snow-topped red-painted Nordic timber parcel box mounted on a cedar post."
+        },
+        {
+          "id": "sn-w01-vil-lan",
+          "nameKo": "눈길 안내 석조 등불 말뚝",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Carved low granite trail bollard housing a sheltered warm orange oil flame."
+        },
+        {
+          "id": "sn-w01-vil-wre",
+          "nameKo": "문 앞 장식 솔방울 겨울 화환",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Evergreen spruce wall wreath accented with crimson berries and gold ribbon.",
+          "hang": true
+        }
+      ]
+    }
+  }
+}
