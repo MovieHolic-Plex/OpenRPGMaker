@@ -1,0 +1,876 @@
+{
+  "code": "PH02",
+  "slug": "ph02_jurassic_flora_jungle",
+  "nameKo": "쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/prehistoric.json",
+  "batches": {
+    "ph02_b01": {
+      "title": "아라우카리아·메타세쿼이아·은행 고대 침엽수군 (10)",
+      "items": [
+        {
+          "id": "ph-w02-tre-ara",
+          "nameKo": "거대 아라우카리아 공룡소나무",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Towering ancient araucaria pine with tiered umbrella-like clustered multi-lobed foliage crowns and scaly bark."
+        },
+        {
+          "id": "ph-w02-tre-seq",
+          "nameKo": "태고 거대 메타세쿼이아 고목",
+          "w": 4,
+          "h": 6,
+          "formClass": "A",
+          "brief": "Massive fluted reddish-bark dawn redwood rising into layered emerald needle clusters."
+        },
+        {
+          "id": "ph-w02-tre-gnk",
+          "nameKo": "황금잎 고대 원시 은행나무",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Broad primordial ginkgo tree with gnarled trunk and glowing golden-yellow lobed leaf clusters."
+        },
+        {
+          "id": "ph-w02-tre-wol",
+          "nameKo": "울레미 원시 침엽수",
+          "w": 3,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Tall slender prehistoric wollemi pine with bubbly dark trunk and tiered fern-like needle sprays."
+        },
+        {
+          "id": "ph-w02-tre-pod",
+          "nameKo": "이끼 드리운 나한송 고목",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Twisted mossy podocarp conifer with hanging pale lichen tendrils and rich deep-green canopy."
+        },
+        {
+          "id": "ph-w02-tre-cyp",
+          "nameKo": "늪지 거대 낙우송 고목",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Buttress-rooted prehistoric bald cypress with knobby knees and feathery emerald foliage tiers."
+        },
+        {
+          "id": "ph-w02-tre-yng",
+          "nameKo": "어린 아라우카리아 묘목",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Young conical prehistoric conifer sapling with bright emerald clustered whorls."
+        },
+        {
+          "id": "ph-w02-tre-twg",
+          "nameKo": "쌍둥이 줄기 고대 소나무",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Twin-trunked ancient conifer sharing dense overlapping emerald needle clouds."
+        },
+        {
+          "id": "ph-w02-tre-ded",
+          "nameKo": "벼락 맞은 백골 고대 거목",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Bleached splintered prehistoric deadwood snag wrapped in creeping emerald moss and vines."
+        },
+        {
+          "id": "ph-w02-tre-aut",
+          "nameKo": "단풍 든 원시 메타세쿼이아",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Rust-orange and amber autumn prehistoric redwood with richly textured multi-lobed canopy."
+        }
+      ]
+    },
+    "ph02_b02": {
+      "title": "거대 나무고사리·소철·야자·양치 수림 (10)",
+      "items": [
+        {
+          "id": "ph-w02-frn-gnt",
+          "nameKo": "거대 딕소니아 나무고사리",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Thick fibrous dark trunk crowned by radiating layered arching emerald fern fronds."
+        },
+        {
+          "id": "ph-w02-frn-cyc",
+          "nameKo": "황금 구과 대형 선사 소철",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Armored pineapple-textured cycad trunk topped with stiff emerald fronds and golden central cone."
+        },
+        {
+          "id": "ph-w02-frn-dbl",
+          "nameKo": "쌍두 소철나무 군락",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Forked twin-crown prehistoric cycad rising from mossy soil with pale fern fiddleheads."
+        },
+        {
+          "id": "ph-w02-frn-plm",
+          "nameKo": "태고 부채잎 원시 야자",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Curved ringed prehistoric palm supporting broad pleated fan-shaped leaf clusters."
+        },
+        {
+          "id": "ph-w02-frn-ben",
+          "nameKo": "꽃 피는 베네티테스 소철",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ancient bennettitalean cycad with amber flower-like cones nestled inside dark fern plumes."
+        },
+        {
+          "id": "ph-w02-frn-clm",
+          "nameKo": "거대 왕고사리 밀림 덤불",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Lush dense mound of layered arching prehistoric bracken and coiled fiddlehead shoots."
+        },
+        {
+          "id": "ph-w02-frn-sil",
+          "nameKo": "은빛 잎 선사 양치나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall slender tree-fern displaying blue-green frosted fronds with dark midribs."
+        },
+        {
+          "id": "ph-w02-frn-fid",
+          "nameKo": "거대 태엽 고사리 새순 군락",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluster of thick spiraling giant fern fiddleheads emerging from dark humus."
+        },
+        {
+          "id": "ph-w02-frn-low",
+          "nameKo": "땅바닥 퍼진 양치 덤불",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low spreading rosette of prehistoric sword-ferns and small glossy emerald leaves."
+        },
+        {
+          "id": "ph-w02-frn-can",
+          "nameKo": "양치·덩굴 뒤엉킨 밀림 기둥",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Overgrown jungle tree-fern column wrapped in broad-leaf creepers and hanging moss."
+        }
+      ]
+    },
+    "ph02_b03": {
+      "title": "원시 식충식물·거대 라플레시아·포자 버섯 군락 (10)",
+      "items": [
+        {
+          "id": "ph-w02-msh-raf",
+          "nameKo": "거대 진홍 라플레시아 꽃",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Massive five-petaled crimson spotted prehistoric corpse-flower resting on damp jungle floor."
+        },
+        {
+          "id": "ph-w02-msh-ptc",
+          "nameKo": "거대 벌레잡이통풀 군락",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cluster of hanging crimson-rimmed giant pitcher traps overflowing with sweet nectar."
+        },
+        {
+          "id": "ph-w02-msh-fly",
+          "nameKo": "거대 톱니 파리지옥 덤불",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Menacing cluster of oversized snap-jaw crimson-lined prehistoric flytrap heads."
+        },
+        {
+          "id": "ph-w02-msh-sun",
+          "nameKo": "이슬 맺힌 거대 끈끈이주걱",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rosette of red-tipped sticky tentacles glistening with translucent amber dewdrop beads."
+        },
+        {
+          "id": "ph-w02-msh-gnt",
+          "nameKo": "거대 태고 포자 우산버섯",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Towering prehistoric giant mushroom with thick pale stalk and spotted teal-emerald cap."
+        },
+        {
+          "id": "ph-w02-msh-clt",
+          "nameKo": "발광 청록 버섯 군락",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tight cluster of bioluminescent cyan-teal shelf and cap mushrooms on dark bark."
+        },
+        {
+          "id": "ph-w02-msh-puf",
+          "nameKo": "거대 황금 포자 주머니버섯",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Bulbous cracked ochre puffball fungi venting soft pale spore puffs."
+        },
+        {
+          "id": "ph-w02-msh-red",
+          "nameKo": "진홍 반점 맹독 버섯 무리",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Bright red-and-cream spotted giant toadstools clustered amid dark emerald moss."
+        },
+        {
+          "id": "ph-w02-msh-shf",
+          "nameKo": "고목 선반버섯 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Mossy stump layered with overlapping orange-and-cream fan-shaped bracket fungi."
+        },
+        {
+          "id": "ph-w02-msh-flw",
+          "nameKo": "거대 태고 목련 원시꽃 덤불",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Early Cretaceous magnolia shrub bearing oversized creamy-pink cup blossoms."
+        }
+      ]
+    },
+    "ph02_b04": {
+      "title": "백악기 습지·속새 대나무·수련·맹그로브 버팀뿌리 (10)",
+      "items": [
+        {
+          "id": "ph-w02-swp-cal",
+          "nameKo": "거대 칼라미테스 속새 숲",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall segmented prehistoric horsetail reeds with radiating whorled needle rings."
+        },
+        {
+          "id": "ph-w02-swp-mng",
+          "nameKo": "버팀뿌리 태고 맹그로브 나무",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Arching stilt-rooted prehistoric swamp tree supporting a lush multi-lobed canopy."
+        },
+        {
+          "id": "ph-w02-swp-cat",
+          "nameKo": "거대 늪지 부들 갈대덤불",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dense stand of tall marsh reeds crowned with dark velvety brown cattail spikes."
+        },
+        {
+          "id": "ph-w02-swp-pad",
+          "nameKo": "거대 빅토리아 원시 수련잎",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Broad upturned-rim giant lily pads floating with a pale pink prehistoric water blossom.",
+          "decal": true
+        },
+        {
+          "id": "ph-w02-swp-mos",
+          "nameKo": "이끼 덮인 늪지 진흙 둔덕",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Soggy hummock of dark peat mud blanketed in emerald cushion moss and tiny ferns."
+        },
+        {
+          "id": "ph-w02-swp-lep",
+          "nameKo": "인목 비늘줄기 고대 석송수",
+          "w": 3,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Diamond-barked Carboniferous scale-tree splitting into forked mossy foliage crowns."
+        },
+        {
+          "id": "ph-w02-swp-kne",
+          "nameKo": "늪지 침엽수 호흡뿌리 군락",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluster of knobby conical wooden cypress knees emerging from dark mire."
+        },
+        {
+          "id": "ph-w02-swp-rsh",
+          "nameKo": "습지 골풀·수초 다발",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Splayed clumps of bright emerald sedge grass and marsh reeds."
+        },
+        {
+          "id": "ph-w02-swp-bog",
+          "nameKo": "기포 올라오는 늪지 진흙 구덩이",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Murky olive-teal bog puddle rippling with pale methane bubbles and floating reeds.",
+          "decal": true
+        },
+        {
+          "id": "ph-w02-swp-log",
+          "nameKo": "늪에 반쯤 잠긴 이끼 통나무",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Waterlogged mossy trunk protruding from dark mud with bracket fungi and tiny sprouts."
+        }
+      ]
+    },
+    "ph02_b05": {
+      "title": "이끼 낀 거대 쓰러진 고목·속빈 통나무·덩굴 아치 (10)",
+      "items": [
+        {
+          "id": "ph-w02-log-hol",
+          "nameKo": "속 빈 거대 쓰러진 레드우드",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Massive hollow fallen redwood log draped with emerald moss, ferns, and pale mushrooms."
+        },
+        {
+          "id": "ph-w02-log-arc",
+          "nameKo": "밀림 천연 뿌리·덩굴 아치",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Twisted living banyan-like roots arching high to form a mossy natural jungle gateway."
+        },
+        {
+          "id": "ph-w02-log-brg",
+          "nameKo": "계곡 가로지른 쓰러진 고목 다리",
+          "w": 5,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Long weathered fallen conifer trunk serving as a mossy natural log bridge."
+        },
+        {
+          "id": "ph-w02-log-stp",
+          "nameKo": "거대 고목 뿌리 그루터기",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Enormous flared ancient tree stump ringed by buttress roots and fern tufts."
+        },
+        {
+          "id": "ph-w02-log-pil",
+          "nameKo": "쓰러진 통나무·가지 무더기",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tangled windfall pile of snapped prehistoric branches, bark plates, and moss."
+        },
+        {
+          "id": "ph-w02-log-vin",
+          "nameKo": "커튼처럼 늘어진 밀림 덩굴벽",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Thick hanging liana curtains with broad leaves and knotted jungle vines."
+        },
+        {
+          "id": "ph-w02-log-rot",
+          "nameKo": "버섯 핀 썩은 고목 토막",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Crumbling dark cedar log encrusted with golden shelf mushrooms and bright lichen."
+        },
+        {
+          "id": "ph-w02-log-rut",
+          "nameKo": "땅 위 뻗은 거대 뿌리 줄기",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Thick gnarled mossy surface root snaking across jungle floor.",
+          "decal": true
+        },
+        {
+          "id": "ph-w02-log-cnv",
+          "nameKo": "쓰러진 나무 속 천연 은신처",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Giant uprooted root-ball and leaning trunk forming a shaded mossy hollow."
+        },
+        {
+          "id": "ph-w02-log-brc",
+          "nameKo": "바위 감싼 교살 덩굴 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Mossy basalt boulder tightly caged by thick woody climbing prehistoric vines."
+        }
+      ]
+    },
+    "ph02_b06": {
+      "title": "태고 밀림 열매덤불·야생 뿌리·약초·수액 나무 (10)",
+      "items": [
+        {
+          "id": "ph-w02-frg-bry",
+          "nameKo": "진홍 태고 야생 열매 덤불",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dense leafy prehistoric shrub speckled with bright crimson berry clusters."
+        },
+        {
+          "id": "ph-w02-frg-gld",
+          "nameKo": "황금 과실 달린 소철 관목",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low glossy-leaved bush carrying glowing golden-orange prehistoric fruits."
+        },
+        {
+          "id": "ph-w02-frg-rot",
+          "nameKo": "거대 식용 야생 뿌리 덩이",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Broad-leaved wild tuber plant with bulbous ochre roots peeking above rich soil."
+        },
+        {
+          "id": "ph-w02-frg-sap",
+          "nameKo": "황금 수액 흐르는 원시 고목",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Thick ancient conifer oozing glistening golden-amber resin streams down scarred bark."
+        },
+        {
+          "id": "ph-w02-frg-hrb",
+          "nameKo": "향기로운 태고 약초 꽃밭",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Patch of broad emerald medicinal leaves dotted with pale teal-and-yellow blossoms."
+        },
+        {
+          "id": "ph-w02-frg-nut",
+          "nameKo": "거대 솔방울·견과 떨어진 덤불",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low fern edge scattered with oversized woody araucaria cones and edible nuts."
+        },
+        {
+          "id": "ph-w02-frg-ban",
+          "nameKo": "거대 야생 바나나형 광엽초",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cluster of towering paddle-shaped prehistoric banana-like leaves with hanging fruit stalk."
+        },
+        {
+          "id": "ph-w02-frg-msh",
+          "nameKo": "식용 황금 꾀꼬리버섯 무리",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tidy patch of warm golden-orange fluted chanterelle mushrooms in soft moss."
+        },
+        {
+          "id": "ph-w02-frg-hny",
+          "nameKo": "고목 속 야생 원시 벌집",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Split mossy tree trunk housing dripping golden honeycomb combs."
+        },
+        {
+          "id": "ph-w02-frg-bmb",
+          "nameKo": "단단한 원시 마디줄기 숲",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tight stand of thick pale-green jointed prehistoric reed stalks."
+        }
+      ]
+    },
+    "ph02_b07": {
+      "title": "공룡 보금자리·둥지·알 부화터·어린 개체 은신처 (10)",
+      "items": [
+        {
+          "id": "ph-w02-nst-big",
+          "nameKo": "거대 용각류 진흙 알 둥지",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Wide circular mound of packed clay and ferns cradling six large speckled sauropod eggs."
+        },
+        {
+          "id": "ph-w02-nst-rap",
+          "nameKo": "수각류 깃털·가지 공룡 둥지",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Twisted twig-and-fern bowl nest holding four elongated teal-speckled raptor eggs."
+        },
+        {
+          "id": "ph-w02-nst-htc",
+          "nameKo": "부화 중인 깨진 공룡알 둥지",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Mossy fern nest with half-cracked cream eggshells and fresh claw prints around the rim."
+        },
+        {
+          "id": "ph-w02-nst-ptr",
+          "nameKo": "절벽 위 익룡 나뭇가지 둥지",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rugged rocky perch crowned with woven branches, pale feathers, and spotted pterosaur eggs."
+        },
+        {
+          "id": "ph-w02-nst-mnd",
+          "nameKo": "발효 낙엽 공룡 부화 둔덕",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Steaming compost-mound incubator nest packed with warm rotting ferns and buried eggs."
+        },
+        {
+          "id": "ph-w02-nst-shl",
+          "nameKo": "깨진 거대 공룡알 껍질 무더기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Scatter of jagged bleached-and-speckled hatched eggshell halves on mossy dirt."
+        },
+        {
+          "id": "ph-w02-nst-den",
+          "nameKo": "바위 밑 육식공룡 은신 굴",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Low mossy basalt overhang shadowed inside with scattered gnawed bones outside."
+        },
+        {
+          "id": "ph-w02-nst-rub",
+          "nameKo": "초식공룡 등 긁는 거대 바위",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Smoothly polished granite boulder surrounded by shed scales and trampled fern shoots."
+        },
+        {
+          "id": "ph-w02-nst-wal",
+          "nameKo": "공룡 진흙 목욕 웅덩이",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Wide sunken mud-wallow puddle ringed by giant three-toed dinosaur footprints.",
+          "decal": true
+        },
+        {
+          "id": "ph-w02-nst-cch",
+          "nameKo": "육식공룡 먹이 숨김 덤불",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Crushed fern hollow partly covering giant bleached ribs and mossy stones."
+        }
+      ]
+    },
+    "ph02_b08": {
+      "title": "밀림 계곡 폭포 바위·이끼 징검돌·옹달샘·담수 웅덩이 (10)",
+      "items": [
+        {
+          "id": "ph-w02-wat-fll",
+          "nameKo": "이끼 절벽 작은 폭포 바위",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tiered mossy basalt rockfall cascading foamy cyan-white spring water into a basin."
+        },
+        {
+          "id": "ph-w02-wat-pol",
+          "nameKo": "맑은 에메랄드 밀림 옹달샘",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Natural stone-rimmed jungle spring brimming with translucent teal water and pebbles."
+        },
+        {
+          "id": "ph-w02-wat-stp",
+          "nameKo": "이끼 낀 계곡 징검돌 열",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Four flat mossy stepping stones arranged across damp shallow stream bed.",
+          "decal": true
+        },
+        {
+          "id": "ph-w02-wat-mos",
+          "nameKo": "물보라 젖은 이끼 바위군",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dark glistening river boulders draped in lush emerald moss and tiny water ferns."
+        },
+        {
+          "id": "ph-w02-wat-dri",
+          "nameKo": "계곡 표류 유목·자갈 무더기",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Bleached tangled driftwood limbs jammed against smooth pale river cobbles."
+        },
+        {
+          "id": "ph-w02-wat-spg",
+          "nameKo": "바위 틈 솟아오르는 약수샘",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Mossy rock cleft pouring a crisp sparkling rivulet into a fern-lined hollow."
+        },
+        {
+          "id": "ph-w02-wat-rck",
+          "nameKo": "계곡물 깎인 아치 돌다리",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Water-carved natural limestone arch draped with wet moss and hanging ferns."
+        },
+        {
+          "id": "ph-w02-wat-snd",
+          "nameKo": "강가 자갈·조개 모래톱",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low riverbank gravel bar dotted with smooth pebbles and freshwater shells.",
+          "decal": true
+        },
+        {
+          "id": "ph-w02-wat-plt",
+          "nameKo": "수변 갈대·물양치 군락",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tight streamside clump of glossy broad water-plantain leaves and reeds."
+        },
+        {
+          "id": "ph-w02-wat-bsh",
+          "nameKo": "물가 늘어진 태고 버들관목",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Drooping prehistoric streamside willow shrub with trailing emerald leaf curtains."
+        }
+      ]
+    },
+    "ph02_b09": {
+      "title": "거대 고대 곤충 둥지·호박 수지 흘러내린 고목·거미줄 굴 (10)",
+      "items": [
+        {
+          "id": "ph-w02-bug-ant",
+          "nameKo": "거대 태고 흰개미 흙탑",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Sculpted fluted terracotta-ochre giant prehistoric termite mound studded with vent holes."
+        },
+        {
+          "id": "ph-w02-bug-coc",
+          "nameKo": "나무에 매달린 거대 번데기집",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Gnarled mossy limb suspending oversized silken amber prehistoric insect cocoons."
+        },
+        {
+          "id": "ph-w02-bug-web",
+          "nameKo": "거대 원시 거미줄 덤불 굴",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Twin mossy trunks bridged by thick glistening concentric giant spider-silk webs."
+        },
+        {
+          "id": "ph-w02-bug-hiv",
+          "nameKo": "절벽 틈 거대 고대 말벌집",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Layered papery grey-ochre giant hornet hive anchored to a dark mossy rock ledge."
+        },
+        {
+          "id": "ph-w02-bug-amb",
+          "nameKo": "호박 보석 품은 고대 수지목",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Ancient redwood trunk encrusted with glowing translucent golden amber resin nodules."
+        },
+        {
+          "id": "ph-w02-bug-mol",
+          "nameKo": "거대 잠자리·지네 탈피각 더미",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Translucent amber-brown shed exoskeleton of a giant prehistoric arthropod on moss."
+        },
+        {
+          "id": "ph-w02-bug-bur",
+          "nameKo": "거대 갑충 땅속 굴 입구",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Funnel-shaped dark earthen burrow rimmed with excavated red clay pellets."
+        },
+        {
+          "id": "ph-w02-bug-trp",
+          "nameKo": "땅속 개미귀신 모래 함정",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Conical sunken ochre sand funnel pit surrounded by scattered dry leaves.",
+          "decal": true
+        },
+        {
+          "id": "ph-w02-bug-lgt",
+          "nameKo": "발광 반딧불 이끼 고목",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Hollow mossy stump shimmering with tiny pale-teal bioluminescent glowworm threads."
+        },
+        {
+          "id": "ph-w02-bug-rot",
+          "nameKo": "거대 곤충이 파먹은 벌집 고목",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Fallen timber riddled with oversized smooth beetle tunnels and pale sawdust."
+        }
+      ]
+    },
+    "ph02_b10": {
+      "title": "밀림 바닥 낙엽·양치 데칼·공룡 발자국·쓰러진 덩굴 길표식 (10)",
+      "items": [
+        {
+          "id": "ph-w02-dec-tr3",
+          "nameKo": "거대 삼지 육식공룡 발자국",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Deep muddy three-toed theropod dinosaur footprint stamped into dark jungle earth.",
+          "decal": true
+        },
+        {
+          "id": "ph-w02-dec-sau",
+          "nameKo": "거대 용각류 둥근 발자국",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Massive circular mud-rimmed sauropod footprint filled with rainwater.",
+          "decal": true
+        },
+        {
+          "id": "ph-w02-dec-fer",
+          "nameKo": "밀림 바닥 양치 잎 데칼",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat scatter of fallen emerald fern fronds and tiny forest clover.",
+          "decal": true
+        },
+        {
+          "id": "ph-w02-dec-lvs",
+          "nameKo": "황금 은행잎 낙엽 깔개",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Warm scatter of fan-shaped golden ginkgo leaves across dark soil.",
+          "decal": true
+        },
+        {
+          "id": "ph-w02-dec-mos",
+          "nameKo": "바닥 퍼진 에메랄드 이끼 패치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Soft irregular carpet of velvety prehistoric forest moss.",
+          "decal": true
+        },
+        {
+          "id": "ph-w02-dec-vin",
+          "nameKo": "땅 기는 두꺼운 밀림 덩굴",
+          "w": 3,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Twisted woody ground vine creeping horizontally with small emerald leaves.",
+          "decal": true
+        },
+        {
+          "id": "ph-w02-dec-flw",
+          "nameKo": "원시 야생화 작은 꽃무리",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low ground tuft of tiny pale-yellow and crimson prehistoric wildflowers.",
+          "decal": true
+        },
+        {
+          "id": "ph-w02-dec-brn",
+          "nameKo": "부러진 나뭇가지·솔방울 산포",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Natural forest-floor debris of fallen conifer cones, bark chips, and twigs.",
+          "decal": true
+        },
+        {
+          "id": "ph-w02-dec-pth",
+          "nameKo": "짐승 지나간 진흙 오솔길 자국",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Worn packed-mud wildlife track with crushed fern edges.",
+          "decal": true
+        },
+        {
+          "id": "ph-w02-dec-pdl",
+          "nameKo": "빗물 고인 얕은 밀림 웅덩이",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Reflective shallow rainwater puddle rimmed with mud and floating moss.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}
