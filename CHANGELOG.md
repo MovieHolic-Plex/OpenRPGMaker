@@ -6,6 +6,18 @@
 
 <!-- releases -->
 
+## 0.608.0 — 2026-12-11
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r055 48종 (적대적 VQA 통과) (#5909) (`0cef73c`)
+- **world-objects** — add wild_frontier WF01-WF02 +150 objects (359 -> 509) (#5908) (`9b24c01`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r055 48종 (적대적 VQA 통과) (#5909) (`0cef73c`)
+- **world-objects** — add wild_frontier WF01-WF02 +150 objects (359 -> 509) (#5908) (`9b24c01`)
+
 ## 0.607.0 — 2026-12-11
 
 ### 주요 변경
