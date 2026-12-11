@@ -1,0 +1,1805 @@
+{
+  "note": "object-gate owner-waive manifest for owner-world-obj-cyberpunk-city-cp01-cp03-2026-12-11 (300 Carbon Medium 1-pass cyberpunk_city sprites).",
+  "items": [
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b01/pieces/cp-w01-mkt-ramen.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-mkt-ramen"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b01/pieces/cp-w01-mkt-noodle-c.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-mkt-noodle-c"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b01/pieces/cp-w01-mkt-sushi.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-mkt-sushi"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b01/pieces/cp-w01-mkt-stool.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-mkt-stool"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b01/pieces/cp-w01-mkt-vend-dr.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-mkt-vend-dr"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b01/pieces/cp-w01-mkt-vend-fd.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-mkt-vend-fd"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b01/pieces/cp-w01-mkt-fryer.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-mkt-fryer"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b01/pieces/cp-w01-mkt-crates.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-mkt-crates"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b01/pieces/cp-w01-mkt-table.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-mkt-table"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b01/pieces/cp-w01-mkt-puddle.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-mkt-puddle"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b02/pieces/cp-w01-bar-main.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-bar-main"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b02/pieces/cp-w01-bar-shelf.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-bar-shelf"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b02/pieces/cp-w01-bar-dj.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-bar-dj"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b02/pieces/cp-w01-bar-spk.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-bar-spk"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b02/pieces/cp-w01-bar-booth.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-bar-booth"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b02/pieces/cp-w01-bar-tbl.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-bar-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b02/pieces/cp-w01-bar-juke.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-bar-juke"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b02/pieces/cp-w01-bar-pool.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-bar-pool"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b02/pieces/cp-w01-bar-laser.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-bar-laser"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b02/pieces/cp-w01-bar-floor.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-bar-floor"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b03/pieces/cp-w01-arc-cab-a.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-arc-cab-a"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b03/pieces/cp-w01-arc-cab-b.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-arc-cab-b"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b03/pieces/cp-w01-arc-vr.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-arc-vr"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b03/pieces/cp-w01-arc-claw.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-arc-claw"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b03/pieces/cp-w01-arc-race.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-arc-race"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b03/pieces/cp-w01-arc-pach.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-arc-pach"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b03/pieces/cp-w01-arc-exch.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-arc-exch"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b03/pieces/cp-w01-arc-prize.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-arc-prize"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b03/pieces/cp-w01-arc-seat.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-arc-seat"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b03/pieces/cp-w01-arc-rug.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-arc-rug"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b04/pieces/cp-w01-st-holo-b.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-st-holo-b"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b04/pieces/cp-w01-st-kiosk.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-st-kiosk"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b04/pieces/cp-w01-st-lamp.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-st-lamp"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b04/pieces/cp-w01-st-phone.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-st-phone"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b04/pieces/cp-w01-st-mail.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-st-mail"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b04/pieces/cp-w01-st-bench.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-st-bench"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b04/pieces/cp-w01-st-trash.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-st-trash"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b04/pieces/cp-w01-st-hydr.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-st-hydr"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b04/pieces/cp-w01-st-bolld.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-st-bolld"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b04/pieces/cp-w01-st-grate.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-st-grate"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b05/pieces/cp-w01-blk-gunw.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-blk-gunw"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b05/pieces/cp-w01-blk-cnt.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-blk-cnt"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b05/pieces/cp-w01-blk-limb.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-blk-limb"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b05/pieces/cp-w01-blk-chip.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-blk-chip"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b05/pieces/cp-w01-blk-work.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-blk-work"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b05/pieces/cp-w01-blk-case.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-blk-case"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b05/pieces/cp-w01-blk-pawn.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-blk-pawn"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b05/pieces/cp-w01-blk-safe.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-blk-safe"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b05/pieces/cp-w01-blk-turr.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-blk-turr"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b05/pieces/cp-w01-blk-mat.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-blk-mat"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b06/pieces/cp-w01-cv-shelf.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-cv-shelf"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b06/pieces/cp-w01-cv-fridge.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-cv-fridge"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b06/pieces/cp-w01-cv-cash.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-cv-cash"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b06/pieces/cp-w01-cv-coffee.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-cv-coffee"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b06/pieces/cp-w01-cv-micro.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-cv-micro"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b06/pieces/cp-w01-cv-mag.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-cv-mag"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b06/pieces/cp-w01-cv-ice.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-cv-ice"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b06/pieces/cp-w01-cv-atm.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-cv-atm"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b06/pieces/cp-w01-cv-bask.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-cv-bask"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b06/pieces/cp-w01-cv-mat.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-cv-mat"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b07/pieces/cp-w01-fsh-rack.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-fsh-rack"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b07/pieces/cp-w01-fsh-mann.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-fsh-mann"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b07/pieces/cp-w01-fsh-shoe.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-fsh-shoe"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b07/pieces/cp-w01-fsh-visr.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-fsh-visr"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b07/pieces/cp-w01-fsh-mirr.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-fsh-mirr"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b07/pieces/cp-w01-fsh-tatt.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-fsh-tatt"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b07/pieces/cp-w01-fsh-hair.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-fsh-hair"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b07/pieces/cp-w01-fsh-bag.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-fsh-bag"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b07/pieces/cp-w01-fsh-cnt.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-fsh-cnt"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b07/pieces/cp-w01-fsh-catw.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-fsh-catw"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b08/pieces/cp-w01-apt-caps.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-apt-caps"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b08/pieces/cp-w01-apt-bed.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-apt-bed"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b08/pieces/cp-w01-apt-desk.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-apt-desk"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b08/pieces/cp-w01-apt-chair.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-apt-chair"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b08/pieces/cp-w01-apt-kitch.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-apt-kitch"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b08/pieces/cp-w01-apt-ward.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-apt-ward"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b08/pieces/cp-w01-apt-tv.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-apt-tv"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b08/pieces/cp-w01-apt-laund.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-apt-laund"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b08/pieces/cp-w01-apt-ac.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-apt-ac"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b08/pieces/cp-w01-apt-rug.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-apt-rug"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b09/pieces/cp-w01-aly-dump.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-aly-dump"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b09/pieces/cp-w01-aly-ac.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-aly-ac"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b09/pieces/cp-w01-aly-pipe.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-aly-pipe"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b09/pieces/cp-w01-aly-gen.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-aly-gen"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b09/pieces/cp-w01-aly-wire.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-aly-wire"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b09/pieces/cp-w01-aly-drum.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-aly-drum"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b09/pieces/cp-w01-aly-fence.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-aly-fence"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b09/pieces/cp-w01-aly-cart.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-aly-cart"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b09/pieces/cp-w01-aly-sign.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-aly-sign"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b09/pieces/cp-w01-aly-oil.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-aly-oil"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b10/pieces/cp-w01-rf-dish.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-rf-dish"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b10/pieces/cp-w01-rf-tower.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-rf-tower"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b10/pieces/cp-w01-rf-pad.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-rf-pad"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b10/pieces/cp-w01-rf-vent.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-rf-vent"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b10/pieces/cp-w01-rf-solar.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-rf-solar"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b10/pieces/cp-w01-rf-tank.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-rf-tank"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b10/pieces/cp-w01-rf-hydro.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-rf-hydro"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b10/pieces/cp-w01-rf-rail.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-rf-rail"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b10/pieces/cp-w01-rf-chill.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-rf-chill"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/cp01_b10/pieces/cp-w01-rf-hatch.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp01_neon_street_market_bar/cp-w01-rf-hatch"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b01/pieces/cp-w02-crp-desk.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-crp-desk"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b01/pieces/cp-w02-crp-gate.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-crp-gate"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b01/pieces/cp-w02-crp-logo.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-crp-logo"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b01/pieces/cp-w02-crp-exec.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-crp-exec"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b01/pieces/cp-w02-crp-conf.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-crp-conf"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b01/pieces/cp-w02-crp-sofa.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-crp-sofa"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b01/pieces/cp-w02-crp-tree.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-crp-tree"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b01/pieces/cp-w02-crp-scan.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-crp-scan"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b01/pieces/cp-w02-crp-elev.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-crp-elev"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b01/pieces/cp-w02-crp-inlay.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-crp-inlay"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b02/pieces/cp-w02-rip-chair.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-rip-chair"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b02/pieces/cp-w02-rip-tank.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-rip-tank"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b02/pieces/cp-w02-rip-mon.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-rip-mon"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b02/pieces/cp-w02-rip-cab.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-rip-cab"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b02/pieces/cp-w02-rip-tray.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-rip-tray"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b02/pieces/cp-w02-rip-scan.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-rip-scan"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b02/pieces/cp-w02-rip-desk.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-rip-desk"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b02/pieces/cp-w02-rip-bed.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-rip-bed"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b02/pieces/cp-w02-rip-bio.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-rip-bio"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b02/pieces/cp-w02-rip-mark.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-rip-mark"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b03/pieces/cp-w02-net-bath.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-net-bath"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b03/pieces/cp-w02-net-rig.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-net-rig"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b03/pieces/cp-w02-net-rack.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-net-rack"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b03/pieces/cp-w02-net-deck.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-net-deck"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b03/pieces/cp-w02-net-cool.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-net-cool"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b03/pieces/cp-w02-net-holo.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-net-holo"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b03/pieces/cp-w02-net-ups.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-net-ups"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b03/pieces/cp-w02-net-ant.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-net-ant"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b03/pieces/cp-w02-net-box.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-net-box"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b03/pieces/cp-w02-net-cbl.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-net-cbl"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b04/pieces/cp-w02-lab-core.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-lab-core"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b04/pieces/cp-w02-lab-arm.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-lab-arm"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b04/pieces/cp-w02-lab-drone.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-lab-drone"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b04/pieces/cp-w02-lab-chem.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-lab-chem"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b04/pieces/cp-w02-lab-hood.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-lab-hood"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b04/pieces/cp-w02-lab-cryo.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-lab-cryo"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b04/pieces/cp-w02-lab-wall.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-lab-wall"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b04/pieces/cp-w02-lab-suit.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-lab-suit"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b04/pieces/cp-w02-lab-cart.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-lab-cart"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b04/pieces/cp-w02-lab-pad.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-lab-pad"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b05/pieces/cp-w02-pol-desk.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-pol-desk"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b05/pieces/cp-w02-pol-board.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-pol-board"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b05/pieces/cp-w02-pol-int.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-pol-int"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b05/pieces/cp-w02-pol-cell.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-pol-cell"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b05/pieces/cp-w02-pol-cot.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-pol-cot"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b05/pieces/cp-w02-pol-arm.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-pol-arm"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b05/pieces/cp-w02-pol-mug.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-pol-mug"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b05/pieces/cp-w02-pol-evid.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-pol-evid"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b05/pieces/cp-w02-pol-bar.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-pol-bar"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b05/pieces/cp-w02-pol-seal.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-pol-seal"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b06/pieces/cp-w02-med-news.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-med-news"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b06/pieces/cp-w02-med-cam.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-med-cam"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b06/pieces/cp-w02-med-mix.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-med-mix"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b06/pieces/cp-w02-med-stage.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-med-stage"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b06/pieces/cp-w02-med-light.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-med-light"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b06/pieces/cp-w02-med-mic.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-med-mic"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b06/pieces/cp-w02-med-green.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-med-green"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b06/pieces/cp-w02-med-rack.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-med-rack"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b06/pieces/cp-w02-med-van.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-med-van"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b06/pieces/cp-w02-med-mark.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-med-mark"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b07/pieces/cp-w02-gym-ring.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-gym-ring"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b07/pieces/cp-w02-gym-bag.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-gym-bag"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b07/pieces/cp-w02-gym-bot.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-gym-bot"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b07/pieces/cp-w02-gym-kat.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-gym-kat"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b07/pieces/cp-w02-gym-tread.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-gym-tread"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b07/pieces/cp-w02-gym-wt.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-gym-wt"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b07/pieces/cp-w02-gym-lock.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-gym-lock"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b07/pieces/cp-w02-gym-score.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-gym-score"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b07/pieces/cp-w02-gym-water.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-gym-water"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b07/pieces/cp-w02-gym-mat.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-gym-mat"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b08/pieces/cp-w02-neo-gate.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-neo-gate"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b08/pieces/cp-w02-neo-lant.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-neo-lant"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b08/pieces/cp-w02-neo-alt.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-neo-alt"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b08/pieces/cp-w02-neo-lion.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-neo-lion"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b08/pieces/cp-w02-neo-tea.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-neo-tea"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b08/pieces/cp-w02-neo-herb.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-neo-herb"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b08/pieces/cp-w02-neo-bons.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-neo-bons"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b08/pieces/cp-w02-neo-kiosk.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-neo-kiosk"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b08/pieces/cp-w02-neo-scr.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-neo-scr"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b08/pieces/cp-w02-neo-tile.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-neo-tile"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b09/pieces/cp-w02-lux-sofa.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-lux-sofa"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b09/pieces/cp-w02-lux-bar.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-lux-bar"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b09/pieces/cp-w02-lux-bed.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-lux-bed"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b09/pieces/cp-w02-lux-bath.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-lux-bath"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b09/pieces/cp-w02-lux-aqua.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-lux-aqua"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b09/pieces/cp-w02-lux-art.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-lux-art"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b09/pieces/cp-w02-lux-piano.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-lux-piano"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b09/pieces/cp-w02-lux-fire.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-lux-fire"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b09/pieces/cp-w02-lux-lamp.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-lux-lamp"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b09/pieces/cp-w02-lux-rug.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-lux-rug"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b10/pieces/cp-w02-pwr-chg.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-pwr-chg"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b10/pieces/cp-w02-pwr-xfrm.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-pwr-xfrm"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b10/pieces/cp-w02-pwr-batt.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-pwr-batt"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b10/pieces/cp-w02-pwr-hub.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-pwr-hub"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b10/pieces/cp-w02-pwr-ctrl.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-pwr-ctrl"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b10/pieces/cp-w02-pwr-cool.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-pwr-cool"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b10/pieces/cp-w02-pwr-reel.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-pwr-reel"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b10/pieces/cp-w02-pwr-sign.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-pwr-sign"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b10/pieces/cp-w02-pwr-cage.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-pwr-cage"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/cp02_b10/pieces/cp-w02-pwr-grd.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp02_corp_clinic_netrunner/cp-w02-pwr-grd"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b01/pieces/cp-w03-veh-sport.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-veh-sport"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b01/pieces/cp-w03-veh-spin.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-veh-spin"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b01/pieces/cp-w03-veh-bike.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-veh-bike"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b01/pieces/cp-w03-veh-taxi.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-veh-taxi"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b01/pieces/cp-w03-veh-van.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-veh-van"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b01/pieces/cp-w03-veh-truck.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-veh-truck"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b01/pieces/cp-w03-veh-scoot.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-veh-scoot"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b01/pieces/cp-w03-veh-amb.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-veh-amb"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b01/pieces/cp-w03-veh-fork.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-veh-fork"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b01/pieces/cp-w03-veh-park.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-veh-park"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b02/pieces/cp-w03-trn-gate.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-trn-gate"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b02/pieces/cp-w03-trn-tkt.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-trn-tkt"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b02/pieces/cp-w03-trn-scr.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-trn-scr"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b02/pieces/cp-w03-trn-bnch.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-trn-bnch"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b02/pieces/cp-w03-trn-sign.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-trn-sign"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b02/pieces/cp-w03-trn-map.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-trn-map"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b02/pieces/cp-w03-trn-sos.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-trn-sos"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b02/pieces/cp-w03-trn-car.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-trn-car"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b02/pieces/cp-w03-trn-lock.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-trn-lock"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b02/pieces/cp-w03-trn-line.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-trn-line"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b03/pieces/cp-w03-gar-lift.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-gar-lift"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b03/pieces/cp-w03-gar-tool.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-gar-tool"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b03/pieces/cp-w03-gar-eng.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-gar-eng"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b03/pieces/cp-w03-gar-tire.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-gar-tire"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b03/pieces/cp-w03-gar-diag.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-gar-diag"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b03/pieces/cp-w03-gar-weld.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-gar-weld"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b03/pieces/cp-w03-gar-work.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-gar-work"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b03/pieces/cp-w03-gar-comp.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-gar-comp"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b03/pieces/cp-w03-gar-oil.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-gar-oil"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b03/pieces/cp-w03-gar-pit.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-gar-pit"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b04/pieces/cp-w03-slm-shack.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-slm-shack"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b04/pieces/cp-w03-slm-fire.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-slm-fire"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b04/pieces/cp-w03-slm-water.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-slm-water"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b04/pieces/cp-w03-slm-scrap.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-slm-scrap"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b04/pieces/cp-w03-slm-bed.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-slm-bed"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b04/pieces/cp-w03-slm-wash.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-slm-wash"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b04/pieces/cp-w03-slm-stove.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-slm-stove"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b04/pieces/cp-w03-slm-dish.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-slm-dish"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b04/pieces/cp-w03-slm-bar.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-slm-bar"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b04/pieces/cp-w03-slm-plank.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-slm-plank"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b05/pieces/cp-w03-prt-cnt-b.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-prt-cnt-b"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b05/pieces/cp-w03-prt-cnt-o.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-prt-cnt-o"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b05/pieces/cp-w03-prt-pal.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-prt-pal"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b05/pieces/cp-w03-prt-gate.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-prt-gate"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b05/pieces/cp-w03-prt-booth.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-prt-booth"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b05/pieces/cp-w03-prt-rack.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-prt-rack"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b05/pieces/cp-w03-prt-conv.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-prt-conv"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b05/pieces/cp-w03-prt-scale.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-prt-scale"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b05/pieces/cp-w03-prt-light.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-prt-light"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b05/pieces/cp-w03-prt-lane.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-prt-lane"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b06/pieces/cp-w03-sew-valve.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-sew-valve"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b06/pieces/cp-w03-sew-pump.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-sew-pump"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b06/pieces/cp-w03-sew-walk.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-sew-walk"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b06/pieces/cp-w03-sew-slime.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-sew-slime"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b06/pieces/cp-w03-sew-box.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-sew-box"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b06/pieces/cp-w03-sew-lad.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-sew-lad"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b06/pieces/cp-w03-sew-filt.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-sew-filt"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b06/pieces/cp-w03-sew-gril.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-sew-gril"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b06/pieces/cp-w03-sew-camp.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-sew-camp"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b06/pieces/cp-w03-sew-man.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-sew-man"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b07/pieces/cp-w03-prk-fnt.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-prk-fnt"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b07/pieces/cp-w03-prk-tree.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-prk-tree"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b07/pieces/cp-w03-prk-holo.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-prk-holo"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b07/pieces/cp-w03-prk-bnch.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-prk-bnch"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b07/pieces/cp-w03-prk-perg.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-prk-perg"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b07/pieces/cp-w03-prk-bike.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-prk-bike"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b07/pieces/cp-w03-prk-flow.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-prk-flow"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b07/pieces/cp-w03-prk-info.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-prk-info"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b07/pieces/cp-w03-prk-drink.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-prk-drink"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b07/pieces/cp-w03-prk-path.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-prk-path"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b08/pieces/cp-w03-bot-crad.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-bot-crad"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b08/pieces/cp-w03-bot-pet.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-bot-pet"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b08/pieces/cp-w03-bot-part.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-bot-part"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b08/pieces/cp-w03-bot-bnch.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-bot-bnch"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b08/pieces/cp-w03-bot-3d.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-bot-3d"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b08/pieces/cp-w03-bot-chg.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-bot-chg"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b08/pieces/cp-w03-bot-head.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-bot-head"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b08/pieces/cp-w03-bot-arm.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-bot-arm"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b08/pieces/cp-w03-bot-cell.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-bot-cell"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b08/pieces/cp-w03-bot-grid.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-bot-grid"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b09/pieces/cp-w03-cas-roul.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-cas-roul"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b09/pieces/cp-w03-cas-card.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-cas-card"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b09/pieces/cp-w03-cas-slot.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-cas-slot"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b09/pieces/cp-w03-cas-cage.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-cas-cage"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b09/pieces/cp-w03-cas-bet.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-cas-bet"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b09/pieces/cp-w03-cas-bar.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-cas-bar"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b09/pieces/cp-w03-cas-chip.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-cas-chip"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b09/pieces/cp-w03-cas-rope.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-cas-rope"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b09/pieces/cp-w03-cas-scr.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-cas-scr"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b09/pieces/cp-w03-cas-rug.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-cas-rug"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b10/pieces/cp-w03-con-excv.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-con-excv"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b10/pieces/cp-w03-con-scaf.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-con-scaf"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b10/pieces/cp-w03-con-barr.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-con-barr"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b10/pieces/cp-w03-con-cone.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-con-cone"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b10/pieces/cp-w03-con-beam.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-con-beam"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b10/pieces/cp-w03-con-mix.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-con-mix"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b10/pieces/cp-w03-con-box.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-con-box"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b10/pieces/cp-w03-con-sign.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-con-sign"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b10/pieces/cp-w03-con-pipe.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-con-pipe"
+    },
+    {
+      "png": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/cp03_b10/pieces/cp-w03-con-plate.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "label": "cyberpunk_city/world_objects/cp03_slum_transit_vehicles/cp-w03-con-plate"
+    }
+  ]
+}
