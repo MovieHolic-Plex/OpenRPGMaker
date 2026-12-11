@@ -1,0 +1,3364 @@
+{
+  "packId": "world-obj-pirate-isles-pi02",
+  "title": "해적 군도 PI02 — 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 해적 군도 RPG objects (해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글, 100 sprites)",
+  "description": "해적 군도 PI02 (해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "pirate_isles",
+    "해적 군도",
+    "pi02",
+    "3/4",
+    "object-gen-v2",
+    "해적",
+    "군도",
+    "열대",
+    "라군",
+    "야자수",
+    "난파선",
+    "야영지"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/pirate-isles.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "pi-w02-flr-plm",
+      "name": "코코넛 매달린 굽은 열대 대형 야자나무",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "코코넛 매달린 굽은 열대 대형 야자나무 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Curved ringed-trunk tropical coconut palm tree crowned with irregular arching multi-frond jagged leaf clusters and coconuts.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "코코넛 매달린 굽은 열대 대형 야자나무"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-flr-pl2",
+      "name": "쌍둥이 줄기 해변 백사장 2그루 야자수",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "쌍둥이 줄기 해변 백사장 2그루 야자수 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Twin leaning beach palm trees with layered serrated palm frond plumes and flared sandy roots.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "쌍둥이 줄기 해변 백사장 2그루 야자수"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-flr-ban",
+      "name": "노란 바나나 송이 열린 열대 바나나나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "노란 바나나 송이 열린 열대 바나나나무 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Lush tropical banana tree with broad split notched emerald leaves and a hanging golden banana bunch.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "노란 바나나 송이 열린 열대 바나나나무"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-flr-mng",
+      "name": "공기뿌리 얽힌 해안 늪지 맹그로브 나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "공기뿌리 얽힌 해안 늪지 맹그로브 나무 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Tangled stilt-rooted coastal mangrove tree crowned with irregular multi-lobed dark-green leafy clusters.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "공기뿌리 얽힌 해안 늪지 맹그로브 나무"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-flr-bny",
+      "name": "기근 늘어진 울창한 정글 거대 반얀나무",
+      "w": 5,
+      "h": 5,
+      "type": "prop",
+      "description": "기근 늘어진 울창한 정글 거대 반얀나무 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Ancient island jungle banyan tree with cascading aerial roots and dense multi-tiered irregular foliage canopy.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "기근 늘어진 울창한 정글 거대 반얀나무"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-flr-frn",
+      "name": "울창한 열대 정글 대형 고사리 양치 덤불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "울창한 열대 정글 대형 고사리 양치 덤불 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Spread of serrated arching emerald tropical jungle fern fronds radiating from a mossy crown.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "울창한 열대 정글 대형 고사리 양치 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-flr-hib",
+      "name": "붉은 히비스커스 만개한 열대 관목 덤불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 히비스커스 만개한 열대 관목 덤불 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Irregular multi-lobed tropical hibiscus shrub dotted with vivid crimson-and-gold blossoms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "붉은 히비스커스 만개한 열대 관목 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-flr-bmb",
+      "name": "마디 선명한 열대 섬 대나무 숲 군락",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "마디 선명한 열대 섬 대나무 숲 군락 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Cluster of slender segmented jade bamboo stalks topped with jagged feathery leaf sprays.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "마디 선명한 열대 섬 대나무 숲 군락"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-flr-mns",
+      "name": "구멍 뚫린 잎 무성한 몬스테라 정글 화초",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "구멍 뚫린 잎 무성한 몬스테라 정글 화초 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Lush tropical monstera plant cluster with split glossy heart-shaped jungle leaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "구멍 뚫린 잎 무성한 몬스테라 정글 화초"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-flr-frd",
+      "name": "백사장 위 떨어진 마른 야자잎·코코넛",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "백사장 위 떨어진 마른 야자잎·코코넛 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Flat scatter of fallen sun-dried palm fronds and split brown coconut husks on beach sand.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "백사장 위 떨어진 마른 야자잎·코코넛"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-bch-crl",
+      "name": "분홍·주황 사슴뿔 산호초 얕은 라군 군락",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "분홍·주황 사슴뿔 산호초 얕은 라군 군락 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Vibrant shallow-water reef cluster of branching pink staghorn coral, orange brain coral, and turquoise sea anemones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "분홍·주황 사슴뿔 산호초 얕은 라군 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-bch-rck",
+      "name": "따개비·이끼 붙은 해안 현무암 바위 덩어리",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "따개비·이끼 붙은 해안 현무암 바위 덩어리 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Weathered volcanic coastal outcrop boulder encrusted with pale barnacles and wet sea moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "따개비·이끼 붙은 해안 현무암 바위 덩어리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-bch-arc",
+      "name": "파도에 깎인 천연 해안 바위 아치 기둥",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "파도에 깎인 천연 해안 바위 아치 기둥 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Wave-carved natural sandstone coastal sea-arch rock formation draped with emerald sea vines.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "파도에 깎인 천연 해안 바위 아치 기둥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-bch-clm",
+      "name": "진주 품고 입 벌린 열대 대왕조개",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "진주 품고 입 벌린 열대 대왕조개 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Oversized fluted giant reef clam resting open to reveal turquoise mantle and a gleaming white pearl.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "진주 품고 입 벌린 열대 대왕조개"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-bch-drf",
+      "name": "파도에 밀려온 하얗게 바랜 거대 유목 통나무",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "파도에 밀려온 하얗게 바랜 거대 유목 통나무 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Sun-bleached gnarled coastal driftwood log half-buried in warm golden sand with perched crab.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "파도에 밀려온 하얗게 바랜 거대 유목 통나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-bch-tid",
+      "name": "해초·소라게 노니는 해변 조수 웅덩이 바위",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "해초·소라게 노니는 해변 조수 웅덩이 바위 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Flat rocky coastal tidepool basin holding clear turquoise seawater, red starfish, and hermit crab.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "해초·소라게 노니는 해변 조수 웅덩이 바위"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-bch-tlt",
+      "name": "모래톱 위 둥지 튼 바다거북 알 구덩이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "모래톱 위 둥지 튼 바다거북 알 구덩이 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Shallow scooped beach sand nest holding white sea-turtle eggs beside flipper tracks.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "모래톱 위 둥지 튼 바다거북 알 구덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-bch-str",
+      "name": "모래사장 위 불가사리·소라껍데기 산포",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "모래사장 위 불가사리·소라껍데기 산포 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Flat beach scatter of orange starfish, pink conch shells, and spiral sand dollars.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "모래사장 위 불가사리·소라껍데기 산포"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-bch-snd",
+      "name": "해적들이 쌓아둔 백사장 대형 모래성 장식",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "해적들이 쌓아둔 백사장 대형 모래성 장식 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Playful turreted beach sandcastle decorated with tiny scallop shells and a paper skull flag.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "해적들이 쌓아둔 백사장 대형 모래성 장식"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-bch-fpt",
+      "name": "백사장 보물쪽으로 이어진 해적 발자국·X표시",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "백사장 보물쪽으로 이어진 해적 발자국·X표시 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Flat sandy footprints leading directly to a bold red driftwood-marked treasure X on beach.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "백사장 보물쪽으로 이어진 해적 발자국·X표시"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-wrk-bow",
+      "name": "모래에 절반 파묻힌 난파 범선 뱃머리 선체",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "모래에 절반 파묻힌 난파 범선 뱃머리 선체 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Broken barnacle-encrusted wooden galleon bow shipwreck half-buried in beach sand with snapped bowsprit.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "모래에 절반 파묻힌 난파 범선 뱃머리 선체"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-wrk-rib",
+      "name": "갈비뼈처럼 솟은 썩은 난파선 목재 늑골 잔해",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "갈비뼈처럼 솟은 썩은 난파선 목재 늑골 잔해 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Curved skeletal oak shipwreck hull ribs jutting out of wet coastal sand draped in kelp.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "갈비뼈처럼 솟은 썩은 난파선 목재 늑골 잔해"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-wrk-mst",
+      "name": "찢어진 돛 얽힌 쓰러진 난파선 돛대 기둥",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "찢어진 돛 얽힌 쓰러진 난파선 돛대 기둥 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Splintered fallen ship mainmast spar tangled with ragged cream sailcloth and rusted rigging.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "찢어진 돛 얽힌 쓰러진 난파선 돛대 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-wrk-whl",
+      "name": "모래에 비스듬히 꽂힌 깨진 난파선 조타륜",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "모래에 비스듬히 꽂힌 깨진 난파선 조타륜 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Half-submerged fractured wooden ship steering wheel encrusted with green seaweed and barnacles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "모래에 비스듬히 꽂힌 깨진 난파선 조타륜"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-wrk-can",
+      "name": "산호 뒤덮인 해변 난파선 녹슨 대포 잔해",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "산호 뒤덮인 해변 난파선 녹슨 대포 잔해 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Corroded green-patina bronze ship cannon half-sunk in tidal sand amid splintered carriage wheels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "산호 뒤덮인 해변 난파선 녹슨 대포 잔해"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-wrk-box",
+      "name": "파도에 떠밀려온 부서진 해적 보급상자·럼병",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "파도에 떠밀려온 부서진 해적 보급상자·럼병 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Waterlogged split shipwreck crate spilling green glass rum bottles, soggy charts, and gold coins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "파도에 떠밀려온 부서진 해적 보급상자·럼병"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-wrk-anc",
+      "name": "해초 감긴 거대 난파선 녹슨 철닻 잔해",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "해초 감긴 거대 난파선 녹슨 철닻 잔해 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Monumental rusted iron galleon anchor embedded diagonally into beach rocks with trailing kelp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "해초 감긴 거대 난파선 녹슨 철닻 잔해"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-wrk-fig",
+      "name": "파도에 깎여 모래에 누운 난파선 해골 선수상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "파도에 깎여 모래에 누운 난파선 해골 선수상 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Weathered carved wooden pirate-queen figurehead washed ashore half-buried in tide sand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "파도에 깎여 모래에 누운 난파선 해골 선수상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-wrk-row",
+      "name": "밑창 깨진 채 뒤집힌 난파선 구명정 보트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "밑창 깨진 채 뒤집힌 난파선 구명정 보트 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Capsized splintered ship lifeboat resting upside-down on beach with cracked ribs and barnacles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "밑창 깨진 채 뒤집힌 난파선 구명정 보트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-wrk-plk",
+      "name": "해변에 흩어진 부서진 선체 판자·쇠못 잔해",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "해변에 흩어진 부서진 선체 판자·쇠못 잔해 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Flat scatter of waterlogged broken ship hull planks, rusted iron nails, and frayed rope on sand.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "해변에 흩어진 부서진 선체 판자·쇠못 잔해"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-cmp-tnt",
+      "name": "찢어진 돛 천으로 친 해적 은신처 야영 천막",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "찢어진 돛 천으로 친 해적 은신처 야영 천막 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Makeshift pirate castaway camp tent rigged from patched cream ship sails, lashed oars, and rope stakes.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "찢어진 돛 천으로 친 해적 은신처 야영 천막"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-cmp-fir",
+      "name": "생선·게 굽는 해변 돌둘레 모닥불 화덕",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "생선·게 굽는 해변 돌둘레 모닥불 화덕 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Ring of beach stones crackling with warm driftwood campfire flames roasting skewered fish on sticks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "생선·게 굽는 해변 돌둘레 모닥불 화덕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-cmp-hmk",
+      "name": "두 말뚝 사이 매단 줄무늬 해변 야영 해먹",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "두 말뚝 사이 매단 줄무늬 해변 야영 해먹 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Relaxed turquoise-and-cream striped woven cloth hammock slung between twin driftwood camp posts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "두 말뚝 사이 매단 줄무늬 해변 야영 해먹"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-cmp-log",
+      "name": "모닥불 둘러싼 유목 통나무 야영 걸상",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "모닥불 둘러싼 유목 통나무 야영 걸상 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Smooth sun-bleached driftwood log camp bench notched to seat pirates around a beach fire.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "모닥불 둘러싼 유목 통나무 야영 걸상"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-cmp-dig",
+      "name": "파헤친 모래 구덩이 속 반쯤 드러난 보물상자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "파헤친 모래 구덩이 속 반쯤 드러난 보물상자 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Freshly dug sandy treasure pit revealing the brass corner of a buried chest beside an iron shovel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "파헤친 모래 구덩이 속 반쯤 드러난 보물상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-cmp-wat",
+      "name": "빗물 모으는 야자잎 깔때기·오크 식수통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "빗물 모으는 야자잎 깔때기·오크 식수통 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Castaway rainwater catchment barrel topped with angled palm-frond funnel and wooden ladle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "빗물 모으는 야자잎 깔때기·오크 식수통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-cmp-tbl",
+      "name": "뒤집힌 럼주통 위 보물지도 펼친 야영 탁자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "뒤집힌 럼주통 위 보물지도 펼친 야영 탁자 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Improvised pirate camp barrel table weighted with a cutlass, spyglass, and candle over a treasure map.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "뒤집힌 럼주통 위 보물지도 펼친 야영 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-cmp-trc",
+      "name": "해골 장식 꽂은 해변 야영지 대나무 횃불",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "해골 장식 꽂은 해변 야영지 대나무 횃불 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Tall lashed bamboo island camp tiki torch blazing bright amber flame below a small bone charm.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "해골 장식 꽂은 해변 야영지 대나무 횃불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-cmp-sig",
+      "name": "구조·신호용 연기 자욱한 해변 봉화대 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "구조·신호용 연기 자욱한 해변 봉화대 더미 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Stacked timber-and-palm-frond coastal signal pyre smoldering with glowing red embers and pale smoke.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "구조·신호용 연기 자욱한 해변 봉화대 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-cmp-rug",
+      "name": "해변 모래 위 깐 해적 천막 직조 돗자리",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "해변 모래 위 깐 해적 천막 직조 돗자리 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Flat woven reed-and-crimson-stripe island camp floor mat spread over beach sand.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "해변 모래 위 깐 해적 천막 직조 돗자리"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-tki-tot",
+      "name": "형형색색 조각된 3단 열대 섬 티키 토템 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "형형색색 조각된 3단 열대 섬 티키 토템 기둥 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Tall carved dark-wood island tiki totem pole painted with turquoise, crimson, and gold spirit masks.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "형형색색 조각된 3단 열대 섬 티키 토템 기둥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-tki-st",
+      "name": "이끼·덩굴 감긴 고대 정글 거대 석조 두상",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "이끼·덩굴 감긴 고대 정글 거대 석조 두상 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Monumental weathered volcanic-stone island head monolith draped with emerald jungle vines and moss.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "이끼·덩굴 감긴 고대 정글 거대 석조 두상"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-tki-alt",
+      "name": "황금 성배·흑요석 놓인 정글 계단식 석조 제단",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "황금 성배·흑요석 놓인 정글 계단식 석조 제단 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Moss-covered carved sandstone island temple altar set with golden offering bowl and glowing emerald idol.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "황금 성배·흑요석 놓인 정글 계단식 석조 제단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-tki-brz",
+      "name": "청록 불꽃 타오르는 고대 신전 석조 화로",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "청록 불꽃 타오르는 고대 신전 석조 화로 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Carved volcanic-stone jungle temple fire bowl burning bright mystical turquoise flames.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "청록 불꽃 타오르는 고대 신전 석조 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-tki-arc",
+      "name": "뱀·태양 문양 조각된 정글 폐허 석조 아치문",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "뱀·태양 문양 조각된 정글 폐허 석조 아치문 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Crumbling ancient jungle stone temple gateway arch engraved with sun glyphs and dangling roots.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "뱀·태양 문양 조각된 정글 폐허 석조 아치문"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-tki-drm",
+      "name": "가죽 씌운 원주민 의식용 대형 통나무 북",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "가죽 씌운 원주민 의식용 대형 통나무 북 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Pair of carved ceremonial hollowed-log island drums with stretched hide heads and wooden beaters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "가죽 씌운 원주민 의식용 대형 통나무 북"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-tki-msk",
+      "name": "깃털·조개 장식 벽걸이 부족 의식 가면",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "깃털·조개 장식 벽걸이 부족 의식 가면 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Ornate painted wooden island spirit mask crowned with bright macaw feathers and cowrie shells.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "깃털·조개 장식 벽걸이 부족 의식 가면"
+      ],
+      "block": []
+    },
+    {
+      "id": "pi-w02-tki-plt",
+      "name": "부서진 정글 신전 덩굴 얽힌 석조 기둥 잔해",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "부서진 정글 신전 덩굴 얽힌 석조 기둥 잔해 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Fractured fluted sandstone jungle ruin column wrapped in flowering vines and golden moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "부서진 정글 신전 덩굴 얽힌 석조 기둥 잔해"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-tki-idl",
+      "name": "황금 원숭이·태양 신상 안치된 석조 좌대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황금 원숭이·태양 신상 안치된 석조 좌대 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Stepped mossy jungle pedestal displaying a gleaming solid-gold sun-monkey treasure idol.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "황금 원숭이·태양 신상 안치된 석조 좌대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-tki-glp",
+      "name": "정글 신전 바닥에 새겨진 고대 태양 원형 부조",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "정글 신전 바닥에 새겨진 고대 태양 원형 부조 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Flat carved mossy-stone ancient island sun-calendar circular floor relief slab.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "정글 신전 바닥에 새겨진 고대 태양 원형 부조"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-cav-hord",
+      "name": "금화·보석·왕관 수북이 쌓인 거대 해적 보물산",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "금화·보석·왕관 수북이 쌓인 거대 해적 보물산 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Gleaming mountain of gold doubloons, ruby goblets, jeweled crowns, and spilled chests in a treasure cave.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "금화·보석·왕관 수북이 쌓인 거대 해적 보물산"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-cav-skl",
+      "name": "해적 모자 쓴 보물 지키는 해골 선원 유해",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "해적 모자 쓴 보물 지키는 해골 선원 유해 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Seated bleached pirate skeleton wearing a tattered tricorn hat clutching a rusty cutlass and treasure map.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "해적 모자 쓴 보물 지키는 해골 선원 유해"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-cav-stl",
+      "name": "물방울 맺힌 석회암 해식동굴 석순 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "물방울 맺힌 석회암 해식동굴 석순 기둥 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Layered wet limestone sea-cave stalagmite rock spire glistening with turquoise mineral streaks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "물방울 맺힌 석회암 해식동굴 석순 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-cav-chs",
+      "name": "사슬로 봉인된 저주받은 청록빛 보물 궤짝",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "사슬로 봉인된 저주받은 청록빛 보물 궤짝 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Dark iron-bound cursed pirate treasure chest wrapped in heavy chains oozing eerie glowing cyan mist.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "사슬로 봉인된 저주받은 청록빛 보물 궤짝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-cav-crt",
+      "name": "금괴·보석 가득 실은 동굴 궤도 광산 수레",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "금괴·보석 가득 실은 동굴 궤도 광산 수레 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Rusted iron-wheeled cave smuggling minecart heaped high with gleaming gold bars and emerald gems.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "금괴·보석 가득 실은 동굴 궤도 광산 수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-cav-cry",
+      "name": "푸른빛 발광하는 해식동굴 거대 수정 군락",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "푸른빛 발광하는 해식동굴 거대 수정 군락 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Jagged cluster of luminous translucent turquoise sea-cave crystals sprouting from dark basalt.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "푸른빛 발광하는 해식동굴 거대 수정 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-cav-lan",
+      "name": "동굴 벽에 박힌 철제 갈고리 횃불·랜턴",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "동굴 벽에 박힌 철제 갈고리 횃불·랜턴 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Iron piton driven into cave stone holding a warm flickering glass smugglers lantern.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "동굴 벽에 박힌 철제 갈고리 횃불·랜턴"
+      ],
+      "block": []
+    },
+    {
+      "id": "pi-w02-cav-bar",
+      "name": "밀수 럼주·화약 숨겨둔 동굴 밧줄 그물망",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "밀수 럼주·화약 숨겨둔 동굴 밧줄 그물망 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Hidden smuggler cavern stash of rum barrels and spice crates concealed under knotted canvas netting.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "밀수 럼주·화약 숨겨둔 동굴 밧줄 그물망"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-cav-bon",
+      "name": "동굴 바닥에 흩어진 낡은 금화·해골·칼 조각",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "동굴 바닥에 흩어진 낡은 금화·해골·칼 조각 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Flat cave-floor scatter of scattered gold coins, broken blade hilt, and small sun-bleached bones.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "동굴 바닥에 흩어진 낡은 금화·해골·칼 조각"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-cav-pdl",
+      "name": "동굴 바닥 빛나는 발광 플랑크톤 해수 웅덩이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "동굴 바닥 빛나는 발광 플랑크톤 해수 웅덩이 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Flat shallow sea-cave saltwater puddle glowing softly with bioluminescent cyan flecks.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "동굴 바닥 빛나는 발광 플랑크톤 해수 웅덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-ghs-org",
+      "name": "해골 장식·청록빛 뿜는 유령선장 파이프오르간",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "해골 장식·청록빛 뿜는 유령선장 파이프오르간 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Barnacle-encrusted gothic ghost-ship pipe organ with ivory keys, brass pipes, and eerie cyan spectral glow.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "해골 장식·청록빛 뿜는 유령선장 파이프오르간"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-ghs-thr",
+      "name": "산호·해골 조각된 저주받은 선장 옥좌",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "산호·해골 조각된 저주받은 선장 옥좌 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Sinister dark-timber ghost-captain throne overgrown with pale barnacles, coral horns, and glowing eyes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "산호·해골 조각된 저주받은 선장 옥좌"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-ghs-lnt",
+      "name": "푸른 도깨비불 타오르는 유령선 철제 등불대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "푸른 도깨비불 타오르는 유령선 철제 등불대 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Rusted iron ghost-ship deck lamp post radiating vivid spectral turquoise ghostly flame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "푸른 도깨비불 타오르는 유령선 철제 등불대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-ghs-can",
+      "name": "해초 뒤덮인 유령선 저주 대포",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "해초 뒤덮인 유령선 저주 대포 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Barnacle-armored blackened ghost galleon cannon venting glowing cyan ectoplasmic muzzle smoke.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "해초 뒤덮인 유령선 저주 대포"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-ghs-tbl",
+      "name": "유령 만찬 은식기·녹색 촛불 놓인 선실 탁자",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "유령 만찬 은식기·녹색 촛불 놓인 선실 탁자 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Cobweb-draped cursed ship dining table set with tarnished silver goblets and spectral turquoise candles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "유령 만찬 은식기·녹색 촛불 놓인 선실 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-ghs-flg",
+      "name": "해초 늘어진 찢어진 유령선 해골 깃발대",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "해초 늘어진 찢어진 유령선 해골 깃발대 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Splintered black-wood ghost mast flying a glowing-eyed ragged spectral pirate banner.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "해초 늘어진 찢어진 유령선 해골 깃발대"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-ghs-bel",
+      "name": "녹슨 사슬에 묶인 저주받은 유령선 종루",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "녹슨 사슬에 묶인 저주받은 유령선 종루 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Cracked verdigris-patina bronze ghost ship bell wrapped in seaweed and faint cyan mist.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "녹슨 사슬에 묶인 저주받은 유령선 종루"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-ghs-mir",
+      "name": "청록 안개 일렁이는 금테 저주받은 선실 거울",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "청록 안개 일렁이는 금테 저주받은 선실 거울 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Tarnished gold-framed ghost captain cabin mirror swirling with eerie luminous cyan spectral ripples.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "청록 안개 일렁이는 금테 저주받은 선실 거울"
+      ],
+      "block": []
+    },
+    {
+      "id": "pi-w02-ghs-hrg",
+      "name": "청록빛 모래 흐르는 대형 해골 저주 모래시계",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "청록빛 모래 흐르는 대형 해골 저주 모래시계 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Ornate dark-iron and bone nautical hourglass pouring glowing spectral turquoise sand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "청록빛 모래 흐르는 대형 해골 저주 모래시계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-ghs-mst",
+      "name": "갑판 위 피어오르는 저주받은 청록 안개 마법진",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "갑판 위 피어오르는 저주받은 청록 안개 마법진 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Flat glowing cyan spectral compass-sigil mist patch creeping across dark ship deck planks.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "갑판 위 피어오르는 저주받은 청록 안개 마법진"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-vol-vnt",
+      "name": "붉은 마그마 끓는 열대 화산 소형 용암 분출구",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "붉은 마그마 끓는 열대 화산 소형 용암 분출구 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Craggy dark-basalt island volcanic vent cone glowing molten orange-red lava in its crater rim.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "붉은 마그마 끓는 열대 화산 소형 용암 분출구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-vol-obs",
+      "name": "날카롭게 솟은 화산섬 흑요석 바위 첨탑",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "날카롭게 솟은 화산섬 흑요석 바위 첨탑 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Jagged glossy obsidian volcanic rock spire catching sharp cyan-and-slate mineral specular highlights.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "날카롭게 솟은 화산섬 흑요석 바위 첨탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-vol-gey",
+      "name": "뜨거운 수증기 뿜는 화산섬 유황 간헐천 웅덩이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "뜨거운 수증기 뿜는 화산섬 유황 간헐천 웅덩이 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Sulfur-rimmed volcanic island hot spring pool bubbling cyan-white mineral water and rising steam.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "뜨거운 수증기 뿜는 화산섬 유황 간헐천 웅덩이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-vol-brg",
+      "name": "용암 골짜기 건너는 쇠사슬·판자 화산 현수교",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "용암 골짜기 건너는 쇠사슬·판자 화산 현수교 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Scorched wooden plank suspension footbridge hung on heavy iron chains over volcanic fissure.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "용암 골짜기 건너는 쇠사슬·판자 화산 현수교"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-vol-crn",
+      "name": "화산암 깎아 만든 불의 신전 해골 화로 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "화산암 깎아 만든 불의 신전 해골 화로 기둥 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Carved basalt island volcano temple pillar crowned with a roaring molten fire basin.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "화산암 깎아 만든 불의 신전 해골 화로 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-vol-chr",
+      "name": "화산재 뒤덮인 검게 탄 정글 고사목 그루터기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "화산재 뒤덮인 검게 탄 정글 고사목 그루터기 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Charred twisted black volcanic deadwood tree stump with glowing ember cracks at its roots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "화산재 뒤덮인 검게 탄 정글 고사목 그루터기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-vol-fms",
+      "name": "노란 유황 결정 솟은 화산 가스 분기공 바위",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "노란 유황 결정 솟은 화산 가스 분기공 바위 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Basalt volcanic fumarole mound crusted with bright golden sulfur crystals venting pale gas.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "노란 유황 결정 솟은 화산 가스 분기공 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-vol-cag",
+      "name": "화산 광석 캐던 해적 광부의 곡괭이·수레",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "화산 광석 캐던 해적 광부의 곡괭이·수레 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Scorched wooden ore crate holding iron pickaxes, glowing ruby geodes, and brass miner lamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "화산 광석 캐던 해적 광부의 곡괭이·수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-vol-crk",
+      "name": "바닥 갈라진 용암빛 틈새 화산암 균열",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "바닥 갈라진 용암빛 틈새 화산암 균열 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Flat jagged basalt ground fissure glowing fiery molten orange-yellow deep inside cracks.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "바닥 갈라진 용암빛 틈새 화산암 균열"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-vol-ash",
+      "name": "화산재·불씨 흩뿌려진 검은 자갈 바닥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "화산재·불씨 흩뿌려진 검은 자갈 바닥 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Flat patch of dark volcanic ash, pumice pebbles, and tiny glowing orange cinder flecks.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "화산재·불씨 흩뿌려진 검은 자갈 바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-jng-brg",
+      "name": "정글 계곡 잇는 밧줄·대나무 현수교 구간",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "정글 계곡 잇는 밧줄·대나무 현수교 구간 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Swaying jungle rope-and-bamboo plank bridge lashed with knotted vine handrails.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "정글 계곡 잇는 밧줄·대나무 현수교 구간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-jng-twr",
+      "name": "야자나무 기둥 위 해적 정글 목재 망루",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "야자나무 기둥 위 해적 정글 목재 망루 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Stilted timber pirate jungle lookout watchtower with thatched shade roof, rope ladder, and spyglass.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "야자나무 기둥 위 해적 정글 목재 망루"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-jng-trp",
+      "name": "나뭇잎 위장된 정글 해적 밧줄 올가미 덫",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "나뭇잎 위장된 정글 해적 밧줄 올가미 덫 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Flat coiled hemp snare trap hidden beneath scattered jungle palm leaves and twigs.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "나뭇잎 위장된 정글 해적 밧줄 올가미 덫"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-jng-pnd",
+      "name": "연꽃·폭포수 고인 정글 맑은 오아시스 연못",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "연꽃·폭포수 고인 정글 맑은 오아시스 연못 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Moss-rimmed emerald jungle spring pool with crystal turquoise water, lily pads, and red blossom.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "연꽃·폭포수 고인 정글 맑은 오아시스 연못"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-jng-vin",
+      "name": "절벽 벽면 타고 내린 굵은 정글 덩굴 사다리",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "절벽 벽면 타고 내린 굵은 정글 덩굴 사다리 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Sturdy knotted jungle vine-and-bamboo climbing ladder hanging down a rocky cliff face.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "절벽 벽면 타고 내린 굵은 정글 덩굴 사다리"
+      ],
+      "block": []
+    },
+    {
+      "id": "pi-w02-jng-cch",
+      "name": "바위 틈새 숨겨둔 해적 비상 식량·탄약 은닉함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바위 틈새 숨겨둔 해적 비상 식량·탄약 은닉함 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Moss-draped ironbound smuggler stash box tucked beside jungle ferns with rum flask and pistols.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "바위 틈새 숨겨둔 해적 비상 식량·탄약 은닉함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-jng-sgn",
+      "name": "해골 말뚝 꽂힌 해적 영토 경고 정글 표지",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "해골 말뚝 꽂힌 해적 영토 경고 정글 표지 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Crossed bamboo pirate territory warning stake topped with a weathered skull and crimson bandana.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "해골 말뚝 꽂힌 해적 영토 경고 정글 표지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-jng-fng",
+      "name": "정글 그늘 아래 피어난 형광 청록 버섯 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "정글 그늘 아래 피어난 형광 청록 버섯 군락 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Cluster of luminous turquoise-capped tropical jungle mushrooms sprouting around a mossy root.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "정글 그늘 아래 피어난 형광 청록 버섯 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-jng-log",
+      "name": "정글 시냇물 건너는 이끼 낀 거대 통나무 다리",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "정글 시냇물 건너는 이끼 낀 거대 통나무 다리 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Fallen hollow mossy jungle tree trunk forming a natural footbridge with small bracket fungi.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "정글 시냇물 건너는 이끼 낀 거대 통나무 다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-jng-stp",
+      "name": "정글 진흙길 위 평평한 이끼 디딤돌 3개",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "정글 진흙길 위 평평한 이끼 디딤돌 3개 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Flat trio of moss-edged weathered jungle river stepping stones.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "정글 진흙길 위 평평한 이끼 디딤돌 3개"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w02-nav-tel",
+      "name": "황동 대형 천체·해상 관측 망원경 삼각대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "황동 대형 천체·해상 관측 망원경 삼각대 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Gleaming long brass maritime observatory telescope mounted on a geared mahogany tripod.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "황동 대형 천체·해상 관측 망원경 삼각대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-nav-orr",
+      "name": "태양·행성 회전 황동 톱니 항해 천구의 오러리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "태양·행성 회전 황동 톱니 항해 천구의 오러리 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Intricate brass clockwork planetary orrery on circular walnut table showing golden sun and orbiting spheres.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "태양·행성 회전 황동 톱니 항해 천구의 오러리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-nav-dsk",
+      "name": "잉크병·제도기·두루마리 가득한 지도제작 책상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "잉크병·제도기·두루마리 가득한 지도제작 책상 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Slanted wooden cartographer drafting desk covered in inked island charts, brass compass, and rulers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "잉크병·제도기·두루마리 가득한 지도제작 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-nav-rck",
+      "name": "해도 두루마리 꽂힌 벌집형 목재 지도 보관장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "해도 두루마리 꽂힌 벌집형 목재 지도 보관장 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Cubby-grid oak maritime chart cabinet stuffed with rolled parchment sea maps and wax-sealed tubes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "해도 두루마리 꽂힌 벌집형 목재 지도 보관장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-nav-frn",
+      "name": "등대 꼭대기 거대 회전 황동 프레넬 등명기",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "등대 꼭대기 거대 회전 황동 프레넬 등명기 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Grand multi-ringed brass-and-crystal lighthouse Fresnel lens beacon blazing brilliant golden light.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "등대 꼭대기 거대 회전 황동 프레넬 등명기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-nav-clk",
+      "name": "파도·조수 간만 표시하는 대형 황동 조석 시계",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "파도·조수 간만 표시하는 대형 황동 조석 시계 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Wall-mounted ornate brass nautical tide-and-moon-phase clock with turquoise ocean dial.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "파도·조수 간만 표시하는 대형 황동 조석 시계"
+      ],
+      "block": []
+    },
+    {
+      "id": "pi-w02-nav-bar",
+      "name": "수은 기압계·풍향계 벽부착 항해 계기판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "수은 기압계·풍향계 벽부착 항해 계기판 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Polished mahogany wall panel holding a brass marine barometer, thermometer, and wind dial.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "수은 기압계·풍향계 벽부착 항해 계기판"
+      ],
+      "block": []
+    },
+    {
+      "id": "pi-w02-nav-mdl",
+      "name": "유리 케이스 안 정교한 3본 돛대 범선 모형",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "유리 케이스 안 정교한 3본 돛대 범선 모형 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Glass-and-mahogany display case showcasing a finely rigged miniature three-masted galleon model.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "유리 케이스 안 정교한 3본 돛대 범선 모형"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-nav-ast",
+      "name": "좌대 위 회전 황동 아스트롤라베 항해 의기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "좌대 위 회전 황동 아스트롤라베 항해 의기 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Engraved gleaming brass mariner astrolabe and armillary rings mounted on a wooden plinth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "좌대 위 회전 황동 아스트롤라베 항해 의기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w02-nav-bks",
+      "name": "항해기·바다괴물 도감 꽂힌 선박 서재 책장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "항해기·바다괴물 도감 꽂힌 선박 서재 책장 (해적 군도 · 해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글) — Tall dark-oak maritime library bookcase packed with leather-bound pilot logs, atlases, and brass lanterns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi02_tropical_lagoon_wreck_jungle",
+        "해적",
+        "군도",
+        "열대",
+        "라군",
+        "야자수",
+        "난파선",
+        "야영지",
+        "화산",
+        "정글",
+        "항해기·바다괴물 도감 꽂힌 선박 서재 책장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "oprn-store-pack/1",
+  "world": "pirate_isles",
+  "totalPacks": 3,
+  "totalSprites": 270,
+  "totalTiles": 1740,
+  "packs": [
+    {
+      "category": "pi01_port_royale_tavern_dock",
+      "packId": "world-obj-pirate-isles-pi01",
+      "nameKo": "해적 군도 자유항구·부두·주점·선장실·조선소·대장간",
+      "sprites": 100,
+      "tiles": 578,
+      "sheetSize": [
+        384,
+        400
+      ],
+      "distDir": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/dist-pack"
+    },
+    {
+      "category": "pi02_tropical_lagoon_wreck_jungle",
+      "packId": "world-obj-pirate-isles-pi02",
+      "nameKo": "해적 군도 열대 라군·야자수·난파선·해적 야영지·화산 정글",
+      "sprites": 100,
+      "tiles": 688,
+      "sheetSize": [
+        384,
+        464
+      ],
+      "distDir": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/dist-pack"
+    },
+    {
+      "category": "pi03_sea_fortress_undersea_fest",
+      "packId": "world-obj-pirate-isles-pi03",
+      "nameKo": "해적 군도 해상요새·해저유적·해적축제·항구시설",
+      "sprites": 70,
+      "tiles": 474,
+      "sheetSize": [
+        384,
+        320
+      ],
+      "distDir": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/dist-pack"
+    }
+  ]
+}
