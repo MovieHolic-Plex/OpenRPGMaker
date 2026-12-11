@@ -1,0 +1,2349 @@
+{
+  "packId": "world-obj-wild-frontier-wf02",
+  "title": "야생의 대지 WF02 — 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상 (70종)",
+  "summary": "Carbon Medium 1-pass 3/4 야생의 대지 RPG objects (야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상, 70 sprites)",
+  "description": "야생의 대지 WF02 (야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상), 70 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "wild_frontier",
+    "야생의 대지",
+    "wf02",
+    "3/4",
+    "object-gen-v2",
+    "야생의",
+    "대지",
+    "고대",
+    "신전",
+    "유적",
+    "사계절",
+    "야생수목"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "wf-w02-shr-alt",
+      "name": "청록 고대 룬 빛나는 계단식 여신 석조 제단",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "청록 고대 룬 빛나는 계단식 여신 석조 제단 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Moss-kissed carved basalt ancient frontier shrine altar inlaid with luminous cyan rune channels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "청록 고대 룬 빛나는 계단식 여신 석조 제단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-shr-pad",
+      "name": "청록 고리 발광하는 고대 순간이동 원형 대좌",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "청록 고리 발광하는 고대 순간이동 원형 대좌 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Circular carved stone ancient travel medallion pedestal glowing intricate concentric cyan rings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "청록 고리 발광하는 고대 순간이동 원형 대좌"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-shr-obl",
+      "name": "고대 문자 새겨진 청록빛 뾰족 석조 오벨리스크",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "고대 문자 새겨진 청록빛 뾰족 석조 오벨리스크 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Tapered weathered dark-stone frontier obelisk monument etched with glowing turquoise runes.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "고대 문자 새겨진 청록빛 뾰족 석조 오벨리스크"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w02-shr-st",
+      "name": "두 손 모은 이끼 낀 고대 기도 여신 석상",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "두 손 모은 이끼 낀 고대 기도 여신 석상 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Serene moss-draped limestone frontier goddess statue holding hands in prayer on a stepped plinth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "두 손 모은 이끼 낀 고대 기도 여신 석상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-shr-arc",
+      "name": "덩굴 감긴 고대 신전 석조 아치 관문",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "덩굴 감긴 고대 신전 석조 아치 관문 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Monumental weathered ancient stone shrine archway carved with spiral motifs and hanging emerald vines.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "덩굴 감긴 고대 신전 석조 아치 관문"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w02-shr-brz",
+      "name": "신비로운 청록 불꽃 타오르는 고대 석조 화로",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "신비로운 청록 불꽃 타오르는 고대 석조 화로 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Carved octagonal ancient stone brazier burning vivid mystical turquoise shrine flame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "신비로운 청록 불꽃 타오르는 고대 석조 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-shr-orb",
+      "name": "석조 받침 위 빛나는 고대 청록 구슬 장치",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "석조 받침 위 빛나는 고대 청록 구슬 장치 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Ancient interlocking stone socket pedestal cradling a luminous faceted cyan energy orb.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "석조 받침 위 빛나는 고대 청록 구슬 장치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-shr-pil",
+      "name": "청록 띠 새겨진 부러진 고대 신전 석주",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "청록 띠 새겨진 부러진 고대 신전 석주 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Broken carved basalt ancient frontier temple column glowing faint turquoise circuit bands.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "청록 띠 새겨진 부러진 고대 신전 석주"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-shr-stl",
+      "name": "고대 전설 기록된 이끼 낀 석조 비석",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "고대 전설 기록된 이끼 낀 석조 비석 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Tall rounded ancient granite lore stele tablet engraved with glowing cyan script and moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "고대 전설 기록된 이끼 낀 석조 비석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-shr-sig",
+      "name": "신전 바닥 새겨진 발광 고대 룬 원형 문양",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "신전 바닥 새겨진 발광 고대 룬 원형 문양 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Flat carved ancient stone floor seal glowing crisp geometric turquoise rune lines.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "신전 바닥 새겨진 발광 고대 룬 원형 문양"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w02-run-wal",
+      "name": "이끼·덩굴 뒤덮인 무너진 고대 성벽 구간",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "이끼·덩굴 뒤덮인 무너진 고대 성벽 구간 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Crumbling mossy cut-stone ancient kingdom fortress wall section draped with green ivy.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "이끼·덩굴 뒤덮인 무너진 고대 성벽 구간"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w02-run-gdn",
+      "name": "이끼 낀 채 멈춘 고대 거미형 석조 병기 잔해",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "이끼 낀 채 멈춘 고대 거미형 석조 병기 잔해 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Overgrown dormant ancient cylindrical stone-and-bronze spider automaton relic half-buried in turf.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "이끼 낀 채 멈춘 고대 거미형 석조 병기 잔해"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-run-fnt",
+      "name": "물 마르고 꽃 핀 폐허 광장 부서진 석조 분수",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "물 마르고 꽃 핀 폐허 광장 부서진 석조 분수 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Cracked mossy limestone ruin plaza fountain basin sprouting wildflowers and turquoise rainwater.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "물 마르고 꽃 핀 폐허 광장 부서진 석조 분수"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-run-kng",
+      "name": "칼 짚고 선 풍화된 고대 기사 석상 잔해",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "칼 짚고 선 풍화된 고대 기사 석상 잔해 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Weathered moss-streaked ancient knight statue leaning on a stone greatsword with chipped shoulder.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "칼 짚고 선 풍화된 고대 기사 석상 잔해"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w02-run-brg",
+      "name": "절반 무너진 고대 석조 아치 다리 교각 잔해",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "절반 무너진 고대 석조 아치 다리 교각 잔해 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Broken weathered stone viaduct bridge stub with mossy parapet stones and trailing roots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "절반 무너진 고대 석조 아치 다리 교각 잔해"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-run-swd",
+      "name": "이끼 낀 바위 대좌에 깊이 꽂힌 전설의 고대 검",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "이끼 낀 바위 대좌에 깊이 꽂힌 전설의 고대 검 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Ancient mossy granite pedestal rock with a gleaming silver-and-cyan legendary broadsword embedded upright.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "이끼 낀 바위 대좌에 깊이 꽂힌 전설의 고대 검"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-run-bel",
+      "name": "땅에 반쯤 파묻힌 청록 녹슨 고대 거대 종",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "땅에 반쯤 파묻힌 청록 녹슨 고대 거대 종 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Monumental cracked verdigris-patina ancient temple bronze bell tilted half-buried in grass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "땅에 반쯤 파묻힌 청록 녹슨 고대 거대 종"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-run-wgn",
+      "name": "이끼 낀 채 버려진 고대 왕국 마차 바퀴 잔해",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼 낀 채 버려진 고대 왕국 마차 바퀴 잔해 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Rotted mossy wooden ruin wagon chassis with broken iron-rimmed wheel half-sunk in soil.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "이끼 낀 채 버려진 고대 왕국 마차 바퀴 잔해"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-run-bnc",
+      "name": "덩굴 감긴 고대 정원 조각 석조 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "덩굴 감긴 고대 정원 조각 석조 벤치 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Weathered carved limestone ruin garden bench wrapped in flowering green ivy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "덩굴 감긴 고대 정원 조각 석조 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-run-til",
+      "name": "풀 틈새 드러난 부서진 고대 모자이크 바닥석",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "풀 틈새 드러난 부서진 고대 모자이크 바닥석 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Flat weathered broken sandstone ruin paving slabs with grass tufts sprouting between cracks.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "풀 틈새 드러난 부서진 고대 모자이크 바닥석"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w02-flr-red",
+      "name": "선명한 붉은·주황 단풍 아칼라 야생 단풍나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "선명한 붉은·주황 단풍 아칼라 야생 단풍나무 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Vibrant crimson-and-orange autumn frontier maple tree with layered irregular multi-lobed leaf clusters and ridged trunk.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "선명한 붉은·주황 단풍 아칼라 야생 단풍나무"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w02-flr-gld",
+      "name": "황금빛 단풍 물든 고원 대형 자작나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "황금빛 단풍 물든 고원 대형 자작나무 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Tall white-barked frontier birch tree crowned with irregular shimmering golden-yellow multi-lobed foliage clusters.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "황금빛 단풍 물든 고원 대형 자작나무"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w02-flr-oak",
+      "name": "넓은 녹음 드리운 초원 거대 야생 참나무",
+      "w": 5,
+      "h": 5,
+      "type": "prop",
+      "description": "넓은 녹음 드리운 초원 거대 야생 참나무 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Grand open-air meadow oak tree with gnarled flared roots and sprawling irregular multi-tiered green leaf canopy.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "넓은 녹음 드리운 초원 거대 야생 참나무"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w02-flr-ced",
+      "name": "고원 능선 뾰족한 상록 삼나무·전나무",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "고원 능선 뾰족한 상록 삼나무·전나무 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Tall jagged-bough highland evergreen cedar pine tree with layered serrated needle skirts.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "고원 능선 뾰족한 상록 삼나무·전나무"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w02-flr-apl",
+      "name": "붉은 야생 사과 주렁주렁 열린 들판 사과나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "붉은 야생 사과 주렁주렁 열린 들판 사과나무 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Irregular multi-lobed frontier wild apple tree dotted with bright crimson apples and mossy bark.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "붉은 야생 사과 주렁주렁 열린 들판 사과나무"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w02-flr-hol",
+      "name": "요정·숲 정령 깃든 이끼 낀 거대 속빈 고목",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "요정·숲 정령 깃든 이끼 낀 거대 속빈 고목 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Ancient mossy hollow giant frontier tree trunk glowing warm amber inside its knot-hole doorway.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "요정·숲 정령 깃든 이끼 낀 거대 속빈 고목"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w02-flr-shb",
+      "name": "붉은 산딸기 열린 야생 숲 관목 덤불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 산딸기 열린 야생 숲 관목 덤불 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Clustered irregular multi-lobed wild berry shrub dotted with bright red frontier berries.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "붉은 산딸기 열린 야생 숲 관목 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-flr-flw",
+      "name": "청색·황색 야생화 만개한 초원 꽃밭 군락",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "청색·황색 야생화 만개한 초원 꽃밭 군락 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Natural wildflower meadow cluster of sky-blue silent-princess blooms, yellow buttercups, and tall blades.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "청색·황색 야생화 만개한 초원 꽃밭 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-flr-msh",
+      "name": "참나무 그루터기 위 빛나는 야생 버섯 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "참나무 그루터기 위 빛나는 야생 버섯 군락 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Mossy cut tree stump crowned with glowing cyan and red-capped wild frontier mushrooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "참나무 그루터기 위 빛나는 야생 버섯 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-flr-lvf",
+      "name": "초원 길가 수북이 흩어진 붉은·금빛 가을 낙엽",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "초원 길가 수북이 흩어진 붉은·금빛 가을 낙엽 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Flat wind-swept scatter of crimson, amber, and golden fallen autumn leaves on grass.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "초원 길가 수북이 흩어진 붉은·금빛 가을 낙엽"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w02-fey-pin",
+      "name": "그루터기 위 빙글빙글 도는 숲 정령 바람개비",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "그루터기 위 빙글빙글 도는 숲 정령 바람개비 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Playful colorful woven-leaf frontier forest spirit pinwheel perched atop a mossy tree stump.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "그루터기 위 빙글빙글 도는 숲 정령 바람개비"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-fey-rng",
+      "name": "빈칸 하나 남긴 들판 숲 정령 수수께끼 돌고리",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "빈칸 하나 남긴 들판 숲 정령 수수께끼 돌고리 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Flat circular ring of mossy meadow stones with a single empty gap waiting for a puzzle boulder.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "빈칸 하나 남긴 들판 숲 정령 수수께끼 돌고리"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w02-fey-shr",
+      "name": "사과 공물 놓인 작은 이끼 숲 지장 석상 3열",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "사과 공물 놓인 작은 이끼 숲 지장 석상 3열 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Row of three tiny mossy carved stone trailside guardian shrines with red apples in offering bowls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "사과 공물 놓인 작은 이끼 숲 지장 석상 3열"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-fey-fnt",
+      "name": "분홍 꽃봉오리 피어난 신비한 대요정의 샘 연못",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "분홍 꽃봉오리 피어난 신비한 대요정의 샘 연못 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Enchanted spring pool cradling a giant glowing pink-and-gold lotus bud ringed by mossy stones.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "분홍 꽃봉오리 피어난 신비한 대요정의 샘 연못"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w02-fey-lnt",
+      "name": "나뭇가지에 매단 형광 반딧불이 유리병 등불",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "나뭇가지에 매단 형광 반딧불이 유리병 등불 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Gnarled forest branch post hanging a glowing glass jar filled with luminous golden fireflies.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "나뭇가지에 매단 형광 반딧불이 유리병 등불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-fey-cair",
+      "name": "등산로 길잡이 이끼 낀 정교한 돌탑 케언",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "등산로 길잡이 이끼 낀 정교한 돌탑 케언 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Tall balanced highland trail-marker stone cairn stacked with flat mossy slate slabs and blue ribbon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "등산로 길잡이 이끼 낀 정교한 돌탑 케언"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-fey-hve",
+      "name": "황금 꿀 뚝뚝 떨어지는 나무 위 거대 야생 벌집",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황금 꿀 뚝뚝 떨어지는 나무 위 거대 야생 벌집 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Suspended ribbed golden-amber wild woodland beehive dripping honey from a mossy oak bough.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "황금 꿀 뚝뚝 떨어지는 나무 위 거대 야생 벌집"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-fey-trp",
+      "name": "그루터기 위 나뭇잎 문양 새겨진 숲 경주 발판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "그루터기 위 나뭇잎 문양 새겨진 숲 경주 발판 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Flat carved oak tree stump topped with a bright green glowing leaf-emblem trial switch.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "그루터기 위 나뭇잎 문양 새겨진 숲 경주 발판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-fey-drg",
+      "name": "용의 뿔 모양 이끼 낀 고대 숲 수호 석조 문",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "용의 뿔 모양 이끼 낀 고대 숲 수호 석조 문 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Weathered twin-horned mossy dragon-jaw stone forest sanctuary entrance draped with glowing vines.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "용의 뿔 모양 이끼 낀 고대 숲 수호 석조 문"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w02-fey-glw",
+      "name": "숲 바닥에 은은히 빛나는 요정 원형 이끼 고리",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "숲 바닥에 은은히 빛나는 요정 원형 이끼 고리 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Flat fairy ring of tiny glowing turquoise mushrooms and soft emerald moss on forest floor.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "숲 바닥에 은은히 빛나는 요정 원형 이끼 고리"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w02-cyn-ore",
+      "name": "황금·루비 박힌 검은 현무암 야생 광맥 바위",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황금·루비 박힌 검은 현무암 야생 광맥 바위 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Jagged dark mineral deposit boulder bursting with gleaming gold veins and faceted ruby crystals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "황금·루비 박힌 검은 현무암 야생 광맥 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-cyn-spr",
+      "name": "김 피어오르는 고원 천연 온천 바위 웅덩이",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "김 피어오르는 고원 천연 온천 바위 웅덩이 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Steaming sky-blue mineral mountain hot-spring pool ringed by warm sandstone boulders and ferns.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "김 피어오르는 고원 천연 온천 바위 웅덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w02-cyn-pil",
+      "name": "바람에 깎인 붉은 사암 협곡 버섯바위 기둥",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "바람에 깎인 붉은 사암 협곡 버섯바위 기둥 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Layered terracotta-red canyon hoodoo rock pillar sculpted by highland desert winds.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "바람에 깎인 붉은 사암 협곡 버섯바위 기둥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w02-cyn-bon",
+      "name": "협곡 모래에 드러난 거대 고대 레비아탄 화석뼈",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "협곡 모래에 드러난 거대 고대 레비아탄 화석뼈 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Colossal bleached stone-age leviathan ribcage and skull fossil half-embedded in canyon soil.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "협곡 모래에 드러난 거대 고대 레비아탄 화석뼈"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w02-cyn-brg",
+      "name": "협곡 절벽 잇는 밧줄·판자 출렁 현수교 구간",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "협곡 절벽 잇는 밧줄·판자 출렁 현수교 구간 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Weathered highland wooden-plank rope suspension bridge braced with taut hemp cables.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "협곡 절벽 잇는 밧줄·판자 출렁 현수교 구간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-cyn-zpl",
+      "name": "협곡 횡단용 도르래·밧줄 목재 집라인 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "협곡 횡단용 도르래·밧줄 목재 집라인 기둥 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Heavy braced frontier timber zipline anchor tower with iron pulley wheel and taut cable.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "협곡 횡단용 도르래·밧줄 목재 집라인 기둥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w02-cyn-bdr",
+      "name": "언덕 아래 굴릴 수 있는 거대 이끼 둥근 바위",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "언덕 아래 굴릴 수 있는 거대 이끼 둥근 바위 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Massive cracked round granite highland rolling boulder flecked with lichen.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "언덕 아래 굴릴 수 있는 거대 이끼 둥근 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-cyn-gys",
+      "name": "하늘로 솟구치는 협곡 상승기류 간헐천 구멍",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "하늘로 솟구치는 협곡 상승기류 간헐천 구멍 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Craggy canyon rock vent shooting swirling pale-cyan updraft wind rings into the air.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "하늘로 솟구치는 협곡 상승기류 간헐천 구멍"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-cyn-lad",
+      "name": "절벽 암벽에 박힌 철제 등반 사다리 구간",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "절벽 암벽에 박힌 철제 등반 사다리 구간 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Anchored rustic wooden-and-iron cliffside mountaineering ladder bolted to rock face.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "절벽 암벽에 박힌 철제 등반 사다리 구간"
+      ],
+      "block": []
+    },
+    {
+      "id": "wf-w02-cyn-crk",
+      "name": "고원 암반 위 깨진 바위 틈새·자갈 자국",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "고원 암반 위 깨진 바위 틈새·자갈 자국 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Flat cracked sandstone highland rock fissure scattered with loose scree pebbles.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "고원 암반 위 깨진 바위 틈새·자갈 자국"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w02-frm-wnd",
+      "name": "천 날개 도는 목재 변방 농원 소형 풍차탑",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "천 날개 도는 목재 변방 농원 소형 풍차탑 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Charming timber-and-stone frontier windmill tower with four cream-canvas lattice sails.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "천 날개 도는 목재 변방 농원 소형 풍차탑"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w02-frm-scr",
+      "name": "밀짚모자·붉은 스카프 씌운 들판 허수아비",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "밀짚모자·붉은 스카프 씌운 들판 허수아비 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Cheerful straw-stuffed frontier field scarecrow wearing a weathered sunhat, plaid shirt, and scarf.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "밀짚모자·붉은 스카프 씌운 들판 허수아비"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-frm-pmp",
+      "name": "주황 대형 호박·당근 무성한 개척지 텃밭 이랑",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "주황 대형 호박·당근 무성한 개척지 텃밭 이랑 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Raised dark-soil garden plot bursting with plump orange pumpkins, green vines, and carrot tops.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "주황 대형 호박·당근 무성한 개척지 텃밭 이랑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-frm-fnc",
+      "name": "거친 통나무 X자 교차 목장 울타리 구간",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거친 통나무 X자 교차 목장 울타리 구간 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Rustic split-rail cedar frontier pasture fence section accented with wildflowers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "거친 통나무 X자 교차 목장 울타리 구간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-frm-gat",
+      "name": "철제 걸쇠 달린 목장 원목 양여닫이 대문",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "철제 걸쇠 달린 목장 원목 양여닫이 대문 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Sturdy timber frontier ranch double swing gate between stout post pillars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "철제 걸쇠 달린 목장 원목 양여닫이 대문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-frm-mlk",
+      "name": "우유통·치즈 숙성통 놓인 목장 착유 작업대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "우유통·치즈 숙성통 놓인 목장 착유 작업대 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Weathered ranch bench holding gleaming tin milk churns, wooden butter churn, and round cheeses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "우유통·치즈 숙성통 놓인 목장 착유 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-frm-wtr",
+      "name": "풍력 날개 달린 목장 급수용 목재 물탱크탑",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "풍력 날개 달린 목장 급수용 목재 물탱크탑 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Stilted frontier wooden farm water-tower barrel topped with a small spinning metal wind vane.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "풍력 날개 달린 목장 급수용 목재 물탱크탑"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w02-frm-wgn",
+      "name": "꽃 화분으로 꾸민 개척마을 낡은 마차 화단",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "꽃 화분으로 꾸민 개척마을 낡은 마차 화단 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Retired wooden frontier wheelbarrow converted into a cheerful village flowerbed planter.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "꽃 화분으로 꾸민 개척마을 낡은 마차 화단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-frm-box",
+      "name": "깃발 달린 시골집 원목 기둥 우편함",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "깃발 달린 시골집 원목 기둥 우편함 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Charming painted teal-and-wood rural frontier roadside mailbox with raised red flag.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "깃발 달린 시골집 원목 기둥 우편함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-frm-stp",
+      "name": "마을 오솔길 둥근 강돌·잔디 디딤돌 3개",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마을 오솔길 둥근 강돌·잔디 디딤돌 3개 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Flat path of three natural rounded fieldstone stepping stones inset into lush meadow grass.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "마을 오솔길 둥근 강돌·잔디 디딤돌 3개"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w02-exp-bln",
+      "name": "줄무늬 천·바구니 갖춘 탐험가 열기구 바스켓",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "줄무늬 천·바구니 갖춘 탐험가 열기구 바스켓 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Woven wicker frontier explorer hot-air balloon gondola rigged with brass burner and folded striped envelope.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "줄무늬 천·바구니 갖춘 탐험가 열기구 바스켓"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w02-exp-gld",
+      "name": "나무 날개·천 펼친 절벽 활강 패러글라이더 거치대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "나무 날개·천 펼친 절벽 활강 패러글라이더 거치대 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Wooden cliffside launch stand cradling a spread cream-and-teal frontier cloth hang-glider.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "나무 날개·천 펼친 절벽 활강 패러글라이더 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-exp-tel",
+      "name": "고원 전망대 황동 야외 천체·지형 관측 망원경",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "고원 전망대 황동 야외 천체·지형 관측 망원경 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Brass frontier survey telescope mounted on a sturdy wooden highland overlook tripod.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "고원 전망대 황동 야외 천체·지형 관측 망원경"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-exp-dsk",
+      "name": "지형도·광물표본·화석 놓인 야외 학자 조사대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "지형도·광물표본·화석 놓인 야외 학자 조사대 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Folding field-researcher camp desk loaded with rolled ruin rubbings, magnifying lens, and amber specimen.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "지형도·광물표본·화석 놓인 야외 학자 조사대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-exp-crn",
+      "name": "유적 발굴용 목재 삼각대 도르래 인양 기중기",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "유적 발굴용 목재 삼각대 도르래 인양 기중기 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Archaeological frontier timber tripod hoist lifting an ancient carved stone relic slab in rope sling.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "유적 발굴용 목재 삼각대 도르래 인양 기중기"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w02-exp-chs",
+      "name": "황금 테두리·청록 문양 고대 보물 상자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황금 테두리·청록 문양 고대 보물 상자 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Ornate dark-slate and gilded-bronze ancient frontier shrine treasure chest glowing faint cyan.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "황금 테두리·청록 문양 고대 보물 상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-exp-flg",
+      "name": "고원 정상 정복 기념 깃발·돌무더기 표지",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "고원 정상 정복 기념 깃발·돌무더기 표지 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Summit cairn of highland rocks planted with a fluttering crimson-and-gold expedition summit flag.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "고원 정상 정복 기념 깃발·돌무더기 표지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-exp-snd",
+      "name": "바람 방향 측정하는 목재 기상 풍향·풍속계",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "바람 방향 측정하는 목재 기상 풍향·풍속계 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Tall timber frontier weather vane post topped with spinning brass cups and striped windsock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "바람 방향 측정하는 목재 기상 풍향·풍속계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-exp-bnc",
+      "name": "절벽 전망 좋은 곳에 놓인 원목 전망 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "절벽 전망 좋은 곳에 놓인 원목 전망 벤치 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Simple weathered cedar highland scenic-overlook bench with a pair of binoculars resting on seat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "절벽 전망 좋은 곳에 놓인 원목 전망 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w02-exp-cmp",
+      "name": "전망대 돌바닥에 새긴 청동 8방위 탐험 나침반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "전망대 돌바닥에 새긴 청동 8방위 탐험 나침반 (야생의 대지 · 야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상) — Flat inlaid stone-and-brass frontier overlook compass rose medallion marking N/S/E/W.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf02_ancient_shrine_flora_highland",
+        "야생의",
+        "대지",
+        "고대",
+        "신전",
+        "유적",
+        "사계절",
+        "야생수목",
+        "고원",
+        "석상",
+        "전망대 돌바닥에 새긴 청동 8방위 탐험 나침반"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

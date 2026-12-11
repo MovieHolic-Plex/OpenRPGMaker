@@ -1,0 +1,32 @@
+{
+  "world": "wild_frontier",
+  "dry": false,
+  "categories": [
+    "wf01_stable_camp_outpost_craft",
+    "wf02_ancient_shrine_flora_highland"
+  ],
+  "gate": {
+    "bundle_open": 150,
+    "owner_waiver": {
+      "batch": "owner-world-obj-wild-frontier-wf01-wf02-2026-12-11",
+      "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
+      "count": 150
+    }
+  },
+  "kits_before": 359,
+  "kits_after": 509,
+  "kits_added": 150,
+  "tileGroups_added": 2,
+  "tiles_before": 8323,
+  "tiles_after": 9361,
+  "cells_baked": 1038,
+  "sheet_size_before": [
+    768,
+    2784
+  ],
+  "sheet_size_after": [
+    768,
+    3136
+  ],
+  "prior_tiles_changed": 0
+}

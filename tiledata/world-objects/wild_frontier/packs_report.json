@@ -1,0 +1,33 @@
+{
+  "schema": "oprn-store-pack/1",
+  "world": "wild_frontier",
+  "totalPacks": 2,
+  "totalSprites": 150,
+  "totalTiles": 1038,
+  "packs": [
+    {
+      "category": "wf01_stable_camp_outpost_craft",
+      "packId": "world-obj-wild-frontier-wf01",
+      "nameKo": "야생의 대지 마구간·모험가 야영지·요리솥·교역마차·감시초소",
+      "sprites": 80,
+      "tiles": 491,
+      "sheetSize": [
+        384,
+        336
+      ],
+      "distDir": "tiledata/world-objects/wild_frontier/wf01_stable_camp_outpost_craft/dist-pack"
+    },
+    {
+      "category": "wf02_ancient_shrine_flora_highland",
+      "packId": "world-obj-wild-frontier-wf02",
+      "nameKo": "야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상",
+      "sprites": 70,
+      "tiles": 547,
+      "sheetSize": [
+        384,
+        368
+      ],
+      "distDir": "tiledata/world-objects/wild_frontier/wf02_ancient_shrine_flora_highland/dist-pack"
+    }
+  ]
+}
