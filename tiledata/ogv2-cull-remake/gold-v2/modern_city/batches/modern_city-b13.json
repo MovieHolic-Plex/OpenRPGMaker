@@ -1,0 +1,251 @@
+{
+  "batchId": "modern_city-b13",
+  "tileset": "modern_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/modern_city/batches/modern_city-b13.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/qa/modern_city-b13",
+  "items": [
+    {
+      "id": "mc-in-r10-station-ic-charger",
+      "replacesKitId": "mc-in-r10-station-ic-charger",
+      "name": "교통카드 충전기",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "역 대합실",
+        "역",
+        "지하철",
+        "교통카드"
+      ],
+      "desc": "터치 화면·카드 투입구·지폐 투입구가 있는 초록 단말.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-station-platform-edge",
+      "replacesKitId": "mc-in-r10-station-platform-edge",
+      "replacesSpecId": "station-platform-edge",
+      "name": "승강장 끝 점자 띠",
+      "w": 2,
+      "h": 1,
+      "kind": "flat",
+      "tags": [
+        "역",
+        "지하철",
+        "바닥",
+        "점자"
+      ],
+      "desc": "흰 가장자리 띠와 노란 점자 줄.",
+      "source": "prev-interior",
+      "place": "ground"
+    },
+    {
+      "id": "mc-in-r10-train-door-sill",
+      "replacesKitId": "mc-in-r10-train-door-sill",
+      "replacesSpecId": "train-door-sill",
+      "name": "출입문 문턱 안전 띠",
+      "w": 2,
+      "h": 1,
+      "kind": "flat",
+      "tags": [
+        "지하철",
+        "전동차",
+        "문",
+        "바닥"
+      ],
+      "desc": "스테인리스 문턱 홈과 그 안쪽 노란 점 경고 띠.",
+      "source": "prev-interior",
+      "place": "ground"
+    },
+    {
+      "id": "mc-in-r10-dept-accessory-wall",
+      "replacesKitId": "mc-in-r10-dept-accessory-wall",
+      "replacesSpecId": "dept-accessory-wall",
+      "name": "잡화 훅 벽",
+      "w": 2,
+      "h": 2,
+      "kind": "wall",
+      "tags": [
+        "백화점",
+        "잡화"
+      ],
+      "desc": "타공판 훅에 벨트·지갑·소가죽 잡화.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-r10-dept-cosmetic-island",
+      "replacesKitId": "mc-in-r10-dept-cosmetic-island",
+      "replacesSpecId": "dept-cosmetic-island",
+      "name": "화장품 테스트 아일랜드",
+      "w": 2,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "백화점",
+        "화장품"
+      ],
+      "desc": "흰 카운터 위 립스틱·팔레트 테스터 트레이와 타원 거울.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-r10-dept-handbag-vitrine",
+      "replacesKitId": "mc-in-r10-dept-handbag-vitrine",
+      "replacesSpecId": "dept-handbag-vitrine",
+      "name": "명품 가방 유리 진열장",
+      "w": 2,
+      "h": 2,
+      "kind": "wall",
+      "tags": [
+        "백화점",
+        "명품",
+        "가방"
+      ],
+      "desc": "불 켜진 유리 칸마다 가죽 가방 하나, 황동 틀.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-r10-dept-jewelry-island",
+      "replacesKitId": "mc-in-r10-dept-jewelry-island",
+      "name": "주얼리 원형 아일랜드",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "보석"
+      ],
+      "desc": "흰 받침 위 유리 링 상판, 벨벳 위 목걸이·반지.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-dept-knit-table",
+      "replacesKitId": "mc-in-r10-dept-knit-table",
+      "name": "니트·스카프 평대",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "패션"
+      ],
+      "desc": "낮은 나무 탁자에 색색 개어 둔 스웨터·스카프 더미.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-dept-rack-cool",
+      "replacesKitId": "mc-in-r10-dept-rack-cool",
+      "name": "원형 행거(파랑)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "패션",
+        "행거"
+      ],
+      "desc": "원형 행거에 파랑·남색 셔츠와 재킷.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-dept-rack-mono",
+      "replacesKitId": "mc-in-r10-dept-rack-mono",
+      "name": "원형 행거(흑백)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "패션",
+        "행거"
+      ],
+      "desc": "원형 행거에 검정·회색·흰 옷.",
+      "source": "today-cull"
+    }
+  ]
+}

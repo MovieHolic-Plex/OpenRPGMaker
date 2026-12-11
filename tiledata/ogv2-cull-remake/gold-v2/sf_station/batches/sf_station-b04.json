@@ -1,0 +1,270 @@
+{
+  "batchId": "sf_station-b04",
+  "tileset": "sf_station",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/sf_station/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/sf_station/batches/sf_station-b04.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/sf_station/qa/sf_station-b04",
+  "items": [
+    {
+      "id": "sf-lab-bench",
+      "replacesKitId": "sf-lab-bench",
+      "name": "실험대(흰 상판 + 플라스크·시험관 꽂이·작은 화면 + 서랍 앞면)",
+      "w": 3,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "low_furniture",
+        "실험대",
+        "연구실"
+      ],
+      "desc": "연구실 긴 실험대.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-lab-sink-bench",
+      "replacesKitId": "sf-lab-sink-bench",
+      "name": "실험실 세면 작업대(눌린 스테인리스 싱크 + 꺾인 수전 + 문 앞면)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "low_furniture",
+        "싱크",
+        "연구실"
+      ],
+      "desc": "연구실 싱크대.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-locker",
+      "replacesKitId": "sf-locker",
+      "name": "개인 사물함(윗면 + 환기 틈 문 + 손잡이 + 이름 램프)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "tall_furniture",
+        "사물함"
+      ],
+      "desc": "승무원 사물함. 벽에 붙인다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-locker-row",
+      "replacesKitId": "sf-locker-row",
+      "name": "사물함 두 칸 열(윗면 + 문 둘)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "tall_furniture",
+        "사물함"
+      ],
+      "desc": "사물함 두 칸. 벽에 붙인다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-med-bed",
+      "replacesKitId": "sf-med-bed",
+      "name": "의무실 침대(흰 매트 + 연청 담요 + 머리맡 생체 화면)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "low_furniture",
+        "침대",
+        "의무실"
+      ],
+      "desc": "의무실 환자 침대. 머리맡은 위.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-med-cabinet",
+      "replacesKitId": "sf-med-cabinet",
+      "name": "의료 보관장(윗면 + 유리문 안 약병 칸 + 녹색 십자 램프)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "tall_furniture",
+        "보관장",
+        "의무실"
+      ],
+      "desc": "의무실 약품장. 벽에 붙인다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-med-scanner",
+      "replacesKitId": "sf-med-scanner",
+      "name": "의무실 링 스캐너(넓은 판 윗면 + 고리 몸체 앞면 + 시안 링 + 앞으로 나온 침대 윗면)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "structure",
+        "스캐너",
+        "의무실"
+      ],
+      "desc": "전신 스캐너. 침대가 앞으로 나온다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-neon-sign-tower",
+      "replacesKitId": "sf-neon-sign-tower",
+      "name": "네온 간판 탑(위 두꺼운 덮개 윗면 5줄 + 램프 상자 앞면 도형 + 기둥 + 받침)",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "sf",
+        "네온 거리",
+        "줄B",
+        "box",
+        "간판",
+        "네온"
+      ],
+      "desc": "길가 세로 간판 탑. 맨 아래 칸만 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-oxygen-tank-row",
+      "replacesKitId": "sf-oxygen-tank-row",
+      "name": "산소 탱크 줄(받침판 + 흰 원통 셋 + 시안 띠 + 밸브)",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "round_body",
+        "탱크",
+        "산소"
+      ],
+      "desc": "생명 유지 산소 탱크.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-pilot-seat",
+      "replacesKitId": "sf-pilot-seat",
+      "name": "조종사 좌석(등받이 + 시안 쿠션 + 양옆 팔걸이 램프)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "seat",
+        "의자",
+        "조종석"
+      ],
+      "desc": "함교 조종석.",
+      "source": "today-cull"
+    }
+  ]
+}

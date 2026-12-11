@@ -8,6 +8,7 @@ import { isBareTileMap } from "../blankStart";
 import { searchParts } from "@/editor/handInterior/parts";
 import { indoorKitHandObjects, normalizeIndoorSpecObjects } from "@/project/roomKit";
 import { upgradeIndoorSpecObjects } from "@/project/kitAutoResolve";
+import { withoutRetiredInteriorObjects } from "@/project/retiredObjects";
 import { ensureInteriorTileset } from "@/editor/tools/handInteriorTools";
 import type { Project, TilesetDef } from "@/project/types";
 import { CAMPUS_INTERIOR_TILESET_ID, CYBERPUNK_INTERIOR_TILESET_ID, FARM_VALLEY_INTERIOR_TILESET_ID, GOTHIC_INTERIOR_TILESET_ID, HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, HUNTER_GATE_INTERIOR_TILESET_ID, JP_INTERIOR_TILESET_ID, MODERN_CITY_INTERIOR_TILESET_ID, MURIM_INTERIOR_TILESET_ID, OCCULT_ZOMBIE_INTERIOR_TILESET_ID, SENGOKU_INTERIOR_TILESET_ID, STEAMPUNK_INTERIOR_TILESET_ID, WIZARDING_INTERIOR_TILESET_ID } from "@/editor/handInterior/builder";
@@ -166,7 +167,8 @@ function carpetsFirst(catalog: string, game: { colour: string; ids: string[] } |
 
 const cache = new Map<string, string>();
 /** 목록 카드 글(영어). 같은 칩셋·같은 방 종류면 캐시한다. 번들 방 사양만 있을 때도(빈 프로젝트) 생성한다. */
-export function chipsetCatalogForSpec(tilesetId: string, S: HandInteriorSpec | undefined, text = "", key = ""): string | undefined {
+export function chipsetCatalogForSpec(tilesetId: string, rawSpec: HandInteriorSpec | undefined, text = "", key = "", tileset?: TilesetDef): string | undefined {
+  const S = rawSpec ? withoutRetiredInteriorObjects(rawSpec, tileset?.structureKits?.length ? tileset : bundledTilesetFor(tilesetId), tilesetId) : undefined;
   if (!S || !Object.keys(S.objects).length) return undefined;
   const sug = suggestedPieces(S, text, 70, key);
   const plan = planLine(S, sug.kinds, key);
@@ -185,7 +187,7 @@ export function chipsetCatalogForSpec(tilesetId: string, S: HandInteriorSpec | u
 /** 목록 카드 글(영어). 같은 칩셋·같은 방 종류면 캐시한다. */
 export function chipsetCatalog(tileset: TilesetDef | undefined, text = "", key = ""): string | undefined {
   if (!tileset) return undefined;
-  return chipsetCatalogForSpec(tileset.id, effectiveSpec(tileset), text, key);
+  return chipsetCatalogForSpec(tileset.id, effectiveSpec(tileset), text, key, tileset);
 }
 
 /** 실내 칸 배치에 쓰는 칩셋 — 지금 맵의 칩셋이 방 역할표를 가진 실내 칩셋이면 그것, 아니면 손 도트 실내 v5. 목록 카드·find_pieces 가 같은 규칙을 쓴다. */
@@ -233,21 +235,34 @@ const STYLE_TO_ROOM_TILESET: Partial<Record<PlaceStyleId, string>> = {
 };
 
 const BUNDLED_INTERIOR_CACHE = new Map<string, HandInteriorSpec>();
+const BUNDLED_TILESET_CACHE = new Map<string, TilesetDef>();
 
-function bundledEffectiveSpec(id: string): HandInteriorSpec | undefined {
-  const cached = BUNDLED_INTERIOR_CACHE.get(id);
+function bundledTilesetFor(id: string): TilesetDef | undefined {
+  const cached = BUNDLED_TILESET_CACHE.get(id);
   if (cached) return cached;
   if (!HAND_INTERIOR_SPECS[id]) return undefined;
   try {
     const tmp = { tilesets: {} as Record<string, TilesetDef> } as Project;
     const ts = ensureInteriorTileset(tmp, id);
-    const eff = effectiveSpec(ts);
-    if (eff) {
-      BUNDLED_INTERIOR_CACHE.set(id, eff);
-      return eff;
+    if (ts) {
+      BUNDLED_TILESET_CACHE.set(id, ts);
+      return ts;
     }
   } catch {
-    // Bundled JSON not preloaded yet in browser — fall back to static room spec.
+    // Bundled JSON not preloaded yet in browser.
+  }
+  return undefined;
+}
+
+function bundledEffectiveSpec(id: string): HandInteriorSpec | undefined {
+  const cached = BUNDLED_INTERIOR_CACHE.get(id);
+  if (cached) return cached;
+  if (!HAND_INTERIOR_SPECS[id]) return undefined;
+  const ts = bundledTilesetFor(id);
+  const eff = effectiveSpec(ts);
+  if (eff) {
+    BUNDLED_INTERIOR_CACHE.set(id, eff);
+    return eff;
   }
   return HAND_INTERIOR_SPECS[id];
 }
@@ -263,10 +278,11 @@ export function resolveInteriorSpec(
   const byId = (id: string | undefined): { readonly id: string; readonly spec: HandInteriorSpec } | undefined => {
     const clean = id?.trim();
     if (!clean) return undefined;
-    const fromProject = effectiveSpec(project?.tilesets[clean]);
-    if (fromProject) return { id: clean, spec: fromProject };
+    const projectTileset = project?.tilesets[clean];
+    const fromProject = effectiveSpec(projectTileset);
+    if (fromProject) return { id: clean, spec: withoutRetiredInteriorObjects(fromProject, projectTileset, clean) };
     const builtin = bundledEffectiveSpec(clean);
-    return builtin ? { id: clean, spec: builtin } : undefined;
+    return builtin ? { id: clean, spec: withoutRetiredInteriorObjects(builtin, bundledTilesetFor(clean), clean) } : undefined;
   };
   if (opts.tileset?.trim()) return byId(opts.tileset);
   if (opts.style?.trim()) {
@@ -280,7 +296,7 @@ export function resolveInteriorSpec(
   }
   const t = interiorTilesetFor(project, opts.currentMapId);
   const s = effectiveSpec(t);
-  return t && s ? { id: t.id, spec: s } : byId(HAND_INTERIOR_TILESET_ID);
+  return t && s ? { id: t.id, spec: withoutRetiredInteriorObjects(s, t, t.id) } : byId(HAND_INTERIOR_TILESET_ID);
 }
 
 const PLACE: Record<string, string> = { floor: "floor piece -> objects", wall: "against-wall -> wall_items, y = wall row + 3", hang: "wall-mounted -> wall_items, upper face row y = wall row + 1", flat: "walkable decal -> objects", door: "door leaf -> a door's piece", sidedoor: "side door leaf" };

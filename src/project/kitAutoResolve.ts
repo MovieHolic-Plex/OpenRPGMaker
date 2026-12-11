@@ -275,5 +275,15 @@ export function upgradeIndoorSpecObjects<
       out[oldId] = baseObj;
     }
   }
+
+  // 3) roomKit 어간 중복 제거로 kitObjects 에서 빠진 구형 실내 킷 ID 도 같은 크기 대체 킷(ogv2 등)으로
+  //    빌드 사양 별칭을 유지한다 — 기존 템플릿(예: mc_bank_hall 의 mc-in-r11-pub-atm)이 신형 그림으로
+  //    그대로 지어지고, 탐색 카탈로그는 withoutRetiredInteriorObjects 가 구형 ID 를 걸러낸다.
+  for (const [oldId, target] of idx.upgrades) {
+    if (oldId in out) continue;
+    const upObj = out[target.id];
+    if (upObj) out[oldId] = upObj;
+  }
+
   return out;
 }

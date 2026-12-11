@@ -1,0 +1,241 @@
+{
+  "batchId": "jp_city-b11",
+  "tileset": "jp_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/jp_city/batches/jp_city-b11.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/qa/jp_city-b11",
+  "items": [
+    {
+      "id": "jp-in-mc-notice-board",
+      "replacesKitId": "jp-in-mc-notice-board",
+      "name": "관리 게시판",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "맨션",
+        "엘리베이터 홀",
+        "게시"
+      ],
+      "desc": "은색 테를 두른 코르크 관리 게시판 2칸 — 흰·노랑·하늘 안내문이 핀으로 꽂혀 있다(글자 없이 회색 줄). 엘리베이터 홀 벽에 하나.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-mc-elevator",
+      "replacesKitId": "jp-in-mc-elevator",
+      "name": "엘리베이터 문(맨션)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "맨션",
+        "엘리베이터 홀",
+        "외복도",
+        "엘리베이터"
+      ],
+      "desc": "세대용 엘리베이터 문 2칸 — 짙은 갈색 문 테 안에 은색 두 짝 문(가운데 이음, 작은 세로 창), 위 층 표시등(불 하나), 오른쪽 테에 호출 버튼 점. 문 앞 칸에 층 이동을 단다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-microwave-rack",
+      "replacesKitId": "jp-in-microwave-rack",
+      "replacesSpecId": "microwave-rack",
+      "name": "레인지 선반",
+      "w": 1,
+      "h": 3,
+      "kind": "wall",
+      "tags": [
+        "부엌",
+        "주방"
+      ],
+      "desc": "철제 레인지 선반. 맨 위에 전자레인지가 얹히고 중간·아래 칸에 밥솥 상자·바구니가 들어 있다(탁상 전자레인지 대신 쓴다).",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-ml-aisle-light",
+      "replacesKitId": "jp-in-ml-aisle-light",
+      "replacesSpecId": "ml-aisle-light",
+      "name": "통로 발밑 등",
+      "w": 1,
+      "h": 1,
+      "kind": "flat",
+      "tags": [
+        "영화관",
+        "映画館",
+        "극장",
+        "시네마",
+        "상영관",
+        "통로"
+      ],
+      "desc": "상영관 통로 발밑 등(밟는 무늬) — 단 띠의 은색 테 바로 아래 양끝에 작은 호박색 등, 카펫으로 빛이 번진다. 통로 칸에.",
+      "source": "prev-interior",
+      "place": "ground"
+    },
+    {
+      "id": "jp-in-ml-info-board",
+      "replacesKitId": "jp-in-ml-info-board",
+      "replacesSpecId": "ml-info-board",
+      "name": "몰 안내판",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "쇼핑몰",
+        "ショッピングモール",
+        "몰",
+        "안내판",
+        "층 안내",
+        "지도"
+      ],
+      "desc": "세워 둔 층 안내판 1×1. 은색 틀 안에 가게 자리를 색 칸(분홍·초록·파랑·노랑)으로 나눈 평면도, 현재 위치 빨간 점(글자 없음). 아래 받침.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-ml-poster",
+      "replacesKitId": "jp-in-ml-poster",
+      "replacesSpecId": "ml-poster",
+      "name": "영화 포스터(노을 산)",
+      "w": 1,
+      "h": 2,
+      "kind": "hang",
+      "tags": [
+        "영화관",
+        "映画館",
+        "극장",
+        "시네마",
+        "포스터",
+        "로비"
+      ],
+      "desc": "빛 상자에 든 영화 포스터 — 노을 하늘과 산 능선(사람·글자 없음), 아래 어두운 띠. 벽면 윗줄에 건다.",
+      "source": "prev-interior",
+      "place": "roof"
+    },
+    {
+      "id": "jp-in-ml-poster-b",
+      "replacesKitId": "jp-in-ml-poster-b",
+      "replacesSpecId": "ml-poster-b",
+      "name": "영화 포스터(우주)",
+      "w": 1,
+      "h": 2,
+      "kind": "hang",
+      "tags": [
+        "영화관",
+        "映画館",
+        "극장",
+        "시네마",
+        "포스터",
+        "로비"
+      ],
+      "desc": "빛 상자에 든 영화 포스터 — 별과 고리 행성(사람·글자 없음), 아래 어두운 띠. 벽면 윗줄에 건다.",
+      "source": "prev-interior",
+      "place": "roof"
+    },
+    {
+      "id": "jp-in-ml-poster-c",
+      "replacesKitId": "jp-in-ml-poster-c",
+      "replacesSpecId": "ml-poster-c",
+      "name": "영화 포스터(바다)",
+      "w": 1,
+      "h": 2,
+      "kind": "hang",
+      "tags": [
+        "영화관",
+        "映画館",
+        "극장",
+        "시네마",
+        "포스터",
+        "로비"
+      ],
+      "desc": "빛 상자에 든 영화 포스터 — 파도와 돛배(사람·글자 없음), 아래 어두운 띠. 벽면 윗줄에 건다.",
+      "source": "prev-interior",
+      "place": "roof"
+    },
+    {
+      "id": "jp-in-ml-cinema-entrance",
+      "replacesKitId": "jp-in-ml-cinema-entrance",
+      "name": "영화관 입구(열린 통로)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "영화관",
+        "映画館",
+        "극장",
+        "시네마",
+        "쇼핑몰",
+        "ショッピングモール"
+      ],
+      "desc": "몰에서 영화관으로 들어가는 2칸 폭 열린 통로. 위에 전구가 줄지어 켜진 차양 띠, 문틀 너머로 붉은 카펫이 어두운 로비 안쪽으로 이어지고 양옆에 붉은 막. 문짝 없음.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-ml-clothes-rack",
+      "replacesKitId": "jp-in-ml-clothes-rack",
+      "replacesSpecId": "ml-clothes-rack",
+      "name": "옷걸이 행거",
+      "w": 2,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "쇼핑몰",
+        "ショッピングモール",
+        "몰",
+        "옷가게",
+        "행거",
+        "옷"
+      ],
+      "desc": "크롬 봉 행거 2×1. 가로 봉에 색색 셔츠·재킷이 옷걸이에 촘촘히 걸려 있고, 아래 바퀴 달린 받침 틀. 옷가게 안에 1~2개.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ]
+}

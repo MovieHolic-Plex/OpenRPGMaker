@@ -1,0 +1,232 @@
+{
+  "batchId": "jp_city-b01",
+  "tileset": "jp_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/jp_city/batches/jp_city-b01.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/qa/jp_city-b01",
+  "items": [
+    {
+      "id": "jp-hokora-jizo",
+      "replacesKitId": "jp-hokora-jizo",
+      "name": "지장보살 감실(작은 기와 지붕 나무 사당·붉은 턱받이 지장 둘·꽃·공양 컵, 2×2)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "지장",
+        "사당",
+        "골목",
+        "시타마치",
+        "shitamachi"
+      ],
+      "desc": "지장보살 감실(작은 기와 지붕 나무 사당·붉은 턱받이 지장 둘·꽃·공양 컵, 2×2) - 폭 2칸×높이 2칸. 손 도트 시타마치·상점가(modern3, 빛 왼쪽 위, 3/4).",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-am-neon-sign",
+      "replacesKitId": "jp-in-am-neon-sign",
+      "replacesSpecId": "am-neon-sign",
+      "name": "네온 장식(별·번개)",
+      "w": 1,
+      "h": 2,
+      "kind": "hang",
+      "tags": [
+        "게임 센터",
+        "ゲームセンター",
+        "오락실",
+        "game center",
+        "네온",
+        "장식"
+      ],
+      "desc": "짙은 세로 판 위에 분홍 네온관 별(위)과 청록 네온관 번개(아래)가 빛나는 걸이 장식 1칸 — 관마다 같은 색 낮은 단 번짐, 노란 반짝이 점. 글자·로고 없음.",
+      "source": "prev-interior",
+      "place": "roof"
+    },
+    {
+      "id": "jp-in-am-register",
+      "replacesKitId": "jp-in-am-register",
+      "replacesSpecId": "am-register",
+      "name": "경품 카운터 계산기",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "파친코",
+        "パチンコ",
+        "pachinko",
+        "게임 센터",
+        "ゲームセンター",
+        "오락실"
+      ],
+      "desc": "유리 진열 카운터 위에 놓인 검은 계산기 — 윗면, 손님 쪽 청록 표시창(숫자 없음)과 색 단추 점, 아래 은빛 동전 받침. 카운터 앞면은 짙은 붉은 판에 금 줄.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-am-racing",
+      "replacesKitId": "jp-in-am-racing",
+      "name": "레이싱 게임 좌석",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "게임 센터",
+        "ゲームセンター",
+        "오락실",
+        "game center",
+        "레이싱",
+        "レースゲーム"
+      ],
+      "desc": "세로 2칸 레이싱 게임 — 북쪽 화면에 하늘과 가운데 흰 점선의 회색 길(글자 없음), 그 아래 계기판과 검은 운전대, 남쪽 칸에 뒤에서 본 빨간 버킷 좌석과 낮은 받침대.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-am-rhythm",
+      "replacesKitId": "jp-in-am-rhythm",
+      "name": "리듬 게임(북)",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "게임 센터",
+        "ゲームセンター",
+        "오락실",
+        "game center",
+        "리듬 게임",
+        "音ゲー"
+      ],
+      "desc": "높은 화면 아래 큰 북이 놓인 리듬 게임 — 화면에는 회색 길 위로 흘러오는 빨강·파랑 동그라미와 왼쪽 판정 고리(글자 없음), 북은 크림색 가죽 윗면과 금 징을 박은 붉은 몸통, 아래 받침.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-as-desk-dusty-n",
+      "replacesKitId": "jp-in-as-desk-dusty-n",
+      "name": "먼지 쌓인 학생 책상·의자(북향)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "폐교",
+        "교실",
+        "책상"
+      ],
+      "desc": "수십 년 버려진 학생 책상과 의자 한 벌 — 크림 상판에 먼지가 두껍게 앉고 금이 갔으며 쇠 다리는 녹슬었다. 학생 책상 자리 그대로 북쪽 칠판을 본다. 상판에 물건을 올릴 수 있다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-as-leaves",
+      "replacesKitId": "jp-in-as-leaves",
+      "name": "낙엽",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "폐교",
+        "낙엽",
+        "현관",
+        "복도",
+        "교실"
+      ],
+      "desc": "깨진 창과 무너진 현관으로 쓸려 들어온 마른 낙엽 몇 장과 잔가지 — 주황·노랑·흙색. 밟는 바닥 무늬.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-as-item-key-hook",
+      "replacesKitId": "jp-in-as-item-key-hook",
+      "replacesSpecId": "as-item-key-hook",
+      "name": "열쇠 고리판",
+      "w": 1,
+      "h": 2,
+      "kind": "hang",
+      "tags": [
+        "폐교",
+        "교무실",
+        "열쇠",
+        "단서"
+      ],
+      "desc": "교무실 벽의 먼지 앉은 나무 열쇠 고리판 — 고리 여섯 중 다섯은 비고, 하나에 빨간 꼬리표 달린 놋쇠 열쇠가 걸려 있다(글자 없음).",
+      "source": "prev-interior",
+      "place": "roof"
+    },
+    {
+      "id": "jp-in-as-locker-open",
+      "replacesKitId": "jp-in-as-locker-open",
+      "replacesSpecId": "as-locker-open",
+      "name": "문 열린 녹슨 사물함",
+      "w": 1,
+      "h": 2,
+      "kind": "wall",
+      "tags": [
+        "폐교",
+        "교무실",
+        "교실",
+        "과학실",
+        "사물함"
+      ],
+      "desc": "문이 열린 채 녹슨 회색 철제 사물함(1.8m) — 안은 어둡고 선반 하나에 먼지만, 열린 문짝이 남쪽으로 젖혀져 있고 환기 살 아래로 녹물이 흘렀다. 벽 붙이.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-as-vines",
+      "replacesKitId": "jp-in-as-vines",
+      "name": "늘어진 담쟁이덩굴(벽)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "폐교",
+        "덩굴",
+        "창",
+        "복도"
+      ],
+      "desc": "깨진 창으로 들어와 벽을 타고 늘어진 담쟁이덩굴 한 칸 — 위가 빽빽하고 아래로 갈수록 줄기 몇 가닥. 벽면에 거는 그림.",
+      "source": "today-cull"
+    }
+  ]
+}

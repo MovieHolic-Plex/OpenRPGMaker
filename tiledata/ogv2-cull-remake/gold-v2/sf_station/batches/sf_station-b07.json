@@ -1,0 +1,33 @@
+{
+  "batchId": "sf_station-b07",
+  "tileset": "sf_station",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/sf_station/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/sf_station/batches/sf_station-b07.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/sf_station/qa/sf_station-b07",
+  "items": [
+    {
+      "id": "sf-vent-stack",
+      "replacesKitId": "sf-vent-stack",
+      "name": "배기 굴뚝(받침 상자 위 짧고 굵은 원통 + 어두운 입구)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "structure",
+        "환기",
+        "굴뚝"
+      ],
+      "desc": "선체 배기구.",
+      "source": "today-cull"
+    }
+  ]
+}

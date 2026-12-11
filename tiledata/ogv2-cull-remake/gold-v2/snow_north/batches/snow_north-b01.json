@@ -1,0 +1,266 @@
+{
+  "batchId": "snow_north-b01",
+  "tileset": "snow_north",
+  "paletteAbs": "harness/object-gen-v2/palettes/snow-north.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/snow_north/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/snow_north/batches/snow_north-b01.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/snow_north/qa/snow_north-b01",
+  "items": [
+    {
+      "id": "sn-antler-mount",
+      "replacesKitId": "sn-antler-mount",
+      "name": "벽 사슴뿔 걸이(나무 판, 머리 없음)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "설원",
+        "실내",
+        "오두막",
+        "회관",
+        "벽걸이",
+        "사냥"
+      ],
+      "desc": "벽 사슴뿔 걸이(나무 판, 머리 없음). 북방 설원 실내 실내, 칸 1×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "sn-anvil",
+      "replacesKitId": "sn-anvil",
+      "name": "모루(그루터기 받침)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "설원",
+        "야외 소품",
+        "모루",
+        "대장간",
+        "prop"
+      ],
+      "desc": "모루(그루터기 받침). 북방 설원 야외 야외 소품, 칸 1×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "sn-banner-aurora",
+      "replacesKitId": "sn-banner-aurora",
+      "name": "벽걸이 오로라 깃발(청록·보라 물결)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "설원",
+        "야외 소품",
+        "깃발",
+        "오로라",
+        "축제",
+        "벽"
+      ],
+      "desc": "벽걸이 오로라 깃발(청록·보라 물결). 북방 설원 야외 야외 소품, 칸 1×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "sn-banner-aurora-b",
+      "replacesKitId": "sn-banner-aurora-b",
+      "name": "벽걸이 오로라 깃발(보라·청록 물결, 반대 무늬)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "설원",
+        "야외 소품",
+        "깃발",
+        "오로라",
+        "축제",
+        "벽"
+      ],
+      "desc": "벽걸이 오로라 깃발(보라·청록 물결, 반대 무늬). 북방 설원 야외 야외 소품, 칸 1×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "sn-bar-counter",
+      "replacesKitId": "sn-bar-counter",
+      "name": "선술집 바(통나무 상판 + 잔·뿔잔·꼭지)",
+      "w": 4,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "tags": [
+        "설원",
+        "실내",
+        "선술집",
+        "바",
+        "실내",
+        "prop"
+      ],
+      "desc": "선술집 바(통나무 상판 + 잔·뿔잔·꼭지). 북방 설원 실내 실내, 칸 4×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "sn-barrel",
+      "replacesKitId": "sn-barrel",
+      "name": "나무 통(눈 뚜껑)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "설원",
+        "야외 소품",
+        "통",
+        "창고",
+        "prop"
+      ],
+      "desc": "나무 통(눈 뚜껑). 북방 설원 야외 야외 소품, 칸 1×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "sn-barrels",
+      "replacesKitId": "sn-barrels",
+      "name": "통 두 개와 상자",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "설원",
+        "야외 소품",
+        "통",
+        "상자",
+        "창고",
+        "prop"
+      ],
+      "desc": "통 두 개와 상자. 북방 설원 야외 야외 소품, 칸 2×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "sn-bed-fur",
+      "replacesKitId": "sn-bed-fur",
+      "name": "통나무 침대(모피 이불, 머리판 북쪽)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "설원",
+        "실내",
+        "오두막",
+        "침실",
+        "침대",
+        "실내"
+      ],
+      "desc": "통나무 침대(모피 이불, 머리판 북쪽). 북방 설원 실내 실내, 칸 2×3, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "sn-bench",
+      "replacesKitId": "sn-bench",
+      "name": "긴 의자(통나무 판 + 모피 깔개)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "설원",
+        "실내",
+        "회관",
+        "선술집",
+        "의자",
+        "실내"
+      ],
+      "desc": "긴 의자(통나무 판 + 모피 깔개). 북방 설원 실내 실내, 칸 2×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "sn-birch",
+      "replacesKitId": "sn-birch",
+      "name": "잎 진 자작(눈 얹힌 잔가지)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "설원",
+        "야외 소품",
+        "나무",
+        "자작",
+        "겨울나무",
+        "prop"
+      ],
+      "desc": "잎 진 자작(눈 얹힌 잔가지). 북방 설원 야외 야외 소품, 칸 2×3, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    }
+  ]
+}

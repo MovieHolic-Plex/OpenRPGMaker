@@ -1,0 +1,275 @@
+{
+  "batchId": "desert_east-b01",
+  "tileset": "desert_east",
+  "paletteAbs": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/desert_east/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/desert_east/batches/desert_east-b01.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/desert_east/qa/desert_east-b01",
+  "items": [
+    {
+      "id": "de-acacia",
+      "replacesKitId": "de-acacia",
+      "name": "우산 아카시아",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "사막·동양풍",
+        "소품",
+        "사막·동양풍",
+        "나무",
+        "사바나",
+        "사막"
+      ],
+      "desc": "우산 아카시아. 사막·동양풍 소품, 칸 3×3, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "de-banner-pole",
+      "replacesKitId": "de-banner-pole",
+      "name": "깃대(무늬 없는 천)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "사막·동양풍",
+        "소품",
+        "사막·동양풍",
+        "깃발",
+        "광장",
+        "성문"
+      ],
+      "desc": "깃대(무늬 없는 천). 사막·동양풍 소품, 칸 1×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "de-campfire",
+      "replacesKitId": "de-campfire",
+      "name": "돌 둘린 모닥불",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "사막·동양풍",
+        "소품",
+        "사막·동양풍",
+        "모닥불",
+        "야영",
+        "대상"
+      ],
+      "desc": "돌 둘린 모닥불. 사막·동양풍 소품, 칸 1×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "de-carpet-rack",
+      "replacesKitId": "de-carpet-rack",
+      "name": "양탄자 걸이",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "사막·동양풍",
+        "소품",
+        "사막·동양풍",
+        "양탄자",
+        "바자르",
+        "시장"
+      ],
+      "desc": "양탄자 걸이. 사막·동양풍 소품, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "de-carpet-stack",
+      "replacesKitId": "de-carpet-stack",
+      "name": "접어 쌓은 양탄자",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "사막·동양풍",
+        "실내",
+        "사막·동양풍",
+        "가게",
+        "바자르",
+        "prop"
+      ],
+      "desc": "접어 쌓은 양탄자. 사막·동양풍 실내, 칸 2×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "de-column",
+      "replacesKitId": "de-column",
+      "name": "사암 기둥(머리돌)",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "사막·동양풍",
+        "소품",
+        "사막·동양풍",
+        "기둥",
+        "유적",
+        "신전"
+      ],
+      "desc": "사암 기둥(머리돌). 사막·동양풍 소품, 칸 1×3, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "de-column-broken",
+      "replacesKitId": "de-column-broken",
+      "name": "부러진 기둥",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "사막·동양풍",
+        "소품",
+        "사막·동양풍",
+        "기둥",
+        "유적",
+        "폐허"
+      ],
+      "desc": "부러진 기둥. 사막·동양풍 소품, 칸 1×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "de-divan-royal",
+      "replacesKitId": "de-divan-royal",
+      "name": "궁전 긴 의자(금틀)",
+      "w": 3,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "tags": [
+        "사막·동양풍",
+        "실내",
+        "사막·동양풍",
+        "궁전",
+        "prop"
+      ],
+      "desc": "궁전 긴 의자(금틀). 사막·동양풍 실내, 칸 3×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "de-dye-rack",
+      "replacesKitId": "de-dye-rack",
+      "name": "염색 천 건조대",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "사막·동양풍",
+        "소품",
+        "사막·동양풍",
+        "건조대",
+        "천",
+        "바자르"
+      ],
+      "desc": "염색 천 건조대. 사막·동양풍 소품, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "de-fountain",
+      "replacesKitId": "de-fountain",
+      "name": "청록 타일 팔각 분수",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "사막·동양풍",
+        "소품",
+        "사막·동양풍",
+        "분수",
+        "광장",
+        "궁전"
+      ],
+      "desc": "청록 타일 팔각 분수. 사막·동양풍 소품, 칸 3×3, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    }
+  ]
+}

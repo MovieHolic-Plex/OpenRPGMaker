@@ -1,0 +1,275 @@
+{
+  "batchId": "modern_city-b07",
+  "tileset": "modern_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/modern_city/batches/modern_city-b07.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/qa/modern_city-b07",
+  "items": [
+    {
+      "id": "mc-in-opus-mart-cold-case",
+      "replacesKitId": "mc-in-opus-mart-cold-case",
+      "name": "대형 냉장 쇼케이스",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "마트",
+        "냉장고",
+        "쇼케이스"
+      ],
+      "desc": "유리문 안에 우유·음료·신선식품이 진열된 마트 벽면 냉장 쇼케이스.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-mart-meat-case",
+      "replacesKitId": "mc-in-opus-mart-meat-case",
+      "name": "정육 냉장 쇼케이스",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "마트",
+        "정육",
+        "냉장"
+      ],
+      "desc": "빨간 간판 아래 흰 받침 접시에 담긴 붉은 고기 팩이 세 칸 선반에 줄지은 냉장 진열장.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-museum-statue-pedestal",
+      "replacesKitId": "mc-in-opus-museum-statue-pedestal",
+      "name": "박물관 흉상 좌대",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "박물관 흉상 좌대"
+      ],
+      "desc": "유리 돔 속 고전 흉상, 홈 파인 대리석 좌대와 금 명판.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-rest-wine-rack",
+      "replacesKitId": "mc-in-opus-rest-wine-rack",
+      "name": "와인 셀러 랙",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "레스토랑",
+        "와인"
+      ],
+      "desc": "나무 격자 칸마다 누운 초록·적포도주 병 바닥이 보이는 와인 랙.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-subway-psd-door",
+      "replacesKitId": "mc-in-opus-subway-psd-door",
+      "name": "스크린도어",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "스크린도어"
+      ],
+      "desc": "LED 행선 표시 헤더, 강철 틀, 가운데 이음매 유리 미닫이 2짝, 노란 주의 스티커, 노란 승강장 턱.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-subway-ticket-machine",
+      "replacesKitId": "mc-in-opus-subway-ticket-machine",
+      "name": "승차권 발매기",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "지하철",
+        "발매기",
+        "승차권"
+      ],
+      "desc": "파란 몸체 두 대 — 하늘색 터치 화면, 동전·카드 투입구, 승차권 나오는 곳.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-subway-trash-bins",
+      "replacesKitId": "mc-in-opus-subway-trash-bins",
+      "name": "분리수거함",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "지하철",
+        "쓰레기통",
+        "분리수거"
+      ],
+      "desc": "초록·파랑·노랑 분리수거 통 세 개와 위 분리 안내판.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-train-gangway",
+      "replacesKitId": "mc-in-opus-train-gangway",
+      "name": "연결 통로 문",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "역 대합실",
+        "지하철",
+        "전동차",
+        "연결 통로"
+      ],
+      "desc": "옆 칸으로 가는 창 달린 스테인리스 연결문과 고무 주름막.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-train-straps",
+      "replacesKitId": "mc-in-opus-train-straps",
+      "name": "손잡이 줄",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "역 대합실",
+        "지하철",
+        "전동차",
+        "손잡이"
+      ],
+      "desc": "통로 위 크롬 손잡이 봉에 매달린 삼각 손잡이 넷 - 지나갈 수 있고 승객 머리 위에 그려진다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-arcade-cabinet-pair",
+      "replacesKitId": "mc-in-opus-arcade-cabinet-pair",
+      "name": "오락실 아케이드 게임기 쌍",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "오락실",
+        "오락실",
+        "아케이드",
+        "게임기"
+      ],
+      "desc": "네온 마키와 CRT 화면·조이스틱·오락실 스툴이 갖춰진 2인용 아케이드 캐비닛.",
+      "source": "today-cull"
+    }
+  ]
+}

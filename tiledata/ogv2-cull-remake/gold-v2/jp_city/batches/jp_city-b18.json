@@ -1,0 +1,233 @@
+{
+  "batchId": "jp_city-b18",
+  "tileset": "jp_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/jp_city/batches/jp_city-b18.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/qa/jp_city-b18",
+  "items": [
+    {
+      "id": "jp-in-st-boarding-mark",
+      "replacesKitId": "jp-in-st-boarding-mark",
+      "name": "승차 위치 표시",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "역",
+        "승강장",
+        "승차위치"
+      ],
+      "desc": "바닥에 칠한 승차 위치 표시: 선로 쪽을 가리키는 노란 삼각과 줄 서는 점 둘, 초록 작은 네모(번호 대신). 열차 문 앞마다 두 칸. 밟으면 전철에 탄다(links).",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-st-door-line",
+      "replacesKitId": "jp-in-st-door-line",
+      "replacesSpecId": "st-door-line",
+      "name": "출입문 앞 노란 줄",
+      "w": 1,
+      "h": 1,
+      "kind": "flat",
+      "tags": [
+        "전철",
+        "차내",
+        "출입문"
+      ],
+      "desc": "출입문 앞 바닥의 노란 미끄럼 방지 줄 한 칸 — 문 쪽(북쪽) 가장자리에 노란 띠와 잔 홈. 문마다 앞 두 칸에 깐다. 밟는다.",
+      "source": "prev-interior",
+      "place": "ground"
+    },
+    {
+      "id": "jp-in-st-tactile",
+      "replacesKitId": "jp-in-st-tactile",
+      "name": "점자 블록(선형 유도)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "역",
+        "역사",
+        "승강장",
+        "점자블록"
+      ],
+      "desc": "노란 선형 점자 블록 한 칸(남북으로 볼록 줄 네 줄). 이어 놓아 걷는 길을 표시하고, 꺾이는 곳·멈출 곳은 점형 블록으로 바꾼다. 밟는다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-st-tactile-dot",
+      "replacesKitId": "jp-in-st-tactile-dot",
+      "name": "점자 블록(점형 경고)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "역",
+        "역사",
+        "승강장",
+        "점자블록"
+      ],
+      "desc": "노란 점형 경고 블록 한 칸(볼록 점 3×3). 선형 블록과 같은 폭이라 이어진다. 멈춤·주의 자리. 밟는다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-st-gate",
+      "replacesKitId": "jp-in-st-gate",
+      "name": "자동 개찰기",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "역",
+        "역사",
+        "개찰구",
+        "改札"
+      ],
+      "desc": "남북으로 긴 자동 개찰기 한 대. 흰 윗면 북쪽 끝에 표시창, 남쪽 끝에 파란 IC 판, 남색 앞면에 초록·빨강 불. 양옆으로 회색 문짝이 조금 튀어나온다. 한 칸 건너 하나씩 이어 놓아 사이 칸을 통로로 쓴다(통로",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-st-sign-pole",
+      "replacesKitId": "jp-in-st-sign-pole",
+      "replacesSpecId": "st-sign-pole",
+      "name": "역명 기둥 간판",
+      "w": 1,
+      "h": 3,
+      "kind": "floor",
+      "tags": [
+        "역",
+        "승강장",
+        "역명판",
+        "간판"
+      ],
+      "desc": "기둥 위 흰 역명판(글자 없음): 흰 판에 초록 노선 띠와 초록 네모 표, 아래 회색 기둥과 받침. 통과 못 한다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-st-kiosk",
+      "replacesKitId": "jp-in-st-kiosk",
+      "replacesSpecId": "st-kiosk",
+      "name": "역 매점",
+      "w": 2,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "역",
+        "역사",
+        "매점",
+        "대합실"
+      ],
+      "desc": "작은 역 매점 2칸. 위 주황 간판 띠(글자 없음), 뒤 선반에 과자·음료 색 덩이, 앞 카운터 위에 신문 더미, 앞면에 잡지 표지(색 덩이). 카운터 위에 신문·도시락을 놓는다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-st-platform-door",
+      "replacesKitId": "jp-in-st-platform-door",
+      "name": "승강장 나가는 문(열린 통로)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "역",
+        "역사",
+        "개찰구",
+        "승강장"
+      ],
+      "desc": "개찰 안쪽 북쪽 벽에 뚫린 2칸 폭 열린 통로. 스테인리스 문틀 너머로 밝은 승강장 지붕·하늘과 노란 점자 블록이 보인다. 문짝 없음, 위에 초록 띠.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-stairwell-down-wood",
+      "replacesKitId": "jp-in-stairwell-down-wood",
+      "name": "내려가는 나무 계단 구멍(난간)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "계단",
+        "2층",
+        "階段",
+        "난간"
+      ],
+      "desc": "2층 바닥에 뚫린 2×2 계단 구멍. 북·동·서 바닥 턱 위에 나무 난간, 남쪽만 열린 입구. 디딤판이 북쪽으로 한 단씩 낮아지며 어두워지고 북쪽 끝은 검은 구멍 벽. 윗줄(구멍)은 막히고 아랫줄 두 칸을 밟는다. ",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-sx-timpani",
+      "replacesKitId": "jp-in-sx-timpani",
+      "name": "팀파니",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "학교",
+        "学校",
+        "school",
+        "음악실",
+        "악기",
+        "취주악"
+      ],
+      "desc": "구리 몸통의 팀파니 — 위에서 보이는 흰 막 타원과 쇠 테(조임 볼트), 아래로 둥글게 좁아지는 구리 솥, 짧은 쇠 다리.",
+      "source": "today-cull"
+    }
+  ]
+}

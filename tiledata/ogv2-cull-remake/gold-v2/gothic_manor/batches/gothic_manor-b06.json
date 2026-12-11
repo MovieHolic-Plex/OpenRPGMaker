@@ -1,0 +1,36 @@
+{
+  "batchId": "gothic_manor-b06",
+  "tileset": "gothic_manor",
+  "paletteAbs": "harness/object-gen-v2/palettes/gothic-manor.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/gothic_manor/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/gothic_manor/batches/gothic_manor-b06.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/gothic_manor/qa/gothic_manor-b06",
+  "items": [
+    {
+      "id": "gm-woodpile",
+      "replacesKitId": "gm-woodpile",
+      "name": "장작더미(통나무 끝 나이테)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "저택 정원·안뜰",
+        "자연",
+        "장작",
+        "통나무"
+      ],
+      "desc": "쌓은 장작(위 통나무 윗면·끝 나이테가 보임)과 박힌 도끼.",
+      "source": "today-cull"
+    }
+  ]
+}

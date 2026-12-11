@@ -1,0 +1,241 @@
+{
+  "batchId": "modern_campus-b06",
+  "tileset": "modern_campus",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/modern_campus/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/modern_campus/batches/modern_campus-b06.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/modern_campus/qa/modern_campus-b06",
+  "items": [
+    {
+      "id": "mc-in-toilet-handwash",
+      "replacesKitId": "mc-in-toilet-handwash",
+      "name": "화장실 손씻기",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "화장실"
+      ],
+      "desc": "벽걸이 작은 손씻기 세면기(수전 포함). 화장실 벽 앞면에 붙은 평면.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-toilet-paper",
+      "replacesKitId": "mc-in-toilet-paper",
+      "name": "화장지 홀더",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "화장실"
+      ],
+      "desc": "벽 화장지 홀더 — 휴지가 걸린 작은 선반. 평면 부착.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-toilet",
+      "replacesKitId": "mc-in-toilet",
+      "name": "양변기",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "화장실"
+      ],
+      "desc": "양변기(남쪽을 향함) — 뒤 물탱크가 벽면 위로 솟고 앞에 뚜껑 닫힌 변좌가 위에서 보인다. 화장실 북쪽 벽 바로 아래.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-wardrobe",
+      "replacesKitId": "mc-in-wardrobe",
+      "name": "옷장",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "침실",
+        "아이방"
+      ],
+      "desc": "두 문짜리 옷장(2×2칸 캔버스, 발자국 2×1). 윗면 4px가 보이고 앞면이 안으로 들어간 문 둘 + 손잡이.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-washing-machine",
+      "replacesKitId": "mc-in-washing-machine",
+      "name": "세탁기",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "탈의실",
+        "세탁"
+      ],
+      "desc": "드럼 세탁기(0.6m). 윗면과 조작부, 앞면의 둥근 유리 문. 탈의실에 둔다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-planter",
+      "replacesKitId": "mc-planter",
+      "name": "콘크리트 화분대(꽃·관목)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "교정 소품",
+        "화단",
+        "광장",
+        "prop"
+      ],
+      "desc": "콘크리트 화분대(꽃·관목). 캠퍼스 교정 소품, 칸 2×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-planter-round",
+      "replacesKitId": "mc-planter-round",
+      "name": "둥근 화분(꽃)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "교정 소품",
+        "화분",
+        "현관",
+        "prop"
+      ],
+      "desc": "둥근 화분(꽃). 캠퍼스 교정 소품, 칸 1×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-shrub",
+      "replacesKitId": "mc-shrub",
+      "name": "둥근 회양목",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "교정 소품",
+        "관목",
+        "화단",
+        "나무",
+        "prop"
+      ],
+      "desc": "둥근 회양목. 캠퍼스 교정 소품, 칸 1×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-tree-cherry",
+      "replacesKitId": "mc-tree-cherry",
+      "name": "벚나무(봄 꽃)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "교정 소품",
+        "나무",
+        "벚꽃",
+        "봄",
+        "나무"
+      ],
+      "desc": "벚나무(봄 꽃). 캠퍼스 교정 소품, 칸 2×3, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-tree-ginkgo",
+      "replacesKitId": "mc-tree-ginkgo",
+      "name": "은행나무(가을 노랑)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "교정 소품",
+        "나무",
+        "가로수",
+        "가을",
+        "나무"
+      ],
+      "desc": "은행나무(가을 노랑). 캠퍼스 교정 소품, 칸 2×3, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    }
+  ]
+}

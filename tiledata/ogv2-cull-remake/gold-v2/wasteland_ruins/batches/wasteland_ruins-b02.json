@@ -1,0 +1,231 @@
+{
+  "batchId": "wasteland_ruins-b02",
+  "tileset": "wasteland_ruins",
+  "paletteAbs": "harness/object-gen-v2/palettes/wasteland-ruins.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/wasteland_ruins/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/wasteland_ruins/batches/wasteland_ruins-b02.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/wasteland_ruins/qa/wasteland_ruins-b02",
+  "items": [
+    {
+      "id": "wl-rubble-pile",
+      "replacesKitId": "wl-rubble-pile",
+      "name": "잔해 더미",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "황무지",
+        "폐허",
+        "기물",
+        "debris",
+        "잔해"
+      ],
+      "desc": "콘크리트·벽돌 잔해 더미, 철근이 솟는다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "wl-scrap-heap",
+      "replacesKitId": "wl-scrap-heap",
+      "name": "고철 더미",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "황무지",
+        "폐허",
+        "기물",
+        "debris",
+        "고철",
+        "잔해"
+      ],
+      "desc": "휜 함석·파이프·타이어·차 부품을 쌓은 고철 더미.",
+      "source": "today-cull"
+    },
+    {
+      "id": "wl-sign-blank",
+      "replacesKitId": "wl-sign-blank",
+      "name": "녹슨 빈 표지판",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "황무지",
+        "폐허",
+        "기물",
+        "other",
+        "표지판"
+      ],
+      "desc": "글자가 지워진 녹슨 표지판.",
+      "source": "today-cull"
+    },
+    {
+      "id": "wl-solar-scrap",
+      "replacesKitId": "wl-solar-scrap",
+      "name": "주워 온 태양광판",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "황무지",
+        "폐허",
+        "기물",
+        "frame",
+        "태양광",
+        "기계"
+      ],
+      "desc": "주워 온 태양광판을 고철 틀에 비스듬히 얹었다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "wl-stall-a",
+      "replacesKitId": "wl-stall-a",
+      "name": "고물 노점 A",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "황무지",
+        "폐허",
+        "기물",
+        "structure",
+        "노점",
+        "시장"
+      ],
+      "desc": "방수포 지붕 아래 상자 계산대에 통조림·병을 늘어놓은 노점.",
+      "source": "today-cull"
+    },
+    {
+      "id": "wl-stall-b",
+      "replacesKitId": "wl-stall-b",
+      "name": "고물 노점 B",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "황무지",
+        "폐허",
+        "기물",
+        "structure",
+        "노점",
+        "시장"
+      ],
+      "desc": "기운 파란 방수포를 덮은 노점. 고철 부품·통조림·병·전선·녹슨 통.",
+      "source": "today-cull"
+    },
+    {
+      "id": "wl-tyres",
+      "replacesKitId": "wl-tyres",
+      "name": "쌓인 타이어",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "황무지",
+        "폐허",
+        "기물",
+        "round_body",
+        "타이어"
+      ],
+      "desc": "헌 타이어 더미.",
+      "source": "today-cull"
+    },
+    {
+      "id": "wl-wash-line",
+      "replacesKitId": "wl-wash-line",
+      "name": "넝마 빨랫줄",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "황무지",
+        "폐허",
+        "기물",
+        "frame",
+        "살림",
+        "빨래"
+      ],
+      "desc": "나무 장대 둘 사이 처진 줄에 바랜 넝마·천을 널었다.",
+      "source": "today-cull"
+    }
+  ]
+}

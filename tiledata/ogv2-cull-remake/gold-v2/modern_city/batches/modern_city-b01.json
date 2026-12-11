@@ -1,0 +1,220 @@
+{
+  "batchId": "modern_city-b01",
+  "tileset": "modern_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/modern_city/batches/modern_city-b01.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/qa/modern_city-b01",
+  "items": [
+    {
+      "id": "mc-anim-ped-signal-ew",
+      "replacesKitId": "mc-anim-ped-signal-ew",
+      "name": "보행자 신호등 (동서 차량과 함께 · 움직임)",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "prop-street",
+        "움직임",
+        "보행자 신호등 (동서 차량과 함께 · 움직임)"
+      ],
+      "desc": "보행자 신호. 동서 차량이 초록일 때 그와 나란한 횡단보도를 건넌다 — 보행 5초 · 초록 점멸 2초 · 정지 10초.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-anim-ped-signal-ns",
+      "replacesKitId": "mc-anim-ped-signal-ns",
+      "name": "보행자 신호등 (남북 차량과 함께 · 움직임)",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "prop-street",
+        "움직임",
+        "보행자 신호등 (남북 차량과 함께 · 움직임)"
+      ],
+      "desc": "보행자 신호. 남북 차량이 초록일 때 그와 나란한 횡단보도를 건넌다 — 보행 5초 · 초록 점멸 2초 · 정지 10초.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-anim-signal-ew",
+      "replacesKitId": "mc-anim-signal-ew",
+      "name": "차량 신호등 (동서 차로 · 움직임)",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "prop-street",
+        "움직임",
+        "차량 신호등 (동서 차로 · 움직임)"
+      ],
+      "desc": "3색 차량 신호등. 동서 방향 차량용 — 초록 7초 · 황색 1.5초 · 빨강 8.5초(시뮬레이션 TRANSIT_SIGNAL 17초 주기와 같은 박자).",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-anim-signal-ns",
+      "replacesKitId": "mc-anim-signal-ns",
+      "name": "차량 신호등 (남북 차로 · 움직임)",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "prop-street",
+        "움직임",
+        "차량 신호등 (남북 차로 · 움직임)"
+      ],
+      "desc": "3색 차량 신호등. 남북 방향 차량용 — 초록 7초 · 황색 1.5초 · 빨강 8.5초(시뮬레이션 TRANSIT_SIGNAL 17초 주기와 같은 박자).",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-mci-tactile",
+      "replacesKitId": "mc-in-mci-tactile",
+      "name": "점자 블록",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "역",
+        "점자"
+      ],
+      "desc": "노란 점자 블록.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-mci-bar-stool",
+      "replacesKitId": "mc-in-mci-bar-stool",
+      "name": "높은 둥근 의자",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "카페",
+        "바"
+      ],
+      "desc": "장미색 둥근 방석과 쇠 기둥.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-mci-cafe-chair-w",
+      "replacesKitId": "mc-in-mci-cafe-chair-w",
+      "replacesSpecId": "mci-cafe-chair-w",
+      "name": "카페 의자(서향)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "카페",
+        "의자"
+      ],
+      "desc": "나무 앉는 판과 동쪽 등받이.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-mci-cafe-table",
+      "replacesKitId": "mc-in-mci-cafe-table",
+      "name": "카페 원탁",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "카페",
+        "식당"
+      ],
+      "desc": "둥근 대리석 상판과 받침대.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-mci-iv-stand",
+      "replacesKitId": "mc-in-mci-iv-stand",
+      "name": "링거 걸대",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "병원",
+        "병실"
+      ],
+      "desc": "수액 팩과 바퀴 받침.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-mci-med-cart",
+      "replacesKitId": "mc-in-mci-med-cart",
+      "name": "약품 카트",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "병원",
+        "간호"
+      ],
+      "desc": "위 쟁반 약병과 색 서랍 넷.",
+      "source": "today-cull"
+    }
+  ]
+}

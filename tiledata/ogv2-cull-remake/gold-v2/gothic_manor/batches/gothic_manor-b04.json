@@ -1,0 +1,251 @@
+{
+  "batchId": "gothic_manor-b04",
+  "tileset": "gothic_manor",
+  "paletteAbs": "harness/object-gen-v2/palettes/gothic-manor.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/gothic_manor/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/gothic_manor/batches/gothic_manor-b04.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/gothic_manor/qa/gothic_manor-b04",
+  "items": [
+    {
+      "id": "gm-rock-moss",
+      "replacesKitId": "gm-rock-moss",
+      "name": "이끼 덮인 바위",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "저택 정원·안뜰",
+        "자연",
+        "바위",
+        "돌",
+        "이끼"
+      ],
+      "desc": "모난 회색 바위 덩이(면마다 다른 단) 윗면에 이끼.",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-rocks-small",
+      "replacesKitId": "gm-rocks-small",
+      "name": "돌무더기",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "저택 정원·안뜰",
+        "자연",
+        "돌",
+        "바위"
+      ],
+      "desc": "모난 돌 셋이 모인 작은 돌무더기(윗면 밝음).",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-roses-dead",
+      "replacesKitId": "gm-roses-dead",
+      "name": "시든 장미 덤불(검붉은 꽃)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "저택 정원·안뜰",
+        "자연",
+        "장미",
+        "덤불",
+        "정원"
+      ],
+      "desc": "가시 줄기 덤불에 시들어 고개 숙인 검붉은 장미 몇 송이, 떨어진 꽃잎.",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-sarcophagus",
+      "replacesKitId": "gm-sarcophagus",
+      "name": "석관(박공 뚜껑·조각)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "지하 납골당",
+        "자연",
+        "석관",
+        "관",
+        "납골당"
+      ],
+      "desc": "두꺼운 대리석 석관: 박공 모양 뚜껑(윗면 두 경사가 보임), 앞면 해골 부조와 띠, 받침.",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-shovel-mound",
+      "replacesKitId": "gm-shovel-mound",
+      "name": "흙더미에 꽂힌 삽",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "공동묘지",
+        "자연",
+        "삽",
+        "흙",
+        "묘지기"
+      ],
+      "desc": "파낸 흙 더미(위가 밝은 둥근 덩이)에 꽂아 둔 묘지기 삽.",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-sign-gallery",
+      "replacesKitId": "gm-sign-gallery",
+      "name": "미술관 안내판(액자 그림 판)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "미술관·박물관",
+        "건축",
+        "안내판",
+        "미술관",
+        "표지"
+      ],
+      "desc": "나무 이젤 모양 안내판(글자 없음): 금 테 액자 그림 판, 위 지붕 덮개(윗면 보임), 다리 둘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-stanchion",
+      "replacesKitId": "gm-stanchion",
+      "name": "관람 차단 줄(놋쇠 기둥 둘·붉은 줄)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "미술관·박물관",
+        "가구",
+        "차단줄",
+        "미술관"
+      ],
+      "desc": "둥근 받침 놋쇠 기둥 둘(위 공 꼭지 윗면) 사이에 처진 두꺼운 붉은 벨벳 줄.",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-stump",
+      "replacesKitId": "gm-stump",
+      "name": "고목 그루터기(도끼)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "공동묘지",
+        "자연",
+        "그루터기",
+        "나무"
+      ],
+      "desc": "나이테가 위에서 보이는 그루터기와 박힌 도끼.",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-sundial",
+      "replacesKitId": "gm-sundial",
+      "name": "해시계 받침",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "저택 정원·안뜰",
+        "자연",
+        "해시계",
+        "정원"
+      ],
+      "desc": "네모 돌기둥(윗면에 놋쇠 해시계판과 바늘이 보임).",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-thornbush",
+      "replacesKitId": "gm-thornbush",
+      "name": "가시나무 덤불",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "저택 정원·안뜰",
+        "자연",
+        "가시",
+        "덤불"
+      ],
+      "desc": "검은 가시 줄기가 엉킨 둥근 덤불(위가 밝고 속이 어둡다).",
+      "source": "today-cull"
+    }
+  ]
+}

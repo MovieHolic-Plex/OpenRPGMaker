@@ -1,0 +1,675 @@
+{
+  "packId": "ogv2-gold-v2-sengoku-edo",
+  "title": "sengoku_edo Retired Objects Remake (24 items, object-gen-v2 Carbon Medium)",
+  "summary": "Option C Carbon Medium 1-pass remake of 24 retired non-building props/furniture in sengoku_edo.",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "tileset": "sengoku_edo",
+  "palette": "../../../../harness/object-gen-v2/palettes/sengoku-edo.json",
+  "paletteAbs": "harness/object-gen-v2/palettes/sengoku-edo.json",
+  "piecesDir": "pieces",
+  "tags": [
+    "sengoku_edo",
+    "remake",
+    "object-gen-v2",
+    "3/4",
+    "option-c"
+  ],
+  "items": [
+    {
+      "id": "se-tree-pine",
+      "replacesKitId": "se-tree-pine",
+      "name": "흑송(구부러진 줄기 + 층진 잎 판)",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "소품·나무",
+        "나무",
+        "소나무",
+        "정원",
+        "성"
+      ],
+      "desc": "흑송(구부러진 줄기 + 층진 잎 판). 전국·에도 소품·나무, 칸 3×3, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-tree-pine-small",
+      "replacesKitId": "se-tree-pine-small",
+      "name": "작은 소나무(정원 다듬은 솔)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "소품·나무",
+        "나무",
+        "소나무",
+        "정원",
+        "나무"
+      ],
+      "desc": "작은 소나무(정원 다듬은 솔). 전국·에도 소품·나무, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-tree-cherry",
+      "replacesKitId": "se-tree-cherry",
+      "name": "벚나무(분홍 꽃 둥근 수관)",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "소품·나무",
+        "나무",
+        "벚나무",
+        "봄",
+        "정원"
+      ],
+      "desc": "벚나무(분홍 꽃 둥근 수관). 전국·에도 소품·나무, 칸 3×3, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-tree-maple",
+      "replacesKitId": "se-tree-maple",
+      "name": "단풍나무(붉은 잎 수관)",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "소품·나무",
+        "나무",
+        "단풍",
+        "가을",
+        "절"
+      ],
+      "desc": "단풍나무(붉은 잎 수관). 전국·에도 소품·나무, 칸 3×3, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-tree-cedar",
+      "replacesKitId": "se-tree-cedar",
+      "name": "삼나무(곧고 높은 원뿔, 가도 가로수)",
+      "w": 2,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "소품·나무",
+        "나무",
+        "삼나무",
+        "가도",
+        "신사"
+      ],
+      "desc": "삼나무(곧고 높은 원뿔, 가도 가로수). 전국·에도 소품·나무, 칸 2×4, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-tree-willow",
+      "replacesKitId": "se-tree-willow",
+      "name": "수양버들(강가, 늘어진 가지)",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "소품·나무",
+        "나무",
+        "버들",
+        "강가",
+        "해자"
+      ],
+      "desc": "수양버들(강가, 늘어진 가지). 전국·에도 소품·나무, 칸 3×3, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-ema-rack",
+      "replacesKitId": "se-ema-rack",
+      "name": "에마 걸이(작은 지붕 + 나무 판 여럿)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "소품·나무",
+        "신사",
+        "에마",
+        "prop"
+      ],
+      "desc": "에마 걸이(작은 지붕 + 나무 판 여럿). 전국·에도 소품·나무, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-chozuya",
+      "replacesKitId": "se-chozuya",
+      "name": "데미즈야(손 씻는 곳, 지붕 + 돌 물확)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "소품·나무",
+        "신사",
+        "절",
+        "데미즈야",
+        "prop"
+      ],
+      "desc": "데미즈야(손 씻는 곳, 지붕 + 돌 물확). 전국·에도 소품·나무, 칸 2×3, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-incense",
+      "replacesKitId": "se-incense",
+      "name": "향로(청동 큰 향로, 다리 셋 + 연기)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "소품·나무",
+        "절",
+        "향로",
+        "prop"
+      ],
+      "desc": "향로(청동 큰 향로, 다리 셋 + 연기). 전국·에도 소품·나무, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-hokora",
+      "replacesKitId": "se-hokora",
+      "name": "길가 작은 사당(호코라, 붉은 문)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "소품·나무",
+        "신사",
+        "사당",
+        "농촌",
+        "가도"
+      ],
+      "desc": "길가 작은 사당(호코라, 붉은 문). 전국·에도 소품·나무, 칸 1×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-torii-small",
+      "replacesKitId": "se-torii-small",
+      "name": "작은 도리이(붉은, 폭 3)",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "소품·나무",
+        "신사",
+        "도리이",
+        "농촌",
+        "prop"
+      ],
+      "desc": "작은 도리이(붉은, 폭 3). 전국·에도 소품·나무, 칸 3×3, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-bridge-arch",
+      "replacesKitId": "se-bridge-arch",
+      "name": "붉은 무지개다리(남북으로 건넌다, 강 폭 3)",
+      "w": 4,
+      "h": 5,
+      "block": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "소품·나무",
+        "다리",
+        "강",
+        "해자",
+        "신사"
+      ],
+      "desc": "붉은 무지개다리(남북으로 건넌다, 강 폭 3). 전국·에도 소품·나무, 칸 4×5, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-bridge-plain",
+      "replacesKitId": "se-bridge-plain",
+      "name": "나무 다리(남북으로 건넌다, 강 폭 3)",
+      "w": 4,
+      "h": 5,
+      "block": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "소품·나무",
+        "다리",
+        "강",
+        "마을",
+        "가도"
+      ],
+      "desc": "나무 다리(남북으로 건넌다, 강 폭 3). 전국·에도 소품·나무, 칸 4×5, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-stall-food",
+      "replacesKitId": "se-stall-food",
+      "name": "포장마차(작은 지붕 + 솥 + 그릇, 야타이)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "소품·나무",
+        "시장",
+        "노점",
+        "포장마차",
+        "성하마을"
+      ],
+      "desc": "포장마차(작은 지붕 + 솥 + 그릇, 야타이). 전국·에도 소품·나무, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-stall-fish",
+      "replacesKitId": "se-stall-fish",
+      "name": "생선 노점(나무 판 + 생선 줄)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "소품·나무",
+        "시장",
+        "노점",
+        "생선",
+        "나루터"
+      ],
+      "desc": "생선 노점(나무 판 + 생선 줄). 전국·에도 소품·나무, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-cart",
+      "replacesKitId": "se-cart",
+      "name": "짐수레(나무 바퀴 둘 + 짐)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "소품·나무",
+        "수레",
+        "짐",
+        "가도",
+        "농촌"
+      ],
+      "desc": "짐수레(나무 바퀴 둘 + 짐). 전국·에도 소품·나무, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-in-futon-stack",
+      "replacesKitId": "se-in-futon-stack",
+      "name": "갠 이불 더미",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "실내",
+        "이불",
+        "방",
+        "여관"
+      ],
+      "desc": "개어 쌓은 이불 세 채 — 쪽빛·흰·감물빛 층, 윗면 밝게.",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-in-kamidana",
+      "replacesKitId": "se-in-kamidana",
+      "name": "가미다나(집 신단, 선반 + 작은 사당)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "실내",
+        "신단",
+        "가미다나",
+        "방",
+        "가게"
+      ],
+      "desc": "벽 높이 단 선반 위 작은 나무 사당과 비쭈기 나무 화병 둘, 금줄.",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-in-tea-kettle",
+      "replacesKitId": "se-in-tea-kettle",
+      "name": "차 가마(풍로 위 무쇠 솥)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "실내",
+        "다도",
+        "다실",
+        "차"
+      ],
+      "desc": "화로(풍로) 위 둥근 무쇠 차솥 — 뚜껑 윗면, 김.",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-in-goods-shelf",
+      "replacesKitId": "se-in-goods-shelf",
+      "name": "물건 선반(피륙·상자, 벽 앞)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "실내",
+        "가게",
+        "선반",
+        "포목",
+        "상가"
+      ],
+      "desc": "세 단 나무 선반 — 피륙 두루마리·상자·쌀자루가 빛깔별 덩이로.",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-in-kimono-rack",
+      "replacesKitId": "se-in-kimono-rack",
+      "name": "옷걸이 틀(이코, 걸린 기모노)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "실내",
+        "기모노",
+        "포목",
+        "가게",
+        "방"
+      ],
+      "desc": "검은 옻칠 가로대 틀에 소매를 편 기모노 — 쪽빛 바탕 흰 무늬.",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-in-scroll-shelf",
+      "replacesKitId": "se-in-scroll-shelf",
+      "name": "두루마리 서가(벽 앞)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "실내",
+        "서가",
+        "두루마리",
+        "무가",
+        "절"
+      ],
+      "desc": "세 단 나무 서가 — 끈 묶은 두루마리와 접은 책 묶음(글자 없음).",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-in-lantern-hang",
+      "replacesKitId": "se-in-lantern-hang",
+      "name": "걸린 초롱(붉은)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "실내",
+        "초롱",
+        "여관",
+        "가게",
+        "찻집"
+      ],
+      "desc": "붉은 종이 초롱 — 위아래 검은 테, 안 불빛. 글자 없음.",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-in-zabuton",
+      "replacesKitId": "se-in-zabuton",
+      "replacesSpecId": "se-zabuton",
+      "name": "방석(자부톤, 쪽빛)",
+      "w": 1,
+      "h": 1,
+      "kind": "flat",
+      "tags": [
+        "방석",
+        "방",
+        "여관",
+        "다실"
+      ],
+      "desc": "납작한 네모 방석 — 쪽빛 천, 가운데 술 장식. 밟고 앉는다.",
+      "source": "prev-interior",
+      "place": "ground"
+    }
+  ]
+}

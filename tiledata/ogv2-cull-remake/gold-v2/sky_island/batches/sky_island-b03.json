@@ -1,0 +1,240 @@
+{
+  "batchId": "sky_island-b03",
+  "tileset": "sky_island",
+  "paletteAbs": "harness/object-gen-v2/palettes/sky-island.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/sky_island/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/sky_island/batches/sky_island-b03.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/sky_island/qa/sky_island-b03",
+  "items": [
+    {
+      "id": "si-crate",
+      "replacesKitId": "si-crate",
+      "name": "나무 상자",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "섬 소품",
+        "상자",
+        "짐",
+        "prop"
+      ],
+      "desc": "나무 상자. 하늘섬 섬 소품, 칸 1×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-crates",
+      "replacesKitId": "si-crates",
+      "name": "상자 더미",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "섬 소품",
+        "상자",
+        "짐",
+        "부두",
+        "prop"
+      ],
+      "desc": "상자 더미. 하늘섬 섬 소품, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-crop-cabbage",
+      "replacesKitId": "si-crop-cabbage",
+      "name": "밭 양배추",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "섬 소품",
+        "밭",
+        "작물",
+        "prop"
+      ],
+      "desc": "밭 양배추. 하늘섬 섬 소품, 칸 1×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-crop-sprout",
+      "replacesKitId": "si-crop-sprout",
+      "name": "밭 새싹",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "섬 소품",
+        "밭",
+        "작물",
+        "prop"
+      ],
+      "desc": "밭 새싹. 하늘섬 섬 소품, 칸 1×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-crystal-cluster",
+      "replacesKitId": "si-crystal-cluster",
+      "name": "수정 무리(보라)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "섬 소품",
+        "수정",
+        "빛",
+        "prop"
+      ],
+      "desc": "수정 무리(보라). 하늘섬 섬 소품, 칸 1×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-crystal-pylon",
+      "replacesKitId": "si-crystal-pylon",
+      "name": "떠 있는 수정(돌 받침)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "섬 소품",
+        "수정",
+        "빛",
+        "신전",
+        "prop"
+      ],
+      "desc": "떠 있는 수정(돌 받침). 하늘섬 섬 소품, 칸 1×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-crystal-small",
+      "replacesKitId": "si-crystal-small",
+      "name": "작은 수정",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "섬 소품",
+        "수정",
+        "빛",
+        "prop"
+      ],
+      "desc": "작은 수정. 하늘섬 섬 소품, 칸 1×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-cupboard",
+      "replacesKitId": "si-cupboard",
+      "name": "찬장",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "실내",
+        "수납",
+        "오두막",
+        "prop"
+      ],
+      "desc": "찬장. 하늘섬 실내, 칸 1×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-desk",
+      "replacesKitId": "si-desk",
+      "name": "별자리 책상",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "실내",
+        "천문대",
+        "책상",
+        "prop"
+      ],
+      "desc": "별자리 책상. 하늘섬 실내, 칸 2×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-flowerpot",
+      "replacesKitId": "si-flowerpot",
+      "name": "꽃 화분",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "섬 소품",
+        "꽃",
+        "집",
+        "prop"
+      ],
+      "desc": "꽃 화분. 하늘섬 섬 소품, 칸 1×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    }
+  ]
+}

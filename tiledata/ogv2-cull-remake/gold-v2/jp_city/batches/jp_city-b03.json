@@ -1,0 +1,236 @@
+{
+  "batchId": "jp_city-b03",
+  "tileset": "jp_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/jp_city/batches/jp_city-b03.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/qa/jp_city-b03",
+  "items": [
+    {
+      "id": "jp-in-cs-ramp-arrow",
+      "replacesKitId": "jp-in-cs-ramp-arrow",
+      "replacesSpecId": "cs-ramp-arrow",
+      "name": "경사로 화살표(북)",
+      "w": 1,
+      "h": 1,
+      "kind": "flat",
+      "tags": [
+        "지하 주차장",
+        "地下駐車場",
+        "parking",
+        "던전",
+        "차로"
+      ],
+      "desc": "에폭시 차로 바닥에 칠한 북쪽을 가리키는 흰 화살표(글자 없음) — 닳았다. 밟고 지나간다.",
+      "source": "prev-interior",
+      "place": "ground"
+    },
+    {
+      "id": "jp-in-cs-ramp-arrow-e",
+      "replacesKitId": "jp-in-cs-ramp-arrow-e",
+      "replacesSpecId": "cs-ramp-arrow-e",
+      "name": "경사로 화살표(동)",
+      "w": 1,
+      "h": 1,
+      "kind": "flat",
+      "tags": [
+        "지하 주차장",
+        "地下駐車場",
+        "parking",
+        "던전",
+        "차로"
+      ],
+      "desc": "에폭시 차로 바닥에 칠한 동쪽을 가리키는 흰 화살표(글자 없음). 밟고 지나간다.",
+      "source": "prev-interior",
+      "place": "ground"
+    },
+    {
+      "id": "jp-in-cs-cable-drum",
+      "replacesKitId": "jp-in-cs-cable-drum",
+      "replacesSpecId": "cs-cable-drum",
+      "name": "케이블 드럼",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "공사장",
+        "공사 중 빌딩",
+        "工事現場",
+        "construction",
+        "던전",
+        "자재"
+      ],
+      "desc": "나무 원판 둘 사이에 검은 전선을 감은 케이블 드럼 — 앞(남쪽) 원판이 보이고, 그 위로 감긴 전선 윗면과 뒤 원판 테가 보인다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-cs-cone",
+      "replacesKitId": "jp-in-cs-cone",
+      "name": "라바콘",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "공사장",
+        "공사 중 빌딩",
+        "工事現場",
+        "construction",
+        "던전",
+        "지하 주차장"
+      ],
+      "desc": "검은 사각 받침에 선 빨간 라바콘 — 흰 반사 띠 두 줄. 지나갈 수 없다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-cs-exit-light",
+      "replacesKitId": "jp-in-cs-exit-light",
+      "replacesSpecId": "cs-exit-light",
+      "name": "비상구 등(초록)",
+      "w": 1,
+      "h": 2,
+      "kind": "hang",
+      "tags": [
+        "지하 주차장",
+        "地下駐車場",
+        "parking",
+        "던전",
+        "공사장",
+        "비상구"
+      ],
+      "desc": "초록으로 켜진 비상구 유도등 — 초록 사각 판에 흰 화살표(오른쪽)만, 사람 그림·글자 없음.",
+      "source": "prev-interior",
+      "place": "roof"
+    },
+    {
+      "id": "jp-in-cs-item-car-trunk",
+      "replacesKitId": "jp-in-cs-item-car-trunk",
+      "replacesSpecId": "cs-item-car-trunk",
+      "name": "열어 둔 트렁크 짐 가방(단서)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "지하 주차장",
+        "地下駐車場",
+        "parking",
+        "던전",
+        "보물",
+        "단서"
+      ],
+      "desc": "차 트렁크에서 꺼내 바닥에 열어 둔 검은 여행 가방 — 뒤로 젖힌 뚜껑의 붉은 안감과 끈, 안에 손전등·서류·천, 앞 손잡이. 조사 자리.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-cs-pay-machine",
+      "replacesKitId": "jp-in-cs-pay-machine",
+      "replacesSpecId": "cs-pay-machine",
+      "name": "주차 정산기",
+      "w": 1,
+      "h": 2,
+      "kind": "wall",
+      "tags": [
+        "지하 주차장",
+        "地下駐車場",
+        "parking",
+        "던전",
+        "정산기"
+      ],
+      "desc": "회색 주차 정산기 — 윗면, 꺼진 어두운 화면, 색 점 버튼, 표·카드 넣는 틈, 아래 동전 받이. 글자·숫자 없음. 조사 자리.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-cs-rubble",
+      "replacesKitId": "jp-in-cs-rubble",
+      "replacesSpecId": "cs-rubble",
+      "name": "콘크리트 잔해 더미",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "공사장",
+        "공사 중 빌딩",
+        "工事現場",
+        "construction",
+        "던전",
+        "지하 주차장"
+      ],
+      "desc": "무너진 천장 슬래브가 깨진 덩이로 쌓인 잔해 더미 — 비스듬히 선 큰 판 조각, 작은 덩이들, 휘어 나온 녹슨 철근, 둘레의 부스러기 가루. 지나갈 수 없다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-cs-shutter",
+      "replacesKitId": "jp-in-cs-shutter",
+      "name": "셔터(반쯤 열림)",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "지하 주차장",
+        "地下駐車場",
+        "parking",
+        "던전",
+        "공사장",
+        "셔터"
+      ],
+      "desc": "철 셔터가 허리 위로 반쯤 말려 올라간 문 — 양옆 가이드 레일, 위 셔터 날개 줄과 아랫단 막대, 바닥 문턱 레일. 지나갈 수 있는 틈이며 잠금은 이벤트(열쇠)로 단다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-cs-work-light",
+      "replacesKitId": "jp-in-cs-work-light",
+      "name": "작업등 스탠드",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "공사장",
+        "공사 중 빌딩",
+        "工事現場",
+        "construction",
+        "던전",
+        "조명"
+      ],
+      "desc": "삼각 다리 스탠드 위의 사각 투광 작업등 — 켜져 노랗게 빛나는 앞면과 보호 철망, 바닥으로 늘어진 전선. 지나갈 수 없다.",
+      "source": "today-cull"
+    }
+  ]
+}

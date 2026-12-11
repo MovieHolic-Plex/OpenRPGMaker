@@ -1,0 +1,6837 @@
+{
+  "packId": "ogv2-gold-v2-modern-city",
+  "title": "modern_city Retired Objects Remake (254 items, object-gen-v2 Carbon Medium)",
+  "summary": "Option C Carbon Medium 1-pass remake of 254 retired non-building props/furniture in modern_city.",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "tileset": "modern_city",
+  "palette": "../../../../harness/object-gen-v2/palettes/hunter-gate.json",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "pieces",
+  "tags": [
+    "modern_city",
+    "remake",
+    "object-gen-v2",
+    "3/4",
+    "option-c"
+  ],
+  "items": [
+    {
+      "id": "mc-prop-lamp-a",
+      "replacesKitId": "mc-prop-lamp-a",
+      "name": "가로등",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "prop-street",
+        "가로등",
+        "lamp"
+      ],
+      "desc": "가로등 1×3칸(투명 배경 위층 키트). 발밑 줄은 막힘, 윗줄은 ★(통행 가능·사람 위에 그림).",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-prop-signal-a",
+      "replacesKitId": "mc-prop-signal-a",
+      "name": "신호등",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "prop-street",
+        "신호등",
+        "signal"
+      ],
+      "desc": "신호등 1×3칸(투명 배경 위층 키트). 발밑 줄은 막힘, 윗줄은 ★(통행 가능·사람 위에 그림).",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-mci-tv-stand",
+      "replacesKitId": "mc-in-mci-tv-stand",
+      "name": "TV 장",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집",
+        "거실"
+      ],
+      "desc": "낮은 나무 장 위 평면 TV와 작은 화분.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-mci-toilet",
+      "replacesKitId": "mc-in-mci-toilet",
+      "name": "양변기",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "화장실",
+        "욕실"
+      ],
+      "desc": "벽에 붙은 물탱크와 위에서 보이는 변기.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-mci-cafe-table",
+      "replacesKitId": "mc-in-mci-cafe-table",
+      "name": "카페 원탁",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "카페",
+        "식당"
+      ],
+      "desc": "둥근 대리석 상판과 받침대.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-mci-bar-stool",
+      "replacesKitId": "mc-in-mci-bar-stool",
+      "name": "높은 둥근 의자",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "카페",
+        "바"
+      ],
+      "desc": "장미색 둥근 방석과 쇠 기둥.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-mci-hosp-bed",
+      "replacesKitId": "mc-in-mci-hosp-bed",
+      "name": "병원 침대",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "병원",
+        "병실"
+      ],
+      "desc": "회색 머리판, 흰 매트, 연녹 담요, 옆 난간.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-mci-iv-stand",
+      "replacesKitId": "mc-in-mci-iv-stand",
+      "name": "링거 걸대",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "병원",
+        "병실"
+      ],
+      "desc": "수액 팩과 바퀴 받침.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-mci-med-cart",
+      "replacesKitId": "mc-in-mci-med-cart",
+      "name": "약품 카트",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "병원",
+        "간호"
+      ],
+      "desc": "위 쟁반 약병과 색 서랍 넷.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-mci-tactile",
+      "replacesKitId": "mc-in-mci-tactile",
+      "name": "점자 블록",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "역",
+        "점자"
+      ],
+      "desc": "노란 점자 블록.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-mci-pallet",
+      "replacesKitId": "mc-in-mci-pallet",
+      "name": "팔레트 상자 더미",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "창고",
+        "상자"
+      ],
+      "desc": "나무 팔레트 위 상자 셋.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-prop-keyaki-a",
+      "replacesKitId": "mc-prop-keyaki-a",
+      "name": "느티나무 가로수(큰 수관)",
+      "w": 3,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "나무",
+        "prop-street",
+        "느티나무 가로수(큰 수관)"
+      ],
+      "desc": "느티나무 가로수(큰 수관) 3×4칸 — 잎 덩이 수관(좌상 빛, 명암 7단)·짧은 줄기·땅 그림자. 보도 가로수: 맨 아랫줄 가운데(줄기)가 보도에 서고 수관은 연석·차도 위로 걸친다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-prop-keyaki-b",
+      "replacesKitId": "mc-prop-keyaki-b",
+      "name": "느티나무 가로수(큰 수관, 변형)",
+      "w": 3,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "나무",
+        "prop-street",
+        "느티나무 가로수(큰 수관, 변형)"
+      ],
+      "desc": "느티나무 가로수(큰 수관, 변형) 3×4칸 — 잎 덩이 수관(좌상 빛, 명암 7단)·짧은 줄기·땅 그림자. 보도 가로수: 맨 아랫줄 가운데(줄기)가 보도에 서고 수관은 연석·차도 위로 걸친다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-prop-ginkgo-big-a",
+      "replacesKitId": "mc-prop-ginkgo-big-a",
+      "name": "은행나무 가로수(가을, 큰 수관)",
+      "w": 3,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "나무",
+        "prop-street",
+        "은행나무 가로수(가을, 큰 수관)"
+      ],
+      "desc": "은행나무 가로수(가을, 큰 수관) 3×4칸 — 잎 덩이 수관(좌상 빛, 명암 7단)·짧은 줄기·땅 그림자. 보도 가로수: 맨 아랫줄 가운데(줄기)가 보도에 서고 수관은 연석·차도 위로 걸친다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-prop-park-tree-a",
+      "replacesKitId": "mc-prop-park-tree-a",
+      "name": "공원 큰 나무",
+      "w": 4,
+      "h": 5,
+      "block": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "나무",
+        "prop-street",
+        "공원 큰 나무"
+      ],
+      "desc": "공원 큰 나무 4×5칸 — 잎 덩이 수관(좌상 빛, 명암 7단)·짧은 줄기·땅 그림자. 공원 잔디 가운데. 주변 2칸은 비워 수관이 겹치지 않게.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-prop-azalea-a",
+      "replacesKitId": "mc-prop-azalea-a",
+      "name": "철쭉 덤불(꽃)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "덤불",
+        "prop-street",
+        "철쭉 덤불(꽃)"
+      ],
+      "desc": "철쭉 덤불(꽃) 2×2칸 — 잎 덩이 수관(좌상 빛, 명암 7단)·짧은 줄기·땅 그림자. 공원·건물 뒤 잔디 가장자리, 화단.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-prop-azalea-b",
+      "replacesKitId": "mc-prop-azalea-b",
+      "name": "철쭉 덤불(잎)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "덤불",
+        "prop-street",
+        "철쭉 덤불(잎)"
+      ],
+      "desc": "철쭉 덤불(잎) 2×2칸 — 잎 덩이 수관(좌상 빛, 명암 7단)·짧은 줄기·땅 그림자. 공원·건물 뒤 잔디 가장자리, 화단.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-dept-fitting-booth",
+      "replacesKitId": "mc-in-opus-dept-fitting-booth",
+      "name": "탈의실 부스",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "탈의실 부스"
+      ],
+      "desc": "나무 지붕 탈의실. 왼쪽 전신 거울, 오른쪽 금 고리 레일에 걸린 자주 커튼.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-mart-checkout-lane",
+      "replacesKitId": "mc-in-opus-mart-checkout-lane",
+      "name": "마트 계산대",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "마트 계산대"
+      ],
+      "desc": "검은 컨베이어(우유·사과), 금전등록기·카드 단말, POS 화면, 노란 3번 레인 표지, 빨간 줄 흰 전면.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-subway-track-pit",
+      "replacesKitId": "mc-in-opus-subway-track-pit",
+      "name": "지하철 선로 구덩이",
+      "w": 4,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "지하철 선로 구덩이"
+      ],
+      "desc": "윗줄 노란 점자블록 승강장 끝, 그 아래 깊은 그림자, 자갈·콘크리트 침목·강철 레일 2줄. 통행 막음.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-subway-psd-door",
+      "replacesKitId": "mc-in-opus-subway-psd-door",
+      "name": "스크린도어",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "스크린도어"
+      ],
+      "desc": "LED 행선 표시 헤더, 강철 틀, 가운데 이음매 유리 미닫이 2짝, 노란 주의 스티커, 노란 승강장 턱.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-restaurant-piano-stage",
+      "replacesKitId": "mc-in-opus-restaurant-piano-stage",
+      "name": "그랜드 피아노 무대",
+      "w": 4,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "피아노 무대",
+        "그랜드 피아노"
+      ],
+      "desc": "나무 단상 위 콘서트 그랜드 피아노 — 곡선 몸체, 받침대로 연 뚜껑 아래 금빛 향판·현, 흑백 건반과 악보대, 피아노 의자, 세 다리, 스탠드 마이크·조명 원, 금술 붉은 벨벳 무대 치마.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-museum-statue-pedestal",
+      "replacesKitId": "mc-in-opus-museum-statue-pedestal",
+      "name": "박물관 흉상 좌대",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "박물관 흉상 좌대"
+      ],
+      "desc": "유리 돔 속 고전 흉상, 홈 파인 대리석 좌대와 금 명판.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-museum-velvet-rope",
+      "replacesKitId": "mc-in-opus-museum-velvet-rope",
+      "name": "벨벳 차단봉",
+      "w": 3,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "벨벳 차단봉"
+      ],
+      "desc": "금장 기둥 3개와 처진 붉은 벨벳 줄.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-dept-mannequin-podium",
+      "replacesKitId": "mc-in-opus-dept-mannequin-podium",
+      "name": "마네킹 단상",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "의류",
+        "패션"
+      ],
+      "desc": "나무 단상 위 빨간 코트·파란 드레스 토르소 마네킹 둘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-dept-clothing-rack",
+      "replacesKitId": "mc-in-opus-dept-clothing-rack",
+      "name": "의류 행거",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "의류",
+        "옷가게"
+      ],
+      "desc": "크롬 T자 레일에 걸린 색색 셔츠·재킷.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-dept-atrium-fountain",
+      "replacesKitId": "mc-in-opus-dept-atrium-fountain",
+      "name": "아트리움 분수",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "아트리움",
+        "분수"
+      ],
+      "desc": "대리석 둥근 수반, 가운데 기둥 분수와 물결 4프레임, 네 귀퉁이 화분.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-hospital-med-cabinet",
+      "replacesKitId": "mc-in-opus-hospital-med-cabinet",
+      "name": "병원 의약품 유리장",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "병원",
+        "병원",
+        "약국",
+        "진료실"
+      ],
+      "desc": "초록 십자 표지와 유리문 속 약병·기구함이 보이는 흰색 병원 의약품장.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-mart-bakery-counter",
+      "replacesKitId": "mc-in-opus-mart-bakery-counter",
+      "name": "베이커리·시식 유리 진열대",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "베이커리",
+        "쇼케이스"
+      ],
+      "desc": "따뜻한 조명 아래 크루아상·케이크가 진열된 베이커리 유리 쇼케이스.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-arcade-cabinet-pair",
+      "replacesKitId": "mc-in-opus-arcade-cabinet-pair",
+      "name": "오락실 아케이드 게임기 쌍",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "오락실",
+        "오락실",
+        "아케이드",
+        "게임기"
+      ],
+      "desc": "네온 마키와 CRT 화면·조이스틱·오락실 스툴이 갖춰진 2인용 아케이드 캐비닛.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-arcade-claw-machine",
+      "replacesKitId": "mc-in-opus-arcade-claw-machine",
+      "name": "인형뽑기 크레인 게임기",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "오락실",
+        "오락실",
+        "인형뽑기",
+        "크레인"
+      ],
+      "desc": "유리 부스 속 인형들과 집게가 보이는 핑크 네온 UFO 캐처.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-restaurant-booth-set",
+      "replacesKitId": "mc-in-opus-restaurant-booth-set",
+      "name": "정찬 부스석",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "부스석",
+        "파인다이닝"
+      ],
+      "desc": "버건디 가죽 단추 장식 높은 등받이 소파 두 개 사이 흰 식탁보 식탁, 갓 램프 불빛, 접시·와인잔.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-mart-cold-case",
+      "replacesKitId": "mc-in-opus-mart-cold-case",
+      "name": "대형 냉장 쇼케이스",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "마트",
+        "냉장고",
+        "쇼케이스"
+      ],
+      "desc": "유리문 안에 우유·음료·신선식품이 진열된 마트 벽면 냉장 쇼케이스.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-restaurant-table-4p",
+      "replacesKitId": "mc-in-opus-restaurant-table-4p",
+      "name": "4인 정찬 식탁",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "4인 식탁",
+        "파인다이닝"
+      ],
+      "desc": "흰 식탁보 위 버건디 러너, 촛대 불빛, 접시·잔 네 벌, 버건디 벨벳 의자 네 개.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-escalator-pair-up",
+      "replacesKitId": "mc-in-opus-escalator-pair-up",
+      "name": "에스컬레이터(▲ 상행)",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "에스컬레이터",
+        "상행"
+      ],
+      "desc": "북쪽 벽에 파묻힌 상행 에스컬레이터 — escalator-pair-down 과 같은 은색 문틀·유리 난간·검은 손잡이·간판 틀. 디딤판이 앞을 보며 밝은 위층 입구로 오르고, 간판과 바닥 판에 초록 ▲.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-escalator-pair-down",
+      "replacesKitId": "mc-in-opus-escalator-pair-down",
+      "name": "에스컬레이터(▼ 하행)",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "에스컬레이터",
+        "하행"
+      ],
+      "desc": "북쪽 벽에 파묻힌 하행 에스컬레이터 — escalator-pair-up 과 같은 문틀·난간·간판 틀, 디딤판 윗면이 어두운 아래층으로 내려간다. 간판과 바닥 판에 주황 ▼. 상행 바로 옆에 붙여 한 군데에 둔다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-dept-perfume-island",
+      "replacesKitId": "mc-in-opus-dept-perfume-island",
+      "name": "향수 대리석 아일랜드",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "백화점",
+        "향수",
+        "화장품"
+      ],
+      "desc": "금장 선 두른 흰 대리석 매대 위 타원 화장 거울과 분홍·호박·하늘·보라 향수병, 시향 접시.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-dept-sign-pillar",
+      "replacesKitId": "mc-in-opus-dept-sign-pillar",
+      "name": "매장 방향 안내판",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "백화점",
+        "안내판"
+      ],
+      "desc": "금속 기둥에 엇갈려 달린 남색·와인색 화살표 안내판 세 장.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-mart-produce-island",
+      "replacesKitId": "mc-in-opus-mart-produce-island",
+      "name": "청과 진열 섬",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "마트",
+        "청과",
+        "과일"
+      ],
+      "desc": "나무 상자 섬 위 경사 진열판 — 사과·오렌지·청사과·바나나·가지·토마토 칸과 가격표 꽂이.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-mart-meat-case",
+      "replacesKitId": "mc-in-opus-mart-meat-case",
+      "name": "정육 냉장 쇼케이스",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "마트",
+        "정육",
+        "냉장"
+      ],
+      "desc": "빨간 간판 아래 흰 받침 접시에 담긴 붉은 고기 팩이 세 칸 선반에 줄지은 냉장 진열장.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-mart-promo-endcap",
+      "replacesKitId": "mc-in-opus-mart-promo-endcap",
+      "name": "행사 통조림 피라미드",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "마트",
+        "행사",
+        "할인"
+      ],
+      "desc": "팔레트 위 빨강·노랑 통조림을 피라미드로 쌓고 노란 할인 팻말을 꽂은 행사 매대.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-subway-ticket-machine",
+      "replacesKitId": "mc-in-opus-subway-ticket-machine",
+      "name": "승차권 발매기",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "지하철",
+        "발매기",
+        "승차권"
+      ],
+      "desc": "파란 몸체 두 대 — 하늘색 터치 화면, 동전·카드 투입구, 승차권 나오는 곳.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-subway-pillar-sign",
+      "replacesKitId": "mc-in-opus-subway-pillar-sign",
+      "name": "역 기둥 노선 안내",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "지하철",
+        "기둥",
+        "노선 안내"
+      ],
+      "desc": "흰 타일 기둥에 초록 노선 원 표지와 출구 방향 주황 띠.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-subway-trash-bins",
+      "replacesKitId": "mc-in-opus-subway-trash-bins",
+      "name": "분리수거함",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "지하철",
+        "쓰레기통",
+        "분리수거"
+      ],
+      "desc": "초록·파랑·노랑 분리수거 통 세 개와 위 분리 안내판.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-cinema-concession",
+      "replacesKitId": "mc-in-opus-cinema-concession",
+      "name": "팝콘·음료 매점",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "영화관",
+        "팝콘",
+        "매점"
+      ],
+      "desc": "빨간 줄무늬 매점 카운터 위 노란 팝콘 기계, 음료 디스펜서, 콜라 컵, 계산기.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-cinema-poster",
+      "replacesKitId": "mc-in-opus-cinema-poster",
+      "name": "영화 포스터 라이트박스",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "영화관",
+        "포스터"
+      ],
+      "desc": "검은 틀 라이트박스 속 노을과 주인공 실루엣, 노란 제목 띠의 영화 포스터.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-arcade-racing-cabinet",
+      "replacesKitId": "mc-in-opus-arcade-racing-cabinet",
+      "name": "레이싱 게임기",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "오락실",
+        "레이싱"
+      ],
+      "desc": "빨간 핸들과 도로 화면의 레이싱 오락기, 앞 버킷 시트.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-arcade-prize-counter",
+      "replacesKitId": "mc-in-opus-arcade-prize-counter",
+      "name": "경품 교환 카운터",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "오락실",
+        "경품"
+      ],
+      "desc": "보라 몸체 유리 진열 카운터 속 경품 공, 위에 곰·토끼 인형과 고무공 더미.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-rest-omakase-counter",
+      "replacesKitId": "mc-in-opus-rest-omakase-counter",
+      "name": "히노키 오마카세 카운터",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "레스토랑",
+        "스시",
+        "오마카세"
+      ],
+      "desc": "연한 히노키 카운터 위 유리 네타 케이스(연어·참치·흰살·성게·대나무 잎)와 게타 판.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-rest-bottle-shelf",
+      "replacesKitId": "mc-in-opus-rest-bottle-shelf",
+      "name": "바 백바 술병 선반",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "바",
+        "술병",
+        "선반"
+      ],
+      "desc": "호박색 뒷조명 앞 짙은 나무 3단 선반에 색색 술병이 줄지은 바 뒷벽.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-rest-wine-rack",
+      "replacesKitId": "mc-in-opus-rest-wine-rack",
+      "name": "와인 셀러 랙",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "레스토랑",
+        "와인"
+      ],
+      "desc": "나무 격자 칸마다 누운 초록·적포도주 병 바닥이 보이는 와인 랙.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-museum-painting-large",
+      "replacesKitId": "mc-in-opus-museum-painting-large",
+      "name": "대형 금박 액자 풍경화",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "미술관",
+        "회화",
+        "액자"
+      ],
+      "desc": "금박 장식 액자 속 하늘·해·초록 언덕·나무·강의 대형 풍경화.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-train-pole",
+      "replacesKitId": "mc-in-opus-train-pole",
+      "name": "손잡이 봉·손잡이",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "역 대합실",
+        "지하철",
+        "전동차",
+        "손잡이"
+      ],
+      "desc": "바닥에서 천장까지 선 스테인리스 봉과 노란 손잡이 두 개.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-train-gangway",
+      "replacesKitId": "mc-in-opus-train-gangway",
+      "name": "연결 통로 문",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "역 대합실",
+        "지하철",
+        "전동차",
+        "연결 통로"
+      ],
+      "desc": "옆 칸으로 가는 창 달린 스테인리스 연결문과 고무 주름막.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-lecture-podium",
+      "replacesKitId": "mc-in-opus-lecture-podium",
+      "name": "강의 교탁",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "학교·대학",
+        "대학교",
+        "교탁"
+      ],
+      "desc": "마이크와 모니터가 달린 나무 교탁, 금빛 학교 문장.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-gym-center-circle",
+      "replacesKitId": "mc-in-opus-gym-center-circle",
+      "name": "코트 센터 서클",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "학교·대학",
+        "체육관",
+        "코트 라인"
+      ],
+      "desc": "마루 코트의 흰 센터 서클과 하프 라인.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-aud-lectern",
+      "replacesKitId": "mc-in-opus-aud-lectern",
+      "name": "연설대",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "학교·대학",
+        "강당",
+        "연단"
+      ],
+      "desc": "금빛 문장과 쌍 마이크 연설대.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-konbini-bento",
+      "replacesKitId": "mc-in-opus-konbini-bento",
+      "name": "도시락·주먹밥 냉장 진열대",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "편의점",
+        "도시락"
+      ],
+      "desc": "도시락·샌드위치·주먹밥이 놓인 오픈 냉장 선반.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-konbini-atm",
+      "replacesKitId": "mc-in-opus-konbini-atm",
+      "name": "편의점 ATM",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "편의점",
+        "ATM"
+      ],
+      "desc": "파란 띠 ATM.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-izakaya-lantern",
+      "replacesKitId": "mc-in-opus-izakaya-lantern",
+      "name": "붉은 제등",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "카페·식당",
+        "이자카야",
+        "제등"
+      ],
+      "desc": "벽에 건 붉은 종이 제등.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-izakaya-beer-server",
+      "replacesKitId": "mc-in-opus-izakaya-beer-server",
+      "name": "생맥주 서버",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "카페·식당",
+        "이자카야",
+        "맥주"
+      ],
+      "desc": "생맥주 서버와 거품 낸 잔.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-sento-fuji-mural",
+      "replacesKitId": "mc-in-opus-sento-fuji-mural",
+      "name": "후지산 벽화",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "목욕탕·온천",
+        "센토",
+        "벽화"
+      ],
+      "desc": "센토 벽의 후지산 벽화.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-arcade-rhythm",
+      "replacesKitId": "mc-in-opus-arcade-rhythm",
+      "name": "리듬게임 기체",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "오락실",
+        "게임센터",
+        "리듬게임"
+      ],
+      "desc": "빛나는 화면, 스피커, 색 버튼 리듬게임 기체.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-arcade-purikura",
+      "replacesKitId": "mc-in-opus-arcade-purikura",
+      "name": "스티커 사진기",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "오락실",
+        "게임센터",
+        "스티커 사진"
+      ],
+      "desc": "분홍 커튼 스티커 사진 부스.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-book-shelf",
+      "replacesKitId": "mc-in-opus-book-shelf",
+      "name": "서점 서가",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "서점",
+        "서가"
+      ],
+      "desc": "색색 책등 꽂힌 나무 서가.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-manga-shelf",
+      "replacesKitId": "mc-in-opus-manga-shelf",
+      "name": "만화 서가",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "만화카페",
+        "서가"
+      ],
+      "desc": "흰 서가에 빽빽한 만화 단행본.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-manga-booth",
+      "replacesKitId": "mc-in-opus-manga-booth",
+      "name": "만화카페 개인 부스",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "만화카페",
+        "부스"
+      ],
+      "desc": "칸막이 안 리클라이너와 PC.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-shrine-shimenawa",
+      "replacesKitId": "mc-in-opus-shrine-shimenawa",
+      "name": "시메나와 금줄",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "신사",
+        "신사",
+        "금줄"
+      ],
+      "desc": "굵은 짚 금줄과 시데 종이.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-shrine-stone-lantern",
+      "replacesKitId": "mc-in-opus-shrine-stone-lantern",
+      "name": "석등",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "신사",
+        "신사",
+        "석등"
+      ],
+      "desc": "불 켜진 돌 등롱.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-koban-wanted-board",
+      "replacesKitId": "mc-in-opus-koban-wanted-board",
+      "name": "수배 게시판",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "파출소",
+        "파출소",
+        "수배"
+      ],
+      "desc": "수배 전단이 붙은 코르크 게시판.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-koban-cell",
+      "replacesKitId": "mc-in-opus-koban-cell",
+      "name": "철창 유치장",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "파출소",
+        "파출소",
+        "유치장"
+      ],
+      "desc": "쇠창살 유치장 앞면.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-lab-bench",
+      "replacesKitId": "mc-in-opus-lab-bench",
+      "name": "실험대",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "학교·대학",
+        "실험실",
+        "실험대"
+      ],
+      "desc": "현미경·플라스크·시험관 꽂이가 놓인 검은 상판 실험대.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-lab-fume-hood",
+      "replacesKitId": "mc-in-opus-lab-fume-hood",
+      "name": "흄후드",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "학교·대학",
+        "실험실",
+        "흄후드"
+      ],
+      "desc": "유리 새시 흄후드.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-lab-reagent-shelf",
+      "replacesKitId": "mc-in-opus-lab-reagent-shelf",
+      "name": "시약 선반",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "학교·대학",
+        "실험실",
+        "시약"
+      ],
+      "desc": "시약병이 줄지어 놓인 선반.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-music-amp",
+      "replacesKitId": "mc-in-opus-music-amp",
+      "name": "앰프 스택",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "학교·대학",
+        "음악실",
+        "앰프"
+      ],
+      "desc": "쌓아 올린 기타 앰프.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-council-trophy-case",
+      "replacesKitId": "mc-in-opus-council-trophy-case",
+      "name": "트로피 진열장",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "학교·대학",
+        "학생회실",
+        "트로피"
+      ],
+      "desc": "트로피와 상패가 든 유리 진열장.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-cafe-maid-stage",
+      "replacesKitId": "mc-in-opus-cafe-maid-stage",
+      "name": "카페 미니 스테이지",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "카페·식당",
+        "메이드 카페",
+        "무대"
+      ],
+      "desc": "하트 배경과 마이크 스탠드의 분홍 소형 무대.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-studio-camera",
+      "replacesKitId": "mc-in-opus-studio-camera",
+      "name": "스튜디오 카메라",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "방송국",
+        "방송국",
+        "카메라"
+      ],
+      "desc": "삼각대 위 방송 카메라.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-studio-light-truss",
+      "replacesKitId": "mc-in-opus-studio-light-truss",
+      "name": "조명 트러스",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "방송국",
+        "방송국",
+        "조명"
+      ],
+      "desc": "스포트라이트 달린 조명 트러스.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-court-witness-stand",
+      "replacesKitId": "mc-in-opus-court-witness-stand",
+      "name": "증인석",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "법정",
+        "법정",
+        "증인석"
+      ],
+      "desc": "마이크 달린 나무 증인석.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-court-emblem",
+      "replacesKitId": "mc-in-opus-court-emblem",
+      "name": "법원 휘장",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "법정",
+        "법정",
+        "휘장"
+      ],
+      "desc": "저울 문양 금빛 휘장.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-park-pillar",
+      "replacesKitId": "mc-in-opus-park-pillar",
+      "name": "주차장 기둥",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "주차장",
+        "주차장",
+        "기둥"
+      ],
+      "desc": "구역 글자와 노랑·검정 띠의 콘크리트 기둥.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-park-pay-machine",
+      "replacesKitId": "mc-in-opus-park-pay-machine",
+      "name": "주차 정산기",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "주차장",
+        "주차장",
+        "정산기"
+      ],
+      "desc": "파란 주차 정산기.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-library-shelf",
+      "replacesKitId": "mc-in-opus-library-shelf",
+      "name": "도서관 서가",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "도서관",
+        "도서관",
+        "서가"
+      ],
+      "desc": "통로에 선 3칸 나무 서가.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-library-carrel",
+      "replacesKitId": "mc-in-opus-library-carrel",
+      "name": "스터디 램프 열람석",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "도서관",
+        "도서관",
+        "열람석"
+      ],
+      "desc": "칸막이와 초록 갓 램프의 열람석.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-anim-signal-ew",
+      "replacesKitId": "mc-anim-signal-ew",
+      "name": "차량 신호등 (동서 차로 · 움직임)",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "prop-street",
+        "움직임",
+        "차량 신호등 (동서 차로 · 움직임)"
+      ],
+      "desc": "3색 차량 신호등. 동서 방향 차량용 — 초록 7초 · 황색 1.5초 · 빨강 8.5초(시뮬레이션 TRANSIT_SIGNAL 17초 주기와 같은 박자).",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-anim-ped-signal-ew",
+      "replacesKitId": "mc-anim-ped-signal-ew",
+      "name": "보행자 신호등 (동서 차량과 함께 · 움직임)",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "prop-street",
+        "움직임",
+        "보행자 신호등 (동서 차량과 함께 · 움직임)"
+      ],
+      "desc": "보행자 신호. 동서 차량이 초록일 때 그와 나란한 횡단보도를 건넌다 — 보행 5초 · 초록 점멸 2초 · 정지 10초.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-anim-signal-ns",
+      "replacesKitId": "mc-anim-signal-ns",
+      "name": "차량 신호등 (남북 차로 · 움직임)",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "prop-street",
+        "움직임",
+        "차량 신호등 (남북 차로 · 움직임)"
+      ],
+      "desc": "3색 차량 신호등. 남북 방향 차량용 — 초록 7초 · 황색 1.5초 · 빨강 8.5초(시뮬레이션 TRANSIT_SIGNAL 17초 주기와 같은 박자).",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-anim-ped-signal-ns",
+      "replacesKitId": "mc-anim-ped-signal-ns",
+      "name": "보행자 신호등 (남북 차량과 함께 · 움직임)",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "prop-street",
+        "움직임",
+        "보행자 신호등 (남북 차량과 함께 · 움직임)"
+      ],
+      "desc": "보행자 신호. 남북 차량이 초록일 때 그와 나란한 횡단보도를 건넌다 — 보행 5초 · 초록 점멸 2초 · 정지 10초.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-gym-court-key-w",
+      "replacesKitId": "mc-in-opus-gym-court-key-w",
+      "name": "농구 코트 제한구역(서쪽)",
+      "w": 4,
+      "h": 5,
+      "block": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "학교·대학",
+        "체육관",
+        "농구",
+        "바닥 선"
+      ],
+      "desc": "서쪽 골대 앞 칠한 제한구역·자유투 원·3점 호 바닥 선.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-gym-court-key-e",
+      "replacesKitId": "mc-in-opus-gym-court-key-e",
+      "name": "농구 코트 제한구역(동쪽)",
+      "w": 4,
+      "h": 5,
+      "block": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "학교·대학",
+        "체육관",
+        "농구",
+        "바닥 선"
+      ],
+      "desc": "동쪽 골대 앞 칠한 제한구역·자유투 원·3점 호 바닥 선.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-train-straps",
+      "replacesKitId": "mc-in-opus-train-straps",
+      "name": "손잡이 줄",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "역 대합실",
+        "지하철",
+        "전동차",
+        "손잡이"
+      ],
+      "desc": "통로 위 크롬 손잡이 봉에 매달린 삼각 손잡이 넷 - 지나갈 수 있고 승객 머리 위에 그려진다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-train-cab-console",
+      "replacesKitId": "mc-in-opus-train-cab-console",
+      "name": "운전실 계기판 콘솔",
+      "w": 2,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "역 대합실",
+        "지하철",
+        "전동차",
+        "운전실"
+      ],
+      "desc": "운전실 서쪽(앞) 벽의 운전대 - 속도·제동 압력계, 주간 제어기 손잡이, 모니터, 앞 창. 동쪽에 운전석(서향 의자).",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-fruit-apple",
+      "replacesKitId": "mc-in-r10-mart-fruit-apple",
+      "name": "사과 매대",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "청과",
+        "과일"
+      ],
+      "desc": "비스듬한 나무 상자 매대에 빨강·초록 사과를 수북이 쌓고 앞면에 가격표.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-fruit-banana",
+      "replacesKitId": "mc-in-r10-mart-fruit-banana",
+      "name": "바나나 매대",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "청과",
+        "과일"
+      ],
+      "desc": "나무 상자 매대 위 노란 바나나 송이 줄.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-fruit-orange",
+      "replacesKitId": "mc-in-r10-mart-fruit-orange",
+      "name": "오렌지 매대",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "청과",
+        "과일"
+      ],
+      "desc": "나무 상자 매대 위 오렌지 피라미드.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-fruit-watermelon",
+      "replacesKitId": "mc-in-r10-mart-fruit-watermelon",
+      "name": "수박 매대",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "청과",
+        "과일"
+      ],
+      "desc": "나무 상자 매대 위 줄무늬 수박과 반 자른 수박.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-veg-pyramid",
+      "replacesKitId": "mc-in-r10-mart-veg-pyramid",
+      "name": "채소 피라미드 매대(3칸)",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "청과",
+        "채소"
+      ],
+      "desc": "세 칸 나무 매대 - 양배추·당근 단·토마토 피라미드.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-egg-tower",
+      "replacesKitId": "mc-in-r10-mart-egg-tower",
+      "name": "달걀 탑 매대",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "청과",
+        "달걀"
+      ],
+      "desc": "계단식 나무 받침에 흰·갈색 달걀판.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-flower-buckets",
+      "replacesKitId": "mc-in-r10-mart-flower-buckets",
+      "name": "꽃 양동이 매대",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "꽃"
+      ],
+      "desc": "계단 받침 위 튤립·장미·해바라기 양동이 셋.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-scale-station",
+      "replacesKitId": "mc-in-r10-mart-scale-station",
+      "name": "청과 계량대",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "청과"
+      ],
+      "desc": "전자 저울과 비닐봉지 롤을 올린 작은 스테인리스 대.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-meat-showcase",
+      "replacesKitId": "mc-in-r10-mart-meat-showcase",
+      "name": "정육 대면 쇼케이스(3칸)",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "정육",
+        "냉장"
+      ],
+      "desc": "굽은 유리 너머 붉은 고기 트레이 줄, 흰 받침.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-sashimi-case",
+      "replacesKitId": "mc-in-r10-mart-sashimi-case",
+      "name": "회·초밥 낮은 냉장 매대",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "수산",
+        "냉장"
+      ],
+      "desc": "검은 트레이에 연어·참치·초밥 팩을 올린 기울어진 열린 윗면.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-bread-rack",
+      "replacesKitId": "mc-in-r10-mart-bread-rack",
+      "name": "포장 빵 철망 선반",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "베이커리",
+        "빵"
+      ],
+      "desc": "철망 선반 세 단에 식빵·번 봉지.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-baguette-basket",
+      "replacesKitId": "mc-in-r10-mart-baguette-basket",
+      "name": "바게트 바구니",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "베이커리",
+        "빵"
+      ],
+      "desc": "낮은 받침 위 바게트·롤빵을 꽂은 등나무 바구니.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-cake-showcase",
+      "replacesKitId": "mc-in-r10-mart-cake-showcase",
+      "name": "케이크 쇼케이스",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "베이커리",
+        "케이크"
+      ],
+      "desc": "나무 받침 유리 진열장 두 단에 홀케이크와 조각 케이크.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-donut-case",
+      "replacesKitId": "mc-in-r10-mart-donut-case",
+      "name": "도넛 셀프 진열장",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "베이커리",
+        "도넛"
+      ],
+      "desc": "기울어진 유리문 속 분홍·초코·설탕 도넛 단.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-dairy-open",
+      "replacesKitId": "mc-in-r10-mart-dairy-open",
+      "name": "유제품 오픈 쇼케이스",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "유제품",
+        "냉장"
+      ],
+      "desc": "파란 간판 아래 우유팩·요구르트·치즈가 줄지은 열린 냉장 단.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-drink-open",
+      "replacesKitId": "mc-in-r10-mart-drink-open",
+      "name": "음료 오픈 쇼케이스",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "음료",
+        "냉장"
+      ],
+      "desc": "빨간 간판 아래 탄산·주스 페트병이 색색으로 선 열린 냉장 단.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-liquor-fridge",
+      "replacesKitId": "mc-in-r10-mart-liquor-fridge",
+      "name": "소주·맥주 냉장고",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "주류",
+        "냉장"
+      ],
+      "desc": "유리문 둘 속 초록 소주병·호박색 맥주·은색 캔.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-gondola-ramen",
+      "replacesKitId": "mc-in-r10-mart-gondola-ramen",
+      "name": "라면 곤돌라(빨강)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "곤돌라",
+        "라면"
+      ],
+      "desc": "빨강·주황 라면 봉지와 컵라면이 세 단에 선 곤돌라.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-gondola-snack",
+      "replacesKitId": "mc-in-r10-mart-gondola-snack",
+      "name": "과자 곤돌라(노랑)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "곤돌라",
+        "과자"
+      ],
+      "desc": "노랑·주황 과자 봉지 곤돌라.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-gondola-tea",
+      "replacesKitId": "mc-in-r10-mart-gondola-tea",
+      "name": "차·음료 곤돌라(초록)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "곤돌라",
+        "음료"
+      ],
+      "desc": "초록 녹차 페트와 차 상자 곤돌라.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-gondola-cereal",
+      "replacesKitId": "mc-in-r10-mart-gondola-cereal",
+      "name": "시리얼 곤돌라(보라)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "곤돌라",
+        "시리얼"
+      ],
+      "desc": "보라·노랑 시리얼 상자 곤돌라.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-gondola-cans",
+      "replacesKitId": "mc-in-r10-mart-gondola-cans",
+      "name": "통조림 곤돌라",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "곤돌라",
+        "통조림"
+      ],
+      "desc": "은색 뚜껑 통조림이 색 라벨별로 선 곤돌라.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-gondola-detergent",
+      "replacesKitId": "mc-in-r10-mart-gondola-detergent",
+      "name": "세제 곤돌라",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "곤돌라",
+        "생활"
+      ],
+      "desc": "청록·분홍 세제 통과 섬유유연제 곤돌라.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-gondola-household",
+      "replacesKitId": "mc-in-r10-mart-gondola-household",
+      "name": "생활용품 곤돌라",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "곤돌라",
+        "생활"
+      ],
+      "desc": "휴지·키친타월 묶음과 칫솔 걸이 곤돌라.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-sample-cart",
+      "replacesKitId": "mc-in-r10-mart-sample-cart",
+      "name": "시식 코너 카트",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "시식"
+      ],
+      "desc": "줄무늬 파라솔 아래 핫플레이트와 이쑤시개 시식 컵.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-rice-pallet",
+      "replacesKitId": "mc-in-r10-mart-rice-pallet",
+      "name": "쌀 포대 팔레트",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "쌀",
+        "창고"
+      ],
+      "desc": "나무 팔레트 위 크림색 10kg 쌀 포대 두 단.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-self-checkout",
+      "replacesKitId": "mc-in-r10-mart-self-checkout",
+      "name": "셀프 계산대 키오스크",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "계산대"
+      ],
+      "desc": "터치 화면 기둥·스캐너 유리·카드 단말·봉투 선반.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-cart-bay",
+      "replacesKitId": "mc-in-r10-mart-cart-bay",
+      "name": "카트 보관대",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "카트"
+      ],
+      "desc": "빨간 손잡이 스테인리스 카트 넷이 포개진 보관 줄.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-basket-stacker",
+      "replacesKitId": "mc-in-r10-mart-basket-stacker",
+      "name": "장바구니 스태커",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "장바구니"
+      ],
+      "desc": "바퀴 달린 받침에 파랑·주황 장바구니를 높이 쌓았다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-konbini-hot-snack",
+      "replacesKitId": "mc-in-r10-konbini-hot-snack",
+      "name": "핫스낵 온장고",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "편의점",
+        "핫스낵"
+      ],
+      "desc": "불 켜진 유리 상자 속 치킨·고로케·핫도그.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-konbini-oden",
+      "replacesKitId": "mc-in-r10-konbini-oden",
+      "name": "오뎅 조리대",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "편의점",
+        "오뎅"
+      ],
+      "desc": "칸 나뉜 스테인리스 냄비에 무·달걀·어묵, 위 뚜껑 걸이.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-konbini-magazine-rack",
+      "replacesKitId": "mc-in-r10-konbini-magazine-rack",
+      "name": "잡지 랙",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "편의점",
+        "잡지"
+      ],
+      "desc": "창가 기울어진 선반에 색색 잡지 표지와 만화책.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-dept-mannequin-suit",
+      "replacesKitId": "mc-in-r10-dept-mannequin-suit",
+      "name": "마네킹(남성 정장)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "패션",
+        "마네킹"
+      ],
+      "desc": "둥근 받침 위 남색 정장·흰 셔츠·빨간 넥타이 남성 마네킹.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-dept-mannequin-dress",
+      "replacesKitId": "mc-in-r10-dept-mannequin-dress",
+      "name": "마네킹(드레스)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "패션",
+        "마네킹"
+      ],
+      "desc": "빨간 플레어 이브닝 드레스 여성 마네킹.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-dept-mannequin-coat",
+      "replacesKitId": "mc-in-r10-dept-mannequin-coat",
+      "name": "마네킹(트렌치코트)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "패션",
+        "마네킹"
+      ],
+      "desc": "벨트·스카프를 맨 카멜 트렌치코트 마네킹.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-dept-mannequin-casual",
+      "replacesKitId": "mc-in-r10-dept-mannequin-casual",
+      "name": "마네킹(캐주얼)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "패션",
+        "마네킹"
+      ],
+      "desc": "줄무늬 니트와 청바지 여성 마네킹.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-dept-mannequin-kids",
+      "replacesKitId": "mc-in-r10-dept-mannequin-kids",
+      "name": "마네킹(아동)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "아동",
+        "마네킹"
+      ],
+      "desc": "노란 우비와 책가방을 멘 작은 아동 마네킹.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-dept-rack-warm",
+      "replacesKitId": "mc-in-r10-dept-rack-warm",
+      "name": "원형 행거(빨강·주황)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "패션",
+        "행거"
+      ],
+      "desc": "둥근 받침 원형 행거에 따뜻한 색 옷이 둘러 걸렸다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-dept-rack-cool",
+      "replacesKitId": "mc-in-r10-dept-rack-cool",
+      "name": "원형 행거(파랑)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "패션",
+        "행거"
+      ],
+      "desc": "원형 행거에 파랑·남색 셔츠와 재킷.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-dept-rack-mono",
+      "replacesKitId": "mc-in-r10-dept-rack-mono",
+      "name": "원형 행거(흑백)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "패션",
+        "행거"
+      ],
+      "desc": "원형 행거에 검정·회색·흰 옷.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-dept-rack-pastel",
+      "replacesKitId": "mc-in-r10-dept-rack-pastel",
+      "name": "원형 행거(파스텔)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "패션",
+        "행거"
+      ],
+      "desc": "원형 행거에 분홍·민트·라벤더 원피스.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-dept-jewelry-island",
+      "replacesKitId": "mc-in-r10-dept-jewelry-island",
+      "name": "주얼리 원형 아일랜드",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "보석"
+      ],
+      "desc": "흰 받침 위 유리 링 상판, 벨벳 위 목걸이·반지.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-dept-hat-stand",
+      "replacesKitId": "mc-in-r10-dept-hat-stand",
+      "name": "모자 진열대",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "잡화",
+        "모자"
+      ],
+      "desc": "층층 둥근 받침에 페도라·베레·밀짚모자.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-dept-knit-table",
+      "replacesKitId": "mc-in-r10-dept-knit-table",
+      "name": "니트·스카프 평대",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "패션"
+      ],
+      "desc": "낮은 나무 탁자에 색색 개어 둔 스웨터·스카프 더미.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-train-luggage-rack",
+      "replacesKitId": "mc-in-r10-train-luggage-rack",
+      "name": "선반·광고 액자",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "역 대합실",
+        "지하철",
+        "전동차",
+        "선반"
+      ],
+      "desc": "가방·신문을 올린 크롬 선반과 아래 광고 액자 셋.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-train-cab-desk",
+      "replacesKitId": "mc-in-r10-train-cab-desk",
+      "name": "운전대 계기판(3칸)",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "역 대합실",
+        "지하철",
+        "전동차",
+        "운전실"
+      ],
+      "desc": "속도·압력계, 주간 제어기 T 손잡이, ATS 모니터, 시각표 꽂이가 있는 검은 경사 콘솔(북향).",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-station-ic-charger",
+      "replacesKitId": "mc-in-r10-station-ic-charger",
+      "name": "교통카드 충전기",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "역 대합실",
+        "역",
+        "지하철",
+        "교통카드"
+      ],
+      "desc": "터치 화면·카드 투입구·지폐 투입구가 있는 초록 단말.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-station-coin-lockers",
+      "replacesKitId": "mc-in-r10-station-coin-lockers",
+      "name": "코인 로커",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "역 대합실",
+        "역",
+        "지하철",
+        "사물함"
+      ],
+      "desc": "번호 붙은 스테인리스 사물함 칸과 아래 큰 짐 칸.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-home-umbrella-stand",
+      "replacesKitId": "mc-in-r10-home-umbrella-stand",
+      "name": "우산꽂이",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "집",
+        "현관"
+      ],
+      "desc": "빨강·남색·투명 우산을 꽂은 스테인리스 통.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-home-shoe-cabinet",
+      "replacesKitId": "mc-in-r10-home-shoe-cabinet",
+      "name": "현관 신발장",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "집",
+        "현관",
+        "신발"
+      ],
+      "desc": "루버 문 나무 신발장, 위에 열쇠 접시와 작은 화분.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-home-laundry-basket",
+      "replacesKitId": "mc-in-r10-home-laundry-basket",
+      "name": "빨래 바구니",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "집",
+        "세탁"
+      ],
+      "desc": "갠 수건과 줄무늬 셔츠가 담긴 등나무 바구니.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-home-drying-rack",
+      "replacesKitId": "mc-in-r10-home-drying-rack",
+      "name": "실내 빨래 건조대",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "집",
+        "세탁"
+      ],
+      "desc": "수건·티셔츠·양말을 집게로 넌 크롬 건조대.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-home-ofuro",
+      "replacesKitId": "mc-in-r10-home-ofuro",
+      "name": "욕조(2×2)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "목욕탕·온천",
+        "집",
+        "욕실"
+      ],
+      "desc": "김 오르는 물을 채운 깊은 흰 욕조, 끝에 말아 둔 덮개와 급탕 리모컨.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-home-appliance-rack",
+      "replacesKitId": "mc-in-r10-home-appliance-rack",
+      "name": "전자레인지·밥솥 랙",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "집",
+        "부엌",
+        "가전"
+      ],
+      "desc": "위 칸 전자레인지, 아래 칸 밥솥 - 작은 집 가전 탑.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-home-sink-counter",
+      "replacesKitId": "mc-in-r10-home-sink-counter",
+      "name": "개수대·식기건조대",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "집",
+        "부엌"
+      ],
+      "desc": "스테인리스 개수대와 수도꼭지, 접시·컵을 세운 식기건조대, 아래 찬장.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-home-dining-set",
+      "replacesKitId": "mc-in-r10-home-dining-set",
+      "name": "차려진 식탁(2×2)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "집",
+        "부엌",
+        "식탁"
+      ],
+      "desc": "밥공기 넷·된장국·가운데 구이 접시·간장병을 차린 가족 식탁.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-home-kotatsu",
+      "replacesKitId": "mc-in-r10-home-kotatsu",
+      "name": "코타츠(2×2)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "집",
+        "거실"
+      ],
+      "desc": "체크 이불 위 네모 나무 상판, 귤 그릇과 리모컨.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-home-electric-fan",
+      "replacesKitId": "mc-in-r10-home-electric-fan",
+      "name": "선풍기",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "집",
+        "거실",
+        "가전"
+      ],
+      "desc": "파란 날개 둥근 망, 목, 둥근 받침.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-home-laptop-desk",
+      "replacesKitId": "mc-in-r10-home-laptop-desk",
+      "name": "노트북 책상",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "집",
+        "공부",
+        "책상"
+      ],
+      "desc": "벽을 보는 나무 책상에 펼친 노트북·머그·스탠드.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-home-low-shelf",
+      "replacesKitId": "mc-in-r10-home-low-shelf",
+      "name": "거실 낮은 장식장",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "집",
+        "거실"
+      ],
+      "desc": "만화책 줄·가족 사진 액자·작은 스피커를 둔 낮은 장(서가 아님).",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-home-monstera",
+      "replacesKitId": "mc-in-r10-home-monstera",
+      "name": "몬스테라 화분",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "집",
+        "화분"
+      ],
+      "desc": "흰 화분의 갈라진 잎 큰 몬스테라.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10b-hosp-icu-pod",
+      "replacesKitId": "mc-in-r10b-hosp-icu-pod",
+      "name": "중환자실 병상(2×2)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "병원",
+        "병원",
+        "중환자실",
+        "침대"
+      ],
+      "desc": "등받이를 세운 병상, 인공호흡기 탑, 천장 붐에 매단 생체 모니터.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10b-hosp-iv-pump",
+      "replacesKitId": "mc-in-r10b-hosp-iv-pump",
+      "name": "수액 펌프 걸대",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "병원",
+        "병원",
+        "병실",
+        "수액"
+      ],
+      "desc": "식염수 팩을 건 걸대에 초록 표시 수액 펌프, 다섯 바퀴 받침.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10b-hosp-crash-cart",
+      "replacesKitId": "mc-in-r10b-hosp-crash-cart",
+      "name": "응급 카트",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "병원",
+        "병원",
+        "응급",
+        "중환자실"
+      ],
+      "desc": "서랍 붙은 빨간 카트, 위에 제세동기와 패들.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10b-hosp-surgical-lamp",
+      "replacesKitId": "mc-in-r10b-hosp-surgical-lamp",
+      "name": "천장 수술 무영등(2칸)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "병원",
+        "병원",
+        "수술실",
+        "조명"
+      ],
+      "desc": "천장 마운트에서 두 갈래로 뻗은 둥근 무영등 - 수술대 위에 그려지고 아래로 지나간다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10b-hosp-anesthesia",
+      "replacesKitId": "mc-in-r10b-hosp-anesthesia",
+      "name": "마취기",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "병원",
+        "병원",
+        "수술실"
+      ],
+      "desc": "모니터를 올린 마취기 - 유량계 관, 검은 벨로스, 아래 파란 산소·초록 아산화질소 통.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10b-hosp-vitals-bank",
+      "replacesKitId": "mc-in-r10b-hosp-vitals-bank",
+      "name": "생체 모니터 뱅크",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "병원",
+        "병원",
+        "수술실",
+        "중환자실"
+      ],
+      "desc": "벽에 건 심전도·산소포화도 모니터 둘과 의료 가스 콘센트 줄.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10b-hosp-ticket-dispenser",
+      "replacesKitId": "mc-in-r10b-hosp-ticket-dispenser",
+      "name": "번호표 발급기",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "병원",
+        "병원",
+        "로비",
+        "접수"
+      ],
+      "desc": "빨간 머리 LED 번호와 표 나오는 홈, 흰 받침.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-train-cab-front-w",
+      "replacesKitId": "mc-in-r11-train-cab-front-w",
+      "name": "운전실 앞면(서향 유리·제어대)",
+      "w": 2,
+      "h": 8,
+      "block": [
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          7
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "역 대합실",
+        "전동차",
+        "운전실"
+      ],
+      "desc": "서쪽 끝을 따라 앞유리(선로가 터널 입구로 모이는 모습)가 있고 그 뒤에 계기·ATS 모니터·마스콘 손잡이를 둔 제어대 - 진행 방향(서쪽)을 본다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-school-blackboard",
+      "replacesKitId": "mc-in-r11-school-blackboard",
+      "name": "칠판(3칸)",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "학교·대학",
+        "학교",
+        "교실",
+        "칠판"
+      ],
+      "desc": "나무 틀 녹색 칠판, 분필 글씨와 분필받이.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-school-piano",
+      "replacesKitId": "mc-in-r11-school-piano",
+      "name": "업라이트 피아노",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "학교·대학",
+        "학교",
+        "음악",
+        "피아노"
+      ],
+      "desc": "악보대와 건반·페달이 보이는 검은 피아노.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-kinder-cubby",
+      "replacesKitId": "mc-in-r11-kinder-cubby",
+      "name": "유치원 사물함 칸",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "학교·대학",
+        "유치원",
+        "사물함"
+      ],
+      "desc": "칸마다 가방이나 인형이 든 나무 사물함.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-clinic-herb-cabinet",
+      "replacesKitId": "mc-in-r11-clinic-herb-cabinet",
+      "name": "한약 서랍장(3칸)",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "병원",
+        "한의원",
+        "약재"
+      ],
+      "desc": "놋쇠 손잡이 서랍이 빼곡한 나무 장, 위에 말린 약초.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-clinic-pet-kennels",
+      "replacesKitId": "mc-in-r11-clinic-pet-kennels",
+      "name": "입원 케이지 벽",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "병원",
+        "동물병원",
+        "케이지"
+      ],
+      "desc": "철망 케이지 두 단 - 졸린 개와 고양이.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-clinic-pharmacy-shelf",
+      "replacesKitId": "mc-in-r11-clinic-pharmacy-shelf",
+      "name": "약국 약장(3칸)",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "병원",
+        "약국",
+        "약"
+      ],
+      "desc": "색색 약 상자와 병, 위에 초록 십자 간판.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-shop-used-shelf",
+      "replacesKitId": "mc-in-r11-shop-used-shelf",
+      "name": "중고 선반",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "중고상점",
+        "선반"
+      ],
+      "desc": "장난감·램프·라디오·카세트에 손글씨 가격표.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-shop-flower-cooler",
+      "replacesKitId": "mc-in-r11-shop-flower-cooler",
+      "name": "꽃 냉장 쇼케이스",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "꽃집",
+        "냉장"
+      ],
+      "desc": "서리 낀 유리문 뒤 장미·튤립·해바라기 양동이.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-shop-drug-gondola",
+      "replacesKitId": "mc-in-r11-shop-drug-gondola",
+      "name": "드럭스토어 곤돌라",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "드럭스토어",
+        "곤돌라"
+      ],
+      "desc": "분홍·초록 화장품 상자와 병, 프로모 띠.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-food-grill-table",
+      "replacesKitId": "mc-in-r11-food-grill-table",
+      "name": "야키니쿠 불판 식탁(2×2)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "카페·식당",
+        "야키니쿠",
+        "식탁"
+      ],
+      "desc": "둥근 숯불판, 고기 접시, 집게와 천장에서 내려온 덕트.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-food-ticket-machine",
+      "replacesKitId": "mc-in-r11-food-ticket-machine",
+      "name": "라멘 식권기",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "카페·식당",
+        "라멘",
+        "식권"
+      ],
+      "desc": "사진 버튼 줄과 동전 투입구, 식권 나오는 곳.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-amuse-pachinko-island",
+      "replacesKitId": "mc-in-r11-amuse-pachinko-island",
+      "name": "파친코 섬(4칸)",
+      "w": 4,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "오락시설",
+        "파친코",
+        "기계"
+      ],
+      "desc": "번쩍이는 기계 넷과 은색 구슬 받침, 앞 푹신한 스툴.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-amuse-bowling-pins",
+      "replacesKitId": "mc-in-r11-amuse-bowling-pins",
+      "name": "볼링 핀 데크",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "오락시설",
+        "볼링",
+        "핀"
+      ],
+      "desc": "삼각형으로 선 열 개 핀, 검은 핀세터 후드.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-amuse-speaker-stack",
+      "replacesKitId": "mc-in-r11-amuse-speaker-stack",
+      "name": "PA 스피커",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "오락시설",
+        "라이브하우스",
+        "음향"
+      ],
+      "desc": "큰 콘과 혼 트위터가 달린 검은 스피커.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-amuse-mixing-desk",
+      "replacesKitId": "mc-in-r11-amuse-mixing-desk",
+      "name": "믹싱 콘솔",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "오락시설",
+        "라이브하우스",
+        "음향"
+      ],
+      "desc": "페이더 줄과 노브 띠, 빛나는 미터 브리지.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-amuse-pool-table",
+      "replacesKitId": "mc-in-r11-amuse-pool-table",
+      "name": "당구대(3×2)",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "오락시설",
+        "당구",
+        "오락"
+      ],
+      "desc": "초록 라사, 삼각 랙 공, 큐볼과 기대 둔 큐.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-home-chabudai",
+      "replacesKitId": "mc-in-r11-home-chabudai",
+      "name": "차부다이(둥근 낮은 상)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "집",
+        "다다미",
+        "식탁"
+      ],
+      "desc": "칠기 상판에 찻주전자·잔·센베 쟁반.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-pub-service-window",
+      "replacesKitId": "mc-in-r11-pub-service-window",
+      "name": "시청 민원 창구(4칸)",
+      "w": 4,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "공공시설",
+        "시청",
+        "구청",
+        "창구"
+      ],
+      "desc": "유리 칸막이와 번호 창구판, 직원마다 호출 표시등.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-pub-ticket-dispenser",
+      "replacesKitId": "mc-in-r11-pub-ticket-dispenser",
+      "name": "번호표 발급기(관공서)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "공공시설",
+        "시청",
+        "번호표"
+      ],
+      "desc": "찢는 번호표, 큰 버튼, 빨간 호출 표시.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-pub-atm",
+      "replacesKitId": "mc-in-r11-pub-atm",
+      "name": "ATM",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "공공시설",
+        "은행",
+        "ATM"
+      ],
+      "desc": "카드 투입구·키패드·화면·지폐 구멍이 있는 파랑·흰 기기.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-pub-fire-locker",
+      "replacesKitId": "mc-in-r11-pub-fire-locker",
+      "name": "방화복 사물함",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "공공시설",
+        "소방서",
+        "사물함"
+      ],
+      "desc": "주황 방화복·헬멧·장화가 걸린 회색 사물함.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-pub-vault-door",
+      "replacesKitId": "mc-in-r11-pub-vault-door",
+      "name": "금고문",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "공공시설",
+        "은행",
+        "금고"
+      ],
+      "desc": "바퀴 손잡이와 볼트, 타임록 다이얼이 달린 둥근 강철문.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-tr-baggage-belt",
+      "replacesKitId": "mc-in-r11-tr-baggage-belt",
+      "name": "수하물 컨베이어(4×2)",
+      "w": 4,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "교통시설",
+        "공항",
+        "수하물"
+      ],
+      "desc": "고무 벨트 위를 도는 여행 가방들.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-tr-fuel-pump",
+      "replacesKitId": "mc-in-r11-tr-fuel-pump",
+      "name": "주유기 섬(2×2)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "교통시설",
+        "주유소",
+        "주유기"
+      ],
+      "desc": "빨강·흰 주유기 둘과 노즐 걸이, 노란 볼라드.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-tr-bus-bay",
+      "replacesKitId": "mc-in-r11-tr-bus-bay",
+      "name": "버스 승강장 쉼터(2×2)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "교통시설",
+        "버스터미널",
+        "승강장"
+      ],
+      "desc": "유리 지붕 아래 벤치, 노선 표지와 노란 범퍼 띠.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-hotel-capsule-pods",
+      "replacesKitId": "mc-in-r11-hotel-capsule-pods",
+      "name": "캡슐 포드(3칸·2단)",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "숙박시설",
+        "캡슐호텔",
+        "침대"
+      ],
+      "desc": "롤 블라인드가 반쯤 열린 흰 캡슐 두 단과 번호 등.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-jp-rock-bath",
+      "replacesKitId": "mc-in-r11-jp-rock-bath",
+      "name": "노천 바위탕(4×3)",
+      "w": 4,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "일본 전통",
+        "온천",
+        "바위탕"
+      ],
+      "desc": "바위로 둘린 김 오르는 청록 물, 나무 통과 수건.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-jp-buddha-altar",
+      "replacesKitId": "mc-in-r11-jp-buddha-altar",
+      "name": "본존불 제단(3×2)",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "일본 전통",
+        "사찰",
+        "불상"
+      ],
+      "desc": "연꽃대 위 금빛 부처, 붉은 칠 단, 향로와 꽃병·초.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-jp-shoji-screen",
+      "replacesKitId": "mc-in-r11-jp-shoji-screen",
+      "name": "쇼지 문(3칸)",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "일본 전통",
+        "다다미 주택",
+        "쇼지"
+      ],
+      "desc": "나무 격자에 흰 종이를 바른 쇼지, 빛이 비친다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-jp-tokonoma",
+      "replacesKitId": "mc-in-r11-jp-tokonoma",
+      "name": "도코노마",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "일본 전통",
+        "다도실",
+        "도코노마"
+      ],
+      "desc": "이케바나 꽃병, 붓글씨 족자와 향 접시.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-svc-washer-row",
+      "replacesKitId": "mc-in-r11-svc-washer-row",
+      "name": "코인세탁 세탁기 줄(3칸)",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "미용·세탁·부동산",
+        "세탁소",
+        "세탁기"
+      ],
+      "desc": "파랑 패널 드럼 세탁기 셋과 위 세제 자판 선반.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-ind-conveyor",
+      "replacesKitId": "mc-in-r11-ind-conveyor",
+      "name": "공장 컨베이어(4칸)",
+      "w": 4,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "공장·창고",
+        "공장",
+        "컨베이어"
+      ],
+      "desc": "롤러 벨트 위 골판지 상자, 노란 가드 레일과 모터.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-svc-salon-basin",
+      "replacesKitId": "mc-in-r11-svc-salon-basin",
+      "name": "샴푸대",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "미용·세탁·부동산",
+        "미용실",
+        "샴푸"
+      ],
+      "desc": "리클라이닝 의자와 도기 세면대, 수전.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-svc-salon-mirror",
+      "replacesKitId": "mc-in-r11-svc-salon-mirror",
+      "name": "미용실 거울대",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "미용·세탁·부동산",
+        "미용실",
+        "거울"
+      ],
+      "desc": "테두리 거울과 가위·빗·드라이어 선반.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-svc-arcade-shopfront",
+      "replacesKitId": "mc-in-r11-svc-arcade-shopfront",
+      "name": "지하상가 점포 전면(3칸)",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "미용·세탁·부동산",
+        "지하상가",
+        "쇼윈도"
+      ],
+      "desc": "줄무늬 어닝과 마네킹 쇼윈도, 간판.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-art-plinth",
+      "replacesKitId": "mc-in-r11-art-plinth",
+      "name": "유리 큐브 좌대",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "미술관",
+        "미술관",
+        "박물관",
+        "좌대"
+      ],
+      "desc": "조명 유리 케이스 속 작은 조각.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-hosp-mri",
+      "replacesKitId": "mc-in-r13-jumbo-hosp-mri",
+      "name": "MRI 촬영 장치(4×3)",
+      "w": 4,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "병원",
+        "병원",
+        "영상",
+        "대형"
+      ],
+      "desc": "깊은 원통 보어에 파란 LED 링, 덮개 판독창, 보어로 밀려 들어가는 쿠션 환자 침대와 받침.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-hosp-surgical-rig",
+      "replacesKitId": "mc-in-r13-jumbo-hosp-surgical-rig",
+      "name": "수술대·무영등 세트(3×3)",
+      "w": 3,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "병원",
+        "병원",
+        "수술실",
+        "대형"
+      ],
+      "desc": "천장 붐에서 두 갈래 관절 팔로 내려온 LED 무영등 아래 파란 드레이프 수술대, 팔 받침과 기구 필드.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-hosp-nurse-command",
+      "replacesKitId": "mc-in-r13-jumbo-hosp-nurse-command",
+      "name": "원형 간호사 스테이션(5×3)",
+      "w": 5,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "병원",
+        "병원",
+        "간호",
+        "대형"
+      ],
+      "desc": "호두나무 접수 턱을 두른 곡면 데스크, 모니터 셋, 차트 꽂이, 호출 표시판, 매단 안내판.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-sento-grand-bath",
+      "replacesKitId": "mc-in-r13-jumbo-sento-grand-bath",
+      "name": "대형 온탕·열탕(6×4)",
+      "w": 6,
+      "h": 5,
+      "block": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "목욕탕·온천",
+        "목욕탕",
+        "탕",
+        "대형"
+      ],
+      "desc": "히노키 테두리와 판자 앞면, 파란 모자이크 타일 바닥, 물속 계단 자리, 나무 물꼭지, 칸막이 너머 열탕, 피어오르는 김.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-sento-mural",
+      "replacesKitId": "mc-in-r13-jumbo-sento-mural",
+      "name": "목욕탕 대형 타일 벽화(6×2)",
+      "w": 6,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "목욕탕·온천",
+        "목욕탕",
+        "벽화",
+        "대형"
+      ],
+      "desc": "타일 줄눈 위에 그린 후지산, 소나무 해안, 말려 오르는 파도와 붉은 해.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-dept-perfume-rotunda",
+      "replacesKitId": "mc-in-r13-jumbo-dept-perfume-rotunda",
+      "name": "원형 화장품 카운터·향수 탑(4×4)",
+      "w": 4,
+      "h": 5,
+      "block": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "화장품",
+        "향수"
+      ],
+      "desc": "금 테 대리석 원형 카운터와 핑크 래커 앞면, 둘레의 테스터·향수병, 가운데 조명 유리 향수 탑과 금관.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-dept-fountain",
+      "replacesKitId": "mc-in-r13-jumbo-dept-fountain",
+      "name": "아트리움 분수(3×3)",
+      "w": 3,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "분수",
+        "대형"
+      ],
+      "desc": "대리석 수반과 물결, 2단 돌 그릇 기둥, 수반으로 떨어지는 물줄기, 바닥 동전.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-mart-seafood-island",
+      "replacesKitId": "mc-in-r13-jumbo-mart-seafood-island",
+      "name": "수산 아일랜드 쇼케이스(5×3)",
+      "w": 5,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "수산",
+        "대형"
+      ],
+      "desc": "곡면 유리 덮개 아래 얼음 위 고등어·도미·연어 토막·대게·조개·문어, 빨간 간판과 파란 LED 띠, 펜던트 등.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-mart-promo-pyramid",
+      "replacesKitId": "mc-in-r13-jumbo-mart-promo-pyramid",
+      "name": "특판 피라미드 아일랜드(3×3)",
+      "w": 3,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "특판",
+        "대형"
+      ],
+      "desc": "3단 원형 나무 단에 캔 피라미드와 상자 상품, 크롬 기둥 위 빨간 SALE 별 간판.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-arcade-dance-stage",
+      "replacesKitId": "mc-in-r13-jumbo-arcade-dance-stage",
+      "name": "댄스 리듬 게임 스테이지(4×3)",
+      "w": 4,
+      "h": 5,
+      "block": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "오락시설",
+        "게임센터",
+        "리듬게임",
+        "대형"
+      ],
+      "desc": "네온 마키, 화면 둘과 스피커 탑, 안전 바 아래 발판 둘(화살표 4개씩 점등).",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-arcade-airhockey",
+      "replacesKitId": "mc-in-r13-jumbo-arcade-airhockey",
+      "name": "4인용 에어하키(4×3)",
+      "w": 4,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "오락시설",
+        "게임센터",
+        "에어하키",
+        "대형"
+      ],
+      "desc": "공기 구멍 흰 판과 파란 선·중앙 원, 빨간 범퍼, 네 변 골문, 퍽과 말렛 넷, 점수판.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-arcade-racing-twin",
+      "replacesKitId": "mc-in-r13-jumbo-arcade-racing-twin",
+      "name": "2인 레이싱 시뮬레이터(4×3)",
+      "w": 4,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "오락시설",
+        "게임센터",
+        "레이싱",
+        "대형"
+      ],
+      "desc": "체크무늬 RACE 마키 아래 3면 화면 콕핏 둘, 빨간 버킷 시트·핸들·페달, 가운데 동전 포드.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-bakery-deck-oven",
+      "replacesKitId": "mc-in-r13-jumbo-bakery-deck-oven",
+      "name": "3단 데크 오븐(4×3)",
+      "w": 4,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "카페·식당",
+        "빵집",
+        "오븐",
+        "대형"
+      ],
+      "desc": "스테인리스 후드, 벽돌 마감 몸체, 빵이 익는 유리문 3단, 온도 다이얼, 기대 둔 나무 필.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-izakaya-u-bar",
+      "replacesKitId": "mc-in-r13-jumbo-izakaya-u-bar",
+      "name": "ㄷ자 야키토리 카운터(5×3)",
+      "w": 5,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "카페·식당",
+        "이자카야",
+        "카운터",
+        "대형"
+      ],
+      "desc": "숯불 그릴 구덩이를 두른 히노키 ㄷ자 카운터, 꼬치·연기·타레 항아리, 자리마다 접시·사케·맥주잔, 위 배기 후드.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-rest-banquet-round",
+      "replacesKitId": "mc-in-r13-jumbo-rest-banquet-round",
+      "name": "원형 연회 테이블(3×3)",
+      "w": 3,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "카페·식당",
+        "식당",
+        "연회",
+        "대형"
+      ],
+      "desc": "바닥까지 늘어진 흰 식탁보, 유리 회전판의 요리, 8인 자리, 높은 꽃장식.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-school-stage-board",
+      "replacesKitId": "mc-in-r13-jumbo-school-stage-board",
+      "name": "강단·파노라마 칠판(6×2)",
+      "w": 6,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "학교·대학",
+        "학교",
+        "강의실",
+        "칠판"
+      ],
+      "desc": "참나무 틀 3폭 녹색 칠판(도식·필기), 분필 홈, 앞 단 코와 가운데 교탁을 둔 참나무 강단.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-council-oval-table",
+      "replacesKitId": "mc-in-r13-jumbo-council-oval-table",
+      "name": "타원형 회의 탁자(5×3)",
+      "w": 5,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "학교·대학",
+        "학생회",
+        "회의",
+        "대형"
+      ],
+      "desc": "녹색 가죽 상감 참나무 타원 상판, 명패·서류·구스넥 마이크·물병·노트북.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-office-boardroom",
+      "replacesKitId": "mc-in-r13-jumbo-office-boardroom",
+      "name": "임원 회의 탁자(5×3)",
+      "w": 5,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "사무실",
+        "사무실",
+        "회의",
+        "대형"
+      ],
+      "desc": "스모크 유리 가운데 판을 둔 레이스트랙 호두나무 상판, 회의용 스피커폰, 노트북·가죽 폴더·커피잔.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-station-ticket-office",
+      "replacesKitId": "mc-in-r13-jumbo-station-ticket-office",
+      "name": "역 매표소 부스(5×3)",
+      "w": 5,
+      "h": 5,
+      "block": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "역 대합실",
+        "역",
+        "매표",
+        "대형"
+      ],
+      "desc": "녹색 지붕과 매표소 간판, 역무원 셋이 앉은 매표 창구 셋, 요금표, 양 끝 터치스크린 발매기.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-home-sectional",
+      "replacesKitId": "mc-in-r13-jumbo-home-sectional",
+      "name": "ㄱ자 소파·러그 세트(4×3)",
+      "w": 4,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "집",
+        "거실",
+        "소파"
+      ],
+      "desc": "킬림 무늬 러그, 등·좌석 쿠션과 쿠션 베개를 올린 ㄱ자 패브릭 소파, 머그·잡지·리모컨을 둔 원형 탁자.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-lobby-tree-bench",
+      "replacesKitId": "mc-in-r13-jumbo-lobby-tree-bench",
+      "name": "올리브나무 원형 벤치(3×3)",
+      "w": 3,
+      "h": 5,
+      "block": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "로비·엘리베이터",
+        "로비",
+        "휴게",
+        "대형"
+      ],
+      "desc": "참나무 원형 벤치가 두른 돌 화분, 지붕처럼 솟은 올리브나무, 흙 속 업라이트.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-konbini-hot-food-island",
+      "replacesKitId": "mc-in-r13-jumbo-konbini-hot-food-island",
+      "name": "편의점 핫푸드 아일랜드(4×3)",
+      "w": 4,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "편의점",
+        "핫스낵",
+        "대형"
+      ],
+      "desc": "매단 가격표 아래 오뎅 냄비(무·달걀·곤약·어묵), 김 서린 찐빵 찜기, 호박색 램프 아래 가라아게 온장고, 집게·냅킨.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-lecture-tiered-desk",
+      "replacesKitId": "mc-in-r13-jumbo-lecture-tiered-desk",
+      "name": "계단식 강의 책상 블록(4×3)",
+      "w": 4,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "학교·대학",
+        "강의실",
+        "책상",
+        "대형"
+      ],
+      "desc": "불 켜진 계단 코를 사이에 둔 두 단의 참나무 연속 책상과 파란 접이 의자, 노트·노트북·필통, 좌석 번호판 끝판.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r13-jumbo-officetel-studio-bed-desk",
+      "replacesKitId": "mc-in-r13-jumbo-officetel-studio-bed-desk",
+      "name": "로프트 침대·책상 모듈(4×3)",
+      "w": 4,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "오피스텔",
+        "침대",
+        "책상"
+      ],
+      "desc": "검은 철제 로프트 침대(매트리스·이불·베개·난간) 아래 참나무 책상과 모니터·스탠드·머그, 동쪽 사다리와 책장.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-mci-cafe-chair-w",
+      "replacesKitId": "mc-in-mci-cafe-chair-w",
+      "replacesSpecId": "mci-cafe-chair-w",
+      "name": "카페 의자(서향)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "카페",
+        "의자"
+      ],
+      "desc": "나무 앉는 판과 동쪽 등받이.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-opus-park-stall-lines",
+      "replacesKitId": "mc-in-opus-park-stall-lines",
+      "replacesSpecId": "park-stall-lines",
+      "name": "주차 구획선",
+      "w": 2,
+      "h": 3,
+      "kind": "flat",
+      "tags": [
+        "주차장",
+        "구획선"
+      ],
+      "desc": "흰 구획선·차막이·번호.",
+      "source": "prev-interior",
+      "place": "ground"
+    },
+    {
+      "id": "mc-in-opus-mci-chair-office-n",
+      "replacesKitId": "mc-in-opus-mci-chair-office-n",
+      "replacesSpecId": "mci-chair-office-n",
+      "name": "사무용 의자(북향)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "의자",
+        "사무실",
+        "회의실"
+      ],
+      "desc": "등받이가 보이는 남색 회전의자 - 위(북쪽) 책상·회의 탁자 쪽을 본다. 탁자 남쪽에 놓는다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-opus-mci-chair-office-e",
+      "replacesKitId": "mc-in-opus-mci-chair-office-e",
+      "replacesSpecId": "mci-chair-office-e",
+      "name": "사무용 의자(동향)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "의자",
+        "사무실",
+        "회의실"
+      ],
+      "desc": "옆모습 남색 회전의자 - 오른쪽(동쪽) 탁자를 본다. 탁자 서쪽에 놓는다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-opus-mci-chair-office-w",
+      "replacesKitId": "mc-in-opus-mci-chair-office-w",
+      "replacesSpecId": "mci-chair-office-w",
+      "name": "사무용 의자(서향)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "의자",
+        "사무실",
+        "회의실"
+      ],
+      "desc": "옆모습 남색 회전의자 - 왼쪽(서쪽) 탁자를 본다. 탁자 동쪽에 놓는다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-opus-mci-chair-wood-n",
+      "replacesKitId": "mc-in-opus-mci-chair-wood-n",
+      "replacesSpecId": "mci-chair-wood-n",
+      "name": "나무 의자(북향)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "의자",
+        "식탁",
+        "교실"
+      ],
+      "desc": "등받이 뒷면이 보이는 나무 의자 - 위(북쪽) 식탁·책상을 본다. 탁자 남쪽에 놓는다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-opus-mci-chair-wood-e",
+      "replacesKitId": "mc-in-opus-mci-chair-wood-e",
+      "replacesSpecId": "mci-chair-wood-e",
+      "name": "나무 의자(동향)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "의자",
+        "식탁",
+        "교실"
+      ],
+      "desc": "옆모습 나무 의자 - 오른쪽(동쪽) 식탁을 본다. 탁자 서쪽에 놓는다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-opus-mci-chair-wood-w",
+      "replacesKitId": "mc-in-opus-mci-chair-wood-w",
+      "replacesSpecId": "mci-chair-wood-w",
+      "name": "나무 의자(서향)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "의자",
+        "식탁",
+        "교실"
+      ],
+      "desc": "옆모습 나무 의자 - 왼쪽(서쪽) 식탁을 본다. 탁자 동쪽에 놓는다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-opus-mci-armchair-n",
+      "replacesKitId": "mc-in-opus-mci-armchair-n",
+      "replacesSpecId": "mci-armchair-n",
+      "name": "1인 안락의자(북향)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "의자",
+        "거실",
+        "라운지"
+      ],
+      "desc": "등판이 보이는 장밋빛 안락의자 - 위(북쪽) 탁자·TV 를 본다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-opus-mci-armchair-e",
+      "replacesKitId": "mc-in-opus-mci-armchair-e",
+      "replacesSpecId": "mci-armchair-e",
+      "name": "1인 안락의자(동향)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "의자",
+        "거실",
+        "라운지"
+      ],
+      "desc": "옆모습 장밋빛 안락의자 - 오른쪽(동쪽) 탁자를 본다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-opus-mci-armchair-w",
+      "replacesKitId": "mc-in-opus-mci-armchair-w",
+      "replacesSpecId": "mci-armchair-w",
+      "name": "1인 안락의자(서향)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "의자",
+        "거실",
+        "라운지"
+      ],
+      "desc": "옆모습 장밋빛 안락의자 - 왼쪽(서쪽) 탁자를 본다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-opus-mci-sofa-n",
+      "replacesKitId": "mc-in-opus-mci-sofa-n",
+      "replacesSpecId": "mci-sofa-n",
+      "name": "3인 소파(북향)",
+      "w": 3,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "소파",
+        "거실",
+        "라운지"
+      ],
+      "desc": "등판이 보이는 남색 3인 소파 - 위(북쪽) TV·탁자를 본다. 거실 깔개 남쪽 끝에.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-opus-mci-sofa-e",
+      "replacesKitId": "mc-in-opus-mci-sofa-e",
+      "replacesSpecId": "mci-sofa-e",
+      "name": "3인 소파(동향)",
+      "w": 1,
+      "h": 4,
+      "kind": "floor",
+      "tags": [
+        "소파",
+        "거실",
+        "라운지"
+      ],
+      "desc": "서쪽 벽에 등을 댄 남색 3인 소파(세로 3칸) - 오른쪽(동쪽) 탁자를 본다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-opus-mci-sofa-w",
+      "replacesKitId": "mc-in-opus-mci-sofa-w",
+      "replacesSpecId": "mci-sofa-w",
+      "name": "3인 소파(서향)",
+      "w": 1,
+      "h": 4,
+      "kind": "floor",
+      "tags": [
+        "소파",
+        "거실",
+        "라운지"
+      ],
+      "desc": "동쪽에 놓는 남색 3인 소파(세로 3칸) - 왼쪽(서쪽) 탁자를 본다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-opus-train-longseat-n",
+      "replacesKitId": "mc-in-opus-train-longseat-n",
+      "replacesSpecId": "train-longseat-n",
+      "name": "전동차 롱시트(남쪽·북향)",
+      "w": 3,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "지하철",
+        "전동차",
+        "좌석"
+      ],
+      "desc": "객차 남쪽 벽을 따라 놓는 초록 모켓 긴 좌석 - 등받이가 보이고 북쪽 통로를 본다. 양 끝 스테인리스 칸막이.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-r10-dept-handbag-vitrine",
+      "replacesKitId": "mc-in-r10-dept-handbag-vitrine",
+      "replacesSpecId": "dept-handbag-vitrine",
+      "name": "명품 가방 유리 진열장",
+      "w": 2,
+      "h": 2,
+      "kind": "wall",
+      "tags": [
+        "백화점",
+        "명품",
+        "가방"
+      ],
+      "desc": "불 켜진 유리 칸마다 가죽 가방 하나, 황동 틀.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-r10-dept-watch-case",
+      "replacesKitId": "mc-in-r10-dept-watch-case",
+      "replacesSpecId": "dept-watch-case",
+      "name": "시계 쇼케이스",
+      "w": 2,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "백화점",
+        "명품",
+        "시계"
+      ],
+      "desc": "검은 옻칠 진열대 유리 윗면에 쿠션 위 시계 줄, 황동 테.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-r10-dept-cosmetic-island",
+      "replacesKitId": "mc-in-r10-dept-cosmetic-island",
+      "replacesSpecId": "dept-cosmetic-island",
+      "name": "화장품 테스트 아일랜드",
+      "w": 2,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "백화점",
+        "화장품"
+      ],
+      "desc": "흰 카운터 위 립스틱·팔레트 테스터 트레이와 타원 거울.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-r10-dept-accessory-wall",
+      "replacesKitId": "mc-in-r10-dept-accessory-wall",
+      "replacesSpecId": "dept-accessory-wall",
+      "name": "잡화 훅 벽",
+      "w": 2,
+      "h": 2,
+      "kind": "wall",
+      "tags": [
+        "백화점",
+        "잡화"
+      ],
+      "desc": "타공판 훅에 벨트·지갑·소가죽 잡화.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-r10-dept-tie-case",
+      "replacesKitId": "mc-in-r10-dept-tie-case",
+      "replacesSpecId": "dept-tie-case",
+      "name": "넥타이·커프스 쇼케이스",
+      "w": 2,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "백화점",
+        "남성",
+        "잡화"
+      ],
+      "desc": "유리 윗면 속 말아 둔 넥타이 격자.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-r10-train-seat7-green-n",
+      "replacesKitId": "mc-in-r10-train-seat7-green-n",
+      "replacesSpecId": "train-seat7-green-n",
+      "name": "7인석 롱시트 초록(북향)",
+      "w": 4,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "지하철",
+        "전동차",
+        "좌석"
+      ],
+      "desc": "남쪽 벽 초록 모켓 7인석 - 등받이와 창턱 레일이 보이고 북쪽 통로를 본다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-r10-train-seat7-blue-n",
+      "replacesKitId": "mc-in-r10-train-seat7-blue-n",
+      "replacesSpecId": "train-seat7-blue-n",
+      "name": "7인석 롱시트 파랑(북향)",
+      "w": 4,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "지하철",
+        "전동차",
+        "좌석"
+      ],
+      "desc": "남쪽 벽 파랑 모켓 7인석 - 등받이가 보이고 북쪽을 본다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-r10-train-priority-orange-n",
+      "replacesKitId": "mc-in-r10-train-priority-orange-n",
+      "replacesSpecId": "train-priority-orange-n",
+      "name": "노약자석 주황(북향)",
+      "w": 2,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "지하철",
+        "전동차",
+        "좌석",
+        "노약자석"
+      ],
+      "desc": "객차 끝 남쪽 벽 주황 모켓 3인 노약자석과 표지.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-r10-train-ceiling-ac",
+      "replacesKitId": "mc-in-r10-train-ceiling-ac",
+      "replacesSpecId": "train-ceiling-ac",
+      "name": "천장 에어컨 루버",
+      "w": 2,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "지하철",
+        "전동차",
+        "천장"
+      ],
+      "desc": "천장 라인 디퓨저 루버와 양옆 형광등 - 지나갈 수 있다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-r10-train-door-sill",
+      "replacesKitId": "mc-in-r10-train-door-sill",
+      "replacesSpecId": "train-door-sill",
+      "name": "출입문 문턱 안전 띠",
+      "w": 2,
+      "h": 1,
+      "kind": "flat",
+      "tags": [
+        "지하철",
+        "전동차",
+        "문",
+        "바닥"
+      ],
+      "desc": "스테인리스 문턱 홈과 그 안쪽 노란 점 경고 띠.",
+      "source": "prev-interior",
+      "place": "ground"
+    },
+    {
+      "id": "mc-in-r10-train-cab-windshield",
+      "replacesKitId": "mc-in-r10-train-cab-windshield",
+      "replacesSpecId": "train-cab-windshield",
+      "name": "운전실 전면 유리창",
+      "w": 3,
+      "h": 2,
+      "kind": "hang",
+      "tags": [
+        "지하철",
+        "전동차",
+        "운전실",
+        "창"
+      ],
+      "desc": "와이퍼 자국 유리 너머 터널 입구로 모이는 선로와 신호등, 위 행선 표시.",
+      "source": "prev-interior",
+      "place": "roof"
+    },
+    {
+      "id": "mc-in-r10-station-platform-edge",
+      "replacesKitId": "mc-in-r10-station-platform-edge",
+      "replacesSpecId": "station-platform-edge",
+      "name": "승강장 끝 점자 띠",
+      "w": 2,
+      "h": 1,
+      "kind": "flat",
+      "tags": [
+        "역",
+        "지하철",
+        "바닥",
+        "점자"
+      ],
+      "desc": "흰 가장자리 띠와 노란 점자 줄.",
+      "source": "prev-interior",
+      "place": "ground"
+    },
+    {
+      "id": "mc-in-r10-home-vanity-sink",
+      "replacesKitId": "mc-in-r10-home-vanity-sink",
+      "replacesSpecId": "home-vanity-sink",
+      "name": "욕실 세면대·거울",
+      "w": 2,
+      "h": 2,
+      "kind": "wall",
+      "tags": [
+        "집",
+        "욕실"
+      ],
+      "desc": "나무 수납장 위 흰 세면기, 선반 달린 거울, 칫솔 컵과 비누.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-r10-home-wall-ac",
+      "replacesKitId": "mc-in-r10-home-wall-ac",
+      "replacesSpecId": "home-wall-ac",
+      "name": "벽걸이 에어컨",
+      "w": 2,
+      "h": 2,
+      "kind": "hang",
+      "tags": [
+        "집",
+        "가전"
+      ],
+      "desc": "흰 실내기·루버·파란 상태 등.",
+      "source": "prev-interior",
+      "place": "roof"
+    },
+    {
+      "id": "mc-in-r11-shop-stationery-rack",
+      "replacesKitId": "mc-in-r11-shop-stationery-rack",
+      "replacesSpecId": "shop-stationery-rack",
+      "name": "문구 진열대",
+      "w": 2,
+      "h": 3,
+      "kind": "floor",
+      "tags": [
+        "문구점",
+        "문구"
+      ],
+      "desc": "펜통·파스텔 공책 탑·테이프·인주를 올린 기울어진 선반.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-r11-jp-tea-hearth",
+      "replacesKitId": "mc-in-r11-jp-tea-hearth",
+      "replacesSpecId": "jp-tea-hearth",
+      "name": "다실 화로(2×2)",
+      "w": 2,
+      "h": 2,
+      "kind": "flat",
+      "tags": [
+        "다도실",
+        "화로"
+      ],
+      "desc": "다다미에 판 화로, 철 주전자와 찻사발·차선.",
+      "source": "prev-interior",
+      "place": "ground"
+    },
+    {
+      "id": "mc-in-r13-jumbo-park-box-truck-e",
+      "replacesKitId": "mc-in-r13-jumbo-park-box-truck-e",
+      "replacesSpecId": "jumbo-park-box-truck-e",
+      "name": "택배 탑차(5×3·동향)",
+      "w": 5,
+      "h": 4,
+      "kind": "floor",
+      "tags": [
+        "주차장",
+        "차량",
+        "대형"
+      ],
+      "desc": "파란 띠와 로고 흰 화물칸, 뒤 셔터, 짙은 앞유리 운전석, 복륜 뒷바퀴.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    }
+  ]
+}

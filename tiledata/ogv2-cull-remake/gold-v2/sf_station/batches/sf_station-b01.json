@@ -1,0 +1,270 @@
+{
+  "batchId": "sf_station-b01",
+  "tileset": "sf_station",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/sf_station/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/sf_station/batches/sf_station-b01.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/sf_station/qa/sf_station-b01",
+  "items": [
+    {
+      "id": "sf-3d-printer",
+      "replacesKitId": "sf-3d-printer",
+      "name": "3D 프린터(유리 덮개 상자 + 출력 베드 위 물체 + 윗면 필라멘트 실패)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "box",
+        "프린터",
+        "공작"
+      ],
+      "desc": "공작실 3D 프린터.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-analysis-console",
+      "replacesKitId": "sf-analysis-console",
+      "name": "분석 콘솔(윗면 화면 둘 + 시료병 받침 + 앞 램프 패널)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "low_furniture",
+        "콘솔",
+        "분석"
+      ],
+      "desc": "시료 분석 콘솔.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-antenna-mast",
+      "replacesKitId": "sf-antenna-mast",
+      "name": "안테나 마스트(세 단 굵은 탑 + 위험 띠 + 꼭대기 경고등)",
+      "w": 2,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "structure",
+        "안테나",
+        "마스트"
+      ],
+      "desc": "통신 마스트.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-barrier",
+      "replacesKitId": "sf-barrier",
+      "name": "위험 차단벽(노랑 윗면 + 노랑·검정 사선 앞면)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "box",
+        "방벽",
+        "위험"
+      ],
+      "desc": "통행 차단 방벽.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-battery-bank",
+      "replacesKitId": "sf-battery-bank",
+      "name": "축전지 뱅크(윗면 전지 셀 넷 + 전극 + 충전 램프)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "box",
+        "전지",
+        "발전"
+      ],
+      "desc": "식민지 축전지 상자.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-beacon",
+      "replacesKitId": "sf-beacon",
+      "name": "착륙 유도등 상자(낮은 상자 + 윗면 주황 렌즈 + 빛)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "box",
+        "비콘",
+        "램프"
+      ],
+      "desc": "착륙장 유도등.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-bed-single",
+      "replacesKitId": "sf-bed-single",
+      "name": "1인 침대(흰 베개 + 매트리스 + 접힌 남색 담요)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "low_furniture",
+        "침대"
+      ],
+      "desc": "숙소 1인 침대. 머리맡은 왼쪽.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-bench",
+      "replacesKitId": "sf-bench",
+      "name": "긴 벤치(쿠션 둘 + 금속 받침)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "seat",
+        "벤치"
+      ],
+      "desc": "복도·식당 긴 벤치.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-bunk",
+      "replacesKitId": "sf-bunk",
+      "name": "이층 침대(밝은 위 칸 매트 윗면·담요 + 두꺼운 틀 앞면 + 그늘진 아래 칸 + 사다리 + 기둥)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "tall_furniture",
+        "침대",
+        "숙소"
+      ],
+      "desc": "승무원 이층 침대.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-captain-chair",
+      "replacesKitId": "sf-captain-chair",
+      "name": "함장 의자(높은 등받이 + 주황 쿠션 + 흰 팔걸이)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "seat",
+        "의자",
+        "함장"
+      ],
+      "desc": "함장석.",
+      "source": "today-cull"
+    }
+  ]
+}

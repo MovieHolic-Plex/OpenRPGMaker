@@ -1,0 +1,263 @@
+{
+  "batchId": "snow_north-b03",
+  "tileset": "snow_north",
+  "paletteAbs": "harness/object-gen-v2/palettes/snow-north.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/snow_north/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/snow_north/batches/snow_north-b03.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/snow_north/qa/snow_north-b03",
+  "items": [
+    {
+      "id": "sn-cauldron-in",
+      "replacesKitId": "sn-cauldron-in",
+      "name": "걸린 무쇠 솥(사슬 + 작은 불)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "설원",
+        "실내",
+        "오두막",
+        "부엌",
+        "솥",
+        "불"
+      ],
+      "desc": "걸린 무쇠 솥(사슬 + 작은 불) — 3프레임 반복(칸 1×2). 걸린 무쇠 솥(사슬 + 작은 불). 북방 설원 실내 실내, 칸 1×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "sn-chest",
+      "replacesKitId": "sn-chest",
+      "name": "쇠띠 두른 나무 궤짝",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "설원",
+        "실내",
+        "오두막",
+        "창고",
+        "궤짝",
+        "실내"
+      ],
+      "desc": "쇠띠 두른 나무 궤짝. 북방 설원 실내 실내, 칸 1×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "sn-crates",
+      "replacesKitId": "sn-crates",
+      "name": "나무 상자 더미",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "설원",
+        "야외 소품",
+        "상자",
+        "창고",
+        "시장",
+        "prop"
+      ],
+      "desc": "나무 상자 더미. 북방 설원 야외 야외 소품, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "sn-drift",
+      "replacesKitId": "sn-drift",
+      "name": "눈더미(바람에 쌓인 둔덕)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "설원",
+        "야외 소품",
+        "눈",
+        "눈더미",
+        "prop"
+      ],
+      "desc": "눈더미(바람에 쌓인 둔덕). 북방 설원 야외 야외 소품, 칸 2×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "sn-drying-herbs",
+      "replacesKitId": "sn-drying-herbs",
+      "name": "말리는 약초 다발(벽 막대)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "설원",
+        "실내",
+        "오두막",
+        "부엌",
+        "벽걸이",
+        "약초"
+      ],
+      "desc": "말리는 약초 다발(벽 막대). 북방 설원 실내 실내, 칸 2×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "sn-firepit",
+      "replacesKitId": "sn-firepit",
+      "name": "회관 가운데 화덕(돌 둘레 + 장작불)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "설원",
+        "실내",
+        "회관",
+        "화덕",
+        "불",
+        "실내"
+      ],
+      "desc": "회관 가운데 화덕(돌 둘레 + 장작불) — 3프레임 반복(칸 2×2). 회관 가운데 화덕(돌 둘레 + 장작불). 북방 설원 실내 실내, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "sn-fish-rack",
+      "replacesKitId": "sn-fish-rack",
+      "name": "생선 말리는 덕장(대구 줄줄이, 작은 박공 지붕)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "설원",
+        "야외 소품",
+        "생선",
+        "건조대",
+        "부두",
+        "훈제"
+      ],
+      "desc": "생선 말리는 덕장(대구 줄줄이, 작은 박공 지붕). 북방 설원 야외 야외 소품, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "sn-fishing-spot",
+      "replacesKitId": "sn-fishing-spot",
+      "name": "얼음 낚시 자리(구멍·낚싯대·통 의자·물고기)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "설원",
+        "야외 소품",
+        "낚시",
+        "얼음",
+        "호수",
+        "prop"
+      ],
+      "desc": "얼음 낚시 자리(구멍·낚싯대·통 의자·물고기). 북방 설원 야외 야외 소품, 칸 2×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "sn-frozen-chest",
+      "replacesKitId": "sn-frozen-chest",
+      "name": "얼음에 갇힌 궤짝",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "설원",
+        "실내",
+        "얼음 동굴",
+        "보물",
+        "궤짝",
+        "실내"
+      ],
+      "desc": "얼음에 갇힌 궤짝. 북방 설원 실내 실내, 칸 1×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "sn-hay",
+      "replacesKitId": "sn-hay",
+      "name": "건초 더미(눈 모자)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "설원",
+        "야외 소품",
+        "건초",
+        "헛간",
+        "농가",
+        "prop"
+      ],
+      "desc": "건초 더미(눈 모자). 북방 설원 야외 야외 소품, 칸 1×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    }
+  ]
+}
