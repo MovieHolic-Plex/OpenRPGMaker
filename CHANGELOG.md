@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.595.0 — 2026-12-11
+
+### 주요 변경
+
+- **world-objects** — bake sengoku_edo SE01-SE04 +340 objects (263 -> 603) (#5889) (`b87c67d`)
+
+### 기능
+
+- **world-objects** — bake sengoku_edo SE01-SE04 +340 objects (263 -> 603) (#5889) (`b87c67d`)
+
 ## 0.594.0 — 2026-12-11
 
 ### 주요 변경
