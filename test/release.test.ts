@@ -28,6 +28,7 @@ import {
   isDemoCacheInputRelevant,
   normalizePackageLockForHash,
   prunePerDemoCache,
+  readCgroupResourceLimits,
   resolveDemoCacheScope,
   shouldRunPrDemoBake,
   sortDemosByWeight,
@@ -1301,6 +1302,51 @@ describe("releaseTooling", () => {
       expect(computeDemoConcurrency({ missCount: 5, cpuCount: 8, totalMemBytes: 16 * GiB, envConcurrency: undefined })).toBe(1);
       expect(computeDemoConcurrency({ missCount: 2, cpuCount: 40, totalMemBytes: 251 * GiB, envConcurrency: undefined })).toBe(2);
       expect(computeDemoConcurrency({ missCount: 5, cpuCount: 40, totalMemBytes: 251 * GiB, envConcurrency: "3" })).toBe(3);
+      // 호스트 40코어/251GiB 여도 mdc2-ci-fast systemd cgroup(4코어/18GiB) 상한을 따른다
+      expect(computeDemoConcurrency({
+        missCount: 6,
+        cpuCount: 40,
+        totalMemBytes: 251 * GiB,
+        cgroupLimits: { cpuLimit: 4, memLimitBytes: 18 * GiB },
+        envConcurrency: undefined,
+      })).toBe(1);
+      expect(computeDemoConcurrency({
+        missCount: 6,
+        cpuCount: 40,
+        totalMemBytes: 251 * GiB,
+        cgroupLimits: { cpuLimit: 12, memLimitBytes: 36 * GiB },
+        envConcurrency: undefined,
+      })).toBe(3);
+    });
+
+    it("readCgroupResourceLimits 는 systemd cgroup v2 경로와 상위 슬라이스 상한 중 최솟값을 읽는다", () => {
+      const GiB = 1024 ** 3;
+      const files: Record<string, string> = {
+        "/proc/self/cgroup": "0::/ghrunner.slice/ghrunner-mdc2-10.service\n",
+        "/sys/fs/cgroup/ghrunner.slice/ghrunner-mdc2-10.service/memory.max": `${18 * GiB}\n`,
+        "/sys/fs/cgroup/ghrunner.slice/ghrunner-mdc2-10.service/cpu.max": "400000 100000\n",
+        "/sys/fs/cgroup/ghrunner.slice/memory.max": `${120 * GiB}\n`,
+        "/sys/fs/cgroup/ghrunner.slice/cpu.max": "2400000 100000\n",
+      };
+      expect(readCgroupResourceLimits({ readText: (p) => files[p] ?? null })).toEqual({
+        cpuLimit: 4,
+        memLimitBytes: 18 * GiB,
+      });
+
+      const unlimited: Record<string, string> = {
+        "/proc/self/cgroup": "0::/user.slice/app.scope\n",
+        "/sys/fs/cgroup/user.slice/app.scope/memory.max": "max\n",
+        "/sys/fs/cgroup/user.slice/app.scope/cpu.max": "max 100000\n",
+      };
+      expect(readCgroupResourceLimits({ readText: (p) => unlimited[p] ?? null })).toEqual({
+        cpuLimit: null,
+        memLimitBytes: null,
+      });
+
+      expect(readCgroupResourceLimits({ readText: () => null })).toEqual({
+        cpuLimit: null,
+        memLimitBytes: null,
+      });
     });
 
     it("sortDemosByWeight 는 가장 무거운 chrono-bell 을 맨 앞에 둔다", () => {

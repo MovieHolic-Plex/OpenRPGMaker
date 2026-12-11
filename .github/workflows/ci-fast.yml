@@ -177,7 +177,9 @@ jobs:
             fi
           }
           # 데모·번들 타일셋·직렬화 변경 PR 이 desktop-release 에서 bake:demos 를 깨뜨리는 회귀를 차단한다.
-          # dist/·워커 산출물과 독립적이므로 빌드·타입체크와 병렬 실행해 직렬 68~82초 지연을 제거한다.
+          # mdc2-ci-fast 러너는 4코어/18GB cgroup 상한이라 typecheck·앱 빌드와 데모 굽기를 동시에 돌리면
+          # cgroup OOM 으로 러너가 종료된다(run #48650503771·#48688441455·#48706039469 실측).
+          # 일반 PR(변경 0건)은 즉시 건너뛰므로 빌드·타입체크 완료 직후에 데모 굽기를 단독 실행한다.
           demo_bake() {
             if ! git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
               echo "HEAD~1 없음 — 조건부 bake:demos 건너뜀"
@@ -213,9 +215,6 @@ jobs:
           TIMEFORMAT='앱 빌드: %3Rs'
           (time npm run build:app) > "$RUNNER_TEMP/build.log" 2>&1 &
           build_pid=$!
-          TIMEFORMAT='대표 데모 굽기: %3Rs'
-          (time demo_bake) > "$RUNNER_TEMP/demo-bake.log" 2>&1 &
-          demo_pid=$!
 
           status=0
           TIMEFORMAT='앱 타입체크: %3Rs'
@@ -226,8 +225,10 @@ jobs:
           cat "$RUNNER_TEMP/build.log"
           wait "$charset_pid" || status=$?
           cat "$RUNNER_TEMP/charset.log"
-          wait "$demo_pid" || status=$?
-          cat "$RUNNER_TEMP/demo-bake.log"
+          if [[ "$status" -eq 0 ]]; then
+            TIMEFORMAT='대표 데모 굽기: %3Rs'
+            time demo_bake || status=$?
+          fi
           exit "$status"
 
       - name: 타입체크 기록 저장
