@@ -1,0 +1,869 @@
+{
+  "code": "OZ01",
+  "slug": "oz01_shaman_alley_market_subway",
+  "nameKo": "무당 신당·골목길·편의점·지하철·폐가",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/occult-zombie.json",
+  "batches": {
+    "oz01_b01": {
+      "title": "한국 무당 신당·굿판·부적·퇴마 제단 (10)",
+      "items": [
+        {
+          "id": "oz-w01-shm-alt",
+          "nameKo": "오색 깃발·촛대·신령 탱화 무당 신당",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Korean shaman shrine altar draped with red cloth, brass candlesticks, rice bowls, and deity painting."
+        },
+        {
+          "id": "oz-w01-shm-flag",
+          "nameKo": "오방기(청·적·황·백·흑) 꽂힌 굿판 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bundle of five traditional colored Korean shaman ritual flags planted in a rice-filled jar."
+        },
+        {
+          "id": "oz-w01-shm-drum",
+          "nameKo": "굿판 장구·징·방울 놓인 퇴마 연주대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low wooden table holding a Korean janggu hourglass drum, brass gong, and shaman bells."
+        },
+        {
+          "id": "oz-w01-shm-tali",
+          "nameKo": "노란 부적·붉은 경면주사 퇴마 작성 책상",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cluttered wooden desk covered with hand-painted red-on-yellow Korean talismans and brushes."
+        },
+        {
+          "id": "oz-w01-shm-jar",
+          "nameKo": "소금·팥·쑥 담은 액막이 옹기 항아리",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Dark glazed Korean onggi earthenware crocks brimming with coarse salt and red beans."
+        },
+        {
+          "id": "oz-w01-shm-tree",
+          "nameKo": "오색 천 감긴 당산나무·서낭당 돌무더기",
+          "w": 4,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Ancient village guardian tree with layered dark foliage wrapped in colored prayer ribbons atop stacked stones."
+        },
+        {
+          "id": "oz-w01-shm-cand",
+          "nameKo": "붉은 양초 수십 개 켜진 촛불 제단",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wax-dripped wooden ledge blazing with dozens of flickering red and white prayer candles."
+        },
+        {
+          "id": "oz-w01-shm-swd",
+          "nameKo": "칠성검·오방방울·부채 퇴마 도구함",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Open lacquered exorcism trunk displaying brass bells, painted fan, and ceremonial knife."
+        },
+        {
+          "id": "oz-w01-shm-rope",
+          "nameKo": "부적·고추·숯 끼운 금줄 바리케이드",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Twisted straw taboo rope hung with charcoal, dried red peppers, and yellow talismans."
+        },
+        {
+          "id": "oz-w01-shm-salt",
+          "nameKo": "바닥에 뿌린 굵은 소금 결계 원진(바닥)",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Walkable protective circle of coarse white salt and yellow talisman papers on dark floor.",
+          "decal": true
+        }
+      ]
+    },
+    "oz01_b02": {
+      "title": "한국 낡은 골목길·전봇대·연탄·재활용 (10)",
+      "items": [
+        {
+          "id": "oz-w01-aly-pole",
+          "nameKo": "전선·전단지 덕지덕지 붙은 콘크리트 전봇대",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Weathered grey Korean concrete utility pole wrapped in tangled cables and flyers."
+        },
+        {
+          "id": "oz-w01-aly-bins",
+          "nameKo": "종량제 봉투·재활용 박스 쌓인 골목 쓰레기장",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cluster of tied blue trash bags, flattened cardboard boxes, and green recycling crates."
+        },
+        {
+          "id": "oz-w01-aly-ac",
+          "nameKo": "녹슨 철제 앵글 위 낡은 에어컨 실외기",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Grimy beige outdoor air-conditioner unit streaked with rust and dripping hose."
+        },
+        {
+          "id": "oz-w01-aly-pot",
+          "nameKo": "스티로폼 상자·고무대야 골목 텃밭 화분",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Classic Korean alley row of white foam boxes and red plastic tubs growing green peppers."
+        },
+        {
+          "id": "oz-w01-aly-moped",
+          "nameKo": "철가방 달린 낡은 배달용 오토바이",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered red-and-grey delivery scooter fitted with a dented silver metal food box."
+        },
+        {
+          "id": "oz-w01-aly-coal",
+          "nameKo": "골목 처마 밑 쌓인 검은 구멍 연탄 더미",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Neatly stacked cylindrical black Korean coal briquettes under a corrugated awning."
+        },
+        {
+          "id": "oz-w01-aly-meter",
+          "nameKo": "벽부형 도시가스 배관·전기 계량기함",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Yellow-painted Korean city gas pipes running beside rusted grey electric meter boxes."
+        },
+        {
+          "id": "oz-w01-aly-bench",
+          "nameKo": "낡은 플라스틱 의자·평상 골목 쉼터",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered wooden Korean pyeongsang alley platform with faded plastic stools."
+        },
+        {
+          "id": "oz-w01-aly-sign",
+          "nameKo": "깜빡이는 깨진 세로 네온 간판 잔해",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Flickering weathered Korean vertical alley signboard with cracked acrylic face."
+        },
+        {
+          "id": "oz-w01-aly-man",
+          "nameKo": "빗물 고인 골목 아스팔트 맨홀·균열(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable cracked wet dark asphalt with iron storm drain and scattered flyers.",
+          "decal": true
+        }
+      ]
+    },
+    "oz01_b03": {
+      "title": "한국 24시 편의점·약탈된 마트·자판기 (10)",
+      "items": [
+        {
+          "id": "oz-w01-cvs-shelf",
+          "nameKo": "절반쯤 털린 편의점 라면·과자 진열대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Disheveled convenience store gondola with scattered cup noodles and empty gaps."
+        },
+        {
+          "id": "oz-w01-cvs-frid",
+          "nameKo": "불 꺼지고 금 간 유리문 음료 냉장고",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dimly flickering cracked glass convenience cooler with tipped bottles inside."
+        },
+        {
+          "id": "oz-w01-cvs-cash",
+          "nameKo": "편의점 계산대·POS 단말기·담배 진열장",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cluttered checkout counter with glowing register screen, scanner, and barrier."
+        },
+        {
+          "id": "oz-w01-cvs-table",
+          "nameKo": "편의점 야외 흰색 플라스틱 파라솔 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Iconic Korean convenience store outdoor plastic table with mismatched chairs and cans."
+        },
+        {
+          "id": "oz-w01-cvs-hot",
+          "nameKo": "전원 나간 호빵 찜기·전자레인지 코너",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Countertop glass bun warmer beside a stained microwave and hot-water dispenser."
+        },
+        {
+          "id": "oz-w01-cvs-ice",
+          "nameKo": "열려 있는 아이스크림 냉동고·성애",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sliding-glass frozen chest ajar with frost haze and scattered wrappers."
+        },
+        {
+          "id": "oz-w01-cvs-vend",
+          "nameKo": "기울어진 캔커피·음료 길거리 자판기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Flickering vintage Korean beverage vending machine with scratched front panel."
+        },
+        {
+          "id": "oz-w01-cvs-atm",
+          "nameKo": "파손된 편의점 코너 현금인출기(ATM)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Damaged dark-blue bank ATM terminal with glitching screen and scattered receipts."
+        },
+        {
+          "id": "oz-w01-cvs-cart",
+          "nameKo": "생수·통조림 가득 실은 마트 쇼핑카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Steel supermarket cart packed with bottled water packs and emergency canned food."
+        },
+        {
+          "id": "oz-w01-cvs-mess",
+          "nameKo": "깨진 유리병·흘린 물품 매장 바닥(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable tiled store floor scattered with spilled boxes, wrappers, and glass shards.",
+          "decal": true
+        }
+      ]
+    },
+    "oz01_b04": {
+      "title": "지하철역 승강장·개찰구·비상 대피소 (10)",
+      "items": [
+        {
+          "id": "oz-w01-sub-gate",
+          "nameKo": "적색 정지등 켜진 지하철 자동 개찰구",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Row of metallic Seoul-style subway turnstiles glowing red with emergency warning light."
+        },
+        {
+          "id": "oz-w01-sub-tkt",
+          "nameKo": "지하철 일회용 교통카드 발매·충전기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Blue-and-steel subway ticket vending kiosk with dark cracked touchscreen."
+        },
+        {
+          "id": "oz-w01-sub-scr",
+          "nameKo": "금 간 지하철 승강장 스크린도어 벽체",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Partially jammed subway platform screen door with cracked tempered glass and hazard tape."
+        },
+        {
+          "id": "oz-w01-sub-mask",
+          "nameKo": "비상 방독면·소화기 보관함(지하철)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iconic Korean subway green-and-red emergency gas mask cabinet with smashed glass."
+        },
+        {
+          "id": "oz-w01-sub-bnch",
+          "nameKo": "승강장 스테인리스 벤치·버려진 배낭",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Cold metallic subway waiting bench with an abandoned dark backpack and flashlight."
+        },
+        {
+          "id": "oz-w01-sub-sign",
+          "nameKo": "비상등 켜진 지하철 노선도·출구 안내판",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Flickering backlit subway station directional sign pointing to exits and shelter."
+        },
+        {
+          "id": "oz-w01-sub-lock",
+          "nameKo": "지하철역 코인 물품보관함(일부 개방)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bank of grey-and-yellow metro storage lockers with two doors forced ajar."
+        },
+        {
+          "id": "oz-w01-sub-car",
+          "nameKo": "탈선 정지한 지하철 전동차 출입문 섹션",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered stainless subway train side with dark blood-streaked windows and open door."
+        },
+        {
+          "id": "oz-w01-sub-hyd",
+          "nameKo": "지하철 옥내 소화전·비상벨 박스",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Red steel wall fire-hose cabinet with flashing emergency alarm strobe."
+        },
+        {
+          "id": "oz-w01-sub-line",
+          "nameKo": "승강장 노란 점자블록·피 묻은 발자국(바닥)",
+          "w": 4,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable yellow subway tactile safety strip stained with faint dark tracks.",
+          "decal": true
+        }
+      ]
+    },
+    "oz01_b05": {
+      "title": "포장마차·분식집·고깃집·호프집 (10)",
+      "items": [
+        {
+          "id": "oz-w01-fud-poja",
+          "nameKo": "주황색 비닐 천막 한국 포장마차",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Classic glowing orange-tarp Korean street pojangmacha stall with steaming fishcake pot."
+        },
+        {
+          "id": "oz-w01-fud-drk",
+          "nameKo": "드럼통 고깃집 원형 숯불 테이블·의자",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Round stainless Korean BBQ drum table with recessed grill, tongs, and green bottles."
+        },
+        {
+          "id": "oz-w01-fud-bun",
+          "nameKo": "떡볶이 철판·어묵통 분식집 조리대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Street snack bar stainless counter with red tteokbokki pan and skewered broth vat."
+        },
+        {
+          "id": "oz-w01-fud-crate",
+          "nameKo": "초록 소주병·맥주병 짝 쌓인 플라스틱 박스",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stacked yellow and blue plastic beverage crates full of green glass bottles."
+        },
+        {
+          "id": "oz-w01-fud-menu",
+          "nameKo": "식당 벽면 세로 나무·아크릴 메뉴판",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic weathered Korean diner wall menu board with hand-lettered price columns."
+        },
+        {
+          "id": "oz-w01-fud-frid",
+          "nameKo": "업소용 대형 스테인리스 주방 냉장고",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Double-door brushed stainless commercial restaurant fridge with magnetic notes."
+        },
+        {
+          "id": "oz-w01-fud-hood",
+          "nameKo": "고깃집 천장 자바라 연기 흡입 환기통",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Hanging accordion-flex metallic Korean BBQ exhaust duct pipe."
+        },
+        {
+          "id": "oz-w01-fud-tab",
+          "nameKo": "호프집 원목 4인 테이블·생맥주잔",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Scuffed dark pub table with overturned beer mugs, peanut bowl, and stools."
+        },
+        {
+          "id": "oz-w01-fud-sign",
+          "nameKo": "풍선 에어간판·입간판 쓰러진 잔해",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered lighted Korean street A-frame signboard flickering dimly."
+        },
+        {
+          "id": "oz-w01-fud-spill",
+          "nameKo": "식당 바닥 쏟아진 국물·깨진 접시(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable scuffed linoleum diner floor with spilled soup stain and porcelain shards.",
+          "decal": true
+        }
+      ]
+    },
+    "oz01_b06": {
+      "title": "전통 시장·정육점·철물점·전파사 (10)",
+      "items": [
+        {
+          "id": "oz-w01-mkt-hdw",
+          "nameKo": "도끼·빠루·망치 걸린 철물점 공구 진열벽",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Hardware store pegboard stocked with crowbars, axes, flashlights, and chains."
+        },
+        {
+          "id": "oz-w01-mkt-meat",
+          "nameKo": "정육점 유리 냉장 쇼케이스·도마",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Dimly lit butcher glass display counter beside a heavy stained chopping block."
+        },
+        {
+          "id": "oz-w01-mkt-veg",
+          "nameKo": "시장 야채·배추·무 쌓인 파란 천막 좌판",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Traditional market vegetable stand piled with napa cabbages, radishes, and baskets."
+        },
+        {
+          "id": "oz-w01-mkt-elec",
+          "nameKo": "오래된 전파사 고장난 TV·라디오 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cluttered repair-shop shelf stacked with vintage radios, batteries, and tangled wires."
+        },
+        {
+          "id": "oz-w01-mkt-lock",
+          "nameKo": "열쇠 복사기·자물쇠 진열 열쇠가게 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact locksmith bench with key-cutting machine and hanging brass key blanks."
+        },
+        {
+          "id": "oz-w01-mkt-rice",
+          "nameKo": "방앗간 쌀가마니·고춧가루 통 진열대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stacked grain sacks and red-lidded plastic pepper bins on wooden duckboards."
+        },
+        {
+          "id": "oz-w01-mkt-cloth",
+          "nameKo": "시장 의류·작업복·장화 걸린 천막 행거",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Market garment stall hung with padded work jackets and rubber rain boots below."
+        },
+        {
+          "id": "oz-w01-mkt-scale",
+          "nameKo": "시장 빨간 바구니 달린 스프링 저울",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Hanging spring scale over a weathered stall counter with plastic bags."
+        },
+        {
+          "id": "oz-w01-mkt-cart",
+          "nameKo": "시장 짐 실은 파란 철제 핸드카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Folded-handle blue steel flatbed market trolley piled with duct tape and canned boxes."
+        },
+        {
+          "id": "oz-w01-mkt-wet",
+          "nameKo": "시장 통로 배수 트렌치·젖은 시멘트(바닥)",
+          "w": 3,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable wet grey market aisle concrete with slotted iron drainage grate.",
+          "decal": true
+        }
+      ]
+    },
+    "oz01_b07": {
+      "title": "공동묘지·납골당·장례식장·폐성당 (10)",
+      "items": [
+        {
+          "id": "oz-w01-cem-mound",
+          "nameKo": "한국 전통 잔디 봉분 무덤·상석·비석",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Traditional rounded Korean grass burial mound fronted by a granite altar slab and stele."
+        },
+        {
+          "id": "oz-w01-cem-col",
+          "nameKo": "납골당 유리 안치단 벽면 유골함",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Grid of dimly lit glass columbarium niches holding white ceramic urns and dried flowers."
+        },
+        {
+          "id": "oz-w01-cem-alt",
+          "nameKo": "장례식장 국화 영정 제단·향로",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Solemn white chrysanthemum funeral altar with black-ribboned frame and incense bowl."
+        },
+        {
+          "id": "oz-w01-cem-wrea",
+          "nameKo": "장례식장 근조 화환 스탠드 한 쌍",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall tripod mourning flower wreaths draped with black-lettered white ribbons."
+        },
+        {
+          "id": "oz-w01-cem-cof",
+          "nameKo": "반쯤 열린 낡은 목재 관·못자국",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered dark-wood coffin resting on trestles with its lid pushed eerily askew."
+        },
+        {
+          "id": "oz-w01-cem-cros",
+          "nameKo": "폐성당 금 간 대형 목재 십자가 제단",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Weathered stone chapel altar backed by a tall dark wooden cross and melted candles."
+        },
+        {
+          "id": "oz-w01-cem-pew",
+          "nameKo": "부서지고 엎어진 폐성당 나무 장의자",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Dusty dark-oak church pew knocked slightly askew with scattered hymnals."
+        },
+        {
+          "id": "oz-w01-cem-lamp",
+          "nameKo": "공동묘지 안개 속 녹슨 철제 가로등",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Corroded cemetery lamp post casting a sickly pale-yellow cone of light."
+        },
+        {
+          "id": "oz-w01-cem-gate",
+          "nameKo": "녹슨 철창 공동묘지 대문 기둥",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered stone cemetery pillar with bent rusted wrought-iron gate leaf."
+        },
+        {
+          "id": "oz-w01-cem-dirt",
+          "nameKo": "파헤쳐진 무덤 흙더미·녹슨 삽(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable freshly disturbed dark graveyard soil mound with scattered withered petals.",
+          "decal": true
+        }
+      ]
+    },
+    "oz01_b08": {
+      "title": "낡은 아파트 복도·옥상·경비실·관리실 (10)",
+      "items": [
+        {
+          "id": "oz-w01-apt-grd",
+          "nameKo": "아파트 경비실 창문·CCTV 모니터 책상",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cramped security guard desk with four-split static CCTV monitor and key rack."
+        },
+        {
+          "id": "oz-w01-apt-mail",
+          "nameKo": "벽부형 낡은 아파트 우편함 뭉치",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Grid of dented beige apartment mailboxes stuffed with overdue flyers and bills."
+        },
+        {
+          "id": "oz-w01-apt-elvd",
+          "nameKo": "고장 경고 테이프 붙은 엘리베이터 문",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Brushed-steel apartment elevator doors criss-crossed with yellow out-of-order tape."
+        },
+        {
+          "id": "oz-w01-apt-hyd",
+          "nameKo": "복도 벽면 빨간 옥내 소화전·방화문",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Red Korean corridor fire-hydrant box next to a dented steel fire-exit door."
+        },
+        {
+          "id": "oz-w01-apt-bike",
+          "nameKo": "복도 난간에 묶인 낡은 자전거·유모차",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Dusty chained commuter bicycle parked beside a folded stroller in a hallway."
+        },
+        {
+          "id": "oz-w01-apt-noti",
+          "nameKo": "아파트 승강기 옆 관리 공고·대피 안내판",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Glass-fronted apartment notice board pinned with quarantine evacuation orders."
+        },
+        {
+          "id": "oz-w01-apt-tank",
+          "nameKo": "옥상 대형 파란색 플라스틱 물탱크",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iconic Korean rooftop ribbed blue polyethylene water storage tank with PVC pipes."
+        },
+        {
+          "id": "oz-w01-apt-ant",
+          "nameKo": "옥상 낡은 공청 TV 안테나·위성접시",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rusted rooftop steel antenna mast with bent aluminum elements and cables."
+        },
+        {
+          "id": "oz-w01-apt-gate",
+          "nameKo": "아파트 주차장 부러진 자동 차단기",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Yellow-and-black striped apartment parking boom gate bent sharply upward."
+        },
+        {
+          "id": "oz-w01-apt-mat",
+          "nameKo": "현관 앞 낡은 고무 발판·택배 상자(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable faded brown apartment doormat with an unopened damp cardboard parcel.",
+          "decal": true
+        }
+      ]
+    },
+    "oz01_b09": {
+      "title": "폐가·저주받은 한옥·오컬트 지하실 (10)",
+      "items": [
+        {
+          "id": "oz-w01-hnt-cab",
+          "nameKo": "먼지·거미줄 쌓인 자개 고가구 장롱",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Eerie antique Korean mother-of-pearl wardrobe with one cracked door slightly ajar."
+        },
+        {
+          "id": "oz-w01-hnt-mir",
+          "nameKo": "금 가고 얼룩진 대형 전신 거울",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tarnished wood-framed standing mirror spider-webbed with dark cracks."
+        },
+        {
+          "id": "oz-w01-hnt-tv",
+          "nameKo": "치직거리는 노이즈 켜진 구형 브라운관 TV",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Old chunky CRT television on a low cabinet glowing eerie pale static white."
+        },
+        {
+          "id": "oz-w01-hnt-doll",
+          "nameKo": "섬뜩한 인형·부적 붙은 봉인 나무 상자",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Chain-wrapped dark cedar box plastered with faded red-inked yellow sealing talismans."
+        },
+        {
+          "id": "oz-w01-hnt-alt",
+          "nameKo": "지하실 금지된 강령술 촛불·원진 제단",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dim cellar table strewn with melted black candles, skull, and tattered occult grimoire."
+        },
+        {
+          "id": "oz-w01-hnt-clk",
+          "nameKo": "멈춰 선 낡은 괘종시계(유리 파손)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall weathered pendulum grandfather clock frozen at midnight with cracked glass."
+        },
+        {
+          "id": "oz-w01-hnt-well",
+          "nameKo": "폐가 마당 뚜껑 덮인 음산한 옛 우물",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Mossy stone courtyard well sealed with rotting planks and a heavy rusted padlock."
+        },
+        {
+          "id": "oz-w01-hnt-scr",
+          "nameKo": "찢어지고 얼룩진 낡은 한지 병풍",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Faded torn paper folding screen casting crooked eerie shadows."
+        },
+        {
+          "id": "oz-w01-hnt-chr",
+          "nameKo": "혼자 흔들릴 듯한 낡은 나무 흔들의자",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Creaky dark-wood rocking chair draped with a dusty tattered knit shawl."
+        },
+        {
+          "id": "oz-w01-hnt-sig",
+          "nameKo": "지하실 바닥 분필·붉은 먹 강령진(바닥)",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Walkable eerie occult summoning circle drawn in chalk and dark crimson on cellar floor.",
+          "decal": true
+        }
+      ]
+    },
+    "oz01_b10": {
+      "title": "PC방·만화방·고시원·노래방 (10)",
+      "items": [
+        {
+          "id": "oz-w01-pc-desk",
+          "nameKo": "PC방 모니터 2대·헤드셋 칸막이 좌석",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Partitioned Korean PC-bang gaming desk with flickering dual monitors and headsets."
+        },
+        {
+          "id": "oz-w01-pc-cnt",
+          "nameKo": "PC방 선불 무인 정산기·카운터",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "PC-cafe counter with credit kiosk, instant-ramen stack, and glowing price sign."
+        },
+        {
+          "id": "oz-w01-pc-kara",
+          "nameKo": "노래방 소파·미러볼·반주기 테이블",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dimly lit Korean noraebang room table with songbook, glowing karaoke machine, and sofa."
+        },
+        {
+          "id": "oz-w01-pc-book",
+          "nameKo": "만화방 천장까지 쌓인 만화책 서가",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dense wooden comic-cafe bookshelf overflowing with colorful numbered paperbacks."
+        },
+        {
+          "id": "oz-w01-pc-bed",
+          "nameKo": "고시원 초소형 침대·책상 일체형 방",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cramped Korean goshiwon single cot squeezed beside a tiny study desk and mini-fridge."
+        },
+        {
+          "id": "oz-w01-pc-chair",
+          "nameKo": "넘어진 빨간 게이밍 의자·키보드",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Black-and-red racing-style PC-bang swivel chair beside scattered energy cans."
+        },
+        {
+          "id": "oz-w01-pc-mic",
+          "nameKo": "노래방 스탠드 마이크·탬버린 거치대",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Chrome microphone stand with foam cover beside a colorful plastic tambourine."
+        },
+        {
+          "id": "oz-w01-pc-ramen",
+          "nameKo": "PC방 라면 조리기·음료 컵 디스펜서",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Self-serve instant noodle induction cooker station with stacked paper bowls."
+        },
+        {
+          "id": "oz-w01-pc-sign",
+          "nameKo": "노래방·PC방 깜빡이는 실내 네온 간판",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact flickering magenta-and-blue indoor Korean room signboard."
+        },
+        {
+          "id": "oz-w01-pc-flr",
+          "nameKo": "PC방 밟힌 전선·엎질러진 컵 바닥(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable dark patterned cafe carpet with spilled soda cup and tangled mouse cord.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}
