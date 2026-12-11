@@ -1,0 +1,1985 @@
+{
+  "note": "object-gate owner-waive manifest for owner-world-obj-hunter-gate-hg01-hg04-2026-12-11 (330 Carbon Medium 1-pass hunter_gate sprites).",
+  "items": [
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b01/pieces/hg-w01-ass-orb.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-ass-orb"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b01/pieces/hg-w01-ass-dsk.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-ass-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b01/pieces/hg-w01-ass-brd.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-ass-brd"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b01/pieces/hg-w01-ass-gat.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-ass-gat"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b01/pieces/hg-w01-ass-sof.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-ass-sof"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b01/pieces/hg-w01-ass-ksk.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-ass-ksk"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b01/pieces/hg-w01-ass-trp.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-ass-trp"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b01/pieces/hg-w01-ass-stn.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-ass-stn"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b01/pieces/hg-w01-ass-emb.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-ass-emb"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b01/pieces/hg-w01-ass-rug.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-ass-rug"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b02/pieces/hg-w01-gld-map.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-gld-map"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b02/pieces/hg-w01-gld-dsk.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-gld-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b02/pieces/hg-w01-gld-scr.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-gld-scr"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b02/pieces/hg-w01-gld-bnn.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-gld-bnn"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b02/pieces/hg-w01-gld-pod.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-gld-pod"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b02/pieces/hg-w01-gld-brd.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-gld-brd"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b02/pieces/hg-w01-gld-cnf.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-gld-cnf"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b02/pieces/hg-w01-gld-chr.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-gld-chr"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b02/pieces/hg-w01-gld-crt.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-gld-crt"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b02/pieces/hg-w01-gld-cpt.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-gld-cpt"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b03/pieces/hg-w01-auc-bnc.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-auc-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b03/pieces/hg-w01-auc-pod.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-auc-pod"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b03/pieces/hg-w01-auc-vlt.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-auc-vlt"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b03/pieces/hg-w01-auc-scl.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-auc-scl"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b03/pieces/hg-w01-auc-cry.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-auc-cry"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b03/pieces/hg-w01-auc-row.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-auc-row"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b03/pieces/hg-w01-auc-dsp.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-auc-dsp"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b03/pieces/hg-w01-auc-anl.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-auc-anl"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b03/pieces/hg-w01-auc-las.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-auc-las"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b03/pieces/hg-w01-auc-til.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-auc-til"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b04/pieces/hg-w01-fge-anv.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-fge-anv"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b04/pieces/hg-w01-fge-enc.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-fge-enc"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b04/pieces/hg-w01-fge-sml.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-fge-sml"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b04/pieces/hg-w01-fge-wpn.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-fge-wpn"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b04/pieces/hg-w01-fge-arm.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-fge-arm"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b04/pieces/hg-w01-fge-vat.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-fge-vat"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b04/pieces/hg-w01-fge-grd.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-fge-grd"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b04/pieces/hg-w01-fge-trm.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-fge-trm"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b04/pieces/hg-w01-fge-mat.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-fge-mat"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b04/pieces/hg-w01-fge-mat2.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-fge-mat2"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b05/pieces/hg-w01-trn-dmy.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-trn-dmy"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b05/pieces/hg-w01-trn-pch.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-trn-pch"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b05/pieces/hg-w01-trn-wpn.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-trn-wpn"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b05/pieces/hg-w01-trn-rng.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-trn-rng"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b05/pieces/hg-w01-trn-rfl.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-trn-rfl"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b05/pieces/hg-w01-trn-hrd.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-trn-hrd"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b05/pieces/hg-w01-trn-wgt.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-trn-wgt"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b05/pieces/hg-w01-trn-hyd.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-trn-hyd"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b05/pieces/hg-w01-trn-lck.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-trn-lck"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b05/pieces/hg-w01-trn-mat.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-trn-mat"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b06/pieces/hg-w01-med-pod.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-med-pod"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b06/pieces/hg-w01-med-bed.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-med-bed"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b06/pieces/hg-w01-med-ivp.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-med-ivp"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b06/pieces/hg-w01-med-mon.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-med-mon"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b06/pieces/hg-w01-med-cab.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-med-cab"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b06/pieces/hg-w01-med-scr.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-med-scr"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b06/pieces/hg-w01-med-str.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-med-str"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b06/pieces/hg-w01-med-dsk.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-med-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b06/pieces/hg-w01-med-frz.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-med-frz"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b06/pieces/hg-w01-med-til.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-med-til"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b07/pieces/hg-w01-lab-osc.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-lab-osc"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b07/pieces/hg-w01-lab-sph.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-lab-sph"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b07/pieces/hg-w01-lab-anl.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-lab-anl"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b07/pieces/hg-w01-lab-srv.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-lab-srv"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b07/pieces/hg-w01-lab-tub.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-lab-tub"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b07/pieces/hg-w01-lab-shd.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-lab-shd"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b07/pieces/hg-w01-lab-drn.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-lab-drn"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b07/pieces/hg-w01-lab-brd.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-lab-brd"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b07/pieces/hg-w01-lab-box.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-lab-box"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b07/pieces/hg-w01-lab-cbl.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-lab-cbl"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b08/pieces/hg-w01-shp-pot.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-shp-pot"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b08/pieces/hg-w01-shp-bok.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-shp-bok"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b08/pieces/hg-w01-shp-scr.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-shp-scr"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b08/pieces/hg-w01-shp-arm.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-shp-arm"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b08/pieces/hg-w01-shp-cnt.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-shp-cnt"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b08/pieces/hg-w01-shp-run.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-shp-run"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b08/pieces/hg-w01-shp-dag.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-shp-dag"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b08/pieces/hg-w01-shp-bag.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-shp-bag"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b08/pieces/hg-w01-shp-sgn.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-shp-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b08/pieces/hg-w01-shp-mat.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-shp-mat"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b09/pieces/hg-w01-lng-bar.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-lng-bar"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b09/pieces/hg-w01-lng-sof.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-lng-sof"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b09/pieces/hg-w01-lng-pol.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-lng-pol"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b09/pieces/hg-w01-lng-vnd.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-lng-vnd"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b09/pieces/hg-w01-lng-bed.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-lng-bed"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b09/pieces/hg-w01-lng-lck.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-lng-lck"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b09/pieces/hg-w01-lng-tv.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-lng-tv"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b09/pieces/hg-w01-lng-plt.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-lng-plt"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b09/pieces/hg-w01-lng-tbl.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-lng-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b09/pieces/hg-w01-lng-rug.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-lng-rug"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b10/pieces/hg-w01-jll-cel.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-jll-cel"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b10/pieces/hg-w01-jll-con.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-jll-con"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b10/pieces/hg-w01-jll-chr.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-jll-chr"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b10/pieces/hg-w01-jll-dor.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-jll-dor"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b10/pieces/hg-w01-jll-lck.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-jll-lck"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b10/pieces/hg-w01-jll-tbl.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-jll-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b10/pieces/hg-w01-jll-lgt.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-jll-lgt"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b10/pieces/hg-w01-jll-bar.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-jll-bar"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b10/pieces/hg-w01-jll-cam.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-jll-cam"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/hg01_b10/pieces/hg-w01-jll-grt.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg01_association_guild_hq/hg-w01-jll-grt"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b01/pieces/hg-w02-ctl-pyl.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-ctl-pyl"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b01/pieces/hg-w02-ctl-tnt.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-ctl-tnt"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b01/pieces/hg-w02-ctl-sns.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-ctl-sns"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b01/pieces/hg-w02-ctl-bar.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-ctl-bar"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b01/pieces/hg-w02-ctl-brd.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-ctl-brd"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b01/pieces/hg-w02-ctl-lgt.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-ctl-lgt"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b01/pieces/hg-w02-ctl-gen.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-ctl-gen"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b01/pieces/hg-w02-ctl-sat.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-ctl-sat"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b01/pieces/hg-w02-ctl-box.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-ctl-box"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b01/pieces/hg-w02-ctl-lin.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-ctl-lin"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b02/pieces/hg-w02-red-van.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-red-van"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b02/pieces/hg-w02-red-tur.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-red-tur"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b02/pieces/hg-w02-red-blk.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-red-blk"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b02/pieces/hg-w02-red-srn.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-red-srn"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b02/pieces/hg-w02-red-tnt.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-red-tnt"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b02/pieces/hg-w02-red-amm.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-red-amm"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b02/pieces/hg-w02-red-snd.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-red-snd"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b02/pieces/hg-w02-red-shd.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-red-shd"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b02/pieces/hg-w02-red-com.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-red-com"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b02/pieces/hg-w02-red-flr.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-red-flr"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b03/pieces/hg-w02-brk-tax.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-brk-tax"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b03/pieces/hg-w02-brk-sgn.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-brk-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b03/pieces/hg-w02-brk-lmp.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-brk-lmp"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b03/pieces/hg-w02-brk-bus.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-brk-bus"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b03/pieces/hg-w02-brk-sct.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-brk-sct"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b03/pieces/hg-w02-brk-trf.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-brk-trf"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b03/pieces/hg-w02-brk-nws.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-brk-nws"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b03/pieces/hg-w02-brk-hyd.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-brk-hyd"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b03/pieces/hg-w02-brk-rbl.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-brk-rbl"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b03/pieces/hg-w02-brk-fis.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-brk-fis"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b04/pieces/hg-w02-min-trk.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-min-trk"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b04/pieces/hg-w02-min-trl.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-min-trl"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b04/pieces/hg-w02-min-crn.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-min-crn"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b04/pieces/hg-w02-min-tnk.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-min-tnk"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b04/pieces/hg-w02-min-tol.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-min-tol"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b04/pieces/hg-w02-min-cnt.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-min-cnt"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b04/pieces/hg-w02-min-scl.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-min-scl"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b04/pieces/hg-w02-min-wnc.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-min-wnc"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b04/pieces/hg-w02-min-cnv.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-min-cnv"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b04/pieces/hg-w02-min-dst.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-min-dst"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b05/pieces/hg-w02-evc-cot.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-evc-cot"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b05/pieces/hg-w02-evc-wtr.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-evc-wtr"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b05/pieces/hg-w02-evc-dsk.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-evc-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b05/pieces/hg-w02-evc-chg.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-evc-chg"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b05/pieces/hg-w02-evc-med.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-evc-med"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b05/pieces/hg-w02-evc-spk.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-evc-spk"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b05/pieces/hg-w02-evc-box.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-evc-box"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b05/pieces/hg-w02-evc-brd.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-evc-brd"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b05/pieces/hg-w02-evc-toi.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-evc-toi"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b05/pieces/hg-w02-evc-tap.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-evc-tap"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b06/pieces/hg-w02-veh-suv.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-veh-suv"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b06/pieces/hg-w02-veh-cmd.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-veh-cmd"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b06/pieces/hg-w02-veh-bik.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-veh-bik"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b06/pieces/hg-w02-veh-arm.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-veh-arm"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b06/pieces/hg-w02-veh-drn.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-veh-drn"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b06/pieces/hg-w02-veh-rck.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-veh-rck"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b06/pieces/hg-w02-veh-pmp.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-veh-pmp"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b06/pieces/hg-w02-veh-bol.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-veh-bol"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b06/pieces/hg-w02-veh-cas.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-veh-cas"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b06/pieces/hg-w02-veh-skd.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-veh-skd"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b07/pieces/hg-w02-rof-bcn.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-rof-bcn"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b07/pieces/hg-w02-rof-drn.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-rof-drn"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b07/pieces/hg-w02-rof-dom.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-rof-dom"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b07/pieces/hg-w02-rof-wnd.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-rof-wnd"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b07/pieces/hg-w02-rof-ac.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-rof-ac"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b07/pieces/hg-w02-rof-snp.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-rof-snp"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b07/pieces/hg-w02-rof-dor.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-rof-dor"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b07/pieces/hg-w02-rof-lgt.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-rof-lgt"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b07/pieces/hg-w02-rof-ral.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-rof-ral"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b07/pieces/hg-w02-rof-hmk.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-rof-hmk"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b08/pieces/hg-w02-sub-rft.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-sub-rft"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b08/pieces/hg-w02-sub-psd.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-sub-psd"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b08/pieces/hg-w02-sub-bnc.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-sub-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b08/pieces/hg-w02-sub-trn.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-sub-trn"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b08/pieces/hg-w02-sub-lcd.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-sub-lcd"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b08/pieces/hg-w02-sub-fir.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-sub-fir"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b08/pieces/hg-w02-sub-esc.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-sub-esc"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b08/pieces/hg-w02-sub-lug.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-sub-lug"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b08/pieces/hg-w02-sub-tik.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-sub-tik"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b08/pieces/hg-w02-sub-til.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-sub-til"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b09/pieces/hg-w02-riv-anc.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-riv-anc"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b09/pieces/hg-w02-riv-pst.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-riv-pst"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b09/pieces/hg-w02-riv-buy.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-riv-buy"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b09/pieces/hg-w02-riv-bot.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-riv-bot"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b09/pieces/hg-w02-riv-gat.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-riv-gat"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b09/pieces/hg-w02-riv-lgt.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-riv-lgt"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b09/pieces/hg-w02-riv-pol.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-riv-pol"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b09/pieces/hg-w02-riv-box.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-riv-box"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b09/pieces/hg-w02-riv-ral.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-riv-ral"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b09/pieces/hg-w02-riv-wet.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-riv-wet"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b10/pieces/hg-w02-med-van.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-med-van"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b10/pieces/hg-w02-med-cam.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-med-cam"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b10/pieces/hg-w02-med-dsk.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-med-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b10/pieces/hg-w02-med-lgt.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-med-lgt"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b10/pieces/hg-w02-med-bck.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-med-bck"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b10/pieces/hg-w02-med-mix.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-med-mix"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b10/pieces/hg-w02-med-cas.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-med-cas"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b10/pieces/hg-w02-med-mon.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-med-mon"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b10/pieces/hg-w02-med-rmp.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-med-rmp"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/hg02_b10/pieces/hg-w02-med-tap.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg02_gate_control_urban_raid/hg-w02-med-tap"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b01/pieces/hg-w03-blu-cry.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-blu-cry"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b01/pieces/hg-w03-blu-stg.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-blu-stg"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b01/pieces/hg-w03-blu-ven.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-blu-ven"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b01/pieces/hg-w03-blu-shd.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-blu-shd"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b01/pieces/hg-w03-blu-brg.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-blu-brg"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b01/pieces/hg-w03-blu-crt.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-blu-crt"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b01/pieces/hg-w03-blu-lnt.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-blu-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b01/pieces/hg-w03-blu-geo.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-blu-geo"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b01/pieces/hg-w03-blu-bon.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-blu-bon"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b01/pieces/hg-w03-blu-dst.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-blu-dst"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b02/pieces/hg-w03-ice-pil.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-ice-pil"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b02/pieces/hg-w03-ice-tnt.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-ice-tnt"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b02/pieces/hg-w03-ice-tre.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-ice-tre"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b02/pieces/hg-w03-ice-obl.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-ice-obl"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b02/pieces/hg-w03-ice-sta.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-ice-sta"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b02/pieces/hg-w03-ice-fir.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-ice-fir"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b02/pieces/hg-w03-ice-rck.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-ice-rck"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b02/pieces/hg-w03-ice-arc.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-ice-arc"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b02/pieces/hg-w03-ice-chs.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-ice-chs"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b02/pieces/hg-w03-ice-crk.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-ice-crk"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b03/pieces/hg-w03-tmp-alt.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-tmp-alt"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b03/pieces/hg-w03-tmp-sta.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-tmp-sta"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b03/pieces/hg-w03-tmp-brz.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-tmp-brz"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b03/pieces/hg-w03-tmp-tab.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-tmp-tab"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b03/pieces/hg-w03-tmp-pil.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-tmp-pil"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b03/pieces/hg-w03-tmp-swd.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-tmp-swd"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b03/pieces/hg-w03-tmp-bwl.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-tmp-bwl"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b03/pieces/hg-w03-tmp-arc.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-tmp-arc"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b03/pieces/hg-w03-tmp-cnd.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-tmp-cnd"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b03/pieces/hg-w03-tmp-mos.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-tmp-mos"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b04/pieces/hg-w03-dem-brz.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-dem-brz"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b04/pieces/hg-w03-dem-pil.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-dem-pil"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b04/pieces/hg-w03-dem-lav.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-dem-lav"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b04/pieces/hg-w03-dem-chn.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-dem-chn"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b04/pieces/hg-w03-dem-cry.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-dem-cry"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b04/pieces/hg-w03-dem-thr.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-dem-thr"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b04/pieces/hg-w03-dem-bnn.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-dem-bnn"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b04/pieces/hg-w03-dem-gat.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-dem-gat"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b04/pieces/hg-w03-dem-rck.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-dem-rck"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b04/pieces/hg-w03-dem-mag.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-dem-mag"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b05/pieces/hg-w03-ant-mnd.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-ant-mnd"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b05/pieces/hg-w03-ant-egg.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-ant-egg"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b05/pieces/hg-w03-ant-web.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-ant-web"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b05/pieces/hg-w03-ant-arc.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-ant-arc"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b05/pieces/hg-w03-ant-shl.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-ant-shl"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b05/pieces/hg-w03-ant-pod.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-ant-pod"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b05/pieces/hg-w03-ant-ger.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-ant-ger"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b05/pieces/hg-w03-ant-fng.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-ant-fng"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b05/pieces/hg-w03-ant-pil.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-ant-pil"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b05/pieces/hg-w03-ant-slm.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-ant-slm"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b06/pieces/hg-w03-orc-pal.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-orc-pal"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b06/pieces/hg-w03-orc-tnt.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-orc-tnt"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b06/pieces/hg-w03-orc-pot.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-orc-pot"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b06/pieces/hg-w03-orc-twr.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-orc-twr"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b06/pieces/hg-w03-orc-wpn.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-orc-wpn"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b06/pieces/hg-w03-orc-drm.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-orc-drm"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b06/pieces/hg-w03-orc-cag.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-orc-cag"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b06/pieces/hg-w03-orc-tot.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-orc-tot"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b06/pieces/hg-w03-orc-lut.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-orc-lut"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b06/pieces/hg-w03-orc-mud.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-orc-mud"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b07/pieces/hg-w03-run-obl.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-run-obl"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b07/pieces/hg-w03-run-gol.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-run-gol"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b07/pieces/hg-w03-run-ger.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-run-ger"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b07/pieces/hg-w03-run-pil.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-run-pil"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b07/pieces/hg-w03-run-sar.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-run-sar"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b07/pieces/hg-w03-run-cnd.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-run-cnd"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b07/pieces/hg-w03-run-plt.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-run-plt"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b07/pieces/hg-w03-run-arc.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-run-arc"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b07/pieces/hg-w03-run-bnc.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-run-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b07/pieces/hg-w03-run-flg.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-run-flg"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b08/pieces/hg-w03-shd-brz.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-shd-brz"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b08/pieces/hg-w03-shd-obl.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-shd-obl"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b08/pieces/hg-w03-shd-thr.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-shd-thr"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b08/pieces/hg-w03-shd-lnt.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-shd-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b08/pieces/hg-w03-shd-pil.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-shd-pil"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b08/pieces/hg-w03-shd-sar.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-shd-sar"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b08/pieces/hg-w03-shd-alt.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-shd-alt"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b08/pieces/hg-w03-shd-bnn.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-shd-bnn"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b08/pieces/hg-w03-shd-gat.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-shd-gat"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b08/pieces/hg-w03-shd-cir.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-shd-cir"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b09/pieces/hg-w03-jng-msh.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-jng-msh"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b09/pieces/hg-w03-jng-tre.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-jng-tre"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b09/pieces/hg-w03-jng-flw.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-jng-flw"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b09/pieces/hg-w03-jng-rck.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-jng-rck"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b09/pieces/hg-w03-jng-bog.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-jng-bog"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b09/pieces/hg-w03-jng-idl.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-jng-idl"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b09/pieces/hg-w03-jng-log.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-jng-log"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b09/pieces/hg-w03-jng-pod.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-jng-pod"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b09/pieces/hg-w03-jng-brb.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-jng-brb"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b09/pieces/hg-w03-jng-mos.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-jng-mos"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b10/pieces/hg-w03-bos-ret.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-bos-ret"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b10/pieces/hg-w03-bos-chs.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-bos-chs"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b10/pieces/hg-w03-bos-gat.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-bos-gat"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b10/pieces/hg-w03-bos-key.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-bos-key"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b10/pieces/hg-w03-bos-pil.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-bos-pil"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b10/pieces/hg-w03-bos-wel.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-bos-wel"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b10/pieces/hg-w03-bos-swd.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-bos-swd"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b10/pieces/hg-w03-bos-brk.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-bos-brk"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b10/pieces/hg-w03-bos-drp.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-bos-drp"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/hg03_b10/pieces/hg-w03-bos-cir.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg03_dungeon_rift_dimensions/hg-w03-bos-cir"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b01/pieces/hg-w04-rm-wpn.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-rm-wpn"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b01/pieces/hg-w04-rm-dsk.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-rm-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b01/pieces/hg-w04-rm-arm.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-rm-arm"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b01/pieces/hg-w04-rm-frg.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-rm-frg"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b01/pieces/hg-w04-rm-shf.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-rm-shf"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b01/pieces/hg-w04-rm-bed.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-rm-bed"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b01/pieces/hg-w04-rm-wrd.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-rm-wrd"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b01/pieces/hg-w04-rm-gym.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-rm-gym"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b01/pieces/hg-w04-rm-lmp.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-rm-lmp"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b01/pieces/hg-w04-rm-rug.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-rm-rug"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b02/pieces/hg-w04-pwr-rct.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-pwr-rct"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b02/pieces/hg-w04-pwr-pip.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-pwr-pip"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b02/pieces/hg-w04-pwr-bat.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-pwr-bat"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b02/pieces/hg-w04-pwr-cut.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-pwr-cut"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b02/pieces/hg-w04-pwr-con.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-pwr-con"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b02/pieces/hg-w04-pwr-cyl.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-pwr-cyl"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b02/pieces/hg-w04-pwr-crn.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-pwr-crn"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b02/pieces/hg-w04-pwr-col.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-pwr-col"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b02/pieces/hg-w04-pwr-shw.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-pwr-shw"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b02/pieces/hg-w04-pwr-grd.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-pwr-grd"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b03/pieces/hg-w04-blk-dor.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-blk-dor"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b03/pieces/hg-w04-blk-crt.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-blk-crt"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b03/pieces/hg-w04-blk-srv.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-blk-srv"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b03/pieces/hg-w04-blk-tbl.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-blk-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b03/pieces/hg-w04-blk-shf.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-blk-shf"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b03/pieces/hg-w04-blk-jam.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-blk-jam"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b03/pieces/hg-w04-blk-id.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-blk-id"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b03/pieces/hg-w04-blk-cag.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-blk-cag"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b03/pieces/hg-w04-blk-sgn.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-blk-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/hg04_b03/pieces/hg-w04-blk-flr.png",
+      "kind": "other",
+      "chipset": "hunter_gate",
+      "label": "hunter_gate/world_objects/hg04_awakener_life_tech/hg-w04-blk-flr"
+    }
+  ]
+}
