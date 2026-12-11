@@ -6,6 +6,18 @@
 
 <!-- releases -->
 
+## 0.588.0 — 2026-12-11
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r044 48종 (적대적 VQA 통과) (#5879) (`d6749c7`)
+- **farm-valley** — add 300 3/4 objects FM01-FM03 via object-gen-v2 (171 -> 471) (#5878) (`6fb6bec`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r044 48종 (적대적 VQA 통과) (#5879) (`d6749c7`)
+- **farm-valley** — add 300 3/4 objects FM01-FM03 via object-gen-v2 (171 -> 471) (#5878) (`6fb6bec`)
+
 ## 0.587.0 — 2026-12-11
 
 ### 주요 변경
