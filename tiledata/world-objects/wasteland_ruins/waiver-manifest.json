@@ -1,0 +1,1985 @@
+{
+  "note": "object-gate owner-waive manifest for owner-world-obj-wasteland-ruins-wl01-wl04-2026-12-11 (330 Carbon Medium 1-pass wasteland_ruins sprites).",
+  "items": [
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b01/pieces/wl-w01-frt-twr.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-frt-twr"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b01/pieces/wl-w01-frt-rad.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-frt-rad"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b01/pieces/wl-w01-frt-dsh.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-frt-dsh"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b01/pieces/wl-w01-frt-gat.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-frt-gat"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b01/pieces/wl-w01-frt-lgt.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-frt-lgt"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b01/pieces/wl-w01-frt-amm.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-frt-amm"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b01/pieces/wl-w01-frt-gun.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-frt-gun"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b01/pieces/wl-w01-frt-map.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-frt-map"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b01/pieces/wl-w01-frt-tur.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-frt-tur"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b01/pieces/wl-w01-frt-grt.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-frt-grt"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b02/pieces/wl-w01-bar-cnt.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-bar-cnt"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b02/pieces/wl-w01-bar-wtr.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-bar-wtr"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b02/pieces/wl-w01-bar-bth.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-bar-bth"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b02/pieces/wl-w01-bar-sgn.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-bar-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b02/pieces/wl-w01-bar-shf.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-bar-shf"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b02/pieces/wl-w01-bar-juk.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-bar-juk"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b02/pieces/wl-w01-bar-pkr.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-bar-pkr"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b02/pieces/wl-w01-bar-stl.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-bar-stl"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b02/pieces/wl-w01-bar-stl2.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-bar-stl2"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b02/pieces/wl-w01-bar-mat.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-bar-mat"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b03/pieces/wl-w01-gar-bug.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-gar-bug"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b03/pieces/wl-w01-gar-wld.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-gar-wld"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b03/pieces/wl-w01-gar-hst.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-gar-hst"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b03/pieces/wl-w01-gar-tir.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-gar-tir"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b03/pieces/wl-w01-gar-lft.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-gar-lft"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b03/pieces/wl-w01-gar-bat.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-gar-bat"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b03/pieces/wl-w01-gar-oil.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-gar-oil"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b03/pieces/wl-w01-gar-peg.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-gar-peg"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b03/pieces/wl-w01-gar-cmp.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-gar-cmp"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b03/pieces/wl-w01-gar-pdl.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-gar-pdl"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b04/pieces/wl-w01-bnk-dor.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-bnk-dor"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b04/pieces/wl-w01-bnk-bed.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-bnk-bed"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b04/pieces/wl-w01-bnk-air.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-bnk-air"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b04/pieces/wl-w01-bnk-can.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-bnk-can"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b04/pieces/wl-w01-bnk-gen.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-bnk-gen"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b04/pieces/wl-w01-bnk-crt.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-bnk-crt"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b04/pieces/wl-w01-bnk-lck.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-bnk-lck"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b04/pieces/wl-w01-bnk-aid.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-bnk-aid"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b04/pieces/wl-w01-bnk-shw.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-bnk-shw"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b04/pieces/wl-w01-bnk-vnt.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-bnk-vnt"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b05/pieces/wl-w01-mkt-stl.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-mkt-stl"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b05/pieces/wl-w01-mkt-crt.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-mkt-crt"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b05/pieces/wl-w01-mkt-scl.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-mkt-scl"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b05/pieces/wl-w01-mkt-bin.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-mkt-bin"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b05/pieces/wl-w01-mkt-clo.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-mkt-clo"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b05/pieces/wl-w01-mkt-sol.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-mkt-sol"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b05/pieces/wl-w01-mkt-tin.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-mkt-tin"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b05/pieces/wl-w01-mkt-bnn.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-mkt-bnn"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b05/pieces/wl-w01-mkt-chk.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-mkt-chk"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b05/pieces/wl-w01-mkt-rug.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-mkt-rug"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b06/pieces/wl-w01-med-cot.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-med-cot"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b06/pieces/wl-w01-med-ivp.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-med-ivp"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b06/pieces/wl-w01-med-aut.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-med-aut"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b06/pieces/wl-w01-med-frg.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-med-frg"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b06/pieces/wl-w01-med-dec.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-med-dec"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b06/pieces/wl-w01-med-str.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-med-str"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b06/pieces/wl-w01-med-bio.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-med-bio"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b06/pieces/wl-w01-med-dsk.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-med-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b06/pieces/wl-w01-med-scr.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-med-scr"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b06/pieces/wl-w01-med-til.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-med-til"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b07/pieces/wl-w01-hyd-rck.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-hyd-rck"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b07/pieces/wl-w01-hyd-lmp.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-hyd-lmp"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b07/pieces/wl-w01-hyd-cis.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-hyd-cis"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b07/pieces/wl-w01-hyd-flt.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-hyd-flt"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b07/pieces/wl-w01-hyd-cmp.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-hyd-cmp"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b07/pieces/wl-w01-hyd-sde.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-hyd-sde"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b07/pieces/wl-w01-hyd-pmp.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-hyd-pmp"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b07/pieces/wl-w01-hyd-hos.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-hyd-hos"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b07/pieces/wl-w01-hyd-can.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-hyd-can"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b07/pieces/wl-w01-hyd-wet.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-hyd-wet"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b08/pieces/wl-w01-rdr-cag.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-rdr-cag"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b08/pieces/wl-w01-rdr-tot.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-rdr-tot"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b08/pieces/wl-w01-rdr-bar.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-rdr-bar"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b08/pieces/wl-w01-rdr-flm.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-rdr-flm"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b08/pieces/wl-w01-rdr-thr.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-rdr-thr"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b08/pieces/wl-w01-rdr-lut.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-rdr-lut"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b08/pieces/wl-w01-rdr-fir.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-rdr-fir"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b08/pieces/wl-w01-rdr-map.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-rdr-map"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b08/pieces/wl-w01-rdr-chn.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-rdr-chn"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b08/pieces/wl-w01-rdr-ash.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-rdr-ash"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b09/pieces/wl-w01-ref-shf.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-ref-shf"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b09/pieces/wl-w01-ref-bar.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-ref-bar"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b09/pieces/wl-w01-ref-chk.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-ref-chk"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b09/pieces/wl-w01-ref-bag.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-ref-bag"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b09/pieces/wl-w01-ref-drp.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-ref-drp"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b09/pieces/wl-w01-ref-glb.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-ref-glb"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b09/pieces/wl-w01-ref-trp.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-ref-trp"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b09/pieces/wl-w01-ref-brd.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-ref-brd"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b09/pieces/wl-w01-ref-stv.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-ref-stv"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b09/pieces/wl-w01-ref-bks.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-ref-bks"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b10/pieces/wl-w01-hwy-pmp.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-hwy-pmp"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b10/pieces/wl-w01-hwy-sgn.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-hwy-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b10/pieces/wl-w01-hwy-car.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-hwy-car"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b10/pieces/wl-w01-hwy-bar.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-hwy-bar"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b10/pieces/wl-w01-hwy-phn.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-hwy-phn"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b10/pieces/wl-w01-hwy-bus.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-hwy-bus"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b10/pieces/wl-w01-hwy-vnd.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-hwy-vnd"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b10/pieces/wl-w01-hwy-flr.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-hwy-flr"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b10/pieces/wl-w01-hwy-con.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-hwy-con"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl01_scrap_town_bunker/wl01_b10/pieces/wl-w01-hwy-asp.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl01_scrap_town_bunker/wl-w01-hwy-asp"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b01/pieces/wl-w02-ofc-dsk.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-ofc-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b01/pieces/wl-w02-ofc-fil.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-ofc-fil"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b01/pieces/wl-w02-ofc-wtr.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-ofc-wtr"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b01/pieces/wl-w02-ofc-cub.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-ofc-cub"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b01/pieces/wl-w02-ofc-srv.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-ofc-srv"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b01/pieces/wl-w02-ofc-tbl.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-ofc-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b01/pieces/wl-w02-ofc-bm.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-ofc-bm"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b01/pieces/wl-w02-ofc-cop.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-ofc-cop"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b01/pieces/wl-w02-ofc-saf.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-ofc-saf"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b01/pieces/wl-w02-ofc-gls.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-ofc-gls"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b02/pieces/wl-w02-fac-frn.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-fac-frn"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b02/pieces/wl-w02-fac-ldl.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-fac-ldl"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b02/pieces/wl-w02-fac-cnv.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-fac-cnv"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b02/pieces/wl-w02-fac-prs.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-fac-prs"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b02/pieces/wl-w02-fac-col.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-fac-col"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b02/pieces/wl-w02-fac-con.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-fac-con"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b02/pieces/wl-w02-fac-blr.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-fac-blr"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b02/pieces/wl-w02-fac-hop.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-fac-hop"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b02/pieces/wl-w02-fac-crn.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-fac-crn"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b02/pieces/wl-w02-fac-plt.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-fac-plt"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b03/pieces/wl-w02-rad-con.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-rad-con"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b03/pieces/wl-w02-rad-pyl.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-rad-pyl"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b03/pieces/wl-w02-rad-csk.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-rad-csk"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b03/pieces/wl-w02-rad-gei.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-rad-gei"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b03/pieces/wl-w02-rad-lck.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-rad-lck"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b03/pieces/wl-w02-rad-trb.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-rad-trb"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b03/pieces/wl-w02-rad-trf.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-rad-trf"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b03/pieces/wl-w02-rad-pip.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-rad-pip"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b03/pieces/wl-w02-rad-drm.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-rad-drm"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b03/pieces/wl-w02-rad-slg.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-rad-slg"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b04/pieces/wl-w02-sub-car.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-sub-car"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b04/pieces/wl-w02-sub-trn.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-sub-trn"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b04/pieces/wl-w02-sub-bnc.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-sub-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b04/pieces/wl-w02-sub-map.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-sub-map"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b04/pieces/wl-w02-sub-swt.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-sub-swt"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b04/pieces/wl-w02-sub-tik.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-sub-tik"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b04/pieces/wl-w02-sub-spl.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-sub-spl"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b04/pieces/wl-w02-sub-fan.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-sub-fan"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b04/pieces/wl-w02-sub-hnd.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-sub-hnd"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b04/pieces/wl-w02-sub-trk.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-sub-trk"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b05/pieces/wl-w02-mal-crt.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-mal-crt"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b05/pieces/wl-w02-mal-shf.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-mal-shf"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b05/pieces/wl-w02-mal-chk.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-mal-chk"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b05/pieces/wl-w02-mal-frz.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-mal-frz"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b05/pieces/wl-w02-mal-mnq.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-mal-mnq"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b05/pieces/wl-w02-mal-esc.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-mal-esc"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b05/pieces/wl-w02-mal-fnt.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-mal-fnt"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b05/pieces/wl-w02-mal-ksk.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-mal-ksk"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b05/pieces/wl-w02-mal-bnn.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-mal-bnn"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b05/pieces/wl-w02-mal-til.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-mal-til"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b06/pieces/wl-w02-prt-cnt.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-prt-cnt"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b06/pieces/wl-w02-prt-bol.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-prt-bol"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b06/pieces/wl-w02-prt-wnc.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-prt-wnc"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b06/pieces/wl-w02-prt-bot.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-prt-bot"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b06/pieces/wl-w02-prt-buy.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-prt-buy"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b06/pieces/wl-w02-prt-rft.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-prt-rft"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b06/pieces/wl-w02-prt-anc.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-prt-anc"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b06/pieces/wl-w02-prt-pil.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-prt-pil"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b06/pieces/wl-w02-prt-net.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-prt-net"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b06/pieces/wl-w02-prt-pdl.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-prt-pdl"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b07/pieces/wl-w02-mil-apc.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-mil-apc"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b07/pieces/wl-w02-mil-rad.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-mil-rad"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b07/pieces/wl-w02-mil-snd.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-mil-snd"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b07/pieces/wl-w02-mil-hdg.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-mil-hdg"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b07/pieces/wl-w02-mil-msl.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-mil-msl"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b07/pieces/wl-w02-mil-tnt.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-mil-tnt"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b07/pieces/wl-w02-mil-ful.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-mil-ful"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b07/pieces/wl-w02-mil-wir.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-mil-wir"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b07/pieces/wl-w02-mil-box.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-mil-box"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b07/pieces/wl-w02-mil-trd.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-mil-trd"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b08/pieces/wl-w02-sew-pip.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-sew-pip"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b08/pieces/wl-w02-sew-gat.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-sew-gat"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b08/pieces/wl-w02-sew-cat.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-sew-cat"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b08/pieces/wl-w02-sew-tox.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-sew-tox"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b08/pieces/wl-w02-sew-pmp.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-sew-pmp"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b08/pieces/wl-w02-sew-lad.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-sew-lad"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b08/pieces/wl-w02-sew-fng.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-sew-fng"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b08/pieces/wl-w02-sew-whl.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-sew-whl"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b08/pieces/wl-w02-sew-deb.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-sew-deb"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b08/pieces/wl-w02-sew-pdl.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-sew-pdl"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b09/pieces/wl-w02-brg-grd.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-brg-grd"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b09/pieces/wl-w02-brg-slb.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-brg-slb"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b09/pieces/wl-w02-brg-tol.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-brg-tol"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b09/pieces/wl-w02-brg-trk.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-brg-trk"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b09/pieces/wl-w02-brg-chv.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-brg-chv"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b09/pieces/wl-w02-brg-cal.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-brg-cal"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b09/pieces/wl-w02-brg-lmp.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-brg-lmp"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b09/pieces/wl-w02-brg-rbl.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-brg-rbl"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b09/pieces/wl-w02-brg-sgn.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-brg-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b09/pieces/wl-w02-brg-grv.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-brg-grv"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b10/pieces/wl-w02-prk-hrs.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-prk-hrs"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b10/pieces/wl-w02-prk-tik.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-prk-tik"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b10/pieces/wl-w02-prk-bmp.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-prk-bmp"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b10/pieces/wl-w02-prk-crt.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-prk-crt"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b10/pieces/wl-w02-prk-cln.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-prk-cln"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b10/pieces/wl-w02-prk-rll.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-prk-rll"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b10/pieces/wl-w02-prk-arc.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-prk-arc"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b10/pieces/wl-w02-prk-bnc.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-prk-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b10/pieces/wl-w02-prk-trh.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-prk-trh"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl02_ruined_city_factory/wl02_b10/pieces/wl-w02-prk-til.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl02_ruined_city_factory/wl-w02-prk-til"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b01/pieces/wl-w03-nom-tnt.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-nom-tnt"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b01/pieces/wl-w03-nom-sld.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-nom-sld"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b01/pieces/wl-w03-nom-awn.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-nom-awn"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b01/pieces/wl-w03-nom-pot.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-nom-pot"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b01/pieces/wl-w03-nom-wtr.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-nom-wtr"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b01/pieces/wl-w03-nom-bat.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-nom-bat"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b01/pieces/wl-w03-nom-wnd.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-nom-wnd"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b01/pieces/wl-w03-nom-bed.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-nom-bed"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b01/pieces/wl-w03-nom-lnt.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-nom-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b01/pieces/wl-w03-nom-fir.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-nom-fir"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b02/pieces/wl-w03-veh-rig.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-veh-rig"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b02/pieces/wl-w03-veh-bug.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-veh-bug"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b02/pieces/wl-w03-veh-bik.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-veh-bik"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b02/pieces/wl-w03-veh-flb.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-veh-flb"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b02/pieces/wl-w03-veh-tnk.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-veh-tnk"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b02/pieces/wl-w03-veh-bus.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-veh-bus"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b02/pieces/wl-w03-veh-whl.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-veh-whl"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b02/pieces/wl-w03-veh-can.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-veh-can"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b02/pieces/wl-w03-veh-tur.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-veh-tur"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b02/pieces/wl-w03-veh-rut.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-veh-rut"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b03/pieces/wl-w03-oas-spr.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-oas-spr"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b03/pieces/wl-w03-oas-tre.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-oas-tre"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b03/pieces/wl-w03-oas-rib.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-oas-rib"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b03/pieces/wl-w03-oas-wml.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-oas-wml"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b03/pieces/wl-w03-oas-trg.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-oas-trg"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b03/pieces/wl-w03-oas-cac.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-oas-cac"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b03/pieces/wl-w03-oas-crn.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-oas-crn"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b03/pieces/wl-w03-oas-rck.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-oas-rck"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b03/pieces/wl-w03-oas-rds.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-oas-rds"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b03/pieces/wl-w03-oas-mud.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-oas-mud"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b04/pieces/wl-w03-mut-pod.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-mut-pod"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b04/pieces/wl-w03-mut-gey.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-mut-gey"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b04/pieces/wl-w03-mut-nst.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-mut-nst"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b04/pieces/wl-w03-mut-vin.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-mut-vin"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b04/pieces/wl-w03-mut-cys.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-mut-cys"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b04/pieces/wl-w03-mut-tre.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-mut-tre"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b04/pieces/wl-w03-mut-cry.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-mut-cry"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b04/pieces/wl-w03-mut-hsk.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-mut-hsk"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b04/pieces/wl-w03-mut-drm.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-mut-drm"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b04/pieces/wl-w03-mut-slm.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-mut-slm"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b05/pieces/wl-w03-pwr-sol.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-pwr-sol"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b05/pieces/wl-w03-pwr-trb.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-pwr-trb"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b05/pieces/wl-w03-pwr-bat.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-pwr-bat"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b05/pieces/wl-w03-pwr-pyl.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-pwr-pyl"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b05/pieces/wl-w03-pwr-rel.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-pwr-rel"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b05/pieces/wl-w03-pwr-trf.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-pwr-trf"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b05/pieces/wl-w03-pwr-mtr.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-pwr-mtr"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b05/pieces/wl-w03-pwr-lad.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-pwr-lad"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b05/pieces/wl-w03-pwr-arc.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-pwr-arc"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b05/pieces/wl-w03-pwr-pad.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-pwr-pad"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b06/pieces/wl-w03-frm-ghs.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-frm-ghs"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b06/pieces/wl-w03-frm-pen.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-frm-pen"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b06/pieces/wl-w03-frm-trg.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-frm-trg"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b06/pieces/wl-w03-frm-pln.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-frm-pln"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b06/pieces/wl-w03-frm-scr.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-frm-scr"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b06/pieces/wl-w03-frm-wel.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-frm-wel"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b06/pieces/wl-w03-frm-hay.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-frm-hay"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b06/pieces/wl-w03-frm-cop.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-frm-cop"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b06/pieces/wl-w03-frm-trnk.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-frm-trnk"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b06/pieces/wl-w03-frm-sol.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-frm-sol"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b07/pieces/wl-w03-sat-dsh.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-sat-dsh"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b07/pieces/wl-w03-sat-cap.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-sat-cap"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b07/pieces/wl-w03-sat-wng.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-sat-wng"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b07/pieces/wl-w03-sat-hul.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-sat-hul"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b07/pieces/wl-w03-sat-bcn.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-sat-bcn"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b07/pieces/wl-w03-sat-rck.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-sat-rck"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b07/pieces/wl-w03-sat-thr.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-sat-thr"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b07/pieces/wl-w03-sat-rig.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-sat-rig"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b07/pieces/wl-w03-sat-tap.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-sat-tap"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b07/pieces/wl-w03-sat-crt.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-sat-crt"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b08/pieces/wl-w03-min-crt.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-min-crt"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b08/pieces/wl-w03-min-cht.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-min-cht"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b08/pieces/wl-w03-min-crs.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-min-crs"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b08/pieces/wl-w03-min-dyn.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-min-dyn"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b08/pieces/wl-w03-min-drl.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-min-drl"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b08/pieces/wl-w03-min-tbl.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-min-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b08/pieces/wl-w03-min-lnt.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-min-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b08/pieces/wl-w03-min-ore.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-min-ore"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b08/pieces/wl-w03-min-hst.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-min-hst"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b08/pieces/wl-w03-min-trk.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-min-trk"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b09/pieces/wl-w03-stm-bus.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-stm-bus"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b09/pieces/wl-w03-stm-box.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-stm-box"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b09/pieces/wl-w03-stm-anm.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-stm-anm"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b09/pieces/wl-w03-stm-htc.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-stm-htc"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b09/pieces/wl-w03-stm-flr.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-stm-flr"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b09/pieces/wl-w03-stm-tet.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-stm-tet"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b09/pieces/wl-w03-stm-sgn.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-stm-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b09/pieces/wl-w03-stm-lck.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-stm-lck"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b09/pieces/wl-w03-stm-wnd.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-stm-wnd"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b09/pieces/wl-w03-stm-snd.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-stm-snd"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b10/pieces/wl-w03-clt-alt.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-clt-alt"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b10/pieces/wl-w03-clt-crt.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-clt-crt"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b10/pieces/wl-w03-clt-cnd.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-clt-cnd"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b10/pieces/wl-w03-clt-sta.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-clt-sta"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b10/pieces/wl-w03-clt-chm.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-clt-chm"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b10/pieces/wl-w03-clt-brd.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-clt-brd"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b10/pieces/wl-w03-clt-rel.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-clt-rel"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b10/pieces/wl-w03-clt-brz.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-clt-brz"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b10/pieces/wl-w03-clt-bnc.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-clt-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl03_desert_mutant_nomad/wl03_b10/pieces/wl-w03-clt-cir.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl03_desert_mutant_nomad/wl-w03-clt-cir"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b01/pieces/wl-w04-crf-wpn.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-crf-wpn"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b01/pieces/wl-w04-crf-arm.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-crf-arm"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b01/pieces/wl-w04-crf-chm.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-crf-chm"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b01/pieces/wl-w04-crf-amm.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-crf-amm"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b01/pieces/wl-w04-crf-lth.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-crf-lth"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b01/pieces/wl-w04-crf-sml.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-crf-sml"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b01/pieces/wl-w04-crf-blp.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-crf-blp"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b01/pieces/wl-w04-crf-chg.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-crf-chg"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b01/pieces/wl-w04-crf-tol.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-crf-tol"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b01/pieces/wl-w04-crf-mat.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-crf-mat"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b02/pieces/wl-w04-hom-sof.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-hom-sof"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b02/pieces/wl-w04-hom-stv.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-hom-stv"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b02/pieces/wl-w04-hom-tbl.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-hom-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b02/pieces/wl-w04-hom-wrd.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-hom-wrd"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b02/pieces/wl-w04-hom-ham.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-hom-ham"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b02/pieces/wl-w04-hom-frg.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-hom-frg"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b02/pieces/wl-w04-hom-shf.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-hom-shf"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b02/pieces/wl-w04-hom-lnd.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-hom-lnd"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b02/pieces/wl-w04-hom-lmp.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-hom-lmp"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b02/pieces/wl-w04-hom-rug.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-hom-rug"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b03/pieces/wl-w04-rel-arc.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-rel-arc"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b03/pieces/wl-w04-rel-col.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-rel-col"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b03/pieces/wl-w04-rel-atm.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-rel-atm"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b03/pieces/wl-w04-rel-trf.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-rel-trf"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b03/pieces/wl-w04-rel-mal.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-rel-mal"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b03/pieces/wl-w04-rel-hyd.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-rel-hyd"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b03/pieces/wl-w04-rel-nws.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-rel-nws"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b03/pieces/wl-w04-rel-blb.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-rel-blb"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b03/pieces/wl-w04-rel-clk.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-rel-clk"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/wl04_b03/pieces/wl-w04-rel-man.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl04_survival_gear_relics/wl-w04-rel-man"
+    }
+  ]
+}

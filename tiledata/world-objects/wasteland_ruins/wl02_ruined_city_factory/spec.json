@@ -1,0 +1,3881 @@
+{
+  "packId": "world-obj-wasteland-ruins-wl02",
+  "title": "폐허·황무지 WL02 — 폐허 도시·제철소·발전소·지하철·군기지 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 폐허·황무지 RPG objects (폐허 도시·제철소·발전소·지하철·군기지, 100 sprites)",
+  "description": "폐허·황무지 WL02 (폐허 도시·제철소·발전소·지하철·군기지), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "wasteland_ruins",
+    "폐허·황무지",
+    "wl02",
+    "3/4",
+    "object-gen-v2",
+    "폐허",
+    "도시",
+    "제철소",
+    "발전소",
+    "지하철",
+    "군기지"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/wasteland-ruins.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "wl-w02-ofc-dsk",
+      "name": "뒤집힌 사무용 책상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "뒤집힌 사무용 책상 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Overturned steel office desk with spilled drawers and broken monitor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "뒤집힌 사무용 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-ofc-fil",
+      "name": "녹슨 철제 파일 캐비닛",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "녹슨 철제 파일 캐비닛 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Dented four-drawer steel filing cabinet spilling yellowed folders.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "녹슨 철제 파일 캐비닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-ofc-wtr",
+      "name": "고장난 사무실 정수기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "고장난 사무실 정수기 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Cracked plastic water cooler with dusty half-empty blue jug.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "고장난 사무실 정수기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-ofc-cub",
+      "name": "덩굴 덮인 파티션 칸막이",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "덩굴 덮인 파티션 칸막이 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Collapsed fabric office cubicle wall tangled with dry creepers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "덩굴 덮인 파티션 칸막이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-ofc-srv",
+      "name": "타버린 서버 랙 캐비닛",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "타버린 서버 랙 캐비닛 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Open charred server tower rack with dangling ribbon cables.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "타버린 서버 랙 캐비닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-ofc-tbl",
+      "name": "부서진 회의실 테이블",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "부서진 회의실 테이블 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Split laminated conference table covered in ceiling plaster dust.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "부서진 회의실 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-ofc-bm",
+      "name": "추락한 철골 H빔 잔해",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "추락한 철골 H빔 잔해 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Twisted rusted steel I-beam resting across concrete rubble.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "추락한 철골 H빔 잔해"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-ofc-cop",
+      "name": "고장난 대형 복사기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "고장난 대형 복사기 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Dust-coated office photocopier with popped-open paper tray.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "고장난 대형 복사기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-ofc-saf",
+      "name": "강제 개방된 철제 금고",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "강제 개방된 철제 금고 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Heavy steel office safe with torch-cut door hanging open.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "강제 개방된 철제 금고"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w02-ofc-gls",
+      "name": "깨진 유리 파편 바닥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "깨진 유리 파편 바닥 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Flat shattered window glass and office paper debris decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "깨진 유리 파편 바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w02-fac-frn",
+      "name": "폐기된 용광로 셸",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "폐기된 용광로 셸 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Rusted industrial blast furnace casing with heavy riveted pipes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "폐기된 용광로 셸"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-fac-ldl",
+      "name": "슬래그 주물 국자 통",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "슬래그 주물 국자 통 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Massive cast-iron foundry pouring ladle coated in cooled slag.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "슬래그 주물 국자 통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-fac-cnv",
+      "name": "멈춘 컨베이어 벨트",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "멈춘 컨베이어 벨트 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Rusted steel roller conveyor belt draped with torn rubber.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "멈춘 컨베이어 벨트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-fac-prs",
+      "name": "유압 프레스 기계 프레임",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "유압 프레스 기계 프레임 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Heavy industrial stamping press with weathered hazard stripes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "유압 프레스 기계 프레임"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-fac-col",
+      "name": "녹슨 철강 코일 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "녹슨 철강 코일 더미 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Rolled heavy sheet-metal coils rusting on wooden skids.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "녹슨 철강 코일 더미"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w02-fac-con",
+      "name": "죽은 공장 제어 콘솔",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "죽은 공장 제어 콘솔 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Slanted industrial button console with cracked analog gauges.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "죽은 공장 제어 콘솔"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-fac-blr",
+      "name": "녹슨 대형 보일러 탱크",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "녹슨 대형 보일러 탱크 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Horizontal riveted iron boiler tank with broken pressure pipes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "녹슨 대형 보일러 탱크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-fac-hop",
+      "name": "고철 호퍼 투입구",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "고철 호퍼 투입구 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Funnel-shaped steel ore hopper perched on bolted I-beam legs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "고철 호퍼 투입구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-fac-crn",
+      "name": "추락한 크레인 갈고리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "추락한 크레인 갈고리 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Oversized yellow-and-rust crane pulley block and steel hook.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "추락한 크레인 갈고리"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w02-fac-plt",
+      "name": "기름 낀 공장 철판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "기름 낀 공장 철판 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Oily riveted steel factory floor plate decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "기름 낀 공장 철판"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w02-rad-con",
+      "name": "원자로 제어봉 콘솔",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "원자로 제어봉 콘솔 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Wide nuclear control desk with blinking amber warning lights and dials.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "원자로 제어봉 콘솔"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-rad-pyl",
+      "name": "방사능 경고 표지 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "방사능 경고 표지 기둥 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Yellow-and-black radiation hazard pylon with rusted beacon light.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "방사능 경고 표지 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-rad-csk",
+      "name": "납 차폐 연료봉 수송통",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "납 차폐 연료봉 수송통 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Finned heavy lead-lined nuclear waste cask on steel cradle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "납 차폐 연료봉 수송통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-rad-gei",
+      "name": "가이거 계수기 측정대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "가이거 계수기 측정대 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Steel lab bench with analog Geiger counter, sample jars, and clipboard.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "가이거 계수기 측정대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-rad-lck",
+      "name": "황색 방호복 보관 캐비닛",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "황색 방호복 보관 캐비닛 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Tall yellow hazmat locker displaying folded radiation suit and hood.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "황색 방호복 보관 캐비닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-rad-trb",
+      "name": "파손된 터빈 로터 축",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "파손된 터빈 로터 축 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Exposed steel turbine rotor assembly with corroded blades.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "파손된 터빈 로터 축"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-rad-trf",
+      "name": "고압 변압기 박스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "고압 변압기 박스 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Industrial high-voltage transformer with ceramic insulators and cables.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "고압 변압기 박스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-rad-pip",
+      "name": "냉각탑 대구경 배관",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "냉각탑 대구경 배관 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Thick insulated cooling-water pipe elbow with flange bolts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "냉각탑 대구경 배관"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-rad-drm",
+      "name": "누출 방사능 폐기물 드럼",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "누출 방사능 폐기물 드럼 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Corroded yellow drum leaking bright toxic green sludge.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "누출 방사능 폐기물 드럼"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w02-rad-slg",
+      "name": "발광 방사능 슬러지 웅덩이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "발광 방사능 슬러지 웅덩이 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Flat bubbling toxic green glowing sludge puddle decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "발광 방사능 슬러지 웅덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w02-sub-car",
+      "name": "탈선한 지하철 전동차 선두",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "탈선한 지하철 전동차 선두 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Tilted rusted subway car nose with cracked windshield and graffiti.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "탈선한 지하철 전동차 선두"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-sub-trn",
+      "name": "고장난 지하철 개찰구 열",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "고장난 지하철 개찰구 열 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Row of corroded metal turnstiles with jammed barrier arms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "고장난 지하철 개찰구 열"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-sub-bnc",
+      "name": "부서진 승강장 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "부서진 승강장 벤치 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Cracked fiberglass-and-steel station bench coated in grime.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "부서진 승강장 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-sub-map",
+      "name": "빛바랜 노선도 안내판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "빛바랜 노선도 안내판 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Backlit-dead transit route map stand with cracked acrylic cover.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "빛바랜 노선도 안내판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-sub-swt",
+      "name": "수동 선로 전환 레버",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "수동 선로 전환 레버 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Cast-iron railway switch stand with rusted red target vane.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "수동 선로 전환 레버"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-sub-tik",
+      "name": "파손된 승차권 발매기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "파손된 승차권 발매기 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Battered ticket kiosk with smashed screen and pried coin box.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "파손된 승차권 발매기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-sub-spl",
+      "name": "대형 전력 케이블 드럼",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "대형 전력 케이블 드럼 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Oversized wooden spool wound with thick black tunnel power cable.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "대형 전력 케이블 드럼"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-sub-fan",
+      "name": "터널 대형 환기 팬",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "터널 대형 환기 팬 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Circular steel ventilation fan housing with stalled rusted blades.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "터널 대형 환기 팬"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-sub-hnd",
+      "name": "철로 점검 수동 궤도차",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "철로 점검 수동 궤도차 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Rusted hand-pump railway trolley cart with wooden deck.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "철로 점검 수동 궤도차"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-sub-trk",
+      "name": "녹슨 폐철로 선로 조각",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "녹슨 폐철로 선로 조각 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Flat weathered steel rail tracks and cracked wooden sleepers decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "녹슨 폐철로 선로 조각"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w02-mal-crt",
+      "name": "녹슨 쇼핑 카트 무리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "녹슨 쇼핑 카트 무리 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Nested pair of bent rusty wire shopping carts.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "녹슨 쇼핑 카트 무리"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w02-mal-shf",
+      "name": "무너진 마트 진열대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "무너진 마트 진열대 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Leaning supermarket gondola shelf with sparse dented cans.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "무너진 마트 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-mal-chk",
+      "name": "부서진 계산대 컨베이어",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "부서진 계산대 컨베이어 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Looted checkout lane counter with dead register and scanner.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "부서진 계산대 컨베이어"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-mal-frz",
+      "name": "열려있는 냉동 진열고",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "열려있는 냉동 진열고 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Rusted supermarket chest freezer with cracked sliding glass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "열려있는 냉동 진열고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-mal-mnq",
+      "name": "쓰러진 마네킹 옷걸이",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "쓰러진 마네킹 옷걸이 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Tilted clothing rack with cracked dusty store mannequin.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "쓰러진 마네킹 옷걸이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-mal-esc",
+      "name": "멈춘 에스컬레이터 계단",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "멈춘 에스컬레이터 계단 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Stalled metal escalator segment with shattered glass balustrade.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "멈춘 에스컬레이터 계단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-mal-fnt",
+      "name": "말라붙은 쇼핑몰 분수대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "말라붙은 쇼핑몰 분수대 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Dry cracked stone mall fountain basin filled with rubble.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "말라붙은 쇼핑몰 분수대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-mal-ksk",
+      "name": "파손된 안내 키오스크",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "파손된 안내 키오스크 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Smashed hexagonal mall information booth with tattered awning.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "파손된 안내 키오스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-mal-bnn",
+      "name": "찢어진 세일 현수막 스탠드",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "찢어진 세일 현수막 스탠드 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Toppled promotional banner frame with faded red sale cloth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "찢어진 세일 현수막 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-mal-til",
+      "name": "깨진 대리석 몰 타일",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "깨진 대리석 몰 타일 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Cracked checkerboard shopping mall floor tile decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "깨진 대리석 몰 타일"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w02-prt-cnt",
+      "name": "기울어진 녹슨 화물 컨테이너",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "기울어진 녹슨 화물 컨테이너 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Corrugated rusted red shipping container with open steel doors.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "기울어진 녹슨 화물 컨테이너"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-prt-bol",
+      "name": "부식된 부두 계선주",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "부식된 부두 계선주 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Thick rusted iron dock bollard wrapped in frayed mooring rope.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "부식된 부두 계선주"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w02-prt-wnc",
+      "name": "고장난 항구 윈치 기계",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "고장난 항구 윈치 기계 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Heavy steel dockside cable winch drum covered in orange rust.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "고장난 항구 윈치 기계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-prt-bot",
+      "name": "좌초된 목조 어선 선체",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "좌초된 목조 어선 선체 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Beached cracked fishing hull tilting on dry harbor silt.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "좌초된 목조 어선 선체"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-prt-buy",
+      "name": "녹슨 항로 표지 부표",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "녹슨 항로 표지 부표 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Battered red-and-rust steel sea buoy resting crookedly on land.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "녹슨 항로 표지 부표"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-prt-rft",
+      "name": "드럼통 고철 뗏목",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "드럼통 고철 뗏목 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Makeshift raft lashed from blue plastic drums and timber planks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "드럼통 고철 뗏목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-prt-anc",
+      "name": "거대 녹슨 선박 닻·체인",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 녹슨 선박 닻·체인 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Heavy rusted iron ship anchor tangled in thick chain links.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "거대 녹슨 선박 닻·체인"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w02-prt-pil",
+      "name": "부러진 부두 목재 말뚝",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "부러진 부두 목재 말뚝 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Cluster of barnacle-encrusted broken timber pier pilings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "부러진 부두 목재 말뚝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-prt-net",
+      "name": "화물 그물·나무 상자 묶음",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "화물 그물·나무 상자 묶음 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Weathered shipping crates wrapped in tattered cargo netting.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "화물 그물·나무 상자 묶음"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w02-prt-pdl",
+      "name": "따개비 낀 부두 물웅덩이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "따개비 낀 부두 물웅덩이 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Brackish dock puddle decal with scattered rust flakes.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "따개비 낀 부두 물웅덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w02-mil-apc",
+      "name": "파괴된 장갑차 잔해",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "파괴된 장갑차 잔해 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Scorched olive-drab armored personnel carrier hulk with blown hatch.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "파괴된 장갑차 잔해"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-mil-rad",
+      "name": "군용 이동식 레이더 트레일러",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "군용 이동식 레이더 트레일러 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Wheeled military radar trailer with angled slotted dish.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "군용 이동식 레이더 트레일러"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-mil-snd",
+      "name": "모래주머니 기관총 진지",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "모래주머니 기관총 진지 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Curved wall of weathered sandbags reinforcing a firing trench.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "모래주머니 기관총 진지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-mil-hdg",
+      "name": "대전차 장애물(체코 고슴도치)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대전차 장애물(체코 고슴도치) (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Crossed welded steel I-beam anti-tank hedgehog barrier.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "대전차 장애물(체코 고슴도치)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w02-mil-msl",
+      "name": "녹슨 미사일 발사 레일",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "녹슨 미사일 발사 레일 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Abandoned angled missile launcher frame with empty tube cradle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "녹슨 미사일 발사 레일"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-mil-tnt",
+      "name": "찢어진 군용 지휘 텐트",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "찢어진 군용 지휘 텐트 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Sagging olive canvas command tent with bent aluminum poles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "찢어진 군용 지휘 텐트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-mil-ful",
+      "name": "군용 제리캔 연료 집적소",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "군용 제리캔 연료 집적소 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Stacked olive and red metal jerrycans on a wooden pallet.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "군용 제리캔 연료 집적소"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w02-mil-wir",
+      "name": "윤형 철조망 방어선",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "윤형 철조망 방어선 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Coiled concertina razor-wire obstacle pegged into dirt.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "윤형 철조망 방어선"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-mil-box",
+      "name": "군용 통신 장비 케이스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "군용 통신 장비 케이스 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Reinforced green tactical field case with antenna whip.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "군용 통신 장비 케이스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-mil-trd",
+      "name": "무한궤도 탱크 자국",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "무한궤도 탱크 자국 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Flat dusty armored tank tread impressions decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "무한궤도 탱크 자국"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w02-sew-pip",
+      "name": "거대 콘크리트 배수관",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "거대 콘크리트 배수관 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Massive cracked culvert pipe mouth dripping dark green slime.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "거대 콘크리트 배수관"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-sew-gat",
+      "name": "녹슨 하수 수문 격자",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "녹슨 하수 수문 격자 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Heavy iron barred sluice gate partially raised on chain.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "녹슨 하수 수문 격자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-sew-cat",
+      "name": "부식된 철제 캣워크 다리",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "부식된 철제 캣워크 다리 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Narrow rusted steel walkway grating with bent side handrails.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "부식된 철제 캣워크 다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-sew-tox",
+      "name": "독성 폐수 드럼 묶음",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "독성 폐수 드럼 묶음 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Tipped rusted drums oozing chemical green foam.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "독성 폐수 드럼 묶음"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w02-sew-pmp",
+      "name": "지하 배수 펌프 장치",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "지하 배수 펌프 장치 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Corroded electric sewage pump connected to mossy iron pipes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "지하 배수 펌프 장치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-sew-lad",
+      "name": "하수도 철제 사다리 통로",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "하수도 철제 사다리 통로 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Rusted vertical ladder frame anchored to cracked brick shaft.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "하수도 철제 사다리 통로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-sew-fng",
+      "name": "돌연변이 발광 버섯 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "돌연변이 발광 버섯 군락 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Cluster of oversized pale-green glowing sewer fungi.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "돌연변이 발광 버섯 군락"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w02-sew-whl",
+      "name": "수문 개폐 대형 밸브 휠",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "수문 개폐 대형 밸브 휠 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Pedestal-mounted red rusted gate-valve wheel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "수문 개폐 대형 밸브 휠"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-sew-deb",
+      "name": "하수구 부유 쓰레기 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "하수구 부유 쓰레기 더미 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Tangled driftwood, rusted cans, and grating debris.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "하수구 부유 쓰레기 더미"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w02-sew-pdl",
+      "name": "탁한 하수 웅덩이 바닥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "탁한 하수 웅덩이 바닥 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Murky green-brown standing sewer water puddle decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "탁한 하수 웅덩이 바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w02-brg-grd",
+      "name": "꺾인 교량 트러스 철골",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "꺾인 교량 트러스 철골 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Collapsed rusted bridge truss girder jutting from concrete.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "꺾인 교량 트러스 철골"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-brg-slb",
+      "name": "추락한 콘크리트 상판",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "추락한 콘크리트 상판 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Tilted thick roadway concrete slab with jutting rebar rods.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "추락한 콘크리트 상판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-brg-tol",
+      "name": "파손된 톨게이트 부스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "파손된 톨게이트 부스 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Weathered toll booth kiosk with bent striped barrier arm.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "파손된 톨게이트 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-brg-trk",
+      "name": "전복된 배송 트럭 잔해",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "전복된 배송 트럭 잔해 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Overturned rusted box-truck cab and dented cargo container.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "전복된 배송 트럭 잔해"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-brg-chv",
+      "name": "공사 경고 쉐브론 바리케이드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "공사 경고 쉐브론 바리케이드 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Weathered yellow-and-black striped sawhorse roadblock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "공사 경고 쉐브론 바리케이드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-brg-cal",
+      "name": "터널 비상 호출 전화함",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "터널 비상 호출 전화함 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Rusted orange roadside SOS call box post with dead beacon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "터널 비상 호출 전화함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-brg-lmp",
+      "name": "쓰러진 가로등 기둥",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "쓰러진 가로등 기둥 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Snapped curved steel streetlight pole lying across debris.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "쓰러진 가로등 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-brg-rbl",
+      "name": "콘크리트 잔해 바위 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "콘크리트 잔해 바위 더미 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Jagged mound of broken concrete chunks, bricks, and dust.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "콘크리트 잔해 바위 더미"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w02-brg-sgn",
+      "name": "삼각 경고 표지판 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "삼각 경고 표지판 거치대 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Bent metallic road-closed warning tripod sign.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "삼각 경고 표지판 거치대"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w02-brg-grv",
+      "name": "부서진 자갈·파편 바닥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "부서진 자갈·파편 바닥 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Flat scattered concrete gravel and rebar dust decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "부서진 자갈·파편 바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w02-prk-hrs",
+      "name": "녹슨 회전목마 목마 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "녹슨 회전목마 목마 기둥 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Chipped painted carousel horse skewered on a bent brass pole.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "녹슨 회전목마 목마 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-prk-tik",
+      "name": "기울어진 매표소 부스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "기울어진 매표소 부스 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Faded striped amusement park ticket booth with cracked window.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "기울어진 매표소 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-prk-bmp",
+      "name": "방치된 범퍼카 잔해",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "방치된 범퍼카 잔해 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Rusted bumper car with cracked rubber rim and bent trolley mast.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "방치된 범퍼카 잔해"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-prk-crt",
+      "name": "부서진 팝콘·솜사탕 수레",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "부서진 팝콘·솜사탕 수레 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Weathered wheeled snack cart with shattered glass canopy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "부서진 팝콘·솜사탕 수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-prk-cln",
+      "name": "빛바랜 광대 안내 표지판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "빛바랜 광대 안내 표지판 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Peeling painted wooden carnival directional sign post.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "빛바랜 광대 안내 표지판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-prk-rll",
+      "name": "끊어진 롤러코스터 레일",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "끊어진 롤러코스터 레일 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Twisted rusted tubular steel roller-coaster track section.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "끊어진 롤러코스터 레일"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-prk-arc",
+      "name": "고장난 오락실 게임기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "고장난 오락실 게임기 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Smashed retro arcade cabinet with dangling joystick and dust.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "고장난 오락실 게임기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-prk-bnc",
+      "name": "잡초 자란 공원 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "잡초 자란 공원 벤치 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Warped wooden slat park bench with rusted iron armrests.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "잡초 자란 공원 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w02-prk-trh",
+      "name": "찌그러진 공원 쓰레기통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "찌그러진 공원 쓰레기통 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Overturned metal dome park trash can spilling rusty tins.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "찌그러진 공원 쓰레기통"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w02-prk-til",
+      "name": "빛바랜 광장 보도블록",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "빛바랜 광장 보도블록 (폐허·황무지 · 폐허 도시·제철소·발전소·지하철·군기지) — Faded cracked amusement plaza paving tile decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl02_ruined_city_factory",
+        "폐허",
+        "도시",
+        "제철소",
+        "발전소",
+        "지하철",
+        "군기지",
+        "빛바랜 광장 보도블록"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}
