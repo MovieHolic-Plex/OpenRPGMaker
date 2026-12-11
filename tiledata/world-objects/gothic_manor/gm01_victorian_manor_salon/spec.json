@@ -1,0 +1,3841 @@
+{
+  "packId": "world-obj-gothic-manor-gm01",
+  "title": "고딕 저택 GM01 — 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 고딕 저택 RPG objects (고딕 대저택 응접실·연회장·서재·미술관·귀족 침실, 100 sprites)",
+  "description": "고딕 저택 GM01 (고딕 대저택 응접실·연회장·서재·미술관·귀족 침실), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "gothic_manor",
+    "고딕 저택",
+    "gm01",
+    "3/4",
+    "object-gen-v2",
+    "고딕",
+    "대저택",
+    "응접실",
+    "연회장",
+    "서재",
+    "미술관",
+    "귀족"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/gothic-manor.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "gm-w01-din-tbl",
+      "name": "진홍 러너 고딕 대만찬 식탁",
+      "w": 5,
+      "h": 2,
+      "type": "prop",
+      "description": "진홍 러너 고딕 대만찬 식탁 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Long ebony gothic banquet table draped with crimson velvet runner, silver platters, and goblets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "진홍 러너 고딕 대만찬 식탁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-din-chr",
+      "name": "진홍 벨벳 고딕 하이백 식탁의자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "진홍 벨벳 고딕 하이백 식탁의자 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Tall carved mahogany dining chair with pointed gothic arch back and crimson cushion.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "진홍 벨벳 고딕 하이백 식탁의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-din-buf",
+      "name": "은식기·루비 디캔터 장식 찬장",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "은식기·루비 디캔터 장식 찬장 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Ornate dark-oak buffet sideboard displaying silver tea service, ruby wine decanters, and mirror.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "은식기·루비 디캔터 장식 찬장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-din-cnd",
+      "name": "오지 은제 대형 만찬 촛대",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "오지 은제 대형 만찬 촛대 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Tall gleaming silver five-branch floor candelabrum dripping pale wax from flickering candles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "오지 은제 대형 만찬 촛대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-din-crt",
+      "name": "집사용 황동·마호가니 서빙 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "집사용 황동·마호가니 서빙 카트 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Rolling dark-wood butler serving trolley carrying silver cloche dome and crimson wine bottle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "집사용 황동·마호가니 서빙 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-din-wnc",
+      "name": "고딕 조각 와인 병 진열 캐비닛",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "고딕 조각 와인 병 진열 캐비닛 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Tall dark mahogany wine cabinet latticed with vintage crimson-sealed bottles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "고딕 조각 와인 병 진열 캐비닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-din-fnt",
+      "name": "연회장 은제 3단 와인 분수대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "연회장 은제 3단 와인 분수대 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Ornate tiered silver banquet fountain cascading deep ruby vintage wine into chalice bowl.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "연회장 은제 3단 와인 분수대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-din-scr",
+      "name": "연회장 입구 붉은 벨벳 병풍",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "연회장 입구 붉은 벨벳 병풍 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Three-panel carved ebony folding screen inlaid with crimson damask silk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "연회장 입구 붉은 벨벳 병풍"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-din-urn",
+      "name": "은제 얼음 와인 쿨러 스탠드",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "은제 얼음 와인 쿨러 스탠드 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Fluted pedestal silver champagne cooler chilling a dark gothic wine bottle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "은제 얼음 와인 쿨러 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-din-rug",
+      "name": "금실 테두리 진홍 만찬장 카펫",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "금실 테두리 진홍 만찬장 카펫 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Flat plush crimson-and-gold brocade banquet carpet with ornate gothic corner scrolls.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "금실 테두리 진홍 만찬장 카펫"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "gm-w01-sal-sof",
+      "name": "진홍 체스터필드 고딕 벨벳 소파",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "진홍 체스터필드 고딕 벨벳 소파 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Deep buttoned crimson-velvet Victorian tufted sofa framed in carved dark walnut.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "진홍 체스터필드 고딕 벨벳 소파"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-sal-chs",
+      "name": "귀부인용 자주 벨벳 카우치 긴의자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "귀부인용 자주 벨벳 카우치 긴의자 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Curved scrolled-arm dark-wood fainting chaise upholstered in plum-crimson velvet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "귀부인용 자주 벨벳 카우치 긴의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-sal-tea",
+      "name": "대리석 상판 응접실 티테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대리석 상판 응접실 티테이블 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Claw-footed gothic parlor table holding fine porcelain teapot, cups, and silver tray.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "대리석 상판 응접실 티테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-sal-fpl",
+      "name": "흑대리석 조각 응접실 대벽난로",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "흑대리석 조각 응접실 대벽난로 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Grand dark-marble Victorian fireplace with carved gargoyle corbels and roaring amber flames.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "흑대리석 조각 응접실 대벽난로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-sal-mir",
+      "name": "금장 박쥐문양 대형 벽면 거울",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "금장 박쥐문양 대형 벽면 거울 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Tall pointed-arch gilded parlor mirror framed with filigree bat-wing scrollwork.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "금장 박쥐문양 대형 벽면 거울"
+      ],
+      "block": []
+    },
+    {
+      "id": "gm-w01-sal-arm",
+      "name": "윙백 가죽 귀족 안락의자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "윙백 가죽 귀족 안락의자 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — High-backed oxblood-leather Victorian wingback armchair with brass studs and footstool.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "윙백 가죽 귀족 안락의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-sal-lmp",
+      "name": "붉은 비단 갓 황동 플로어 스탠드",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "붉은 비단 갓 황동 플로어 스탠드 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Slender twisted-brass Victorian standing lamp topped with fringed burgundy shade.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "붉은 비단 갓 황동 플로어 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-sal-cbt",
+      "name": "유리문 은자기 진열 응접장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "유리문 은자기 진열 응접장 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Arched dark-oak curio cabinet displaying antique porcelain dolls, teacups, and silver spoons.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "유리문 은자기 진열 응접장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-sal-pok",
+      "name": "황동 벽난로 부지깽이·장작 세트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황동 벽난로 부지깽이·장작 세트 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Brass fireside companion stand with poker, tongs, shovel, and dark firewood basket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "황동 벽난로 부지깽이·장작 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-sal-end",
+      "name": "촛대 놓인 둥근 조각 사이드탁자",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "촛대 놓인 둥근 조각 사이드탁자 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Small carved mahogany tripod side table topped with lace doily and glowing candle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "촛대 놓인 둥근 조각 사이드탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-lib-shf",
+      "name": "천장 닿는 고딕 아치 대형 서가",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "천장 닿는 고딕 아치 대형 서가 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Towering carved dark-oak gothic bookcase packed with leather-bound burgundy, navy, and gold tomes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "천장 닿는 고딕 아치 대형 서가"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-lib-dsk",
+      "name": "녹색 램프 마호가니 백작 집무책상",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "녹색 램프 마호가니 백작 집무책상 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Heavy pedestal Victorian executive desk topped with green-shade banker lamp, quill, and ledger.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "녹색 램프 마호가니 백작 집무책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-lib-glb",
+      "name": "고풍 황동 고리 대형 지구본",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "고풍 황동 고리 대형 지구본 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Turned walnut floor cradle holding an antique parchment-and-navy brass meridian globe.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "고풍 황동 고리 대형 지구본"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-lib-lad",
+      "name": "서재 바퀴 달린 마호가니 사다리",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "서재 바퀴 달린 마호가니 사다리 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Tall leaning dark-oak library rolling ladder with polished brass hooks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "서재 바퀴 달린 마호가니 사다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-lib-lct",
+      "name": "독수리 조각 고서 독서대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "독수리 조각 고서 독서대 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Carved ebony gothic lectern supporting an open red-ribboned illuminated manuscript.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "독수리 조각 고서 독서대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-lib-tbl",
+      "name": "서재 고지도·서류 열람 탁자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "서재 고지도·서류 열람 탁자 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Broad walnut reading table strewn with rolled estate maps, magnifying glass, and stacked books.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "서재 고지도·서류 열람 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-lib-pil",
+      "name": "바닥 쌓인 오래된 가죽 양장본탑",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바닥 쌓인 오래된 가죽 양장본탑 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Teetering stacks of weathered leather-bound grimoires and parchment folios.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "바닥 쌓인 오래된 가죽 양장본탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-lib-cab",
+      "name": "황동 손잡이 고문서 카드 서랍장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "황동 손잡이 고문서 카드 서랍장 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Tall narrow mahogany index-card cabinet fitted with rows of tiny brass label pulls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "황동 손잡이 고문서 카드 서랍장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-lib-chr",
+      "name": "회전식 가죽 서재 집무 의자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "회전식 가죽 서재 집무 의자 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Tufted dark-burgundy leather Victorian swivel study chair on brass casters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "회전식 가죽 서재 집무 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-lib-lmp",
+      "name": "서재 녹색 유리 쌍등 독서대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "서재 녹색 유리 쌍등 독서대 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Ornate brass floor reading stand crowned with twin glowing emerald glass shades.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "서재 녹색 유리 쌍등 독서대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-bed-can",
+      "name": "진홍 휘장 사주 고딕 캐노피 침대",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "진홍 휘장 사주 고딕 캐노피 침대 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Opulent dark-ebony four-poster canopy bed draped in heavy crimson velvet curtains and gold tassels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "진홍 휘장 사주 고딕 캐노피 침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-bed-van",
+      "name": "삼면 거울 빅토리아 귀부인 화장대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "삼면 거울 빅토리아 귀부인 화장대 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Carved walnut vanity dresser with arched triple mirror, perfume atomizers, and lace runner.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "삼면 거울 빅토리아 귀부인 화장대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-bed-wdr",
+      "name": "뾰족 아치 장식 대형 고딕 옷장",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "뾰족 아치 장식 대형 고딕 옷장 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Imposing double-door gothic armoire carved with trefoil tracery and iron lockplate.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "뾰족 아치 장식 대형 고딕 옷장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-bed-chs",
+      "name": "침대 발치 벨벳 장식 트렁크궤",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "침대 발치 벨벳 장식 트렁크궤 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Dark leather-and-brass studded Victorian travel trunk draped with folded velvet shawl.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "침대 발치 벨벳 장식 트렁크궤"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-bed-man",
+      "name": "빅토리아 검은 드레스 재단 마네킹",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "빅토리아 검은 드레스 재단 마네킹 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Turned-wood dressmaker form fitted with a laced burgundy-and-black Victorian corset gown.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "빅토리아 검은 드레스 재단 마네킹"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-bed-crb",
+      "name": "검은 레이스 고딕 아기 요람",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "검은 레이스 고딕 아기 요람 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Ornate carved dark-wood rocking cradle draped with sheer cream-and-crimson canopy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "검은 레이스 고딕 아기 요람"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-bed-wsh",
+      "name": "도자기 대야·물주전자 세면대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "도자기 대야·물주전자 세면대 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Marble-top mahogany washstand holding floral porcelain pitcher, washbasin, and linen towel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "도자기 대야·물주전자 세면대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-bed-hgr",
+      "name": "실크햇·망토 걸이 황동 옷걸이대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "실크햇·망토 걸이 황동 옷걸이대 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Tall turned ebony coat tree hung with Victorian top hat, opera cape, and silver-tipped cane.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "실크햇·망토 걸이 황동 옷걸이대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-bed-nst",
+      "name": "촛불·회중시계 놓인 침대 협탁",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "촛불·회중시계 놓인 침대 협탁 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Compact carved dark-oak nightstand topped with brass candlestick and open pocket watch.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "촛불·회중시계 놓인 침대 협탁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-bed-tub",
+      "name": "황동 사자발 귀족 도자기 욕조",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "황동 사자발 귀족 도자기 욕조 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Deep cream-enamel Victorian clawfoot bathtub gleaming with polished brass faucet fixtures.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "황동 사자발 귀족 도자기 욕조"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-gal-prt",
+      "name": "금장 액자 백작 대형 초상화",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "금장 액자 백작 대형 초상화 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Ornate gilded baroque frame painting of a pale Victorian nobleman in crimson cloak.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "금장 액자 백작 대형 초상화"
+      ],
+      "block": []
+    },
+    {
+      "id": "gm-w01-gal-lnd",
+      "name": "금장 액자 월광 고성 풍경화",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "금장 액자 월광 고성 풍경화 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Wide gilded gothic gallery frame depicting a misty moonlit mountain castle.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "금장 액자 월광 고성 풍경화"
+      ],
+      "block": []
+    },
+    {
+      "id": "gm-w01-gal-vit",
+      "name": "유리 돔 황금 왕관 유물 진열대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "유리 돔 황금 왕관 유물 진열대 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Tall ebony museum display plinth protecting a jeweled antique goblet under crystal glass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "유리 돔 황금 왕관 유물 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-gal-bst",
+      "name": "흑대리석 받침 귀족 대리석 흉상",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "흑대리석 받침 귀족 대리석 흉상 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Pale sculpted Victorian marble bust resting atop a fluted dark-slate gallery column.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "흑대리석 받침 귀족 대리석 흉상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-gal-eas",
+      "name": "미완성 초상화 놓인 화가 이젤",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "미완성 초상화 놓인 화가 이젤 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Mahogany studio easel displaying a dramatic half-painted gothic portrait with palette.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "미완성 초상화 놓인 화가 이젤"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-gal-st1",
+      "name": "금박 벨벳 관람 차단봉 3구 열",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "금박 벨벳 관람 차단봉 3구 열 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Row of three polished brass gallery stanchions linked by draped crimson velvet ropes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "금박 벨벳 관람 차단봉 3구 열"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-gal-bnc",
+      "name": "미술관 중앙 진홍 벨벳 관람 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "미술관 중앙 진홍 벨벳 관람 벤치 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Double-sided tufted burgundy velvet gallery bench on carved dark claw legs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "미술관 중앙 진홍 벨벳 관람 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-gal-tax",
+      "name": "유리관 속 박제 검은 까마귀대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "유리관 속 박제 검은 까마귀대 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Bell-jar Victorian taxidermy display showcasing a perched raven on a mossy branch.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "유리관 속 박제 검은 까마귀대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-gal-arm",
+      "name": "전시용 16세기 흑강철 기사갑옷",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "전시용 16세기 흑강철 기사갑옷 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Museum plinth showcasing fluted blackened plate armor holding a silver-hilted rapier.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "전시용 16세기 흑강철 기사갑옷"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-gal-urn",
+      "name": "진홍·금박 대형 도자기 화병대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "진홍·금박 대형 도자기 화병대 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Tall crimson-and-gold enameled gallery urn standing atop a carved mahogany pedestal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "진홍·금박 대형 도자기 화병대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-mus-pno",
+      "name": "흑단 조각 고딕 그랜드 피아노",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "흑단 조각 고딕 그랜드 피아노 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Glossy ebony Victorian grand piano with propped lid, ivory keys, and glowing candelabra.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "흑단 조각 고딕 그랜드 피아노"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-mus-hrp",
+      "name": "금박 조각 귀족 대형 콘서트 하프",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "금박 조각 귀족 대형 콘서트 하프 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Tall gilded Victorian concert harp strung with delicate shimmering gold strings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "금박 조각 귀족 대형 콘서트 하프"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-mus-cel",
+      "name": "마호가니 거치대 첼로와 활",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "마호가니 거치대 첼로와 활 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Polished mahogany cello resting on velvet-padded wooden stand beside horsehair bow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "마호가니 거치대 첼로와 활"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-mus-grm",
+      "name": "황동 나팔 빅토리아 빈티지 축음기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "황동 나팔 빅토리아 빈티지 축음기 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Carved walnut cabinet gramophone topped with a large flared morning-glory brass horn.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "황동 나팔 빅토리아 빈티지 축음기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-mus-std",
+      "name": "악보 펼친 연철·황동 보면대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "악보 펼친 연철·황동 보면대 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Filigree wrought-iron music stand holding open handwritten gothic requiem sheet music.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "악보 펼친 연철·황동 보면대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-mus-vln",
+      "name": "벨벳 케이스 속 고풍 바이올린",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "벨벳 케이스 속 고풍 바이올린 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Small mahogany salon table holding an open crimson-lined violin case and rosin.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "벨벳 케이스 속 고풍 바이올린"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-mus-box",
+      "name": "금장 태엽 대형 오르골 상자대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "금장 태엽 대형 오르골 상자대 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Inlaid walnut Victorian cylinder music box open to reveal gleaming brass comb and gears.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "금장 태엽 대형 오르골 상자대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-mus-bnc",
+      "name": "벨벳 쿠션 피아노 2인용 의자",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "벨벳 쿠션 피아노 2인용 의자 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Carved ebony tufted-crimson piano duet bench with turned legs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "벨벳 쿠션 피아노 2인용 의자"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-mus-met",
+      "name": "황동 추 메트로놈·악보 캐비닛",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "황동 추 메트로놈·악보 캐비닛 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Slender mahogany sheet-music drawer cabinet topped with a pyramid wooden metronome.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "황동 추 메트로놈·악보 캐비닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-mus-org",
+      "name": "응접실 소형 페달 리드 오르간",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "응접실 소형 페달 리드 오르간 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Carved Victorian parlor pump organ featuring small ornamental gilded pipes and music rack.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "응접실 소형 페달 리드 오르간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-kit-stv",
+      "name": "빅토리아 주철 대형 장작 오븐",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "빅토리아 주철 대형 장작 오븐 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Heavy riveted cast-iron manor kitchen range glowing red-orange with copper pots on top.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "빅토리아 주철 대형 장작 오븐"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-kit-tbl",
+      "name": "고기·향신료 손질 대리석 조리대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "고기·향신료 손질 대리석 조리대 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Thick oak-and-marble scullery prep table with cleaver, garlic braids, and iron skillet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "고기·향신료 손질 대리석 조리대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-kit-cop",
+      "name": "벽걸이 광택 구리 냄비·국자 걸이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "벽걸이 광택 구리 냄비·국자 걸이 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Forged-iron wall rack hanging graduated gleaming copper saucepans and ladles.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "벽걸이 광택 구리 냄비·국자 걸이"
+      ],
+      "block": []
+    },
+    {
+      "id": "gm-w01-kit-csk",
+      "name": "거미줄 낀 지하 와인 오크통 열",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "거미줄 낀 지하 와인 오크통 열 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Row of massive dark iron-banded vintage wine barrels resting on cellar stone cradles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "거미줄 낀 지하 와인 오크통 열"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-kit-rck",
+      "name": "먼지 쌓인 빈티지 포도주 병 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "먼지 쌓인 빈티지 포도주 병 선반 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Tall wooden cellar wine rack packed with dusty dark-green and crimson-sealed bottles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "먼지 쌓인 빈티지 포도주 병 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-kit-shf",
+      "name": "은쟁반·도자기 주방 대형 찬장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "은쟁반·도자기 주방 대형 찬장 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Dark-wood butler's pantry cupboard stacked with crisp white plates and pewter tankards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "은쟁반·도자기 주방 대형 찬장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-kit-ice",
+      "name": "목재·황동 빅토리아 얼음 냉장고",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "목재·황동 빅토리아 얼음 냉장고 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Heavy oak manor icebox fitted with brass latch hinges and insulated double doors.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "목재·황동 빅토리아 얼음 냉장고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-kit-snk",
+      "name": "석조 싱크대·황동 펌프 개수대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "석조 싱크대·황동 펌프 개수대 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Deep carved slate scullery sink fitted with a hand-cranked brass water pump.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "석조 싱크대·황동 펌프 개수대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-kit-ham",
+      "name": "훈제 햄·소시지 천장 건조 틀",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "훈제 햄·소시지 천장 건조 틀 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Iron-framed pantry rack hung with cured hams, dried herbs, and braided onions.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "훈제 햄·소시지 천장 건조 틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-kit-crt",
+      "name": "와인·감자·밀가루 저장고 상자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "와인·감자·밀가루 저장고 상자 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Cluster of manor cellar crates, flour sacks, and wax-sealed preserve crocks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "와인·감자·밀가루 저장고 상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-cns-tbl",
+      "name": "연철·유리 온실 원형 티테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "연철·유리 온실 원형 티테이블 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Filigree black wrought-iron conservatory table set with dark-rose vase and silver teacups.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "연철·유리 온실 원형 티테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-cns-ros",
+      "name": "대리석 화분 진홍·검은장미 분재",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "대리석 화분 진홍·검은장미 분재 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Fluted pale-stone conservatory planter overflowing with deep crimson and midnight-ink roses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "대리석 화분 진홍·검은장미 분재"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-cns-plm",
+      "name": "대형 도자기 화분 빅토리아 야자",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "대형 도자기 화분 빅토리아 야자 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Tall dark-emerald parlour kentia palm fanning feathery leaves from an ornate urn.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "대형 도자기 화분 빅토리아 야자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-cns-bnk",
+      "name": "온실 유리병·모종 원예 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "온실 유리병·모종 원예 작업대 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Weathered cedar conservatory potting bench lined with terracotta pots, shears, and rare seeds.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "온실 유리병·모종 원예 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-cns-trr",
+      "name": "황동 육각 유리 테라리움 케이스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "황동 육각 유리 테라리움 케이스 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Victorian Wardian brass-and-glass tabletop fern terrarium on carved mahogany stand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "황동 육각 유리 테라리움 케이스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-cns-fnt",
+      "name": "온실 벽면 이끼 대리석 수반분수",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "온실 벽면 이끼 대리석 수반분수 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Carved stone conservatory lion-head wall fountain trickling cool cyan water into mossy basin.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "온실 벽면 이끼 대리석 수반분수"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-cns-cag",
+      "name": "연철 고딕 첨탑 대형 새장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "연철 고딕 첨탑 대형 새장 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Tall black-and-brass gothic-arched conservatory aviary cage hung with ivy tendrils.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "연철 고딕 첨탑 대형 새장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-cns-bnc",
+      "name": "장미 덩굴 감긴 연철 온실 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "장미 덩굴 감긴 연철 온실 벤치 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Scrollwork black wrought-iron conservatory garden bench cushioned in burgundy velvet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "장미 덩굴 감긴 연철 온실 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-cns-orc",
+      "name": "희귀 보라 난초·식충식물 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "희귀 보라 난초·식충식물 선반 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Stepped wrought-iron conservatory plant stand holding exotic purple orchids and nightshade.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "희귀 보라 난초·식충식물 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-cns-can",
+      "name": "구리 물뿌리개·원예 가위 바구니",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "구리 물뿌리개·원예 가위 바구니 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Polished long-spout copper watering can beside wicker basket of pruning tools.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "구리 물뿌리개·원예 가위 바구니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-hal-clk",
+      "name": "월상 문양 대형 고딕 괘종시계",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "월상 문양 대형 고딕 괘종시계 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Tall spire-topped ebony grandfather clock featuring golden moon-phase dial and brass pendulum.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "월상 문양 대형 고딕 괘종시계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-hal-arm",
+      "name": "붉은 망토 고딕 기사 판금갑옷",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "붉은 망토 고딕 기사 판금갑옷 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Polished dark-steel gothic full plate armor standing guard with long halberd and crimson cape.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "붉은 망토 고딕 기사 판금갑옷"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-hal-cnd",
+      "name": "수정 드롭 대형 플로어 샹들리에",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "수정 드롭 대형 플로어 샹들리에 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Towering gilded-iron hallway candelabra tree draped with sparkling glass prisms and candles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "수정 드롭 대형 플로어 샹들리에"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-hal-cns",
+      "name": "복도 흑대리석 콘솔 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "복도 흑대리석 콘솔 테이블 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Narrow carved dark-wood hallway console topped with twin silver candlesticks and skull bowl.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "복도 흑대리석 콘솔 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-hal-crp",
+      "name": "황금 테두리 복도 진홍 롱카펫",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "황금 테두리 복도 진홍 롱카펫 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Flat plush deep-crimson manor corridor runner carpet edged with ornate gold scrollwork.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "황금 테두리 복도 진홍 롱카펫"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "gm-w01-hal-umb",
+      "name": "황동 지팡이·우산 도자기 통",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "황동 지팡이·우산 도자기 통 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Tall dark-glazed ceramic hallway umbrella stand holding silver-handled canes and black parasol.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "황동 지팡이·우산 도자기 통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-hal-bnr",
+      "name": "박쥐·장미 문양 벽걸이 벨벳 깃발",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "박쥐·장미 문양 벽걸이 벨벳 깃발 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Long vertical burgundy velvet manor crest banner embroidered with silver bat wings.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "박쥐·장미 문양 벽걸이 벨벳 깃발"
+      ],
+      "block": []
+    },
+    {
+      "id": "gm-w01-hal-scn",
+      "name": "벽걸이 박쥐날개 쌍촉 은촛대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "벽걸이 박쥐날개 쌍촉 은촛대 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Forged silver wall sconce shaped like spread bat wings holding twin glowing tapers.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "벽걸이 박쥐날개 쌍촉 은촛대"
+      ],
+      "block": []
+    },
+    {
+      "id": "gm-w01-hal-tel",
+      "name": "고딕 복도 벽면 인터폰·벨 당김줄",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "고딕 복도 벽면 인터폰·벨 당김줄 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Tasseled crimson velvet servant bell-pull hanging beside a brass speaking tube.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "고딕 복도 벽면 인터폰·벨 당김줄"
+      ],
+      "block": []
+    },
+    {
+      "id": "gm-w01-hal-bnc",
+      "name": "복도 고딕 아치 등받이 대기의자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "복도 고딕 아치 등받이 대기의자 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Carved ebony gothic corridor hall bench upholstered in tufted burgundy damask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "복도 고딕 아치 등받이 대기의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w01-wll-stn",
+      "name": "고딕 장미창 스테인드글라스 창문",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "고딕 장미창 스테인드글라스 창문 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Pointed-arch gothic stained-glass window glowing in deep crimson, cobalt blue, and amber.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "고딕 장미창 스테인드글라스 창문"
+      ],
+      "block": []
+    },
+    {
+      "id": "gm-w01-wll-cur",
+      "name": "진홍 벨벳 묶음 대형 저택 커튼",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "진홍 벨벳 묶음 대형 저택 커튼 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Tall dramatic draped burgundy velvet manor window curtains tied back with gold cords.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "진홍 벨벳 묶음 대형 저택 커튼"
+      ],
+      "block": []
+    },
+    {
+      "id": "gm-w01-wll-crs",
+      "name": "가문 문장 방패·교차 검 벽장식",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "가문 문장 방패·교차 검 벽장식 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Carved wooden heraldic crest shield backed by crossed silver gothic longswords.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "가문 문장 방패·교차 검 벽장식"
+      ],
+      "block": []
+    },
+    {
+      "id": "gm-w01-wll-stg",
+      "name": "검은 방패 위 거대 수사슴 뿔 박제",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "검은 방패 위 거대 수사슴 뿔 박제 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Dark-oak hunting trophy mount displaying sweeping antlers in gothic hall.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "검은 방패 위 거대 수사슴 뿔 박제"
+      ],
+      "block": []
+    },
+    {
+      "id": "gm-w01-wll-tap",
+      "name": "고딕 기사·월광 대형 벽면 태피스트리",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "고딕 기사·월광 대형 벽면 태피스트리 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Antique woven gothic wall tapestry portraying a silver knight beneath a blood moon.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "고딕 기사·월광 대형 벽면 태피스트리"
+      ],
+      "block": []
+    },
+    {
+      "id": "gm-w01-wll-win",
+      "name": "달빛 스미는 뾰족 격자 고딕 창문",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "달빛 스미는 뾰족 격자 고딕 창문 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Tall diamond-leaded lancet gothic window softly illuminated by pale blue moonlight.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "달빛 스미는 뾰족 격자 고딕 창문"
+      ],
+      "block": []
+    },
+    {
+      "id": "gm-w01-wll-clk",
+      "name": "벽걸이 황동 뻐꾸기·진자 벽시계",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "벽걸이 황동 뻐꾸기·진자 벽시계 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Carved dark-oak ornate wall regulator clock with hanging brass weights.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "벽걸이 황동 뻐꾸기·진자 벽시계"
+      ],
+      "block": []
+    },
+    {
+      "id": "gm-w01-wll-shf",
+      "name": "벽걸이 해골·촛불·약병 선반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "벽걸이 해골·촛불·약병 선반 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Narrow carved dark-wood wall shelf holding dripping candles, small skull, and leather books.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "벽걸이 해골·촛불·약병 선반"
+      ],
+      "block": []
+    },
+    {
+      "id": "gm-w01-wll-key",
+      "name": "집사 마스터키 진열 유리 벽함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "집사 마스터키 진열 유리 벽함 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Velvet-backed mahogany wall cabinet displaying rows of ornate antique iron manor keys.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "집사 마스터키 진열 유리 벽함"
+      ],
+      "block": []
+    },
+    {
+      "id": "gm-w01-wll-drp",
+      "name": "문 위 장식 진홍 벨벳 아치 휘장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "문 위 장식 진홍 벨벳 아치 휘장 (고딕 저택 · 고딕 대저택 응접실·연회장·서재·미술관·귀족 침실) — Swagged crimson velvet door valance trimmed with gold fringe for gothic archways.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm01_victorian_manor_salon",
+        "고딕",
+        "대저택",
+        "응접실",
+        "연회장",
+        "서재",
+        "미술관",
+        "귀족",
+        "침실",
+        "문 위 장식 진홍 벨벳 아치 휘장"
+      ],
+      "block": []
+    }
+  ]
+}

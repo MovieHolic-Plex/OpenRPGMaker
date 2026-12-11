@@ -1,0 +1,878 @@
+{
+  "code": "GM01",
+  "slug": "gm01_victorian_manor_salon",
+  "nameKo": "고딕 대저택 응접실·연회장·서재·미술관·귀족 침실",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/gothic-manor.json",
+  "batches": {
+    "gm01_b01": {
+      "title": "대연회장 진홍 만찬 식탁·은촛대·포도주 장식장·집사 카트 (10)",
+      "items": [
+        {
+          "id": "gm-w01-din-tbl",
+          "nameKo": "진홍 러너 고딕 대만찬 식탁",
+          "w": 5,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Long ebony gothic banquet table draped with crimson velvet runner, silver platters, and goblets."
+        },
+        {
+          "id": "gm-w01-din-chr",
+          "nameKo": "진홍 벨벳 고딕 하이백 식탁의자",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tall carved mahogany dining chair with pointed gothic arch back and crimson cushion."
+        },
+        {
+          "id": "gm-w01-din-buf",
+          "nameKo": "은식기·루비 디캔터 장식 찬장",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ornate dark-oak buffet sideboard displaying silver tea service, ruby wine decanters, and mirror."
+        },
+        {
+          "id": "gm-w01-din-cnd",
+          "nameKo": "오지 은제 대형 만찬 촛대",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall gleaming silver five-branch floor candelabrum dripping pale wax from flickering candles."
+        },
+        {
+          "id": "gm-w01-din-crt",
+          "nameKo": "집사용 황동·마호가니 서빙 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rolling dark-wood butler serving trolley carrying silver cloche dome and crimson wine bottle."
+        },
+        {
+          "id": "gm-w01-din-wnc",
+          "nameKo": "고딕 조각 와인 병 진열 캐비닛",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall dark mahogany wine cabinet latticed with vintage crimson-sealed bottles."
+        },
+        {
+          "id": "gm-w01-din-fnt",
+          "nameKo": "연회장 은제 3단 와인 분수대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate tiered silver banquet fountain cascading deep ruby vintage wine into chalice bowl."
+        },
+        {
+          "id": "gm-w01-din-scr",
+          "nameKo": "연회장 입구 붉은 벨벳 병풍",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Three-panel carved ebony folding screen inlaid with crimson damask silk."
+        },
+        {
+          "id": "gm-w01-din-urn",
+          "nameKo": "은제 얼음 와인 쿨러 스탠드",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Fluted pedestal silver champagne cooler chilling a dark gothic wine bottle."
+        },
+        {
+          "id": "gm-w01-din-rug",
+          "nameKo": "금실 테두리 진홍 만찬장 카펫",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Flat plush crimson-and-gold brocade banquet carpet with ornate gothic corner scrolls.",
+          "decal": true
+        }
+      ]
+    },
+    "gm01_b02": {
+      "title": "응접실 진홍 벨벳 소파·체스터필드·티테이블·벽난로·거울 (10)",
+      "items": [
+        {
+          "id": "gm-w01-sal-sof",
+          "nameKo": "진홍 체스터필드 고딕 벨벳 소파",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Deep buttoned crimson-velvet Victorian tufted sofa framed in carved dark walnut."
+        },
+        {
+          "id": "gm-w01-sal-chs",
+          "nameKo": "귀부인용 자주 벨벳 카우치 긴의자",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Curved scrolled-arm dark-wood fainting chaise upholstered in plum-crimson velvet."
+        },
+        {
+          "id": "gm-w01-sal-tea",
+          "nameKo": "대리석 상판 응접실 티테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Claw-footed gothic parlor table holding fine porcelain teapot, cups, and silver tray."
+        },
+        {
+          "id": "gm-w01-sal-fpl",
+          "nameKo": "흑대리석 조각 응접실 대벽난로",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Grand dark-marble Victorian fireplace with carved gargoyle corbels and roaring amber flames."
+        },
+        {
+          "id": "gm-w01-sal-mir",
+          "nameKo": "금장 박쥐문양 대형 벽면 거울",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall pointed-arch gilded parlor mirror framed with filigree bat-wing scrollwork.",
+          "hang": true
+        },
+        {
+          "id": "gm-w01-sal-arm",
+          "nameKo": "윙백 가죽 귀족 안락의자",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "High-backed oxblood-leather Victorian wingback armchair with brass studs and footstool."
+        },
+        {
+          "id": "gm-w01-sal-lmp",
+          "nameKo": "붉은 비단 갓 황동 플로어 스탠드",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Slender twisted-brass Victorian standing lamp topped with fringed burgundy shade."
+        },
+        {
+          "id": "gm-w01-sal-cbt",
+          "nameKo": "유리문 은자기 진열 응접장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Arched dark-oak curio cabinet displaying antique porcelain dolls, teacups, and silver spoons."
+        },
+        {
+          "id": "gm-w01-sal-pok",
+          "nameKo": "황동 벽난로 부지깽이·장작 세트",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Brass fireside companion stand with poker, tongs, shovel, and dark firewood basket."
+        },
+        {
+          "id": "gm-w01-sal-end",
+          "nameKo": "촛대 놓인 둥근 조각 사이드탁자",
+          "w": 1,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Small carved mahogany tripod side table topped with lace doily and glowing candle."
+        }
+      ]
+    },
+    "gm01_b03": {
+      "title": "고딕 대서재 마호가니 서가·사다리·지구본·독서 책상 (10)",
+      "items": [
+        {
+          "id": "gm-w01-lib-shf",
+          "nameKo": "천장 닿는 고딕 아치 대형 서가",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Towering carved dark-oak gothic bookcase packed with leather-bound burgundy, navy, and gold tomes."
+        },
+        {
+          "id": "gm-w01-lib-dsk",
+          "nameKo": "녹색 램프 마호가니 백작 집무책상",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy pedestal Victorian executive desk topped with green-shade banker lamp, quill, and ledger."
+        },
+        {
+          "id": "gm-w01-lib-glb",
+          "nameKo": "고풍 황동 고리 대형 지구본",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Turned walnut floor cradle holding an antique parchment-and-navy brass meridian globe."
+        },
+        {
+          "id": "gm-w01-lib-lad",
+          "nameKo": "서재 바퀴 달린 마호가니 사다리",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall leaning dark-oak library rolling ladder with polished brass hooks."
+        },
+        {
+          "id": "gm-w01-lib-lct",
+          "nameKo": "독수리 조각 고서 독서대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved ebony gothic lectern supporting an open red-ribboned illuminated manuscript."
+        },
+        {
+          "id": "gm-w01-lib-tbl",
+          "nameKo": "서재 고지도·서류 열람 탁자",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Broad walnut reading table strewn with rolled estate maps, magnifying glass, and stacked books."
+        },
+        {
+          "id": "gm-w01-lib-pil",
+          "nameKo": "바닥 쌓인 오래된 가죽 양장본탑",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Teetering stacks of weathered leather-bound grimoires and parchment folios."
+        },
+        {
+          "id": "gm-w01-lib-cab",
+          "nameKo": "황동 손잡이 고문서 카드 서랍장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall narrow mahogany index-card cabinet fitted with rows of tiny brass label pulls."
+        },
+        {
+          "id": "gm-w01-lib-chr",
+          "nameKo": "회전식 가죽 서재 집무 의자",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tufted dark-burgundy leather Victorian swivel study chair on brass casters."
+        },
+        {
+          "id": "gm-w01-lib-lmp",
+          "nameKo": "서재 녹색 유리 쌍등 독서대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate brass floor reading stand crowned with twin glowing emerald glass shades."
+        }
+      ]
+    },
+    "gm01_b04": {
+      "title": "귀족 침실 사주 캐노피 침대·화장대·병풍·옷장·트렁크 (10)",
+      "items": [
+        {
+          "id": "gm-w01-bed-can",
+          "nameKo": "진홍 휘장 사주 고딕 캐노피 침대",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Opulent dark-ebony four-poster canopy bed draped in heavy crimson velvet curtains and gold tassels."
+        },
+        {
+          "id": "gm-w01-bed-van",
+          "nameKo": "삼면 거울 빅토리아 귀부인 화장대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved walnut vanity dresser with arched triple mirror, perfume atomizers, and lace runner."
+        },
+        {
+          "id": "gm-w01-bed-wdr",
+          "nameKo": "뾰족 아치 장식 대형 고딕 옷장",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Imposing double-door gothic armoire carved with trefoil tracery and iron lockplate."
+        },
+        {
+          "id": "gm-w01-bed-chs",
+          "nameKo": "침대 발치 벨벳 장식 트렁크궤",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dark leather-and-brass studded Victorian travel trunk draped with folded velvet shawl."
+        },
+        {
+          "id": "gm-w01-bed-man",
+          "nameKo": "빅토리아 검은 드레스 재단 마네킹",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Turned-wood dressmaker form fitted with a laced burgundy-and-black Victorian corset gown."
+        },
+        {
+          "id": "gm-w01-bed-crb",
+          "nameKo": "검은 레이스 고딕 아기 요람",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ornate carved dark-wood rocking cradle draped with sheer cream-and-crimson canopy."
+        },
+        {
+          "id": "gm-w01-bed-wsh",
+          "nameKo": "도자기 대야·물주전자 세면대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Marble-top mahogany washstand holding floral porcelain pitcher, washbasin, and linen towel."
+        },
+        {
+          "id": "gm-w01-bed-hgr",
+          "nameKo": "실크햇·망토 걸이 황동 옷걸이대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall turned ebony coat tree hung with Victorian top hat, opera cape, and silver-tipped cane."
+        },
+        {
+          "id": "gm-w01-bed-nst",
+          "nameKo": "촛불·회중시계 놓인 침대 협탁",
+          "w": 1,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact carved dark-oak nightstand topped with brass candlestick and open pocket watch."
+        },
+        {
+          "id": "gm-w01-bed-tub",
+          "nameKo": "황동 사자발 귀족 도자기 욕조",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Deep cream-enamel Victorian clawfoot bathtub gleaming with polished brass faucet fixtures."
+        }
+      ]
+    },
+    "gm01_b05": {
+      "title": "미술관·박제실 금장 초상화·유리 진열장·대리석 흉상·차단봉 (10)",
+      "items": [
+        {
+          "id": "gm-w01-gal-prt",
+          "nameKo": "금장 액자 백작 대형 초상화",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate gilded baroque frame painting of a pale Victorian nobleman in crimson cloak.",
+          "hang": true
+        },
+        {
+          "id": "gm-w01-gal-lnd",
+          "nameKo": "금장 액자 월광 고성 풍경화",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wide gilded gothic gallery frame depicting a misty moonlit mountain castle.",
+          "hang": true
+        },
+        {
+          "id": "gm-w01-gal-vit",
+          "nameKo": "유리 돔 황금 왕관 유물 진열대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall ebony museum display plinth protecting a jeweled antique goblet under crystal glass."
+        },
+        {
+          "id": "gm-w01-gal-bst",
+          "nameKo": "흑대리석 받침 귀족 대리석 흉상",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Pale sculpted Victorian marble bust resting atop a fluted dark-slate gallery column."
+        },
+        {
+          "id": "gm-w01-gal-eas",
+          "nameKo": "미완성 초상화 놓인 화가 이젤",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Mahogany studio easel displaying a dramatic half-painted gothic portrait with palette."
+        },
+        {
+          "id": "gm-w01-gal-st1",
+          "nameKo": "금박 벨벳 관람 차단봉 3구 열",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Row of three polished brass gallery stanchions linked by draped crimson velvet ropes."
+        },
+        {
+          "id": "gm-w01-gal-bnc",
+          "nameKo": "미술관 중앙 진홍 벨벳 관람 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Double-sided tufted burgundy velvet gallery bench on carved dark claw legs."
+        },
+        {
+          "id": "gm-w01-gal-tax",
+          "nameKo": "유리관 속 박제 검은 까마귀대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bell-jar Victorian taxidermy display showcasing a perched raven on a mossy branch."
+        },
+        {
+          "id": "gm-w01-gal-arm",
+          "nameKo": "전시용 16세기 흑강철 기사갑옷",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Museum plinth showcasing fluted blackened plate armor holding a silver-hilted rapier."
+        },
+        {
+          "id": "gm-w01-gal-urn",
+          "nameKo": "진홍·금박 대형 도자기 화병대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall crimson-and-gold enameled gallery urn standing atop a carved mahogany pedestal."
+        }
+      ]
+    },
+    "gm01_b06": {
+      "title": "음악실 그랜드 피아노·하프시코드·첼로·축음기·악보대 (10)",
+      "items": [
+        {
+          "id": "gm-w01-mus-pno",
+          "nameKo": "흑단 조각 고딕 그랜드 피아노",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Glossy ebony Victorian grand piano with propped lid, ivory keys, and glowing candelabra."
+        },
+        {
+          "id": "gm-w01-mus-hrp",
+          "nameKo": "금박 조각 귀족 대형 콘서트 하프",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall gilded Victorian concert harp strung with delicate shimmering gold strings."
+        },
+        {
+          "id": "gm-w01-mus-cel",
+          "nameKo": "마호가니 거치대 첼로와 활",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Polished mahogany cello resting on velvet-padded wooden stand beside horsehair bow."
+        },
+        {
+          "id": "gm-w01-mus-grm",
+          "nameKo": "황동 나팔 빅토리아 빈티지 축음기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved walnut cabinet gramophone topped with a large flared morning-glory brass horn."
+        },
+        {
+          "id": "gm-w01-mus-std",
+          "nameKo": "악보 펼친 연철·황동 보면대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Filigree wrought-iron music stand holding open handwritten gothic requiem sheet music."
+        },
+        {
+          "id": "gm-w01-mus-vln",
+          "nameKo": "벨벳 케이스 속 고풍 바이올린",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Small mahogany salon table holding an open crimson-lined violin case and rosin."
+        },
+        {
+          "id": "gm-w01-mus-box",
+          "nameKo": "금장 태엽 대형 오르골 상자대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Inlaid walnut Victorian cylinder music box open to reveal gleaming brass comb and gears."
+        },
+        {
+          "id": "gm-w01-mus-bnc",
+          "nameKo": "벨벳 쿠션 피아노 2인용 의자",
+          "w": 2,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Carved ebony tufted-crimson piano duet bench with turned legs."
+        },
+        {
+          "id": "gm-w01-mus-met",
+          "nameKo": "황동 추 메트로놈·악보 캐비닛",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Slender mahogany sheet-music drawer cabinet topped with a pyramid wooden metronome."
+        },
+        {
+          "id": "gm-w01-mus-org",
+          "nameKo": "응접실 소형 페달 리드 오르간",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved Victorian parlor pump organ featuring small ornamental gilded pipes and music rack."
+        }
+      ]
+    },
+    "gm01_b07": {
+      "title": "고딕 주방·와인 저장고·은식기 찬장·구리 솥·포도주 통 (10)",
+      "items": [
+        {
+          "id": "gm-w01-kit-stv",
+          "nameKo": "빅토리아 주철 대형 장작 오븐",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy riveted cast-iron manor kitchen range glowing red-orange with copper pots on top."
+        },
+        {
+          "id": "gm-w01-kit-tbl",
+          "nameKo": "고기·향신료 손질 대리석 조리대",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Thick oak-and-marble scullery prep table with cleaver, garlic braids, and iron skillet."
+        },
+        {
+          "id": "gm-w01-kit-cop",
+          "nameKo": "벽걸이 광택 구리 냄비·국자 걸이",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Forged-iron wall rack hanging graduated gleaming copper saucepans and ladles.",
+          "hang": true
+        },
+        {
+          "id": "gm-w01-kit-csk",
+          "nameKo": "거미줄 낀 지하 와인 오크통 열",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Row of massive dark iron-banded vintage wine barrels resting on cellar stone cradles."
+        },
+        {
+          "id": "gm-w01-kit-rck",
+          "nameKo": "먼지 쌓인 빈티지 포도주 병 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall wooden cellar wine rack packed with dusty dark-green and crimson-sealed bottles."
+        },
+        {
+          "id": "gm-w01-kit-shf",
+          "nameKo": "은쟁반·도자기 주방 대형 찬장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dark-wood butler's pantry cupboard stacked with crisp white plates and pewter tankards."
+        },
+        {
+          "id": "gm-w01-kit-ice",
+          "nameKo": "목재·황동 빅토리아 얼음 냉장고",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy oak manor icebox fitted with brass latch hinges and insulated double doors."
+        },
+        {
+          "id": "gm-w01-kit-snk",
+          "nameKo": "석조 싱크대·황동 펌프 개수대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Deep carved slate scullery sink fitted with a hand-cranked brass water pump."
+        },
+        {
+          "id": "gm-w01-kit-ham",
+          "nameKo": "훈제 햄·소시지 천장 건조 틀",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iron-framed pantry rack hung with cured hams, dried herbs, and braided onions."
+        },
+        {
+          "id": "gm-w01-kit-crt",
+          "nameKo": "와인·감자·밀가루 저장고 상자",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluster of manor cellar crates, flour sacks, and wax-sealed preserve crocks."
+        }
+      ]
+    },
+    "gm01_b08": {
+      "title": "귀족 온실·검은장미 분재·대리석 분수·철제 티세트 (10)",
+      "items": [
+        {
+          "id": "gm-w01-cns-tbl",
+          "nameKo": "연철·유리 온실 원형 티테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Filigree black wrought-iron conservatory table set with dark-rose vase and silver teacups."
+        },
+        {
+          "id": "gm-w01-cns-ros",
+          "nameKo": "대리석 화분 진홍·검은장미 분재",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Fluted pale-stone conservatory planter overflowing with deep crimson and midnight-ink roses."
+        },
+        {
+          "id": "gm-w01-cns-plm",
+          "nameKo": "대형 도자기 화분 빅토리아 야자",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall dark-emerald parlour kentia palm fanning feathery leaves from an ornate urn."
+        },
+        {
+          "id": "gm-w01-cns-bnk",
+          "nameKo": "온실 유리병·모종 원예 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered cedar conservatory potting bench lined with terracotta pots, shears, and rare seeds."
+        },
+        {
+          "id": "gm-w01-cns-trr",
+          "nameKo": "황동 육각 유리 테라리움 케이스",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Victorian Wardian brass-and-glass tabletop fern terrarium on carved mahogany stand."
+        },
+        {
+          "id": "gm-w01-cns-fnt",
+          "nameKo": "온실 벽면 이끼 대리석 수반분수",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved stone conservatory lion-head wall fountain trickling cool cyan water into mossy basin."
+        },
+        {
+          "id": "gm-w01-cns-cag",
+          "nameKo": "연철 고딕 첨탑 대형 새장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall black-and-brass gothic-arched conservatory aviary cage hung with ivy tendrils."
+        },
+        {
+          "id": "gm-w01-cns-bnc",
+          "nameKo": "장미 덩굴 감긴 연철 온실 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Scrollwork black wrought-iron conservatory garden bench cushioned in burgundy velvet."
+        },
+        {
+          "id": "gm-w01-cns-orc",
+          "nameKo": "희귀 보라 난초·식충식물 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Stepped wrought-iron conservatory plant stand holding exotic purple orchids and nightshade."
+        },
+        {
+          "id": "gm-w01-cns-can",
+          "nameKo": "구리 물뿌리개·원예 가위 바구니",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Polished long-spout copper watering can beside wicker basket of pruning tools."
+        }
+      ]
+    },
+    "gm01_b09": {
+      "title": "저택 복도·갑옷·괘종시계·은샹들리에 스탠드·붉은 카펫 (10)",
+      "items": [
+        {
+          "id": "gm-w01-hal-clk",
+          "nameKo": "월상 문양 대형 고딕 괘종시계",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall spire-topped ebony grandfather clock featuring golden moon-phase dial and brass pendulum."
+        },
+        {
+          "id": "gm-w01-hal-arm",
+          "nameKo": "붉은 망토 고딕 기사 판금갑옷",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Polished dark-steel gothic full plate armor standing guard with long halberd and crimson cape."
+        },
+        {
+          "id": "gm-w01-hal-cnd",
+          "nameKo": "수정 드롭 대형 플로어 샹들리에",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Towering gilded-iron hallway candelabra tree draped with sparkling glass prisms and candles."
+        },
+        {
+          "id": "gm-w01-hal-cns",
+          "nameKo": "복도 흑대리석 콘솔 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Narrow carved dark-wood hallway console topped with twin silver candlesticks and skull bowl."
+        },
+        {
+          "id": "gm-w01-hal-crp",
+          "nameKo": "황금 테두리 복도 진홍 롱카펫",
+          "w": 3,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Flat plush deep-crimson manor corridor runner carpet edged with ornate gold scrollwork.",
+          "decal": true
+        },
+        {
+          "id": "gm-w01-hal-umb",
+          "nameKo": "황동 지팡이·우산 도자기 통",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tall dark-glazed ceramic hallway umbrella stand holding silver-handled canes and black parasol."
+        },
+        {
+          "id": "gm-w01-hal-bnr",
+          "nameKo": "박쥐·장미 문양 벽걸이 벨벳 깃발",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Long vertical burgundy velvet manor crest banner embroidered with silver bat wings.",
+          "hang": true
+        },
+        {
+          "id": "gm-w01-hal-scn",
+          "nameKo": "벽걸이 박쥐날개 쌍촉 은촛대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Forged silver wall sconce shaped like spread bat wings holding twin glowing tapers.",
+          "hang": true
+        },
+        {
+          "id": "gm-w01-hal-tel",
+          "nameKo": "고딕 복도 벽면 인터폰·벨 당김줄",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tasseled crimson velvet servant bell-pull hanging beside a brass speaking tube.",
+          "hang": true
+        },
+        {
+          "id": "gm-w01-hal-bnc",
+          "nameKo": "복도 고딕 아치 등받이 대기의자",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved ebony gothic corridor hall bench upholstered in tufted burgundy damask."
+        }
+      ]
+    },
+    "gm01_b10": {
+      "title": "저택 창문·스테인드글라스·벽걸이 문장·초상화·커튼 장식 (10)",
+      "items": [
+        {
+          "id": "gm-w01-wll-stn",
+          "nameKo": "고딕 장미창 스테인드글라스 창문",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Pointed-arch gothic stained-glass window glowing in deep crimson, cobalt blue, and amber.",
+          "hang": true
+        },
+        {
+          "id": "gm-w01-wll-cur",
+          "nameKo": "진홍 벨벳 묶음 대형 저택 커튼",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall dramatic draped burgundy velvet manor window curtains tied back with gold cords.",
+          "hang": true
+        },
+        {
+          "id": "gm-w01-wll-crs",
+          "nameKo": "가문 문장 방패·교차 검 벽장식",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved wooden heraldic crest shield backed by crossed silver gothic longswords.",
+          "hang": true
+        },
+        {
+          "id": "gm-w01-wll-stg",
+          "nameKo": "검은 방패 위 거대 수사슴 뿔 박제",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dark-oak hunting trophy mount displaying sweeping antlers in gothic hall.",
+          "hang": true
+        },
+        {
+          "id": "gm-w01-wll-tap",
+          "nameKo": "고딕 기사·월광 대형 벽면 태피스트리",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Antique woven gothic wall tapestry portraying a silver knight beneath a blood moon.",
+          "hang": true
+        },
+        {
+          "id": "gm-w01-wll-win",
+          "nameKo": "달빛 스미는 뾰족 격자 고딕 창문",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall diamond-leaded lancet gothic window softly illuminated by pale blue moonlight.",
+          "hang": true
+        },
+        {
+          "id": "gm-w01-wll-clk",
+          "nameKo": "벽걸이 황동 뻐꾸기·진자 벽시계",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved dark-oak ornate wall regulator clock with hanging brass weights.",
+          "hang": true
+        },
+        {
+          "id": "gm-w01-wll-shf",
+          "nameKo": "벽걸이 해골·촛불·약병 선반",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Narrow carved dark-wood wall shelf holding dripping candles, small skull, and leather books.",
+          "hang": true
+        },
+        {
+          "id": "gm-w01-wll-key",
+          "nameKo": "집사 마스터키 진열 유리 벽함",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Velvet-backed mahogany wall cabinet displaying rows of ornate antique iron manor keys.",
+          "hang": true
+        },
+        {
+          "id": "gm-w01-wll-drp",
+          "nameKo": "문 위 장식 진홍 벨벳 아치 휘장",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Swagged crimson velvet door valance trimmed with gold fringe for gothic archways.",
+          "hang": true
+        }
+      ]
+    }
+  }
+}

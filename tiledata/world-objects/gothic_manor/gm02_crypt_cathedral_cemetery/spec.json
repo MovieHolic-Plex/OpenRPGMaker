@@ -1,0 +1,4292 @@
+{
+  "packId": "world-obj-gothic-manor-gm02",
+  "title": "고딕 저택 GM02 — 대성당·지하 납골당·공동묘지·석관·가고일·오르간 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 고딕 저택 RPG objects (대성당·지하 납골당·공동묘지·석관·가고일·오르간, 100 sprites)",
+  "description": "고딕 저택 GM02 (대성당·지하 납골당·공동묘지·석관·가고일·오르간), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "gothic_manor",
+    "고딕 저택",
+    "gm02",
+    "3/4",
+    "object-gen-v2",
+    "대성당",
+    "지하",
+    "납골당",
+    "공동묘지",
+    "석관",
+    "가고일",
+    "오르간"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/gothic-manor.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "gm-w02-cth-alt",
+      "name": "대성당 진홍 비단·은십자가 대제단",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "대성당 진홍 비단·은십자가 대제단 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Monumental carved grey-stone cathedral high altar draped in crimson cloth with silver cross and candles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "대성당 진홍 비단·은십자가 대제단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-cth-org",
+      "name": "대성당 거대 고딕 파이프 오르간",
+      "w": 5,
+      "h": 5,
+      "type": "prop",
+      "description": "대성당 거대 고딕 파이프 오르간 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Towering carved dark-oak cathedral pipe organ gleaming with ranks of silver and brass pipes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "대성당 거대 고딕 파이프 오르간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-cth-cnf",
+      "name": "격자 창 고딕 목제 고해소 부스",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "격자 창 고딕 목제 고해소 부스 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Dark carved-oak gothic confessional booth with crimson privacy curtain and latticed grille.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "격자 창 고딕 목제 고해소 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-cth-ros",
+      "name": "대성당 대형 스테인드글라스 성단벽",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "대성당 대형 스테인드글라스 성단벽 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Grand pointed-arch cathedral rose-window backdrop radiating deep ruby and sapphire light.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "대성당 대형 스테인드글라스 성단벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-cth-scr",
+      "name": "철제 성가대석 칸막이 고딕 격자",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "철제 성가대석 칸막이 고딕 격자 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Ornate wrought-iron and stone gothic choir rood screen topped with pointed finials.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "철제 성가대석 칸막이 고딕 격자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-cth-thn",
+      "name": "대주교 고딕 첨탑 주교좌",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "대주교 고딕 첨탑 주교좌 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — High-spired carved mahogany bishop's cathedra throne padded in deep crimson silk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "대주교 고딕 첨탑 주교좌"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-cth-rlq",
+      "name": "황금 성유물함 안치 석조 감실",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "황금 성유물함 안치 석조 감실 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Pointed gothic limestone tabernacle housing a glowing gilded bone reliquary casket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "황금 성유물함 안치 석조 감실"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-cth-bpt",
+      "name": "팔각 대리석 대성당 세례반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "팔각 대리석 대성당 세례반 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Carved octagonal gothic stone baptismal font brimming with shimmering silver holy water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "팔각 대리석 대성당 세례반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-cth-inc",
+      "name": "사슬 매단 대형 성당 향로 스탠드",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "사슬 매단 대형 성당 향로 스탠드 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Tall wrought-iron sanctuary stand suspending a smoking silver thurible censer.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "사슬 매단 대형 성당 향로 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-cth-bnr",
+      "name": "대성당 십자가 문양 진홍 기둥배너",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "대성당 십자가 문양 진홍 기둥배너 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Long crimson-and-silver cathedral pillar banner bearing a gothic trefoil cross.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "대성당 십자가 문양 진홍 기둥배너"
+      ],
+      "block": []
+    },
+    {
+      "id": "gm-w02-pew-lng",
+      "name": "진홍 방석 고딕 성당 긴 장의자",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "진홍 방석 고딕 성당 긴 장의자 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Long carved dark-oak gothic church pew with trefoil bench ends and crimson kneeler.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "진홍 방석 고딕 성당 긴 장의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-pew-plp",
+      "name": "계단 달린 고딕 석조·목제 설교단",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "계단 달린 고딕 석조·목제 설교단 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Elevated hexagonal carved gothic pulpit crowned with brass reading desk and candles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "계단 달린 고딕 석조·목제 설교단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-pew-fnt",
+      "name": "입구 석조 천사 성수반 기둥",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "입구 석조 천사 성수반 기둥 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Pedestal carved limestone holy-water stoup flanked by tiny sculpted angel wings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "입구 석조 천사 성수반 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-pew-vot",
+      "name": "수십 개 기도 촛불 연철 봉헌대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "수십 개 기도 촛불 연철 봉헌대 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Tiered black wrought-iron votive candle rack aglow with dozens of warm flickering tapers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "수십 개 기도 촛불 연철 봉헌대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-pew-lct",
+      "name": "독수리 날개 청동 성경 독서대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "독수리 날개 청동 성경 독서대 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Polished brass eagle lectern cradling a heavy gilded leather cathedral Bible.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "독수리 날개 청동 성경 독서대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-pew-col",
+      "name": "대성당 다발형 고딕 석조 기둥",
+      "w": 2,
+      "h": 5,
+      "type": "prop",
+      "description": "대성당 다발형 고딕 석조 기둥 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Tall clustered gothic grey-stone nave pillar with ribbed capital and iron sconce.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "대성당 다발형 고딕 석조 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-pew-off",
+      "name": "철띠 보강 성당 헌금함 기둥",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "철띠 보강 성당 헌금함 기둥 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Slotted heavy oak-and-iron cathedral alms chest padlocked onto a stone plinth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "철띠 보강 성당 헌금함 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-pew-bel",
+      "name": "성당 미사 종·촛불 준비 탁자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "성당 미사 종·촛불 준비 탁자 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Linen-draped credence table holding silver chalice, paten, cruets, and handbell.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "성당 미사 종·촛불 준비 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-pew-cnd",
+      "name": "성당 제단 대형 7지 황금 촛대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "성당 제단 대형 7지 황금 촛대 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Grand seven-branched gilded sanctuary candelabrum burning brightly.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "성당 제단 대형 7지 황금 촛대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-pew-rug",
+      "name": "성당 중앙 통로 진홍 의전 러너",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "성당 중앙 통로 진홍 의전 러너 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Flat deep-crimson woven cathedral aisle runner edged with pale silver trim.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "성당 중앙 통로 진홍 의전 러너"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "gm-w02-crp-cof",
+      "name": "진홍 벨벳 안감 뱀파이어 흑단 관",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "진홍 벨벳 안감 뱀파이어 흑단 관 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Hexagonal carved ebony gothic coffin with half-ajar lid revealing plush crimson silk lining.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "진홍 벨벳 안감 뱀파이어 흑단 관"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-crp-sar",
+      "name": "기사 조각 얹힌 고딕 석조 석관",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "기사 조각 얹힌 고딕 석조 석관 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Weathered limestone tomb sarcophagus topped with a sleeping armored knight effigy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "기사 조각 얹힌 고딕 석조 석관"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-crp-opn",
+      "name": "뚜껑 비스듬히 열린 석관과 안개",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "뚜껑 비스듬히 열린 석관과 안개 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Cracked heavy stone sarcophagus with lid shoved aside venting faint cool blue mist.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "뚜껑 비스듬히 열린 석관과 안개"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-crp-nch",
+      "name": "해골·유골함 안치 지하 납골 벽감",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "해골·유골함 안치 지하 납골 벽감 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Arched stone catacomb wall alcove holding dusty funerary urns, skulls, and melted candles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "해골·유골함 안치 지하 납골 벽감"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-crp-gat",
+      "name": "지하묘지 녹슨 연철 창살문",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "지하묘지 녹슨 연철 창살문 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Tall pointed-arch rusted wrought-iron crypt portcullis gate padlocked with heavy chain.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "지하묘지 녹슨 연철 창살문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-crp-brz",
+      "name": "지하묘지 푸른 영혼불 철제 화로",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "지하묘지 푸른 영혼불 철제 화로 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Spiked black-iron crypt brazier burning eerie pale-cyan ghostly spectral flames.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "지하묘지 푸른 영혼불 철제 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-crp-urn",
+      "name": "거미줄 낀 대리석 장례 유골 단지",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "거미줄 낀 대리석 장례 유골 단지 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Carved grey-marble funerary urn draped in delicate cobwebs and wilted black roses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "거미줄 낀 대리석 장례 유골 단지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-crp-plt",
+      "name": "석관 받침 계단식 검은 대리석단",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "석관 받침 계단식 검은 대리석단 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Tiered dark-slate crypt dais edged with four tall iron corner candlesticks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "석관 받침 계단식 검은 대리석단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-crp-dor",
+      "name": "해골 부조 지하 납골당 석문",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "해골 부조 지하 납골당 석문 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Heavy carved granite crypt vault door embossed with winged hourglass and iron rings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "해골 부조 지하 납골당 석문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-crp-lnt",
+      "name": "지하묘지 천장 쇠사슬 횃불 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "지하묘지 천장 쇠사슬 횃불 기둥 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Gnarled black-iron catacomb torch stand burning flickering amber oil flame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "지하묘지 천장 쇠사슬 횃불 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-cem-ang",
+      "name": "얼굴 가린 우는 천사 대형 석상",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "얼굴 가린 우는 천사 대형 석상 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Moss-streaked weeping stone angel monument bowing head over weathered gothic plinth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "얼굴 가린 우는 천사 대형 석상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-cem-grg",
+      "name": "날개 접은 석조 가고일 기둥상",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "날개 접은 석조 가고일 기둥상 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Crouching horned grey-stone gothic gargoyle perched menacingly atop a fluted pillar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "날개 접은 석조 가고일 기둥상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-cem-crs",
+      "name": "덩굴 감긴 대형 켈틱 십자가 묘비",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "덩굴 감긴 대형 켈틱 십자가 묘비 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Tall weathered stone ringed gothic cross headstone threaded with dark ivy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "덩굴 감긴 대형 켈틱 십자가 묘비"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-cem-obe",
+      "name": "귀족 가문 묘지 석조 오벨리스크",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "귀족 가문 묘지 석조 오벨리스크 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Mossy cracked granite cemetery obelisk standing behind tiny iron rail edging.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "귀족 가문 묘지 석조 오벨리스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-cem-mau",
+      "name": "작은 석조 가족 납골묘당 입구",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "작은 석조 가족 납골묘당 입구 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Mini vaulted limestone family mausoleum with pointed iron-barred door and stone cross.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "작은 석조 가족 납골묘당 입구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-cem-tmb",
+      "name": "이끼 낀 고딕 석조 궤짝 무덤",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼 낀 고딕 석조 궤짝 무덤 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Weathered chest-tomb monument with carved gothic panels and wilted rose bouquet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "이끼 낀 고딕 석조 궤짝 무덤"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-cem-til",
+      "name": "기울어진 낡은 묘비 3기 묶음",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "기울어진 낡은 묘비 3기 묶음 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Cluster of three crooked mossy vintage tombstones emerging from dark churchyard grass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "기울어진 낡은 묘비 3기 묶음"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-cem-rep",
+      "name": "낫 든 사신 고딕 석조 기념상",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "낫 든 사신 고딕 석조 기념상 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Hooded weathered stone grim-reaper funerary statue holding carved scythe on plinth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "낫 든 사신 고딕 석조 기념상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-cem-flw",
+      "name": "붉은 장미 놓인 새 무덤 봉분",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 장미 놓인 새 무덤 봉분 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Fresh dark-earth grave mound topped with stone cross and bright crimson rose wreath.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "붉은 장미 놓인 새 무덤 봉분"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-cem-urn",
+      "name": "천 덮인 애도의 석조 항아리비",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "천 덮인 애도의 석조 항아리비 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Classical draped mourning urn sculpture on mossy square cemetery pedestal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "천 덮인 애도의 석조 항아리비"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-grd-gat",
+      "name": "창살 첨탑 공동묘지 대형 연철문",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "창살 첨탑 공동묘지 대형 연철문 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Imposing wrought-iron gothic graveyard double gate framed by stone pillars and lanterns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "창살 첨탑 공동묘지 대형 연철문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-grd-fen",
+      "name": "뾰족 창살 고딕 연철 담장 조각",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "뾰족 창살 고딕 연철 담장 조각 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Horizontal section of spiked black wrought-iron cemetery fence set in low stone wall.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "뾰족 창살 고딕 연철 담장 조각"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-grd-lmp",
+      "name": "안개 낀 묘지 연철 가스 가로등",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "안개 낀 묘지 연철 가스 가로등 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Curved vintage Victorian wrought-iron graveyard gas lamp glowing pale blue-gold.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "안개 낀 묘지 연철 가스 가로등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-grd-shv",
+      "name": "묘지기 삽·곡괭이·랜턴 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "묘지기 삽·곡괭이·랜턴 거치대 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Mud-stained gravedigger shovel and pickaxe leaned beside an oil storm lantern and bucket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "묘지기 삽·곡괭이·랜턴 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-grd-bar",
+      "name": "흙·묘비 조각 실은 묘지기 손수레",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "흙·묘비 조각 실은 묘지기 손수레 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Weathered wooden graveyard wheelbarrow loaded with dark loam, rope, and iron spade.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "흙·묘비 조각 실은 묘지기 손수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-grd-shd",
+      "name": "묘지기 도구 보관 낡은 나무 창고",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "묘지기 도구 보관 낡은 나무 창고 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Steep-roofed weathered dark-plank cemetery tool shed hung with wreaths and lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "묘지기 도구 보관 낡은 나무 창고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-grd-bnc",
+      "name": "이끼 낀 묘지 석조 휴식 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼 낀 묘지 석조 휴식 벤치 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Cracked grey-stone curved graveyard bench dotted with fallen leaves and dark moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "이끼 낀 묘지 석조 휴식 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-grd-bel",
+      "name": "생매장 방지 묘지 안전 종 줄대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "생매장 방지 묘지 안전 종 줄대 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Eerie Victorian graveyard safety-bell post wired with taut cord into earthen turf.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "생매장 방지 묘지 안전 종 줄대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-grd-pil",
+      "name": "가고일 얹힌 묘지 모서리 돌기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "가고일 얹힌 묘지 모서리 돌기둥 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Square weathered granite fence corner pier topped with iron finial and hanging lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "가고일 얹힌 묘지 모서리 돌기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-grd-sgn",
+      "name": "안개 속 공동묘지 연철 안내판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "안개 속 공동묘지 연철 안내판 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Ornate rusted wrought-iron graveyard plaque post leaning slightly in grass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "안개 속 공동묘지 연철 안내판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-oss-wal",
+      "name": "두개골·대퇴골 쌓은 납골당 벽",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "두개골·대퇴골 쌓은 납골당 벽 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Macabre gothic ossuary wall neatly stacked with bleached human skulls and femurs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "두개골·대퇴골 쌓은 납골당 벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-oss-pil",
+      "name": "해골 장식 지하 납골당 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "해골 장식 지하 납골당 기둥 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Stone catacomb column ringed with carved and real bleached skulls beneath gothic arch.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "해골 장식 지하 납골당 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-oss-alt",
+      "name": "촛농 덮인 해골 지하 제단",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "촛농 덮인 해골 지하 제단 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Dark basalt ossuary altar piled with skulls, melted ivory wax drips, and blood chalice.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "촛농 덮인 해골 지하 제단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-oss-cag",
+      "name": "매달린 지하 감옥 철제 기벳 우리",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "매달린 지하 감옥 철제 기벳 우리 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Suspended rusted wrought-iron hanging prisoner cage dangling from thick chains.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "매달린 지하 감옥 철제 기벳 우리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-oss-chn",
+      "name": "벽면 고정 녹슨 족쇄·쇠사슬",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "벽면 고정 녹슨 족쇄·쇠사슬 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Heavy forged-iron wall shackles and dangling chains bolted into damp stone.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "벽면 고정 녹슨 족쇄·쇠사슬"
+      ],
+      "block": []
+    },
+    {
+      "id": "gm-w02-oss-bar",
+      "name": "지하 감방 철창 칸막이 조각",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "지하 감방 철창 칸막이 조각 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Heavy vertical riveted iron dungeon cell bars with locked food hatch.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "지하 감방 철창 칸막이 조각"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-oss-pil2",
+      "name": "바닥 쌓인 백골 유골 무더기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바닥 쌓인 백골 유골 무더기 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Grim pile of ancient bleached ribs, skulls, and rusted sword scraps on crypt floor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "바닥 쌓인 백골 유골 무더기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-oss-cnd",
+      "name": "해골로 만든 지하 촛대 기둥",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "해골로 만든 지하 촛대 기둥 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Macabre iron-and-bone stand topped with a skull cradling three flickering tapers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "해골로 만든 지하 촛대 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-oss-bed",
+      "name": "지하 감방 짚단·철제 침상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "지하 감방 짚단·철제 침상 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Grim rusted iron dungeon cot strewn with damp straw and a torn blanket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "지하 감방 짚단·철제 침상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-oss-grt",
+      "name": "어두운 지하 배수구 철제 격자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "어두운 지하 배수구 철제 격자 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Heavy rusted iron floor sewer grate with misty abyss below.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "어두운 지하 배수구 철제 격자"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "gm-w02-arc-fly",
+      "name": "고딕 석조 플라잉 버트레스 아치",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "고딕 석조 플라잉 버트레스 아치 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Dramatic curved grey-stone gothic flying buttress arch with carved pinnacle spire.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "고딕 석조 플라잉 버트레스 아치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-arc-spi",
+      "name": "뾰족한 고딕 성당 석조 소첨탑",
+      "w": 2,
+      "h": 5,
+      "type": "prop",
+      "description": "뾰족한 고딕 성당 석조 소첨탑 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Slender carved limestone gothic pinnacle spire studded with crocket ornaments.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "뾰족한 고딕 성당 석조 소첨탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-arc-bel",
+      "name": "청동 종 걸린 석조 아치 종탑",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "청동 종 걸린 석조 아치 종탑 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Pointed gothic stone belfry arch suspending a dark verdigris-patinated bronze bell.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "청동 종 걸린 석조 아치 종탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-arc-gtw",
+      "name": "덩굴 감긴 고딕 뾰족 석조 관문",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "덩굴 감긴 고딕 뾰족 석조 관문 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Tall pointed gothic stone archway with weathered voussoirs and iron wall torches.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "덩굴 감긴 고딕 뾰족 석조 관문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-arc-bal",
+      "name": "트레포일 조각 고딕 석조 난간",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "트레포일 조각 고딕 석조 난간 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Carved grey-stone gothic balcony parapet pierced with clover trefoil tracery.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "트레포일 조각 고딕 석조 난간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-arc-grg",
+      "name": "돌출형 가고일 빗물 배수 석상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "돌출형 가고일 빗물 배수 석상 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Elongated winged gothic stone gargoyle waterspout jutting sharply from wall cornice.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "돌출형 가고일 빗물 배수 석상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-arc-str",
+      "name": "이끼 낀 고딕 석조 계단 조각",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼 낀 고딕 석조 계단 조각 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Weathered dark-granite manor exterior steps edged with moss.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "이끼 낀 고딕 석조 계단 조각"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "gm-w02-arc-col",
+      "name": "부서진 고딕 성당 첨두 아치 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "부서진 고딕 성당 첨두 아치 기둥 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Cracked grey limestone pillar topped with broken pointed vault rib springers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "부서진 고딕 성당 첨두 아치 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-arc-win",
+      "name": "석조 트레이서리 빈 고딕 창틀",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "석조 트레이서리 빈 고딕 창틀 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Carved grey-stone gothic lancet window tracery standing open to misty air.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "석조 트레이서리 빈 고딕 창틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-arc-lan",
+      "name": "성벽 돌출 연철·유리 고딕 랜턴",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "성벽 돌출 연철·유리 고딕 랜턴 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Ornate gothic iron bracket lamp hung on stone pier glowing warm amber.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "성벽 돌출 연철·유리 고딕 랜턴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-arm-swd",
+      "name": "은검·성창 고딕 무기 거치대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "은검·성창 고딕 무기 거치대 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Carved ebony gothic weapon rack holding gleaming silver longswords and ornate halberds.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "은검·성창 고딕 무기 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-arm-shd",
+      "name": "십자가 문양 성기사 방패 진열대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "십자가 문양 성기사 방패 진열대 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Iron-and-oak stand displaying three dark-steel gothic kite shields inlaid with silver crosses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "십자가 문양 성기사 방패 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-arm-hly",
+      "name": "성수병·은십자가 사냥꾼 보관함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "성수병·은십자가 사냥꾼 보관함 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Open velvet-lined walnut hunter chest packed with glowing cyan holy-water vials and crosses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "성수병·은십자가 사냥꾼 보관함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-arm-xbo",
+      "name": "연발 은화살 뱀파이어 사냥 석궁대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "연발 은화살 뱀파이어 사냥 석궁대 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Dark-wood armory stand cradling a heavy brass-geared gothic repeating crossbow and bolts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "연발 은화살 뱀파이어 사냥 석궁대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-arm-stk",
+      "name": "물푸레나무 말뚝·망치 무기함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "물푸레나무 말뚝·망치 무기함 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Iron-bound crate filled with sharpened ash vampire stakes, mallets, and silver chains.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "물푸레나무 말뚝·망치 무기함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-arm-whp",
+      "name": "성수 축복 은사슬 채찍 거치대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "성수 축복 은사슬 채찍 거치대 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Gothic wall-frame pedestal displaying a coiled gleaming silver chain-whip.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "성수 축복 은사슬 채찍 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-arm-can",
+      "name": "은탄 포격 고딕 성벽 청동포",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "은탄 포격 고딕 성벽 청동포 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Heavy dark-iron gothic fortress cannon mounted on riveted oak carriage beside silver cannonballs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "은탄 포격 고딕 성벽 청동포"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-arm-bnr",
+      "name": "은십자가 성기사단 흑적 군기대",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "은십자가 성기사단 흑적 군기대 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Tall iron pike pole flying a tattered black-and-crimson gothic knight order banner.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "은십자가 성기사단 흑적 군기대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-arm-man",
+      "name": "사냥꾼 코트·모자 장비 마네킹",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "사냥꾼 코트·모자 장비 마네킹 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Wooden valet stand dressed in dark leather gothic hunter trenchcoat, tricorn hat, and bandolier.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "사냥꾼 코트·모자 장비 마네킹"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-arm-grl",
+      "name": "마늘·은탄·성유물 매단 사냥대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마늘·은탄·성유물 매단 사냥대 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Oak armory table strewn with braided garlic, silver pistol, silver bullets, and prayer book.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "마늘·은탄·성유물 매단 사냥대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-rui-brg",
+      "name": "이끼 낀 고딕 아치 석조 작은다리",
+      "w": 5,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼 낀 고딕 아치 석조 작은다리 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Weathered arched grey-stone gothic garden bridge draped with dark ivy and tiny lanterns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "이끼 낀 고딕 아치 석조 작은다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-rui-arc",
+      "name": "덩굴 감긴 무너진 대성당 아치",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "덩굴 감긴 무너진 대성당 아치 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Half-collapsed gothic cathedral stone archway overgrown with dark roses and emerald moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "덩굴 감긴 무너진 대성당 아치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-rui-pnd",
+      "name": "달빛 비치는 어두운 연못 수반",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "달빛 비치는 어두운 연못 수반 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Cracked octagonal gothic garden pond holding dark ink-blue water and pale water lilies.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "달빛 비치는 어두운 연못 수반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-rui-ang",
+      "name": "날개 부러진 쓰러진 석상 잔해",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "날개 부러진 쓰러진 석상 잔해 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Toppled moss-covered broken gothic angel sculpture resting amid weeds.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "날개 부러진 쓰러진 석상 잔해"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-rui-wal",
+      "name": "부서진 고딕 석벽·연철 창살 잔해",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "부서진 고딕 석벽·연철 창살 잔해 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Crumbling dark stone estate wall segment with bent rusted iron railings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "부서진 고딕 석벽·연철 창살 잔해"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-rui-fnt",
+      "name": "물 마른 이끼 낀 가고일 분수폐허",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "물 마른 이끼 낀 가고일 분수폐허 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Dry cracked gothic gargoyle courtyard fountain filled with dead leaves and moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "물 마른 이끼 낀 가고일 분수폐허"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-rui-wel",
+      "name": "철제 아치 덮인 낡은 저택 돌우물",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "철제 아치 덮인 낡은 저택 돌우물 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Mossy circular stone manor well topped with scrolled black wrought-iron bucket arch.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "철제 아치 덮인 낡은 저택 돌우물"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-rui-rub",
+      "name": "깨진 스테인드글라스·석재 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "깨진 스테인드글라스·석재 더미 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Rubble heap of tumbled carved gothic stonework glinting with colored glass shards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "깨진 스테인드글라스·석재 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-rui-col",
+      "name": "부러진 고딕 다발 기둥 토막",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "부러진 고딕 다발 기둥 토막 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Snapped grey-stone gothic pillar stump wrapped in creeping ivy tendrils.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "부러진 고딕 다발 기둥 토막"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w02-rui-pit",
+      "name": "어두운 지하실 무너진 함몰 구멍",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "어두운 지하실 무너진 함몰 구멍 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Ragged stone floor collapse revealing pitch-dark catacomb stairs beneath.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "어두운 지하실 무너진 함몰 구멍"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "gm-w02-dec-fog",
+      "name": "바닥 깔리는 푸른 묘지 안개 패치",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "바닥 깔리는 푸른 묘지 안개 패치 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Flat wispy pale-blue-grey graveyard mist drifting softly across dark cobblestones.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "바닥 깔리는 푸른 묘지 안개 패치"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "gm-w02-dec-ptl",
+      "name": "바닥 흩어진 진홍 장미 꽃잎들",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바닥 흩어진 진홍 장미 꽃잎들 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Dramatic flat scatter of deep crimson gothic rose petals over pale stone.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "바닥 흩어진 진홍 장미 꽃잎들"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "gm-w02-dec-crk",
+      "name": "이끼·잡초 자란 깨진 고딕 석판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼·잡초 자란 깨진 고딕 석판 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Fractured dark churchyard flagstone pavers edged with moss.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "이끼·잡초 자란 깨진 고딕 석판"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "gm-w02-dec-bld",
+      "name": "석판 위 짙은 붉은 포도주·혈흔",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "석판 위 짙은 붉은 포도주·혈흔 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Dark crimson wine or blood splatter pooled smoothly across stone.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "석판 위 짙은 붉은 포도주·혈흔"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "gm-w02-dec-cnd",
+      "name": "바닥 녹아내린 촛농·작은 촛불군",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바닥 녹아내린 촛농·작은 촛불군 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Flat cluster of melted ivory wax puddles and tiny burning vigil stubs.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "바닥 녹아내린 촛농·작은 촛불군"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "gm-w02-dec-fth",
+      "name": "떨어진 검은 까마귀 깃털 산포",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "떨어진 검은 까마귀 깃털 산포 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Scattered glossy dark-navy raven feathers lying flat on gravel.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "떨어진 검은 까마귀 깃털 산포"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "gm-w02-dec-lvs",
+      "name": "젖은 낙엽·마른 가지 묘지 바닥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "젖은 낙엽·마른 가지 묘지 바닥 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Damp autumn-brown and rust-red dead leaves scattered over stones.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "젖은 낙엽·마른 가지 묘지 바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "gm-w02-dec-grv",
+      "name": "평면 매립 교회 바닥 석조 묘비판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "평면 매립 교회 바닥 석조 묘비판 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Flat engraved medieval church floor ledger tomb slab with worn brass inlay.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "평면 매립 교회 바닥 석조 묘비판"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "gm-w02-dec-web",
+      "name": "모서리 늘어진 고딕 거미줄 데칼",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "모서리 늘어진 고딕 거미줄 데칼 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Delicate pale-grey concentric cobweb stretching across dark floor corner.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "모서리 늘어진 고딕 거미줄 데칼"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "gm-w02-dec-pdl",
+      "name": "달빛 비치는 빗물 고인 웅덩이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "달빛 비치는 빗물 고인 웅덩이 (고딕 저택 · 대성당·지하 납골당·공동묘지·석관·가고일·오르간) — Reflective nocturnal rainwater puddle mirroring pale blue moonlight.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm02_crypt_cathedral_cemetery",
+        "대성당",
+        "지하",
+        "납골당",
+        "공동묘지",
+        "석관",
+        "가고일",
+        "오르간",
+        "달빛 비치는 빗물 고인 웅덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}
