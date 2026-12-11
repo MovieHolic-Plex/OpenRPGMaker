@@ -67,10 +67,14 @@ python3 scripts/content/fable-dna/fable_dna_gate.py
 ### 검증 및 다중 바이옴 굽기
 ```bash
 # 19종 규격·DNA 수치 일괄 검증
-python3 scripts/content/fable-dna/bake_sheer_biomes.py --check --biome gerudo --dir tiledata/fable-dna-gerudo/sheer
+python3 scripts/content/fable-dna/bake_sheer_biomes.py --check --dir tiledata/fable-dna-gerudo/sheer
 
-# dev/실전 렌더 검수 및 biomes[style] 반영 (원본 sheer 보존, object-gate 정책 준수)
-python3 scripts/content/fable-dna/bake_sheer_biomes.py --bake-dev --biome sheer-gerudo --dir tiledata/fable-dna-gerudo/sheer
+# dev 프리뷰 번들 생성 (/tmp/fable-dna-sheer-gerudo.json) 및 실엔진 렌더 검수
+python3 scripts/content/fable-dna/bake_sheer_biomes.py --bake-biome sheer-gerudo --dev --dir tiledata/fable-dna-gerudo/sheer
+npx tsx scripts/content/fable-dna/render_sheer_showcase.mts sheer-gerudo /tmp/fable-dna-sheer-gerudo.json /tmp/sheer-gerudo-preview.png
+
+# object-gate 승인/면제 후 정식 biomes[style] 번들 굽기 (원본 sheer 보존)
+python3 scripts/content/fable-dna/bake_sheer_biomes.py --bake-biome sheer-gerudo --dir tiledata/fable-dna-gerudo/sheer
 ```
 
 ## 시각 검수 의무 (필수)

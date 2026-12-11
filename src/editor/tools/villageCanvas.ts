@@ -1203,6 +1203,14 @@ class CanvasLayerComposer {
     }
   }
 
+  clearCell(idx: number): void {
+    this.stacks.delete(idx);
+    this.solidFoot.delete(idx);
+    this.nonFoliageUpper.delete(idx);
+    this.map.upperTiles[idx] = -1;
+    if (this.map.upperOverlayTiles) this.map.upperOverlayTiles[idx] = -1;
+  }
+
   flush(): { layeredCells: number; threeDeepCells: number } {
     let layeredCells = 0;
     let threeDeepCells = 0;
@@ -4046,12 +4054,16 @@ function paintPlateauTopMaterials(
   const W = map.width;
   const H = map.height;
   const isWF = ts.id === "wild_frontier" && ts.count >= 350;
+  const cliffSpec = !isWF ? resolveFlatCliffSpec(ts, "outdoor") : null;
+  if (!isWF && (!cliffSpec || !cliffSpec.hasDedicatedCliffSpec)) return;
   for (const pp of prepared) {
     let mat = pp.spec.topMaterial?.trim();
     // Auto-fill biome top surface when explicit plateau.style has a matching defaultTopMaterial
     if (!mat && isWF && pp.spec.style?.trim()) {
       const { family } = resolveWildFrontierCliffFamily(pp.spec.style, undefined, baseMaterial);
       if (family.defaultTopMaterial) mat = family.defaultTopMaterial;
+    } else if (!mat && cliffSpec && cliffSpec.plateauTile !== cliffSpec.groundTile && cliffSpec.plateauTile >= 0) {
+      mat = `tile:${cliffSpec.plateauTile}`;
     }
     if (!mat) continue;
     const cells: { x: number; y: number }[] = [];
@@ -4185,7 +4197,7 @@ function stampPlateaus(
           } else if (isWF) {
             map.lowerTiles[idx] = (y % 4) * 4 + (x % 4) + 1;
           }
-          map.upperTiles[idx] = -1;
+          composer.clearCell(idx);
           stairProtectedCells.add(idx);
           continue;
         }
@@ -4202,7 +4214,7 @@ function stampPlateaus(
           else if (eOut) rimTid = wfFam.rimE;
           if (rimTid >= 0) {
             map.lowerTiles[idx] = rimTid;
-            map.upperTiles[idx] = -1;
+            composer.clearCell(idx);
             cliffProtectedCells.add(idx);
           }
         } else if (cliffSpec) {
@@ -4354,6 +4366,18 @@ function stampPlateaus(
       for (const { x: wx, yEdge, animated } of wfCols) {
         const y1 = yEdge + 1;
         const wfW = animated && wfAnimWaterfall ? wfAnimWaterfall.width : 1;
+        const wfH = animated && wfAnimWaterfall ? wfAnimWaterfall.height : 3;
+        let overlapsStair = false;
+        for (let cy = Math.max(0, yEdge); cy < Math.min(H, y1 + wfH); cy++) {
+          for (let cx = Math.max(0, wx); cx < Math.min(W, wx + wfW); cx++) {
+            if (stairProtectedCells.has(cy * W + cx)) { overlapsStair = true; break; }
+          }
+          if (overlapsStair) break;
+        }
+        if (overlapsStair) {
+          warnings.push(`plateau waterfall at x=${wx} skipped: overlaps stair footprint`);
+          continue;
+        }
         // Ensure visible source water directly above waterfall lip (no dry-grass/dry-stone waterfalls!)
         let hasUpperSource = false;
         for (let sy = Math.max(0, yEdge - 2); sy <= yEdge; sy++) {
@@ -4385,7 +4409,10 @@ function stampPlateaus(
         paintWaterCells(lowerWaterPts);
 
         if (animated && wfAnimWaterfall && wx + wfAnimWaterfall.width <= W && y1 + wfAnimWaterfall.height <= H) {
+          const rect = { x: wx, y: y1, w: wfAnimWaterfall.width, h: wfAnimWaterfall.height };
+          const before = structureRectFitsMap(rect, map) ? captureStructureTiles(map, rect) : undefined;
           composer.stamp(wfAnimWaterfall, wx, y1);
+          if (before) pendingPlacements.push({ kitId: wfAnimWaterfall.id, rect, before, label: "절벽 폭포" });
           for (let dy = 0; dy < wfAnimWaterfall.height; dy++) {
             for (let dx = 0; dx < wfAnimWaterfall.width; dx++) {
               cliffProtectedCells.add((y1 + dy) * W + (wx + dx));
@@ -4393,13 +4420,14 @@ function stampPlateaus(
           }
           featureCount += 1;
         } else if (y1 + 2 < H) {
-          map.lowerTiles[y1 * W + wx] = 337;
-          map.lowerTiles[(y1 + 1) * W + wx] = 338;
-          map.upperTiles[y1 * W + wx] = -1;
-          map.upperTiles[(y1 + 1) * W + wx] = -1;
-          map.upperTiles[(y1 + 2) * W + wx] = 339;
           const rect = { x: wx, y: y1, w: 1, h: 3 };
           const before = structureRectFitsMap(rect, map) ? captureStructureTiles(map, rect) : undefined;
+          map.lowerTiles[y1 * W + wx] = 337;
+          map.lowerTiles[(y1 + 1) * W + wx] = 338;
+          composer.clearCell(y1 * W + wx);
+          composer.clearCell((y1 + 1) * W + wx);
+          composer.clearCell((y1 + 2) * W + wx);
+          map.upperTiles[(y1 + 2) * W + wx] = 339;
           if (before) pendingPlacements.push({ kitId: "wf-cliff-waterfall", rect, before, label: "절벽 폭포" });
           cliffProtectedCells.add(y1 * W + wx);
           cliffProtectedCells.add((y1 + 1) * W + wx);

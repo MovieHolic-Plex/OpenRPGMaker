@@ -164,7 +164,7 @@ def check_sheer(sheer_dir: Path) -> bool:
     specs = {
         "face-96-a": (64, 96, True),
         "face-96-b": (64, 96, True),
-        "stairs-1":  (32, 96, False),
+        "stairs-1":  (32, 80, False),
     }
     all_ok = True
     print(f"=== Fable-DNA 64x96 Sheer Cliff Gate ({sheer_dir}) ===")
