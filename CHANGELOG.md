@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.589.0 — 2026-12-11
+
+### 주요 변경
+
+- **cyberpunk-city** — add 300 3/4 objects CP01-CP03 via object-gen-v2 (283 -> 583) (#5880) (`d4170da`)
+
+### 기능
+
+- **cyberpunk-city** — add 300 3/4 objects CP01-CP03 via object-gen-v2 (283 -> 583) (#5880) (`d4170da`)
+
 ## 0.588.0 — 2026-12-11
 
 ### 주요 변경
