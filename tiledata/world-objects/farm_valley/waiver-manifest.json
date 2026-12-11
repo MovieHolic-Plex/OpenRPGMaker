@@ -1,0 +1,1805 @@
+{
+  "note": "object-gate owner-waive manifest for owner-world-obj-farm-valley-fm01-fm03-2026-12-11 (300 Carbon Medium 1-pass farm_valley sprites).",
+  "items": [
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b01/pieces/fm-w01-crp-cabbage.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-crp-cabbage"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b01/pieces/fm-w01-crp-carrot.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-crp-carrot"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b01/pieces/fm-w01-crp-radish.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-crp-radish"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b01/pieces/fm-w01-crp-melon.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-crp-melon"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b01/pieces/fm-w01-crp-pepper.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-crp-pepper"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b01/pieces/fm-w01-crp-eggplt.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-crp-eggplt"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b01/pieces/fm-w01-crp-beans.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-crp-beans"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b01/pieces/fm-w01-crp-potato.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-crp-potato"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b01/pieces/fm-w01-crp-onion.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-crp-onion"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b01/pieces/fm-w01-crp-sprout.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-crp-sprout"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b02/pieces/fm-w01-flw-tulip.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-flw-tulip"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b02/pieces/fm-w01-flw-lavend.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-flw-lavend"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b02/pieces/fm-w01-flw-rose.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-flw-rose"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b02/pieces/fm-w01-flw-hydran.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-flw-hydran"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b02/pieces/fm-w01-flw-herb.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-flw-herb"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b02/pieces/fm-w01-flw-rice.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-flw-rice"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b02/pieces/fm-w01-flw-barley.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-flw-barley"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b02/pieces/fm-w01-flw-turnip.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-flw-turnip"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b02/pieces/fm-w01-flw-berry.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-flw-berry"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b02/pieces/fm-w01-flw-petal.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-flw-petal"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b03/pieces/fm-w01-orc-orange.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-orc-orange"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b03/pieces/fm-w01-orc-cherry.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-orc-cherry"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b03/pieces/fm-w01-orc-pear.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-orc-pear"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b03/pieces/fm-w01-orc-fig.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-orc-fig"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b03/pieces/fm-w01-orc-vine-r.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-orc-vine-r"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b03/pieces/fm-w01-orc-ladder.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-orc-ladder"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b03/pieces/fm-w01-orc-crate-a.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-orc-crate-a"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b03/pieces/fm-w01-orc-crate-p.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-orc-crate-p"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b03/pieces/fm-w01-orc-press.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-orc-press"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b03/pieces/fm-w01-orc-fall-dc.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-orc-fall-dc"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b04/pieces/fm-w01-gh-bench.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-gh-bench"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b04/pieces/fm-w01-gh-shelf.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-gh-shelf"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b04/pieces/fm-w01-gh-coldfr.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-gh-coldfr"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b04/pieces/fm-w01-gh-orchids.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-gh-orchids"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b04/pieces/fm-w01-gh-hang-r.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-gh-hang-r"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b04/pieces/fm-w01-gh-pots.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-gh-pots"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b04/pieces/fm-w01-gh-hose.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-gh-hose"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b04/pieces/fm-w01-gh-heater.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-gh-heater"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b04/pieces/fm-w01-gh-florist.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-gh-florist"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b04/pieces/fm-w01-gh-water-dc.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-gh-water-dc"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b05/pieces/fm-w01-eq-tractor.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-eq-tractor"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b05/pieces/fm-w01-eq-trailer.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-eq-trailer"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b05/pieces/fm-w01-eq-rack.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-eq-rack"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b05/pieces/fm-w01-eq-compost.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-eq-compost"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b05/pieces/fm-w01-eq-barrel.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-eq-barrel"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b05/pieces/fm-w01-eq-pump.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-eq-pump"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b05/pieces/fm-w01-eq-canal.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-eq-canal"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b05/pieces/fm-w01-eq-fertil.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-eq-fertil"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b05/pieces/fm-w01-eq-scare.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-eq-scare"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b05/pieces/fm-w01-eq-rut-dc.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-eq-rut-dc"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b06/pieces/fm-w01-lv-cow-st.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-lv-cow-st"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b06/pieces/fm-w01-lv-milk-cn.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-lv-milk-cn"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b06/pieces/fm-w01-lv-pig-tr.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-lv-pig-tr"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b06/pieces/fm-w01-lv-sheep-p.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-lv-sheep-p"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b06/pieces/fm-w01-lv-nest-bx.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-lv-nest-bx"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b06/pieces/fm-w01-lv-horse-s.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-lv-horse-s"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b06/pieces/fm-w01-lv-water-t.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-lv-water-t"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b06/pieces/fm-w01-lv-bale-sq.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-lv-bale-sq"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b06/pieces/fm-w01-lv-duck-hs.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-lv-duck-hs"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b06/pieces/fm-w01-lv-hay-dc.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-lv-hay-dc"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b07/pieces/fm-w01-art-hive.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-art-hive"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b07/pieces/fm-w01-art-honey.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-art-honey"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b07/pieces/fm-w01-art-cheese.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-art-cheese"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b07/pieces/fm-w01-art-oven.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-art-oven"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b07/pieces/fm-w01-art-bread.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-art-bread"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b07/pieces/fm-w01-art-wine-r.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-art-wine-r"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b07/pieces/fm-w01-art-bottle.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-art-bottle"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b07/pieces/fm-w01-art-jam.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-art-jam"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b07/pieces/fm-w01-art-mill.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-art-mill"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b07/pieces/fm-w01-art-flour.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-art-flour"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b08/pieces/fm-w01-mkt-stall-a.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-mkt-stall-a"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b08/pieces/fm-w01-mkt-stall-b.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-mkt-stall-b"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b08/pieces/fm-w01-mkt-stall-c.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-mkt-stall-c"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b08/pieces/fm-w01-mkt-sign.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-mkt-sign"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b08/pieces/fm-w01-mkt-bunt.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-mkt-bunt"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b08/pieces/fm-w01-mkt-stage.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-mkt-stage"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b08/pieces/fm-w01-mkt-pumpk.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-mkt-pumpk"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b08/pieces/fm-w01-mkt-bench.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-mkt-bench"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b08/pieces/fm-w01-mkt-lamp.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-mkt-lamp"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b08/pieces/fm-w01-mkt-scale.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-mkt-scale"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b09/pieces/fm-w01-hom-stove.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-hom-stove"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b09/pieces/fm-w01-hom-table.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-hom-table"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b09/pieces/fm-w01-hom-cupbd.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-hom-cupbd"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b09/pieces/fm-w01-hom-sink.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-hom-sink"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b09/pieces/fm-w01-hom-sofa.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-hom-sofa"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b09/pieces/fm-w01-hom-hearth.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-hom-hearth"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b09/pieces/fm-w01-hom-bed.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-hom-bed"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b09/pieces/fm-w01-hom-rocker.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-hom-rocker"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b09/pieces/fm-w01-hom-pantry.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-hom-pantry"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b09/pieces/fm-w01-hom-rug-dc.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-hom-rug-dc"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b10/pieces/fm-w01-nat-pier.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-nat-pier"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b10/pieces/fm-w01-nat-boat.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-nat-boat"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b10/pieces/fm-w01-nat-picnic.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-nat-picnic"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b10/pieces/fm-w01-nat-tent.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-nat-tent"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b10/pieces/fm-w01-nat-fire.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-nat-fire"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b10/pieces/fm-w01-nat-sign.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-nat-sign"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b10/pieces/fm-w01-nat-swing.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-nat-swing"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b10/pieces/fm-w01-nat-mush.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-nat-mush"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b10/pieces/fm-w01-nat-bridge.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-nat-bridge"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/fm01_b10/pieces/fm-w01-nat-log.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm01_crops_orchard_greenhouse/fm-w01-nat-log"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b01/pieces/fm-w02-shp-seed-rk.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-shp-seed-rk"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b01/pieces/fm-w02-shp-cnt.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-shp-cnt"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b01/pieces/fm-w02-shp-barrel.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-shp-barrel"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b01/pieces/fm-w02-shp-shelf.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-shp-shelf"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b01/pieces/fm-w02-shp-veggie.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-shp-veggie"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b01/pieces/fm-w02-shp-sign.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-shp-sign"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b01/pieces/fm-w02-shp-basket.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-shp-basket"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b01/pieces/fm-w02-shp-icebox.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-shp-icebox"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b01/pieces/fm-w02-shp-mail.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-shp-mail"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b01/pieces/fm-w02-shp-mat-dc.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-shp-mat-dc"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b02/pieces/fm-w02-bak-case.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-bak-case"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b02/pieces/fm-w02-bak-rack.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-bak-rack"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b02/pieces/fm-w02-bak-knead.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-bak-knead"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b02/pieces/fm-w02-bak-cafe-t.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-bak-cafe-t"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b02/pieces/fm-w02-bak-espr.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-bak-espr"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b02/pieces/fm-w02-bak-menu.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-bak-menu"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b02/pieces/fm-w02-bak-cake.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-bak-cake"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b02/pieces/fm-w02-bak-tea.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-bak-tea"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b02/pieces/fm-w02-bak-chair.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-bak-chair"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b02/pieces/fm-w02-bak-crumb.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-bak-crumb"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b03/pieces/fm-w02-crf-saw.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-crf-saw"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b03/pieces/fm-w02-crf-lumber.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-crf-lumber"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b03/pieces/fm-w02-crf-forge.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-crf-forge"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b03/pieces/fm-w02-crf-anvil.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-crf-anvil"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b03/pieces/fm-w02-crf-quench.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-crf-quench"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b03/pieces/fm-w02-crf-wheel.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-crf-wheel"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b03/pieces/fm-w02-crf-kiln.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-crf-kiln"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b03/pieces/fm-w02-crf-pot-sh.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-crf-pot-sh"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b03/pieces/fm-w02-crf-loom.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-crf-loom"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b03/pieces/fm-w02-crf-shav-dc.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-crf-shav-dc"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b04/pieces/fm-w02-tav-bar.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-tav-bar"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b04/pieces/fm-w02-tav-shelf.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-tav-shelf"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b04/pieces/fm-w02-tav-table.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-tav-table"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b04/pieces/fm-w02-tav-piano.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-tav-piano"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b04/pieces/fm-w02-tav-dart.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-tav-dart"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b04/pieces/fm-w02-tav-desk.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-tav-desk"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b04/pieces/fm-w02-tav-book.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-tav-book"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b04/pieces/fm-w02-tav-board.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-tav-board"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b04/pieces/fm-w02-tav-soup.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-tav-soup"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b04/pieces/fm-w02-tav-keg.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-tav-keg"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b05/pieces/fm-w02-trn-bus.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-trn-bus"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b05/pieces/fm-w02-trn-truck.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-trn-truck"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b05/pieces/fm-w02-trn-bike.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-trn-bike"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b05/pieces/fm-w02-trn-post.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-trn-post"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b05/pieces/fm-w02-trn-bench.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-trn-bench"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b05/pieces/fm-w02-trn-clock.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-trn-clock"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b05/pieces/fm-w02-trn-crate.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-trn-crate"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b05/pieces/fm-w02-trn-cart.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-trn-cart"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b05/pieces/fm-w02-trn-sign.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-trn-sign"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b05/pieces/fm-w02-trn-grv-dc.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-trn-grv-dc"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b06/pieces/fm-w02-mil-wheel.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-mil-wheel"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b06/pieces/fm-w02-mil-hopper.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-mil-hopper"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b06/pieces/fm-w02-mil-sack.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-mil-sack"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b06/pieces/fm-w02-mil-bridge.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-mil-bridge"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b06/pieces/fm-w02-mil-dam.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-mil-dam"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b06/pieces/fm-w02-mil-stone.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-mil-stone"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b06/pieces/fm-w02-mil-wall.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-mil-wall"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b06/pieces/fm-w02-mil-wall-v.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-mil-wall-v"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b06/pieces/fm-w02-mil-gate.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-mil-gate"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b06/pieces/fm-w02-mil-step-dc.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-mil-step-dc"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b07/pieces/fm-w02-sea-maypole.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-sea-maypole"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b07/pieces/fm-w02-sea-pool.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-sea-pool"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b07/pieces/fm-w02-sea-hammock.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-sea-hammock"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b07/pieces/fm-w02-sea-maple.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-sea-maple"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b07/pieces/fm-w02-sea-cider.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-sea-cider"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b07/pieces/fm-w02-sea-snowm.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-sea-snowm"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b07/pieces/fm-w02-sea-sled.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-sea-sled"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b07/pieces/fm-w02-sea-pine.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-sea-pine"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b07/pieces/fm-w02-sea-leaf-dc.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-sea-leaf-dc"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b07/pieces/fm-w02-sea-snow-dc.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-sea-snow-dc"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b08/pieces/fm-w02-pet-cat-hs.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-pet-cat-hs"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b08/pieces/fm-w02-pet-bird-hs.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-pet-bird-hs"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b08/pieces/fm-w02-pet-rabbit.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-pet-rabbit"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b08/pieces/fm-w02-pet-pond.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-pet-pond"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b08/pieces/fm-w02-pet-wash.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-pet-wash"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b08/pieces/fm-w02-pet-line.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-pet-line"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b08/pieces/fm-w02-pet-tire.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-pet-tire"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b08/pieces/fm-w02-pet-sandbox.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-pet-sandbox"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b08/pieces/fm-w02-pet-bench.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-pet-bench"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b08/pieces/fm-w02-pet-paw-dc.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-pet-paw-dc"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b09/pieces/fm-w02-edu-desk.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-edu-desk"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b09/pieces/fm-w02-edu-board.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-edu-board"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b09/pieces/fm-w02-edu-globe.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-edu-globe"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b09/pieces/fm-w02-edu-fossil.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-edu-fossil"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b09/pieces/fm-w02-edu-bug.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-edu-bug"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b09/pieces/fm-w02-edu-fish.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-edu-fish"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b09/pieces/fm-w02-edu-bell.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-edu-bell"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b09/pieces/fm-w02-edu-shelf.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-edu-shelf"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b09/pieces/fm-w02-edu-easel.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-edu-easel"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b09/pieces/fm-w02-edu-chalk.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-edu-chalk"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b10/pieces/fm-w02-pat-pergola.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-pat-pergola"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b10/pieces/fm-w02-pat-bbq.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-pat-bbq"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b10/pieces/fm-w02-pat-firepit.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-pat-firepit"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b10/pieces/fm-w02-pat-fnt.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-pat-fnt"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b10/pieces/fm-w02-pat-arch.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-pat-arch"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b10/pieces/fm-w02-pat-planter.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-pat-planter"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b10/pieces/fm-w02-pat-lamp.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-pat-lamp"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b10/pieces/fm-w02-pat-table.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-pat-table"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b10/pieces/fm-w02-pat-cart.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-pat-cart"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/fm02_b10/pieces/fm-w02-pat-brick.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm02_village_shops_craft/fm-w02-pat-brick"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b01/pieces/fm-w03-min-cart.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-min-cart"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b01/pieces/fm-w03-min-ore-cu.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-min-ore-cu"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b01/pieces/fm-w03-min-ore-au.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-min-ore-au"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b01/pieces/fm-w03-min-beam.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-min-beam"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b01/pieces/fm-w03-min-furn.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-min-furn"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b01/pieces/fm-w03-min-crates.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-min-crates"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b01/pieces/fm-w03-min-gem.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-min-gem"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b01/pieces/fm-w03-min-lift.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-min-lift"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b01/pieces/fm-w03-min-sign.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-min-sign"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b01/pieces/fm-w03-min-rail-dc.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-min-rail-dc"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b02/pieces/fm-w03-for-pine.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-for-pine"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b02/pieces/fm-w03-for-oak.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-for-oak"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b02/pieces/fm-w03-for-birch.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-for-birch"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b02/pieces/fm-w03-for-logpile.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-for-logpile"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b02/pieces/fm-w03-for-stump.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-for-stump"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b02/pieces/fm-w03-for-sawhrse.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-for-sawhrse"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b02/pieces/fm-w03-for-maple-s.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-for-maple-s"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b02/pieces/fm-w03-for-berry.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-for-berry"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b02/pieces/fm-w03-for-fern.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-for-fern"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b02/pieces/fm-w03-for-moss-dc.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-for-moss-dc"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b03/pieces/fm-w03-hrb-boat.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-hrb-boat"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b03/pieces/fm-w03-hrb-stall.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-hrb-stall"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b03/pieces/fm-w03-hrb-net.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-hrb-net"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b03/pieces/fm-w03-hrb-trap.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-hrb-trap"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b03/pieces/fm-w03-hrb-bollard.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-hrb-bollard"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b03/pieces/fm-w03-hrb-crate.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-hrb-crate"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b03/pieces/fm-w03-hrb-anchor.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-hrb-anchor"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b03/pieces/fm-w03-hrb-lamp.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-hrb-lamp"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b03/pieces/fm-w03-hrb-buoy.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-hrb-buoy"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b03/pieces/fm-w03-hrb-shell.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-hrb-shell"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b04/pieces/fm-w03-rnc-wagon.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-rnc-wagon"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b04/pieces/fm-w03-rnc-gate.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-rnc-gate"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b04/pieces/fm-w03-rnc-jump.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-rnc-jump"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b04/pieces/fm-w03-rnc-post.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-rnc-post"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b04/pieces/fm-w03-rnc-shed.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-rnc-shed"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b04/pieces/fm-w03-rnc-bell.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-rnc-bell"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b04/pieces/fm-w03-rnc-wind.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-rnc-wind"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b04/pieces/fm-w03-rnc-brand.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-rnc-brand"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b04/pieces/fm-w03-rnc-trough.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-rnc-trough"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b04/pieces/fm-w03-rnc-hoof.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-rnc-hoof"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b05/pieces/fm-w03-spa-bath.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-spa-bath"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b05/pieces/fm-w03-spa-spout.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-spa-spout"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b05/pieces/fm-w03-spa-screen.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-spa-screen"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b05/pieces/fm-w03-spa-bench.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-spa-bench"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b05/pieces/fm-w03-spa-basket.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-spa-basket"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b05/pieces/fm-w03-spa-milk.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-spa-milk"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b05/pieces/fm-w03-spa-lantern.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-spa-lantern"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b05/pieces/fm-w03-spa-foot.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-spa-foot"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b05/pieces/fm-w03-spa-towel.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-spa-towel"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b05/pieces/fm-w03-spa-steam.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-spa-steam"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b06/pieces/fm-w03-cel-rack.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-cel-rack"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b06/pieces/fm-w03-cel-crock.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-cel-crock"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b06/pieces/fm-w03-cel-ham.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-cel-ham"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b06/pieces/fm-w03-cel-potato.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-cel-potato"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b06/pieces/fm-w03-cel-shelf.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-cel-shelf"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b06/pieces/fm-w03-cel-cask.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-cel-cask"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b06/pieces/fm-w03-cel-scale.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-cel-scale"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b06/pieces/fm-w03-cel-dolly.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-cel-dolly"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b06/pieces/fm-w03-cel-lamp.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-cel-lamp"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b06/pieces/fm-w03-cel-crate.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-cel-crate"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b07/pieces/fm-w03-wed-arch.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-wed-arch"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b07/pieces/fm-w03-wed-pew.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-wed-pew"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b07/pieces/fm-w03-wed-cake.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-wed-cake"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b07/pieces/fm-w03-wed-table.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-wed-table"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b07/pieces/fm-w03-wed-podium.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-wed-podium"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b07/pieces/fm-w03-wed-bell.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-wed-bell"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b07/pieces/fm-w03-wed-pillar.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-wed-pillar"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b07/pieces/fm-w03-wed-harp.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-wed-harp"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b07/pieces/fm-w03-wed-sign.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-wed-sign"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b07/pieces/fm-w03-wed-aisle.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-wed-aisle"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b08/pieces/fm-w03-cln-bed.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-cln-bed"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b08/pieces/fm-w03-cln-cab.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-cln-cab"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b08/pieces/fm-w03-cln-desk.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-cln-desk"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b08/pieces/fm-w03-cln-vet.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-cln-vet"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b08/pieces/fm-w03-cln-scale.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-cln-scale"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b08/pieces/fm-w03-cln-herb.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-cln-herb"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b08/pieces/fm-w03-cln-screen.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-cln-screen"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b08/pieces/fm-w03-cln-wait.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-cln-wait"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b08/pieces/fm-w03-cln-chart.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-cln-chart"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b08/pieces/fm-w03-cln-cage.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-cln-cage"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b09/pieces/fm-w03-obs-scope.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-obs-scope"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b09/pieces/fm-w03-obs-bench.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-obs-bench"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b09/pieces/fm-w03-obs-map.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-obs-map"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b09/pieces/fm-w03-obs-rail.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-obs-rail"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b09/pieces/fm-w03-obs-kite.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-obs-kite"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b09/pieces/fm-w03-obs-camp.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-obs-camp"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b09/pieces/fm-w03-obs-gazebo.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-obs-gazebo"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b09/pieces/fm-w03-obs-sundl.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-obs-sundl"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b09/pieces/fm-w03-obs-stone.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-obs-stone"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b09/pieces/fm-w03-obs-daisy.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-obs-daisy"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b10/pieces/fm-w03-lif-pumpk.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-lif-pumpk"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b10/pieces/fm-w03-lif-milk.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-lif-milk"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b10/pieces/fm-w03-lif-trash.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-lif-trash"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b10/pieces/fm-w03-lif-wood.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-lif-wood"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b10/pieces/fm-w03-lif-wheel.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-lif-wheel"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b10/pieces/fm-w03-lif-faucet.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-lif-faucet"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b10/pieces/fm-w03-lif-bench.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-lif-bench"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b10/pieces/fm-w03-lif-bell.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-lif-bell"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b10/pieces/fm-w03-lif-sign.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-lif-sign"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/fm03_b10/pieces/fm-w03-lif-puddle.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm03_ranch_forest_mine_harbor/fm-w03-lif-puddle"
+    }
+  ]
+}

@@ -1,0 +1,3412 @@
+{
+  "packId": "world-obj-farm-valley-fm03",
+  "title": "농장·목장 FM03 — 광산·채집숲·대목장·시골항구부두 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 농장·목장 RPG objects (광산·채집숲·대목장·시골항구부두, 100 sprites)",
+  "description": "농장·목장 FM03 (광산·채집숲·대목장·시골항구부두), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "farm_valley",
+    "농장·목장",
+    "fm03",
+    "3/4",
+    "object-gen-v2",
+    "광산",
+    "채집숲",
+    "대목장",
+    "시골항구부두"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/farm-valley.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "fm-w03-min-cart",
+      "name": "광산 철제 레일 광석 광차 수레",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "광산 철제 레일 광석 광차 수레 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Riveted iron minecart brimming with glistening copper, iron, and quartz ore chunks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "광산 철제 레일 광석 광차 수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-min-ore-cu",
+      "name": "광산 붉은 구리 원석 광맥 바위",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "광산 붉은 구리 원석 광맥 바위 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Rugged grey mine rock studded with gleaming reddish-orange native copper veins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "광산 붉은 구리 원석 광맥 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-min-ore-au",
+      "name": "광산 황금·수정 원석 광맥 바위",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "광산 황금·수정 원석 광맥 바위 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Dark granite boulder sparkling with bright gold nuggets and white quartz crystals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "광산 황금·수정 원석 광맥 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-min-beam",
+      "name": "광산 갱도 통나무 버팀목 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "광산 갱도 통나무 버팀목 아치 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Heavy timber mine-shaft support frame hung with a warm glowing brass mining lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "광산 갱도 통나무 버팀목 아치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-min-furn",
+      "name": "광산 입구 소형 주철 용광로",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "광산 입구 소형 주철 용광로 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Stout stone-and-iron ore smelting furnace glowing bright orange inside its grate.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "광산 입구 소형 주철 용광로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-min-crates",
+      "name": "광부 곡괭이·랜턴·다이너마이트 상자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "광부 곡괭이·랜턴·다이너마이트 상자 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Wooden mining supply crate paired with iron pickaxe, coiled rope, and oil lamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "광부 곡괭이·랜턴·다이너마이트 상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-min-gem",
+      "name": "광산 보랏빛 자수정 거대 정동석",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "광산 보랏빛 자수정 거대 정동석 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Cracked hollow stone geode revealing dazzling violet amethyst crystals inside.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "광산 보랏빛 자수정 거대 정동석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-min-lift",
+      "name": "갱도 목재 도르래 승강기 윈치",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "갱도 목재 도르래 승강기 윈치 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Heavy timber hand-cranked mine shaft windlass with coiled rope and ore bucket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "갱도 목재 도르래 승강기 윈치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-min-sign",
+      "name": "광산 입구 해골·주의 목재 경고판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "광산 입구 해골·주의 목재 경고판 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Weathered wooden mine warning sign nailed to a crooked timber post.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "광산 입구 해골·주의 목재 경고판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-min-rail-dc",
+      "name": "광산 목재 침목·철제 선로(바닥)",
+      "w": 4,
+      "h": 1,
+      "type": "prop",
+      "description": "광산 목재 침목·철제 선로(바닥) (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Walkable horizontal narrow-gauge steel mine tracks laid on timber ties.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "광산 목재 침목·철제 선로(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w03-for-pine",
+      "name": "산골 울창한 전나무·소나무 거목",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "산골 울창한 전나무·소나무 거목 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Tall layered countryside pine tree with rich emerald boughs and textured bark.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "산골 울창한 전나무·소나무 거목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-for-oak",
+      "name": "언덕 위 웅장한 여름 참나무 거목",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "언덕 위 웅장한 여름 참나무 거목 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Broad sunlit meadow oak tree with thick furrowed trunk and multi-lobed leafy crown.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "언덕 위 웅장한 여름 참나무 거목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-for-birch",
+      "name": "하얀 수피 산골 자작나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "하얀 수피 산골 자작나무 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Graceful white-barked birch tree with sunlit golden-green dainty foliage.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "하얀 수피 산골 자작나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-for-logpile",
+      "name": "벌목장 껍질 벗긴 원목 통나무 더미",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "벌목장 껍질 벗긴 원목 통나무 더미 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Stacked pyramid of freshly felled timber logs secured by wooden chocks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "벌목장 껍질 벗긴 원목 통나무 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-for-stump",
+      "name": "도끼 꽂힌 거대 참나무 그루터기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "도끼 꽂힌 거대 참나무 그루터기 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Wide ringed oak tree stump with a gleaming iron felling axe embedded in top.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "도끼 꽂힌 거대 참나무 그루터기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-for-sawhrse",
+      "name": "통나무 켜기 목재 톱질 거치대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "통나무 켜기 목재 톱질 거치대 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Cross-legged wooden sawhorse holding a half-cut log beside a two-man crosscut saw.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "통나무 켜기 목재 톱질 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-for-maple-s",
+      "name": "단풍나무 수액 채취 양동이·수도꼭지",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "단풍나무 수액 채취 양동이·수도꼭지 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Tree trunk fitted with metal maple-sap spile dripping into a hanging galvanized bucket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "단풍나무 수액 채취 양동이·수도꼭지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-for-berry",
+      "name": "숲속 야생 블랙베리·산딸기 덤불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "숲속 야생 블랙베리·산딸기 덤불 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Dense thorny woodland bramble bush dotted with sweet dark berries and blossoms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "숲속 야생 블랙베리·산딸기 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-for-fern",
+      "name": "숲속 고사리·야생화 수풀 무리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "숲속 고사리·야생화 수풀 무리 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Lush woodland cluster of arching green ferns and tiny yellow buttercups.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "숲속 고사리·야생화 수풀 무리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-for-moss-dc",
+      "name": "숲속 흙길 이끼·솔방울 낙엽(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "숲속 흙길 이끼·솔방울 낙엽(바닥) (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Walkable forest floor decal of pine cones, moss tufts, and fallen needles.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "숲속 흙길 이끼·솔방울 낙엽(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w03-hrb-boat",
+      "name": "시골 항구 흰색·파란 소형 어선",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "시골 항구 흰색·파란 소형 어선 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Cheerful wooden coastal fishing boat with wheelhouse cabin, lifebuoy, and coiled nets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "시골 항구 흰색·파란 소형 어선"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-hrb-stall",
+      "name": "어촌 부두 신선 생선·얼음 직판대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "어촌 부두 신선 생선·얼음 직판대 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Wooden dockside fishmonger stand displaying silver fish on crushed ice and brass scale.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "어촌 부두 신선 생선·얼음 직판대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-hrb-net",
+      "name": "부두 원목 어망 건조대·부표",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "부두 원목 어망 건조대·부표 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Timber harbor drying frame draped with woven fishing nets and red-white glass floats.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "부두 원목 어망 건조대·부표"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-hrb-trap",
+      "name": "게·랍스터 통발 바구니 적재 더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "게·랍스터 통발 바구니 적재 더미 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Stacked slatted wooden coastal lobster traps tangled with hemp buoy lines.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "게·랍스터 통발 바구니 적재 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-hrb-bollard",
+      "name": "항구 밧줄 감긴 주철 계류 기둥",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "항구 밧줄 감긴 주철 계류 기둥 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Weathered heavy iron harbor mooring bollard looped with thick coiled hawser rope.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "항구 밧줄 감긴 주철 계류 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-hrb-crate",
+      "name": "선어·소금 운반 목재 어선 상자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "선어·소금 운반 목재 어선 상자 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Damp wooden dock crates stenciled with fish icons and packed with ice.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "선어·소금 운반 목재 어선 상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-hrb-anchor",
+      "name": "부두 장식용 대형 낡은 쇠 닻",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "부두 장식용 대형 낡은 쇠 닻 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Heavy rusted-iron ship anchor resting on weathered dockside timber planks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "부두 장식용 대형 낡은 쇠 닻"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-hrb-lamp",
+      "name": "부두 나무 기둥 항구 등불 랜턴",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "부두 나무 기둥 항구 등불 랜턴 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Salt-weathered harbor piling topped with a warm maritime caged glass beacon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "부두 나무 기둥 항구 등불 랜턴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-hrb-buoy",
+      "name": "항구 물가 붉은 철제 항로 부표",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "항구 물가 붉은 철제 항로 부표 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Floating red-and-white maritime channel buoy with tiny top bell frame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "항구 물가 붉은 철제 항로 부표"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-hrb-shell",
+      "name": "해변 모래 위 조개껍질·불가사리(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "해변 모래 위 조개껍질·불가사리(바닥) (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Walkable sandy beach decal of pastel seashells, starfish, and tide ripples.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "해변 모래 위 조개껍질·불가사리(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w03-rnc-wagon",
+      "name": "목장 천막 덮인 서부 목재 포장마차",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "목장 천막 덮인 서부 목재 포장마차 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Classic spoked-wheel wooden ranch wagon topped with arched cream canvas cover.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "목장 천막 덮인 서부 목재 포장마차"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-rnc-gate",
+      "name": "대목장 통나무 아치 대형 목장문",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "대목장 통나무 아치 대형 목장문 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Tall rustic timber ranch entrance archway hung with carved wooden horseshoe sign.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "대목장 통나무 아치 대형 목장문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-rnc-jump",
+      "name": "승마 훈련장 줄무늬 장애물 허들",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "승마 훈련장 줄무늬 장애물 허들 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Painted red-and-white striped wooden equestrian jumping fence between flower standards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "승마 훈련장 줄무늬 장애물 허들"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-rnc-post",
+      "name": "목장 말 매어두는 통나무 히칭 포스트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "목장 말 매어두는 통나무 히칭 포스트 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Sturdy bark-peeled hitching rail post with tied leather reins and water pail.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "목장 말 매어두는 통나무 히칭 포스트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-rnc-shed",
+      "name": "목초지 간이 지붕 건초 보관 헛간",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "목초지 간이 지붕 건초 보관 헛간 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Open-sided timber lean-to hay shelter stacked tightly with round golden bales.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "목초지 간이 지붕 건초 보관 헛간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-rnc-bell",
+      "name": "목장 식사 시간 알리는 철제 트라이앵글",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "목장 식사 시간 알리는 철제 트라이앵글 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Weathered wooden post hanging a classic iron ranch dinner triangle and striker.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "목장 식사 시간 알리는 철제 트라이앵글"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-rnc-wind",
+      "name": "목장 소형 금속 바람개비 양수 풍차",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "목장 소형 금속 바람개비 양수 풍차 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Slender steel lattice ranch windmill tower with spinning multi-blade wheel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "목장 소형 금속 바람개비 양수 풍차"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-rnc-brand",
+      "name": "목장 대장 화로·말편자 작업대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "목장 대장 화로·말편자 작업대 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Portable ranch farrier box with iron horseshoes, rasp, and hoof-trimming tools.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "목장 대장 화로·말편자 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-rnc-trough",
+      "name": "대목장 아연도금 타원형 급수 통",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대목장 아연도금 타원형 급수 통 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Corrugated galvanized steel livestock water tank brimming with clear spring water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "대목장 아연도금 타원형 급수 통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-rnc-hoof",
+      "name": "목초지 흙길 말발굽 자국(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "목초지 흙길 말발굽 자국(바닥) (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Walkable dirt corral decal stamped with crisp horseshoe prints.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "목초지 흙길 말발굽 자국(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w03-spa-bath",
+      "name": "노천 자연석 따뜻한 온천 욕조",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "노천 자연석 따뜻한 온천 욕조 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Mossy boulder-rimmed steaming turquoise hot spring basin with bamboo water spout.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "노천 자연석 따뜻한 온천 욕조"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-spa-spout",
+      "name": "온천 대나무 물받이·나무 통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "온천 대나무 물받이·나무 통 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Carved bamboo hot-spring water spout pouring clear steam into a cedar wash bucket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "온천 대나무 물받이·나무 통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-spa-screen",
+      "name": "노천 온천 대나무 발 가림막 울타리",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "노천 온천 대나무 발 가림막 울타리 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Tied natural bamboo privacy fence bound with neat dark hemp knots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "노천 온천 대나무 발 가림막 울타리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-spa-bench",
+      "name": "온천 탈의실 편백나무 휴식 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "온천 탈의실 편백나무 휴식 벤치 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Warm pale cypress-wood bathhouse bench laid with folded white towels and basket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "온천 탈의실 편백나무 휴식 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-spa-basket",
+      "name": "온천 탈의 바구니·수건 원목 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "온천 탈의 바구니·수건 원목 선반 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Cubby-hole wooden changing shelf holding woven wicker clothes baskets and towels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "온천 탈의 바구니·수건 원목 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-spa-milk",
+      "name": "온천 후 차가운 병우유 냉장 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "온천 후 차가운 병우유 냉장 자판기 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Retro cream-and-blue wooden-trimmed bathhouse milk cooler stocked with glass bottles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "온천 후 차가운 병우유 냉장 자판기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-spa-lantern",
+      "name": "온천 정원 이끼 낀 석등롱",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "온천 정원 이끼 낀 석등롱 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Carved mossy granite garden stone lantern glowing softly warm amber inside.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "온천 정원 이끼 낀 석등롱"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-spa-foot",
+      "name": "마을 광장 편백나무 족욕 체험 탕",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "마을 광장 편백나무 족욕 체험 탕 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Warm timber-edged public footbath trough filled with clear steaming mineral water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "마을 광장 편백나무 족욕 체험 탕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-spa-towel",
+      "name": "온천 마당 젖은 수건·가운 건조 걸이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "온천 마당 젖은 수건·가운 건조 걸이 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Simple bamboo drying rack draped with crisp white cotton bath towels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "온천 마당 젖은 수건·가운 건조 걸이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-spa-steam",
+      "name": "온천가 바닥 젖은 돌·김 서림(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "온천가 바닥 젖은 돌·김 서림(바닥) (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Walkable wet flagstone bathhouse floor decal with soft rising steam wisps.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "온천가 바닥 젖은 돌·김 서림(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w03-cel-rack",
+      "name": "지하 저장고 대형 와인·꿀병 랙",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "지하 저장고 대형 와인·꿀병 랙 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Floor-to-ceiling rustic timber cellar bottle rack packed with corked glass bottles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "지하 저장고 대형 와인·꿀병 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-cel-crock",
+      "name": "김치·피클 발효 도자기 항아리 3종",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "김치·피클 발효 도자기 항아리 3종 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Trio of glossy brown glazed earthenware fermentation crocks with stone lids.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "김치·피클 발효 도자기 항아리 3종"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-cel-ham",
+      "name": "저장고 천장 매달린 훈제 햄·소시지 랙",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "저장고 천장 매달린 훈제 햄·소시지 랙 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Sturdy timber frame hung with cured country hams, garlic braids, and dried chili strings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "저장고 천장 매달린 훈제 햄·소시지 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-cel-potato",
+      "name": "지하 저장고 감자·양파 통풍 나무통",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "지하 저장고 감자·양파 통풍 나무통 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Slatted cedar root-cellar storage bins overflowing with potatoes, turnips, and squash.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "지하 저장고 감자·양파 통풍 나무통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-cel-shelf",
+      "name": "저장고 유리 병조림·과일청 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "저장고 유리 병조림·과일청 선반 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Rustic wooden cellar shelves gleaming with colorful red, amber, and green mason jars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "저장고 유리 병조림·과일청 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-cel-cask",
+      "name": "지하 저장고 대형 눕힌 숙성 오크통",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "지하 저장고 대형 눕힌 숙성 오크통 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Oversized iron-banded oak aging cask resting on sturdy notched timber cradles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "지하 저장고 대형 눕힌 숙성 오크통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-cel-scale",
+      "name": "창고 곡물 계량 주철 대저울",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "창고 곡물 계량 주철 대저울 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Vintage cast-iron platform grain scale loaded with a tied sack of oats.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "창고 곡물 계량 주철 대저울"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-cel-dolly",
+      "name": "창고 자루 운반 2륜 철제 핸드트럭",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "창고 자루 운반 2륜 철제 핸드트럭 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Red-painted steel sack hand-truck loaded with stacked flour and sugar bags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "창고 자루 운반 2륜 철제 핸드트럭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-cel-lamp",
+      "name": "지하 창고 벽면 매달림 황동 등유램프",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "지하 창고 벽면 매달림 황동 등유램프 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Warm glowing glass-chimney kerosene hurricane lantern on a wooden wall peg.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "지하 창고 벽면 매달림 황동 등유램프"
+      ],
+      "block": []
+    },
+    {
+      "id": "fm-w03-cel-crate",
+      "name": "창고 구석 빈 나무 상자·짚더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "창고 구석 빈 나무 상자·짚더미 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Stacked empty wooden produce crates and rolled burlap sacks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "창고 구석 빈 나무 상자·짚더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-wed-arch",
+      "name": "야외 결혼식 하얀 꽃·천 아치 단상",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "야외 결혼식 하얀 꽃·천 아치 단상 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Romantic white-draped wooden wedding archway adorned with pastel roses and greenery.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "야외 결혼식 하얀 꽃·천 아치 단상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-wed-pew",
+      "name": "예식장 리본 장식 하얀 원목 긴의자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "예식장 리본 장식 하얀 원목 긴의자 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — White-painted wooden ceremony pew bench accented with floral aisle bouquets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "예식장 리본 장식 하얀 원목 긴의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-wed-cake",
+      "name": "야외 피로연 3단 꽃장식 웨딩 케이크대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "야외 피로연 3단 꽃장식 웨딩 케이크대 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Linen-draped round banquet table crowned with a towering three-tier floral white cake.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "야외 피로연 3단 꽃장식 웨딩 케이크대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-wed-table",
+      "name": "피로연 하얀 식탁보 꽃장식 긴식탁",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "피로연 하얀 식탁보 꽃장식 긴식탁 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Festive outdoor reception banquet table set with champagne glasses and rose centerpieces.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "피로연 하얀 식탁보 꽃장식 긴식탁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-wed-podium",
+      "name": "예식장 주례자 꽃장식 원목 연단",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "예식장 주례자 꽃장식 원목 연단 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — White timber ceremony lectern draped with soft greenery and vow book.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "예식장 주례자 꽃장식 원목 연단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-wed-bell",
+      "name": "시골 예배당 석조 소형 종탑 아치",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "시골 예배당 석조 소형 종탑 아치 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Charming mossy stone garden bell-arch suspending a gleaming bronze chapel bell.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "시골 예배당 석조 소형 종탑 아치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-wed-pillar",
+      "name": "예식 통로 하얀 꽃바구니 장식 기둥",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "예식 통로 하얀 꽃바구니 장식 기둥 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Fluted white wooden pedestal topped with a lush white-and-blush rose arrangement.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "예식 통로 하얀 꽃바구니 장식 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-wed-harp",
+      "name": "야외 축하 연주 황금 하프·의자",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "야외 축하 연주 황금 하프·의자 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Graceful carved gold-and-wood concert harp standing beside a cushioned stool.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "야외 축하 연주 황금 하프·의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-wed-sign",
+      "name": "결혼식 환영 꽃화환 이젤 안내판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "결혼식 환영 꽃화환 이젤 안내판 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Wooden easel displaying a floral-bordered cream calligraphy welcome sign.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "결혼식 환영 꽃화환 이젤 안내판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-wed-aisle",
+      "name": "예식장 장미 꽃잎 뿌려진 하얀 카펫(바닥)",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "예식장 장미 꽃잎 뿌려진 하얀 카펫(바닥) (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Walkable cream ceremony aisle runner scattered with pink and white rose petals.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "예식장 장미 꽃잎 뿌려진 하얀 카펫(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w03-cln-bed",
+      "name": "시골 진료소 흰색 철제 진찰 침대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "시골 진료소 흰색 철제 진찰 침대 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Clean vintage white-enamel village clinic exam bed with folded sage blanket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "시골 진료소 흰색 철제 진찰 침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-cln-cab",
+      "name": "진료소 유리문 약병·붕대 캐비닛",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "진료소 유리문 약병·붕대 캐비닛 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — White wooden apothecary-clinic cabinet stocked with glass medicine bottles and gauze.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "진료소 유리문 약병·붕대 캐비닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-cln-desk",
+      "name": "마을 의사 진료 책상·청진기·차트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마을 의사 진료 책상·청진기·차트 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Warm oak clinic desk with patient chart ledger, brass lamp, and stethoscope.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "마을 의사 진료 책상·청진기·차트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-cln-vet",
+      "name": "동물병원 반려동물 진료 스테인리스 대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "동물병원 반려동물 진료 스테인리스 대 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Clean rural veterinarian exam table with towel mat, scale, and ear-check tools.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "동물병원 반려동물 진료 스테인리스 대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-cln-scale",
+      "name": "진료소 신장·체중 측정 빈티지 저울",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "진료소 신장·체중 측정 빈티지 저울 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Classic cream-painted metal doctor beam balance scale with height rod.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "진료소 신장·체중 측정 빈티지 저울"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-cln-herb",
+      "name": "약초방 건조 약재 서랍·약탕기 대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "약초방 건조 약재 서랍·약탕기 대 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Rustic wooden herbalist counter with labeled root drawers and clay decoction pot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "약초방 건조 약재 서랍·약탕기 대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-cln-screen",
+      "name": "진료실 하얀 천 3단 접이식 칸막이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "진료실 하얀 천 3단 접이식 칸막이 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Light wood clinic privacy folding screen with crisp cream linen panels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "진료실 하얀 천 3단 접이식 칸막이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-cln-wait",
+      "name": "진료소 대기실 잡지·화분 원목 의자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "진료소 대기실 잡지·화분 원목 의자 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Cozy wooden waiting-room bench paired with small magazine table and potted fern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "진료소 대기실 잡지·화분 원목 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-cln-chart",
+      "name": "진료소 벽면 시력검사표·인체도",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "진료소 벽면 시력검사표·인체도 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Framed vintage eye-test wall chart beside a framed botanical medicinal chart.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "진료소 벽면 시력검사표·인체도"
+      ],
+      "block": []
+    },
+    {
+      "id": "fm-w03-cln-cage",
+      "name": "동물병원 회복실 아늑한 반려동물 장",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "동물병원 회복실 아늑한 반려동물 장 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Clean white veterinary recovery kennel lined with soft blue blanket and water bowl.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "동물병원 회복실 아늑한 반려동물 장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-obs-scope",
+      "name": "언덕 전망대 동전 투입 쌍안 망원경",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "언덕 전망대 동전 투입 쌍안 망원경 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Classic brushed-metal scenic overlook binocular viewer on a stout pedestal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "언덕 전망대 동전 투입 쌍안 망원경"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-obs-bench",
+      "name": "전망대 통나무 파노라마 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "전망대 통나무 파노라마 벤치 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Rustic split-log scenic overlook bench facing the valley vista.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "전망대 통나무 파노라마 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-obs-map",
+      "name": "전망대 마을 전경 지붕 안내 지도판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "전망대 마을 전경 지붕 안내 지도판 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Angled timber trail map plaque sheltered under a small cedar shingle roof.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "전망대 마을 전경 지붕 안내 지도판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-obs-rail",
+      "name": "전망대 통나무 안전 난간 (가로)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "전망대 통나무 안전 난간 (가로) (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Weathered bark-on timber scenic overlook guardrail along a cliff edge.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "전망대 통나무 안전 난간 (가로)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-obs-kite",
+      "name": "언덕 잔디밭 알록달록 연·바람개비",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "언덕 잔디밭 알록달록 연·바람개비 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Cheerful spinning colorful garden pinwheels planted beside a resting diamond kite.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "언덕 잔디밭 알록달록 연·바람개비"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-obs-camp",
+      "name": "별보기 언덕 휴대용 천체 망원경",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "별보기 언덕 휴대용 천체 망원경 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — White amateur stargazing telescope on a wooden tripod beside a thermos and blanket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "별보기 언덕 휴대용 천체 망원경"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-obs-gazebo",
+      "name": "언덕 위 팔각 백색 목조 전망 정자",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "언덕 위 팔각 백색 목조 전망 정자 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Charming white-painted countryside hilltop gazebo with green shingle cupola roof.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "언덕 위 팔각 백색 목조 전망 정자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-obs-sundl",
+      "name": "공원 화단 황동 해시계 석조 받침",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "공원 화단 황동 해시계 석조 받침 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Mossy stone pillar topped with a patinated bronze garden sundial.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "공원 화단 황동 해시계 석조 받침"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-obs-stone",
+      "name": "마을 소원 비는 돌탑·작은 지장석",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마을 소원 비는 돌탑·작은 지장석 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Balanced cairn of smooth river stones stacked by travelers on a scenic ridge.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "마을 소원 비는 돌탑·작은 지장석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-obs-daisy",
+      "name": "언덕 초원 데이지·민들레 꽃무더기(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "언덕 초원 데이지·민들레 꽃무더기(바닥) (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Walkable meadow decal of bright white daisies and sunny yellow dandelions.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "언덕 초원 데이지·민들레 꽃무더기(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w03-lif-pumpk",
+      "name": "현관 계단 장식 호박·국화 화분 모음",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "현관 계단 장식 호박·국화 화분 모음 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Welcoming porch cluster of golden chrysanthemums, small pumpkins, and terracotta pots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "현관 계단 장식 호박·국화 화분 모음"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-lif-milk",
+      "name": "문 앞 나무 우유 배달 상자·유리병",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "문 앞 나무 우유 배달 상자·유리병 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Small cream wooden doorstep milk crate holding four fresh white glass milk bottles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "문 앞 나무 우유 배달 상자·유리병"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-lif-trash",
+      "name": "시골 마당 뚜껑 덮인 아연 쓰레기통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "시골 마당 뚜껑 덮인 아연 쓰레기통 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Classic ribbed galvanized metal yard bins with fitted lids and wooden crate.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "시골 마당 뚜껑 덮인 아연 쓰레기통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-lif-wood",
+      "name": "처마 밑 깔끔히 쌓은 벽난로 장작대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "처마 밑 깔끔히 쌓은 벽난로 장작대 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Iron-framed covered outdoor firewood rack stacked neatly with split birch logs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "처마 밑 깔끔히 쌓은 벽난로 장작대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-lif-wheel",
+      "name": "장식용 낡은 마차 바퀴·꽃화단",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "장식용 낡은 마차 바퀴·꽃화단 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Leaning vintage wooden wagon wheel framed by blooming red poppies and lavender.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "장식용 낡은 마차 바퀴·꽃화단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-lif-faucet",
+      "name": "마당 벽돌 기둥 야외 수돗가·양동이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마당 벽돌 기둥 야외 수돗가·양동이 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Red-brick garden standpipe tap with stone catch-basin and green watering pail.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "마당 벽돌 기둥 야외 수돗가·양동이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-lif-bench",
+      "name": "통나무 반쪽 시골 현관 신발 벤치",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "통나무 반쪽 시골 현관 신발 벤치 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Simple sturdy half-log country porch seat with pair of muddy garden clogs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "통나무 반쪽 시골 현관 신발 벤치"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-lif-bell",
+      "name": "농장 대문 황동 손님 호출 종",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "농장 대문 황동 손님 호출 종 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Mounted ornate brass farmhouse door-bell hanging on a carved wooden bracket.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "농장 대문 황동 손님 호출 종"
+      ],
+      "block": []
+    },
+    {
+      "id": "fm-w03-lif-sign",
+      "name": "농장 이름표·풍향계 목재 깃대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "농장 이름표·풍향계 목재 깃대 (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Timber garden pole topped with a gleaming copper rooster weathervane.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "농장 이름표·풍향계 목재 깃대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w03-lif-puddle",
+      "name": "비 온 뒤 시골 흙길 물웅덩이(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "비 온 뒤 시골 흙길 물웅덩이(바닥) (농장·목장 · 광산·채집숲·대목장·시골항구부두) — Walkable country dirt-path decal of clear sky-reflecting rain puddle.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm03_ranch_forest_mine_harbor",
+        "광산",
+        "채집숲",
+        "대목장",
+        "시골항구부두",
+        "비 온 뒤 시골 흙길 물웅덩이(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

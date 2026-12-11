@@ -1,0 +1,45 @@
+{
+  "schema": "oprn-store-pack/1",
+  "world": "farm_valley",
+  "totalPacks": 3,
+  "totalSprites": 300,
+  "totalTiles": 1826,
+  "packs": [
+    {
+      "category": "fm01_crops_orchard_greenhouse",
+      "packId": "world-obj-farm-valley-fm01",
+      "nameKo": "계절작물·과수원·온실·원예기구",
+      "sprites": 100,
+      "tiles": 631,
+      "sheetSize": [
+        384,
+        432
+      ],
+      "distDir": "tiledata/world-objects/farm_valley/fm01_crops_orchard_greenhouse/dist-pack"
+    },
+    {
+      "category": "fm02_village_shops_craft",
+      "packId": "world-obj-farm-valley-fm02",
+      "nameKo": "시골상점·제빵점·대장간·공방·목공소",
+      "sprites": 100,
+      "tiles": 602,
+      "sheetSize": [
+        384,
+        416
+      ],
+      "distDir": "tiledata/world-objects/farm_valley/fm02_village_shops_craft/dist-pack"
+    },
+    {
+      "category": "fm03_ranch_forest_mine_harbor",
+      "packId": "world-obj-farm-valley-fm03",
+      "nameKo": "광산·채집숲·대목장·시골항구부두",
+      "sprites": 100,
+      "tiles": 593,
+      "sheetSize": [
+        384,
+        400
+      ],
+      "distDir": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/dist-pack"
+    }
+  ]
+}
