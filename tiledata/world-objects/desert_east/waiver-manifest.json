@@ -1,0 +1,2045 @@
+{
+  "note": "object-gate owner-waive manifest for owner-world-obj-desert-east-de01-de04-2026-12-11 (340 Carbon Medium 1-pass desert_east sprites).",
+  "items": [
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b01/pieces/de-w01-bzr-spc.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-bzr-spc"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b01/pieces/de-w01-bzr-tea.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-bzr-tea"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b01/pieces/de-w01-bzr-frt.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-bzr-frt"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b01/pieces/de-w01-bzr-sck.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-bzr-sck"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b01/pieces/de-w01-bzr-scl.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-bzr-scl"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b01/pieces/de-w01-bzr-jar.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-bzr-jar"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b01/pieces/de-w01-bzr-nut.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-bzr-nut"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b01/pieces/de-w01-bzr-can.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-bzr-can"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b01/pieces/de-w01-bzr-crt.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-bzr-crt"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b01/pieces/de-w01-bzr-sgn.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-bzr-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b02/pieces/de-w01-rug-stl.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-rug-stl"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b02/pieces/de-w01-rug-rol.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-rug-rol"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b02/pieces/de-w01-rug-slk.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-rug-slk"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b02/pieces/de-w01-rug-lom.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-rug-lom"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b02/pieces/de-w01-rug-vat.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-rug-vat"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b02/pieces/de-w01-rug-dry.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-rug-dry"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b02/pieces/de-w01-rug-pil.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-rug-pil"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b02/pieces/de-w01-rug-spn.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-rug-spn"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b02/pieces/de-w01-rug-man.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-rug-man"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b02/pieces/de-w01-rug-mat.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-rug-mat"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b03/pieces/de-w01-crf-lmp.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-crf-lmp"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b03/pieces/de-w01-crf-cop.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-crf-cop"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b03/pieces/de-w01-crf-pot.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-crf-pot"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b03/pieces/de-w01-crf-whl.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-crf-whl"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b03/pieces/de-w01-crf-kil.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-crf-kil"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b03/pieces/de-w01-crf-gem.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-crf-gem"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b03/pieces/de-w01-crf-swd.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-crf-swd"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b03/pieces/de-w01-crf-gls.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-crf-gls"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b03/pieces/de-w01-crf-til.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-crf-til"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b03/pieces/de-w01-crf-anv.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-crf-anv"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b04/pieces/de-w01-crv-sad.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-crv-sad"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b04/pieces/de-w01-crv-bal.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-crv-bal"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b04/pieces/de-w01-crv-trh.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-crv-trh"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b04/pieces/de-w01-crv-hit.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-crv-hit"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b04/pieces/de-w01-crv-wgn.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-crv-wgn"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b04/pieces/de-w01-crv-wat.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-crv-wat"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b04/pieces/de-w01-crv-fed.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-crv-fed"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b04/pieces/de-w01-crv-map.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-crv-map"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b04/pieces/de-w01-crv-chs.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-crv-chs"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b04/pieces/de-w01-crv-lnt.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-crv-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b05/pieces/de-w01-tea-lng.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-tea-lng"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b05/pieces/de-w01-tea-tbl.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-tea-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b05/pieces/de-w01-tea-shs.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-tea-shs"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b05/pieces/de-w01-tea-brw.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-tea-brw"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b05/pieces/de-w01-tea-can.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-tea-can"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b05/pieces/de-w01-tea-shf.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-tea-shf"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b05/pieces/de-w01-tea-tr1.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-tea-tr1"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b05/pieces/de-w01-tea-cnd.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-tea-cnd"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b05/pieces/de-w01-tea-chs.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-tea-chs"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b05/pieces/de-w01-tea-rug.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-tea-rug"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b06/pieces/de-w01-fod-tnd.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-fod-tnd"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b06/pieces/de-w01-fod-keb.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-fod-keb"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b06/pieces/de-w01-fod-bak.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-fod-bak"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b06/pieces/de-w01-fod-pot.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-fod-pot"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b06/pieces/de-w01-fod-brd.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-fod-brd"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b06/pieces/de-w01-fod-jce.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-fod-jce"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b06/pieces/de-w01-fod-tbl.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-fod-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b06/pieces/de-w01-fod-jar.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-fod-jar"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b06/pieces/de-w01-fod-wat.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-fod-wat"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b06/pieces/de-w01-fod-ash.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-fod-ash"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b07/pieces/de-w01-shp-prf.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-shp-prf"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b07/pieces/de-w01-shp-ast.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-shp-ast"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b07/pieces/de-w01-shp-bks.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-shp-bks"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b07/pieces/de-w01-shp-inc.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-shp-inc"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b07/pieces/de-w01-shp-jew.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-shp-jew"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b07/pieces/de-w01-shp-scr.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-shp-scr"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b07/pieces/de-w01-shp-clk.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-shp-clk"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b07/pieces/de-w01-shp-mir.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-shp-mir"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b07/pieces/de-w01-shp-sft.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-shp-sft"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b07/pieces/de-w01-shp-sgn.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-shp-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b08/pieces/de-w01-ham-pol.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-ham-pol"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b08/pieces/de-w01-ham-bsn.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-ham-bsn"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b08/pieces/de-w01-ham-slb.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-ham-slb"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b08/pieces/de-w01-ham-shf.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-ham-shf"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b08/pieces/de-w01-ham-bnc.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-ham-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b08/pieces/de-w01-ham-brz.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-ham-brz"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b08/pieces/de-w01-ham-scr.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-ham-scr"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b08/pieces/de-w01-ham-urn.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-ham-urn"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b08/pieces/de-w01-ham-lnt.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-ham-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b08/pieces/de-w01-ham-mat.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-ham-mat"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b09/pieces/de-w01-grd-wep.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-grd-wep"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b09/pieces/de-w01-grd-par.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-grd-par"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b09/pieces/de-w01-grd-bnr.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-grd-bnr"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b09/pieces/de-w01-grd-brz.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-grd-brz"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b09/pieces/de-w01-grd-tnt.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-grd-tnt"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b09/pieces/de-w01-grd-can.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-grd-can"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b09/pieces/de-w01-grd-bar.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-grd-bar"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b09/pieces/de-w01-grd-drm.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-grd-drm"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b09/pieces/de-w01-grd-chk.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-grd-chk"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b09/pieces/de-w01-grd-qvr.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-grd-qvr"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b10/pieces/de-w01-str-lmp.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-str-lmp"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b10/pieces/de-w01-str-bnc.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-str-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b10/pieces/de-w01-str-fnt.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-str-fnt"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b10/pieces/de-w01-str-plt.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-str-plt"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b10/pieces/de-w01-str-sgn.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-str-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b10/pieces/de-w01-str-brd.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-str-brd"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b10/pieces/de-w01-str-urn.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-str-urn"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b10/pieces/de-w01-str-arc.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-str-arc"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b10/pieces/de-w01-str-bol.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-str-bol"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/de01_b10/pieces/de-w01-str-cag.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de01_grand_bazaar_caravanserai/de-w01-str-cag"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b01/pieces/de-w02-thr-slt.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-thr-slt"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b01/pieces/de-w02-thr-inc.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-thr-inc"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b01/pieces/de-w02-thr-fan.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-thr-fan"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b01/pieces/de-w02-thr-bnr.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-thr-bnr"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b01/pieces/de-w02-thr-scr.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-thr-scr"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b01/pieces/de-w02-thr-brz.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-thr-brz"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b01/pieces/de-w02-thr-dai.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-thr-dai"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b01/pieces/de-w02-thr-urn.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-thr-urn"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b01/pieces/de-w02-thr-lmp.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-thr-lmp"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b01/pieces/de-w02-thr-stt.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-thr-stt"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b02/pieces/de-w02-crt-fnt.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-crt-fnt"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b02/pieces/de-w02-crt-gzb.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-crt-gzb"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b02/pieces/de-w02-crt-can.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-crt-can"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b02/pieces/de-w02-crt-arc.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-crt-arc"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b02/pieces/de-w02-crt-pol.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-crt-pol"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b02/pieces/de-w02-crt-brg.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-crt-brg"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b02/pieces/de-w02-crt-bnc.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-crt-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b02/pieces/de-w02-crt-urn.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-crt-urn"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b02/pieces/de-w02-crt-col.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-crt-col"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b02/pieces/de-w02-crt-sun.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-crt-sun"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b03/pieces/de-w02-bnq-tbl.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-bnq-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b03/pieces/de-w02-bnq-div.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-bnq-div"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b03/pieces/de-w02-bnq-frt.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-bnq-frt"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b03/pieces/de-w02-bnq-ewr.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-bnq-ewr"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b03/pieces/de-w02-bnq-plw.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-bnq-plw"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b03/pieces/de-w02-bnq-shf.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-bnq-shf"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b03/pieces/de-w02-bnq-crt.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-bnq-crt"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b03/pieces/de-w02-bnq-cnd.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-bnq-cnd"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b03/pieces/de-w02-bnq-fnt.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-bnq-fnt"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b03/pieces/de-w02-bnq-rug.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-bnq-rug"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b04/pieces/de-w02-wis-ast.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-wis-ast"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b04/pieces/de-w02-wis-shf.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-wis-shf"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b04/pieces/de-w02-wis-dsk.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-wis-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b04/pieces/de-w02-wis-tel.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-wis-tel"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b04/pieces/de-w02-wis-clk.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-wis-clk"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b04/pieces/de-w02-wis-glb.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-wis-glb"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b04/pieces/de-w02-wis-lct.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-wis-lct"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b04/pieces/de-w02-wis-alc.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-wis-alc"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b04/pieces/de-w02-wis-scr.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-wis-scr"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b04/pieces/de-w02-wis-map.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-wis-map"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b05/pieces/de-w02-trs-pil.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-trs-pil"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b05/pieces/de-w02-trs-chs.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-trs-chs"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b05/pieces/de-w02-trs-lmp.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-trs-lmp"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b05/pieces/de-w02-trs-cpt.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-trs-cpt"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b05/pieces/de-w02-trs-urn.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-trs-urn"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b05/pieces/de-w02-trs-crw.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-trs-crw"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b05/pieces/de-w02-trs-swd.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-trs-swd"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b05/pieces/de-w02-trs-gem.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-trs-gem"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b05/pieces/de-w02-trs-dor.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-trs-dor"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b05/pieces/de-w02-trs-key.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-trs-key"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b06/pieces/de-w02-bed-can.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-bed-can"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b06/pieces/de-w02-bed-van.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-bed-van"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b06/pieces/de-w02-bed-wdr.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-bed-wdr"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b06/pieces/de-w02-bed-chs.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-bed-chs"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b06/pieces/de-w02-bed-bth.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-bed-bth"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b06/pieces/de-w02-bed-cha.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-bed-cha"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b06/pieces/de-w02-bed-mir.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-bed-mir"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b06/pieces/de-w02-bed-lmp.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-bed-lmp"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b06/pieces/de-w02-bed-cag.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-bed-cag"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b06/pieces/de-w02-bed-rug.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-bed-rug"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b07/pieces/de-w02-mus-stg.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-mus-stg"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b07/pieces/de-w02-mus-oud.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-mus-oud"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b07/pieces/de-w02-mus-drm.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-mus-drm"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b07/pieces/de-w02-mus-hrp.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-mus-hrp"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b07/pieces/de-w02-mus-qan.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-mus-qan"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b07/pieces/de-w02-mus-sit.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-mus-sit"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b07/pieces/de-w02-mus-gng.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-mus-gng"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b07/pieces/de-w02-mus-flt.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-mus-flt"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b07/pieces/de-w02-mus-cnd.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-mus-cnd"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b07/pieces/de-w02-mus-chr.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-mus-chr"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b08/pieces/de-w02-arc-win.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-arc-win"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b08/pieces/de-w02-arc-til.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-arc-til"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b08/pieces/de-w02-arc-dor.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-arc-dor"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b08/pieces/de-w02-arc-rln.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-arc-rln"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b08/pieces/de-w02-arc-nch.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-arc-nch"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b08/pieces/de-w02-arc-cur.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-arc-cur"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b08/pieces/de-w02-arc-col.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-arc-col"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b08/pieces/de-w02-arc-str.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-arc-str"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b08/pieces/de-w02-arc-scn.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-arc-scn"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b08/pieces/de-w02-arc-tap.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-arc-tap"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b09/pieces/de-w02-gdn-pom.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-gdn-pom"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b09/pieces/de-w02-gdn-org.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-gdn-org"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b09/pieces/de-w02-gdn-pea.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-gdn-pea"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b09/pieces/de-w02-gdn-cyp.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-gdn-cyp"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b09/pieces/de-w02-gdn-jas.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-gdn-jas"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b09/pieces/de-w02-gdn-ros.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-gdn-ros"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b09/pieces/de-w02-gdn-bth.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-gdn-bth"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b09/pieces/de-w02-gdn-swg.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-gdn-swg"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b09/pieces/de-w02-gdn-hed.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-gdn-hed"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b09/pieces/de-w02-gdn-lnt.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-gdn-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b10/pieces/de-w02-dec-mos.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-dec-mos"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b10/pieces/de-w02-dec-rug.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-dec-rug"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b10/pieces/de-w02-dec-ptl.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-dec-ptl"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b10/pieces/de-w02-dec-str.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-dec-str"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b10/pieces/de-w02-dec-til.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-dec-til"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b10/pieces/de-w02-dec-stp.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-dec-stp"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b10/pieces/de-w02-dec-inc.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-dec-inc"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b10/pieces/de-w02-dec-shd.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-dec-shd"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b10/pieces/de-w02-dec-wat.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-dec-wat"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/de02_b10/pieces/de-w02-dec-gld.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de02_sultan_palace_courtyard/de-w02-dec-gld"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b01/pieces/de-w03-egy-obe.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-egy-obe"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b01/pieces/de-w03-egy-sph.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-egy-sph"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b01/pieces/de-w03-egy-anu.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-egy-anu"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b01/pieces/de-w03-egy-hor.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-egy-hor"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b01/pieces/de-w03-egy-cat.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-egy-cat"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b01/pieces/de-w03-egy-pha.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-egy-pha"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b01/pieces/de-w03-egy-scr.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-egy-scr"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b01/pieces/de-w03-egy-stl.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-egy-stl"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b01/pieces/de-w03-egy-cob.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-egy-cob"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b01/pieces/de-w03-egy-sun.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-egy-sun"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b02/pieces/de-w03-tmp-col.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-tmp-col"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b02/pieces/de-w03-tmp-alt.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-tmp-alt"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b02/pieces/de-w03-tmp-pyl.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-tmp-pyl"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b02/pieces/de-w03-tmp-brz.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-tmp-brz"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b02/pieces/de-w03-tmp-scl.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-tmp-scl"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b02/pieces/de-w03-tmp-bwl.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-tmp-bwl"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b02/pieces/de-w03-tmp-thr.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-tmp-thr"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b02/pieces/de-w03-tmp-wll.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-tmp-wll"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b02/pieces/de-w03-tmp-str.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-tmp-str"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b02/pieces/de-w03-tmp-bnr.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-tmp-bnr"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b03/pieces/de-w03-tmb-sar.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-tmb-sar"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b03/pieces/de-w03-tmb-opn.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-tmb-opn"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b03/pieces/de-w03-tmb-can.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-tmb-can"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b03/pieces/de-w03-tmb-msk.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-tmb-msk"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b03/pieces/de-w03-tmb-chr.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-tmb-chr"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b03/pieces/de-w03-tmb-bot.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-tmb-bot"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b03/pieces/de-w03-tmb-chs.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-tmb-chs"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b03/pieces/de-w03-tmb-urn.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-tmb-urn"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b03/pieces/de-w03-tmb-shb.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-tmb-shb"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b03/pieces/de-w03-tmb-ank.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-tmb-ank"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b04/pieces/de-w03-rui-col.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-rui-col"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b04/pieces/de-w03-rui-fln.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-rui-fln"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b04/pieces/de-w03-rui-hd1.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-rui-hd1"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b04/pieces/de-w03-rui-arc.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-rui-arc"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b04/pieces/de-w03-rui-wal.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-rui-wal"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b04/pieces/de-w03-rui-obe.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-rui-obe"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b04/pieces/de-w03-rui-pyr.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-rui-pyr"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b04/pieces/de-w03-rui-rub.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-rui-rub"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b04/pieces/de-w03-rui-pit.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-rui-pit"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b04/pieces/de-w03-rui-hnd.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-rui-hnd"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b05/pieces/de-w03-pzl-mir.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-pzl-mir"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b05/pieces/de-w03-pzl-lvr.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-pzl-lvr"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b05/pieces/de-w03-pzl-pad.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-pzl-pad"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b05/pieces/de-w03-pzl-spk.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-pzl-spk"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b05/pieces/de-w03-pzl-sel.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-pzl-sel"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b05/pieces/de-w03-pzl-prs.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-pzl-prs"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b05/pieces/de-w03-pzl-dor.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-pzl-dor"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b05/pieces/de-w03-pzl-dart.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-pzl-dart"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b05/pieces/de-w03-pzl-key.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-pzl-key"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b05/pieces/de-w03-pzl-flm.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-pzl-flm"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b06/pieces/de-w03-arc-tnt.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-arc-tnt"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b06/pieces/de-w03-arc-tbl.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-arc-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b06/pieces/de-w03-arc-crt.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-arc-crt"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b06/pieces/de-w03-arc-srv.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-arc-srv"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b06/pieces/de-w03-arc-sft.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-arc-sft"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b06/pieces/de-w03-arc-cam.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-arc-cam"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b06/pieces/de-w03-arc-trp.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-arc-trp"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b06/pieces/de-w03-arc-grd.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-arc-grd"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b06/pieces/de-w03-arc-wat.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-arc-wat"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b06/pieces/de-w03-arc-lnt.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-arc-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b07/pieces/de-w03-chm-brz.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-chm-brz"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b07/pieces/de-w03-chm-mrl.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-chm-mrl"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b07/pieces/de-w03-chm-dor.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-chm-dor"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b07/pieces/de-w03-chm-cnd.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-chm-cnd"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b07/pieces/de-w03-chm-alt.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-chm-alt"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b07/pieces/de-w03-chm-scr.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-chm-scr"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b07/pieces/de-w03-chm-pil.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-chm-pil"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b07/pieces/de-w03-chm-grt.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-chm-grt"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b07/pieces/de-w03-chm-urn.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-chm-urn"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b07/pieces/de-w03-chm-eye.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-chm-eye"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b08/pieces/de-w03-ore-lap.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-ore-lap"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b08/pieces/de-w03-ore-trq.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-ore-trq"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b08/pieces/de-w03-ore-gld.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-ore-gld"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b08/pieces/de-w03-ore-sld.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-ore-sld"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b08/pieces/de-w03-ore-blk.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-ore-blk"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b08/pieces/de-w03-ore-crn.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-ore-crn"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b08/pieces/de-w03-ore-cry.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-ore-cry"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b08/pieces/de-w03-ore-pck.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-ore-pck"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b08/pieces/de-w03-ore-slt.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-ore-slt"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b08/pieces/de-w03-ore-crt.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-ore-crt"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b09/pieces/de-w03-bon-rib.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-bon-rib"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b09/pieces/de-w03-bon-skl.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-bon-skl"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b09/pieces/de-w03-bon-cml.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-bon-cml"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b09/pieces/de-w03-bon-hod.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-bon-hod"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b09/pieces/de-w03-bon-arc.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-bon-arc"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b09/pieces/de-w03-bon-spi.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-bon-spi"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b09/pieces/de-w03-bon-bld.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-bon-bld"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b09/pieces/de-w03-bon-shp.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-bon-shp"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b09/pieces/de-w03-bon-crn.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-bon-crn"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b09/pieces/de-w03-bon-den.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-bon-den"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b10/pieces/de-w03-dec-rip.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-dec-rip"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b10/pieces/de-w03-dec-fpt.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-dec-fpt"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b10/pieces/de-w03-dec-gly.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-dec-gly"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b10/pieces/de-w03-dec-crk.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-dec-crk"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b10/pieces/de-w03-dec-bon.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-dec-bon"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b10/pieces/de-w03-dec-pot.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-dec-pot"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b10/pieces/de-w03-dec-sun.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-dec-sun"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b10/pieces/de-w03-dec-pbl.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-dec-pbl"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b10/pieces/de-w03-dec-scr.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-dec-scr"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/de03_b10/pieces/de-w03-dec-oas.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de03_sun_pyramid_ancient_ruins/de-w03-dec-oas"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b01/pieces/de-w04-tre-plm.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-tre-plm"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b01/pieces/de-w04-tre-twp.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-tre-twp"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b01/pieces/de-w04-tre-aca.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-tre-aca"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b01/pieces/de-w04-tre-fig.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-tre-fig"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b01/pieces/de-w04-tre-oli.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-tre-oli"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b01/pieces/de-w04-tre-yng.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-tre-yng"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b01/pieces/de-w04-tre-ded.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-tre-ded"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b01/pieces/de-w04-tre-bmb.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-tre-bmb"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b01/pieces/de-w04-tre-fan.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-tre-fan"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b01/pieces/de-w04-tre-cit.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-tre-cit"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b02/pieces/de-w04-flr-cac.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-flr-cac"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b02/pieces/de-w04-flr-prk.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-flr-prk"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b02/pieces/de-w04-flr-alo.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-flr-alo"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b02/pieces/de-w04-flr-ole.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-flr-ole"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b02/pieces/de-w04-flr-pol.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-flr-pol"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b02/pieces/de-w04-flr-lot.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-flr-lot"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b02/pieces/de-w04-flr-shr.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-flr-shr"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b02/pieces/de-w04-flr-grs.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-flr-grs"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b02/pieces/de-w04-flr-ros.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-flr-ros"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b02/pieces/de-w04-flr-stp.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-flr-stp"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b03/pieces/de-w04-nom-tnt.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-nom-tnt"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b03/pieces/de-w04-nom-sm1.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-nom-sm1"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b03/pieces/de-w04-nom-fir.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-nom-fir"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b03/pieces/de-w04-nom-mat.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-nom-mat"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b03/pieces/de-w04-nom-wat.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-nom-wat"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b03/pieces/de-w04-nom-crt.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-nom-crt"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b03/pieces/de-w04-nom-flc.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-nom-flc"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b03/pieces/de-w04-nom-lnt.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-nom-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b03/pieces/de-w04-nom-bak.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-nom-bak"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b03/pieces/de-w04-nom-pck.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-nom-pck"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b04/pieces/de-w04-eng-nor.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-eng-nor"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b04/pieces/de-w04-eng-shd.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-eng-shd"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b04/pieces/de-w04-eng-wel.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-eng-wel"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b04/pieces/de-w04-eng-skf.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-eng-skf"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b04/pieces/de-w04-eng-fel.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-eng-fel"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b04/pieces/de-w04-eng-wnd.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-eng-wnd"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b04/pieces/de-w04-eng-aqd.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-eng-aqd"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b04/pieces/de-w04-eng-cst.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-eng-cst"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b04/pieces/de-w04-eng-mil.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-eng-mil"
+    },
+    {
+      "png": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/de04_b04/pieces/de-w04-eng-brg.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "label": "desert_east/world_objects/de04_oasis_nomad_dunes/de-w04-eng-brg"
+    }
+  ]
+}

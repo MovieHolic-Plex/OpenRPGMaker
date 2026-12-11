@@ -1,0 +1,57 @@
+{
+  "schema": "oprn-store-pack/1",
+  "world": "desert_east",
+  "totalPacks": 4,
+  "totalSprites": 340,
+  "totalTiles": 2565,
+  "packs": [
+    {
+      "category": "de01_grand_bazaar_caravanserai",
+      "packId": "world-obj-desert-east-de01",
+      "nameKo": "대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방",
+      "sprites": 100,
+      "tiles": 667,
+      "sheetSize": [
+        384,
+        448
+      ],
+      "distDir": "tiledata/world-objects/desert_east/de01_grand_bazaar_caravanserai/dist-pack"
+    },
+    {
+      "category": "de02_sultan_palace_courtyard",
+      "packId": "world-obj-desert-east-de02",
+      "nameKo": "술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원",
+      "sprites": 100,
+      "tiles": 772,
+      "sheetSize": [
+        384,
+        528
+      ],
+      "distDir": "tiledata/world-objects/desert_east/de02_sultan_palace_courtyard/dist-pack"
+    },
+    {
+      "category": "de03_sun_pyramid_ancient_ruins",
+      "packId": "world-obj-desert-east-de03",
+      "nameKo": "고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적",
+      "sprites": 100,
+      "tiles": 756,
+      "sheetSize": [
+        384,
+        512
+      ],
+      "distDir": "tiledata/world-objects/desert_east/de03_sun_pyramid_ancient_ruins/dist-pack"
+    },
+    {
+      "category": "de04_oasis_nomad_dunes",
+      "packId": "world-obj-desert-east-de04",
+      "nameKo": "오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선",
+      "sprites": 40,
+      "tiles": 370,
+      "sheetSize": [
+        384,
+        256
+      ],
+      "distDir": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/dist-pack"
+    }
+  ]
+}

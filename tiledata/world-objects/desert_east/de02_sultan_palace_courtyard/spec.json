@@ -1,0 +1,4286 @@
+{
+  "packId": "world-obj-desert-east-de02",
+  "title": "사막·동양 DE02 — 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 사막·동양 RPG objects (술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원, 100 sprites)",
+  "description": "사막·동양 DE02 (술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "desert_east",
+    "사막·동양",
+    "de02",
+    "3/4",
+    "object-gen-v2",
+    "술탄",
+    "궁전",
+    "청록",
+    "타일",
+    "중정",
+    "천문",
+    "도서관"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "de-w02-thr-slt",
+      "name": "황금 돔 휘장 술탄 대옥좌",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "황금 돔 휘장 술탄 대옥좌 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Opulent gilded palace throne cushioned in crimson silk beneath a scalloped azure-and-gold canopy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "황금 돔 휘장 술탄 대옥좌"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-thr-inc",
+      "name": "황금 투각 대형 궁전 바닥 향로",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "황금 투각 대형 궁전 바닥 향로 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Tall pierced-gold palace pedestal censer wafting serene curls of frankincense smoke.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "황금 투각 대형 궁전 바닥 향로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-thr-fan",
+      "name": "공작 깃털 대형 궁전 의전 부채대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "공작 깃털 대형 궁전 의전 부채대 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Gilded floor stand holding twin sweeping turquoise-and-emerald peacock feather royal fans.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "공작 깃털 대형 궁전 의전 부채대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-thr-bnr",
+      "name": "금실 자수 술탄 가문 궁전 배너",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "금실 자수 술탄 가문 궁전 배너 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Long hanging turquoise-and-gold brocade throne-hall tapestry with crescent crest.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "금실 자수 술탄 가문 궁전 배너"
+      ],
+      "block": []
+    },
+    {
+      "id": "de-w02-thr-scr",
+      "name": "황금 아라베스크 궁전 격자 병풍",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "황금 아라베스크 궁전 격자 병풍 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Intricate pierced gold-and-cedar geometric mashrabiya royal room divider.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "황금 아라베스크 궁전 격자 병풍"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-thr-brz",
+      "name": "알현실 황금 사자발 화로 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "알현실 황금 사자발 화로 기둥 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Carved white-marble and gold palace column topped with glowing aromatic fire bowl.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "알현실 황금 사자발 화로 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-thr-dai",
+      "name": "진홍 비단 깔린 옥좌 대리석 계단",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "진홍 비단 깔린 옥좌 대리석 계단 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Low white-marble royal dais steps draped in gold-trimmed crimson palace carpet.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "진홍 비단 깔린 옥좌 대리석 계단"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w02-thr-urn",
+      "name": "보석 상감 황금 궁전 대형 화병",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "보석 상감 황금 궁전 대형 화병 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Towering gilded porcelain palace vase studded with turquoise bands and peacock plumes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "보석 상감 황금 궁전 대형 화병"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-thr-lmp",
+      "name": "다단 보석 유리 궁전 샹들리에대",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "다단 보석 유리 궁전 샹들리에대 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Floor-standing gilded Moorish lamp tree hung with glowing crimson and cyan glass globes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "다단 보석 유리 궁전 샹들리에대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-thr-stt",
+      "name": "황금 사자 수호 궁전 좌상",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "황금 사자 수호 궁전 좌상 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Regal seated gilded-sandstone palace guardian lion statue draped with turquoise collar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "황금 사자 수호 궁전 좌상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-crt-fnt",
+      "name": "청록 모자이크 궁전 3단 대분수",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "청록 모자이크 궁전 3단 대분수 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Grand octagonal turquoise-tiled Arabian palace fountain cascading sparkling cyan water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "청록 모자이크 궁전 3단 대분수"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-crt-gzb",
+      "name": "황금 돔 대리석 중정 정원 파고라",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "황금 돔 대리석 중정 정원 파고라 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Graceful horseshoe-arched white-marble palace courtyard pavilion topped with gilded onion dome.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "황금 돔 대리석 중정 정원 파고라"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-crt-can",
+      "name": "청록 타일 직선 궁전 정원 수로",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "청록 타일 직선 궁전 정원 수로 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Sleek turquoise-mosaic palace garden water rill reflecting bright desert sun.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "청록 타일 직선 궁전 정원 수로"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w02-crt-arc",
+      "name": "말굽 아치 대리석 궁전 회랑 관문",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "말굽 아치 대리석 궁전 회랑 관문 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Striped ochre-and-cream Moorish horseshoe archway framed by delicate mosaic spandrels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "말굽 아치 대리석 궁전 회랑 관문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-crt-pol",
+      "name": "연꽃 떠 있는 사각 중정 반사연못",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "연꽃 떠 있는 사각 중정 반사연못 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Geometric white-marble courtyard reflecting pool dotted with pale pink lotuses and water jets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "연꽃 떠 있는 사각 중정 반사연못"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-crt-brg",
+      "name": "청록 타일 난간 중정 작은 다리",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "청록 타일 난간 중정 작은 다리 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Low arched white-marble courtyard footbridge inlaid with golden geometric tiles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "청록 타일 난간 중정 작은 다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-crt-bnc",
+      "name": "모자이크 등받이 궁전 중정 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "모자이크 등받이 궁전 중정 벤치 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Ornate tiled courtyard bench topped with crimson silk seat cushion and bolsters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "모자이크 등받이 궁전 중정 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-crt-urn",
+      "name": "물 흐르는 사자머리 대리석 분수벽",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "물 흐르는 사자머리 대리석 분수벽 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Carved marble palace wall fountain framed in azure star tiles pouring into a pool.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "물 흐르는 사자머리 대리석 분수벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-crt-col",
+      "name": "황금 주두 말굽아치 대리석 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "황금 주두 말굽아치 대리석 기둥 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Slender polished cream-marble Moorish courtyard column with geometric muqarnas capital.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "황금 주두 말굽아치 대리석 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-crt-sun",
+      "name": "황금 별모양 중정 대리석 해시계",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황금 별모양 중정 대리석 해시계 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Star-shaped turquoise-and-marble palace courtyard sundial with gilded gnomon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "황금 별모양 중정 대리석 해시계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-bnq-tbl",
+      "name": "황금 식기 가득한 궁전 대연회상",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "황금 식기 가득한 궁전 대연회상 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Wide low inlaid cedar royal banquet table laden with roast platters, fruits, and golden ewers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "황금 식기 가득한 궁전 대연회상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-bnq-div",
+      "name": "금실 자수 비단 궁전 긴 침상의자",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "금실 자수 비단 궁전 긴 침상의자 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Plush turquoise-and-gold brocade royal banquet divan heaped with crimson cushions.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "금실 자수 비단 궁전 긴 침상의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-bnq-frt",
+      "name": "황금 3단 석류·포도·무화과 과일탑",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황금 3단 석류·포도·무화과 과일탑 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Opulent tiered gilded banquet centerpiece overflowing with grapes, figs, and pomegranates.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "황금 3단 석류·포도·무화과 과일탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-bnq-ewr",
+      "name": "보석 장식 황금 주전자·잔 소반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "보석 장식 황금 주전자·잔 소반 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Carved inlaid octangular side stand holding tall golden sherbet ewer and jeweled goblets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "보석 장식 황금 주전자·잔 소반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-bnq-plw",
+      "name": "자수 비단 대형 바닥 방석 3종",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "자수 비단 대형 바닥 방석 3종 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Inviting cluster of plump crimson, turquoise, and saffron embroidered floor seating pillows.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "자수 비단 대형 바닥 방석 3종"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-bnq-shf",
+      "name": "황금 접시·향신료 궁전 찬장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "황금 접시·향신료 궁전 찬장 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Arched gilded-cedar royal sideboard displaying gleaming hammered gold platters and amphorae.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "황금 접시·향신료 궁전 찬장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-bnq-crt",
+      "name": "궁전 시종 황금 다과 이동 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "궁전 시종 황금 다과 이동 카트 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Ornate gilded rolling palace serving trolley carrying covered brass domes and tea service.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "궁전 시종 황금 다과 이동 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-bnq-cnd",
+      "name": "보석 유리 궁전 대형 바닥 촛대",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "보석 유리 궁전 대형 바닥 촛대 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Tall gleaming brass palace banquet candelabrum bearing seven flickering ivory candles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "보석 유리 궁전 대형 바닥 촛대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-bnq-fnt",
+      "name": "연회장 장미수 은제 분수 수반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "연회장 장미수 은제 분수 수반 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Delicate chased silver rosewater table fountain sprinkled with floating pink rose petals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "연회장 장미수 은제 분수 수반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-bnq-rug",
+      "name": "궁전 연회장 초대형 금실 카펫",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "궁전 연회장 초대형 금실 카펫 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Flat magnificent royal-blue and crimson palace medallion carpet bordered in gold.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "궁전 연회장 초대형 금실 카펫"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w02-wis-ast",
+      "name": "대형 황금 아라비안 혼천의 기구",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "대형 황금 아라비안 혼천의 기구 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Monumental engraved brass Islamic Golden Age armillary sphere atop mosaic marble pedestal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "대형 황금 아라비안 혼천의 기구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-wis-shf",
+      "name": "아치형 지혜의 집 고서·두루마리 서가",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "아치형 지혜의 집 고서·두루마리 서가 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Tall horseshoe-arched cedar library bookcase packed with leather codices and scroll tubes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "아치형 지혜의 집 고서·두루마리 서가"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-wis-dsk",
+      "name": "학자용 천문학·기하학 연구 책상",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "학자용 천문학·기하학 연구 책상 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Inlaid mahogany scholar desk crowded with brass astrolabe, geometric scrolls, and oil lamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "학자용 천문학·기하학 연구 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-wis-tel",
+      "name": "황동 사막 천문 관측 사분의",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "황동 사막 천문 관측 사분의 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Large graduated brass mural quadrant astronomical sighting instrument on marble frame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "황동 사막 천문 관측 사분의"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-wis-clk",
+      "name": "알자자리 코끼리·황동 물시계 탑",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "알자자리 코끼리·황동 물시계 탑 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Ingenious ornate gilded medieval Arabian water-clock automaton with brass dials and water bowl.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "알자자리 코끼리·황동 물시계 탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-wis-glb",
+      "name": "별자리 상감 대형 황동 천구의",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "별자리 상감 대형 황동 천구의 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Polished engraved brass celestial star-globe supported by four curved Moorish legs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "별자리 상감 대형 황동 천구의"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-wis-lct",
+      "name": "X자 자개 상감 쿠란·고서 독서대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "X자 자개 상감 쿠란·고서 독서대 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Folding pearl-inlaid cedar rahle bookstand displaying a vivid gold-illuminated manuscript.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "X자 자개 상감 쿠란·고서 독서대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-wis-alc",
+      "name": "증류 플라스크·연금술 연구 탁자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "증류 플라스크·연금술 연구 탁자 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Golden-Age alchemist workbench lined with glass alembics, mortar, and emerald elixirs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "증류 플라스크·연금술 연구 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-wis-scr",
+      "name": "금실 묶은 두루마리 대형 원통함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "금실 묶은 두루마리 대형 원통함 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Glazed turquoise ceramic floor jar brimming with sealed parchment astronomy scrolls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "금실 묶은 두루마리 대형 원통함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-wis-map",
+      "name": "세계 지도·항해 성도 벽걸이 액자",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "세계 지도·항해 성도 벽걸이 액자 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Gilded framed parchment medieval map of the desert seas and trade kingdoms.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "세계 지도·항해 성도 벽걸이 액자"
+      ],
+      "block": []
+    },
+    {
+      "id": "de-w02-trs-pil",
+      "name": "산처럼 쌓인 금화·보석·황금기 더미",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "산처럼 쌓인 금화·보석·황금기 더미 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Dazzling Arabian Nights hoard of glittering gold coins, rubies, sapphires, and jeweled goblets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "산처럼 쌓인 금화·보석·황금기 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-trs-chs",
+      "name": "보석 넘치는 열린 황금 보물궤짝",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "보석 넘치는 열린 황금 보물궤짝 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Ornate gold-banded cedar treasure chest thrown open to spill pearls, gold dinars, and crowns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "보석 넘치는 열린 황금 보물궤짝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-trs-lmp",
+      "name": "푸른 연기 피어오르는 황금 요술램프",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "푸른 연기 피어오르는 황금 요술램프 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Velvet-draped marble plinth holding an ornate golden genie oil lamp venting luminous cyan smoke.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "푸른 연기 피어오르는 황금 요술램프"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-trs-cpt",
+      "name": "공중 살짝 뜬 마법의 하늘 양탄자",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "공중 살짝 뜬 마법의 하늘 양탄자 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Hovering richly patterned crimson-and-gold flying carpet casting soft shadow and cyan sparkles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "공중 살짝 뜬 마법의 하늘 양탄자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-trs-urn",
+      "name": "금화 가득한 대형 보물 도기 항아리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "금화 가득한 대형 보물 도기 항아리 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Pair of ornate painted treasure jars brimming over with gleaming gold necklaces and gems.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "금화 가득한 대형 보물 도기 항아리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-trs-crw",
+      "name": "유리함 속 술탄의 터번·보석 왕관",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "유리함 속 술탄의 터번·보석 왕관 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Gilded velvet pedestal displaying a jeweled feathered sultan crown with massive ruby.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "유리함 속 술탄의 터번·보석 왕관"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-trs-swd",
+      "name": "보석 박힌 전설의 황금 언월도대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "보석 박힌 전설의 황금 언월도대 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Carved inlaid presentation stand cradling a gleaming jeweled gold-hilted scimitar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "보석 박힌 전설의 황금 언월도대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-trs-gem",
+      "name": "받침 위 거대 발광 터키석 보주",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "받침 위 거대 발광 터키석 보주 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Four-clawed golden pedestal cradling a radiant oversized turquoise-and-gold royal orb.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "받침 위 거대 발광 터키석 보주"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-trs-dor",
+      "name": "황금 문양 40인의 도적 보물고 문",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "황금 문양 40인의 도적 보물고 문 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Massive studded bronze-and-gold arched treasure vault double doors inlaid with gems.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "황금 문양 40인의 도적 보물고 문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-trs-key",
+      "name": "보물고 봉인 황금 열쇠·보석함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "보물고 봉인 황금 열쇠·보석함 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Inlaid pearl casket holding an oversized gleaming golden master vault key.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "보물고 봉인 황금 열쇠·보석함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-bed-can",
+      "name": "비단 휘장 아라비안 궁전 캐노피 침대",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "비단 휘장 아라비안 궁전 캐노피 침대 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Sumptuous gilded cedar palace bed draped in flowing sheer rose, cream, and gold silk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "비단 휘장 아라비안 궁전 캐노피 침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-bed-van",
+      "name": "자개 상감 아치 거울 궁전 화장대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "자개 상감 아치 거울 궁전 화장대 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Pearl-inlaid cedar vanity crowned with pointed mirror, gold perfume vials, and jewel box.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "자개 상감 아치 거울 궁전 화장대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-bed-wdr",
+      "name": "아라베스크 조각 궁전 대형 옷장",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "아라베스크 조각 궁전 대형 옷장 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Tall geometric-carved cedar royal wardrobe accented with brass lockplate and turquoise inlay.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "아라베스크 조각 궁전 대형 옷장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-bed-chs",
+      "name": "자개·상아 상감 궁전 예복 궤짝",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "자개·상아 상감 궁전 예복 궤짝 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Intricately inlaid mother-of-pearl wedding dowry chest resting on carved brass feet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "자개·상아 상감 궁전 예복 궤짝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-bed-bth",
+      "name": "장미 꽃잎 띄운 대리석 침실 욕조",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "장미 꽃잎 띄운 대리석 침실 욕조 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Sunken white-marble royal bath basin filled with warm turquoise water and floating rose petals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "장미 꽃잎 띄운 대리석 침실 욕조"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-bed-cha",
+      "name": "비단 쿠션 궁전 발코니 데이베드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "비단 쿠션 궁전 발코니 데이베드 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Low scrolled gold-and-cedar lounging daybed heaped with saffron and teal silk bolsters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "비단 쿠션 궁전 발코니 데이베드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-bed-mir",
+      "name": "황금 테두리 아치 전신 거울",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "황금 테두리 아치 전신 거울 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Tall floor-standing Moorish horseshoe-arch gilded mirror leaning gracefully.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "황금 테두리 아치 전신 거울"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-bed-lmp",
+      "name": "색유리 모자이크 침실 탁상 램프대",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "색유리 모자이크 침실 탁상 램프대 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Small inlaid octagonal nightstand topped with glowing rose-and-amber mosaic lamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "색유리 모자이크 침실 탁상 램프대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-bed-cag",
+      "name": "황금 돔 궁전 침실 송버드 새장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "황금 돔 궁전 침실 송버드 새장 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Ornate gilded filigree dome birdcage perched atop a slender marble pedestal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "황금 돔 궁전 침실 송버드 새장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-bed-rug",
+      "name": "분홍·금실 궁전 침실 실크 러그",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "분홍·금실 궁전 침실 실크 러그 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Flat soft rose-and-cream woven silk palace bedroom rug.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "분홍·금실 궁전 침실 실크 러그"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w02-mus-stg",
+      "name": "비단 깔린 궁전 악사 반원 무대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "비단 깔린 궁전 악사 반원 무대 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Low carpeted palace musician dais lined with silk bolsters, brass lantern, and instruments.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "비단 깔린 궁전 악사 반원 무대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-mus-oud",
+      "name": "자개 장식 아라비안 우드(류트)대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "자개 장식 아라비안 우드(류트)대 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Carved wooden stand cradling a pear-shaped inlaid mahogany Arabian oud lute.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "자개 장식 아라비안 우드(류트)대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-mus-drm",
+      "name": "도기·황동 다르부카 북 3종 세트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "도기·황동 다르부카 북 3종 세트 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Cluster of three painted mosaic goblet drums (darbuka) and tambourine on silk cloth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "도기·황동 다르부카 북 3종 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-mus-hrp",
+      "name": "황금 초승달 궁전 아치 하프",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "황금 초승달 궁전 아치 하프 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Graceful crescent-arched gilded eastern palace harp strung with shimmering gold cords.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "황금 초승달 궁전 아치 하프"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-mus-qan",
+      "name": "현악기 카눈(아라비안 치터) 탁자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "현악기 카눈(아라비안 치터) 탁자 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Low inlaid wooden musician stand displaying a trapezoidal multi-stringed qanun zither.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "현악기 카눈(아라비안 치터) 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-mus-sit",
+      "name": "길쭉한 동방 비파·시타르 거치대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "길쭉한 동방 비파·시타르 거치대 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Ornate carved rack holding a long-necked inlaid eastern sitar and bowed rebab.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "길쭉한 동방 비파·시타르 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-mus-gng",
+      "name": "태양 문양 황금 궁전 의식 징",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "태양 문양 황금 궁전 의식 징 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Arch-carved cedar frame suspending a gleaming embossed golden ceremonial gong.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "태양 문양 황금 궁전 의식 징"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-mus-flt",
+      "name": "갈대 피리·심벌즈 악기 보관함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "갈대 피리·심벌즈 악기 보관함 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Open velvet-lined wooden case holding reed ney flutes and tiny brass finger cymbals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "갈대 피리·심벌즈 악기 보관함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-mus-cnd",
+      "name": "무대 양옆 황금 연꽃 촛대 기둥",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "무대 양옆 황금 연꽃 촛대 기둥 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Tall lotus-bud gilded brass stage lamp burning warm flickering flame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "무대 양옆 황금 연꽃 촛대 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-mus-chr",
+      "name": "악사용 낮고 둥근 비단 스툴",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "악사용 낮고 둥근 비단 스툴 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Compact octagonal gold-tasseled turquoise silk ottoman stool.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "악사용 낮고 둥근 비단 스툴"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w02-arc-win",
+      "name": "별문양 나무 격자 마슈라비야 창문",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "별문양 나무 격자 마슈라비야 창문 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Ornate carved cedar mashrabiya lattice window panel backed by warm glowing amber light.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "별문양 나무 격자 마슈라비야 창문"
+      ],
+      "block": []
+    },
+    {
+      "id": "de-w02-arc-til",
+      "name": "청록·황금 별모양 모자이크 벽판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "청록·황금 별모양 모자이크 벽판 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Glazed geometric turquoise, cobalt, and gold Arabian palace tile mosaic panel.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "청록·황금 별모양 모자이크 벽판"
+      ],
+      "block": []
+    },
+    {
+      "id": "de-w02-arc-dor",
+      "name": "황동 징 박힌 말굽아치 궁전 대문",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "황동 징 박힌 말굽아치 궁전 대문 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Monumental carved cedar horseshoe-arch palace double door studded with gleaming brass bosses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "황동 징 박힌 말굽아치 궁전 대문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-arc-rln",
+      "name": "기하학 투각 사암 궁전 발코니 난간",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "기하학 투각 사암 궁전 발코니 난간 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Carved warm-sandstone pierced star-lattice palace balustrade rail.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "기하학 투각 사암 궁전 발코니 난간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-arc-nch",
+      "name": "램프 놓인 무카르나스 벽면 감실",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "램프 놓인 무카르나스 벽면 감실 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Honeycomb-vaulted sandstone wall niche cradling a glowing pierced brass lamp.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "램프 놓인 무카르나스 벽면 감실"
+      ],
+      "block": []
+    },
+    {
+      "id": "de-w02-arc-cur",
+      "name": "황금 술 달린 청록 궁전 아치 커튼",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "황금 술 달린 청록 궁전 아치 커튼 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Flowing draped turquoise silk palace curtains gathered with golden tassel ties.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "황금 술 달린 청록 궁전 아치 커튼"
+      ],
+      "block": []
+    },
+    {
+      "id": "de-w02-arc-col",
+      "name": "줄무늬 아치 쌍둥이 사암 기둥",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "줄무늬 아치 쌍둥이 사암 기둥 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Paired slender cream-marble columns joined by striped terracotta-and-white horseshoe arch.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "줄무늬 아치 쌍둥이 사암 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-arc-str",
+      "name": "청록 타일 띠 궁전 대리석 계단",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "청록 타일 띠 궁전 대리석 계단 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Broad cream-marble palace steps accented with turquoise mosaic risers.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "청록 타일 띠 궁전 대리석 계단"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w02-arc-scn",
+      "name": "벽걸이 아라비안 색유리 램프 등",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "벽걸이 아라비안 색유리 램프 등 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Pierced brass Moroccan wall sconce glowing warm amber and cyan.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "벽걸이 아라비안 색유리 램프 등"
+      ],
+      "block": []
+    },
+    {
+      "id": "de-w02-arc-tap",
+      "name": "천일야화 별밤 자수 대형 태피스트리",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "천일야화 별밤 자수 대형 태피스트리 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Woven indigo-and-gold palace wall tapestry depicting moonlit domes and shooting stars.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "천일야화 별밤 자수 대형 태피스트리"
+      ],
+      "block": []
+    },
+    {
+      "id": "de-w02-gdn-pom",
+      "name": "붉은 석류 주렁주렁 궁전 과수나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "붉은 석류 주렁주렁 궁전 과수나무 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Lush courtyard pomegranate tree with clustered multi-lobed emerald foliage and bright crimson fruits.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "붉은 석류 주렁주렁 궁전 과수나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-gdn-org",
+      "name": "황금 오렌지 열린 청록 화분나무",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "황금 오렌지 열린 청록 화분나무 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Ornamental dwarf citrus tree heavy with bright orange fruits in a glazed turquoise pot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "황금 오렌지 열린 청록 화분나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-gdn-pea",
+      "name": "황금 아치 궁전 정원 공작새 횃대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "황금 아치 궁전 정원 공작새 횃대 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Carved marble-and-gold garden perch stand accented with turquoise feather motif.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "황금 아치 궁전 정원 공작새 횃대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-gdn-cyp",
+      "name": "궁전 중정 길쭉한 사막 사이프러스",
+      "w": 2,
+      "h": 5,
+      "type": "prop",
+      "description": "궁전 중정 길쭉한 사막 사이프러스 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Slender classical Mediterranean courtyard cypress composed of rich layered emerald needle tufts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "궁전 중정 길쭉한 사막 사이프러스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-gdn-jas",
+      "name": "흰 재스민 꽃 핀 사암 화단 상자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "흰 재스민 꽃 핀 사암 화단 상자 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Tiled sandstone courtyard planter overflowing with fragrant creamy-white jasmine blossoms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "흰 재스민 꽃 핀 사암 화단 상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-gdn-ros",
+      "name": "분홍 다마스크 장미 정원 아치틀",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "분홍 다마스크 장미 정원 아치틀 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Gilded wrought-iron palace garden arch trellised with lush pink Damascus roses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "분홍 다마스크 장미 정원 아치틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-gdn-bth",
+      "name": "청록 타일 궁전 정원 새목욕 수반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "청록 타일 궁전 정원 새목욕 수반 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Pedestal scalloped turquoise-glazed birdbath reflecting desert blue sky.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "청록 타일 궁전 정원 새목욕 수반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-gdn-swg",
+      "name": "비단 천막 궁전 정원 흔들의자",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "비단 천막 궁전 정원 흔들의자 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Ornate cedar garden swing bench shaded by cream-and-gold fringed silk canopy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "비단 천막 궁전 정원 흔들의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-gdn-hed",
+      "name": "타일 화단 테두리 궁전 생울타리",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "타일 화단 테두리 궁전 생울타리 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Trimmed lush emerald palace garden hedge set inside a turquoise-tiled sandstone curb.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "타일 화단 테두리 궁전 생울타리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-gdn-lnt",
+      "name": "정원 오솔길 황동 모로칸 정원등",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "정원 오솔길 황동 모로칸 정원등 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Slender pierced-brass garden pathway lamp glowing softly warm amber.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "정원 오솔길 황동 모로칸 정원등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w02-dec-mos",
+      "name": "팔각 별 청록·황금 궁전 모자이크",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "팔각 별 청록·황금 궁전 모자이크 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Flat intricate eight-pointed turquoise, cobalt, and gold Islamic star floor medallion.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "팔각 별 청록·황금 궁전 모자이크"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w02-dec-rug",
+      "name": "금실 자수 진홍 페르시아 러너",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "금실 자수 진홍 페르시아 러너 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Flat narrow crimson-and-navy Persian hallway runner carpet with ornate geometric border.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "금실 자수 진홍 페르시아 러너"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w02-dec-ptl",
+      "name": "대리석 바닥 흩뿌린 장미 꽃잎",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대리석 바닥 흩뿌린 장미 꽃잎 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Soft romantic scatter of pink and crimson rose petals across warm cream stone.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "대리석 바닥 흩뿌린 장미 꽃잎"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w02-dec-str",
+      "name": "황금 초승달·별 바닥 대리석 상감",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "황금 초승달·별 바닥 대리석 상감 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Flat golden celestial crescent and star emblem inlaid into palace marble floor.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "황금 초승달·별 바닥 대리석 상감"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w02-dec-til",
+      "name": "깨진 청록·황토 고대 타일 패치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "깨진 청록·황토 고대 타일 패치 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Weathered mosaic floor tile patch bordered by windblown golden sand.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "깨진 청록·황토 고대 타일 패치"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w02-dec-stp",
+      "name": "정원 모자이크 둥근 징검판 열",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "정원 모자이크 둥근 징검판 열 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Row of circular turquoise-inlaid sandstone garden stepping stones.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "정원 모자이크 둥근 징검판 열"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w02-dec-inc",
+      "name": "바닥 놓인 향로 재·장미잎 자국",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바닥 놓인 향로 재·장미잎 자국 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Subtle pale incense ash ring accented with dried saffron and pink petals.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "바닥 놓인 향로 재·장미잎 자국"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w02-dec-shd",
+      "name": "격자 창문 통해 떨어진 빛무늬",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "격자 창문 통해 떨어진 빛무늬 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Delicate pale golden geometric mashrabiya sunlit floor lattice shimmer.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "격자 창문 통해 떨어진 빛무늬"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w02-dec-wat",
+      "name": "중정 바닥 번진 맑은 물보라 자국",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "중정 바닥 번진 맑은 물보라 자국 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Glistening clear turquoise fountain splash puddle on pale marble.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "중정 바닥 번진 맑은 물보라 자국"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w02-dec-gld",
+      "name": "흩어진 금화·진주 구슬 산포",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "흩어진 금화·진주 구슬 산포 (사막·동양 · 술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원) — Glinting flat scatter of antique gold dinars and tiny white pearls.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de02_sultan_palace_courtyard",
+        "술탄",
+        "궁전",
+        "청록",
+        "타일",
+        "중정",
+        "천문",
+        "도서관",
+        "보물고",
+        "하렘",
+        "정원",
+        "흩어진 금화·진주 구슬 산포"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

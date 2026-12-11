@@ -1,0 +1,882 @@
+{
+  "code": "DE02",
+  "slug": "de02_sultan_palace_courtyard",
+  "nameKo": "술탄 궁전·청록 타일 중정·천문 도서관·보물고·하렘 정원",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "batches": {
+    "de02_b01": {
+      "title": "술탄 알현실 황금 옥좌·비단 휘장·공작새 장식·대형 향로 (10)",
+      "items": [
+        {
+          "id": "de-w02-thr-slt",
+          "nameKo": "황금 돔 휘장 술탄 대옥좌",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Opulent gilded palace throne cushioned in crimson silk beneath a scalloped azure-and-gold canopy."
+        },
+        {
+          "id": "de-w02-thr-inc",
+          "nameKo": "황금 투각 대형 궁전 바닥 향로",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall pierced-gold palace pedestal censer wafting serene curls of frankincense smoke."
+        },
+        {
+          "id": "de-w02-thr-fan",
+          "nameKo": "공작 깃털 대형 궁전 의전 부채대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Gilded floor stand holding twin sweeping turquoise-and-emerald peacock feather royal fans."
+        },
+        {
+          "id": "de-w02-thr-bnr",
+          "nameKo": "금실 자수 술탄 가문 궁전 배너",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Long hanging turquoise-and-gold brocade throne-hall tapestry with crescent crest.",
+          "hang": true
+        },
+        {
+          "id": "de-w02-thr-scr",
+          "nameKo": "황금 아라베스크 궁전 격자 병풍",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Intricate pierced gold-and-cedar geometric mashrabiya royal room divider."
+        },
+        {
+          "id": "de-w02-thr-brz",
+          "nameKo": "알현실 황금 사자발 화로 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved white-marble and gold palace column topped with glowing aromatic fire bowl."
+        },
+        {
+          "id": "de-w02-thr-dai",
+          "nameKo": "진홍 비단 깔린 옥좌 대리석 계단",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low white-marble royal dais steps draped in gold-trimmed crimson palace carpet.",
+          "decal": true
+        },
+        {
+          "id": "de-w02-thr-urn",
+          "nameKo": "보석 상감 황금 궁전 대형 화병",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Towering gilded porcelain palace vase studded with turquoise bands and peacock plumes."
+        },
+        {
+          "id": "de-w02-thr-lmp",
+          "nameKo": "다단 보석 유리 궁전 샹들리에대",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Floor-standing gilded Moorish lamp tree hung with glowing crimson and cyan glass globes."
+        },
+        {
+          "id": "de-w02-thr-stt",
+          "nameKo": "황금 사자 수호 궁전 좌상",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Regal seated gilded-sandstone palace guardian lion statue draped with turquoise collar."
+        }
+      ]
+    },
+    "de02_b02": {
+      "title": "청록·황금 타일 궁전 분수·수로·대리석 아치·정원 파고라 (10)",
+      "items": [
+        {
+          "id": "de-w02-crt-fnt",
+          "nameKo": "청록 모자이크 궁전 3단 대분수",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Grand octagonal turquoise-tiled Arabian palace fountain cascading sparkling cyan water."
+        },
+        {
+          "id": "de-w02-crt-gzb",
+          "nameKo": "황금 돔 대리석 중정 정원 파고라",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Graceful horseshoe-arched white-marble palace courtyard pavilion topped with gilded onion dome."
+        },
+        {
+          "id": "de-w02-crt-can",
+          "nameKo": "청록 타일 직선 궁전 정원 수로",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sleek turquoise-mosaic palace garden water rill reflecting bright desert sun.",
+          "decal": true
+        },
+        {
+          "id": "de-w02-crt-arc",
+          "nameKo": "말굽 아치 대리석 궁전 회랑 관문",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Striped ochre-and-cream Moorish horseshoe archway framed by delicate mosaic spandrels."
+        },
+        {
+          "id": "de-w02-crt-pol",
+          "nameKo": "연꽃 떠 있는 사각 중정 반사연못",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Geometric white-marble courtyard reflecting pool dotted with pale pink lotuses and water jets."
+        },
+        {
+          "id": "de-w02-crt-brg",
+          "nameKo": "청록 타일 난간 중정 작은 다리",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low arched white-marble courtyard footbridge inlaid with golden geometric tiles."
+        },
+        {
+          "id": "de-w02-crt-bnc",
+          "nameKo": "모자이크 등받이 궁전 중정 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ornate tiled courtyard bench topped with crimson silk seat cushion and bolsters."
+        },
+        {
+          "id": "de-w02-crt-urn",
+          "nameKo": "물 흐르는 사자머리 대리석 분수벽",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved marble palace wall fountain framed in azure star tiles pouring into a pool."
+        },
+        {
+          "id": "de-w02-crt-col",
+          "nameKo": "황금 주두 말굽아치 대리석 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Slender polished cream-marble Moorish courtyard column with geometric muqarnas capital."
+        },
+        {
+          "id": "de-w02-crt-sun",
+          "nameKo": "황금 별모양 중정 대리석 해시계",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Star-shaped turquoise-and-marble palace courtyard sundial with gilded gnomon."
+        }
+      ]
+    },
+    "de02_b03": {
+      "title": "궁전 연회장 낮은 원탁·비단 방석·은쟁반·과일 탑 (10)",
+      "items": [
+        {
+          "id": "de-w02-bnq-tbl",
+          "nameKo": "황금 식기 가득한 궁전 대연회상",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Wide low inlaid cedar royal banquet table laden with roast platters, fruits, and golden ewers."
+        },
+        {
+          "id": "de-w02-bnq-div",
+          "nameKo": "금실 자수 비단 궁전 긴 침상의자",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Plush turquoise-and-gold brocade royal banquet divan heaped with crimson cushions."
+        },
+        {
+          "id": "de-w02-bnq-frt",
+          "nameKo": "황금 3단 석류·포도·무화과 과일탑",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Opulent tiered gilded banquet centerpiece overflowing with grapes, figs, and pomegranates."
+        },
+        {
+          "id": "de-w02-bnq-ewr",
+          "nameKo": "보석 장식 황금 주전자·잔 소반",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved inlaid octangular side stand holding tall golden sherbet ewer and jeweled goblets."
+        },
+        {
+          "id": "de-w02-bnq-plw",
+          "nameKo": "자수 비단 대형 바닥 방석 3종",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Inviting cluster of plump crimson, turquoise, and saffron embroidered floor seating pillows."
+        },
+        {
+          "id": "de-w02-bnq-shf",
+          "nameKo": "황금 접시·향신료 궁전 찬장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Arched gilded-cedar royal sideboard displaying gleaming hammered gold platters and amphorae."
+        },
+        {
+          "id": "de-w02-bnq-crt",
+          "nameKo": "궁전 시종 황금 다과 이동 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ornate gilded rolling palace serving trolley carrying covered brass domes and tea service."
+        },
+        {
+          "id": "de-w02-bnq-cnd",
+          "nameKo": "보석 유리 궁전 대형 바닥 촛대",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall gleaming brass palace banquet candelabrum bearing seven flickering ivory candles."
+        },
+        {
+          "id": "de-w02-bnq-fnt",
+          "nameKo": "연회장 장미수 은제 분수 수반",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Delicate chased silver rosewater table fountain sprinkled with floating pink rose petals."
+        },
+        {
+          "id": "de-w02-bnq-rug",
+          "nameKo": "궁전 연회장 초대형 금실 카펫",
+          "w": 5,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Flat magnificent royal-blue and crimson palace medallion carpet bordered in gold.",
+          "decal": true
+        }
+      ]
+    },
+    "de02_b04": {
+      "title": "바그다드 지혜의 집 천문대·아스트롤라베·서재·두루마리 (10)",
+      "items": [
+        {
+          "id": "de-w02-wis-ast",
+          "nameKo": "대형 황금 아라비안 혼천의 기구",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Monumental engraved brass Islamic Golden Age armillary sphere atop mosaic marble pedestal."
+        },
+        {
+          "id": "de-w02-wis-shf",
+          "nameKo": "아치형 지혜의 집 고서·두루마리 서가",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall horseshoe-arched cedar library bookcase packed with leather codices and scroll tubes."
+        },
+        {
+          "id": "de-w02-wis-dsk",
+          "nameKo": "학자용 천문학·기하학 연구 책상",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Inlaid mahogany scholar desk crowded with brass astrolabe, geometric scrolls, and oil lamp."
+        },
+        {
+          "id": "de-w02-wis-tel",
+          "nameKo": "황동 사막 천문 관측 사분의",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Large graduated brass mural quadrant astronomical sighting instrument on marble frame."
+        },
+        {
+          "id": "de-w02-wis-clk",
+          "nameKo": "알자자리 코끼리·황동 물시계 탑",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Ingenious ornate gilded medieval Arabian water-clock automaton with brass dials and water bowl."
+        },
+        {
+          "id": "de-w02-wis-glb",
+          "nameKo": "별자리 상감 대형 황동 천구의",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Polished engraved brass celestial star-globe supported by four curved Moorish legs."
+        },
+        {
+          "id": "de-w02-wis-lct",
+          "nameKo": "X자 자개 상감 쿠란·고서 독서대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Folding pearl-inlaid cedar rahle bookstand displaying a vivid gold-illuminated manuscript."
+        },
+        {
+          "id": "de-w02-wis-alc",
+          "nameKo": "증류 플라스크·연금술 연구 탁자",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Golden-Age alchemist workbench lined with glass alembics, mortar, and emerald elixirs."
+        },
+        {
+          "id": "de-w02-wis-scr",
+          "nameKo": "금실 묶은 두루마리 대형 원통함",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Glazed turquoise ceramic floor jar brimming with sealed parchment astronomy scrolls."
+        },
+        {
+          "id": "de-w02-wis-map",
+          "nameKo": "세계 지도·항해 성도 벽걸이 액자",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Gilded framed parchment medieval map of the desert seas and trade kingdoms.",
+          "hang": true
+        }
+      ]
+    },
+    "de02_b05": {
+      "title": "천일야화 보물 창고·황금 궤짝·마법 양탄자·요술 램프 (10)",
+      "items": [
+        {
+          "id": "de-w02-trs-pil",
+          "nameKo": "산처럼 쌓인 금화·보석·황금기 더미",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Dazzling Arabian Nights hoard of glittering gold coins, rubies, sapphires, and jeweled goblets."
+        },
+        {
+          "id": "de-w02-trs-chs",
+          "nameKo": "보석 넘치는 열린 황금 보물궤짝",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ornate gold-banded cedar treasure chest thrown open to spill pearls, gold dinars, and crowns."
+        },
+        {
+          "id": "de-w02-trs-lmp",
+          "nameKo": "푸른 연기 피어오르는 황금 요술램프",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Velvet-draped marble plinth holding an ornate golden genie oil lamp venting luminous cyan smoke."
+        },
+        {
+          "id": "de-w02-trs-cpt",
+          "nameKo": "공중 살짝 뜬 마법의 하늘 양탄자",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Hovering richly patterned crimson-and-gold flying carpet casting soft shadow and cyan sparkles."
+        },
+        {
+          "id": "de-w02-trs-urn",
+          "nameKo": "금화 가득한 대형 보물 도기 항아리",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Pair of ornate painted treasure jars brimming over with gleaming gold necklaces and gems."
+        },
+        {
+          "id": "de-w02-trs-crw",
+          "nameKo": "유리함 속 술탄의 터번·보석 왕관",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Gilded velvet pedestal displaying a jeweled feathered sultan crown with massive ruby."
+        },
+        {
+          "id": "de-w02-trs-swd",
+          "nameKo": "보석 박힌 전설의 황금 언월도대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved inlaid presentation stand cradling a gleaming jeweled gold-hilted scimitar."
+        },
+        {
+          "id": "de-w02-trs-gem",
+          "nameKo": "받침 위 거대 발광 터키석 보주",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Four-clawed golden pedestal cradling a radiant oversized turquoise-and-gold royal orb."
+        },
+        {
+          "id": "de-w02-trs-dor",
+          "nameKo": "황금 문양 40인의 도적 보물고 문",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Massive studded bronze-and-gold arched treasure vault double doors inlaid with gems."
+        },
+        {
+          "id": "de-w02-trs-key",
+          "nameKo": "보물고 봉인 황금 열쇠·보석함",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Inlaid pearl casket holding an oversized gleaming golden master vault key."
+        }
+      ]
+    },
+    "de02_b06": {
+      "title": "궁전 침실 비단 캐노피 침상·격자 병풍·화장대·자개함 (10)",
+      "items": [
+        {
+          "id": "de-w02-bed-can",
+          "nameKo": "비단 휘장 아라비안 궁전 캐노피 침대",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Sumptuous gilded cedar palace bed draped in flowing sheer rose, cream, and gold silk."
+        },
+        {
+          "id": "de-w02-bed-van",
+          "nameKo": "자개 상감 아치 거울 궁전 화장대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Pearl-inlaid cedar vanity crowned with pointed mirror, gold perfume vials, and jewel box."
+        },
+        {
+          "id": "de-w02-bed-wdr",
+          "nameKo": "아라베스크 조각 궁전 대형 옷장",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall geometric-carved cedar royal wardrobe accented with brass lockplate and turquoise inlay."
+        },
+        {
+          "id": "de-w02-bed-chs",
+          "nameKo": "자개·상아 상감 궁전 예복 궤짝",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Intricately inlaid mother-of-pearl wedding dowry chest resting on carved brass feet."
+        },
+        {
+          "id": "de-w02-bed-bth",
+          "nameKo": "장미 꽃잎 띄운 대리석 침실 욕조",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sunken white-marble royal bath basin filled with warm turquoise water and floating rose petals."
+        },
+        {
+          "id": "de-w02-bed-cha",
+          "nameKo": "비단 쿠션 궁전 발코니 데이베드",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low scrolled gold-and-cedar lounging daybed heaped with saffron and teal silk bolsters."
+        },
+        {
+          "id": "de-w02-bed-mir",
+          "nameKo": "황금 테두리 아치 전신 거울",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall floor-standing Moorish horseshoe-arch gilded mirror leaning gracefully."
+        },
+        {
+          "id": "de-w02-bed-lmp",
+          "nameKo": "색유리 모자이크 침실 탁상 램프대",
+          "w": 1,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Small inlaid octagonal nightstand topped with glowing rose-and-amber mosaic lamp."
+        },
+        {
+          "id": "de-w02-bed-cag",
+          "nameKo": "황금 돔 궁전 침실 송버드 새장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate gilded filigree dome birdcage perched atop a slender marble pedestal."
+        },
+        {
+          "id": "de-w02-bed-rug",
+          "nameKo": "분홍·금실 궁전 침실 실크 러그",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat soft rose-and-cream woven silk palace bedroom rug.",
+          "decal": true
+        }
+      ]
+    },
+    "de02_b07": {
+      "title": "궁전 악사 무대·우드(류트)·다르부카 북·시타르·하프 (10)",
+      "items": [
+        {
+          "id": "de-w02-mus-stg",
+          "nameKo": "비단 깔린 궁전 악사 반원 무대",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Low carpeted palace musician dais lined with silk bolsters, brass lantern, and instruments."
+        },
+        {
+          "id": "de-w02-mus-oud",
+          "nameKo": "자개 장식 아라비안 우드(류트)대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved wooden stand cradling a pear-shaped inlaid mahogany Arabian oud lute."
+        },
+        {
+          "id": "de-w02-mus-drm",
+          "nameKo": "도기·황동 다르부카 북 3종 세트",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluster of three painted mosaic goblet drums (darbuka) and tambourine on silk cloth."
+        },
+        {
+          "id": "de-w02-mus-hrp",
+          "nameKo": "황금 초승달 궁전 아치 하프",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Graceful crescent-arched gilded eastern palace harp strung with shimmering gold cords."
+        },
+        {
+          "id": "de-w02-mus-qan",
+          "nameKo": "현악기 카눈(아라비안 치터) 탁자",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low inlaid wooden musician stand displaying a trapezoidal multi-stringed qanun zither."
+        },
+        {
+          "id": "de-w02-mus-sit",
+          "nameKo": "길쭉한 동방 비파·시타르 거치대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate carved rack holding a long-necked inlaid eastern sitar and bowed rebab."
+        },
+        {
+          "id": "de-w02-mus-gng",
+          "nameKo": "태양 문양 황금 궁전 의식 징",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Arch-carved cedar frame suspending a gleaming embossed golden ceremonial gong."
+        },
+        {
+          "id": "de-w02-mus-flt",
+          "nameKo": "갈대 피리·심벌즈 악기 보관함",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Open velvet-lined wooden case holding reed ney flutes and tiny brass finger cymbals."
+        },
+        {
+          "id": "de-w02-mus-cnd",
+          "nameKo": "무대 양옆 황금 연꽃 촛대 기둥",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall lotus-bud gilded brass stage lamp burning warm flickering flame."
+        },
+        {
+          "id": "de-w02-mus-chr",
+          "nameKo": "악사용 낮고 둥근 비단 스툴",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Compact octagonal gold-tasseled turquoise silk ottoman stool."
+        }
+      ]
+    },
+    "de02_b08": {
+      "title": "사암 조각 기둥·말굽 아치·모자이크 벽면·창문 격자 (10)",
+      "items": [
+        {
+          "id": "de-w02-arc-win",
+          "nameKo": "별문양 나무 격자 마슈라비야 창문",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate carved cedar mashrabiya lattice window panel backed by warm glowing amber light.",
+          "hang": true
+        },
+        {
+          "id": "de-w02-arc-til",
+          "nameKo": "청록·황금 별모양 모자이크 벽판",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Glazed geometric turquoise, cobalt, and gold Arabian palace tile mosaic panel.",
+          "hang": true
+        },
+        {
+          "id": "de-w02-arc-dor",
+          "nameKo": "황동 징 박힌 말굽아치 궁전 대문",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Monumental carved cedar horseshoe-arch palace double door studded with gleaming brass bosses."
+        },
+        {
+          "id": "de-w02-arc-rln",
+          "nameKo": "기하학 투각 사암 궁전 발코니 난간",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved warm-sandstone pierced star-lattice palace balustrade rail."
+        },
+        {
+          "id": "de-w02-arc-nch",
+          "nameKo": "램프 놓인 무카르나스 벽면 감실",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Honeycomb-vaulted sandstone wall niche cradling a glowing pierced brass lamp.",
+          "hang": true
+        },
+        {
+          "id": "de-w02-arc-cur",
+          "nameKo": "황금 술 달린 청록 궁전 아치 커튼",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Flowing draped turquoise silk palace curtains gathered with golden tassel ties.",
+          "hang": true
+        },
+        {
+          "id": "de-w02-arc-col",
+          "nameKo": "줄무늬 아치 쌍둥이 사암 기둥",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Paired slender cream-marble columns joined by striped terracotta-and-white horseshoe arch."
+        },
+        {
+          "id": "de-w02-arc-str",
+          "nameKo": "청록 타일 띠 궁전 대리석 계단",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Broad cream-marble palace steps accented with turquoise mosaic risers.",
+          "decal": true
+        },
+        {
+          "id": "de-w02-arc-scn",
+          "nameKo": "벽걸이 아라비안 색유리 램프 등",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Pierced brass Moroccan wall sconce glowing warm amber and cyan.",
+          "hang": true
+        },
+        {
+          "id": "de-w02-arc-tap",
+          "nameKo": "천일야화 별밤 자수 대형 태피스트리",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Woven indigo-and-gold palace wall tapestry depicting moonlit domes and shooting stars.",
+          "hang": true
+        }
+      ]
+    },
+    "de02_b09": {
+      "title": "궁전 정원 석류나무·오렌지 화분·공작새 횃대·모자이크 길 (10)",
+      "items": [
+        {
+          "id": "de-w02-gdn-pom",
+          "nameKo": "붉은 석류 주렁주렁 궁전 과수나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Lush courtyard pomegranate tree with clustered multi-lobed emerald foliage and bright crimson fruits."
+        },
+        {
+          "id": "de-w02-gdn-org",
+          "nameKo": "황금 오렌지 열린 청록 화분나무",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornamental dwarf citrus tree heavy with bright orange fruits in a glazed turquoise pot."
+        },
+        {
+          "id": "de-w02-gdn-pea",
+          "nameKo": "황금 아치 궁전 정원 공작새 횃대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved marble-and-gold garden perch stand accented with turquoise feather motif."
+        },
+        {
+          "id": "de-w02-gdn-cyp",
+          "nameKo": "궁전 중정 길쭉한 사막 사이프러스",
+          "w": 2,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Slender classical Mediterranean courtyard cypress composed of rich layered emerald needle tufts."
+        },
+        {
+          "id": "de-w02-gdn-jas",
+          "nameKo": "흰 재스민 꽃 핀 사암 화단 상자",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tiled sandstone courtyard planter overflowing with fragrant creamy-white jasmine blossoms."
+        },
+        {
+          "id": "de-w02-gdn-ros",
+          "nameKo": "분홍 다마스크 장미 정원 아치틀",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Gilded wrought-iron palace garden arch trellised with lush pink Damascus roses."
+        },
+        {
+          "id": "de-w02-gdn-bth",
+          "nameKo": "청록 타일 궁전 정원 새목욕 수반",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Pedestal scalloped turquoise-glazed birdbath reflecting desert blue sky."
+        },
+        {
+          "id": "de-w02-gdn-swg",
+          "nameKo": "비단 천막 궁전 정원 흔들의자",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate cedar garden swing bench shaded by cream-and-gold fringed silk canopy."
+        },
+        {
+          "id": "de-w02-gdn-hed",
+          "nameKo": "타일 화단 테두리 궁전 생울타리",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Trimmed lush emerald palace garden hedge set inside a turquoise-tiled sandstone curb."
+        },
+        {
+          "id": "de-w02-gdn-lnt",
+          "nameKo": "정원 오솔길 황동 모로칸 정원등",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Slender pierced-brass garden pathway lamp glowing softly warm amber."
+        }
+      ]
+    },
+    "de02_b10": {
+      "title": "페르시아 메달리온 카펫·별 타일 모자이크·장미 꽃잎 데칼 (10)",
+      "items": [
+        {
+          "id": "de-w02-dec-mos",
+          "nameKo": "팔각 별 청록·황금 궁전 모자이크",
+          "w": 4,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Flat intricate eight-pointed turquoise, cobalt, and gold Islamic star floor medallion.",
+          "decal": true
+        },
+        {
+          "id": "de-w02-dec-rug",
+          "nameKo": "금실 자수 진홍 페르시아 러너",
+          "w": 3,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Flat narrow crimson-and-navy Persian hallway runner carpet with ornate geometric border.",
+          "decal": true
+        },
+        {
+          "id": "de-w02-dec-ptl",
+          "nameKo": "대리석 바닥 흩뿌린 장미 꽃잎",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Soft romantic scatter of pink and crimson rose petals across warm cream stone.",
+          "decal": true
+        },
+        {
+          "id": "de-w02-dec-str",
+          "nameKo": "황금 초승달·별 바닥 대리석 상감",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Flat golden celestial crescent and star emblem inlaid into palace marble floor.",
+          "decal": true
+        },
+        {
+          "id": "de-w02-dec-til",
+          "nameKo": "깨진 청록·황토 고대 타일 패치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered mosaic floor tile patch bordered by windblown golden sand.",
+          "decal": true
+        },
+        {
+          "id": "de-w02-dec-stp",
+          "nameKo": "정원 모자이크 둥근 징검판 열",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Row of circular turquoise-inlaid sandstone garden stepping stones.",
+          "decal": true
+        },
+        {
+          "id": "de-w02-dec-inc",
+          "nameKo": "바닥 놓인 향로 재·장미잎 자국",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Subtle pale incense ash ring accented with dried saffron and pink petals.",
+          "decal": true
+        },
+        {
+          "id": "de-w02-dec-shd",
+          "nameKo": "격자 창문 통해 떨어진 빛무늬",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Delicate pale golden geometric mashrabiya sunlit floor lattice shimmer.",
+          "decal": true
+        },
+        {
+          "id": "de-w02-dec-wat",
+          "nameKo": "중정 바닥 번진 맑은 물보라 자국",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Glistening clear turquoise fountain splash puddle on pale marble.",
+          "decal": true
+        },
+        {
+          "id": "de-w02-dec-gld",
+          "nameKo": "흩어진 금화·진주 구슬 산포",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Glinting flat scatter of antique gold dinars and tiny white pearls.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

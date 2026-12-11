@@ -1,0 +1,3998 @@
+{
+  "packId": "world-obj-desert-east-de01",
+  "title": "사막·동양 DE01 — 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 사막·동양 RPG objects (대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방, 100 sprites)",
+  "description": "사막·동양 DE01 (대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "desert_east",
+    "사막·동양",
+    "de01",
+    "3/4",
+    "object-gen-v2",
+    "대바자르",
+    "실크로드",
+    "대상숙소",
+    "향신료",
+    "양탄자",
+    "구리",
+    "공방"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "de-w01-bzr-spc",
+      "name": "오색 향신료 피라미드 바자르 노점",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "오색 향신료 피라미드 바자르 노점 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Striped crimson-and-gold awning bazaar stall showcasing mounds of saffron, turmeric, and paprika in woven baskets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "오색 향신료 피라미드 바자르 노점"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-bzr-tea",
+      "name": "동방 찻잎·구리 주전자 바자르 노점",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "동방 찻잎·구리 주전자 바자르 노점 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Teal-canopy Silk Road tea merchant booth lined with painted spice tins and gleaming brass samovars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "동방 찻잎·구리 주전자 바자르 노점"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-bzr-frt",
+      "name": "대추야자·석류·무화과 과일 노점",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "대추야자·석류·무화과 과일 노점 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Sunlit sandstone-and-wood fruit stand piled high with crimson pomegranates, figs, and golden dates.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "대추야자·석류·무화과 과일 노점"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-bzr-sck",
+      "name": "열린 사프란·후추 향신료 자루군",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "열린 사프란·후추 향신료 자루군 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Cluster of four rolled burlap bazaar sacks brimming with vibrant red, yellow, and orange spices.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "열린 사프란·후추 향신료 자루군"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-bzr-scl",
+      "name": "황동 접시 향신료 저울·분동대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황동 접시 향신료 저울·분동대 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Low wooden merchant stand holding a twin-pan polished brass spice balance and stacked weights.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "황동 접시 향신료 저울·분동대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-bzr-jar",
+      "name": "올리브유·꿀 대형 테라코타 항아리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "올리브유·꿀 대형 테라코타 항아리 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Trio of wide-bellied glazed ochre-and-teal amphorae tied with red cloth covers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "올리브유·꿀 대형 테라코타 항아리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-bzr-nut",
+      "name": "피스타치오·아몬드 쟁반 진열대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "피스타치오·아몬드 쟁반 진열대 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Slanted wooden market tray rack filled with golden nuts, raisins, and dried apricots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "피스타치오·아몬드 쟁반 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-bzr-can",
+      "name": "줄무늬 천막 사막 거리 차양막",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "줄무늬 천막 사막 거리 차양막 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Four-post timber bazaar shade canopy draped with terracotta-and-cream striped woven fabric.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "줄무늬 천막 사막 거리 차양막"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-bzr-crt",
+      "name": "향신료·차 상자 실은 손수레",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "향신료·차 상자 실은 손수레 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Two-wheeled wooden Silk Road merchant barrow loaded with stenciled tea chests and sacks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "향신료·차 상자 실은 손수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-bzr-sgn",
+      "name": "황동 찻주전자 모양 시장 입간판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "황동 찻주전자 모양 시장 입간판 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Ornamental wrought-iron street sign hanging a hammered golden desert teapot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "황동 찻주전자 모양 시장 입간판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-rug-stl",
+      "name": "페르시아 양탄자 진열 대천막 노점",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "페르시아 양탄자 진열 대천막 노점 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Richly draped bazaar carpet stall hanging patterned crimson, navy, and gold woven rugs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "페르시아 양탄자 진열 대천막 노점"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-rug-rol",
+      "name": "세워둔 말린 고급 양탄자 다발",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "세워둔 말린 고급 양탄자 다발 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Cluster of tall rolled crimson, turquoise, and ochre Persian carpets propped inside a wooden bin.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "세워둔 말린 고급 양탄자 다발"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-rug-slk",
+      "name": "형형색색 비단 원단 두루마리 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "형형색색 비단 원단 두루마리 선반 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Timber silk merchant cabinet stocked with shimmering bolts of teal, crimson, pink, and gold cloth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "형형색색 비단 원단 두루마리 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-rug-lom",
+      "name": "전통 수직 페르시아 양탄자 베틀",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "전통 수직 페르시아 양탄자 베틀 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Tall wooden weaver's loom with half-knotted crimson-and-gold medallion carpet and yarn bobbins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "전통 수직 페르시아 양탄자 베틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-rug-vat",
+      "name": "인디고·사프란·진홍 석조 염색조",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "인디고·사프란·진홍 석조 염색조 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Three sunken sandstone tannery dye vats filled with vivid indigo, crimson, and saffron dye.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "인디고·사프란·진홍 석조 염색조"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-rug-dry",
+      "name": "염색 비단 천 널린 사막 건조대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "염색 비단 천 널린 사막 건조대 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — High sun-bleached cedar pole rack fluttering with long freshly dyed teal and red silk drapes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "염색 비단 천 널린 사막 건조대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-rug-pil",
+      "name": "접어 쌓은 자수 쿠션·방석 더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "접어 쌓은 자수 쿠션·방석 더미 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Plump pile of gold-tasseled crimson, turquoise, and amber silk floor cushions.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "접어 쌓은 자수 쿠션·방석 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-rug-spn",
+      "name": "비단 실타래·실감개 공방 탁자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "비단 실타래·실감개 공방 탁자 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Weaver's wooden workbench covered in colorful yarn skeins, wooden shuttles, and dye bowls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "비단 실타래·실감개 공방 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-rug-man",
+      "name": "사막 비단 예복·터번 마네킹대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "사막 비단 예복·터번 마네킹대 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Carved wooden tailor stand dressed in flowing azure-and-gold embroidered desert caftan.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "사막 비단 예복·터번 마네킹대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-rug-mat",
+      "name": "노점 앞 펼쳐진 견본 양탄자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "노점 앞 펼쳐진 견본 양탄자 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Flat vivid crimson-and-teal geometric bazaar sample carpet on sand.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "노점 앞 펼쳐진 견본 양탄자"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w01-crf-lmp",
+      "name": "색유리 모자이크 황동 램프 노점",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "색유리 모자이크 황동 램프 노점 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Glowing bazaar stall hung with dozens of pierced brass and stained-glass Moroccan lanterns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "색유리 모자이크 황동 램프 노점"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-crf-cop",
+      "name": "망치질 구리 주전자·쟁반 공방대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "망치질 구리 주전자·쟁반 공방대 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Coppersmith workbench glittering with embossed brass trays, ewers, hammers, and tinning hearth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "망치질 구리 주전자·쟁반 공방대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-crf-pot",
+      "name": "청록 유약 사막 도자기 진열대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "청록 유약 사막 도자기 진열대 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Stepped sandstone-and-wood potter stand showcasing glazed turquoise vases and ochre bowls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "청록 유약 사막 도자기 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-crf-whl",
+      "name": "사막 도공 발물레·진흙 작업대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "사막 도공 발물레·진흙 작업대 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Traditional wooden kick-wheel pottery station with wet clay amphora taking shape.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "사막 도공 발물레·진흙 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-crf-kil",
+      "name": "어도비 돔 도자기 가마",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "어도비 돔 도자기 가마 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Rounded sun-baked adobe pottery kiln glowing warm orange at its lower firebox arch.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "어도비 돔 도자기 가마"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-crf-gem",
+      "name": "청금석·터키석 보석상 진열장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "청금석·터키석 보석상 진열장 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Velvet-lined gilded showcase counter glittering with turquoise, lapis, and gold filigree jewelry.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "청금석·터키석 보석상 진열장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-crf-swd",
+      "name": "다마스쿠스 곡도·단검 대장간대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "다마스쿠스 곡도·단검 대장간대 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Weapon artisan stand displaying curved scimitars, jeweled jambiya daggers, and bucklers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "다마스쿠스 곡도·단검 대장간대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-crf-gls",
+      "name": "유리 공예 향수병·화병 가판대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "유리 공예 향수병·화병 가판대 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Sunlit bazaar table gleaming with delicate blown cobalt, amber, and rose glass bottles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "유리 공예 향수병·화병 가판대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-crf-til",
+      "name": "기하학 청록 타일 모자이크 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "기하학 청록 타일 모자이크 작업대 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Artisan table arranged with hand-cut teal, white, and gold glazed mosaic tile stars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "기하학 청록 타일 모자이크 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-crf-anv",
+      "name": "장인용 소형 화로·세공 모루대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "장인용 소형 화로·세공 모루대 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Compact charcoal jeweler hearth beside brass chasing hammers and tiny anvil.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "장인용 소형 화로·세공 모루대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-crv-sad",
+      "name": "비단 장식 낙타 안장·가마 거치대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "비단 장식 낙타 안장·가마 거치대 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Heavy timber rack cradling an ornate fringed crimson camel saddle and shaded howdah seat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "비단 장식 낙타 안장·가마 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-crv-bal",
+      "name": "실크로드 낙타 화물 꾸러미 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "실크로드 낙타 화물 꾸러미 더미 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Lashed caravan freight bales wrapped in patterned rugs, cedar spice boxes, and hemp rope.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "실크로드 낙타 화물 꾸러미 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-crv-trh",
+      "name": "대상숙소 중정 석조 낙타 물통",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "대상숙소 중정 석조 낙타 물통 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Long carved sandstone caravanserai watering trough filled with cool clear water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "대상숙소 중정 석조 낙타 물통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-crv-hit",
+      "name": "낙타 계류 사암 아치 말뚝열",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "낙타 계류 사암 아치 말뚝열 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Row of sandstone hitching piers fitted with iron tie-rings and braided colorful lead ropes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "낙타 계류 사암 아치 말뚝열"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-crv-wgn",
+      "name": "천막 씌운 사막 대상 화물 마차",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "천막 씌운 사막 대상 화물 마차 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Tall spoked desert caravan supply wagon topped with cream-and-ochre canvas hoop canopy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "천막 씌운 사막 대상 화물 마차"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-crv-wat",
+      "name": "가죽 물부대·물항아리 보관틀",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "가죽 물부대·물항아리 보관틀 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Timber tripod frame hanging plump stitched goatskin waterskins beside clay cooling jugs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "가죽 물부대·물항아리 보관틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-crv-fed",
+      "name": "대상 마구간 건초·대추 여물통",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대상 마구간 건초·대추 여물통 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Adobe-walled manger stuffed with golden barley straw and scattered dates.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "대상 마구간 건초·대추 여물통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-crv-map",
+      "name": "실크로드 오아시스 교역로 지도대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "실크로드 오아시스 교역로 지도대 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Caravan master's low brass-inlaid table spread with rolled desert route maps and compass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "실크로드 오아시스 교역로 지도대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-crv-chs",
+      "name": "황동 못 박힌 대상단 보물 상자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황동 못 박힌 대상단 보물 상자 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Sturdy dark cedar caravan strongbox studded with decorative brass dome nails and padlock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "황동 못 박힌 대상단 보물 상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-crv-lnt",
+      "name": "대상숙소 마당 대형 철제 횃불대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "대상숙소 마당 대형 철제 횃불대 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Tall wrought-iron courtyard brazier lantern illuminating caravan unloadings at dusk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "대상숙소 마당 대형 철제 횃불대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-tea-lng",
+      "name": "붉은 비단 쿠션 아라비안 낮은 좌석",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 비단 쿠션 아라비안 낮은 좌석 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Low carved cedar lounge divan piled with crimson, gold, and teal silk bolster pillows.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "붉은 비단 쿠션 아라비안 낮은 좌석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-tea-tbl",
+      "name": "팔각 자개 상감 황동 찻집 탁자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "팔각 자개 상감 황동 찻집 탁자 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Ornate octagonal mother-of-pearl inlaid low table holding brass teapot and tiny tea glasses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "팔각 자개 상감 황동 찻집 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-tea-shs",
+      "name": "청록 유리·황동 아라비안 물담배대",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "청록 유리·황동 아라비안 물담배대 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Tall gleaming brass-and-turquoise glass shisha pipe coiled with red velvet hose.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "청록 유리·황동 아라비안 물담배대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-tea-brw",
+      "name": "모래불 터키식 커피·차 화덕대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "모래불 터키식 커피·차 화덕대 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Embossed copper sand-bed coffee brazier brewing long-handled brass cezve pots in hot sand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "모래불 터키식 커피·차 화덕대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-tea-can",
+      "name": "실크 커튼 사막 찻집 노천 파고라",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "실크 커튼 사막 찻집 노천 파고라 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Breezy four-post wooden tea pavilion draped with sheer cream and crimson silk curtains.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "실크 커튼 사막 찻집 노천 파고라"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-tea-shf",
+      "name": "찻잔·황동 주전자 찻집 장식장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "찻잔·황동 주전자 찻집 장식장 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Arched carved cedar tea-house wall cabinet displaying gleaming brass ewers and spice jars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "찻잔·황동 주전자 찻집 장식장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-tea-tr1",
+      "name": "과자·민트차 은쟁반 낮은 소반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "과자·민트차 은쟁반 낮은 소반 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Hammered brass tray resting on folding wood legs set with baklava pastries and mint tea.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "과자·민트차 은쟁반 낮은 소반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-tea-cnd",
+      "name": "색유리 별모양 찻집 스탠드 램프",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "색유리 별모양 찻집 스탠드 램프 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Pierced brass standing star-lantern casting warm amber and turquoise light.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "색유리 별모양 찻집 스탠드 램프"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-tea-chs",
+      "name": "사막 찻집 백개먼·체스 게임탁자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "사막 찻집 백개먼·체스 게임탁자 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Inlaid geometric cedar tabletop open to a carved backgammon board with ivory dice.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "사막 찻집 백개먼·체스 게임탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-tea-rug",
+      "name": "찻집 마당 진홍·남색 원형 깔개",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "찻집 마당 진홍·남색 원형 깔개 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Flat round woven Arabian geometric lounge carpet accented with gold fringe.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "찻집 마당 진홍·남색 원형 깔개"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w01-fod-tnd",
+      "name": "불타는 진흙 돔 탄두르 빵화덕",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "불타는 진흙 돔 탄두르 빵화덕 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Traditional domed clay tandoor oven glowing orange inside with golden flatbreads stacked beside it.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "불타는 진흙 돔 탄두르 빵화덕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-fod-keb",
+      "name": "숯불 양고기 꼬치구이 거리 노점",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "숯불 양고기 꼬치구이 거리 노점 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Long copper-rimmed charcoal grill roasting skewered spiced kebabs with warm rising embers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "숯불 양고기 꼬치구이 거리 노점"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-fod-bak",
+      "name": "꿀과자·바클라바 황동 쟁반 가판대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "꿀과자·바클라바 황동 쟁반 가판대 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Festive bakery stand displaying diamond-cut golden honey pastries dusted with green pistachio.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "꿀과자·바클라바 황동 쟁반 가판대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-fod-pot",
+      "name": "향신료 스튜 끓이는 타진 화덕상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "향신료 스튜 끓이는 타진 화덕상 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Low clay hearth lined with conical terracotta tagine cooking pots steaming gently.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "향신료 스튜 끓이는 타진 화덕상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-fod-brd",
+      "name": "갓 구운 난·피타 빵 바구니 탑",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "갓 구운 난·피타 빵 바구니 탑 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Woven palm-leaf bakery baskets heaped with warm blistered desert flatbreads.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "갓 구운 난·피타 빵 바구니 탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-fod-jce",
+      "name": "석류·대추 생과일 착즙 가판대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "석류·대추 생과일 착즙 가판대 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Brass lever fruit press counter surrounded by ruby pomegranates and chilled clay pitchers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "석류·대추 생과일 착즙 가판대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-fod-tbl",
+      "name": "향신료·허브 손질 주방 나무도마",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "향신료·허브 손질 주방 나무도마 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Heavy wooden prep bench piled with fresh mint, lemons, brass mortar, and copper bowls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "향신료·허브 손질 주방 나무도마"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-fod-jar",
+      "name": "절임 올리브·레몬 유리·토기 항아리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "절임 올리브·레몬 유리·토기 항아리 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Row of vibrant glazed market jars preserving green olives, bright lemons, and date syrup.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "절임 올리브·레몬 유리·토기 항아리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-fod-wat",
+      "name": "구리 주전자·얼음물 음료 수레",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "구리 주전자·얼음물 음료 수레 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Ornate brass-domed street sherbet vendor cart hung with gleaming drinking cups.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "구리 주전자·얼음물 음료 수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-fod-ash",
+      "name": "장작·야자껍질 연료 바구니 더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "장작·야자껍질 연료 바구니 더미 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Woven basket and stack of dry desert firewood billets beside charcoal sack.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "장작·야자껍질 연료 바구니 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-shp-prf",
+      "name": "향유·장미수 유리병 향수 노점",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "향유·장미수 유리병 향수 노점 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Ornate rose-curtained perfumer stall glittering with faceted pink, gold, and cyan glass flacons.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "향유·장미수 유리병 향수 노점"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-shp-ast",
+      "name": "황동 아스트롤라베·나침반 상점대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "황동 아스트롤라베·나침반 상점대 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Scholar's bazaar display bench showcasing brass astrolabes, hourglasses, and star globes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "황동 아스트롤라베·나침반 상점대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-shp-bks",
+      "name": "금박 고서·두루마리 서점 가판대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "금박 고서·두루마리 서점 가판대 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Shaded cedar bookstall stacked with leather-bound Arabic folios, inkwells, and reed pens.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "금박 고서·두루마리 서점 가판대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-shp-inc",
+      "name": "유향·몰약 수지 향로 판매대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "유향·몰약 수지 향로 판매대 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Aromatic bazaar table piled with golden frankincense resin tears and smoking brass censers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "유향·몰약 수지 향로 판매대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-shp-jew",
+      "name": "황금 목걸이·보석함 벨벳 전시대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황금 목걸이·보석함 벨벳 전시대 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Rich crimson-velvet bust stand and open casket sparkling with gold filigree necklaces.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "황금 목걸이·보석함 벨벳 전시대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-shp-scr",
+      "name": "거리 대서사·서예가 작은 책상",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "거리 대서사·서예가 작은 책상 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Low portable scribe desk with unrolled parchment, cobalt ink pot, and brass seal stamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "거리 대서사·서예가 작은 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-shp-clk",
+      "name": "물시계·모래시계 진열 캐비닛",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "물시계·모래시계 진열 캐비닛 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Carved cedar shop cabinet displaying gleaming brass hourglasses and miniature water clock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "물시계·모래시계 진열 캐비닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-shp-mir",
+      "name": "자개 상감 손거울·상아 빗 진열대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "자개 상감 손거울·상아 빗 진열대 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Velvet bazaar tray displaying ornate silver hand mirrors, combs, and kohl flasks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "자개 상감 손거울·상아 빗 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-shp-sft",
+      "name": "사막 환전상 금화 저울·금고상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "사막 환전상 금화 저울·금고상 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Heavy iron-bound moneychanger table with brass coin scale, stacked gold dinars, and strongbox.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "사막 환전상 금화 저울·금고상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-shp-sgn",
+      "name": "초승달·별 황동 점성술 상점 간판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "초승달·별 황동 점성술 상점 간판 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Wrought-iron desert shop sign displaying a gilded crescent moon and eight-pointed star.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "초승달·별 황동 점성술 상점 간판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-ham-pol",
+      "name": "청록 타일 팔각 하맘 온수 수조",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "청록 타일 팔각 하맘 온수 수조 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Octagonal turquoise-and-gold mosaic bathhouse plunge pool steaming gently with pale mist.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "청록 타일 팔각 하맘 온수 수조"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-ham-bsn",
+      "name": "대리석 벽면 황동 수도 하맘 세면반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대리석 벽면 황동 수도 하맘 세면반 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Scalloped white-marble hammam basin fitted with ornate brass spout and copper bowl.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "대리석 벽면 황동 수도 하맘 세면반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-ham-slb",
+      "name": "따뜻한 대리석 증기욕 중앙 평상",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "따뜻한 대리석 증기욕 중앙 평상 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Heated octagonal pale-marble hammam belly-stone dais draped with folded cotton towels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "따뜻한 대리석 증기욕 중앙 평상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-ham-shf",
+      "name": "비누·향유·수건 아치형 벽 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "비누·향유·수건 아치형 벽 선반 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Arched cream-plaster bathhouse cabinet stacked with olive soaps, linen towels, and oil flasks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "비누·향유·수건 아치형 벽 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-ham-bnc",
+      "name": "타일 장식 대리석 목욕탕 긴벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "타일 장식 대리석 목욕탕 긴벤치 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Cool white-marble bath bench edged with geometric turquoise mosaic tile trim.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "타일 장식 대리석 목욕탕 긴벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-ham-brz",
+      "name": "유칼립투스 향기 피우는 구리 향로",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "유칼립투스 향기 피우는 구리 향로 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Hammered brass hammam incense steamer releasing soft aromatic white vapor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "유칼립투스 향기 피우는 구리 향로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-ham-scr",
+      "name": "아라베스크 문양 나무 탈의 병풍",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "아라베스크 문양 나무 탈의 병풍 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Pierced mashrabiya cedar lattice privacy screen inlaid with pale ivory stars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "아라베스크 문양 나무 탈의 병풍"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-ham-urn",
+      "name": "온수·냉수 대형 구리 물항아리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "온수·냉수 대형 구리 물항아리 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Twin polished copper bathhouse water ewers resting beside wooden bath clogs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "온수·냉수 대형 구리 물항아리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-ham-lnt",
+      "name": "별구멍 천장·기둥 하맘 황동등",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "별구멍 천장·기둥 하맘 황동등 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Tall pierced-brass Moorish lantern stand glowing softly through star perforations.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "별구멍 천장·기둥 하맘 황동등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-ham-mat",
+      "name": "줄무늬 면 목욕타월·발매트 깔개",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "줄무늬 면 목욕타월·발매트 깔개 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Flat woven cream-and-teal fringed hammam floor mat.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "줄무늬 면 목욕타월·발매트 깔개"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w01-grd-wep",
+      "name": "언월도·장창·원형방패 무기고대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "언월도·장창·원형방패 무기고대 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Carved cedar desert guard rack holding curved scimitars, tasseled spears, and brass shields.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "언월도·장창·원형방패 무기고대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-grd-par",
+      "name": "계단형 흉벽 사암 성벽 방벽 조각",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "계단형 흉벽 사암 성벽 방벽 조각 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Warm sandstone desert city crenelated merlon wall topped with geometric stepped trim.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "계단형 흉벽 사암 성벽 방벽 조각"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-grd-bnr",
+      "name": "초승달·태양 진홍·청록 사막 군기대",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "초승달·태양 진홍·청록 사막 군기대 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Tall brass-tipped lance pole flying a swallowtail crimson-and-teal desert emirate banner.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "초승달·태양 진홍·청록 사막 군기대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-grd-brz",
+      "name": "사암 기둥 대형 성문 화염 화로",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "사암 기둥 대형 성문 화염 화로 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Fluted sandstone gate pedestal cradling a riveted bronze fire bowl ablaze with amber flame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "사암 기둥 대형 성문 화염 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-grd-tnt",
+      "name": "성문 초소 줄무늬 경비 천막",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "성문 초소 줄무늬 경비 천막 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Shaded navy-and-cream striped guard pavilion shielding a sentry bench and spear stand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "성문 초소 줄무늬 경비 천막"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-grd-can",
+      "name": "사막 성채 청동 장식 대포",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "사막 성채 청동 장식 대포 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Engraved antique bronze citadel cannon mounted on heavy red-painted timber wheels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "사막 성채 청동 장식 대포"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-grd-bar",
+      "name": "뾰족 말뚝·모래주머니 검문 방벽",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "뾰족 말뚝·모래주머니 검문 방벽 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Sandstone-weighted spiked timber gate checkpoint barrier with hanging lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "뾰족 말뚝·모래주머니 검문 방벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-grd-drm",
+      "name": "성문 경보 대형 구리 전쟁북",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "성문 경보 대형 구리 전쟁북 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Pair of hemispherical hammered copper desert kettledrums (naqqara) on carved stand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "성문 경보 대형 구리 전쟁북"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-grd-chk",
+      "name": "성문 통행세 징수원 간이 책상",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "성문 통행세 징수원 간이 책상 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Shaded wooden customs desk holding scroll register, coin box, and brass inkpot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "성문 통행세 징수원 간이 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-grd-qvr",
+      "name": "사막 궁수 화살통·활 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "사막 궁수 화살통·활 거치대 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Leather-bound desert archery barrel bristling with fletched arrows and recurve bows.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "사막 궁수 화살통·활 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-str-lmp",
+      "name": "아라베스크 철제 사막 가로등",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "아라베스크 철제 사막 가로등 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Curved wrought-iron Moorish streetlamp suspending a glowing amber hexagonal lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "아라베스크 철제 사막 가로등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-str-bnc",
+      "name": "청록 모자이크 사암 거리 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "청록 모자이크 사암 거리 벤치 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Sunlit carved sandstone plaza bench inlaid with turquoise-and-white geometric tilework.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "청록 모자이크 사암 거리 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-str-fnt",
+      "name": "사막 골목 아치형 벽면 식수 분수",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "사막 골목 아치형 벽면 식수 분수 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Tiled horseshoe-arch sandstone street drinking fountain pouring cool clear water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "사막 골목 아치형 벽면 식수 분수"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-str-plt",
+      "name": "대추야자·부겐빌레아 사암 화분",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "대추야자·부겐빌레아 사암 화분 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Carved sandstone street planter bursting with bright crimson-pink desert bougainvillea.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "대추야자·부겐빌레아 사암 화분"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-str-sgn",
+      "name": "사막 도시 사암·목제 방향 이정표",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "사막 도시 사암·목제 방향 이정표 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Weathered cedar plaza signpost pointing toward Grand Bazaar, Palace, and Oasis.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "사막 도시 사암·목제 방향 이정표"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-str-brd",
+      "name": "말굽 아치 사막 광장 공고 게시판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "말굽 아치 사막 광장 공고 게시판 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Sandstone-and-tile horseshoe-arch town bulletin board pinned with royal decrees.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "말굽 아치 사막 광장 공고 게시판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-str-urn",
+      "name": "청록 줄무늬 대형 사막 거리 화병",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "청록 줄무늬 대형 사막 거리 화병 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Tall glazed terracotta-and-teal street urn accented with brass rim handles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "청록 줄무늬 대형 사막 거리 화병"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-str-arc",
+      "name": "천 덮인 사막 시장 골목 아치틀",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "천 덮인 사막 시장 골목 아치틀 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Sunlit timber-and-sandstone bazaar lane arch draped with colorful woven shade cloth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "천 덮인 사막 시장 골목 아치틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-str-bol",
+      "name": "돔 머리 사암 광장 경계 말뚝",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "돔 머리 사암 광장 경계 말뚝 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Short carved sandstone dome-capped street bollard inlaid with tiny teal tile band.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "돔 머리 사암 광장 경계 말뚝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w01-str-cag",
+      "name": "거리 모퉁이 황동 잉꼬 새장 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "거리 모퉁이 황동 잉꼬 새장 기둥 (사막·동양 · 대바자르·실크로드 대상숙소·향신료·양탄자·구리 공방) — Ornamental brass onion-dome birdcage hanging from a scrolled street bracket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de01_grand_bazaar_caravanserai",
+        "대바자르",
+        "실크로드",
+        "대상숙소",
+        "향신료",
+        "양탄자",
+        "구리",
+        "공방",
+        "거리 모퉁이 황동 잉꼬 새장 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  ]
+}
