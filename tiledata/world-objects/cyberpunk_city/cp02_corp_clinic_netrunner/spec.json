@@ -1,0 +1,3659 @@
+{
+  "packId": "world-obj-cyberpunk-city-cp02",
+  "title": "사이버펑크 CP02 — 메가코프·리퍼닥·넷러너·경찰국 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 사이버펑크 RPG objects (메가코프·리퍼닥·넷러너·경찰국, 100 sprites)",
+  "description": "사이버펑크 CP02 (메가코프·리퍼닥·넷러너·경찰국), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "cyberpunk_city",
+    "사이버펑크",
+    "cp02",
+    "3/4",
+    "object-gen-v2",
+    "메가코프",
+    "리퍼닥",
+    "넷러너",
+    "경찰국"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "cp-w02-crp-desk",
+      "name": "메가코프 대리석·홀로 안내 리셉션 데스크",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "메가코프 대리석·홀로 안내 리셉션 데스크 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Imposing black-marble corporate reception desk with glowing gold-cyan company emblem.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "메가코프 대리석·홀로 안내 리셉션 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-crp-gate",
+      "name": "홍채·신분증 스캔 자동 보안 개찰구",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "홍채·신분증 스캔 자동 보안 개찰구 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Sleek chrome corporate turnstile gates with glowing cyan laser barrier beams.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "홍채·신분증 스캔 자동 보안 개찰구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-crp-logo",
+      "name": "로비 대형 회전 홀로그램 기업 조형물",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "로비 대형 회전 홀로그램 기업 조형물 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Polished dark plinth projecting a luminous floating holographic globe monument.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "로비 대형 회전 홀로그램 기업 조형물"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-crp-exec",
+      "name": "임원실 블랙 글래스 대형 집무 책상",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "임원실 블랙 글래스 대형 집무 책상 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Luxury smoked-glass CEO desk with holographic stock ticker and brushed brass trim.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "임원실 블랙 글래스 대형 집무 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-crp-conf",
+      "name": "홀로 회의 테이블·스마트 좌석",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "홀로 회의 테이블·스마트 좌석 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Long corporate boardroom table with glowing holographic map centerpiece and chairs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "홀로 회의 테이블·스마트 좌석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-crp-sofa",
+      "name": "로비 대기실 화이트 가죽 모듈 소파",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "로비 대기실 화이트 가죽 모듈 소파 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Crisp minimalist white leather corporate lounge sofa with chrome base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "로비 대기실 화이트 가죽 모듈 소파"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-crp-tree",
+      "name": "실내 대형 화분 대나무·장식 수목",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "실내 대형 화분 대나무·장식 수목 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Sculpted black ceramic lobby planter holding a clustered ornamental indoor ficus tree.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "실내 대형 화분 대나무·장식 수목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-crp-scan",
+      "name": "전신 X선·무기 탐지 보안 아치 게이트",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "전신 X선·무기 탐지 보안 아치 게이트 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Armored white-and-black corporate security walkthrough scanner with status light bar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "전신 X선·무기 탐지 보안 아치 게이트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-crp-elev",
+      "name": "금속 프레임 홀로 층표시 엘리베이터 콘솔",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "금속 프레임 홀로 층표시 엘리베이터 콘솔 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Sleek elevator call pillar with biometric palm pad and glowing floor display.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "금속 프레임 홀로 층표시 엘리베이터 콘솔"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-crp-inlay",
+      "name": "대리석 금빛 기하학 로비 문양(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대리석 금빛 기하학 로비 문양(바닥) (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Walkable polished dark lobby floor inlay with sleek gold-and-cyan corporate emblem.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "대리석 금빛 기하학 로비 문양(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-w02-rip-chair",
+      "name": "다관절 로봇팔 리퍼닥 수술 의자",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "다관절 로봇팔 리퍼닥 수술 의자 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Heavy reclining cyberware operating chair flanked by articulated laser surgical arms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "다관절 로봇팔 리퍼닥 수술 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-rip-tank",
+      "name": "인공 장기·사이버 눈 배양 유리 탱크",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "인공 장기·사이버 눈 배양 유리 탱크 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Glowing teal fluid containment cylinder suspending a bio-cybernetic implant.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "인공 장기·사이버 눈 배양 유리 탱크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-rip-mon",
+      "name": "생체신호·신경 동기화 이동식 모니터 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "생체신호·신경 동기화 이동식 모니터 카트 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Rolling medical telemetry stand displaying glowing green ECG and neural waveforms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "생체신호·신경 동기화 이동식 모니터 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-rip-cab",
+      "name": "무균 임플란트·마취제 유리 약품장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "무균 임플란트·마취제 유리 약품장 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Illuminated stainless clinical cabinet stocked with glowing stim vials and chrome parts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "무균 임플란트·마취제 유리 약품장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-rip-tray",
+      "name": "수술용 레이저 메스·공구 스테인리스 트롤리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "수술용 레이저 메스·공구 스테인리스 트롤리 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Two-tier rolling stainless instrument tray holding cyber-calipers and injectors.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "수술용 레이저 메스·공구 스테인리스 트롤리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-rip-scan",
+      "name": "전신 MRI·사이버웨어 진단 링 스캐너",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "전신 MRI·사이버웨어 진단 링 스캐너 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Horizontal white-and-teal diagnostic scanner bed sliding through a glowing sensor ring.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "전신 MRI·사이버웨어 진단 링 스캐너"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-rip-desk",
+      "name": "클리닉 의사 전자차트 진단 데스크",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "클리닉 의사 전자차트 진단 데스크 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Clean medical desk with translucent holographic anatomy chart and pill organizer.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "클리닉 의사 전자차트 진단 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-rip-bed",
+      "name": "회복실 커튼 칸막이 환자 침대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "회복실 커튼 칸막이 환자 침대 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — White cyber clinic recovery cot with IV drip stand and overhead vitals display.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "회복실 커튼 칸막이 환자 침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-rip-bio",
+      "name": "생물학적 폐기물 밀봉 소각 컨테이너",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "생물학적 폐기물 밀봉 소각 컨테이너 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Sealed yellow-and-red biohazard disposal bin with foot pedal and glowing lock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "생물학적 폐기물 밀봉 소각 컨테이너"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-rip-mark",
+      "name": "수술실 바닥 무균 구역 표시선(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "수술실 바닥 무균 구역 표시선(바닥) (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Walkable clinical sterile-zone floor markings with glowing cyan cross emblem.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "수술실 바닥 무균 구역 표시선(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-w02-net-bath",
+      "name": "냉각수 넷러너 딥다이브 아이스 배스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "냉각수 넷러너 딥다이브 아이스 배스 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Frosted-steel immersion cooling tub filled with icy blue gel and neural cables.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "냉각수 넷러너 딥다이브 아이스 배스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-net-rig",
+      "name": "6면 곡면 모니터 넷러너 해킹 커맨드 리그",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "6면 곡면 모니터 넷러너 해킹 커맨드 리그 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Enveloping arc of six glowing code screens around a heavily wired neural chair.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "6면 곡면 모니터 넷러너 해킹 커맨드 리그"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-net-rack",
+      "name": "냉각팬 점멸 블랙 서버 타워 랙",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "냉각팬 점멸 블랙 서버 타워 랙 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Tall matte-black server blade rack blinking with cyan and amber status LEDs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "냉각팬 점멸 블랙 서버 타워 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-net-deck",
+      "name": "개조 사이버덱·오실로스코프 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "개조 사이버덱·오실로스코프 작업대 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Electronics desk crowded with cyberdeck shells, soldering station, and tangled patch cords.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "개조 사이버덱·오실로스코프 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-net-cool",
+      "name": "액체질소 서버 냉각 탱크·호스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "액체질소 서버 냉각 탱크·호스 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Frosted cylindrical cryo-coolant canister feeding insulated hoses to server racks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "액체질소 서버 냉각 탱크·호스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-net-holo",
+      "name": "3D 네트워크 방화벽 홀로 투영 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "3D 네트워크 방화벽 홀로 투영 테이블 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Dark tactical projector table displaying a glowing glowing wireframe cyberspace node.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "3D 네트워크 방화벽 홀로 투영 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-net-ups",
+      "name": "대용량 무정전 배터리 백업 뱅크",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대용량 무정전 배터리 백업 뱅크 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Chunky industrial lithium power cell stack with digital charge percentage readout.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "대용량 무정전 배터리 백업 뱅크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-net-ant",
+      "name": "실내 신호 증폭·전파 교란기 어레이",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "실내 신호 증폭·전파 교란기 어레이 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Tripod-mounted signal jammer with twin fin antennas and glowing red pulse LED.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "실내 신호 증폭·전파 교란기 어레이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-net-box",
+      "name": "회로기판·케이블 릴 보관 플라스틱 상자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "회로기판·케이블 릴 보관 플라스틱 상자 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Open storage bins packed with spare fiber-optic spools, GPUs, and cooling fans.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "회로기판·케이블 릴 보관 플라스틱 상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-net-cbl",
+      "name": "바닥 테이핑된 다발 광케이블 라인(바닥)",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "바닥 테이핑된 다발 광케이블 라인(바닥) (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Walkable heavy floor cable bundle taped down with yellow-black hazard strips.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "바닥 테이핑된 다발 광케이블 라인(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-w02-lab-core",
+      "name": "양자 AI 연산 코어 크리스털 컬럼",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "양자 AI 연산 코어 크리스털 컬럼 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Towering glass-encased quantum processor column pulsing with gold-cyan cooling rings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "양자 AI 연산 코어 크리스털 컬럼"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-lab-arm",
+      "name": "정밀 로봇 조립팔 워크스테이션",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "정밀 로봇 조립팔 워크스테이션 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Industrial yellow-and-white articulated robotic assembly arm on a cleanroom bench.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "정밀 로봇 조립팔 워크스테이션"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-lab-drone",
+      "name": "반조립 보안 드론 테스트 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "반조립 보안 드론 테스트 거치대 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Hover-drone chassis clamped in a diagnostic cradle with glowing green sensor ring.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "반조립 보안 드론 테스트 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-lab-chem",
+      "name": "자동 시약 분석기·원심분리기 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "자동 시약 분석기·원심분리기 벤치 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — White high-tech lab table with sealed glowing test-tube carousel and micro-pipette arm.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "자동 시약 분석기·원심분리기 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-lab-hood",
+      "name": "유리 밀폐 클린룸 바이오 흄후드",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "유리 밀폐 클린룸 바이오 흄후드 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Enclosed glass laboratory fume hood lit brightly inside with glowing flasks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "유리 밀폐 클린룸 바이오 흄후드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-lab-cryo",
+      "name": "극저온 시료 보관 액화질소 탱크",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "극저온 시료 보관 액화질소 탱크 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Polished steel cryo-storage dewar venting tiny wisps of chilled white vapor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "극저온 시료 보관 액화질소 탱크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-lab-wall",
+      "name": "대형 실시간 텔레메트리 벽면 디스플레이",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "대형 실시간 텔레메트리 벽면 디스플레이 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Wide wall-mounted glass telemetry screen graphing crisp cyan and orange data curves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "대형 실시간 텔레메트리 벽면 디스플레이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-lab-suit",
+      "name": "방진 클린룸 보호복 보관 유리 로커",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "방진 클린룸 보호복 보관 유리 로커 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Illuminated locker displaying crisp white hazmat cleanroom suits and helmets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "방진 클린룸 보호복 보관 유리 로커"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-lab-cart",
+      "name": "시료 운반 자동 주행 미니 로버 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "시료 운반 자동 주행 미니 로버 카트 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Low autonomous wheeled lab courier cart carrying sealed metallic specimen cases.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "시료 운반 자동 주행 미니 로버 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-lab-pad",
+      "name": "클린룸 정전기 제거 바닥 발판(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "클린룸 정전기 제거 바닥 발판(바닥) (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Walkable glowing pale-blue anti-static cleanroom entry floor pad.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "클린룸 정전기 제거 바닥 발판(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-w02-pol-desk",
+      "name": "사이버 경찰서 사건 접수 관제 데스크",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "사이버 경찰서 사건 접수 관제 데스크 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Armored navy-and-grey precinct desk with dual monitors and blue police light strip.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "사이버 경찰서 사건 접수 관제 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-pol-board",
+      "name": "홀로 수배범·범죄 지도 사건 보드",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "홀로 수배범·범죄 지도 사건 보드 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Glowing digital investigation wall linking mugshots, crime pins, and red trace lines.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "홀로 수배범·범죄 지도 사건 보드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-pol-int",
+      "name": "취조실 스테인리스 테이블·수갑 고리",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "취조실 스테인리스 테이블·수갑 고리 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Bolted brushed-steel interrogation table with glowing recorder and two metal chairs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "취조실 스테인리스 테이블·수갑 고리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-pol-cell",
+      "name": "레이저 에너지 방벽 구치소 감방 문",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "레이저 에너지 방벽 구치소 감방 문 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Heavy armored jail frame projecting glowing translucent cyan plasma bars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "레이저 에너지 방벽 구치소 감방 문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-pol-cot",
+      "name": "구치소 벽부형 철제 간이 침상",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "구치소 벽부형 철제 간이 침상 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Spartan grey steel holding-cell bunk with thin navy mattress pad.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "구치소 벽부형 철제 간이 침상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-pol-arm",
+      "name": "특수기동대 진압방패·라이플 무기고 랙",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "특수기동대 진압방패·라이플 무기고 랙 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Locked steel tactical rack holding transparent riot shields and pulse carbines.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "특수기동대 진압방패·라이플 무기고 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-pol-mug",
+      "name": "신체 스캔 머그샷 촬영 배경대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "신체 스캔 머그샷 촬영 배경대 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Height-chart illuminated booking backdrop with biometric camera tripod.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "신체 스캔 머그샷 촬영 배경대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-pol-evid",
+      "name": "증거물 밀봉 보관 번호표 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "증거물 밀봉 보관 번호표 선반 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Metal evidence shelving lined with barcoded plastic totes and tagged bags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "증거물 밀봉 보관 번호표 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-pol-bar",
+      "name": "경광등 경찰 통제선 바리케이드",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "경광등 경찰 통제선 바리케이드 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Portable blue-and-white armored police street barrier with flashing beacon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "경광등 경찰 통제선 바리케이드"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-pol-seal",
+      "name": "경찰국 로비 바닥 엠블럼(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "경찰국 로비 바닥 엠블럼(바닥) (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Walkable inlaid blue-and-silver cyber police precinct floor crest.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "경찰국 로비 바닥 엠블럼(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-w02-med-news",
+      "name": "홀로그램 뉴스 앵커 곡면 데스크",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "홀로그램 뉴스 앵커 곡면 데스크 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Glossy curved broadcast desk with glowing red-cyan ticker band and dual mics.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "홀로그램 뉴스 앵커 곡면 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-med-cam",
+      "name": "이동식 대형 스튜디오 방송 카메라 돌리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "이동식 대형 스튜디오 방송 카메라 돌리 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Heavy wheeled cinema broadcast camera with bright tally light and monitor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "이동식 대형 스튜디오 방송 카메라 돌리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-med-mix",
+      "name": "방송 조정실 다채널 오디오·영상 믹서",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "방송 조정실 다채널 오디오·영상 믹서 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Wide illuminated broadcast mixing board filled with glowing faders and preview monitors.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "방송 조정실 다채널 오디오·영상 믹서"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-med-stage",
+      "name": "버추얼 아이돌 모션캡처 원형 무대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "버추얼 아이돌 모션캡처 원형 무대 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Circular glowing neon performance riser lined with optical motion-capture cameras.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "버추얼 아이돌 모션캡처 원형 무대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-med-light",
+      "name": "스튜디오 소프트박스·링라이트 스탠드",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "스튜디오 소프트박스·링라이트 스탠드 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Tall studio lighting rig with luminous white softbox diffuser and sandbag base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "스튜디오 소프트박스·링라이트 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-med-mic",
+      "name": "팟캐스트·녹음실 방음 부스 마이크 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "팟캐스트·녹음실 방음 부스 마이크 테이블 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Sound-treated studio desk with suspended condenser mics, pop filters, and headphones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "팟캐스트·녹음실 방음 부스 마이크 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-med-green",
+      "name": "크로마키 홀로 배경 스튜디오 스크린",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "크로마키 홀로 배경 스튜디오 스크린 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Curved seamless bright-green chroma-key cyclorama frame on rolling casters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "크로마키 홀로 배경 스튜디오 스크린"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-med-rack",
+      "name": "스튜디오 송출 테이프·SSD 어레이 랙",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "스튜디오 송출 테이프·SSD 어레이 랙 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Tall broadcast rack packed with glowing timecode decks and patch bays.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "스튜디오 송출 테이프·SSD 어레이 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-med-van",
+      "name": "이동식 중계 장비 플라이트 케이스",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "이동식 중계 장비 플라이트 케이스 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Aluminum-edged black studio road cases latched with yellow cable tags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "이동식 중계 장비 플라이트 케이스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-med-mark",
+      "name": "스튜디오 카메라 동선 테이프 마크(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "스튜디오 카메라 동선 테이프 마크(바닥) (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Walkable dark studio floor with neon gaffer-tape T-marks and camera lane arrows.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "스튜디오 카메라 동선 테이프 마크(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-w02-gym-ring",
+      "name": "네온 로프 지하 파이트 클럽 링 코너",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "네온 로프 지하 파이트 클럽 링 코너 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Gritty cyber fight-ring corner post with glowing magenta elastic ropes and padded mat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "네온 로프 지하 파이트 클럽 링 코너"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-gym-bag",
+      "name": "센서 부착 강화 카본 샌드백 스탠드",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "센서 부착 강화 카본 샌드백 스탠드 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Heavy black tactical punching bag with glowing impact-force meter band.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "센서 부착 강화 카본 샌드백 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-gym-bot",
+      "name": "스파링용 강화 스틸 무술 훈련 더미",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "스파링용 강화 스틸 무술 훈련 더미 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Articulated armored sparring mannequin with illuminated glowing target zones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "스파링용 강화 스틸 무술 훈련 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-gym-kat",
+      "name": "네온 열선 카타나·근접무기 진열 거치대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "네온 열선 카타나·근접무기 진열 거치대 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Sleek black stand displaying glowing-edge cyber katanas and stun batons.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "네온 열선 카타나·근접무기 진열 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-gym-tread",
+      "name": "고속 사이버 러닝머신·생체 측정기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "고속 사이버 러닝머신·생체 측정기 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Futuristic dark treadmill with glowing cyan speed track and curved HUD console.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "고속 사이버 러닝머신·생체 측정기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-gym-wt",
+      "name": "유압식 전자 가변 웨이트 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "유압식 전자 가변 웨이트 벤치 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Compact cyber weight-lifting bench with glowing magnetic resistance plates.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "유압식 전자 가변 웨이트 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-gym-lock",
+      "name": "체육관 전자 번호키 강철 탈의실 사물함",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "체육관 전자 번호키 강철 탈의실 사물함 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Row of matte-grey steel gym lockers with glowing cyan numeric keypads.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "체육관 전자 번호키 강철 탈의실 사물함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-gym-score",
+      "name": "파이트 클럽 전광판·배당률 홀로보드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "파이트 클럽 전광판·배당률 홀로보드 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Glowing digital fight scoreboard displaying red vs cyan energy bars and odds.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "파이트 클럽 전광판·배당률 홀로보드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-gym-water",
+      "name": "전해질 보충 스포츠 드링크 디스펜서",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "전해질 보충 스포츠 드링크 디스펜서 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Countertop chilled cyber hydration unit glowing with neon lime sports fluid.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "전해질 보충 스포츠 드링크 디스펜서"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-gym-mat",
+      "name": "충격흡수 육각 패턴 격투 매트(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "충격흡수 육각 패턴 격투 매트(바닥) (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Walkable dark hexagonal interlocking MMA/cyber-dojo floor mats.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "충격흡수 육각 패턴 격투 매트(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-w02-neo-gate",
+      "name": "네온 튜브 장식 사이버 홍등 아치문",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "네온 튜브 장식 사이버 홍등 아치문 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Crimson lacquered street archway retrofitted with glowing cyan neon tubes and cables.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "네온 튜브 장식 사이버 홍등 아치문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-neo-lant",
+      "name": "발광 홀로 한자 홍등 가로등 기둥",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "발광 홀로 한자 홍등 가로등 기둥 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Dark iron street post hanging twin glowing vermilion cyber-paper lanterns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "발광 홀로 한자 홍등 가로등 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-neo-alt",
+      "name": "전자 향로·홀로 부적 사이버 사당 제단",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "전자 향로·홀로 부적 사이버 사당 제단 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Blend of lacquered shrine altar with glowing LED incense sticks and digital offerings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "전자 향로·홀로 부적 사이버 사당 제단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-neo-lion",
+      "name": "크롬 도금·네온 눈 사이버 해태 석상",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "크롬 도금·네온 눈 사이버 해태 석상 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Traditional guardian lion statue upgraded with chrome plates and glowing amber eyes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "크롬 도금·네온 눈 사이버 해태 석상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-neo-tea",
+      "name": "전통 다기·네온 유리 사이버 찻집 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "전통 다기·네온 유리 사이버 찻집 테이블 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Dark rosewood tea table inlaid with glowing cyan circuit strip and porcelain teapot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "전통 다기·네온 유리 사이버 찻집 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-neo-herb",
+      "name": "합성 한약·약초 서랍장 벽면 캐비닛",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "합성 한약·약초 서랍장 벽면 캐비닛 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Grid of dark lacquered apothecary drawers labelled with glowing micro-LED tags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "합성 한약·약초 서랍장 벽면 캐비닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-neo-bons",
+      "name": "LED 링 조명 유리 돔 분재 장식대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "LED 링 조명 유리 돔 분재 장식대 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Clustered miniature cyber-bonsai tree thriving under an illuminated glass halo dome.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "LED 링 조명 유리 돔 분재 장식대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-neo-kiosk",
+      "name": "디지털 운세·오미쿠지 뽑기 단말기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "디지털 운세·오미쿠지 뽑기 단말기 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Red-and-gold shrine fortune vending terminal dispensing glowing digital slips.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "디지털 운세·오미쿠지 뽑기 단말기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-neo-scr",
+      "name": "네온 용문양 반투명 아크릴 병풍",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "네온 용문양 반투명 아크릴 병풍 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Folding dark frame partition etched with a luminous magenta-gold cyber dragon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "네온 용문양 반투명 아크릴 병풍"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-neo-tile",
+      "name": "팔각 홍색·청색 사이버 사원 바닥문양(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "팔각 홍색·청색 사이버 사원 바닥문양(바닥) (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Walkable dark slate floor inlaid with glowing crimson and teal octagonal motif.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "팔각 홍색·청색 사이버 사원 바닥문양(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-w02-lux-sofa",
+      "name": "펜트하우스 L자형 벨벳 라운지 소파",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "펜트하우스 L자형 벨벳 라운지 소파 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Opulent deep-navy sectional lounge sofa with gold piping and accent pillows.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "펜트하우스 L자형 벨벳 라운지 소파"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-lux-bar",
+      "name": "대리석 홈바 아일랜드·와인 셀러",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "대리석 홈바 아일랜드·와인 셀러 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Polished black-veined marble home bar with glowing chilled wine display.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "대리석 홈바 아일랜드·와인 셀러"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-lux-bed",
+      "name": "부유식 LED 언더라이트 킹사이즈 침대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "부유식 LED 언더라이트 킹사이즈 침대 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Sleek floating-frame luxury bed glowing softly cyan underneath crisp silk linens.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "부유식 LED 언더라이트 킹사이즈 침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-lux-bath",
+      "name": "스카이뷰 월풀 스파 욕조·네온 무드등",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "스카이뷰 월풀 스파 욕조·네온 무드등 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Sunken white acrylic jacuzzi tub with glowing aqua underwater LED jets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "스카이뷰 월풀 스파 욕조·네온 무드등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-lux-aqua",
+      "name": "발광 해파리·홀로 산호 대형 수족관",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "발광 해파리·홀로 산호 대형 수족관 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Illuminated glass wall aquarium glowing with neon cyan jellyfish and corals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "발광 해파리·홀로 산호 대형 수족관"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-lux-art",
+      "name": "홀로그램 추상 조각 전시 유리 받침대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "홀로그램 추상 조각 전시 유리 받침대 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Gallery plinth projecting a shimmering golden geometric holographic sculpture.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "홀로그램 추상 조각 전시 유리 받침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-lux-piano",
+      "name": "투명 아크릴 자동 연주 그랜드 피아노",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "투명 아크릴 자동 연주 그랜드 피아노 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Futuristic clear acrylic grand piano with illuminated glowing keys.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "투명 아크릴 자동 연주 그랜드 피아노"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-lux-fire",
+      "name": "유리 벽체 직선형 플라즈마 벽난로",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "유리 벽체 직선형 플라즈마 벽난로 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Sleek linear glass hearth displaying a crisp ribbon of golden-orange flame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "유리 벽체 직선형 플라즈마 벽난로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-lux-lamp",
+      "name": "조형미 있는 금빛 아치 플로어 램프",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "조형미 있는 금빛 아치 플로어 램프 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Minimalist brushed-gold sweeping arc floor lamp with warm glowing globe.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "조형미 있는 금빛 아치 플로어 램프"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-lux-rug",
+      "name": "금사 기하학 펜트하우스 대형 러그(바닥)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "금사 기하학 펜트하우스 대형 러그(바닥) (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Walkable plush dark cream-and-gold geometric luxury penthouse rug.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "금사 기하학 펜트하우스 대형 러그(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-w02-pwr-chg",
+      "name": "고속 호버카·전기차 네온 충전 스테이션",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "고속 호버카·전기차 네온 충전 스테이션 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Sleek dual-port cyber EV charging pillar with glowing cyan coils and heavy cables.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "고속 호버카·전기차 네온 충전 스테이션"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-pwr-xfrm",
+      "name": "고압 도시 구역 전력 변압기 유닛",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "고압 도시 구역 전력 변압기 유닛 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Armored industrial grey substation transformer with ceramic insulators and hazard stripes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "고압 도시 구역 전력 변압기 유닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-pwr-batt",
+      "name": "교체식 메가 배터리 셀 보관 랙",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "교체식 메가 배터리 셀 보관 랙 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Heavy steel bay storing six glowing green-and-yellow cylindrical energy cores.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "교체식 메가 배터리 셀 보관 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-pwr-hub",
+      "name": "광섬유 네트워크 분배기 캐비닛",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "광섬유 네트워크 분배기 캐비닛 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Weatherproof street telecom hub open slightly to show glowing cyan fiber patches.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "광섬유 네트워크 분배기 캐비닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-pwr-ctrl",
+      "name": "변전소 전압 감시 산업용 콘솔",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "변전소 전압 감시 산업용 콘솔 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Rugged yellow-trimmed control console with glowing analog-digital load gauges.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "변전소 전압 감시 산업용 콘솔"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-pwr-cool",
+      "name": "변전소 대형 냉각 라디에이터 타워",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "변전소 대형 냉각 라디에이터 타워 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Vertical industrial heat-exchanger unit with spinning twin ventilation fans.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "변전소 대형 냉각 라디에이터 타워"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-pwr-reel",
+      "name": "대형 고압 전력 케이블 목재·철제 드럼",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대형 고압 전력 케이블 목재·철제 드럼 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Massive industrial spool wound tightly with thick orange armored power cable.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "대형 고압 전력 케이블 목재·철제 드럼"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-pwr-sign",
+      "name": "고압 감전 주의 네온 경고 표지판",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "고압 감전 주의 네온 경고 표지판 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Yellow steel warning stanchion with glowing lightning-bolt high-voltage icon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "고압 감전 주의 네온 경고 표지판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-pwr-cage",
+      "name": "전력 설비 보호용 황색 철제 가드레일",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "전력 설비 보호용 황색 철제 가드레일 (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Heavy tubular safety-yellow steel bumper rail bolted to concrete anchors.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "전력 설비 보호용 황색 철제 가드레일"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "cp-w02-pwr-grd",
+      "name": "고전압 구역 빗금 안전 구획선(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "고전압 구역 빗금 안전 구획선(바닥) (사이버펑크 · 메가코프·리퍼닥·넷러너·경찰국) — Walkable concrete floor decal with bold yellow-and-black high-voltage hazard stripes.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp02_corp_clinic_netrunner",
+        "메가코프",
+        "리퍼닥",
+        "넷러너",
+        "경찰국",
+        "고전압 구역 빗금 안전 구획선(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

@@ -1,0 +1,3532 @@
+{
+  "packId": "world-obj-cyberpunk-city-cp01",
+  "title": "사이버펑크 CP01 — 네온 야시장·클럽·아케이드·뒷골목 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 사이버펑크 RPG objects (네온 야시장·클럽·아케이드·뒷골목, 100 sprites)",
+  "description": "사이버펑크 CP01 (네온 야시장·클럽·아케이드·뒷골목), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "cyberpunk_city",
+    "사이버펑크",
+    "cp01",
+    "3/4",
+    "object-gen-v2",
+    "네온",
+    "야시장",
+    "클럽",
+    "아케이드",
+    "뒷골목"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "cp-w01-mkt-ramen",
+      "name": "네온 간판 사이버 라멘 포장마차",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "네온 간판 사이버 라멘 포장마차 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Rain-slick street ramen kiosk with glowing cyan-magenta sign, steaming broth pots, and vinyl curtain.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "네온 간판 사이버 라멘 포장마차"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-mkt-noodle-c",
+      "name": "철판 야키소바 사이버 스트리트 카트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "철판 야키소바 사이버 스트리트 카트 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Compact stainless neon street cart with sizzling griddle, sauce bottles, and LED menu bar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "철판 야키소바 사이버 스트리트 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-mkt-sushi",
+      "name": "회전 합성 초밥 네온 카운터",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "회전 합성 초밥 네온 카운터 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Cyberpunk conveyor sushi bar counter with glowing plates and frosted glass sneeze guard.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "회전 합성 초밥 네온 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-mkt-stool",
+      "name": "크롬 네온 야시장 회전 의자 3연석",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "크롬 네온 야시장 회전 의자 3연석 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Row of three bolted chrome diner stools with worn magenta vinyl seats.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "크롬 네온 야시장 회전 의자 3연석"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-mkt-vend-dr",
+      "name": "홀로그램 에너지드링크 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "홀로그램 에너지드링크 자판기 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Tall glowing cyberpunk beverage vending machine stocked with neon-lit cans and holo ticker.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "홀로그램 에너지드링크 자판기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-mkt-vend-fd",
+      "name": "자동 합성 도시락·누들 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "자동 합성 도시락·누들 자판기 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Chunky retro-future hot-meal vending kiosk with amber dispensing bay and kanji sticker decals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "자동 합성 도시락·누들 자판기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-mkt-fryer",
+      "name": "야시장 꼬치·튀김 투명 쇼케이스",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "야시장 꼬치·튀김 투명 쇼케이스 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Countertop glass warming cabinet filled with glowing-lit skewers and fried snacks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "야시장 꼬치·튀김 투명 쇼케이스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-mkt-crates",
+      "name": "시장 플라스틱 식자재 상자·아이스박스",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "시장 플라스틱 식자재 상자·아이스박스 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Stacked vented cyan and orange street-market polymer crates beside an insulated ice chest.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "시장 플라스틱 식자재 상자·아이스박스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-mkt-table",
+      "name": "접이식 철제 야시장 테이블·젓가락통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "접이식 철제 야시장 테이블·젓가락통 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Scuffed folding street table with neon cup, chopstick jar, and chili dispenser.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "접이식 철제 야시장 테이블·젓가락통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-mkt-puddle",
+      "name": "네온 빛 반사 빗물 웅덩이·전단지(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "네온 빛 반사 빗물 웅덩이·전단지(바닥) (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Walkable wet asphalt puddle reflecting pink and cyan neon strips with soggy flyers.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "네온 빛 반사 빗물 웅덩이·전단지(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-w01-bar-main",
+      "name": "네온 LED 사이버 칵테일 바 카운터",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "네온 LED 사이버 칵테일 바 카운터 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Curved glossy dark bar counter rimmed with cyan underglow, cocktail shaker, and synth liquor taps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "네온 LED 사이버 칵테일 바 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-bar-shelf",
+      "name": "발광 유리병 3단 바 백월 진열장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "발광 유리병 3단 바 백월 진열장 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Backlit mirror-and-steel liquor display wall glowing with colorful neon bottles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "발광 유리병 3단 바 백월 진열장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-bar-dj",
+      "name": "홀로 파형 신스 DJ 부스·턴테이블",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "홀로 파형 신스 DJ 부스·턴테이블 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Futuristic club DJ console with dual glowing turntables, equalizer bars, and mic boom.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "홀로 파형 신스 DJ 부스·턴테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-bar-spk",
+      "name": "대형 서브우퍼 네온 클럽 스피커 타워",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "대형 서브우퍼 네온 클럽 스피커 타워 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Stacked matte-black bass speaker tower with pulsing teal LED trim rings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "대형 서브우퍼 네온 클럽 스피커 타워"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-bar-booth",
+      "name": "VIP 라운지 반원형 레드 가죽 부스",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "VIP 라운지 반원형 레드 가죽 부스 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Plush crimson-upholstered cyber club VIP booth wrapping a glowing glass cocktail table.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "VIP 라운지 반원형 레드 가죽 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-bar-tbl",
+      "name": "네온 테두리 스탠딩 하이 칵테일 테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "네온 테두리 스탠딩 하이 칵테일 테이블 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Sleek metallic cocktail table with glowing rim and two neon synth-drink glasses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "네온 테두리 스탠딩 하이 칵테일 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-bar-juke",
+      "name": "홀로그램 사이버 주크박스·음반 단말",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "홀로그램 사이버 주크박스·음반 단말 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Retro-cyber jukebox kiosk with glowing neon tubes and holographic track list.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "홀로그램 사이버 주크박스·음반 단말"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-bar-pool",
+      "name": "네온 레일 미래형 포켓볼 당구대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "네온 레일 미래형 포켓볼 당구대 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Dark slate billiard table with glowing cyan pocket rails and scattered glossy balls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "네온 레일 미래형 포켓볼 당구대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-bar-laser",
+      "name": "클럽 천장 스탠드 레이저 조명 리그",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "클럽 천장 스탠드 레이저 조명 리그 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Tripod-mounted club strobe and multi-lens laser emitter array.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "클럽 천장 스탠드 레이저 조명 리그"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-bar-floor",
+      "name": "발광 격자 클럽 댄스플로어 패널(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "발광 격자 클럽 댄스플로어 패널(바닥) (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Walkable glowing magenta-cyan backlit acrylic club dance floor tiles.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "발광 격자 클럽 댄스플로어 패널(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-w01-arc-cab-a",
+      "name": "레트로 사이버 대전 아케이드 기체",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "레트로 사이버 대전 아케이드 기체 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Upright neon-decaled arcade cabinet with glowing CRT fight screen and dual joysticks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "레트로 사이버 대전 아케이드 기체"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-arc-cab-b",
+      "name": "와이드 리듬게임 LED 아케이드 기체",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "와이드 리듬게임 LED 아케이드 기체 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Wide illuminated rhythm-game machine with touch deck and bright cyan speaker pods.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "와이드 리듬게임 LED 아케이드 기체"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-arc-vr",
+      "name": "전신 모션 사이버 VR 게임 포드",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "전신 모션 사이버 VR 게임 포드 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Enclosed futuristic VR cockpit pod with visor rig and hydraulic platform.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "전신 모션 사이버 VR 게임 포드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-arc-claw",
+      "name": "네온 인형·칩 뽑기 크레인 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "네온 인형·칩 뽑기 크레인 자판기 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Glass-walled glowing prize crane cabinet packed with cyber plushies and capsules.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "네온 인형·칩 뽑기 크레인 자판기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-arc-race",
+      "name": "사이버 호버바이크 체감 레이싱 머신",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "사이버 호버바이크 체감 레이싱 머신 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Sit-on neon motorcycle racing arcade unit facing a curved cockpit screen.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "사이버 호버바이크 체감 레이싱 머신"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-arc-pach",
+      "name": "화려한 LED 파친코·슬롯 머신 2연대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "화려한 LED 파친코·슬롯 머신 2연대 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Twin chrome-and-neon electronic slot cabinets flashing amber and pink lights.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "화려한 LED 파친코·슬롯 머신 2연대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-arc-exch",
+      "name": "토큰·크레딧 자동 교환 키오스크",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "토큰·크레딧 자동 교환 키오스크 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Armored steel arcade credit exchange terminal with glowing green card slot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "토큰·크레딧 자동 교환 키오스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-arc-prize",
+      "name": "오락실 경품 유리 진열장·피규어",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "오락실 경품 유리 진열장·피규어 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Illuminated glass counter displaying cyber figurines, headsets, and neon toys.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "오락실 경품 유리 진열장·피규어"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-arc-seat",
+      "name": "오락실 2인용 쿠션 벤치·음료홀더",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "오락실 2인용 쿠션 벤치·음료홀더 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Compact black-and-cyan padded arcade bench with built-in drink holders.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "오락실 2인용 쿠션 벤치·음료홀더"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-arc-rug",
+      "name": "네온 기하학 무늬 아케이드 카펫(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "네온 기하학 무늬 아케이드 카펫(바닥) (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Walkable dark indigo arcade carpet patterned with bright geometric neon triangles.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "네온 기하학 무늬 아케이드 카펫(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-w01-st-holo-b",
+      "name": "대형 홀로그램 거리 광고 타워",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "대형 홀로그램 거리 광고 타워 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Towering steel street pylon projecting a glowing cyan-pink holographic advertisement panel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "대형 홀로그램 거리 광고 타워"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-st-kiosk",
+      "name": "공공 정보·지도 터치스크린 키오스크",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "공공 정보·지도 터치스크린 키오스크 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Curved brushed-metal city terminal with glowing transit map and holo top banner.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "공공 정보·지도 터치스크린 키오스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-st-lamp",
+      "name": "사이버 아치형 네온 LED 가로등",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "사이버 아치형 네온 LED 가로등 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Sleek dark-steel streetlamp arching with crisp white-cyan LED bar and cables.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "사이버 아치형 네온 LED 가로등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-st-phone",
+      "name": "유리 부스 공중 사이버 비디오폰",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "유리 부스 공중 사이버 비디오폰 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Weathered plexiglass street comm-booth with glowing video handset and graffiti stickers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "유리 부스 공중 사이버 비디오폰"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-st-mail",
+      "name": "드론 수거함·스마트 택배 락커",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "드론 수거함·스마트 택배 락커 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Bank of modular orange-and-grey automated parcel lockers with glowing keypad.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "드론 수거함·스마트 택배 락커"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-st-bench",
+      "name": "스테인리스 사이버 버스정류장 벤치",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "스테인리스 사이버 버스정류장 벤치 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Perforated metal cyberpunk street bench with cyan LED under-strip.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "스테인리스 사이버 버스정류장 벤치"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-st-trash",
+      "name": "분리수거 스마트 압축 쓰레기통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "분리수거 스마트 압축 쓰레기통 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Dual-bin chrome cyber waste unit with glowing status LEDs and holographic recycle icon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "분리수거 스마트 압축 쓰레기통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-st-hydr",
+      "name": "산업용 고압 소화전·배선 정션박스",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "산업용 고압 소화전·배선 정션박스 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Chunky yellow-steel industrial hydrant beside an armored street cable junction box.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "산업용 고압 소화전·배선 정션박스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-st-bolld",
+      "name": "네온 경광등 자동 승강 볼라드 3열",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "네온 경광등 자동 승강 볼라드 3열 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Three heavy retractable traffic bollards topped with glowing amber warning rings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "네온 경광등 자동 승강 볼라드 3열"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-st-grate",
+      "name": "김 피어오르는 지하 환기 철제 그레이팅(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "김 피어오르는 지하 환기 철제 그레이팅(바닥) (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Walkable heavy steel sidewalk steam grate with faint glowing subterranean vents.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "김 피어오르는 지하 환기 철제 그레이팅(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-w01-blk-gunw",
+      "name": "강화유리 스마트건 무기 진열 벽장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "강화유리 스마트건 무기 진열 벽장 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Armored black-market weapon cabinet displaying glowing-rail pistols and rifles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "강화유리 스마트건 무기 진열 벽장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-blk-cnt",
+      "name": "방탄 유리 암시장 무기상 카운터",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "방탄 유리 암시장 무기상 카운터 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Reinforced steel dealer counter with ammo tray, scanner pad, and tactical screens.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "방탄 유리 암시장 무기상 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-blk-limb",
+      "name": "사이버네틱 의수·의족 유리 쇼케이스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "사이버네틱 의수·의족 유리 쇼케이스 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Illuminated horizontal glass case displaying chrome prosthetic arms and optic implants.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "사이버네틱 의수·의족 유리 쇼케이스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-blk-chip",
+      "name": "불법 브레인칩·데이터샤드 진열대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "불법 브레인칩·데이터샤드 진열대 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Compact neon-lit rack of color-coded neural chips and encrypted data drives.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "불법 브레인칩·데이터샤드 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-blk-work",
+      "name": "총기·드론 개조 공구 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "총기·드론 개조 공구 작업대 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Cluttered gunsmith workbench with soldering arm, weapon vise, and blueprints.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "총기·드론 개조 공구 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-blk-case",
+      "name": "잠금장치 군용 무기 하드케이스 더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "잠금장치 군용 무기 하드케이스 더미 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Stacked olive-and-slate padded tactical weapon cases with yellow hazard clasps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "잠금장치 군용 무기 하드케이스 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-blk-pawn",
+      "name": "전당포 잡동사니·구형 전자기기 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "전당포 잡동사니·구형 전자기기 선반 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Crowded steel pawnshop shelf packed with vintage CRTs, cameras, and chrome parts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "전당포 잡동사니·구형 전자기기 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-blk-safe",
+      "name": "생체인식 암시장 강철 금고",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "생체인식 암시장 강철 금고 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Heavy riveted vault safe with glowing cyan fingerprint scanner pad.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "생체인식 암시장 강철 금고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-blk-turr",
+      "name": "진열용 접이식 소형 경비 포탑",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "진열용 접이식 소형 경비 포탑 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Compact tripod security sentry turret with twin barrels and red optical sensor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "진열용 접이식 소형 경비 포탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-blk-mat",
+      "name": "노란 경고선 작업장 고무 매트(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "노란 경고선 작업장 고무 매트(바닥) (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Walkable ribbed black anti-static floor mat with yellow hazard chevron border.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "노란 경고선 작업장 고무 매트(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-w01-cv-shelf",
+      "name": "편의점 합성식품·음료 양면 진열대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "편의점 합성식품·음료 양면 진열대 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Brightly stocked convenience store gondola packed with colorful synth-snack packs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "편의점 합성식품·음료 양면 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-cv-fridge",
+      "name": "네온 조명 유리문 냉장 음료 쇼케이스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "네온 조명 유리문 냉장 음료 쇼케이스 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Tall illuminated glass-door beverage cooler lined with glowing energy drinks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "네온 조명 유리문 냉장 음료 쇼케이스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-cv-cash",
+      "name": "무인 셀프계산대·바코드 스캐너 카운터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "무인 셀프계산대·바코드 스캐너 카운터 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Sleek white-and-cyan convenience checkout counter with dual touchscreens and bag dock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "무인 셀프계산대·바코드 스캐너 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-cv-coffee",
+      "name": "로봇 암 자동 에스프레소 카페 바",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "로봇 암 자동 에스프레소 카페 바 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Compact automated coffee counter with articulated chrome brewing arm and cup stack.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "로봇 암 자동 에스프레소 카페 바"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-cv-micro",
+      "name": "즉석 합성도시락 가열 스테이션",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "즉석 합성도시락 가열 스테이션 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Stacked cyber microwave warmers and hot-water dispenser on a steel counter.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "즉석 합성도시락 가열 스테이션"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-cv-mag",
+      "name": "전자잡지·홀로만화 코믹 진열대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "전자잡지·홀로만화 코믹 진열대 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Slanted illuminated rack displaying glossy sci-fi magazines and holo-manga pads.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "전자잡지·홀로만화 코믹 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-cv-ice",
+      "name": "투명 뚜껑 냉동 젤라토·아이스크림고",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "투명 뚜껑 냉동 젤라토·아이스크림고 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Sliding-glass chest freezer filled with neon-wrapped frozen treats.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "투명 뚜껑 냉동 젤라토·아이스크림고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-cv-atm",
+      "name": "벽부형 크레딧 ATM·암호화폐 단말기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "벽부형 크레딧 ATM·암호화폐 단말기 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Illuminated chrome cyber-ATM kiosk with glowing blue screen and card reader.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "벽부형 크레딧 ATM·암호화폐 단말기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-cv-bask",
+      "name": "접이식 장바구니 거치대·우산꽂이",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "접이식 장바구니 거치대·우산꽂이 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Neat stack of cyan plastic shopping baskets beside an automatic umbrella wrapper.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "접이식 장바구니 거치대·우산꽂이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-cv-mat",
+      "name": "편의점 자동문 웰컴 LED 발판(바닥)",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "편의점 자동문 웰컴 LED 발판(바닥) (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Walkable dark entry floor mat with glowing cyan welcome border strip.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "편의점 자동문 웰컴 LED 발판(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-w01-fsh-rack",
+      "name": "LED 테크웨어 재킷 의류 행거",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "LED 테크웨어 재킷 의류 행거 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Matte-black pipe garment rack hung with glowing-collar techwear jackets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "LED 테크웨어 재킷 의류 행거"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-fsh-mann",
+      "name": "크롬 마네킹 네온 스트리트웨어 디스플레이",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "크롬 마네킹 네온 스트리트웨어 디스플레이 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Illuminated pedestal displaying a chrome mannequin in cyber visor and neon coat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "크롬 마네킹 네온 스트리트웨어 디스플레이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-fsh-shoe",
+      "name": "발광 하이탑 스니커즈 유리 진열벽",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "발광 하이탑 스니커즈 유리 진열벽 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Grid of backlit acrylic cubbies showcasing futuristic neon sneakers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "발광 하이탑 스니커즈 유리 진열벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-fsh-visr",
+      "name": "사이버 고글·AR 선글라스 회전 진열대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "사이버 고글·AR 선글라스 회전 진열대 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Countertop rotating glass display holding glowing visors and smart glasses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "사이버 고글·AR 선글라스 회전 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-fsh-mirr",
+      "name": "스마트 AR 피팅 미러 부스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "스마트 AR 피팅 미러 부스 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Full-length glowing smart mirror frame displaying holographic outfit telemetry.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "스마트 AR 피팅 미러 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-fsh-tatt",
+      "name": "발광 LED 타투·피부 회로 시술 의자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "발광 LED 타투·피부 회로 시술 의자 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Reclining black leather cyber-tattoo chair beside a glowing ink-cartridge trolley.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "발광 LED 타투·피부 회로 시술 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-fsh-hair",
+      "name": "사이버 헤어·염색 캡슐 미용 의자",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "사이버 헤어·염색 캡슐 미용 의자 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Futuristic salon chair with overhead glowing hair-coloring halo dome.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "사이버 헤어·염색 캡슐 미용 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-fsh-bag",
+      "name": "방수 테크 백팩·슬링백 진열 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "방수 테크 백팩·슬링백 진열 테이블 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Minimalist steel display table stacked with modular cyberpunk backpacks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "방수 테크 백팩·슬링백 진열 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-fsh-cnt",
+      "name": "부티크 네온 아크릴 계산 카운터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "부티크 네온 아크릴 계산 카운터 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Translucent pink-rimmed acrylic shop desk with holo register and shopping bags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "부티크 네온 아크릴 계산 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-fsh-catw",
+      "name": "쇼룸 LED 런웨이 매트 스트립(바닥)",
+      "w": 4,
+      "h": 1,
+      "type": "prop",
+      "description": "쇼룸 LED 런웨이 매트 스트립(바닥) (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Walkable sleek dark showroom runner edged with bright white-cyan strip lights.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "쇼룸 LED 런웨이 매트 스트립(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-w01-apt-caps",
+      "name": "2층 모듈러 수면 캡슐 호텔 유닛",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "2층 모듈러 수면 캡슐 호텔 유닛 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Stacked white-and-slate futuristic sleeping pods with glowing cyan entry hatches.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "2층 모듈러 수면 캡슐 호텔 유닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-apt-bed",
+      "name": "벽면 접이식 소형 아파트 네온 침대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "벽면 접이식 소형 아파트 네온 침대 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Compact urban cyber apartment bed with rumpled blanket and glowing wall readout.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "벽면 접이식 소형 아파트 네온 침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-apt-desk",
+      "name": "트리플 모니터 해커·프리랜서 책상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "트리플 모니터 해커·프리랜서 책상 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Crowded dark desk loaded with three glowing screens, mechanical keyboard, and ramen cup.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "트리플 모니터 해커·프리랜서 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-apt-chair",
+      "name": "인체공학 메쉬 게이밍·해커 체어",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "인체공학 메쉬 게이밍·해커 체어 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — High-back black-and-cyan ergonomic swivel chair on chrome casters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "인체공학 메쉬 게이밍·해커 체어"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-apt-kitch",
+      "name": "초소형 원룸 인덕션·싱크대 키친유닛",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "초소형 원룸 인덕션·싱크대 키친유닛 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — All-in-one compact cyber kitchenette with glowing induction burner and mini-fridge.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "초소형 원룸 인덕션·싱크대 키친유닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-apt-ward",
+      "name": "투명 LED 슬라이딩 옷장·신발장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "투명 LED 슬라이딩 옷장·신발장 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Slim metal wardrobe with smoked glass door and interior cyan light strip.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "투명 LED 슬라이딩 옷장·신발장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-apt-tv",
+      "name": "벽걸이 대형 홀로 TV·콘솔 장식장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "벽걸이 대형 홀로 TV·콘솔 장식장 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Low matte-black media console under a sleek glowing widescreen cyber display.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "벽걸이 대형 홀로 TV·콘솔 장식장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-apt-laund",
+      "name": "드럼 세탁기·건조기 적층 타워",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "드럼 세탁기·건조기 적층 타워 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Stacked cyber washer-dryer unit with glowing circular porthole doors.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "드럼 세탁기·건조기 적층 타워"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-apt-ac",
+      "name": "실내 공기청정기·제습 모듈 타워",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "실내 공기청정기·제습 모듈 타워 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Sleek cylindrical white air purifier with glowing teal ring status indicator.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "실내 공기청정기·제습 모듈 타워"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-apt-rug",
+      "name": "어두운 모노톤 미니멀 거실 러그(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "어두운 모노톤 미니멀 거실 러그(바닥) (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Walkable dark charcoal woven apartment rug with subtle teal accent line.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "어두운 모노톤 미니멀 거실 러그(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-w01-aly-dump",
+      "name": "넘치는 뒷골목 대형 철제 쓰레기통",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "넘치는 뒷골목 대형 철제 쓰레기통 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Weathered dark-green industrial dumpster overflowing with black trash bags and scrap.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "넘치는 뒷골목 대형 철제 쓰레기통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-aly-ac",
+      "name": "건물 외벽 적층 대형 에어컨 실외기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "건물 외벽 적층 대형 에어컨 실외기 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Stacked rusted metal HVAC condenser fans with tangled insulated pipes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "건물 외벽 적층 대형 에어컨 실외기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-aly-pipe",
+      "name": "증기 분출 고압 산업 배관 매니폴드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "증기 분출 고압 산업 배관 매니폴드 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Cluster of heavy steel pipes, red shutoff valves, and pressure gauges.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "증기 분출 고압 산업 배관 매니폴드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-aly-gen",
+      "name": "뒷골목 비상 디젤·배터리 발전기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "뒷골목 비상 디젤·배터리 발전기 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Boxy industrial yellow-and-grey backup generator with glowing output meter.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "뒷골목 비상 디젤·배터리 발전기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-aly-wire",
+      "name": "얽힌 광케이블 전신주·변압기 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "얽힌 광케이블 전신주·변압기 기둥 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Cluttered utility pole draped with thick cable bundles, transformer box, and neon sign.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "얽힌 광케이블 전신주·변압기 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-aly-drum",
+      "name": "위험물 발광 폐액 드럼통 3개 묶음",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "위험물 발광 폐액 드럼통 3개 묶음 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Trio of dented hazard drums with glowing green chemical leak warning labels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "위험물 발광 폐액 드럼통 3개 묶음"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-aly-fence",
+      "name": "철조망 달린 구멍 뚫린 철망 펜스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "철조망 달린 구멍 뚫린 철망 펜스 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Grimy galvanized chain-link alley fence topped with coiled razor wire.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "철조망 달린 구멍 뚫린 철망 펜스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-aly-cart",
+      "name": "고철·폐기판 실은 버려진 쇼핑카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "고철·폐기판 실은 버려진 쇼핑카트 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Rusted metal alley cart piled with salvaged circuit boards and copper wire.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "고철·폐기판 실은 버려진 쇼핑카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-aly-sign",
+      "name": "깜빡이는 깨진 네온 간판 바닥 잔해",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "깜빡이는 깨진 네온 간판 바닥 잔해 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Fallen cracked neon tube sign leaning against crates with glowing pink sparks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "깜빡이는 깨진 네온 간판 바닥 잔해"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-aly-oil",
+      "name": "무지개빛 기름때·배수구 덮개(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "무지개빛 기름때·배수구 덮개(바닥) (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Walkable rusted iron alley storm drain surrounded by iridescent oil slick.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "무지개빛 기름때·배수구 덮개(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-w01-rf-dish",
+      "name": "옥상 대형 위성 통신 접시 안테나",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "옥상 대형 위성 통신 접시 안테나 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Steerable armored rooftop microwave dish with glowing cyan telemetry beacon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "옥상 대형 위성 통신 접시 안테나"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-rf-tower",
+      "name": "붉은 항공등 철골 중계 안테나 탑",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "붉은 항공등 철골 중계 안테나 탑 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Lattice steel rooftop radio mast topped with blinking crimson aviation warning light.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "붉은 항공등 철골 중계 안테나 탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-rf-pad",
+      "name": "배달 드론 착륙 충전 패드(바닥)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "배달 드론 착륙 충전 패드(바닥) (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Walkable hexagonal rooftop drone landing pad marked with glowing amber H-chevrons.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "배달 드론 착륙 충전 패드(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-w01-rf-vent",
+      "name": "옥상 대형 스테인리스 공조 환풍기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "옥상 대형 스테인리스 공조 환풍기 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Heavy box-shaped metallic rooftop exhaust blower with louvered grille.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "옥상 대형 스테인리스 공조 환풍기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-rf-solar",
+      "name": "경사형 고효율 태양광 패널 어레이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "경사형 고효율 태양광 패널 어레이 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Tilted dark-blue photovoltaic solar panel bank mounted on aluminum struts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "경사형 고효율 태양광 패널 어레이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-rf-tank",
+      "name": "옥상 고압 원통형 급수 저장 탱크",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "옥상 고압 원통형 급수 저장 탱크 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Elevated cylindrical steel rooftop water tank on sturdy cross-braced legs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "옥상 고압 원통형 급수 저장 탱크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-rf-hydro",
+      "name": "옥상 LED 수경재배 유리 플랜터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "옥상 LED 수경재배 유리 플랜터 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Sleek urban rooftop planter box under purple-white grow-light bar with lush herbs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "옥상 LED 수경재배 유리 플랜터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-rf-rail",
+      "name": "강화유리 네온 테두리 옥상 난간",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "강화유리 네온 테두리 옥상 난간 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Modern smoked-glass rooftop balustrade with stainless posts and cyan strip.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "강화유리 네온 테두리 옥상 난간"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-rf-chill",
+      "name": "옥상 휴게용 루프탑 소파·화덕 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "옥상 휴게용 루프탑 소파·화덕 테이블 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Weatherproof charcoal rooftop lounge bench beside a glowing ethanol fire table.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "옥상 휴게용 루프탑 소파·화덕 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w01-rf-hatch",
+      "name": "옥상 강철 비상 계단 출입 해치",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "옥상 강철 비상 계단 출입 해치 (사이버펑크 · 네온 야시장·클럽·아케이드·뒷골목) — Heavy sloped steel rooftop access bulkhead door with yellow safety handle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp01_neon_street_market_bar",
+        "네온",
+        "야시장",
+        "클럽",
+        "아케이드",
+        "뒷골목",
+        "옥상 강철 비상 계단 출입 해치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ]
+}

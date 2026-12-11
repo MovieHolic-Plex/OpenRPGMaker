@@ -1,0 +1,45 @@
+{
+  "schema": "oprn-store-pack/1",
+  "world": "cyberpunk_city",
+  "totalPacks": 3,
+  "totalSprites": 300,
+  "totalTiles": 1988,
+  "packs": [
+    {
+      "category": "cp01_neon_street_market_bar",
+      "packId": "world-obj-cyberpunk-city-cp01",
+      "nameKo": "네온 야시장·클럽·아케이드·뒷골목",
+      "sprites": 100,
+      "tiles": 598,
+      "sheetSize": [
+        384,
+        400
+      ],
+      "distDir": "tiledata/world-objects/cyberpunk_city/cp01_neon_street_market_bar/dist-pack"
+    },
+    {
+      "category": "cp02_corp_clinic_netrunner",
+      "packId": "world-obj-cyberpunk-city-cp02",
+      "nameKo": "메가코프·리퍼닥·넷러너·경찰국",
+      "sprites": 100,
+      "tiles": 679,
+      "sheetSize": [
+        384,
+        464
+      ],
+      "distDir": "tiledata/world-objects/cyberpunk_city/cp02_corp_clinic_netrunner/dist-pack"
+    },
+    {
+      "category": "cp03_slum_transit_vehicles",
+      "packId": "world-obj-cyberpunk-city-cp03",
+      "nameKo": "차량·지하철·정비소·빈민가·항만",
+      "sprites": 100,
+      "tiles": 711,
+      "sheetSize": [
+        384,
+        480
+      ],
+      "distDir": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/dist-pack"
+    }
+  ]
+}

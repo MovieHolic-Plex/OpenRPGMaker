@@ -1,0 +1,869 @@
+{
+  "code": "CP01",
+  "slug": "cp01_neon_street_market_bar",
+  "nameKo": "네온 야시장·클럽·아케이드·뒷골목",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "batches": {
+    "cp01_b01": {
+      "title": "네온 야시장 라멘·포장마차·길거리 푸드 (10)",
+      "items": [
+        {
+          "id": "cp-w01-mkt-ramen",
+          "nameKo": "네온 간판 사이버 라멘 포장마차",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rain-slick street ramen kiosk with glowing cyan-magenta sign, steaming broth pots, and vinyl curtain."
+        },
+        {
+          "id": "cp-w01-mkt-noodle-c",
+          "nameKo": "철판 야키소바 사이버 스트리트 카트",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact stainless neon street cart with sizzling griddle, sauce bottles, and LED menu bar."
+        },
+        {
+          "id": "cp-w01-mkt-sushi",
+          "nameKo": "회전 합성 초밥 네온 카운터",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cyberpunk conveyor sushi bar counter with glowing plates and frosted glass sneeze guard."
+        },
+        {
+          "id": "cp-w01-mkt-stool",
+          "nameKo": "크롬 네온 야시장 회전 의자 3연석",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Row of three bolted chrome diner stools with worn magenta vinyl seats."
+        },
+        {
+          "id": "cp-w01-mkt-vend-dr",
+          "nameKo": "홀로그램 에너지드링크 자판기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall glowing cyberpunk beverage vending machine stocked with neon-lit cans and holo ticker."
+        },
+        {
+          "id": "cp-w01-mkt-vend-fd",
+          "nameKo": "자동 합성 도시락·누들 자판기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Chunky retro-future hot-meal vending kiosk with amber dispensing bay and kanji sticker decals."
+        },
+        {
+          "id": "cp-w01-mkt-fryer",
+          "nameKo": "야시장 꼬치·튀김 투명 쇼케이스",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Countertop glass warming cabinet filled with glowing-lit skewers and fried snacks."
+        },
+        {
+          "id": "cp-w01-mkt-crates",
+          "nameKo": "시장 플라스틱 식자재 상자·아이스박스",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stacked vented cyan and orange street-market polymer crates beside an insulated ice chest."
+        },
+        {
+          "id": "cp-w01-mkt-table",
+          "nameKo": "접이식 철제 야시장 테이블·젓가락통",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Scuffed folding street table with neon cup, chopstick jar, and chili dispenser."
+        },
+        {
+          "id": "cp-w01-mkt-puddle",
+          "nameKo": "네온 빛 반사 빗물 웅덩이·전단지(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable wet asphalt puddle reflecting pink and cyan neon strips with soggy flyers.",
+          "decal": true
+        }
+      ]
+    },
+    "cp01_b02": {
+      "title": "네온 클럽·사이버 바·DJ 부스·VIP 라운지 (10)",
+      "items": [
+        {
+          "id": "cp-w01-bar-main",
+          "nameKo": "네온 LED 사이버 칵테일 바 카운터",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Curved glossy dark bar counter rimmed with cyan underglow, cocktail shaker, and synth liquor taps."
+        },
+        {
+          "id": "cp-w01-bar-shelf",
+          "nameKo": "발광 유리병 3단 바 백월 진열장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Backlit mirror-and-steel liquor display wall glowing with colorful neon bottles."
+        },
+        {
+          "id": "cp-w01-bar-dj",
+          "nameKo": "홀로 파형 신스 DJ 부스·턴테이블",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Futuristic club DJ console with dual glowing turntables, equalizer bars, and mic boom."
+        },
+        {
+          "id": "cp-w01-bar-spk",
+          "nameKo": "대형 서브우퍼 네온 클럽 스피커 타워",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Stacked matte-black bass speaker tower with pulsing teal LED trim rings."
+        },
+        {
+          "id": "cp-w01-bar-booth",
+          "nameKo": "VIP 라운지 반원형 레드 가죽 부스",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Plush crimson-upholstered cyber club VIP booth wrapping a glowing glass cocktail table."
+        },
+        {
+          "id": "cp-w01-bar-tbl",
+          "nameKo": "네온 테두리 스탠딩 하이 칵테일 테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sleek metallic cocktail table with glowing rim and two neon synth-drink glasses."
+        },
+        {
+          "id": "cp-w01-bar-juke",
+          "nameKo": "홀로그램 사이버 주크박스·음반 단말",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Retro-cyber jukebox kiosk with glowing neon tubes and holographic track list."
+        },
+        {
+          "id": "cp-w01-bar-pool",
+          "nameKo": "네온 레일 미래형 포켓볼 당구대",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Dark slate billiard table with glowing cyan pocket rails and scattered glossy balls."
+        },
+        {
+          "id": "cp-w01-bar-laser",
+          "nameKo": "클럽 천장 스탠드 레이저 조명 리그",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tripod-mounted club strobe and multi-lens laser emitter array."
+        },
+        {
+          "id": "cp-w01-bar-floor",
+          "nameKo": "발광 격자 클럽 댄스플로어 패널(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable glowing magenta-cyan backlit acrylic club dance floor tiles.",
+          "decal": true
+        }
+      ]
+    },
+    "cp01_b03": {
+      "title": "사이버 아케이드·파친코·VR 오락실 (10)",
+      "items": [
+        {
+          "id": "cp-w01-arc-cab-a",
+          "nameKo": "레트로 사이버 대전 아케이드 기체",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Upright neon-decaled arcade cabinet with glowing CRT fight screen and dual joysticks."
+        },
+        {
+          "id": "cp-w01-arc-cab-b",
+          "nameKo": "와이드 리듬게임 LED 아케이드 기체",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wide illuminated rhythm-game machine with touch deck and bright cyan speaker pods."
+        },
+        {
+          "id": "cp-w01-arc-vr",
+          "nameKo": "전신 모션 사이버 VR 게임 포드",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Enclosed futuristic VR cockpit pod with visor rig and hydraulic platform."
+        },
+        {
+          "id": "cp-w01-arc-claw",
+          "nameKo": "네온 인형·칩 뽑기 크레인 자판기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Glass-walled glowing prize crane cabinet packed with cyber plushies and capsules."
+        },
+        {
+          "id": "cp-w01-arc-race",
+          "nameKo": "사이버 호버바이크 체감 레이싱 머신",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sit-on neon motorcycle racing arcade unit facing a curved cockpit screen."
+        },
+        {
+          "id": "cp-w01-arc-pach",
+          "nameKo": "화려한 LED 파친코·슬롯 머신 2연대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Twin chrome-and-neon electronic slot cabinets flashing amber and pink lights."
+        },
+        {
+          "id": "cp-w01-arc-exch",
+          "nameKo": "토큰·크레딧 자동 교환 키오스크",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Armored steel arcade credit exchange terminal with glowing green card slot."
+        },
+        {
+          "id": "cp-w01-arc-prize",
+          "nameKo": "오락실 경품 유리 진열장·피규어",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Illuminated glass counter displaying cyber figurines, headsets, and neon toys."
+        },
+        {
+          "id": "cp-w01-arc-seat",
+          "nameKo": "오락실 2인용 쿠션 벤치·음료홀더",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Compact black-and-cyan padded arcade bench with built-in drink holders."
+        },
+        {
+          "id": "cp-w01-arc-rug",
+          "nameKo": "네온 기하학 무늬 아케이드 카펫(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable dark indigo arcade carpet patterned with bright geometric neon triangles.",
+          "decal": true
+        }
+      ]
+    },
+    "cp01_b04": {
+      "title": "네온 거리 가로등·홀로광고판·공중단말 (10)",
+      "items": [
+        {
+          "id": "cp-w01-st-holo-b",
+          "nameKo": "대형 홀로그램 거리 광고 타워",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Towering steel street pylon projecting a glowing cyan-pink holographic advertisement panel."
+        },
+        {
+          "id": "cp-w01-st-kiosk",
+          "nameKo": "공공 정보·지도 터치스크린 키오스크",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Curved brushed-metal city terminal with glowing transit map and holo top banner."
+        },
+        {
+          "id": "cp-w01-st-lamp",
+          "nameKo": "사이버 아치형 네온 LED 가로등",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sleek dark-steel streetlamp arching with crisp white-cyan LED bar and cables."
+        },
+        {
+          "id": "cp-w01-st-phone",
+          "nameKo": "유리 부스 공중 사이버 비디오폰",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered plexiglass street comm-booth with glowing video handset and graffiti stickers."
+        },
+        {
+          "id": "cp-w01-st-mail",
+          "nameKo": "드론 수거함·스마트 택배 락커",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bank of modular orange-and-grey automated parcel lockers with glowing keypad."
+        },
+        {
+          "id": "cp-w01-st-bench",
+          "nameKo": "스테인리스 사이버 버스정류장 벤치",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Perforated metal cyberpunk street bench with cyan LED under-strip."
+        },
+        {
+          "id": "cp-w01-st-trash",
+          "nameKo": "분리수거 스마트 압축 쓰레기통",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Dual-bin chrome cyber waste unit with glowing status LEDs and holographic recycle icon."
+        },
+        {
+          "id": "cp-w01-st-hydr",
+          "nameKo": "산업용 고압 소화전·배선 정션박스",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Chunky yellow-steel industrial hydrant beside an armored street cable junction box."
+        },
+        {
+          "id": "cp-w01-st-bolld",
+          "nameKo": "네온 경광등 자동 승강 볼라드 3열",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Three heavy retractable traffic bollards topped with glowing amber warning rings."
+        },
+        {
+          "id": "cp-w01-st-grate",
+          "nameKo": "김 피어오르는 지하 환기 철제 그레이팅(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable heavy steel sidewalk steam grate with faint glowing subterranean vents.",
+          "decal": true
+        }
+      ]
+    },
+    "cp01_b05": {
+      "title": "암시장 무기·사이버웨어·전당포 상점 (10)",
+      "items": [
+        {
+          "id": "cp-w01-blk-gunw",
+          "nameKo": "강화유리 스마트건 무기 진열 벽장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Armored black-market weapon cabinet displaying glowing-rail pistols and rifles."
+        },
+        {
+          "id": "cp-w01-blk-cnt",
+          "nameKo": "방탄 유리 암시장 무기상 카운터",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Reinforced steel dealer counter with ammo tray, scanner pad, and tactical screens."
+        },
+        {
+          "id": "cp-w01-blk-limb",
+          "nameKo": "사이버네틱 의수·의족 유리 쇼케이스",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Illuminated horizontal glass case displaying chrome prosthetic arms and optic implants."
+        },
+        {
+          "id": "cp-w01-blk-chip",
+          "nameKo": "불법 브레인칩·데이터샤드 진열대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact neon-lit rack of color-coded neural chips and encrypted data drives."
+        },
+        {
+          "id": "cp-w01-blk-work",
+          "nameKo": "총기·드론 개조 공구 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cluttered gunsmith workbench with soldering arm, weapon vise, and blueprints."
+        },
+        {
+          "id": "cp-w01-blk-case",
+          "nameKo": "잠금장치 군용 무기 하드케이스 더미",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stacked olive-and-slate padded tactical weapon cases with yellow hazard clasps."
+        },
+        {
+          "id": "cp-w01-blk-pawn",
+          "nameKo": "전당포 잡동사니·구형 전자기기 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Crowded steel pawnshop shelf packed with vintage CRTs, cameras, and chrome parts."
+        },
+        {
+          "id": "cp-w01-blk-safe",
+          "nameKo": "생체인식 암시장 강철 금고",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy riveted vault safe with glowing cyan fingerprint scanner pad."
+        },
+        {
+          "id": "cp-w01-blk-turr",
+          "nameKo": "진열용 접이식 소형 경비 포탑",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact tripod security sentry turret with twin barrels and red optical sensor."
+        },
+        {
+          "id": "cp-w01-blk-mat",
+          "nameKo": "노란 경고선 작업장 고무 매트(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ribbed black anti-static floor mat with yellow hazard chevron border.",
+          "decal": true
+        }
+      ]
+    },
+    "cp01_b06": {
+      "title": "24시 사이버 편의점·캡슐 마트·로봇 카페 (10)",
+      "items": [
+        {
+          "id": "cp-w01-cv-shelf",
+          "nameKo": "편의점 합성식품·음료 양면 진열대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Brightly stocked convenience store gondola packed with colorful synth-snack packs."
+        },
+        {
+          "id": "cp-w01-cv-fridge",
+          "nameKo": "네온 조명 유리문 냉장 음료 쇼케이스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall illuminated glass-door beverage cooler lined with glowing energy drinks."
+        },
+        {
+          "id": "cp-w01-cv-cash",
+          "nameKo": "무인 셀프계산대·바코드 스캐너 카운터",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sleek white-and-cyan convenience checkout counter with dual touchscreens and bag dock."
+        },
+        {
+          "id": "cp-w01-cv-coffee",
+          "nameKo": "로봇 암 자동 에스프레소 카페 바",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact automated coffee counter with articulated chrome brewing arm and cup stack."
+        },
+        {
+          "id": "cp-w01-cv-micro",
+          "nameKo": "즉석 합성도시락 가열 스테이션",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stacked cyber microwave warmers and hot-water dispenser on a steel counter."
+        },
+        {
+          "id": "cp-w01-cv-mag",
+          "nameKo": "전자잡지·홀로만화 코믹 진열대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Slanted illuminated rack displaying glossy sci-fi magazines and holo-manga pads."
+        },
+        {
+          "id": "cp-w01-cv-ice",
+          "nameKo": "투명 뚜껑 냉동 젤라토·아이스크림고",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sliding-glass chest freezer filled with neon-wrapped frozen treats."
+        },
+        {
+          "id": "cp-w01-cv-atm",
+          "nameKo": "벽부형 크레딧 ATM·암호화폐 단말기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Illuminated chrome cyber-ATM kiosk with glowing blue screen and card reader."
+        },
+        {
+          "id": "cp-w01-cv-bask",
+          "nameKo": "접이식 장바구니 거치대·우산꽂이",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Neat stack of cyan plastic shopping baskets beside an automatic umbrella wrapper."
+        },
+        {
+          "id": "cp-w01-cv-mat",
+          "nameKo": "편의점 자동문 웰컴 LED 발판(바닥)",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable dark entry floor mat with glowing cyan welcome border strip.",
+          "decal": true
+        }
+      ]
+    },
+    "cp01_b07": {
+      "title": "네온 패션·스트리트 의류·사이버 타투샵 (10)",
+      "items": [
+        {
+          "id": "cp-w01-fsh-rack",
+          "nameKo": "LED 테크웨어 재킷 의류 행거",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Matte-black pipe garment rack hung with glowing-collar techwear jackets."
+        },
+        {
+          "id": "cp-w01-fsh-mann",
+          "nameKo": "크롬 마네킹 네온 스트리트웨어 디스플레이",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Illuminated pedestal displaying a chrome mannequin in cyber visor and neon coat."
+        },
+        {
+          "id": "cp-w01-fsh-shoe",
+          "nameKo": "발광 하이탑 스니커즈 유리 진열벽",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Grid of backlit acrylic cubbies showcasing futuristic neon sneakers."
+        },
+        {
+          "id": "cp-w01-fsh-visr",
+          "nameKo": "사이버 고글·AR 선글라스 회전 진열대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Countertop rotating glass display holding glowing visors and smart glasses."
+        },
+        {
+          "id": "cp-w01-fsh-mirr",
+          "nameKo": "스마트 AR 피팅 미러 부스",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Full-length glowing smart mirror frame displaying holographic outfit telemetry."
+        },
+        {
+          "id": "cp-w01-fsh-tatt",
+          "nameKo": "발광 LED 타투·피부 회로 시술 의자",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Reclining black leather cyber-tattoo chair beside a glowing ink-cartridge trolley."
+        },
+        {
+          "id": "cp-w01-fsh-hair",
+          "nameKo": "사이버 헤어·염색 캡슐 미용 의자",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Futuristic salon chair with overhead glowing hair-coloring halo dome."
+        },
+        {
+          "id": "cp-w01-fsh-bag",
+          "nameKo": "방수 테크 백팩·슬링백 진열 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Minimalist steel display table stacked with modular cyberpunk backpacks."
+        },
+        {
+          "id": "cp-w01-fsh-cnt",
+          "nameKo": "부티크 네온 아크릴 계산 카운터",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Translucent pink-rimmed acrylic shop desk with holo register and shopping bags."
+        },
+        {
+          "id": "cp-w01-fsh-catw",
+          "nameKo": "쇼룸 LED 런웨이 매트 스트립(바닥)",
+          "w": 4,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable sleek dark showroom runner edged with bright white-cyan strip lights.",
+          "decal": true
+        }
+      ]
+    },
+    "cp01_b08": {
+      "title": "사이버 캡슐호텔·마이크로 아파트 가구 (10)",
+      "items": [
+        {
+          "id": "cp-w01-apt-caps",
+          "nameKo": "2층 모듈러 수면 캡슐 호텔 유닛",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Stacked white-and-slate futuristic sleeping pods with glowing cyan entry hatches."
+        },
+        {
+          "id": "cp-w01-apt-bed",
+          "nameKo": "벽면 접이식 소형 아파트 네온 침대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact urban cyber apartment bed with rumpled blanket and glowing wall readout."
+        },
+        {
+          "id": "cp-w01-apt-desk",
+          "nameKo": "트리플 모니터 해커·프리랜서 책상",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Crowded dark desk loaded with three glowing screens, mechanical keyboard, and ramen cup."
+        },
+        {
+          "id": "cp-w01-apt-chair",
+          "nameKo": "인체공학 메쉬 게이밍·해커 체어",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "High-back black-and-cyan ergonomic swivel chair on chrome casters."
+        },
+        {
+          "id": "cp-w01-apt-kitch",
+          "nameKo": "초소형 원룸 인덕션·싱크대 키친유닛",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "All-in-one compact cyber kitchenette with glowing induction burner and mini-fridge."
+        },
+        {
+          "id": "cp-w01-apt-ward",
+          "nameKo": "투명 LED 슬라이딩 옷장·신발장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Slim metal wardrobe with smoked glass door and interior cyan light strip."
+        },
+        {
+          "id": "cp-w01-apt-tv",
+          "nameKo": "벽걸이 대형 홀로 TV·콘솔 장식장",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low matte-black media console under a sleek glowing widescreen cyber display."
+        },
+        {
+          "id": "cp-w01-apt-laund",
+          "nameKo": "드럼 세탁기·건조기 적층 타워",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Stacked cyber washer-dryer unit with glowing circular porthole doors."
+        },
+        {
+          "id": "cp-w01-apt-ac",
+          "nameKo": "실내 공기청정기·제습 모듈 타워",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sleek cylindrical white air purifier with glowing teal ring status indicator."
+        },
+        {
+          "id": "cp-w01-apt-rug",
+          "nameKo": "어두운 모노톤 미니멀 거실 러그(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable dark charcoal woven apartment rug with subtle teal accent line.",
+          "decal": true
+        }
+      ]
+    },
+    "cp01_b09": {
+      "title": "네온 뒷골목 배관·실외기·쓰레기장·낙서벽 (10)",
+      "items": [
+        {
+          "id": "cp-w01-aly-dump",
+          "nameKo": "넘치는 뒷골목 대형 철제 쓰레기통",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered dark-green industrial dumpster overflowing with black trash bags and scrap."
+        },
+        {
+          "id": "cp-w01-aly-ac",
+          "nameKo": "건물 외벽 적층 대형 에어컨 실외기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Stacked rusted metal HVAC condenser fans with tangled insulated pipes."
+        },
+        {
+          "id": "cp-w01-aly-pipe",
+          "nameKo": "증기 분출 고압 산업 배관 매니폴드",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cluster of heavy steel pipes, red shutoff valves, and pressure gauges."
+        },
+        {
+          "id": "cp-w01-aly-gen",
+          "nameKo": "뒷골목 비상 디젤·배터리 발전기",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Boxy industrial yellow-and-grey backup generator with glowing output meter."
+        },
+        {
+          "id": "cp-w01-aly-wire",
+          "nameKo": "얽힌 광케이블 전신주·변압기 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Cluttered utility pole draped with thick cable bundles, transformer box, and neon sign."
+        },
+        {
+          "id": "cp-w01-aly-drum",
+          "nameKo": "위험물 발광 폐액 드럼통 3개 묶음",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Trio of dented hazard drums with glowing green chemical leak warning labels."
+        },
+        {
+          "id": "cp-w01-aly-fence",
+          "nameKo": "철조망 달린 구멍 뚫린 철망 펜스",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Grimy galvanized chain-link alley fence topped with coiled razor wire."
+        },
+        {
+          "id": "cp-w01-aly-cart",
+          "nameKo": "고철·폐기판 실은 버려진 쇼핑카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rusted metal alley cart piled with salvaged circuit boards and copper wire."
+        },
+        {
+          "id": "cp-w01-aly-sign",
+          "nameKo": "깜빡이는 깨진 네온 간판 바닥 잔해",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Fallen cracked neon tube sign leaning against crates with glowing pink sparks."
+        },
+        {
+          "id": "cp-w01-aly-oil",
+          "nameKo": "무지개빛 기름때·배수구 덮개(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable rusted iron alley storm drain surrounded by iridescent oil slick.",
+          "decal": true
+        }
+      ]
+    },
+    "cp01_b10": {
+      "title": "옥상 안테나·드론 패드·스카이 가든 (10)",
+      "items": [
+        {
+          "id": "cp-w01-rf-dish",
+          "nameKo": "옥상 대형 위성 통신 접시 안테나",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Steerable armored rooftop microwave dish with glowing cyan telemetry beacon."
+        },
+        {
+          "id": "cp-w01-rf-tower",
+          "nameKo": "붉은 항공등 철골 중계 안테나 탑",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Lattice steel rooftop radio mast topped with blinking crimson aviation warning light."
+        },
+        {
+          "id": "cp-w01-rf-pad",
+          "nameKo": "배달 드론 착륙 충전 패드(바닥)",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Walkable hexagonal rooftop drone landing pad marked with glowing amber H-chevrons.",
+          "decal": true
+        },
+        {
+          "id": "cp-w01-rf-vent",
+          "nameKo": "옥상 대형 스테인리스 공조 환풍기",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy box-shaped metallic rooftop exhaust blower with louvered grille."
+        },
+        {
+          "id": "cp-w01-rf-solar",
+          "nameKo": "경사형 고효율 태양광 패널 어레이",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tilted dark-blue photovoltaic solar panel bank mounted on aluminum struts."
+        },
+        {
+          "id": "cp-w01-rf-tank",
+          "nameKo": "옥상 고압 원통형 급수 저장 탱크",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Elevated cylindrical steel rooftop water tank on sturdy cross-braced legs."
+        },
+        {
+          "id": "cp-w01-rf-hydro",
+          "nameKo": "옥상 LED 수경재배 유리 플랜터",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sleek urban rooftop planter box under purple-white grow-light bar with lush herbs."
+        },
+        {
+          "id": "cp-w01-rf-rail",
+          "nameKo": "강화유리 네온 테두리 옥상 난간",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Modern smoked-glass rooftop balustrade with stainless posts and cyan strip."
+        },
+        {
+          "id": "cp-w01-rf-chill",
+          "nameKo": "옥상 휴게용 루프탑 소파·화덕 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weatherproof charcoal rooftop lounge bench beside a glowing ethanol fire table."
+        },
+        {
+          "id": "cp-w01-rf-hatch",
+          "nameKo": "옥상 강철 비상 계단 출입 해치",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy sloped steel rooftop access bulkhead door with yellow safety handle."
+        }
+      ]
+    }
+  }
+}
