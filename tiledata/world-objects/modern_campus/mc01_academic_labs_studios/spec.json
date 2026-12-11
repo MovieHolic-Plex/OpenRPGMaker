@@ -1,0 +1,3563 @@
+{
+  "packId": "world-obj-modern-campus-mc01",
+  "title": "현대 캠퍼스 MC01 — 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 현대 캠퍼스 RPG objects (현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관, 100 sprites)",
+  "description": "현대 캠퍼스 MC01 (현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "modern_campus",
+    "현대 캠퍼스",
+    "mc01",
+    "3/4",
+    "object-gen-v2",
+    "현대",
+    "캠퍼스",
+    "강의실",
+    "과학실",
+    "미술실",
+    "음악실",
+    "방송실"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "mc-w01-lec-pod",
+      "name": "마이크·모니터 내장 대강의실 강단",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마이크·모니터 내장 대강의실 강단 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Modern oak and brushed-steel university lecture podium with gooseneck microphone, recessed monitor, and side laptop shelf.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "마이크·모니터 내장 대강의실 강단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-lec-brd",
+      "name": "슬라이딩 대형 녹색 칠판 보드",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "슬라이딩 대형 녹색 칠판 보드 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Wide classroom green chalkboard in aluminum frame with chalk tray, colored chalk sticks, and sliding rail.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "슬라이딩 대형 녹색 칠판 보드"
+      ],
+      "block": []
+    },
+    {
+      "id": "mc-w01-lec-dsk",
+      "name": "2인용 계단식 강의실 장책상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "2인용 계단식 강의실 장책상 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Two-seat tiered university lecture desk with light birch top, steel frame, and folded notebooks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "2인용 계단식 강의실 장책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-lec-chr",
+      "name": "팔걸이 필기대 부착 강의실 의자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "팔걸이 필기대 부착 강의실 의자 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Campus lecture chair with cushioned navy seat and flip-up wooden tablet writing arm.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "팔걸이 필기대 부착 강의실 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-lec-prj",
+      "name": "이동식 프로젝터·노트북 AV 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "이동식 프로젝터·노트북 AV 카트 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Rolling steel audiovisual cart holding a digital projector, laptop, coiled HDMI cable, and power strip.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "이동식 프로젝터·노트북 AV 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-lec-scr",
+      "name": "삼각대 대형 롤스크린 영사막",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "삼각대 대형 롤스크린 영사막 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Freestanding portable projection screen on tripod stand displaying a crisp academic bar chart.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "삼각대 대형 롤스크린 영사막"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-lec-cab",
+      "name": "교재·유인물 정리용 철제 캐비닛",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "교재·유인물 정리용 철제 캐비닛 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Tall light-gray steel classroom cabinet with open upper shelf holding stacked syllabi and binders.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "교재·유인물 정리용 철제 캐비닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-lec-clk",
+      "name": "대형 원형 교실 아날로그 벽시계",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "대형 원형 교실 아날로그 벽시계 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Classic round white-faced campus wall clock with dark rim and crisp black hands.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "대형 원형 교실 아날로그 벽시계"
+      ],
+      "block": []
+    },
+    {
+      "id": "mc-w01-lec-spk",
+      "name": "벽부착 강의실 PA 스피커",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "벽부착 강의실 PA 스피커 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Angled black wall-mounted classroom PA loudspeaker on steel bracket.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "벽부착 강의실 PA 스피커"
+      ],
+      "block": []
+    },
+    {
+      "id": "mc-w01-lec-bin",
+      "name": "종이·플라스틱 2구 분리수거함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "종이·플라스틱 2구 분리수거함 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Dual-compartment indoor campus recycling bin labeled with blue paper and green plastic lids.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "종이·플라스틱 2구 분리수거함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-sci-tbl",
+      "name": "내산성 흑석 상판 과학 실험대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "내산성 흑석 상판 과학 실험대 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Heavy dark-slate chemical lab workbench with brass gas valves, stainless sink basin, and test-tube rack.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "내산성 흑석 상판 과학 실험대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-sci-hud",
+      "name": "유리 새시 배기 흄후드 챔버",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "유리 새시 배기 흄후드 챔버 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Laboratory fume hood cabinet with clear sliding sash window, glowing interior light, and boiling flasks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "유리 새시 배기 흄후드 챔버"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-sci-mic",
+      "name": "쌍안 광학 현미경·슬라이드 세트",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "쌍안 광학 현미경·슬라이드 세트 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Detailed white-and-steel binocular laboratory microscope beside a tray of glass specimen slides.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "쌍안 광학 현미경·슬라이드 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-sci-cab",
+      "name": "잠금 유리문 시약병 보관장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "잠금 유리문 시약병 보관장 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Glass-front steel chemical storage cabinet lined with amber, cobalt, and emerald reagent bottles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "잠금 유리문 시약병 보관장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-sci-skl",
+      "name": "스탠드 부착 인체 해부 골격 모형",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "스탠드 부착 인체 해부 골격 모형 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Articulated classroom human skeleton anatomical model hanging from a wheeled chrome stand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "스탠드 부착 인체 해부 골격 모형"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-sci-frg",
+      "name": "배양 샘플 저온 연구용 냉장고",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "배양 샘플 저온 연구용 냉장고 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — White upright laboratory specimen refrigerator with digital temperature readout and biohazard sticker.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "배양 샘플 저온 연구용 냉장고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-sci-stl",
+      "name": "높이조절 회전 과학실 원형 스툴",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "높이조절 회전 과학실 원형 스툴 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Round chrome-legged laboratory stool with dark slate padded swivel seat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "높이조절 회전 과학실 원형 스툴"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-sci-shw",
+      "name": "비상 세안·샤워 안전 스테이션",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "비상 세안·샤워 안전 스테이션 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Bright yellow emergency lab eye-wash bowl and overhead pull-handle safety shower pipe.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "비상 세안·샤워 안전 스테이션"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-sci-crt",
+      "name": "유리 플라스크·비커 운반 실험카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "유리 플라스크·비커 운반 실험카트 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Two-tier stainless lab utility cart carrying Erlenmeyer flasks, graduated cylinders, and safety goggles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "유리 플라스크·비커 운반 실험카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-sci-prd",
+      "name": "벽걸이 컬러 원소 주기율표 차트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "벽걸이 컬러 원소 주기율표 차트 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Large laminated periodic table of elements wall chart with color-coded element blocks.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "벽걸이 컬러 원소 주기율표 차트"
+      ],
+      "block": []
+    },
+    {
+      "id": "mc-w01-cmp-dsk",
+      "name": "듀얼 모니터 코딩 워크스테이션",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "듀얼 모니터 코딩 워크스테이션 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Modern computer-lab desk with dual dark-bezel monitors showing code, mechanical keyboard, and tower PC.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "듀얼 모니터 코딩 워크스테이션"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-cmp-srv",
+      "name": "LED 점멸 캠퍼스 실습 서버랙",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "LED 점멸 캠퍼스 실습 서버랙 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Tall perforated dark-slate 19-inch server cabinet rack with glowing green and cyan status LEDs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "LED 점멸 캠퍼스 실습 서버랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-cmp-3dp",
+      "name": "아크릴 하우징 대형 3D 프린터",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "아크릴 하우징 대형 3D 프린터 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Enclosed desktop 3D printer on bench with orange filament spool and glowing print bed.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "아크릴 하우징 대형 3D 프린터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-cmp-rob",
+      "name": "다관절 교육용 로봇암 테스트벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "다관절 교육용 로봇암 테스트벤치 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Engineering workbench mounted with a yellow-and-steel articulated robotic arm and calibration grid.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "다관절 교육용 로봇암 테스트벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-cmp-osc",
+      "name": "오실로스코프·납땜 전자회로 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "오실로스코프·납땜 전자회로 작업대 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Electronics bench fitted with oscilloscope glowing green wave, soldering iron station, and breadboards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "오실로스코프·납땜 전자회로 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-cmp-prt",
+      "name": "대형 다기능 캠퍼스 레이저 복합기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대형 다기능 캠퍼스 레이저 복합기 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Office-grade campus multifunction laser printer and copier with stacked white A4 paper trays.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "대형 다기능 캠퍼스 레이저 복합기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-cmp-chr",
+      "name": "메쉬 등받이 바퀴형 공학실 의자",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "메쉬 등받이 바퀴형 공학실 의자 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Ergonomic black-mesh rolling task chair with five-star caster base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "메쉬 등받이 바퀴형 공학실 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-cmp-whb",
+      "name": "플로우차트 그려진 이동식 화이트보드",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "플로우차트 그려진 이동식 화이트보드 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Freestanding rolling white dry-erase board covered in colorful algorithm boxes and marker tray.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "플로우차트 그려진 이동식 화이트보드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-cmp-drn",
+      "name": "쿼드콥터 드론 정비·충전 선반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "쿼드콥터 드론 정비·충전 선반 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Steel workshop rack holding a four-rotor campus research drone, spare propellers, and LiPo charger.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "쿼드콥터 드론 정비·충전 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-cmp-mat",
+      "name": "정전기 방지 파란 고무 바닥매트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "정전기 방지 파란 고무 바닥매트 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Flat blue anti-static ESD rubber floor mat with yellow hazard edge trim for computer lab.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "정전기 방지 파란 고무 바닥매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w01-art-esl",
+      "name": "풍경 캔버스 거치 목재 A형 이젤",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "풍경 캔버스 거치 목재 A형 이젤 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Tall studio wooden A-frame easel holding a half-painted landscape canvas and hanging palette.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "풍경 캔버스 거치 목재 A형 이젤"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-art-bst",
+      "name": "좌대 위 고전 아그리파 석고 흉상",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "좌대 위 고전 아그리파 석고 흉상 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — White plaster classical Greco-Roman bust resting on a square wooden studio plinth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "좌대 위 고전 아그리파 석고 흉상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-art-tbl",
+      "name": "물감 얼룩 대형 미술 제도 작업대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "물감 얼룩 대형 미술 제도 작업대 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Wide paint-splattered drafting table scattered with sketchpads, brush jars, and gouache tubes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "물감 얼룩 대형 미술 제도 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-art-whl",
+      "name": "점토 그릇 빚는 전동 도예 물레",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "점토 그릇 빚는 전동 도예 물레 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Electric pottery wheel basin with wet terracotta clay vase spinning on wheelhead and splash pan.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "점토 그릇 빚는 전동 도예 물레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-art-kln",
+      "name": "내화벽돌 뚜껑 소형 도예 전기가마",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "내화벽돌 뚜껑 소형 도예 전기가마 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Top-loading cylindrical ceramic studio electric kiln wrapped in stainless steel bands with controller box.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "내화벽돌 뚜껑 소형 도예 전기가마"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-art-rck",
+      "name": "수채화 건조용 다단 철망 건조대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "수채화 건조용 다단 철망 건조대 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Multi-tier steel wire art drying rack filled with colorful student watercolor sheets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "수채화 건조용 다단 철망 건조대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-art-snk",
+      "name": "물감 씻는 대형 미술실 깊은 개수대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "물감 씻는 대형 미술실 깊은 개수대 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Deep ceramic utility sink counter stained with colorful paint splatters, tall gooseneck faucet, and sponges.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "물감 씻는 대형 미술실 깊은 개수대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-art-cab",
+      "name": "대형 도화지 수평 지류 보관 서랍장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대형 도화지 수평 지류 보관 서랍장 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Wide flat-file wooden map and drawing chest with shallow brass-pull drawers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "대형 도화지 수평 지류 보관 서랍장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-art-mnq",
+      "name": "목재 관절 인체 데생 마네킹 선반",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "목재 관절 인체 데생 마네킹 선반 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Small studio side pedestal holding a jointed wooden artist mannequin and terracotta fruit still-life.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "목재 관절 인체 데생 마네킹 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-art-clr",
+      "name": "화사한 색채 물감 튄 캔버스 드롭클로스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "화사한 색채 물감 튄 캔버스 드롭클로스 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Flat paint-splattered canvas studio floor drop cloth with vibrant red, yellow, and cyan drips.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "화사한 색채 물감 튄 캔버스 드롭클로스"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w01-mus-pno",
+      "name": "뚜껑 열린 유광 흑단 그랜드피아노",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "뚜껑 열린 유광 흑단 그랜드피아노 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Glossy charcoal-ebony baby grand piano with propped lid, brass pedals, and ivory keys.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "뚜껑 열린 유광 흑단 그랜드피아노"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w01-mus-drm",
+      "name": "풀세트 5기통 밴드 드럼 키트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "풀세트 5기통 밴드 드럼 키트 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Five-piece rock drum kit with crimson bass drum, snare, toms, and gleaming brass cymbals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "풀세트 5기통 밴드 드럼 키트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-mus-amp",
+      "name": "트윈 스피커 기타 진공관 스택앰프",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "트윈 스피커 기타 진공관 스택앰프 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Stacked black guitar tube amplifier head and twin-speaker cabinet with gold control panel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "트윈 스피커 기타 진공관 스택앰프"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-mus-syn",
+      "name": "X자 스탠드 88건반 신디사이저",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "X자 스탠드 88건반 신디사이저 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Electronic 88-key music synthesizer keyboard mounted on black steel X-stand with sheet music.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "X자 스탠드 88건반 신디사이저"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-mus-gtr",
+      "name": "일렉·통기타 3대 목재 스탠드 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "일렉·통기타 3대 목재 스탠드 거치대 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Multi-guitar wooden floor rack holding a sunburst acoustic, red electric, and blue bass guitar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "일렉·통기타 3대 목재 스탠드 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-mus-std",
+      "name": "오케스트라 악보 올려진 철제 보면대",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "오케스트라 악보 올려진 철제 보면대 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Black steel tripod music stand holding open orchestral sheet music pages.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "오케스트라 악보 올려진 철제 보면대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-mus-mic",
+      "name": "팝필터 장착 보컬 스튜디오 마이크",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "팝필터 장착 보컬 스튜디오 마이크 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Tall boom microphone stand with condenser studio mic and round mesh pop filter.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "팝필터 장착 보컬 스튜디오 마이크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-mus-clo",
+      "name": "목재 거치대 위 클래식 첼로·활",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "목재 거치대 위 클래식 첼로·활 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Polished amber wooden cello resting upright in a padded floor stand with bow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "목재 거치대 위 클래식 첼로·활"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-mus-mix",
+      "name": "페이더·노브 가득한 합주실 믹싱 콘솔",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "페이더·노브 가득한 합주실 믹싱 콘솔 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Audio mixing desk console packed with slider faders, glowing level meters, and coiled headphones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "페이더·노브 가득한 합주실 믹싱 콘솔"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-mus-pan",
+      "name": "벽부착 피라미드 흡음 어쿠스틱 패널",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "벽부착 피라미드 흡음 어쿠스틱 패널 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Wall-mounted acoustic sound-dampening foam panel grid in charcoal and burgundy squares.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "벽부착 피라미드 흡음 어쿠스틱 패널"
+      ],
+      "block": []
+    },
+    {
+      "id": "mc-w01-lib-shf",
+      "name": "원목 양면 5단 도서관 대형 서가",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "원목 양면 5단 도서관 대형 서가 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Tall double-sided oak university library bookshelf packed with color-coded hardcover volumes and shelf labels.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "원목 양면 5단 도서관 대형 서가"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w01-lib-dsk",
+      "name": "초록 뱅커스 램프 4인 열람 테이블",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "초록 뱅커스 램프 4인 열람 테이블 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Long solid-oak library reading table with twin emerald-shade banker lamps and stacked textbooks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "초록 뱅커스 램프 4인 열람 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-lib-crq",
+      "name": "칸막이·조명 내장 1인 집중 열람실",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "칸막이·조명 내장 1인 집중 열람실 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Private wooden library study carrel booth with high side dividers, desk lamp, and open laptop.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "칸막이·조명 내장 1인 집중 열람실"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-lib-chk",
+      "name": "바코드 스캐너 도서 대출·반납 데스크",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "바코드 스캐너 도서 대출·반납 데스크 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Curved oak library circulation counter with computer terminal, barcode scanner, and returned book stacks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "바코드 스캐너 도서 대출·반납 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-lib-ksk",
+      "name": "터치스크린 도서 검색 키오스크",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "터치스크린 도서 검색 키오스크 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Standing library OPAC catalog search kiosk with glowing angled screen and slim steel pedestal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "터치스크린 도서 검색 키오스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-lib-crt",
+      "name": "반납 도서 가득 실은 북트럭 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "반납 도서 가득 실은 북트럭 카트 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Slanted two-tier steel library book truck loaded with colorful hardcover books for reshelving.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "반납 도서 가득 실은 북트럭 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-lib-drp",
+      "name": "도서관 입구 무인 도서 반납함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "도서관 입구 무인 도서 반납함 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Sturdy navy-steel self-service book return drop box with hooded slot and book icon sign.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "도서관 입구 무인 도서 반납함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-lib-mag",
+      "name": "경사형 정기간행물·학술지 진열대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "경사형 정기간행물·학술지 진열대 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Sloped oak periodical display rack showing colorful magazine and academic journal covers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "경사형 정기간행물·학술지 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-lib-gt",
+      "name": "도난방지 도서관 출입구 보안 게이트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "도난방지 도서관 출입구 보안 게이트 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Pair of sleek acrylic-and-steel RFID library security sensor gates flanking an entry aisle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "도난방지 도서관 출입구 보안 게이트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-lib-cph",
+      "name": "고급 도서관 열람실 직조 러그 매트",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "고급 도서관 열람실 직조 러그 매트 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Flat muted navy-and-cream woven library reading room floor runner rug with geometric border.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "고급 도서관 열람실 직조 러그 매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w01-med-dsk",
+      "name": "방송국 라디오 DJ 온에어 콘솔 데스크",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "방송국 라디오 DJ 온에어 콘솔 데스크 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Campus radio broadcast desk with twin articulated mic arms, soundboard sliders, and glowing ON-AIR light.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "방송국 라디오 DJ 온에어 콘솔 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-med-cam",
+      "name": "삼각대 거치 스튜디오 방송용 카메라",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "삼각대 거치 스튜디오 방송용 카메라 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Heavy studio broadcast video camera with teleprompter hood mounted on sturdy dolly tripod.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "삼각대 거치 스튜디오 방송용 카메라"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-med-lgt",
+      "name": "소프트박스 스튜디오 삼각대 조명",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "소프트박스 스튜디오 삼각대 조명 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Tall photography studio softbox continuous LED light mounted on telescoping stand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "소프트박스 스튜디오 삼각대 조명"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-med-grn",
+      "name": "스탠드 거치 크로마키 초록 배경막",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "스탠드 거치 크로마키 초록 배경막 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Wide bright-green studio chroma-key backdrop cloth stretched taut across an aluminum crossbar frame.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "스탠드 거치 크로마키 초록 배경막"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w01-med-edt",
+      "name": "트리플 모니터 영상 편집 워크스테이션",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "트리플 모니터 영상 편집 워크스테이션 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Video editing desk with three monitors showing color timelines, studio speakers, and jog-wheel controller.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "트리플 모니터 영상 편집 워크스테이션"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-med-sgn",
+      "name": "붉게 점등된 방송실 ON AIR 네온사인",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "붉게 점등된 방송실 ON AIR 네온사인 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Glowing crimson illuminated ON AIR broadcast warning sign box mounted above studio door.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "붉게 점등된 방송실 ON AIR 네온사인"
+      ],
+      "block": []
+    },
+    {
+      "id": "mc-w01-med-rck",
+      "name": "비디오 테이프·렌즈 장비 보관 캐비닛",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "비디오 테이프·렌즈 장비 보관 캐비닛 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Lockable glass-door media equipment cabinet storing camera lenses, boom poles, and hard cases.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "비디오 테이프·렌즈 장비 보관 캐비닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-med-chr",
+      "name": "접이식 캔버스 감독용 디렉터 체어",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "접이식 캔버스 감독용 디렉터 체어 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Classic wooden folding film director chair with taut dark-canvas back and seat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "접이식 캔버스 감독용 디렉터 체어"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-med-clb",
+      "name": "슬레이트·헤드폰 놓인 미디어 사이드테이블",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "슬레이트·헤드폰 놓인 미디어 사이드테이블 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Small rolling media prop table topped with a black-and-white film clapperboard and studio headphones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "슬레이트·헤드폰 놓인 미디어 사이드테이블"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-med-mon",
+      "name": "벽부착 4분할 방송국 멀티뷰 모니터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "벽부착 4분할 방송국 멀티뷰 모니터 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Wall-mounted broadcast control-room monitor displaying four live campus camera feeds.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "벽부착 4분할 방송국 멀티뷰 모니터"
+      ],
+      "block": []
+    },
+    {
+      "id": "mc-w01-inf-bed",
+      "name": "흰 시트·파란 담요 보건실 안정 침대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "흰 시트·파란 담요 보건실 안정 침대 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Clean metal-frame school infirmary cot with crisp white sheets, plump pillow, and folded sky-blue blanket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "흰 시트·파란 담요 보건실 안정 침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-inf-cab",
+      "name": "적십자 마크 유리문 보건실 의약품장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "적십자 마크 유리문 보건실 의약품장 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — White enamel medical supply cabinet with red cross emblem on glass doors showing bandage boxes and bottles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "적십자 마크 유리문 보건실 의약품장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-inf-scl",
+      "name": "신장계 일체형 보건실 체중계",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "신장계 일체형 보건실 체중계 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Classic white medical standing scale with vertical aluminum height measuring rod.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "신장계 일체형 보건실 체중계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-inf-eye",
+      "name": "벽부착 조명식 시력검사표 라이트박스",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "벽부착 조명식 시력검사표 라이트박스 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Illuminated wall-mounted eye-exam Snellen vision chart lightbox.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "벽부착 조명식 시력검사표 라이트박스"
+      ],
+      "block": []
+    },
+    {
+      "id": "mc-w01-inf-dsk",
+      "name": "청진기·차트 놓인 보건교사 상담 데스크",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "청진기·차트 놓인 보건교사 상담 데스크 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Clean white nurse office desk with stethoscope, health log binder, thermometer jar, and monitor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "청진기·차트 놓인 보건교사 상담 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-inf-str",
+      "name": "접이식 바퀴형 응급 들것 카트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "접이식 바퀴형 응급 들것 카트 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Foldable aluminum emergency medical gurney stretcher with navy vinyl mattress and safety rails.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "접이식 바퀴형 응급 들것 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-inf-aed",
+      "name": "벽부착 응급 자동심장충격기 AED 함",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "벽부착 응급 자동심장충격기 AED 함 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — High-visibility wall-mounted green-and-white AED defibrillator emergency cabinet with heart icon.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "벽부착 응급 자동심장충격기 AED 함"
+      ],
+      "block": []
+    },
+    {
+      "id": "mc-w01-inf-scr",
+      "name": "3단 접이식 민트색 보건실 프라이버시 파티션",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "3단 접이식 민트색 보건실 프라이버시 파티션 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Three-panel folding aluminum medical privacy screen with pale mint-green washable fabric.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "3단 접이식 민트색 보건실 프라이버시 파티션"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-inf-snd",
+      "name": "바퀴형 링거 수액 거치대 폴",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "바퀴형 링거 수액 거치대 폴 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Tall stainless steel rolling IV drip stand with clear saline bag hanging from top hook.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "바퀴형 링거 수액 거치대 폴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-inf-crt",
+      "name": "소독약·붕대 적재 이동식 드레싱 트롤리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "소독약·붕대 적재 이동식 드레싱 트롤리 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Rolling stainless steel medical dressing cart holding antiseptic bottles, gauze rolls, and steel kidney tray.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "소독약·붕대 적재 이동식 드레싱 트롤리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-off-tbl",
+      "name": "학생회 임원 대형 타원 회의 테이블",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "학생회 임원 대형 타원 회의 테이블 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Large polished-oak student council conference table with notebooks, water pitchers, and gavel.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "학생회 임원 대형 타원 회의 테이블"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w01-off-dsk",
+      "name": "서류함·모니터 갖춘 교무실 교사 책상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "서류함·모니터 갖춘 교무실 교사 책상 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Standard gray-and-birch faculty office desk stacked with graded exam papers, inbox tray, and PC.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "서류함·모니터 갖춘 교무실 교사 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-off-trp",
+      "name": "금빛 우승컵 전시 유리 트로피 진열장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "금빛 우승컵 전시 유리 트로피 진열장 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Illuminated oak-and-glass hallway trophy display case packed with gold cups, plaques, and pennants.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "금빛 우승컵 전시 유리 트로피 진열장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-off-shr",
+      "name": "문서 파쇄기·철제 서류 캐비닛 세트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "문서 파쇄기·철제 서류 캐비닛 세트 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Office paper shredder standing next to a four-drawer steel vertical filing cabinet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "문서 파쇄기·철제 서류 캐비닛 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-off-cork",
+      "name": "동아리 포스터 가득한 코르크 게시판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "동아리 포스터 가득한 코르크 게시판 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Wide framed cork campus bulletin board densely pinned with colorful club flyers and event notices.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "동아리 포스터 가득한 코르크 게시판"
+      ],
+      "block": []
+    },
+    {
+      "id": "mc-w01-off-wtr",
+      "name": "냉온수 겸용 교무실 생수 정수기",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "냉온수 겸용 교무실 생수 정수기 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — White upright office hot-and-cold water dispenser topped with an inverted clear blue water jug.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "냉온수 겸용 교무실 생수 정수기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-off-cof",
+      "name": "교직원 휴게용 에스프레소 커피머신대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "교직원 휴게용 에스프레소 커피머신대 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Small breakroom wooden counter topped with a stainless coffee brewer, mug rack, and sugar caddy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "교직원 휴게용 에스프레소 커피머신대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-off-saf",
+      "name": "중요 서류 보관용 다이얼 철제 금고",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "중요 서류 보관용 다이얼 철제 금고 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Heavy dark-gray steel administrative office floor safe with chrome combination dial and handle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "중요 서류 보관용 다이얼 철제 금고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-off-mail",
+      "name": "학과별 우편함·교수 메일슬롯 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "학과별 우편함·교수 메일슬롯 선반 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Grid of wooden faculty mailbox cubbies stuffed with envelopes, notices, and colored folders.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "학과별 우편함·교수 메일슬롯 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-off-flg",
+      "name": "교기·국기 나란히 세운 원목 깃대 세트",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "교기·국기 나란히 세운 원목 깃대 세트 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Pair of indoor ceremonial wooden flagpoles with brass finials draping navy campus crest banner and pennant.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "교기·국기 나란히 세운 원목 깃대 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-hal-lkr",
+      "name": "6칸 파스텔 블루 학생 복도 사물함",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "6칸 파스텔 블루 학생 복도 사물함 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Bank of six tall sky-blue steel school hallway lockers with louvered vents and padlocks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "6칸 파스텔 블루 학생 복도 사물함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-hal-sho",
+      "name": "현관 목재 다칸 실내화 신발장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "현관 목재 다칸 실내화 신발장 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Low birch-wood school entryway shoe cubby cabinet neatly holding rows of white indoor slippers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "현관 목재 다칸 실내화 신발장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-hal-fnt",
+      "name": "스테인리스 벽부착 복도 냉수 음수대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "스테인리스 벽부착 복도 냉수 음수대 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Brushed stainless steel hallway drinking fountain with twin bubbler spouts and backsplash.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "스테인리스 벽부착 복도 냉수 음수대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-hal-ext",
+      "name": "붉은 소화기·유리창 옥내소화전 함",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 소화기·유리창 옥내소화전 함 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Recessed crimson steel fire hydrant and extinguisher cabinet mounted on school corridor wall.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "붉은 소화기·유리창 옥내소화전 함"
+      ],
+      "block": []
+    },
+    {
+      "id": "mc-w01-hal-umb",
+      "name": "우산 꽂힌 현관 철제 우산꽂이 스탠드",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "우산 꽂힌 현관 철제 우산꽂이 스탠드 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Grid-frame hallway umbrella stand filled with colorful folded and long umbrellas.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "우산 꽂힌 현관 철제 우산꽂이 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-hal-plt",
+      "name": "도자기 화분 대형 고무나무 관엽식물",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "도자기 화분 대형 고무나무 관엽식물 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Tall indoor rubber-leaf ficus potted plant in a glazed cream ceramic planter for hallways.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "도자기 화분 대형 고무나무 관엽식물"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-hal-bnc",
+      "name": "원목·철제 프레임 복도 대기 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "원목·철제 프레임 복도 대기 벤치 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Clean modern oak-slat hallway waiting bench on dark steel legs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "원목·철제 프레임 복도 대기 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-hal-sgn",
+      "name": "A자형 학사일정·축제 안내 입간판",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "A자형 학사일정·축제 안내 입간판 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Wooden A-frame corridor easel sign displaying a colorful campus festival poster.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "A자형 학사일정·축제 안내 입간판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-hal-vnd",
+      "name": "음료·캔커피 캠퍼스 복도 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "음료·캔커피 캠퍼스 복도 자판기 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Illuminated modern campus beverage vending machine stocked with colorful drink cans and coin slot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "음료·캔커피 캠퍼스 복도 자판기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w01-hal-mat",
+      "name": "학교 문장 직조 현관 대형 발판매트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "학교 문장 직조 현관 대형 발판매트 (현대 캠퍼스 · 현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관) — Flat ribbed charcoal entrance doormat woven with a crisp gold campus crest border.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc01_academic_labs_studios",
+        "현대",
+        "캠퍼스",
+        "강의실",
+        "과학실",
+        "미술실",
+        "음악실",
+        "방송실",
+        "보건실",
+        "도서관",
+        "학교 문장 직조 현관 대형 발판매트"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

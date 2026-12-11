@@ -1,0 +1,3474 @@
+{
+  "packId": "world-obj-modern-campus-mc02",
+  "title": "현대 캠퍼스 MC02 — 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 현대 캠퍼스 RPG objects (현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상, 100 sprites)",
+  "description": "현대 캠퍼스 MC02 (현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "modern_campus",
+    "현대 캠퍼스",
+    "mc02",
+    "3/4",
+    "object-gen-v2",
+    "현대",
+    "캠퍼스",
+    "기숙사",
+    "학생식당",
+    "매점",
+    "체육관",
+    "동아리방"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "mc-w02-drm-bnk",
+      "name": "사다리 부착 원목 기숙사 2층 침대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "사다리 부착 원목 기숙사 2층 침대 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Sturdy birch-wood dorm bunk bed with side climbing ladder, navy plaid quilt on top, and mustard bedding below.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "사다리 부착 원목 기숙사 2층 침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-drm-dsk",
+      "name": "책꽂이 일체형 기숙사 스터디 책상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "책꽂이 일체형 기숙사 스터디 책상 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Compact dorm study desk with upper hutch shelf, glowing warm lamp, open laptop, and coffee mug.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "책꽂이 일체형 기숙사 스터디 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-drm-wdr",
+      "name": "전신거울 부착 기숙사 2문 옷장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "전신거울 부착 기숙사 2문 옷장 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Light-oak double-door student dormitory wardrobe with full-length mirror panel and bottom drawers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "전신거울 부착 기숙사 2문 옷장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-drm-frg",
+      "name": "스티커 붙은 기숙사 미니 냉장고",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "스티커 붙은 기숙사 미니 냉장고 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Compact white dorm mini-fridge decorated with colorful club stickers and topped with a kettle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "스티커 붙은 기숙사 미니 냉장고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-drm-lau",
+      "name": "빨래 가득 담긴 메쉬 세탁 바구니",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "빨래 가득 담긴 메쉬 세탁 바구니 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Woven dorm laundry hamper overflowing with folded sweatshirts and towels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "빨래 가득 담긴 메쉬 세탁 바구니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-drm-sof",
+      "name": "쿠션 올려진 2인용 기숙사 패브릭 소파",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "쿠션 올려진 2인용 기숙사 패브릭 소파 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Cozy mustard-and-navy two-seater fabric dorm lounge sofa with two throw pillows.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "쿠션 올려진 2인용 기숙사 패브릭 소파"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-drm-bks",
+      "name": "만화책·피규어 가득한 3단 원목 책장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "만화책·피규어 가득한 3단 원목 책장 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Three-tier birch student bookcase crammed with textbooks, manga volumes, and small collectibles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "만화책·피규어 가득한 3단 원목 책장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-drm-fan",
+      "name": "목재 받침 스탠드형 선풍기",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "목재 받침 스탠드형 선풍기 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Classic white pedestal electric room fan with wire cage and speed buttons.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "목재 받침 스탠드형 선풍기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-drm-box",
+      "name": "이사·택배 상자 쌓인 기숙사 짐더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "이사·택배 상자 쌓인 기숙사 짐더미 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Stack of taped brown cardboard moving boxes and a wheeled blue suitcase.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "이사·택배 상자 쌓인 기숙사 짐더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-drm-rug",
+      "name": "줄무늬 파스텔 기숙사 바닥 원형 러그",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "줄무늬 파스텔 기숙사 바닥 원형 러그 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Flat soft-striped cream and sky-blue woven bedroom floor rug for student dorm.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "줄무늬 파스텔 기숙사 바닥 원형 러그"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w02-lnd-wsh",
+      "name": "투명 원형도어 코인 드럼세탁기 2대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "투명 원형도어 코인 드럼세탁기 2대 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Pair of stainless-and-white commercial coin-op front-loading dorm washing machines with soap suds visible.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "투명 원형도어 코인 드럼세탁기 2대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-lnd-dry",
+      "name": "상하 적층형 기숙사 의류 건조기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "상하 적층형 기숙사 의류 건조기 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Stacked commercial dual tumble dryer unit with round glass doors and digital timer LEDs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "상하 적층형 기숙사 의류 건조기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-lnd-tbl",
+      "name": "빨래 개는 넓은 세탁실 접이식 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "빨래 개는 넓은 세탁실 접이식 작업대 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Laminate laundry-room folding table topped with neatly folded towels and detergent jugs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "빨래 개는 넓은 세탁실 접이식 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-lnd-irn",
+      "name": "스팀다리미 올려진 접이식 다리미판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "스팀다리미 올려진 접이식 다리미판 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Fold-out striped cloth ironing board holding an upright teal steam iron.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "스팀다리미 올려진 접이식 다리미판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-lnd-kch",
+      "name": "전자레인지·싱크 갖춘 기숙사 공용 간이주방",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "전자레인지·싱크 갖춘 기숙사 공용 간이주방 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Compact dorm kitchenette counter featuring microwave oven, electric toaster, sink, and dish rack.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "전자레인지·싱크 갖춘 기숙사 공용 간이주방"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-lnd-tv",
+      "name": "로비 벽걸이 대형 평면 스마트 TV",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "로비 벽걸이 대형 평면 스마트 TV (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Sleek wall-mounted 65-inch flatscreen lounge television showing a bright sports broadcast.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "로비 벽걸이 대형 평면 스마트 TV"
+      ],
+      "block": []
+    },
+    {
+      "id": "mc-w02-lnd-gme",
+      "name": "공용 라운지 소형 푸스볼 테이블축구대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "공용 라운지 소형 푸스볼 테이블축구대 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Classic wooden dorm-lounge foosball table soccer game with chrome rods and miniature players.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "공용 라운지 소형 푸스볼 테이블축구대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-lnd-ml",
+      "name": "기숙사 로비 대형 철제 호실 우편함",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "기숙사 로비 대형 철제 호실 우편함 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Brushed-steel bank of numbered dormitory student mail slots with parcel locker doors below.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "기숙사 로비 대형 철제 호실 우편함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-lnd-drk",
+      "name": "세제·섬유유연제 코인 자판기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "세제·섬유유연제 코인 자판기 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Compact wall-side laundry detergent box dispenser vending machine with coin mechanism.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "세제·섬유유연제 코인 자판기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-lnd-rac",
+      "name": "빨래 널린 접이식 스테인리스 건조대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "빨래 널린 접이식 스테인리스 건조대 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Collapsible chrome wing drying rack draped with freshly washed shirts and socks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "빨래 널린 접이식 스테인리스 건조대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-caf-srv",
+      "name": "유리 가림막 스테인리스 학식 배식 카운터",
+      "w": 5,
+      "h": 2,
+      "type": "prop",
+      "description": "유리 가림막 스테인리스 학식 배식 카운터 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Long brushed-steel campus cafeteria serving line with sneeze guard, steam trays of curry, rice, and soup.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "유리 가림막 스테인리스 학식 배식 카운터"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w02-caf-tbl",
+      "name": "일체형 6인용 학생식당 장테이블",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "일체형 6인용 학생식당 장테이블 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Long laminated cafeteria dining table with attached benches and stainless meal trays.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "일체형 6인용 학생식당 장테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-caf-ksk",
+      "name": "학식 메뉴 선택 터치 식권 키오스크",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "학식 메뉴 선택 터치 식권 키오스크 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Tall self-service campus meal-ticket kiosk with illuminated menu screen and receipt slot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "학식 메뉴 선택 터치 식권 키오스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-caf-trp",
+      "name": "식판·수저·냅킨 적재 셀프 배식 스테이션",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "식판·수저·냅킨 적재 셀프 배식 스테이션 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Rolling stainless tray and cutlery dispenser rack stacked with clean cafeteria trays and spoon bins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "식판·수저·냅킨 적재 셀프 배식 스테이션"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-caf-ret",
+      "name": "컨베이어 벨트 학식 잔반·식판 퇴식구",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "컨베이어 벨트 학식 잔반·식판 퇴식구 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Stainless cafeteria dish-return window counter with rubber tray belt and food waste chute.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "컨베이어 벨트 학식 잔반·식판 퇴식구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-caf-wtr",
+      "name": "종이컵·얼음 나오는 대형 식당 정수대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "종이컵·얼음 나오는 대형 식당 정수대 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Wide stainless steel cafeteria self-serve water station with cup dispenser and drip grate.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "종이컵·얼음 나오는 대형 식당 정수대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-caf-mnu",
+      "name": "오늘의 학식 메뉴판 조명 보드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "오늘의 학식 메뉴판 조명 보드 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Backlit wall-mounted cafeteria menu board displaying daily lunch sets and prices.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "오늘의 학식 메뉴판 조명 보드"
+      ],
+      "block": []
+    },
+    {
+      "id": "mc-w02-caf-sld",
+      "name": "냉장 샐러드·반찬 셀프 코너 바",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "냉장 샐러드·반찬 셀프 코너 바 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Chilled glass-hooded cafeteria salad and side-dish bar stocked with fresh greens, kimchi, and fruit bowls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "냉장 샐러드·반찬 셀프 코너 바"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-caf-chr",
+      "name": "적층 가능한 파스텔 학생식당 의자 더미",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "적층 가능한 파스텔 학생식당 의자 더미 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Neat stack of four colorful molded plastic and steel cafeteria chairs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "적층 가능한 파스텔 학생식당 의자 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-caf-cnd",
+      "name": "케첩·소금·물티슈 공용 양념 선반대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "케첩·소금·물티슈 공용 양념 선반대 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Small wooden cafeteria condiment caddy station holding sauce bottles, napkins, and chopsticks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "케첩·소금·물티슈 공용 양념 선반대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-str-bar",
+      "name": "에스프레소 머신 갖춘 캠퍼스 카페 카운터",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "에스프레소 머신 갖춘 캠퍼스 카페 카운터 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Warm-wood campus coffee bar counter with chrome dual-group espresso machine, pastry dome, and POS terminal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "에스프레소 머신 갖춘 캠퍼스 카페 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-str-ref",
+      "name": "샌드위치·음료 가득한 개방형 냉장 쇼케이스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "샌드위치·음료 가득한 개방형 냉장 쇼케이스 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Brightly lit open-front refrigerated display cooler packed with triangle kimbap, sandwiches, and milk cartons.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "샌드위치·음료 가득한 개방형 냉장 쇼케이스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-str-shf",
+      "name": "과자·컵라면 진열된 교내 매점 곤돌라 선반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "과자·컵라면 진열된 교내 매점 곤돌라 선반 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Double-sided campus convenience store retail gondola shelf stocked with colorful snack bags and cup noodles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "과자·컵라면 진열된 교내 매점 곤돌라 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-str-frz",
+      "name": "유리 슬라이딩 아이스크림 냉동고",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "유리 슬라이딩 아이스크림 냉동고 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Horizontal glass-lid chest freezer packed with colorful ice cream bars and cones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "유리 슬라이딩 아이스크림 냉동고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-str-bkr",
+      "name": "크루아상·머핀 진열 유리 베이커리 케이스",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "크루아상·머핀 진열 유리 베이커리 케이스 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Countertop glass bakery pastry display cabinet stocked with golden croissants, bagels, and muffins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "크루아상·머핀 진열 유리 베이커리 케이스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-str-ram",
+      "name": "즉석 라면조리기·온수기 스낵바",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "즉석 라면조리기·온수기 스낵바 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Campus snack-bar counter fitted with dual induction instant-ramen cookers and hot water tap.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "즉석 라면조리기·온수기 스낵바"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-str-tbl",
+      "name": "원형 대리석 상판 카페 2인 테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "원형 대리석 상판 카페 2인 테이블 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Bistro-style round white cafe table with two iced-coffee cups and slender chairs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "원형 대리석 상판 카페 2인 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-str-stl",
+      "name": "창가 바테이블용 높은 원목 바스툴",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "창가 바테이블용 높은 원목 바스툴 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Tall wooden-seat cafe counter barstool with dark steel footrest ring.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "창가 바테이블용 높은 원목 바스툴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-str-chk",
+      "name": "손글씨 신메뉴 적힌 카페 A자 칠판 입간판",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "손글씨 신메뉴 적힌 카페 A자 칠판 입간판 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Sidewalk wooden chalkboard A-frame cafe sign advertising iced latte and pastries.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "손글씨 신메뉴 적힌 카페 A자 칠판 입간판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-str-pos",
+      "name": "무인 셀프계산 바코드 체크아웃 스탠드",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "무인 셀프계산 바코드 체크아웃 스탠드 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Compact campus store self-checkout terminal with glowing touchscreen, scanner glass, and bag rack.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "무인 셀프계산 바코드 체크아웃 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-gym-hop",
+      "name": "투명 백보드 이동식 실내 농구 골대",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "투명 백보드 이동식 실내 농구 골대 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Wheeled indoor gymnasium basketball hoop stanchion with padded navy post, clear acrylic backboard, and orange rim.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "투명 백보드 이동식 실내 농구 골대"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w02-gym-scb",
+      "name": "벽부착 LED 디지털 체육관 대형 점수판",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "벽부착 LED 디지털 체육관 대형 점수판 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Dark-framed electronic gymnasium scoreboard glowing red home/guest scores and game clock.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "벽부착 LED 디지털 체육관 대형 점수판"
+      ],
+      "block": []
+    },
+    {
+      "id": "mc-w02-gym-crt",
+      "name": "농구공·배구공 가득 담긴 철망 볼카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "농구공·배구공 가득 담긴 철망 볼카트 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Rolling steel wire sports ball cage cart filled with orange basketballs and white volleyballs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "농구공·배구공 가득 담긴 철망 볼카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-gym-vlt",
+      "name": "스웨이드 상판 6단 체조 뜀틀·구름판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "스웨이드 상판 6단 체조 뜀틀·구름판 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Layered birch-wood gymnastics vaulting box with tan suede top cushion and springboard.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "스웨이드 상판 6단 체조 뜀틀·구름판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-gym-mat",
+      "name": "접이식 청색 체육관 안전 쿠션 매트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "접이식 청색 체육관 안전 쿠션 매트 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Thick folded royal-blue vinyl gymnastics landing safety mat on hardwood floor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "접이식 청색 체육관 안전 쿠션 매트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-gym-net",
+      "name": "지주·네트 설치된 실내 배구 코트 기둥",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "지주·네트 설치된 실내 배구 코트 기둥 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Pair of steel floor-socket volleyball poles stretching a taut white-banded court net across.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "지주·네트 설치된 실내 배구 코트 기둥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w02-gym-blc",
+      "name": "3단 접이식 체육관 원목 관람석 스탠드",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "3단 접이식 체육관 원목 관람석 스탠드 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Three-tier retractable wooden gymnasium spectator bleachers with red safety side rails.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "3단 접이식 체육관 원목 관람석 스탠드"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w02-gym-hrd",
+      "name": "높이조절 육상 훈련용 허들 세트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "높이조절 육상 훈련용 허들 세트 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Lightweight white-and-crimson striped track training hurdle on steel L-feet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "높이조절 육상 훈련용 허들 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-gym-bnc",
+      "name": "선수 대기용 체육관 사이드 벤치·물통",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "선수 대기용 체육관 사이드 벤치·물통 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Low wooden team bench lined with folded towels and a large orange Gatorade water cooler.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "선수 대기용 체육관 사이드 벤치·물통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-gym-mrk",
+      "name": "체육관 센터코트 페인트 원형 로고 바닥",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "체육관 센터코트 페인트 원형 로고 바닥 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Flat painted gymnasium center-court circle emblem in crimson and gold on varnished hardwood.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "체육관 센터코트 페인트 원형 로고 바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w02-fit-trd",
+      "name": "디지털 계기판 전동 러닝머신",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "디지털 계기판 전동 러닝머신 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Modern dark-slate commercial treadmill with running belt, handrails, and lit incline display.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "디지털 계기판 전동 러닝머신"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-fit-bnc",
+      "name": "바벨 거치대 포함 웨이트 벤치프레스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "바벨 거치대 포함 웨이트 벤치프레스 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Black padded weight-lifting bench with steel upright rack holding a loaded barbell with red plates.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "바벨 거치대 포함 웨이트 벤치프레스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-fit-dmb",
+      "name": "크기별 육각 덤벨 2단 스틸 거치대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "크기별 육각 덤벨 2단 스틸 거치대 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Two-tier heavy steel gym rack neatly lined with graduated pairs of charcoal hex dumbbells.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "크기별 육각 덤벨 2단 스틸 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-fit-bik",
+      "name": "실내 유산소 스피닝 고정 자전거",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "실내 유산소 스피닝 고정 자전거 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Sleek indoor stationary spin exercise bike with weighted silver flywheel and red accents.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "실내 유산소 스피닝 고정 자전거"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-fit-sqt",
+      "name": "안전바 장착 풀케이지 스쿼트 파워랙",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "안전바 장착 풀케이지 스쿼트 파워랙 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Heavy dark-steel gym power rack cage with pull-up bar, safety pins, and side weight-plate pegs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "안전바 장착 풀케이지 스쿼트 파워랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-fit-bag",
+      "name": "스탠드 거치형 붉은 가죽 복싱 샌드백",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "스탠드 거치형 붉은 가죽 복싱 샌드백 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Heavy crimson-leather punching bag suspended from a sturdy black steel freestanding frame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "스탠드 거치형 붉은 가죽 복싱 샌드백"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-fit-yog",
+      "name": "요가매트·짐볼·폼롤러 수납 스탠드",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "요가매트·짐볼·폼롤러 수납 스탠드 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Gym fitness accessory rack holding rolled teal yoga mats, an inflatable blue balance ball, and kettlebells.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "요가매트·짐볼·폼롤러 수납 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-fit-row",
+      "name": "실내 조정 로잉머신 운동기구",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "실내 조정 로잉머신 운동기구 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Long low-profile indoor rowing ergometer machine with spoked flywheel housing and sliding seat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "실내 조정 로잉머신 운동기구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-fit-mir",
+      "name": "웨이트실 벽면 대형 전신 거울 패널",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "웨이트실 벽면 대형 전신 거울 패널 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Tall frameless beveled gymnasium wall mirror reflecting crisp light highlights.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "웨이트실 벽면 대형 전신 거울 패널"
+      ],
+      "block": []
+    },
+    {
+      "id": "mc-w02-fit-mat",
+      "name": "충격 흡수 고무 퍼즐 헬스장 바닥매트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "충격 흡수 고무 퍼즐 헬스장 바닥매트 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Flat interlocking speckled charcoal rubber shock-absorbing weight-room floor mat.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "충격 흡수 고무 퍼즐 헬스장 바닥매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w02-clb-tbl",
+      "name": "보드게임·미니어처 펼쳐진 동아리 탁자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "보드게임·미니어처 펼쳐진 동아리 탁자 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Clubroom low wooden table spread with a colorful hex board game, dice cups, and card decks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "보드게임·미니어처 펼쳐진 동아리 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-clb-arc",
+      "name": "2인용 레트로 동아리 오락실 아케이드 기체",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "2인용 레트로 동아리 오락실 아케이드 기체 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Vintage two-player upright arcade cabinet with glowing CRT screen, joysticks, and illuminated marquee.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "2인용 레트로 동아리 오락실 아케이드 기체"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-clb-esp",
+      "name": "게이밍 체어·RGB 본체 e스포츠 부스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "게이밍 체어·RGB 본체 e스포츠 부스 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Campus esports club gaming station with curved monitor, glowing cyan PC tower, and racing-style chair.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "게이밍 체어·RGB 본체 e스포츠 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-clb-bns",
+      "name": "푹신한 오렌지 대형 빈백 소파 쿠션",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "푹신한 오렌지 대형 빈백 소파 쿠션 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Plump oversized burnt-orange fabric beanbag lounge chair slumped casually on the clubroom floor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "푹신한 오렌지 대형 빈백 소파 쿠션"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-clb-com",
+      "name": "만화책·피규어 가득한 동아리 유리 진열장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "만화책·피규어 가득한 동아리 유리 진열장 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Glass display shelf packed with colorful manga box sets, mecha model kits, and club trophies.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "만화책·피규어 가득한 동아리 유리 진열장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-clb-tea",
+      "name": "다도 동아리용 찻주전자·다기 좌식 탁자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "다도 동아리용 찻주전자·다기 좌식 탁자 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Low polished-wood tea club table set with ceramic teapot, four matcha bowls, and bamboo whisk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "다도 동아리용 찻주전자·다기 좌식 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-clb-tel",
+      "name": "천문 동아리 굴절 천체망원경 삼각대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "천문 동아리 굴절 천체망원경 삼각대 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Long white astronomical refractor telescope mounted on an equatorial wooden tripod.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "천문 동아리 굴절 천체망원경 삼각대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-clb-drk",
+      "name": "사진 동아리 필름 인화·건조 암실 집게줄",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "사진 동아리 필름 인화·건조 암실 집게줄 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Darkroom developing tray counter with safelight glow and black-and-white photo prints clipped overhead.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "사진 동아리 필름 인화·건조 암실 집게줄"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-clb-sew",
+      "name": "패션·코스튬 동아리 미싱·마네킹 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "패션·코스튬 동아리 미싱·마네킹 작업대 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Sewing club table with electric sewing machine, spools of bright thread, and fabric-draped dress form.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "패션·코스튬 동아리 미싱·마네킹 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-clb-wht",
+      "name": "동아리 활동표·낙서 가득한 소형 화이트보드",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "동아리 활동표·낙서 가득한 소형 화이트보드 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Wall-mounted clubroom schedule whiteboard covered in colorful sketches and sticky notes.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "동아리 활동표·낙서 가득한 소형 화이트보드"
+      ],
+      "block": []
+    },
+    {
+      "id": "mc-w02-aud-cur",
+      "name": "황금 술 장식 진홍 벨벳 무대 막 커튼",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "황금 술 장식 진홍 벨벳 무대 막 커튼 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Heavy pleated crimson velvet auditorium stage drape wing with gold tassel tieback.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "황금 술 장식 진홍 벨벳 무대 막 커튼"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w02-aud-row",
+      "name": "접이식 진홍 벨벳 강당 객석 4연좌",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "접이식 진홍 벨벳 강당 객석 4연좌 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Row of four plush crimson theater auditorium seats with oak armrests and aisle lights.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "접이식 진홍 벨벳 강당 객석 4연좌"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-aud-trs",
+      "name": "스포트라이트 4구 매달린 무대 알루미늄 트러스",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "스포트라이트 4구 매달린 무대 알루미늄 트러스 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Overhead aluminum stage lighting truss bar rigged with four warm-and-cyan LED spotlights.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "스포트라이트 4구 매달린 무대 알루미늄 트러스"
+      ],
+      "block": []
+    },
+    {
+      "id": "mc-w02-aud-lct",
+      "name": "교장·연설자용 교표 부착 강당 연단",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "교장·연설자용 교표 부착 강당 연단 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Formal mahogany auditorium lectern embossed with a gold campus crest and twin microphones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "교장·연설자용 교표 부착 강당 연단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-aud-spk",
+      "name": "스탠드 거치 대형 공연용 라인어레이 스피커",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "스탠드 거치 대형 공연용 라인어레이 스피커 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Tall matte-black dual-woofer auditorium PA concert loudspeaker cabinet on steel stand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "스탠드 거치 대형 공연용 라인어레이 스피커"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-aud-ctl",
+      "name": "조명·음향 통합 강당 무대 컨트롤 콘솔",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "조명·음향 통합 강당 무대 컨트롤 콘솔 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Auditorium tech-booth lighting and sound control desk covered in glowing multicolor cue buttons.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "조명·음향 통합 강당 무대 컨트롤 콘솔"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-aud-mon",
+      "name": "무대 앞 경사형 플로어 웨지 모니터 스피커",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "무대 앞 경사형 플로어 웨지 모니터 스피커 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Angled matte-black floor wedge stage monitor speaker with perforated metal grille.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "무대 앞 경사형 플로어 웨지 모니터 스피커"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-aud-flw",
+      "name": "삼각대 거치 강당 대형 팔로우 스포트라이트",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "삼각대 거치 강당 대형 팔로우 스포트라이트 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Long-barrel theatrical follow-spot stage cannon lamp mounted on heavy swivel tripod.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "삼각대 거치 강당 대형 팔로우 스포트라이트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-aud-prp",
+      "name": "무대 뒤 소품 보관용 대형 플라이트 케이스",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "무대 뒤 소품 보관용 대형 플라이트 케이스 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Reinforced black-and-aluminum wheeled backstage road flight case with chrome latches.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "무대 뒤 소품 보관용 대형 플라이트 케이스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-aud-flr",
+      "name": "강당 통로 LED 유도등 레드카펫 러너",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "강당 통로 LED 유도등 레드카펫 러너 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Flat deep-crimson auditorium aisle carpet runner bordered with subtle glowing gold trim.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "강당 통로 LED 유도등 레드카펫 러너"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w02-rof-fnc",
+      "name": "다이아몬드 철망 옥상 안전 펜스 구간",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "다이아몬드 철망 옥상 안전 펜스 구간 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Galvanized steel chain-link school rooftop safety fence section with top handrail bar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "다이아몬드 철망 옥상 안전 펜스 구간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-rof-tnk",
+      "name": "철제 가대 위 대형 원통 옥상 물탱크",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "철제 가대 위 대형 원통 옥상 물탱크 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Elevated pale-blue cylindrical rooftop water storage tank on bolted steel legs with side ladder.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "철제 가대 위 대형 원통 옥상 물탱크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-rof-ac",
+      "name": "팬 그릴 보이는 대형 옥상 에어컨 실외기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "팬 그릴 보이는 대형 옥상 에어컨 실외기 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Boxy cream-gray commercial HVAC rooftop condenser unit with twin dark spinning fan grilles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "팬 그릴 보이는 대형 옥상 에어컨 실외기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-rof-vnt",
+      "name": "아연도금 옥상 주방 배기 덕트 후드",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "아연도금 옥상 주방 배기 덕트 후드 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Bent galvanized sheet-metal rooftop ventilation exhaust duct with louvered cowl.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "아연도금 옥상 주방 배기 덕트 후드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-rof-sol",
+      "name": "경사 프레임 설치 캠퍼스 태양광 패널 어레이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "경사 프레임 설치 캠퍼스 태양광 패널 어레이 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Angled dark-blue gridded photovoltaic solar panel module mounted on aluminum rooftop struts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "경사 프레임 설치 캠퍼스 태양광 패널 어레이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-rof-bnc",
+      "name": "도시락 까먹기 좋은 옥상 목재 평상 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "도시락 까먹기 좋은 옥상 목재 평상 벤치 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Weathered slatted wood rooftop hangout bench with a lunchbox and drink carton left on top.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "도시락 까먹기 좋은 옥상 목재 평상 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-rof-grd",
+      "name": "옥상 원예부 목재 텃밭 플랜터 박스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "옥상 원예부 목재 텃밭 플랜터 박스 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Raised cedar rooftop garden planter box growing lush tomato vines and herbs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "옥상 원예부 목재 텃밭 플랜터 박스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-rof-ant",
+      "name": "방송국·통신용 옥상 철탑 안테나 마스트",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "방송국·통신용 옥상 철탑 안테나 마스트 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Tall lattice steel rooftop radio and weather telemetry antenna mast with red warning beacon.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "방송국·통신용 옥상 철탑 안테나 마스트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w02-rof-dor",
+      "name": "옥상 계단실 비상출입구 철제 문틀",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "옥상 계단실 비상출입구 철제 문틀 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Industrial gray steel rooftop stairwell access door with push-bar and green EXIT sign.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "옥상 계단실 비상출입구 철제 문틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-rof-drn",
+      "name": "옥상 방수 바닥 우수 배수구 그레이팅",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "옥상 방수 바닥 우수 배수구 그레이팅 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Flat square cast-iron rooftop stormwater drain grate inset on concrete.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "옥상 방수 바닥 우수 배수구 그레이팅"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w02-pol-blk",
+      "name": "번호 새겨진 수영장 다이빙 스타트대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "번호 새겨진 수영장 다이빙 스타트대 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Angled white-and-blue fiberglass competitive swimming starting block with non-slip top and number 4.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "번호 새겨진 수영장 다이빙 스타트대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-pol-chr",
+      "name": "우산 달린 높은 수영장 안전요원 의자",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "우산 달린 높은 수영장 안전요원 의자 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Elevated white steel lifeguard tower chair holding a red rescue buoy tube.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "우산 달린 높은 수영장 안전요원 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-pol-rel",
+      "name": "바퀴형 수영장 레인 로프 보관 릴",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "바퀴형 수영장 레인 로프 보관 릴 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Rolling stainless pool reel wound tightly with red, white, and blue floating lane dividers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "바퀴형 수영장 레인 로프 보관 릴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-pol-kck",
+      "name": "킥판·풀부이 적재 수영 훈련 장비 랙",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "킥판·풀부이 적재 수영 훈련 장비 랙 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — PVC tubular pool-deck equipment rack stocked with bright yellow and cyan foam kickboards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "킥판·풀부이 적재 수영 훈련 장비 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-pol-clk",
+      "name": "4색 바늘 벽걸이 수영장 페이스 시계",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "4색 바늘 벽걸이 수영장 페이스 시계 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Large square wall-mounted swimming pace clock with four colored sweep hands.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "4색 바늘 벽걸이 수영장 페이스 시계"
+      ],
+      "block": []
+    },
+    {
+      "id": "mc-w02-pol-lkr",
+      "name": "벤치 일체형 탈의실 원목·철제 라커",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "벤치 일체형 탈의실 원목·철제 라커 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Locker-room bank of ventilated navy steel lockers fronted by a varnished oak changing bench.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "벤치 일체형 탈의실 원목·철제 라커"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-pol-shw",
+      "name": "크롬 해바라기 샤워기 탈의실 샤워 파티션",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "크롬 해바라기 샤워기 탈의실 샤워 파티션 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Tiled locker-room shower stall divider with chrome rainfall showerhead and mixing valve.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "크롬 해바라기 샤워기 탈의실 샤워 파티션"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-pol-dry",
+      "name": "벽부착 수영복 탈수기·헤어드라이어대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "벽부착 수영복 탈수기·헤어드라이어대 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Compact stainless swimsuit spin-dryer drum next to a small wall mirror vanity shelf.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "벽부착 수영복 탈수기·헤어드라이어대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w02-pol-rng",
+      "name": "벽걸이 적백 구명환·구명줄 세트",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "벽걸이 적백 구명환·구명줄 세트 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Bright orange-and-white foam life-preserver ring buoy coiled with rescue rope on wall hook.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "벽걸이 적백 구명환·구명줄 세트"
+      ],
+      "block": []
+    },
+    {
+      "id": "mc-w02-pol-mat",
+      "name": "미끄럼 방지 격자형 청색 수영장 바닥매트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "미끄럼 방지 격자형 청색 수영장 바닥매트 (현대 캠퍼스 · 현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상) — Flat perforated sky-blue non-slip drainage mat strip for wet pool deck.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc02_dorm_cafeteria_gym_club",
+        "현대",
+        "캠퍼스",
+        "기숙사",
+        "학생식당",
+        "매점",
+        "체육관",
+        "동아리방",
+        "옥상",
+        "미끄럼 방지 격자형 청색 수영장 바닥매트"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}
