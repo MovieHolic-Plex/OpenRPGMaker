@@ -1,0 +1,34 @@
+{
+  "world": "hunter_gate",
+  "dry": false,
+  "categories": [
+    "hg01_association_guild_hq",
+    "hg02_gate_control_urban_raid",
+    "hg03_dungeon_rift_dimensions",
+    "hg04_awakener_life_tech"
+  ],
+  "gate": {
+    "bundle_open": 330,
+    "owner_waiver": {
+      "batch": "owner-world-obj-hunter-gate-hg01-hg04-2026-12-11",
+      "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
+      "count": 330
+    }
+  },
+  "kits_before": 190,
+  "kits_after": 520,
+  "kits_added": 330,
+  "tileGroups_added": 4,
+  "tiles_before": 3701,
+  "tiles_after": 6258,
+  "cells_baked": 2557,
+  "sheet_size_before": [
+    768,
+    1248
+  ],
+  "sheet_size_after": [
+    768,
+    2096
+  ],
+  "prior_tiles_changed": 0
+}

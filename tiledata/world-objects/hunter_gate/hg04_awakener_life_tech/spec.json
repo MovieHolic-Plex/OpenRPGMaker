@@ -1,0 +1,1239 @@
+{
+  "packId": "world-obj-hunter-gate-hg04",
+  "title": "헌터 게이트 HG04 — 헌터 개인실·마력 발전소·암시장 브로커 (30종)",
+  "summary": "Carbon Medium 1-pass 3/4 헌터 게이트 RPG objects (헌터 개인실·마력 발전소·암시장 브로커, 30 sprites)",
+  "description": "헌터 게이트 HG04 (헌터 개인실·마력 발전소·암시장 브로커), 30 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "hunter_gate",
+    "헌터 게이트",
+    "hg04",
+    "3/4",
+    "object-gen-v2",
+    "헌터",
+    "개인실",
+    "마력",
+    "발전소",
+    "암시장",
+    "브로커"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "hg-w04-rm-wpn",
+      "name": "LED 조명 무기 진열 벽장",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "LED 조명 무기 진열 벽장 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Sleek glass-front illuminated wall case displaying hunter blades and bows.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "LED 조명 무기 진열 벽장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w04-rm-dsk",
+      "name": "헌터 방송·게이밍 데스크",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "헌터 방송·게이밍 데스크 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Modern dark desk with curved dual monitors, mic arm, and cyan LED glow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "헌터 방송·게이밍 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w04-rm-arm",
+      "name": "개인 방어구 스탠드",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "개인 방어구 스탠드 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Minimalist chrome gear stand holding a sleek hunter combat jacket and helm.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "개인 방어구 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w04-rm-frg",
+      "name": "포션·음료 미니 냉장고",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "포션·음료 미니 냉장고 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Glass-door mini fridge stocked with glowing blue recovery drinks.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "포션·음료 미니 냉장고"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w04-rm-shf",
+      "name": "라이선스·트로피 벽선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "라이선스·트로피 벽선반 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Floating dark shelves displaying framed hunter license and monster horns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "라이선스·트로피 벽선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w04-rm-bed",
+      "name": "모던 프레임 싱글 침대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "모던 프레임 싱글 침대 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Sleek low dark-frame apartment bed with crisp navy-and-white duvet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "모던 프레임 싱글 침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w04-rm-wrd",
+      "name": "전술 장비 슬라이딩 옷장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "전술 장비 슬라이딩 옷장 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Modern dark-wood and frosted-glass wardrobe closet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "전술 장비 슬라이딩 옷장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w04-rm-gym",
+      "name": "홈트레이닝 덤벨·철봉 랙",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "홈트레이닝 덤벨·철봉 랙 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Compact bedroom workout rack with dark iron dumbbells and kettlebells.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "홈트레이닝 덤벨·철봉 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w04-rm-lmp",
+      "name": "네온 링 무드 스탠드 램프",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "네온 링 무드 스탠드 램프 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Minimalist floor lamp with a glowing soft cyan halo ring.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "네온 링 무드 스탠드 램프"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w04-rm-rug",
+      "name": "모던 기하학 침실 러그",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "모던 기하학 침실 러그 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Flat sleek charcoal-and-cyan geometric bedroom rug decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "모던 기하학 침실 러그"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w04-pwr-rct",
+      "name": "마정석 코어 원자로 유닛",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "마정석 코어 원자로 유닛 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Armored industrial power reactor housing a bright glowing cyan mana crystal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "마정석 코어 원자로 유닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w04-pwr-pip",
+      "name": "발광 마력 냉각 도관",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "발광 마력 냉각 도관 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Insulated steel conduit pipe with glowing cyan glass flow windows.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "발광 마력 냉각 도관"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w04-pwr-bat",
+      "name": "대용량 마력 축전지 뱅크",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "대용량 마력 축전지 뱅크 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Modular bank of dark-gray high-output mana cells with charge bars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "대용량 마력 축전지 뱅크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w04-pwr-cut",
+      "name": "자동 마정석 정밀 절단기",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "자동 마정석 정밀 절단기 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Enclosed laser crystal-cutting machine with glowing blue work bay.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "자동 마정석 정밀 절단기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w04-pwr-con",
+      "name": "마력 전력 분배 제어반",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "마력 전력 분배 제어반 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Industrial steel control console with bright cyan power-grid readouts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "마력 전력 분배 제어반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w04-pwr-cyl",
+      "name": "고압 마력 유체 저장 탱크",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "고압 마력 유체 저장 탱크 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Tall reinforced blue-and-steel vertical pressure cylinder with gauge.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "고압 마력 유체 저장 탱크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w04-pwr-crn",
+      "name": "공장 천장 호이스트 갠트리",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "공장 천장 호이스트 갠트리 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Yellow-and-dark-steel industrial gantry frame lifting a glowing core.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "공장 천장 호이스트 갠트리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w04-pwr-col",
+      "name": "고전압 마력 축전기 코일",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "고전압 마력 축전기 코일 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Copper-and-steel industrial tesla coil pulsing with cyan arcs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "고전압 마력 축전기 코일"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w04-pwr-shw",
+      "name": "산업용 비상 안전 샤워기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "산업용 비상 안전 샤워기 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Bright yellow emergency chemical-mana eyewash and shower station.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "산업용 비상 안전 샤워기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w04-pwr-grd",
+      "name": "발전소 안전 구역 바닥 격자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "발전소 안전 구역 바닥 격자 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Flat dark industrial safety-grid floor plate decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "발전소 안전 구역 바닥 격자"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w04-blk-dor",
+      "name": "비밀 아지트 철제 금고문",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "비밀 아지트 철제 금고문 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Reinforced dark steel basement vault door with glowing keypad lock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "비밀 아지트 철제 금고문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w04-blk-crt",
+      "name": "밀수 아티팩트 개봉 상자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "밀수 아티팩트 개봉 상자 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Pried-open black smuggling crate revealing glowing contraband crystals.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "밀수 아티팩트 개봉 상자"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w04-blk-srv",
+      "name": "불법 해킹 서버 뱅크",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "불법 해킹 서버 뱅크 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Cluttered dark server rack tangled with cables and red warning LEDs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "불법 해킹 서버 뱅크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w04-blk-tbl",
+      "name": "현금·마정석 거래 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "현금·마정석 거래 테이블 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Metal folding table piled with cash bundles, scale, and blue shards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "현금·마정석 거래 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w04-blk-shf",
+      "name": "장물 아티팩트 진열 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "장물 아티팩트 진열 선반 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Dim steel storage shelf packed with unlabeled vials, blades, and masks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "장물 아티팩트 진열 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w04-blk-jam",
+      "name": "신호 교란 재머 안테나 랙",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "신호 교란 재머 안테나 랙 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Boxy black electronic signal-jammer unit bristling with stubby antennas.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "신호 교란 재머 안테나 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w04-blk-id",
+      "name": "위조 라이선스 제작 데스크",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "위조 라이선스 제작 데스크 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Cluttered broker desk with card printer, laminator, and glowing monitor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "위조 라이선스 제작 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w04-blk-cag",
+      "name": "암시장 철망 보관 우리",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "암시장 철망 보관 우리 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Padlocked wire-mesh basement cage stacked with sealed contraband drums.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "암시장 철망 보관 우리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w04-blk-sgn",
+      "name": "깜빡이는 뒷골목 네온 표지",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "깜빡이는 뒷골목 네온 표지 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Dim violet-and-red flickering back-alley neon broker sign.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "깜빡이는 뒷골목 네온 표지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w04-blk-flr",
+      "name": "얼룩진 지하 콘크리트 바닥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "얼룩진 지하 콘크리트 바닥 (헌터 게이트 · 헌터 개인실·마력 발전소·암시장 브로커) — Flat stained dark basement concrete floor decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg04_awakener_life_tech",
+        "헌터",
+        "개인실",
+        "마력",
+        "발전소",
+        "암시장",
+        "브로커",
+        "얼룩진 지하 콘크리트 바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

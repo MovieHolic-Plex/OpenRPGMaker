@@ -1,0 +1,267 @@
+{
+  "code": "HG04",
+  "slug": "hg04_awakener_life_tech",
+  "nameKo": "헌터 개인실·마력 발전소·암시장 브로커",
+  "count": 30,
+  "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "batches": {
+    "hg04_b01": {
+      "title": "헌터 개인실·장비 진열·스트리밍 (10)",
+      "items": [
+        {
+          "id": "hg-w04-rm-wpn",
+          "nameKo": "LED 조명 무기 진열 벽장",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sleek glass-front illuminated wall case displaying hunter blades and bows."
+        },
+        {
+          "id": "hg-w04-rm-dsk",
+          "nameKo": "헌터 방송·게이밍 데스크",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Modern dark desk with curved dual monitors, mic arm, and cyan LED glow."
+        },
+        {
+          "id": "hg-w04-rm-arm",
+          "nameKo": "개인 방어구 스탠드",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Minimalist chrome gear stand holding a sleek hunter combat jacket and helm."
+        },
+        {
+          "id": "hg-w04-rm-frg",
+          "nameKo": "포션·음료 미니 냉장고",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Glass-door mini fridge stocked with glowing blue recovery drinks."
+        },
+        {
+          "id": "hg-w04-rm-shf",
+          "nameKo": "라이선스·트로피 벽선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Floating dark shelves displaying framed hunter license and monster horns."
+        },
+        {
+          "id": "hg-w04-rm-bed",
+          "nameKo": "모던 프레임 싱글 침대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sleek low dark-frame apartment bed with crisp navy-and-white duvet."
+        },
+        {
+          "id": "hg-w04-rm-wrd",
+          "nameKo": "전술 장비 슬라이딩 옷장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Modern dark-wood and frosted-glass wardrobe closet."
+        },
+        {
+          "id": "hg-w04-rm-gym",
+          "nameKo": "홈트레이닝 덤벨·철봉 랙",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact bedroom workout rack with dark iron dumbbells and kettlebells."
+        },
+        {
+          "id": "hg-w04-rm-lmp",
+          "nameKo": "네온 링 무드 스탠드 램프",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Minimalist floor lamp with a glowing soft cyan halo ring."
+        },
+        {
+          "id": "hg-w04-rm-rug",
+          "nameKo": "모던 기하학 침실 러그",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat sleek charcoal-and-cyan geometric bedroom rug decal.",
+          "decal": true
+        }
+      ]
+    },
+    "hg04_b02": {
+      "title": "마력 발전소·마정석 산업 설비 (10)",
+      "items": [
+        {
+          "id": "hg-w04-pwr-rct",
+          "nameKo": "마정석 코어 원자로 유닛",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Armored industrial power reactor housing a bright glowing cyan mana crystal."
+        },
+        {
+          "id": "hg-w04-pwr-pip",
+          "nameKo": "발광 마력 냉각 도관",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Insulated steel conduit pipe with glowing cyan glass flow windows."
+        },
+        {
+          "id": "hg-w04-pwr-bat",
+          "nameKo": "대용량 마력 축전지 뱅크",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Modular bank of dark-gray high-output mana cells with charge bars."
+        },
+        {
+          "id": "hg-w04-pwr-cut",
+          "nameKo": "자동 마정석 정밀 절단기",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Enclosed laser crystal-cutting machine with glowing blue work bay."
+        },
+        {
+          "id": "hg-w04-pwr-con",
+          "nameKo": "마력 전력 분배 제어반",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Industrial steel control console with bright cyan power-grid readouts."
+        },
+        {
+          "id": "hg-w04-pwr-cyl",
+          "nameKo": "고압 마력 유체 저장 탱크",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall reinforced blue-and-steel vertical pressure cylinder with gauge."
+        },
+        {
+          "id": "hg-w04-pwr-crn",
+          "nameKo": "공장 천장 호이스트 갠트리",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Yellow-and-dark-steel industrial gantry frame lifting a glowing core."
+        },
+        {
+          "id": "hg-w04-pwr-col",
+          "nameKo": "고전압 마력 축전기 코일",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Copper-and-steel industrial tesla coil pulsing with cyan arcs."
+        },
+        {
+          "id": "hg-w04-pwr-shw",
+          "nameKo": "산업용 비상 안전 샤워기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bright yellow emergency chemical-mana eyewash and shower station."
+        },
+        {
+          "id": "hg-w04-pwr-grd",
+          "nameKo": "발전소 안전 구역 바닥 격자",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat dark industrial safety-grid floor plate decal.",
+          "decal": true
+        }
+      ]
+    },
+    "hg04_b03": {
+      "title": "암시장·불법 헌터 브로커 아지트 (10)",
+      "items": [
+        {
+          "id": "hg-w04-blk-dor",
+          "nameKo": "비밀 아지트 철제 금고문",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Reinforced dark steel basement vault door with glowing keypad lock."
+        },
+        {
+          "id": "hg-w04-blk-crt",
+          "nameKo": "밀수 아티팩트 개봉 상자",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Pried-open black smuggling crate revealing glowing contraband crystals."
+        },
+        {
+          "id": "hg-w04-blk-srv",
+          "nameKo": "불법 해킹 서버 뱅크",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cluttered dark server rack tangled with cables and red warning LEDs."
+        },
+        {
+          "id": "hg-w04-blk-tbl",
+          "nameKo": "현금·마정석 거래 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Metal folding table piled with cash bundles, scale, and blue shards."
+        },
+        {
+          "id": "hg-w04-blk-shf",
+          "nameKo": "장물 아티팩트 진열 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dim steel storage shelf packed with unlabeled vials, blades, and masks."
+        },
+        {
+          "id": "hg-w04-blk-jam",
+          "nameKo": "신호 교란 재머 안테나 랙",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Boxy black electronic signal-jammer unit bristling with stubby antennas."
+        },
+        {
+          "id": "hg-w04-blk-id",
+          "nameKo": "위조 라이선스 제작 데스크",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluttered broker desk with card printer, laminator, and glowing monitor."
+        },
+        {
+          "id": "hg-w04-blk-cag",
+          "nameKo": "암시장 철망 보관 우리",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Padlocked wire-mesh basement cage stacked with sealed contraband drums."
+        },
+        {
+          "id": "hg-w04-blk-sgn",
+          "nameKo": "깜빡이는 뒷골목 네온 표지",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dim violet-and-red flickering back-alley neon broker sign."
+        },
+        {
+          "id": "hg-w04-blk-flr",
+          "nameKo": "얼룩진 지하 콘크리트 바닥",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat stained dark basement concrete floor decal.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}
