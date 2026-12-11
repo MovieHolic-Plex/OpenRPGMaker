@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.605.0 — 2026-12-11
+
+### 주요 변경
+
+- **world-objects** — bake desert_east DE01-DE04 +340 objects (315 -> 655) (#5904) (`ea1e601`)
+
+### 기능
+
+- **world-objects** — bake desert_east DE01-DE04 +340 objects (315 -> 655) (#5904) (`ea1e601`)
+
 ## 0.604.0 — 2026-12-11
 
 ### 주요 변경
