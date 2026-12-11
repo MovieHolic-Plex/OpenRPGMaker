@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.603.0 — 2026-12-11
+
+### 주요 변경
+
+- **world-objects** — bake sky_island SI01-SI04 +330 objects (284 -> 614) (#5901) (`db3285d`)
+
+### 기능
+
+- **world-objects** — bake sky_island SI01-SI04 +330 objects (284 -> 614) (#5901) (`db3285d`)
+
 ## 0.602.0 — 2026-12-11
 
 ### 주요 변경
