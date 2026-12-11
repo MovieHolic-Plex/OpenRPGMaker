@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.607.0 — 2026-12-11
+
+### 주요 변경
+
+- **world-objects** — add pirate_isles PI01-PI03 +270 objects (234 -> 504) (#5907) (`ccaeae7`)
+
+### 기능
+
+- **world-objects** — add pirate_isles PI01-PI03 +270 objects (234 -> 504) (#5907) (`ccaeae7`)
+
 ## 0.606.0 — 2026-12-11
 
 ### 주요 변경
