@@ -111,7 +111,10 @@ describe("projectReliefSuite", () => {
       it("is opt-in: other styles keep one face row a level and the default rim keeps no east/west faces", () => {
         expect(RELIEF_DEFAULT_RIM.sides).toBe("none");
         expect(reliefFaceRows("sheer")).toBe(3);
-        for (const name of Object.keys(RELIEF_STYLES)) if (name !== "sheer") expect(compileReliefStyle(name)!.faceRows, name).toBe(1);
+        for (const name of Object.keys(RELIEF_STYLES)) {
+          const expected = RELIEF_STYLES[name]?.sheer ? 3 : 1;
+          expect(compileReliefStyle(name)!.faceRows, name).toBe(expected);
+        }
         expect(reliefFaceRows(undefined)).toBe(1);
         // the same heights under the default wall: pad = top level × 16, sheer: × 48
         const flat = scene(null), sheer = scene();
