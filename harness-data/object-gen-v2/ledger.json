@@ -2,8 +2,8 @@
   "schema": "oprn-object-gen-v2-ledger/1",
   "seed": "harness-data/object-gen-v2/seed.json",
   "palette": "harness/object-gen-v2/palettes/fable-city.json",
-  "totalBatches": 113,
-  "totalSprites": 5326,
+  "totalBatches": 114,
+  "totalSprites": 5374,
   "batches": [
     {
       "id": "pcbang-ogv2",
@@ -86234,6 +86234,783 @@
             "assetId": "tex_fantasy-ogv2-gemination-r054",
             "sheetBlob": "736203caf5fb79cd423ee798fd751b4bf9b82e1da5adcaeeff1cb318c593a1a3",
             "kitId": "fa-winter-wool-slipper-bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fantasy-ogv2-gemination-r055",
+      "spec": "tiledata/fantasy-ogv2-gemination/r055/spec.json",
+      "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+      "model": "gemini-web-carbon (thinking: medium, via Gemination)",
+      "count": 48,
+      "items": [
+        {
+          "id": "fa-alchemist-drum-carrier",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-alchemist-drum-carrier.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "74080676a0c1cb344ad45c18137e4cc1f957ebad8df166e3be3413335df1ad2c",
+          "fileSha256": "71304f4701d25312a5f6aa24aebad8a50b45f555654f2140c56a1262cec6e2aa",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p11b01-r0.py",
+          "promptBrief": "굴림북 약병가방 — A circular leather case stands on two flat skids, its top flap folded back over two thick bottle necks and its round front crossed by a broad brass buckle. Reviewer rejected the previous drawing: reads as a robot face. Draw a round leather drum-shaped case lying on its side with a shoulder strap, its lid open showing glass potion bottles standing in slots inside.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-alchemist-drum-carrier"
+          }
+        },
+        {
+          "id": "fa-cave-chalk-saddlebag",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-cave-chalk-saddlebag.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "f19085e30eba7de03ab423a4791a41dd258a1ea32b5f74746b6f24d17a3d5f82",
+          "fileSha256": "2607a508070f5b380b9f45b105cdc5800ce492ed7f7cfb1d0fae79702c21f20c",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p11b03-r0.py",
+          "promptBrief": "백묵 쏟아진 안장가방 — A broad rust-red saddlebag lies open on its side, with three thick white chalk blocks wedged under the lifted flap and one projecting over the front seam. Reviewer rejected the previous drawing: the white chalk sticks read as teeth in a mouth. Draw a leather saddlebag with its flap closed and buckled, lying flat, a few white chalk sticks lying on the ground beside it, not inside an opening.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-cave-chalk-saddlebag"
+          }
+        },
+        {
+          "id": "fa-cave-raft-float-cask",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-cave-raft-float-cask.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "be380357b9d0903fc7e5da8fd17eeee3b38b64b3285bd6d1f4f54a6bd523ebe4",
+          "fileSha256": "93b89898211c350b05517f023e8875e25f20702d77fe4e35e91578bf88ec4c5f",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b05-r0.py",
+          "promptBrief": "탐굴 쌍통뗏목 — Two sealed black casks lie side by side on the ground beneath a short plank seat, with both round ends and the wide binding straps visible at the front.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-cave-raft-float-cask"
+          }
+        },
+        {
+          "id": "fa-cave-surveyor-map-knapsack",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-cave-surveyor-map-knapsack.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "d35441e752afcd00fb9b25583fe73b1b2c03b841bea8f71810eb61c23e115751",
+          "fileSha256": "72990f73d59c229391aff2da9c2819e555a1826b1851d2d4b6324be01d36aef9",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p11b02-r0.py",
+          "promptBrief": "지도덮개 탐굴배낭 — A boxy leather pack sits upright with a broad cream map folded over its open top, two dark route strokes crossing the flap above the front buckles. Reviewer rejected the previous drawing: the map marks read as a face. Draw a canvas backpack with a rolled-up map tied on top with straps, side pockets and a coil of rope hanging; no paper sheet facing the viewer.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-cave-surveyor-map-knapsack"
+          }
+        },
+        {
+          "id": "fa-cloud-croquet-mallets",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-cloud-croquet-mallets.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "616d921cfd688c95f485a8c953e3b15135630f3130da7e4062c02a32929d5c94",
+          "fileSha256": "93018faca7096eba59e816b112bec83b461eea30e2ca31eee80ccadee0b0a531",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b11-r0.py",
+          "promptBrief": "구름망치 놀이꽂이 — Two sky-blue croquet mallets stand head-up in a squat rack, their chunky cloud-shaped heads facing opposite ways above a yellow ball in the front trough.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-cloud-croquet-mallets"
+          }
+        },
+        {
+          "id": "fa-cloud-handkerchief-box",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-cloud-handkerchief-box.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "7384ccb27b53655a7c52a6a2e20afe3bf2db8d7acee44d54ada7fcf8cade292b",
+          "fileSha256": "3446eaf8ece8e84e042e47154aa35a898c69811561e7f52cf85d13fe7d014df5",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b10-r0.py",
+          "promptBrief": "구름 손수건함 — A scalloped white silk handkerchief billows halfway out of a narrow slot in a blue lacquer box, with one long corner folding down over the front clasp.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-cloud-handkerchief-box"
+          }
+        },
+        {
+          "id": "fa-crescent-paperweight-press",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-crescent-paperweight-press.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "c4a6b7a12b19a5a0046117f190886b287673b0dc4efb0f2c39c1c0fcce3b2ad2",
+          "fileSha256": "d4b0685be0cf05eb0efbb48a6643e3654c4cd8ba1f2d4924a07e77a60f832fb5",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b08-r1.py",
+          "promptBrief": "달턱 주문서 누름틀 — A thick brass crescent rests tips-up across a stack of ivory parchment in an ebony cradle, with the uneven page edges projecting over the front lip.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-crescent-paperweight-press"
+          }
+        },
+        {
+          "id": "fa-dripstone-spoked-wheel",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-dripstone-spoked-wheel.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "773ddbb802996d08c5c7227a6f7b45baf3ab000f7bc222e5c2b7e2d8a7d0d7bc",
+          "fileSha256": "805c92802390bf05b428cba6b98c11f98dc839b8cc1b93f9a8049151ac940a8f",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b07-r0.py",
+          "promptBrief": "석회 덮인 세살바퀴 — A three-spoked wooden wheel leans against a wedge of cave rock, with a scalloped white crust coating the upper rim and one open triangle below the hub.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-dripstone-spoked-wheel"
+          }
+        },
+        {
+          "id": "fa-dungeon-helmet-stoneware",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-dungeon-helmet-stoneware.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "26c6a897807b6d8a9843ff1dbe2ff1b53beeaeb88abeee4759020755950f4d3d",
+          "fileSha256": "249b60d2d93722266b99d8c374808bc90f3e70cd8ae1e3e943216ade66f342e6",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b04-r0.py",
+          "promptBrief": "투구뚜껑 등유독 — A squat brown oil crock wears a dented iron kettle helmet as a lid, with the wide brim tilted back and a heavy carrying lug visible on the front shoulder.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-dungeon-helmet-stoneware"
+          }
+        },
+        {
+          "id": "fa-flooded-cave-cork-clogs",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-flooded-cave-cork-clogs.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "b9d317a00ebda8b8c61c77d9ebab02d1edaaa5138c2ce0d0e867c09c33279b51",
+          "fileSha256": "864a698e27abf3b2f79bb5544fc2e4bc2340869448ca9283f1d90f77e6e06a16",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p2b00-r0.py",
+          "promptBrief": "탐굴용 코르크 통굽신 — Two broad cork platform clogs rest toe-forward at different angles, with dark leather straps crossing their tops and thick pale soles exposed at the front.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-flooded-cave-cork-clogs"
+          }
+        },
+        {
+          "id": "fa-foldout-reagent-case",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-foldout-reagent-case.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "1a900b6c662c19981109ca8308ba09f2ff36302f0a5fc3f35d0eda981706f2b3",
+          "fileSha256": "1d009b8ca0c2762fdd98e1b2b18cf7d6906b479f2b58b8c4e01ad14f5e44e773",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b02-r0.py",
+          "promptBrief": "양날개 시약함 — An oak case opens sideways into two shallow wings, with a squat red flask in one wing, a blue flask in the other and a brass clasp on the deep center box.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-foldout-reagent-case"
+          }
+        },
+        {
+          "id": "fa-giant-blue-jay-quill",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-giant-blue-jay-quill.png",
+          "width": 48,
+          "height": 16,
+          "pixelSha256": "ee587b581723fe55fa8a6a90b0956d1d51acb9ec2ee64ca1ca8bcc14be24b58a",
+          "fileSha256": "89b09e16e761749161d428344a1c635a3a4312ea378ca50cc4a1c576560a0867",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b11-r0.py",
+          "promptBrief": "푸른깃 누운 펜대 — A giant blue quill lies flat across a white stone pen rest, with a broad notched vane at one end and a thick split brass nib extending past the other.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-giant-blue-jay-quill"
+          }
+        },
+        {
+          "id": "fa-gourd-stopper-jar",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-gourd-stopper-jar.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "ba42bbcc0b134bdc1a7d68997427821c0a9f06e6108a65037d4bcb7230a00ecd",
+          "fileSha256": "5befcccd8d5696b1e313f5e519cdd7538926c85ae9e8878f9f9d98928131e3ed",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b02-r0.py",
+          "promptBrief": "박마개 약재독 — A dried golden gourd plugs the mouth of a low plum-colored crock, its crooked stem rising above the lid and its pale belly overhanging the front rim.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-gourd-stopper-jar"
+          }
+        },
+        {
+          "id": "fa-guardroom-footlocker-seat",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-guardroom-footlocker-seat.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "f9d3e793de3698149d4e68bd115d1b768b755372f7ffddf392c31f27b64f2721",
+          "fileSha256": "3a53cb728ee822cd0b38498897268a745d851f43e374a0e48e9d6308d16fb8c5",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b07-r0.py",
+          "promptBrief": "접힌 등받이 경비궤 — A broad iron-bound locker has its split lid folded into a short upright backrest, leaving a flat seat in front and two oversized latches below.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-guardroom-footlocker-seat"
+          }
+        },
+        {
+          "id": "fa-horsetail-bottle-brush-tub",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-horsetail-bottle-brush-tub.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "cfd4f319be36e7017dd33d54e831ea383f63165f0695e329d2332c456c554a6c",
+          "fileSha256": "595852baecc7442832ab94cc08a7739bc0e8efd0d7eddb1f1e5bef6e4896533f",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b01-r0.py",
+          "promptBrief": "병솔 나무통 — Three broad cream bottle brushes rise at different angles from an open blue tub, their dark wooden handles visible below the bristles and above the front rim.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-horsetail-bottle-brush-tub"
+          }
+        },
+        {
+          "id": "fa-inkwave-rocker",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-inkwave-rocker.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "30e1f54e320efd96317c1ad84041f9699aa976ba335117dc2506a1a786b5a3b7",
+          "fileSha256": "66e962a613ea87938bb034608b1c77d4063fde3bd480560bfdb685b6209a5b99",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p11b04-r0.py",
+          "promptBrief": "먹물결 흔들의자 — A glossy black chair back curls forward like the crest of a wave above a pale blue seat, with two thick crescent runners visible beneath the front edge. Reviewer rejected the previous drawing: reads as a robot with a visor. Draw a wooden rocking chair seen from the side: curved rockers, a tall slatted back painted with blue ink wave patterns, a seat cushion.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-inkwave-rocker"
+          }
+        },
+        {
+          "id": "fa-lantern-shutter-hood",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-lantern-shutter-hood.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "752d3a42d3a28892e14c36fd15200d8cc8a6a3e3ae9096cde0e83a306a3e1f1a",
+          "fileSha256": "89c26caa1bdc2dccaee3e757aeda156b686ea968d39923ac5f319d5f5d799140",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p2b00-r0.py",
+          "promptBrief": "반쯤 가린 탐굴등 — A squat cylindrical lantern stands on a flared iron foot, with a deep sliding hood covering half its amber glass and a heavy loop folded flat across the top.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-lantern-shutter-hood"
+          }
+        },
+        {
+          "id": "fa-marigold-dye-bale",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-marigold-dye-bale.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "e833d999551d8cebcbe4d65f20ec92196e3786b2b609a614e202f2889bbae08f",
+          "fileSha256": "ace77381a22ba8b7bb9ec2f997f4f4b2fd852200dc4b4907032febc4a8b7643e",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b03-r0.py",
+          "promptBrief": "금잔화 염재 꾸러미 — Four white cloth corners peel back from a squat bundle of orange marigold heads, with one large ruffled bloom leaning over the knotted front edge.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-marigold-dye-bale"
+          }
+        },
+        {
+          "id": "fa-miners-padded-crawl-board",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-miners-padded-crawl-board.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "5ee1efba0ce0a4685650310a9e93f5f786ed6985ee8ffcc98a1a6fb7668a27eb",
+          "fileSha256": "9a2f397766b3fb7579b2f820ec1e0508a2cd727126915139047a26a999a9f670",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p11b03-r0.py",
+          "promptBrief": "탐굴 팔꿈치받침판 — A low oval oak board rests on two skids, with twin rust-colored elbow pads at its broad end and a large handhold cut through the tapered nose. Reviewer rejected the previous drawing: unreadable. Draw a flat wooden board on small caster wheels seen from above at an angle, two padded leather elbow cushions on it and a short pull rope.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-miners-padded-crawl-board"
+          }
+        },
+        {
+          "id": "fa-moon-slice-book-bin",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-moon-slice-book-bin.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "f367b26a3d2b454b87af7d9c63381212c6020464f3d4d70e96ab9836eae64f96",
+          "fileSha256": "31c61083ded122f1d3535f0fb75e4c18ea5fac17de44933689c97c479cd8daf5",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b09-r0.py",
+          "promptBrief": "반달 책바구니 — A deep brass crescent basket stands on a flat blue foot, with three thick books wedged upright between its horns and their pale page blocks facing forward.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-moon-slice-book-bin"
+          }
+        },
+        {
+          "id": "fa-ochre-pigment-pastels",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-ochre-pigment-pastels.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "6acfbf30f2477297d50bf21c21364d67bd2adff7620cda9c9d6979e907a3cccc",
+          "fileSha256": "69e534957c968a09dcfb5b530cd56a7eaaff99a0a72022d12209ad19ec25ee18",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p11b00-r0.py",
+          "promptBrief": "황토 안료 막대짐 — Three thick ochre pigment sticks lie in a half-open linen wrapper, with one stick resting crosswise on top and its blunt yellow end facing forward. Reviewer rejected the previous drawing: unreadable. Draw at 32x32 an open flat wooden box holding a row of chunky ochre, yellow and rust colored pastel sticks lying side by side, one stick lying outside the box.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-ochre-pigment-pastels"
+          }
+        },
+        {
+          "id": "fa-peppermint-pigment-cake",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-peppermint-pigment-cake.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "88a3abcb20483127f72994e4516f29f61aaa4c7cc55a7eb74e02f73ec78aab72",
+          "fileSha256": "e9da6642d7d02e25545b81f24b63891781f7999a2d43ae1c4869ca04a339adfa",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b03-r0.py",
+          "promptBrief": "박하빛 안료덩이 — A squat block of mint-green pigment sits on its flat base, with a scooped hollow on top and one chipped front corner exposing a paler interior.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-peppermint-pigment-cake"
+          }
+        },
+        {
+          "id": "fa-poppyhead-potion-keg",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-poppyhead-potion-keg.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "a71c1b84aa8fcf90a6aac6429fb363fdfbe47f13e19da7e11600b67b30b0f513",
+          "fileSha256": "da71070dcd816c298dfa7e2f5a86fd47081cfb070d9fc8c050f4693063d3a205",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b00-r0.py",
+          "promptBrief": "씨방뚜껑 약통 — A squat green wooden keg has a broad scalloped lid shaped like a poppy crown and a short ivory tap between two dark hoops on the front.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-poppyhead-potion-keg"
+          }
+        },
+        {
+          "id": "fa-purple-cabbage-dye-pot",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-purple-cabbage-dye-pot.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "6ea993b2f4523cb874f8537c59fbe3d71a84b3e0345634893540833cb6557aaf",
+          "fileSha256": "a4d563305b523748755ffb9a70f2cf869b6f8a821ec0c6d63f565648ca34f94b",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p11b00-r0.py",
+          "promptBrief": "자줏잎 염액솥 — Two broad cabbage leaves curl over opposite sides of a white pottery pot, exposing violet liquid in the open top and a single purple drip down the front. Reviewer rejected the previous drawing: the cabbage leaves read as elephant ears on a face. Draw a big clay pot with deep purple dye liquid inside seen from above at an angle, a few purple cabbage leaves floating in it, a wooden stirring stick leaning on the rim.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-purple-cabbage-dye-pot"
+          }
+        },
+        {
+          "id": "fa-quill-sail-land-cart",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-quill-sail-land-cart.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "095dedd42a0570780cdd0cf9737e4dd27d13e7de2d89db84da61716e95800a65",
+          "fileSha256": "43dc328dbc2749f791f3b75ba37be10b6591ab9330b59e57825b55a3e8179a68",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b08-r1.py",
+          "promptBrief": "깃펜돛 주문수레 — A single broad violet quill rises like a sail from a low brass cart, with a cream feather notch near its tip and two solid wheels visible along the near side.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-quill-sail-land-cart"
+          }
+        },
+        {
+          "id": "fa-rainbow-handbell-statue",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-rainbow-handbell-statue.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "1f33057aef3ae3be5558c765b73fc254aae06748d8fae41ff35fb9ac83493920",
+          "fileSha256": "778ace2b0580365869c316043545cf65a2d185f1432e17b9c1283bda88c17020",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b09-r0.py",
+          "promptBrief": "무지개 손종상 — A bell carved from three bands of colored stone sits mouth-down on a square plinth, with a chunky gold loop on top and a flared violet skirt over the front edge.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-rainbow-handbell-statue"
+          }
+        },
+        {
+          "id": "fa-seven-league-roller-skate",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-seven-league-roller-skate.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "7be3ce0c2327ce395c67bd873bd9df726c4be19634c89c112cadb0d8a21c2efd",
+          "fileSha256": "882dfb2d171857a147d3a0521ab36e2fc054c9fc14905934e313ccd48bfe7256",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b09-r0.py",
+          "promptBrief": "일곱고개 마법롤러스케이트 — A single oversized indigo skate stands on four gold wheels, its curled toe lifted high and its broad white tongue folded over the front laces.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-seven-league-roller-skate"
+          }
+        },
+        {
+          "id": "fa-slate-sand-timer-bench",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-slate-sand-timer-bench.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "8e78933afcfc813c5abce096151fe458fb4b421e173cca133b981f11a9294480",
+          "fileSha256": "201f91c159bac0b5dad0737ce0ddde3739e4174bf4bf63d8ce2f65b43230d39a",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p2b00-r0.py",
+          "promptBrief": "석판끼움 감시탁 — A narrow oak watch desk grips a thick upright slate in a rear slot, with a pale chalk stripe across the slate and a single wide drawer pulled forward.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-slate-sand-timer-bench"
+          }
+        },
+        {
+          "id": "fa-slumped-shield-pannier",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-slumped-shield-pannier.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "249c769f7c8ced8e8b4f24efb18638ed38a62ce4c175090a2765a3e1a5d55350",
+          "fileSha256": "fc63af770b7d7fbd6d7bfde2fdd74203638b69a33fef043f76fb5a0c4d11fa99",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p11b02-r0.py",
+          "promptBrief": "방패 옆판 짐바구니 — A deep wicker pannier sits between two battered kite shields, with its oval mouth visible from above and the nearer shield's blunt tip touching the ground. Reviewer rejected the previous drawing: unreadable. Draw a woven wicker basket with a round wooden shield strapped flat against its side, a carrying strap on top.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-slumped-shield-pannier"
+          }
+        },
+        {
+          "id": "fa-sorcerers-pocket-bed",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-sorcerers-pocket-bed.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "0edaade935ee9c25f563ded2755dd26949c08ca896e48f0264f511ecc5e30a9d",
+          "fileSha256": "10df45fce75c2fcdc03120f3b3015369a0b76bcc2789a123ab2ed8e3bea79b44",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b08-r1.py",
+          "promptBrief": "로브주머니 침상 — An enormous violet robe pocket forms a low bed, with a cream pillow tucked beneath the curved opening and a gold-edged flap turned down over the foot.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-sorcerers-pocket-bed"
+          }
+        },
+        {
+          "id": "fa-split-citrus-flask",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-split-citrus-flask.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "ea5227db2801e7350851cb8a4ce8817dfc289e2cbddd34f41627cf4c12011780",
+          "fileSha256": "6df36f42e7e725ba9a94561d4e5bc7e21897e7c87cc6e1d973e032a45fa7e5f9",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b01-r0.py",
+          "promptBrief": "쌍둥이 귤병 — Two orange glass bulbs share a flat base and one stubby green neck, with a cork on top and a deep cleft dividing the front silhouette.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-split-citrus-flask"
+          }
+        },
+        {
+          "id": "fa-split-vanilla-bundle",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-split-vanilla-bundle.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "990e9586986e9692403aa140d990a25e41df21fb3e0241d9e1503b61aeb73421",
+          "fileSha256": "04a4dec881271c8503a457b56982b1f9208033b3b6d214b64a35d2f58e258584",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b02-r0.py",
+          "promptBrief": "바닐라 꼬투리단 — A thick bundle of dark brown vanilla pods lies on its side under a cream raffia band, with hooked tips fanning out at one end and one split pod across the top.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-split-vanilla-bundle"
+          }
+        },
+        {
+          "id": "fa-stone-pangolin-statue",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-stone-pangolin-statue.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "969cf1b0410132d6b5b9dcd1ae751f901ca14b221dedec5b66a970c2f53b5ffa",
+          "fileSha256": "21ff8a9328e52a4363b70e064a9ee0a2d55c56adc71d4eb8bf21a0c336c76f45",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b04-r0.py",
+          "promptBrief": "돌말이 천산갑상 — A curled stone pangolin sits on a square basalt plinth, with three broad overlapping scale ridges across its back and its tapered tail wrapped around the front.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-stone-pangolin-statue"
+          }
+        },
+        {
+          "id": "fa-tavern-arm-wrestling-table",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-tavern-arm-wrestling-table.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "cf66c6f29e247e07485972c0fdd7e74fd08bbabc5585c7e8624d53f3018564e7",
+          "fileSha256": "402840a1160884f0f5aa2e0c326fec730a25eaf9094abc4955c99ded9ab8ae05",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b13-r0.py",
+          "promptBrief": "팔씨름 겨룸탁자 — A square oak table carries two large red elbow pads on opposite corners, with a short grip beside each pad and heavy X-braced legs beneath the front edge.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-tavern-arm-wrestling-table"
+          }
+        },
+        {
+          "id": "fa-tavern-copper-pudding-dome",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-tavern-copper-pudding-dome.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "1db11ecb880b9cc03a40ed7ec1e846754106576271dd4d0e15b8be543138125f",
+          "fileSha256": "8ff646bbaacdb907c7e1a3868a3fe8a5ce4629cb9ed820b525c020d9c0b8b33b",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b15-r0.py",
+          "promptBrief": "골주름 푸딩덮개 — A broad fluted copper dome sits on a low oval board, with a dark plum-shaped knob on top and one yellow wedge of pudding peeking from under the tilted front rim.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-tavern-copper-pudding-dome"
+          }
+        },
+        {
+          "id": "fa-tavern-mug-shaped-mail-slot",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-tavern-mug-shaped-mail-slot.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "20986ca002c20212c23f685562da52fc46b045d0c714b7bf72ece1e08d240eb9",
+          "fileSha256": "7f80ff86bf844ab1975d972e412a941de4223cbe7c0d8bc45d10364d6e748615",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b14-r0.py",
+          "promptBrief": "맥주잔 편지함 — A floor-standing blue wooden tankard has a thick loop handle, a white slot cut across its foamy scalloped lid and one cream envelope protruding from the top.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-tavern-mug-shaped-mail-slot"
+          }
+        },
+        {
+          "id": "fa-tavern-onion-sack-pouf",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-tavern-onion-sack-pouf.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "34ac5f5240fa3ab2e01467a4d528856f7d7b8ad04e1e1fcedb0818c9ae188eb4",
+          "fileSha256": "58a6a6e35744c9672cb045168bae89773f0d13d9b1e6b1f1831d81070d386e4d",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b14-r0.py",
+          "promptBrief": "양파자루 발받침 — A squat onion-shaped leather pouf rests on its broad belly, with a gathered green tuft on top and three deep seams curving down the russet front.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-tavern-onion-sack-pouf"
+          }
+        },
+        {
+          "id": "fa-tavern-pancake-warmer",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-tavern-pancake-warmer.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "046709091f2d6809566a9d9b4ced05fca729ffc8d74114c0d0d3bd44b579b372",
+          "fileSha256": "666c3932d4d1cd80e65d8ae76cc13d208d86999acbc796f2708d20f7a40992cf",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b13-r0.py",
+          "promptBrief": "겹전병 보온접시 — A tall stack of buckwheat pancakes fills a low footed copper platter, with a square pat of butter on top and a broad ribbon of syrup down the near edge.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-tavern-pancake-warmer"
+          }
+        },
+        {
+          "id": "fa-tavern-pasties-hamper",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-tavern-pasties-hamper.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "56796e68623f7c146f6645cdf20494ba05ee4cb09791999fe529b0fae1b0fb9f",
+          "fileSha256": "65f4b48331ca2026f5060ed49bdaeffdd7a5159ffebed63d089a3ecae361314c",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b12-r0.py",
+          "promptBrief": "주름파이 길쭉광주리 — Three plump half-moon pasties stand on edge in a low oblong hamper, with their thick crimped seams rising in a row above the dark wicker lip.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-tavern-pasties-hamper"
+          }
+        },
+        {
+          "id": "fa-tavern-pickled-eggs",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-tavern-pickled-eggs.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "b8e878db7cdcd8df56980575c65ead2af4c2da20df3ee1a20d4ae4d4b2d65940",
+          "fileSha256": "e0bcb44f5b404f2328c45701c0bebb732f079ce464d8a73286b77792cc33c103",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b15-r0.py",
+          "promptBrief": "절임달걀 유리단지 — A large square glass jar with a round red lid sits on a flat wooden foot, with three large ivory eggs visible through the amber brine at the front.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-tavern-pickled-eggs"
+          }
+        },
+        {
+          "id": "fa-tavern-songbook-stool",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-tavern-songbook-stool.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "a8960ade6317922dd77a08aa69da589b73fd6721017438b35eb2410241803172",
+          "fileSha256": "d08370d74aaa3804973985eced36ac3857b467ac191e8148ac19ad069ec3f155",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b14-r0.py",
+          "promptBrief": "노래책 수납걸상 — A square green stool has a deep V-shaped sling beneath the seat, with a thick closed songbook nestled spine-down and its ivory pages facing forward.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-tavern-songbook-stool"
+          }
+        },
+        {
+          "id": "fa-tavern-split-beer-jug",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-tavern-split-beer-jug.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "dae3d278a30a2b6d53eff10004d89a1d469959dea11d441ed8747d580b26640e",
+          "fileSha256": "2006a22892c3a51b1d88fcab1b8566867d723b26d0b0faaa9d097aa289fc5f1b",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b13-r0.py",
+          "promptBrief": "쌍주둥이 맥주동이 — A broad amber pitcher has two pouring lips pinched into its open rim, with a thick handle rising behind them and cream glaze running down the front.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-tavern-split-beer-jug"
+          }
+        },
+        {
+          "id": "fa-tavern-supper-tray-stand",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-tavern-supper-tray-stand.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "758976112a8052cb90863527d37803852d8b18f6cd2ca5ac24765c169d9561bb",
+          "fileSha256": "4f4c782286a03e12ff9a70de2a49a74991207e91e8644c18f5e2291584fb50e9",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b15-r0.py",
+          "promptBrief": "교차다리 배식쟁반대 — A broad oval serving tray sits across two folding X-shaped legs, with tall cutout handles at each end and a checked cloth folded over the front lip.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-tavern-supper-tray-stand"
+          }
+        },
+        {
+          "id": "fa-tavern-tankard-settle",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-tavern-tankard-settle.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "6b319d44496270b33e869cda61f5623a53c7edf2960f1ee4dd051b412bf82664",
+          "fileSha256": "58eb751803f2dc2f71935d9a075ee10ee36ff05d6a5e96d0704be5e8285a634f",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b12-r0.py",
+          "promptBrief": "맥주잔손잡이 긴의자 — A honey-oak bench has two oversized tankard handles for arms, with clear gaps inside the loops and a deep green cushion between them.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-tavern-tankard-settle"
+          }
+        },
+        {
+          "id": "fa-tavern-wheel-of-bread",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-tavern-wheel-of-bread.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "d4d0b85c7bd49c60fd9002e7d53f91a3485404d21c68c958b487b49da3472a73",
+          "fileSha256": "fa08923079359b03a3096ba3bc8495b0b439784ff4c2e42d7067937fba98a2a3",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b12-r0.py",
+          "promptBrief": "수레바퀴 뜯는빵 — Six golden rolls join around a central bun on a low round bread board, with one outer roll pulled forward to expose a pale torn edge.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-tavern-wheel-of-bread"
+          }
+        },
+        {
+          "id": "fa-wedge-elixir-bottle",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-wedge-elixir-bottle.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "164d4d4d00c97890e389518b96a9862c025db45332ebc1860cddf136b90aab27",
+          "fileSha256": "0fd5420f612a32abf53313a87d1ccfedb96ca7f4feea23bd9aa8dc3415e02af9",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b00-r0.py",
+          "promptBrief": "부채꼴 영약병 — A cobalt glass bottle spreads from a narrow flat foot into fan-shaped shoulders, with a square cork on top and a broad amber liquid line across the front.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-wedge-elixir-bottle"
+          }
+        },
+        {
+          "id": "fa-wishbone-coat-tree",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-wishbone-coat-tree.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "3cd283b2df4ab6411f1333db3d7449df87c97be3ed8322a7e0282ad1700b59e4",
+          "fileSha256": "af91afaedc618bf0fa020e872d4ffec2bba618968b53b4bab1be4a24e1047a19",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b11-r0.py",
+          "promptBrief": "별고깔 외투나무 — A forked gold coat stand balances a blue pointed hat on its high branch and a shorter red cape on the other, with a broad triangular foot visible in front.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-wishbone-coat-tree"
+          }
+        },
+        {
+          "id": "fa-wizards-juggling-club-stand",
+          "png": "tiledata/fantasy-ogv2-gemination/r055/pieces/fa-wizards-juggling-club-stand.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "18235b944323fe35f482ebe24ebf8d6c830bcaebb0871b6093e006f2325c0451",
+          "fileSha256": "d9d9abd0246ec0a4a5a0b4a2e4fb70565b1cb8542bbfe710379d6177a8b79209",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r055/p1b10-r0.py",
+          "promptBrief": "별무늬 곤봉꽂이 — Three pear-shaped juggling clubs fan out of a low purple floor stand, with their bulbous gold tips high above the star-shaped notch in its front.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r055",
+            "assetId": "tex_fantasy-ogv2-gemination-r055",
+            "sheetBlob": "4cf7dc653fef0355acbeada218994c649ef4332ddc4bc519bc9ff191a94ca0a6",
+            "kitId": "fa-wizards-juggling-club-stand"
           }
         }
       ]
