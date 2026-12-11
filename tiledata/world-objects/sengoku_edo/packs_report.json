@@ -1,9 +1,9 @@
 {
   "schema": "oprn-store-pack/1",
   "world": "sengoku_edo",
-  "totalPacks": 4,
-  "totalSprites": 340,
-  "totalTiles": 2534,
+  "totalPacks": 5,
+  "totalSprites": 360,
+  "totalTiles": 2685,
   "packs": [
     {
       "category": "se01_castle_dojo_warfare",
@@ -52,6 +52,18 @@
         208
       ],
       "distDir": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/dist-pack"
+    },
+    {
+      "category": "se05_kabuki_onsen_samurai_craft",
+      "packId": "world-obj-sengoku-edo-se05",
+      "nameKo": "전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원",
+      "sprites": 20,
+      "tiles": 151,
+      "sheetSize": [
+        384,
+        112
+      ],
+      "distDir": "tiledata/world-objects/sengoku_edo/se05_kabuki_onsen_samurai_craft/dist-pack"
     }
   ]
 }

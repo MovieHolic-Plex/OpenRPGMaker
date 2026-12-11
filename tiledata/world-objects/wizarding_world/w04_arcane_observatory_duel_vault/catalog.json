@@ -1,0 +1,876 @@
+{
+  "code": "W04",
+  "slug": "w04_arcane_observatory_duel_vault",
+  "nameKo": "마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "batches": {
+    "w04_b01": {
+      "title": "천문탑 대형 황동 천체망원경·성좌구의·별자리 지도 (10)",
+      "items": [
+        {
+          "id": "wz-w04-ast-tel",
+          "nameKo": "황동 톱니 천문탑 대형 천체망원경",
+          "w": 3,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Ornate brass-and-mahogany wizard observatory refractor telescope mounted on geared iron pier."
+        },
+        {
+          "id": "wz-w04-ast-orr",
+          "nameKo": "빛나는 행성 도는 마법 천구의 오러리",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Enchanted rotating brass planetary orrery on oak pedestal with luminous gold-and-cyan orbs."
+        },
+        {
+          "id": "wz-w04-ast-glb",
+          "nameKo": "별자리 빛나는 청색 천구 의기 받침",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Midnight-blue celestial star globe etched with glowing golden zodiac constellations in brass cradle."
+        },
+        {
+          "id": "wz-w04-ast-dsk",
+          "nameKo": "성도·깃펜·모래시계 놓인 점성술 연구 책상",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dark-oak astronomer desk covered with rolled star charts, brass dividers, quill, and crystal inkpot."
+        },
+        {
+          "id": "wz-w04-ast-chr",
+          "nameKo": "별무늬 벨벳 천문탑 회전 연구 의자",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved walnut wizard observatory chair upholstered in navy star-patterned velvet."
+        },
+        {
+          "id": "wz-w04-ast-map",
+          "nameKo": "벽부착 발광 12궁 황도 별자리 대형 성도",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Framed deep-indigo celestial wall map glittering with golden constellation lines.",
+          "hang": true
+        },
+        {
+          "id": "wz-w04-ast-clk",
+          "nameKo": "달의 위상 표시하는 마법 천문 괘종시계",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall dark-wood magical astronomical clock showing glowing silver lunar phases and brass pendulum."
+        },
+        {
+          "id": "wz-w04-ast-lnt",
+          "nameKo": "부유하는 별빛 유리구슬 천문탑 스탠드등",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Twisted wrought-iron lamp stand suspending a floating glowing cyan starlight glass orb."
+        },
+        {
+          "id": "wz-w04-ast-shf",
+          "nameKo": "점성술 두루마리·렌즈 가득한 천문 서가",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall carved astronomy bookshelf packed with scroll tubes, brass spyglasses, and star almanacs."
+        },
+        {
+          "id": "wz-w04-ast-flr",
+          "nameKo": "천문탑 바닥 황동 상감 12궁 성좌 원반",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Flat dark-slate observatory floor inlaid with gleaming brass celestial zodiac rings.",
+          "decal": true
+        }
+      ]
+    },
+    "w04_b02": {
+      "title": "마법 결투장·훈련 인형·마법 방패·우승컵·관람석 (10)",
+      "items": [
+        {
+          "id": "wz-w04-dul-dmy",
+          "nameKo": "마법 주문 연습용 짚·갑옷 결투 훈련 인형",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Scorched wizard dueling practice mannequin wearing iron cuirass on spinning wooden post."
+        },
+        {
+          "id": "wz-w04-dul-pod",
+          "nameKo": "마법 결투 심판용 황금 지팡이 연단",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved crimson-draped magic dueling referee podium holding brass bell and glowing score crystal."
+        },
+        {
+          "id": "wz-w04-dul-rck",
+          "nameKo": "결투용 마법 지팡이·망토 보관 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Velvet-lined walnut wand rack displaying six carved dueling wands and folded practice capes."
+        },
+        {
+          "id": "wz-w04-dul-trp",
+          "nameKo": "날개 달린 황금 마법 결투 우승 성배",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Stepped marble plinth displaying an ornate gleaming gold winged wizard tournament trophy cup."
+        },
+        {
+          "id": "wz-w04-dul-bnr",
+          "nameKo": "기숙사 4색 문장 걸린 마법 결투장 깃대",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Tall brass-topped ceremonial tournament banner pole flying crimson-and-gold house heraldry."
+        },
+        {
+          "id": "wz-w04-dul-shd",
+          "nameKo": "빛나는 청록 마법 결계 기둥 2개 세트",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Pair of runic stone dueling-ring boundary pillars projecting a shimmering cyan ward spark."
+        },
+        {
+          "id": "wz-w04-dul-blc",
+          "nameKo": "붉은 벨벳 방석 깔린 결투장 목재 관람석",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Two-tier carved oak wizard arena spectator bench cushioned with crimson velvet pads."
+        },
+        {
+          "id": "wz-w04-dul-brz",
+          "nameKo": "보라·황금 불꽃 타오르는 결투장 석조 화로",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Fluted stone tournament brazier crackling with bright magical cyan-and-gold sparks."
+        },
+        {
+          "id": "wz-w04-dul-crst",
+          "nameKo": "교차 지팡이·방패 벽부착 결투 클럽 문장",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wall-mounted gilded wooden dueling club shield crest with crossed wands and laurel.",
+          "hang": true
+        },
+        {
+          "id": "wz-w04-dul-rng",
+          "nameKo": "결투장 바닥 발광 황금 룬 결투 경계선",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat glowing golden-rune rectangular dueling lane chalked on polished flagstones.",
+          "decal": true
+        }
+      ]
+    },
+    "w04_b03": {
+      "title": "마법 은행 금고·황금 저울·금화 수레·은행 창구 (10)",
+      "items": [
+        {
+          "id": "wz-w04-bnk-dsk",
+          "nameKo": "황동 창살·천칭 갖춘 마법 은행 높은 창구",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Tall polished-marble and mahogany wizard bank teller desk with brass grille, ledger, and gold scales."
+        },
+        {
+          "id": "wz-w04-bnk-dor",
+          "nameKo": "거대 톱니·열쇠구멍 원형 마법 금고 문",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Massive circular riveted brass-and-iron subterranean wizard vault door with interlocking gears."
+        },
+        {
+          "id": "wz-w04-bnk-crt",
+          "nameKo": "금화·보석 궤짝 실은 지하 금고 광산 수레",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Riveted iron underground vault track cart loaded with gleaming gold galleon sacks and chests."
+        },
+        {
+          "id": "wz-w04-bnk-pil",
+          "nameKo": "산처럼 쌓인 황금 주화·은화 마법 금고 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Glittering vault hoard of stacked gold coins, emerald goblets, and ruby-set crowns."
+        },
+        {
+          "id": "wz-w04-bnk-saf",
+          "nameKo": "마법 룬 자물쇠 잠긴 철제 개인 대여 금고함",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall dark-iron wizard safe-deposit cabinet glowing tiny cyan security runes on brass locks."
+        },
+        {
+          "id": "wz-w04-bnk-scl",
+          "nameKo": "보석·금괴 감정용 정밀 황동 보석 저울대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Marble appraiser stand holding gleaming brass jewel scales, magnifying glass, and gold ingots."
+        },
+        {
+          "id": "wz-w04-bnk-chd",
+          "nameKo": "수정 촛불 빛나는 마법 은행 웅장한 촛대 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Tall polished-brass wizard bank floor candelabrum holding crystal globes filled with warm flame."
+        },
+        {
+          "id": "wz-w04-bnk-bnc",
+          "nameKo": "대리석·녹색 가죽 마법 은행 로비 대기 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved white-marble bank lobby bench topped with tufted emerald leather cushion."
+        },
+        {
+          "id": "wz-w04-bnk-key",
+          "nameKo": "벽부착 수백 개 황금 금고 열쇠 보관 보드",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Framed velvet-backed vault-keeper key board hung with rows of gleaming antique brass keys.",
+          "hang": true
+        },
+        {
+          "id": "wz-w04-bnk-mos",
+          "nameKo": "은행 대리석 바닥 황금 용·천칭 모자이크",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Flat inlaid white-marble and gold-leaf wizard bank floor medallion emblem.",
+          "decal": true
+        }
+      ]
+    },
+    "w04_b04": {
+      "title": "기숙사 휴게실 벽난로·체스탁자·안락소파·초상화 (10)",
+      "items": [
+        {
+          "id": "wz-w04-com-fpl",
+          "nameKo": "초록 플루 불꽃 타오르는 기숙사 대벽난로",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Grand carved stone wizard common-room hearth blazing vivid magical emerald travel flames."
+        },
+        {
+          "id": "wz-w04-com-sof",
+          "nameKo": "금실 술 장식 진홍 벨벳 휴게실 대형 소파",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Plush tufted crimson-velvet common room Chesterfield sofa with gold tassel cushions."
+        },
+        {
+          "id": "wz-w04-com-chs",
+          "nameKo": "조각 말 스스로 움직이는 마법사 체스 테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved walnut wizard chess table topped with marble checkered board and sculpted stone pieces."
+        },
+        {
+          "id": "wz-w04-com-chr",
+          "nameKo": "벽난로 앞 푹신한 윙백 가죽 독서 안락의자",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "High-backed dark-leather wizard wingback reading armchair beside a small footstool."
+        },
+        {
+          "id": "wz-w04-com-tbl",
+          "nameKo": "양피지·깃펜·호박주스 놓인 원형 과제 탁자",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Round oak dormitory study table cluttered with parchment essays, quills, and pumpkin-juice goblets."
+        },
+        {
+          "id": "wz-w04-com-prt",
+          "nameKo": "금테 액자 속 움직이는 마법사 교장 초상화",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Ornate gilded frame wall portrait of a bearded robed wizard holding a glowing lantern.",
+          "hang": true
+        },
+        {
+          "id": "wz-w04-com-trp",
+          "nameKo": "기숙사 점수 모래 차오르는 4색 보석 모래시계",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Grand brass-framed wizard house-points display holding four giant hourglasses of ruby, emerald, gold, and sapphire."
+        },
+        {
+          "id": "wz-w04-com-bnt",
+          "nameKo": "기숙사 공지·분실물 붙은 붉은 벨벳 게시판",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Framed burgundy-felt dormitory noticeboard pinned with curling parchment announcements.",
+          "hang": true
+        },
+        {
+          "id": "wz-w04-com-owl",
+          "nameKo": "부엉이 편지 놓이는 기숙사 창가 원목 횃대",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Carved wooden owlery perch stand holding a snowy owl clutching a wax-sealed parchment letter."
+        },
+        {
+          "id": "wz-w04-com-rug",
+          "nameKo": "기숙사 사자·별 문장 직조 대형 원형 러그",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Flat woven deep-crimson and gold-bordered wizard common-room floor carpet.",
+          "decal": true
+        }
+      ]
+    },
+    "w04_b05": {
+      "title": "고급 연금술·마법약 연구실 증류기·가마솥·결정재배기 (10)",
+      "items": [
+        {
+          "id": "wz-w04-alc-stl",
+          "nameKo": "보글거리는 다단 유리 나선 마법약 증류 장치",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Complex brass-and-glass alchemical distillation rack bubbling luminous emerald and violet potions."
+        },
+        {
+          "id": "wz-w04-alc-cld",
+          "nameKo": "청록 연기 피어오르는 대형 황금발 마법 가마솥",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy pewter wizard cauldron on clawed brass legs simmering glowing cyan elixir over embers."
+        },
+        {
+          "id": "wz-w04-alc-cab",
+          "nameKo": "발광 약병·용비늘·깃털 가득한 연금 재료장",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall dark-oak apothecary shelving unit packed with glowing vials, dried roots, and specimen jars."
+        },
+        {
+          "id": "wz-w04-alc-tbl",
+          "nameKo": "유발·막자·저울·비법서 놓인 연금술 조제대",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Stained stone-top alchemy workbench scattered with brass mortar, open grimoire, and smoking flasks."
+        },
+        {
+          "id": "wz-w04-alc-cry",
+          "nameKo": "유리 돔 안 자라나는 발광 마력 수정 배양기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Brass-rimmed glass bell jar pedestal nurturing glowing cyan and magenta mana crystals."
+        },
+        {
+          "id": "wz-w04-alc-frn",
+          "nameKo": "현자의 돌 제련용 벽돌 마법 연금 화로",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Domed gothic brick alchemical crucible furnace radiating molten golden-orange heat."
+        },
+        {
+          "id": "wz-w04-alc-rck",
+          "nameKo": "건조 약초·맨드레이크 매단 연금술 건조 선반",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Timber apothecary rack hung with bundled luminous herbs, silver leaves, and potion pouches."
+        },
+        {
+          "id": "wz-w04-alc-crt",
+          "nameKo": "색색 포션 병 적재한 황동 바퀴 시약 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Two-tier brass-and-oak rolling lab trolley carrying neatly racked red, blue, and emerald potions."
+        },
+        {
+          "id": "wz-w04-alc-bks",
+          "nameKo": "쇠사슬로 묶인 금서 거치된 석조 독서대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved stone lectern holding a massive iron-clasped ancient alchemy tome radiating faint glow."
+        },
+        {
+          "id": "wz-w04-alc-cir",
+          "nameKo": "연구실 바닥 분필로 그린 발광 연성 마법진",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Flat glowing golden-and-cyan geometric transmutation circle inscribed on stone lab floor.",
+          "decal": true
+        }
+      ]
+    },
+    "w04_b06": {
+      "title": "마법 빗자루 경기장·관람대·골대·장비함 (10)",
+      "items": [
+        {
+          "id": "wz-w04-brm-hop",
+          "nameKo": "황금 링 3개 솟은 마법 빗자루 경기장 골대",
+          "w": 3,
+          "h": 5,
+          "formClass": "C",
+          "brief": "Tall gleaming brass-ringed aerial broom-sport goal hoop tower mounted on carved stone base."
+        },
+        {
+          "id": "wz-w04-brm-rck",
+          "nameKo": "고급 경주용 마법 빗자루 5자루 거치 선반",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Polished oak stadium equipment rack holding five sleek birch-twig flying racing brooms."
+        },
+        {
+          "id": "wz-w04-brm-chs",
+          "nameKo": "가죽 공·황금 날개 공 담긴 경기장 장비 궤짝",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Open leather-strapped broom-sport equipment chest containing red balls, iron bludgers, and golden orb."
+        },
+        {
+          "id": "wz-w04-brm-scb",
+          "nameKo": "기숙사별 점수 표시하는 마법 경기장 대형 점수판",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Timber-and-brass wizard stadium scoreboard tower displaying glowing house scores and banners."
+        },
+        {
+          "id": "wz-w04-brm-tnt",
+          "nameKo": "선수 휴식용 줄무늬 천막 경기장 대기 부스",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Pointed crimson-and-gold striped medieval-style wizard team pavilion tent with wooden bench."
+        },
+        {
+          "id": "wz-w04-brm-bnr",
+          "nameKo": "바람에 휘날리는 경기장 높이 솟은 깃발탑",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Tall striped tournament pennant pole fluttering vibrant emerald-and-gold house streamers."
+        },
+        {
+          "id": "wz-w04-brm-wrp",
+          "nameKo": "빗자루 손질용 왁스·도구 놓인 정비 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wooden broom-maintenance bench cluttered with twig shears, polish tins, and leather straps."
+        },
+        {
+          "id": "wz-w04-brm-hrn",
+          "nameKo": "경기 중계용 대형 황동 확성기 심판 스탠드",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall timber commentator lectern fitted with a giant brass acoustic megaphone horn."
+        },
+        {
+          "id": "wz-w04-brm-bnc",
+          "nameKo": "선수들이 앉는 경기장 사이드 원목 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sturdy dark-oak locker bench lined with leather goalkeeper gloves and flying goggles."
+        },
+        {
+          "id": "wz-w04-brm-mrk",
+          "nameKo": "잔디 경기장 중앙 흰색 원형 시작 구역선",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Flat painted crisp white circular center-field start ring on lush stadium turf.",
+          "decal": true
+        }
+      ]
+    },
+    "w04_b07": {
+      "title": "마법 생물 사육장·부엉이 탑·신비한 알·우리·먹이통 (10)",
+      "items": [
+        {
+          "id": "wz-w04-cre-nst",
+          "nameKo": "불꽃 무늬 신비한 용의 알 품은 돌둥지 화덕",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Warm stone-and-straw magical creature nest cradling two speckled glowing crimson dragon eggs."
+        },
+        {
+          "id": "wz-w04-cre-owl",
+          "nameKo": "하얀 부엉이들 앉아 쉬는 다단 목재 부엉이 횃대",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall multi-level carved timber owlery roost tree occupied by snowy and tawny messenger owls."
+        },
+        {
+          "id": "wz-w04-cre-cag",
+          "nameKo": "빛나는 요정·신수 보호용 황금 창살 대형 새장",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Ornate domed gilded-brass magical menagerie cage housing glowing tiny blue pixies."
+        },
+        {
+          "id": "wz-w04-cre-tgh",
+          "nameKo": "황금 사과·건초 가득한 그리핀 사육장 여물통",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy carved stone magical-beast paddock trough brimming with fresh hay and golden fruit."
+        },
+        {
+          "id": "wz-w04-cre-trk",
+          "nameKo": "내부가 끝없이 넓은 가죽·황동 신수 탐험 트렁크",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered brass-buckled leather magizoologist expedition trunk cracked slightly with warm glow."
+        },
+        {
+          "id": "wz-w04-cre-fnc",
+          "nameKo": "룬 돌기둥 연결한 마법 생물 방목장 목책",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sturdy timber magical paddock fence anchored by rune-carved boundary stone posts."
+        },
+        {
+          "id": "wz-w04-cre-bth",
+          "nameKo": "불사조 깃털·진주 놓인 신비한 불사조 황금 횃대",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Gilded carved wooden phoenix perch stand accented with glowing amber-red feathers and ash bowl."
+        },
+        {
+          "id": "wz-w04-cre-crt",
+          "nameKo": "신수 먹이·물약·솔 실은 사육사 목재 손수레",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wooden creature-keeper garden cart carrying meat buckets, grooming brushes, and healing vials."
+        },
+        {
+          "id": "wz-w04-cre-sgn",
+          "nameKo": "위험 마법 생물 주의 그림 그려진 목재 경고판",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered timber paddock signpost painted with a fiery dragon silhouette warning icon."
+        },
+        {
+          "id": "wz-w04-cre-fpt",
+          "nameKo": "진흙길에 찍힌 거대 그리핀·유니콘 발자국",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat muddy paddock ground impression of giant taloned griffin tracks and silver sparkles.",
+          "decal": true
+        }
+      ]
+    },
+    "w04_b08": {
+      "title": "마법 기차역 플랫폼·증기기관차 짐수레·시계·매표소 (10)",
+      "items": [
+        {
+          "id": "wz-w04-trn-crt",
+          "nameKo": "트렁크·부엉이 새장·빗자루 실은 마법역 짐수레",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Brass-and-iron luggage trolley piled with leather school trunk, owl cage, and wrapped broomstick."
+        },
+        {
+          "id": "wz-w04-trn-clk",
+          "nameKo": "주철 아치 매달린 빅토리아풍 마법역 쌍면 시계",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Ornate black wrought-iron station archway pillar suspending a glowing round Roman-numeral clock."
+        },
+        {
+          "id": "wz-w04-trn-tkt",
+          "nameKo": "아치형 창문·황동 창살 마법역 목재 매표 부스",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Warm mahogany Victorian magic-station ticket kiosk with glowing window, schedule board, and bell."
+        },
+        {
+          "id": "wz-w04-trn-lmp",
+          "nameKo": "녹색 주철 기둥 위 3구 마법역 가스 가로등",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Tall Victorian dark-iron railway platform lamp post topped with three glowing amber gas globes."
+        },
+        {
+          "id": "wz-w04-trn-bnc",
+          "nameKo": "주철 팔걸이·원목 슬랫 마법 기차역 대기 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Classic Victorian cast-iron and varnished oak train-platform passenger bench."
+        },
+        {
+          "id": "wz-w04-trn-sgn",
+          "nameKo": "비밀 플랫폼 번호 새겨진 주철 역명 현판",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Hanging crimson-and-gold enameled iron railway platform number sign on ornate scroll bracket.",
+          "hang": true
+        },
+        {
+          "id": "wz-w04-trn-cnd",
+          "nameKo": "개구리 초콜릿·사탕 가득한 열차 간식 카트",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ornate brass-railed sweets trolley heaped with colorful magic candy boxes, pumpkin pasties, and jars."
+        },
+        {
+          "id": "wz-w04-trn-lug",
+          "nameKo": "스티커 붙은 가죽 트렁크·모자상자 쌓인 짐더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Stack of brass-cornered student leather trunks, striped hatbox, and tied book bundle on platform."
+        },
+        {
+          "id": "wz-w04-trn-bar",
+          "nameKo": "주철·적벽돌 마법역 플랫폼 기둥·안전 난간",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Red-brick railway platform column joined to decorative black wrought-iron barrier railing."
+        },
+        {
+          "id": "wz-w04-trn-lin",
+          "nameKo": "플랫폼 가장자리 황금 테두리 승차 안전선",
+          "w": 4,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Flat painted crimson-and-gold warning safety strip along stone station platform edge.",
+          "decal": true
+        }
+      ]
+    },
+    "w04_b09": {
+      "title": "비밀 통로·금서 구역·유령 회랑·석상·수호 갑주 (10)",
+      "items": [
+        {
+          "id": "wz-w04-sec-arm",
+          "nameKo": "도끼창 든 중세 판금 마법 학교 수호 갑주",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Polished steel full-plate medieval wizard-castle knight armor gripping a tall halberd on stone plinth."
+        },
+        {
+          "id": "wz-w04-sec-gar",
+          "nameKo": "회랑 난간 위 날개 펼친 석조 가고일 조각상",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Weathered gothic limestone perched gargoyle statue crouching atop a carved castle pedestal."
+        },
+        {
+          "id": "wz-w04-sec-mir",
+          "nameKo": "황금 문자 새겨진 거대 마법 소망의 거울",
+          "w": 3,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Monumental ornate gold-framed standing magic mirror glowing soft radiant cyan-white mist."
+        },
+        {
+          "id": "wz-w04-sec-shf",
+          "nameKo": "쇠사슬·경고등 걸린 도서관 금서 구역 철제 서가",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Iron-grated dark-oak restricted library bookcase chained shut over eerie glowing ancient grimoires."
+        },
+        {
+          "id": "wz-w04-sec-pen",
+          "nameKo": "기억 실타래 소용돌이치는 석조 기억의 대야",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rune-etched carved stone pedestal basin swirling with luminous silvery-cyan memory wisps."
+        },
+        {
+          "id": "wz-w04-sec-cnd",
+          "nameKo": "공중에 떠 있는 촛불 무리·철제 마법 촛대",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Floating cluster of warm flickering cream wax candles hovering above a carved gothic floor base."
+        },
+        {
+          "id": "wz-w04-sec-tap",
+          "nameKo": "용과 마법사 수놓인 벽걸이 중세 대형 태피스트리",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Rich woven crimson-and-gold gothic wall tapestry depicting a golden dragon and castle towers.",
+          "hang": true
+        },
+        {
+          "id": "wz-w04-sec-gat",
+          "nameKo": "스핑크스 조각 달린 비밀 회랑 철제 아치문",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Ornate wrought-iron secret corridor archway gate crowned with twin carved gold crest finials."
+        },
+        {
+          "id": "wz-w04-sec-trp",
+          "nameKo": "금화·마법 유물 숨겨진 비밀 벽감 석조 궤짝",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ancient rune-sealed stone reliquary coffer glowing warm amber along its hairline lid seam."
+        },
+        {
+          "id": "wz-w04-sec-crk",
+          "nameKo": "비밀 통로 바닥 빛나는 숨겨진 석조 발판 스위치",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat carved stone floor tile glowing subtle cyan edge runes indicating a hidden passage trigger.",
+          "decal": true
+        }
+      ]
+    },
+    "w04_b10": {
+      "title": "마법 정원·약초 온실·분수·유리돔·마법 수목 (10)",
+      "items": [
+        {
+          "id": "wz-w04-grd-tre",
+          "nameKo": "은빛 잎사귀 빛나는 마법 정원 거대 버드나무",
+          "w": 4,
+          "h": 5,
+          "formClass": "C",
+          "brief": "Ancient gnarled wizard-grounds weeping willow tree with cascading irregular jagged emerald-and-silver foliage clusters."
+        },
+        {
+          "id": "wz-w04-grd-fnt",
+          "nameKo": "유니콘 조각·청록 물줄기 마법 정원 분수대",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Carved white-marble academy courtyard fountain crowned with a rearing unicorn statue and sparkling water."
+        },
+        {
+          "id": "wz-w04-grd-pot",
+          "nameKo": "맨드레이크·발광 꽃 심어진 온실 테라코타 화분대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cedar greenhouse bench lined with terracotta pots sprouting leafy mandrakes and glowing blue blossoms."
+        },
+        {
+          "id": "wz-w04-grd-gze",
+          "nameKo": "덩굴 장미 감긴 주철·유리 마법 정원 아치 파빌리온",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Delicate wrought-iron Victorian conservatory gazebo arch entwined with blooming crimson roses."
+        },
+        {
+          "id": "wz-w04-grd-shb",
+          "nameKo": "부엉이 모양으로 전지된 마법 정원 토피어리 관목",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Layered serrated-leaf sculpted garden topiary shrub trimmed into a charming perched owl silhouette."
+        },
+        {
+          "id": "wz-w04-grd-lnt",
+          "nameKo": "요정 불빛 담긴 주철 마법 정원 가로등 기둥",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Curved wrought-iron garden path lamppost holding a glass lantern glowing bright cyan fairy light."
+        },
+        {
+          "id": "wz-w04-grd-bnc",
+          "nameKo": "이끼 낀 석조 조각 마법 정원 곡선 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved curved limestone wizard garden bench accented with scrolling ivy leaves."
+        },
+        {
+          "id": "wz-w04-grd-sun",
+          "nameKo": "황동 천문 반지 올린 정원 석조 해시계 기둥",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Moss-touched carved marble garden sundial pillar topped with a gleaming brass gnomon ring."
+        },
+        {
+          "id": "wz-w04-grd-msh",
+          "nameKo": "정원 그늘 아래 피어난 형광 보라 마법 버섯",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluster of bioluminescent violet-and-cyan spotted magic mushrooms growing by mossy roots."
+        },
+        {
+          "id": "wz-w04-grd-stp",
+          "nameKo": "별자리 문양 새겨진 정원 석조 디딤돌 3개",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat trio of carved moonlight-gray garden stepping stones etched with tiny golden stars.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

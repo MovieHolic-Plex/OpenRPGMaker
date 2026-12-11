@@ -1,0 +1,1106 @@
+{
+  "packId": "world-obj-steampunk-city-sp01",
+  "title": "스팀펑크 SP01 — 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장 (30종)",
+  "summary": "Carbon Medium 1-pass 3/4 스팀펑크 RPG objects (스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장, 30 sprites)",
+  "description": "스팀펑크 SP01 (스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장), 30 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "steampunk_city",
+    "스팀펑크",
+    "sp01",
+    "3/4",
+    "object-gen-v2",
+    "시계태엽",
+    "공방",
+    "비행선",
+    "도크",
+    "증기",
+    "기관실",
+    "빅토리아"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "sp-w01-eng-blr",
+      "name": "압력계·구리 파이프 달린 대형 황동 증기 보일러",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "압력계·구리 파이프 달린 대형 황동 증기 보일러 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Riveted copper-and-brass Victorian steam boiler furnace glowing hot coals with pressure dials and steam valve.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "압력계·구리 파이프 달린 대형 황동 증기 보일러"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sp-w01-eng-grs",
+      "name": "맞물려 도는 대형 황동 시계태엽 기어 어셈블리",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "맞물려 도는 대형 황동 시계태엽 기어 어셈블리 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Interlocking gleaming brass-and-iron clockwork gearwheel mechanism mounted on heavy cast-iron frame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "맞물려 도는 대형 황동 시계태엽 기어 어셈블리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sp-w01-eng-dsk",
+      "name": "청사진·고글·톱니 부품 놓인 발명가 황동 작업대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "청사진·고글·톱니 부품 놓인 발명가 황동 작업대 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Cluttered steampunk inventor mahogany workbench with cyan blueprint scroll, brass goggles, and precision gears.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "청사진·고글·톱니 부품 놓인 발명가 황동 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sp-w01-eng-tsl",
+      "name": "청록 번개 튀는 구리 코일 대형 테슬라 발전기",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "청록 번개 튀는 구리 코일 대형 테슬라 발전기 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Tall brass-and-copper spiral Tesla coil tower crackling bright luminous cyan electric arcs at its sphere.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "청록 번개 튀는 구리 코일 대형 테슬라 발전기"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sp-w01-eng-aut",
+      "name": "정비 거치대 위 황동 태엽 오토마톤 집사 로봇",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "정비 거치대 위 황동 태엽 오토마톤 집사 로봇 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Articulated gleaming brass-and-enamel Victorian clockwork automaton standing in a wooden calibration frame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "정비 거치대 위 황동 태엽 오토마톤 집사 로봇"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sp-w01-eng-prs",
+      "name": "증기 피스톤 구동되는 주철 대형 단조 프레스기",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "증기 피스톤 구동되는 주철 대형 단조 프레스기 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Heavy cast-iron and brass steam-powered industrial stamping press with twin vertical pressure cylinders.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "증기 피스톤 구동되는 주철 대형 단조 프레스기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sp-w01-eng-pip",
+      "name": "압력 밸브·증기 새는 구리 배관 매니폴드 유닛",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "압력 밸브·증기 새는 구리 배관 매니폴드 유닛 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Bundled polished-copper steam pipes fitted with red wheel valves, glass gauges, and pale steam puffs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "압력 밸브·증기 새는 구리 배관 매니폴드 유닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sp-w01-eng-cab",
+      "name": "진공관·렌즈·태엽 보관된 유리문 발명품 캐비닛",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "진공관·렌즈·태엽 보관된 유리문 발명품 캐비닛 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Dark-walnut and brass glass-front workshop cabinet filled with glowing vacuum tubes, gears, and lenses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "진공관·렌즈·태엽 보관된 유리문 발명품 캐비닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sp-w01-eng-clk",
+      "name": "톱니바퀴 속 보이는 대형 벽걸이 황동 스켈레톤 시계",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "톱니바퀴 속 보이는 대형 벽걸이 황동 스켈레톤 시계 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Ornate wall-mounted steampunk brass open-gear skeleton clock with Roman numerals and pendulum.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "톱니바퀴 속 보이는 대형 벽걸이 황동 스켈레톤 시계"
+      ],
+      "block": []
+    },
+    {
+      "id": "sp-w01-eng-grd",
+      "name": "공방 바닥 황동 리벳·철제 증기 배수 격자판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "공방 바닥 황동 리벳·철제 증기 배수 격자판 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Flat riveted cast-iron and brass floor grate venting subtle wisps of pale steam.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "공방 바닥 황동 리벳·철제 증기 배수 격자판"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sp-w01-air-mst",
+      "name": "황동 도르래·밧줄 감긴 비행선 계류 철탑 기둥",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "황동 도르래·밧줄 감긴 비행선 계류 철탑 기둥 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Tall lattice iron-and-brass sky-dock airship mooring mast topped with glowing amber beacon and cables.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "황동 도르래·밧줄 감긴 비행선 계류 철탑 기둥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sp-w01-air-prp",
+      "name": "목재·황동 날개 거대 비행선 예비 프로펠러 거치대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "목재·황동 날개 거대 비행선 예비 프로펠러 거치대 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Sturdy timber hangar cradle displaying a massive varnished-mahogany and brass-tipped four-blade airship propeller.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "목재·황동 날개 거대 비행선 예비 프로펠러 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sp-w01-air-hlm",
+      "name": "나침반·고도계·레버 갖춘 비행선 황동 조타 콘솔",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "나침반·고도계·레버 갖춘 비행선 황동 조타 콘솔 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Polished brass-and-teak airship bridge helm pedestal with spoked wheel, throttle levers, and glowing dials.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "나침반·고도계·레버 갖춘 비행선 황동 조타 콘솔"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sp-w01-air-tnk",
+      "name": "황동 밴드 묶인 고압 부양 에테르 가스 탱크 3열",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "황동 밴드 묶인 고압 부양 에테르 가스 탱크 3열 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Riveted copper-and-slate pressurized lifting-gas cylinder bank with glowing cyan pressure sight-tubes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "황동 밴드 묶인 고압 부양 에테르 가스 탱크 3열"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sp-w01-air-crn",
+      "name": "증기 윈치 구동되는 하늘항구 황동 화물 기중기",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "증기 윈치 구동되는 하늘항구 황동 화물 기중기 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Swiveling cast-iron and brass steam cargo crane hoisting a strapped leather mail trunk over deck.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "증기 윈치 구동되는 하늘항구 황동 화물 기중기"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sp-w01-air-skf",
+      "name": "소형 프로펠러·날개 달린 1인용 증기 정찰 스키프",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "소형 프로펠러·날개 달린 1인용 증기 정찰 스키프 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Compact brass-and-canvas personal steampunk sky-skiff craft with brass nose propeller and leather seat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "소형 프로펠러·날개 달린 1인용 증기 정찰 스키프"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sp-w01-air-gnd",
+      "name": "도크 정박 중인 가죽 시트·황동 난간 소형 곤돌라",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "도크 정박 중인 가죽 시트·황동 난간 소형 곤돌라 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Timber-and-brass open airship passenger gondola resting on dock chocks with hanging sandbags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "도크 정박 중인 가죽 시트·황동 난간 소형 곤돌라"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sp-w01-air-map",
+      "name": "구름 항로·등압선 그려진 비행선 항법 대형 지구본",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "구름 항로·등압선 그려진 비행선 항법 대형 지구본 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Ornate brass gimbaled aerial navigation globe marked with crimson airship trade routes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "구름 항로·등압선 그려진 비행선 항법 대형 지구본"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sp-w01-air-sgn",
+      "name": "비행선 출도착 시간표 표시하는 기계식 플립 보드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "비행선 출도착 시간표 표시하는 기계식 플립 보드 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Wall-mounted dark-wood and brass split-flap mechanical airship departure schedule board.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "비행선 출도착 시간표 표시하는 기계식 플립 보드"
+      ],
+      "block": []
+    },
+    {
+      "id": "sp-w01-air-pad",
+      "name": "하늘항구 도크 바닥 황동 나침반 계류 구역 표시",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "하늘항구 도크 바닥 황동 나침반 계류 구역 표시 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Flat riveted brass-and-slate circular airship dock mooring target emblem.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "하늘항구 도크 바닥 황동 나침반 계류 구역 표시"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sp-w01-cty-car",
+      "name": "구리 보일러·가죽 지붕 클래식 증기 마차 자동차",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "구리 보일러·가죽 지붕 클래식 증기 마차 자동차 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Polished burgundy-and-brass Victorian steam horseless carriage with spoked wheels, lanterns, and smokestack.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "구리 보일러·가죽 지붕 클래식 증기 마차 자동차"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sp-w01-cty-lmp",
+      "name": "아치형 주철·황동 장식 스팀펑크 쌍등 가스 가로등",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "아치형 주철·황동 장식 스팀펑크 쌍등 가스 가로등 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Tall ornate dark-iron and brass streetlamp branching into twin warm-glowing etched glass gas globes.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "아치형 주철·황동 장식 스팀펑크 쌍등 가스 가로등"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sp-w01-cty-fnt",
+      "name": "황동 톱니·수증기 뿜는 빅토리아 광장 분수대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "황동 톱니·수증기 뿜는 빅토리아 광장 분수대 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Sculpted limestone-and-brass steampunk city square fountain spouting sparkling turquoise water arcs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "황동 톱니·수증기 뿜는 빅토리아 광장 분수대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sp-w01-cty-ksk",
+      "name": "신문·시계 부품 파는 돔 지붕 빅토리아 거리 키오스크",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "신문·시계 부품 파는 돔 지붕 빅토리아 거리 키오스크 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Green-patina copper-domed Victorian newsstand booth stacked with gazettes, pocket watches, and brass lamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "신문·시계 부품 파는 돔 지붕 빅토리아 거리 키오스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sp-w01-cty-vnd",
+      "name": "황동 파이프·레버 달린 자동 증기 에스프레소 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "황동 파이프·레버 달린 자동 증기 에스프레소 자판기 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Ornate mahogany-and-brass clockwork coin-op street coffee brewer venting pale steam puffs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "황동 파이프·레버 달린 자동 증기 에스프레소 자판기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sp-w01-cty-tel",
+      "name": "구리 지붕·유리창 붉은 공중 전신·음성관 부스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "구리 지붕·유리창 붉은 공중 전신·음성관 부스 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Classic crimson-and-brass pneumatic telegraph and voice-tube street booth with glowing top lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "구리 지붕·유리창 붉은 공중 전신·음성관 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sp-w01-cty-bnc",
+      "name": "황동 기어 팔걸이 빅토리아 거리 원목 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "황동 기어 팔걸이 빅토리아 거리 원목 벤치 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Curved wrought-iron and varnished oak steampunk boulevard bench accented with brass gear scrolls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "황동 기어 팔걸이 빅토리아 거리 원목 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sp-w01-cty-box",
+      "name": "황동 엠블럼 부착된 원통형 증기 우편·기송관함",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "황동 엠블럼 부착된 원통형 증기 우편·기송관함 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Tall crimson cast-iron Victorian pillar postbox fitted with gleaming brass pneumatic mail chute.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "황동 엠블럼 부착된 원통형 증기 우편·기송관함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sp-w01-cty-caf",
+      "name": "황동 파라솔·찻주전자 차린 거리 테라스 카페 탁자",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "황동 파라솔·찻주전자 차린 거리 테라스 카페 탁자 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Wrought-iron Victorian bistro table shaded by a striped burgundy parasol with brass samovar tea set.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "황동 파라솔·찻주전자 차린 거리 테라스 카페 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sp-w01-cty-mnh",
+      "name": "증기 새어 나오는 황동 톱니 문양 도로 맨홀 뚜껑",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "증기 새어 나오는 황동 톱니 문양 도로 맨홀 뚜껑 (스팀펑크 · 스팀펑크 시계태엽 공방·비행선 도크·증기 기관실·빅토리아 광장) — Flat round embossed brass-and-iron steampunk street manhole cover venting faint pale steam.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "sp01_clockwork_airship_brassworks",
+        "시계태엽",
+        "공방",
+        "비행선",
+        "도크",
+        "증기",
+        "기관실",
+        "빅토리아",
+        "광장",
+        "증기 새어 나오는 황동 톱니 문양 도로 맨홀 뚜껑"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

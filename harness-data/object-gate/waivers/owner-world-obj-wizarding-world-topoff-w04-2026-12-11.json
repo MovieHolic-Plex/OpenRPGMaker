@@ -1,0 +1,5106 @@
+{
+ "schema": "oprn-object-gate-owner-waiver/1",
+ "id": "owner-world-obj-wizarding-world-topoff-w04-2026-12-11",
+ "owner": "구워도 되고 앞으로는 전부 오너 면제다 (2026-11-12 상시 면제 · world-balance Phase 3L top-off wizarding_world W04 100종)",
+ "decidedAt": "2026-12-11",
+ "recordedBy": "world-balance-coordinator (owner standing waiver 2026-11-12)",
+ "contexts": [
+  "bundle",
+  "shared"
+ ],
+ "items": [
+  {
+   "pixelSha256": "0b4b8f060fb0fe302df99131558d0c4ffd1a1c34cf0a315940a4dc782cb99fab",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-tel",
+   "width": 48,
+   "height": 64,
+   "cells": {
+    "16": [
+     "38e1baf5e3efc221",
+     "46488593f98c1625",
+     "4fa01116edc04199",
+     "5324c73fcb467ccd",
+     "62626799096eb0c1",
+     "744e44e9b7b05ea0",
+     "8bfd0d408eabd87a",
+     "91f3e613c7a2fd83",
+     "e48df1a7060f3960",
+     "e8ded9921a0377eb",
+     "f8120f9e9d58525e"
+    ],
+    "24": [
+     "281947365f448b0c",
+     "4ff5433eea4451e8",
+     "5463cbdf860baae0",
+     "56c47171605ce25d",
+     "5952a4a0bd324ef7",
+     "68e61038c3277bd2",
+     "727ea0759fa9ff39",
+     "7818c38592520305",
+     "8a4c804f3e016f31",
+     "ce3c975c41cdce27",
+     "ea411b5c0e88c3bf",
+     "fd26cdb3a4b63ea7"
+    ],
+    "32": [
+     "153e9ec5629cf3cb",
+     "38e42f46bbe75a1a",
+     "4b0e3600bf058bcc",
+     "517fe3a0517358a9",
+     "598659326581629d",
+     "6ac27be59e18b464",
+     "ace51521ecb3879f",
+     "c4eef41b2152f1fe",
+     "d5d3f44bbb9f0c1d",
+     "de3f6a86f04630e3",
+     "e1760df3f5297bbf",
+     "e82e15bb26255028"
+    ],
+    "48": [
+     "095f88cde0625362",
+     "822233d7a1091112",
+     "85abd4fb7614ca63",
+     "d9a54cbae1467292"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2c1eadda0901a8d628a5f4801938ff95130c8e77bd29ee3a49148df8514da383",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-orr",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "08743391f29af810",
+     "2905f975ae98ff8a",
+     "321c19f13e5aa291",
+     "3e240d849f76ca16",
+     "45600e3ed2927fef",
+     "5aae896a4c98eb13",
+     "a3406949f2a73029",
+     "d42ba265598a55fc",
+     "f3baa20ceecf3539"
+    ],
+    "24": [
+     "421d8e652236f87c",
+     "51f8728ec483048d",
+     "e6b1ffba042b9618",
+     "f3dcfa909199d01d"
+    ],
+    "32": [
+     "0b4a6a6446851ce7",
+     "1ed833ed13b7c346",
+     "28a05b4008d6c0f6",
+     "29c4e5577433f182",
+     "33080242abb11c12",
+     "49ef482129960c41",
+     "50c4f420b85d6aca",
+     "53e9270e6171c0bf",
+     "5cc9736b6545806f",
+     "5fcec25586a000ae",
+     "61dcc782d7bb79a6",
+     "74cb46d5a27daba7",
+     "76cbe69633cb41cc",
+     "781644864851e185",
+     "7de9f266624d3b45",
+     "8b8b673fcebb3439",
+     "93614cf9a601ca36",
+     "9e2e8e88a2050877",
+     "a72287a53f134125",
+     "b3c21309edf13c67",
+     "b51f1548aab6df4a",
+     "b9974ba72efe3528",
+     "d98f676e85077914",
+     "db86b677a212512e"
+    ],
+    "48": [
+     "22a44c6e0b5bda1b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "03decde7711bfdf827c7bfc8effcfbd7c7d6e1d36b33d0de5cabfc821f48919a",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-glb",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "63ada14d8136135c",
+     "655944e345eb82c8",
+     "af0cab768e0606ea",
+     "ba0daddd277372c7"
+    ],
+    "24": [
+     "0d19fb26116598ed",
+     "1d52e4e3eb52fa8d",
+     "202592350b52151c",
+     "2d5cd5084cdf2a4d",
+     "3c6504c5d9d068d3",
+     "4c9941c20f68fc68",
+     "50090d37168249c9",
+     "5744796afba99b8c",
+     "64382390c51d5b09",
+     "68bebcc6c5bc4b49",
+     "7592e5951435d816",
+     "89c8260bc5261db6",
+     "8d773d6948c55159",
+     "90de91bd1a2b9a7d",
+     "94bfd287bcc6f937",
+     "9eb6aa424b7d8a23",
+     "b86e8d296a28fc58",
+     "cf6387284d33157b",
+     "ddc39d8f68d6796b",
+     "de9b8eb8c15d1ac9",
+     "e98cb0c230a31b13",
+     "f3c41719f47974eb",
+     "f4102d62cc66dc52"
+    ],
+    "32": [
+     "1a5a1ab2491ee900"
+    ],
+    "48": [
+     "1a68b2b3a3ea7aec",
+     "237ddb9ca56a3041",
+     "5543003744674a78",
+     "6d49fe8ba5ee77d6",
+     "98922c607ee07e27",
+     "c077e8eccaf59016"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7f88aa2629341050a26a62ac20e9b36748474a7454b0b6311fd3e48f6d2f2648",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-dsk",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "147e032e22788961",
+     "279a345d16c2363a",
+     "3caf962e18ff88ea",
+     "683597a29935ef16",
+     "bb50eb5b3d846fbe",
+     "cb2f97f3106c23af"
+    ],
+    "24": [
+     "4665ea53a1e1bea2",
+     "75d0ff10c92e2570",
+     "7778b4486b0c9c5a",
+     "a4b5176045b6e57a",
+     "b39181688cc36d8e",
+     "bc9d1104c2f66aba",
+     "d49016f2ea7f39ea",
+     "dccb46a156d6d3cf"
+    ],
+    "32": [
+     "2536fe5907370d53",
+     "70cb4dbd7453da98",
+     "9f5cf0eb5d64a78b",
+     "aaf7fe0f01c4157a",
+     "c1c6d93c1e00ee91",
+     "c7022f122c026ad3"
+    ],
+    "48": [
+     "064f6aad5077148d",
+     "f91f592a61c472e9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ea65673a728a3c118106fceac7b7281dba4413ec0017a50b8373b7ea45098c78",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-chr",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2adc477e057f6480",
+     "4d8f213d640d237c",
+     "6f5d1abed10ca0f4",
+     "e911f06d758bf173"
+    ],
+    "24": [
+     "087f4509bbfd6936",
+     "16eacaa06c1e8920",
+     "1a76849e24cc80d4",
+     "4305f25281fb51dc",
+     "4a15e3871fdbc9c8",
+     "53a324009af200db",
+     "688910ee8db659ab",
+     "693ac073077bcf5f",
+     "740e48d730ae1edb",
+     "7fffdfa92bcb25d1",
+     "a8151ee63b551c00",
+     "b109eef6274caf05",
+     "b1269827d5c13011",
+     "bf06e9dd926ca29e",
+     "cd7b32a65701f48f",
+     "d045af0127231c77",
+     "d1ded9c7a63d0473",
+     "d7f96f76cb50a0de",
+     "d860514b392d235f",
+     "d903a2b89a184936",
+     "ec1e6a3151bd69a1",
+     "f061615d5f084491"
+    ],
+    "32": [
+     "2502a021423794f3"
+    ],
+    "48": [
+     "181acc3bfbdefc05",
+     "34e71949b3c3834d",
+     "42cf3d67361373d1",
+     "6b1bb6c739a62be5",
+     "c0a3485a109e6f66",
+     "fd453a269ecc59eb"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3cf1fed7506e1df60e90745444605ab85996331d86dab438370ea040821c9b27",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-map",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "171ef85a8bcfea67",
+     "24e2a29d7dcb5a6b",
+     "5d3137e90f093aaa",
+     "a96395e1954459dc",
+     "aa47055d783e0799",
+     "ceea7cdfcf973b20"
+    ],
+    "24": [
+     "0ab9a9a5a3f54edb",
+     "6689bed8d2379c07",
+     "7aedc742ffbe8e46",
+     "7ca934f4418025de",
+     "981232d61795c803",
+     "9b97132257e59ae1",
+     "9ccd73e429b868ba",
+     "9ef361f50cdf1052"
+    ],
+    "32": [
+     "1a2320ed5a67bd46",
+     "32fd8393555e67e1",
+     "89bff762b6a812bd",
+     "bc878761a5b600a8",
+     "c4e0bb76f5fdf452",
+     "e0bb9f2b62d6ca16"
+    ],
+    "48": [
+     "6301c27b79a549b1",
+     "efbd76667ca1ffc7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0ad6f6e25f25d9d1886374df1c2e097778f71dd53510033a0cbf0f5d64deb609",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-clk",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "6b755091e60fdb8d",
+     "99104b62dd7d132f",
+     "9b1c01575359f754",
+     "9df2462a3eb3b645",
+     "cb3187f5c3032286",
+     "ce1f63324491c771"
+    ],
+    "24": [
+     "29f7d61b6e75c1af",
+     "33227208c69c353d",
+     "35476e79e838c37c",
+     "4bdaf557ab9d2125",
+     "6396c0bfb5dfc17a",
+     "68afcac667ff469d",
+     "7de09baa4fdfe8c5",
+     "7e4931f4425794e2",
+     "806c44e427114910",
+     "b87341b95f6b5776",
+     "bc4acb5a580508c3",
+     "d94a5e5ae6618dd3"
+    ],
+    "32": [
+     "205829f55df3212e",
+     "521912f36129ce5c",
+     "bf6267b823751c92",
+     "cd68a337ba7fefe6"
+    ],
+    "48": [
+     "796899597bb8fcfb",
+     "c4eb3b63f4336f5e",
+     "eaee71eda828ef8b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0b99be9d1a36bb656d6efd0f7c880f60f4902f2fd1b5f8f18fb4614016476464",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-lnt",
+   "width": 16,
+   "height": 48,
+   "cells": {
+    "16": [
+     "557395c01e542376",
+     "5c72fea938eed26c",
+     "c68a3e6206828475"
+    ],
+    "24": [
+     "038530d89074b5ca",
+     "0b3bcf19f1fc08ed",
+     "3e677cb38b550215",
+     "b75e2ebb920bbfee",
+     "d0d89957938602be",
+     "e0cb1b2c7f21f20f"
+    ],
+    "32": [
+     "2053692aed9eca4f",
+     "2a4ae9af19a95b44",
+     "38d8559696268633",
+     "631b6842bff3bf95",
+     "7d538d72782d3941",
+     "81ad4f9d5dd352e0",
+     "8f1d656280223b86",
+     "b714c08f46f4f227",
+     "c934596e01a97ec0",
+     "d72561726c23473a",
+     "f08c1f5927cc46a6",
+     "f45f3ee24b5877d7"
+    ],
+    "48": [
+     "1e82dfd3b90261a0",
+     "a529450f6204c5e6",
+     "bab8e7926ec6dda6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "83dd4d597c38d22190eaa00935630f7c6467a63124e8ca27757ec90cd7f5942b",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-shf",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "146736212baf0d85",
+     "14d2a09164f8b5e8",
+     "157b548412a58e30",
+     "27ff8678269ed9b4",
+     "3e458e622cfcdc0f",
+     "58a6062479efa499",
+     "66bb1d7f8ad5326e",
+     "a3a1d5a9eb96bf44",
+     "e07ee6b7918a4fe0"
+    ],
+    "24": [
+     "494ad4e53cea7352",
+     "59440b3874f3235d",
+     "d6d72537312339dd",
+     "e15c6d9524504192"
+    ],
+    "32": [
+     "0a5e1b741319810a",
+     "2199cc0c64f62f56",
+     "3025218634acd854",
+     "3139b64b6b404802",
+     "34a1560fcf99cc31",
+     "4cd0c41f6a84e496",
+     "579370b971430653",
+     "5b3c56df25bbf779",
+     "5be34af456e70762",
+     "60c37741dfc1b236",
+     "6d60af5df2ddd7c8",
+     "7fd2b688a5863689",
+     "8441ad358205ce60",
+     "8a33ff1cb87cfd04",
+     "9022ce6c2db38c62",
+     "a1251b92d00c35af",
+     "afbfefe045cf1358",
+     "b4fa46a1ae1a31f4",
+     "cf97d55fc5fd02c5",
+     "e073343419a542af",
+     "ede315ebefcd799d",
+     "f3672787311e3279",
+     "f76458beb4eb41ef",
+     "fdda6cc7aa3c1642"
+    ],
+    "48": [
+     "e0902b39e3bf14f0"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2f994e37d60196bf3f5309fcdb04f0bc14fb3377c423baf76c02611dc0a07816",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-flr",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1c6ffcb3b576d670",
+     "203cedfcf954de5a",
+     "2756f8ab47b942f1",
+     "2aed7b36d4b1fe64",
+     "329c74b40ff1a841",
+     "52ce17d26c6749d7",
+     "790acda07a320ed2",
+     "8fa901f7c10fd0f0",
+     "b555cdea2d14514e",
+     "c4646a83cc6b1f47",
+     "cc7cb0c463d1f81f",
+     "d9bd26f4d8c9059c"
+    ],
+    "24": [
+     "0e53eb296e197d7c",
+     "1c2f39c5497f261a",
+     "1fcbb07cb6703a20",
+     "284a2a5936908c5e",
+     "2c38bbb992622470",
+     "437b4d23bdfc41b6",
+     "533c3665030acc80",
+     "53d59a29b6391a78",
+     "70a1a658a282704e",
+     "76a403cf7d1b81e9",
+     "7f587afc2adf00eb",
+     "8401f48fbf56675b",
+     "89bc64003de2d821",
+     "8b2e8cdf974e7712",
+     "9e66b1e9b783fbd1",
+     "b562f3afafba0989",
+     "c71fa1c9bfb09f58",
+     "d67a23923095e2f0"
+    ],
+    "32": [
+     "065588bd6f97c158",
+     "2443e9af064d3afe",
+     "3f0be369eacf0351",
+     "509e0877071c4bd8",
+     "708db4fc1682ac71",
+     "a79435c585b20cdd",
+     "f1b26c85f8fab8c6",
+     "fd6920634aed1e57"
+    ],
+    "48": [
+     "022355c18b98e777",
+     "05d4752e78024861",
+     "325e6ab23a715d4c",
+     "40bb434701661935",
+     "4da18c6ec4c87841",
+     "77d405d32f5549d1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "283c61b8d461c83a89052a7d81da83f7f5eeb5d741ff2d3dc1cff2ebd704b4b0",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-dmy",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "24e6697b6a5eeea3",
+     "7ccb3fe90419702d",
+     "cd5cda360e37654f",
+     "cf7151c7f9eeff3b",
+     "cf7b64602500e994",
+     "f0e3c3ad8c9ee8d4"
+    ],
+    "24": [
+     "0107b1e447550d04",
+     "1407d2f24c22ccc6",
+     "1d9183ab03d92b3e",
+     "2319ae888b855e6f",
+     "2678bf665baf24fb",
+     "328a5c7c1d2c97d8",
+     "402c9581d336fc6b",
+     "4933dc6a9ecd500b",
+     "673ef1d6ca0c8c1c",
+     "78bc95a9a0d60644",
+     "8d1591dcba723cc2",
+     "c85775fac46cd786"
+    ],
+    "32": [
+     "5dd27144ff7f3b76",
+     "7c3833589d5c8947",
+     "9be893999dcfe382",
+     "cc464ee2bc1790b8"
+    ],
+    "48": [
+     "9832360c27f3cef7",
+     "a16d46d6c4091fca",
+     "e2697278602aa391"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1258cba24f4d7681994f04cdc2e47051b7f9e7d4e512e7f7c1df1476303f57a8",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-pod",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "09173addd8426eae",
+     "5541c4cb4cc1f582",
+     "dd8ae86bb8e917d7",
+     "e7dbf741ed2699e1"
+    ],
+    "24": [
+     "025407d5a5e9bd70",
+     "0ee300fb912dee91",
+     "1efbe04298b9ceeb",
+     "2022f9a4fd4579d2",
+     "2c8bce108cd43563",
+     "3d2324ac0df057cd",
+     "3eb3108d9a1695db",
+     "4e565bba9ee3388f",
+     "53d42d51e3efcbf7",
+     "68bfad96561f33b1",
+     "7ce669d2057f5a54",
+     "861f64ae87b11d17",
+     "8baf01e07e8bf7f8",
+     "94e3129fd63f14ee",
+     "9b66dd9c117a85e1",
+     "b247736381929f1f",
+     "b2c846452e9b75b2",
+     "b6ccfe93722dd5ca",
+     "bdaaab5e27874105",
+     "c155d7d2010dcc43",
+     "dded0101c0882a4c",
+     "de6de60f45b0c6f9",
+     "e98cb0c230a31b13",
+     "fe01f0fb76848c8a"
+    ],
+    "32": [
+     "2c6b01f62e476faa"
+    ],
+    "48": [
+     "58d6ce0f130d5cd6",
+     "5f8f5791e97d48bc",
+     "6b5a2b18f7992356",
+     "854d1543953a76bc",
+     "a667ecf72fec0e04",
+     "c774f9c3d343aca7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "18c0435f96526e86d954e5a6ef09fdfa6b74ad45bb72f773fbf39f818b09b7dd",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-rck",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1c0a6e1eab14c3f2",
+     "5ddd8578db515461",
+     "a256b736eacd7dd9",
+     "e684683fe084dab3"
+    ],
+    "24": [
+     "26a6e593a6babb3f",
+     "3c984f2448438da2",
+     "4f90eb1b0f361451",
+     "564c4d9b5c0cf32d",
+     "5697265fb82274cd",
+     "5f8ebc49defc2189",
+     "63a7c7caeddb7b8d",
+     "677bc06627253cbb",
+     "6aaaa97a66f0c5c9",
+     "6bb02f2bfb108d56",
+     "723442111e544ed7",
+     "7ac06667abd384a4",
+     "81909331281c1232",
+     "8ba8e486a7a51626",
+     "8d197f2307290518",
+     "8fda743ad63b62cc",
+     "a7e22e2c6b257863",
+     "bfb863e53978da33",
+     "d4064144927d8d64",
+     "d93a014c55bb7ebe",
+     "dcb6c912e47e78e4",
+     "e90d862433c62355",
+     "ebff8f20dad0a29b",
+     "ef6aef95c805c472"
+    ],
+    "32": [
+     "388fdf6e4d296f61"
+    ],
+    "48": [
+     "5d6a6ee9ee25ce2e",
+     "65f2ecfbcb50ae51",
+     "884f45a7ddbf83a5",
+     "c6adb8a6e3ff6348",
+     "d19d427ce84bd89b",
+     "d3c33ba7adefed94"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "13c37ed71d7545f72008e787601147d08ee17d4ec24eb39e8cac3e5da2a5ac5a",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-trp",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "3a4b3c76855c8ac9",
+     "3aad556708e878d2",
+     "6beed911e6ca4874",
+     "a4315512821fdd16",
+     "dcdcf21b83a146fe",
+     "e3a00a85b4989ace"
+    ],
+    "24": [
+     "0a19a7b1307a6103",
+     "1885d7d98d2e354c",
+     "233c1a2d309840fa",
+     "37156de332262764",
+     "6b03576252845759",
+     "72f6e8e3b3304a43",
+     "763d68277be6e1fa",
+     "7dda786eec82c96c",
+     "82bd7c8d766f9ed3",
+     "88511d29eb565387",
+     "a20664ebf5672637",
+     "b46378144df76ee0"
+    ],
+    "32": [
+     "1d2f261c3dd0de46",
+     "5505b5f936f6a592",
+     "7348d202d6f30c6a",
+     "9947dee6537ce535"
+    ],
+    "48": [
+     "4da07f820f0b5eee",
+     "6f4dd1539d132bad",
+     "ad5a53f0f7592a6e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4a853264f295d331a1578b106ea9fdcf99877ed938bacc62a5caafce1c79a455",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-bnr",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "11ac431f6c4dde08",
+     "5a145da66a70fb85",
+     "63acc6e23abccf44",
+     "88688df9c7584b28",
+     "911548955cea49cb",
+     "9422c62174944944",
+     "a8f1104c2a8a29c9",
+     "d24c7ae430316be2"
+    ],
+    "24": [
+     "08226bae9e8eb372",
+     "109e37665b169eb2",
+     "1cb5c3992a2fe21d",
+     "2d60b7dc8ad7e2db",
+     "2e4b6f511a67db3c",
+     "3a39295421dc1cd6",
+     "42ea516150fd0680",
+     "44a2f69770c04258",
+     "466d3718cda32f75",
+     "48915df7d4bf96bf",
+     "4963eed241196622",
+     "4a0ac0f0e6ab60a2",
+     "4b296aa2028ae0fb",
+     "580931ca132e9fbc",
+     "5bfefc9196f3121c",
+     "5e830b10ffa0dd53",
+     "65a42ece5644c0ba",
+     "67e849fa4d4a7a36",
+     "6b5a1f951e514a48",
+     "72ae97c24114c14f",
+     "8b3ada85410fdeb5",
+     "91aea2b1528e81b7",
+     "94a231a72bbaac94",
+     "990c76e9b4253237",
+     "9e8555378ac7b728",
+     "a66b9b60e7ba7fa1",
+     "ac0b374b3781301b",
+     "b2077c99a070ce88",
+     "b62fd03365187483",
+     "b74c0e39e1350ebb",
+     "bd258ae3e12eb5dd",
+     "bd9164325bc48c76",
+     "ced3a983e2ab56e5",
+     "ee75fe4c21c576c0",
+     "f57a4e3305b43928",
+     "fc3172c0843dcfa3"
+    ],
+    "32": [
+     "689f384f0a33888e",
+     "930cb6a0488757c9"
+    ],
+    "48": [
+     "022aef71152b0234",
+     "044b7dd0bb829c21",
+     "3aced3ecc27bd095",
+     "532fc5c3896b552a",
+     "5d2fb5d2adb4c659",
+     "601a52e07df780f1",
+     "7cdbd7c31140a218",
+     "ba8774fa2799606f",
+     "c9e25ff8f45a17de",
+     "da2dac56aa78c9d7",
+     "ebcf1441d35560f5",
+     "ffa0a230c93e4f1e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ec63742117f32ab45d161bd9248d627fae60697d950a854dffed61c03a808ee5",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-shd",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "334ff6a0ee3872a7",
+     "3ba5547ba13bbf67",
+     "6998cc81cd52fa46",
+     "703809f11c3f5923",
+     "ce143058a8b06dca",
+     "d06cc3423eb10467"
+    ],
+    "24": [
+     "152e1e64bd6c5844",
+     "41478dab765c1281",
+     "5ddb70a21ae3213e",
+     "6fe03b0b5f3eecbd",
+     "7bd5ded057a2b48f",
+     "90ae1c09b5f414f8",
+     "a768caae400e7d52",
+     "d0d1449f0ad79a88"
+    ],
+    "32": [
+     "183fbc40edf77174",
+     "3228e1302ca77031",
+     "7d881bc08e6f39e4",
+     "beabd8427586fe55",
+     "c7afa9b08c1d4be9",
+     "db513c166c733143"
+    ],
+    "48": [
+     "26ce6b34b3b2e3b5",
+     "c587194f7cadda73"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "208f99e520a3ab46ef40f1168d21c3abe1b975403e1be45ecdf9ef3285d313c7",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-blc",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2b2e66ff6c52bc0d",
+     "45799699b70403e8",
+     "4b92de659da21074",
+     "5461a92eaa2774ea",
+     "7b5ae9a753df8259",
+     "980e4cbd4a4eebbc",
+     "ac83ec1dc3ac790f",
+     "ee0871c04737b613"
+    ],
+    "24": [
+     "03abe80138d4db80",
+     "08a132cb0d43eb90",
+     "116424b1223e5624",
+     "15dbec753b5309fd",
+     "1bd2547b092357d0",
+     "2f63c7af338af673",
+     "35ed0096dce751f1",
+     "3f2a762630e9d0df",
+     "40485633c8f76ec1",
+     "4552c359798fe364",
+     "56d2e0280a1874fa",
+     "58d91845303ade55",
+     "5be547ccd773ef59",
+     "5e8f11548677cf5b",
+     "618f866c15af3eb5",
+     "6c4d566be1449049",
+     "6d5085b166213a5d",
+     "7c0850454117ea2e",
+     "7dc11ab7e30d3ed9",
+     "7fb33b87d9110304",
+     "8a44d84484c3d32d",
+     "8ee877022c65c540",
+     "9937f577ec2a6fc5",
+     "9afa15b6e8eb8114",
+     "a45a84685259362b",
+     "a590a4e7283162e4",
+     "a685bbcb2fb7b5d5",
+     "be522d3f98074389",
+     "c3f62e6952290cf9",
+     "c51b6397a18677fd",
+     "d0d147ba3841aca5",
+     "d2a5ddcb2cdc2fe5",
+     "e57daa78c48eda92",
+     "eb1a6f327a83d8d6",
+     "eb93721c9db4fb94",
+     "eedc63a6c0784845"
+    ],
+    "32": [
+     "31be8236cc97e644",
+     "4c37aba503288f12"
+    ],
+    "48": [
+     "59552cd413c14a65",
+     "67d01e384c16890c",
+     "6d2e57d5215ad23d",
+     "6fe1c50d1265aa72",
+     "81f3f5658d2e0a11",
+     "8baa68a0f82f7825",
+     "b7579cfb6bd60adc",
+     "bae29bea0d143c17",
+     "bd9b5339bb6b6fdd",
+     "beeaa1cafa0ee823",
+     "d6bf1ca02f4f20b3",
+     "e9788844ba6265e5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c3b874eadc72b28e6712ea2cae3acd15a64e5d34a4341e0819e78c94f75a5c88",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-brz",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4541a907c9d9d8d8",
+     "45c41ab7202bacee",
+     "88bc6420d06c4d5e",
+     "c2e16041a7229aba"
+    ],
+    "24": [
+     "0b3327cc5f236b5e",
+     "0d9fd885f1c2e6e3",
+     "0ebe5abc0e40d58a",
+     "223bd8ec18440c9f",
+     "50c008ae334eb865",
+     "531ff83d8021fd26",
+     "5eafda6a7fc5460f",
+     "6345fe061922818c",
+     "66261a35fb8195cc",
+     "68c73518e38f63a1",
+     "7ee8bd89effe6a49",
+     "a0cdeb15d0b16e3e",
+     "a1d1989d8f13a08b",
+     "a5bbb205db14d513",
+     "bcd0d547efbfea3e",
+     "d0808c1a61184726",
+     "d08fa1786899ebed",
+     "d0cb67db7931b7cf",
+     "de1f6ff4df22ec97",
+     "e473b22c1df62fcc",
+     "f38eab52659963e6",
+     "f946cc53adbd2325"
+    ],
+    "32": [
+     "45f768696fd59222"
+    ],
+    "48": [
+     "126b876999283414",
+     "8c56d53d18ceb0f9",
+     "97f0f9bd67448f6a",
+     "9cacd6cc94807956",
+     "bfcf81d2759f16c7",
+     "ebd19b7685ed0515"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3c60988cd86857717fee34c88e7214de319b7b0f226466d326175721bd74fba9",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-crst",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "62005798cd4ab9bd",
+     "b4aec2efe00d5c23",
+     "dc30d489cfd9acb3",
+     "e40a40f6ddfb249f"
+    ],
+    "24": [
+     "1d5cad44ba7cc608",
+     "216d217817fe0479",
+     "2f63fe1db50610d2",
+     "30d1ba4395a8112a",
+     "3e183fcc37a4e9e5",
+     "4408643c4e85f318",
+     "5c85074e48b74f12",
+     "6056e13fc5b79cbd",
+     "7aea891cfd2c0cad",
+     "7e7e3182bf06fb58",
+     "7f41e820efebca1a",
+     "8d9711cc1b4247ba",
+     "92bf8a2d4c5ef12e",
+     "971a0d02c88954c2",
+     "9b57febd6bb4015b",
+     "a8e875d06a976b79",
+     "acc832f43f31c22a",
+     "b0c2782c05643f54",
+     "b3a5592c9bcadbc1",
+     "c082eb89366a7598",
+     "c13544c3e737790a",
+     "c93fa6d859f9f4ee",
+     "d789f8eaca8c75f7",
+     "e30014d474e5067d"
+    ],
+    "32": [
+     "b4f64fc1faca2df9"
+    ],
+    "48": [
+     "1634767b35d8816a",
+     "2a7172c9ddd8d77e",
+     "9e0f4274d81aab4d",
+     "b9e2646ec3844912",
+     "f91b26cb538a0284",
+     "ffac0c00efcfd486"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9db220a1007c48729a8de803f5f167d0df66bbe6b6fce86a1e963502cddb1216",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-rng",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "19ea88b0f106fdbc",
+     "29729007e65bc01b",
+     "2c24054e96dac8c1",
+     "6f41fc3d71b808f8",
+     "86b430d5af9a8c4a",
+     "ad47eebf0bf71916",
+     "d1494f76aa672780",
+     "ef4570959eb8686b"
+    ],
+    "24": [
+     "0b0841c8eb88532b",
+     "0c854bf11e9d0cda",
+     "1c6115ff36fa9d3c",
+     "1e67fef173aee5b6",
+     "21a5f71ee5f75288",
+     "25b28ba955b2e40c",
+     "309d44d134ca8d25",
+     "31a366f8e45f3c0c",
+     "324bef8e39f25d2b",
+     "3c76e493ada97e42",
+     "49090d794a50c64b",
+     "55c90779f2a0d1d4",
+     "55f4d6ccb42d2fe5",
+     "5d4f224b0ad1320f",
+     "63def5ea90186e21",
+     "6b84cc64be695396",
+     "7b2d8415c67496c1",
+     "7cd16c7060a0ba86",
+     "8cb3b75b2522844d",
+     "8ef5aaed5caf5af6",
+     "92aca615e37a5490",
+     "97a9344dcf33f2fb",
+     "9ad57cc3c1497391",
+     "aae7de5447a1635a",
+     "b482cdf19d2540b8",
+     "b6806b6df1e64b49",
+     "bee24ca207f5c2c3",
+     "c8d4624012e85f56",
+     "cd93ed1a0b427532",
+     "d364ade51fb7767d",
+     "e6db66861655a0bf",
+     "e8c89f3c2a01f50e",
+     "f388c5dd15cd56dd",
+     "f6de32dadc2c6d9c"
+    ],
+    "32": [
+     "3f8f7795335240fa",
+     "40e0c6a77161afeb"
+    ],
+    "48": [
+     "230145e36628a264",
+     "38fc2398fc4e1e8f",
+     "3be2261c53370153",
+     "476b1370caa0f798",
+     "4cb7dc35f185d7d0",
+     "60cbdcc9090ee7f5",
+     "669c1384ba21cc99",
+     "6ad0f4d06b12d17c",
+     "7f6e5e55cc24acb2",
+     "abd67e021e662613",
+     "be54ad40e3b0b65e",
+     "c8e93a61f603f7eb"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b43a7c0e4d62e72aca178aedd045c9540c6f776b53ae63cbea1f6a2318cc44fe",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-dsk",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0ab88c8a84738c2d",
+     "10d30f4cff029489",
+     "1d7b4795fd427f2e",
+     "30e1d619862991d8",
+     "50a5651b9a6f3cfd",
+     "7b35ccac50d825f1",
+     "9554c19941703506",
+     "a694f53b5774b3d8",
+     "cc1f51645a554b3b",
+     "df6fc68f1591d460",
+     "e4e2d98fc4bb4266",
+     "f986bf73784e5fe4"
+    ],
+    "24": [
+     "0b3ce508dd4daf2c",
+     "2d12993b69c553c7",
+     "2d9c7c4d036b6736",
+     "3757a744c3d9b32a",
+     "46ae51f763cd8829",
+     "7168c63644dd4667",
+     "b2db3fc26870afa2",
+     "bad5cbdc8b55912a",
+     "bca7d1e42c9989e0",
+     "be51d464ed3e7449",
+     "bfc4faf74b90b2e9",
+     "d545e6e0c45d179e",
+     "d8ba4b1f552fc658",
+     "d92243fcc5ee3df6",
+     "e7b0cd5660ea1820",
+     "e7bbf2b1665f2cd0",
+     "f4eff327a9f52403",
+     "ff2eefb6d57e924e"
+    ],
+    "32": [
+     "00ee21dc7f4fde67",
+     "154159acfdeae2c0",
+     "1d221e59c8ffa438",
+     "34fa2bf4e1a166d0",
+     "35eac926662cdc7e",
+     "a24fb3abd3651a2a",
+     "b929aaa94920c3fa",
+     "dc5830be14c53604"
+    ],
+    "48": [
+     "0522f9f0f7f8ff67",
+     "0b6b5dbb4ab9b5c2",
+     "1681514e714937b8",
+     "30a9a35d00797eef",
+     "5e227d5a6dcba90e",
+     "e87ada702084a319"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "42642ed434a7ec2f1b204a97f1633d9ca52d9fb06de4211755d78dfb0b8a8ce1",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-dor",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "139ada136d89d6ce",
+     "1b6dce80054d630c",
+     "50096ff27680c61f",
+     "58fff6a16042dbeb",
+     "88e00c37df861c51",
+     "98335c2d5efd2fe8",
+     "eddf5c7dec536d1e",
+     "fb8bcc6c5dbd483d",
+     "fd74841d3a5c2306"
+    ],
+    "24": [
+     "283e705ff07fdca8",
+     "66b3d1a86a79e2ab",
+     "6f81fde25cbd2f34",
+     "c828100a1e757638"
+    ],
+    "32": [
+     "01a91733440afb79",
+     "1409aec49de80790",
+     "16d00f6035dca0bf",
+     "2a6e50b047a3d4a6",
+     "2f5f4b67f88a4d2b",
+     "3094054aae661a8e",
+     "3c946b23fbc30abe",
+     "4d6b9e9bb72a94b2",
+     "5b495ee2e10521f7",
+     "71730a2fc2270b19",
+     "820803b52c739f8f",
+     "8321173e828fe6e3",
+     "898fc63b73ec639b",
+     "8bf8c3256c63a77b",
+     "95547f37731decb6",
+     "9e19c4ce25613aed",
+     "af83502afd24b218",
+     "b9ed729b5c2cbe6b",
+     "cef959c9002cf7d4",
+     "d46a0dbb86b56e04",
+     "d4842cab3fb41fa9",
+     "de5f41cd6111c8e2",
+     "f50a12d7cd970232",
+     "fe057379400255eb"
+    ],
+    "48": [
+     "5af9fb6674604dc6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b2321bd3b8c6a1920c4bc250ec53e6498840de6c075e6053039dbdaea93686ef",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-crt",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "39db3ff8bca14963",
+     "558a35d1e9724317",
+     "75dcf4168895cab7",
+     "780de9ede913688d",
+     "9b54f6a30a01b20a",
+     "a8ea617ce892a40f"
+    ],
+    "24": [
+     "387ab5a9ad8ef1b2",
+     "49deac9ab25221e6",
+     "58446b1a50a1c9c4",
+     "7a74a8cba8ae05c7",
+     "cfa06e826a2251c0",
+     "f9912fdfb2088cbb",
+     "fb02920bfb5b2bd4",
+     "fe4a23510c7910df"
+    ],
+    "32": [
+     "1845049c691324e3",
+     "3f7dc6d5c0a0abaa",
+     "83bbe8c6d56fc4f6",
+     "acea05e724e9acef",
+     "bb8df866cfd813b3",
+     "c8d6ec42c50a1bab"
+    ],
+    "48": [
+     "38b1db1ee98593c7",
+     "3d5a5a6779ba148d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f656cd8b8ee75341bcf55b0ce06d0b3c9d3030030f4a8129ff18a848ea2c6487",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-pil",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "28fb48b3a24d032e",
+     "37d7bb2c199f9950",
+     "5fb31d6a673a343c",
+     "88030242deea95ca",
+     "c360c888a3b52fa1",
+     "c6d9338f59a47419"
+    ],
+    "24": [
+     "1f31fa31167b8f4d",
+     "26dc1cde7d341ac9",
+     "3d609b97aa103320",
+     "84ed99f9f561c8ea",
+     "96972d5bc715371e",
+     "9904726222186b71",
+     "aaa6027d489f9d05",
+     "d395c433faaf681c"
+    ],
+    "32": [
+     "5cc60b3be02407cb",
+     "71ad80de8b550995",
+     "a0ac7c877d256071",
+     "adc418856a8744ed",
+     "d8aca50462043b74",
+     "dd16429da49ed021"
+    ],
+    "48": [
+     "71a46264fb021edc",
+     "c8570a5ceb00e9d7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "30b0aed41f4011c393396720b4c06270730b661904f5cf32646e5a2067bb8dc7",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-saf",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0ff22d995e23072e",
+     "4365696961f98d1a",
+     "654b38dbeb0b2a24",
+     "975aa073e828b149",
+     "cbb2fdfa032cf97e",
+     "eb94b64cbdb93227"
+    ],
+    "24": [
+     "4d10c5cc154f9662",
+     "500ba49de10c141f",
+     "5697e5eca676e049",
+     "6d4b7313e3913a68",
+     "855dcd6e7c172ee1",
+     "9a4c3376d9859204",
+     "b5702a55965c3703",
+     "b7cadc7a152b7310",
+     "ccd9949ee68ed449",
+     "d0b08f9a0d780ef4",
+     "d4caa25fd0969716",
+     "e4c844c8582898d0"
+    ],
+    "32": [
+     "131ff36370ed5105",
+     "3b6dc9a39380d31f",
+     "7e15bf5c62ac3fd8",
+     "f59ab6af2831738c"
+    ],
+    "48": [
+     "5f579b0dc01c155f",
+     "b54af70168702869",
+     "fde1b14cb7880ce8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6dba285bbdd2612f714b25f9b0896a7d9ac22a9dd12c7a6e34267daeba12f40c",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-scl",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "13b6e3699920bf89",
+     "1d2fa35118603446",
+     "c8307e2c7a6bf930",
+     "da502ce07e4e8534"
+    ],
+    "24": [
+     "01a0db6be41a7a56",
+     "0d5bca42597db6e6",
+     "1883a6d14893e35c",
+     "28e543528b747886",
+     "35b155349060dcd9",
+     "4b322eae19e13481",
+     "502b4c7330578977",
+     "6220762683af8416",
+     "68595f7215f74f40",
+     "6d69fec4865bf5a8",
+     "6fb835de307f2391",
+     "76b7ed7ffc01fc82",
+     "850e63a91551e4ac",
+     "8ad228487801b717",
+     "957f251b8c8e2987",
+     "97c394fa68c94a76",
+     "981cd3206a84c100",
+     "9daebdd285b28efc",
+     "a1d568d28ebe7473",
+     "a2850ee8affacd92",
+     "ab5d0c5619ca179b",
+     "e0f2112396bacb3a",
+     "e700616e2ee6def1"
+    ],
+    "32": [
+     "f0857ad36090a8f7"
+    ],
+    "48": [
+     "290e094683f9b583",
+     "6dc9c89c2eaa50fe",
+     "af0f2970bb078fed",
+     "ba97e1cfd8fb25f6",
+     "c98a7f5bd1938f89",
+     "ef7e2028bfc4c58e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "fb504c645f0153c4ce62552e5720bd5ca1ba3ad2cec152361c99aef0a1e69917",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-chd",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "3b8790274c50f6bc",
+     "4d317d5df4914ee3",
+     "715e5c8013e9b193",
+     "71d8fe6cb16c082a",
+     "988feac6f052db07",
+     "d3b85d57bc5026a5",
+     "db3bb886c69e93f8",
+     "ed2ab67fff42c7a4"
+    ],
+    "24": [
+     "01bd37dbd838e000",
+     "085b817d92f50cce",
+     "18e0affc71db3e7b",
+     "2457986d37b174c6",
+     "247fa63b07e76e2a",
+     "42d8d08b758a5c95",
+     "46a4febdb286290d",
+     "46f2a157bf692423",
+     "4af658ae01df3394",
+     "4d7eafedd4887310",
+     "55cc57ca86da1f44",
+     "5b0cd49372ace00d",
+     "5c73cf2af0bd8a43",
+     "67f259ca986e9acb",
+     "730349974326a296",
+     "787dfa593a832d86",
+     "7cc61ff44add7790",
+     "8581f481ffffe9be",
+     "8a9821fb4bf956ef",
+     "92bf70fe9716f6b3",
+     "93f57a27c71d23b9",
+     "95450c5fbbadef0c",
+     "9f859ddc853c6c28",
+     "a53b5b8836bdcc8a",
+     "b237579ac6ed6a1d",
+     "bf0a4610638d0022",
+     "c42b2b596ba91b29",
+     "c7436af002179b5e",
+     "cb6b941d80724919",
+     "ce1577863d310fcf",
+     "dd8bc5b8f3360b2d",
+     "de42a6651e3813a9",
+     "dea055fc2617d95b",
+     "e812dcdd92debf9e",
+     "e82bfc8e6fc139e9",
+     "f136b470f64a8c61"
+    ],
+    "32": [
+     "1f382ceb14f6af88",
+     "f45e5a67bd467dd4"
+    ],
+    "48": [
+     "0d73f0f8a55093aa",
+     "3b7b47eee0cd6924",
+     "4f94bd8ac203bf6d",
+     "6d6be7d08666d88d",
+     "851fb35609b5deec",
+     "8a6e4bfc69119622",
+     "a9b98a1214fba405",
+     "c04859af9bb71784",
+     "c137ec3190e6622d",
+     "e9b0a948042c86d5",
+     "ebbca7d10faeb0e5",
+     "f468f009e0d3e64d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2e7512c71fbddae24d05ce07c6d2737cd9403f50663fa8c31eae4e2a1eb0f5ba",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-bnc",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "019dc4976b3b86e9",
+     "1653af349e95f073",
+     "2346b7334e237da5",
+     "a6eebab81e665989",
+     "cd190da54a3b19a4",
+     "f4bac2d42f027acf"
+    ],
+    "24": [
+     "166e305fa4f97eaa",
+     "4c85236d7ce399b4",
+     "75fe7fbd62fccfe4",
+     "8bedcdda2c43957e",
+     "bf31c65a7189ac6f",
+     "c077bf79e3687cfd"
+    ],
+    "32": [
+     "11a532de7d4dc3ce",
+     "1c1e49fd9da9c5e8",
+     "4614ba0fa6580489",
+     "49a33552afab0812",
+     "6030c24fef4c3980",
+     "89488452cc4ba379"
+    ],
+    "48": [
+     "0a6bec5a65dc370a",
+     "b1d58a04720899f8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "34743b6a6a3157e39a8ebd1ab5dd28e109a0594e26ea196e0f789e629189e09a",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-key",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "aa9be1781d9221a9",
+     "c1b1f06e98cb52f4",
+     "e872a91af7a69605",
+     "eebefd706da44b39"
+    ],
+    "24": [
+     "05162965a4919c1d",
+     "16542345dcdebbf6",
+     "20d06d93a8ebf290",
+     "31a1b9080e615eca",
+     "3468b00bf8badefc",
+     "3db551da1f96d0e6",
+     "3e15a7ed8bab5ea1",
+     "45ef491ca09156f2",
+     "479d22b09f2f48c9",
+     "581283bd7b794232",
+     "63889f85f43f54aa",
+     "6f39c5ce5bddb36e",
+     "76ce48300f50b3eb",
+     "9075048aa31974e5",
+     "a0a87ea405c17e9a",
+     "cbfbd308038cfd42",
+     "cf502eb4067ee757",
+     "cfcd04da10db9df7",
+     "d89065601bcab004",
+     "da237a7eef6075bf",
+     "dc2ee2d3c5b7041a",
+     "de89cb463c128126",
+     "e468d602b025d74b",
+     "f9f85fd307c377e1"
+    ],
+    "32": [
+     "8bfd311bc140aab7"
+    ],
+    "48": [
+     "18fb7e6496bc75bd",
+     "471b86936561820f",
+     "76a8562277fef79e",
+     "7bb94ccce5b5122f",
+     "c9ad7c8e1e4cdd47",
+     "e4cc301a17c5df36"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4cb24645126dca31c1b45a97271b8e7706aabddc43f10ae712fa9bcd3a284b6e",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-mos",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "01307c6617f753b4",
+     "23cae27d02f8e647",
+     "3e35adaaee80185e",
+     "551b9de6ff5920dc",
+     "68f9f5066ce1de6b",
+     "704256559d58275f",
+     "94f5616e4d108b5f",
+     "d4ace4c584e60f2d",
+     "fc06e0233bfd7bb9"
+    ],
+    "24": [
+     "4ffdfb5ad0f0d324",
+     "71b0191ab4d3d087",
+     "d58413a8a4792f80",
+     "f6d30cbdcc439bf0"
+    ],
+    "32": [
+     "019f464bae34a56c",
+     "04c5cad005cf74b6",
+     "08cee915a90ddd6d",
+     "18ca464e06b60047",
+     "1a429bd50c5c9e44",
+     "1b5dcb3e1cc0daa7",
+     "238a1b114c41bca6",
+     "2a996f7efc11d737",
+     "3513ecb70ce204f2",
+     "58ad8d06f05237d5",
+     "5931f7ec31991a72",
+     "632f8e9060e7d327",
+     "6d100a1d9a3add11",
+     "708be1a7f975413b",
+     "7207064616b0be39",
+     "74f0fbcc89a8c47e",
+     "7e83aebb4f5c56e8",
+     "8368cf431c5dd4b6",
+     "896b6065f7b930d6",
+     "8dfe13656e5db6ec",
+     "99d12f10b7787372",
+     "b6cfb5724bc021cc",
+     "ee9c1bd0f583b3b1",
+     "f779470cc326a39d"
+    ],
+    "48": [
+     "0c1fdf9139c2894c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a0642e5a04a9ae3fed1bd416951e18c8c37ef49ab3665d83fc29bf8f66b7ea01",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-fpl",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "09e3cf073131fcc8",
+     "0aed64feb0fefc8d",
+     "11a13358a949a1ec",
+     "2289b26cb9027f39",
+     "303e2c6306bcc84a",
+     "3fea9b8f52ca3487",
+     "58cc713e22a178a7",
+     "94f8429e5e30b6af",
+     "aa5c2354a4cfe97c",
+     "b67c77ac2db8d4ec",
+     "e7afe6fbddfb6afe",
+     "f36ba1a923d46dd2"
+    ],
+    "24": [
+     "10e071e8e774e3ae",
+     "19ddf8048d4dc62e",
+     "1c0943c651c055bf",
+     "1dec15d64c76d402",
+     "3d890ea81d0fee0b",
+     "456e053b693a619c",
+     "4fd4309f6788fd51",
+     "66a49d3c24781c87",
+     "691a1d598b080556",
+     "79150d11b41667c4",
+     "8765ad470b4f8470",
+     "8c5c73f2394bdbf0",
+     "a0c7b2af139f2e6f",
+     "be731d5957d7aa54",
+     "ca81717835988413",
+     "e93222f4a36ff8e3",
+     "f6e8e7472bdd2c18",
+     "fb4b284f174ca2b4"
+    ],
+    "32": [
+     "219d9508e8aa3ae0",
+     "37b23ab51876ae76",
+     "5d9725ebf948330b",
+     "66653c5f78e876f4",
+     "6ccd996756169077",
+     "7421c78377643157",
+     "d5d5e72393e63131",
+     "f794ee6e1f35c26e"
+    ],
+    "48": [
+     "2b6bb3c00a3bc195",
+     "2cfd80b24252f590",
+     "aea232eb9c52b238",
+     "c413b4200818bc86",
+     "caa04de0f14bf0a1",
+     "e8003aa32922208e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0724162a8c6493f72ebf0792859954b263a684f8053f863bec208210acf300dc",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-sof",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2c05ba3b5727aac0",
+     "5b225a260163a218",
+     "8c69c745cb7ff692",
+     "a5ddcedfd6692747",
+     "e0bf856bdbc7c701",
+     "fb8aec2eadf1ef07"
+    ],
+    "24": [
+     "532836e3e1aa41b0",
+     "99b1341dd04011f3",
+     "bf84f68f0237dc69",
+     "c02016675a1092a1",
+     "c78ab31e6d54fe6b",
+     "edff8c8287a347eb",
+     "f41eacda33ce40de",
+     "fd3ceaa2c7e0e963"
+    ],
+    "32": [
+     "193ccbdf7c84e4f5",
+     "37654da8159597d5",
+     "525592998dd477cd",
+     "5d6d6e60c9744558",
+     "b769b5d2f1e7611c",
+     "f799a16cbf20d792"
+    ],
+    "48": [
+     "249c16ac3156a83d",
+     "9de06609a8bf54b0"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a5add46d72ed58fbd45ef3435676439e731711a939711692ea759b41a7e14af4",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-chs",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2f3809f3cc961c7b",
+     "6f963f5a01243c12",
+     "8cc901261ce68383",
+     "f50d8c5ddcd0d367"
+    ],
+    "24": [
+     "25839d085908fd7b",
+     "29737b97ab886317",
+     "346f97e547fda424",
+     "3d4c0b934db2e570",
+     "499994d0516597e9",
+     "53e6f4934bc6373e",
+     "63f6180835bdbc41",
+     "6bc01c133d9d812f",
+     "8387538c3adb4041",
+     "86c943cf5d4acd17",
+     "95b002b1752ea5c3",
+     "a336cb6ba22bdbb5",
+     "aa6d73968b9b8d7d",
+     "ad028bd7e273e1ae",
+     "b109eef6274caf05",
+     "b71184272208ae0d",
+     "b7fb3e510d3ba50d",
+     "c9da6e03c7cc8925",
+     "cd7b32a65701f48f",
+     "e455776f1ef45123",
+     "e627eb142d408af0",
+     "edd16307772d3660",
+     "edfb58d78a80f9fe",
+     "f5146c00dc959939"
+    ],
+    "32": [
+     "451021a5407d0632"
+    ],
+    "48": [
+     "200975524c161cb0",
+     "2c0272ac020ebf14",
+     "45ba2b97becab9a2",
+     "885fe175a0892721",
+     "8a40b5fbd181cd07",
+     "bca9912663dc1316"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4c2cbf7bf294ee88888c3e8cf02b66aec3807507a2112f03cbe216ea73bf38f8",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-chr",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "10c10e5402ace2ed",
+     "459aa55a151140e1",
+     "62b28b7cb666b630",
+     "6b300d5ec2a3b4d2"
+    ],
+    "24": [
+     "00d83325ae7c21c6",
+     "13e341233c28fb23",
+     "19fe9b2cfe9cb3f4",
+     "350e59f9fcc37ff4",
+     "41936b4207aa7f10",
+     "5e1859bab3ab51d0",
+     "610359c0033a8150",
+     "6532b092a0d82a66",
+     "66ffaeb9e7294e3b",
+     "673cbdda28a1860f",
+     "6aac3d1063e8ccc8",
+     "6b480432706cdab5",
+     "8a5b92723f415b82",
+     "8f86095cfdae8b83",
+     "8fca9eea42715983",
+     "93a33c1058ccf1f5",
+     "95fed790d9ff54e7",
+     "a37c54b4f99f2df1",
+     "a78d005ecffa3051",
+     "bf6e68a3fc3a6a1a",
+     "f88a657517539573",
+     "fe577abf17bd62bb",
+     "ff80ebc8ca815510"
+    ],
+    "32": [
+     "be5251cf93cbc3fe"
+    ],
+    "48": [
+     "1268414940c1ce98",
+     "51c55dce09e476dc",
+     "ae298ab620623f44",
+     "c4d3fce6283c9334",
+     "cb76a083cd023b89",
+     "d120b63cfe5ade5f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "cb2c3717a6ff75a82f1ac74eecd37b35c83b396bccb234c9b655812e05bb5b18",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-tbl",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "511563883b89284c",
+     "5520d7886e015135",
+     "7f9ef73504dd2408",
+     "84558c6777f49408",
+     "a52ee60956ad9c7d",
+     "d8f80e94d0228e68"
+    ],
+    "24": [
+     "0affbe88bac36c01",
+     "3d07f5efc3a87e50",
+     "685219840c96aeb1",
+     "96618aabc68cbcd4",
+     "a44289ea03c64498",
+     "c82de9340da668fc",
+     "cbc8ad1b9aff694c",
+     "fa12e839c18c0a15"
+    ],
+    "32": [
+     "18de72516fd6e4cc",
+     "1c33881c607d1ada",
+     "3f6b1957545af6a1",
+     "8817c5aa0b83c539",
+     "b2dc7b7d2978563d",
+     "d6d238180ea6c680"
+    ],
+    "48": [
+     "03cb48c210e9bc08",
+     "7290ac0a58241d1c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2fa526608f45c31e55f02bb3c098a0f8e4c7e2092c7288dd88516353c6a9384b",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-prt",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0fc25f0b2b44807f",
+     "1258c4c016541279",
+     "32f8d74385effa26",
+     "61785a1fff0c698c",
+     "b06e3c944dfc42aa",
+     "cee67b4f80b46f81"
+    ],
+    "24": [
+     "1024215b8e508226",
+     "11fa706cbff64d33",
+     "210901ff95721758",
+     "49831ec435720069",
+     "4afda95c89e0c170",
+     "738f9be72a6df643",
+     "cfbc59202edcd3ec",
+     "d94aa1bf2ad71d2f",
+     "e2490b6f39a65015",
+     "e3471cab2c9006b8",
+     "eb3f3a79b22032dd",
+     "fb7eb41e641a41cd"
+    ],
+    "32": [
+     "4a30d9cc63f3e085",
+     "d62763ecf8b0afd0",
+     "fd1e31466b347315",
+     "fe2b2da9323e457d"
+    ],
+    "48": [
+     "611d2381ed068e53",
+     "8343eb743e594191",
+     "9edf3c0ccd8b732d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9f0c8c5b7e5ccd0ff9cea6aadd1c5fb39ca47171faf63be939f20656bcaae84d",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-trp",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0cfccddd7a115f82",
+     "310aae3c1447aa54",
+     "65449eda15270658",
+     "6983503afe7c34b8",
+     "6ad1ac587c98e56b",
+     "92c4315be1372f0d",
+     "b70f50922737e308",
+     "c62791190acc1e38",
+     "e4623c709771f0dd"
+    ],
+    "24": [
+     "715e6558ff3b2b2f",
+     "8a9109a5d54efb03",
+     "94a3d937b4492ea0",
+     "ee92b15389750b37"
+    ],
+    "32": [
+     "025565f0fb9fe307",
+     "1625ab6f4cb596f6",
+     "21413a898b148b11",
+     "23e91c57ff10bcdb",
+     "3ef7ebdd1d10adea",
+     "3f0a89b62280cdf6",
+     "3fd98135e47d6c80",
+     "48857cd059284764",
+     "641b5b9cdffa3de5",
+     "7e56827befa91fbc",
+     "8fac03fbfdbc706e",
+     "a1c8fc2f777f5b93",
+     "a31df57a16406df3",
+     "aab4c2489ddcfa56",
+     "abe3d0bff0fdfe6a",
+     "ba23990d80b2eaae",
+     "c14fae04678693c5",
+     "c6e5277726fa5f89",
+     "ddc76a7c56b1972b",
+     "e22eb5cc76b6aefd",
+     "e315c9c1391a7bd1",
+     "e98a4eaaaa1134df",
+     "ed788bc37308ce4a",
+     "fdc83ef0c2c7d7a6"
+    ],
+    "48": [
+     "de208c2240bfb378"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e31960e10788bf0e94797e290a59513dabbf7639c7cb29374bb9ab612f55a577",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-bnt",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "09016fe7069d0727",
+     "550acaa44406a6ca",
+     "6efbf3538bf6885d",
+     "e2a24ccfe9434949"
+    ],
+    "24": [
+     "0f47583e5372ef36",
+     "1f4e1fb058283411",
+     "2da2b22ea464a57e",
+     "2fb3a5ebbf959f62",
+     "38c1dedf284ee495",
+     "3be46c667b994a46",
+     "43926ad2cb720d03",
+     "47db336e8d7eb564",
+     "4e1b8ee9ce3af473",
+     "5b63d18f14dabeec",
+     "649bbd268e2675a8",
+     "661df507b75ce040",
+     "692fc5e567f2dd07",
+     "8258818b7912a473",
+     "89d3efa73cb3cbd7",
+     "92d0a7d263e671ae",
+     "95b28c559c053d17",
+     "b72cfc0dc1da5459",
+     "cf1bc420b98f2724",
+     "d5c488072592a9fc",
+     "d7eaf62e393218f0",
+     "e0d1b71a7dbb514c",
+     "e7b20ff59ca8c3ba",
+     "ec30ac1d1950ad18"
+    ],
+    "32": [
+     "aae6aced725bb35e"
+    ],
+    "48": [
+     "2c5e8f47b77d64e5",
+     "917ee83356fe79eb",
+     "a43b749d1db7b50d",
+     "e533d9433d36a7ab",
+     "f02a63f7931008e8",
+     "ff4e0430bc2f37ef"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ec4d18e9582022bb9abdedc1712754450b1a44bb5c5ad425abcc05027f36939c",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-owl",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1a76d6a5cf21274b",
+     "4c5ba5fd16c15e3b",
+     "94e79baf7d755fbe",
+     "a7ba971a2c9e3484",
+     "d1e41cdd251fa6bd",
+     "e51b5f333d071588"
+    ],
+    "24": [
+     "085b817d92f50cce",
+     "1bba4ab1d305c179",
+     "4201cb345b399152",
+     "509517a229ea7c6e",
+     "60ef13d27ab5bddc",
+     "6181faf31bd15e74",
+     "918bcbfdcf9ebd86",
+     "c774f1b13beb3194",
+     "d4168b80f6516171",
+     "e4e62bce01c51cda",
+     "ea01daa763f999ea",
+     "fb31d88425668ea4"
+    ],
+    "32": [
+     "2258bcbf1903b86e",
+     "adfc6b7c6a181c38",
+     "d5da22b1adb42ecf",
+     "f1876355a4e2d560"
+    ],
+    "48": [
+     "621c4eef8cf46adb",
+     "7a4696aa07c25327",
+     "afdb80470f68632a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3c015a36e852c2b6cb7a55a57a4f43df591d8d5599d11335f86fa8e85645e48b",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-rug",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0628808ad1faa256",
+     "1e80bd1b4f1dcc3d",
+     "3a793130ca09e7c9",
+     "6daba9bed3262eb5",
+     "74ddb0a1621c82a2",
+     "97f27fb01a4476cd",
+     "987c1ef3fb57319e",
+     "9e5f8d2bca6d7ba5",
+     "b8603262ba388fc2",
+     "cea42f146adcfbe8",
+     "e9b3227de28175fd",
+     "ffec7149565967c7"
+    ],
+    "24": [
+     "17260d3ac8d071a6",
+     "1aa26425f437f3af",
+     "21e768adb50c0423",
+     "24a4eabf567b8904",
+     "2f9f0e56eff8a0d6",
+     "3abf474f171f1a6c",
+     "42504c3a8e1eaab1",
+     "57ef61edafcf24e8",
+     "6a5a8a7b4e61c0bb",
+     "74fcf95fb502bf16",
+     "7a393f7925089bd8",
+     "8379d58ddcfb84fa",
+     "916827519539f37d",
+     "cf7a22290763c939",
+     "d3f911565840397f",
+     "f2b60af3b9fc44c9",
+     "fb043a38b496a576",
+     "ff2b7f583567b23a"
+    ],
+    "32": [
+     "113bbd2c8e206d6f",
+     "27fc0ce0b83cfcb9",
+     "5a62e36f05ef945f",
+     "7005d29c32fdb2d6",
+     "806aa4e4eb43673d",
+     "90cbd1952954a62d",
+     "a5c7f582614dde61",
+     "e0315648569fe404"
+    ],
+    "48": [
+     "20cfde1699bed60c",
+     "3529e041f9a6e993",
+     "4512976ecd0563e7",
+     "56d48c1415a51ff2",
+     "91ed6be6efbcd616",
+     "f6714180d9982320"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b4d3e6c8f70496dc8978cfb262090afa52805bb85df8486fd1929a18d17c523f",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-stl",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1e86e792aa994164",
+     "2ae69cbee7bcef3e",
+     "38fd5b1531dfa3fb",
+     "54efa480af26c1df",
+     "d675cf0d622a23fd",
+     "ea4ed74efdcd60ad",
+     "f1fdab33d2b68f45",
+     "f5dd8c72bbd3af61",
+     "f83762ad76ef5765"
+    ],
+    "24": [
+     "2b9b4529faea8eda",
+     "4fa69fbaff5e47ec",
+     "655c878097dd3d8a",
+     "af7e8df7e76d724b"
+    ],
+    "32": [
+     "05a35bb46adeaf40",
+     "0bc9b18b8fea3a2d",
+     "0e479eef2b785d04",
+     "0f1d802464faebbb",
+     "131ade8340a4aec0",
+     "131e682c8390b14c",
+     "1ad56f17e050f4e6",
+     "20d399b09563de49",
+     "2ee3aa07dd9da45c",
+     "3829f33b6cbc4f79",
+     "44701b04c45e2138",
+     "489b691e8c9cdb60",
+     "4fa6f6dc1ec7805f",
+     "5097a072b50604a2",
+     "58a211c3877d3375",
+     "72bb656d451bcc28",
+     "810ba7b9c52efe1f",
+     "831c6ec25f667d3c",
+     "8eeed393efe2d5ec",
+     "a07b01ea2229ecf9",
+     "a5911cfe54367e14",
+     "a836afbea9cc07d6",
+     "b88d5c0502b9c0ab",
+     "f6afa3aced34bb6e"
+    ],
+    "48": [
+     "e0f32ca94fdad8dc"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2f1549730f175903455a4b02ad8f91f21d2c88409a0593a5ef703b8d1e7926d6",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-cld",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1b586ddd6b8f8c1d",
+     "270ec2668dc1f32b",
+     "5b60952255a595da",
+     "9ab9d9b7f1483601"
+    ],
+    "24": [
+     "040318b7f132e4f6",
+     "0a38548f1a2bb7ec",
+     "0c6e537dbe3adc8b",
+     "0e06b977dae5fa26",
+     "0f063465099cfd7e",
+     "1286510cf48f5d08",
+     "223d955e7932ab44",
+     "2d4a79bdab022f13",
+     "364a6aa56bba07d0",
+     "40188202c3d93853",
+     "42f3b5e79cd21797",
+     "43b2e95677e80c4e",
+     "565f945ecd60cba1",
+     "5f1ddc0c3cb7e0c8",
+     "768599a7a08b1442",
+     "880561935a2f1004",
+     "88e0c8ac845ec379",
+     "8d629f41fbfc13c6",
+     "92d4fea11e0c9a8b",
+     "b801697ccd02d0d5",
+     "c0b7387e44204659",
+     "cb2619d765116f33",
+     "cf4e89a5324b76b3"
+    ],
+    "32": [
+     "77c0a1d2fd9d3714"
+    ],
+    "48": [
+     "1a8a324f3c0d167e",
+     "230af93205ba8279",
+     "37bd367cd817f7a3",
+     "688ae8a59304fefe",
+     "b7b317b2f1e9ef14",
+     "ba6e884612d69275"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "37a0986bc2de2bb794bec49d477e5e0cbfb6ebd957dc7f5ae90b0daae99d63f9",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-cab",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "150c774064f8f020",
+     "16bed2ffafbbf6ca",
+     "2f2dbb77b88cb59a",
+     "3d464018b12db8c5",
+     "3d678108470490d0",
+     "441e591d94076fc4",
+     "5bbd5ff1b5c68238",
+     "76719390b94da1aa",
+     "f1ac7737c6f126d2"
+    ],
+    "24": [
+     "14982a7ea26f49b5",
+     "6abab08d4dd92d17",
+     "6fa4d9132617e867",
+     "90defa0218319d41"
+    ],
+    "32": [
+     "008a4f1332d7960f",
+     "03a67c2f6b2cc208",
+     "1dd57d8d92dbd851",
+     "37599e855dfefa3d",
+     "387ed61ad1d9b852",
+     "3d23d3596dd47ab0",
+     "50f22587bbced3d8",
+     "5da3850a76c40c89",
+     "6729240ba2d13ba2",
+     "71579f820a7d9dad",
+     "7a31f43682a8353f",
+     "7ba20b4cc40a77b5",
+     "839140523a07996a",
+     "8f793d13dcf3b454",
+     "a9a60bf4fd4755b9",
+     "ba372b332e6b0f73",
+     "cba46e8fe34ac784",
+     "cfd3efa997e6543f",
+     "dd99f0437c6db8cb",
+     "e09a06f1c93d82d2",
+     "e42bd8804ca954da",
+     "ed194e9f9da87689",
+     "ee2d2a327f499b0a",
+     "fcc87664f5724382"
+    ],
+    "48": [
+     "0b85e724d7c2178a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c56a423de01d489e96a7c805285cb98619e63ccfba68b7bb7a3947141438758e",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-tbl",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1b93a9e652e57a79",
+     "30a24abfdb1b9ad5",
+     "4b1b627a6d69f996",
+     "5530fb8d14159bfc",
+     "66092203f4741641",
+     "7d139c285c08e87c",
+     "a8ee7959e70ce482",
+     "d7e2f46ae0660ba9"
+    ],
+    "24": [
+     "06279617fbaa8c65",
+     "072b7d0d057d3b04",
+     "0a10279ae35efe1d",
+     "10675081420efc77",
+     "1e261729552dacea",
+     "21c0cda10dcdb4ff",
+     "23c14f3223bfe4f1",
+     "24c19b3c33071a04",
+     "2ffad793491922fd",
+     "3678884ab7e2e777",
+     "421c91c5ecf7ccb6",
+     "4a96b70cf19d5e62",
+     "50d6a11aa2db9744",
+     "5203ae16b85f7a0a",
+     "56745aff3d099ffc",
+     "5863a0387ad3bb2c",
+     "6607dfcd4a345d5a",
+     "6bb3fbdd5e95333f",
+     "71b34b2e62888268",
+     "77020d95955bd3c2",
+     "7fff12c13625c5d9",
+     "86f21e622a3fb03b",
+     "884eef36ffa0ddb0",
+     "91d0a45671472bd4",
+     "96d403266a27abcd",
+     "b39e7698e8c3b11c",
+     "c326a263bd7e376c",
+     "c65e726bc9cc972f",
+     "cdc9bfe3688bde21",
+     "d9fd339a27b41bdd",
+     "e40efbe6b66ed703",
+     "ecc86ff135091c3a",
+     "f7535fea8740e000",
+     "f758d298b8694c5f"
+    ],
+    "32": [
+     "8c3dd39fcf2fce93",
+     "c45399c4abcac6d7"
+    ],
+    "48": [
+     "073cf3cb5302d00f",
+     "54392ff2795e397e",
+     "5d4629a0938b824c",
+     "70af7525aebab6bd",
+     "b0d6dd75e5a0304b",
+     "d1e76bac5d7a4663",
+     "ec219670dd4a63da",
+     "ecff861dbaabb796",
+     "f74572e67ddebf17",
+     "fc6456ea6d02cb82",
+     "fdbeea607ae918a5",
+     "ff4dbabbe24cbc18"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c4659e169f138d460d34557c033bdc20643e446305c125ea0beb065d9f81d345",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-cry",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0c760333aa98edf8",
+     "6dcbb2bf229ac488",
+     "a9dd0c87033ab380",
+     "ac342427783a73f7"
+    ],
+    "24": [
+     "1338ad5813458f32",
+     "1854d6ad5ba61496",
+     "185ee0baf1d79b6f",
+     "30fa75382e37400e",
+     "3aeb262033aa4314",
+     "44151cd33a15c289",
+     "46621e2858f5d879",
+     "4d0dadbffc180fa6",
+     "4d5f9e4c16c00f33",
+     "5773d7e25d332b82",
+     "59438035c100dcac",
+     "5b17528251dcc928",
+     "63ab0d036af2bb93",
+     "776a96ea789c75e8",
+     "a20860696ad3072a",
+     "a3ed9ee175d26689",
+     "a6512c94e7c08a04",
+     "ab4bde2d7c381fd3",
+     "b15a9364cc0edc43",
+     "b1feb158e5581404",
+     "c1f9387f45f1c35a",
+     "fc4bd8fe20bc8a25"
+    ],
+    "32": [
+     "775e9a0b461d5179"
+    ],
+    "48": [
+     "3ad2c948732a66df",
+     "43b9f7fed0246c2a",
+     "8d69bdc605e736d5",
+     "b3b2749c7e3ce2ba",
+     "cf027fc934bcf47b",
+     "e9cc1c45d22d9bda"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b9fdd1aebc73b90abf752b4bb01bcd6c2ffda564a166d1cafd043467f5233bc3",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-frn",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0ddb29547ecd0d9b",
+     "4965749406ed3a74",
+     "4e05343f67d82892",
+     "5332132a72a9e669",
+     "7553d6363bbb9051",
+     "82829f289ed4d28e",
+     "961e80f920145111",
+     "9944ee1e778f3686",
+     "ea15aade7ad3f9c7"
+    ],
+    "24": [
+     "2c1e36aabf285068",
+     "2ca149bd399ce428",
+     "7144bc00c4ca2924",
+     "fb92cf71dc1892f4"
+    ],
+    "32": [
+     "2f238939bdf5e1d5",
+     "31baf99bfbc717fb",
+     "39b9c563c4b7a997",
+     "4292f85af4bb09af",
+     "442bf5174cf2c9f1",
+     "4504893d5d02d432",
+     "4a0eff1e829c4b12",
+     "4fd7f773040a379e",
+     "66ade2904fd8f619",
+     "697ae85efae76a51",
+     "70f33e849f30a0d1",
+     "75e4df66f096f111",
+     "7dd5848ab5ff5ab3",
+     "7ddcfafe4fc77d68",
+     "85a436ada96f3cb3",
+     "90533cfafbb1da27",
+     "ac97034e12e17308",
+     "aef8340c6926788b",
+     "c05f6a2a690c316d",
+     "c9ea1d5485398914",
+     "cbeba1c4c9f85063",
+     "dbefe722e4b6255d",
+     "ee482c87eb453983",
+     "f4ae11ec84450b65"
+    ],
+    "48": [
+     "cbdce69b1ba21600"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "24c5c356ca369abf20f5a010db97a65b1774b006c99fd8ab683e240f959d6448",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-rck",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "35ab8302212af125",
+     "7f940902c1102785",
+     "7f973b0c2e9802c8",
+     "8d0988bc32b28934",
+     "9070dd551b8e815e",
+     "f0add6862c7e37b8"
+    ],
+    "24": [
+     "1268182060af316f",
+     "35ed14891584447c",
+     "62f1a13a3a16d6dd",
+     "a9bde5303e9f1bf4",
+     "b3d79405a2195895",
+     "b786812d539676b0",
+     "baa4ab0a3a6cf32f",
+     "ccd7762e6ae72f16",
+     "d58a8d9168025a7a",
+     "e77352bc8cabfa9a",
+     "e865546d148431d1",
+     "f1ef8876b983593b"
+    ],
+    "32": [
+     "8a87af41d35803b0",
+     "a2afa8e5f97fb1d6",
+     "d2bf99a84487b202",
+     "e3fe083b9aac5fb0"
+    ],
+    "48": [
+     "1ab22d28e3e82acb",
+     "b4277e6c344a74bf",
+     "e3811b840b79d2f9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2d2f37969e77722cb069689afb94f4935e399d749b85fb4be63f596a64f3abab",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-crt",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2ad02ac02da7bad8",
+     "30dc11329807a292",
+     "659f661f69903b52",
+     "dd6f01879f71bd71"
+    ],
+    "24": [
+     "0187d9677130ff72",
+     "027a6cd9a11270cd",
+     "041b05d5511c65cf",
+     "24cefd33efd38a8c",
+     "517c0d5ce1c25428",
+     "52e355b188eb04a5",
+     "55f0335330529af2",
+     "61513249d3ca9b6d",
+     "61a9d934abcf6aaa",
+     "6b16f5d6f035bcd1",
+     "7fd20c0fe2ff472e",
+     "92e3a8f27a6e14af",
+     "a1ffb59e941b4f22",
+     "a2e2a0dbb28c48ba",
+     "a37d33d21a400404",
+     "aa0ffd28b7c7b002",
+     "bab6e2f1feb0637a",
+     "c6a8863335f4f473",
+     "d21f77da6bf09a87",
+     "d446e4c811340315",
+     "dcb52588a3f85a26",
+     "f65d225f0dab90bd"
+    ],
+    "32": [
+     "8fa21dcbd999c5e0"
+    ],
+    "48": [
+     "1700a229072fdc1e",
+     "31ae596377b38389",
+     "47d173debea0a7c4",
+     "5994bc99ef23acdd",
+     "9f91aca445a48839",
+     "eb7c5bf176fe8a11"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "762f0c92c2998cc008c00786b1e229cdc7aea64226812d86959a30d97a5ca624",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-bks",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2af3441903f1b363",
+     "3dfcc322a1b7e553",
+     "a1f8b503e5401de6",
+     "e06e271871827a6b"
+    ],
+    "24": [
+     "02a2e9de1ae13f25",
+     "0dbb05e4ed48bc1b",
+     "2acb16807eb9b4d6",
+     "4956ee3ed4800548",
+     "57cf4ff4b714fa32",
+     "5c25b08f183e3210",
+     "5c28c38206f709a8",
+     "5efa21f64ed31338",
+     "78ac2ce93c89f06e",
+     "7b8e47d33f6c9b70",
+     "7d3992c8e58fda2c",
+     "9b916ccaf121fbcc",
+     "9c5bb1593de076bf",
+     "a29598ebba19077b",
+     "a791d1403ec953ce",
+     "bc74cf1179e3f5a8",
+     "bd3157f8e923ad27",
+     "ccfd20b455d19a27",
+     "cea668c623eaf310",
+     "cf5650b9f2f471ba",
+     "d6669c8c65aee055",
+     "d77d73dadfa548e8",
+     "e513a2a9a4e6309f",
+     "f2202135be949fa8"
+    ],
+    "32": [
+     "6ce18d14a5219b1b"
+    ],
+    "48": [
+     "20d92b9cc03da775",
+     "44d0bd05969a2fee",
+     "71d0eb614b0f2bf7",
+     "7eb0862311914222",
+     "ca4d71b00ee78742",
+     "eb498b4c1c16f864"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "cc940eacb331bc63516fecbcc0235fdf7611652edf2d6d99f593f773455d7b8a",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-cir",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "3439a1fdbf4dca02",
+     "4cbb3f675e23b976",
+     "55a7c910c7473c8d",
+     "582c399c70bd2547",
+     "6304db2ccb74bfff",
+     "7ac096abae18cb7a",
+     "b0abcf81eef23a25",
+     "beb9ba03b810e292",
+     "f88e76a524921e3d"
+    ],
+    "24": [
+     "16223547f3ff559d",
+     "4f7cc4ef0715d472",
+     "9c8f3d6f59cd5802",
+     "e1ddbb921c12e390"
+    ],
+    "32": [
+     "0be09018622e06e9",
+     "15b41d5c0ff81658",
+     "1df4e126925604b1",
+     "285e7b976921dd61",
+     "37c2341e811fc0e0",
+     "4d383335e367e423",
+     "4f271c5eb4ec375c",
+     "56e62cd39aa1ccf5",
+     "589ffa503ba72547",
+     "599ea290f9836a15",
+     "5c7e0523ececad34",
+     "613324499f9a51fd",
+     "9b420c2f182380d9",
+     "a22b058218e607d0",
+     "a6ab7f3b9355d478",
+     "bb49b228b7dc6fda",
+     "bbe69bd460438a54",
+     "c5fbdb3152d750eb",
+     "c8c63bb3873783e0",
+     "ce22fe6d1a5bafb4",
+     "d39df4c8a1ca778e",
+     "e08dc081b6bb7057",
+     "f6e9e40add9e909f",
+     "f8982113242c6c4c"
+    ],
+    "48": [
+     "92b3fbcc62ba8a90"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a3adf2e8a6cfbda01b74c552d09b94d321ad0d6193cdd182208bfba76604e6d3",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-hop",
+   "width": 48,
+   "height": 80,
+   "cells": {
+    "16": [
+     "218ad0bd10a1d1e4",
+     "245e88889899fc25",
+     "3bf244b2eb03dfc2",
+     "4a083521c169e5a8",
+     "6d01fa82578c0bdb",
+     "771e2af3479787f3",
+     "995f40f2521d0ff5",
+     "a23cfb57cb1d2431",
+     "b77a34c6451bf2a8",
+     "c1151b0a5793ec34",
+     "cc9e945ef587fd99",
+     "d1a4084ded75dcbc",
+     "d83b6a8a7ea32103",
+     "da1864f9fb16b075",
+     "f2dc39e58a051123"
+    ],
+    "24": [
+     "11ea14b2b6ffb6ce",
+     "431d4065d67cd24b",
+     "5d32640572c7d2e2",
+     "5df0a1dec292b3f6",
+     "64eeb9097d6c96b5",
+     "75a6a0376e2732f7",
+     "822bf1e0e25ff730",
+     "84010285372fa301",
+     "85ea8b539f99f8ed",
+     "8d393c9468a1d25d",
+     "a65b91baf60c60d9",
+     "b8887590ac1967de",
+     "b91d3e3185358284",
+     "bd44471907251ffd",
+     "e05bf4114197dc91",
+     "ef470e1e1c9ff968"
+    ],
+    "32": [
+     "0bbaecf3bfac4cfe",
+     "0c73bba2c430e2c2",
+     "0ec9fa59a07d4235",
+     "15a0ed1a69ace4c9",
+     "1daf95637848c790",
+     "3417dd1095b6d8c0",
+     "3e4693bcf2c706cf",
+     "45a991d9177814a1",
+     "501a2bbbe55332c5",
+     "58bc46054ec2a2f3",
+     "6d7a04eae627462c",
+     "71cc34a79914c5f8",
+     "72c6c49551a8e16b",
+     "765a056ca11f7645",
+     "80c81ab76746fb3c",
+     "8108f4ad4d997595",
+     "862666196bbd174e",
+     "8814dcfd32df70b0",
+     "a3e164dd81d8afee",
+     "ac2d3943740b13a2",
+     "ad04c6da7ed015b8",
+     "b04def1ff2e7d8eb",
+     "b1b5756f9b8441b9",
+     "b31242d8a1b40aaf",
+     "b3a9c47b9b9c4473",
+     "bf403faf6a772943",
+     "ca535d18c3c2e7eb",
+     "d43268e97266c585",
+     "e37b0987e180dd74",
+     "e88a6465b7ed5a38",
+     "ea5eed9ef1cf3ed1",
+     "f1a73f6868318261",
+     "f238cf0c90f26054",
+     "f76687ce9315040e",
+     "f7b9694d7d60fc15",
+     "fbce6f195621f73b"
+    ],
+    "48": [
+     "1296c8cc79039fbd",
+     "4f58fd9bf0cd5bc3",
+     "f6db9a48d89190c9",
+     "f6fefd31bb165e4d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0a34a494bd21aaadb05221b08e5815815bfb2c2be9785c85d9213f306deae154",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-rck",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "292c2394ea2e4ae3",
+     "4e1e517644d0970a",
+     "55f33af3f1ce4c57",
+     "9933a3554ac88bc8",
+     "ae50ca3491334f85",
+     "b1ad0542ddc07d18"
+    ],
+    "24": [
+     "0cb5a7d888485043",
+     "4583a9ab4ac7d9d4",
+     "51d189421648cac2",
+     "787bb59c05d8092e",
+     "9d3ec96b401d210c",
+     "cac9370861475ac2",
+     "d6c207b5f71cd084",
+     "de17dcbcc6a1f5c4"
+    ],
+    "32": [
+     "04218ed468ac1d87",
+     "488affd323db0873",
+     "53eaca0c4c9b608c",
+     "6c7105ec33bbd0b6",
+     "bd4571efc25e8f65",
+     "e93897feab0ced0e"
+    ],
+    "48": [
+     "52b0ba4492df8bed",
+     "c001dfbb6dea4100"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f1fca71faefb0fcfc766fcfcc58bfba999e11b63dd52396c0b5011c6f26df89d",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-chs",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "208fb2b07d7a0134",
+     "34c9f83fb4a50cf7",
+     "c7c2d5d149625af3",
+     "d93a434c55487002"
+    ],
+    "24": [
+     "0811d9f2484159b4",
+     "18df261a3e230ddf",
+     "1a8f05867532e42e",
+     "2a9632b6625187c8",
+     "2f57c508da068a9f",
+     "3519b2dcc0b5ba13",
+     "384b3921ed981c19",
+     "40e30f4607f5adf1",
+     "450887b87a955d87",
+     "46966cca963fb1d1",
+     "53f09009de86f557",
+     "57709223d81839b3",
+     "66688f1cfa7d7798",
+     "6dc69a262b76cb69",
+     "8c5558e0e84b8f73",
+     "985ea2e46fffa4ad",
+     "a2cec7f911d9ae76",
+     "bead9e013c6bff27",
+     "cb262b3fac633dfd",
+     "d073f3bd39b064f1",
+     "d8103372320b16dc",
+     "e43b1c00f0af5a0a",
+     "fc231aa2cbb0b9f7",
+     "ffeb7116cab2824c"
+    ],
+    "32": [
+     "0c160d72ebd0fedd"
+    ],
+    "48": [
+     "29f160604d024860",
+     "3d2f805d484131ac",
+     "8f3f48c02ebee091",
+     "9991ed7309fc2024",
+     "bdb9de537a0de455",
+     "f306f4161f598010"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "02963ffb4eaeca9d7e85f3c08f990702916551dd2b3cb69b1ff2b23cbfe77e78",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-scb",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0112344e73bbeee2",
+     "12947d9d89d7aca6",
+     "472bcc09f7a5d1fa",
+     "5128908207d2a3e2",
+     "5db08998f5431eac",
+     "6d77b8d112dab74d",
+     "8037b36971b9a705",
+     "87fdc2edd678b7b9",
+     "b057751f9fdb573e",
+     "d35a350e2cd8012a",
+     "d819ff341aeca8c8",
+     "e5ab82cd13616f13"
+    ],
+    "24": [
+     "02068c6b5208f23c",
+     "1faaab640feefd3c",
+     "34e3adec32ee005f",
+     "3e708ef506965cbc",
+     "5223f2baca43c964",
+     "62a91b6709af97b2",
+     "6e42a1096656e477",
+     "76b3204682cf7533",
+     "86566d55d9216ac9",
+     "9085bba3cec5e750",
+     "999272dcc6b21231",
+     "a578b6c1528603ff",
+     "a6b0d9e7afeb0a49",
+     "aa8f1ddf22ea02b8",
+     "d2a111f486dcad04",
+     "dedf399022d61f04",
+     "e44fbd308b7759f6",
+     "f7608cef7bdef606"
+    ],
+    "32": [
+     "0e70339469a65ed7",
+     "4e809a43f52cc4d0",
+     "720e66195176fa48",
+     "76a6ce37fd4477b4",
+     "96b05bb9e12e71e9",
+     "9de96cfe482073a9",
+     "b0aa6862c4c5d3bc",
+     "c32c31a904d5aa82"
+    ],
+    "48": [
+     "2faf8b0953097de6",
+     "303daea389c84d86",
+     "434667a30cee7533",
+     "5a3031f803e9be09",
+     "626d0285c74c717b",
+     "6e88568f68940f2e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ef0ab8bdd6a4ae3b343540364b0406aa46f98d5f2f4f82d299cea8f65a6083d4",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-tnt",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "003a05205a90bf7c",
+     "157caa87d47e8760",
+     "217d0d692cdbec65",
+     "5525756174267f69",
+     "5568caff4f419a24",
+     "5af29d6fc31517e2",
+     "725e4d194cfd22e5",
+     "99384fd76fc6c85b",
+     "9e0d98c4932d7775",
+     "a5a65640571ab9c9",
+     "a9e41420b44e9eab",
+     "ced17a99e002a288"
+    ],
+    "24": [
+     "0993e4a663ec21c7",
+     "244823ec462ea5b8",
+     "327f74cfd921fadf",
+     "32ac43cb829f902b",
+     "4883a02890916142",
+     "5aff3220bcfc0be7",
+     "726540bba9b8160f",
+     "7d453217b9176b40",
+     "81298ee408e3b251",
+     "a20ba36c5c8d501e",
+     "b307872153d63a86",
+     "bdc5eb5bb3147405",
+     "d01fa322e9761e92",
+     "d487d60e1da5e175",
+     "d4934a6d9946fa01",
+     "e52b124065f9a281",
+     "ef7db8f6722577fd",
+     "ff87ea786080838b"
+    ],
+    "32": [
+     "400a87424743a64b",
+     "48ed5d569996920e",
+     "5f7a4abca36d6ddb",
+     "9c237d584bb09495",
+     "af236e5f08c1256b",
+     "b7a244e2306ce045",
+     "d533fceeeb277fb8",
+     "dcd62dbc20507919"
+    ],
+    "48": [
+     "354b0d8a411f6b60",
+     "7f3714e3bab6b278",
+     "a70b3ac0267455c7",
+     "b1341e5d609b358f",
+     "c86f057f6c852a43",
+     "d188b3eebf3fd61c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "49d1bcb30580cec5bcdc2faeab2283ee82f9f9de6a709356c72e3e9b1ad5c8c2",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-bnr",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "08872b25313751af",
+     "0d9cdc085f7b6d45",
+     "291ef804fc840f3d",
+     "69adc9334e06a225",
+     "82536e5224035272",
+     "b560f92ed16e6cd4",
+     "cfd7ae7918b35aa5",
+     "d010dc9e80ffd0ab"
+    ],
+    "24": [
+     "014c89a2921f22d0",
+     "19d518ad6305cc40",
+     "1cf449c42769a81d",
+     "26af0fbd0d7ffb8c",
+     "2854232939dc4706",
+     "3478de3fdc966356",
+     "358b74313c71f0cc",
+     "4a75781ee780c3bb",
+     "519cbe9c6e0be689",
+     "593ea10980a35846",
+     "5ab939fff7287135",
+     "715d5e8b898e89ea",
+     "7aaccf3efb63b15a",
+     "848dfc05eaa502c6",
+     "881e8378d97166a6",
+     "8e283bbfac336491",
+     "a33de797f601b64e",
+     "a8843d608e6f4a86",
+     "ac91bd162a304a4f",
+     "ad669a14fcca081a",
+     "ba891ebe6bc4c508",
+     "bb568cd4f6878217",
+     "bc69eaae08fe3393",
+     "c374b2fc016ee1cb",
+     "c3d771f48e772493",
+     "c5c11caa8ee72c1b",
+     "ce3b5a054c50471d",
+     "d34245b68fb47bf1",
+     "d70e21f1a789189f",
+     "d7f5a5d308251266",
+     "dc4f1654888f1566",
+     "e53e11b776baec4c",
+     "e5695fa88d0bb27c",
+     "e6e0e0a01d64ac79"
+    ],
+    "32": [
+     "1abf4beaf2ae721c",
+     "a2dc1c9fa4730498"
+    ],
+    "48": [
+     "0a2c4f10bb340447",
+     "0acb070a2e48f9a1",
+     "2a9a35697bd18e8d",
+     "412093e24656a185",
+     "8a01a8d5523a5e5a",
+     "8dc2641a76370ad8",
+     "9253737338452317",
+     "9b548170fd699fc0",
+     "f0c71259743764fc",
+     "f37afd4db5a0d0ae",
+     "fd321cb2491ccd96",
+     "fdad03e7d0bddad6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "004fff304f9350cb1228ceb3404ec5c919c880d2d8b8df43b122d0a8010d6a7b",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-wrp",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1a47744f2c646de6",
+     "30ef0dacd07b0596",
+     "4fcc4b01e2cb4cdc",
+     "881fd07820b48fc2",
+     "aa367333286b33be",
+     "ec64a48731d76de2"
+    ],
+    "24": [
+     "42b655ae4d7c6852",
+     "42e4777d2e1bf496",
+     "99dd36e351447974",
+     "b18aed374e8308a2",
+     "bfaa23c6f5fbbfcd",
+     "e0943d1a99679f5a",
+     "ee8436d47bf3247b"
+    ],
+    "32": [
+     "4b0aa2d90f09fef0",
+     "593ed20950ea22ad",
+     "a1b104e479a29165",
+     "a3e0c1fa1f6c4283",
+     "cfd0874a1ad1efb2",
+     "f89f80885f2e8a2e"
+    ],
+    "48": [
+     "3a6e6fdd9dcb44d4",
+     "9de3faacb221759b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b2a6cb78f9cf976d772e4162be9f82de332fa7904d0e3fab574c8f2d0697d17e",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-hrn",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "225b19de74b7afa1",
+     "4d7608913cc31c48",
+     "4df729e83ebfab92",
+     "eda336c4fcebdff9",
+     "eeef314d31c7c7d4",
+     "fc200ba543305f61"
+    ],
+    "24": [
+     "22f0ad506addd97a",
+     "313788ae4b0bed68",
+     "364f159200a25cba",
+     "3699cd9d8c4db637",
+     "516639e9638df24a",
+     "5baa04db81fa44ad",
+     "5e8e5196505b120f",
+     "818666661a9114c4",
+     "8208e9257df325e3",
+     "d9290ae31c5df371",
+     "e22cac886e725479",
+     "fc63ab320799b933"
+    ],
+    "32": [
+     "754e3c242c8f2148",
+     "b7a357b3b560795d",
+     "d945ef63407b327a",
+     "ea7cb76f81608af9"
+    ],
+    "48": [
+     "33d5025a22398bc3",
+     "37d0688decd9774f",
+     "c39480ae13ebdefa"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "33376698c471790aa2405c6dc048b2882a95582ba0641055973a3434f33f2434",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-bnc",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3450fdb4512e3fde",
+     "67e8f7db68584a98",
+     "c466330ae8e2ee86",
+     "dedb49e81749bfe1",
+     "eae1a8f867fe5d9f",
+     "f13f0129f3268438"
+    ],
+    "24": [
+     "5bdefa4c6029d056",
+     "7c344055b07229e9",
+     "7d3eafd10a8a3156",
+     "b908ec7d155fe5b1",
+     "c5a06d934334cab3",
+     "cfcd911eb0c066db",
+     "e83d9c8556b5efd4",
+     "fcbf104589472d70"
+    ],
+    "32": [
+     "153af5301f0868e6",
+     "1d2ba03d18f1f61b",
+     "2e403385148f26ad",
+     "d656310ab6d21193",
+     "d881c12e3ad52c60",
+     "dc0828685eddf2b3"
+    ],
+    "48": [
+     "181d688ecbaf0b27",
+     "b276f384d972d02a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a8a7aa76424663ae605fe1611251fecbf2b6892a7d1331c2c9c631f46e28ae24",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-mrk",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "2f7e2faf33a029b9",
+     "2f8dd37e3c0416d7",
+     "502db1630dfd3be4",
+     "6ecdc5cd2c5ff355",
+     "71ce7012f6c6a7e1",
+     "748f6c9c3bef6efd",
+     "7eade601c919a3ac",
+     "bbac392b4753fc46",
+     "bebdf8d9b92e949c",
+     "c79254f3534e1e36",
+     "cb408c9f33c16344",
+     "f32d3787a92aaec4"
+    ],
+    "24": [
+     "24f90935282cec7d",
+     "25eb812ccb92a268",
+     "34077f03e62df82c",
+     "4afd385b6bbf6312",
+     "5b078ee545c0fde5",
+     "6dd39f66b6f38040",
+     "70fe2779e3345d17",
+     "7125506b54619f0c",
+     "8ce2d15bd2ec6c5e",
+     "96e8947210fab895",
+     "9b9d412e40d46768",
+     "9ba225853f1f7348",
+     "a621a17efdaf60e1",
+     "bc38a6065d342e4f",
+     "cc9b4e03fb13b482",
+     "f394325343ef68f1",
+     "f3b6bb8a97c22933",
+     "f3b9b40a3c1ee780"
+    ],
+    "32": [
+     "5524b5ad6fa3c422",
+     "6408b33f20dcaf8d",
+     "929646335d0ff84c",
+     "956789098903af80",
+     "984743335dcdf5ff",
+     "9c8d4ecd702a1a6a",
+     "db705abf4f608af5",
+     "f0cc38b5ad1e9180"
+    ],
+    "48": [
+     "1c4f9d2581312b9e",
+     "25b52da7b3c2f244",
+     "26c2ff2ab6902101",
+     "868641e75c0f4e8b",
+     "b6217878f6783d01",
+     "fb6d5b42ba5d6154"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "def02b7c0ba87e647bdcfdbe84489519577b83c37631c48cc852db783161001f",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-nst",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "062962825924eb21",
+     "38c334a0cb381c93",
+     "54cf53e0e7f6b2a0",
+     "6e990672c8247ff4",
+     "846a95edd284a715",
+     "fc9fe5285bc7560c"
+    ],
+    "24": [
+     "17d8e888b5c7ad4f",
+     "33ec88ed3d957130",
+     "c437c4423994eef5",
+     "d2457ed330810613",
+     "dabfc20db6ed8e41",
+     "f5e8d6b56b4f5fee",
+     "f61bfe3a91afc118"
+    ],
+    "32": [
+     "70881917d8f1fdbc",
+     "8d7f3fa9c614c0ef",
+     "ce2d044ba32fdc99",
+     "d9ca3fb71bf20a36",
+     "e916b75ad308c649",
+     "f2e145cc14d4d913"
+    ],
+    "48": [
+     "5d7b32c0fc358eb2",
+     "f07fb55c9c041035"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7cbc36a6fc4dcadda35f2a1d085158f557a9fdaafeb00968b72cf380a3d25219",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-owl",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "322a59066c1b67b9",
+     "4f968735ddd3e371",
+     "6369f0935d64aaf8",
+     "6bb7b0e8cba210b9",
+     "8ebf5e920880ed1d",
+     "920548f57402d70d",
+     "bc14fa38a6a97e6f",
+     "f12d6f716d1ec3df",
+     "f64f62f20383cdb7"
+    ],
+    "24": [
+     "05fc24f50d418531",
+     "6f8d653dd034de19",
+     "92fe99a90a0d23a1",
+     "e487f4931e9fbab6"
+    ],
+    "32": [
+     "01a772320adbd177",
+     "0f7efe8ff7438a7a",
+     "256d44772095a1d8",
+     "29e43e355dd9a76f",
+     "34fac97a21eb03b5",
+     "3a5ff5e9420427ab",
+     "3c2c03dde129b899",
+     "3d70a1fa30a5503e",
+     "5c8c13ef7041d4a1",
+     "5ed8f887c4a2d7bc",
+     "5f08d560ca9c4d9f",
+     "6d1ee15d94f7f65b",
+     "839e4bd2e91431e1",
+     "8a2f068089f5bba0",
+     "8f8a81ca97207774",
+     "9b0ea24ef43e8fa7",
+     "a8e9e469ce11c040",
+     "bf1048e73490c1e3",
+     "c0b5e8cf89142833",
+     "c7de8e769900c359",
+     "d2acb5f1aea942f0",
+     "e5acadd6e40e7250",
+     "e65f40fbbc3dd1c2",
+     "f609c251c77683cd"
+    ],
+    "48": [
+     "09296f4ca1b9399b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1ed6da259daa7a0c208cd6e486fc4ca178f680e9e3c938c10ee3c9ee12df96b9",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-cag",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1a4b6c76794401cc",
+     "75d58d4e814fe539",
+     "7829d354e10ee6e3",
+     "96ac94f478bb8c80",
+     "eb7268118912cf16",
+     "fb69adf54c52e93d"
+    ],
+    "24": [
+     "082296e57359f70f",
+     "3728646926da5539",
+     "3b79647a271d00f3",
+     "9d1ac28903bf8b77",
+     "b4917100417c25df",
+     "b6a27aa7652b4cdd",
+     "ce1e16422f9cbcd2",
+     "ceafb2dbe1ca03fb",
+     "cfad097c3ec6b0c5",
+     "d30255100b5b3516",
+     "d7c489a49583e7fc",
+     "e4d3ceb44d1f2483"
+    ],
+    "32": [
+     "1b889e5079869a25",
+     "31c02089d024faea",
+     "35a9a36e2af67bcb",
+     "d0482f045dad3f33"
+    ],
+    "48": [
+     "953254225a4a1a40",
+     "9fc86aa68968ed4f",
+     "bd9f913d6a63146a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a489fc1caeeae0749e0a00c2bcee384815dd4277ea0f2a673a10b3fdeca3a993",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-tgh",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4b3e3f6912dde7c6",
+     "a99f6c2cf9f7f9f9",
+     "b14fcf51667d4e6c",
+     "b4267d91d2376dd4",
+     "c5a5ad27528c8d9d",
+     "fde377717b560760"
+    ],
+    "24": [
+     "0d1d20d97fbfe3bf",
+     "104be5e8aebeb511",
+     "2cd80f1b6ba5cd74",
+     "5c4f98e741cb3cf0",
+     "a0a922f6c22ff7b1",
+     "d1b003613d89abb8"
+    ],
+    "32": [
+     "0695d2ebb32d34cd",
+     "105008e4d19d4dd6",
+     "1b91c53774496467",
+     "9b76b92c863d8da5",
+     "a6d7e2f7658d669a",
+     "c5c37d3660997812"
+    ],
+    "48": [
+     "2bd94794ca1ce547",
+     "864a57c239795326"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a6079aa37239c3f284d61f0dd229da0fbd2d232c010c9dc76d5b1227847b5c84",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-trk",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4515690316edf93c",
+     "83a67fdb1e16b1a5",
+     "891e615e5468e5ff",
+     "d31b0b685075110b"
+    ],
+    "24": [
+     "004462222037ca55",
+     "08fac0e0e8175bce",
+     "115709e78446bc92",
+     "1418e5a13cff371c",
+     "1b8e6e2f5c072a68",
+     "1e656df000c804f1",
+     "1ebb2b6cdd295d84",
+     "4f2610027075be4e",
+     "59cbe49b3ee652ae",
+     "5c60bd7acf7d2e82",
+     "6b1f377a1455dcae",
+     "70313fbf9c0c90e4",
+     "8d9b5a3866f08a34",
+     "90b230acf36bc319",
+     "925b1f2d21668f87",
+     "9782dd5d737d2599",
+     "aa8d97db667dcc40",
+     "d02fcad2d6bd7bc0",
+     "d133f7aa71f4012d",
+     "e20bc5a7cd6dce90",
+     "e2e80c18e3fa38ff",
+     "ecd3a62c051dbbe2",
+     "f9c58ea8a3538f06",
+     "fdd97e29dee61568"
+    ],
+    "32": [
+     "a024d59e1eeda54b"
+    ],
+    "48": [
+     "41abef24d1863e57",
+     "4a7b981f995d718a",
+     "a5ded0cc54b70451",
+     "af20b58d03c57fae",
+     "f66f685fa10467a6",
+     "f6db31cebf974803"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "dc2446155c4aa6e8897582e88e51fc3fab13f67f7b669013cecf4c57011edba8",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-fnc",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "39348b3ca6c45ea5",
+     "457ad0a75aa200d2",
+     "b43870ead0922282",
+     "c768b69985a59cb1",
+     "ef0a44077c44ec4a",
+     "f1c97b9ccb658488"
+    ],
+    "24": [
+     "03beaeac335169ef",
+     "103ad8a7123b7f75",
+     "1d881595628af043",
+     "9aba4ae9175a6e13",
+     "ab12267c653ea3e5",
+     "bc6acd23d6023582",
+     "dfa174df161b5f4f",
+     "f54efa70c26d8c10"
+    ],
+    "32": [
+     "0a9eb1042398d9d6",
+     "650a4d3416177f91",
+     "6dbbe89ee90ab9a9",
+     "8be249ae4b6042d4",
+     "b10b7ea7c19dd218",
+     "c452d459ab6d860d"
+    ],
+    "48": [
+     "96d6798430ecfe00",
+     "e3cd18b81aa41684"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "33b86fa1b20e0746b045f0c8bbf50aecaa77f05dd679b7e28099d9f15da1e5a1",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-bth",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "11549b754e325614",
+     "2e68ada51548e204",
+     "3a385ff89b940d16",
+     "4f82cf1a3490471e",
+     "5c5cd331b5292a8d",
+     "f00caf5d7a5275ab"
+    ],
+    "24": [
+     "1f880ef6774177f9",
+     "23b42f8b20317340",
+     "2581700aaa97107c",
+     "2966f39bf335bb11",
+     "68bbdf29444c3501",
+     "74fb6c865bbb41db",
+     "858712340cefa292",
+     "8b19ea5bfc52398c",
+     "cb382817fff81844",
+     "ed74b8ec4db10a77",
+     "fa725e60775099c8",
+     "ffd6ffc6200cdbb1"
+    ],
+    "32": [
+     "3036dfb62a4c52e0",
+     "52b0838a41409692",
+     "c25e2fd82b556ea4",
+     "c8aa42d10b319ef4"
+    ],
+    "48": [
+     "1be9ebb74c2f0dfc",
+     "5bcc4e6756c17ca0",
+     "7edf29254a4b09fe"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3bf1b3d65c2892a39ce324d57379f440ad698f06de1c8f9ed92b4303cc91b41d",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-crt",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2bfe12aa2c64db5e",
+     "353cffa39efbe55e",
+     "3e641a0651162a4d",
+     "5b42daad35f0f177",
+     "809b692c83a98b69",
+     "908a0f4d6202d716"
+    ],
+    "24": [
+     "0ee26427fa0e858d",
+     "20641e5b2e75dd6b",
+     "3e135def94c0e802",
+     "6a93da9eca8a2781",
+     "8bdeecab4d8b5907",
+     "c05f95951e6471cb",
+     "d026112e2f1bf60f",
+     "e7a1e011dd237b39"
+    ],
+    "32": [
+     "0e0573da4d0ff589",
+     "71a345cf6e1c06da",
+     "755a0e4c0f9136cd",
+     "b4bd3382fbb639d8",
+     "c7d552c676872e4f",
+     "e63254a4013586bc"
+    ],
+    "48": [
+     "1b76d2f12d71fa11",
+     "6f4c6abeefb7261f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f1847fe6e2b43f9b727949528d8818687cb2f64cf5a3e7590fb0c8e818775857",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-sgn",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "004a5fdf26ebb059",
+     "6e1adcb2d7e0affe",
+     "9e3fceab528b6997",
+     "ef906590904fb02c"
+    ],
+    "24": [
+     "04a042667a0e6294",
+     "11f70faa12fbc518",
+     "178b4caebc472bb5",
+     "1b132330f8e6ecbd",
+     "44dfa6467618cc46",
+     "4fb6c483d2ebea12",
+     "6c9112c5e9bd6c1b",
+     "71f56799ca4d55e4",
+     "7daf7752f94f1a49",
+     "834484755daad4ab",
+     "98299e75eb95e411",
+     "a9efe51854a16ebf",
+     "ab62cc6dc168e8aa",
+     "b77efab2226344d9",
+     "ba572de1d0cb7510",
+     "baba1aeaf213fcaf",
+     "c9ed55a7e6180e28",
+     "d7deab71f5020d24",
+     "d90e5c748b5c44ce",
+     "de3b6e5b4695cd6a",
+     "e1e0ba7f29eb1f36",
+     "e378031f37ccfd03",
+     "f5aeedd66a608a37",
+     "f6799c9866d1c587"
+    ],
+    "32": [
+     "ec76e203d177439f"
+    ],
+    "48": [
+     "064733dc7ebb802b",
+     "223dd485994745e9",
+     "4cc5309f66b3644e",
+     "8381358211adef80",
+     "bf291bbb76771657",
+     "f14ea6d400dbe716"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8080aa44b506347beb66770cd7d1f4fa386dba89ba936c4ba5119b1cd12cb256",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-fpt",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "05b011aaeef3ed57",
+     "0b20430111a2d008",
+     "4447e20f6bcd3941",
+     "458fee584a3d6c18",
+     "592c0670d875e8f2",
+     "bf1d4d0d2404b379"
+    ],
+    "24": [
+     "22790ccf85363e22",
+     "35aedd1d0ab8ab45",
+     "b01aaad959960dba",
+     "d30fbbde6f237887",
+     "d36b6650542af687",
+     "e84d51edb08b9e29"
+    ],
+    "32": [
+     "02ad8b188501fc4c",
+     "1347156759c2d1ea",
+     "142bf0f14dc9603e",
+     "73aa1043697a1953",
+     "a430f1d2c5708e8d",
+     "e98bfac144c2aaa7"
+    ],
+    "48": [
+     "69fb97364f6a7477",
+     "c867bde607a288e0"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "26baebef58eaa3a41bfdf57cef009d41d03d4c79f9fb73a3dc2f0d9e43b94365",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-crt",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "02cda07f36039180",
+     "04dc3b47626827ba",
+     "4e40823fc8d15b9c",
+     "d1dea9d234924c53"
+    ],
+    "24": [
+     "0bc160ff8306c54d",
+     "11fc11fa3b846fa9",
+     "146afa15c0ef5861",
+     "15a7a753dfdca67a",
+     "1f2be9cec3e9a3ba",
+     "3122de8769916dcd",
+     "36de5054e04d8da1",
+     "3e8a5c72a77cf163",
+     "44778c44a6136a93",
+     "5d9c55c5a9991133",
+     "6686e19b4fad1ec4",
+     "88581f58e08a1128",
+     "8a0899511241eba7",
+     "8f816d8150d7551e",
+     "a7ea64f4ef8cf6e5",
+     "a8f61fa833780f7c",
+     "ad3e9621d8e6c878",
+     "c2d9ef95e84325d9",
+     "cd95d601bc8eeec3",
+     "d195bb3536c86c05",
+     "e059d0c31ea5eb05",
+     "e4bf6bd4066249d6"
+    ],
+    "32": [
+     "a245a00fe7fe7f07"
+    ],
+    "48": [
+     "1ca16fc1c00c893f",
+     "1eadc12b826de833",
+     "9458df1d4f243c46",
+     "c3429c2a61a22f6e",
+     "d23a78c8421282f7",
+     "ec1d509e5c5bfaf5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5bcf8cde722cc7eed08b346952054ea8211642103aa9a32bf3c4007d4efb1808",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-clk",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1dfa27f70a849a9c",
+     "7d505fdf7c31eb06",
+     "983c5caeab575afb",
+     "ccb6f8796aa48d53",
+     "ddbd183739b8f847"
+    ],
+    "24": [
+     "19e29d40060a0ba1",
+     "2bab8ee0052bdbff",
+     "35653950e15cd789",
+     "4b8d34453d7cb502",
+     "57ec8598fcdb006b",
+     "5c331333f9b56775",
+     "62760399e22f1622",
+     "77cd0932f7a14772",
+     "80db6e601573717c",
+     "8af18bc8aadaea50",
+     "bae6a576693da9f1",
+     "feeac3e3e7a8986a"
+    ],
+    "32": [
+     "14747dd92d370b66",
+     "a19d0186a582a079",
+     "c243661fc4121e9f",
+     "cee21ce18aec857d"
+    ],
+    "48": [
+     "04d7e229a5ced41f",
+     "67cb7fedcb14ff11",
+     "b51518bec2848a1a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2766de62a923dab0f5c126e881a93a644121a105e707b37b98003fd7a241771b",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-tkt",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "04ca6b724e376c96",
+     "5a073d53427bdd61",
+     "7292595380d2b3d4",
+     "839dda2afb66fd4c",
+     "a742736df1c37916",
+     "d2df268c08f4e2bc",
+     "d538edf3fc90ac59",
+     "e8fbdc1380d33059",
+     "fa75356f17ba0ad2"
+    ],
+    "24": [
+     "39bccc5a65032e86",
+     "7bf3368c1be5f25e",
+     "7d9cbd12585e1f5f",
+     "9818cf45f8385a5a"
+    ],
+    "32": [
+     "0fc2ba02e726808f",
+     "141b5f4dd795b709",
+     "1c42628e79467c6f",
+     "1cab93164163828c",
+     "3d168d82e72dbdc4",
+     "3e4d0b919e858803",
+     "4454f017250490ca",
+     "6c088cf831050f68",
+     "72375e8464fb3a71",
+     "782da53240d8f77f",
+     "7cf88b6be234e961",
+     "872d80b5c506b69e",
+     "ab4cb69ad56f7d2c",
+     "abdfee295a6ef167",
+     "b01a7c5c881abdbe",
+     "b0961c705f6c6908",
+     "b0fa68761083b668",
+     "b11d5cadd36b74b0",
+     "b5e6e76218853fb3",
+     "cb996126c589f466",
+     "e5c5d5da0d7ff049",
+     "e72e7a84a7bace8c",
+     "ec34e7e3b8e3a06d",
+     "f8d2706df9a7300a"
+    ],
+    "48": [
+     "63c7c317a25f69f6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6d8764359c150dc5f90fe3611184c4192e64ad6f891aa81a0d90728e34395a5a",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-lmp",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "140ceb9d9fa1d847",
+     "1df70d95bd02d682",
+     "262fbab1c9e97958",
+     "5e176bfbeb5f0da9",
+     "8535fe9bf46823e8",
+     "f13d52455142a1e8",
+     "fe65994a657e78df",
+     "fe668ca6c5c9e464"
+    ],
+    "24": [
+     "0a22de4c6125a879",
+     "0aff745cab8833c4",
+     "45371e6da78cce46",
+     "48063c48040b92ee",
+     "4900d4c4ed9e2ff0",
+     "4e11dd230cecba17",
+     "5328513f69094771",
+     "56dc8b5b8d236930",
+     "5960ff071f3a2596",
+     "6f08563efc69b9e2",
+     "70b073202e9d4dab",
+     "71a66f70ba1fa94a",
+     "7534ab687663577c",
+     "833099906e15781a",
+     "84c0da2ec0c2828d",
+     "85619301626e2050",
+     "8ae034c7a75f39f1",
+     "92d85ff0a7a84de0",
+     "9c056224fe946b29",
+     "abe93dcae99650a3",
+     "bde5eb834bf29750",
+     "c04efd167b1844e7",
+     "c3243433b4d1b4cf",
+     "cebe248a8665dcfc",
+     "ee3852c52aa83bf3",
+     "f713ddb97f5f9050",
+     "f7b05edb81b25287",
+     "f933fdab75c56171"
+    ],
+    "32": [
+     "2980112443532670",
+     "531ffdd102dc1b74"
+    ],
+    "48": [
+     "143848e321bbfbda",
+     "1fcde56c1bf0c611",
+     "5c50189671149ff2",
+     "82b588db09758e32",
+     "98ee0568907e6692",
+     "a5127a7198a9d882",
+     "a78bb25d7150c0ad",
+     "cac8ad99bb897dcb",
+     "cf9b98a645b9737b",
+     "db6f71eac8583a4b",
+     "f118d70372555d2e",
+     "fb4507881bb92ffd"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6685876cb93bc202492b1f3f69c62a6b947d15f84969140a123d9c3d45cb0caf",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-bnc",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "046f2d9b543ab398",
+     "0760bca534f9a31d",
+     "67c3f6edfe39921e",
+     "ae535d5cdd96d719",
+     "b881b198ee11aa6d",
+     "fa28c4a7612456d8"
+    ],
+    "24": [
+     "0b44c7379c9d70a4",
+     "0fcbcc2504f90318",
+     "40ba6d944c2a887d",
+     "4e98e2a99d146c89",
+     "69d3edf49423fa63",
+     "a492fd0a2bde65f9",
+     "a668ec9161cf714a",
+     "d88ac62d30cfe87b"
+    ],
+    "32": [
+     "2e152aced9675171",
+     "431cca8a49e343a9",
+     "4751739814328f76",
+     "c14eae4c6967375c",
+     "f1c9a026cd8c0b6f",
+     "f9ed73246702d193"
+    ],
+    "48": [
+     "b0dfa2f8c566ce93",
+     "d4e3f1e09c0d3e8a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1741b2a2e074a973056e77e93e2ac944b7b8adcf683731b35115756a306d712f",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-sgn",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2ace542294f138a9",
+     "aa611a2078d702c9",
+     "d726ad90d2310503",
+     "e31f01b57fe2b2f9"
+    ],
+    "24": [
+     "2a76e3e87efb0a12",
+     "2c4b74812db11f93",
+     "398231d686ac35b0",
+     "4bea537a97126bf3",
+     "55eae778b3e368f9",
+     "5b1101bc23e66454",
+     "6b1f6ff3e7cfd7e7",
+     "6dd543ebd9ff3220",
+     "7144e4fefe5d0792",
+     "80ca9d29cba62df5",
+     "91b2e1dd22dffdeb",
+     "947874f12948243b",
+     "9697e11ca7a127ff",
+     "9c28ec910d1dc3fe",
+     "9caf961fca389327",
+     "9cdc228a1fb030ae",
+     "ad636453e4fcc6f6",
+     "bf77bf2c51d49097",
+     "e58858746c892ce9",
+     "e6245cf63edf8291",
+     "e8ef671c295e5f38",
+     "fa0375b4f8dba9b6",
+     "fb8933d96e272634",
+     "fdc51f7ef8f45035"
+    ],
+    "32": [
+     "66b7ceaace219b97"
+    ],
+    "48": [
+     "14751a8ffa4a5e9d",
+     "193cb3f54af6b1f2",
+     "556db9370556e7bb",
+     "79a2dd84d747358b",
+     "a0ad858281e50345",
+     "fe9bca891b31ffd9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "39493ae2e5cfa22a0dfcb007d5c47f81a84fd518e8da68509b1b8c5628a49b07",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-cnd",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "04385ce293b7259d",
+     "2087faf8cd9bfdb4",
+     "3bac606ec4c19bfa",
+     "75d3820a9d23ed7d",
+     "8db015c080120d20",
+     "99d9a162697af868"
+    ],
+    "24": [
+     "0f2251cdbb5f913d",
+     "2747429ffd3eea2b",
+     "4611f326914fb953",
+     "59dc8a33767956c2",
+     "a0c743794fca1cba",
+     "a37f8629f831b9fd",
+     "b8da062e8680d23f",
+     "d17d51b3ea6018a4"
+    ],
+    "32": [
+     "254ab669c39172df",
+     "619ce6932335abe5",
+     "62bbe3a071d78403",
+     "8aa55f9a418a802d",
+     "95a1d6eb09d8b7ba",
+     "9f98b4be829016e3"
+    ],
+    "48": [
+     "6bc13b5240f33bc4",
+     "fe9e6a1b5444033b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0d59545c63b3e46cb58d13c10ac1c9dbf09c63d17ce8114b0a841ac969cd67b1",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-lug",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0eb31a5cefe6d900",
+     "4125cb0bf90d1331",
+     "5667699686e861a3",
+     "61626c3d8c8da2a3",
+     "62bb9dc84a71f424",
+     "875aa32ee32af56e"
+    ],
+    "24": [
+     "00f00651e20c26b4",
+     "09ff352ba9dadac9",
+     "9a75083f18644ced",
+     "da4ecbe440e0d4cc",
+     "e59ad4bf3038ba05",
+     "f2509ebdc4c17ac2",
+     "f5e80e5fca692e9b"
+    ],
+    "32": [
+     "207f8d479f1b3a05",
+     "55ac80b2da6c8e61",
+     "7877c90a1a0a6ecf",
+     "a346ece737936003",
+     "ab64c5c3642c2010",
+     "ff639e80f7781532"
+    ],
+    "48": [
+     "9a6cd9bfb0794bcb",
+     "9e1ffeb624b0dd95"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b8573c57c601ebf49685cb0c4f80e5ec679b179fbbc12334b0d1e0e405b28b5b",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-bar",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0d591ceae5afe841",
+     "1541755b6d0cf13b",
+     "1cbda46824e5ad1c",
+     "910d78b6d61e00ee",
+     "96dea384ba2b9128",
+     "d0fc7f26fc69b2a9"
+    ],
+    "24": [
+     "01b250551abe0547",
+     "44dca82086863331",
+     "503e22795d2259fc",
+     "54ed59faa4f67c88",
+     "70b35cf386e859bb",
+     "7f116e037d41acad",
+     "cb8c182a7ccf4ee2",
+     "e02faccc19358eb4"
+    ],
+    "32": [
+     "8ba8c5f1f201bbbf",
+     "ad2a8ef41492c791",
+     "becbdb6a8a1e25f7",
+     "cc4179cde2291c56",
+     "d9e40d881620673d",
+     "da10d9d143e62fbd"
+    ],
+    "48": [
+     "80ab97b69b0d915a",
+     "da0d2145c38a6496"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d3bcb0941d0ca6e65bb53414cb9188fd97911631004cff8cbf6e092774c5049a",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-lin",
+   "width": 64,
+   "height": 16,
+   "cells": {
+    "16": [
+     "473566e64090e075",
+     "e837582e34493c67"
+    ],
+    "24": [
+     "00f593ab95c02782",
+     "0339a5a5d2f460c4",
+     "1537a4955d37d867",
+     "24669c8fd06e75e9",
+     "37241f924096e778",
+     "3757268b9c2f5b50",
+     "404360ac92dfa5ab",
+     "412b63671deca13e",
+     "4ff0ff3ef07f9c03",
+     "59809bd1eca4852a",
+     "6d89d980f17ca887",
+     "80b8024fe931449b",
+     "a918b45954e570f3",
+     "ba6479a8c07d955d",
+     "db2a87f1fb05bfde",
+     "f861852a49022396"
+    ],
+    "32": [
+     "4db08f37bac1fca0",
+     "607061c6ddaec2a4",
+     "68489840dfb59260",
+     "ecf13f444cc98f2e"
+    ],
+    "48": [
+     "21db21a11278c6ff",
+     "26d4e525235e643a",
+     "381f659f492b909a",
+     "38b52bcf53ec8351",
+     "8859fcc899128a4a",
+     "958137aad934c6a0",
+     "9ed74040d6d43bee",
+     "a27940183605f19f",
+     "ca707838dc111c15",
+     "dd66a0782a38667a",
+     "e310d6ca1cbe8d3b",
+     "ea31bd32ea9175e8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c8caa489cf99c9775868762c00e9511545b614e9ef86b8601fab346dc6979e19",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-arm",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0f0f13763000502b",
+     "32a2bf77b9879859",
+     "3bbef47b87a3c3e9",
+     "48362240a715c9ba",
+     "6e2dc4445a251590",
+     "86fdaa80812ed585"
+    ],
+    "24": [
+     "0bd1277271dc1d50",
+     "18ca73184c0b639b",
+     "2279902d67f25040",
+     "406104f017eef8d4",
+     "769c39aae22e4e3a",
+     "8ea238c9575befaa",
+     "9a0bdfc24e7be8d2",
+     "acc0e714cb50a0e5",
+     "b01131160fb4c74a",
+     "b51b5369f01d0b5e",
+     "c9e30d7b232d5e44",
+     "d644cdec44b42c3c"
+    ],
+    "32": [
+     "6f4ea5ad7421b0f9",
+     "92c21a61b429125f",
+     "b4cc58bdabe43b78",
+     "ddb2952dcd66ec2e"
+    ],
+    "48": [
+     "14672cab85aebcf9",
+     "93f17c69845eaa07",
+     "e247e5ea851762cb"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e239beedfa4644982fe2ecb68785fb0d6e377dda1ac6e510464be12705b3c558",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-gar",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "2a73d744c643c048",
+     "2fd7b607c340e35a",
+     "6387b5366f1e1362",
+     "b3ad7d2a99c9013a",
+     "d6ce0890ebbea550",
+     "f5ac045c9029d8fb"
+    ],
+    "24": [
+     "237beb283ed8c6dd",
+     "315516e8fb17d1bb",
+     "96db8f8e1ab73c66",
+     "96dd3b30f1759447",
+     "985c75dcd4c71802",
+     "9d17342a4d29c7d3",
+     "a680ed3b3c99c3d2",
+     "ad618ea4aa626eeb",
+     "b39e31528ef50cd8",
+     "b4570707bb59e49b",
+     "d244b4470537cec4",
+     "dda5ff87be3ed8d1"
+    ],
+    "32": [
+     "02ba5bffbd2d7353",
+     "a24574bc2053c5d2",
+     "b159a076959054a3",
+     "ecd6fb03ee1e89dd"
+    ],
+    "48": [
+     "6c2bdd3e0b258fbe",
+     "87c2b12aec7fd96f",
+     "8c41469b84a5248a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0d393e22c4b1abb55c254a80de09d9d9891690e912e483fc3195f919187147a3",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-mir",
+   "width": 48,
+   "height": 64,
+   "cells": {
+    "16": [
+     "0c190f4a0d3dda71",
+     "0e23ef14aa36d57b",
+     "48dff89e91dff590",
+     "5ea16a4d2c2ab782",
+     "78423cb2352c4873",
+     "a3b47a757670f222",
+     "b0df746741e3d50b",
+     "b6a97aab1918d421",
+     "bdaa3e996e8dca4e",
+     "c0fe223b80b61917",
+     "c3750048fb48b1cc",
+     "e660aafdb43dfe93"
+    ],
+    "24": [
+     "1193ce547fb5a602",
+     "15faf2c0b2aa7bab",
+     "2f45fe1902768512",
+     "489b762b10010a5f",
+     "4be8524248ca59ae",
+     "55f1b0c4eb514341",
+     "72924b18782a5374",
+     "7470a2ef6c6b5fef",
+     "af0d85fc448283f2",
+     "d4c1feab26b59861",
+     "db76043ec0a422a6",
+     "e25a94367209e72f"
+    ],
+    "32": [
+     "005c6eecb77ed2aa",
+     "2beb43027284f2ce",
+     "7503157c09e5cafd",
+     "92e706fec5f0512e",
+     "9fc36b743ce5f5e6",
+     "aba8a30f2b3db510",
+     "b76a62146f3c8b60",
+     "c4fb343a0318c7eb",
+     "cb6aa0552d04d723",
+     "e9785dc6785e0ea3",
+     "ecc5e4d9ba3e0a13",
+     "f7a8e0426d7d0663"
+    ],
+    "48": [
+     "693bfe7a98da60ef",
+     "6a0068fe18e831a0",
+     "83def1857022ed3c",
+     "99a67a4329cd577f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "faeb273e82106477ea62aa23b5915588b805d0731f02d20f08cda4a1c0673339",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-shf",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0a0469f0b216f75f",
+     "3621df1da6de4be9",
+     "72fbf6851bdee0d8",
+     "7d356d921188a909",
+     "9c38b77eec65af32",
+     "b3364fc27472ef53",
+     "de5dcdfe784ef2d0",
+     "ef495c338b3f8c92",
+     "f7f4630396de6cd6"
+    ],
+    "24": [
+     "44b93fe699b6b0aa",
+     "47bbc443091872c6",
+     "4fd7afcc40b5a78a",
+     "834c7fb435380466"
+    ],
+    "32": [
+     "00c741599a944514",
+     "0d413dc22c870c00",
+     "1cf553159a194b8d",
+     "34fdce64e1fc06c4",
+     "4d28ef166e249470",
+     "538ac0f8c937831d",
+     "5e8cf36c74018870",
+     "69f633f293458b1f",
+     "6b2b881960ce084d",
+     "8171144827569fb6",
+     "8debeb8fcb68c74d",
+     "90fb42e55fcdb7c8",
+     "9f4f9e11dbd87eb5",
+     "a4cc600042d16a6f",
+     "a59f832b0a956e0f",
+     "bab60356bd58dcbe",
+     "bc1cc3fe09d3ab38",
+     "cefb7c65a2a6643c",
+     "cff0aef0f1778841",
+     "e44e8021951df549",
+     "e940646041105271",
+     "eb7ca98dd0f0fe84",
+     "ed3cd2be64e50f44",
+     "fb3aad89f92c07e7"
+    ],
+    "48": [
+     "1ac8d9a05f3fcf7f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c61069e00ee9012da60a5edce33b8a7edc99133cb156749ab1a7cc4359d458e5",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-pen",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0689b7a25c075698",
+     "5b608f34f9655be9",
+     "6e3f3e170753791a",
+     "cd1af72f29ebbfca"
+    ],
+    "24": [
+     "0488f00f11081965",
+     "2a9dd6d2ca9cc129",
+     "34da4f1114570bfc",
+     "41885974722f03ce",
+     "4e7690cfc8678da6",
+     "53c863080ca42006",
+     "5bc3a2b2640fba7d",
+     "63ab6b1818bdc4fc",
+     "7170d927ae66a5b3",
+     "7cc6921665011830",
+     "81eb374f74307c09",
+     "8c1ade53c37c81e4",
+     "9962713c50470356",
+     "9be14d1310a24a25",
+     "a4246c69946fdfcb",
+     "ae4d930902a2ac7d",
+     "b436b025820d8092",
+     "b843c9352f657ae5",
+     "d1057c87a4370422",
+     "da477e37f8e7fb2c",
+     "f93f4bb0c120782f",
+     "ff6b813cb2b7914c"
+    ],
+    "32": [
+     "26f30819674ad7cc"
+    ],
+    "48": [
+     "00b3792d5f411bb1",
+     "04d4886e2995e17c",
+     "5b2e08c7ddf84816",
+     "6e0dcafd8ec946e8",
+     "a3b09a817a02996c",
+     "f78dbb3b9c50b2d1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "461efec5f2f40230651ad0a03356586bbd34c2eb7a0d6fb0a1194e6b86665245",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-cnd",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "595affa29ed29fdc",
+     "76d6e7d45a049c89",
+     "7a4e33163f23f6e9",
+     "821a98764584df28",
+     "9aec0e161b6c0f42",
+     "a454032c4f2a4b99"
+    ],
+    "24": [
+     "0f160a2fad0342eb",
+     "153459958546ace5",
+     "3765451f4314fd39",
+     "4827fb415b5c48dd",
+     "4c35ec06bcbd6c29",
+     "51f93ad653e41839",
+     "66737519e5248703",
+     "6986a8c281ae5fa0",
+     "8090d4ba4728bc2b",
+     "ce52bb83ea4c5d24",
+     "f061a562d3de11e2",
+     "fb0dc90169b1949c"
+    ],
+    "32": [
+     "8f09bc2cc79f8b80",
+     "9a304dff0fdad8fd",
+     "a4848654f3378878",
+     "d185dfba7fa5533d"
+    ],
+    "48": [
+     "01b97a101f29caa0",
+     "77cd2e425dff9aa8",
+     "c1107e30bf341dc8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b6df29426ff8eb7fa796845f41b6d7129d81e7adef753cb3fa5d57044cf771b0",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-tap",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0a7abf47d247a4d0",
+     "126e137c4f0f0412",
+     "134290a6ef2b582b",
+     "5599d806d72fa389",
+     "70ddc12d9686a960",
+     "9eea9e1c519a3015",
+     "acd34988933f9cff",
+     "b51d1c89d6eff4c9",
+     "c3ec8b0438c9cdd0"
+    ],
+    "24": [
+     "69b56a97e38c6410",
+     "6d1b030aa4db97a3",
+     "6e8373372b7ea8c9",
+     "b7d4e9620bd853c5"
+    ],
+    "32": [
+     "00a3eb6538f5b7f7",
+     "086d78b788794778",
+     "0b52b3993518f53f",
+     "0d9b1460a47fdce4",
+     "1ce9af42b3c4b13f",
+     "20b8b69c87836624",
+     "28fec2364600a1ed",
+     "6461abf4389fa69d",
+     "6838196f512b4532",
+     "6cfd1c13f749be42",
+     "854fb75b44311e39",
+     "89c74195a2e53d8c",
+     "9f81e1f7ca6c1bfe",
+     "a5452e49f5c5f88e",
+     "a6944ab0fae848cd",
+     "c2def7941df03fa2",
+     "cb752ec43736cb0e",
+     "ce200ee8db832e39",
+     "d921dc625ad7ddd0",
+     "e1dc657c36915062",
+     "efb630e5fa41970c",
+     "f0fad0e520741861",
+     "f457aeffaa0a1ede",
+     "f904db212b8a9ccf"
+    ],
+    "48": [
+     "ce76d2ccc587b293"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "44bf72d7c7854bafcaa3dafc6e260c0f49419b8a095a4ab6d8c16ce3f300213c",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-gat",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "04e79d850acdd0d3",
+     "05e141c109edf75c",
+     "08e68f5bb20bb5e4",
+     "2cfa85db77cf1ec8",
+     "9e9b75ef94e952aa",
+     "af512aca5ddb3362",
+     "e55699cecad11b8f",
+     "f1989cfb4097e8ec",
+     "f95eb1cb0a8feab2"
+    ],
+    "24": [
+     "190a82b48c305a9b",
+     "908bf29c6bedf72c",
+     "b049eae2ebaa12ac",
+     "f9dfcfa2497ac7b2"
+    ],
+    "32": [
+     "0212617a087b16f4",
+     "03438ef357bedd56",
+     "03f3d51c89183b8b",
+     "148b8a4598e2f215",
+     "2419861c5cd6b10a",
+     "472e17eabf7cf6b1",
+     "52a47b35da4229e4",
+     "5434c7cb289ad133",
+     "585fa93d1029bbac",
+     "6035a7ba334ecfc3",
+     "68162b993cd88a04",
+     "7984396d768f6bc3",
+     "7a6b6ec04b837f04",
+     "83136d19300dc61e",
+     "bbf8af9a1e71464f",
+     "c669fb0cf4fa48e0",
+     "d206ba6231758fc8",
+     "d8d9b327749101ad",
+     "e64ca72636db0a42",
+     "f16cc5d6c250acd2",
+     "f4f40e15e67d6f52",
+     "f862bc093a6fcdb6",
+     "f8e094aff244ecfe",
+     "f8f06d118e255b9d"
+    ],
+    "48": [
+     "b7465de758e2ccd6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b3844cd04001154e5dd9d8c4ecbb004c432c6145535e9c3f866873034226d87b",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-trp",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "14a365b793f361d9",
+     "2faee466066344d8",
+     "6524487c49b84cf6",
+     "b38009c922ee7e1e"
+    ],
+    "24": [
+     "057be462283ddbfe",
+     "05fb70a7f7881c8d",
+     "2394ac9e8b24e9f2",
+     "25e14b4469362b22",
+     "4d61c16ac8ba431b",
+     "555ce9059a6375cb",
+     "6766806bc30f45a4",
+     "6f88fda0932a3dfc",
+     "6feb4e59a70ae3e1",
+     "81fa7f4039454aaa",
+     "8558475d480f4223",
+     "952750996f13e973",
+     "9ee2331a7fecf222",
+     "a77e193b98e55d37",
+     "b20b1763b9eb5ff6",
+     "b758ab341e4bf9d3",
+     "bb271ed1195d3abb",
+     "cd441cff09808034",
+     "db0c9141d021fe5f",
+     "eab6d52a79ef466a",
+     "f60305a8811cacc9",
+     "f67e8dd5ecdb212b",
+     "fa1da384f93af1d1",
+     "fae00de333c01737"
+    ],
+    "32": [
+     "44b1328a53c0e421"
+    ],
+    "48": [
+     "6a8f128f0dac1c24",
+     "702ae2c0168c55b6",
+     "850ecda93c57a417",
+     "909298c88000cfc1",
+     "a278e522dda75a7a",
+     "b191c4e2d7173e8a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7ebe5521ea60033434b0af27176e38c25d5c8655a65efcf42e58a4f57e7d1487",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-crk",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2424607fa1fd34e7",
+     "d8078c288095c2e8",
+     "e92c712c544e12c0",
+     "eacbf421ce27fbac"
+    ],
+    "24": [
+     "0c01f7b978f905fa",
+     "0f6e6245854ef9e4",
+     "123496db55f75e7f",
+     "23dc3e6e4426a932",
+     "28e41f502b9fe5bb",
+     "31836e19e742a504",
+     "353b7bf7312937ce",
+     "5d7fc262687775f1",
+     "6a0f29fc61354148",
+     "6bacc80da34fef19",
+     "6cd01c40bd24b604",
+     "7025593c560d8d6d",
+     "753f81a9c6b2e84b",
+     "7e98f3580db22c80",
+     "803ccde9796a5d7f",
+     "86b8c2a3c798c245",
+     "981e9bed6d484567",
+     "b506c80f5b7bab6f",
+     "b88ad02e847fd1c5",
+     "c31fdc8c9babd659",
+     "c92adbb4d8cb82b9",
+     "d03d82e0032a292d",
+     "f31bc764b7f773b6",
+     "fc91fa4cefd4379c"
+    ],
+    "32": [
+     "00f6a605a1d3d630"
+    ],
+    "48": [
+     "01d6d47f6dd6c909",
+     "1de192ed0f87cde6",
+     "a1a77ce21bd9d164",
+     "b5d319a571c3e24d",
+     "daa83d7e1cda09ef",
+     "e6fb1df0328eb3ed"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3d76b5fc486dfd01acf8cb57f924a539572107e742247953c9a21efe74f53c0c",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-tre",
+   "width": 64,
+   "height": 80,
+   "cells": {
+    "16": [
+     "0af9d8e81b4c46f9",
+     "0cac4a1fa0e5a041",
+     "3c05e6e73e0787f3",
+     "3eeaaace03bfb565",
+     "4078a33cd21bc1f3",
+     "527ea32040e4d083",
+     "6238a08bb6ecc431",
+     "77f5d10b3a7eff77",
+     "79be0659349905e0",
+     "83ae1610f2b7e1b4",
+     "99b5f966dcd72066",
+     "aa03db3d33438a0a",
+     "acfc6e27788049ea",
+     "b475746b8fb69a3c",
+     "c03fcc4005bb2dc3",
+     "d8e19e563f0dd88d",
+     "e2dc3864a627c61c",
+     "f3914034adcba387",
+     "f3e04867c305e439"
+    ],
+    "24": [
+     "00666b12a80bf8e4",
+     "132da9b6b21962c3",
+     "13626fcfc974b8aa",
+     "13cff10eb4964cf4",
+     "152c75969fdf1a9d",
+     "17e03a564058716e",
+     "2dcc33df87882ddb",
+     "38404c90d7aa1723",
+     "3be3d212a78808aa",
+     "3cc5dc7d95560dbd",
+     "3f31245449bb3dd3",
+     "40f5827566208845",
+     "43559424738b07da",
+     "44c91737a781f74d",
+     "46f4d44c69ed4847",
+     "498458d1e349bde4",
+     "4b683b4806630201",
+     "4e78e1cfc75b0b76",
+     "527ad70af3986ce1",
+     "559d2eee98ccbfbb",
+     "5780258533487ef1",
+     "60cfc2bb2fa315b4",
+     "62b7467001ae2049",
+     "685402438e720eff",
+     "6ff452365c28571e",
+     "753161fb816a9952",
+     "76fa26307c46ef41",
+     "7f320d16709e6e4a",
+     "7faacd361293a120",
+     "825b31341a03b201",
+     "88ea9a114df58cd2",
+     "890de367a77ef447",
+     "8b5c163439c10a8d",
+     "8e62c0f3472c430b",
+     "8f93589d1b58c391",
+     "922575bd6681b227",
+     "957eefc459479e1a",
+     "9ce98b0321a3a129",
+     "9e574bef869bdb40",
+     "a149356e5f0cbe30",
+     "a410539acc6d6309",
+     "a855be64c32a1b83",
+     "a8bc9168cf93aea0",
+     "ab5021a6507de68b",
+     "adab633b03714d35",
+     "ae24264496aac0d4",
+     "b2a0a88321949028",
+     "b392f1346b0dfb31",
+     "b66bd4ece1a6b5a9",
+     "b66c7eb06cec79b6",
+     "b9e5bb7d015b6cde",
+     "c3ccdefdeef40054",
+     "c414412f88747f4c",
+     "c5d9843fc265dabd",
+     "c9f77371c03dfdaf",
+     "ccfa884bda36b685",
+     "cd609e2a1613aca4",
+     "d0726d796b24634e",
+     "d25314874280127a",
+     "d846532ff810eb76",
+     "dd87b7be2d63b861",
+     "e859b2635ed2bd28",
+     "e987979fae237be5",
+     "e98cb0c230a31b13",
+     "f233365feab12043",
+     "fad7fa7d4cb6add3",
+     "fb72638b6e3d4c06",
+     "fdc59b07b9d4b53f"
+    ],
+    "32": [
+     "03e2272d6e5436e4",
+     "1b69a102c4b31525",
+     "355fdf1f3b784d20",
+     "371900c68749234a",
+     "626ab10131113697",
+     "6fbc1e58c545ae9d",
+     "76f3ac9bacd554f6",
+     "86ecca22569aba4e",
+     "ad1e351553d37e98",
+     "cb3b907fe9146396",
+     "edc100bb5c948ae9",
+     "f519e6faefaae344"
+    ],
+    "48": [
+     "03d02630c77edcb4",
+     "075af7f729322381",
+     "14231d8c8983b6b7",
+     "198b6720df86e2f6",
+     "33af9c59d78456cd",
+     "3437c3ebb21b8688",
+     "437485509922a155",
+     "5eb254abc8f54981",
+     "6313efaf6494b919",
+     "6d3d94039d2bd834",
+     "8223b56583880653",
+     "87702e483a02e0d1",
+     "89bf032319bfa9bf",
+     "89d350fb863e79e3",
+     "953593325142b2a5",
+     "95f1a4b447442978",
+     "9ef4d2fb94099106",
+     "a5428eb79a29856c",
+     "b4eecb2954d30acb",
+     "b676326deecee35e",
+     "b8f8c03c191bd2d7",
+     "cb9e24f13f04bcc0",
+     "e3d2409c7941b035",
+     "fc97ba692c71d4be"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f59fcfe5daf57e6b76a4c510c637c7190528f12a9b68a33f7bee0e4e8ce827ad",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-fnt",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "035f8ffb8d1e924c",
+     "07320132c20a2ccb",
+     "185f158af88613d5",
+     "38b4b68e5b05f379",
+     "80fd3430dc3d9bad",
+     "887d0bfe06cdab1b",
+     "8c09a171d8d2a69e",
+     "93809495f35924a6",
+     "ecf40e988ae90485",
+     "ee3567c8b2d883cd"
+    ],
+    "24": [
+     "07d6c9f8bb9d0a6f",
+     "1cd5fa8c689354b8",
+     "25fae49ba3ae8a3f",
+     "4c8130c0ffbaa68a",
+     "50a8759ce224a8a0",
+     "529b575737358a2f",
+     "56531ff0fc4de7d0",
+     "72dce4eb67e8fe51",
+     "7367c70ed3226b2a",
+     "8e9ec332eed7404a",
+     "992490a973158a74",
+     "c99c6472e7752d53",
+     "df6a530f476616a2",
+     "ea3942dff8ca2536"
+    ],
+    "32": [
+     "1808dae3ffa7313d",
+     "3cc505ca71b2750c",
+     "73101d0253b69900",
+     "82e31808501ffc75",
+     "856a1d8d5e199c91",
+     "93f27afbc6be4ad7",
+     "ac41c3baef5f3e59",
+     "db696ce58eec16e3"
+    ],
+    "48": [
+     "10db2e58da21f3b6",
+     "2a314326a44c3776",
+     "859071db69f07a06",
+     "999502444b023377",
+     "9a483f1513c4b956",
+     "e33f97a8154e1160"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ab9c5702fcb4499e75b76ab73a7a6fe89d280dfedaeabf5ad048aa05c2045dcc",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-pot",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1f906e5d3101e7c5",
+     "25621767c231ecc9",
+     "49e64d1e20cdf940",
+     "6c456a2dce255173",
+     "760d13610487de09",
+     "b24fb7763514f9f1"
+    ],
+    "24": [
+     "17360ae39eef9e65",
+     "2447fba030f5a40a",
+     "489efdee328e9b47",
+     "4b05860472829bd1",
+     "71b5fee258ddbed1",
+     "757b3b6ca02fca7e",
+     "adce5f9e9a09eaf5",
+     "e8a517c57603e519"
+    ],
+    "32": [
+     "04404caaf1aca197",
+     "35801b35a3fb0c11",
+     "ca7591a9d332c00d",
+     "d2950d813661643c",
+     "d5f94d06d33f4ab8",
+     "d87465c57e1021dc"
+    ],
+    "48": [
+     "06f824effb01f978",
+     "388147f07247825e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8a4dc7ee5af793d7f80aa200ce50a6e85527abae71a308a3648a6d3d64d285a0",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-gze",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1d15cfeff01aaf5a",
+     "36a23cc465982940",
+     "3afb3c38f5dea8fc",
+     "7a29804d897b9836",
+     "882e6ddc152d398e",
+     "88a024bfc7e96bf8",
+     "b14b4977d6b45586",
+     "b47c2b60ddb0fe0c",
+     "c9ac3df0f61f6724",
+     "e583761b93d90a45",
+     "ef158b9475b139d5",
+     "f07a65c35e54f248"
+    ],
+    "24": [
+     "11825cfe2fb0d6c9",
+     "1777bb5bd44ce6de",
+     "1b3be91fcf510dad",
+     "2d4dfb4e47fd6253",
+     "314cdf129803baef",
+     "411fc54128000ebb",
+     "78848b33667ad230",
+     "7d3edf222c2c6938",
+     "8121fee85afc4564",
+     "851294c3150ff027",
+     "9544f52fa5159321",
+     "afdcc90a075db44f",
+     "b1864f76ac54a37f",
+     "c39f255145b5e854",
+     "c4dc3a19d1731172",
+     "e195da8a0fdf9f08",
+     "ee09d99dc812ada9",
+     "faebf51302ee567c"
+    ],
+    "32": [
+     "18a370ca500a3bd0",
+     "1cc05ee37d77321e",
+     "5ce460f6a6837175",
+     "739e733ca3e6e62b",
+     "aab6c171fc1157f7",
+     "d57cb9253c686a0f",
+     "dd44b394103f81d5",
+     "e261f515ed31d88a"
+    ],
+    "48": [
+     "0f129050d44e776e",
+     "2c45885ecb04951d",
+     "7eb0dbd84163cdd7",
+     "aa23687d6930bffb",
+     "b7362b68a482b8bc",
+     "e561e01b9ff7504d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e61dfbd5f2c2dce753303db493db2ff95e56ad048373fb99c3740a3fabb15247",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-shb",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0b673d03e7491ca3",
+     "25aa4b1f857cefc3",
+     "8b8d5b51bf1cb1f5",
+     "a1f04f98adfe2e19",
+     "a7799653a2a8bc3b",
+     "aff3cd6b87422049"
+    ],
+    "24": [
+     "0f3d30db66173ae2",
+     "2c4d20b85d9fd3ca",
+     "374d9edda58ad5f1",
+     "4725daa1a13dda1e",
+     "4b05aa7218e1ca0c",
+     "71189aaa615392be",
+     "c6c011c94f754835",
+     "de266282333ce5f5",
+     "ebc4ee899d1e932c",
+     "f1465b0020c256d0",
+     "f3808004e08b3320",
+     "f6cdbf7c0893f96a"
+    ],
+    "32": [
+     "06d8e2035801e7ea",
+     "33724955a4794146",
+     "3f864eae13256e3b",
+     "6e9f34cdb9951342"
+    ],
+    "48": [
+     "3794ba7bdd517ace",
+     "8ce886cda963b34e",
+     "ebd635ce06db4604"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "288bfcf4e8a6df06cdbae1ea77e44e550791c36d6bc022137907420e2dd5f65e",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-lnt",
+   "width": 16,
+   "height": 48,
+   "cells": {
+    "16": [
+     "2fb3f21d7755e80d",
+     "32224586c0073dc8",
+     "74a44fb0ae014adb"
+    ],
+    "24": [
+     "4a523ee74c4f02de",
+     "665ea50a94addf23",
+     "71772dca2c01a00a",
+     "79ed24e9a95cd1de",
+     "a808cf696b3d27c6",
+     "d8c6d547bec09dfb"
+    ],
+    "32": [
+     "1d6e5403e0f049a5",
+     "27217145164a2f4b",
+     "3a1c8a9a47410318",
+     "5ce94686ea6fc0d6",
+     "6e70de0375d79789",
+     "6eb538ce852e4621",
+     "825e8a0280813d0a",
+     "ab1f7015a5f532bb",
+     "b5f154167abcf2c4",
+     "c530d2ef8db361be",
+     "d2353868f55fad8e",
+     "e6f4836775a1d7d1"
+    ],
+    "48": [
+     "0d850c5872b5f500",
+     "17f20b6344d1e12d",
+     "4151957c81fa00a1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "04232e3f4d388bbf68497cf589fb441d972e2b4bb1398404308db1bf290f2daf",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-bnc",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "37c40f5b38c67a98",
+     "3d6e3858a344d11f",
+     "50da86914fde33c7",
+     "afc17ee1c17409be",
+     "c7a7fa467db6193d",
+     "cd451f1c525d34f2"
+    ],
+    "24": [
+     "100ca2fafda22bab",
+     "12ec9306c1230eb5",
+     "2b3c8ca5083cdf73",
+     "6bb8937dbe7453c4",
+     "8e88fb1fe1afde26",
+     "c8b474acc7475d4d"
+    ],
+    "32": [
+     "2b5e3b883452dc83",
+     "551aafbc84c52baf",
+     "5a26b1cdf1bd0f23",
+     "72938dceb68086f4",
+     "72d01ced68a61436",
+     "adcf9c931e3c52b6"
+    ],
+    "48": [
+     "0d7f4feed7afc321",
+     "aebdc8786f2dd444"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "da9c74ad966edad7e8f433bb332e458710e7f4818d0f84c140dd6744be464fa3",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-sun",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3f6fe7fe243996cb",
+     "8b1381c37312247e",
+     "9fe70c0ccd31f06a",
+     "d107b00067eae72e"
+    ],
+    "24": [
+     "0282d612d139101c",
+     "02f388aaea7e24d2",
+     "0a47b67974e2c0c1",
+     "26bac1fdc48ecc8a",
+     "3287275972d8d89a",
+     "33cd54201a45c90b",
+     "41885974722f03ce",
+     "69fbd7e797f3d379",
+     "7077631b38f48d33",
+     "70bf18178ab8f904",
+     "70da1f487eb58499",
+     "734e0a8063b7269b",
+     "8cee44f5b6477704",
+     "98e82b60265f7070",
+     "a6c5256a7e3be15d",
+     "abbe953dc9c219a3",
+     "bc46858217a7fa85",
+     "c12f5959e88bd8c5",
+     "d5f76de684caf6d0",
+     "dff2e59cf1a2e979",
+     "ebb237f26096ec30",
+     "fcf7d7333267e79b"
+    ],
+    "32": [
+     "4655d956805eefff"
+    ],
+    "48": [
+     "180f6117cee9d033",
+     "574a863db5c19bd9",
+     "58077fc7fc5f7eb2",
+     "a7bd3661505b5c8c",
+     "b90f50ee5ee55488",
+     "fac6d43476269d38"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "44f6b581721d42764652cdb3bd4439d6add28078aca90fd14a73156bc730c5d1",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-msh",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "34a7e8bd65225ba7",
+     "4ca917293d444a52",
+     "731361dc8a270f9c",
+     "7786198ff70d25b0"
+    ],
+    "24": [
+     "0a6da797c1f7c2c7",
+     "244fd58c63c584fd",
+     "2b5785c930d54e6f",
+     "33567df61681b971",
+     "363c470912b476b1",
+     "5313cd11be2dcf8f",
+     "5a6e23cf6602f7fb",
+     "5ecbf5ebe699f1fc",
+     "63e63f604b1300a6",
+     "6492c65e431b9815",
+     "66b458030900c47c",
+     "6c4647cf2e5c16ba",
+     "7b73007a251dca61",
+     "85c494230f4ba1a8",
+     "8957646c4c8fcdba",
+     "908554019b18fe3e",
+     "a3edbba21da790ca",
+     "a841566441bca9b8",
+     "ac43e6e7d35437c9",
+     "af0079795050ac83",
+     "d34bf17d9a738557",
+     "d74a4bd9b5db0d76"
+    ],
+    "32": [
+     "5674b0a530e1fe37"
+    ],
+    "48": [
+     "2542af465e8df08a",
+     "4e9a76678e588191",
+     "57b18e7b987e586b",
+     "a720dba56c735398",
+     "b73cb7833dd12533",
+     "d2e154c5b80a0435"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e7decf8c19996e37b49f45d7c7f5ff928eed07feeebfe2da12c7caf4fe494949",
+   "kind": "other",
+   "label": "wizarding_world/wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-stp",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "04f925c6a64da211",
+     "07221c1a178a395e",
+     "1ddac9a53d243682",
+     "22ab3e2648ed23c6",
+     "39de3e7b5c6cd22b",
+     "cd60a1bfc9062d84"
+    ],
+    "24": [
+     "12e2df7c0c39427d",
+     "46571a061e19f722",
+     "558e4649bf994f87",
+     "5fa81c5d4b156238",
+     "cf8072d44b7c4d2a",
+     "e359edc6a29339ce",
+     "e42b2ef2ae6ca9a6",
+     "fc1d7833dba7ed9a"
+    ],
+    "32": [
+     "3000785b9719e2f2",
+     "362817160681703e",
+     "44e410b4c09ac8f4",
+     "7bebb10172d77545",
+     "7cdadca9943b19e2",
+     "7f05b32bdfae3de5"
+    ],
+    "48": [
+     "6563f2781fba0478",
+     "9404d90ff05d9874"
+    ]
+   }
+  }
+ ]
+}

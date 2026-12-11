@@ -1,9 +1,9 @@
 {
   "schema": "oprn-store-pack/1",
   "world": "wasteland_ruins",
-  "totalPacks": 4,
-  "totalSprites": 330,
-  "totalTiles": 2404,
+  "totalPacks": 5,
+  "totalSprites": 380,
+  "totalTiles": 2778,
   "packs": [
     {
       "category": "wl01_scrap_town_bunker",
@@ -52,6 +52,18 @@
         144
       ],
       "distDir": "tiledata/world-objects/wasteland_ruins/wl04_survival_gear_relics/dist-pack"
+    },
+    {
+      "category": "wl05_convoy_oasis_radio_arena",
+      "packId": "world-obj-wasteland-ruins-wl05",
+      "nameKo": "황무지 호송대·오아시스 수경장·라디오탑·투기장·고철 정비소",
+      "sprites": 50,
+      "tiles": 374,
+      "sheetSize": [
+        384,
+        256
+      ],
+      "distDir": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/dist-pack"
     }
   ]
 }

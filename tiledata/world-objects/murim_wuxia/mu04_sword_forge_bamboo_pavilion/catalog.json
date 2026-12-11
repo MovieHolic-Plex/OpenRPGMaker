@@ -1,0 +1,182 @@
+{
+  "code": "MU04",
+  "slug": "mu04_sword_forge_bamboo_pavilion",
+  "nameKo": "무림 강호 명검 주조방·죽림 정자·비급 서고·비무대",
+  "count": 20,
+  "palette": "harness/object-gen-v2/palettes/murim-wuxia.json",
+  "batches": {
+    "mu04_b01": {
+      "title": "명검 주조장·신병기 거치대·비무대회 북·기치·석비 (10)",
+      "items": [
+        {
+          "id": "mu-w04-frg-kil",
+          "nameKo": "푸른 영화 타오르는 무림 신병기 단조 용광로",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Carved dragon-relief stone wuxia master-swordsmith forge blazing fierce amber-and-cyan spirit fire."
+        },
+        {
+          "id": "mu-w04-frg-rck",
+          "nameKo": "청룡언월도·보검·창 꽂힌 무림 십팔반 병기대",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Ornate crimson-and-gold hardwood martial sect weapon rack displaying jian swords, guandao halberd, and spear."
+        },
+        {
+          "id": "mu-w04-frg-anv",
+          "nameKo": "천년 한철 벼리는 검은 현철 모루·담금질 수조",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy dark meteoric-iron wuxia anvil set on banded hardwood stump beside steaming quenching trough."
+        },
+        {
+          "id": "mu-w04-frg-swd",
+          "nameKo": "바위 제단에 꽂혀 검기 서린 무림 전설의 보검",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Craggy jade-veined mountain rock pedestal pierced upright by a gleaming silver wuxia sword with cyan aura."
+        },
+        {
+          "id": "mu-w04-frg-drm",
+          "nameKo": "용 문양 새겨진 비무대회 개시 대형 전고 북",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Massive crimson-lacquered wuxia tournament war drum painted with a gold dragon on carved timber stand."
+        },
+        {
+          "id": "mu-w04-frg-bnr",
+          "nameKo": "문파 한자 펄럭이는 비무장 대형 비단 군기 깃대",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Tall jade-finial hardwood banner pole flying a dramatic crimson-and-gold martial sect swallowtail flag."
+        },
+        {
+          "id": "mu-w04-frg-stl",
+          "nameKo": "고대 검법 초식 새겨진 이끼 낀 무림 검의 석비",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Weathered tall carved granite wuxia sword-intent monument stele etched with glowing gold calligraphy."
+        },
+        {
+          "id": "mu-w04-frg-dmy",
+          "nameKo": "무림 수련용 회전 팔 달린 목인장 무술 인형",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Polished dark-rosewood traditional martial-arts Wing Chun wooden training dummy anchored to cross base."
+        },
+        {
+          "id": "mu-w04-frg-med",
+          "nameKo": "영약·금창약 담긴 청자 호리병·약절구 선반대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved sandalwood martial-clinic table lined with celadon healing gourds, bronze mortar, and scrolls."
+        },
+        {
+          "id": "mu-w04-frg-yin",
+          "nameKo": "비무대 돌바닥 상감 대형 흑백 태극 문양 원반",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Flat inlaid marble-and-slate circular taiji yin-yang martial arena floor medallion.",
+          "decal": true
+        }
+      ]
+    },
+    "mu04_b02": {
+      "title": "죽림 정자·고금·바둑·비급 서고·폭포 바위·향로 (10)",
+      "items": [
+        {
+          "id": "mu-w04-pav-qng",
+          "nameKo": "거문고·향로·찻잔 놓인 죽림 고수 원목 서안",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Elegant dark-rosewood scholar table holding a seven-string guqin zither, bronze censer, and celadon cups."
+        },
+        {
+          "id": "mu-w04-pav-go",
+          "nameKo": "흑백 바둑돌 놓인 돌탁자·돌걸상 무림 바둑판",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved pale-stone garden Weiqi go-game table set with inlaid grid, bamboo bowls, and twin stone stools."
+        },
+        {
+          "id": "mu-w04-pav-shf",
+          "nameKo": "무공 비급·두루마리 가득한 문파 장경각 대형 서가",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall carved red-sandalwood wuxia library scroll cabinet packed with silk-bound martial manuals and scrolls."
+        },
+        {
+          "id": "mu-w04-pav-inc",
+          "nameKo": "학 조각·향 연기 피어오르는 청동 삼족 대형 향로",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Ornate patinated bronze tripod temple incense cauldron curling pale fragrant smoke above carved plinth."
+        },
+        {
+          "id": "mu-w04-pav-lnt",
+          "nameKo": "비단 술 드리운 육각 홍목 문파 궁등 스탠드",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall carved rosewood palace floor lantern framed with warm glowing silk panels and red tassels."
+        },
+        {
+          "id": "mu-w04-pav-bmb",
+          "nameKo": "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락",
+          "w": 3,
+          "h": 5,
+          "formClass": "C",
+          "brief": "Tall cluster of slender jointed jade wuxia bamboo culms crowned with serrated feathery organic leaf sprays."
+        },
+        {
+          "id": "mu-w04-pav-pin",
+          "nameKo": "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무",
+          "w": 4,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Dramatic twisted cliffside martial-peak pine tree with layered irregular dark-needle cloud pads and gnarled roots."
+        },
+        {
+          "id": "mu-w04-pav-brg",
+          "nameKo": "연못 건너는 붉은 난간 아치형 무림 정원 목교",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Graceful arched vermilion-railed Chinese garden wooden footbridge spanning a misty lotus pond."
+        },
+        {
+          "id": "mu-w04-pav-scr",
+          "nameKo": "수묵 산수화 그려진 벽걸이 비단 대형 족자",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Hanging silk scroll painting depicting misty mountain peaks and cranes with jade roller rod.",
+          "hang": true
+        },
+        {
+          "id": "mu-w04-pav-ltx",
+          "nameKo": "연못 수면 위 피어난 분홍 연꽃·비취 연잎 군락",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat floating emerald lotus pads accented with delicate pink wuxia pond lotus blossoms.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

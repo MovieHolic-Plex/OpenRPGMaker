@@ -2,32 +2,30 @@
   "world": "murim_wuxia",
   "dry": false,
   "categories": [
-    "mu01_sect_hall_dojo_courtyard",
-    "mu02_inn_teahouse_market",
-    "mu03_cliff_pavilion_alchemy_tomb"
+    "mu04_sword_forge_bamboo_pavilion"
   ],
   "gate": {
-    "bundle_open": 300,
+    "bundle_open": 20,
     "owner_waiver": {
-      "batch": "owner-world-obj-murim-wuxia-mu01-mu03-2026-12-11",
+      "batch": "owner-world-obj-murim-wuxia-topoff-mu04-2026-12-11",
       "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
-      "count": 300
+      "count": 20
     }
   },
-  "kits_before": 194,
-  "kits_after": 494,
-  "kits_added": 300,
-  "tileGroups_added": 3,
-  "tiles_before": 3709,
-  "tiles_after": 5906,
-  "cells_baked": 2197,
+  "kits_before": 494,
+  "kits_after": 514,
+  "kits_added": 20,
+  "tileGroups_added": 1,
+  "tiles_before": 5906,
+  "tiles_after": 6066,
+  "cells_baked": 160,
   "sheet_size_before": [
     768,
-    1248
+    1984
   ],
   "sheet_size_after": [
     768,
-    1984
+    2032
   ],
   "prior_tiles_changed": 0
 }

@@ -1,9 +1,9 @@
 {
   "schema": "oprn-store-pack/1",
   "world": "murim_wuxia",
-  "totalPacks": 3,
-  "totalSprites": 300,
-  "totalTiles": 2197,
+  "totalPacks": 4,
+  "totalSprites": 320,
+  "totalTiles": 2357,
   "packs": [
     {
       "category": "mu01_sect_hall_dojo_courtyard",
@@ -40,6 +40,18 @@
         528
       ],
       "distDir": "tiledata/world-objects/murim_wuxia/mu03_cliff_pavilion_alchemy_tomb/dist-pack"
+    },
+    {
+      "category": "mu04_sword_forge_bamboo_pavilion",
+      "packId": "world-obj-murim-wuxia-mu04",
+      "nameKo": "무림 강호 명검 주조방·죽림 정자·비급 서고·비무대",
+      "sprites": 20,
+      "tiles": 160,
+      "sheetSize": [
+        384,
+        112
+      ],
+      "distDir": "tiledata/world-objects/murim_wuxia/mu04_sword_forge_bamboo_pavilion/dist-pack"
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
   "schema": "oprn-store-pack/1",
   "world": "farm_valley",
-  "totalPacks": 3,
-  "totalSprites": 300,
-  "totalTiles": 1826,
+  "totalPacks": 4,
+  "totalSprites": 330,
+  "totalTiles": 2041,
   "packs": [
     {
       "category": "fm01_crops_orchard_greenhouse",
@@ -40,6 +40,18 @@
         400
       ],
       "distDir": "tiledata/world-objects/farm_valley/fm03_ranch_forest_mine_harbor/dist-pack"
+    },
+    {
+      "category": "fm04_winery_festival_apiary",
+      "packId": "world-obj-farm-valley-fm04",
+      "nameKo": "농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원",
+      "sprites": 30,
+      "tiles": 215,
+      "sheetSize": [
+        384,
+        144
+      ],
+      "distDir": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/dist-pack"
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
   "schema": "oprn-store-pack/1",
   "world": "wizarding_world",
-  "totalPacks": 3,
-  "totalSprites": 300,
-  "totalTiles": 1708,
+  "totalPacks": 4,
+  "totalSprites": 400,
+  "totalTiles": 2390,
   "packs": [
     {
       "category": "w01_academy_classrooms_library",
@@ -40,6 +40,18 @@
         400
       ],
       "distDir": "tiledata/world-objects/wizarding_world/w03_herbology_forest_grounds/dist-pack"
+    },
+    {
+      "category": "w04_arcane_observatory_duel_vault",
+      "packId": "world-obj-wizarding-world-w04",
+      "nameKo": "마법 학교 천문탑·결투장·마법은행·기숙사 휴게실·연금술 연구실",
+      "sprites": 100,
+      "tiles": 682,
+      "sheetSize": [
+        384,
+        464
+      ],
+      "distDir": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/dist-pack"
     }
   ]
 }
