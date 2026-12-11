@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.596.0 — 2026-12-11
+
+### 주요 변경
+
+- **world-objects** — bake wasteland_ruins WL01-WL04 +330 objects (206 -> 536) (#5890) (`a2d80f7`)
+
+### 기능
+
+- **world-objects** — bake wasteland_ruins WL01-WL04 +330 objects (206 -> 536) (#5890) (`a2d80f7`)
+
 ## 0.595.0 — 2026-12-11
 
 ### 주요 변경
