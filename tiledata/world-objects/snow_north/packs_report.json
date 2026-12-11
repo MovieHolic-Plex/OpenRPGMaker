@@ -1,0 +1,57 @@
+{
+  "schema": "oprn-store-pack/1",
+  "world": "snow_north",
+  "totalPacks": 4,
+  "totalSprites": 350,
+  "totalTiles": 2534,
+  "packs": [
+    {
+      "category": "sn01_nordic_meadhall_village",
+      "packId": "world-obj-snow-north-sn01",
+      "nameKo": "노르드 롱하우스·연회장·대장간·모피 공방·설원 마을",
+      "sprites": 100,
+      "tiles": 636,
+      "sheetSize": [
+        384,
+        432
+      ],
+      "distDir": "tiledata/world-objects/snow_north/sn01_nordic_meadhall_village/dist-pack"
+    },
+    {
+      "category": "sn02_frost_taiga_fjord_wild",
+      "packId": "world-obj-snow-north-sn02",
+      "nameKo": "설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안",
+      "sprites": 100,
+      "tiles": 829,
+      "sheetSize": [
+        384,
+        560
+      ],
+      "distDir": "tiledata/world-objects/snow_north/sn02_frost_taiga_fjord_wild/dist-pack"
+    },
+    {
+      "category": "sn03_glacier_aurora_runes",
+      "packId": "world-obj-snow-north-sn03",
+      "nameKo": "빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전",
+      "sprites": 100,
+      "tiles": 748,
+      "sheetSize": [
+        384,
+        512
+      ],
+      "distDir": "tiledata/world-objects/snow_north/sn03_glacier_aurora_runes/dist-pack"
+    },
+    {
+      "category": "sn04_polar_expedition_camp",
+      "packId": "world-obj-snow-north-sn04",
+      "nameKo": "극지 탐험대 베이스캠프·이글루·개썰매·동계 수송",
+      "sprites": 50,
+      "tiles": 321,
+      "sheetSize": [
+        384,
+        224
+      ],
+      "distDir": "tiledata/world-objects/snow_north/sn04_polar_expedition_camp/dist-pack"
+    }
+  ]
+}

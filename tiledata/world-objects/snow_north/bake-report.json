@@ -1,0 +1,34 @@
+{
+  "world": "snow_north",
+  "dry": false,
+  "categories": [
+    "sn01_nordic_meadhall_village",
+    "sn02_frost_taiga_fjord_wild",
+    "sn03_glacier_aurora_runes",
+    "sn04_polar_expedition_camp"
+  ],
+  "gate": {
+    "bundle_open": 350,
+    "owner_waiver": {
+      "batch": "owner-world-obj-snow-north-sn01-sn04-2026-12-11",
+      "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
+      "count": 350
+    }
+  },
+  "kits_before": 269,
+  "kits_after": 619,
+  "kits_added": 350,
+  "tileGroups_added": 4,
+  "tiles_before": 3279,
+  "tiles_after": 5813,
+  "cells_baked": 2534,
+  "sheet_size_before": [
+    768,
+    1104
+  ],
+  "sheet_size_after": [
+    768,
+    1952
+  ],
+  "prior_tiles_changed": 0
+}

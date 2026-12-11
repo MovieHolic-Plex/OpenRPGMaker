@@ -1,0 +1,876 @@
+{
+  "code": "SN02",
+  "slug": "sn02_frost_taiga_fjord_wild",
+  "nameKo": "설원 타이가 침엽수·상고대 자작나무·온천·피오르 해안",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/snow-north.json",
+  "batches": {
+    "sn02_b01": {
+      "title": "눈 덮인 북방 가문비·전나무·소나무 침엽수군 (10)",
+      "items": [
+        {
+          "id": "sn-w02-tre-spr",
+          "nameKo": "눈 소복한 거대 북방 가문비나무",
+          "w": 4,
+          "h": 6,
+          "formClass": "A",
+          "brief": "Towering Nordic spruce tree with tiered clustered multi-lobed deep-green boughs draped in heavy sunlit snow pillows."
+        },
+        {
+          "id": "sn-w02-tre-fir",
+          "nameKo": "서리 낀 고산 은빛 전나무",
+          "w": 3,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Slender alpine silver fir built from layered frosty blue-green needle clusters and crisp snow caps."
+        },
+        {
+          "id": "sn-w02-tre-pin",
+          "nameKo": "바람에 휜 설원 적송 고목",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Windswept gnarled northern pine with twisted reddish trunk and broad clustered multi-lobed snowy needle clouds."
+        },
+        {
+          "id": "sn-w02-tre-tws",
+          "nameKo": "쌍둥이 눈덮인 침엽수 군락",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Twin huddled snow-laden spruce trunks sharing layered deep-emerald and white-capped boughs."
+        },
+        {
+          "id": "sn-w02-tre-sap",
+          "nameKo": "눈 모자 쓴 어린 가문비 묘목",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact young snow-dusted conifer sapling with irregular clustered dark-pine tufts."
+        },
+        {
+          "id": "sn-w02-tre-ced",
+          "nameKo": "설원 거대 붉은 삼나무 고목",
+          "w": 4,
+          "h": 6,
+          "formClass": "A",
+          "brief": "Ancient buttressed northern cedar with heavy snow-blanketed multi-lobed drooping foliage."
+        },
+        {
+          "id": "sn-w02-tre-lrc",
+          "nameKo": "황금잎 남은 설원 낙엽송",
+          "w": 3,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Late-autumn northern larch blending warm golden-amber needle clusters with fresh white snow."
+        },
+        {
+          "id": "sn-w02-tre-ded",
+          "nameKo": "고드름 매달린 설원 백골 고목",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Bleached frost-rimed dead conifer snag bristling with sparkling cyan icicles."
+        },
+        {
+          "id": "sn-w02-tre-clm",
+          "nameKo": "눈덮인 전나무 3그루 수림",
+          "w": 5,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Dense trio of staggered snow-capped northern conifers with deep indigo crevice shadows."
+        },
+        {
+          "id": "sn-w02-tre-bsh",
+          "nameKo": "눈 쌓인 눈향나무 낮은 덤불",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Spreading alpine juniper shrub with clustered blue-green needles and crisp snow drifts."
+        }
+      ]
+    },
+    "sn02_b02": {
+      "title": "상고대 은자작나무·설원 버들·고산 관목·겨울 열매나무 (10)",
+      "items": [
+        {
+          "id": "sn-w02-brc-slv",
+          "nameKo": "상고대 만발한 은자작나무",
+          "w": 3,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Peeling white-barked northern birch crowned with delicate sparkling frost-coated multi-lobed branch clusters."
+        },
+        {
+          "id": "sn-w02-brc-row",
+          "nameKo": "진홍 열매 달린 설원 마가목",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Northern rowan tree dotted with vivid clusters of frost-rimmed crimson winter berries."
+        },
+        {
+          "id": "sn-w02-brc-twg",
+          "nameKo": "서리 꽃 핀 쌍둥이 자작나무",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Paired slender pale birch trunks arching gently under luminous ice-crystal frosted crowns."
+        },
+        {
+          "id": "sn-w02-brc-wil",
+          "nameKo": "얼어붙은 물가 설원 버드나무",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Weeping streamside winter willow draped in icy pale-cyan hanging tendrils and snow tufts."
+        },
+        {
+          "id": "sn-w02-brc-hly",
+          "nameKo": "눈 덮인 붉은 열매 호랑가시덤불",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Clustered dark-green holly bush speckled with bright scarlet berries and white snow caps."
+        },
+        {
+          "id": "sn-w02-brc-ald",
+          "nameKo": "겨울 강가 붉은 오리나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Hardy northern alder tree with dark bark, tiny catkins, and snow-dusted irregular canopy."
+        },
+        {
+          "id": "sn-w02-brc-shb",
+          "nameKo": "서리 맺힌 툰드라 관목 군락",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wind-sheared low Arctic willow and heather scrub tipped with glistening rime frost."
+        },
+        {
+          "id": "sn-w02-brc-brr",
+          "nameKo": "설원 눈딸기·월귤 관목",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low evergreen winter cranberry bush studded with frosty ruby berries on snow."
+        },
+        {
+          "id": "sn-w02-brc-asp",
+          "nameKo": "겨울 황금빛 사시나무 고목",
+          "w": 3,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Pale-barked boreal aspen retaining clustered shimmering golden leaves dusted with frost."
+        },
+        {
+          "id": "sn-w02-brc-hed",
+          "nameKo": "눈 쌓인 겨울 산울타리 조각",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Trimmed evergreen northern hedge block rounded under a clean cushion of fresh snow."
+        }
+      ]
+    },
+    "sn02_b03": {
+      "title": "눈 쌓인 화강암 바위·고드름 절벽·서리 그루터기 (10)",
+      "items": [
+        {
+          "id": "sn-w02-rck-gnt",
+          "nameKo": "눈 모자 쓴 거대 북방 화강암",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Massive faceted grey-blue granite boulder crowned with thick snow drift and icicle fringe."
+        },
+        {
+          "id": "sn-w02-rck-clt",
+          "nameKo": "서리 낀 화강암 바위 3인조",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluster of three jagged frosted granite rocks dusted with windblown snow."
+        },
+        {
+          "id": "sn-w02-rck-crg",
+          "nameKo": "고드름 매달린 돌출 설원 암벽",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Overhanging dark fjord cliff spur lined with glistening translucent cyan icicles."
+        },
+        {
+          "id": "sn-w02-rck-stp",
+          "nameKo": "눈 쌓인 거대 고목 그루터기",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wide frozen cedar stump ringed by frosted roots and snow cushion."
+        },
+        {
+          "id": "sn-w02-rck-log",
+          "nameKo": "눈에 반쯤 묻힌 쓰러진 통나무",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Fallen mossy spruce log half-buried beneath wind-sculpted powder snow."
+        },
+        {
+          "id": "sn-w02-rck-pil",
+          "nameKo": "설원 돌무더기 길잡이 탑",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall stacked Nordic stone trail cairn capped with snow and tied with a red cloth strip."
+        },
+        {
+          "id": "sn-w02-rck-slb",
+          "nameKo": "이끼·눈 반반 평평한 바위판",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Broad frost-dusted flat granite ledge edged with hardy green tundra lichen."
+        },
+        {
+          "id": "sn-w02-rck-spi",
+          "nameKo": "뾰족한 빙설 바위 첨탑",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Sharp dark fjord rock spire streaked with vertical ice sheets and rime."
+        },
+        {
+          "id": "sn-w02-rck-scr",
+          "nameKo": "눈 섞인 산비탈 자갈 무더기",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Frosted alpine scree heap of angular grey stones emerging through white drifts."
+        },
+        {
+          "id": "sn-w02-rck-mos",
+          "nameKo": "순록이끼 덮인 툰드라 바위",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rounded northern rock blanketed in pale silvery-green reindeer moss and snow patches."
+        }
+      ]
+    },
+    "sn02_b04": {
+      "title": "김 오르는 설원 노천 온천·바위 욕조·온천수 도랑 (10)",
+      "items": [
+        {
+          "id": "sn-w02-spa-big",
+          "nameKo": "거대 눈바위 천연 노천 온천",
+          "w": 5,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Wide natural stone-rimmed snow hot spring glowing luminous teal with rising white steam wisps."
+        },
+        {
+          "id": "sn-w02-spa-tub",
+          "nameKo": "원형 삼나무 온천 통욕조",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Iron-hooped red cedar outdoor hot tub steaming warmly beneath a snow-dusted rim."
+        },
+        {
+          "id": "sn-w02-spa-spt",
+          "nameKo": "대나무·나무 홈통 온천수 토출구",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved spruce spout pouring steaming emerald-cyan mineral spring water over mossy rocks."
+        },
+        {
+          "id": "sn-w02-spa-scr",
+          "nameKo": "설원 온천 통나무 가림막",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Vertical cedar-plank outdoor windbreak screen dusted with snow and hung with towels."
+        },
+        {
+          "id": "sn-w02-spa-bkt",
+          "nameKo": "온천 나무 양동이·바가지·수건대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low cedar bench holding wooden bath buckets, dipper ladle, and folded warm white towels."
+        },
+        {
+          "id": "sn-w02-spa-sau",
+          "nameKo": "북방 사우나 증기 돌난로",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Iron-caged sauna stove piled with glowing heated river stones emitting pale steam."
+        },
+        {
+          "id": "sn-w02-spa-bnc",
+          "nameKo": "사우나 2단 삼나무 평상",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Two-tier warm honey-cedar Nordic sauna bench with birch-twig whisk resting on top."
+        },
+        {
+          "id": "sn-w02-spa-lan",
+          "nameKo": "눈 쌓인 온천가 돌등롱",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved grey stone lantern glowing soft amber beside steaming hot spring mist."
+        },
+        {
+          "id": "sn-w02-spa-plg",
+          "nameKo": "온천 옆 얼음 냉수 통욕조",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Chilled oak cold-plunge barrel filled with icy blue water and floating ice cubes."
+        },
+        {
+          "id": "sn-w02-spa-stg",
+          "nameKo": "온천 김 서린 이끼 징검돌",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Warm wet dark flagstones melted clear of surrounding snow.",
+          "decal": true
+        }
+      ]
+    },
+    "sn02_b05": {
+      "title": "얼음 낚시터·구멍 천막·얼음 톱·잡은 연어 통 (10)",
+      "items": [
+        {
+          "id": "sn-w02-ice-hol",
+          "nameKo": "얼음 호수 원형 낚시 구멍",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Crisp circular hole sawn through translucent blue lake ice showing dark rippling water.",
+          "decal": true
+        },
+        {
+          "id": "sn-w02-ice-shk",
+          "nameKo": "얼음낚시 방풍 나무 오두막",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact snow-capped timber ice-fishing shanty with tiny warm window and stovepipe."
+        },
+        {
+          "id": "sn-w02-ice-rod",
+          "nameKo": "얼음 낚시대·모피 의자 세트",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Folding fur-topped fishing stool beside short ice-fishing rods propped over a bucket."
+        },
+        {
+          "id": "sn-w02-ice-aug",
+          "nameKo": "얼음 뚫는 나선 송곳·얼음톱",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Hand-cranked iron ice auger and long serrated ice saw planted upright in snow."
+        },
+        {
+          "id": "sn-w02-ice-bkt",
+          "nameKo": "은빛 연어 가득한 얼음 양동이",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Frosted timber bucket packed with crushed ice and glistening silver-blue Arctic char."
+        },
+        {
+          "id": "sn-w02-ice-brz",
+          "nameKo": "빙판 위 휴대용 숯불 난로",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact tripod iron ice-warmer stove glowing brightly over a wooden heat shield."
+        },
+        {
+          "id": "sn-w02-ice-sld",
+          "nameKo": "낚시 장비 실은 소형 빙판 썰매",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Light wooden sled carrying bait box, lantern, spare poles, and blanket roll."
+        },
+        {
+          "id": "sn-w02-ice-cut",
+          "nameKo": "잘라낸 사각 얼음 블록 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Translucent pale-cyan harvested ice blocks stacked neatly beside iron ice tongs."
+        },
+        {
+          "id": "sn-w02-ice-net",
+          "nameKo": "얼음 밑 투망·부표 말뚝",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Red-painted wooden ice marker post coiled with frost-stiffened fishing line and net."
+        },
+        {
+          "id": "sn-w02-ice-tnt",
+          "nameKo": "파란 천막 휴대용 얼음낚시 쉼터",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Domed navy-and-cream insulated canvas ice-fishing shelter anchored to lake ice."
+        }
+      ]
+    },
+    "sn02_b06": {
+      "title": "피오르 바이킹 부두·롱쉽 계류 말뚝·닻·어망 건조대 (10)",
+      "items": [
+        {
+          "id": "sn-w02-dck-bol",
+          "nameKo": "눈 쌓인 피오르 계류 말뚝쌍",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy frost-crusted timber dock pilings wrapped in thick frozen hemp mooring hawser."
+        },
+        {
+          "id": "sn-w02-dck-anc",
+          "nameKo": "거대 녹슨 철제 바이킹 닻",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Forged iron-and-oak Nordic ship anchor resting on snow-dusted pier planks."
+        },
+        {
+          "id": "sn-w02-dck-oar",
+          "nameKo": "롱쉽 노 6자루 거치대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Long weathered timber rack holding six carved ash Viking ship oars."
+        },
+        {
+          "id": "sn-w02-dck-skf",
+          "nameKo": "눈 덮인 소형 피오르 나룻배",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Clinker-built wooden Nordic rowboat pulled ashore with snow piled along gunwales."
+        },
+        {
+          "id": "sn-w02-dck-crn",
+          "nameKo": "부두 화물 인양 목제 크레인",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Swiveling snow-capped timber dock crane suspending a rope cargo net over the pier."
+        },
+        {
+          "id": "sn-w02-dck-net",
+          "nameKo": "서리 낀 어망·유리 부표 걸이",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Pier-side drying posts draped with knotted fishing nets and pale-teal glass floats."
+        },
+        {
+          "id": "sn-w02-dck-lgt",
+          "nameKo": "피오르 등대 화로 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Stout stone-and-timber harbor beacon pillar blazing bright orange above icy waters."
+        },
+        {
+          "id": "sn-w02-dck-whl",
+          "nameKo": "고래잡이 작살·밧줄 통",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Iron-banded wharf tub bristling with barbed iron harpoons and coiled whale rope."
+        },
+        {
+          "id": "sn-w02-dck-crt",
+          "nameKo": "부두 생선·모피 선적 화물더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Snow-flecked stack of salted fish barrels, corded fur bales, and wax-sealed chests."
+        },
+        {
+          "id": "sn-w02-dck-plk",
+          "nameKo": "얼음 낀 부두 통나무 잔교 조각",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered frost-rimmed wooden jetty deck segment framed by iced pilings."
+        }
+      ]
+    },
+    "sn02_b07": {
+      "title": "빙하 호수 유빙·얼음 다리·얼어붙은 폭포·고드름 아치 (10)",
+      "items": [
+        {
+          "id": "sn-w02-glc-flo",
+          "nameKo": "떠다니는 대형 청빙 유빙판",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Faceted pale-cyan and snow-white drifting ice floe floating cleanly on dark water.",
+          "decal": true
+        },
+        {
+          "id": "sn-w02-glc-brg",
+          "nameKo": "천연 빙하 얼음 아치 다리",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sculpted translucent blue-white natural glacier arch bridging a frozen chasm."
+        },
+        {
+          "id": "sn-w02-glc-fll",
+          "nameKo": "완전히 얼어붙은 거대 빙폭",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Towering frozen waterfall cascade locked into layered shimmering cyan icicle curtains."
+        },
+        {
+          "id": "sn-w02-glc-arc",
+          "nameKo": "고드름 주렁주렁 얼음 동굴 문",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Natural frosty ice-and-granite archway hung with sharp translucent icicle teeth."
+        },
+        {
+          "id": "sn-w02-glc-brg2",
+          "nameKo": "뾰족한 빙하 유빙 봉우리",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Jagged crystalline blue-white mini iceberg spire rising sharply with deep shadows."
+        },
+        {
+          "id": "sn-w02-glc-crv",
+          "nameKo": "푸른 심연 빙하 크레바스 균열",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Deep jagged navy-cyan glacier crevasse split across white snowfield.",
+          "decal": true
+        },
+        {
+          "id": "sn-w02-glc-wal",
+          "nameKo": "반투명 청빙 빙하 절벽 조각",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Faceted vertical wall of dense turquoise-blue glacial ice topped with packed snow."
+        },
+        {
+          "id": "sn-w02-glc-stp",
+          "nameKo": "얼음 호수 징검 유빙 열",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Row of four small flat snowy ice floes forming a treacherous water crossing.",
+          "decal": true
+        },
+        {
+          "id": "sn-w02-glc-spg",
+          "nameKo": "얼음 틈 솟는 맑은 빙하수샘",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Crystalline glacial meltwater pool rimmed by jagged cyan ice shelves."
+        },
+        {
+          "id": "sn-w02-glc-pdl",
+          "nameKo": "거울처럼 맑은 빙판 웅덩이",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Smooth reflective sheet of clear blue frozen ice dusted at edges with frost.",
+          "decal": true
+        }
+      ]
+    },
+    "sn02_b08": {
+      "title": "설원 야생 늑대 굴·눈올빼미 둥지·순록 뿔·겨울 덤불 (10)",
+      "items": [
+        {
+          "id": "sn-w02-wld-den",
+          "nameKo": "눈 덮인 바위 밑 설원 늑대 굴",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Shadowed snow-covered granite cave den flanked by scattered bones and paw tracks."
+        },
+        {
+          "id": "sn-w02-wld-owl",
+          "nameKo": "자작나무 위 눈올빼미 둥지",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Frosted birch snag cradling a warm feather-and-twig snowy owl nest."
+        },
+        {
+          "id": "sn-w02-wld-ant",
+          "nameKo": "눈에 반묻힌 순록 탈각 뿔쌍",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Shed weathered ivory reindeer antlers resting partially buried in fresh snow."
+        },
+        {
+          "id": "sn-w02-wld-fox",
+          "nameKo": "설원 북극여우 눈속 작은 굴",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cozy hollowed snowbank burrow entrance edged with tiny fox tracks and dry grass."
+        },
+        {
+          "id": "sn-w02-wld-bvr",
+          "nameKo": "얼어붙은 강가 비버 통나무 댐",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tangled snow-capped beaver lodge and chewed birch dam across icy stream."
+        },
+        {
+          "id": "sn-w02-wld-brr",
+          "nameKo": "설원 곰 동면 바위 동굴 입구",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Deep dark alpine bear hibernation cave framed by icicles and pine roots."
+        },
+        {
+          "id": "sn-w02-wld-skl",
+          "nameKo": "설원 거대 늑대·엘크 두개골",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Frost-crusted bleached elk skull resting beside frozen heather."
+        },
+        {
+          "id": "sn-w02-wld-trp",
+          "nameKo": "사냥꾼 설원 덫·미끼 말뚝",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wooden marker stake and iron jaw trap half-hidden in snowdrift."
+        },
+        {
+          "id": "sn-w02-wld-fdr",
+          "nameKo": "야생 사슴용 눈숲 먹이대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rustic forest timber post topped with salt block and bundled winter hay."
+        },
+        {
+          "id": "sn-w02-wld-clw",
+          "nameKo": "곰 발톱 자국 남은 가문비나무",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Scarred dark spruce trunk marked with deep claw gouges and snow cap."
+        }
+      ]
+    },
+    "sn02_b09": {
+      "title": "눈 덮인 통나무 다리·산길 돌탑·눈사태 잔해·바위 쉼터 (10)",
+      "items": [
+        {
+          "id": "sn-w02-trl-brg",
+          "nameKo": "눈 쌓인 원목 통나무 계곡다리",
+          "w": 5,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rustic lashed-spruce footbridge dusted with snow and flanked by rope handrails."
+        },
+        {
+          "id": "sn-w02-trl-shl",
+          "nameKo": "산악 등산객 돌·통나무 비박터",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sturdy snow-covered stone-and-log mountain wind shelter with tiny fire ring."
+        },
+        {
+          "id": "sn-w02-trl-sgn",
+          "nameKo": "눈보라 속 룬 목제 이정표",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Frost-crusted timber trail signpost with two snow-capped arrow boards and lantern hook."
+        },
+        {
+          "id": "sn-w02-trl-av1",
+          "nameKo": "눈사태 부러진 나무·바위 잔해",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Chaotic mound of snapped spruce trunks, boulders, and tumbled packed snow blocks."
+        },
+        {
+          "id": "sn-w02-trl-rop",
+          "nameKo": "빙벽 등반 로프·말뚝 경계선",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Pair of red-flagged ice trail stakes linked by a taut frozen hemp guide rope."
+        },
+        {
+          "id": "sn-w02-trl-stp",
+          "nameKo": "눈길 깎아 만든 돌계단 조각",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Three frost-dusted granite mountain steps leading upward through snow.",
+          "decal": true
+        },
+        {
+          "id": "sn-w02-trl-crn",
+          "nameKo": "고갯마루 천 깃발 돌무덤 탑",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered alpine stone summit cairn topped with fluttering red and blue marker flags."
+        },
+        {
+          "id": "sn-w02-trl-bnc",
+          "nameKo": "산길 전망대 눈덮인 통나무쉼터",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Split-log trailside bench with snow drift tucked beneath the seat."
+        },
+        {
+          "id": "sn-w02-trl-mil",
+          "nameKo": "노르드 거리 표시 석조 이정석",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rounded frost-rimmed granite milestone engraved with crisp Norse runes."
+        },
+        {
+          "id": "sn-w02-trl-brz",
+          "nameKo": "고갯길 여행자 온기 돌화덕",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sheltered stone trailside warming stove venting glowing wood embers."
+        }
+      ]
+    },
+    "sn02_b10": {
+      "title": "설원 바닥 발자국·썰매 자국·눈더미·얼음 균열 데칼 (10)",
+      "items": [
+        {
+          "id": "sn-w02-dec-fpt",
+          "nameKo": "눈 위 부츠 발자국 열",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Crisp recessed boot footprints trailing across pure white powder snow.",
+          "decal": true
+        },
+        {
+          "id": "sn-w02-dec-paw",
+          "nameKo": "설원 늑대·곰 발자국 자국",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Deep shadowed canine and bear paw prints pressed into snow.",
+          "decal": true
+        },
+        {
+          "id": "sn-w02-dec-sld",
+          "nameKo": "평행 썰매 날 지나간 자국",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Twin parallel grooved runner tracks carved smoothly through snowfield.",
+          "decal": true
+        },
+        {
+          "id": "sn-w02-dec-drf",
+          "nameKo": "바람결 무늬 부드러운 눈더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sculpted wind-rippled white snowdrift with cool pale-blue underside shadow.",
+          "decal": true
+        },
+        {
+          "id": "sn-w02-dec-crk",
+          "nameKo": "방사형 호수 빙판 균열 무늬",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Crisp white star-shaped fracture network across clear blue lake ice.",
+          "decal": true
+        },
+        {
+          "id": "sn-w02-dec-ndl",
+          "nameKo": "눈 위 떨어진 솔잎·솔방울",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Scatter of dark-green spruce needles and brown pine cones resting on snow.",
+          "decal": true
+        },
+        {
+          "id": "sn-w02-dec-frs",
+          "nameKo": "바닥 퍼진 서리 결정 패치",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Delicate crystalline cyan-white hoarfrost bloom over dark stone.",
+          "decal": true
+        },
+        {
+          "id": "sn-w02-dec-mel",
+          "nameKo": "눈 녹아 드러난 진흙·자갈 패치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Thawed dark-earth and wet-pebble patch breaking through melting snow edge.",
+          "decal": true
+        },
+        {
+          "id": "sn-w02-dec-ang",
+          "nameKo": "눈 위에 찍힌 눈천사 자국",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Playful recessed snow-angel imprint pressed into soft winter powder.",
+          "decal": true
+        },
+        {
+          "id": "sn-w02-dec-bld",
+          "nameKo": "설원 사냥 흔적·부러진 화살",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Snapped feathered arrow and scuff marks pressed into snow.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}
