@@ -1,0 +1,869 @@
+{
+  "code": "OZ02",
+  "slug": "oz02_hospital_school_quarantine",
+  "nameKo": "폐병원·학교·격리소·지구대·연구소·방공호",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/occult-zombie.json",
+  "batches": {
+    "oz02_b01": {
+      "title": "폐병원 응급실·병실·수술실·영안실 (10)",
+      "items": [
+        {
+          "id": "oz-w02-hos-bed",
+          "nameKo": "시트 헝클어진 병원 철제 환자 침대·링거",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wheeled steel hospital bed with rumpled sheet, bent rail, and tilting IV pole."
+        },
+        {
+          "id": "oz-w02-hos-op",
+          "nameKo": "무영등 켜진 수술실 수술대·의료 카트",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dimly illuminated steel operating table under an overhead surgical lamp and monitor."
+        },
+        {
+          "id": "oz-w02-hos-morg",
+          "nameKo": "영안실 스테인리스 시체 안치 냉장 서랍",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cold brushed-steel morgue refrigeration wall with one tagged drawer pulled half open."
+        },
+        {
+          "id": "oz-w02-hos-gurn",
+          "nameKo": "응급실 이동식 환자 들것(스트레처)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rolling ER gurney with dark stains and dangling restraint straps."
+        },
+        {
+          "id": "oz-w02-hos-whlc",
+          "nameKo": "복도에 버려진 접이식 낡은 휠체어",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Creaky chrome-and-navy hospital wheelchair abandoned crookedly in a corridor."
+        },
+        {
+          "id": "oz-w02-hos-cab",
+          "nameKo": "약탈된 병원 유리 약품·주사기 캐비닛",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Smashed white metal hospital medicine cabinet with scattered pill bottles and gauze."
+        },
+        {
+          "id": "oz-w02-hos-desk",
+          "nameKo": "간호사 스테이션 원형 안내 데스크",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cluttered clinical nurse counter piled with patient charts, flickering monitor, and phone."
+        },
+        {
+          "id": "oz-w02-hos-curt",
+          "nameKo": "반쯤 젖혀진 병실 이동식 커튼 파티션",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wheeled pale-green clinical privacy screen on chrome tubing."
+        },
+        {
+          "id": "oz-w02-hos-bio",
+          "nameKo": "의료 폐기물 노란 전용 박스·산소통",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sealed yellow biohazard sharps container beside twin green medical oxygen cylinders."
+        },
+        {
+          "id": "oz-w02-hos-drag",
+          "nameKo": "병원 복도 끌린 자국·깨진 바이알(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable scuffed pale-green linoleum hospital floor with dark smear and spilled pills.",
+          "decal": true
+        }
+      ]
+    },
+    "oz02_b02": {
+      "title": "한국 고등학교 교실·복도·보건실·과학실 (10)",
+      "items": [
+        {
+          "id": "oz-w02-sch-blk",
+          "nameKo": "급히 적은 구조 메시지 적힌 초록 칠판",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic dark-green Korean classroom chalkboard scrawled with urgent chalk warnings."
+        },
+        {
+          "id": "oz-w02-sch-desk",
+          "nameKo": "쓰러진 학생 책상·의자 바리케이드 2조",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stacked wooden-and-steel school desks and chairs piled hastily as a door block."
+        },
+        {
+          "id": "oz-w02-sch-lock",
+          "nameKo": "교실 뒤 철제 학생 사물함 뭉치",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Grid of dented beige-and-blue classroom lockers with doors dangling open."
+        },
+        {
+          "id": "oz-w02-sch-lab",
+          "nameKo": "과학실 인체 해부 모형·현미경 실험대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Dark slate school science bench holding a human torso model, flasks, and microscope."
+        },
+        {
+          "id": "oz-w02-sch-inf",
+          "nameKo": "보건실 커튼 침대·구급 약품장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "School infirmary cot beside a white red-cross medicine cabinet and height chart."
+        },
+        {
+          "id": "oz-w02-sch-shoe",
+          "nameKo": "현관 실내화·운동화 꽂힌 신발장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wide wooden Korean school entryway cubby rack scattered with white indoor shoes."
+        },
+        {
+          "id": "oz-w02-sch-podi",
+          "nameKo": "교탁·출석부·마이크 놓인 선생님 책상",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wooden teacher podium with open attendance book, chalk box, and red emergency megaphone."
+        },
+        {
+          "id": "oz-w02-sch-clean",
+          "nameKo": "교실 뒤 청소도구함·빗자루·대걸레",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall wooden broom closet open to reveal mops, push-brooms, and metal dustpan."
+        },
+        {
+          "id": "oz-w02-sch-tv",
+          "nameKo": "교실 천장·벽면 방송용 스피커·TV 거치대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rolling school AV cart carrying an emergency-broadcast television and PA box."
+        },
+        {
+          "id": "oz-w02-sch-pap",
+          "nameKo": "교실 바닥 흩어진 시험지·교과서(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable scuffed wooden classroom floorboards strewn with scattered exam sheets.",
+          "decal": true
+        }
+      ]
+    },
+    "oz02_b03": {
+      "title": "질병관리 격리소·방역 텐트·검역 게이트 (10)",
+      "items": [
+        {
+          "id": "oz-w02-qur-tent",
+          "nameKo": "노란 방역 격리 에어텐트·제독 입구",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Inflatable yellow-and-white epidemic quarantine tent marked with crisp biohazard emblems."
+        },
+        {
+          "id": "oz-w02-qur-gate",
+          "nameKo": "열화상 체온 측정·소독 분무 게이트",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Walkthrough disinfection misting arch wired to a glowing thermal camera display."
+        },
+        {
+          "id": "oz-w02-qur-desk",
+          "nameKo": "방역 검역관 아크릴 차단막 접수 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Folding field triage desk with plexiglass shield, swab kits, and clipboard."
+        },
+        {
+          "id": "oz-w02-qur-cots",
+          "nameKo": "격리소 접이식 야전 침대 2개·담요",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Pair of olive-green folding aluminum quarantine cots with grey emergency blankets."
+        },
+        {
+          "id": "oz-w02-qur-lab",
+          "nameKo": "이동식 PCR 바이러스 분석기·냉동고",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Field bio-lab table holding glowing sample centrifuge and ultra-cold vaccine chest."
+        },
+        {
+          "id": "oz-w02-qur-drum",
+          "nameKo": "소독액 드럼통·등짐 분무기 스테이션",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Blue chemical disinfectant drums beside yellow backpack sprayers and hoses."
+        },
+        {
+          "id": "oz-w02-qur-suit",
+          "nameKo": "방호복(레벨D)·고글 걸린 탈의 랙",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Steel rack hung with white hooded hazmat coveralls, respirators, and yellow boots."
+        },
+        {
+          "id": "oz-w02-qur-sign",
+          "nameKo": "노란 '출입금지 격리구역' 경고 전광판",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wheeled solar warning signboard flashing amber quarantine alert stripes."
+        },
+        {
+          "id": "oz-w02-qur-bag",
+          "nameKo": "밀봉된 방역 폐기물·위험물 적재 팔레트",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Pallet stacked with bright orange-and-yellow sealed biohazard containment tubs."
+        },
+        {
+          "id": "oz-w02-qur-tape",
+          "nameKo": "격리 구역 노란 방역 통제선·표식(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable asphalt marked with bold yellow quarantine stencil and biohazard icon.",
+          "decal": true
+        }
+      ]
+    },
+    "oz02_b04": {
+      "title": "지구대·경찰서·군 검문소·무기고 (10)",
+      "items": [
+        {
+          "id": "oz-w02-pol-desk",
+          "nameKo": "경찰 지구대 민원실·무전기 관제 데스크",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Navy-and-grey Korean police box counter with emergency radio, monitor, and baton."
+        },
+        {
+          "id": "oz-w02-pol-gun",
+          "nameKo": "잠금장치 철제 총기·진압장비 보관함",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy armored olive-and-slate gun locker holding shotguns, riot shields, and vests."
+        },
+        {
+          "id": "oz-w02-pol-sand",
+          "nameKo": "군 검문소 모래주머니 벙커 방벽",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stacked tan burlap sandbag firing wall reinforced with barbed wire coils."
+        },
+        {
+          "id": "oz-w02-pol-gate",
+          "nameKo": "군용 이동식 철조망·적색 정지 차단기",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Military checkpoint red-white barrier gate beside coiled concertina wire."
+        },
+        {
+          "id": "oz-w02-pol-rad",
+          "nameKo": "비상 군용 통신 무전기·위성 안테나 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Olive tactical field table stacked with rugged military radio transceivers and map."
+        },
+        {
+          "id": "oz-w02-pol-ammo",
+          "nameKo": "국방색 탄약통·비상식량 상자 더미",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stacked olive-drab steel ammunition cans and MRE combat ration cartons."
+        },
+        {
+          "id": "oz-w02-pol-light",
+          "nameKo": "군 검문소 야간 발전기·대형 서치라이트",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Field generator tripod raising twin dazzling white checkpoint floodlights."
+        },
+        {
+          "id": "oz-w02-pol-board",
+          "nameKo": "감염 확산 현황 지도·작전 브리핑 보드",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Magnetic operations map board marked with red containment zones and outbreak pins."
+        },
+        {
+          "id": "oz-w02-pol-cell",
+          "nameKo": "지구대 임시 유치장 철창 칸막이",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy painted steel holding-cell bar partition with bolted wooden bench."
+        },
+        {
+          "id": "oz-w02-pol-line",
+          "nameKo": "경찰 폴리스라인·아스팔트 정지선(바닥)",
+          "w": 4,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable yellow-and-black painted road stop-line with fallen police tape.",
+          "decal": true
+        }
+      ]
+    },
+    "oz02_b05": {
+      "title": "비밀 바이오 연구소·감염체 배양실 (10)",
+      "items": [
+        {
+          "id": "oz-w02-bio-tank",
+          "nameKo": "깨진 강화유리 감염체 배양 대형 수조",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Cracked heavy-steel containment cylinder leaking glowing pale-green bio-fluid."
+        },
+        {
+          "id": "oz-w02-bio-bench",
+          "nameKo": "백신·혈청 배양 생물안전 작업대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Illuminated glass-hooded BSL-4 laboratory workbench filled with red blood vials."
+        },
+        {
+          "id": "oz-w02-bio-srv",
+          "nameKo": "연구 데이터 백업 비상전원 서버 캐비닛",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Armored dark server rack blinking crimson warning lights in an emergency blackout."
+        },
+        {
+          "id": "oz-w02-bio-air",
+          "nameKo": "밀폐 격리 구역 압력 밸브·경광등 문",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Thick steel bio-containment bulkhead door with red rotating alert beacon."
+        },
+        {
+          "id": "oz-w02-bio-cage",
+          "nameKo": "실험용 감염 동물 철제 사육 케이지",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stacked stainless laboratory animal containment cages with one bent door open."
+        },
+        {
+          "id": "oz-w02-bio-freez",
+          "nameKo": "영하 80도 바이러스 샘플 초저온 냉동고",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Frost-rimmed white upright bio-freezer labeled with red hazard stickers."
+        },
+        {
+          "id": "oz-w02-bio-mon",
+          "nameKo": "바이러스 변이 구조 분석 대형 모니터",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Lab console displaying glowing red-and-green helix mutation graphs."
+        },
+        {
+          "id": "oz-w02-bio-show",
+          "nameKo": "긴급 오염 세척 비상 샤워 부스",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Yellow-pipe industrial emergency eye-wash and decontamination shower stand."
+        },
+        {
+          "id": "oz-w02-bio-case",
+          "nameKo": "잠금장치 백신 시약 이송 냉장 하드케이스",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Silver insulated bio-transport case displaying a crisp green cold-chain readout."
+        },
+        {
+          "id": "oz-w02-bio-leak",
+          "nameKo": "연구소 바닥 누출된 형광 녹색 시약(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable tiled lab floor streaked with spilled glowing toxic green serum and glass.",
+          "decal": true
+        }
+      ]
+    },
+    "oz02_b06": {
+      "title": "오컬트 서점·골동품점·퇴마 사무소 (10)",
+      "items": [
+        {
+          "id": "oz-w02-occ-desk",
+          "nameKo": "퇴마사·탐정 사건 파일·부적 집무 책상",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cluttered mahogany investigator desk piled with red-string case files, lamp, and charms."
+        },
+        {
+          "id": "oz-w02-occ-shelf",
+          "nameKo": "금서·고서적·무속 연구서 4단 책장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dark timber bookcase crammed with leather grimoires, scrolls, and occult journals."
+        },
+        {
+          "id": "oz-w02-occ-board",
+          "nameKo": "실종 사건·악령 추적 빨간 실 증거 보드",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Corkboard covered in grainy photos, newspaper clippings, and criss-crossing red yarn."
+        },
+        {
+          "id": "oz-w02-occ-case",
+          "nameKo": "저주받은 유물·부적 봉인 유리 진열장",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Locked oak-and-glass curio cabinet holding sealed talisman masks, bells, and mirrors."
+        },
+        {
+          "id": "oz-w02-occ-tape",
+          "nameKo": "심령 음성 녹음 릴 테이프·EMF 측정기대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Vintage reel-to-reel audio recorder beside paranormal EMF meters and CRT monitor."
+        },
+        {
+          "id": "oz-w02-occ-tbl",
+          "nameKo": "타로카드·수정구·촛불 점술 원탁",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Velvet-draped round table displaying spread tarot cards, glowing crystal ball, and candle."
+        },
+        {
+          "id": "oz-w02-occ-cab",
+          "nameKo": "오래된 사건 기록 철제 서류 캐비닛",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dented olive-grey filing cabinet with one drawer spilling yellowed case folders."
+        },
+        {
+          "id": "oz-w02-occ-sofa",
+          "nameKo": "손님 상담용 낡은 갈색 가죽 소파",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Worn dark-brown tufted leather office sofa beside a brass floor lamp."
+        },
+        {
+          "id": "oz-w02-occ-safe",
+          "nameKo": "성수·은탄·귀중 부적 보관 철제 금고",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy dial-combination steel safe marked with a faint chalk protective ward."
+        },
+        {
+          "id": "oz-w02-occ-rug",
+          "nameKo": "낡은 자주색 문양 사무실 카펫(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable worn deep-burgundy vintage woven rug under dusty floorboards.",
+          "decal": true
+        }
+      ]
+    },
+    "oz02_b07": {
+      "title": "폐공장·보일러실·지하 주차장 기물 (10)",
+      "items": [
+        {
+          "id": "oz-w02-fac-boil",
+          "nameKo": "녹슨 거대 지하 보일러 탱크·배관",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Imposing rusted steel basement boiler tank laced with valves and hissing steam pipes."
+        },
+        {
+          "id": "oz-w02-fac-gen",
+          "nameKo": "소음 나는 낡은 비상 디젤 발전기",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy oil-stained yellow-and-black industrial backup generator with fuel jerrycan."
+        },
+        {
+          "id": "oz-w02-fac-fuse",
+          "nameKo": "스파크 튀는 벽면 대형 전기 배전반",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Open grey industrial breaker panel with red warning sticker and flickering status LED."
+        },
+        {
+          "id": "oz-w02-fac-shelf",
+          "nameKo": "창고용 앵글 선반·페인트통·공구함",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy steel warehouse rack loaded with paint buckets, chains, and rusted toolboxes."
+        },
+        {
+          "id": "oz-w02-fac-drum",
+          "nameKo": "휘발유·윤활유 녹슨 드럼통 3개 묶음",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Trio of weathered red and blue steel fuel drums with hand siphon pump."
+        },
+        {
+          "id": "oz-w02-fac-fork",
+          "nameKo": "지하 주차장 버려진 노란 지게차",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Dented industrial yellow warehouse forklift parked beside broken wooden pallets."
+        },
+        {
+          "id": "oz-w02-fac-pillar",
+          "nameKo": "지하 주차장 노랑·검정 기둥·반사경",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Concrete parking garage column striped yellow-black with a cracked convex mirror."
+        },
+        {
+          "id": "oz-w02-fac-vent",
+          "nameKo": "거대한 지하 환기팬·철제 덕트 유닛",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy industrial square ventilation blower fan caked in dust and grime."
+        },
+        {
+          "id": "oz-w02-fac-cage",
+          "nameKo": "철망 창고 출입문·끊어진 자물쇠",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy galvanized industrial wire-mesh storage partition with forced latch."
+        },
+        {
+          "id": "oz-w02-fac-oil",
+          "nameKo": "지하 바닥 검은 기름 웅덩이·타이어 자국(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable stained grey garage concrete with dark motor-oil spill and skid marks.",
+          "decal": true
+        }
+      ]
+    },
+    "oz02_b08": {
+      "title": "산속 폐사찰·신당·안개 낀 숲길 (10)",
+      "items": [
+        {
+          "id": "oz-w02-mtn-tot",
+          "nameKo": "한국 전통 천하대장군·지하여장군 장승 한 쌍",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered hand-carved wooden Korean village guardian jangseung totem poles."
+        },
+        {
+          "id": "oz-w02-mtn-cairn",
+          "nameKo": "부적·붉은 실 묶인 산길 서낭당 돌탑",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Stacked mossy river-stone spirit cairn tied with tattered red cloth strips."
+        },
+        {
+          "id": "oz-w02-mtn-shrn",
+          "nameKo": "낡은 기와 산신각 작은 돌사당·촛불",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered tile-roofed mountain spirit shrine with dark wooden doors slightly ajar."
+        },
+        {
+          "id": "oz-w02-mtn-tree",
+          "nameKo": "안개 낀 어두운 소나무 고목(클러스터)",
+          "w": 4,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Gnarled dark-barked Korean red pine with moody layered evergreen needle clusters."
+        },
+        {
+          "id": "oz-w02-mtn-sign",
+          "nameKo": "등산로 낡은 나무 이정표·실종 전단지",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered mountain trail wooden signpost plastered with faded missing-person flyers."
+        },
+        {
+          "id": "oz-w02-mtn-bell",
+          "nameKo": "이끼 낀 폐사찰 깨진 청동 범종",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cracked green-patinated ancient bronze temple bell resting askew on mossy stones."
+        },
+        {
+          "id": "oz-w02-mtn-tent",
+          "nameKo": "산속 찢어진 주황색 조난 캠핑 텐트",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Collapsed weathered orange dome tent beside a spilled backpack and dead lantern."
+        },
+        {
+          "id": "oz-w02-mtn-brdg",
+          "nameKo": "계곡 위 낡고 썩은 목재 구름다리",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Swaying weathered timber creek footbridge missing two planks over dark rocks."
+        },
+        {
+          "id": "oz-w02-mtn-lnt",
+          "nameKo": "폐사찰 쓰러진 이끼 낀 화강암 석등",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Toppled mossy granite temple lantern half-buried in forest ferns."
+        },
+        {
+          "id": "oz-w02-mtn-mud",
+          "nameKo": "안개 숲 진흙길 발자국·낙엽(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable damp dark forest mud trail marked with boot prints and dead leaves.",
+          "decal": true
+        }
+      ]
+    },
+    "oz02_b09": {
+      "title": "방송국 비상 송출·대피 방송 장비 (10)",
+      "items": [
+        {
+          "id": "oz-w02-brd-desk",
+          "nameKo": "재난 속보 비상 뉴스 스튜디오 데스크",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Emergency broadcast anchor desk flashing red 'ALERT' graphics with scattered scripts."
+        },
+        {
+          "id": "oz-w02-brd-wall",
+          "nameKo": "재난 경보 지도 띄운 멀티 스크린 월",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Bank of six wall monitors showing crimson Korean emergency alert maps and static."
+        },
+        {
+          "id": "oz-w02-brd-cam",
+          "nameKo": "비상 녹화 중 붉은 등 켜진 방송 카메라",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tripod-mounted news studio camera with glowing red live tally lamp."
+        },
+        {
+          "id": "oz-w02-brd-rad",
+          "nameKo": "라디오 비상 방송 마이크·믹서 콘솔",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact radio studio table with glowing 'ON AIR' sign, broadcast mic, and mixer."
+        },
+        {
+          "id": "oz-w02-brd-dish",
+          "nameKo": "건물 옥상 재난 송출 이동식 위성 안테나",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy tripod-mounted portable news uplink dish wired to rugged power packs."
+        },
+        {
+          "id": "oz-w02-brd-spkr",
+          "nameKo": "민방위 경보 사이렌 확성기 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall concrete civil-defense pole topped with four directional grey horn loudspeakers."
+        },
+        {
+          "id": "oz-w02-brd-rack",
+          "nameKo": "방송 송출 서버·비상 배터리 랙",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall studio equipment rack pulsing with green and amber transmission meters."
+        },
+        {
+          "id": "oz-w02-brd-case",
+          "nameKo": "이동식 중계 장비 알루미늄 하드케이스",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Pair of scuffed aluminum broadcast road cases stamped with red press labels."
+        },
+        {
+          "id": "oz-w02-brd-light",
+          "nameKo": "스튜디오 쓰러진 조명 스탠드·케이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tilted studio LED light panel still casting a stark white beam across cables."
+        },
+        {
+          "id": "oz-w02-brd-cbl",
+          "nameKo": "바닥에 테이핑된 방송 전력 케이블(바닥)",
+          "w": 3,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable thick black studio power cables taped across the floor with yellow strips.",
+          "decal": true
+        }
+      ]
+    },
+    "oz02_b10": {
+      "title": "지하철·하수도·방공호 대피 터널 (10)",
+      "items": [
+        {
+          "id": "oz-w02-shl-door",
+          "nameKo": "민방위 지하 방공호 육중한 철제 방폭문",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Thick grey civil-defense blast door with heavy wheel latch and yellow shelter emblem."
+        },
+        {
+          "id": "oz-w02-shl-bunk",
+          "nameKo": "대피소 2층 철제 간이 침대·담요",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Spartan steel double-decker shelter bunk bed dressed in folded grey wool blankets."
+        },
+        {
+          "id": "oz-w02-shl-wtr",
+          "nameKo": "비상 음용수 대형 파란 물통·종이컵대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stacked blue 20L emergency water jerrycans beside a hand pump and cups."
+        },
+        {
+          "id": "oz-w02-shl-food",
+          "nameKo": "구호품 라면·생수·전투식량 박스 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Pallet piled high with red-cross stamped disaster relief boxes and bottled water."
+        },
+        {
+          "id": "oz-w02-shl-med",
+          "nameKo": "대피소 간이 의무대·응급 키트 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Folding table laid with first-aid kits, antiseptic bottles, and blood-pressure cuff."
+        },
+        {
+          "id": "oz-w02-shl-air",
+          "nameKo": "방공호 화생방 공기 정화 필터 유닛",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Industrial green-and-grey NBC bunker air-filtration machine with pressure gauges."
+        },
+        {
+          "id": "oz-w02-shl-lnt",
+          "nameKo": "비상 충전식 LED 작업등·배터리 뱅크",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Portable yellow emergency work-light lantern wired to a car battery charger."
+        },
+        {
+          "id": "oz-w02-shl-sign",
+          "nameKo": "노란 '민방위 대피소' 화살표 안내 표지",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Illuminated yellow-and-black Korean civil-defense shelter wall sign with arrow."
+        },
+        {
+          "id": "oz-w02-shl-wc",
+          "nameKo": "대피소 간이 이동식 화장실 부스",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact blue-and-grey portable emergency shelter toilet cabin."
+        },
+        {
+          "id": "oz-w02-shl-mat",
+          "nameKo": "대피소 바닥 깐 은박 돗자리·침낭(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable metallic silver emergency thermal mat laid out with a dark sleeping bag.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "oprn-store-pack/1",
+  "world": "occult_zombie",
+  "totalPacks": 3,
+  "totalSprites": 300,
+  "totalTiles": 2005,
+  "packs": [
+    {
+      "category": "oz01_shaman_alley_market_subway",
+      "packId": "world-obj-occult-zombie-oz01",
+      "nameKo": "무당 신당·골목길·편의점·지하철·폐가",
+      "sprites": 100,
+      "tiles": 655,
+      "sheetSize": [
+        384,
+        448
+      ],
+      "distDir": "tiledata/world-objects/occult_zombie/oz01_shaman_alley_market_subway/dist-pack"
+    },
+    {
+      "category": "oz02_hospital_school_quarantine",
+      "packId": "world-obj-occult-zombie-oz02",
+      "nameKo": "폐병원·학교·격리소·지구대·연구소·방공호",
+      "sprites": 100,
+      "tiles": 670,
+      "sheetSize": [
+        384,
+        448
+      ],
+      "distDir": "tiledata/world-objects/occult_zombie/oz02_hospital_school_quarantine/dist-pack"
+    },
+    {
+      "category": "oz03_barricade_shelter_vehicles",
+      "packId": "world-obj-occult-zombie-oz03",
+      "nameKo": "바리케이드·생존캠프·차량·주유소·부두·실내",
+      "sprites": 100,
+      "tiles": 680,
+      "sheetSize": [
+        384,
+        464
+      ],
+      "distDir": "tiledata/world-objects/occult_zombie/oz03_barricade_shelter_vehicles/dist-pack"
+    }
+  ]
+}
