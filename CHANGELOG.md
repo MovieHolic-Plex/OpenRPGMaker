@@ -6,6 +6,18 @@
 
 <!-- releases -->
 
+## 0.602.0 — 2026-12-11
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r052 47종 (적대적 VQA 통과) (#5899) (`c1c2041`)
+- **world-objects** — bake snow_north SN01-SN04 +350 objects (269 -> 619) (#5898) (`3ddb30c`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r052 47종 (적대적 VQA 통과) (#5899) (`c1c2041`)
+- **world-objects** — bake snow_north SN01-SN04 +350 objects (269 -> 619) (#5898) (`3ddb30c`)
+
 ## 0.601.0 — 2026-12-11
 
 ### 주요 변경
