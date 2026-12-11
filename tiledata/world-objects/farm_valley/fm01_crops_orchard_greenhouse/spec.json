@@ -1,0 +1,3470 @@
+{
+  "packId": "world-obj-farm-valley-fm01",
+  "title": "농장·목장 FM01 — 계절작물·과수원·온실·원예기구 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 농장·목장 RPG objects (계절작물·과수원·온실·원예기구, 100 sprites)",
+  "description": "농장·목장 FM01 (계절작물·과수원·온실·원예기구), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "farm_valley",
+    "농장·목장",
+    "fm01",
+    "3/4",
+    "object-gen-v2",
+    "계절작물",
+    "과수원",
+    "온실",
+    "원예기구"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/farm-valley.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "fm-w01-crp-cabbage",
+      "name": "통통한 양배추 밭두둑 군락",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "통통한 양배추 밭두둑 군락 (농장·목장 · 계절작물·과수원·온실·원예기구) — Tilled rich brown garden bed growing rows of crisp layered emerald cabbages.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "통통한 양배추 밭두둑 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-crp-carrot",
+      "name": "잎 무성한 주황 당근 밭두둑",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "잎 무성한 주황 당근 밭두둑 (농장·목장 · 계절작물·과수원·온실·원예기구) — Mounded soil bed sprouting feathery green carrot tops with bright orange shoulders peeking out.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "잎 무성한 주황 당근 밭두둑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-crp-radish",
+      "name": "붉은 알타리·래디시 채소 밭",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 알타리·래디시 채소 밭 (농장·목장 · 계절작물·과수원·온실·원예기구) — Neat garden rows of plump red-and-white radishes with lush green leaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "붉은 알타리·래디시 채소 밭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-crp-melon",
+      "name": "줄무늬 수박·멜론 덩굴 밭",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "줄무늬 수박·멜론 덩굴 밭 (농장·목장 · 계절작물·과수원·온실·원예기구) — Sprawling vine patch bearing big dark-striped watermelons and golden cantaloupes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "줄무늬 수박·멜론 덩굴 밭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-crp-pepper",
+      "name": "붉은·노란 파프리카 지주대 밭",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은·노란 파프리카 지주대 밭 (농장·목장 · 계절작물·과수원·온실·원예기구) — Staked summer pepper plants laden with glossy crimson and sunny yellow bell peppers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "붉은·노란 파프리카 지주대 밭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-crp-eggplt",
+      "name": "보랏빛 가지 주렁주렁 채소 밭",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "보랏빛 가지 주렁주렁 채소 밭 (농장·목장 · 계절작물·과수원·온실·원예기구) — Bushy dark-green eggplant rows hung with shiny deep-violet eggplants.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "보랏빛 가지 주렁주렁 채소 밭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-crp-beans",
+      "name": "대나무 격자 덩굴 강낭콩 지지대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "대나무 격자 덩굴 강낭콩 지지대 (농장·목장 · 계절작물·과수원·온실·원예기구) — Tall A-frame bamboo trellis climbed by flowering green bean vines.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "대나무 격자 덩굴 강낭콩 지지대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-crp-potato",
+      "name": "수확 중인 감자 이랑·바구니",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "수확 중인 감자 이랑·바구니 (농장·목장 · 계절작물·과수원·온실·원예기구) — Dug earthen furrow showing freshly unearthed golden potatoes beside a wicker basket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "수확 중인 감자 이랑·바구니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-crp-onion",
+      "name": "파릇한 대파·양파 밭두둑",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "파릇한 대파·양파 밭두둑 (농장·목장 · 계절작물·과수원·온실·원예기구) — Tidy rows of upright green scallion stalks and pale golden onion bulbs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "파릇한 대파·양파 밭두둑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-crp-sprout",
+      "name": "갓 싹튼 모종 이랑 흙두둑(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "갓 싹튼 모종 이랑 흙두둑(바닥) (농장·목장 · 계절작물·과수원·온실·원예기구) — Walkable tilled dark soil patch dotted with tiny twin green seedling sprouts.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "갓 싹튼 모종 이랑 흙두둑(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w01-flw-tulip",
+      "name": "알록달록 봄 튤립 꽃밭 화단",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "알록달록 봄 튤립 꽃밭 화단 (농장·목장 · 계절작물·과수원·온실·원예기구) — Timber-bordered garden bed blooming with bright red, yellow, and pink tulips.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "알록달록 봄 튤립 꽃밭 화단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-flw-lavend",
+      "name": "보랏빛 향기 라벤더 이랑 밭",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "보랏빛 향기 라벤더 이랑 밭 (농장·목장 · 계절작물·과수원·온실·원예기구) — Neat parallel rows of vibrant purple lavender spikes framed by pale stone curbs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "보랏빛 향기 라벤더 이랑 밭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-flw-rose",
+      "name": "붉은·분홍 정원 장미 덤불 화단",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은·분홍 정원 장미 덤불 화단 (농장·목장 · 계절작물·과수원·온실·원예기구) — Lush thorny garden shrub bed bursting with crimson and blush-pink roses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "붉은·분홍 정원 장미 덤불 화단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-flw-hydran",
+      "name": "하늘빛·연보라 수국 꽃 덤불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "하늘빛·연보라 수국 꽃 덤불 (농장·목장 · 계절작물·과수원·온실·원예기구) — Plump mounding garden hydrangea bush crowned with clustered sky-blue flower globes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "하늘빛·연보라 수국 꽃 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-flw-herb",
+      "name": "목재 십자 칸막이 허브 텃밭 상자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "목재 십자 칸막이 허브 텃밭 상자 (농장·목장 · 계절작물·과수원·온실·원예기구) — Raised cedar planter box divided into four quadrants of rosemary, mint, basil, and thyme.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "목재 십자 칸막이 허브 텃밭 상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-flw-rice",
+      "name": "황금빛 익은 벼 이삭 논두렁",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "황금빛 익은 벼 이삭 논두렁 (농장·목장 · 계절작물·과수원·온실·원예기구) — Dense swaying golden-yellow ripe rice stalks standing above shallow shimmering paddy water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "황금빛 익은 벼 이삭 논두렁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-flw-barley",
+      "name": "바람에 눕는 보리·귀리 황금 밭",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "바람에 눕는 보리·귀리 황금 밭 (농장·목장 · 계절작물·과수원·온실·원예기구) — Thick sunny patch of tall bearded golden barley and oat sheaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "바람에 눕는 보리·귀리 황금 밭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-flw-turnip",
+      "name": "하얀 순무·겨울 무 밭두둑",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "하얀 순무·겨울 무 밭두둑 (농장·목장 · 계절작물·과수원·온실·원예기구) — Cool-season soil rows showing round ivory-and-purple winter turnips.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "하얀 순무·겨울 무 밭두둑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-flw-berry",
+      "name": "블루베리·라즈베리 열매 관목 덤불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "블루베리·라즈베리 열매 관목 덤불 (농장·목장 · 계절작물·과수원·온실·원예기구) — Rounded orchard berry bush studded with ripe blue and ruby berries.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "블루베리·라즈베리 열매 관목 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-flw-petal",
+      "name": "정원 바닥 흩날린 꽃잎·클로버(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "정원 바닥 흩날린 꽃잎·클로버(바닥) (농장·목장 · 계절작물·과수원·온실·원예기구) — Walkable meadow decal of tiny white clover blossoms and fallen pastel petals.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "정원 바닥 흩날린 꽃잎·클로버(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w01-orc-orange",
+      "name": "주황 귤·오렌지 주렁주렁 과수나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "주황 귤·오렌지 주렁주렁 과수나무 (농장·목장 · 계절작물·과수원·온실·원예기구) — Sunlit orchard citrus tree with glossy emerald foliage dotted with bright orange fruits.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "주황 귤·오렌지 주렁주렁 과수나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-orc-cherry",
+      "name": "분홍 벚꽃 만개 과수원 벚나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "분홍 벚꽃 만개 과수원 벚나무 (농장·목장 · 계절작물·과수원·온실·원예기구) — Graceful orchard cherry tree crowned with billowy pale-pink spring blossom clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "분홍 벚꽃 만개 과수원 벚나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-orc-pear",
+      "name": "노란 배 열매 달린 과수원 배나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "노란 배 열매 달린 과수원 배나무 (농장·목장 · 계절작물·과수원·온실·원예기구) — Full-canopy orchard pear tree hung with golden teardrop pears over a sturdy trunk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "노란 배 열매 달린 과수원 배나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-orc-fig",
+      "name": "가을 단풍·감 주렁주렁 감나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "가을 단풍·감 주렁주렁 감나무 (농장·목장 · 계절작물·과수원·온실·원예기구) — Autumn orchard persimmon tree with russet leaves and bright vermilion persimmons.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "가을 단풍·감 주렁주렁 감나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-orc-vine-r",
+      "name": "와이너리 포도나무 덩굴 지지대 열",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "와이너리 포도나무 덩굴 지지대 열 (농장·목장 · 계절작물·과수원·온실·원예기구) — Vineyard timber post-and-wire trellis laden with heavy purple grape clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "와이너리 포도나무 덩굴 지지대 열"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-orc-ladder",
+      "name": "과수원 수확용 원목 A자 사다리",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "과수원 수확용 원목 A자 사다리 (농장·목장 · 계절작물·과수원·온실·원예기구) — Sturdy wooden orchard picking stepladder with a wicker fruit basket on top.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "과수원 수확용 원목 A자 사다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-orc-crate-a",
+      "name": "빨간 사과 가득한 나무 수확 궤짝",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "빨간 사과 가득한 나무 수확 궤짝 (농장·목장 · 계절작물·과수원·온실·원예기구) — Slatted timber orchard crates overflowing with shiny red and green apples.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "빨간 사과 가득한 나무 수확 궤짝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-orc-crate-p",
+      "name": "복숭아·포도 가득한 수확 바구니",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "복숭아·포도 가득한 수확 바구니 (농장·목장 · 계절작물·과수원·온실·원예기구) — Woven willow harvest baskets brimming with blush peaches and purple grapes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "복숭아·포도 가득한 수확 바구니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-orc-press",
+      "name": "과수원 수제 사과즙 원목 압착기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "과수원 수제 사과즙 원목 압착기 (농장·목장 · 계절작물·과수원·온실·원예기구) — Traditional wooden slatted cider press with iron screw handle and jug below.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "과수원 수제 사과즙 원목 압착기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-orc-fall-dc",
+      "name": "과수원 나무 밑 떨어진 과일·잎(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "과수원 나무 밑 떨어진 과일·잎(바닥) (농장·목장 · 계절작물·과수원·온실·원예기구) — Walkable orchard ground decal of fallen red apples and scattered green leaves.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "과수원 나무 밑 떨어진 과일·잎(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w01-gh-bench",
+      "name": "온실 목재 모종 트레이·화분 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "온실 목재 모종 트레이·화분 작업대 (농장·목장 · 계절작물·과수원·온실·원예기구) — Potting table lined with black seedling trays, terracotta pots, and hand trowel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "온실 목재 모종 트레이·화분 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-gh-shelf",
+      "name": "온실 백색 철제 3단 화분 진열대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "온실 백색 철제 3단 화분 진열대 (농장·목장 · 계절작물·과수원·온실·원예기구) — Airy white wrought-iron tiered plant stand packed with ferns, succulents, and blooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "온실 백색 철제 3단 화분 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-gh-coldfr",
+      "name": "유리 뚜껑 목재 미니 육묘 온상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "유리 뚜껑 목재 미니 육묘 온상 (농장·목장 · 계절작물·과수원·온실·원예기구) — Low timber garden cold-frame box with propped-open glass sash over young sprouts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "유리 뚜껑 목재 미니 육묘 온상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-gh-orchids",
+      "name": "온실 희귀 난초·열대 화분 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "온실 희귀 난초·열대 화분 테이블 (농장·목장 · 계절작물·과수원·온실·원예기구) — Display bench showcasing potted pastel orchids, monstera leaves, and glass misting bottle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "온실 희귀 난초·열대 화분 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-gh-hang-r",
+      "name": "행잉 바스켓 꽃화분 원목 거치 아치",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "행잉 바스켓 꽃화분 원목 거치 아치 (농장·목장 · 계절작물·과수원·온실·원예기구) — Wooden garden trellis frame suspending three overflowing floral hanging baskets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "행잉 바스켓 꽃화분 원목 거치 아치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-gh-pots",
+      "name": "크기별 테라코타 토분 적재 선반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "크기별 테라코타 토분 적재 선반 (농장·목장 · 계절작물·과수원·온실·원예기구) — Rustic wooden rack stacked with nested orange clay flowerpots and burlap soil sack.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "크기별 테라코타 토분 적재 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-gh-hose",
+      "name": "온실 황동 수도꼭지·감긴 녹색 호스",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "온실 황동 수도꼭지·감긴 녹색 호스 (농장·목장 · 계절작물·과수원·온실·원예기구) — Timber garden faucet post paired with a neat wall reel of coiled green water hose.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "온실 황동 수도꼭지·감긴 녹색 호스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-gh-heater",
+      "name": "온실 보온용 주철 화목 난로",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "온실 보온용 주철 화목 난로 (농장·목장 · 계절작물·과수원·온실·원예기구) — Compact vintage cast-iron greenhouse stove with stovepipe and stacked kindling.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "온실 보온용 주철 화목 난로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-gh-florist",
+      "name": "화원 꽃다발 포장·리본 작업 카운터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "화원 꽃다발 포장·리본 작업 카운터 (농장·목장 · 계절작물·과수원·온실·원예기구) — Charming wooden florist shop table with buckets of cut flowers, kraft paper, and shears.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "화원 꽃다발 포장·리본 작업 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-gh-water-dc",
+      "name": "온실 바닥 물뿌린 젖은 타일(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "온실 바닥 물뿌린 젖은 타일(바닥) (농장·목장 · 계절작물·과수원·온실·원예기구) — Walkable greenhouse floor decal with sparkling water droplets and leaf clippings.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "온실 바닥 물뿌린 젖은 타일(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w01-eq-tractor",
+      "name": "농장 클래식 붉은 소형 트랙터",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "농장 클래식 붉은 소형 트랙터 (농장·목장 · 계절작물·과수원·온실·원예기구) — Cheerful vintage red farm tractor with big ribbed rear tires, steering wheel, and exhaust.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "농장 클래식 붉은 소형 트랙터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-eq-trailer",
+      "name": "건초·작물 적재 농장 트레일러 수레",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "건초·작물 적재 농장 트레일러 수레 (농장·목장 · 계절작물·과수원·온실·원예기구) — Timber-sided farm flatbed wagon trailer stacked high with golden hay bales.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "건초·작물 적재 농장 트레일러 수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-eq-rack",
+      "name": "괭이·삽·갈퀴 원목 농기구 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "괭이·삽·갈퀴 원목 농기구 거치대 (농장·목장 · 계절작물·과수원·온실·원예기구) — Free-standing timber tool rack holding iron hoe, spade, rake, and pitchfork.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "괭이·삽·갈퀴 원목 농기구 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-eq-compost",
+      "name": "목재 3칸 농장 유기농 퇴비함",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "목재 3칸 농장 유기농 퇴비함 (농장·목장 · 계절작물·과수원·온실·원예기구) — Slatted timber triple-bin farm compost box brimming with rich dark humus and straw.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "목재 3칸 농장 유기농 퇴비함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-eq-barrel",
+      "name": "빗물 저장 나무 통·물뿌리개 세트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "빗물 저장 나무 통·물뿌리개 세트 (농장·목장 · 계절작물·과수원·온실·원예기구) — Weathered oak rain-catchment barrel with brass tap and green metal watering can.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "빗물 저장 나무 통·물뿌리개 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-eq-pump",
+      "name": "밭 가장자리 주철 수동 지하수 펌프",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "밭 가장자리 주철 수동 지하수 펌프 (농장·목장 · 계절작물·과수원·온실·원예기구) — Classic painted green-and-iron hand water pump over a wet cobblestone splash basin.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "밭 가장자리 주철 수동 지하수 펌프"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-eq-canal",
+      "name": "목재 수문 농수로 물길 칸막이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "목재 수문 농수로 물길 칸막이 (농장·목장 · 계절작물·과수원·온실·원예기구) — Small timber farm irrigation sluice gate spanning a shallow stone-lined ditch.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "목재 수문 농수로 물길 칸막이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-eq-fertil",
+      "name": "유기농 비료·씨앗 자루 팔레트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "유기농 비료·씨앗 자루 팔레트 (농장·목장 · 계절작물·과수원·온실·원예기구) — Wooden pallet stacked with plump sewn cream burlap sacks of seeds and fertilizer.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "유기농 비료·씨앗 자루 팔레트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-eq-scare",
+      "name": "밀짚모자·체크셔츠 농장 허수아비",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "밀짚모자·체크셔츠 농장 허수아비 (농장·목장 · 계절작물·과수원·온실·원예기구) — Friendly straw farm scarecrow wearing a wide straw sunhat and red plaid shirt.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "밀짚모자·체크셔츠 농장 허수아비"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-eq-rut-dc",
+      "name": "농로 바닥 트랙터 바퀴 자국(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "농로 바닥 트랙터 바퀴 자국(바닥) (농장·목장 · 계절작물·과수원·온실·원예기구) — Walkable dirt farm road decal showing twin curved tractor tire treads.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "농로 바닥 트랙터 바퀴 자국(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w01-lv-cow-st",
+      "name": "외양간 젖소 목재 먹이통·건초 선반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "외양간 젖소 목재 먹이통·건초 선반 (농장·목장 · 계절작물·과수원·온실·원예기구) — Timber barn stall manger packed with golden hay and metal salt-lick block.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "외양간 젖소 목재 먹이통·건초 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-lv-milk-cn",
+      "name": "은빛 스테인리스 우유 통 3개 묶음",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "은빛 스테인리스 우유 통 3개 묶음 (농장·목장 · 계절작물·과수원·온실·원예기구) — Cluster of classic polished steel dairy milk churn cans with side handles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "은빛 스테인리스 우유 통 3개 묶음"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-lv-pig-tr",
+      "name": "돼지 우리 원목 여물통·진흙 구유",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "돼지 우리 원목 여물통·진흙 구유 (농장·목장 · 계절작물·과수원·온실·원예기구) — Sturdy plank pig trough filled with mash beside a wooden bucket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "돼지 우리 원목 여물통·진흙 구유"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-lv-sheep-p",
+      "name": "양털 깎기 작업대·양털 자루 바구니",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "양털 깎기 작업대·양털 자루 바구니 (농장·목장 · 계절작물·과수원·온실·원예기구) — Farmyard shearing bench paired with wicker baskets overflowing with fluffy white wool.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "양털 깎기 작업대·양털 자루 바구니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-lv-nest-bx",
+      "name": "닭장 산란함 나무 상자·달걀 바구니",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "닭장 산란함 나무 상자·달걀 바구니 (농장·목장 · 계절작물·과수원·온실·원예기구) — Row of straw-lined wooden hen nesting boxes holding speckled white and brown eggs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "닭장 산란함 나무 상자·달걀 바구니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-lv-horse-s",
+      "name": "마구간 가죽 말안장·편자 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마구간 가죽 말안장·편자 거치대 (농장·목장 · 계절작물·과수원·온실·원예기구) — Timber saddle horse supporting a brown leather western saddle and coiled lasso.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "마구간 가죽 말안장·편자 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-lv-water-t",
+      "name": "목장 대형 원목 가축 급수 물구유",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "목장 대형 원목 가축 급수 물구유 (농장·목장 · 계절작물·과수원·온실·원예기구) — Iron-banded timber ranch water trough brimming with cool reflective blue water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "목장 대형 원목 가축 급수 물구유"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-lv-bale-sq",
+      "name": "사각 압축 황금 건초 더미 (3단)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "사각 압축 황금 건초 더미 (3단) (농장·목장 · 계절작물·과수원·온실·원예기구) — Neat pyramid of twine-tied rectangular golden straw bales for barn storage.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "사각 압축 황금 건초 더미 (3단)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-lv-duck-hs",
+      "name": "연못가 아담한 흰 오리 집·경사로",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "연못가 아담한 흰 오리 집·경사로 (농장·목장 · 계절작물·과수원·온실·원예기구) — Cute white-painted floating wooden duck house with little plank ramp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "연못가 아담한 흰 오리 집·경사로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-lv-hay-dc",
+      "name": "외양간 바닥 흩어진 황금 건초(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "외양간 바닥 흩어진 황금 건초(바닥) (농장·목장 · 계절작물·과수원·온실·원예기구) — Walkable barn floor decal of scattered bright golden straw wisps.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "외양간 바닥 흩어진 황금 건초(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w01-art-hive",
+      "name": "파스텔 목재 양봉 벌통 2단 상자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "파스텔 목재 양봉 벌통 2단 상자 (농장·목장 · 계절작물·과수원·온실·원예기구) — Stacked cream-and-yellow Langstroth wooden beehive boxes with tiny landing board.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "파스텔 목재 양봉 벌통 2단 상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-art-honey",
+      "name": "황금 꿀 추출기·유리 꿀병 진열대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "황금 꿀 추출기·유리 꿀병 진열대 (농장·목장 · 계절작물·과수원·온실·원예기구) — Wooden honey-house bench with steel extractor drum and glowing amber honey jars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "황금 꿀 추출기·유리 꿀병 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-art-cheese",
+      "name": "치즈 숙성실 원목 3단 치즈 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "치즈 숙성실 원목 3단 치즈 선반 (농장·목장 · 계절작물·과수원·온실·원예기구) — Tall wooden aging rack lined with golden waxed cheese wheels and sliced wedges.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "치즈 숙성실 원목 3단 치즈 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-art-oven",
+      "name": "농장 벽돌 장작 화덕 빵가마",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "농장 벽돌 장작 화덕 빵가마 (농장·목장 · 계절작물·과수원·온실·원예기구) — Domed red-brick outdoor farm bake oven glowing warmly inside with wooden bread peel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "농장 벽돌 장작 화덕 빵가마"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-art-bread",
+      "name": "갓 구운 바게트·식빵 원목 진열대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "갓 구운 바게트·식빵 원목 진열대 (농장·목장 · 계절작물·과수원·온실·원예기구) — Bakery table piled with crusty golden loaves, wicker bread baskets, and flour sack.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "갓 구운 바게트·식빵 원목 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-art-wine-r",
+      "name": "와이너리 오크 와인통 3단 숙성 랙",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "와이너리 오크 와인통 3단 숙성 랙 (농장·목장 · 계절작물·과수원·온실·원예기구) — Heavy timber wine-cellar rack holding stacked oak casks with brass spigots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "와이너리 오크 와인통 3단 숙성 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-art-bottle",
+      "name": "수제 와인·사과주 병입 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "수제 와인·사과주 병입 작업대 (농장·목장 · 계절작물·과수원·온실·원예기구) — Artisan bottling table lined with emerald wine bottles, corker press, and labels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "수제 와인·사과주 병입 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-art-jam",
+      "name": "과일잼 가마솥·유리병 조리 화덕",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "과일잼 가마솥·유리병 조리 화덕 (농장·목장 · 계절작물·과수원·온실·원예기구) — Copper jam-boiling kettle simmering strawberry preserves beside clean canning jars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "과일잼 가마솥·유리병 조리 화덕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-art-mill",
+      "name": "곡물 제분 소형 석조 맷돌 작업대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "곡물 제분 소형 석조 맷돌 작업대 (농장·목장 · 계절작물·과수원·온실·원예기구) — Wooden mill table mounting a round granite grist stone dusted with white flour.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "곡물 제분 소형 석조 맷돌 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-art-flour",
+      "name": "제빵실 바닥 흩어진 밀가루 가루(바닥)",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "제빵실 바닥 흩어진 밀가루 가루(바닥) (농장·목장 · 계절작물·과수원·온실·원예기구) — Walkable kitchen floor decal of dusted white wheat flour and rolling pin smudge.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "제빵실 바닥 흩어진 밀가루 가루(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w01-mkt-stall-a",
+      "name": "붉은 줄무늬 차양 채소 직거래 노점",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "붉은 줄무늬 차양 채소 직거래 노점 (농장·목장 · 계절작물·과수원·온실·원예기구) — Cheerful red-and-white awning farmers market stall stocked with fresh vegetables and price slate.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "붉은 줄무늬 차양 채소 직거래 노점"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-mkt-stall-b",
+      "name": "초록 줄무늬 차양 과일·꿀 노점",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "초록 줄무늬 차양 과일·꿀 노점 (농장·목장 · 계절작물·과수원·온실·원예기구) — Green-and-cream striped market booth displaying apples, berries, pies, and honey jars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "초록 줄무늬 차양 과일·꿀 노점"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-mkt-stall-c",
+      "name": "파란 차양 수제 치즈·빵 직판대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "파란 차양 수제 치즈·빵 직판대 (농장·목장 · 계절작물·과수원·온실·원예기구) — Blue-and-white awning artisan booth filled with golden cheese wheels and rustic loaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "파란 차양 수제 치즈·빵 직판대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-mkt-sign",
+      "name": "마을 광장 목재 축제 공지 게시판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "마을 광장 목재 축제 공지 게시판 (농장·목장 · 계절작물·과수원·온실·원예기구) — Shingle-roofed village notice board pinned with harvest festival posters and market hours.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "마을 광장 목재 축제 공지 게시판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-mkt-bunt",
+      "name": "마을 축제 알록달록 깃발 줄 장식",
+      "w": 4,
+      "h": 1,
+      "type": "prop",
+      "description": "마을 축제 알록달록 깃발 줄 장식 (농장·목장 · 계절작물·과수원·온실·원예기구) — Festive overhead bunting rope strung with pastel triangle flags.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "마을 축제 알록달록 깃발 줄 장식"
+      ],
+      "block": []
+    },
+    {
+      "id": "fm-w01-mkt-stage",
+      "name": "수확 축제 통나무 야외 공연 단상",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "수확 축제 통나무 야외 공연 단상 (농장·목장 · 계절작물·과수원·온실·원예기구) — Low timber village festival stage decorated with pumpkins, hay bales, and garlands.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "수확 축제 통나무 야외 공연 단상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-mkt-pumpk",
+      "name": "가을 수확제 거대 호박·건초 포토존",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "가을 수확제 거대 호박·건초 포토존 (농장·목장 · 계절작물·과수원·온실·원예기구) — Festive farm display of stacked hay bales, prize pumpkins, sunflowers, and cornstalks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "가을 수확제 거대 호박·건초 포토존"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-mkt-bench",
+      "name": "마을 광장 화분 일체형 원목 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마을 광장 화분 일체형 원목 벤치 (농장·목장 · 계절작물·과수원·온실·원예기구) — Warm timber village square park bench flanked by blooming flower planter boxes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "마을 광장 화분 일체형 원목 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-mkt-lamp",
+      "name": "시골 마을 주철 등불 가로등",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "시골 마을 주철 등불 가로등 (농장·목장 · 계절작물·과수원·온실·원예기구) — Charming dark-green vintage countryside street lantern with warm golden glass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "시골 마을 주철 등불 가로등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-mkt-scale",
+      "name": "직거래 장터 농산물 황동 매달림 저울대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "직거래 장터 농산물 황동 매달림 저울대 (농장·목장 · 계절작물·과수원·온실·원예기구) — Wooden market weighing stand with hanging brass produce pan and chalkboard.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "직거래 장터 농산물 황동 매달림 저울대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-hom-stove",
+      "name": "농가 주방 주철 장작 레인지·주전자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "농가 주방 주철 장작 레인지·주전자 (농장·목장 · 계절작물·과수원·온실·원예기구) — Cozy black-and-cream vintage farmhouse range stove with simmering soup pot and kettle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "농가 주방 주철 장작 레인지·주전자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-hom-table",
+      "name": "체크 식탁보 농가 원목 4인 식탁",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "체크 식탁보 농가 원목 4인 식탁 (농장·목장 · 계절작물·과수원·온실·원예기구) — Warm pine farmhouse dining table with red gingham runner, apple pie, and ceramic mugs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "체크 식탁보 농가 원목 4인 식탁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-hom-cupbd",
+      "name": "시골 주방 파스텔 도자기 찬장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "시골 주방 파스텔 도자기 찬장 (농장·목장 · 계절작물·과수원·온실·원예기구) — Cream-painted country kitchen hutch displaying blue porcelain plates and jam jars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "시골 주방 파스텔 도자기 찬장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-hom-sink",
+      "name": "농가 도자기 싱크대·목재 조리대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "농가 도자기 싱크대·목재 조리대 (농장·목장 · 계절작물·과수원·온실·원예기구) — Farmhouse apron-front white ceramic sink set in a butcher-block oak counter.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "농가 도자기 싱크대·목재 조리대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-hom-sofa",
+      "name": "거실 퀼트 담요 덮인 포근한 소파",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거실 퀼트 담요 덮인 포근한 소파 (농장·목장 · 계절작물·과수원·온실·원예기구) — Plush cream country living-room sofa draped with a colorful patchwork quilt.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "거실 퀼트 담요 덮인 포근한 소파"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-hom-hearth",
+      "name": "농가 거실 강돌 벽난로·장작 바구니",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "농가 거실 강돌 벽난로·장작 바구니 (농장·목장 · 계절작물·과수원·온실·원예기구) — Warm river-stone cottage fireplace with glowing logs, mantel clock, and copper kettle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "농가 거실 강돌 벽난로·장작 바구니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-hom-bed",
+      "name": "농가 침실 패치워크 이불 원목 침대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "농가 침실 패치워크 이불 원목 침대 (농장·목장 · 계절작물·과수원·온실·원예기구) — Turned-post honey-pine farmhouse bed dressed in cheerful patchwork quilt and fluffy pillows.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "농가 침실 패치워크 이불 원목 침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-hom-rocker",
+      "name": "베란다 원목 흔들의자·뜨개 바구니",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "베란다 원목 흔들의자·뜨개 바구니 (농장·목장 · 계절작물·과수원·온실·원예기구) — Classic wooden rocking chair with seat cushion beside a wicker yarn basket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "베란다 원목 흔들의자·뜨개 바구니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-hom-pantry",
+      "name": "저장실 피클·잼·감자 원목 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "저장실 피클·잼·감자 원목 선반 (농장·목장 · 계절작물·과수원·온실·원예기구) — Sturdy pine pantry rack stocked with canned preserves, hanging onions, and flour jars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "저장실 피클·잼·감자 원목 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-hom-rug-dc",
+      "name": "농가 실내 타원형 꼬임 러그(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "농가 실내 타원형 꼬임 러그(바닥) (농장·목장 · 계절작물·과수원·온실·원예기구) — Walkable cozy braided oval country wool floor rug in cream, green, and rust.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "농가 실내 타원형 꼬임 러그(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w01-nat-pier",
+      "name": "시골 개울가 원목 낚시 부두·양동이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "시골 개울가 원목 낚시 부두·양동이 (농장·목장 · 계절작물·과수원·온실·원예기구) — Sunlit plank creekside fishing dock with bamboo rod holder and galvanized fish bucket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "시골 개울가 원목 낚시 부두·양동이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-nat-boat",
+      "name": "연못가 파란 나무 나룻배·노",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "연못가 파란 나무 나룻배·노 (농장·목장 · 계절작물·과수원·온실·원예기구) — Charming weathered sky-blue wooden rowboat moored with wooden oars inside.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "연못가 파란 나무 나룻배·노"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-nat-picnic",
+      "name": "목초지 원목 피크닉 테이블·도시락",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "목초지 원목 피크닉 테이블·도시락 (농장·목장 · 계절작물·과수원·온실·원예기구) — Classic A-frame outdoor wooden picnic table laid with basket, lemonade, and sandwiches.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "목초지 원목 피크닉 테이블·도시락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-nat-tent",
+      "name": "언덕 위 크림색 캔버스 캠핑 텐트",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "언덕 위 크림색 캔버스 캠핑 텐트 (농장·목장 · 계절작물·과수원·온실·원예기구) — Cozy pitched cream canvas bell tent with rolled flap, lantern, and sleeping mat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "언덕 위 크림색 캔버스 캠핑 텐트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-nat-fire",
+      "name": "강가 돌 모닥불·꼬치구이 삼각대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "강가 돌 모닥불·꼬치구이 삼각대 (농장·목장 · 계절작물·과수원·온실·원예기구) — Stone-ringed outdoor campfire roasting fish and marshmallows on wooden skewers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "강가 돌 모닥불·꼬치구이 삼각대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-nat-sign",
+      "name": "시골 산책로 나무 방향 이정표",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "시골 산책로 나무 방향 이정표 (농장·목장 · 계절작물·과수원·온실·원예기구) — Rustic wooden trailhead signpost pointing toward farm, orchard, lake, and village.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "시골 산책로 나무 방향 이정표"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-nat-swing",
+      "name": "큰 나무 옆 원목 정원 그네 벤치",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "큰 나무 옆 원목 정원 그네 벤치 (농장·목장 · 계절작물·과수원·온실·원예기구) — A-frame timber porch swing bench hung on iron chains with floral cushions.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "큰 나무 옆 원목 정원 그네 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-nat-mush",
+      "name": "숲길 그루터기 야생 버섯·고사리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "숲길 그루터기 야생 버섯·고사리 (농장·목장 · 계절작물·과수원·온실·원예기구) — Mossy tree stump sprouting golden chanterelle mushrooms and wild woodland ferns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "숲길 그루터기 야생 버섯·고사리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w01-nat-bridge",
+      "name": "개울 위 아치형 돌 징검다리 발판",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "개울 위 아치형 돌 징검다리 발판 (농장·목장 · 계절작물·과수원·온실·원예기구) — Walkable smooth rounded river stepping stones laid across shallow creek water.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "개울 위 아치형 돌 징검다리 발판"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w01-nat-log",
+      "name": "숲길 옆 쓰러진 자작나무 통나무",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "숲길 옆 쓰러진 자작나무 통나무 (농장·목장 · 계절작물·과수원·온실·원예기구) — Fallen white-bark birch log bordered by wildflowers and woodland moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm01_crops_orchard_greenhouse",
+        "계절작물",
+        "과수원",
+        "온실",
+        "원예기구",
+        "숲길 옆 쓰러진 자작나무 통나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    }
+  ]
+}

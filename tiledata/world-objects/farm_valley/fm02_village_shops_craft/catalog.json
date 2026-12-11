@@ -1,0 +1,871 @@
+{
+  "code": "FM02",
+  "slug": "fm02_village_shops_craft",
+  "nameKo": "시골상점·제빵점·대장간·공방·목공소",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/farm-valley.json",
+  "batches": {
+    "fm02_b01": {
+      "title": "시골 잡화점·씨앗 상점·계산대 (10)",
+      "items": [
+        {
+          "id": "fm-w02-shp-seed-rk",
+          "nameKo": "씨앗 상점 3단 컬러 종자 봉투 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bright wooden general-store seed rack stocked with illustrated colorful crop seed packets."
+        },
+        {
+          "id": "fm-w02-shp-cnt",
+          "nameKo": "잡화점 원목 계산대·황동 금전등록기",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm country general store checkout counter with antique brass register and candy jar."
+        },
+        {
+          "id": "fm-w02-shp-barrel",
+          "nameKo": "잡화점 곡물·콩 오픈 나무통 3종",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Three open oak shop barrels filled with golden corn, white rice, and red beans with scoops."
+        },
+        {
+          "id": "fm-w02-shp-shelf",
+          "nameKo": "잡화점 통조림·잼·생활용품 진열장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall wooden country grocery shelving neatly stocked with jars, flour bags, and tins."
+        },
+        {
+          "id": "fm-w02-shp-veggie",
+          "nameKo": "상점 앞 경사 목재 야채 진열 박스",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Slanted wooden storefront produce bin displaying bright tomatoes, squash, and greens."
+        },
+        {
+          "id": "fm-w02-shp-sign",
+          "nameKo": "상점 앞 메뉴·시세 분필 입간판",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wooden A-frame sidewalk chalkboard sign announcing fresh seasonal farm prices."
+        },
+        {
+          "id": "fm-w02-shp-basket",
+          "nameKo": "잡화점 쇼핑용 고리버들 손바구니 랙",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Neat stack of woven wicker shopping baskets resting on a low wooden stand."
+        },
+        {
+          "id": "fm-w02-shp-icebox",
+          "nameKo": "우유·버터 보관 목재 얼음 냉장고",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Classic oak-and-brass country icebox refrigerator stocked with glass milk bottles."
+        },
+        {
+          "id": "fm-w02-shp-mail",
+          "nameKo": "시골 마을 목재 우체통·신문함",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Charming painted red metal rural mailbox with raised flag on a timber post."
+        },
+        {
+          "id": "fm-w02-shp-mat-dc",
+          "nameKo": "상점 입구 웰컴 야자 현관 매트(바닥)",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable woven brown coir shop welcome doormat decal.",
+          "decal": true
+        }
+      ]
+    },
+    "fm02_b02": {
+      "title": "시골 베이커리·카페·티하우스 소품 (10)",
+      "items": [
+        {
+          "id": "fm-w02-bak-case",
+          "nameKo": "베이커리 곡면 유리 크루아상·파이 장",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm oak-and-glass bakery showcase filled with golden croissants, tarts, and berry pies."
+        },
+        {
+          "id": "fm-w02-bak-rack",
+          "nameKo": "제빵실 5단 철제 식힘 빵 트레이 랙",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wheeled steel baker cooling rack stacked with freshly baked golden round loaves."
+        },
+        {
+          "id": "fm-w02-bak-knead",
+          "nameKo": "밀가루 반죽 원목 제빵 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Floured heavy butcher-block kneading table with rolling pin, dough balls, and whisk."
+        },
+        {
+          "id": "fm-w02-bak-cafe-t",
+          "nameKo": "시골 카페 야외 화이트 파라솔 원탁",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Charming round garden cafe table with white linen cloth, teapot, and scones."
+        },
+        {
+          "id": "fm-w02-bak-espr",
+          "nameKo": "카페 황동 에스프레소 머신 카운터",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm wooden coffee bar counter topped with polished brass espresso machine and mugs."
+        },
+        {
+          "id": "fm-w02-bak-menu",
+          "nameKo": "카페 벽면 수제 원목 메뉴 칠판",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Framed dark-green café wall chalkboard listing coffee, milk tea, and pie specials.",
+          "hang": true
+        },
+        {
+          "id": "fm-w02-bak-cake",
+          "nameKo": "2단 딸기 생크림 케이크 유리 스탠드",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Pedestal cake stand displaying a frosted white cake topped with fresh red strawberries."
+        },
+        {
+          "id": "fm-w02-bak-tea",
+          "nameKo": "허브티 틴케이스·찻주전자 진열장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Pastel wooden tea-shop shelf filled with colorful tea tins and ceramic teapots."
+        },
+        {
+          "id": "fm-w02-bak-chair",
+          "nameKo": "카페 등나무 라탄 야외 의자 한 쌍",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Pair of woven honey-rattan bistro café chairs with soft cream seat pads."
+        },
+        {
+          "id": "fm-w02-bak-crumb",
+          "nameKo": "카페 앞 꽃잎·빵부스러기 새 모이(바닥)",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable patio decal of tiny bread crumbs and sunny flower petals.",
+          "decal": true
+        }
+      ]
+    },
+    "fm02_b03": {
+      "title": "시골 목공소·대장간·도자기 공방 (10)",
+      "items": [
+        {
+          "id": "fm-w02-crf-saw",
+          "nameKo": "목공소 원목 각재 절단 작업대·톱",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sturdy carpenter workbench with hand saw, wood plane, clamps, and fresh pine planks."
+        },
+        {
+          "id": "fm-w02-crf-lumber",
+          "nameKo": "목공소 제재 목재·통나무 적재 랙",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy timber rack neatly stacked with sawn pale pine boards and cedar beams."
+        },
+        {
+          "id": "fm-w02-crf-forge",
+          "nameKo": "마을 대장간 벽돌 화덕·풀무 노",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact rustic brick blacksmith hearth glowing bright orange with leather bellows."
+        },
+        {
+          "id": "fm-w02-crf-anvil",
+          "nameKo": "대장간 참나무 받침대 위 강철 모루",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy steel blacksmith anvil mounted on a banded oak stump beside tongs and hammer."
+        },
+        {
+          "id": "fm-w02-crf-quench",
+          "nameKo": "대장간 담금질 물통·편자 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Iron-hooped oak quenching barrel steaming faintly beside a rack of fresh horseshoes."
+        },
+        {
+          "id": "fm-w02-crf-wheel",
+          "nameKo": "도자기 공방 물레·점토 작업대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wooden potter kick-wheel spinning a wet clay vase beside a sponge and slip bowl."
+        },
+        {
+          "id": "fm-w02-crf-kiln",
+          "nameKo": "도자기 공방 둥근 황토 가마",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Domed clay-and-brick pottery kiln with arched firebox door and cooling chimney."
+        },
+        {
+          "id": "fm-w02-crf-pot-sh",
+          "nameKo": "완성된 청자·테라코타 도자기 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wooden workshop shelving displaying glazed ceramic pitchers, bowls, and planters."
+        },
+        {
+          "id": "fm-w02-crf-loom",
+          "nameKo": "직조 공방 원목 베틀·염색 실타래",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Traditional wooden weaving loom threaded with colorful dyed rural wool yarn."
+        },
+        {
+          "id": "fm-w02-crf-shav-dc",
+          "nameKo": "목공소 바닥 대팻밥·톱밥 조각(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable workshop floor decal of curled pale pine shavings and sawdust.",
+          "decal": true
+        }
+      ]
+    },
+    "fm02_b04": {
+      "title": "마을 선술집·여관·커뮤니티 회관 (10)",
+      "items": [
+        {
+          "id": "fm-w02-tav-bar",
+          "nameKo": "마을 주점 원목 바 카운터·사과주 탭",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Friendly rustic oak village tavern bar with wooden cider taps and pewter tankards."
+        },
+        {
+          "id": "fm-w02-tav-shelf",
+          "nameKo": "선술집 벽면 과실주·유리잔 선반",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall wooden tavern back-bar displaying amber cider bottles, mugs, and hanging herbs."
+        },
+        {
+          "id": "fm-w02-tav-table",
+          "nameKo": "선술집 둥근 참나무 식탁·의자 세트",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sturdy round village inn table set with cider pitchers, cheese board, and candle."
+        },
+        {
+          "id": "fm-w02-tav-piano",
+          "nameKo": "마을 회관 업라이트 원목 피아노",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm honey-oak upright country parlor piano with sheet music and wooden stool."
+        },
+        {
+          "id": "fm-w02-tav-dart",
+          "nameKo": "선술집 벽면 다트판·점수 칠판",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic round pub dartboard beside a small wooden chalk tally board.",
+          "hang": true
+        },
+        {
+          "id": "fm-w02-tav-desk",
+          "nameKo": "시골 여관 프론트 데스크·열쇠 걸이",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Welcoming wooden village inn reception desk with guest ledger, brass bell, and room keys."
+        },
+        {
+          "id": "fm-w02-tav-book",
+          "nameKo": "마을 회관 공동 도서·농사 백과 책장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cozy oak community bookcase filled with colorful almanacs, seed guides, and novels."
+        },
+        {
+          "id": "fm-w02-tav-board",
+          "nameKo": "마을 회관 의뢰·심부름 게시판",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Framed cork village quest board pinned with handwritten neighbor requests and coupons."
+        },
+        {
+          "id": "fm-w02-tav-soup",
+          "nameKo": "여관 주방 대형 스튜 가마솥·국자",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Simmering cast-iron country stew kettle over brick hearth filled with hearty vegetables."
+        },
+        {
+          "id": "fm-w02-tav-keg",
+          "nameKo": "선술집 뒤뜰 빈 사과주 오크통 묶음",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Trio of weathered iron-banded oak cider barrels resting on wooden chocks."
+        }
+      ]
+    },
+    "fm02_b05": {
+      "title": "시골 기차역·우체국·버스 정류장·배송 (10)",
+      "items": [
+        {
+          "id": "fm-w02-trn-bus",
+          "nameKo": "시골길 목조 지붕 버스 정류장 쉘터",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Quaint timber countryside bus shelter with shingle roof, bench, and timetable sign."
+        },
+        {
+          "id": "fm-w02-trn-truck",
+          "nameKo": "농산물 배송 민트색 클래식 픽업트럭",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Charming vintage mint-green farm pickup truck loaded with wooden fruit crates in bed."
+        },
+        {
+          "id": "fm-w02-trn-bike",
+          "nameKo": "앞바구니 꽃·바게트 실은 시골 자전거",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Pastel cream vintage countryside bicycle with wicker front basket full of sunflowers."
+        },
+        {
+          "id": "fm-w02-trn-post",
+          "nameKo": "시골 마을 붉은 원통 우체통",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic round red rural postal pillar box standing beside a cobblestone curb."
+        },
+        {
+          "id": "fm-w02-trn-bench",
+          "nameKo": "간이역 원목 대합실 긴벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered slatted green-and-oak rural train station platform bench."
+        },
+        {
+          "id": "fm-w02-trn-clock",
+          "nameKo": "시골 역 원목 기둥 양면 시계",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Charming timber station clock post with vintage cream-faced circular clock."
+        },
+        {
+          "id": "fm-w02-trn-crate",
+          "nameKo": "배송 대기 농산물 나무 궤짝·송장",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stacked fresh-produce shipping crates tagged with paper farm delivery labels."
+        },
+        {
+          "id": "fm-w02-trn-cart",
+          "nameKo": "역 승강장 목재 수하물 손수레",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Four-wheeled wooden country railway luggage trolley carrying suitcases and milk cans."
+        },
+        {
+          "id": "fm-w02-trn-sign",
+          "nameKo": "마을 입구 환영 목재 아치 표지판",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rustic timber archway greeting sign draped with climbing ivy and flower boxes."
+        },
+        {
+          "id": "fm-w02-trn-grv-dc",
+          "nameKo": "시골길 자갈·흙길 바퀴 흔적(바닥)",
+          "w": 3,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable country lane decal of pale gravel pebbles and soft wagon ruts.",
+          "decal": true
+        }
+      ]
+    },
+    "fm02_b06": {
+      "title": "풍차·물레방아·수로·돌다리 인프라 (10)",
+      "items": [
+        {
+          "id": "fm-w02-mil-wheel",
+          "nameKo": "개울가 회전 목조 물레방아 수차",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Large mossy timber waterwheel with plank paddles splashing cool blue stream spray."
+        },
+        {
+          "id": "fm-w02-mil-hopper",
+          "nameKo": "방앗간 곡물 투입 목재 호퍼·자루",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall wooden grain chute funnel filling plump burlap flour sacks below."
+        },
+        {
+          "id": "fm-w02-mil-sack",
+          "nameKo": "방앗간 밀가루·곡물 포대 피라미드",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stout pile of tied cream burlap flour sacks resting on a timber duckboard."
+        },
+        {
+          "id": "fm-w02-mil-bridge",
+          "nameKo": "개울 위 소박한 원목 판자 다리",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Charming arched plank footbridge with rustic post-and-rope handrails."
+        },
+        {
+          "id": "fm-w02-mil-dam",
+          "nameKo": "개울 수위 조절 돌보·목재 보",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low fieldstone creek weir with foaming white water spilling over timber planks."
+        },
+        {
+          "id": "fm-w02-mil-stone",
+          "nameKo": "마을 어귀 이끼 낀 이정표 돌기둥",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered carved granite milepost stone tucked among meadow grass."
+        },
+        {
+          "id": "fm-w02-mil-wall",
+          "nameKo": "시골 밭 경계 자연석 돌담 (가로)",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Charming dry-stacked grey fieldstone pasture wall dotted with mossy wildflowers."
+        },
+        {
+          "id": "fm-w02-mil-wall-v",
+          "nameKo": "시골 밭 경계 자연석 돌담 (세로)",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Vertical dry-stacked countryside stone wall section with top capstones."
+        },
+        {
+          "id": "fm-w02-mil-gate",
+          "nameKo": "목장 흰색 목재 피켓 울타리·대문",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Crisp white-painted countryside picket fence with arched latch garden gate."
+        },
+        {
+          "id": "fm-w02-mil-step-dc",
+          "nameKo": "정원 잔디 위 납작 디딤돌 길(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable curved path of flat grey garden flagstones framed by clover.",
+          "decal": true
+        }
+      ]
+    },
+    "fm02_b07": {
+      "title": "계절 장식·봄꽃·여름수영·가을단풍·겨울눈 (10)",
+      "items": [
+        {
+          "id": "fm-w02-sea-maypole",
+          "nameKo": "봄 축제 리본 매달린 꽃기둥 메이폴",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall festive village wooden pole topped with floral wreath and colorful ribbons."
+        },
+        {
+          "id": "fm-w02-sea-pool",
+          "nameKo": "여름 마당 파란 물놀이 욕조·오리",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Round cedar-and-blue backyard splash tub with floating yellow rubber duck."
+        },
+        {
+          "id": "fm-w02-sea-hammock",
+          "nameKo": "과수원 나무 사이 줄무늬 해먹 침대",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Relaxing woven pastel-striped canvas hammock slung between sturdy timber posts."
+        },
+        {
+          "id": "fm-w02-sea-maple",
+          "nameKo": "가을 붉은 단풍나무 거목",
+          "w": 3,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Vibrant autumn maple tree bursting with layered crimson and golden-orange leaf clusters."
+        },
+        {
+          "id": "fm-w02-sea-cider",
+          "nameKo": "가을 따뜻한 사과주·호박파이 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Outdoor autumn harvest table laden with spiced cider dispenser, mugs, and pumpkin pie."
+        },
+        {
+          "id": "fm-w02-sea-snowm",
+          "nameKo": "겨울 당근코·빨간목도리 시골 눈사람",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Plump cheerful farmyard snowman wearing a knit red scarf, bucket hat, and twig arms."
+        },
+        {
+          "id": "fm-w02-sea-sled",
+          "nameKo": "눈밭용 원목 썰매·장작 묶음",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic red-runner wooden winter sled loaded with tied fireplace logs."
+        },
+        {
+          "id": "fm-w02-sea-pine",
+          "nameKo": "겨울 눈 덮인 전나무·방울 장식",
+          "w": 3,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Snow-dusted evergreen spruce tree sparkling with tiny festive golden ornaments."
+        },
+        {
+          "id": "fm-w02-sea-leaf-dc",
+          "nameKo": "가을 마당 바삭한 낙엽 더미(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable crisp autumn decal of scattered orange and golden maple leaves.",
+          "decal": true
+        },
+        {
+          "id": "fm-w02-sea-snow-dc",
+          "nameKo": "겨울 마당 발자국 찍힌 눈더미(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable crisp white winter snowpatch decal with boot tracks.",
+          "decal": true
+        }
+      ]
+    },
+    "fm02_b08": {
+      "title": "목장 동물 놀이·반려동물·마당 소품 (10)",
+      "items": [
+        {
+          "id": "fm-w02-pet-cat-hs",
+          "nameKo": "마당 나무 고양이 쉼터·우유 그릇",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cute little pitched-roof wooden farm cat house with soft cushion and milk saucer."
+        },
+        {
+          "id": "fm-w02-pet-bird-hs",
+          "nameKo": "정원 기둥 파스텔 새집·모이통",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Painted sky-blue wooden garden birdhouse mounted on a flower-twined timber post."
+        },
+        {
+          "id": "fm-w02-pet-rabbit",
+          "nameKo": "마당 토끼 목재 사육장·당근",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Elevated slatted cedar rabbit hutch with wire mesh window and fresh carrots."
+        },
+        {
+          "id": "fm-w02-pet-pond",
+          "nameKo": "마당 자연석 잉어·수련 작은 연못",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Pebble-rimmed backyard garden pond dotted with green lily pads and orange koi fish."
+        },
+        {
+          "id": "fm-w02-pet-wash",
+          "nameKo": "마당 나무 빨래판·비눗물 통",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Iron-banded oak washtub brimming with white soapsuds and a ridged wooden washboard."
+        },
+        {
+          "id": "fm-w02-pet-line",
+          "nameKo": "햇살 아래 시골 마당 빨랫줄 건조대",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Twin timber poles strung with freshly washed white sheets, overalls, and gingham shirts."
+        },
+        {
+          "id": "fm-w02-pet-tire",
+          "nameKo": "마당 나무 기둥 타이어 그네",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Playful suspended rubber tire swing hung by thick hemp rope from a sturdy timber beam."
+        },
+        {
+          "id": "fm-w02-pet-sandbox",
+          "nameKo": "마당 목재 어린이 모래놀이터·양동이",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Square pine backyard sandbox filled with bright sand, red pail, and plastic shovel."
+        },
+        {
+          "id": "fm-w02-pet-bench",
+          "nameKo": "현관 앞 장화·밀짚모자 정리 벤치",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Porch mudroom bench with yellow rubber rain boots underneath and sunhat on top."
+        },
+        {
+          "id": "fm-w02-pet-paw-dc",
+          "nameKo": "마당 흙길 강아지 발자국(바닥)",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable cheerful mud decal of playful dog paw prints.",
+          "decal": true
+        }
+      ]
+    },
+    "fm02_b09": {
+      "title": "시골 박물관·도서관·학교 교실 소품 (10)",
+      "items": [
+        {
+          "id": "fm-w02-edu-desk",
+          "nameKo": "시골 분교 2인용 원목 학생 책상",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm vintage wooden schoolroom double desk with slate tablet and textbook."
+        },
+        {
+          "id": "fm-w02-edu-board",
+          "nameKo": "분교 교실 초록 칠판·분필 받침",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Framed classic green schoolhouse blackboard with chalk drawings and wooden tray."
+        },
+        {
+          "id": "fm-w02-edu-globe",
+          "nameKo": "교실 원목 스탠드 지구본·교탁",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Teacher oak lectern paired with a colorful painted wooden desk globe."
+        },
+        {
+          "id": "fm-w02-edu-fossil",
+          "nameKo": "마을 박물관 암모나이트 화석 전시대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Glass-topped oak display case showcasing a spiral fossil shell and polished minerals."
+        },
+        {
+          "id": "fm-w02-edu-bug",
+          "nameKo": "박물관 나비·곤충 표본 액자 선반",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Naturalist wooden display table holding glass cases of colorful pinned butterflies."
+        },
+        {
+          "id": "fm-w02-edu-fish",
+          "nameKo": "마을 수족관 민물고기 대형 유리 수조",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Illuminated timber-framed freshwater aquarium brimming with pond weeds and trout."
+        },
+        {
+          "id": "fm-w02-edu-bell",
+          "nameKo": "시골 분교 현관 황동 학교 종 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Timber belfry post mounting a gleaming brass school bell with pull rope."
+        },
+        {
+          "id": "fm-w02-edu-shelf",
+          "nameKo": "분교 교실 그림책·교구 원목 선반",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low honey-pine classroom shelving filled with colorful picture books and blocks."
+        },
+        {
+          "id": "fm-w02-edu-easel",
+          "nameKo": "야외 풍경 스케치 화가 원목 이젤",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wooden tripod painter easel holding a sunny pastoral landscape canvas and palette."
+        },
+        {
+          "id": "fm-w02-edu-chalk",
+          "nameKo": "분교 운동장 분필 사방치기 놀이(바닥)",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Walkable playground decal of playful white chalk hopscotch squares.",
+          "decal": true
+        }
+      ]
+    },
+    "fm02_b10": {
+      "title": "농가 야외 정원·퍼걸러·바비큐·파티오 (10)",
+      "items": [
+        {
+          "id": "fm-w02-pat-pergola",
+          "nameKo": "등나무·포도 덩굴 목재 정원 퍼걸러",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Airy cedar garden pergola overhead lattice draped in blooming green vines and blossoms."
+        },
+        {
+          "id": "fm-w02-pat-bbq",
+          "nameKo": "마당 붉은 벽돌 야외 바비큐 그릴",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Red-brick backyard charcoal grill sizzling with skewers beside a wooden prep shelf."
+        },
+        {
+          "id": "fm-w02-pat-firepit",
+          "nameKo": "정원 둥근 강돌 화덕·의자 모임",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Circular fieldstone backyard firepit glowing with warm logs and flanked by benches."
+        },
+        {
+          "id": "fm-w02-pat-fnt",
+          "nameKo": "정원 소박한 2단 석조 물분수",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Mossy carved stone two-tier country garden fountain sparkling with falling water."
+        },
+        {
+          "id": "fm-w02-pat-arch",
+          "nameKo": "정원 입구 하얀 장미 나무 아치",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "White-painted garden lattice archway covered in climbing pink and white roses."
+        },
+        {
+          "id": "fm-w02-pat-planter",
+          "nameKo": "파티오 긴 원목 허브·꽃 화분 상자",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Slatted cedar trough planter overflowing with bright marigolds and trailing ivy."
+        },
+        {
+          "id": "fm-w02-pat-lamp",
+          "nameKo": "정원 태양광 랜턴 석조 기둥등",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low fieldstone garden bollard topped with a warm glowing glass lantern."
+        },
+        {
+          "id": "fm-w02-pat-table",
+          "nameKo": "정원 주철 화이트 티테이블·의자",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Delicate white wrought-iron garden table set with floral teacups and scones."
+        },
+        {
+          "id": "fm-w02-pat-cart",
+          "nameKo": "정원 파티 음료·과일 목재 서빙 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Two-wheeled wooden patio serving trolley with glass lemonade pitcher and berries."
+        },
+        {
+          "id": "fm-w02-pat-brick",
+          "nameKo": "정원 헤링본 붉은 벽돌 원형 바닥(바닥)",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Walkable circular weathered terracotta-brick garden patio inlay.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}
