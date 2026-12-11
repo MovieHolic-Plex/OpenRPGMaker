@@ -1,0 +1,3752 @@
+{
+  "packId": "world-obj-sengoku-edo-se01",
+  "title": "전국·에도 SE01 — 전국·에도 성곽·도장·전장 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 전국·에도 RPG objects (전국·에도 성곽·도장·전장, 100 sprites)",
+  "description": "전국·에도 SE01 (전국·에도 성곽·도장·전장), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "sengoku_edo",
+    "전국·에도",
+    "se01",
+    "3/4",
+    "object-gen-v2",
+    "전국",
+    "에도",
+    "성곽",
+    "도장",
+    "전장"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/sengoku-edo.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "se-w01-cas-thrn",
+      "name": "다이묘 단상·비단 좌석·팔걸이(쿄소쿠)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "다이묘 단상·비단 좌석·팔걸이(쿄소쿠) (전국·에도 · 전국·에도 성곽·도장·전장) — Elevated dark-lacquered tatami dais with crimson silk cushion and curved armrest.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "다이묘 단상·비단 좌석·팔걸이(쿄소쿠)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-cas-byob",
+      "name": "금박 소나무·학 6폭 대형 병풍(뵤부)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "금박 소나무·학 6폭 대형 병풍(뵤부) (전국·에도 · 전국·에도 성곽·도장·전장) — Ornate six-panel gold-leaf folding screen painted with pine boughs and white cranes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "금박 소나무·학 6폭 대형 병풍(뵤부)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-cas-armr",
+      "name": "붉은 칠 오요로이 다이묘 갑옷 거치대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "붉은 칠 오요로이 다이묘 갑옷 거치대 (전국·에도 · 전국·에도 성곽·도장·전장) — Grand crimson-lacquered samurai armor suit with golden crescent kabuto on wood stand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "붉은 칠 오요로이 다이묘 갑옷 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-cas-swd",
+      "name": "흑칠 가문 문장 다이쇼 카타나 거치대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "흑칠 가문 문장 다이쇼 카타나 거치대 (전국·에도 · 전국·에도 성곽·도장·전장) — Glossy black-lacquered sword stand displaying paired katana and wakizashi with gold tsuba.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "흑칠 가문 문장 다이쇼 카타나 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-cas-fusu",
+      "name": "황금 운룡 그림 미닫이 후스마 장지문",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "황금 운룡 그림 미닫이 후스마 장지문 (전국·에도 · 전국·에도 성곽·도장·전장) — Sliding gilded fusuma palace doors painted with sweeping black-ink clouds and dragon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "황금 운룡 그림 미닫이 후스마 장지문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-cas-braz",
+      "name": "청동 용조각 알현실 대형 히바치 화로",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "청동 용조각 알현실 대형 히바치 화로 (전국·에도 · 전국·에도 성곽·도장·전장) — Heavy patinated bronze hibachi charcoal brazier set on a carved cedar pedestal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "청동 용조각 알현실 대형 히바치 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-cas-lamp",
+      "name": "고급 흑칠 6각 실내 안돈(행등) 스탠드",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "고급 흑칠 6각 실내 안돈(행등) 스탠드 (전국·에도 · 전국·에도 성곽·도장·전장) — Tall black-lacquered wooden andon floor lantern glowing warm amber through washi paper.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "고급 흑칠 6각 실내 안돈(행등) 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-cas-chab",
+      "name": "장군 회의용 흑칠 낮은 상·부채·두루마리",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "장군 회의용 흑칠 낮은 상·부채·두루마리 (전국·에도 · 전국·에도 성곽·도장·전장) — Long lacquered war-council low table spread with tactical scroll and iron war fan.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "장군 회의용 흑칠 낮은 상·부채·두루마리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-cas-toko",
+      "name": "도코노마 족자·생화(이케바나) 단상",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "도코노마 족자·생화(이케바나) 단상 (전국·에도 · 전국·에도 성곽·도장·전장) — Recessed wooden tokonoma alcove centerpiece with ink calligraphy scroll and plum vase.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "도코노마 족자·생화(이케바나) 단상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-cas-tatm",
+      "name": "금색 비단 테두리 상급 다다미 매트(바닥)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "금색 비단 테두리 상급 다다미 매트(바닥) (전국·에도 · 전국·에도 성곽·도장·전장) — Walkable woven pale-green palace tatami mats trimmed with brocade indigo-gold borders.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "금색 비단 테두리 상급 다다미 매트(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "se-w01-doj-rack",
+      "name": "목검·죽도·나기나타 대형 병기 거치대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "목검·죽도·나기나타 대형 병기 거치대 (전국·에도 · 전국·에도 성곽·도장·전장) — Heavy cedar dojo weapon rack neatly lined with wooden bokken, shinai, and naginata.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "목검·죽도·나기나타 대형 병기 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-doj-kendo",
+      "name": "검술 방호구(면·갑·수) 보관 목재 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "검술 방호구(면·갑·수) 보관 목재 선반 (전국·에도 · 전국·에도 성곽·도장·전장) — Timber dojo shelf neatly displaying indigo-laced bamboo practice armor sets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "검술 방호구(면·갑·수) 보관 목재 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-doj-maki",
+      "name": "타격 수련용 짚 감은 마키와라 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "타격 수련용 짚 감은 마키와라 기둥 (전국·에도 · 전국·에도 성곽·도장·전장) — Sturdy upright timber strike post wrapped tightly in golden braided rice straw.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "타격 수련용 짚 감은 마키와라 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-doj-targ",
+      "name": "일본 궁도(유미) 원형 짚 과녁·화살",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "일본 궁도(유미) 원형 짚 과녁·화살 (전국·에도 · 전국·에도 성곽·도장·전장) — Traditional black-and-white concentric kyudo archery target mounted on a banked mound.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "일본 궁도(유미) 원형 짚 과녁·화살"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-doj-bow",
+      "name": "장궁(유미)·화살통(에비라) 세로 거치대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "장궁(유미)·화살통(에비라) 세로 거치대 (전국·에도 · 전국·에도 성곽·도장·전장) — Slender lacquered archery stand holding tall asymmetric Japanese yumi bows and quivers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "장궁(유미)·화살통(에비라) 세로 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-doj-shrn",
+      "name": "도장 정면 가미다나(신단)·시메나와",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "도장 정면 가미다나(신단)·시메나와 (전국·에도 · 전국·에도 성곽·도장·전장) — Miniature unpainted cypress dojo shrine shelf hung with braided straw rope and zigzag paper.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "도장 정면 가미다나(신단)·시메나와"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-doj-drum",
+      "name": "대련 개시 대형 와다이코 북·거치대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "대련 개시 대형 와다이코 북·거치대 (전국·에도 · 전국·에도 성곽·도장·전장) — Taut hide-headed wooden taiko dojo drum mounted angled on a dark timber frame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "대련 개시 대형 와다이코 북·거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-doj-tame",
+      "name": "베기 수련용 젖은 다다미 말아 세운 받침",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "베기 수련용 젖은 다다미 말아 세운 받침 (전국·에도 · 전국·에도 성곽·도장·전장) — Wooden tameshigiri test-cutting stand impaling a freshly rolled green tatami cylinder.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "베기 수련용 젖은 다다미 말아 세운 받침"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-doj-gun",
+      "name": "전국시대 화승총(다네가시마)·화약통 랙",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "전국시대 화승총(다네가시마)·화약통 랙 (전국·에도 · 전국·에도 성곽·도장·전장) — Armory timber rack holding brass-banded matchlock arquebuses and leather powder flasks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "전국시대 화승총(다네가시마)·화약통 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-doj-flr",
+      "name": "윤기 흐르는 도장 히노키 마룻바닥(바닥)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "윤기 흐르는 도장 히노키 마룻바닥(바닥) (전국·에도 · 전국·에도 성곽·도장·전장) — Walkable polished honey-toned hinoki wood dojo floorboards with crisp plank seams.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "윤기 흐르는 도장 히노키 마룻바닥(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "se-w01-war-maku",
+      "name": "가문 문장 진막(진마쿠)·장수 야전 의자",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "가문 문장 진막(진마쿠)·장수 야전 의자 (전국·에도 · 전국·에도 성곽·도장·전장) — Stretched indigo-and-white clan camp curtain framing a folding samurai camp stool.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "가문 문장 진막(진마쿠)·장수 야전 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-war-nobo",
+      "name": "전국시대 세로 깃발 노보리 3기 묶음",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "전국시대 세로 깃발 노보리 3기 묶음 (전국·에도 · 전국·에도 성곽·도장·전장) — Trio of tall vertical crimson and gold clan nobori war banners planted in stone sockets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "전국시대 세로 깃발 노보리 3기 묶음"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-war-shld",
+      "name": "화살 막는 나무 타테(대형 이동 방패) 3열",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "화살 막는 나무 타테(대형 이동 방패) 3열 (전국·에도 · 전국·에도 성곽·도장·전장) — Row of angled iron-banded heavy wooden battlefield arrow shields propped by struts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "화살 막는 나무 타테(대형 이동 방패) 3열"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-war-uma",
+      "name": "기병 저지용 대나무·목재 우마보세키(목책)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "기병 저지용 대나무·목재 우마보세키(목책) (전국·에도 · 전국·에도 성곽·도장·전장) — Crossed sharpened bamboo and pine anti-cavalry palisade fence lashed with hemp rope.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "기병 저지용 대나무·목재 우마보세키(목책)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-war-map",
+      "name": "합전 지형도·가문 말 놓인 작전 나무탁자",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "합전 지형도·가문 말 놓인 작전 나무탁자 (전국·에도 · 전국·에도 성곽·도장·전장) — Field command timber table spread with a painted castle siege map and lacquered tokens.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "합전 지형도·가문 말 놓인 작전 나무탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-war-braz",
+      "name": "야간 군영 철제 바구니 카가리비 횃불 화로",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "야간 군영 철제 바구니 카가리비 횃불 화로 (전국·에도 · 전국·에도 성곽·도장·전장) — Tall three-legged iron basket cresset blazing bright orange with crackling pinewood.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "야간 군영 철제 바구니 카가리비 횃불 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-war-drum",
+      "name": "출진 신호 진다이코(진영 북)·소라고둥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "출진 신호 진다이코(진영 북)·소라고둥 (전국·에도 · 전국·에도 성곽·도장·전장) — Field battle drum resting beside a woven-cord horagai conch war horn and banner.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "출진 신호 진다이코(진영 북)·소라고둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-war-spear",
+      "name": "아시가루 장창(야리) 묶음 원뿔형 거치대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "아시가루 장창(야리) 묶음 원뿔형 거치대 (전국·에도 · 전국·에도 성곽·도장·전장) — Stacked tepee bundle of long ashigaru spears with gleaming steel tips and red tassels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "아시가루 장창(야리) 묶음 원뿔형 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-war-box",
+      "name": "갑옷·군량미 수송 구소쿠비츠(갑옷 궤짝)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "갑옷·군량미 수송 구소쿠비츠(갑옷 궤짝) (전국·에도 · 전국·에도 성곽·도장·전장) — Lacquered clan-crested wooden armor storage chest fitted with iron carrying pole rings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "갑옷·군량미 수송 구소쿠비츠(갑옷 궤짝)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-war-mud",
+      "name": "전장 꽂힌 부러진 화살·진흙 자국(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "전장 꽂힌 부러진 화살·진흙 자국(바닥) (전국·에도 · 전국·에도 성곽·도장·전장) — Walkable churned dark battlefield mud marked with wheel ruts and snapped fletched arrows.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "전장 꽂힌 부러진 화살·진흙 자국(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "se-w01-fge-furn",
+      "name": "옥강 제련 점토 화덕·나무 상자 풀무(후이고)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "옥강 제련 점토 화덕·나무 상자 풀무(후이고) (전국·에도 · 전국·에도 성곽·도장·전장) — Traditional Japanese clay katana forge glowing bright orange beside a wooden box bellows.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "옥강 제련 점토 화덕·나무 상자 풀무(후이고)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-fge-anvl",
+      "name": "통나무 박힌 도공 사각 강철 모루·망치",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "통나무 박힌 도공 사각 강철 모루·망치 (전국·에도 · 전국·에도 성곽·도장·전장) — Square Japanese swordsmith anvil embedded in an oak block with forged tongs and hammer.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "통나무 박힌 도공 사각 강철 모루·망치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-fge-trou",
+      "name": "야키이레(담금질) 긴 나무 수조·증기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "야키이레(담금질) 긴 나무 수조·증기 (전국·에도 · 전국·에도 성곽·도장·전장) — Long dark cedar blade-quenching water trough venting faint wisps of white steam.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "야키이레(담금질) 긴 나무 수조·증기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-fge-pol",
+      "name": "명검 연마용 숫돌·물통 토기시 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "명검 연마용 숫돌·물통 토기시 작업대 (전국·에도 · 전국·에도 성곽·도장·전장) — Low wooden sword-polisher bench lined with graded whetstones and wooden water bucket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "명검 연마용 숫돌·물통 토기시 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-fge-tama",
+      "name": "반짝이는 옥강(다마하가네)·숯 바구니",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "반짝이는 옥강(다마하가네)·숯 바구니 (전국·에도 · 전국·에도 성곽·도장·전장) — Woven bamboo baskets heaped with black pine charcoal and glittering raw steel blooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "반짝이는 옥강(다마하가네)·숯 바구니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-fge-lace",
+      "name": "갑옷 비단 끈(오도시) 엮는 공방 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "갑옷 비단 끈(오도시) 엮는 공방 작업대 (전국·에도 · 전국·에도 성곽·도장·전장) — Armorer's wooden workbench scattered with lacquered iron scales and crimson silk cords.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "갑옷 비단 끈(오도시) 엮는 공방 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-fge-tsub",
+      "name": "칼코등이(츠바)·칼집 전시 목재 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "칼코등이(츠바)·칼집 전시 목재 선반 (전국·에도 · 전국·에도 성곽·도장·전장) — Craftsman timber display shelf holding ornate bronze tsuba guards and wrapped hilts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "칼코등이(츠바)·칼집 전시 목재 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-fge-shrn",
+      "name": "대장간 불신 모신 작은 시메나와 화덕 신단",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대장간 불신 모신 작은 시메나와 화덕 신단 (전국·에도 · 전국·에도 성곽·도장·전장) — Small soot-warmed wooden forge shelf with sake cups and folded paper shide charms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "대장간 불신 모신 작은 시메나와 화덕 신단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-fge-rack",
+      "name": "미완성 검신 꽂힌 철제 냉각 거치대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "미완성 검신 꽂힌 철제 냉각 거치대 (전국·에도 · 전국·에도 성곽·도장·전장) — Simple iron-and-oak rack holding newly forged unmounted steel katana blades.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "미완성 검신 꽂힌 철제 냉각 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-fge-ash",
+      "name": "대장간 바닥 다진 흙·숯가루 얼룩(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대장간 바닥 다진 흙·숯가루 얼룩(바닥) (전국·에도 · 전국·에도 성곽·도장·전장) — Walkable packed dark earthen forge floor dusted with fine charcoal soot and cinders.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "대장간 바닥 다진 흙·숯가루 얼룩(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "se-w01-tea-iror",
+      "name": "천장 쇠고리·무쇠 솥 걸린 이로리(바닥 화로)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "천장 쇠고리·무쇠 솥 걸린 이로리(바닥 화로) (전국·에도 · 전국·에도 성곽·도장·전장) — Square sunken wooden irori hearth with glowing charcoal ash and hanging cast-iron kettle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "천장 쇠고리·무쇠 솥 걸린 이로리(바닥 화로)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-tea-set",
+      "name": "말차 다완·차선·대나무 국자 다도 쟁반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "말차 다완·차선·대나무 국자 다도 쟁반 (전국·에도 · 전국·에도 성곽·도장·전장) — Dark lacquered tea tray neatly arranged with black raku bowl, bamboo whisk, and caddy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "말차 다완·차선·대나무 국자 다도 쟁반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-tea-shelf",
+      "name": "다기·청자 항아리 놓인 치가이다나 장식장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "다기·청자 항아리 놓인 치가이다나 장식장 (전국·에도 · 전국·에도 성곽·도장·전장) — Asymmetric staggered cedar display shelves holding glazed ceramic tea jars and scrolls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "다기·청자 항아리 놓인 치가이다나 장식장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-tea-desk",
+      "name": "붓·벼루·화선지 놓인 낮은 분즈쿠에 서안",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "붓·벼루·화선지 놓인 낮은 분즈쿠에 서안 (전국·에도 · 전국·에도 성곽·도장·전장) — Low polished zelkova writing desk with black inkstone, bamboo brush, and poem paper.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "붓·벼루·화선지 놓인 낮은 분즈쿠에 서안"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-tea-tans",
+      "name": "철제 경첩 달린 에도 계단식 찬장(가이단단스)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "철제 경첩 달린 에도 계단식 찬장(가이단단스) (전국·에도 · 전국·에도 성곽·도장·전장) — Iconic stepped wooden Japanese kaidan-dansu staircase chest with dark iron handles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "철제 경첩 달린 에도 계단식 찬장(가이단단스)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-tea-koto",
+      "name": "13현 전통 일본 고토(거문고) 연주대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "13현 전통 일본 고토(거문고) 연주대 (전국·에도 · 전국·에도 성곽·도장·전장) — Graceful long paulownia-wood koto zither with white ivory bridges resting on low stands.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "13현 전통 일본 고토(거문고) 연주대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-tea-go",
+      "name": "바둑돌 통 놓인 두꺼운 비자나무 바둑판(고반)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바둑돌 통 놓인 두꺼운 비자나무 바둑판(고반) (전국·에도 · 전국·에도 성곽·도장·전장) — Thick golden kaya-wood Go board on carved feet flanked by two wooden stone bowls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "바둑돌 통 놓인 두꺼운 비자나무 바둑판(고반)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-tea-futn",
+      "name": "다다미 위 곱게 개어둔 비단 이불(후톤)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "다다미 위 곱게 개어둔 비단 이불(후톤) (전국·에도 · 전국·에도 성곽·도장·전장) — Plump folded indigo-and-cream patterned cotton futon bedding with cylindrical pillow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "다다미 위 곱게 개어둔 비단 이불(후톤)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-tea-kim",
+      "name": "화려한 기모노·하오리 걸린 이코(옷걸이)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "화려한 기모노·하오리 걸린 이코(옷걸이) (전국·에도 · 전국·에도 성곽·도장·전장) — Lacquered wooden kimono display rack draped with an embroidered crimson silk robe.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "화려한 기모노·하오리 걸린 이코(옷걸이)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-tea-mat",
+      "name": "대나무 발·방석 2개 깔린 툇마루 자리(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대나무 발·방석 2개 깔린 툇마루 자리(바닥) (전국·에도 · 전국·에도 성곽·도장·전장) — Walkable woven rush floor mat laid with two neat indigo square zabuton cushions.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "대나무 발·방석 2개 깔린 툇마루 자리(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "se-w01-fort-gate",
+      "name": "쇠징 박힌 육중한 성문 목재 문짝 구간",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "쇠징 박힌 육중한 성문 목재 문짝 구간 (전국·에도 · 전국·에도 성곽·도장·전장) — Heavy iron-studded dark cedar castle gate leaf framed by thick timber lintel beams.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "쇠징 박힌 육중한 성문 목재 문짝 구간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-fort-wall",
+      "name": "총안(사마) 뚫린 백회 성곽 기와 담장",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "총안(사마) 뚫린 백회 성곽 기와 담장 (전국·에도 · 전국·에도 성곽·도장·전장) — White-plastered castle parapet wall pierced with triangular firing ports under grey tiles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "총안(사마) 뚫린 백회 성곽 기와 담장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-fort-bell",
+      "name": "성곽 비상 경보 매달린 반쇼(쇠종) 틀",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "성곽 비상 경보 매달린 반쇼(쇠종) 틀 (전국·에도 · 전국·에도 성곽·도장·전장) — Tall timber watchtower alarm frame suspending a bronze warning bell and mallet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "성곽 비상 경보 매달린 반쇼(쇠종) 틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-fort-bar",
+      "name": "관문 검문용 붉은 봉·목재 세키쇼 차단기",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "관문 검문용 붉은 봉·목재 세키쇼 차단기 (전국·에도 · 전국·에도 성곽·도장·전장) — Edo road checkpoint timber barrier bar flanked by guard pike rack and lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "관문 검문용 붉은 봉·목재 세키쇼 차단기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-fort-rock",
+      "name": "적 투하용 성곽 방어 둥근 돌덩이·통나무 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "적 투하용 성곽 방어 둥근 돌덩이·통나무 더미 (전국·에도 · 전국·에도 성곽·도장·전장) — Neat defense stockpile of heavy rounded boulders and bound timber logs on a pallet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "적 투하용 성곽 방어 둥근 돌덩이·통나무 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-fort-sign",
+      "name": "성문 앞 목재 고사쓰(법령 공고판)·기와 지붕",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "성문 앞 목재 고사쓰(법령 공고판)·기와 지붕 (전국·에도 · 전국·에도 성곽·도장·전장) — Tile-roofed timber Edo decree noticeboard hung with brush-written wooden edicts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "성문 앞 목재 고사쓰(법령 공고판)·기와 지붕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-fort-lnt",
+      "name": "성문 양옆 화강암 받침 높은 목재 등롱",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "성문 양옆 화강암 받침 높은 목재 등롱 (전국·에도 · 전국·에도 성곽·도장·전장) — Tall roofed timber castle-gate lantern post glowing warmly behind white paper panels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "성문 양옆 화강암 받침 높은 목재 등롱"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-fort-tub",
+      "name": "화재 진압용 물 채운 대형 구리 방화 수조",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "화재 진압용 물 채운 대형 구리 방화 수조 (전국·에도 · 전국·에도 성곽·도장·전장) — Heavy riveted copper courtyard fire-prevention water tub filled to the brim.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "화재 진압용 물 채운 대형 구리 방화 수조"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-fort-rack",
+      "name": "성문 경비대 사스마타·츠쿠보(포박 도구) 랙",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "성문 경비대 사스마타·츠쿠보(포박 도구) 랙 (전국·에도 · 전국·에도 성곽·도장·전장) — Checkpoint wooden rack holding forked sasumata catchpoles and spiked guard staves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "성문 경비대 사스마타·츠쿠보(포박 도구) 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-fort-cob",
+      "name": "성곽 진입로 큼직한 화강암 판석 길(바닥)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "성곽 진입로 큼직한 화강암 판석 길(바닥) (전국·에도 · 전국·에도 성곽·도장·전장) — Walkable interlocking carved grey granite castle approach flagstones.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "성곽 진입로 큼직한 화강암 판석 길(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "se-w01-ons-pool",
+      "name": "김이 모락모락 나는 바위 노천 온천탕",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "김이 모락모락 나는 바위 노천 온천탕 (전국·에도 · 전국·에도 성곽·도장·전장) — Natural mossy boulder hot-spring bath brimming with steaming pale-teal mineral water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "김이 모락모락 나는 바위 노천 온천탕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-ons-tub",
+      "name": "히노키 편백나무 사각 실내 온천 욕조",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "히노키 편백나무 사각 실내 온천 욕조 (전국·에도 · 전국·에도 성곽·도장·전장) — Warm golden cypress wood ryokan soaking tub steaming with clear hot spring water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "히노키 편백나무 사각 실내 온천 욕조"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-ons-spout",
+      "name": "대나무 홈통 온천수 급수구·이끼 바위",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대나무 홈통 온천수 급수구·이끼 바위 (전국·에도 · 전국·에도 성곽·도장·전장) — Bound green bamboo spout pouring steaming hot spring water over mossy dark stones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "대나무 홈통 온천수 급수구·이끼 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-ons-wash",
+      "name": "목욕 나무 의자·히노키 대야·수건 세트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "목욕 나무 의자·히노키 대야·수건 세트 (전국·에도 · 전국·에도 성곽·도장·전장) — Low wooden bathhouse stool beside a brass-hooped cypress wash bucket and folded towel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "목욕 나무 의자·히노키 대야·수건 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-ons-fenc",
+      "name": "온천 가림막 촘촘한 대나무 울타리(다케가키)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "온천 가림막 촘촘한 대나무 울타리(다케가키) (전국·에도 · 전국·에도 성곽·도장·전장) — Hand-tied golden-green split bamboo privacy fence knotted with black palm twine.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "온천 가림막 촘촘한 대나무 울타리(다케가키)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-ons-bask",
+      "name": "탈의실 등나무 옷 바구니 4칸 나무 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "탈의실 등나무 옷 바구니 4칸 나무 선반 (전국·에도 · 전국·에도 성곽·도장·전장) — Clean cedar changing-room cubby rack holding woven bamboo baskets and folded yukata.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "탈의실 등나무 옷 바구니 4칸 나무 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-ons-norn",
+      "name": "'유(湯)' 글자 남색 온천 노렌 커튼 프레임",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "'유(湯)' 글자 남색 온천 노렌 커튼 프레임 (전국·에도 · 전국·에도 성곽·도장·전장) — Timber bathhouse doorway hung with a split indigo cotton noren curtain bearing a steam mark.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "'유(湯)' 글자 남색 온천 노렌 커튼 프레임"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-ons-tbl",
+      "name": "목욕 후 우유병·차 즐기는 대나무 평상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "목욕 후 우유병·차 즐기는 대나무 평상 (전국·에도 · 전국·에도 성곽·도장·전장) — Relaxing woven veranda bench holding porcelain teacups, fan, and chilled glass bottles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "목욕 후 우유병·차 즐기는 대나무 평상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-ons-lnt",
+      "name": "노천탕 옆 낮은 이끼 낀 유키미(설견) 석등",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "노천탕 옆 낮은 이끼 낀 유키미(설견) 석등 (전국·에도 · 전국·에도 성곽·도장·전장) — Wide-brimmed three-legged granite yukimi-doro snow-viewing stone lantern glowing softly.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "노천탕 옆 낮은 이끼 낀 유키미(설견) 석등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-ons-deck",
+      "name": "온천가 물기 젖은 편백나무 깔판(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "온천가 물기 젖은 편백나무 깔판(바닥) (전국·에도 · 전국·에도 성곽·도장·전장) — Walkable slatted wet cedar bathhouse duckboard walkway.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "온천가 물기 젖은 편백나무 깔판(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "se-w01-kit-kama",
+      "name": "무쇠 솥 2구 얹힌 회반죽 카마도(아궁이)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "무쇠 솥 2구 얹힌 회반죽 카마도(아궁이) (전국·에도 · 전국·에도 성곽·도장·전장) — Traditional plastered Japanese kamado hearth stove with two steaming iron rice pots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "무쇠 솥 2구 얹힌 회반죽 카마도(아궁이)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-kit-sink",
+      "name": "나무 물통·국자·도마 놓인 옛 부엌 조리대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "나무 물통·국자·도마 놓인 옛 부엌 조리대 (전국·에도 · 전국·에도 성곽·도장·전장) — Weathered cedar kitchen prep counter with fish cleaver, wooden tub, and ceramic jugs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "나무 물통·국자·도마 놓인 옛 부엌 조리대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-kit-cupb",
+      "name": "격자 미닫이문 미즈야단스(식기 찬장)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "격자 미닫이문 미즈야단스(식기 찬장) (전국·에도 · 전국·에도 성곽·도장·전장) — Warm dark-wood mizuya-dansu kitchen cupboard displaying stacked lacquered bowls and dishes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "격자 미닫이문 미즈야단스(식기 찬장)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-kit-rice",
+      "name": "짚으로 묶은 쌀가마니(코메다와라) 4개 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "짚으로 묶은 쌀가마니(코메다와라) 4개 더미 (전국·에도 · 전국·에도 성곽·도장·전장) — Classic cylindrical straw-bound Japanese rice bales stacked neatly on timber planks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "짚으로 묶은 쌀가마니(코메다와라) 4개 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-kit-miso",
+      "name": "된장·간장 숙성 삼나무 대형 나무통 3개",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "된장·간장 숙성 삼나무 대형 나무통 3개 (전국·에도 · 전국·에도 성곽·도장·전장) — Row of bamboo-hooped cedar miso and soy-sauce fermentation barrels weighted with stones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "된장·간장 숙성 삼나무 대형 나무통 3개"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-kit-mort",
+      "name": "떡 찧는 통나무 절구(우스)·나무 떡메",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "떡 찧는 통나무 절구(우스)·나무 떡메 (전국·에도 · 전국·에도 성곽·도장·전장) — Carved tree-trunk mochi pounding mortar filled with white rice cake and wooden mallet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "떡 찧는 통나무 절구(우스)·나무 떡메"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-kit-fish",
+      "name": "처마 밑 말린 생선·무·버섯 나무 건조 틀",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "처마 밑 말린 생선·무·버섯 나무 건조 틀 (전국·에도 · 전국·에도 성곽·도장·전장) — Timber pantry drying frame hung with split dried fish, white daikon, and herb bundles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "처마 밑 말린 생선·무·버섯 나무 건조 틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-kit-well",
+      "name": "부엌 옆 지붕 달린 목재 우물·두레박",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "부엌 옆 지붕 달린 목재 우물·두레박 (전국·에도 · 전국·에도 성곽·도장·전장) — Square timber-curbed Edo courtyard well with pulley wheel and wooden water bucket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "부엌 옆 지붕 달린 목재 우물·두레박"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-kit-wood",
+      "name": "가지런히 쌓은 참나무 장작·도끼질 통나무",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "가지런히 쌓은 참나무 장작·도끼질 통나무 (전국·에도 · 전국·에도 성곽·도장·전장) — Neat stack of split stove firewood beside a scarred chopping block and iron hatchet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "가지런히 쌓은 참나무 장작·도끼질 통나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-kit-flr",
+      "name": "전통 흙바닥(도마) 납작 디딤돌(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "전통 흙바닥(도마) 납작 디딤돌(바닥) (전국·에도 · 전국·에도 성곽·도장·전장) — Walkable hard-packed grey-brown earthen kitchen doma floor with flat entry stone.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "전통 흙바닥(도마) 납작 디딤돌(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "se-w01-trn-kago",
+      "name": "금박 가문 문장 다이묘 고급 가마(노리모노)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "금박 가문 문장 다이묘 고급 가마(노리모노) (전국·에도 · 전국·에도 성곽·도장·전장) — Black-and-gold lacquered daimyo palanquin sedan resting on a long polished cedar beam.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "금박 가문 문장 다이묘 고급 가마(노리모노)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-trn-kag2",
+      "name": "대나무 엮은 서민 여행용 츠지카고 가마",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대나무 엮은 서민 여행용 츠지카고 가마 (전국·에도 · 전국·에도 성곽·도장·전장) — Open woven-bamboo Edo roadside hired palanquin with straw sunshade and carrying pole.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "대나무 엮은 서민 여행용 츠지카고 가마"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-trn-cart",
+      "name": "나무 바퀴 짐수레(다이바치구루마)·쌀자루",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "나무 바퀴 짐수레(다이바치구루마)·쌀자루 (전국·에도 · 전국·에도 성곽·도장·전장) — Traditional large two-wheeled Japanese handcart loaded with strapped merchant bales.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "나무 바퀴 짐수레(다이바치구루마)·쌀자루"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-trn-hors",
+      "name": "붉은 안장·갑주 얹은 전국시대 군마(대기)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 안장·갑주 얹은 전국시대 군마(대기) (전국·에도 · 전국·에도 성곽·도장·전장) — Dark-bay samurai warhorse outfitted with crimson lacquered saddle and braided reins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "붉은 안장·갑주 얹은 전국시대 군마(대기)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-trn-trou",
+      "name": "마구간 나무 건초 구유·물통·마구 걸이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마구간 나무 건초 구유·물통·마구 걸이 (전국·에도 · 전국·에도 성곽·도장·전장) — Sturdy timber stable feeding trough packed with golden hay beside hanging leather tack.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "마구간 나무 건초 구유·물통·마구 걸이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-trn-mile",
+      "name": "가도 1리 표지 이치리즈카 소나무·이정석",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "가도 1리 표지 이치리즈카 소나무·이정석 (전국·에도 · 전국·에도 성곽·도장·전장) — Carved stone Edo highway milestone beside a small mound and weathered direction post.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "가도 1리 표지 이치리즈카 소나무·이정석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-trn-post",
+      "name": "역참 말 매는 가로대(우마츠나기)·등롱",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "역참 말 매는 가로대(우마츠나기)·등롱 (전국·에도 · 전국·에도 성곽·도장·전장) — Post-town timber hitching bar with coiled rope and small wooden drinking bucket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "역참 말 매는 가로대(우마츠나기)·등롱"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-trn-shoe",
+      "name": "짚신(와라지)·삿갓 걸린 역참 휴게 가판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "짚신(와라지)·삿갓 걸린 역참 휴게 가판 (전국·에도 · 전국·에도 성곽·도장·전장) — Weathered wayside stand strung with woven straw sandals, rain capes, and bamboo hats.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "짚신(와라지)·삿갓 걸린 역참 휴게 가판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-trn-box",
+      "name": "파발꾼(히캬쿠) 밀서 보관 흑칠 서찰통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "파발꾼(히캬쿠) 밀서 보관 흑칠 서찰통 (전국·에도 · 전국·에도 성곽·도장·전장) — Small lacquered courier dispatch chest tied with red cords resting on a wayside bench.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "파발꾼(히캬쿠) 밀서 보관 흑칠 서찰통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-trn-road",
+      "name": "도카이도 흙길 수레바퀴 자국·자갈(바닥)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "도카이도 흙길 수레바퀴 자국·자갈(바닥) (전국·에도 · 전국·에도 성곽·도장·전장) — Walkable sun-baked Edo highway dirt track pressed with paired wooden cart ruts.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "도카이도 흙길 수레바퀴 자국·자갈(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "se-w01-gov-desk",
+      "name": "에도 마치부교 재판상·문서·붓통",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "에도 마치부교 재판상·문서·붓통 (전국·에도 · 전국·에도 성곽·도장·전장) — Elevated dark timber magistrate platform with scroll ledger, ink box, and lacquered fan.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "에도 마치부교 재판상·문서·붓통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-gov-cell",
+      "name": "두꺼운 각목 짠 에도 감옥(로야) 창살 벽",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "두꺼운 각목 짠 에도 감옥(로야) 창살 벽 (전국·에도 · 전국·에도 성곽·도장·전장) — Heavy vertical square-timber Edo jailhouse barred wall fitted with iron slide bolt.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "두꺼운 각목 짠 에도 감옥(로야) 창살 벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-gov-sign",
+      "name": "죄인 현상 수배 목판 고지판(닌소우가키)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "죄인 현상 수배 목판 고지판(닌소우가키) (전국·에도 · 전국·에도 성곽·도장·전장) — Weathered timber street board posted with woodblock-printed wanted sketches and seals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "죄인 현상 수배 목판 고지판(닌소우가키)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-gov-safe",
+      "name": "고반 금화 보관 쇠테 두른 센료바코 금고",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "고반 금화 보관 쇠테 두른 센료바코 금고 (전국·에도 · 전국·에도 성곽·도장·전장) — Heavy iron-bound Edo thousand-ryo gold coin chest with brass lockplate and gold glint.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "고반 금화 보관 쇠테 두른 센료바코 금고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-gov-arch",
+      "name": "호적·세금 두루마리 꽂힌 관청 서류 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "호적·세금 두루마리 꽂힌 관청 서류 선반 (전국·에도 · 전국·에도 성곽·도장·전장) — Tall dark timber official archive shelf stuffed with tied tax scrolls and wood ledgers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "호적·세금 두루마리 꽂힌 관청 서류 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-gov-lnt",
+      "name": "'어용(御用)' 붉은 글자 포졸 초롱 거치대",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "'어용(御用)' 붉은 글자 포졸 초롱 거치대 (전국·에도 · 전국·에도 성곽·도장·전장) — Tall wooden patrol post suspending a glowing white paper goyou lantern with red band.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "'어용(御用)' 붉은 글자 포졸 초롱 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-gov-jitt",
+      "name": "포졸 짓테(십수)·포승줄·등불 장비 탁자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "포졸 짓테(십수)·포승줄·등불 장비 탁자 (전국·에도 · 전국·에도 성곽·도장·전장) — Guardhouse timber desk displaying iron jitte truncheons, hemp arrest ropes, and lamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "포졸 짓테(십수)·포승줄·등불 장비 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-gov-drum",
+      "name": "시각·화재 알리는 야구라 경보 북대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "시각·화재 알리는 야구라 경보 북대 (전국·에도 · 전국·에도 성곽·도장·전장) — Elevated square timber lookout frame holding a town watch drum and bronze gong.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "시각·화재 알리는 야구라 경보 북대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-gov-shld",
+      "name": "관청 앞 정숙 팻말·나무 방패 거치대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "관청 앞 정숙 팻말·나무 방패 거치대 (전국·에도 · 전국·에도 성곽·도장·전장) — Tidy wooden rack holding painted order plaques and official iron-tipped staves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "관청 앞 정숙 팻말·나무 방패 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w01-gov-grav",
+      "name": "재판 마당 하얀 시라스(백사) 자갈 바닥(바닥)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "재판 마당 하얀 시라스(백사) 자갈 바닥(바닥) (전국·에도 · 전국·에도 성곽·도장·전장) — Walkable raked pale-white shirasu courthouse gravel courtyard patch.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se01_castle_dojo_warfare",
+        "전국",
+        "에도",
+        "성곽",
+        "도장",
+        "전장",
+        "재판 마당 하얀 시라스(백사) 자갈 바닥(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "oprn-store-pack/1",
+  "world": "sengoku_edo",
+  "totalPacks": 4,
+  "totalSprites": 340,
+  "totalTiles": 2534,
+  "packs": [
+    {
+      "category": "se01_castle_dojo_warfare",
+      "packId": "world-obj-sengoku-edo-se01",
+      "nameKo": "전국·에도 성곽·도장·전장",
+      "sprites": 100,
+      "tiles": 709,
+      "sheetSize": [
+        384,
+        480
+      ],
+      "distDir": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/dist-pack"
+    },
+    {
+      "category": "se02_jokamachi_inn_market",
+      "packId": "world-obj-sengoku-edo-se02",
+      "nameKo": "전국·에도 조카마치·상가·여관",
+      "sprites": 100,
+      "tiles": 724,
+      "sheetSize": [
+        384,
+        496
+      ],
+      "distDir": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/dist-pack"
+    },
+    {
+      "category": "se03_shrine_temple_garden",
+      "packId": "world-obj-sengoku-edo-se03",
+      "nameKo": "전국·에도 신사·고찰·정원·산촌",
+      "sprites": 100,
+      "tiles": 808,
+      "sheetSize": [
+        384,
+        544
+      ],
+      "distDir": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/dist-pack"
+    },
+    {
+      "category": "se04_ninja_port_festival",
+      "packId": "world-obj-sengoku-edo-se04",
+      "nameKo": "전국·에도 닌자·남만항·마쓰리",
+      "sprites": 40,
+      "tiles": 293,
+      "sheetSize": [
+        384,
+        208
+      ],
+      "distDir": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/dist-pack"
+    }
+  ]
+}
