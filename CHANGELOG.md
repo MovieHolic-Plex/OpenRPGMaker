@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.628.0 — 2026-12-12
+
+### 주요 변경
+
+- **beodeul-city,relief** — add Beodeul Fable-DNA sheer cliffs, 18 harbor/stonework kits & 10 classic 2-layer house types (#5933) (`963ac59`)
+
+### 기능
+
+- **beodeul-city,relief** — add Beodeul Fable-DNA sheer cliffs, 18 harbor/stonework kits & 10 classic 2-layer house types (#5933) (`963ac59`)
+
 ## 0.627.0 — 2026-12-12
 
 ### 주요 변경
