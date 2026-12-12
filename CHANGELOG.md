@@ -6,6 +6,18 @@
 
 <!-- releases -->
 
+## 0.630.0 — 2026-12-12
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r074 41종 (적대적 VQA 통과) (#5936) (`b9123b8`)
+- **beodeul-city** — add cat74 classic RPG village houses (+10) & author_beodeul_town roofs:'classic' option (#5935) (`ab6ca4f`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r074 41종 (적대적 VQA 통과) (#5936) (`b9123b8`)
+- **beodeul-city** — add cat74 classic RPG village houses (+10) & author_beodeul_town roofs:'classic' option (#5935) (`ab6ca4f`)
+
 ## 0.629.0 — 2026-12-12
 
 ### 주요 변경
