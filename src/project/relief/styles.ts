@@ -434,10 +434,12 @@ const GRASS_STEPS_RIM: ReliefRim = { ...RELIEF_DEFAULT_RIM, back: 12 };
  * 절벽 모습(2026-11-14 오너 「언덕의 느낌도 좀 각양각색으로」) — 게임마다 하나(겉모습 cliff, assets/beodeulLooks.json). 여섯 모두 자연 면이고
  * 계단은 버들항 칩셋 돌계단 조각이다. 윗면 색은 풀 둑과 같다(원본 바닥으로 그릴 때는 그 바닥 화소를 쓴다).
  */
-const CLIFF_TOP = ["#1a4c22", "#276d2d", "#3d8d43", "#5fa84a", "#87c464", "#b4e08a"];
+const CLIFF_TOP = ["#163824", "#235a32", "#377e3e", "#58a148", "#82c260", "#b0e084"];
 const cliffLook = (natural: ReliefNaturalFace, back: number, topTone: number, wall: string[], accent: string[]): ReliefStyleSpec =>
   ({ smoothStairs: true, rampArtOf: "grass-steps", rim: { ...RELIEF_DEFAULT_RIM, back }, topTone, castShadow: true, natural, family: "earth", top: CLIFF_TOP, wall, accent });
-const EARTH_WALL = ["#24170b", "#432c16", "#634223", "#825a30", "#a2753f", "#c29552"], EARTH_ACCENT = ["#2e1a0a", "#4a2c12", "#6e4520", "#94632f", "#b98648", "#d8a866"];
+// EasyRPG RTP 절벽 명도 원칙(2026-12-11 실측: World/Dungeon 절벽 p50=38~54, IQR=34~51, 최고 하이라이트 ≤115) + Fable 보라먹선(#000000 순흑 0px):
+// 짙은 암갈색·슬레이트 바탕이 암벽의 75%를 잡아 위아래 밝은 잔디(luma 135~155)와 단박에 분리되며, 바위마다 하얗게 튀는 카모플라주 얼룩이 생기지 않는다!
+const EARTH_WALL = ["#15101c", "#261922", "#3a2722", "#51382a", "#6d4c33", "#8e6642"], EARTH_ACCENT = ["#1a1220", "#2f1e20", "#493022", "#66452c", "#845c39", "#a3764b"];
 
 const MOSS = ["#223319", "#304726", "#415f32", "#56793f", "#6e944f", "#8db266"];
 const SNOW_WHITE = ["#6f8aa8", "#93aecb", "#b7cde3", "#d6e4f1", "#ecf3fa", "#ffffff"];
@@ -477,23 +479,27 @@ export const RELIEF_STYLES: Readonly<Record<string, ReliefStyleSpec>> = {
   "grass-cliff": { family: "earth", overlay: "vines", overlayEvery: 4, carvedStairs: { log: true, tread: "wall" }, top: ["#1a4c22", "#276d2d", "#3d8d43", "#5fa84a", "#87c464", "#b4e08a"], wall: ["#24170b", "#432c16", "#634223", "#825a30", "#a2753f", "#c29552"], accent: ["#2e1a0a", "#4a2c12", "#6e4520", "#94632f", "#b98648", "#d8a866"] },
   // 마을 지형 계단(2026-10-30 사용자 「경사로를 전부 계단으로 — 버들항 칩셋 계단 조각」): 바탕 양식과 같은 색·벽에, 자동 계단(5~8)을
   // 칩셋 bd-mpart-stairs 돌계단 화소(rampArt.json *-steps, scripts/content/build-village-stair-art.mts)로 칠한다 — 걷기 규칙은 그대로.
-  "grass-steps": { smoothStairs: true, rim: GRASS_STEPS_RIM, family: "earth", overlay: "vines", overlayEvery: 4, top: ["#1a4c22", "#276d2d", "#3d8d43", "#5fa84a", "#87c464", "#b4e08a"], wall: ["#24170b", "#432c16", "#634223", "#825a30", "#a2753f", "#c29552"], accent: ["#2e1a0a", "#4a2c12", "#6e4520", "#94632f", "#b98648", "#d8a866"] },
+  "grass-steps": { smoothStairs: true, castShadow: true, natural: "boulders", rim: GRASS_STEPS_RIM, family: "earth", overlay: "vines", overlayEvery: 4, top: CLIFF_TOP, wall: EARTH_WALL, accent: EARTH_ACCENT },
   // 게임 겉모습의 바닥 재질에 맞춘 풀 둑 변형(2026-11-12, assets/beodeulLooks.json grounds) — 윗면 가장자리 색만 그 바닥 색이고 벽·계단은 grass-steps 와 같다(reliefStyleForGround).
-  "grass-steps@ground-dry": { smoothStairs: true, rim: GRASS_STEPS_RIM, family: "earth", overlay: "vines", overlayEvery: 4, top: ["#5a5630", "#7a743e", "#978c4c", "#a0a44c", "#bca860", "#ccb68e"], wall: ["#24170b", "#432c16", "#634223", "#825a30", "#a2753f", "#c29552"], accent: ["#2e1a0a", "#4a2c12", "#6e4520", "#94632f", "#b98648", "#d8a866"] },
-  "grass-steps@ground-clover": { smoothStairs: true, rim: GRASS_STEPS_RIM, family: "earth", overlay: "vines", overlayEvery: 4, top: ["#16332e", "#1f463f", "#285b51", "#396b42", "#4c7d48", "#6b8b66"], wall: ["#24170b", "#432c16", "#634223", "#825a30", "#a2753f", "#c29552"], accent: ["#2e1a0a", "#4a2c12", "#6e4520", "#94632f", "#b98648", "#d8a866"] },
-  "grass-steps@ground-earth": { smoothStairs: true, rim: GRASS_STEPS_RIM, family: "earth", overlay: "vines", overlayEvery: 4, top: ["#3e2616", "#573620", "#71482c", "#8a5e3c", "#967042", "#ab967d"], wall: ["#24170b", "#432c16", "#634223", "#825a30", "#a2753f", "#c29552"], accent: ["#2e1a0a", "#4a2c12", "#6e4520", "#94632f", "#b98648", "#d8a866"] },
-  "grass-steps@ground-terra": { smoothStairs: true, rim: GRASS_STEPS_RIM, family: "earth", overlay: "vines", overlayEvery: 4, top: ["#5b351f", "#7c3a22", "#8c4a38", "#94562e", "#aa6633", "#b0953d"], wall: ["#24170b", "#432c16", "#634223", "#825a30", "#a2753f", "#c29552"], accent: ["#2e1a0a", "#4a2c12", "#6e4520", "#94632f", "#b98648", "#d8a866"] },
-  "grass-steps@ground-sand": { smoothStairs: true, rim: GRASS_STEPS_RIM, family: "earth", overlay: "vines", overlayEvery: 4, top: ["#7d6f52", "#9a8a66", "#b3a37f", "#e0cf9a", "#ece2c4", "#f4ecd6"], wall: ["#24170b", "#432c16", "#634223", "#825a30", "#a2753f", "#c29552"], accent: ["#2e1a0a", "#4a2c12", "#6e4520", "#94632f", "#b98648", "#d8a866"] },
-  // 절벽 모습 여섯(자연 면). cliff-earth 돌 박힌 흙 둑 · cliff-strata 켜 절벽 · cliff-rubble 회색 막돌 둑 · cliff-ledge 턱진 바위 · cliff-crag 갈비 바위벽
-  // · cliff-rock 회갈색 금 간 바위 절벽(오너가 보던 참고 그림의 절벽).
+  "grass-steps@ground-dry": { smoothStairs: true, castShadow: true, natural: "boulders", rim: GRASS_STEPS_RIM, family: "earth", overlay: "vines", overlayEvery: 4, top: ["#5a5630", "#7a743e", "#978c4c", "#a0a44c", "#bca860", "#ccb68e"], wall: EARTH_WALL, accent: EARTH_ACCENT },
+  "grass-steps@ground-clover": { smoothStairs: true, castShadow: true, natural: "boulders", rim: GRASS_STEPS_RIM, family: "earth", overlay: "vines", overlayEvery: 4, top: ["#16332e", "#1f463f", "#285b51", "#396b42", "#4c7d48", "#6b8b66"], wall: EARTH_WALL, accent: EARTH_ACCENT },
+  "grass-steps@ground-earth": { smoothStairs: true, castShadow: true, natural: "boulders", rim: GRASS_STEPS_RIM, family: "earth", overlay: "vines", overlayEvery: 4, top: ["#3e2616", "#573620", "#71482c", "#8a5e3c", "#967042", "#ab967d"], wall: EARTH_WALL, accent: EARTH_ACCENT },
+  "grass-steps@ground-terra": { smoothStairs: true, castShadow: true, natural: "boulders", rim: GRASS_STEPS_RIM, family: "earth", overlay: "vines", overlayEvery: 4, top: ["#5b351f", "#7c3a22", "#8c4a38", "#94562e", "#aa6633", "#b0953d"], wall: EARTH_WALL, accent: EARTH_ACCENT },
+  "grass-steps@ground-sand": { smoothStairs: true, castShadow: true, natural: "boulders", rim: GRASS_STEPS_RIM, family: "earth", overlay: "vines", overlayEvery: 4, top: ["#7d6f52", "#9a8a66", "#b3a37f", "#e0cf9a", "#ece2c4", "#f4ecd6"], wall: EARTH_WALL, accent: EARTH_ACCENT },
+  // 절벽 모습 여섯(자연 면, Fable-DNA 보라먹선 램프). cliff-earth 돌 박힌 흙 둑 · cliff-strata 켜 절벽 · cliff-rubble 회색 막돌 둑 · cliff-ledge 턱진 바위 · cliff-crag 갈비 바위벽 · cliff-rock 금 간 바위 절벽.
   "cliff-earth": cliffLook("boulders", 12, 0.035, EARTH_WALL, EARTH_ACCENT),
-  "cliff-strata": cliffLook("strata", 8, 0.045, ["#2a1b0e", "#4a3018", "#6b4826", "#8b6234", "#aa7d45", "#c89a5a"], EARTH_ACCENT),
-  "cliff-rubble": cliffLook("boulders", 8, 0.03, ["#39332b", "#544b3f", "#6f6454", "#8b7f6b", "#a89c86", "#c6bba5"], MOSS),
-  "cliff-ledge": cliffLook("ledges", 10, 0.04, ["#2b2620", "#463d32", "#665a48", "#877a62", "#a89b80", "#c9bda2"], MOSS),
-  "cliff-crag": cliffLook("ribs", 12, 0.03, ["#231a12", "#3b2c1f", "#57422f", "#735a41", "#907556", "#ad926f"], EARTH_ACCENT),
-  "cliff-rock": cliffLook("rock", 12, 0.03, ["#2a200e", "#42331a", "#5a4826", "#84693e", "#ac8e5a", "#c8ac78"], MOSS),
-  // 깎아지른 지형(2026-11-16): 단 하나 = 앞면 3칸, 면은 조각에서 읽는다(sheerArt.ts). 계단은 sheer 계단 조각, 0 단은 빈 곳.
-  sheer: { sheer: { faceRows: 3 }, smoothStairs: true, rim: false, castShadow: true, topTone: 0.012, family: "earth", top: CLIFF_TOP, wall: ["#1b1524", "#3d3028", "#58493c", "#6e5b49", "#8a745c", "#b8a07a"], accent: MOSS },
+  "cliff-strata": cliffLook("strata", 8, 0.045, ["#16101e", "#281a24", "#402a23", "#5b3d2d", "#795339", "#9a6c48"], EARTH_ACCENT),
+  "cliff-rubble": cliffLook("boulders", 8, 0.03, ["#141320", "#222130", "#353442", "#4b4a56", "#64626c", "#827e82"], MOSS),
+  "cliff-ledge": cliffLook("ledges", 10, 0.04, ["#151321", "#232030", "#373340", "#4f4a52", "#6b6466", "#8a817c"], MOSS),
+  "cliff-crag": cliffLook("ribs", 12, 0.03, ["#14111e", "#231c2a", "#382e36", "#504244", "#6c5953", "#8b7467"], EARTH_ACCENT),
+  "cliff-rock": cliffLook("rock", 12, 0.03, ["#15111f", "#241d2b", "#392f36", "#524442", "#6e5c51", "#8e7864"], MOSS),
+  // 깎아지른 지형(2026-11-16, 2026-12-11 Fable-DNA 고원 리마스터): 단 하나 = 앞면 3칸, 면은 조각에서 읽는다(sheerArt.ts). 계단은 sheer 계단 조각, 0 단은 빈 곳.
+  sheer: { sheer: { faceRows: 3 }, smoothStairs: true, rim: false, castShadow: true, topTone: 0.012, family: "earth", top: CLIFF_TOP, wall: ["#14101c", "#2e202e", "#4b3b36", "#6e5b49", "#8e7960", "#bca47e"], accent: MOSS },
+  // 버들항 전용 Fable-DNA sheer 4종(beodeulLooks surface 대응: steppe · coast · mosswood · terra)
+  "sheer-beodeul-steppe": { sheer: { faceRows: 3 }, smoothStairs: true, rim: false, castShadow: true, topTone: 0.012, family: "strata", top: ["#4c5128", "#6a6d36", "#898745", "#a49d52", "#bfa962", "#d5c088"], wall: ["#130f1d", "#2c243a", "#433939", "#5c4e45", "#796857", "#9d8972"], accent: ["#1d4c6b", "#2c7198", "#4a9dc2", "#8ad0e8", "#bce8f7", "#daf6fc"] },
+  "sheer-beodeul-coast": { sheer: { faceRows: 3 }, smoothStairs: true, rim: false, castShadow: true, topTone: 0.012, family: "masonry", top: ["#6c6248", "#8a7d5b", "#a89972", "#c9b98c", "#e0d1a6", "#f0e6c8"], wall: ["#121324", "#262b42", "#394158", "#4e586f", "#69758b", "#8b98ac"], accent: ["#165466", "#227d8f", "#3caab8", "#7fd9de", "#b8f0f2", "#d9fbfb"] },
+  "sheer-beodeul-mosswood": { sheer: { faceRows: 3 }, smoothStairs: true, rim: false, castShadow: true, topTone: 0.012, family: "earth", top: ["#15302b", "#1e453e", "#2a5c50", "#3b7348", "#538e52", "#78ad6a"], wall: ["#101120", "#252a3e", "#38414e", "#4d5963", "#67767d", "#89989a"], accent: ["#184e5e", "#247587", "#3fa0b0", "#7fd2dc", "#b2eaef", "#d8f7fa"] },
+  "sheer-beodeul-terra": { sheer: { faceRows: 3 }, smoothStairs: true, rim: false, castShadow: true, topTone: 0.012, family: "strata", top: ["#54311e", "#733c23", "#8e4f32", "#a66838", "#b88844", "#cfac62"], wall: ["#150e1c", "#322136", "#4b3231", "#67453d", "#885e4e", "#ae7f67"], accent: ["#1b4e68", "#2a7596", "#48a3bf", "#88d4e6", "#bceaf5", "#dcf7fc"] },
   // Fable-DNA Carbon 바이옴 sheer 변형(2026-12-11): 64×96 대형 암반 조각은 sheerArt.json biomes[style] 에서 읽는다.
   "sheer-gerudo": { sheer: { faceRows: 3 }, smoothStairs: true, rim: false, castShadow: true, topTone: 0.012, family: "strata", top: ["#8f6743", "#ae8252", "#c89c66", "#dcb67c", "#ebd098", "#f6e4b8"], wall: ["#120a14", "#4f272c", "#66322b", "#a35538", "#d48952", "#f0c98d"], accent: ["#284a48", "#3a6d68", "#56978e", "#7ec0b2", "#b6e4d8", "#f0faf8"] },
   "sheer-eldin": { sheer: { faceRows: 3 }, smoothStairs: true, rim: false, castShadow: true, topTone: 0.012, family: "basalt", top: ["#2c2732", "#3e3744", "#544c59", "#6c636f", "#847a85", "#9e949e"], wall: ["#0e0a12", "#221a28", "#352c3b", "#4e4452", "#685c6a", "#857884"], accent: ["#6e1d18", "#a8321c", "#d85824", "#f08832", "#f8be4c", "#fff098"] },
@@ -631,7 +637,9 @@ export function resolveSheerStyle(raw: string | undefined): string | undefined {
   if (!s) return undefined;
   if (RELIEF_STYLES[s]?.sheer) return s;
   const prefixed = s.startsWith("sheer-") ? s : `sheer-${s}`;
-  return RELIEF_STYLES[prefixed]?.sheer ? prefixed : undefined;
+  if (RELIEF_STYLES[prefixed]?.sheer) return prefixed;
+  const beodeul = `sheer-beodeul-${s.replace(/^beodeul-/, "")}`;
+  return RELIEF_STYLES[beodeul]?.sheer ? beodeul : undefined;
 }
 
 /** 자동 계단 경사로를 비탈로 그리는 양식인가(ReliefStyleSpec.smoothStairs). */

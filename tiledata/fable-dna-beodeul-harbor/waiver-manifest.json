@@ -1,0 +1,118 @@
+{
+  "items": [
+    {
+      "png": "tiledata/fable-dna-beodeul-harbor/pieces/bd-fable-meadow-4x4.png",
+      "kind": "terrain",
+      "label": "beodeul_city/bd-fable-meadow-4x4",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-beodeul-harbor/pieces/bd-fable-harbor-water-4x4.png",
+      "kind": "terrain",
+      "label": "beodeul_city/bd-fable-harbor-water-4x4",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-beodeul-harbor/pieces/bd-fable-quay-plaza-4x4.png",
+      "kind": "terrain",
+      "label": "beodeul_city/bd-fable-quay-plaza-4x4",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-beodeul-harbor/pieces/bd-fable-quay-wall-4x2.png",
+      "kind": "terrain",
+      "label": "beodeul_city/bd-fable-quay-wall-4x2",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-beodeul-harbor/pieces/bd-fable-willow-grand.png",
+      "kind": "organic",
+      "label": "beodeul_city/bd-fable-willow-grand",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-beodeul-harbor/pieces/bd-fable-willow-waterside.png",
+      "kind": "organic",
+      "label": "beodeul_city/bd-fable-willow-waterside",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-beodeul-harbor/pieces/bd-fable-oak-harbor.png",
+      "kind": "organic",
+      "label": "beodeul_city/bd-fable-oak-harbor",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-beodeul-harbor/pieces/bd-fable-harbor-beacon.png",
+      "kind": "structure",
+      "label": "beodeul_city/bd-fable-harbor-beacon",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-beodeul-harbor/pieces/bd-fable-harbor-crane.png",
+      "kind": "structure",
+      "label": "beodeul_city/bd-fable-harbor-crane",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-beodeul-harbor/pieces/bd-fable-fish-stall.png",
+      "kind": "structure",
+      "label": "beodeul_city/bd-fable-fish-stall",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-beodeul-harbor/pieces/bd-fable-quay-cargo.png",
+      "kind": "other",
+      "label": "beodeul_city/bd-fable-quay-cargo",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-beodeul-harbor/pieces/bd-fable-harbor-fountain.png",
+      "kind": "structure",
+      "label": "beodeul_city/bd-fable-harbor-fountain",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-beodeul-harbor/pieces/bd-fable-plaza-curb-4x1.png",
+      "kind": "terrain",
+      "label": "beodeul_city/bd-fable-plaza-curb-4x1",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-beodeul-harbor/pieces/bd-fable-boulevard-4x2.png",
+      "kind": "terrain",
+      "label": "beodeul_city/bd-fable-boulevard-4x2",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-beodeul-harbor/pieces/bd-fable-terrace-stairs.png",
+      "kind": "terrain",
+      "label": "beodeul_city/bd-fable-terrace-stairs",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-beodeul-harbor/pieces/bd-fable-harbor-pier.png",
+      "kind": "structure",
+      "label": "beodeul_city/bd-fable-harbor-pier",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-beodeul-harbor/pieces/bd-fable-harbor-boat.png",
+      "kind": "other",
+      "label": "beodeul_city/bd-fable-harbor-boat",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-beodeul-harbor/pieces/bd-fable-avenue-ns-2x2.png",
+      "kind": "terrain",
+      "label": "beodeul_city/bd-fable-avenue-ns-2x2",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/fable-dna-beodeul-harbor/pieces/bd-fable-avenue-junction-2x2.png",
+      "kind": "terrain",
+      "label": "beodeul_city/bd-fable-avenue-junction-2x2",
+      "chipset": "beodeul_city"
+    }
+  ]
+}

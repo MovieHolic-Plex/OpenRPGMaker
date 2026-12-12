@@ -448,125 +448,120 @@ const vn2 = (x: number, y: number, k: number) => {
 };
 const clampTone = (v: number) => Math.max(1, Math.min(5, v));
 /**
- * 세로 바위 갈비(원래 버들항 도시 절벽 방식): 폭 4~11px 갈비가 저마다 다르게 휘며 내려가고, 왼쪽이 밝고 오른쪽이 어둡다.
- * 갈비 사이 틈은 이어졌다 끊겼다 해서 이웃 갈비가 붙었다 떨어지고, 갈비마다 다른 높이에서 비스듬히 깨진다. 벽 램프 1~5.
+ * 세로 바위 갈비(EasyRPG World/Dungeon 수직 능선 리듬 + 비반복 자연 변주):
+ * 짙은 암벽 바탕(톤 1~3 = 75%) 위에 폭 6~9px의 엇갈린 바위 능선이 서고, 능선 윗턱에만 짧은 하이라이트(톤 4~5)가 맺힌다. 벽 램프 1~5.
  */
 function naturalRibs(ax: number, ay: number): number {
-  const xx = ax + Math.round(5 * (vn1(ay * 0.06, 9) - 0.5));
-  const bnd = (k: number) => k * 7 + nmix(k, 0, 3) % 5 + Math.round(3.2 * (vn1(ay * 0.13, 100 + k) - 0.5));
-  let k = fdiv(xx, 7) + 1; while (xx < bnd(k)) k -= 1;
-  const x0 = bnd(k), x1 = Math.max(x0 + 2, bnd(k + 1)), u = (xx - x0) / (x1 - x0);
-  const bh = 15 + nmix(k, 1, 5) % 18, yy = ay + nmix(k, 2, 5) % bh + ((xx - x0) >> 1), j = fdiv(yy, bh), v = yy - j * bh;
-  let sh = 2 + nmix(k, j, 4) % 3;
-  if (xx >= x1 - 1 && vn1(ay * 0.09, 300 + k) > 0.28) return 1;
-  if (u < 0.34) sh += 1; else if (u > 0.7) sh -= 1;
-  if (v === 0 && nmix(k, j, 8) % 4) sh -= 2; else if (v === 1 && nmix(k, j, 8) % 4) sh += 1;
-  const r = nmix(ax, ay, 21) % 11; if (r === 0) sh += 1; else if (r === 1) sh -= 1;
-  return clampTone(sh);
-}
-/** 가로 켜: 두께 3~10px 켜가 물결치며 이어지고(켜마다 물결이 달라 두께가 변한다), 윗선은 밝고 아랫선(층리 틈)은 짙되 군데군데 끊기고, 켜마다 다른 자리에 세로 금. 벽 램프 1~5. */
-function naturalStrata(ax: number, ay: number): number {
-  const yy = ay + Math.round(5 * (vn1(ax * 0.04, 31) - 0.5));
-  const bnd = (k: number) => k * 7 + nmix(k, 0, 13) % 5 + Math.round(3.4 * (vn1(ax * 0.11, 200 + k) - 0.5));
-  let k = fdiv(yy, 7) + 1; while (yy < bnd(k)) k -= 1;
-  const y0 = bnd(k), y1 = Math.max(y0 + 2, bnd(k + 1)), v = yy - y0, h = y1 - y0;
-  let sh = 2 + nmix(k, 0, 14) % 3;
-  if (vn1(ax * 0.05, 400 + k) > 0.72) sh += nmix(k, 3, 14) & 1 ? 1 : -1;
-  if (v >= h - 1 && vn1(ax * 0.1, 500 + k) > 0.22) return 1;
-  if (v === 0) sh += 1;
-  else { const w = 19 + nmix(k, 1, 16) % 17, q = ax + nmix(k, 2, 16) % w + (v >> 1); if (q % w === 0 && nmix(fdiv(q, w), k, 17) % 3) sh -= 1; }
-  const r = nmix(ax, ay, 23) % 11; if (r === 0) sh += 1; else if (r === 1) sh -= 1;
-  return clampTone(sh);
+  const drift = Math.round(2.4 * (vn1(ay * 0.09, 9) - 0.5));
+  const xx = ax + drift;
+  const bnd = (k: number) => k * 8 + (nmix(k, 0, 3) % 3) + Math.round(1.8 * (vn1(ay * 0.14, 100 + k) - 0.5));
+  let k = fdiv(xx, 8) + 1; while (xx < bnd(k)) k -= 1;
+  const x0 = bnd(k), x1 = Math.max(x0 + 4, bnd(k + 1)), u = (xx - x0) / (x1 - x0);
+  const bh = 7 + (nmix(k, 1, 5) % 4), yy = ay + ((k & 1) ? (bh >> 1) : 0) + (nmix(k, 2, 5) % 3);
+  const j = fdiv(yy, bh), v = yy - j * bh;
+  if (xx === x0 || xx === x1 - 1) return v >= bh - 2 ? 1 : 2;
+  if (v === 0) return (u > 0.18 && u < 0.72) ? 5 : 4;
+  if (v === 1) return (u < 0.68) ? 4 : 3;
+  if (v >= bh - 1) return 1;
+  if (v === bh - 2) return u > 0.55 ? 1 : 2;
+  return u < 0.45 ? 3 : 2;
 }
 /**
- * 턱진 바위: 두께 8~14px 선반이 층층이 — 선반 윗면 한두 줄은 밝고, 몸은 중간, 아래 선반에 닿기 전 두 줄은 짙은 그늘.
- * 선반 윗선은 물결치고 12~30px 토막마다 한두 화소 어긋나 곧은 줄이 서지 않는다. 토막 셋에 하나만 비스듬한 금이 간다. 벽 램프 1~5.
+ * 가로 켜(EasyRPG 층리 암벽 리듬): 짙은 바탕(톤 2~3) 위에 두께 5~7px 켜가 잔잔히 흐르고,
+ * 켜 윗턱 1줄만 은은한 톤 4(드물게 5)로 빛나며 아랫줄 1px만 톤 1로 눌려 모든 줄이 균일한 명도를 유지한다. 벽 램프 1~5.
+ */
+function naturalStrata(ax: number, ay: number): number {
+  const yy = ay + Math.round(2.5 * (vn1(ax * 0.05, 31) - 0.5));
+  const bnd = (k: number) => k * 6 + (nmix(k, 0, 13) % 3) + Math.round(1.8 * (vn1(ax * 0.12, 200 + k) - 0.5));
+  let k = fdiv(yy, 6) + 1; while (yy < bnd(k)) k -= 1;
+  const y0 = bnd(k), y1 = Math.max(y0 + 4, bnd(k + 1)), v = yy - y0, h = y1 - y0;
+  const w = 14 + (nmix(k, 1, 16) % 9), q = ax + (nmix(k, 2, 16) % w) + ((k & 1) ? 7 : 0);
+  const seg = fdiv(q, w), u = (q - seg * w) / w;
+  if (v >= h - 1) return (u < 0.12 || u > 0.88) ? 2 : 1;
+  if (u < 0.08) return 2;
+  if (v === 0) return (u > 0.22 && u < 0.66 && nmix(seg, k, 19) % 3 !== 0) ? 5 : 4;
+  if (v === 1) return u < 0.62 ? 3 : 2;
+  return v >= h - 2 ? 2 : 3;
+}
+/**
+ * 턱진 바위(EasyRPG 계단식 바위 턱 리듬): 짙은 슬레이트 바탕(톤 1~3) 위에 10~16px 폭의 엇갈린 바위 선반 윗턱(톤 4~5)이 얹힌다. 벽 램프 1~5.
  */
 function naturalLedges(ax: number, ay: number): number {
-  const yy = ay + Math.round(4 * (vn1(ax * 0.045, 61) - 0.5));
-  const seg = (k: number) => { const w = 12 + nmix(k, 0, 62) % 19; return fdiv(ax + nmix(k, 1, 62) % 211, w); };
-  const bnd = (k: number) => k * 10 + nmix(k, 0, 63) % 5 + Math.round(3.6 * (vn1(ax * 0.09, 600 + k) - 0.5)) + nmix(seg(k), k, 64) % 3 - 1;
-  let k = fdiv(yy, 10) + 1; while (yy < bnd(k)) k -= 1;
-  const y0 = bnd(k), y1 = Math.max(y0 + 4, bnd(k + 1)), v = yy - y0, h = y1 - y0, b = seg(k);
-  const w = 12 + nmix(k, 0, 62) % 19, u = (ax + nmix(k, 1, 62) % 211) - b * w;
-  if (v === 0) return nmix(ax, k, 66) % 7 ? 5 : 4;
-  if (v === 1) return vn1(ax * 0.3, 650 + k) > 0.35 ? 4 : 3;
-  if (v >= h - 1) return 1;
-  if (v === h - 2) return vn1(ax * 0.17, 660 + k) > 0.3 ? 2 : 1;
-  const tone = vn2(ax * 0.045, ay * 0.07, 67) + 0.25 * (nu(b, k, 65) - 0.5);
-  let sh = tone > 0.62 ? 4 : tone < 0.34 ? 2 : 3;
-  if (nmix(b, k, 68) % 3 === 0) { const cu = u - (v >> 1); if (cu === 2) return 1; if (cu === 3) sh += 1; }
-  const r = nmix(ax, ay, 69) % 12; if (r === 0) sh += 1; else if (r === 1) sh -= 1;
-  return clampTone(Math.min(4, sh));
+  const rowH = 7;
+  const gy = ay + Math.round(1.8 * (vn1(ax * 0.06, 61) - 0.5));
+  const r = fdiv(gy, rowH);
+  const stag = (r & 1) ? 7 : 0;
+  const cellW = 13 + (nmix(r, 0, 62) % 4);
+  const c = fdiv(ax + stag + (nmix(r, 1, 62) % 5), cellW);
+  const u = ((ax + stag + (nmix(r, 1, 62) % 5)) - c * cellW) / cellW;
+  const arch = Math.round(1.4 * Math.sin(u * Math.PI));
+  const v = (gy - r * rowH) + (1 - arch);
+  if (u < 0.09 || u > 0.92) return v <= 1 ? 2 : 1;
+  if (v <= 0) return (u > 0.22 && u < 0.68) ? 5 : 4;
+  if (v === 1) return u < 0.65 ? 4 : 3;
+  if (v >= rowH - 1) return 1;
+  if (v === rowH - 2) return 2;
+  return u < 0.52 ? 3 : 2;
 }
 /**
- * 바위 절벽(참고 그림 3 의 회갈색 바위): 비스듬히 선 밝은 바위 조각이 짙은 틈 사이로 엇갈려 박힌다. 조각은 두 벌 — 큰 조각(폭 6~14 · 높이 9~14px,
- * 자리 열에 넷쯤)이 먼저 서고 그 사이를 잔 조각(폭 3~5 · 높이 4~6px)이 메워 크기가 고르지 않다. 폭이 고르지 않은 세로 금이 14~33px 마다
- * 절벽을 내리긋고(휘고, 군데군데 끊기고, 두 화소로 벌어진다) 셋에 하나는 끊기지 않는 긴 금이라 두세 칸 높이를 그대로 잇는다. 금 사이 한 폭은
- * 기둥처럼 왼쪽이 밝고 오른쪽이 어두우며, 폭마다 조각이 기우는 쪽이 다르다. 벽 램프 1~5.
+ * 바위 절벽(EasyRPG World.png / Dungeon.png 핵심 구조 + 비반복 자연 변주):
+ * 돌 하나하나를 둥글고 밝게 부풀리지 않고, 전체가 짙은 단일 암벽(톤 1~3 = 75%)으로 읽히는 가운데
+ * 8~11px 간격으로 반 칸씩 엇갈린 V/아치형 바위 턱 윗면(1~2줄)에만 짧은 하이라이트(톤 4, 중심 2px만 톤 5)를 찍어 얼룩을 원천 차단한다! 벽 램프 1~5.
  */
 function naturalRock(ax: number, ay: number): number {
-  const fx = (k: number) => k * 22 + nmix(k, 0, 71) % 12 + Math.round(4 * (vn1(ay * 0.07, 700 + k) - 0.5));
-  let k = fdiv(ax, 22) + 1; while (ax < fx(k)) k -= 1;
-  const x0 = fx(k), x1 = Math.max(x0 + 6, fx(k + 1)), off = ax - x0, u = off / (x1 - x0);
-  const spine = nmix(k, 5, 71) % 3 === 0;                                    // 긴 금: 끊기지 않고 거의 내내 두 화소
-  const open = spine || vn1(ay * 0.04, 800 + k) > 0.16, wide = vn1(ay * 0.09, 900 + k) > (spine ? 0.22 : 0.5);
-  if (open && (off === 0 || (wide && off === 1))) return 1;
-  // 바위 조각: 엇갈린 흩은 격자 칸마다 기운 마름모꼴 조각 하나. 조각 밖은 짙은 틈 — 조각 오른쪽 아래는 조각 그늘로 가장 짙다.
-  // 금 사이 한 폭 안에서는 조각이 같은 쪽으로 기울고, 다섯에 하나만 반대로 눕는다. big = 큰 조각 벌(격자 12×13), 아니면 잔 조각 벌(5×6).
-  const lean0 = nmix(k, 3, 71) & 1 ? 0.4 : -0.4;
-  const inChip = (x: number, y: number, big: boolean): number => {
-    const gw = big ? 12 : 5, gh = big ? 13 : 6, gy = fdiv(y, gh);
-    for (let j = gy - 1; j <= gy + 1; j += 1) {
-      const st = j & 1 ? gw >> 1 : 0, gx = fdiv(x - st, gw);
-      for (let i = gx - 1; i <= gx + 1; i += 1) {
-        const h = nmix(i, j, big ? 74 : 72); if (big ? h % 10 >= 4 : h % 7 === 0) continue;
-        const cx = i * gw + st + (gw >> 1) + (h >>> 3) % (big ? 4 : 2), cy = j * gh + (gh >> 1) - 1 + (h >>> 5) % 3;
-        const hw = big ? 3 + ((h >>> 8) % 9) * 0.5 : 1.3 + ((h >>> 8) % 3) * 0.4, hh = big ? 4.5 + ((h >>> 12) % 6) * 0.5 : 2.0 + ((h >>> 11) % 3) * 0.5;
-        const lean = (h >>> 17) % 5 === 0 ? -lean0 : lean0, dy = y - cy, dx = x - cx + lean * dy;
-        if (Math.abs(dy) > hh || Math.abs(dx) > hw || Math.abs(dx) / hw + Math.abs(dy) / hh > (big ? 1.7 : 1.6)) continue;
-        const rim = big ? 1.4 : 0.9;
-        if (dx >= hw - rim || dy >= hh - rim) return 3;
-        // 큰 조각의 면: 왼쪽 위가 밝고, 결 한 줄이 비스듬히 지난다
-        if (big) return dy <= -hh + 1.6 || (dx <= -hw + 1.2 && dy < 0) ? 5 : dx > hw * 0.2 && (h >>> 20) % 2 ? 3 : 4;   // 윗모서리·왼쪽 위 모서리는 밝고, 둘에 하나는 오른쪽 면이 한 톤 어둡다(각진 판)
-        return dy <= -hh + 1 && dx < hw - 0.9 ? 5 : 4;
-      }
-    }
-    return 0;
-  };
-  const shade = vn2(ax * 0.05, ay * 0.06, 73);
-  let sh = inChip(ax, ay, true);
-  if (!sh) sh = inChip(ax - 1, ay, true) || inChip(ax, ay - 1, true) || inChip(ax + 1, ay, true) ? -1 : inChip(ax, ay, false);   // 큰 조각 둘레 한 화소는 틈
-  if (sh > 0) { if (u > 0.8 || shade < 0.26) sh -= 1; }
-  else sh = sh < 0 || inChip(ax - 1, ay - 1, false) || shade < 0.42 ? 1 : 2;
-  if (open && off === (wide ? 2 : 1)) sh -= 1;                               // 금 오른쪽 그늘
-  return clampTone(sh);
+  // EasyRPG World.png / Dungeon.png 암벽 구조: 11~17px 비주기 암석 덩이마다 세로 오프셋(±2px)을 엇갈려 가로 줄눈 띠가 길게 이어지지 않게 끊고 좌상단 베벨 볼록감을 살린다!
+  const rowH = 8;
+  const colHint = fdiv(ax + 7, 13);
+  const colShift = ((nmix(colHint, 2, 67) % 3) - 1) * 2;
+  const warpY = ay + colShift + Math.round(1.8 * (vn1(ax * 0.045, 71) - 0.5));
+  const r = fdiv(warpY, rowH);
+  const cellW = 12 + (nmix(r, 0, 73) % 6);
+  const stag = ((r & 1) ? (cellW >> 1) : 0) + (nmix(r, 1, 75) % 5);
+  const gx = ax + stag;
+  const c = fdiv(gx, cellW);
+  const lx = gx - c * cellW;
+  const u = lx / Math.max(1, cellW - 1);
+  const skew = ((nmix(c, r, 77) % 3) - 1);
+  const blockDrop = ((nmix(c, r, 81) % 3) - 1);
+  const arch = Math.round(1.3 * Math.sin(u * Math.PI) + skew * (u - 0.5)) + blockDrop;
+  const v = (warpY - r * rowH) + (1 - arch);
+  // 세로 절리 틈(1px 짙은 골) + 좌상단 볼록 베벨 & 우하단 안쪽 그늘
+  if (lx === 0) return (v >= 1 && v <= 4 && (nmix(c, r, 79) & 1)) ? 2 : 1;
+  if (v <= -1) return 1;
+  if (lx === cellW - 1 && v >= 1) return 1;
+  if (v === 0) return (lx === 1 || lx >= cellW - 2) ? 3 : ((u > 0.16 && u < 0.65 && (nmix(c, r, 83) % 2 === 0)) ? 5 : 4);
+  if (lx === 1 && v >= 1 && v <= rowH - 3) return v <= 2 ? 4 : 3;
+  if (v === 1) return u < 0.62 ? 3 : 2;
+  if (v >= rowH - 1) return (u > 0.25 && u < 0.60 && (nmix(c, r, 87) & 1)) ? 2 : 1;
+  if (v >= rowH - 2) return u < 0.45 ? 2 : 1;
+  const grain = vn2(ax * 0.14, ay * 0.22, 89);
+  return (u < 0.54 && v <= 4 && grain > 0.42) ? 3 : 2;
 }
-/** 자연 면의 풀 처마 깊이(px, 3~6): 열마다 다른 길이로 드리운다(16px 처마 무늬를 되풀이하지 않는다). */
-const naturalLipDepth = (ax: number) => 3 + Math.floor(2.6 * vn1(ax * 0.21, 51)) + (nmix(ax, 7, 53) % 4 === 0 ? 1 : 0);
+/** 자연 면의 풀 처마 깊이(px, 3~5): EasyRPG 상판 끝단처럼 깔끔하고 정돈된 풀/흙 턱. */
+const naturalLipDepth = (ax: number) => 3 + Math.floor(1.8 * vn1(ax * 0.18, 51));
 /** 풀 처마 한 화소(윗면 램프 1~5): 끝은 짙은 풀 끝, 그 위는 중간, 맨 윗줄은 드문드문 밝은 잎. */
 function naturalLip(ax: number, d: number, depth: number): number {
-  if (d === depth - 1) return nmix(ax, 3, 54) % 3 ? 1 : 2;
-  if (d === depth - 2) return nmix(ax, d, 55) % 4 ? 2 : 3;
-  const r = nmix(ax, d, 56) % 9;
-  return r === 0 ? 4 : r === 1 ? 2 : 3;
+  if (d === depth - 1) return nmix(ax >> 1, 3, 54) % 3 ? 1 : 2;
+  if (d === depth - 2) return nmix(ax >> 1, d, 55) % 4 ? 2 : 3;
+  const r = nmix(ax >> 1, d, 56) % 7;
+  return r === 0 ? 4 : 3;
 }
-/** 바위 절벽의 갓돌(벽 램프 1~5, -1 = 갓돌 아님): 폭 5~8px 둥근 돌이 절벽 맨 위에 줄지어 얹힌다 — 가운데가 두껍고 양끝이 얇고, 돌 사이·밑은 짙다. */
+/** 바위 절벽의 갓돌(벽 램프 1~5, -1 = 갓돌 아님): EasyRPG 절벽 상단 테두리처럼 2~3px 두께의 차분한 바위 턱(톤 4 중심, 골 2)으로 정돈해 상단 흰 띠 얼룩을 막는다. */
 function naturalCap(ax: number, d: number): number {
-  const bnd = (k: number) => k * 6 + nmix(k, 0, 81) % 3;
-  let k = fdiv(ax, 6) + 1; while (ax < bnd(k)) k -= 1;
-  const x0 = bnd(k), x1 = bnd(k + 1), w = x1 - x0, u = ax - x0, h = 4 + nmix(k, 1, 81) % 3 - (u === 0 || u === w - 1 ? 1 : 0);
+  const bnd = (k: number) => k * 9 + (nmix(k, 0, 81) % 4) - 1;
+  let k = fdiv(ax, 9) + 2; while (ax < bnd(k)) k -= 1;
+  const x0 = bnd(k), x1 = Math.max(x0 + 6, bnd(k + 1)), w = x1 - x0, u = ax - x0;
+  const h = 2 + (nmix(k, 1, 81) & 1); // 2~3px 슬림하고 정갈한 상단 암벽 림
   if (d > h) return -1;
   if (d === h) return 1;
-  if (u === w - 1) return d === 0 ? 3 : 2;
-  if (d === h - 1) return 3;
-  return d <= 1 && u < w - 2 ? 5 : 4;
+  if (u === 0 || u === w - 1) return d === 0 ? 3 : 2;
+  return d === 0 ? (u >= 2 && u <= w - 3 ? 5 : 4) : 3;
 }
 /** 자연 면 발치(-1 = 그대로): 맨 아랫줄은 짙은 닿는 선, 군데군데 풀 포기(윗면 램프)와 잔돌(벽 램프 밝은 색)이 그 선을 끊는다. */
-function naturalFoot(ax: number, c: number, d: number, n: number): number {
+function naturalFoot(ax: number, c: number, d: number, n: number, seed = 91): number {
   const b = n - 1 - d;                                             // 0 = 맨 아랫줄
   if (b > 4) return -1;
-  const g = fdiv(ax, 3), h = nmix(g, c, 91), kind = h % 5, u = ax - g * 3;
+  const g = fdiv(ax + (seed & 7), 3), h = nmix(g, c, seed), kind = h % 5, u = (ax + (seed & 7)) - g * 3;
   if (kind === 0) { const tall = 3 + (h >>> 5) % 3 - (u === 1 ? 0 : 1 + (h >>> 9) % 2); if (b < tall) return b === tall - 1 ? 4 : b === 0 ? 1 : 2 + ((h >>> 11) + u) % 2; }   // 풀 포기
   else if (kind === 1 && (h >>> 7) % 2 && b < 2 && !(b === 1 && u !== 1)) return b === 1 ? 6 + 5 : u === 2 ? 6 + 2 : 6 + 4;                                          // 잔돌
   return b === 0 ? OUT_B : -1;
@@ -996,9 +991,11 @@ export function renderRelief(h: HeightGrid, opt: ReliefRenderOptions = {}): Reli
       else if (d < de) p = naturalLip(ax, d, de);
       else {
         p = 6 + (nat === "ribs" ? naturalRibs(ax, ay) : nat === "strata" ? naturalStrata(ax, ay) : nat === "ledges" ? naturalLedges(ax, ay) : naturalRock(ax, ay));
-        const under = nat === "rock" ? (d >= 1 && naturalCap(ax, d - 1) >= 0) || (d >= 2 && naturalCap(ax, d - 2) >= 0) : d - de < 2;
-        if (under) p = shift(p, -1);
-        if (d >= n - 3 && d > de + 2) p = shift(p, -1);
+        const under1 = nat === "rock" ? (d >= 1 && naturalCap(ax, d - 1) >= 0) : d === de;
+        const under2 = nat === "rock" ? false : d === de + 1;
+        if (under1 && d < n - 2) p = nat === "rock" ? Math.max(6 + 2, shift(p, -1)) : 6 + 1;
+        else if (under2 && d < n - 2) p = Math.max(6 + 2, shift(p, -1));
+        if (d >= n - 2 && d > de + 2) p = Math.max(6 + 2, shift(p, -1));
         if (d === n - 1) p = OUT_B;
       }
     } else if (S && !nat) {
@@ -1008,13 +1005,40 @@ export function renderRelief(h: HeightGrid, opt: ReliefRenderOptions = {}): Reli
       if (ssl[i]) p = d === n - 1 && n >= 4 ? OUT_B : shift(p, d === 0 ? 3 : 2);
     } else if (d < de) {
       p = nat ? naturalLip(ax, d, de) : LIP[L ? "L" : R ? "R" : "M"][Math.max(0, d - j) * T + (L ? 0 : R ? 15 : sx % T)];
+    } else if (nat) {
+      // EasyRPG World.png 스타일 자연 흙둑/암벽(grass-steps · cliff-earth · cliff-rubble):
+      // 잔 자갈/솔방울 무늬나 벽 중간 초록 가로줄 없이, 11~16px 넓은 흙바위 단턱의 1px 상단 능선만 빛을 받고 몸통은 묵직한 암갈색(톤 1~3)으로 통일!
+      const dd = d - de;
+      const rowH = 7;
+      const warpY = ay + Math.round(1.6 * (vn1(ax * 0.05, 91) - 0.5));
+      const r = fdiv(warpY, rowH);
+      const cellW = 11 + (nmix(r, 0, 93) % 6); // 11..16px 비주기 흙바위 결
+      const stag = ((r & 1) ? (cellW >> 1) : 0) + (nmix(r, 1, 95) % 4);
+      const gx = ax + stag;
+      const colIdx = fdiv(gx, cellW), lx = gx - colIdx * cellW;
+      const u = lx / Math.max(1, cellW - 1);
+      const arch = Math.round(1.3 * Math.sin(u * Math.PI));
+      const v = (warpY - r * rowH) + (1 - arch);
+      let sh: number;
+      if (lx === 0) sh = (v >= 1 && v <= 3 && (nmix(colIdx, r, 96) & 1)) ? 2 : 1;
+      else if (v <= -1) sh = 1;
+      else if (v === 0) sh = (u > 0.24 && u < 0.58 && (nmix(colIdx, r, 97) % 4 === 0)) ? 5 : 4;
+      else if (v === 1) sh = u < 0.62 ? 3 : 2;
+      else if (v >= rowH - 1) sh = 1;
+      else if (v === rowH - 2) sh = u < 0.45 ? 2 : 1;
+      else sh = (u < 0.50 && vn2(ax * 0.16, ay * 0.22, 98) > 0.46) ? 3 : 2;
+      p = 6 + clampTone(sh);
+      if (dd === 0 && d < n - 2) p = Math.max(6 + 2, shift(p, -1));
+      if (d === n - 2) p = Math.max(6 + 2, shift(p, -1));
+      if (d === n - 1) p = OUT_B;
     } else {
       const dd = d - de, ci = chunkIndex(ax, ay), cid = CKa[ci];
       const hr = hsh3(CKX[ci], CKY[ci], 31);
       const tl = TILES[hr % TILES.length];
       const t = tl[((ay + (hr >>> 5)) % 14) * 14 + (ax + (hr >>> 9)) % 14];
       const base = ((hr >>> 13) % 3) ? 3 : 2;
-      p = 6 + base + Math.max(-1, Math.min(1, (t % 6) - 3)) * (((hr >>> 15) % 2) || ((ax + ay) % 2));
+      const grain = (((hr >>> 15) % 2) || ((ax + ay) % 2));
+      p = 6 + base + Math.max(-1, Math.min(1, (t % 6) - 3)) * grain;
       if (ck(ax, ay + 1) !== cid) p = 7;
       else if (ck(ax + 1, ay) !== cid) p = shift(p, -1);
       else if (ck(ax, ay - 1) !== cid) p = 6 + Math.min(5, base + 2);
@@ -1032,18 +1056,23 @@ export function renderRelief(h: HeightGrid, opt: ReliefRenderOptions = {}): Reli
       if (d === n - 2) p = shift(p, -1);
       if (d === n - 1) p = OUT_B;
     }
-    // 자연 면 발치: 닿는 선을 풀 포기·잔돌이 끊는다
-    if (nat) { const foot = naturalFoot(ax, c, d, n); if (foot >= 0 && d >= de) p = foot; }
+    // 자연 면 발치: 닿는 선을 풀 포기·잔돌이 끊는다 (양식마다 씨앗을 달리해 모든 양식에서 같은 x 좌표에 풀 포기가 찍히지 않게 함)
+    if (nat) {
+      const footSeed = nat === "rock" ? 131 : nat === "strata" ? 157 : nat === "ledges" ? 179 : nat === "ribs" ? 193 : 91;
+      const foot = naturalFoot(ax, c, d, n, footSeed);
+      if (foot >= 0 && d >= de) p = foot;
+    }
     const slopeSide = !!(S && ssl[i]);   // 경사로 옆벽: 끝 외곽선 말고는 옆 그림자·비스듬한 면 어둡힘을 받지 않는다 — 대각선을 따라 검은 띠가 섰다
+    const preDiag = p;
     if ((EL || ER) && !(slopeSide && n < 4)) p = OUT_B;
     else if (slopeSide) { /* keep the lifted body colour */ }
     else if (((L && lev[i - 1] > c) || (R && lev[i + 1] > c)) && d < DRIP + 4) p = shift(p, -1);
     else if (!wall(sx + 2)) p = shift(p, -1);
     else if (!wall(sx - 2)) p = shift(p, 1);
-    // 비스듬한 면: 빛이 북서쪽이라 남서향(＼)은 밝게, 남동향(／)은 어둡게
+    // 비스듬한 면: 빛이 북서쪽이라 남서향(＼)은 밝게, 남동향(／)은 어둡게 (단, 자연 면에서 이중 감산으로 검은 삼각 쐐기가 되지 않게 하한 유지)
     if (d >= de && p % 6 && d < n - 1 && !slopeSide) {
       const rd = same(sx + 1) ? dep[i + 1] - d : 0, ld = same(sx - 1) ? dep[i - 1] - d : 0;
-      if (rd === 1 || ld === -1) p = shift(p, -1);
+      if (rd === 1 || ld === -1) p = nat && preDiag >= 6 + 2 ? Math.max(6 + 2, shift(p, -1)) : shift(p, -1);
       else if (ld === 1 || rd === -1) p = shift(p, 1);
     }
     if (S?.carvedStairs && cut[i]) p = carvedRiser(S, gslopes[cut[i] - 1], ax, mpy[i] + oy, d, n, baseRamps.length);
@@ -1140,6 +1169,7 @@ export function renderRelief(h: HeightGrid, opt: ReliefRenderOptions = {}): Reli
   // reliefPickPoint도 실제 화면과 같은 둑/벽 경계를 써야 한다.
   const rim = S ? S.rim : RELIEF_DEFAULT_RIM;
   const rimPx = rim ? take("rimPx", i8, N, -1, true) : null;
+  const backDist = rim?.back && opt.ground ? take("backDist", u8, N, 0, true) : null;
   if (rim && rimPx) {
     // 가장자리 화소(외곽선 OUT_G, edge) 하나마다: 그 화소 둘레 8칸 중 윗면이 아닌(더 낮은 땅) 쪽으로 옆면 띠를 편다.
     // 북·북동·북서는 아래로 내려다보는 뒤쪽 둑 — 윗면 안쪽에 밝은 풀 턱 lip 줄. 동·서·대각 옆은 바깥 낮은 땅 위로 side px
@@ -1185,6 +1215,7 @@ export function renderRelief(h: HeightGrid, opt: ReliefRenderOptions = {}): Reli
         owner = -1;
         for (let k = 1; k <= n && sy - k >= 0; k++) {
           const j = i - k * PW; if (kind[j] !== 0 || !low(j, c)) break;
+          if (backDist && (backDist[j] === 0 || k < backDist[j]!)) backDist[j] = k;
           const y = sy - k; curPri = k;
           if (k <= n1) put(j, 1);
           else if (k <= n2) put(j, (sx + y) % 4 ? 2 : 1);
@@ -1356,8 +1387,12 @@ export function renderRelief(h: HeightGrid, opt: ReliefRenderOptions = {}): Reli
     if (sampled) {
       // 무늬는 실제 하층 타일, 외곽선·안쪽 밝은 턱은 지형의 명암을 쓴다.
       // kind=0을 무조건 덮으면 북·동·서 절벽 경계가 같은 잔디색에 묻힌다.
-      const edgeTone = rimTone >= 0 ? rimTone : edge[i] ? out[i] : -1;
+      const bd = backDist?.[i] ?? 0;
+      const isBackSlope = bd > 0 && out[i] !== OUT_G && rim?.back;
+      const edgeTone = isBackSlope ? -1 : rimTone >= 0 ? rimTone : edge[i] ? out[i] : -1;
+      const backShade = isBackSlope ? Math.min(1, 0.72 + 0.28 * ((bd - 0.5) / rim!.back!)) : 1;
       const shade = cap ? .7 + .05 * out[i]
+        : isBackSlope ? backShade
         : edgeTone >= 0 && edgeTone < 6 ? NATIVE_EDGE_LIGHT[edgeTone]! : 1;
       let light = shade * (shadeA?.[i] && rimTone < 0 ? 1 - .3 * shadeA[i] / 255 : 1);
       if (!cap && edgeTone < 0) {

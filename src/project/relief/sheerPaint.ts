@@ -112,29 +112,48 @@ export function paintSheer(s: SheerSurface, art: SheerArt): void {
   const faceAt = (j: number, c: number) => kind[j] === 1 && lev[j] === c && !ssl[j] && !s.underDeck[j] && !s.deckUnder[j];
   const dark = (v: number) => v >= 0 && 0.299 * (v >> 16) + 0.587 * ((v >> 8) & 255) + 0.114 * (v & 255) < 46;
   const lobePx = (col: number, r: number, n: number, rise: number): number => {
-    if (rise >= 2 && lobe96 && col < 32) { const rr = e96[col]! + r; return rr < lobe96.h ? at(lobe96, col, rr) : -1; }
+    if (rise >= 2 && lobe96) { const rr = e96[col]! + r; return rr < lobe96.h ? at(lobe96, col, rr) : -1; }
     if (!lobe48) return -1;
     const rr = e48[col]! + (r >= n - 12 ? 48 + (r - (n - 12)) : r < 36 ? r : 12 + mod(r - 36, 24));
     return rr < lobe48.h ? at(lobe48, col, rr) : -1;
   };
   const panelPx = (j: number) => { const x = j % PW, yy = (j / PW) | 0, dd = dep[j]!, nn = run[j]!, cc = lev[j]!, ps = Math.max(1, Math.round(nn / levelPx)) === 1 ? art.face48 : art.face96;
     const pn = ps[h32(Math.floor((x + ox) / 64), cc, 11) % ps.length]!; return at(pn, x + ox, panelRow(dd, nn - 1 - dd, pn.h)); void yy; };
-  /** 면 화소 i 가 엽 끝 32px 안이면 그 조각 화소(아니면 -1). 면이 맵 끝·다른 면에서 끊긴 곳은 엽 끝이 아니다. */
+  /** 면 화소 i 가 엽 끝 32px 안이면 그 조각 화소(아니면 -1). 면이 맵 끝·다른 면·깎인 계단(ssl)에서 끊긴 곳은 엽 끝이 아니다. */
   const lobeAt = (_i: number, sx: number, sy: number, d: number, n: number, c: number, ax: number): number => {
     if (!lobe48 && !lobe96) return -1;
     const rise = Math.max(1, Math.round(n / levelPx)), row = sy * PW;
     for (const dir of [1, -1] as const) {
       let k = 0; while (k < 32 && faceAt(row + sx + dir * (k + 1), c) && sx + dir * (k + 1) >= 0 && sx + dir * (k + 1) < PW) k++;
       if (k >= 32) continue;
-      const beyond = sx + dir * (k + 1); if (beyond < 0 || beyond >= PW || kind[row + beyond] === 1) continue;
+      const beyond = sx + dir * (k + 1); if (beyond < 0 || beyond >= PW || kind[row + beyond] === 1 || ssl[row + beyond]) continue;
       // 반대쪽도 32px 안에서 끝나면(아주 좁은 면) 가까운 쪽만
       const col = dir > 0 ? 63 - k : k, din = 31 - k;
       let use = lobePx(col, d, n, rise);
       if (use < 0) return -1;
-      if (din <= 9) {
-        // 이음: 여기서 조각 안쪽 끝까지 사이에 어두운 틈이 있어야 조각을 쓴다(틈을 따라 이음이 구불거린다)
+      if (din <= 18) {
+        // 이음: 엽의 바깥 이음자리(din=0, x = sx - dir*din)에서 안쪽(sx)으로 오면서 어두운 바위 틈(dark)을 만난 뒤에만 엽 조각으로 바꾼다 —
+        // 엽 끝(k=0) 쪽에 틈이 있다는 이유로 din=0 에서 곧장 자르면 바위 한복판에 곧은 세로 금이 난다!
         let ok = false;
-        for (let q = 0; q <= din && !ok; q++) { const xx = sx - dir * (din - q); if (xx < 0 || xx >= PW || !faceAt(row + xx, c)) { ok = true; break; } if (dark(panelPx(row + xx)) || dark(lobePx(dir > 0 ? 63 - (k + din - q) : k + din - q, d, n, rise))) ok = true; }
+        for (let q = 0; q <= din && !ok; q++) {
+          const xx = sx - dir * (din - q);
+          if (xx < 0 || xx >= PW || !faceAt(row + xx, c)) { ok = true; break; }
+          const lCol = dir > 0 ? 32 + q : 31 - q;
+          if (dark(panelPx(row + xx)) && dark(lobePx(lCol, d, n, rise))) ok = true;
+        }
+        if (!ok) {
+          for (let q = 0; q <= din && !ok; q++) {
+            const xx = sx - dir * (din - q);
+            if (xx < 0 || xx >= PW || !faceAt(row + xx, c)) { ok = true; break; }
+            const lCol = dir > 0 ? 32 + q : 31 - q;
+            const pV = panelPx(row + xx), lV = lobePx(lCol, d, n, rise);
+            if (dark(pV) || dark(lV)) {
+              const pL = 0.299 * (pV >> 16) + 0.587 * ((pV >> 8) & 255) + 0.114 * (pV & 255);
+              const lL = 0.299 * (lV >> 16) + 0.587 * ((lV >> 8) & 255) + 0.114 * (lV & 255);
+              if (Math.abs(pL - lL) < 58) ok = true;
+            }
+          }
+        }
         if (!ok) return -1;
       }
       void ax; return use;

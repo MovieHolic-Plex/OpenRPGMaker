@@ -7009,6 +7009,76 @@
       "label": "beodeul_city/bd-bgen-m100-beodeul-millennium-grand-palace",
       "width": 256,
       "height": 176
+    },
+    {
+      "pixelSha256": "e73311cfaa2da0a49827c731fa089abb60f95770b3c95aab77d5559cf549a1cc",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-erpg-stone-gable-cottage",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "30fb99a126e5ab57f6222a86e0756a65e1445482c56f79e13c9729f608025907",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-erpg-harbor-guild-inn",
+      "width": 128,
+      "height": 112
+    },
+    {
+      "pixelSha256": "a2f493f7262d51fa83343eff540ea21a106044080c8dd12031d02beb4a39c4d9",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-erpg-port-council-hall",
+      "width": 128,
+      "height": 112
+    },
+    {
+      "pixelSha256": "3a47318f23001269482be27957bcce541dd53220e858e10656f4da33a602f004",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-erpg-log-carpenter-home",
+      "width": 112,
+      "height": 80
+    },
+    {
+      "pixelSha256": "debe6766620aee45ed1e716748ae45d3844bb42b506bca1261d72a4ff8f9cf61",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-erpg-fisher-red-cottage",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "6757b5ddcd985f723841f6df7865ab80217c8c2bd087b19a78abada0288942f2",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-erpg-crossgable-merchant-house",
+      "width": 128,
+      "height": 112
+    },
+    {
+      "pixelSha256": "e3fd90c39cf9e1a1ce798baf7069c5710e75698e968be8d090cc275e3f936808",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-erpg-quay-tavern",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "7b850c177ace8e44dd1667e77ec2639ca4456fe9e6059063cac058ded1b7fd04",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-erpg-harbor-warehouse-hall",
+      "width": 128,
+      "height": 112
+    },
+    {
+      "pixelSha256": "c4d35b899678c91c74e5aa37be926c885296f621a8221824bf1801ff1633a0e6",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-erpg-village-bakery",
+      "width": 112,
+      "height": 80
+    },
+    {
+      "pixelSha256": "a6550f6e29a4e1ef8b1df94e5ef1c2c1019269f46e788af57a54e6bee1ecd47f",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-erpg-herbalist-chalet",
+      "width": 112,
+      "height": 80
     }
   ]
 }
