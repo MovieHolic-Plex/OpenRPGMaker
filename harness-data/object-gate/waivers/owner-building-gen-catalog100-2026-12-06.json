@@ -7079,6 +7079,76 @@
       "label": "beodeul_city/bd-bgen-m100-erpg-herbalist-chalet",
       "width": 112,
       "height": 80
+    },
+    {
+      "pixelSha256": "8f482e5c0a64495626aeba758a92542afae3973561b0806a59db5ea57d298c11",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-erpg-red-gable-cottage",
+      "width": 64,
+      "height": 80
+    },
+    {
+      "pixelSha256": "2714e1fab9e243cd9c2c4a3d3abd73d31af75e1d75e67ac286ce52ed77cea6c4",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-erpg-slate-stone-cottage",
+      "width": 64,
+      "height": 80
+    },
+    {
+      "pixelSha256": "b8ce1a3ac79c68dc5bde5f03a3c5683eeb7cd4d3e3aa13a37fbfa11f16eab353",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-erpg-log-woodsman-hut",
+      "width": 64,
+      "height": 80
+    },
+    {
+      "pixelSha256": "4363ac0134968eaf7f55c7d07086079b4061b61d8f89781ffd7a5b0eaca9b351",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-erpg-timber-weaver-home",
+      "width": 64,
+      "height": 80
+    },
+    {
+      "pixelSha256": "83bb0ef18732ea61952f0ca71eff9a7526fc3ba443e7c854402512b9ae44e8c4",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-erpg-weapon-armor-shop",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "pixelSha256": "b5a8c5846d453d69416e288b2c38d61ee1c81abfbd7ca322604e0ca2439dc404",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-erpg-general-goods-store",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "pixelSha256": "f4c50c8444c6ac3d960ed465b09e9664b810d1ed3ac4296c3f4842f26623c9ae",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-erpg-blacksmith-forge",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "d8991d44a04e0193f3a512cb60e4fed6c0b7a26f482dd46bf4b49839814d8658",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-erpg-country-farmhouse",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "4bea0c50c1fe40b963294215392106cfef776a252c97b5b4fd8d9e872f565c8f",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-erpg-village-chapel",
+      "width": 128,
+      "height": 112
+    },
+    {
+      "pixelSha256": "c7d98ebcf996e2ddab06674ee562ad59914eb65e6293474dec71bdba512ee2f9",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-erpg-adventurer-guild",
+      "width": 128,
+      "height": 112
     }
   ]
 }
