@@ -10,7 +10,7 @@ export const SHEER_KIND_IDS = KINDS.map((k) => k.id).join(" · ");
 
 /** 깎아지른 절벽 바이옴 양식 목록(가벼운 상수 — relief 모듈을 끌어오지 않는다). */
 export const SHEER_BIOME_STYLE_IDS =
-  "sheer · sheer-gerudo · sheer-eldin · sheer-hebra · sheer-zora · sheer-faron · sheer-akkala · sheer-sky · sheer-depths";
+  "sheer · sheer-beodeul-steppe · sheer-beodeul-coast · sheer-beodeul-mosswood · sheer-beodeul-terra · sheer-gerudo · sheer-eldin · sheer-hebra · sheer-zora · sheer-faron · sheer-akkala · sheer-sky · sheer-depths";
 
 /** 마을 카드 · 땅 그림 답의 한 줄 — `id (hint)` 전부. */
 export const SHEER_KINDS_CARD_LINE =

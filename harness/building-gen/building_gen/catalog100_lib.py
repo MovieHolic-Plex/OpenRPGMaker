@@ -108,11 +108,11 @@ class UnifiedPartLibrary:
                     pdir = sub / "parts"
                     if pdir.is_dir():
                         search_dirs.append(pdir)
-        # Auto-load all 72 catalog packs (cat01..cat72, 1,000 buildings total).
+        # Auto-load all catalog packs (cat01..cat79).
         c100_dir = BGEN_ROOT / "catalog100"
         if c100_dir.is_dir():
             for sub in sorted(c100_dir.iterdir()):
-                if sub.name[:5] in {f"cat{i:02d}" for i in range(1, 73)}:
+                if sub.name[:5] in {f"cat{i:02d}" for i in range(1, 80)}:
                     pdir = sub / "parts"
                     if pdir.is_dir():
                         search_dirs.append(pdir)
@@ -409,20 +409,33 @@ def emit_pack_outputs(
                 frames.append(sc.resize((sc.width * 2, sc.height * 2), Image.NEAREST).convert("P", palette=Image.ADAPTIVE))
             frames[0].save(out_dir / "anim_featured.gif", save_all=True, append_images=frames[1:], duration=durs, loop=0, optimize=False)
 
-    # Build 2x5 visual QA contact sheet
+    # Build 2x5 visual QA contact sheet (with Korean CJK TrueType font if installed so zero tofu boxes!)
+    from PIL import ImageFont
+    font_ko = None
+    font_sub = None
+    for fp in (
+        "/home/main/.local/share/fonts/NanumBarunGothicBold.ttf",
+        "/home/main/.local/share/fonts/NanumSquareRoundB.ttf",
+        "/home/main/.local/share/fonts/D2Coding-Ver1.3.2-20180524-ligature.ttf",
+    ):
+        if Path(fp).is_file():
+            font_ko = ImageFont.truetype(fp, 13)
+            font_sub = ImageFont.truetype(fp, 11)
+            break
+
     cw, ch = 360, 260
     rows_n = (len(qa_thumbs) + 1) // 2
     sheet = Image.new("RGBA", (2 * cw, rows_n * ch + 28), (22, 26, 34, 255))
     dr = ImageDraw.Draw(sheet)
-    dr.text((10, 7), f"{pack_slug} — {pack_title} ({len(buildings)} Types, {atlas.total_tiles} Unique 2-Layer Tiles, pv=0, overlap=0)", fill=(235, 240, 250, 255))
+    dr.text((10, 7), f"{pack_slug} — {pack_title} ({len(buildings)} Types, {atlas.total_tiles} Unique 2-Layer Tiles, pv=0, overlap=0)", fill=(235, 240, 250, 255), font=font_ko)
     for i, (title, sub, im) in enumerate(qa_thumbs):
         cx, cy = (i % 2) * cw, 28 + (i // 2) * ch
         scale = 2 if (im.width * 2 <= cw - 16 and im.height * 2 <= ch - 42) else 1
         sc = im.resize((im.width * scale, im.height * scale), Image.NEAREST)
         sheet.alpha_composite(sc, (cx + (cw - sc.width) // 2, cy + 34 + (ch - 38 - sc.height) // 2))
         dr.rectangle([cx + 2, cy + 2, cx + cw - 3, cy + ch - 3], outline=(62, 72, 92, 255))
-        dr.text((cx + 8, cy + 6), title, fill=(235, 240, 250, 255))
-        dr.text((cx + 8, cy + 20), sub, fill=(155, 175, 205, 255))
+        dr.text((cx + 8, cy + 5), title, fill=(235, 240, 250, 255), font=font_ko)
+        dr.text((cx + 8, cy + 21), sub, fill=(155, 175, 205, 255), font=font_sub)
     sheet.save(out_dir / "qa_10types.png")
 
     local_parts = sorted((out_dir / "parts").glob("*.png")) if (out_dir / "parts").is_dir() else []
