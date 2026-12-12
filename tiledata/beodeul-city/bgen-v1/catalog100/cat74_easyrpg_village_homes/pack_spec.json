@@ -1,0 +1,1138 @@
+{
+  "schema": "oprn-modular-catalog100-pack/1",
+  "packSlug": "cat74_easyrpg_village_homes",
+  "title": "버들항 새 집 유형 · 클래식 RPG 마을 소형민가·상점·예배당·길드 10종",
+  "newPartsCount": 14,
+  "typesCount": 10,
+  "unique2LayerTiles": 153,
+  "pvErrors": 0,
+  "overlapErrors": 0,
+  "buildings": [
+    {
+      "id": "c74_erpg_red_gable_cottage",
+      "name": "클래식 가옥 · 소형 적기와 박공집",
+      "enName": "Compact Red-Tile Gable Cottage",
+      "description": "4×5 아담한 체급에 가로 물결 단 적갈색 골기와 지붕과 2칸 다락 박공창, 귀잡이 반목조 크림 회벽을 갖춘 클래식 RPG 소형 민가.",
+      "cat": "town",
+      "interior": [
+        "house"
+      ],
+      "tags": [
+        "클래식가옥",
+        "새집유형",
+        "classic-rpg-house",
+        "소형민가",
+        "민가",
+        "작은집",
+        "적기와",
+        "박공집",
+        "집",
+        "easyrpg",
+        "cottage",
+        "small",
+        "house"
+      ],
+      "width": 4,
+      "height": 5,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "left": "c73_red_roof3_l",
+          "mids": [],
+          "right": "c73_red_roof3_r"
+        },
+        {
+          "part": "c74_chimney_ridge_1x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "c74_gable_red_plaster_2x2",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "c73_wall_plaster1f_l",
+          "mids": [
+            "c73_wall_plaster1f_mA",
+            "c73_wall_plaster1f_mB"
+          ],
+          "right": "c73_wall_plaster1f_r"
+        },
+        {
+          "part": "cavity_single_1x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c73_win_single_lit_1w",
+          "x": 2,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 3,
+          "w": 1,
+          "h": 2,
+          "cavity": "cavity_single_1x2",
+          "doorClosed": "door_oak_single_f0",
+          "doorStrip": "door_oak_single_strip"
+        }
+      ],
+      "tier": "small",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 4,
+          "w": 1,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 1,
+          "dy": 5
+        }
+      ],
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "preview": "previews/t01_c74_erpg_red_gable_cottage.png"
+    },
+    {
+      "id": "c74_erpg_slate_stone_cottage",
+      "name": "클래식 가옥 · 소형 청기와 석조집",
+      "enName": "Compact Slate-Roof Stone Cottage",
+      "description": "청회색 비늘 골기와 지붕과 다듬은 마름돌 박공·외벽, 주간 흰 격자 유리창이 단정하게 어우러진 4×5 클래식 RPG 소형 석조 민가.",
+      "cat": "town",
+      "interior": [
+        "house"
+      ],
+      "tags": [
+        "클래식가옥",
+        "새집유형",
+        "classic-rpg-house",
+        "소형민가",
+        "석조집",
+        "돌집",
+        "청기와",
+        "민가",
+        "집",
+        "easyrpg",
+        "cottage",
+        "slate",
+        "stone",
+        "house"
+      ],
+      "width": 4,
+      "height": 5,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "left": "c73_slate_roof3_l",
+          "mids": [],
+          "right": "c73_slate_roof3_r"
+        },
+        {
+          "part": "c74_chimney_ridge_1x1",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "c74_gable_slate_stone_2x2",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "c73_wall_stone1f_l",
+          "mids": [
+            "c73_wall_stone1f_mA",
+            "c73_wall_stone1f_mB"
+          ],
+          "right": "c73_wall_stone1f_r"
+        },
+        {
+          "part": "c73_win_single_lit_1w",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cavity_single_1x2",
+          "x": 2,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 3,
+          "w": 1,
+          "h": 2,
+          "cavity": "cavity_single_1x2",
+          "doorClosed": "door_oak_single_f0",
+          "doorStrip": "door_oak_single_strip"
+        }
+      ],
+      "tier": "small",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 2,
+          "dy": 4,
+          "w": 1,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 2,
+          "dy": 5
+        }
+      ],
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "preview": "previews/t02_c74_erpg_slate_stone_cottage.png"
+    },
+    {
+      "id": "c74_erpg_log_woodsman_hut",
+      "name": "클래식 가옥 · 소형 통나무 산골집",
+      "enName": "Compact Woodsman Log Cabin",
+      "description": "원형 나이테(●) 통나무 귀틀벽과 삼나무 너와 판자지붕, 돌 굴뚝을 갖춘 4×5 아담한 클래식 RPG 숲속·산골 통나무 오두막.",
+      "cat": "town",
+      "interior": [
+        "house"
+      ],
+      "tags": [
+        "클래식가옥",
+        "새집유형",
+        "classic-rpg-house",
+        "소형민가",
+        "통나무집",
+        "산골집",
+        "오두막",
+        "나무꾼",
+        "민가",
+        "집",
+        "easyrpg",
+        "log",
+        "cabin",
+        "hut"
+      ],
+      "width": 4,
+      "height": 5,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "left": "c73_wood_roof3_l",
+          "mids": [],
+          "right": "c73_wood_roof3_r"
+        },
+        {
+          "part": "c74_chimney_ridge_1x1",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "c74_gable_wood_plaster_2x2",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "c73_wall_log1f_l",
+          "mids": [
+            "c73_wall_log1f_mA",
+            "c73_wall_log1f_mB"
+          ],
+          "right": "c73_wall_log1f_r"
+        },
+        {
+          "part": "cavity_single_1x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c73_win_single_lit_1w",
+          "x": 2,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 3,
+          "w": 1,
+          "h": 2,
+          "cavity": "cavity_single_1x2",
+          "doorClosed": "door_oak_single_f0",
+          "doorStrip": "door_oak_single_strip"
+        }
+      ],
+      "tier": "small",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 4,
+          "w": 1,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 1,
+          "dy": 5
+        }
+      ],
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "preview": "previews/t03_c74_erpg_log_woodsman_hut.png"
+    },
+    {
+      "id": "c74_erpg_timber_weaver_home",
+      "name": "클래식 가옥 · 소형 적벽돌 민가",
+      "enName": "Compact Warm-Brick Village Home",
+      "description": "따뜻한 적벽돌 1층 담벽과 적갈색 골기와 지붕, 참나무 문과 단창이 조화를 이루는 4×5 클래식 RPG 소형 마을 살림집.",
+      "cat": "town",
+      "interior": [
+        "house"
+      ],
+      "tags": [
+        "클래식가옥",
+        "새집유형",
+        "classic-rpg-house",
+        "소형민가",
+        "적벽돌",
+        "민가",
+        "살림집",
+        "작은집",
+        "집",
+        "easyrpg",
+        "brick",
+        "cottage",
+        "house"
+      ],
+      "width": 4,
+      "height": 5,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "left": "c73_red_roof3_l",
+          "mids": [],
+          "right": "c73_red_roof3_r"
+        },
+        {
+          "part": "c73_chimney_stone_1x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "c73_wall_brick1f_l",
+          "mids": [
+            "c73_wall_brick1f_mA",
+            "c73_wall_brick1f_mB"
+          ],
+          "right": "c73_wall_brick1f_r"
+        },
+        {
+          "part": "c73_win_single_lit_1w",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cavity_single_1x2",
+          "x": 2,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 3,
+          "w": 1,
+          "h": 2,
+          "cavity": "cavity_single_1x2",
+          "doorClosed": "door_oak_single_f0",
+          "doorStrip": "door_oak_single_strip"
+        }
+      ],
+      "tier": "small",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 2,
+          "dy": 4,
+          "w": 1,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 2,
+          "dy": 5
+        }
+      ],
+      "dualCells": 5,
+      "pixelDiff": 0,
+      "preview": "previews/t04_c74_erpg_timber_weaver_home.png"
+    },
+    {
+      "id": "c74_erpg_weapon_armor_shop",
+      "name": "클래식 가옥 · 검과 방패 무구점",
+      "enName": "Classic RPG Weapon & Armor Shop",
+      "description": "검과 붉은 방패 문장 간판과 다듬은 마름돌 외벽, 적갈색 골기와 지붕과 주간 흰 창틀 격자창을 갖춘 정통 JRPG 무기·방어구 상점.",
+      "cat": "town",
+      "interior": [
+        "weapon_shop",
+        "shop"
+      ],
+      "tags": [
+        "클래식가옥",
+        "새집유형",
+        "classic-rpg-house",
+        "무기점",
+        "방어구점",
+        "무구점",
+        "장비점",
+        "상점",
+        "가게",
+        "집",
+        "easyrpg",
+        "weapon",
+        "armor",
+        "shop"
+      ],
+      "width": 5,
+      "height": 5,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "c73_red_roof3_l",
+          "mids": [
+            "c73_red_roof3_mA"
+          ],
+          "right": "c73_red_roof3_r"
+        },
+        {
+          "part": "c73_chimney_stone_1x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "c73_wall_stone1f_l",
+          "mids": [
+            "c73_wall_stone1f_mA",
+            "c73_wall_stone1f_mB",
+            "c73_wall_stone1f_mA"
+          ],
+          "right": "c73_wall_stone1f_r"
+        },
+        {
+          "part": "cavity_single_1x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c74_sign_weapon_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "c73_win_single_lit_1w",
+          "x": 3,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 3,
+          "w": 1,
+          "h": 2,
+          "cavity": "cavity_single_1x2",
+          "doorClosed": "door_oak_single_f0",
+          "doorStrip": "door_oak_single_strip"
+        }
+      ],
+      "tier": "small",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 4,
+          "w": 1,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 1,
+          "dy": 5
+        }
+      ],
+      "dualCells": 6,
+      "pixelDiff": 0,
+      "preview": "previews/t05_c74_erpg_weapon_armor_shop.png"
+    },
+    {
+      "id": "c74_erpg_general_goods_store",
+      "name": "클래식 가옥 · 물약 잡화상점",
+      "enName": "Classic RPG Item & Potion Shop",
+      "description": "푸른 물약병 간판과 청회색 비늘 골기와 지붕, 반목조 크림 회벽과 격자 유리창이 반기는 정통 JRPG 도구·잡화 상점.",
+      "cat": "town",
+      "interior": [
+        "general_store",
+        "shop"
+      ],
+      "tags": [
+        "클래식가옥",
+        "새집유형",
+        "classic-rpg-house",
+        "도구점",
+        "잡화점",
+        "상점",
+        "물약점",
+        "가게",
+        "집",
+        "easyrpg",
+        "item",
+        "general_store",
+        "shop"
+      ],
+      "width": 5,
+      "height": 5,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "c73_slate_roof3_l",
+          "mids": [
+            "c73_slate_roof3_mA"
+          ],
+          "right": "c73_slate_roof3_r"
+        },
+        {
+          "part": "c74_gable_slate_stone_2x2",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "c73_wall_plaster1f_l",
+          "mids": [
+            "c73_wall_plaster1f_mA",
+            "c73_wall_plaster1f_mB",
+            "c73_wall_plaster1f_mA"
+          ],
+          "right": "c73_wall_plaster1f_r"
+        },
+        {
+          "part": "c73_win_single_lit_1w",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "cavity_single_1x2",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "c74_sign_potion_1x1",
+          "x": 3,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 3,
+          "w": 1,
+          "h": 2,
+          "cavity": "cavity_single_1x2",
+          "doorClosed": "door_oak_single_f0",
+          "doorStrip": "door_oak_single_strip"
+        }
+      ],
+      "tier": "small",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 2,
+          "dy": 4,
+          "w": 1,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 2,
+          "dy": 5
+        }
+      ],
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "preview": "previews/t06_c74_erpg_general_goods_store.png"
+    },
+    {
+      "id": "c74_erpg_blacksmith_forge",
+      "name": "클래식 가옥 · 화덕 모루 대장간",
+      "enName": "Classic Brick-Furnace Blacksmith",
+      "description": "쌍화구 벽돌 화덕 굴뚝과 모루 간판, 앞마당 강철 모루·담금질 물통과 적벽돌 작업장을 갖춘 클래식 RPG 마을 대장간.",
+      "cat": "town",
+      "interior": [
+        "forge",
+        "smithy"
+      ],
+      "tags": [
+        "클래식가옥",
+        "새집유형",
+        "classic-rpg-house",
+        "대장간",
+        "공방",
+        "야장",
+        "모루",
+        "화덕",
+        "집",
+        "easyrpg",
+        "blacksmith",
+        "forge",
+        "smithy"
+      ],
+      "width": 6,
+      "height": 5,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "c73_slate_roof3_l",
+          "mids": [
+            "c73_slate_roof3_mA",
+            "c73_slate_roof3_mB"
+          ],
+          "right": "c73_slate_roof3_r"
+        },
+        {
+          "part": "c74_chimney_forge_1x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "c73_wall_brick1f_l",
+          "mids": [
+            "c73_wall_brick1f_mA",
+            "c73_wall_brick1f_mB"
+          ],
+          "right": "c73_wall_brick1f_r"
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c74_sign_anvil_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "c74_win_upper_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "c74_addon_anvil_2x1",
+          "x": 3,
+          "y": 4
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 3,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "small",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 4,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 2,
+          "dy": 5
+        }
+      ],
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "preview": "previews/t07_c74_erpg_blacksmith_forge.png"
+    },
+    {
+      "id": "c74_erpg_country_farmhouse",
+      "name": "클래식 가옥 · 너와지붕 시골 농가",
+      "enName": "Cedar-Gable Country Farmhouse",
+      "description": "삼나무 너와 판자지붕과 정면 박공창, 따뜻한 크림 회벽과 우유통·화분 마당 소품이 어우러진 클래식 RPG 농촌 살림집.",
+      "cat": "town",
+      "interior": [
+        "house",
+        "farmhouse"
+      ],
+      "tags": [
+        "클래식가옥",
+        "새집유형",
+        "classic-rpg-house",
+        "농가",
+        "시골집",
+        "민가",
+        "너와집",
+        "목장집",
+        "집",
+        "easyrpg",
+        "farmhouse",
+        "country",
+        "cottage"
+      ],
+      "width": 6,
+      "height": 5,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "c73_wood_roof3_l",
+          "mids": [
+            "c73_wood_roof3_mA",
+            "c73_wood_roof3_mB"
+          ],
+          "right": "c73_wood_roof3_r"
+        },
+        {
+          "part": "c74_gable_wood_plaster_2x2",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "c73_chimney_stone_1x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "c73_wall_plaster1f_l",
+          "mids": [
+            "c73_wall_plaster1f_mA",
+            "c73_wall_plaster1f_mB"
+          ],
+          "right": "c73_wall_plaster1f_r"
+        },
+        {
+          "part": "cavity_single_1x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c73_win_single_lit_1w",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "c74_win_upper_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "c74_addon_garden_2x1",
+          "x": 3,
+          "y": 4
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 3,
+          "w": 1,
+          "h": 2,
+          "cavity": "cavity_single_1x2",
+          "doorClosed": "door_oak_single_f0",
+          "doorStrip": "door_oak_single_strip"
+        }
+      ],
+      "tier": "small",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 4,
+          "w": 1,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 1,
+          "dy": 5
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "preview": "previews/t08_c74_erpg_country_farmhouse.png"
+    },
+    {
+      "id": "c74_erpg_village_chapel",
+      "name": "클래식 가옥 · 청기와 종탑 예배당",
+      "enName": "Classic Slate-Belfry Village Chapel",
+      "description": "황금 종이 걸린 청회색 종루 중앙 박공과 스테인드글라스 아치 채광창, 다듬은 마름돌 성벽과 철장식 양문을 갖춘 클래식 RPG 마을 예배당·성당.",
+      "cat": "civic",
+      "interior": [
+        "chapel"
+      ],
+      "tags": [
+        "클래식가옥",
+        "새집유형",
+        "classic-rpg-house",
+        "예배당",
+        "교회",
+        "성당",
+        "신전",
+        "종탑",
+        "성소",
+        "easyrpg",
+        "chapel",
+        "church",
+        "sanctuary"
+      ],
+      "width": 8,
+      "height": 7,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "c73_slate_roof3_l",
+          "mids": [
+            "c73_slate_roof3_mA",
+            "c73_slate_roof3_mB"
+          ],
+          "right": "c73_slate_roof3_r"
+        },
+        {
+          "part": "c74_gable_slate_belfry_4x3",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "c73_wall_stone1f_l",
+          "mids": [
+            "c73_wall_stone1f_mA",
+            "c73_wall_stone1f_mB"
+          ],
+          "right": "c73_wall_stone1f_r"
+        },
+        {
+          "part": "c74_win_stained_2w",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c74_win_stained_2w",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "c73_wall_stone1f_l",
+          "mids": [
+            "c73_wall_stone1f_mA",
+            "c73_wall_stone1f_mB"
+          ],
+          "right": "c73_wall_stone1f_r"
+        },
+        {
+          "part": "c73_win_arch_civic_2w",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "c73_win_arch_civic_2w",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 3,
+          "dy": 6,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 4,
+          "dy": 7
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "preview": "previews/t09_c74_erpg_village_chapel.png"
+    },
+    {
+      "id": "c74_erpg_adventurer_guild",
+      "name": "클래식 가옥 · 2층 모험가 길드관",
+      "enName": "Classic Grand Adventurer Guildhall",
+      "description": "적갈색 골기와 2층 대지붕과 정면 중앙 박공, 황금 날개 문장 간판과 참나무 차양 양문·적벽돌 1층을 갖춘 클래식 RPG 모험가 길드 본관.",
+      "cat": "civic",
+      "interior": [
+        "great_hall",
+        "guild",
+        "study"
+      ],
+      "tags": [
+        "클래식가옥",
+        "새집유형",
+        "classic-rpg-house",
+        "모험가길드",
+        "길드",
+        "길드회관",
+        "회관",
+        "본관",
+        "촌장집",
+        "easyrpg",
+        "guild",
+        "adventurer",
+        "hall"
+      ],
+      "width": 8,
+      "height": 7,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "c73_red_roof3_l",
+          "mids": [
+            "c73_red_roof3_mA",
+            "c73_red_roof3_mB"
+          ],
+          "right": "c73_red_roof3_r"
+        },
+        {
+          "part": "c73_chimney_stone_1x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "c73_gable_red_plaster_4x3",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "c73_chimney_stone_1x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "c73_wall_plaster2f_l",
+          "mids": [
+            "c73_wall_plaster2f_mA",
+            "c73_wall_plaster2f_mB"
+          ],
+          "right": "c73_wall_plaster2f_r"
+        },
+        {
+          "part": "c73_win_shutter_lit_2w",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c73_win_arch_civic_2w",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "c73_win_shutter_lit_2w",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "c73_wall_brick1f_l",
+          "mids": [
+            "c73_wall_brick1f_mA",
+            "c73_wall_brick1f_mB"
+          ],
+          "right": "c73_wall_brick1f_r"
+        },
+        {
+          "part": "c73_win_flower_lit_2w",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "c73_hood_timber_2w",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "c74_sign_adventurer_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "c73_win_single_lit_1w",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_arch_2x2",
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 3,
+          "dy": 6,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 4,
+          "dy": 7
+        }
+      ],
+      "dualCells": 29,
+      "pixelDiff": 0,
+      "preview": "previews/t10_c74_erpg_adventurer_guild.png"
+    }
+  ]
+}

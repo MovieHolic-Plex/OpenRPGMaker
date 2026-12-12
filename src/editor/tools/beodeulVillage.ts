@@ -144,6 +144,28 @@ const V2_MEDIEVAL_HOUSES = m100(
   + "stone-plinth-log-cabin savory-pie-tavern timber-2f-townhouse porch-flat-cottage "
   + "marble-townhouse courier-post-office",
 );
+const V2_CLASSIC_HOUSES = m100(
+  "erpg-red-gable-cottage erpg-slate-stone-cottage erpg-log-woodsman-hut erpg-timber-weaver-home "
+  + "erpg-stone-gable-cottage erpg-fisher-red-cottage erpg-country-farmhouse "
+  + "erpg-general-goods-store erpg-weapon-armor-shop erpg-log-carpenter-home "
+  + "erpg-herbalist-chalet erpg-crossgable-merchant-house",
+);
+const V2_CLASSIC_ACCENTS = m100(
+  "erpg-village-bakery erpg-blacksmith-forge erpg-quay-tavern erpg-harbor-guild-inn",
+);
+const CLASSIC_ANCHORS = m100(
+  "erpg-harbor-guild-inn erpg-adventurer-guild erpg-port-council-hall erpg-village-chapel erpg-crossgable-merchant-house erpg-quay-tavern",
+);
+const CLASSIC_COAST_ANCHORS = m100(
+  "erpg-port-council-hall erpg-harbor-warehouse-hall erpg-harbor-guild-inn erpg-quay-tavern erpg-adventurer-guild",
+);
+const CLASSIC_LANDMARKS = m100(
+  "erpg-village-chapel erpg-port-council-hall erpg-adventurer-guild erpg-harbor-guild-inn",
+);
+const CLASSIC_WORKS = m100(
+  "erpg-blacksmith-forge erpg-harbor-warehouse-hall erpg-log-carpenter-home erpg-village-bakery",
+);
+const CLASSIC_TREES = ["bd-fable-oak-harbor", "bd-fable-willow-waterside", "bd-fable-willow-grand"];
 const V2_CIVIC_ANCHORS = m100(
   "brick-awning-inn savory-pie-tavern courier-post-office honey-apiary-parlor marble-townhouse timber-2f-townhouse",
 );
@@ -167,9 +189,16 @@ const BGEN_COAST_ANCHORS = [
   "bd-bgen-harbour-bastion-citadel",
 ];
 const MEDIEVAL_ANCHORS = [...BGEN_CIVIC_ANCHORS, ...mk("town-hall market-hall chapel inn great-hall")];
-export const BEODEUL_ROOF_PALETTES = ["red", "slate", "moss", "log", "medieval"] as const;
+export const BEODEUL_ROOF_PALETTES = ["red", "slate", "moss", "log", "medieval", "classic"] as const;
 export type BeodeulRoofPalette = (typeof BEODEUL_ROOF_PALETTES)[number];
-export const ROOF_PALETTE_LABEL: Record<BeodeulRoofPalette, string> = { red: "붉은 기와·적벽돌", slate: "청회색 슬레이트·평지붕", moss: "이끼·초원·초가", log: "통나무·목조 평지붕", medieval: "중세 평지붕·반목조(v2)" };
+export const ROOF_PALETTE_LABEL: Record<BeodeulRoofPalette, string> = {
+  red: "붉은 기와·적벽돌",
+  slate: "청회색 슬레이트·평지붕",
+  moss: "이끼·초원·초가",
+  log: "통나무·목조 평지붕",
+  medieval: "중세 평지붕·반목조(v2)",
+  classic: "클래식 RPG 박공·반목조·통나무",
+};
 const ROOF_PALETTES: Record<BeodeulRoofPalette, { main: string[]; accent: string[] }> = {
   red: { main: V2_RED_HOUSES, accent: m100("village-bakery brick-awning-inn") },
   slate: { main: V2_SLATE_HOUSES, accent: m100("flatroof-stone-villa flatroof-town-archive") },
@@ -178,6 +207,10 @@ const ROOF_PALETTES: Record<BeodeulRoofPalette, { main: string[]; accent: string
   medieval: {
     main: V2_MEDIEVAL_HOUSES,
     accent: m100("rooftop-beer-garden flatroof-pergola-inn flatroof-sunlit-bakery flatroof-brick-atelier village-smithy"),
+  },
+  classic: {
+    main: V2_CLASSIC_HOUSES,
+    accent: V2_CLASSIC_ACCENTS,
   },
 };
 /** roofs 를 생략하면 seed 로(평지붕·중세 v2 · 붉은 기와 · 청회색 · 이끼) — 구형 슬롭 대신 2-Layer building-gen-v2 건물을 우선 배치한다. */
@@ -415,7 +448,9 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
     ?? (hasActiveTilesetLookResolver() ? undefined : projectTilesetLook(draft, TS_ID, activeKitLook()));
   // 숲 생김새: 요청이 숲속 빈터(dense)·산골을 정했으면 그대로 — 아니면 그 게임의 생김새(둘레 숲 벽·작은 덩이와 빈터·가로수 줄). 없으면 예전 그대로(둥근 숲 덩이 몇).
   const woodsLook = denseWoods ? undefined : gameLook?.woods;
-  const plazaLook = theme === "river" || theme === "coast" ? PLAZA_LOOKS[gameLook?.plaza ?? ""] : undefined;
+  const plazaLook: PlazaLook | undefined = theme === "river" || theme === "coast"
+    ? (PLAZA_LOOKS[gameLook?.plaza ?? ""] ?? (roofs === "classic" ? { ...PLAZA_LOOKS.round!, center: ["bd-fable-harbor-fountain", ...PLAZA_LOOKS.round!.center] } : undefined))
+    : undefined;
   const houseLimit = options.houseLimit !== undefined && Number.isInteger(options.houseLimit) && options.houseLimit > 0 ? options.houseLimit : Infinity;
   let terrainName: ReturnType<typeof resolveVillageTerrain>;
   const warnings0: string[] = [];
@@ -448,10 +483,22 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
   // 활엽 나무 자리(강가·포구 마을, 침엽·혼효를 청하지 않은 마을)에만 — 겉모습에 stand 가 없는 게임은 예전 목록 그대로다.
   const stand = (theme === "river" || theme === "coast") && forestType === "broadleaf" && spec0.trees === LEAF_TREES ? tilesetStand(TS_ID, gameLook?.stand) : undefined;
   const standTrees = stand ? [...(stand.kits.dominant ?? []).flatMap((k) => [k, k, k, k]), ...(stand.kits.companion ?? []).flatMap((k) => [k, k]), ...(stand.kits.accent ?? [])] : [];
-  const spec: ThemeSpec = stand && standTrees.length ? { ...spec0, trees: standTrees, shrubs: [...(stand.kits.shrub ?? LEAF_SHRUBS)] }
+  const specBase: ThemeSpec = stand && standTrees.length ? { ...spec0, trees: standTrees, shrubs: [...(stand.kits.shrub ?? LEAF_SHRUBS)] }
     : spec0.trees !== LEAF_TREES || forestType === "broadleaf" ? spec0
     : forestType === "conifer" ? { ...spec0, trees: CONIFER_TREES, shrubs: CONIFER_SHRUBS }
     : { ...spec0, trees: [...LEAF_TREES.slice(0, 7), ...CONIFER_TREES], shrubs: [...LEAF_SHRUBS.slice(0, 3), ...CONIFER_SHRUBS] };
+  const spec: ThemeSpec = roofs === "classic" && (theme === "river" || theme === "coast")
+    ? {
+      ...specBase,
+      trees: forestType === "conifer" ? specBase.trees : [...CLASSIC_TREES, ...CLASSIC_TREES, ...specBase.trees],
+      ...(theme === "coast"
+        ? {
+          work: ["bd-fable-fish-stall", "bd-fable-mooring-cargo", ...specBase.work],
+          workOnWater: ["bd-fable-harbor-boat", ...(specBase.workOnWater ?? [])],
+        }
+        : {}),
+    }
+    : specBase;
   const fenced = "mat" in base.base; // 울타리 조각(숲 계열)은 풀밭 마을에만
   const ts: TilesetDef = draft.tilesets[TS_ID]!;
   const map0 = draft.maps[mapId]!;
@@ -586,7 +633,8 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
       // 마을이 앉는 단을 안 주면 땅이 정한다: 강가·늪 마을은 물가 단(low)에 내려앉고(강·늪이 마을에 붙는다 — ab9 「맨 아래 강이 마을과 떨어졌다」·「늪 맵의 네모 물」), 그 밖은 가운데 단
       const settle1 = settle ?? (spec.feature === "river" || theme === "swamp" ? "low" : "middle");
       // 맨 윗단 폭·깊이는 이 테마의 가장 작은 높은 곳 건물에 맞춘다
-      const lms = have(culturePool(TIER_LANDMARKS[theme] ?? [])).map((id) => K(id)).filter((k) => k.door);
+      const tierLandmarks = roofs === "classic" ? CLASSIC_LANDMARKS : (TIER_LANDMARKS[theme] ?? []);
+      const lms = have(culturePool(tierLandmarks)).map((id) => K(id)).filter((k) => k.door);
       const need = lms.length ? lms.reduce((a, k) => (k.w * k.h < a.w * a.h ? { w: k.w, h: k.h } : a), { w: lms[0]!.w, h: lms[0]!.h }) : { w: 7, h: 6 };
       hf = planHeightFirst(W, H, seed, theme, landform, settle1, theme === "coast" ? Math.round(H * 0.72) - 3 : undefined, spec.feature === "river", tiers ?? (theme === "swamp" ? 1 : undefined), high, need);
       terrainName = hf.terrainName;
@@ -955,13 +1003,19 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
     const seatRest = (by: CodeSpot | null): void => { let last = by; for (const w of restWords) { if (isSeated(w)) continue; const sp = last ? seatBeside(w, last) : seatByGather(w); if (sp) last = sp; } };
     if (layout.landmark) {
       const word = options.layoutKits?.landmark?.trim(), mine = word ? askedFree(word) : [];
-      const ks = mine.length ? mine : shuffled(doorKits(culturePool(TIER_LANDMARKS[theme] ?? spec.anchors)));
+      const landmarkPool = roofs === "classic" ? CLASSIC_LANDMARKS : (TIER_LANDMARKS[theme] ?? spec.anchors);
+      const ks = mine.length ? mine : shuffled(doorKits(culturePool(landmarkPool)));
       if (ks.length) { const sp = place("landmark", ks, layout.landmark) ?? (mine.length ? place("landmark", mine, { ...layout.landmark, maxR: 16 }, 16) : null); if (mine.length) tag(sp, word!); }
     }
     const bgenDefaultAnchors = !gameLook?.houses && roofs !== "log" && (ground.rank === "town" || form === "plaza")
       ? (theme === "coast" ? BGEN_COAST_ANCHORS : theme === "river" ? BGEN_CIVIC_ANCHORS : [])
       : [];
-    const anchorIds = roofs === "medieval" && have(MEDIEVAL_ANCHORS).length ? MEDIEVAL_ANCHORS : [...bgenDefaultAnchors, ...culturePool(spec.anchors)];
+    const classicAnchorIds = theme === "coast" ? CLASSIC_COAST_ANCHORS : CLASSIC_ANCHORS;
+    const anchorIds = roofs === "classic" && have(classicAnchorIds).length
+      ? classicAnchorIds
+      : roofs === "medieval" && have(MEDIEVAL_ANCHORS).length
+        ? MEDIEVAL_ANCHORS
+        : [...bgenDefaultAnchors, ...culturePool(spec.anchors)];
     if (anchorWord) {
       // 조수가 준 자리에 먼저(9칸 안, bgen 우선), 못 앉으면 모이는 곳 가장자리 — 요청 건물은 큰 건물이라 준 자리 둘레에 한 단 평지가 없을 수 있다
       const af = askedFree(anchorWord);
@@ -989,7 +1043,8 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
     // 포구 마을 여섯 판이 모두 회벽 화물 창고(rv-r2-06)였다(2026-11-16 av2-variety 탐침: ware0 은 한 번도 서지 않았다). 다 안 맞으면 예전처럼 모두 함께. 게임 열쇠가 없으면(옛 저장본·사람 편집) 예전 그대로.
     if (layout.work && !(villageKind && !villageKind.work.length)) {
       // 이미 선 킷(청한 건물)은 다시 세우지 않는다.
-      const ks = shuffled(kindWork.length ? kindWork : doorKits(LOW_WORKS[theme] ?? []))
+      const lowWorkPool = roofs === "classic" ? [...CLASSIC_WORKS, ...(LOW_WORKS[theme] ?? [])] : (LOW_WORKS[theme] ?? []);
+      const ks = shuffled(kindWork.length ? kindWork : doorKits(lowWorkPool))
         .filter((k) => !spots.some((sp) => sp.k.id === k.id));
       if (ks.length && !(activeKitLook() && ks.some((k) => !!place("work", [k], layout.work!, 4)))) {
         place("work", ks, layout.work, !given && kindWork.length ? Math.max(W, H) : 9);
@@ -1178,7 +1233,8 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
           let sp = role === "house" ? seatHouse(want) : null;
           if (role !== "house") {
             // 요청 건물이 있으면 마당의 여관 자리는 그 건물의 것이다(문이 마당을 본다) — 나머지 요청 건물은 그 곁에
-            const ks = role === "anchor" && anchorWord ? askedFree(anchorWord) : kitsOf(role === "anchor" ? anchorIds : kindWork.length ? villageKind!.work : LOW_WORKS[theme] ?? []);
+            const fallbackWork = roofs === "classic" ? [...CLASSIC_WORKS, ...(LOW_WORKS[theme] ?? [])] : (LOW_WORKS[theme] ?? []);
+            const ks = role === "anchor" && anchorWord ? askedFree(anchorWord) : kitsOf(role === "anchor" ? anchorIds : kindWork.length ? villageKind!.work : fallbackWork);
             if (role === "work" && workSceneBox) { seatAlso = workHasRoom; sp = place(role, ks, want, want.maxR); seatAlso = null; }
             sp ??= place(role, ks, want, want.maxR);
             // 요청 건물은 마당 줄보다 넓을 수 있다(성당 12칸) — 줄에 못 앉으면 마당 둘레 14칸까지 찾는다(집보다 먼저 앉으므로 땅은 아직 비어 있다)
@@ -2072,7 +2128,11 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
     const bgenStreetAnchors = !gameLook?.houses && roofs !== "log" && (ground.rank === "town" || form === "plaza")
       ? have(theme === "coast" ? BGEN_COAST_ANCHORS : theme === "river" ? BGEN_CIVIC_ANCHORS : [])
       : [];
-    const anchorPool = roofs === "medieval" ? have(MEDIEVAL_ANCHORS) : [];
+    const anchorPool = roofs === "classic"
+      ? have(theme === "coast" ? CLASSIC_COAST_ANCHORS : CLASSIC_ANCHORS)
+      : roofs === "medieval"
+        ? have(MEDIEVAL_ANCHORS)
+        : [];
     const cand = (anchorPool.length ? anchorPool : [...bgenStreetAnchors, ...have(culturePool(spec.anchors))]).filter((id) => K(id).door);
     const shuf = (xs: readonly string[]) => xs.map((id) => ({ id, r: rand() })).sort((a, b) => a.r - b.r).map((o) => o.id);
     const order = [...shuf(cand.filter((id) => id.includes("-bgen-"))), ...shuf(cand.filter((id) => !id.includes("-bgen-")))];
@@ -2122,7 +2182,7 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
   if (gatherDoor && (form === "street" || form === "riverbank") && !coastStreet && !codePlan) { // 포구 길가는 길 아래가 바로 잔교 머리 물가 — 판석 대신 물가 소품
     const yBelow = gatherDoor.y + gather.s.width;
     const gl = lv[idx(gatherDoor.x, gatherDoor.y)]!;
-    const big = roofs === "medieval"; // 중세 건물 마을: 공공 건물 앞 작은 광장
+    const big = roofs === "medieval" || roofs === "classic"; // 중세·클래식 건물 마을: 공공 건물 앞 작은 광장
     const apron = blob(gatherDoor.x, yBelow + (big ? 2 : 1), big ? 4.2 : 2.6, big ? 2.2 : 1.4, 0.05).filter((c) => occ[c] === FREE && lv[c] === gl && !rampCells.has(c));
     for (const c of apron) { occ[c] = PLAZAC; plazaCells.push(c); plazaSet.add(c); }
   }
@@ -2700,7 +2760,7 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
     // 많이 쓴 키트는 덜 고른다
     const uses = (id: string) => placedHouses.filter((p) => p.id === id).length;
     // 중세 건물 마을은 종류가 많다 — 한 바퀴 다 쓰기 전에는 같은 집을 다시 고르지 않는다(2026-10-25 VQA: 오두막·박공 오두막이 다섯 채씩)
-    const scored = pool.map((id) => ({ id, s: rand() + uses(id) * (roofs === "medieval" ? 3 : 0.6) })).sort((a, b) => a.s - b.s);
+    const scored = pool.map((id) => ({ id, s: rand() + uses(id) * (roofs === "medieval" || roofs === "classic" ? 3 : 0.6) })).sort((a, b) => a.s - b.s);
     return K(scored[0]!.id);
   };
   const isPath = (v: number) => v === ROAD || v === PLAZAC;
@@ -2815,13 +2875,15 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
     const tierStreets = climbs.filter((c) => c.street).sort((a, b) => b.level - a.level).map((c) => c.street!);
     for (const st of topStreets) if (!tierStreets.includes(st)) tierStreets.unshift(st);
     if (hf) {
-      const high = have(culturePool(TIER_LANDMARKS[theme] ?? [])).filter((id) => K(id).door && !anchors.includes(id));
+      const highPool = roofs === "classic" ? CLASSIC_LANDMARKS : (TIER_LANDMARKS[theme] ?? []);
+      const high = have(culturePool(highPool)).filter((id) => K(id).door && !anchors.includes(id));
       // 높은 곳 건물은 가장 높은 단 길부터 앉을 자리가 있는 단에(없으면 위 단을 따라가는 북쪽 뒷길에) — 맨 위 단에 길만 남지 않게
       let landmarked = false;
       for (const st of tierStreets) if (!landmarked && high.length) landmarked = lineLandmark(st, high);
       if (!landmarked && high.length && north) landmarked = lineLandmark(north.s, high);
       tierStreets.forEach((st) => lineStreet(st, 1));
-      const low = have(LOW_WORKS[theme] ?? []).filter((id) => K(id).door && !anchors.includes(id));
+      const lowPool = roofs === "classic" ? [...CLASSIC_WORKS, ...(LOW_WORKS[theme] ?? [])] : (LOW_WORKS[theme] ?? []);
+      const low = have(lowPool).filter((id) => K(id).door && !anchors.includes(id));
       for (const st of souths) if (st.name === "아랫길" && low.length) lineLandmark(st, low);
     } else for (const s of topStreets) lineStreet(s, 1);
     for (const s of [main, ...(north ? [north.s] : []), ...souths]) lineStreet(s);

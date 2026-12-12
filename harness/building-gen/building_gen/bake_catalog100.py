@@ -553,7 +553,7 @@ def bake_catalog100(*, write_waiver: bool = True, retire_legacy: bool = False) -
             krows.append({"tiles": lo_r, "upperTiles": up_r})
 
         all_used_tids.update(kit_tids)
-        if item["packSlug"] == "cat73_easyrpg_harbor_houses":
+        if item["packSlug"] in ("cat73_easyrpg_harbor_houses", "cat74_easyrpg_village_homes"):
             classic_house_tids.update(kit_tids)
         layer_home = "perCell" if (has_lo and has_up) else ("lower" if has_lo else "upper")
         kit_obj: dict[str, Any] = {
@@ -700,13 +700,13 @@ def bake_catalog100(*, write_waiver: bool = True, retire_legacy: bool = False) -
     if classic_house_tids:
         extra_groups.append({
             "id": "bd:classic-rpg-houses",
-            "name": "버들항 새 집 유형: 클래식 RPG 박공·반목조·통나무 가옥 (10종)",
+            "name": "버들항 새 집 유형: 클래식 RPG 박공·반목조·통나무 가옥 (20종)",
             "role": "building",
             "defaultLayer": "mixed",
             "layerHome": "perCell",
             "tileIds": sorted(classic_house_tids),
-            "description": "기존 버들항 가옥과 별도로 추가된 클래식 RPG(박공 기와·반목조·통나무·너와지붕) 2-Layer 새 집 타일 유형 10종 (3/4 관문 미통과 — 오너 면제).",
-            "placementRules": "새 집 유형 조립 키트(bd-bgen-m100-erpg-*) 또는 모듈러 집 타일로 배치한다.",
+            "description": "기존 버들항 가옥과 별도로 추가된 클래식 RPG(박공 기와·반목조·통나무·너와지붕·상점·예배당·길드) 2-Layer 새 집 타일 유형 20종 (3/4 관문 미통과 — 오너 면제).",
+            "placementRules": "새 집 유형 조립 키트(bd-bgen-m100-erpg-*) 또는 author_beodeul_town({roofs:'classic'}) 으로 배치한다.",
             "source": "bundled-default",
             "confidence": "high",
         })
