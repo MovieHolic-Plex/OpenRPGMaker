@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkDesktopAssets, highestReleaseTag, requiredDesktopAssets, requiredUpdateAssets } from "../scripts/lib/releaseAssets.mjs";
+import { checkDesktopAssets, highestReleaseTag, requiredDesktopAssets, requiredUpdateAssets, selectPublishedBaseline } from "../scripts/lib/releaseAssets.mjs";
 import { appVersionLabel, parseDescribe } from "../scripts/lib/appVersion.mjs";
 import { DEV_GROUP_TITLE, HIGHLIGHTS_TITLE, SECTION_TITLES, buildReleaseSections, bumpVersion, collectReleaseItems, decideReleaseKind, enrichReleaseItems, extractPrNumber, extractReleaseNotesFromPrBody, parseCommitSubject, pickHighlights, renderReleaseNotes } from "../scripts/lib/releaseNotes.mjs";
 import { changelogEntryFor, ghReleaseCreateArgs, gitAnnotateTagArgs, writeReleaseNotesFile } from "../scripts/lib/releaseFiles.mjs";
@@ -142,6 +142,30 @@ describe("releaseAssets", () => {
     it("그 전 판은 요구하지 않는다 — 옛 초안을 다시 채울 때 만들 수 없는 파일로 영영 걸리지 않게", () => {
       expect(requiredUpdateAssets("0.419.0")).toEqual([]);
       expect(checkDesktopAssets("0.419.0", requiredDesktopAssets("0.419.0").map((name) => ({ name, size: 1 }))).ok).toBe(true);
+    });
+  });
+  describe("selectPublishedBaseline", () => {
+    it("옛 초안이 더 높은 버전보다 늦게 발행돼도 sinceTag 는 최고 semver 를 유지한다 (2026-12-02 v0.514.0/v0.515.0)", () => {
+      const releases = [
+        { tag_name: "v0.515.0", draft: false, published_at: "2026-12-02T18:57:20Z" },
+        { tag_name: "v0.514.0", draft: false, published_at: "2026-12-02T19:02:59Z" },
+        { tag_name: "v0.516.0", draft: true, published_at: null },
+      ];
+      expect(selectPublishedBaseline(releases)).toEqual({
+        sinceTag: "v0.515.0",
+        lastPublishedAt: "2026-12-02T19:02:59Z",
+        tagPublishedAt: "2026-12-02T18:57:20Z",
+      });
+    });
+
+    it("초안·비버전 태그·published_at 누락 항목은 제외하고, 발행된 판이 없으면 null 을 돌려준다", () => {
+      expect(
+        selectPublishedBaseline([
+          { tag_name: "v0.516.0", draft: true, published_at: "2026-12-02T19:10:00Z" },
+          { tag_name: "nightly", draft: false, published_at: "2026-12-02T19:11:00Z" },
+          { tag_name: "v0.515.0", draft: false, published_at: null },
+        ]),
+      ).toBeNull();
     });
   });
 });
