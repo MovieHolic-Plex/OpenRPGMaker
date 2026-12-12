@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.629.0 — 2026-12-12
+
+### 주요 변경
+
+- **beodeul-city** — wire legacy project migration, water placement rules, scene dictionary & wiki docs for PR #5933 (#5934) (`1f598f0`)
+
+### 기능
+
+- **beodeul-city** — wire legacy project migration, water placement rules, scene dictionary & wiki docs for PR #5933 (#5934) (`1f598f0`)
+
 ## 0.628.0 — 2026-12-12
 
 ### 주요 변경
