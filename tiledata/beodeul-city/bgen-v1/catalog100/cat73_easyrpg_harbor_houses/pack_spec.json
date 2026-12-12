@@ -1,0 +1,1223 @@
+{
+  "schema": "oprn-modular-catalog100-pack/1",
+  "packSlug": "cat73_easyrpg_harbor_houses",
+  "title": "버들항 새 집 유형 · 클래식 RPG 박공·반목조·통나무 가옥 10종",
+  "newPartsCount": 51,
+  "typesCount": 10,
+  "unique2LayerTiles": 168,
+  "pvErrors": 0,
+  "overlapErrors": 0,
+  "buildings": [
+    {
+      "id": "c73_erpg_stone_gable_cottage",
+      "name": "클래식 가옥 · 석조 박공 민가",
+      "enName": "Classic Stone Gable Cottage",
+      "description": "둥글게 모서리를 다듬은 마름돌 담벽과 가로 물결 단이 뚜렷한 적갈색 골기와, 4칸 정면 박공 다락창과 꽃상자가 조화를 이루는 클래식 RPG 집 타일 유형 1층 석조 민가.",
+      "cat": "town",
+      "interior": [
+        "house"
+      ],
+      "tags": [
+        "클래식가옥",
+        "새집유형",
+        "classic-rpg-house",
+        "민가",
+        "돌집",
+        "석조민가",
+        "박공집",
+        "오두막",
+        "집",
+        "easyrpg",
+        "cottage",
+        "stone",
+        "house"
+      ],
+      "width": 6,
+      "height": 5,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "c73_red_roof3_l",
+          "mids": [
+            "c73_red_roof3_mA",
+            "c73_red_roof3_mB"
+          ],
+          "right": "c73_red_roof3_r"
+        },
+        {
+          "part": "c73_gable_red_plaster_4x2",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "c73_chimney_stone_1x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "c73_wall_stone1f_l",
+          "mids": [
+            "c73_wall_stone1f_mA",
+            "c73_wall_stone1f_mB"
+          ],
+          "right": "c73_wall_stone1f_r"
+        },
+        {
+          "part": "cavity_single_1x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c73_win_flower_lit_2w",
+          "x": 3,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 3,
+          "w": 1,
+          "h": 2,
+          "cavity": "cavity_single_1x2",
+          "doorClosed": "door_oak_single_f0",
+          "doorStrip": "door_oak_single_strip"
+        }
+      ],
+      "tier": "small",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 4,
+          "w": 1,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 1,
+          "dy": 5
+        }
+      ],
+      "dualCells": 12,
+      "pixelDiff": 0,
+      "preview": "previews/t01_c73_erpg_stone_gable_cottage.png"
+    },
+    {
+      "id": "c73_erpg_harbor_guild_inn",
+      "name": "클래식 가옥 · 반목조 박공 여관",
+      "enName": "Classic Half-Timber Gable Inn",
+      "description": "1층 베개형 적벽돌·화강암 기단과 2층 귀잡이 반목조 크림 회벽, 가로 물결 단 골기와 박공과 양피지 맥주잔 간판을 갖춘 클래식 RPG 집 타일 유형 2층 여관.",
+      "cat": "town",
+      "interior": [
+        "inn",
+        "tavern"
+      ],
+      "tags": [
+        "클래식가옥",
+        "새집유형",
+        "classic-rpg-house",
+        "여관",
+        "주막",
+        "숙소",
+        "반목조",
+        "2층여관",
+        "집",
+        "easyrpg",
+        "inn",
+        "tavern",
+        "lodging"
+      ],
+      "width": 8,
+      "height": 7,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "c73_red_roof3_l",
+          "mids": [
+            "c73_red_roof3_mA",
+            "c73_red_roof3_mB"
+          ],
+          "right": "c73_red_roof3_r"
+        },
+        {
+          "part": "c73_chimney_stone_1x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "c73_gable_red_plaster_4x3",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "c73_wall_plaster2f_l",
+          "mids": [
+            "c73_wall_plaster2f_mA",
+            "c73_wall_plaster2f_mB"
+          ],
+          "right": "c73_wall_plaster2f_r"
+        },
+        {
+          "part": "c73_win_single_lit_1w",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c73_win_shutter_lit_2w",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "c73_win_single_lit_1w",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "c73_wall_brick1f_l",
+          "mids": [
+            "c73_wall_brick1f_mA",
+            "c73_wall_brick1f_mB"
+          ],
+          "right": "c73_wall_brick1f_r"
+        },
+        {
+          "part": "c73_win_flower_lit_2w",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "c73_hood_timber_2w",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "c73_sign_inn_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "c73_win_single_lit_1w",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_arch_2x2",
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 3,
+          "dy": 6,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 4,
+          "dy": 7
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "preview": "previews/t02_c73_erpg_harbor_guild_inn.png"
+    },
+    {
+      "id": "c73_erpg_port_council_hall",
+      "name": "클래식 가옥 · 청회색 골기와 항무청",
+      "enName": "Harbor Slate Civic Council Hall",
+      "description": "따뜻한 차콜 비늘 단 청회색 골기와 지붕과 중앙 시계 박공, 정갈한 주간 흰 창틀과 베개형 마름돌 벽을 갖춘 클래식 RPG 집 타일 유형 항구 행정 회관.",
+      "cat": "civic",
+      "interior": [
+        "guild",
+        "study"
+      ],
+      "tags": [
+        "클래식가옥",
+        "새집유형",
+        "classic-rpg-house",
+        "항무청",
+        "시청",
+        "회관",
+        "관청",
+        "길드",
+        "시계탑",
+        "easyrpg",
+        "civic",
+        "hall",
+        "office",
+        "harbor"
+      ],
+      "width": 8,
+      "height": 7,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "c73_slate_roof3_l",
+          "mids": [
+            "c73_slate_roof3_mA",
+            "c73_slate_roof3_mB"
+          ],
+          "right": "c73_slate_roof3_r"
+        },
+        {
+          "part": "c73_chimney_stone_1x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "c73_gable_slate_clock_4x3",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "c73_wall_plaster2f_l",
+          "mids": [
+            "c73_wall_plaster2f_mA",
+            "c73_wall_plaster2f_mB"
+          ],
+          "right": "c73_wall_plaster2f_r"
+        },
+        {
+          "part": "c73_win_arch_civic_2w",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c73_win_arch_civic_2w",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "c73_wall_stone1f_l",
+          "mids": [
+            "c73_wall_stone1f_mA",
+            "c73_wall_stone1f_mB"
+          ],
+          "right": "c73_wall_stone1f_r"
+        },
+        {
+          "part": "c73_win_arch_civic_2w",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "c73_sign_guild_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "c73_win_single_lit_1w",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 3,
+          "dy": 6,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 4,
+          "dy": 7
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "preview": "previews/t03_c73_erpg_port_council_hall.png"
+    },
+    {
+      "id": "c73_erpg_log_carpenter_home",
+      "name": "클래식 가옥 · 통나무 목수 오두막",
+      "enName": "Classic Notched-Log Cabin",
+      "description": "원형 나이테(●)가 뚜렷한 맞물린 통나무 귀틀벽과 삼나무 너와 판자지붕, 석조 굴뚝과 장작더미를 갖춘 클래식 RPG 집 타일 유형 1층 통나무집.",
+      "cat": "town",
+      "interior": [
+        "house",
+        "carpentry"
+      ],
+      "tags": [
+        "클래식가옥",
+        "새집유형",
+        "classic-rpg-house",
+        "통나무집",
+        "오두막",
+        "민가",
+        "목수집",
+        "산장",
+        "장작",
+        "집",
+        "easyrpg",
+        "log",
+        "cabin",
+        "cottage"
+      ],
+      "width": 7,
+      "height": 5,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "c73_wood_roof3_l",
+          "mids": [
+            "c73_wood_roof3_mA",
+            "c73_wood_roof3_mB",
+            "c73_wood_roof3_mA"
+          ],
+          "right": "c73_wood_roof3_r"
+        },
+        {
+          "part": "c73_chimney_stone_1x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "c73_wall_log1f_l",
+          "mids": [
+            "c73_wall_log1f_mA",
+            "c73_wall_log1f_mB"
+          ],
+          "right": "c73_wall_log1f_r"
+        },
+        {
+          "part": "cavity_single_1x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c73_win_shutter_lit_2w",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "c73_addon_firewood_2x1",
+          "x": 4,
+          "y": 4
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 3,
+          "w": 1,
+          "h": 2,
+          "cavity": "cavity_single_1x2",
+          "doorClosed": "door_oak_single_f0",
+          "doorStrip": "door_oak_single_strip"
+        }
+      ],
+      "tier": "small",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 4,
+          "w": 1,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 1,
+          "dy": 5
+        }
+      ],
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "preview": "previews/t04_c73_erpg_log_carpenter_home.png"
+    },
+    {
+      "id": "c73_erpg_fisher_red_cottage",
+      "name": "클래식 가옥 · 어부의 반목조 민가",
+      "enName": "Harbor Fisherman Plaster Cottage",
+      "description": "귀잡이 참나무 버팀목과 매끈한 크림 회반죽 외벽, 가로 물결 단 적갈색 골기와와 생선 양피지 간판이 달린 클래식 RPG 집 타일 유형 1층 가옥.",
+      "cat": "harbour",
+      "interior": [
+        "fisher",
+        "house"
+      ],
+      "tags": [
+        "클래식가옥",
+        "새집유형",
+        "classic-rpg-house",
+        "어부집",
+        "민가",
+        "포구집",
+        "항구민가",
+        "반목조",
+        "집",
+        "easyrpg",
+        "fisherman",
+        "cottage",
+        "harbor"
+      ],
+      "width": 6,
+      "height": 5,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "c73_red_roof3_l",
+          "mids": [
+            "c73_red_roof3_mA",
+            "c73_red_roof3_mB"
+          ],
+          "right": "c73_red_roof3_r"
+        },
+        {
+          "part": "c73_chimney_stone_1x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "c73_wall_plaster1f_l",
+          "mids": [
+            "c73_wall_plaster1f_mA",
+            "c73_wall_plaster1f_mB"
+          ],
+          "right": "c73_wall_plaster1f_r"
+        },
+        {
+          "part": "cavity_single_1x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c73_sign_fish_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "c73_win_flower_lit_2w",
+          "x": 3,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 3,
+          "w": 1,
+          "h": 2,
+          "cavity": "cavity_single_1x2",
+          "doorClosed": "door_oak_single_f0",
+          "doorStrip": "door_oak_single_strip"
+        }
+      ],
+      "tier": "small",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 4,
+          "w": 1,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 1,
+          "dy": 5
+        }
+      ],
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "preview": "previews/t05_c73_erpg_fisher_red_cottage.png"
+    },
+    {
+      "id": "c73_erpg_crossgable_merchant_house",
+      "name": "클래식 가옥 · 교차박공 2층 상가주택",
+      "enName": "Cross-Gable Half-Timber 2F Townhouse",
+      "description": "주간 흰 창틀 덧문 유리창과 정면 교차박공 골기와 지붕, 1층 베개형 마름돌 벽을 갖춘 클래식 RPG 집 타일 유형 2층 반목조 타운하우스.",
+      "cat": "town",
+      "interior": [
+        "house",
+        "shop"
+      ],
+      "tags": [
+        "클래식가옥",
+        "새집유형",
+        "classic-rpg-house",
+        "2층집",
+        "타운하우스",
+        "상가주택",
+        "반목조",
+        "교차박공",
+        "민가",
+        "집",
+        "easyrpg",
+        "townhouse",
+        "2f",
+        "house"
+      ],
+      "width": 8,
+      "height": 7,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "c73_red_roof3_l",
+          "mids": [
+            "c73_red_roof3_mA",
+            "c73_red_roof3_mB"
+          ],
+          "right": "c73_red_roof3_r"
+        },
+        {
+          "part": "c73_chimney_stone_1x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "c73_gable_red_plaster_4x3",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "c73_wall_plaster2f_l",
+          "mids": [
+            "c73_wall_plaster2f_mA",
+            "c73_wall_plaster2f_mB"
+          ],
+          "right": "c73_wall_plaster2f_r"
+        },
+        {
+          "part": "c73_win_shutter_lit_2w",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c73_win_shutter_lit_2w",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "c73_wall_stone1f_l",
+          "mids": [
+            "c73_wall_stone1f_mA",
+            "c73_wall_stone1f_mB"
+          ],
+          "right": "c73_wall_stone1f_r"
+        },
+        {
+          "part": "c73_win_flower_lit_2w",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "c73_hood_timber_2w",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "c73_win_single_lit_1w",
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 4,
+          "dy": 6,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 5,
+          "dy": 7
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "preview": "previews/t06_c73_erpg_crossgable_merchant_house.png"
+    },
+    {
+      "id": "c73_erpg_quay_tavern",
+      "name": "클래식 가옥 · 부두 박공 선술집",
+      "enName": "Quayside Timber-Gable Alehouse",
+      "description": "가로 판자 단이 살아 있는 삼나무 너와 판자지붕과 따뜻한 목조 박공, 양피지 맥주잔 간판이 반기는 클래식 RPG 집 타일 유형 부두 선술집.",
+      "cat": "harbour",
+      "interior": [
+        "tavern"
+      ],
+      "tags": [
+        "클래식가옥",
+        "새집유형",
+        "classic-rpg-house",
+        "선술집",
+        "주점",
+        "주막",
+        "항구주점",
+        "술집",
+        "집",
+        "easyrpg",
+        "tavern",
+        "alehouse",
+        "pub",
+        "harbor"
+      ],
+      "width": 6,
+      "height": 5,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "c73_wood_roof3_l",
+          "mids": [
+            "c73_wood_roof3_mA",
+            "c73_wood_roof3_mB"
+          ],
+          "right": "c73_wood_roof3_r"
+        },
+        {
+          "part": "c73_gable_wood_plaster_4x2",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "c73_chimney_stone_1x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "c73_wall_plaster1f_l",
+          "mids": [
+            "c73_wall_plaster1f_mA",
+            "c73_wall_plaster1f_mB"
+          ],
+          "right": "c73_wall_plaster1f_r"
+        },
+        {
+          "part": "c73_win_single_lit_1w",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c73_sign_inn_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 3,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 3,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_arch_2x2",
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        }
+      ],
+      "tier": "small",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 3,
+          "dy": 4,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 4,
+          "dy": 5
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "preview": "previews/t07_c73_erpg_quay_tavern.png"
+    },
+    {
+      "id": "c73_erpg_harbor_warehouse_hall",
+      "name": "클래식 가옥 · 항구 도르래 보세창고",
+      "enName": "Harbor Slate Hoist Warehouse",
+      "description": "청회색 비늘 골기와 지붕과 돌출 캣헤드 들보·원형 도르래 박공, 2층 하역문과 베개형 마름돌 벽·오크통을 갖춘 클래식 RPG 집 타일 유형 보세창고.",
+      "cat": "harbour",
+      "interior": [
+        "storeroom",
+        "workshop"
+      ],
+      "tags": [
+        "클래식가옥",
+        "새집유형",
+        "classic-rpg-house",
+        "창고",
+        "보세창고",
+        "항구창고",
+        "상단",
+        "무역소",
+        "집",
+        "easyrpg",
+        "warehouse",
+        "harbor",
+        "storage"
+      ],
+      "width": 8,
+      "height": 7,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "c73_slate_roof3_l",
+          "mids": [
+            "c73_slate_roof3_mA",
+            "c73_slate_roof3_mB"
+          ],
+          "right": "c73_slate_roof3_r"
+        },
+        {
+          "part": "c73_gable_slate_hoist_4x2",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "c73_wall_plaster2f_l",
+          "mids": [
+            "c73_wall_plaster2f_mA",
+            "c73_wall_plaster2f_mB"
+          ],
+          "right": "c73_wall_plaster2f_r"
+        },
+        {
+          "part": "c73_win_single_lit_1w",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c73_win_loft_cargo_2w",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "c73_win_single_lit_1w",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "c73_wall_stone1f_l",
+          "mids": [
+            "c73_wall_stone1f_mA",
+            "c73_wall_stone1f_mB"
+          ],
+          "right": "c73_wall_stone1f_r"
+        },
+        {
+          "part": "c73_addon_barrels_2x1",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "c73_win_shutter_lit_2w",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 3,
+          "dy": 6,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 4,
+          "dy": 7
+        }
+      ],
+      "dualCells": 24,
+      "pixelDiff": 0,
+      "preview": "previews/t08_c73_erpg_harbor_warehouse_hall.png"
+    },
+    {
+      "id": "c73_erpg_village_bakery",
+      "name": "클래식 가옥 · 박공 화덕 빵집",
+      "enName": "Classic Gable Brick-Oven Bakery",
+      "description": "화덕 석조 굴뚝과 크림 회벽 박공, 빵 간판과 꽃상자 덧문창, 가로 물결 단 적갈색 골기와 지붕이 어우러진 클래식 RPG 집 타일 유형 마을 빵집.",
+      "cat": "town",
+      "interior": [
+        "bakery",
+        "shop"
+      ],
+      "tags": [
+        "클래식가옥",
+        "새집유형",
+        "classic-rpg-house",
+        "빵집",
+        "베이커리",
+        "상점",
+        "박공집",
+        "집",
+        "easyrpg",
+        "bakery",
+        "shop"
+      ],
+      "width": 7,
+      "height": 5,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "c73_red_roof3_l",
+          "mids": [
+            "c73_red_roof3_mA",
+            "c73_red_roof3_mB",
+            "c73_red_roof3_mA"
+          ],
+          "right": "c73_red_roof3_r"
+        },
+        {
+          "part": "c73_chimney_stone_1x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "c73_gable_red_plaster_4x2",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "c73_wall_brick1f_l",
+          "mids": [
+            "c73_wall_brick1f_mA",
+            "c73_wall_brick1f_mB"
+          ],
+          "right": "c73_wall_brick1f_r"
+        },
+        {
+          "part": "cavity_single_1x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c73_sign_bakery_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "c73_win_flower_lit_2w",
+          "x": 4,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 3,
+          "w": 1,
+          "h": 2,
+          "cavity": "cavity_single_1x2",
+          "doorClosed": "door_oak_single_f0",
+          "doorStrip": "door_oak_single_strip"
+        }
+      ],
+      "tier": "small",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 4,
+          "w": 1,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 1,
+          "dy": 5
+        }
+      ],
+      "dualCells": 14,
+      "pixelDiff": 0,
+      "preview": "previews/t09_c73_erpg_village_bakery.png"
+    },
+    {
+      "id": "c73_erpg_herbalist_chalet",
+      "name": "클래식 가옥 · 통나무 약초방",
+      "enName": "Classic Timber Herbalist House",
+      "description": "원형 나이테(●) 통나무 귀틀벽과 들쭉날쭉한 삼나무 너와 판자지붕, 약초 막자사발 간판과 꽃상자 창문이 어우러진 클래식 RPG 집 타일 유형 약초사 가옥.",
+      "cat": "town",
+      "interior": [
+        "apothecary",
+        "shop"
+      ],
+      "tags": [
+        "클래식가옥",
+        "새집유형",
+        "classic-rpg-house",
+        "약초방",
+        "약방",
+        "연금술",
+        "통나무집",
+        "상점",
+        "집",
+        "easyrpg",
+        "apothecary",
+        "herbalist",
+        "shop"
+      ],
+      "width": 7,
+      "height": 5,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 7,
+          "left": "c73_wood_roof3_l",
+          "mids": [
+            "c73_wood_roof3_mA",
+            "c73_wood_roof3_mB",
+            "c73_wood_roof3_mA"
+          ],
+          "right": "c73_wood_roof3_r"
+        },
+        {
+          "part": "c73_chimney_stone_1x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "c73_wall_log1f_l",
+          "mids": [
+            "c73_wall_log1f_mA",
+            "c73_wall_log1f_mB"
+          ],
+          "right": "c73_wall_log1f_r"
+        },
+        {
+          "part": "cavity_single_1x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c73_sign_herb_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "c73_win_flower_lit_2w",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "c73_win_single_lit_1w",
+          "x": 5,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 3,
+          "w": 1,
+          "h": 2,
+          "cavity": "cavity_single_1x2",
+          "doorClosed": "door_oak_single_f0",
+          "doorStrip": "door_oak_single_strip"
+        }
+      ],
+      "tier": "small",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 4,
+          "w": 1,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 1,
+          "dy": 5
+        }
+      ],
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "preview": "previews/t10_c73_erpg_herbalist_chalet.png"
+    }
+  ]
+}

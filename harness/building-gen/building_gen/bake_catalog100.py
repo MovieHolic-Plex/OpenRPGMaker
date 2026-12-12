@@ -367,6 +367,7 @@ def bake_catalog100(*, write_waiver: bool = True, retire_legacy: bool = False) -
 
     new_kits: list[dict[str, Any]] = []
     all_used_tids: set[int] = set()
+    classic_house_tids: set[int] = set()
     manifest_buildings: list[dict[str, Any]] = []
     naive_flat_cells = 0
 
@@ -552,6 +553,8 @@ def bake_catalog100(*, write_waiver: bool = True, retire_legacy: bool = False) -
             krows.append({"tiles": lo_r, "upperTiles": up_r})
 
         all_used_tids.update(kit_tids)
+        if item["packSlug"] == "cat73_easyrpg_harbor_houses":
+            classic_house_tids.update(kit_tids)
         layer_home = "perCell" if (has_lo and has_up) else ("lower" if has_lo else "upper")
         kit_obj: dict[str, Any] = {
             "id": kit_id,
@@ -680,7 +683,7 @@ def bake_catalog100(*, write_waiver: bool = True, retire_legacy: bool = False) -
                 }
         retired_json_path.write_text(json.dumps(r_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    # Upsert dedicated tileGroup for Catalog100
+    # Upsert dedicated tileGroup for Catalog100 + optional Classic RPG Houses tileGroup
     m100_group = {
         "id": "bd:building-gen-catalog100",
         "name": "버들항 2-Layer 모듈러 건축 카탈로그 100종",
@@ -688,15 +691,29 @@ def bake_catalog100(*, write_waiver: bool = True, retire_legacy: bool = False) -
         "defaultLayer": "mixed",
         "layerHome": "perCell",
         "tileIds": sorted(all_used_tids),
-        "description": "10개 테마 × 10종 = 100개 RPG 2-Layer 모듈러 건물 묶음 (3/4 관문 미통과 — 오너 면제).",
+        "description": "2-Layer 모듈러 건물 묶음 (3/4 관문 미통과 — 오너 면제).",
         "placementRules": "조립 키트(bd-bgen-m100-*) 단위로 배치한다.",
         "source": "bundled-default",
         "confidence": "high",
     }
+    extra_groups = [m100_group]
+    if classic_house_tids:
+        extra_groups.append({
+            "id": "bd:classic-rpg-houses",
+            "name": "버들항 새 집 유형: 클래식 RPG 박공·반목조·통나무 가옥 (10종)",
+            "role": "building",
+            "defaultLayer": "mixed",
+            "layerHome": "perCell",
+            "tileIds": sorted(classic_house_tids),
+            "description": "기존 버들항 가옥과 별도로 추가된 클래식 RPG(박공 기와·반목조·통나무·너와지붕) 2-Layer 새 집 타일 유형 10종 (3/4 관문 미통과 — 오너 면제).",
+            "placementRules": "새 집 유형 조립 키트(bd-bgen-m100-erpg-*) 또는 모듈러 집 타일로 배치한다.",
+            "source": "bundled-default",
+            "confidence": "high",
+        })
     ts["tileGroups"] = [
         g for g in ts.get("tileGroups", [])
-        if str(g.get("id", "")) != "bd:building-gen-catalog100"
-    ] + [m100_group]
+        if str(g.get("id", "")) not in ("bd:building-gen-catalog100", "bd:classic-rpg-houses")
+    ] + extra_groups
 
     out_sheet.save(png_path, optimize=True)
     if sh_path.is_file():

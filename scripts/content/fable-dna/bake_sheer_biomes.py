@@ -196,12 +196,32 @@ def main() -> None:
     ap.add_argument("--check", action="store_true", help="Validate all 19 sheer pieces")
     ap.add_argument("--dir", type=Path, required=True, help="Directory with sheer PNG pieces")
     ap.add_argument("--bake-biome", type=str, default="", help="Style key (e.g. sheer-gerudo) to bake into sheerArt.json biomes[key]")
+    ap.add_argument("--bake-root", action="store_true", help="Bake as root default 'sheer' in sheerArt.json while preserving biomes")
     ap.add_argument("--dev", action="store_true", help="Write dev sheerArt JSON to /tmp instead of src/project/relief/sheerArt.json")
     args = ap.parse_args()
 
     ok, loaded = check_sheer_dir(args.dir)
     if not ok:
         sys.exit(1)
+
+    if args.bake_root:
+        sys.path.insert(0, str(ROOT / "src" / "harnesses" / "_core"))
+        from object_gate import ObjectGateRefused, require_all  # noqa: E402
+
+        imgs = [(im, kind, f"sheer/{pid}") for pid, kind, _, im in loaded]
+        try:
+            require_all(imgs, context="bundle")
+        except ObjectGateRefused as e:
+            print(f"object-gate (bundle) refused root sheer:\n{e}")
+            sys.exit(2)
+        gate_label = "3/4 gate not passed — owner waiver (sheer)"
+        existing = json.loads(SHEER_ART_JSON.read_text(encoding="utf-8"))
+        biomes = dict(existing.get("biomes") or {})
+        root_table = build_biome_table("sheer", args.dir, loaded, gate_label)
+        root_table.pop("biome", None)
+        root_table["biomes"] = biomes
+        SHEER_ART_JSON.write_text(json.dumps(root_table, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        print(f"Baked root 'sheer' ({len(loaded)} pieces, preserved {len(biomes)} biomes) into {SHEER_ART_JSON.relative_to(ROOT)}")
 
     if args.bake_biome:
         if args.dev:

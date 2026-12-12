@@ -1,0 +1,580 @@
+{
+  "packId": "fable-dna-beodeul-harbor",
+  "title": "Beodeul P1/P3 Fable-DNA Willow, Harbor & Calm Ground Art Pack",
+  "gridSize": 16,
+  "palette": [
+    "#161224",
+    "#1e1930",
+    "#28223b",
+    "#1d3626",
+    "#2b4d31",
+    "#4b7338",
+    "#618c3c",
+    "#6e9944",
+    "#7aa34c",
+    "#94ba5a",
+    "#3b3646",
+    "#524c5c",
+    "#6e6672",
+    "#8c8288",
+    "#aba09e",
+    "#cbc0b6",
+    "#3a2929",
+    "#543b33",
+    "#704f3e",
+    "#8d674c",
+    "#ab835e",
+    "#c8a375",
+    "#e2c494",
+    "#23364d",
+    "#2f4e6e",
+    "#3f6b91",
+    "#588cb0",
+    "#82b3cc",
+    "#b5d8e6",
+    "#e6f4f7",
+    "#333846",
+    "#596273",
+    "#8c322b",
+    "#c4512d",
+    "#e88a32",
+    "#fad25a",
+    "#072663",
+    "#093989",
+    "#065298",
+    "#086bba",
+    "#2288d6",
+    "#5cb4ed",
+    "#b6e6fb"
+  ],
+  "pieces": [
+    {
+      "id": "bd-fable-harbor-water-4x4",
+      "name": "EasyRPG Sapphire Scalloped Harbor Water 4x4",
+      "widthTiles": 4,
+      "heightTiles": 4,
+      "kind": "ground",
+      "upperRows": [],
+      "solidRows": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "metrics": {
+        "w": 64,
+        "h": 64,
+        "opaque_px": 4096,
+        "opaque_pct": 100.0,
+        "pv": 0,
+        "av": 0,
+        "pure_black": 0,
+        "cols": 7,
+        "luma_mean": 68.2,
+        "luma_std": 30.7,
+        "dark_pct": 21.8,
+        "rb_flat": 28.9,
+        "adj_dl": 20.3,
+        "wrap_dl_x": 22.0,
+        "wrap_dl_y": 11.2
+      }
+    },
+    {
+      "id": "bd-fable-quay-plaza-4x4",
+      "name": "EasyRPG Pillowed Ashlar Cobble Plaza 4x4",
+      "widthTiles": 4,
+      "heightTiles": 4,
+      "kind": "ground",
+      "upperRows": [],
+      "solidRows": [],
+      "metrics": {
+        "w": 64,
+        "h": 64,
+        "opaque_px": 4096,
+        "opaque_pct": 100.0,
+        "pv": 0,
+        "av": 0,
+        "pure_black": 0,
+        "cols": 8,
+        "luma_mean": 150.1,
+        "luma_std": 32.0,
+        "dark_pct": 0.0,
+        "rb_flat": 32.5,
+        "adj_dl": 16.1,
+        "wrap_dl_x": 3.3,
+        "wrap_dl_y": 0.9
+      }
+    },
+    {
+      "id": "bd-fable-quay-wall-4x2",
+      "name": "EasyRPG Pillowed Castle Seawall 4x2",
+      "widthTiles": 4,
+      "heightTiles": 2,
+      "kind": "terrain",
+      "upperRows": [],
+      "solidRows": [
+        0,
+        1
+      ],
+      "metrics": {
+        "w": 64,
+        "h": 32,
+        "opaque_px": 2048,
+        "opaque_pct": 100.0,
+        "pv": 0,
+        "av": 0,
+        "pure_black": 0,
+        "cols": 19,
+        "luma_mean": 109.2,
+        "luma_std": 49.5,
+        "dark_pct": 6.6,
+        "rb_flat": 18.9,
+        "adj_dl": 14.9,
+        "wrap_dl_x": 0.7,
+        "wrap_dl_y": 24.3
+      }
+    },
+    {
+      "id": "bd-fable-willow-grand",
+      "name": "Beodeul Grand Weeping Willow 4x4",
+      "widthTiles": 4,
+      "heightTiles": 4,
+      "kind": "organic",
+      "upperRows": [
+        0,
+        1,
+        2
+      ],
+      "solidRows": [
+        3
+      ],
+      "metrics": {
+        "w": 64,
+        "h": 64,
+        "opaque_px": 2559,
+        "opaque_pct": 62.5,
+        "pv": 0,
+        "av": 0,
+        "pure_black": 0,
+        "cols": 14,
+        "luma_mean": 106.0,
+        "luma_std": 40.0,
+        "dark_pct": 0.7,
+        "rb_flat": 19.1,
+        "adj_dl": 29.0,
+        "wrap_dl_x": 0.0,
+        "wrap_dl_y": 0.0
+      }
+    },
+    {
+      "id": "bd-fable-willow-waterside",
+      "name": "Waterside Weeping Willow 3x3",
+      "widthTiles": 3,
+      "heightTiles": 3,
+      "kind": "organic",
+      "upperRows": [
+        0,
+        1
+      ],
+      "solidRows": [
+        2
+      ],
+      "metrics": {
+        "w": 48,
+        "h": 48,
+        "opaque_px": 1414,
+        "opaque_pct": 61.4,
+        "pv": 0,
+        "av": 0,
+        "pure_black": 0,
+        "cols": 14,
+        "luma_mean": 103.7,
+        "luma_std": 40.0,
+        "dark_pct": 1.1,
+        "rb_flat": 18.9,
+        "adj_dl": 27.9,
+        "wrap_dl_x": 0.0,
+        "wrap_dl_y": 0.0
+      }
+    },
+    {
+      "id": "bd-fable-oak-harbor",
+      "name": "EasyRPG 7-Bouquet Broadleaf Harbor Oak 3x4",
+      "widthTiles": 3,
+      "heightTiles": 4,
+      "kind": "organic",
+      "upperRows": [
+        0,
+        1,
+        2
+      ],
+      "solidRows": [
+        3
+      ],
+      "metrics": {
+        "w": 48,
+        "h": 64,
+        "opaque_px": 1824,
+        "opaque_pct": 59.4,
+        "pv": 0,
+        "av": 0,
+        "pure_black": 0,
+        "cols": 14,
+        "luma_mean": 100.4,
+        "luma_std": 39.5,
+        "dark_pct": 0.8,
+        "rb_flat": 21.1,
+        "adj_dl": 15.6,
+        "wrap_dl_x": 0.0,
+        "wrap_dl_y": 0.0
+      }
+    },
+    {
+      "id": "bd-fable-harbor-beacon",
+      "name": "Harbor Stone Lighthouse Brazier Beacon 2x4",
+      "widthTiles": 2,
+      "heightTiles": 4,
+      "kind": "structure",
+      "upperRows": [
+        0,
+        1,
+        2
+      ],
+      "solidRows": [
+        3
+      ],
+      "metrics": {
+        "w": 32,
+        "h": 64,
+        "opaque_px": 1168,
+        "opaque_pct": 57.0,
+        "pv": 0,
+        "av": 0,
+        "pure_black": 0,
+        "cols": 17,
+        "luma_mean": 117.1,
+        "luma_std": 49.4,
+        "dark_pct": 2.4,
+        "rb_flat": 25.5,
+        "adj_dl": 19.7,
+        "wrap_dl_x": 0.0,
+        "wrap_dl_y": 0.0
+      }
+    },
+    {
+      "id": "bd-fable-harbor-crane",
+      "name": "Medieval Timber Dockside Cargo Crane 3x4",
+      "widthTiles": 3,
+      "heightTiles": 4,
+      "kind": "structure",
+      "upperRows": [
+        0,
+        1
+      ],
+      "solidRows": [
+        2,
+        3
+      ],
+      "metrics": {
+        "w": 48,
+        "h": 64,
+        "opaque_px": 1449,
+        "opaque_pct": 47.2,
+        "pv": 0,
+        "av": 0,
+        "pure_black": 0,
+        "cols": 17,
+        "luma_mean": 108.9,
+        "luma_std": 51.1,
+        "dark_pct": 1.2,
+        "rb_flat": 9.5,
+        "adj_dl": 25.2,
+        "wrap_dl_x": 0.0,
+        "wrap_dl_y": 0.0
+      }
+    },
+    {
+      "id": "bd-fable-fish-stall",
+      "name": "Harbor Striped-Awning Fishmonger Stall 3x3",
+      "widthTiles": 3,
+      "heightTiles": 3,
+      "kind": "structure",
+      "upperRows": [
+        0
+      ],
+      "solidRows": [
+        1,
+        2
+      ],
+      "metrics": {
+        "w": 48,
+        "h": 48,
+        "opaque_px": 1605,
+        "opaque_pct": 69.7,
+        "pv": 0,
+        "av": 0,
+        "pure_black": 0,
+        "cols": 20,
+        "luma_mean": 126.5,
+        "luma_std": 52.8,
+        "dark_pct": 1.3,
+        "rb_flat": 19.6,
+        "adj_dl": 19.7,
+        "wrap_dl_x": 0.0,
+        "wrap_dl_y": 0.0
+      }
+    },
+    {
+      "id": "bd-fable-quay-cargo",
+      "name": "Mooring Bollard, Coiled Hawser & Quay Cargo 2x2",
+      "widthTiles": 2,
+      "heightTiles": 2,
+      "kind": "prop",
+      "upperRows": [],
+      "solidRows": [
+        0,
+        1
+      ],
+      "metrics": {
+        "w": 32,
+        "h": 32,
+        "opaque_px": 756,
+        "opaque_pct": 73.8,
+        "pv": 0,
+        "av": 0,
+        "pure_black": 0,
+        "cols": 13,
+        "luma_mean": 103.6,
+        "luma_std": 43.1,
+        "dark_pct": 1.5,
+        "rb_flat": 8.5,
+        "adj_dl": 25.7,
+        "wrap_dl_x": 0.0,
+        "wrap_dl_y": 0.0
+      }
+    },
+    {
+      "id": "bd-fable-harbor-fountain",
+      "name": "EasyRPG Pillowed-Stone 2-Tier Plaza Fountain 4x4",
+      "widthTiles": 4,
+      "heightTiles": 4,
+      "kind": "structure",
+      "upperRows": [
+        0
+      ],
+      "solidRows": [
+        1,
+        2,
+        3
+      ],
+      "metrics": {
+        "w": 64,
+        "h": 64,
+        "opaque_px": 2064,
+        "opaque_pct": 50.4,
+        "pv": 0,
+        "av": 0,
+        "pure_black": 0,
+        "cols": 16,
+        "luma_mean": 115.8,
+        "luma_std": 50.2,
+        "dark_pct": 3.1,
+        "rb_flat": 21.8,
+        "adj_dl": 26.4,
+        "wrap_dl_x": 0.0,
+        "wrap_dl_y": 0.0
+      }
+    },
+    {
+      "id": "bd-fable-plaza-curb-4x1",
+      "name": "EasyRPG Raised Dressed-Stone North Plaza Curb 4x1",
+      "widthTiles": 4,
+      "heightTiles": 1,
+      "kind": "terrain",
+      "upperRows": [],
+      "solidRows": [],
+      "metrics": {
+        "w": 64,
+        "h": 16,
+        "opaque_px": 1024,
+        "opaque_pct": 100.0,
+        "pv": 0,
+        "av": 0,
+        "pure_black": 0,
+        "cols": 13,
+        "luma_mean": 132.3,
+        "luma_std": 38.5,
+        "dark_pct": 0.0,
+        "rb_flat": 20.2,
+        "adj_dl": 13.4,
+        "wrap_dl_x": 1.9,
+        "wrap_dl_y": 25.1
+      }
+    },
+    {
+      "id": "bd-fable-boulevard-4x2",
+      "name": "EasyRPG Curbed Stone Terrace Boulevard 4x2",
+      "widthTiles": 4,
+      "heightTiles": 2,
+      "kind": "terrain",
+      "upperRows": [],
+      "solidRows": [],
+      "metrics": {
+        "w": 64,
+        "h": 32,
+        "opaque_px": 2048,
+        "opaque_pct": 100.0,
+        "pv": 0,
+        "av": 0,
+        "pure_black": 0,
+        "cols": 13,
+        "luma_mean": 136.1,
+        "luma_std": 40.6,
+        "dark_pct": 0.0,
+        "rb_flat": 19.5,
+        "adj_dl": 14.1,
+        "wrap_dl_x": 3.9,
+        "wrap_dl_y": 9.3
+      }
+    },
+    {
+      "id": "bd-fable-terrace-stairs",
+      "name": "EasyRPG Cut-Stone Terrace Staircase 2x2",
+      "widthTiles": 2,
+      "heightTiles": 2,
+      "kind": "terrain",
+      "upperRows": [],
+      "solidRows": [],
+      "metrics": {
+        "w": 32,
+        "h": 32,
+        "opaque_px": 1024,
+        "opaque_pct": 100.0,
+        "pv": 0,
+        "av": 0,
+        "pure_black": 0,
+        "cols": 7,
+        "luma_mean": 109.8,
+        "luma_std": 53.7,
+        "dark_pct": 14.1,
+        "rb_flat": 10.0,
+        "adj_dl": 13.0,
+        "wrap_dl_x": 11.1,
+        "wrap_dl_y": 90.2
+      }
+    },
+    {
+      "id": "bd-fable-harbor-pier",
+      "name": "EasyRPG Timber Jetty Pier with Knee Braces 3x4",
+      "widthTiles": 3,
+      "heightTiles": 4,
+      "kind": "structure",
+      "upperRows": [
+        0,
+        1,
+        2
+      ],
+      "solidRows": [
+        3
+      ],
+      "metrics": {
+        "w": 48,
+        "h": 64,
+        "opaque_px": 2504,
+        "opaque_pct": 81.5,
+        "pv": 0,
+        "av": 0,
+        "pure_black": 0,
+        "cols": 22,
+        "luma_mean": 115.7,
+        "luma_std": 52.4,
+        "dark_pct": 1.8,
+        "rb_flat": 6.6,
+        "adj_dl": 15.0,
+        "wrap_dl_x": 2.8,
+        "wrap_dl_y": 0.0
+      }
+    },
+    {
+      "id": "bd-fable-harbor-boat",
+      "name": "EasyRPG 3/4 Clinker Wooden Harbor Cutter 4x2",
+      "widthTiles": 4,
+      "heightTiles": 2,
+      "kind": "prop",
+      "upperRows": [],
+      "solidRows": [
+        0,
+        1
+      ],
+      "metrics": {
+        "w": 64,
+        "h": 32,
+        "opaque_px": 1123,
+        "opaque_pct": 54.8,
+        "pv": 0,
+        "av": 0,
+        "pure_black": 0,
+        "cols": 9,
+        "luma_mean": 112.9,
+        "luma_std": 44.9,
+        "dark_pct": 0.0,
+        "rb_flat": 10.0,
+        "adj_dl": 17.6,
+        "wrap_dl_x": 0.0,
+        "wrap_dl_y": 0.0
+      }
+    },
+    {
+      "id": "bd-fable-avenue-ns-2x2",
+      "name": "EasyRPG Curbed North-South Stone Avenue 2x2",
+      "widthTiles": 2,
+      "heightTiles": 2,
+      "kind": "terrain",
+      "upperRows": [],
+      "solidRows": [],
+      "metrics": {
+        "w": 32,
+        "h": 32,
+        "opaque_px": 1024,
+        "opaque_pct": 100.0,
+        "pv": 0,
+        "av": 0,
+        "pure_black": 0,
+        "cols": 13,
+        "luma_mean": 142.9,
+        "luma_std": 37.3,
+        "dark_pct": 0.0,
+        "rb_flat": 23.8,
+        "adj_dl": 28.1,
+        "wrap_dl_x": 5.3,
+        "wrap_dl_y": 1.3
+      }
+    },
+    {
+      "id": "bd-fable-avenue-junction-2x2",
+      "name": "EasyRPG Mitered Avenue Curb Junctions 2x2",
+      "widthTiles": 2,
+      "heightTiles": 2,
+      "kind": "terrain",
+      "upperRows": [],
+      "solidRows": [],
+      "metrics": {
+        "w": 32,
+        "h": 32,
+        "opaque_px": 1024,
+        "opaque_pct": 100.0,
+        "pv": 0,
+        "av": 0,
+        "pure_black": 0,
+        "cols": 12,
+        "luma_mean": 145.1,
+        "luma_std": 34.3,
+        "dark_pct": 0.0,
+        "rb_flat": 27.8,
+        "adj_dl": 17.8,
+        "wrap_dl_x": 1.9,
+        "wrap_dl_y": 4.5
+      }
+    }
+  ]
+}
