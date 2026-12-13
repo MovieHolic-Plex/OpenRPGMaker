@@ -21,20 +21,21 @@ description: >
 3. **Strict Palette Lock & Binary Alpha**
    - Every opaque pixel MUST match an exact RGB value from the target locked palette (`palettes/fable-city.json` by default) → **`palette_violations == 0`**.
    - Alpha MUST be strictly `0` or `255` → **`alpha_violations == 0`** (no semi-transparent anti-aliasing halos).
-4. **Pure 1-Pass Batch Throughput & Hard Worker Context Cap (STRICT — 2026-12-13)**
-   - **NEVER overload a single worker with 50–191 sprites or a 2,000+ line monolithic script** (context fatigue degrades later sprites into flat 0° profiles or skewed isometric boxes). Enforce strict per-worker ceilings:
-     - **Vehicles & S/M Buildings (`≥4×2`)**: **2–4 unique chassis (max 4–6 sprites) per Carbon Medium worker** (color/flip variants derived programmatically from clean parameterized chassis modules, never hand-pasted 50× in one file).
+4. **Context Hard-Cap v3 — Small One-Shot Isolated Batches + 4-Object Isolated VQA (STRICT — `2026-12-13`)**
+   - **NEVER overload a single worker with 8–10+ sprites or a 1,500–2,000+ line monolithic script** (empirical 100-object audits showed packing 10 sprites per script degrades late/complex sprites into 2px flat elevations, 0° profiles, or pixel soup). Enforce strict per-worker ceilings:
+     - **Standard Props & Furniture (`≤32×48`)**: **max 3–4 sprites per fresh worker** (concise `gen.py`, ~400–600 lines).
+     - **Large / Complex Hero Sprites (`≥48×48`)**: **max 1–2 sprites per fresh worker**.
+     - **Vehicles (`≥4×2`)**: **2–4 unique chassis per Carbon Medium worker** (color/flip variants derived programmatically from clean parameterized chassis modules, never hand-pasted 50× in one file).
      - **Modular Part Kits (`building-gen`, street stalls/pojangmacha)**: **1 kit (8–16 parts) per worker**.
-     - **Small Props (`≤3×3`)**: **max 10–12 sprites per worker**.
-   - Workers read 2–3 gold-standard reference PNGs (`references/`) + any old sprites to replace **before** writing code, then write **one** clean Python(Pillow) generator script, validate `palette_violations == 0` & `alpha_violations == 0` programmatically, save `1×` and `4×` (NEAREST) PNGs, and **stop immediately** (no per-sprite multi-pass image inspection loop).
-   - The coordinator then runs `object-gen-v2 verify` + `object-gen-v2 sheet` to visually inspect sprites on 4× contact sheets and selectively rerolls only sprites with genuine visual flaws.
+   - **One-Shot Worker Disposal:** Each worker reads `harness-data/object-gate/view34-pairs.png` (8 real WRONG/RIGHT pairs) + 2–3 relevant gold-standard reference PNGs (`references/`) + the locked palette **before** writing code, writes **one** clean Python(Pillow) generator script, validates `palette_violations == 0` & `alpha_violations == 0` programmatically, saves `1×` and `4×` (NEAREST) PNGs, and **stops immediately** (never reuse a worker session across multiple batches or multi-pass polish loops).
+   - **Isolated 4-Object VQA & Fresh Redraw:** Render 2×2 ruler contact sheets (**max 4 sprites per sheet**) and judge each sheet in a fresh isolated VQA context (e.g. `gemini-4-hydrogen`, `medium`) against `view34-pairs.png`. For any FAIL, spawn a brand-new blank-slate worker (**1–2 sprites max**, never reading the broken script) and accept only after Before/After A/B verification passes.
 
 ## Worker Brief Template
 
 Give each Carbon Medium (`thought_level: medium`) worker:
-1. **Strict 1-Pass Directive:** One Python script, zero post-output `read_file` or v2 polish, zero repository edits outside the designated scratch directory.
-2. **References:** 2–3 relevant anchors from `references/` (matching category: outdoor, indoor, vehicle, building) + locked palette path (`palettes/fable-city.json`).
-3. **Per-Sprite Micro-Spec (5–6 items):**
+1. **Strict One-Shot Context Hard-Cap:** 1–4 sprites max (`≤32×48`: 3–4; `≥48×48`: 1–2), one concise Python script, zero post-output polish loops, zero session reuse across batches, zero repository edits outside the designated batch directory.
+2. **References:** `harness-data/object-gate/view34-pairs.png` + 2–3 relevant anchors from `references/` (matching category: outdoor, indoor, vehicle, building) + locked palette path (`palettes/fable-city.json`).
+3. **Per-Sprite Micro-Spec (1–4 items):**
    - `id`, exact pixel dimensions (`16×16`, `32×16`, `16×32`, `32×32`, `48×32`, `32×64`, etc. — always multiples of 16).
    - Specific architectural/material details (top plane, props on top, front face texture, legs/plinth, contact shadow) so the sprite reads unmistakably at 1×.
 

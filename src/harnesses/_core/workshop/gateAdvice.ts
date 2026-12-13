@@ -1,7 +1,7 @@
 // src/harnesses/_core/workshop/gateAdvice.ts
 /**
- * 공방 후보의 3/4 관문(object-gate) **조언** — 다 그린 후보마다 관문과 같은 지시문(rules.ts OBJECT_GATE_RUBRIC)·같은 기준 그림
- * (view34-pairs·view34-guide)·같은 측정 글(facts.ts)로 판정자 한 번을 부르고, 관문 규칙(decideObjectGate)으로 pass/refer/fail 을 낸다.
+ * 공방 후보의 3/4 관문(object-gate) **조언** — 다 그린 후보마다 관문과 같은 지시문(rules.ts OBJECT_GATE_RUBRIC)·같은 실제 기준 그림
+ * (view34-pairs)·같은 측정 글(facts.ts)로 판정자 한 번을 부르고, 관문 규칙(decideObjectGate)으로 pass/refer/fail 을 낸다.
  *
  * 효력: 없음. 공방 굽기는 이 게임에만 들어가므로 막지 않고 후보 카드에 배지로 보인다(사용자 결정 2026-10-21).
  * 판정자는 사용자 AI 계정 1표이고 보정된 프로필이 아니다 — 번들·공용·스토어 출구는 여전히 영수증(object-gate review)만 본다.
@@ -15,7 +15,6 @@ import { columnScan, widthProfile } from "@/harnesses/object-gate/node/facts";
 import { extractJsonObject, renderGrid } from "./grid";
 import type { GateAdvice, Grid, Palette, RgbaImage, WorkshopEnv, WorkshopItem } from "./types";
 
-const GUIDE = "assets/harnesses/object-gate/view34-guide.png";
 const PAIRS = "assets/harnesses/object-gate/view34-pairs.png";
 const DIGITS = ["111101101101111", "010110010010111", "111001111100111", "111001111001111", "101101111001001", "111100111001111", "111100111101111", "111001001001001", "111101111101111", "111101111001111"];
 
@@ -89,12 +88,12 @@ export async function gateAdviceMessages(item: WorkshopItem, grid: Grid, palette
   const facts = { width: candidate.width, height: candidate.height, data: new Uint8Array(candidate.data.buffer, candidate.data.byteOffset, candidate.data.byteLength) };
   const image = (url: string): ContentPart => ({ type: "image_url", image_url: { url, detail: "high" } });
   const text = `Object name: ${item.title}\nKind: ${kind} — ${OBJECT_GATE_KINDS[kind]?.meaning ?? "other"}\n`
-    + "Image 1 = the candidate magnified 10x with source row numbers on the left.\nImage 2 = REAL reference pairs (red frame = WRONG drawing, green frame = RIGHT drawing, same objects).\nImage 3 = the fixed synthetic GUIDE (green = right, red = wrong).\n\n"
+    + "Image 1 = the candidate magnified 10x with source row numbers on the left.\nImage 2 = REAL reference pairs (red frame = WRONG drawing, green frame = RIGHT drawing, same objects).\n\n"
     + `${columnScan(facts)}\n\n${widthProfile(facts)}`;
-  const [pairs, guide] = await Promise.all([refUrl(env, PAIRS), refUrl(env, GUIDE)]);
+  const pairs = await refUrl(env, PAIRS);
   return [
     { role: "system", content: `${OBJECT_GATE_RUBRIC}\n\n${OBJECT_GATE_OUTPUT_FORMAT}` },
-    { role: "user", content: [{ type: "text", text }, image(env.encodePng(magnifyWithRuler(candidate))), image(pairs), image(guide)] },
+    { role: "user", content: [{ type: "text", text }, image(env.encodePng(magnifyWithRuler(candidate))), image(pairs)] },
   ];
 }
 
