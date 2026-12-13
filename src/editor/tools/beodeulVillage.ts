@@ -47,7 +47,7 @@ import { activeKitLook, activeTilesetLook, hasActiveTilesetLookResolver, lookHas
 import { dressBeodeulWaterLife, fallBridgeCells, hangBeodeulWaterfalls, layBeodeulWaterSurface, stoneBeodeulFords } from "./beodeulWater";
 import { standKitPictures } from "@/project/standKit";
 import { kitBaseTile } from "@/project/houseSetTiles";
-import { projectTilesetLook } from "@/project/tilesetLook";
+import { projectTilesetLook, resolvePerMapTilesetLook, withTilesetLookView } from "@/project/tilesetLook";
 import { houseSetTableFor } from "@/assets/houseSets";
 import { tilesetLookReliefStyle } from "@/assets/tilesetLooks";
 import { tilesetStand, tilesetStandTableFor } from "@/assets/tilesetStands";
@@ -247,6 +247,8 @@ export interface BeodeulVillageOptions {
   water?: string;
   /** 지붕 팔레트(river·coast 만). 생략하면 seed 로. */
   roofs?: string;
+  /** 맵별 바이옴 프리셋 이름(meadow·steppe·mosswood·autumn·birch·highland·coast·frontier·terra·brickrow). */
+  biome?: string;
   /** 살림집 상한(앵커 제외) — 「집 3~5채」 작은 마을. */
   houseLimit?: number;
   /** 마을 둘레 성벽(버들항 성벽 꼬리 28,544~). 평지로 짓고, 길이 성벽을 지나는 곳은 성문루(가로 성벽)·쪽문 터널(세로 성벽)이 된다. 눈·사막 마을은 눈 덮인 성벽·사암 성벽. */
@@ -568,10 +570,23 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
   if (options.woods !== undefined && options.woods !== "" && !(BEODEUL_VILLAGE_WOODS as readonly string[]).includes(options.woods)) throw new ToolError(`woods 는 ${BEODEUL_VILLAGE_WOODS.join("·")} 중 하나다(받은 값: ${options.woods}).`, { code: "invalid-args" });
   const denseWoods = options.woods === "dense";
   // 타일셋에 적힌 겉모습 → 이 도구 실행이 시작할 때 정해 둔 것(activeTilesetLook — 형제 게임을 피해 고른 것 포함, 같은 실행이 앞서 다른 버들항 맵을 지었어도 같다) → 열쇠로 고른 것.
+  // 단, biome 이 명시되었거나 이미 이 프로젝트 안에 다른 버들항 마을이 지어져 있으면 이 맵만의 tilesetLook 을 따로 골라 마을마다 땅·물·숲이 똑같아지지 않게 한다.
   const lookTileset = draft.tilesets[TS_ID];
-  const gameLook = lookTileset?.look
+  const baseGameLook = lookTileset?.look
     ?? (lookTileset ? activeTilesetLook(lookTileset) : undefined)
     ?? (hasActiveTilesetLookResolver() ? undefined : projectTilesetLook(draft, TS_ID, activeKitLook()));
+  const otherAuthoredCount = Object.values(draft.maps).filter((m) => m.id !== mapId && m.tilesetId === TS_ID && m.upperTiles.some((t) => t >= 0)).length;
+  const perMapLook = (options.biome && options.biome.trim()) || (otherAuthoredCount > 0 && Boolean(baseGameLook))
+    ? resolvePerMapTilesetLook(draft, TS_ID, {
+      mapId,
+      biome: options.biome,
+      seedKey: `${activeKitLook() ?? "beodeul-village"}|${mapId}|${theme}|${seed}`,
+    })
+    : undefined;
+  if (perMapLook && draft.maps[mapId]) {
+    draft.maps[mapId]!.tilesetLook = perMapLook;
+  }
+  const gameLook = draft.maps[mapId]?.tilesetLook ?? baseGameLook;
   // 숲 생김새: 요청이 숲속 빈터(dense)·산골을 정했으면 그대로 — 아니면 그 게임의 생김새(둘레 숲 벽·작은 덩이와 빈터·가로수 줄). 없으면 예전 그대로(둥근 숲 덩이 몇).
   const woodsLook = denseWoods ? undefined : gameLook?.woods;
   const plazaLook: PlazaLook | undefined = theme === "river" || theme === "coast"
@@ -604,11 +619,16 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
   const houseCap = ground.pavedCore && walls && Number.isFinite(houseLimit) ? houseLimit * 2 : houseLimit;
   const townWork = ground.pavedCore && walls ? { work: [...pick("walled-market", "sack-pile"), "bd-prop-goods_pile", "bd-obj-barrel-closed", "bd-obj-crate-closed", "bd-prop-crate_apple", "bd-prop-veg_cart", "bd-obj-crate-sack"] } : {};
   const spec0: ThemeSpec = ground.pavedCore && walls ? { ...base, ...townWork } : ground.earthRoads ? { ...base, road: { mat: SAND_PATH }, plaza: { mat: SAND_PATH } } : form === "scatter" && "mat" in base.road ? { ...base, road: { mat: SAND_PATH } } : base;
-  // 숲 구성(겉모습 stand — assets/tilesetStands.ts, 2026-11-13 «숲이 같은 도장의 반복»): 그 게임의 섞인 수종으로 나무·덤불 목록을 바꾼다.
-  // 주 수종 킷은 네 번, 곁 수종 킷은 두 번, 강조 나무(고목·꽃나무·큰 나무) 킷은 한 번씩 넣어 «주 수종 많이 · 곁 수종 섞어 · 강조 드물게» 로 뽑힌다.
+  // 숲 구성(겉모습 stand — assets/tilesetStands.ts, 2026-11-13 «숲이 같은 도장의 반복»): 그 게임·맵의 통일 화풍 숲 구성(tex_beodeul_stands) 안에서
+  // 주 수종 4배 · 조화 곁 수종 2배 · 강조 나무 1배로만 섞는다(세대·화풍이 다른 bd-v5/v6/v8/fable 나무를 혼입하지 않는다).
   // 활엽 나무 자리(강가·포구 마을, 침엽·혼효를 청하지 않은 마을)에만 — 겉모습에 stand 가 없는 게임은 예전 목록 그대로다.
   const stand = (theme === "river" || theme === "coast") && forestType === "broadleaf" && spec0.trees === LEAF_TREES ? tilesetStand(TS_ID, gameLook?.stand) : undefined;
-  const standTrees = stand ? [...(stand.kits.dominant ?? []).flatMap((k) => [k, k, k, k]), ...(stand.kits.companion ?? []).flatMap((k) => [k, k]), ...(stand.kits.accent ?? [])] : [];
+  const standLoud = new Set(stand?.loud ?? []);
+  const standTrees = stand ? [
+    ...(stand.kits.dominant ?? []).filter((k) => !standLoud.has(k)).flatMap((k) => [k, k, k, k]),
+    ...(stand.kits.companion ?? []).filter((k) => !standLoud.has(k)).flatMap((k) => [k, k]),
+    ...(stand.kits.accent ?? []).filter((k) => !standLoud.has(k) && k !== "bd-tree-bdd36e"),
+  ] : [];
   const specBase: ThemeSpec = stand && standTrees.length ? { ...spec0, trees: standTrees, shrubs: [...(stand.kits.shrub ?? LEAF_SHRUBS)] }
     : spec0.trees !== LEAF_TREES || forestType === "broadleaf" ? spec0
     : forestType === "conifer" ? { ...spec0, trees: CONIFER_TREES, shrubs: CONIFER_SHRUBS }
@@ -643,6 +663,7 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
     : specBase;
   const fenced = "mat" in base.base; // 울타리 조각(숲 계열)은 풀밭 마을에만
   const ts: TilesetDef = draft.tilesets[TS_ID]!;
+  const lookTs: TilesetDef = withTilesetLookView(ts, gameLook);
   const map0 = draft.maps[mapId]!;
   // 같은 mapId 로 다시 지을 때 옛 높이를 지운다 — 높이를 아는 stamp_object 가 시공 도중 옛 relief 를 보고 키트를 거절하지 않게(새 relief 는 12c 에서 싣는다)
   delete map0.relief;
@@ -4615,7 +4636,7 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
       return mask;
     };
     // 자연 물(강·바다): 물가 둑과 깊이 띠 — 2층 덧그림이라 1층 물의 물결이 비치고 통행·«물인가» 검사는 그대로다(beodeulWater.ts)
-    if (naturalWater) layBeodeulWaterSurface(m, ts, { seed, wet: (n) => occ[n] === WATERC || occ[n] === KEEP, open: (c) => (occ[c] === WATERC || occ[c] === KEEP) && m.lowerTiles[c] === fullWater && layerTileAt(m, 2, c) < 0 });
+    if (naturalWater) layBeodeulWaterSurface(m, lookTs, { seed, wet: (n) => occ[n] === WATERC || occ[n] === KEEP, open: (c) => (occ[c] === WATERC || occ[c] === KEEP) && m.lowerTiles[c] === fullWater && layerTileAt(m, 2, c) < 0 });
     // 설원 얼음 못: 눈 둑 / 늪: 물은 이끼 둑, 이끼 늪 칸은 진흙 둑 — 칸 모양 네모 가장자리를 둥글게
     if (theme === "snow" && pondCells.length) {
       const pond = new Set(pondCells);
@@ -4759,7 +4780,7 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
       m0.relief = { ...rel, levels: Array.from(lv), ramps: ramps.slice(), style: tilesetLookReliefStyle(TS_ID, gameLook, RELIEF_STYLE[theme]) };
       invalidateReliefSlopes(m0.relief);
       // 강이 단을 넘는 자리의 폭포(절벽면 그림 + 물마루·용소) — beodeulWater.ts
-      if (naturalWater) hangBeodeulWaterfalls(m0, ts, (c) => occ[c] === WATERC || occ[c] === KEEP);
+      if (naturalWater) hangBeodeulWaterfalls(m0, lookTs, (c) => occ[c] === WATERC || occ[c] === KEEP);
       // 계단 칸 그림(2026-10-30 「경사로를 전부 계단으로 — 버들항 칩셋 계단 조각」): 남북으로 오르는 계단 칸의 1층을 칩셋 돌계단 조각 화소 그대로 —
       // 폭 1·2 계단은 왕도 선착 계단 윗칸(bd-capital-quay-steps-w/-e 0줄, 양옆 볼돌 — 아랫칸은 물이 비쳐 안 쓴다)을 세로로 되풀이(폭 2 = 서·동 한 줄씩),
       // 폭 3 이상은 bd-mpart-stairs 가운데 세 열(왼끝 1열·가운데 2열·오른끝 3열), 아래부터 조각 아랫줄·윗줄을 번갈아(단 1 = 두 칸, 단 2 = 세 칸). *-steps 양식은 계단을 비탈 높이로 잇고 그 칸의 1층 타일을 그대로 그린다.

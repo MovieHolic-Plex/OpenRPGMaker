@@ -7,6 +7,7 @@ import { ensureUploadedTilesetTextures } from "@/assets/uploadedTilesets";
 import type Phaser from "phaser";
 import { prepareReliefRead, reliefGroundFromImage, reliefTilesetImage } from "./reliefGroundSurface";
 import { hasRelief } from "@/project/relief/walk";
+import { effectiveTilesetForMap } from "@/project/tilesetLook";
 import { getLoadedPhaser } from "@/app/phaserRuntime";
 import { readCanvasSurroundColor, watchCanvasSurroundColor } from "@/editor/canvasSurround";
 import {
@@ -3013,7 +3014,7 @@ export class EditScene extends PhaserRuntime.Scene {
   private tilesetForMap(mapId: MapId) {
     const project = store.getCurrent();
     const map = project.maps[mapId];
-    return map ? project.tilesets[map.tilesetId] : undefined;
+    return effectiveTilesetForMap(project, map);
   }
 
   private getTilePaintEngine(): TilePaintEngine {

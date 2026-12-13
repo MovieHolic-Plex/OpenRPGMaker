@@ -27,6 +27,7 @@ import {
 } from "@/editor/tilesetImage";
 import { tileBackingTile } from "@/editor/tileLayerPolicy";
 import { passageMarkForTile } from "@/project/tilesetPassage";
+import { effectiveTilesetForMap } from "@/project/tilesetLook";
 import {
   MAP_BACKGROUND_LAYER_DEPTH,
   OVERLAY_LAYER_DEPTH_OFFSET,
@@ -346,7 +347,7 @@ export function renderTiles<
   tileWindows.delete(host);
   resetCullableTiles(host);
   const map = scene.map;
-  const tileset = store.getCurrent().tilesets[map.tilesetId];
+  const tileset = effectiveTilesetForMap(store.getCurrent(), map);
   if (!tileset) {
     clearEventSprites(scene);
     return;
@@ -538,7 +539,7 @@ function tileLayerSignature<TImage extends RenderedTileImage, TSprite extends Re
 ): TileLayerSignature {
   const project = store.getCurrent();
   const map = scene.map;
-  const tileset = project.tilesets[map.tilesetId];
+  const tileset = effectiveTilesetForMap(project, map);
   const session = scene.session;
   return {
     map,
@@ -1475,6 +1476,6 @@ function commonEventHasContent(commands: readonly Command[]): boolean {
 export function applyMapOverrides(scene: PlaySceneContext): void {
   if (!scene.session.mapOverrides[scene.getMapId()]) return;
   invalidateTilePassabilityComponents(scene.map);
-  applyRuntimeMapOverrides(scene.map, scene.session, standGroundCoverTile(store.getCurrent().tilesets[scene.map.tilesetId]));
+  applyRuntimeMapOverrides(scene.map, scene.session, standGroundCoverTile(effectiveTilesetForMap(store.getCurrent(), scene.map)));
   bumpMapTileContentRevision(scene);
 }

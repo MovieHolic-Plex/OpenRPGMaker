@@ -2,6 +2,7 @@ import { activeTileGrafts } from "@/assets/tileGrafts";
 import { resolveAssetResourceUrl } from "@/assets/generatedAssetResourceResolver";
 import { getTool } from "@/editor/tools/toolRegistry";
 import { cropExtraLayers, EXTRA_LAYER_KEYS, type ExtraLayerFields } from "@/project/mapLayers";
+import { effectiveTilesetForMap } from "@/project/tilesetLook";
 import type { GameMap, Project, TilesetDef, UploadedAsset } from "@/project/types";
 
 /** Execution-time, bounded visual evidence. No live project references or command bodies. */
@@ -161,13 +162,13 @@ function capture(project: Project, name: string, args: Record<string, any>, data
       const ox = Math.max(0, Math.min(map.width - width, Math.floor(x - (centered ? width / 2 : 1))));
       const oy = Math.max(0, Math.min(map.height - height, Math.floor(y - (centered ? height / 2 : 1))));
       const cut = (tiles: number[]) => Array.from({ length: width * height }, (_, i) => tiles[(oy + Math.floor(i / width)) * map.width + ox + i % width] ?? -1);
-      const source = project.tilesets[map.tilesetId];
+      const source = effectiveTilesetForMap(project, map);
       if (source) {
         const snapshot = captureTileset(source);
         const tileset = snapshot.tileset;
         const graftAssets = snapshot.chars <= 1_100_000 ? captureGraftAssets(project, tileset, 1_100_000 - snapshot.chars) : null;
         if (graftAssets) {
-          const cropped: GameMap = { id: map.id, name: map.name, width, height, tileSize: map.tileSize, tilesetId: map.tilesetId, lowerTiles: cut(map.lowerTiles), upperTiles: cut(map.upperTiles), ...cropAuxiliary(map, ox, oy, width, height), events: map.events.filter(e => e.x >= ox && e.y >= oy && e.x < ox + width && e.y < oy + height).slice(0, 40).map(e => ({ id: e.id, name: e.name, x: e.x - ox, y: e.y - oy, trigger: e.trigger, commands: [] })) };
+          const cropped: GameMap = { id: map.id, name: map.name, width, height, tileSize: map.tileSize, tilesetId: map.tilesetId, ...(map.tilesetLook ? { tilesetLook: map.tilesetLook } : {}), lowerTiles: cut(map.lowerTiles), upperTiles: cut(map.upperTiles), ...cropAuxiliary(map, ox, oy, width, height), events: map.events.filter(e => e.x >= ox && e.y >= oy && e.x < ox + width && e.y < oy + height).slice(0, 40).map(e => ({ id: e.id, name: e.name, x: e.x - ox, y: e.y - oy, trigger: e.trigger, commands: [] })) };
           const visual: ActivityVisual = { kind: "map", title: map.name, caption: `영역 (${ox}, ${oy}) · ${width}×${height} · 이벤트는 위치 표시`, phase, target: `map:${mapId}:${ox},${oy}`, map: cropped, tileset, ...asset(project, tileset.image.type === "uploaded" ? tileset.image.id : undefined), ...(Object.keys(graftAssets).length ? { graftAssets } : {}), origin: { x: ox, y: oy } };
           // Account the cached immutable metadata without reserializing its full
           // atlas-sized arrays for every tiny crop. This is exact JSON length.

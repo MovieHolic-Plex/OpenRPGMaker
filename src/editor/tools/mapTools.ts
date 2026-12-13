@@ -2759,14 +2759,18 @@ const setMapProperties: ToolDefinition = {
       changed.push(`기후=${climate.mode}`);
     }
     if (args.clearTilesetLook === true) {
+      delete map.tilesetLook;
       const ts = draft.tilesets[map.tilesetId];
       if (ts?.look) {
-        const nextTs = Object.isFrozen(ts) ? structuredClone(ts) : ts;
-        delete nextTs.look;
-        if (Object.isFrozen(draft.tilesets)) draft.tilesets = { ...draft.tilesets, [map.tilesetId]: nextTs };
-        else draft.tilesets[map.tilesetId] = nextTs;
-        changed.push("타일셋 겉모습=기본");
+        const otherMaps = Object.values(draft.maps).filter((m) => m.id !== map.id && m.tilesetId === map.tilesetId);
+        if (otherMaps.length === 0) {
+          const nextTs = Object.isFrozen(ts) ? structuredClone(ts) : ts;
+          delete nextTs.look;
+          if (Object.isFrozen(draft.tilesets)) draft.tilesets = { ...draft.tilesets, [map.tilesetId]: nextTs };
+          else draft.tilesets[map.tilesetId] = nextTs;
+        }
       }
+      changed.push("타일셋 겉모습=기본");
     } else if (args.tilesetLook && typeof args.tilesetLook === "object" && !Array.isArray(args.tilesetLook)) {
       const rawLook = args.tilesetLook as Record<string, unknown>;
       const rawTs = draft.tilesets[map.tilesetId];
@@ -2777,7 +2781,7 @@ const setMapProperties: ToolDefinition = {
       const nextTs = Object.isFrozen(rawTs) ? structuredClone(rawTs) : rawTs;
       const baseLook: TilesetLook = typeof rawLook.seed === "string" && rawLook.seed.trim()
         ? (chooseTilesetLook(table, rawLook.seed.trim()) ?? { textureKey: table.texture })
-        : { ...(nextTs.look ?? { textureKey: table.texture }), textureKey: table.texture };
+        : { ...(map.tilesetLook ?? nextTs.look ?? { textureKey: table.texture }), textureKey: table.texture };
       for (const part of TILESET_LOOK_PARTS) {
         const v = rawLook[part];
         if (v === undefined) continue;
@@ -2798,9 +2802,13 @@ const setMapProperties: ToolDefinition = {
       if (stands && (baseLook.stand || baseLook.meadow || baseLook.grain)) baseLook.standKey = stands.texture;
       const waters = tilesetWaterTableFor(table.tilesetId);
       if (waters && baseLook.water) baseLook.waterKey = waters.texture;
-      nextTs.look = baseLook;
-      if (Object.isFrozen(draft.tilesets)) draft.tilesets = { ...draft.tilesets, [map.tilesetId]: nextTs };
-      else draft.tilesets[map.tilesetId] = nextTs;
+      map.tilesetLook = baseLook;
+      const otherMaps = Object.values(draft.maps).filter((m) => m.id !== map.id && m.tilesetId === map.tilesetId);
+      if (otherMaps.length === 0 || !nextTs.look) {
+        nextTs.look = baseLook;
+        if (Object.isFrozen(draft.tilesets)) draft.tilesets = { ...draft.tilesets, [map.tilesetId]: nextTs };
+        else draft.tilesets[map.tilesetId] = nextTs;
+      }
       const summaryParts = TILESET_LOOK_PARTS.filter((p) => baseLook[p]).map((p) => `${p}=${baseLook[p]}`);
       changed.push(`겉모습(${summaryParts.join(",") || "기본"})`);
     }
