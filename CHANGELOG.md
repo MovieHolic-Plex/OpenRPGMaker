@@ -6,6 +6,21 @@
 
 <!-- releases -->
 
+## 0.645.0 — 2026-12-13
+
+### 주요 변경
+
+- **object-gen-v2,object-gate** — upgrade to v3 context hard-cap, remove synthetic view34-guide, expand view34-pairs to 8 real pairs (#5955) (`fac8554`)
+- **ai** — resolve latest Codex client version dynamically so gpt-6.3-astra and future models refresh & run (#5954) (`1b78576`)
+
+### 기능
+
+- **object-gen-v2,object-gate** — upgrade to v3 context hard-cap, remove synthetic view34-guide, expand view34-pairs to 8 real pairs (#5955) (`fac8554`)
+
+### 수정
+
+- **ai** — resolve latest Codex client version dynamically so gpt-6.3-astra and future models refresh & run (#5954) (`1b78576`)
+
 ## 0.644.0 — 2026-12-13
 
 ### 주요 변경
