@@ -22,18 +22,13 @@ from pathlib import Path
 
 from PIL import Image
 
-REPO_ROOT = Path("/home/main/.t3/worktrees/OpenRPGMaker/t3-ebddb79b-1cf492a9db981dab")
+REPO_ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(REPO_ROOT / "harness" / "object-gen-v2"))
 
 from objectgen_v2.palette import load_palette, verify_sprite  # noqa: E402
 
 PALETTE_PATH = REPO_ROOT / "harness" / "object-gen-v2" / "palettes" / "fable-city.json"
-OUT_DIR = Path(
-    "/home/main/.t3/userdata/providers/antigravity/"
-    "1215d1df389046c18c14329ef8e6783cda7be00ee4378020db0a7caae29fa63b/"
-    "antigravity-acp/brain/c68b3411-c74f-4228-9fc4-72252a106bff/"
-    "scratch/pilot_type_c/after"
-)
+OUT_DIR = Path(sys.argv[1]) if (__name__ == "__main__" and len(sys.argv) > 1) else (REPO_ROOT / ".cache" / "ogv2-mc-base-vehicles" / "preview")
 
 RGBA = tuple[int, int, int, int]
 
