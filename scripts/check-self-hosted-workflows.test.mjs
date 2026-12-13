@@ -10,14 +10,16 @@ const sameRepo = "github.event.pull_request.head.repo.full_name == github.reposi
 const forkCheck = `github.event_name != 'pull_request' || ${sameRepo}`;
 const safeExpression = "${{ " + `${targetCheck} && (${forkCheck}) && fromJSON('${labels}') || 'ubuntu-latest' }}`;
 
-const fastRunner = safeExpression.replace(labels, labels.replace('"mdc2"', '"mdc2","mdc2-fast"'));
+const fastRunner = safeExpression
+  .replace(labels, labels.replace('"mdc2"', '"mdc2","mdc2-fast"'))
+  .replace("&& fromJSON", "&& vars.CI_MDC2 != 'off' && fromJSON");
 const heavyRunner = fastRunner.replace("mdc2-fast", "mdc2-heavy");
 const ciFastRunner = safeExpression
   .replace(labels, labels.replace('"mdc2"', '"mdc2","mdc2-ci-fast"'))
   .replace("&& fromJSON", "&& vars.CI_MDC2 != 'off' && fromJSON");
 const ciChunkRunner = safeExpression
   .replace(labels, labels.replace('"mdc2"', '"mdc2","mdc2-ci"'))
-  .replace("&& fromJSON", "&& matrix.mdc2 && fromJSON");
+  .replace("&& fromJSON", "&& vars.CI_MDC2 != 'off' && matrix.mdc2 && fromJSON");
 const workflowSource = (name) => readFileSync(new URL(`../.github/workflows/${name}.yml`, import.meta.url), "utf8");
 
 test("heavy Linux CI runs on GitHub-hosted runners while ci-fast and related-tests share guarded mdc2 lanes", () => {
