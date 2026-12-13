@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.642.0 — 2026-12-13
+
+### 주요 변경
+
+- **beodeul-city** — add 3-layer outdoor prop variant system (variantScope, 7-role pools & 10-tile diversity) (#5948) (`a0b5b33`)
+
+### 기능
+
+- **beodeul-city** — add 3-layer outdoor prop variant system (variantScope, 7-role pools & 10-tile diversity) (#5948) (`a0b5b33`)
+
 ## 0.641.0 — 2026-12-13
 
 ### 주요 변경
