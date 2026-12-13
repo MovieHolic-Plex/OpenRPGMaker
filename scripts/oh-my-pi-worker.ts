@@ -6,6 +6,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from "node:ht
 import { requestPiRender, requestPiOpeningGeneration, resolvePiRender } from "./lib/piRenderBroker.ts";
 import { requestPiCheckpoint, resolvePiCheckpoint } from "./lib/piCheckpointBroker.ts";
 import { completeProvider } from "./lib/ohMyPiPiAiRuntime.ts";
+import { noteCodexClientVersion } from "./lib/codexClientVersion.ts";
 import { fetchProviderUsage } from "./lib/providerUsageRuntime.ts";
 import { generateProviderImage } from "./lib/ohMyPiImageRuntime.ts";
 import { generateCodexImage } from "./lib/codexImageRuntime.ts";
@@ -170,6 +171,7 @@ const server = createServer(async (req, res) => {
     const url = new URL(req.url ?? "/", "http://127.0.0.1");
     if (req.method === "POST" && url.pathname === "/complete") {
       const body = await readJsonBody(req);
+      if (typeof body.codexClientVersion === "string") noteCodexClientVersion(body.codexClientVersion);
       const provider = typeof body.provider === "string" ? body.provider : "openai-codex";
       const payload = body.body && typeof body.body === "object" ? body.body as Record<string, unknown> : body;
       const apiKey = typeof body.apiKey === "string" ? body.apiKey : undefined;
@@ -227,11 +229,13 @@ const server = createServer(async (req, res) => {
         apiKey?: string;
         providerApiKeys?: Record<string, string | undefined>;
         codexApiKey?: string;
+        codexClientVersion?: string;
         compatEndpoints?: Record<string, never>;
         request?: PiAgentRequest;
         heavy?: Record<string, string>;
         heavyRaw?: Record<string, unknown>;
       };
+      if (typeof body.codexClientVersion === "string") noteCodexClientVersion(body.codexClientVersion);
       timer.mark("json");
       registerOpenAiCompatEndpoints(body.compatEndpoints);
       const sentRequest = body.request;

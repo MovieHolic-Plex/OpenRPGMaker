@@ -494,7 +494,7 @@ export function renderAiThreeProviders(options: AiThreeProvidersOptions): AiThre
             click: () => {
               if (live.status !== "loading") void refreshLiveModels(family, { force: true });
               if (options.via === "local-cli") {
-                void checkSingleProviderHealth(family).finally(() => { if (!disposed) paint(); });
+                void checkSingleProviderHealth(family, { liveHealth: false }).finally(() => { if (!disposed) paint(); });
               }
             },
           },

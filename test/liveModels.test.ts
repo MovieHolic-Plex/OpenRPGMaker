@@ -20,6 +20,7 @@ import {
   CODEX_VERSION_CACHE_TTL_MS,
   OPRN_CODEX_CLIENT_VERSION,
   getCodexClientVersion,
+  noteCodexClientVersion,
   resetCodexClientVersionCacheForTests,
   resolveCodexClientVersion,
 } from "../scripts/lib/codexClientVersion.ts";
@@ -217,6 +218,10 @@ describe("동반 서비스의 목록 조회(liveModelList)", () => {
     // alpha 태그나 하위 버전은 채택하지 않는다.
     npmVersion = "0.181.0-alpha.1";
     expect(await resolveCodexClientVersion({ fresh: true, fetchImpl: registryFetchImpl, now: () => 2_000 })).toBe("0.180.0");
+    // 워커 핸드오프(noteCodexClientVersion)는 디스크 캐시 없이도 즉시 메모리에 더 높은 안정 버전을 반영한다.
+    expect(noteCodexClientVersion("0.182.0")).toBe("0.182.0");
+    expect(getCodexClientVersion()).toBe("0.182.0");
+    expect(noteCodexClientVersion("0.175.0")).toBe("0.182.0");
     expect(OPRN_CODEX_CLIENT_VERSION).toBe("0.177.4");
   });
 });

@@ -1,6 +1,6 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 
 /**
  * Codex 백엔드는 요청 헤더 `version` 및 쿼리 `client_version`으로 모델 목록과 호출 허용 범위를 거른다.
@@ -100,10 +100,26 @@ function readCachedDiskVersion(now: number): { version?: string; fetchedAt?: num
 function writeCachedDiskVersion(version: string, fetchedAt: number): void {
   const cachePath = defaultCachePath();
   if (!cachePath) return;
+  const dir = dirname(cachePath);
+  const tmpPath = join(dir, `.${basename(cachePath)}.${process.pid}.${Date.now()}.${Math.random().toString(16).slice(2, 10)}.tmp`);
   try {
-    mkdirSync(dirname(cachePath), { recursive: true });
-    writeFileSync(cachePath, `${JSON.stringify({ version, fetchedAt })}\n`, { encoding: "utf8", mode: 0o600 });
-  } catch { /* 디스크 저장 실패는 무시하고 메모리 값으로 계속 간다 */ }
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(tmpPath, `${JSON.stringify({ version, fetchedAt })}\n`, { encoding: "utf8", mode: 0o600 });
+    renameSync(tmpPath, cachePath);
+  } catch {
+    try { rmSync(tmpPath, { force: true }); } catch { /* 임시 파일 정리 실패는 무시 */ }
+    /* 디스크 저장 실패는 무시하고 메모리·프로세스 간 전달 값으로 계속 간다 */
+  }
+}
+
+/**
+ * 호스트 프로세스가 해소한 최신 Codex 클라이언트 버전을 현재 프로세스(추론 워커) 메모리에 즉시 반영한다.
+ * 디스크 캐시 쓰기가 실패하거나 15초 폴링 주기 전이어도 요청 직전에 최신 `version` 헤더가 보장된다.
+ */
+export function noteCodexClientVersion(version: unknown): string {
+  const next = maxCodexVersion(OPRN_CODEX_CLIENT_VERSION, memoryVersion, version);
+  memoryVersion = next;
+  return next;
 }
 
 /**
