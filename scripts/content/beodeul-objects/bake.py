@@ -51,6 +51,20 @@ FAMILY_KO = {"water": "물가", "entrance": "입구", "story": "이야기 물건
 OPEN = {k: True for k in ("up", "down", "left", "right")}
 SHUT = {k: False for k in ("up", "down", "left", "right")}
 GATE_NOTE = "3/4 관문 미통과 — 오너 면제 그림."
+SCATTER_VARIANT_BASES = frozenset({
+    "bd-prop-crate_apple",
+    "bd-prop-fish_barrel",
+    "bd-prop-veg_cart",
+    "bd-prop-laundry_rack",
+    "bd-pick-riverside-mill-haystack",
+    "bd-out-woodpile",
+    "bd-prop-door_pots",
+    "bd-prop-flowerbox_long",
+    "bd-prop-flowerbed",
+    "bd-pick-wheat-roman-road-scarecrow",
+    "bd-prop-sandwich_board",
+    "bd-prop-goods_pile",
+})
 
 
 def load():
@@ -115,6 +129,9 @@ def kit_of(it, rows, base=None):
     if base is not None:   # 변형: 원본 킷의 태그(쓰임·장소)도 단다 — 원본을 찾는 태그 검색이 변형도 찾는다. 빈 땅 채우기에는 흩지 않는다(«주제 소품»).
         ai["tags"] += [t for t in base.get("ai", {}).get("tags", []) if t not in ai["tags"] and t not in ("prop", "물체")]
         ai["variantOf"] = base["id"]
+        if base["id"] in SCATTER_VARIANT_BASES:
+            ai["variantScope"] = "site"
+            base.setdefault("ai", {})["variantScope"] = "site"
     ai["themes"] = it["themes"]
     ai["description"] = f"{it['desc']} ({it['en']}) — " + ("바닥 그림, 밟고 지나간다." if flat else f"서 있는 기물, 막힌 칸 {blocked}{rest}.") \
         + (f" 「{base.get('name', base['id'])}」({base['id']}) 과 같은 종류의 다른 그림(같은 칸 크기·같은 막힌 칸)." if base is not None else "") + f" {GATE_NOTE}"
