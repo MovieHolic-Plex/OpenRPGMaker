@@ -22260,6 +22260,82 @@
       },
       "mo2k-c19-truck-wingbody-s": {
         "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 윙바디 트럭: FAIL_A 앵커와 같은 박스 측면 (2026-12-13)"
+      },
+      "mc-kr-pojangmacha-stall": {
+        "reason": "WAVE 2 통짜 포장마차 퇴역 → building-gen-v2 2-Layer 조립형 mc-poj2-stall-4x3 로 대체 (2026-12-13)",
+        "replacedBy": "mc-poj2-stall-4x3"
+      },
+      "mc-prop-kr-pojangmacha-tent": {
+        "reason": "WAVE 2 통짜 포장마차 퇴역 → building-gen-v2 2-Layer 조립형 mc-poj2-cart-3x3 로 대체 (2026-12-13)",
+        "replacedBy": "mc-poj2-cart-3x3"
+      },
+      "mc-prop-kr-bungeoppang-cart": {
+        "reason": "WAVE 2 통짜 붕어빵 수레 퇴역 → building-gen-v2 2-Layer 조립형 mc-poj2-bungeoppang-3x3 로 대체 (2026-12-13)",
+        "replacedBy": "mc-poj2-bungeoppang-3x3"
+      },
+      "mo2k-c06-pocha-orange-tent": {
+        "reason": "WAVE 2 통짜 포장마차 천막 퇴역 → building-gen-v2 2-Layer 조립형 mc-poj2-stall-4x3 로 대체 (2026-12-13)",
+        "replacedBy": "mc-poj2-stall-4x3"
+      },
+      "mo2k-c20-pojangmacha-cart": {
+        "reason": "WAVE 2 통짜 포장마차 리어카 퇴역 → building-gen-v2 2-Layer 조립형 mc-poj2-ramen-yatai-4x3 로 대체 (2026-12-13)",
+        "replacedBy": "mc-poj2-ramen-yatai-4x3"
+      },
+      "mo2k-c20-nightmarket-stl": {
+        "reason": "WAVE 2 통짜 야시장 먹거리 매대 퇴역 → building-gen-v2 2-Layer 조립형 mc-poj2-ualley-8x5 로 대체 (2026-12-13)",
+        "replacedBy": "mc-poj2-ualley-8x5"
+      },
+      "mo2k-c20-winter-hotchoco": {
+        "reason": "WAVE 2 통짜 겨울 붕어빵 리어카 퇴역 → building-gen-v2 2-Layer 조립형 mc-poj2-bungeoppang-3x3 로 대체 (2026-12-13)",
+        "replacedBy": "mc-poj2-bungeoppang-3x3"
+      },
+      "mc-poj-roof-l": {
+        "reason": "구형 v1 대각처마 포장마차 파츠 퇴역 → 수직처마 2-Layer mc-poj2-roof-l 로 대체 (2026-12-13)",
+        "replacedBy": "mc-poj2-roof-l"
+      },
+      "mc-poj-roof-mA": {
+        "reason": "구형 v1 대각처마 포장마차 파츠 퇴역 → 수직처마 2-Layer mc-poj2-roof-mA 로 대체 (2026-12-13)",
+        "replacedBy": "mc-poj2-roof-mA"
+      },
+      "mc-poj-roof-mB": {
+        "reason": "구형 v1 대각처마 포장마차 파츠 퇴역 → 수직처마 2-Layer mc-poj2-roof-mB 로 대체 (2026-12-13)",
+        "replacedBy": "mc-poj2-roof-mB"
+      },
+      "mc-poj-roof-r": {
+        "reason": "구형 v1 대각처마 포장마차 파츠 퇴역 → 수직처마 2-Layer mc-poj2-roof-r 로 대체 (2026-12-13)",
+        "replacedBy": "mc-poj2-roof-r"
+      },
+      "mc-poj-bay-l": {
+        "reason": "구형 v1 포장마차 파츠 퇴역 → 2-Layer mc-poj2-bay-l 로 대체 (2026-12-13)",
+        "replacedBy": "mc-poj2-bay-l"
+      },
+      "mc-poj-bay-odeng": {
+        "reason": "구형 v1 일체형 어묵 매대 퇴역 → 2-Layer 상층 mc-poj2-ov-odeng 로 대체 (2026-12-13)",
+        "replacedBy": "mc-poj2-ov-odeng"
+      },
+      "mc-poj-bay-grill": {
+        "reason": "구형 v1 일체형 철판 매대 퇴역 → 2-Layer 상층 mc-poj2-ov-grill 로 대체 (2026-12-13)",
+        "replacedBy": "mc-poj2-ov-grill"
+      },
+      "mc-poj-bay-curtain": {
+        "reason": "구형 v1 일체형 비닐창 매대 퇴역 → 2-Layer 상층 mc-poj2-ov-curtain 로 대체 (2026-12-13)",
+        "replacedBy": "mc-poj2-ov-curtain"
+      },
+      "mc-poj-bay-r": {
+        "reason": "구형 v1 포장마차 파츠 퇴역 → 2-Layer mc-poj2-bay-r 로 대체 (2026-12-13)",
+        "replacedBy": "mc-poj2-bay-r"
+      },
+      "mc-poj-cart-3x3": {
+        "reason": "구형 v1 대각처마 3×3 포장마차 퇴역 → 수직처마 2-Layer mc-poj2-cart-3x3 로 대체 (2026-12-13)",
+        "replacedBy": "mc-poj2-cart-3x3"
+      },
+      "mc-poj-stall-4x3": {
+        "reason": "구형 v1 대각처마 4×3 포장마차 퇴역 → 수직처마 2-Layer mc-poj2-stall-4x3 로 대체 (2026-12-13)",
+        "replacedBy": "mc-poj2-stall-4x3"
+      },
+      "mc-poj-row-6x3": {
+        "reason": "구형 v1 대각처마 6×3 포장마차 퇴역 → 수직처마 2-Layer mc-poj2-row-6x3 로 대체 (2026-12-13)",
+        "replacedBy": "mc-poj2-row-6x3"
       }
     },
     "monster_coast": {
