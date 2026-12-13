@@ -12,7 +12,7 @@ import type { ImageDelivery } from "../../src/ai/imageDelivery.ts";
 import { convertUserContent, hasImagePart, ImageTransportError } from "./ohMyPiUserContent.ts";
 import { antigravityToolEnumPayload } from "./ohMyPiToolEnums.ts";
 import { applyLegacyEnvAliases } from "./oprnEnv.mjs";
-import { codexVersionFetch, OPRN_CODEX_CLIENT_VERSION } from "./codexClientVersion.ts";
+import { codexVersionFetch, getCodexClientVersion } from "./codexClientVersion.ts";
 import { isOpenAiCompatProviderId } from "../../src/ai/openAiCompat.ts";
 import { isParallelWrapperToolName, makeUnpackedCallId, unpackParallelToolUses } from "../../src/ai/parallelToolCallUnpack.ts";
 import { assertSafeOpenAiCompatUrl, explainOpenAiCompatRunError, guardedOpenAiCompatFetch, shapeOpenAiCompatCall } from "./openAiCompatModel.ts";
@@ -293,7 +293,7 @@ export async function completeProvider(
   }
   const message = await completeSimple(shaped.model as never, context as never, {
     ...(apiKey ? { apiKey } : {}),
-    ...(provider === "openai-codex" ? { transport: "sse" as const, headers: { version: OPRN_CODEX_CLIENT_VERSION } } : {}),
+    ...(provider === "openai-codex" ? { transport: "sse" as const, headers: { version: getCodexClientVersion() } } : {}),
     fetch: provider === "openai-codex" ? codexVersionFetch(options?.fetch ?? fetch)
       : isOpenAiCompatProviderId(provider) ? guardedOpenAiCompatFetch(options?.fetch ?? fetch) : options?.fetch,
     signal: options?.signal,

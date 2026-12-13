@@ -8,6 +8,7 @@ process.env.OPRN_OH_MY_PI_AUTH_PATH = join(dir, "auth.json");
 delete process.env.OPRN_OH_MY_PI_TEST_STUB;
 
 const { assistantToOpenAI, completeProvider } = await import("../scripts/lib/ohMyPiPiAiRuntime.ts");
+const { getCodexClientVersion, OPRN_CODEX_CLIENT_VERSION } = await import("../scripts/lib/codexClientVersion.ts");
 const { generateProviderImage } = await import("../scripts/lib/ohMyPiImageRuntime.ts");
 const {
   publicProviderStatus,
@@ -66,7 +67,8 @@ describe("pi-ai complete (real @earendil-works/pi-ai + mock fetch)", () => {
 
     expect(urls.some((url) => /chatgpt\.com|openai\.com/.test(url))).toBe(true);
     expect(auths.some((header) => header.includes("codex-access-on-wire"))).toBe(true);
-    expect(versions.some((v) => v === "0.170.0")).toBe(true);
+    expect(versions.some((v) => v === getCodexClientVersion())).toBe(true);
+    expect(OPRN_CODEX_CLIENT_VERSION).toMatch(/^0\.17[7-9]\.|^0\.1[8-9]\d\.|^[1-9]\d*\./u);
   });
 
   test("Google Antigravity 직접 OAuth 는 계정 보호를 위해 상태·로그인·완성·이미지 모두 차단된다", async () => {

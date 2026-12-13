@@ -4,7 +4,7 @@
 // 사용자가 가장 자주 쓰는 3대장(GPT · Claude · Gemini)을 첫 화면에서 바로 선택·연결·전환하고,
 // 모델과 생각 깊이까지 한 자리에서 바꿀 수 있게 한다.
 // OpenRouter · OpenAI 호환 서버 · 기타 제공자는 아래 접힌 「계정 추가」/「다른 방법으로 연결」에 남긴다.
-import { ASSISTANT_CHATGPT_EFFORT, ASSISTANT_CHATGPT_MODEL } from "@/ai/chatgptDefault";
+import { ASSISTANT_CHATGPT_EFFORT, ASSISTANT_CHATGPT_MODEL, isLegacyTerraModel } from "@/ai/chatgptDefault";
 import { ChatGptCompanionResponseError, connectOpenAiCompatEndpoint } from "@/ai/chatgptOAuthClient";
 import { ASSISTANT_CLAUDE_EFFORT, ASSISTANT_CLAUDE_MODEL } from "@/ai/claudeDefault";
 import { KEY_ROUTES } from "@/ai/keyRoutes";
@@ -457,7 +457,13 @@ export function renderAiThreeProviders(options: AiThreeProvidersOptions): AiThre
     });
   }
 
-  function buildModelListNote(family: LiveModelFamily, live: ReturnType<typeof getLiveModelState>, extra: number): HTMLElement {
+  function buildModelListNote(
+    family: LiveModelFamily,
+    live: ReturnType<typeof getLiveModelState>,
+    extra: number,
+    options: { readonly via?: ResolvedFamilyState["via"]; readonly cliModelsCount?: number } = {},
+  ): HTMLElement {
+    const hasCliModels = options.via === "local-cli" && (options.cliModelsCount ?? 0) > 0;
     const textSpans: HTMLElement[] = live.status === "loading"
       ? [el("span", { text: "서버에서 모델 목록을 받는 중… " })]
       : live.status === "ok"
@@ -469,7 +475,9 @@ export function renderAiThreeProviders(options: AiThreeProvidersOptions): AiThre
         : live.status === "failed"
           ? [
             el("span", { text: `${live.message ?? "모델 목록을 받지 못했어요."} ` }),
-            el("span", { text: `${live.models.length ? "마지막으로 받은 목록을 쓰고 있어요." : "기본 목록을 쓰고 있어요."} ` }),
+            el("span", {
+              text: `${live.models.length ? "마지막으로 받은 목록을 쓰고 있어요." : hasCliModels ? "로컬 CLI 목록을 쓰고 있어요." : "기본 목록을 쓰고 있어요."} `,
+            }),
           ]
           : [];
     return el("p", {
@@ -482,7 +490,14 @@ export function renderAiThreeProviders(options: AiThreeProvidersOptions): AiThre
           attrs: { type: "button" },
           text: live.status === "loading" ? "받는 중…" : "목록 새로고침",
           dataset: { testid: `ai-provider-models-refresh-${family}` },
-          on: { click: () => { if (live.status !== "loading") void refreshLiveModels(family, { force: true }); } },
+          on: {
+            click: () => {
+              if (live.status !== "loading") void refreshLiveModels(family, { force: true });
+              if (options.via === "local-cli") {
+                void checkSingleProviderHealth(family).finally(() => { if (!disposed) paint(); });
+              }
+            },
+          },
         }),
       ],
     });
@@ -575,7 +590,13 @@ export function renderAiThreeProviders(options: AiThreeProvidersOptions): AiThre
         void ensureLiveModels(liveFamily);
       }
       const liveState = liveFamily ? getLiveModelState(liveFamily) : null;
-      const modelOptions = mergeModelOptions(meta.models, liveState?.models);
+      const cliModels = state.via === "local-cli"
+        ? (state.health.cli?.models ?? [])
+          .filter((entry) => !isLegacyTerraModel(entry.id))
+          .map((entry) => ({ id: entry.id, label: entry.label }))
+        : [];
+      const combinedLive = cliModels.length ? [...(liveState?.models ?? []), ...cliModels] : liveState?.models;
+      const modelOptions = mergeModelOptions(meta.models, combinedLive);
       const modelSelect = el("select", {
         class: "ai-config-select",
         attrs: { "aria-label": `${meta.label} 모델` },
@@ -621,7 +642,7 @@ export function renderAiThreeProviders(options: AiThreeProvidersOptions): AiThre
             el("div", { class: "ai-three-effort", attrs: { role: "group", "aria-label": "생각 깊이" }, children: effortButtons }),
           ] }),
         ] }),
-        ...(liveFamily && liveState ? [buildModelListNote(liveFamily, liveState, modelOptions.filter((entry) => entry.live).length)] : []),
+        ...(liveFamily && liveState ? [buildModelListNote(liveFamily, liveState, modelOptions.filter((entry) => entry.live).length, { via: state.via, cliModelsCount: cliModels.length })] : []),
         el("p", { class: "ai-config-help ai-three-note", text: meta.note }),
       );
     } else {

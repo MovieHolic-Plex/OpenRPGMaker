@@ -81,7 +81,7 @@ import { coerceToolArgs } from "../../src/ai/piAgent/argCoerce.ts";
 import { ArgShapeError, refusalLoopRefusal, refusalSignature, repairToolArgs, repeatedRefusalHint, repeatedShapeHint, shapeErrorSignature, shapeLoopRefusal, wrongTypeFieldHint } from "../../src/ai/piAgent/argRepair.ts";
 import type { RoleModel } from "../../src/ai/modelRoles.ts";
 import { resolveOhMyPiModel } from "./ohMyPiModel.ts";
-import { codexVersionFetch, OPRN_CODEX_CLIENT_VERSION } from "./codexClientVersion.ts";
+import { codexVersionFetch, getCodexClientVersion } from "./codexClientVersion.ts";
 import {
   createPiToolset,
   formatPiToolFailure,
@@ -686,7 +686,7 @@ function piProviderStream(provider: string, referenceGate: PiTilesetReferenceGat
     const base: StreamFn = ((model, context, options) => streamSimple(model, context, {
       ...options,
       transport: "sse",
-      headers: { ...(options?.headers ?? {}), version: OPRN_CODEX_CLIENT_VERSION },
+      headers: { ...(options?.headers ?? {}), version: getCodexClientVersion() },
       fetch: codexVersionFetch((options as { fetch?: typeof fetch } | undefined)?.fetch ?? fetch),
     } as never)) as StreamFn;
     return stallEnvSet ? withStreamStallWatch(base, () => resolveDeadlines({})) : base;

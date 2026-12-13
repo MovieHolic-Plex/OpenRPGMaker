@@ -224,4 +224,51 @@ describe("AI 3대장 설정(GPT · Claude · Gemini) 및 시작 시 health 점�
       resetLiveModelIdsForTests();
     }
   });
+
+  it("로컬 Codex CLI 연결일 때는 OAuth 없이도 CLI 모델 목록을 드롭다운에 합쳐 보여 준다", async () => {
+    resetLiveModelCatalogForTests();
+    resetLiveModelIdsForTests();
+    vi.stubGlobal("fetch", async (input: string) => {
+      const url = new URL(input, "http://oprn.invalid");
+      if (url.pathname === "/v1/local-agents") {
+        return Response.json({
+          clis: [
+            {
+              id: "codex",
+              label: "Codex (ChatGPT)",
+              state: "ready",
+              stateLabel: "연결됨",
+              found: true,
+              billing: "subscription",
+              models: [
+                { id: "gpt-6.3-astra", label: "GPT-6.3 Astra" },
+                { id: "gpt-6.2-sol", label: "GPT-6.2 Sol" },
+              ],
+              defaults: { routine: "gpt-6.2-sol", deep: "gpt-6.2-sol" },
+              install: { command: "", help: "", url: "" },
+              login: { command: "codex login", help: "" },
+            },
+          ],
+        });
+      }
+      if (url.pathname === "/v1/models") {
+        return Response.json({ ok: false, family: "gpt", reason: "no-credential", message: "ChatGPT 로그인이 없어요.", fetchedAt: Date.now() });
+      }
+      return Response.json({ connected: false });
+    });
+    try {
+      await runStartupAiHealthCheck({ force: true, liveHealth: false });
+      const view = renderAiThreeProviders({ onStartOAuth: vi.fn(), onDisconnectOAuth: vi.fn(), onSelectOAuthProvider: vi.fn(), onConnectedCompat: vi.fn() });
+      const root = view.element as unknown as FakeElement;
+      findByTestId(root, "ai-provider-btn-gpt")!.click();
+      await refreshLiveModels("gpt");
+      const optionIds = findByTestId(root, "ai-provider-model-gpt")!.childNodes.map((node) => (node as FakeElement).getAttribute("value"));
+      expect(optionIds).toContain("gpt-6.3-astra");
+      expect(findByTestId(root, "ai-provider-models-note-gpt")!.textContent).toContain("로컬 CLI 목록");
+      view.dispose();
+    } finally {
+      resetLiveModelCatalogForTests();
+      resetLiveModelIdsForTests();
+    }
+  });
 });
