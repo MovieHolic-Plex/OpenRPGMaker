@@ -1,0 +1,32 @@
+{
+  "schema": "oprn-object-gen-chipset/1",
+  "chipset": "desert_east",
+  "title": "CHIPSET STYLE SHEET (v5 · IMG 3/3) — desert_east",
+  "nonBuildingOnly": true,
+  "styleSheet": "style-sheet.png",
+  "palette": "palette.json",
+  "uniqueAnchorColors": 126,
+  "anchors": [
+    {
+      "id": "de-v5-sultan-divan",
+      "file": "anchors/de-v5-sultan-divan.png",
+      "width": 64,
+      "height": 32,
+      "pixelSha256": "a5a038f84498e654894fcff968ae47cb31dd79c9b4dff1d9fe3181826fa0827e"
+    },
+    {
+      "id": "de-v5-oasis-fountain",
+      "file": "anchors/de-v5-oasis-fountain.png",
+      "width": 48,
+      "height": 48,
+      "pixelSha256": "5969b5aa493a8a1441c1e691f698252fba69245084a07c289634651834230ffb"
+    },
+    {
+      "id": "de-v5-brass-spice-cart",
+      "file": "anchors/de-v5-brass-spice-cart.png",
+      "width": 48,
+      "height": 32,
+      "pixelSha256": "c920ff944c91b99f84b602ae9e1d2de43233f937393bdc8b11f4fff508e55bb5"
+    }
+  ]
+}

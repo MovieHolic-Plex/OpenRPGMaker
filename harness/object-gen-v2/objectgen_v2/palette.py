@@ -102,6 +102,8 @@ class SpriteReport:
     adj_oklab_dl: float
     pixel_sha256: str
     errors: tuple[str, ...]
+    dark_outline_ratio: float = 0.0
+    flat_rect_ratio: float = 0.0
 
     @property
     def ok(self) -> bool:
@@ -120,6 +122,49 @@ def _rgb_to_oklab_l100(r: int, g: int, b: int) -> float:
     return (0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_) * 100.0
 
 
+def _largest_solid_rect_area(rgb_grid: list[tuple[int, int, int] | None], w: int, h: int) -> int:
+    """Compute the largest axis-aligned solid single-color rectangle area in opaque pixels."""
+    if w <= 0 or h <= 0:
+        return 0
+    heights = [0] * w
+    prev_row: list[tuple[int, int, int] | None] = [None] * w
+    max_area = 0
+    for y in range(h):
+        row = rgb_grid[y * w : (y + 1) * w]
+        for x in range(w):
+            c = row[x]
+            if c is None:
+                heights[x] = 0
+            elif c == prev_row[x]:
+                heights[x] += 1
+            else:
+                heights[x] = 1
+        # Maximal rectangle per contiguous same-color horizontal run
+        x = 0
+        while x < w:
+            c = row[x]
+            if c is None:
+                x += 1
+                continue
+            run_start = x
+            while x < w and row[x] == c:
+                x += 1
+            # Histogram largest rectangle over [run_start, x)
+            stack: list[tuple[int, int]] = []
+            for i in range(run_start, x + 1):
+                cur_h = heights[i] if i < x else 0
+                start_idx = i
+                while stack and stack[-1][1] > cur_h:
+                    idx, sh = stack.pop()
+                    area = sh * (i - idx)
+                    if area > max_area:
+                        max_area = area
+                    start_idx = idx
+                stack.append((start_idx, cur_h))
+        prev_row = row
+    return max_area
+
+
 def verify_sprite(
     path: str | Path,
     allowed_rgb: set[tuple[int, int, int]] | None = None,
@@ -129,6 +174,8 @@ def verify_sprite(
     max_oklab_dl: float | None = None,
     max_adj_dl: float | None = None,
     urban_class: str | None = None,
+    check_craft: bool = False,
+    forbid_building_footprint: bool = False,
 ) -> SpriteReport:
     p = Path(path)
     im = Image.open(p).convert("RGBA")
@@ -141,6 +188,8 @@ def verify_sprite(
     colors: set[tuple[int, int, int]] = set()
     l_cache: dict[tuple[int, int, int], float] = {}
     l_grid: list[float | None] = [None] * (w * h)
+    rgb_grid: list[tuple[int, int, int] | None] = [None] * (w * h)
+    max_opaque_y = -1
 
     for idx, (r, g, b, a) in enumerate(data):
         if a not in (0, 255):
@@ -149,6 +198,10 @@ def verify_sprite(
             opaque += 1
             rgb = (r, g, b)
             colors.add(rgb)
+            rgb_grid[idx] = rgb
+            py = idx // w
+            if py > max_opaque_y:
+                max_opaque_y = py
             lv = l_cache.get(rgb)
             if lv is None:
                 lv = _rgb_to_oklab_l100(r, g, b)
@@ -166,6 +219,8 @@ def verify_sprite(
 
     adj_sum = 0.0
     adj_cnt = 0
+    perim_total = 0
+    perim_dark = 0
     for y in range(h):
         row_off = y * w
         for x in range(w):
@@ -182,7 +237,24 @@ def verify_sprite(
                 if bv is not None:
                     adj_sum += abs(lv - bv)
                     adj_cnt += 1
+            is_edge = (
+                x == 0
+                or y == 0
+                or x == w - 1
+                or y == h - 1
+                or l_grid[row_off + x - 1] is None
+                or l_grid[row_off + x + 1] is None
+                or l_grid[row_off - w + x] is None
+                or l_grid[row_off + w + x] is None
+            )
+            if is_edge:
+                perim_total += 1
+                if lv < 15.0:
+                    perim_dark += 1
     adj_dl = (adj_sum / adj_cnt) if adj_cnt > 0 else 0.0
+    dark_outline_ratio = (perim_dark / perim_total) if perim_total > 0 else 0.0
+    max_flat_area = _largest_solid_rect_area(rgb_grid, w, h) if opaque > 0 else 0
+    flat_rect_ratio = (max_flat_area / opaque) if opaque > 0 else 0.0
 
     errors: list[str] = []
     if w <= 0 or h <= 0 or w % tile_size != 0 or h % tile_size != 0:
@@ -199,6 +271,19 @@ def verify_sprite(
         errors.append(f"oklab_dl_span={dl_span:.2f} exceeds max_oklab_dl={max_oklab_dl:.2f}")
     if max_adj_dl is not None and adj_dl > max_adj_dl:
         errors.append(f"adj_oklab_dl={adj_dl:.2f} exceeds max_adj_dl={max_adj_dl:.2f}")
+    if check_craft:
+        if perim_total >= 16 and dark_outline_ratio > 0.85:
+            errors.append(
+                f"craft_dark_outline_ratio={dark_outline_ratio:.2f} (>0.85; use material-tinted sel-out, not uniform pitch-dark border)"
+            )
+        if opaque >= 64 and flat_rect_ratio > 0.45:
+            errors.append(
+                f"craft_flat_rect_ratio={flat_rect_ratio:.2f} (>0.45; break up flat fillRect surfaces with 2-4px clusters)"
+            )
+    if forbid_building_footprint and urban_class is None and w >= 64 and h >= 80:
+        errors.append(
+            f"building_footprint_guard={w}x{h} (>=4x5 tiles; buildings/shops/kiosks must use building-gen, or pass --allow-large-prop)"
+        )
     if urban_class is not None:
         allowed_dims = URBAN_SCALE_CLASSES.get(urban_class)
         if allowed_dims is None:
@@ -222,4 +307,6 @@ def verify_sprite(
         adj_oklab_dl=adj_dl,
         pixel_sha256=pixel_sha256(p),
         errors=tuple(errors),
+        dark_outline_ratio=dark_outline_ratio,
+        flat_rect_ratio=flat_rect_ratio,
     )

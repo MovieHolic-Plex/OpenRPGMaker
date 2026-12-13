@@ -1,0 +1,53 @@
+{
+  "schema": "oprn-object-gen-chipset/1",
+  "chipset": "cyberpunk_city",
+  "title": "CHIPSET STYLE SHEET (v5 · IMG 3/3) — cyberpunk_city",
+  "nonBuildingOnly": true,
+  "styleSheet": "style-sheet.png",
+  "palette": "palette.json",
+  "uniqueAnchorColors": 182,
+  "anchors": [
+    {
+      "id": "cp-v5-dj-console",
+      "file": "anchors/cp-v5-dj-console.png",
+      "width": 64,
+      "height": 32,
+      "pixelSha256": "a1facfa3734e8bbd50278c8eeb878eeb68226467a5ed6018558b03fb44e2e99b"
+    },
+    {
+      "id": "cp-v5-chem-bench",
+      "file": "anchors/cp-v5-chem-bench.png",
+      "width": 48,
+      "height": 32,
+      "pixelSha256": "ab6cbcf8c0940d6d03da75229d61692e08b83005007255b364225c91a6ae55c0"
+    },
+    {
+      "id": "cp-v5-net-deck",
+      "file": "anchors/cp-v5-net-deck.png",
+      "width": 48,
+      "height": 32,
+      "pixelSha256": "9c2420ce1269a0208d6c92e628f45861c7e636b350378e325f95e2e4d5a2c6ed"
+    },
+    {
+      "id": "cp-w01-cv-fridge",
+      "file": "anchors/cp-w01-cv-fridge.png",
+      "width": 48,
+      "height": 48,
+      "pixelSha256": "7f7c6c920b9919d309113fe9e86bafb9c4cb51aa724fd1faf8fe699bab71a3f2"
+    },
+    {
+      "id": "cp-w01-bar-juke",
+      "file": "anchors/cp-w01-bar-juke.png",
+      "width": 32,
+      "height": 48,
+      "pixelSha256": "adfb357b8932b2d26db8f59ff839cd5f580a3aaa222a1c359dc82675e4989c25"
+    },
+    {
+      "id": "cp-w01-apt-bed",
+      "file": "anchors/cp-w01-apt-bed.png",
+      "width": 32,
+      "height": 48,
+      "pixelSha256": "91ec2e146002458e737fe05f43dd97fc844053bdcee7e79c950e6fd5a5fa50ea"
+    }
+  ]
+}
