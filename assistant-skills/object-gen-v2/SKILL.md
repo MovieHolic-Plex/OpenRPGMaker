@@ -39,7 +39,7 @@ description: "Batch-produce authentic 16px-grid 3/4 top-down RPG objects, furnit
   - `npm run harness -- object-gen-v2 pack <spec.json> --out <pack폴더>`
   - `npm run harness -- object-gen-v2 sync status|export|import`
 
-## 4대 제작 원칙
+## 5대 제작 원칙
 
 1. **형태 3분류 물리 깊이 기반 3/4 탑다운 정사영 원근 (`harness-data/object-gate/view34-pairs.png` · `harness/object-gen-v2/references/` 골드 앵커 필독, `2026-12-07` v2):**
    - 생성 전 반드시 실제 픽셀아트 비교표(`view34-pairs.png`)와 해당 카테고리 골드 앵커(`references/`)를 먼저 읽어 초록(RIGHT) vs 빨강(WRONG) 3/4 계약과 실제 도트 밀도를 함께 확인한다.
@@ -49,15 +49,21 @@ description: "Batch-produce authentic 16px-grid 3/4 top-down RPG objects, furnit
      - **Class B (복합형 — 두꺼운 하부 본체 + 얇은 상부 패널·모니터·유리·적층 PA):** 하부 책상/카트/최상단 캡에는 **5~7px 깊은 3/4 윗면**을 주되, **평면 OLED/LCD 모니터·유리 칸막이·간판·스피커 중간 적층부 등 물리적으로 얇은 상부 부품은 1~2px 슬림 베젤·비례 단차를 유지**한다(평면 모니터 위에 5px 회색 브라운관 이마 생성 금지!).
      - **Class C (프레임·원형 파이프·개방형 구조 — 그네·전봇대·철망·가드레일·거울·비계):** 둥근 쇠파이프(`3~4px` 원통 음영)·얇은 좌판(`3px` 윗면+`1px` 앞턱)을 콘크리트 블록처럼 부풀리지 않고, **앞·뒤 다리 깊이 오프셋(뒷다리 상향·암화, 앞다리 하향·명화) + 바닥 접지 투영 그림자**로 3/4 깊이를 표현한다.
    - 좌상단 광원 기준 우하단 접지 그림자(불투명 어두운 바닥 톤)를 둔다.
-2. **재질 고유색 외곽선 (`#000000` 박스 금지):** 모든 재질은 자기 램프의 최암부(`kuro[0]`, `steel[0]`, `navy[0]`, `wood[0]`, `ink[0]`)로 부드럽게 윤곽을 잡고, 사각형 전체를 `#000000`으로 두르지 않는다.
-3. **팔레트 100% 잠금 & 이진 알파:** 모든 불투명 픽셀은 해당 테마 잠금 팔레트(현대 도시 기본 `fable-city.json`) 허용 RGB 안(`palette_violations == 0`), 알파는 오직 `0` 또는 `255`(`alpha_violations == 0`, 반투명 그림자 금지), `#000000` 화소 `0`개여야 한다.
-4. **컨텍스트 하드캡 v3 · 1회용 소량 백지 워커 + 4개 격리 Hydrogen 4 VQA & Fresh Redraw (`2026-12-13` v3):**
+2. **재질 고유색 외곽선 & Derek Yu 선택적 외곽선(`Sel-Out`, `#000000` 박스 금지):** 모든 재질은 자기 램프의 최암부(`kuro[0]`, `steel[0]`, `navy[0]`, `wood[0]`, `ink[0]`)를 쓰되 사각형이나 수관 전체를 어두운 테두리로 감싸지 않는다. 좌상단 광원이 직접 닿는 수관·바위·결정 상단 윤곽은 밝은 중간톤/하이라이트로 열어 주고(`Selective Outlining`), 최암부 윤곽선은 우하단 그늘·바닥 접지·겹치는 덩어리 사이의 깊은 오클루전 틈새에만 쓴다.
+3. **팔레트 100% 잠금(장르별 전용 팔레트) & 이진 알파:** 모든 불투명 픽셀은 해당 세계관 전용 잠금 팔레트(`palettes/{fable-city,hunter-gate,murim-wuxia,occult-zombie,wasteland-ruins,gothic-manor,farm-valley,pirate-isles,prehistoric,sengoku-edo,sky-island,snow-north}.json` 등 — 타 장르에 `fable-city.json` 일괄 강제 황변 금지!) 허용 RGB 안(`palette_violations == 0`), 알파는 오직 `0` 또는 `255`(`alpha_violations == 0`, 외곽 반투명 AA 금지), `#000000` 화소 `0`개여야 한다.
+4. **Derek Yu 도트 조형 5법칙 (`derekyu.com/makegames/pixelart.html` 기반 A/B 실증, `2026-12-13` v3.1):**
+   - **① 3D 점토 덩어리 조형 & 실눈 테스트(Clay Volume & Squint Test — Pillow Shading·막대사탕 도형 금지):** 픽셀 선이 아니라 3D 점토 덩어리를 깎는다고 생각하고 좌상단 단일 광원으로 큰 명암 덩어리를 조각한다. 외곽선에서 안쪽으로 동심원 그라데이션을 넣는 **베개 음영(Pillow Shading)**, 평행 등고선 줄무늬(**Banding**), 기하학적 원/타원 막대사탕(`fillEllipse` 구체)·경직된 수직/수평 종이상자(**Cardboard Design**)를 영구 금지한다.
+   - **② 뚜렷한 명암 단차 분리(Distinct Value Steps, 재질당 3~4단 핵심 톤):** 한 면에 인접한 7개 램프 색을 촘촘히 나열해 흐릿하게 뭉개지 말고, `양지 하이라이트 · 밝은 중간톤 · 코어 그림자 · 깊은 골/sel-out` **3~4개 뚜렷이 분리된 명도 단**으로 조형해 `1×` 실배율 가독성을 확보한다.
+   - **③ Chunky Pixels 법칙(1px 실가지·실뿌리 금지):** 나뭇가지·뿌리·대나무 줄기·새끼줄/금줄·마석 결정·차량 필러 등 모든 돌출 부위는 **최소 `2~5px` 두께**로 그려 양지면과 음지면이 함께 잡히는 3D 입체가 되게 한다(음영을 넣을 수 없는 힘없는 `1px` 실선 돌출 금지).
+   - **④ 클러스터 무결성 & `1px` 점묘 디더링 금지(Large Unbroken Clusters — Zero 1px Confetti):** 수관·바위·수피·녹슨 철판은 **`3~8px` 연속 픽셀 클러스터**로 빚고, `hash()` 난수 기반 `1px` 소금-후추 점묘 노이즈나 체커보드 `1px` 디더링을 수관/표면에 뿌리는 행위를 금지한다(내부 경계 코너의 `1~2px` 내부 AA만 허용).
+   - **⑤ 계단 깨짐(Jaggies) 제거:** 곡선·사선의 픽셀 단 길이(`4-2-1-1-2-4`)가 단조롭게 증감하도록 다듬고, 의도치 않은 L자 겹픽셀(2px 뭉침)과 외곽 `1px` 여드름 돌기를 제거한다.
+5. **컨텍스트 하드캡 v3 · 1회용 소량 백지 워커 + 4개 격리 Hydrogen 4 VQA & Fresh Redraw (`2026-12-13` v3.1):**
    - **10개 1,500줄 괴물 스크립트 영구 금지:** 단일 워커·단일 스크립트에 8~10종을 몰아넣으면 후반부·복잡 소품에서 2px 평면 띠나 픽셀 뭉개짐으로 품질이 급락한다.
    - **워커 1회 컨텍스트 상한(Hard Cap):**
      - 일반 기물(`≤32×48`): **워커 1명당 최대 3~4개** (단일 Python 스크립트 ~400~600줄 이하).
-     - 대형·복잡 히어로 기물(`≥48×48` 또는 복합 소품): **워커 1명당 최대 1~2개**.
-   - **1회용 백지 세션(One-Shot Disposal):** 워커는 `view34-pairs.png` + 해당 카테고리 `references/` 골드 앵커 2~3개 + 형태 3분류 규칙만 읽고 단일 Python(Pillow) 스크립트로 **백지 1-Pass** 생성·`verify`한 뒤 **즉시 종료**한다(같은 세션에서 다음 배치 연속 생성·반복 수정 금지).
-   - **4개 격리 적대적 3/4 VQA:** 번들 굽기 전, 2×2 눈금자 시트(장당 최대 **4개 오브젝트**, 1× 미리보기 + 확대 행 눈금자)를 만들어 **시트 1장당 독립된 백지 VQA 워커(`gemini-4-hydrogen` `medium` 등)**가 `view34-pairs.png` 8쌍을 기준으로 **진짜 투시·식별 파탄**(사다리꼴·아이소 옆면·Class A 정면 입면도·심한 픽셀 뭉개짐)만 FAIL 처리한다.
+     - 대형·복잡 히어로 기물(`≥48×48` 또는 다주 나무 군상·거목·복합 소품): **워커 1명당 최대 1~2개**.
+   - **1회용 백지 세션(One-Shot Disposal):** 워커는 `view34-pairs.png`(8쌍) + 해당 카테고리 `references/` 골드 앵커 2~3개 + 형태 3분류·Derek Yu 조형 5법칙만 읽고 단일 Python(Pillow) 스크립트로 **백지 1-Pass** 생성·`verify`한 뒤 **즉시 종료**한다(같은 세션에서 다음 배치 연속 생성·반복 수정 금지).
+   - **4개 격리 적대적 3/4 VQA:** 번들 굽기 전, 2×2 눈금자 시트(장당 최대 **4개 오브젝트**, `1×` 실배율 미리보기 + 확대 좌측 행 눈금자)를 만들어 **시트 1장당 독립된 백지 VQA 워커(`gemini-4-hydrogen` `medium` 등)**가 `view34-pairs.png` 8쌍(차량·폐차 포함 시 `mc-prop-kr-porter-blue-r.png` / `mc-prop-kr-porter-nose.png` Type-C 차량 앵커 동반 필수!)을 기준으로 **진짜 투시·조형 파탄**(사다리꼴·아이소 옆면·Class A 정면 입면도·막대사탕/베개 음영·심한 1px 노이즈/뭉개짐)을 FAIL 처리한다.
    - **FAIL 시 억지 패치 금지 → 백지 소량 Fresh Redraw + A/B 퇴행 가드:** FAIL 품목은 기존 코드를 절대 보지 않는 새 백지 워커가 **1~2개 단위**로 새로 생성하고, `[이전 vs 신규]` A/B 비교 + 독립 VQA 재검증을 모두 통과했을 때만 채택한다.
 
 ## 도시(Modern City) 차량·가로수 골드 스탠다드 (비건물 전용)

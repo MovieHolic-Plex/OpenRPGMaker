@@ -31,19 +31,25 @@ Every Carbon worker receives an exact **3-Image Reference Pack** separating glob
 1. **Strict 3/4 Top-Down Perspective**
    - Top plane is clearly visible (typically 25–45% of object height), front vertical face shows depth and material detail, and top-left daylight casts soft bottom-right shadows.
    - Never draw flat side elevations or isometric diamond bases.
-2. **Material-Colored Soft Contours (Zero Pure-Black Boxes)**
-   - Outline every material with the darkest shade of *its own* ramp (`wood[0]`, `steel[0]`, `navy[0]`, `concrete[0]`, `kuro[0]`), never a uniform `#000000` rectangular border.
-3. **Strict Palette Lock & Binary Alpha**
-   - Every opaque pixel MUST match an exact RGB value from the target locked palette (`palettes/fable-city.json` by default) → **`palette_violations == 0`**.
-   - Alpha MUST be strictly `0` or `255` → **`alpha_violations == 0`** (no semi-transparent anti-aliasing halos).
-4. **Context Hard-Cap v3 — Small One-Shot Isolated Batches + 4-Object Isolated VQA (STRICT — `2026-12-13`)**
+2. **Material-Colored Soft Contours & Selective Outlining (`Sel-Out`, Zero Pure-Black Boxes)**
+   - Outline materials with the darkest shade of *their own* ramp (`wood[0]`, `steel[0]`, `navy[0]`, `concrete[0]`, `kuro[0]`), never `#000000`. Apply **Selective Outlining (`sel-out`)**: open top-left sunlit rims (foliage crowns, boulders, crystals) with sunlit/mid-tone ramp colors and reserve darkest ramp shades for shaded bottom-right overhangs, ground contact, and deep occlusion crevices between overlapping volumes.
+3. **Strict Worldview Palette Lock & Binary Alpha**
+   - Every opaque pixel MUST match an exact RGB value from the target worldview's locked palette (`palettes/{fable-city,hunter-gate,murim-wuxia,occult-zombie,wasteland-ruins,gothic-manor,farm-valley,pirate-isles,prehistoric,sengoku-edo,sky-island,snow-north}.json` — never force `fable-city.json` onto cool/dark worldviews!) → **`palette_violations == 0`**.
+   - Alpha MUST be strictly `0` or `255` → **`alpha_violations == 0`** (no exterior semi-transparent anti-aliasing halos).
+4. **Derek Yu Pixel-Art Craft Laws (Empirically Verified A/B — `2026-12-13` v3.1)**
+   - **Sculpt 3D Clay Volumes & Pass the Squint Test (Ban Pillow Shading, Banding & Cardboard Shapes):** Sculpt forms like 3D clay under a single upper-left light source so 3–4 bold clusters of light and dark read at `1×`. Strictly ban **pillow shading** (concentric outline-inward shading), **banding** (parallel rainbow contour rings), `fillEllipse` lollipop spheres, and stiff symmetrical **cardboard grid designs**.
+   - **Distinct Value Steps (`3–4` Separated Tones per Material):** Avoid muddling 7 adjacent ramp steps on one small plane; select 3–4 clearly separated ramp steps (`highlight`, `lit midtone`, `core shadow`, `deep crevice/sel-out`) so every dot does maximum work at `1×`.
+   - **Chunky Pixels Rule (`≥ 2–5px` Protrusions):** Never draw 1px-thin branches, roots, bamboo stalks, ropes, crystal shards, or vehicle pillars; give every protrusion `2–5px` thickness so it carries both a lit side and a shaded underside.
+   - **Contiguous `3–8px` Clusters & Explicit `1px` Dithering/Hash-Confetti Ban:** Shade foliage, bark, stone, and rusted metal with contiguous `3–8px` pixel clusters (allowing 1–2px *internal* AA at corner joins only). **NEVER** scatter `1px` random `hash()` salt-and-pepper dots or `1px` checkerboard dithering across foliage crowns or surfaces.
+   - **Clean Anti-Jaggy Contours:** Keep curve segment lengths progressing monotonically (`4-2-1-1-2-4`, not `3-2-3-1`) and strip unintentional L-corner double-pixels and stray 1px pimples.
+5. **Context Hard-Cap v3 — Small One-Shot Isolated Batches + 4-Object Isolated VQA (STRICT — `2026-12-13` v3.1)**
    - **NEVER overload a single worker with 8–10+ sprites or a 1,500–2,000+ line monolithic script** (empirical 100-object audits showed packing 10 sprites per script degrades late/complex sprites into 2px flat elevations, 0° profiles, or pixel soup). Enforce strict per-worker ceilings:
      - **Standard Props & Furniture (`≤32×48`)**: **max 3–4 sprites per fresh worker** (concise `gen.py`, ~400–600 lines).
-     - **Large / Complex Hero Sprites (`≥48×48`)**: **max 1–2 sprites per fresh worker**.
+     - **Large / Complex Hero Sprites (`≥48×48`, multi-tree groves, elder trees, bridges)**: **max 1–2 sprites per fresh worker**.
      - **Vehicles (`≥4×2`)**: **2–4 unique chassis per Carbon Medium worker** (color/flip variants derived programmatically from clean parameterized chassis modules, never hand-pasted 50× in one file).
      - **Modular Part Kits (`building-gen`, street stalls/pojangmacha)**: **1 kit (8–16 parts) per worker**.
-   - **One-Shot Worker Disposal:** Each worker reads `harness-data/object-gate/view34-pairs.png` (8 real WRONG/RIGHT pairs) + 2–3 relevant gold-standard reference PNGs (`references/`) + the locked palette **before** writing code, writes **one** clean Python(Pillow) generator script, validates `palette_violations == 0` & `alpha_violations == 0` programmatically, saves `1×` and `4×` (NEAREST) PNGs, and **stops immediately** (never reuse a worker session across multiple batches or multi-pass polish loops).
-   - **Isolated 4-Object VQA & Fresh Redraw:** Render 2×2 ruler contact sheets (**max 4 sprites per sheet**) and judge each sheet in a fresh isolated VQA context (e.g. `gemini-4-hydrogen`, `medium`) against `view34-pairs.png`. For any FAIL, spawn a brand-new blank-slate worker (**1–2 sprites max**, never reading the broken script) and accept only after Before/After A/B verification passes.
+   - **One-Shot Worker Disposal:** Each worker reads `harness-data/object-gate/view34-pairs.png` (8 real WRONG/RIGHT pairs) + 2–3 relevant gold-standard reference PNGs (`references/`) + the locked palette + Derek Yu Craft Laws **before** writing code, writes **one** clean Python(Pillow) generator script, validates `palette_violations == 0` & `alpha_violations == 0` programmatically, saves `1×` and `4×` (NEAREST) PNGs, and **stops immediately** (never reuse a worker session across multiple batches or multi-pass polish loops).
+   - **Isolated 4-Object VQA & Fresh Redraw:** Render 2×2 left-ruler + `1×` preview contact sheets (**max 4 sprites per sheet**) and judge each sheet in a fresh isolated VQA context (e.g. `gemini-4-hydrogen`, `medium`) against `view34-pairs.png` (include `references/mc-prop-kr-porter-blue-r.png` / `mc-prop-kr-porter-nose.png` whenever judging vehicles or vehicle wrecks!). For any FAIL, spawn a brand-new blank-slate worker (**1–2 sprites max**, never reading the broken script) and accept only after Before/After A/B verification passes.
 
 ## Worker Brief Template (v5)
 
