@@ -192,18 +192,18 @@ def build_house_craft_sheet(
             px = bx + 12
             py = stage_y + (stage_h - scaled.height) // 2
             canvas.alpha_composite(scaled, (px, py))
-            # Crisp callout labels on right side
+            # Crisp callout labels on right side pointing to exact sprite rows (5x scale)
             lx = px + scaled.width + 8
             callouts = [
-                (py + 12, "TOP LIT", (255, 234, 158, 255)),
-                (py + 35, "1px BEVEL", (142, 224, 255, 255)),
-                (py + 52, "1px LIP", (255, 162, 128, 255)),
-                (py + 72, "FRONT", (196, 206, 224, 255)),
-                (py + 94, "2px SHDW", (166, 152, 212, 255)),
+                (py + 18, py + 12, "TOP LIT", (255, 234, 158, 255)),
+                (py + 37, py + 30, "1px BEVEL", (142, 224, 255, 255)),
+                (py + 42, py + 48, "1px LIP", (255, 162, 128, 255)),
+                (py + 68, py + 68, "FRONT", (196, 206, 224, 255)),
+                (py + 94, py + 89, "2px SHDW", (166, 152, 212, 255)),
             ]
-            for cy_l, text_l, col_l in callouts:
-                draw.line([(px + scaled.width - 10, cy_l + 5), (lx - 3, cy_l + 5)], fill=col_l, width=1)
-                draw.text((lx, cy_l), text_l, fill=col_l, font=f_tiny)
+            for target_y, label_y, text_l, col_l in callouts:
+                draw.line([(px + scaled.width - 10, target_y), (lx - 3, label_y + 5)], fill=col_l, width=1)
+                draw.text((lx, label_y), text_l, fill=col_l, font=f_tiny)
 
     # Row 2: Scale Bar (Left) + Non-Building Gold OPRN Anchors (Right) (y = 266 .. 660)
     row2_y = 266
@@ -230,6 +230,9 @@ def build_house_craft_sheet(
     hero_p = Path(hero_sprite) if hero_sprite else (rdir / "guides" / "hero-scale-24x32.png")
     lineup_items: list[tuple[str, Path]] = []
     if hero_p.is_file():
+        with Image.open(hero_p) as him:
+            if him.size != (24, 32):
+                raise ValueError(f"hero_sprite must be 24x32 px, got {him.size[0]}x{him.size[1]} ({hero_p})")
         lineup_items.append(("Hero\n24×32", hero_p))
     for cand_label, fname in (
         ("Bench\n32×16", "mc-c-campus-bench.png"),

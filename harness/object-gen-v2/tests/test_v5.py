@@ -245,6 +245,81 @@ class ObjectGenV5Test(unittest.TestCase):
                 1,
             )
 
+            # Phase 0 on an EXISTING chipset must still omit img3_chipsetStyle
+            p0_existing = t / "phase0-existing"
+            self.assertEqual(
+                main(
+                    [
+                        "init-task",
+                        str(p0_existing),
+                        "--chipset",
+                        "cyberpunk_city",
+                        "--phase",
+                        "0",
+                        "--items",
+                        "cp-seed:32x32",
+                    ]
+                ),
+                0,
+            )
+            brief_p0_ex = json.loads((p0_existing / "brief.json").read_text(encoding="utf-8"))
+            self.assertIsNone(brief_p0_ex["referencePack"]["img3_chipsetStyle"])
+
+            # Manifest-declared palette resolves for modern_city; unknown chipset fails loudly
+            self.assertEqual(
+                main(["verify", str(REFS / "mc-c-campus-bench.png"), "--chipset", "modern_city", "--check-craft"]),
+                0,
+            )
+            self.assertEqual(
+                main(["verify", str(REFS / "mc-c-campus-bench.png"), "--chipset", "unknown_chipset_xyz"]),
+                1,
+            )
+
+    def test_v5_edge_cases_ramp_order_locked_shadow_and_duplicate_anchors(self) -> None:
+        from objectgen_v2.style_sheet import build_chipset_style_sheet
+
+        # Extreme make_ramp inputs stay ordered dark -> light
+        for hx in ("#050505", "#ffffff"):
+            r = make_ramp(hx, steps=5)
+            lums = [0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] for c in r]
+            self.assertEqual(lums, sorted(lums))
+
+        # PixelCanvas rejects empty effective palette
+        with self.assertRaises(ValueError):
+            PixelCanvas(16, 16, allowed_rgb={(0, 0, 0)})
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            # Locked PaletteRamps without an 'ink' ramp keeps foot_shadow inside allowed colors
+            pal_p = t / "no-ink-pal.json"
+            pal_p.write_text(json.dumps({"ramps": {"wood": [" #442818 ", "#704224", "#a86838", "#d89c60"]}}), encoding="utf-8")
+            pr = PaletteRamps.from_json(pal_p)
+            mc = MaterialCanvas(16, 16, pr)
+            mc.box3(2, 2, 12, 4, 6, "wood", seed=1)
+            mc.foot_shadow(3, 12, 10, h=2)
+            sp = mc.save(t / "locked-no-ink.png")
+            rep = verify_sprite(sp, pr.allowed, forbid_pure_black=True)
+            self.assertTrue(rep.ok, f"Expected locked no-ink shadow to stay in palette: {rep.errors}")
+
+            # Small 12x12 solid fillRect fails flat_rect_ratio
+            small_flat = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+            for y in range(2, 14):
+                for x in range(2, 14):
+                    small_flat.putpixel((x, y), (140, 120, 100, 255))
+            sf_p = t / "small-flat.png"
+            small_flat.save(sf_p)
+            rep_sf = verify_sprite(sf_p, forbid_pure_black=True, check_craft=True)
+            self.assertFalse(rep_sf.ok)
+
+            # Duplicate anchor filenames rejected before copy
+            d1, d2 = t / "a", t / "b"
+            d1.mkdir()
+            d2.mkdir()
+            Image.new("RGBA", (16, 16), (120, 100, 90, 255)).save(d1 / "dup.png")
+            Image.new("RGBA", (16, 16), (90, 110, 130, 255)).save(d2 / "dup.png")
+            with self.assertRaises(ValueError):
+                build_chipset_style_sheet("dup_test", [d1 / "dup.png", d2 / "dup.png"], t / "out")
+
 
 if __name__ == "__main__":
     unittest.main()

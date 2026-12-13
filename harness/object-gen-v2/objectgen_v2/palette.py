@@ -221,8 +221,6 @@ def verify_sprite(
     adj_cnt = 0
     perim_total = 0
     perim_dark = 0
-    interior_ls: list[float] = []
-    shadow_band_y = max(0, max_opaque_y - 1)
     for y in range(h):
         row_off = y * w
         for x in range(w):
@@ -250,17 +248,13 @@ def verify_sprite(
                 or l_grid[row_off + w + x] is None
             )
             if is_edge:
-                if y < shadow_band_y:
-                    perim_total += 1
-                    if lv < 15.0:
-                        perim_dark += 1
-            else:
-                interior_ls.append(lv)
+                perim_total += 1
+                if lv < 15.0:
+                    perim_dark += 1
     adj_dl = (adj_sum / adj_cnt) if adj_cnt > 0 else 0.0
     dark_outline_ratio = (perim_dark / perim_total) if perim_total > 0 else 0.0
     max_flat_area = _largest_solid_rect_area(rgb_grid, w, h) if opaque > 0 else 0
     flat_rect_ratio = (max_flat_area / opaque) if opaque > 0 else 0.0
-    median_int_l = sorted(interior_ls)[len(interior_ls) // 2] if interior_ls else 0.0
 
     errors: list[str] = []
     if w <= 0 or h <= 0 or w % tile_size != 0 or h % tile_size != 0:
@@ -278,11 +272,11 @@ def verify_sprite(
     if max_adj_dl is not None and adj_dl > max_adj_dl:
         errors.append(f"adj_oklab_dl={adj_dl:.2f} exceeds max_adj_dl={max_adj_dl:.2f}")
     if check_craft:
-        if perim_total >= 16 and dark_outline_ratio > 0.85 and median_int_l > 32.0:
+        if perim_total >= 16 and dark_outline_ratio > 0.85:
             errors.append(
                 f"craft_dark_outline_ratio={dark_outline_ratio:.2f} (>0.85; use material-tinted sel-out, not uniform pitch-dark border)"
             )
-        if opaque >= 160 and flat_rect_ratio > 0.45:
+        if opaque >= 64 and flat_rect_ratio > 0.45:
             errors.append(
                 f"craft_flat_rect_ratio={flat_rect_ratio:.2f} (>0.45; break up flat fillRect surfaces with 2-4px clusters)"
             )

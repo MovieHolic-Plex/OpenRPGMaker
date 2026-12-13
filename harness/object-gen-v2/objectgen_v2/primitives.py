@@ -86,12 +86,16 @@ def make_ramp(
         raise ValueError("steps must be >= 3")
     r, g, b = hex_to_rgb(base_hex)
     h, l, s = colorsys.rgb_to_hls(r / 255.0, g / 255.0, b / 255.0)
+    # Clamp midpoint inside (shadow_floor, highlight_ceil) so stops stay monotonically ordered dark -> light
+    lo = max(0.09, min(0.40, shadow_floor))
+    hi = max(lo + 0.15, min(0.95, highlight_ceil))
+    mid_l = max(lo + 0.08, min(hi - 0.08, l))
     ramp: list[RGB] = []
     mid_idx = (steps - 1) / 2.0
     for i in range(steps):
         t = (i - mid_idx) / max(1.0, mid_idx)  # -1.0 (darkest) .. +1.0 (brightest)
         if t < 0:
-            new_l = l + t * (l - shadow_floor)
+            new_l = mid_l + t * (mid_l - lo)
             new_s = min(0.86, s + (-t) * 0.10)
             dh = 0.0
             if hue_shift and s > 0.06:
@@ -100,7 +104,7 @@ def make_ramp(
                 dh = diff * (-t) * 0.22
             new_h = (h + dh) % 1.0
         else:
-            new_l = l + t * (highlight_ceil - l)
+            new_l = mid_l + t * (hi - mid_l)
             new_s = max(0.05, s - t * 0.14)
             dh = 0.0
             if hue_shift and s > 0.06:
@@ -113,6 +117,7 @@ def make_ramp(
         if rgb == (0, 0, 0) or max(rgb) < 22:
             rgb = (max(20, rgb[0]), max(16, rgb[1]), max(30, rgb[2]))
         ramp.append(rgb)
+    ramp.sort(key=lambda c: 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2])
     return ramp
 
 
@@ -167,12 +172,12 @@ class PaletteRamps:
         if isinstance(raw_ramps, dict):
             for name, cols in raw_ramps.items():
                 if isinstance(cols, list):
-                    parsed = [hex_to_rgb(c) for c in cols if isinstance(c, str) and c.startswith("#")]
+                    parsed = [hex_to_rgb(c) for c in cols if isinstance(c, str) and c.strip().startswith("#")]
                     if parsed:
                         ramps[str(name)] = parsed
                         all_colors.update(parsed)
         elif isinstance(data, dict) and isinstance(data.get("colors"), list):
-            parsed = [hex_to_rgb(c) for c in data["colors"] if isinstance(c, str) and c.startswith("#")]
+            parsed = [hex_to_rgb(c) for c in data["colors"] if isinstance(c, str) and c.strip().startswith("#")]
             if parsed:
                 ramps["default"] = parsed
                 all_colors.update(parsed)
@@ -310,9 +315,16 @@ class MaterialCanvas:
             ramp_map = {str(k): [hex_to_rgb(c) for c in v] for k, v in ramps.items() if v}
         if not ramp_map:
             raise ValueError("MaterialCanvas requires at least one material ramp")
-        # Ensure a safe default shadow/ink ramp is always available
+        # Ensure a safe default shadow/ink ramp is always available (staying inside locked palettes!)
         if "ink" not in ramp_map:
-            ramp_map["ink"] = [SAFE_INK, (42, 32, 58), (62, 48, 82)]
+            if isinstance(ramps, PaletteRamps):
+                sorted_allowed = sorted(
+                    ramps.allowed,
+                    key=lambda c: 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2],
+                )
+                ramp_map["ink"] = sorted_allowed[:3] if sorted_allowed else [SAFE_INK]
+            else:
+                ramp_map["ink"] = [SAFE_INK, (42, 32, 58), (62, 48, 82)]
         self.mats: list[str] = list(ramp_map.keys())
         self.mi: dict[str, int] = {m: i for i, m in enumerate(self.mats)}
         self.rgb: list[list[RGB]] = [ramp_map[m] for m in self.mats]
@@ -627,7 +639,7 @@ class MaterialCanvas:
                         pts[(x, y)] = (k, dx, dy, d)
         for (x, y), (k, dx, dy, d) in pts.items():
             nz = math.sqrt(max(0.0, 1.0 - d))
-            lit = -(dx * light[0] + dy * light[1]) * 0.75 + nz * 0.45
+            lit = (dx * light[0] + dy * light[1]) * 0.75 + nz * 0.45
             v = lit + (rnd(x // 2, y // 2, s + k) - 0.5) * 0.55
             dt = 2 if v > 0.75 else 1 if v > 0.42 else 0 if v > 0.05 else -1 if v > -0.35 else -2
             self.P(x, y, mat, max(0, min(n - 1, base + dt)))
@@ -696,6 +708,8 @@ class PixelCanvas:
         self.allowed_rgb = set(allowed_rgb) if allowed_rgb is not None else None
         if self.allowed_rgb is not None:
             self.allowed_rgb.discard((0, 0, 0))
+            if not self.allowed_rgb:
+                raise ValueError("allowed_rgb contains no valid non-black colors")
         self.snap_to_palette = snap_to_palette
         self._img = Image.new("RGBA", (width, height), (0, 0, 0, 0))
         self._px = self._img.load()
@@ -885,12 +899,14 @@ class PixelCanvas:
                         self.px(px, py, c_hi)
                     else:
                         self.px(px, py, c_top)
-        if seed:
+        grain_w = 2 * rx - 3
+        grain_h = body_h - ry - 1
+        if seed and grain_w >= 2 and grain_h >= 2:
             self.cluster_grain(
                 cx - rx + 2,
                 cy + ry + 1,
-                max(2, 2 * rx - 3),
-                max(2, body_h - ry - 1),
+                grain_w,
+                grain_h,
                 ramp[:-1],
                 density=0.10,
                 orientation="v",

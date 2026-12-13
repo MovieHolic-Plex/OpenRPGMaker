@@ -141,6 +141,11 @@ def build_chipset_style_sheet(
     # Optionally copy anchor PNGs into chipsets/<id>/anchors/ so the chipset folder is self-contained
     stored_anchors: list[Path] = []
     if copy_anchors:
+        seen_names: set[str] = set()
+        for p in paths:
+            if p.name in seen_names:
+                raise ValueError(f"Duplicate anchor filename {p.name!r} in chipset-sheet inputs")
+            seen_names.add(p.name)
         adir = odir / "anchors"
         adir.mkdir(parents=True, exist_ok=True)
         for p in paths:

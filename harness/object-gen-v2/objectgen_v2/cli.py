@@ -36,8 +36,28 @@ def _pkg_root() -> Path:
 
 def _resolve_chipset_palette(chipset_id: str) -> Path | None:
     root = _pkg_root()
+    repo_root = root.parent.parent
+    chipset_dir = root / "chipsets" / chipset_id
+    meta_path = chipset_dir / "chipset.json"
+    if meta_path.is_file():
+        try:
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            meta = {}
+        declared = meta.get("palette") if isinstance(meta, dict) else None
+        if isinstance(declared, str) and declared.strip():
+            dp = Path(declared.strip())
+            bases = (chipset_dir, root, repo_root, Path.cwd())
+            if dp.is_absolute():
+                if dp.is_file():
+                    return dp
+            else:
+                for base in bases:
+                    cand = (base / dp).resolve()
+                    if cand.is_file():
+                        return cand
     candidates = (
-        root / "chipsets" / chipset_id / "palette.json",
+        chipset_dir / "palette.json",
         root / "palettes" / f"{chipset_id}.json",
         root / "palettes" / f"{chipset_id.replace('_', '-')}.json",
     )
@@ -60,7 +80,14 @@ def cmd_verify(args: argparse.Namespace) -> int:
         allowed = load_palette(args.palette)
     elif args.chipset:
         pal_p = _resolve_chipset_palette(args.chipset)
-        allowed = load_palette(pal_p) if pal_p else None
+        if pal_p is None:
+            print(
+                f"Cannot resolve locked palette for chipset {args.chipset!r} "
+                "(pass --palette <json> or --free-palette for Phase 0 seeds)",
+                file=sys.stderr,
+            )
+            return 1
+        allowed = load_palette(pal_p)
     else:
         allowed = None
 
@@ -460,8 +487,15 @@ def cmd_init_task(args: argparse.Namespace) -> int:
         palette_mode = "free-palette"
         palette_ref = None
     else:
-        palette_mode = "chipset-locked" if palette_p else "free-palette"
-        palette_ref = str(palette_p) if palette_p else None
+        if palette_p is None or not palette_p.is_file():
+            print(
+                f"Phase 1 requires a resolvable locked palette for chipset {args.chipset!r} "
+                "(extract one via `chipset-sheet --extract-palette` or pass --palette <json>).",
+                file=sys.stderr,
+            )
+            return 1
+        palette_mode = "chipset-locked"
+        palette_ref = str(palette_p)
 
     view34_p = root.parent.parent / "harness-data" / "object-gate" / "view34-pairs.png"
     house_craft_p = root / "references" / "guides" / "house-craft-sheet.png"
@@ -478,7 +512,7 @@ def cmd_init_task(args: argparse.Namespace) -> int:
         "referencePack": {
             "img1_geometry": str(view34_p),
             "img2_houseCraft": str(house_craft_p),
-            "img3_chipsetStyle": str(style_sheet_p) if style_sheet_p.is_file() else None,
+            "img3_chipsetStyle": str(style_sheet_p) if (args.phase == 1 and style_sheet_p.is_file()) else None,
         },
         "items": items,
     }
