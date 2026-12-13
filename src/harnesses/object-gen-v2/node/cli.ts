@@ -22,7 +22,9 @@ const GENRE_PALETTES = [
 
 const VALUE_FLAGS = new Set([
   "--palette",
+  "--chipset",
   "--out",
+  "--out-dir",
   "--out-root",
   "--pack",
   "--kind",
@@ -33,6 +35,10 @@ const VALUE_FLAGS = new Set([
   "--max-oklab-dl",
   "--max-adj-dl",
   "--vqa-dir",
+  "--phase",
+  "--title",
+  "--refs-dir",
+  "--hero",
 ]);
 
 function extractStageTarget(args: string[]): string | undefined {
@@ -89,9 +95,15 @@ export async function run(argv: string[]): Promise<number> {
       references: Array<{ id: string; category: string; w: number; h: number }>;
     };
     const palettes = readdirSync(join(SUBREPO, "palettes")).filter((f) => f.endsWith(".json") || f.endsWith(".pal"));
-    console.log(`[object-gen-v2] subrepo=${SUBREPO}`);
+    const chipsetsRoot = join(SUBREPO, "chipsets");
+    const chipsets = existsSync(chipsetsRoot)
+      ? readdirSync(chipsetsRoot).filter((d) => existsSync(join(chipsetsRoot, d, "style-sheet.png")))
+      : [];
+    console.log(`[object-gen-v2 / v5] subrepo=${SUBREPO}`);
     console.log(`  권장 모델: gemini-4-carbon (thought_level: medium) — 다른 모델에서는 평면 fillRect 퇴행 위험`);
-    console.log(`  잠금 팔레트(${palettes.length}): ${palettes.join(", ")}`);
+    console.log(`  글로벌 화풍 가이드: references/guides/house-craft-sheet.png + harness-data/object-gate/view34-pairs.png (비건물 전용)`);
+    console.log(`  칩셋 스타일시트(${chipsets.length}): ${chipsets.length > 0 ? chipsets.join(", ") : "(없음)"}`);
+    console.log(`  장르 팔레트(${palettes.length}): ${palettes.join(", ")}`);
     console.log(`  골드 레퍼런스(${refsIdx.references.length}): ${refsIdx.references.map((r) => `${r.id}(${r.category})`).join(", ")}`);
     const syncRes = spawnSync("node", [join(ROOT, "scripts/object-gen-v2-sync.mjs"), "status"], {
       cwd: ROOT,
@@ -110,13 +122,28 @@ export async function run(argv: string[]): Promise<number> {
 
   if (stage === "verify") {
     const hasPal = hasPaletteArg(rest);
+    const hasFreeOrChipset = rest.some(
+      (a) => a === "--free-palette" || a === "--chipset" || a.startsWith("--chipset="),
+    );
     const hasNoBlack = rest.includes("--no-pure-black");
     return runPy([
       "verify",
       ...rest,
-      ...(hasPal ? [] : ["--palette", resolveGenrePalette(rest)]),
+      ...(hasPal || hasFreeOrChipset ? [] : ["--palette", resolveGenrePalette(rest)]),
       ...(hasNoBlack ? [] : ["--no-pure-black"]),
     ]);
+  }
+
+  if (stage === "build-craft-sheet") {
+    return runPy(["build-craft-sheet", ...rest]);
+  }
+
+  if (stage === "chipset-sheet") {
+    return runPy(["chipset-sheet", ...rest]);
+  }
+
+  if (stage === "init-task") {
+    return runPy(["init-task", ...rest]);
   }
 
   if (stage === "verify-terrain") {
@@ -317,6 +344,8 @@ print(f"[object-gen-v2] wrote ledger: {len(batches_out)} batches, {total_items} 
     return res.status ?? 1;
   }
 
-  console.error(`알 수 없는 단계: ${stage} (허용: status | init-batch | verify | verify-terrain | terrain | sheet | pack | ledger | test | sync)`);
+  console.error(
+    `알 수 없는 단계: ${stage} (허용: status | init-batch | init-task | build-craft-sheet | chipset-sheet | verify | verify-terrain | terrain | sheet | pack | ledger | test | sync)`,
+  );
   return 2;
 }

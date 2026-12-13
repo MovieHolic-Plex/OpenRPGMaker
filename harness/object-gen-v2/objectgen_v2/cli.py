@@ -8,9 +8,11 @@ import os
 import sys
 from pathlib import Path
 
+from .craft_sheet import build_house_craft_sheet
 from .pack import build_store_pack
 from .palette import URBAN_SCALE_CLASSES, load_palette, verify_sprite
 from .sheet import build_contact_sheets, build_gallery_html
+from .style_sheet import build_chipset_style_sheet
 from .terrain import (
     collect_liquid_sequence_inputs,
     manifest_liquid_map,
@@ -28,6 +30,23 @@ from .terrain_packs import (
 )
 
 
+def _pkg_root() -> Path:
+    return Path(__file__).resolve().parents[1]
+
+
+def _resolve_chipset_palette(chipset_id: str) -> Path | None:
+    root = _pkg_root()
+    candidates = (
+        root / "chipsets" / chipset_id / "palette.json",
+        root / "palettes" / f"{chipset_id}.json",
+        root / "palettes" / f"{chipset_id.replace('_', '-')}.json",
+    )
+    for c in candidates:
+        if c.is_file():
+            return c
+    return None
+
+
 def _collect_1x_pngs(target: Path) -> list[Path]:
     if target.is_file():
         return [target]
@@ -35,7 +54,16 @@ def _collect_1x_pngs(target: Path) -> list[Path]:
 
 
 def cmd_verify(args: argparse.Namespace) -> int:
-    allowed = load_palette(args.palette) if args.palette else None
+    if args.free_palette:
+        allowed = None
+    elif args.palette:
+        allowed = load_palette(args.palette)
+    elif args.chipset:
+        pal_p = _resolve_chipset_palette(args.chipset)
+        allowed = load_palette(pal_p) if pal_p else None
+    else:
+        allowed = None
+
     pngs = _collect_1x_pngs(Path(args.path))
     if not pngs:
         print(f"No 1x PNGs found under {args.path}", file=sys.stderr)
@@ -45,24 +73,28 @@ def cmd_verify(args: argparse.Namespace) -> int:
     rows = []
     max_dl = args.max_oklab_dl if args.max_oklab_dl is not None else (20.0 if args.terrain else None)
     max_adj = args.max_adj_dl if args.max_adj_dl is not None else (3.2 if args.terrain else None)
+    forbid_bldg = bool(args.forbid_building_footprint and not args.allow_large_prop)
     for p in pngs:
         rep = verify_sprite(
             p,
             allowed,
-            forbid_pure_black=args.no_pure_black or args.terrain,
+            forbid_pure_black=args.no_pure_black or args.terrain or args.free_palette or args.check_craft,
             max_oklab_dl=max_dl,
             max_adj_dl=max_adj,
             urban_class=args.urban_class,
+            check_craft=args.check_craft,
+            forbid_building_footprint=forbid_bldg,
         )
         rows.append(rep)
         status = "PASS" if rep.ok else "FAIL"
         if not rep.ok:
             failed += 1
         err_s = f" | {'; '.join(rep.errors)}" if rep.errors else ""
+        craft_s = f" dk={rep.dark_outline_ratio:.2f} fl={rep.flat_rect_ratio:.2f}" if args.check_craft else ""
         print(
             f"[{status}] {p.name:36s} {rep.width:3d}x{rep.height:<3d} "
             f"colors={rep.unique_colors:2d} dL={rep.oklab_dl_span:4.1f} adj={rep.adj_oklab_dl:4.2f} "
-            f"pv={rep.palette_violations} av={rep.alpha_violations} "
+            f"pv={rep.palette_violations} av={rep.alpha_violations}{craft_s} "
             f"sha={rep.pixel_sha256[:12]}{err_s}"
         )
     print(f"Summary: {len(rows) - failed}/{len(rows)} PASS")
@@ -292,14 +324,213 @@ def cmd_terrain(args: argparse.Namespace) -> int:
     return 2
 
 
+def cmd_build_craft_sheet(args: argparse.Namespace) -> int:
+    root = _pkg_root()
+    refs_dir = Path(args.refs_dir) if args.refs_dir else (root / "references")
+    out_path = Path(args.out) if args.out else (refs_dir / "guides" / "house-craft-sheet.png")
+    hero = Path(args.hero) if args.hero else (refs_dir / "guides" / "hero-scale-24x32.png")
+    written = build_house_craft_sheet(refs_dir, out_path, hero_sprite=hero if hero.is_file() else None)
+    print(f"Wrote global House Craft Sheet -> {written}")
+    return 0
+
+
+def cmd_chipset_sheet(args: argparse.Namespace) -> int:
+    from PIL import Image
+
+    root = _pkg_root()
+    sprites: list[Path] = []
+    for raw in args.sprites:
+        p = Path(raw)
+        if p.is_dir():
+            sprites.extend(_collect_1x_pngs(p))
+        elif p.is_file():
+            sprites.append(p)
+        else:
+            print(f"Anchor path not found: {p}", file=sys.stderr)
+            return 1
+    if not sprites:
+        print("No anchor PNGs provided for chipset-sheet", file=sys.stderr)
+        return 1
+
+    if not args.allow_large_prop:
+        for sp in sprites:
+            with Image.open(sp) as im:
+                iw, ih = im.size
+            if iw >= 64 and ih >= 80:
+                print(
+                    f"Refusing building-sized anchor {sp.name} ({iw}x{ih}) in object-gen chipset-sheet "
+                    "(buildings/shops/kiosks must use building-gen; pass --allow-large-prop for non-building landmarks)",
+                    file=sys.stderr,
+                )
+                return 1
+
+    out_dir = Path(args.out_dir) if args.out_dir else (root / "chipsets" / args.chipset)
+    hero = root / "references" / "guides" / "hero-scale-24x32.png"
+    res = build_chipset_style_sheet(
+        args.chipset,
+        sprites,
+        out_dir,
+        title=args.title,
+        palette_path=args.palette,
+        extract_palette=args.extract_palette,
+        copy_anchors=not args.no_copy_anchors,
+        hero_sprite=hero if hero.is_file() else None,
+    )
+    print(f"Wrote chipset style-sheet -> {res['sheet']}")
+    print(f"Wrote chipset metadata    -> {res['meta']}")
+    if "palette" in res:
+        print(f"Resolved chipset palette  -> {res['palette']}")
+    return 0
+
+
+def _parse_task_items(raw_items: list[str]) -> list[dict[str, object]]:
+    parsed: list[dict[str, object]] = []
+    for chunk in raw_items:
+        for token in chunk.split(","):
+            tok = token.strip()
+            if not tok:
+                continue
+            parts = tok.split(":")
+            if len(parts) < 2:
+                raise ValueError(f"Item must be 'id:WxH' or 'id:WxH:label', got {tok!r}")
+            item_id = parts[0].strip()
+            dims = parts[1].strip().lower().split("x")
+            if len(dims) != 2:
+                raise ValueError(f"Dimensions must be WxH (pixels, multiples of 16), got {parts[1]!r}")
+            w, h = int(dims[0]), int(dims[1])
+            if w <= 0 or h <= 0 or w % 16 != 0 or h % 16 != 0:
+                raise ValueError(f"Item {item_id!r} dimensions {w}x{h} must be positive multiples of 16")
+            label = parts[2].strip() if len(parts) >= 3 and parts[2].strip() else item_id
+            parsed.append({"id": item_id, "width": w, "height": h, "name": label})
+    return parsed
+
+
+def cmd_init_task(args: argparse.Namespace) -> int:
+    root = _pkg_root()
+    try:
+        items = _parse_task_items(args.items)
+    except ValueError as exc:
+        print(f"Invalid --items: {exc}", file=sys.stderr)
+        return 1
+    if not items:
+        print("At least one item is required via --items id:WxH[:label]", file=sys.stderr)
+        return 1
+
+    # v5 Non-Building Guard
+    if not args.allow_large_prop:
+        for it in items:
+            if int(it["width"]) >= 64 and int(it["height"]) >= 80:
+                print(
+                    f"Refusing building-sized item {it['id']} ({it['width']}x{it['height']}): "
+                    "buildings/shops/kiosks must use building-gen (pass --allow-large-prop for non-building landmarks)",
+                    file=sys.stderr,
+                )
+                return 1
+
+    # v5 Context Hard-Cap: max 4 standard items (<=48x48) or max 2 large items (>=64px)
+    budget_units = sum(2 if (int(it["width"]) >= 64 or int(it["height"]) >= 64) else 1 for it in items)
+    if budget_units > 4:
+        print(
+            f"v5 context hard-cap exceeded ({budget_units} units > 4): "
+            "each 1-shot worker may draw at most 4 standard props (<=48x48) OR 2 large props (>=64px). Split into parallel workers.",
+            file=sys.stderr,
+        )
+        return 1
+
+    task_dir = Path(args.dir)
+    pieces_dir = task_dir / "pieces"
+    pieces_dir.mkdir(parents=True, exist_ok=True)
+    brief_path = task_dir / "brief.json"
+    gen_path = task_dir / "gen.py"
+    if (brief_path.exists() or gen_path.exists()) and not args.force:
+        print(f"Refusing to overwrite existing task files in {task_dir} (pass --force)", file=sys.stderr)
+        return 1
+
+    chipset_dir = root / "chipsets" / args.chipset
+    style_sheet_p = chipset_dir / "style-sheet.png"
+    if args.phase == 1 and not style_sheet_p.is_file():
+        print(
+            f"Phase 1 requires {style_sheet_p}. Run Phase 0 seed first (--phase 0) or generate it via `chipset-sheet {args.chipset} ...`.",
+            file=sys.stderr,
+        )
+        return 1
+
+    palette_p = Path(args.palette) if args.palette else _resolve_chipset_palette(args.chipset)
+    if args.phase == 0:
+        palette_mode = "free-palette"
+        palette_ref = None
+    else:
+        palette_mode = "chipset-locked" if palette_p else "free-palette"
+        palette_ref = str(palette_p) if palette_p else None
+
+    view34_p = root.parent.parent / "harness-data" / "object-gate" / "view34-pairs.png"
+    house_craft_p = root / "references" / "guides" / "house-craft-sheet.png"
+
+    brief = {
+        "schema": "oprn-object-gen-v5-task/1",
+        "chipset": args.chipset,
+        "phase": args.phase,
+        "model": "gemini-4-carbon (thought_level: medium)",
+        "nonBuildingOnly": True,
+        "paletteMode": palette_mode,
+        "palette": palette_ref,
+        "contextBudgetUnits": budget_units,
+        "referencePack": {
+            "img1_geometry": str(view34_p),
+            "img2_houseCraft": str(house_craft_p),
+            "img3_chipsetStyle": str(style_sheet_p) if style_sheet_p.is_file() else None,
+        },
+        "items": items,
+    }
+    brief_path.write_text(json.dumps(brief, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    # Scaffold starter gen.py using objectgen_v2.primitives MaterialCanvas ((material, tone) state machine)
+    item_stubs = "\n".join(
+        f'    # TODO: draw {it["id"]} ({it["width"]}x{it["height"]} — {it["name"]}) using MaterialCanvas (box3, cyl3, blob, outline, foot_shadow)'
+        for it in items
+    )
+    pal_setup = (
+        f'RAMPS = PaletteRamps.from_json({str(palette_p)!r})'
+        if (args.phase == 1 and palette_p is not None)
+        else '# Phase 0 free-color seed: build chipset-native 7-stop ramps with make_ramp("#hex", steps=7)\nRAMPS = {\n    "wood": make_ramp("#a66e46", steps=7),\n    "metal": make_ramp("#728090", steps=7),\n    "accent": make_ramp("#38a89d", steps=7),\n}'
+    )
+    gen_src = f'''"""OPRN object-gen v5 worker script — chipset={args.chipset}, phase={args.phase}."""
+from __future__ import annotations
+
+from pathlib import Path
+
+from objectgen_v2.primitives import MaterialCanvas, PaletteRamps, make_ramp, tex_brick, tex_cluster, tex_plank
+
+OUT_DIR = Path(__file__).resolve().parent / "pieces"
+{pal_setup}
+
+
+def main() -> None:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+{item_stubs}
+
+
+if __name__ == "__main__":
+    main()
+'''
+    gen_path.write_text(gen_src, encoding="utf-8")
+    print(f"Initialized v5 task ({len(items)} item(s), budget={budget_units}/4, phase={args.phase}) -> {task_dir}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="object-gen-v2", description="Carbon Medium 1-pass 3/4 pixel-art toolkit")
+    parser = argparse.ArgumentParser(prog="object-gen-v2", description="OPRN v5 Carbon Medium 1-pass 3/4 non-building pixel-art toolkit")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    p_ver = sub.add_parser("verify", help="Verify 1x PNGs against locked palette & binary alpha")
+    p_ver = sub.add_parser("verify", help="Verify 1x PNGs against palette, binary alpha & v5 craft rules")
     p_ver.add_argument("path", help="Directory of 1x PNGs or a single PNG file")
     p_ver.add_argument("--palette", help="Locked palette .json or .pal file")
+    p_ver.add_argument("--chipset", help="Resolve chipset palette automatically from chipsets/<id>/palette.json or palettes/<id>.json")
+    p_ver.add_argument("--free-palette", action="store_true", help="Phase 0 free-color seed mode (skip palette allowlist, enforce av=0 & no #000000)")
     p_ver.add_argument("--no-pure-black", action="store_true", help="Fail if any #000000 pixel is present")
+    p_ver.add_argument("--check-craft", action="store_true", help="Enable v5 OPRN craft gates (sel-out dark_outline_ratio & anti-fillRect flat_rect_ratio)")
+    p_ver.add_argument("--forbid-building-footprint", action="store_true", help="Reject >=64x80 building-sized footprints (buildings must use building-gen)")
+    p_ver.add_argument("--allow-large-prop", action="store_true", help="Allow >=64x80 non-building landmark props when --forbid-building-footprint is set")
     p_ver.add_argument("--terrain", action="store_true", help="Apply walkable terrain low-contrast defaults (max_oklab_dl=20, max_adj_dl=3.2, no pure black)")
     p_ver.add_argument("--max-oklab-dl", type=float, help="Max allowed OKLab lightness span (0..100); use <=20.0 for terrains/floors")
     p_ver.add_argument("--max-adj-dl", type=float, help="Max allowed mean adjacent-pixel OKLab |dL|; use <=3.2 for terrains/floors")
@@ -345,6 +576,33 @@ def build_parser() -> argparse.ArgumentParser:
     p_init.add_argument("--title")
     p_init.add_argument("--force", action="store_true")
     p_init.set_defaults(func=cmd_init_batch)
+
+    p_craft = sub.add_parser("build-craft-sheet", help="Build global OPRN House Craft Sheet PNG (v5 · IMG 2/3)")
+    p_craft.add_argument("--refs-dir", help="References directory (default: package references/)")
+    p_craft.add_argument("--out", help="Output PNG path (default: references/guides/house-craft-sheet.png)")
+    p_craft.add_argument("--hero", help="Optional 24x32 hero sprite PNG for scale anchor")
+    p_craft.set_defaults(func=cmd_build_craft_sheet)
+
+    p_cs = sub.add_parser("chipset-sheet", help="Build per-chipset Style Sheet PNG (v5 · IMG 3/3) + optional extracted palette")
+    p_cs.add_argument("chipset", help="Chipset id (e.g. modern_city, cyberpunk_city, desert_east)")
+    p_cs.add_argument("sprites", nargs="+", help="4-6 gold anchor PNGs or directories of non-building anchors")
+    p_cs.add_argument("--out-dir", help="Output directory (default: chipsets/<chipset>/)")
+    p_cs.add_argument("--palette", help="Existing palette JSON to bind (or merge when --extract-palette is set)")
+    p_cs.add_argument("--extract-palette", action="store_true", help="Extract chipsets/<id>/palette.json from these Phase 0 seed anchors")
+    p_cs.add_argument("--title", help="Optional sheet header title")
+    p_cs.add_argument("--no-copy-anchors", action="store_true", help="Do not copy anchor PNGs into chipsets/<id>/anchors/")
+    p_cs.add_argument("--allow-large-prop", action="store_true", help="Allow >=64x80 non-building landmark anchors")
+    p_cs.set_defaults(func=cmd_chipset_sheet)
+
+    p_task = sub.add_parser("init-task", help="Scaffold a v5 1-shot worker folder with 3-image Reference Pack & context hard-cap")
+    p_task.add_argument("dir", help="Worker task directory to create")
+    p_task.add_argument("--chipset", required=True, help="Target chipset id (e.g. cyberpunk_city, desert_east)")
+    p_task.add_argument("--items", nargs="+", required=True, help="Items as id:WxH[:label] (max 4 standard or 2 large)")
+    p_task.add_argument("--phase", type=int, choices=(0, 1), default=1, help="0=free-color seed, 1=chipset style-sheet locked")
+    p_task.add_argument("--palette", help="Optional explicit palette JSON override")
+    p_task.add_argument("--allow-large-prop", action="store_true", help="Allow >=64x80 non-building landmarks")
+    p_task.add_argument("--force", action="store_true")
+    p_task.set_defaults(func=cmd_init_task)
 
     p_ter = sub.add_parser("terrain", help="Manage & verify calm-contrast 47-blob / 16-mask / 3/4 cliff terrain packs")
     ter_sub = p_ter.add_subparsers(dest="terrain_action", required=True)

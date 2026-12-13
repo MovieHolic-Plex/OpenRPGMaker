@@ -3,21 +3,36 @@ name: object-gen-v2
 description: "Batch-produce authentic 16px-grid 3/4 top-down RPG objects, furniture, props, vehicles, railings, and terrains in pure 1-pass Carbon Medium (gemini-4-carbon, medium) batches via OpenRPGMaker's harness/object-gen-v2 subrepo (`npm run harness -- object-gen-v2`). 건물·선루·옥탑·노점 등 건축 구조물은 단품으로 찍지 말고 `building-gen` 조립식으로 제작한다. 권장 LLM: Carbon (gemini-4-carbon, medium) 전용."
 ---
 
-# object-gen-v2 — Carbon Medium 1-Pass 오브젝트·지형 서브레포 스킬
+# object-gen-v2 (v5 아키텍처) — Carbon Medium 1-Pass 비건물 오브젝트·지형 스킬
 
-> **적용 범위 경고 (필수, `2026-12-07` 오너 확정):** 건물·선루·옥탑·노점 등 **건축 구조물은 `object-gen-v2` 단품 PNG 로 찍지 않고 반드시 `building-gen` 조립식 부품 키트로 제작한다.** `object-gen-v2` 는 가구·소품·차량·가로수·난간/펜스·간판·지형 전용이다.
+> **적용 범위 경고 (필수, `2026-12-07` 오너 확정):** 건물·소형 상점·선루·옥탑·노점·키오스크 등 **모든 건축 구조물은 `object-gen-v2` 단품 PNG 로 찍지 않고 반드시 `building-gen` 조립식 부품 키트로 제작한다.** `object-gen-v2` 는 가구·소품·기계·차량·가로수·난간/펜스·간판·지형(비건물) 전용이다.
 > **모델 경고 (필수):** 이 파이프라인은 **`gemini-4-carbon` (`thought_level: "medium"`)** 전용으로 튜닝되었다. 하위 모델이나 낮은 추론 단계에서 실행하면 평면 `fillRect` 직사각형과 단색 검은 테두리로 퇴행한다.
+
+## v5 2축 분리 아키텍처 (화풍 통일 × 칩셋별 팔레트 자유)
+
+기존 v2/v3 의 화풍 불일치를 없애기 위해 **글로벌 픽셀아트 문법(고정)** 과 **칩셋별 색감·분위기(가변)** 를 분리하고, 모든 워커에게 정확히 **3장 레퍼런스 팩**을 공급한다:
+
+- **축 1 · 글로벌 고정 (전 칩셋 100% 동일):**
+  - **IMG 1 (기하·3/4 시점):** `harness-data/object-gate/view34-pairs.png` (실제 픽셀아트 WRONG/RIGHT 8쌍)
+  - **IMG 2 (OPRN 화풍 기준):** `harness/object-gen-v2/references/guides/house-craft-sheet.png` — ① 재질 sel-out(`#000000` 0px) ② 좌상단 45° 광원 + 1px 앞베벨 + 1px 처마 그림자 ③ 2~4px 픽셀 클러스터(평면 `fillRect` 금지) ④ 2px 불투명 접지 그림자 ⑤ `24×32` 캐릭터 스케일 앵커 + 비건물 골드 6종.
+- **축 2 · 칩셋별 가변 (색 팔레트를 단일 마스터에 묶지 않음):**
+  - **IMG 3 (칩셋 스타일시트):** `harness/object-gen-v2/chipsets/<chipset>/style-sheet.png` (해당 칩셋 비건물 골드 앵커 4~6개 + 색상 스와치 바) + `chipsets/<chipset>/palette.json` (또는 장르별 `palettes/<genre>.json`).
+  - **Phase 0 (자유색 시드):** 신규 칩셋은 `--phase 0` + `verify --free-palette --check-craft` 로 IMG 1+2 만 보고 자유색 골드 앵커 4~6개를 먼저 제작 → 사람/검수 OK 후 `chipset-sheet <chipset> <anchors...> --extract-palette` 로 해당 칩셋의 `style-sheet.png` 와 `palette.json` 을 동결한다.
+  - **Phase 1+ (대량 양산):** `init-task <dir> --chipset <id> --items ...` 로 3장 레퍼런스 팩(`brief.json`) + `objectgen_v2.primitives`의 `(material, tone)` 상태머신 **`MaterialCanvas`**(`box3`, `cyl3`, `blob`, `window`, `tex_cluster`, `tex_plank`, `tex_brick`, 자동 재질 sel-out `outline()`, `foot_shadow` — `modern_city` 골드 엔진 `px.py` 계승) 기반 `gen.py` 를 스캐폴드해 모든 병렬 워커가 한 작가처럼 일관되게 그린다.
 
 ## 모노레포 서브레포 위치 & 진입점
 
 - **서브레포 사본:** `harness/object-gen-v2/` (원격 정본 `MovieHolic-Plex/object-gen-v2` 와 `npm run object-gen-v2:sync` 로 바이트 동기화)
-- **잠금 팔레트:** `harness/object-gen-v2/palettes/fable-city.json`
-- **골드 1× 레퍼런스:** `harness/object-gen-v2/references/` (`index.json` 참고)
+- **글로벌 가이드:** `harness/object-gen-v2/references/guides/house-craft-sheet.png` · `harness-data/object-gate/view34-pairs.png`
+- **칩셋 스타일시트:** `harness/object-gen-v2/chipsets/<chipset>/style-sheet.png` (`modern_city`, `cyberpunk_city`, `desert_east` 등)
 - **공식 하네스 명령:**
   - `npm run harness -- object-gen-v2 status`
+  - `npm run harness -- object-gen-v2 build-craft-sheet` (글로벌 IMG 2 `house-craft-sheet.png` 재생성)
+  - `npm run harness -- object-gen-v2 chipset-sheet <chipset> <anchor_pngs...> [--palette ...] [--extract-palette]` (칩셋 IMG 3 `style-sheet.png` + 선택적 `palette.json` 생성)
+  - `npm run harness -- object-gen-v2 init-task <task폴더> --chipset <id> --items id:WxH[:이름]... [--phase 0|1]` (v5 컨텍스트 하드캡 ≤4표준/≤2대형 + 비건물 가드 + 3장 레퍼런스 팩 + `primitives.py` 스캐폴드)
   - `npm run harness -- object-gen-v2 init-batch <배치폴더>`
-  - `npm run harness -- object-gen-v2 verify <pieces폴더>` (기본 `fable-city.json` + `--no-pure-black` 강제)
-  - `npm run harness -- object-gen-v2 verify <pieces폴더> --terrain` (바닥·지형 전용: `fable-city.json` 저대비 `ΔL <= 20.0`, `adj <= 3.2`, 순흑 금지 강제)
+  - `npm run harness -- object-gen-v2 verify <pieces폴더> [--chipset <id> | --palette <json> | --free-palette] [--check-craft] [--forbid-building-footprint]` (이진 알파 `av=0` + `#000000` 금지 + v5 화풍 관문 `dk<=0.85, fl<=0.45`)
+  - `npm run harness -- object-gen-v2 verify <pieces폴더> --terrain` (바닥·지형 전용: 저대비 `ΔL <= 20.0`, `adj <= 3.2`, 순흑 금지 강제)
   - `npm run harness -- object-gen-v2 verify-terrain <지면마스터폴더> --manifest <manifest.json> --require-vqa <vqa.json>` (64×64 공유 이음매 정밀 테두리·래핑 경사도 + 지면 저대비 상한 + 액체 시퀀스 루프 닫힘·호안/중심 광류 동기화(`SEQ-PASS`, `flowD <= 1`) + `--require-vqa` 해시 결박 `gemini-4-carbon (medium)` 적대적 VQA 1-Cycle 영수증 검증; 발광 용암·물 등 액체 마스터 단독 검증 시 `--liquid` 추가)
   - `npm run harness -- object-gen-v2 terrain list|build|verify|sheet` (키워드 8방 47-블롭 길/수계/바이옴 · 4방 16-마스크 울타리/선로 · 3/4 고저차 단차 팩 생성·저대비 검증(`m_255 std<=12.5, grad<=10.5`, `outer std<=9.5`)·24×32 캐릭터 전경 분리 VQA 시트 출력 — 상세 규격: `references/terrain.md`)
   - `npm run harness -- object-gen-v2 sheet <pieces폴더> --out <qa폴더> [--html] [--before-dir <구형폴더>]`
@@ -45,9 +60,9 @@ description: "Batch-produce authentic 16px-grid 3/4 top-down RPG objects, furnit
    - **4개 격리 적대적 3/4 VQA:** 번들 굽기 전, 2×2 눈금자 시트(장당 최대 **4개 오브젝트**, 1× 미리보기 + 확대 행 눈금자)를 만들어 **시트 1장당 독립된 백지 VQA 워커(`gemini-4-hydrogen` `medium` 등)**가 `view34-pairs.png` 8쌍을 기준으로 **진짜 투시·식별 파탄**(사다리꼴·아이소 옆면·Class A 정면 입면도·심한 픽셀 뭉개짐)만 FAIL 처리한다.
    - **FAIL 시 억지 패치 금지 → 백지 소량 Fresh Redraw + A/B 퇴행 가드:** FAIL 품목은 기존 코드를 절대 보지 않는 새 백지 워커가 **1~2개 단위**로 새로 생성하고, `[이전 vs 신규]` A/B 비교 + 독립 VQA 재검증을 모두 통과했을 때만 채택한다.
 
-## 도시(Modern City) 건물·차량·가로수 골드 스탠다드 (필수)
+## 도시(Modern City) 차량·가로수 골드 스탠다드 (비건물 전용)
 
-도시·현대 거리 에셋을 제작하거나 재작화할 때는 `harness/object-gen-v2/references/`의 도시 표준 앵커 5종(`index.json#urbanStandards`)을 기준으로 삼는다:
+도시·현대 거리 **비건물** 에셋(차량·가로수·거리 기물)을 제작할 때는 `harness/object-gen-v2/references/`의 도시 표준 앵커(`index.json#urbanStandards`)를 기준으로 삼는다. **(모든 건물·상점·키오스크·노점은 `building-gen` 조립식으로 제작하며, `object-gen-v2` 단품 레퍼런스에서 영구 제거됨.)**
 
 1. **도시 차량 크기 규격 통일 (`mc-prop-kr-porter-blue-r` `5×2` & `mc-prop-kr-porter-nose` `2×3` 기준, `--urban-class` 검증):**
    - 구형 들쭉날쭉한 차량 크기(`5×3` 비대 세단, `3×3` 뚱뚱한 정면 차, `5×2` 압축 버스)를 절대 섞지 않는다:
@@ -60,9 +75,6 @@ description: "Batch-produce authentic 16px-grid 3/4 top-down RPG objects, furnit
 2. **도시 가로수 군집 수관 문법 (`mc-c-city-tree-keyaki.png` `3×4` 기준):**
    - 대로형(`tree-boulevard` = **`3×4`**, `48×64`)과 보도 소형(`tree-sidewalk` = **`2×3`**, `32×48`) 모두 매끈한 막대사탕 원형 구체(`fillEllipse`/방사형 그라데이션) 금지.
    - `mc-c-city-tree-keyaki.png`처럼 5~9개의 다층 잎사귀 덩어리(`2~5px` 클러스터, 좌상단 양지 수관·중간 잎주머니·깊은 골 음영), 나무껍질 결이 살아있는 줄기·뿌리(또는 화강석 연석·주철 보호판), 2단 불투명 접지 그림자로 조형한다.
-3. **한국·현대 도시 건물 파사드·간판 문법 (`mc-bld-kr-cafe.png` `4×6` & `mc-bld-kr-cinema.png` `6×9` 기준):**
-   - **크고 선명한 한글 파시아 간판 (`12~15px` 간판 띠, `9×10` 픽셀 한글 자소 + 1px 그림자):** `mc-bld-kr-cafe.png`(`봄날커피`)·`mc-bld-kr-cinema.png`(`별빛시네마`)처럼 1배율에서 한눈에 읽히는 또렷한 한글 간판(`12~15px` 프레임 파시아 안 `9×10` 자소)을 표준으로 삼는다. 한글 간판을 `6~8px` 좁은 띠로 찌그러뜨리거나 상가 건물을 무간판 회색 상자로 비워 두지 않는다.
-   - **구형 평면 벡터 상자(Flat Box) 금지 & 3/4 옥상·외벽 깊이:** 단색 회색 사각형 옥상+민무늬 청록 가로줄 창문 같은 구형 평면 도형 건물이나 모든 유리창의 흰색 `X` 대각선 도배를 금지한다. 옥상 파라펫+안쪽 슬래브/설비 윗면(`20~30%` 깊이)을 분명히 보여주고, 벽돌·화강석·목재 루버·알루미늄 멀리언 재질 결과 1층 발광 쇼윈도 내부 디테일로 밀도를 낸다.
 
 ## 지형·실내 바닥(Terrain & Floor) 저대비·버들항 문법 규칙 (필수)
 

@@ -1,11 +1,17 @@
 {
+  "version": "object-gen-v5",
+  "nonBuildingOnly": true,
+  "buildingsPolicy": "All buildings, kiosks, stalls, booths, and shops MUST be authored as modular assemblies via building-gen, never as standalone object-gen PNGs.",
   "palette": "palettes/fable-city.json",
+  "globalGuides": {
+    "view34Pairs": "../../harness-data/object-gate/view34-pairs.png",
+    "houseCraftSheet": "guides/house-craft-sheet.png",
+    "heroScaleSprite": "guides/hero-scale-24x32.png"
+  },
   "urbanStandards": {
     "vehicleSideTruck": "mc-prop-kr-porter-blue-r",
     "vehicleNose": "mc-prop-kr-porter-nose",
     "streetTree": "mc-c-city-tree-keyaki",
-    "buildingShop": "mc-bld-kr-cafe",
-    "buildingMid": "mc-bld-kr-cinema",
     "scaleClasses": {
       "bike-side": [[2, 2]],
       "bike-nose": [[1, 2]],
@@ -69,62 +75,6 @@
       ]
     },
     {
-      "id": "mc-bld-kr-cafe",
-      "file": "mc-bld-kr-cafe.png",
-      "category": "building",
-      "name": "한국 루프탑 테라스 로스터리 카페(한국 중소형 상가 골드 기준)",
-      "w": 4,
-      "h": 6,
-      "tags": [
-        "urban-standard",
-        "building",
-        "shop",
-        "korea",
-        "exterior"
-      ]
-    },
-    {
-      "id": "mc-bld-kr-cinema",
-      "file": "mc-bld-kr-cinema.png",
-      "category": "building",
-      "name": "한국 멀티플렉스 별빛시네마 극장(한국 중대형 복합건물 골드 기준)",
-      "w": 6,
-      "h": 9,
-      "tags": [
-        "urban-standard",
-        "building",
-        "commercial",
-        "korea",
-        "exterior"
-      ]
-    },
-    {
-      "id": "jp-bldg-c-tabako",
-      "file": "jp-bldg-c-tabako.png",
-      "category": "building",
-      "name": "담뱃가게(소형 상점 건물)",
-      "w": 3,
-      "h": 7,
-      "tags": [
-        "building",
-        "shop",
-        "exterior"
-      ]
-    },
-    {
-      "id": "jp-bldg-c-teishoku",
-      "file": "jp-bldg-c-teishoku.png",
-      "category": "building",
-      "name": "정식집(목조 기와 상점)",
-      "w": 4,
-      "h": 7,
-      "tags": [
-        "building",
-        "shop",
-        "roof"
-      ]
-    },
-    {
       "id": "mc-c-campus-bus-shelter",
       "file": "mc-c-campus-bus-shelter.png",
       "category": "outdoor",
@@ -133,7 +83,7 @@
       "h": 2,
       "tags": [
         "outdoor",
-        "structure",
+        "shelter",
         "glass"
       ]
     },
