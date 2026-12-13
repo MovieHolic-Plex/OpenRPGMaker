@@ -30,13 +30,13 @@ description: "Batch-produce authentic 16px-grid 3/4 top-down RPG objects, furnit
   - `npm run harness -- object-gen-v2 build-craft-sheet` (글로벌 IMG 2 `house-craft-sheet.png` 재생성)
   - `npm run harness -- object-gen-v2 chipset-sheet <chipset> <anchor_pngs...> [--palette ...] [--extract-palette]` (칩셋 IMG 3 `style-sheet.png` + 선택적 `palette.json` 생성)
   - `npm run harness -- object-gen-v2 init-task <task폴더> --chipset <id> --items id:WxH[:이름]... [--phase 0|1]` (v5 컨텍스트 하드캡 ≤4표준/≤2대형 + 비건물 가드 + 3장 레퍼런스 팩 + `primitives.py` 스캐폴드)
-  - `npm run harness -- object-gen-v2 init-batch <배치폴더>`
+  - `npm run harness -- object-gen-v2 init-batch <배치폴더> [--palette <장르팔레트JSON경로>]` (`--palette` 생략 시 기본 `fable-city.json` 기록 — 비-Fable 배치는 반드시 `--palette` 로 해당 장르 팔레트를 명시)
   - `npm run harness -- object-gen-v2 verify <pieces폴더> [--chipset <id> | --palette <json> | --free-palette] [--check-craft] [--forbid-building-footprint]` (이진 알파 `av=0` + `#000000` 금지 + v5 화풍 관문 `dk<=0.85, fl<=0.45`)
-  - `npm run harness -- object-gen-v2 verify <pieces폴더> --terrain` (바닥·지형 전용: 저대비 `ΔL <= 20.0`, `adj <= 3.2`, 순흑 금지 강제)
+  - `npm run harness -- object-gen-v2 verify <pieces폴더> --terrain [--palette <json>]` (바닥·지형 전용: 저대비 `ΔL <= 20.0`, `adj <= 3.2`, 순흑 금지 강제)
   - `npm run harness -- object-gen-v2 verify-terrain <지면마스터폴더> --manifest <manifest.json> --require-vqa <vqa.json>` (64×64 공유 이음매 정밀 테두리·래핑 경사도 + 지면 저대비 상한 + 액체 시퀀스 루프 닫힘·호안/중심 광류 동기화(`SEQ-PASS`, `flowD <= 1`) + `--require-vqa` 해시 결박 `gemini-4-carbon (medium)` 적대적 VQA 1-Cycle 영수증 검증; 발광 용암·물 등 액체 마스터 단독 검증 시 `--liquid` 추가)
   - `npm run harness -- object-gen-v2 terrain list|build|verify|sheet` (키워드 8방 47-블롭 길/수계/바이옴 · 4방 16-마스크 울타리/선로 · 3/4 고저차 단차 팩 생성·저대비 검증(`m_255 std<=12.5, grad<=10.5`, `outer std<=9.5`)·24×32 캐릭터 전경 분리 VQA 시트 출력 — 상세 규격: `references/terrain.md`)
   - `npm run harness -- object-gen-v2 sheet <pieces폴더> --out <qa폴더> [--html] [--before-dir <구형폴더>]`
-  - `npm run harness -- object-gen-v2 pack <spec.json> --out <pack폴더>`
+  - `npm run harness -- object-gen-v2 pack <spec.json> --out <pack폴더> [--palette <장르팔레트JSON경로>]`
   - `npm run harness -- object-gen-v2 sync status|export|import`
 
 ## 5대 제작 원칙
@@ -50,7 +50,7 @@ description: "Batch-produce authentic 16px-grid 3/4 top-down RPG objects, furnit
      - **Class C (프레임·원형 파이프·개방형 구조 — 그네·전봇대·철망·가드레일·거울·비계):** 둥근 쇠파이프(`3~4px` 원통 음영)·얇은 좌판(`3px` 윗면+`1px` 앞턱)을 콘크리트 블록처럼 부풀리지 않고, **앞·뒤 다리 깊이 오프셋(뒷다리 상향·암화, 앞다리 하향·명화) + 바닥 접지 투영 그림자**로 3/4 깊이를 표현한다.
    - 좌상단 광원 기준 우하단 접지 그림자(불투명 어두운 바닥 톤)를 둔다.
 2. **재질 고유색 외곽선 & Derek Yu 선택적 외곽선(`Sel-Out`, `#000000` 박스 금지):** 모든 재질은 자기 램프의 최암부(`kuro[0]`, `steel[0]`, `navy[0]`, `wood[0]`, `ink[0]`)를 쓰되 사각형이나 수관 전체를 어두운 테두리로 감싸지 않는다. 좌상단 광원이 직접 닿는 수관·바위·결정 상단 윤곽은 밝은 중간톤/하이라이트로 열어 주고(`Selective Outlining`), 최암부 윤곽선은 우하단 그늘·바닥 접지·겹치는 덩어리 사이의 깊은 오클루전 틈새에만 쓴다.
-3. **팔레트 100% 잠금(장르별 전용 팔레트) & 이진 알파:** 모든 불투명 픽셀은 해당 세계관 전용 잠금 팔레트(`palettes/{fable-city,hunter-gate,murim-wuxia,occult-zombie,wasteland-ruins,gothic-manor,farm-valley,pirate-isles,prehistoric,sengoku-edo,sky-island,snow-north}.json` 등 — 타 장르에 `fable-city.json` 일괄 강제 황변 금지!) 허용 RGB 안(`palette_violations == 0`), 알파는 오직 `0` 또는 `255`(`alpha_violations == 0`, 외곽 반투명 AA 금지), `#000000` 화소 `0`개여야 한다.
+3. **팔레트 100% 잠금(칩셋 `--chipset` / 장르별 `--palette` 지정 필수) & 이진 알파:** 모든 불투명 픽셀은 해당 세계관 전용 잠금 팔레트(`chipsets/<chipset>/palette.json` 또는 `palettes/{fable-city,hunter-gate,murim-wuxia,occult-zombie,wasteland-ruins,gothic-manor,farm-valley,pirate-isles,prehistoric,sengoku-edo,sky-island,snow-north}.json` — 비-Fable 배치에서는 `--chipset` 또는 `--palette` 를 명시해 `fable-city.json` 폴백 황변을 방지!) 허용 RGB 안(`palette_violations == 0`), 알파는 오직 `0` 또는 `255`(`alpha_violations == 0`, 외곽 반투명 AA 금지), `#000000` 화소 `0`개여야 한다.
 4. **Derek Yu 도트 조형 5법칙 (`derekyu.com/makegames/pixelart.html` 기반 A/B 실증, `2026-12-13` v3.1):**
    - **① 3D 점토 덩어리 조형 & 실눈 테스트(Clay Volume & Squint Test — Pillow Shading·막대사탕 도형 금지):** 픽셀 선이 아니라 3D 점토 덩어리를 깎는다고 생각하고 좌상단 단일 광원으로 큰 명암 덩어리를 조각한다. 외곽선에서 안쪽으로 동심원 그라데이션을 넣는 **베개 음영(Pillow Shading)**, 평행 등고선 줄무늬(**Banding**), 기하학적 원/타원 막대사탕(`fillEllipse` 구체)·경직된 수직/수평 종이상자(**Cardboard Design**)를 영구 금지한다.
    - **② 뚜렷한 명암 단차 분리(Distinct Value Steps, 재질당 3~4단 핵심 톤):** 한 면에 인접한 7개 램프 색을 촘촘히 나열해 흐릿하게 뭉개지 말고, `양지 하이라이트 · 밝은 중간톤 · 코어 그림자 · 깊은 골/sel-out` **3~4개 뚜렷이 분리된 명도 단**으로 조형해 `1×` 실배율 가독성을 확보한다.

@@ -125,8 +125,9 @@ object-gen-v2 verify-terrain <liquid_masters_dir> --liquid --palette palettes/fa
 # Generate 4x contact sheets (20 sprites per sheet) + optional Before/After HTML
 object-gen-v2 sheet <pieces_dir> --out <qa_dir> [--html] [--before-dir <old_x1_dir>]
 
-# Pack approved pieces into an OpenRPGMaker oprn-store-pack/1 folder
-object-gen-v2 pack <spec.json> --out <pack_dir>
+# Initialize a batch spec (pass --palette for non-Fable genre palettes) and pack into oprn-store-pack/1
+object-gen-v2 init-batch <batch_dir> [--palette palettes/<genre>.json]
+object-gen-v2 pack <spec.json> --out <pack_dir> [--palette palettes/<genre>.json]
 ```
 
 ## Notes on OpenRPGMaker 3/4 Gate & Store Policy

@@ -400,6 +400,19 @@ function buildTown(draft: Project, args: Record<string, unknown>): ToolExecResul
     }
   }
   const map = (): GameMap => draft.maps[mapId]!;
+  const biomeArg = typeof args.biome === "string" && args.biome.trim() ? args.biome.trim().toLowerCase() : "";
+  if (biomeArg && !BEODEUL_BIOME_PRESETS[biomeArg]) {
+    throw new ToolError(`biome 은 ${Object.keys(BEODEUL_BIOME_PRESETS).join("|")} 중 하나다(받은 값: ${biomeArg}).`, { code: "invalid-args" });
+  }
+  const otherAuthoredCount = Object.values(draft.maps).filter((m) => m.id !== mapId && m.tilesetId === BEODEUL_TILESET_ID && m.upperTiles.some((t) => t >= 0)).length;
+  if (biomeArg || otherAuthoredCount > 0) {
+    const resolvedLook = resolvePerMapTilesetLook(draft, BEODEUL_TILESET_ID, {
+      mapId,
+      biome: biomeArg || undefined,
+      seedKey: `${activeKitLook() ?? "beodeul-city"}|${mapId}|city|${seed}`,
+    });
+    if (resolvedLook) map().tilesetLook = resolvedLook;
+  }
   const fill = (rect: Rect, material: string, clearUpper?: boolean): boolean => {
     try {
       fillRegionTool.run(draft, { mapId, rect, material, ...(clearUpper !== undefined ? { clearUpper } : {}) });

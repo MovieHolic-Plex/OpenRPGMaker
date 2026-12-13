@@ -2768,6 +2768,9 @@ const setMapProperties: ToolDefinition = {
           delete nextTs.look;
           if (Object.isFrozen(draft.tilesets)) draft.tilesets = { ...draft.tilesets, [map.tilesetId]: nextTs };
           else draft.tilesets[map.tilesetId] = nextTs;
+        } else {
+          // 형제 맵들이 공유 ts.look 을 유지해야 할 때는 이 맵에 중립 오버라이드를 걸어 공유 look 이 다시 씌워지지 않게 한다.
+          map.tilesetLook = { textureKey: ts.look.textureKey };
         }
       }
       changed.push("타일셋 겉모습=기본");

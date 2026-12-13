@@ -4553,7 +4553,8 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
       undo.set(s, { w: k.w, h: k.h, layers });
     }
     const prevPlacementCount = draft.maps[mapId]!.structurePlacements?.length ?? 0;
-    const propFallbackKey = !activeKitLook() && !s.record ? `town|${mapId}|${seed}` : undefined;
+    const hasMapStandOverride = Boolean(draft.maps[mapId]?.tilesetLook?.stand && treeKits.has(s.kit));
+    const propFallbackKey = !activeKitLook() && (!s.record || hasMapStandOverride) ? `town|${mapId}|${seed}` : undefined;
     try {
       const put = () => withoutAutoShadow(() => withTreePick(treePicks.get(s), () => stampObjectTool.run(draft, { objectId: `kit:${TS_ID}/${s.kit}`, mapId, x: s.x, y: s.y })));
       const runPut = () => (roofsAsked ? withoutHouseSet(put) : put());
@@ -4706,7 +4707,7 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
         // 남쪽도 숲인 수관 칸은 3층 — 2층은 높이 지형 동서 끝 1px 선보다 먼저 그려져 그 선이 숲을 갈랐다(writeBeodeulCanopy 와 같은 규칙)
         for (const [c, t] of canopyAt) setLayerTileAt(m, c + W < W * H && canopyAt.has(c + W) ? 3 : 2, c, tr.map.get(t)!);
         // 숲 구성을 고른 게임: 수관 위로 솟은 나무 머리(4층) — 수관 오토타일의 여섯 칸 주기를 자리 해시로 깬다
-        if (stand && canopyAt.size) raiseBeodeulCrowns(m, ts, new Set(canopyAt.keys()), seed);
+        if (stand && canopyAt.size) raiseBeodeulCrowns(m, lookTs, new Set(canopyAt.keys()), seed);
       }
       if (wantTreeShadow.size) {
         const trTree = translateTiles(beodeulTreeShadowSource(), ts, new Set(wantTreeShadow.values()));
@@ -5307,7 +5308,12 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
         treePicks.set(st, pick);
       }
       const prevPls = m.structurePlacements?.length ?? 0;
-      try { withoutAutoShadow(() => withTreePick(treePicks.get(st), () => stampObjectTool.run(draft, { objectId: `kit:${TS_ID}/${kit}`, mapId, x, y }))); } catch { treePicks.delete(st); return null; }
+      const replFallbackKey = !activeKitLook() && m.tilesetLook?.stand ? `town|${mapId}|${seed}` : undefined;
+      try {
+        const doStamp = () => withoutAutoShadow(() => withTreePick(treePicks.get(st), () => stampObjectTool.run(draft, { objectId: `kit:${TS_ID}/${kit}`, mapId, x, y })));
+        if (replFallbackKey) withKitLook(replFallbackKey, () => withoutHouseSet(doStamp));
+        else doStamp();
+      } catch { treePicks.delete(st); return null; }
       const addedPl = m.structurePlacements && m.structurePlacements.length > prevPls ? m.structurePlacements[m.structurePlacements.length - 1] : undefined;
       undo.set(st, { w: k.w, h: k.h, layers, ...(addedPl ? { placementId: addedPl.id } : {}) }); stamps.push(st); treeCount += 1;
       for (let j = 0; j < k.h; j += 1) for (let i = 0; i < k.w; i += 1) if (inMap(x + i, y + j) && occ[idx(x + i, y + j)] === FREE) occ[idx(x + i, y + j)] = PROP;

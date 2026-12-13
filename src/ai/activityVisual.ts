@@ -99,8 +99,8 @@ function freezeSnapshot<T>(value: T): T {
 function captureTileset(source: TilesetDef) {
   const hit = capturedTilesets.get(source);
   if (hit) return hit;
-  const { id, name, image, kind, tileSize, tilesPerRow, count, passability, priority, terrain, transparentColor, autotileGroups, tileMeta, tileGrafts } = source;
-  const fields = { id, name, image, kind, tileSize, tilesPerRow, count, passability, priority, terrain, transparentColor, autotileGroups, tileMeta, tileGrafts };
+  const { id, name, image, kind, tileSize, tilesPerRow, count, passability, priority, terrain, transparentColor, autotileGroups, tileMeta, tileGrafts, look } = source;
+  const fields: TilesetDef = { id, name, image, kind, tileSize, tilesPerRow, count, passability, priority, terrain, transparentColor, autotileGroups, tileMeta, tileGrafts, ...(look ? { look } : {}) };
   const chars = JSON.stringify(fields).length;
   // Reject large metadata BEFORE cloning or touching auxiliary map grids.
   const tileset = chars <= 1_100_000 ? freezeSnapshot(structuredClone(fields)) : source;

@@ -98,6 +98,7 @@ export function resolvePerMapTilesetLook(
     readonly mapId?: string;
     readonly biome?: string;
     readonly look?: Partial<TilesetLook> & { readonly seed?: string };
+    readonly baseLook?: TilesetLook;
     readonly seedKey?: string;
     readonly extraTaken?: readonly (TilesetLook | undefined)[];
   },
@@ -122,10 +123,13 @@ export function resolvePerMapTilesetLook(
     return ts.look;
   }
 
-  const seed = (rawLook?.seed?.trim())
+  const explicitSeed = rawLook?.seed?.trim();
+  const seed = explicitSeed
     || (options.seedKey?.trim())
     || `${tilesetId}|${options.mapId ?? "map"}|${otherMaps.length}`;
-  const autoBase = chooseTilesetLook(table, seed, siblingLooks) ?? { textureKey: table.texture };
+  const autoBase = (!preset && !explicitSeed && options.baseLook)
+    ? options.baseLook
+    : (chooseTilesetLook(table, seed, siblingLooks) ?? { textureKey: table.texture });
   const merged: Partial<TilesetLook> = { ...autoBase };
 
   if (preset) {

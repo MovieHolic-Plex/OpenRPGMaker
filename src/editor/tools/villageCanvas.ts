@@ -14,7 +14,7 @@ import { captureStructureTiles, makeStructurePlacement, structureRectFitsMap } f
 import { BEODEUL_BIOME_PRESETS, projectTilesetLook, resolvePerMapTilesetLook, withTilesetLookView } from "@/project/tilesetLook";
 import type { AutotileGroup, GameMap, Project, StructureKitDef, StructurePlacement, TilesetDef, TilesetLook } from "@/project/types";
 import { composeTreesPlaced } from "@/project/defaults/treeComposer";
-import { beodeulForestComposer, composeBeodeulForest, planBeodeulCanopy, planBeodeulForest, raiseBeodeulCrowns, shapeBeodeulCanopyMask, writeBeodeulCanopy, type BeodeulForestType } from "./beodeulForest";
+import { beodeulForestComposer, paintBeodeulDarkGrass, planBeodeulCanopy, planBeodeulForest, raiseBeodeulCrowns, shapeBeodeulCanopyMask, writeBeodeulCanopy, type BeodeulForestType } from "./beodeulForest";
 import { dressBeodeulGround } from "./beodeulGroundTools";
 import { resolveFlatCliffSpec } from "../flatGridTerrain";
 import { layBeodeulGroundCover } from "./beodeulGroundCover";
@@ -3112,6 +3112,7 @@ function stampScatter(
   stoneWallBands: readonly StoneWallBand[],
   baseTileIds: ReadonlySet<number>,
   warnings: string[],
+  maskCells?: ReadonlySet<number>,
 ): { stamped: number; skipped: number } {
   const W = map.width;
   const H = map.height;
@@ -3139,6 +3140,7 @@ function stampScatter(
   const explicitSpacing = sc.minSpacing != null ? Math.max(1, Number(sc.minSpacing)) : undefined;
 
   const inTarget = (x: number, y: number): boolean => {
+    if (maskCells) return x >= 0 && y >= 0 && x < W && y < H && maskCells.has(y * W + x);
     if (region === "all") return true;
     if (region === "rects") {
       return (sc.rects ?? []).some((r) => x >= r.x && y >= r.y && x < r.x + r.w && y < r.y + r.h);
@@ -3164,7 +3166,7 @@ function stampScatter(
       if (stoneWallBands.some((wb) => hitsStoneWallBand(wb, x, y, kit.width, kit.height))) continue;
       const anchorX = x + Math.floor(kit.width / 2);
       const anchorY = y + kit.height - 1;
-      if (!inTarget(anchorX, anchorY) && !inTarget(x, y)) continue;
+      if (maskCells ? !inTarget(anchorX, anchorY) : (!inTarget(anchorX, anchorY) && !inTarget(x, y))) continue;
       const hVal = (cellHash(x + seed * 31, y + seed * 71) & 0xffff) / 0xffff;
       const clumpNoise = smoothNoise2D(anchorX, anchorY, 4.5, seed + 5);
       const threshold = density * (1 - clump * 0.55 + clump * 1.55 * clumpNoise);
@@ -3578,13 +3580,14 @@ function stampBeodeulCanvasForests(
 
   let added = 0;
   const allCoreForest = new Set<number>();
+  const priorForestTreeCells = new Set<number>();
 
   for (let fi = 0; fi < forests.length; fi++) {
     const f = forests[fi]!;
     const fSeed = (f.seed ?? (spatialHash(W * 31 + fi * 17, H * 29 + fi * 43) & 0x7fffffff)) || (1301 + fi * 97);
     const { raw, organic } = collectCanvasForestCells(W, H, f, fSeed);
     const cellOk = (c: number): boolean => {
-      if (protectedCells.has(c)) return false;
+      if (protectedCells.has(c) || priorForestTreeCells.has(c)) return false;
       const lo = map.lowerTiles[c] ?? -1;
       if (isWaterTile(ts, lo) || isRoadOrYardTile(ts, lo)) return false;
       const ps = ts.passability[lo];
@@ -3604,35 +3607,51 @@ function stampBeodeulCanvasForests(
       const isCustomSurface = Boolean(activeLook?.surface && activeLook.surface !== "grass");
       const canHoldCell = (x: number, y: number) => {
         const c = y * W + x;
-        return !protectedCells.has(c) && !isWaterTile(ts, map.lowerTiles[c] ?? -1);
+        return !protectedCells.has(c) && !priorForestTreeCells.has(c) && !isWaterTile(ts, map.lowerTiles[c] ?? -1);
       };
-      if (isCustomSurface) {
-        // Non-default ground palette (steppe, mosswood, coast, heath, frontier, terra, snow):
-        // skip green dark-grass lowerTiles (which have baked green 737 fringes) so layBeodeulGroundCover
-        // dresses the woodland floor seamlessly with the biome's own Layer-2 stand.floor overlay!
-        const def = beodeulForestComposer(draft, lookTs, fType);
-        const plan = planBeodeulForest(map, def, fType, (x, y) => mask.has(y * W + x), canHoldCell, fSeed);
-        composeTreesPlaced(map, def, plan.placements, plan.shade, (x, y) => mask.has(y * W + x), canHoldCell, (x, y) => !protectedCells.has(y * W + x));
-        plantedCore = new Set<number>(plan.dark);
-        added += plan.placements.length;
-      } else {
-        composeBeodeulForest(
-          draft,
-          map,
-          lookTs,
-          fType,
-          (x, y) => mask.has(y * W + x),
-          canHoldCell,
-          fSeed,
-          (x, y) => !protectedCells.has(y * W + x),
-          "plain",
-          {},
-          (plan) => {
-            plantedCore = new Set<number>(plan.dark);
-            added += plan.placements.length;
-          },
-        );
+      const def = beodeulForestComposer(draft, lookTs, fType);
+      const plan = planBeodeulForest(map, def, fType, (x, y) => mask.has(y * W + x), canHoldCell, fSeed);
+      // Restrict writes strictly to this entry's mask, planned tree overhang, and 1-cell apron so a second
+      // woodland entry with the same forestType never clears tree tiles owned by an earlier forest entry.
+      const entryWriteCells = new Set<number>(mask);
+      for (const c of [...mask, ...plan.dark]) {
+        const cx = c % W, cy = Math.floor(c / W);
+        for (let dy = -1; dy <= 1; dy++) {
+          for (let dx = -1; dx <= 1; dx++) {
+            const nx = cx + dx, ny = cy + dy;
+            if (nx >= 0 && ny >= 0 && nx < W && ny < H) entryWriteCells.add(ny * W + nx);
+          }
+        }
       }
+      for (const p of plan.placements) {
+        for (let dy = 0; dy < p.sprite.h; dy++) {
+          for (let dx = 0; dx < p.sprite.w; dx++) {
+            if ((p.sprite.tiles[dy * p.sprite.w + dx] ?? -1) < 0) continue;
+            const nx = p.x0 + dx, ny = p.y0 + dy;
+            if (nx >= 0 && ny >= 0 && nx < W && ny < H) entryWriteCells.add(ny * W + nx);
+          }
+        }
+      }
+      for (let c = 0; c < W * H; c++) {
+        if ((plan.shade[c] ?? 0) > 0) entryWriteCells.add(c);
+      }
+      const entryWrite = (x: number, y: number) => {
+        const c = y * W + x;
+        return entryWriteCells.has(c) && !protectedCells.has(c) && !priorForestTreeCells.has(c);
+      };
+      composeTreesPlaced(map, def, plan.placements, plan.shade, (x, y) => mask.has(y * W + x), canHoldCell, entryWrite);
+      if (!isCustomSurface) {
+        // Default grass surface gets dark-grass autotile floor; custom biome surfaces skip raw green 11628
+        // so layBeodeulGroundCover dresses the woodland floor seamlessly with stand.floor.
+        paintBeodeulDarkGrass(draft, map, lookTs, "plain", plan.dark, entryWrite);
+      }
+      for (const c of entryWriteCells) {
+        if (layerTileAt(map, 2, c) >= 0 || layerTileAt(map, 3, c) >= 0 || layerTileAt(map, 4, c) >= 0) {
+          priorForestTreeCells.add(c);
+        }
+      }
+      plantedCore = new Set<number>(plan.dark);
+      added += plan.placements.length;
       if (!plantedCore.size) plantedCore = mask;
     } else {
       shapeBeodeulCanopyMask(W, H, mask, {
@@ -3648,6 +3667,7 @@ function stampBeodeulCanvasForests(
       if (canopyStyle === "leaf") {
         raiseBeodeulCrowns(map, lookTs, plantedCore, fSeed);
       }
+      for (const c of [...plan.canopy.keys(), ...plan.shade.keys()]) priorForestTreeCells.add(c);
     }
 
     for (const c of plantedCore) allCoreForest.add(c);
@@ -3713,7 +3733,9 @@ function stampBeodeulCanvasForests(
         stampKitDirect(map, cand, tx, ty, true, lookTs, lookKey);
         for (let dy = 0; dy < cand.height; dy++) {
           for (let dx = 0; dx < cand.width; dx++) {
-            skirtTaken[(ty + dy) * W + (tx + dx)] = 1;
+            const ci = (ty + dy) * W + (tx + dx);
+            skirtTaken[ci] = 1;
+            if (kitHasCell(cand, dx, dy)) priorForestTreeCells.add(ci);
           }
         }
         added += 1;
@@ -4928,10 +4950,12 @@ export function layVillageCanvasInDraft(
   const H = map.height;
   const mapId = map.id;
   if (tilesetId === "beodeul_city" && (mode === "replace" || layout.biome || layout.look)) {
+    const existingLook = mode === "patch" ? (map.tilesetLook ?? ts.look) : undefined;
     const resolvedLook = resolvePerMapTilesetLook(draft, tilesetId, {
       mapId,
       biome: layout.biome,
       look: layout.look,
+      baseLook: existingLook,
       seedKey: options.lookKey ? `${options.lookKey}|${map.name || mapId}` : `${map.name || layout.name || mapId}|${W}x${H}`,
       extraTaken: options.lookTaken,
     });
@@ -5372,9 +5396,11 @@ export function layVillageCanvasInDraft(
   if (layout.forests?.length) {
     const forestProtected = new Set<number>([...cliffProtectedCells, ...stairProtectedCells, ...bridgeCells, ...buildingBodyCells]);
     for (const wb of stoneWallBands) {
-      for (let y = Math.max(0, wb.y0 - 1); y <= Math.min(H - 1, wb.y1 + 5); y++) {
+      for (let y = Math.max(0, wb.y0 - 3); y <= Math.min(H - 1, wb.y1 + 6); y++) {
         for (let x = Math.max(0, wb.x0 - 1); x <= Math.min(W - 1, wb.x1 + 1); x++) {
-          forestProtected.add(y * W + x);
+          if (hitsStoneWallBand(wb, x, y, 1, 1)) {
+            forestProtected.add(y * W + x);
+          }
         }
       }
     }
@@ -5394,7 +5420,7 @@ export function layVillageCanvasInDraft(
     if (tilesetId === "beodeul_city") {
       stampedProps += stampBeodeulCanvasForests(draft, map, ts, kits, layout.forests, forestProtected, options.lookKey, options.lookTaken);
     } else {
-      // Other outdoor chipsets: convert each forest region into high-density overlapping multi-tree scatter
+      // Other outdoor chipsets: convert each forest region (rects, ellipses, and paths with organic shaping) into overlapping multi-tree scatter
       const fallbackTreeIds = [...kits.values()]
         .filter((k) => !isBuildingKit(k) && /\b(tree|pine|oak|birch|maple|bamboo|willow|palm|forest|bush|shrub)\b/i.test(`${k.id} ${k.name}`))
         .slice(0, 10)
@@ -5403,19 +5429,25 @@ export function layVillageCanvasInDraft(
         const fbComposer = new CanvasLayerComposer(map, ts, true);
         for (let fi = 0; fi < layout.forests.length; fi++) {
           const f = layout.forests[fi]!;
-          const rects = [...(f.rects ?? []), ...(f.ellipses ?? [])];
-          if (!rects.length) continue;
+          const fSeed = f.seed ?? (901 + fi * 37);
+          const { organic } = collectCanvasForestCells(W, H, f, fSeed);
+          const maskCells = new Set<number>();
+          for (const c of organic) {
+            if (!forestProtected.has(c)) maskCells.add(c);
+          }
+          if (!maskCells.size) continue;
           const res = stampScatter(
             map,
             ts,
             fbComposer,
             tilesetId,
             kits,
-            { kitIds: fallbackTreeIds, region: "rects", rects, density: 0.72, clump: 0.85, overlap: true, seed: f.seed ?? (901 + fi * 37) },
+            { kitIds: fallbackTreeIds, region: "all", density: 0.72, clump: 0.85, overlap: true, seed: fSeed },
             forestProtected,
             stoneWallBands,
             baseTileIds,
             warnings,
+            maskCells,
           );
           stampedProps += res.stamped;
         }
