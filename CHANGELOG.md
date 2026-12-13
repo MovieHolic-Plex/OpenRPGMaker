@@ -6,6 +6,18 @@
 
 <!-- releases -->
 
+## 0.644.0 — 2026-12-13
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r087 48종 (적대적 VQA 통과) (#5953) (`d5908b3`)
+- **modern-city,object-gen-v2** — Type C 직교 3/4 차량 191종 제자리 리메이크 & Tier 1 불량 269종 퇴역 (#5951) (`3e0d6e4`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r087 48종 (적대적 VQA 통과) (#5953) (`d5908b3`)
+- **modern-city,object-gen-v2** — Type C 직교 3/4 차량 191종 제자리 리메이크 & Tier 1 불량 269종 퇴역 (#5951) (`3e0d6e4`)
+
 ## 0.643.0 — 2026-12-13
 
 ### 주요 변경
