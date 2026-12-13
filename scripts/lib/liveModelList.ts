@@ -17,7 +17,7 @@ import {
   type LiveModelResult,
 } from "../../src/ai/liveModels.ts";
 import { decodeJwtPayload } from "../../src/ai/oauth/credentials.ts";
-import { OPRN_CODEX_CLIENT_VERSION } from "./codexClientVersion.ts";
+import { resolveCodexClientVersion } from "./codexClientVersion.ts";
 
 export const LIVE_MODELS_TIMEOUT_MS = 8_000;
 export const LIVE_MODELS_CACHE_TTL_MS = 10 * 60_000;
@@ -32,6 +32,10 @@ type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
 /** 자격 해석을 밖에서 주입한다 — 실제 구현(aiAuthRuntime·openAiCompatRuntime)은 호출부(ohMyPiPiAi.mjs)가 꽂는다. */
 export interface LiveModelDeps {
   readonly fetchImpl?: FetchLike;
+  /** npm 레지스트리에서 최신 Codex 클라이언트 버전을 확인할 때 쓸 fetch(테스트 주입용). */
+  readonly registryFetchImpl?: FetchLike;
+  /** Codex 클라이언트 버전 해석기 재정의(테스트 주입용). */
+  readonly resolveCodexVersion?: (options: { readonly fresh?: boolean }) => Promise<string>;
   readonly now?: () => number;
   /** ChatGPT(Codex) 로그인의 요청 토큰. 로그인이 없으면 undefined. */
   readonly codexAccessToken: () => Promise<string | undefined>;
@@ -83,12 +87,21 @@ function isTimeout(error: unknown): boolean {
   return error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError");
 }
 
-async function fetchGpt(deps: LiveModelDeps, fetchImpl: FetchLike, now: number): Promise<LiveModelResult> {
+async function fetchGpt(deps: LiveModelDeps, fetchImpl: FetchLike, now: number, fresh: boolean): Promise<LiveModelResult> {
   let token: string | undefined;
   try { token = await deps.codexAccessToken(); } catch { token = undefined; }
   if (!token) return failure("gpt", now, "no-credential", "ChatGPT 로그인이 없어 서버의 모델 목록을 받지 못했어요.");
   const accountId = codexAccountId(token);
-  const url = `${CODEX_MODELS_URL}?client_version=${encodeURIComponent(OPRN_CODEX_CLIENT_VERSION)}`;
+  const clientVersion = deps.resolveCodexVersion
+    ? await deps.resolveCodexVersion({ fresh })
+    : await resolveCodexClientVersion({
+      fresh,
+      ...(deps.registryFetchImpl ? { fetchImpl: deps.registryFetchImpl } : {}),
+      ...(deps.now ? { now: deps.now } : {}),
+      // 테스트가 fetchImpl 만 주입한 경우(기존 오프라인 단위 테스트)에는 npm 레지스트리 호출로 외부 네트워크를 두드리지 않는다.
+      allowRegistry: deps.registryFetchImpl !== undefined || !deps.fetchImpl,
+    });
+  const url = `${CODEX_MODELS_URL}?client_version=${encodeURIComponent(clientVersion)}`;
   try {
     const { status, json } = await boundedJson(fetchImpl, url, {
       method: "GET",
@@ -96,7 +109,7 @@ async function fetchGpt(deps: LiveModelDeps, fetchImpl: FetchLike, now: number):
         Authorization: `Bearer ${token}`,
         ...(accountId ? { "chatgpt-account-id": accountId } : {}),
         originator: "codex_cli_rs",
-        version: OPRN_CODEX_CLIENT_VERSION,
+        version: clientVersion,
         Accept: "application/json",
       },
     });
@@ -173,7 +186,7 @@ export async function listLiveModels(family: unknown, deps: LiveModelDeps, optio
   const running = inflight.get(family);
   if (running) return running;
   const fetchImpl = deps.fetchImpl ?? ((input, init) => fetch(input, init));
-  const job = (family === "gpt" ? fetchGpt(deps, fetchImpl, now) : fetchClaude(deps, fetchImpl, now))
+  const job = (family === "gpt" ? fetchGpt(deps, fetchImpl, now, options.fresh === true) : fetchClaude(deps, fetchImpl, now))
     .then((result) => {
       if (result.ok) cache.set(family, { at: now, result });
       return result;

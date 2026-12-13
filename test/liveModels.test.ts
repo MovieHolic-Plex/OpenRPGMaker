@@ -16,6 +16,14 @@ import {
   registerLiveModelIds,
   resetLiveModelIdsForTests,
 } from "@/ai/modelCatalog";
+import {
+  CODEX_VERSION_CACHE_TTL_MS,
+  OPRN_CODEX_CLIENT_VERSION,
+  getCodexClientVersion,
+  noteCodexClientVersion,
+  resetCodexClientVersionCacheForTests,
+  resolveCodexClientVersion,
+} from "../scripts/lib/codexClientVersion.ts";
 import { LIVE_MODELS_CACHE_TTL_MS, listLiveModels, resetLiveModelCacheForTests, type LiveModelDeps } from "../scripts/lib/liveModelList.ts";
 
 // 2026-11-28 실측한 Codex 백엔드 응답(GET /backend-api/codex/models?client_version=0.170.0)을 줄인 것.
@@ -87,7 +95,10 @@ describe("modelCatalog 의 서버 목록 등록", () => {
 });
 
 describe("동반 서비스의 목록 조회(liveModelList)", () => {
-  beforeEach(() => resetLiveModelCacheForTests());
+  beforeEach(() => {
+    resetLiveModelCacheForTests();
+    resetCodexClientVersionCacheForTests();
+  });
 
   const jwt = (claims: Record<string, unknown>) => `h.${Buffer.from(JSON.stringify(claims)).toString("base64url")}.s`;
   const deps = (overrides: Partial<LiveModelDeps> & { calls?: Array<{ url: string; headers: Record<string, string> }>; respond?: (url: string) => Response }): LiveModelDeps => ({
@@ -163,6 +174,55 @@ describe("동반 서비스의 목록 조회(liveModelList)", () => {
     });
     const result = await listLiveModels("claude", d);
     expect(result.ok && result.source).toBe("anthropic-api");
+  });
+
+  it("Codex 클라이언트 버전은 npm 최신 안정 버전으로 동적 상향되고 fresh=true 로 재확인한다", async () => {
+    let npmVersion = "0.179.0";
+    let npmCalls = 0;
+    const calls: Array<{ url: string; headers: Record<string, string> }> = [];
+    const registryFetchImpl = async () => {
+      npmCalls += 1;
+      return Response.json({ version: npmVersion });
+    };
+    const d = deps({
+      calls,
+      registryFetchImpl,
+      respond: (url) => {
+        const ver = new URL(url).searchParams.get("client_version");
+        return Response.json({
+          models: [
+            ...(ver === "0.180.0" ? [{ slug: "gpt-6.4-astra", visibility: "list", supported_in_api: true, priority: 0 }] : []),
+            { slug: "gpt-6.3-astra", visibility: "list", supported_in_api: true, priority: 1 },
+          ],
+        });
+      },
+    });
+    const first = await listLiveModels("gpt", d);
+    expect(first.ok && first.models.map((m) => m.id)).toEqual(["gpt-6.3-astra"]);
+    expect(calls[0]!.url).toContain("client_version=0.179.0");
+    expect(calls[0]!.headers.version).toBe("0.179.0");
+    expect(getCodexClientVersion()).toBe("0.179.0");
+    expect(npmCalls).toBe(1);
+
+    // TTL 내에서는 npm 재조회 없이 유지
+    expect(await resolveCodexClientVersion({ fetchImpl: registryFetchImpl, now: () => 1_000 + CODEX_VERSION_CACHE_TTL_MS - 1 })).toBe("0.179.0");
+    expect(npmCalls).toBe(1);
+
+    // 수동 새로고침(fresh=true)은 새 npm 안정 버전을 바로 받아 새 모델 목록까지 갱신한다.
+    npmVersion = "0.180.0";
+    const refreshed = await listLiveModels("gpt", d, { fresh: true });
+    expect(npmCalls).toBe(2);
+    expect(calls[1]!.url).toContain("client_version=0.180.0");
+    expect(refreshed.ok && refreshed.models.map((m) => m.id)).toEqual(["gpt-6.4-astra", "gpt-6.3-astra"]);
+
+    // alpha 태그나 하위 버전은 채택하지 않는다.
+    npmVersion = "0.181.0-alpha.1";
+    expect(await resolveCodexClientVersion({ fresh: true, fetchImpl: registryFetchImpl, now: () => 2_000 })).toBe("0.180.0");
+    // 워커 핸드오프(noteCodexClientVersion)는 디스크 캐시 없이도 즉시 메모리에 더 높은 안정 버전을 반영한다.
+    expect(noteCodexClientVersion("0.182.0")).toBe("0.182.0");
+    expect(getCodexClientVersion()).toBe("0.182.0");
+    expect(noteCodexClientVersion("0.175.0")).toBe("0.182.0");
+    expect(OPRN_CODEX_CLIENT_VERSION).toBe("0.177.4");
   });
 });
 
