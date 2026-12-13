@@ -61,7 +61,7 @@ concurrency:
 
 jobs:
   static:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -138,7 +138,7 @@ jobs:
 
   # 샤드 수 한 줄. Pro(동시 40, 2026-11-25 구독): 24 — static 1 + 샤드 24 = 25, PR·릴리스 15자리. 더 빠르게는 변수 CI_FULL_SHARDS=32, 무료(20)면 18.
   shard-plan:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 5
     outputs:
       n: ${{ steps.plan.outputs.n }}
@@ -156,7 +156,7 @@ jobs:
 
   tests:
     needs: shard-plan
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     # 호스티드 잡 상한은 6시간이다. 샤드 하나와 그 샤드의 플레이크 재확인이 여기 들어온다.
     # 2026-10-25: 샤드 넷은 240분에 잘려 리포트 업로드가 건너뛰어졌다 → 샤드 여덟, 잡 300분,
     # vitest 단계는 280분에 스스로 끊겨 뒤의 always() 보관·업로드 단계가 돌 시간을 남긴다.

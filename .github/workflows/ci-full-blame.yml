@@ -41,7 +41,7 @@ permissions:
 jobs:
   blame:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'failure'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 20
     steps:
       # 이번 판 머리를 전체 이력으로 — 기준 판 머리..이번 판 머리 의 커밋과, 그 머리의 import 그래프를 본다.

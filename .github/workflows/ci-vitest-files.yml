@@ -72,7 +72,7 @@ jobs:
   # 체크아웃 없이 gh 로 그 판의 아티팩트만 본다(10초 안팎). 실패하거나 판단할 수 없으면 그냥 돌린다.
   # 끝줄은 `VERDICT: COVERED (ci-related-tests <url>)` 다. 그래도 돌리려면 `-f force=true`.
   covered:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 5
     permissions:
       actions: read
@@ -134,7 +134,7 @@ jobs:
     needs: covered
     if: needs.covered.outputs.covered != 'true'
     name: vitest (${{ matrix.shard }}/${{ inputs.shards || 1 }})
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 90
     strategy:
       fail-fast: false

@@ -66,7 +66,7 @@ jobs:
   select:
     name: related-select
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 10
     outputs:
       count: ${{ steps.select.outputs.count }}
