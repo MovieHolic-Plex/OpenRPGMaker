@@ -230,7 +230,7 @@ jobs:
     needs: select
     if: needs.select.result == 'success' && needs.select.outputs.count != '0'
     # related-select 가 조각마다 정한 러너(matrix.mdc2: mdc2 빈 자리만큼 true, 나머지 false → ubuntu-latest). 포크 PR 은 이 식에서도 호스티드다.
-    runs-on: ${{ github.event_name != 'pull_request_target' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && matrix.mdc2 && fromJSON('["self-hosted","linux","x64","mdc2","mdc2-ci"]') || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name != 'pull_request_target' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_MDC2 != 'off' && matrix.mdc2 && fromJSON('["self-hosted","linux","x64","mdc2","mdc2-ci"]') || 'ubuntu-latest' }}
     # 넓은 변경은 시간 상자 없이 닿는 시험 전부를 돈다(조각 12개 — 한 조각 예상 40분 안팎).
     timeout-minutes: ${{ needs.select.outputs.mode == 'wide' && 120 || 20 }}
     strategy:
