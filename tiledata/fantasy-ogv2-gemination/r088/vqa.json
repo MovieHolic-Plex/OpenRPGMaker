@@ -1,0 +1,386 @@
+{
+  "fa-dwarven-anvil-towel-press": {
+    "file": "38ecd44f2048fea8ee28981c41406a973e36ae4c554e7a90ff8a952fa77310b8",
+    "kind": "box",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.520Z"
+  },
+  "fa-dwarven-hex-lunch-carousel": {
+    "file": "159a240d9a4c714874840a066cf0407c55a4069e3157dadf80457fa21749b081",
+    "kind": "tall_furniture",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:51:45.163Z"
+  },
+  "fa-dwarven-minecart-pedal-car": {
+    "file": "41f3c67b768a2cfd440d4140bc1df8fb8c56ae99b4a7da2a74d3ac64ef8d85eb",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:40:36.950Z"
+  },
+  "fa-dwarven-iron-beer-stein-bath": {
+    "file": "04edae4b433dc8ea78f8a330757a2a5f4ee3d6b820af41e29a6e008eb74262b4",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.521Z"
+  },
+  "fa-dwarven-wedge-bread-trolley": {
+    "file": "9e6b0f9224333d340befbc748fea1fd4c912f68e63ed3ce76958efb398c31f40",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.521Z"
+  },
+  "fa-dwarven-stone-boot-locker": {
+    "file": "37015ea8ac307eb57f83d0873c90df8e251cd7f5f8336ed9479518e5b7dae4b4",
+    "kind": "tall_furniture",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:40:36.950Z"
+  },
+  "fa-dwarven-bellows-magazine-rack": {
+    "file": "ea4e94ea6b1f60489d960f17d12ac8d8d77cb758807d831159712fee0208c196",
+    "kind": "frame",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.521Z"
+  },
+  "fa-dwarven-hammerhead-cradle": {
+    "file": "7df8e7c4ef5c30ec17ef3cb3fa247258da6c38b5ea0dedab25e92c282483fbfd",
+    "kind": "low_furniture",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.521Z"
+  },
+  "fa-dwarven-riveted-boot-bench": {
+    "file": "00429f2257a0bee51aa07999b25c27430d3dae853da24400eec07dfd9871b356",
+    "kind": "seat",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.521Z"
+  },
+  "fa-dwarven-kettle-warmer-drawer": {
+    "file": "cb6bb87c966bcb4758d55ed87bd218fe70482f6cddc58f4d713156c5063e961f",
+    "kind": "low_furniture",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.521Z"
+  },
+  "fa-dwarven-copper-bread-bell": {
+    "file": "621e50a7d132ada65ac0be6da799a2054684e8722c5af4c50e2e1c8132b5cd56",
+    "kind": "box",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.521Z"
+  },
+  "fa-dwarven-mountain-back-barber-chair": {
+    "file": "c5415fc28939cd51ff76473601e48c8c6ab66e74c0f183c4ac1b62bba7f804cd",
+    "kind": "seat",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:40:36.950Z"
+  },
+  "fa-elven-beech-leaf-slipper-bath": {
+    "file": "888a5454f7eef4d090fb0b795b071db3f4a7dfc9aa5f91a6135ca4ab847532f3",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.521Z"
+  },
+  "fa-elven-split-pod-linen-cart": {
+    "file": "1e2c54a4bb506ad48c9dfb1041d39cfb7c237bacc8db49aa3bb498909a53e12d",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:40:36.950Z"
+  },
+  "fa-elven-maple-seed-fire-screen": {
+    "file": "10e83f7a53c687102348edfaef699834959a00762d50d84d2b10552b51bc46c9",
+    "kind": "frame",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:40:36.950Z"
+  },
+  "fa-elven-acorn-mantel-clock": {
+    "file": "eb132bbf28538df5527ba16bbd1b93f4441ed8a8803c9d6083a852e9bca4143a",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.521Z"
+  },
+  "fa-elven-silver-birch-tub-chair": {
+    "file": "a5aac7c6a764249fec18e4c6b97e893f9c296e723f1b283cb1151ee85014a1c9",
+    "kind": "seat",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.521Z"
+  },
+  "fa-elven-iris-ribbon-stand": {
+    "file": "5df511b8e946ab930532efcb829454ef5c75f14e8f33de26a0e1242b043d7aa2",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.521Z"
+  },
+  "fa-elven-willow-lap-desk": {
+    "file": "246622c9b4fe3c2aab7464c70ba6c1a4b9dede0ec44c99b6aa973e0a95c961de",
+    "kind": "low_furniture",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.521Z"
+  },
+  "fa-elven-pearwood-lyre-case": {
+    "file": "19bb3268fb8a8190cc2b994994dd235422355f37da427dfeb2b03ef4504d0f28",
+    "kind": "box",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.521Z"
+  },
+  "fa-elven-lily-of-valley-goblet-rack": {
+    "file": "63958a6d049bebf735a738f9861cb5ad4a4e04b3d0e03ce2e041ec5907714ab8",
+    "kind": "frame",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.521Z"
+  },
+  "fa-elven-sycamore-wing-stitch-pony": {
+    "file": "475a3e4259493d0216e13306f2df9174e8299d1f7dde17b0b1bf0343fdfc6c4b",
+    "kind": "seat",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:40:36.950Z"
+  },
+  "fa-elven-moonleaf-fan-bed": {
+    "file": "ef57097bf541bda3ef2e59f6ed73e50fc4e6def9ed81b9180a7b41f7131e2e95",
+    "kind": "low_furniture",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.521Z"
+  },
+  "fa-elven-hazel-bowling-return": {
+    "file": "c083c55d87ab75948a35c5211952d38c70e08d5af42384e1cf120837b243d958",
+    "kind": "frame",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.521Z"
+  },
+  "fa-garden-bowtie-topiary-pair": {
+    "file": "1b4b0c458a52b7398ca01cf8be35708adb08886890958cb8d09f54fd39fcff06",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.521Z"
+  },
+  "fa-garden-cantaloupe-sling": {
+    "file": "8d58cebd4efb4e86fab7bbfabe1c2288eb67f6e22e809460474e0d7d9eb634e2",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.521Z"
+  },
+  "fa-garden-carrot-shoulder-bed": {
+    "file": "5b8c5c3e09e87685f238248032ba5115684dddcceb22596f30a43a54d80efece",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.522Z"
+  },
+  "fa-garden-leek-flower-vase": {
+    "file": "1cbfa9c81960e3e52745b8166b396bc2386c72de68d4b82fc5b8a2b76ae03e3e",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.522Z"
+  },
+  "fa-garden-pink-radish-washer": {
+    "file": "4c2bdbba44fbdb136d279e01dfb2bee9457c4edd2c1a98f327ba90c3669732e8",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.522Z"
+  },
+  "fa-garden-gourd-knot": {
+    "file": "b047aa851148f7633accf0b63b13582c5abe42200ee55ccfc34f3c15ce818b67",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:51:45.163Z"
+  },
+  "fa-garden-daisy-drum-planter": {
+    "file": "186492312ebd113a4a91d34fbb278e2df4526afb131c8b52a6d610d906d4b388",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.522Z"
+  },
+  "fa-garden-lilypad-wheelbarrow": {
+    "file": "11d8e4b01729766d12ddf70f0adccd84c149b21bfcf1bcd545a442d2a259c7ba",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.522Z"
+  },
+  "fa-garden-hen-and-chicks-bowl": {
+    "file": "c23a2ecaef0e82ce7e62bc41a3a4558d547883e4143e78bb99aac9cef11873b7",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.522Z"
+  },
+  "fa-garden-pepper-topiary": {
+    "file": "f0ab2edee76a24abc43b5087ebb62120fbae6cf8ff75692e8c539bb915a1738c",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.522Z"
+  },
+  "fa-garden-spilling-pea-pitcher": {
+    "file": "88d55169af1fc80493ddf6050f498f5d75a3b0fc18be8822a30f4df772774492",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.522Z"
+  },
+  "fa-garden-rhubarb-leaf-sunshade": {
+    "file": "d02a1be5bd13d5d6851b76c0a12a0b54dbb9f7e75fade2ecb925e851f72cc422",
+    "kind": "seat",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.522Z"
+  },
+  "fa-harbor-scallop-bass-drum": {
+    "file": "fb7fe09198ec4841edc3433058179aebbf3fa810f42ac712464509608d9e2cdf",
+    "kind": "round_body",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:40:36.950Z"
+  },
+  "fa-harbor-oar-footed-cradle": {
+    "file": "42281f03f6d7d8f3be58a377175a8d25dbe824baa2caefbdaea92412a0a37c78",
+    "kind": "low_furniture",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.522Z"
+  },
+  "fa-harbor-inverted-bottle-waterer": {
+    "file": "99cd1255c44e7bf671da73b88ae026ef25e469d5cad389792b95883eede43a40",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.522Z"
+  },
+  "fa-harbor-sextant-clock": {
+    "file": "efc7bc3f8873af7111c81714d7641486716d836854b2847f154f939e96f06e70",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.522Z"
+  },
+  "fa-harbor-boat-hook-coat-tree": {
+    "file": "c59c8ce1d6607603c3a3a4e8281b7db7bb8fdf4f8356a56e1633704d83999b9e",
+    "kind": "frame",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:40:36.950Z"
+  },
+  "fa-harbor-pumpkinseed-skiff": {
+    "file": "b887d722f968160110a09687c243bfe93fccd764c3428a26738823c386359ceb",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.522Z"
+  },
+  "fa-harbor-dockers-lunch-basket": {
+    "file": "43a3ef44e068a1a76de5eedf58db29bd1815bbfbd64891bcb8b0c5672ba48cb0",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.522Z"
+  },
+  "fa-harbor-helm-backed-barrel-organ": {
+    "file": "7002d30f7f6b76c4ee5ba9aa01e89fc5aa23f7042c94715b1504f922dff269d2",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.522Z"
+  },
+  "fa-harbor-split-pitch-keg": {
+    "file": "d04390d4a5dcb54c58df357b247c52aeead4962be202bef6847bf34afb273501",
+    "kind": "round_body",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:40:36.950Z"
+  },
+  "fa-harbor-cargo-lamp-shades": {
+    "file": "b96907f6127058b4d17065f67c67249f83ffc4fdf925b529d17885af13eeda1d",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:40:36.950Z"
+  },
+  "fa-harbor-cork-bath-stool": {
+    "file": "dd4d0db7143bdde46dc3ef1fc563781f6fdce32d98fb831cfab6a029cc497fe4",
+    "kind": "seat",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:40:36.950Z"
+  },
+  "fa-harbor-orange-crate-sack": {
+    "file": "7219b835942f25cbce050f71835aacf77add8ddcbfc6475e058a2031e85daa4b",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-13T09:02:16.522Z"
+  }
+}
