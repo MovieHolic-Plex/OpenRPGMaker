@@ -43,7 +43,7 @@ import { beodeulTreeShadowSource, resolveBeodeulTreeShadow, SHARED_OBJECT_TOOLS,
 import { ToolError, type ToolDefinition } from "./types";
 import { analyzeCityForm } from "./cityForm";
 import { beginConstructionTiles, logConstructionPlan, logConstructionTiles } from "./constructionLog";
-import { activeKitLook, activeTilesetLook, hasActiveTilesetLookResolver, lookHash, withoutHouseSet, withTreePick } from "@/project/kitLook";
+import { activeKitLook, activeTilesetLook, hasActiveTilesetLookResolver, lookHash, withKitLook, withoutHouseSet, withTreePick } from "@/project/kitLook";
 import { dressBeodeulWaterLife, fallBridgeCells, hangBeodeulWaterfalls, layBeodeulWaterSurface, stoneBeodeulFords } from "./beodeulWater";
 import { standKitPictures } from "@/project/standKit";
 import { kitBaseTile } from "@/project/houseSetTiles";
@@ -321,6 +321,132 @@ const CONIFER_SHRUBS = ["bd-pick-coast-cliff-road-fir-s", "bd-tree-eef4bc", "bd-
 const LEAF_SHRUBS = ["bd-tree-f4f319", "bd-tree-37f48b", "bd-tree-d105b2", "bd-tree-0f7ed1", "bd-tree-132848", "bd-mpart-bush-c", "bd-mpart-bush-e"];
 const MEADOW = [...pick("deep-forest-path", "wild-a wild-b wild-c heath-a heath-b fern-a fern-b stones-a"), ...pick("wheat-roman-road", "wild-a wild-b")];
 
+// 화풍 친화형 야외 기물 Role Pool (bd-v8-out 마을용 선별 + bd-obj + bd-fable — 공성 병기·던전 유물은 원천 제외)
+const CIVIC_STALL_POOL = [
+  "bd-v8-out-stall-weapons-red-awning",
+  "bd-v8-out-stall-potions-violet-awning",
+  "bd-v8-out-stall-armor-blue-awning",
+  "bd-v8-out-stall-bakery-gold-awning",
+  "bd-v8-out-stall-fruits-green-awning",
+  "bd-v8-out-stall-curios-teal-awning",
+  "bd-obj-awning-booth",
+  "bd-obj-bread-stall",
+  "bd-obj-apple-bins",
+  "bd-v8-out-flower-bouquet-wheelbarrow",
+  "bd-v8-out-alchemist-herb-cart",
+  "bd-v8-out-outdoor-tavern-picnic-set",
+  "bd-obj-scales",
+  "bd-obj-bake-oven",
+  "bd-obj-tailor-dummy",
+];
+const CIVIC_BENCH_PLANTER_POOL = [
+  "bd-prop-bench_wood",
+  "bd-v8-out-plaza-curved-stone-bench",
+  "bd-prop-planter_round",
+  "bd-v8-out-floral-stone-planter-long",
+  "bd-v8-out-flower-bouquet-wheelbarrow",
+  "bd-v8-out-pigeon-fountain-drinking",
+  "bd-prop-flower_cart",
+];
+const RUSTIC_PLAZA_POOL = [
+  "bd-v8-out-campfire-tripod-stewpot",
+  "bd-v8-out-hay-timber-oxcart",
+  "bd-v8-out-forest-honey-beehive-pair",
+  "bd-obj-potters-wheel",
+  "bd-obj-dye-vats",
+  "bd-obj-cauldron-hearth",
+  "bd-obj-ground-wares",
+];
+const COAST_PLAZA_POOL = [
+  "bd-fable-fish-stall",
+  "bd-v8-out-fishmonger-ice-stall",
+  "bd-v8-out-stall-fruits-green-awning",
+  "bd-v8-out-stall-curios-teal-awning",
+  "bd-v8-out-outdoor-tavern-picnic-set",
+  "bd-v8-out-harbor-capstan-anchor",
+  "bd-fable-quay-cargo",
+];
+const CIVIC_HOME_POOL = [
+  "bd-v8-out-floral-stone-planter-long",
+  "bd-v8-out-flower-bouquet-wheelbarrow",
+  "bd-v8-out-firewood-log-shelter",
+  "bd-v8-out-herb-garden-raised-bed",
+  "bd-v8-out-forest-honey-beehive-pair",
+  "bd-obj-beehive-skeps",
+  "bd-obj-spinning-wheel",
+  "bd-obj-milk-churn",
+  "bd-obj-bird-bath",
+  "bd-obj-hen-nest",
+  "bd-obj-rabbit-hutch",
+  "bd-obj-dovecote",
+  "bd-obj-rose-arch",
+  "bd-obj-drying-trays",
+];
+const RUSTIC_HOME_POOL = [
+  "bd-v8-out-firewood-log-shelter",
+  "bd-v8-out-forest-honey-beehive-pair",
+  "bd-v8-out-hunter-pelt-drying-frame",
+  "bd-v8-out-herb-garden-raised-bed",
+  "bd-obj-beehive-skeps",
+  "bd-obj-spinning-wheel",
+  "bd-obj-milk-churn",
+  "bd-obj-yoke-buckets",
+  "bd-obj-broom-bucket",
+  "bd-obj-kennel",
+  "bd-obj-hen-nest",
+  "bd-obj-rabbit-hutch",
+  "bd-obj-tool-rack",
+  "bd-obj-keg-cradle",
+];
+const COAST_HOME_POOL = [
+  "bd-obj-rope-coil",
+  "bd-obj-net-floats",
+  "bd-obj-oar-rack",
+  "bd-obj-eel-baskets",
+  "bd-v8-out-firewood-log-shelter",
+  "bd-v8-out-flower-bouquet-wheelbarrow",
+  "bd-obj-drying-trays",
+];
+const RIVER_WORK_EXTRA = [
+  "bd-v8-out-covered-merchant-wagon",
+  "bd-v8-out-hay-timber-oxcart",
+  "bd-v8-out-grain-sack-pallet-crane",
+  "bd-v8-out-wine-press-oak-vat",
+  "bd-v8-out-outdoor-smithy-anvil-shed",
+  "bd-v8-out-stable-hitching-trough",
+  "bd-obj-plough",
+  "bd-obj-hay-manger",
+  "bd-obj-grindstone",
+  "bd-obj-cart-wheel",
+  "bd-obj-workbench",
+];
+const COAST_WORK_EXTRA = [
+  "bd-fable-fish-stall",
+  "bd-fable-quay-cargo",
+  "bd-v8-out-fishmonger-ice-stall",
+  "bd-v8-out-harbor-capstan-anchor",
+  "bd-v8-out-grain-sack-pallet-crane",
+  "bd-obj-capstan",
+  "bd-obj-rope-coil",
+  "bd-obj-oar-rack",
+  "bd-obj-net-floats",
+  "bd-obj-eel-baskets",
+];
+const DIVERSE_FIELD_EDGE = [
+  "bd-pick-wheat-roman-road-scarecrow",
+  "bd-pick-riverside-mill-scarecrow",
+  "bd-pick-riverside-mill-wheat-stooks-a",
+  "bd-pick-riverside-mill-wheat-stooks-b",
+  "bd-pick-riverside-mill-haystack",
+  "bd-obj-turnip-pile",
+  "bd-obj-bean-poles",
+  "bd-obj-sunflowers",
+  "bd-obj-pumpkin-patch",
+  "bd-obj-compost-heap",
+  "bd-obj-orchard-ladder",
+  "bd-obj-yoke-buckets",
+];
+
 const THEMES: Record<BeodeulVillageTheme, ThemeSpec> = {
   river: {
     label: "강가 마을", size: [56, 44], base: { mat: GRASS }, road: { mat: PAVING }, plaza: { mat: PLAZA }, feature: "river",
@@ -380,13 +506,13 @@ const THEMES: Record<BeodeulVillageTheme, ThemeSpec> = {
  */
 interface PlazaLook { rx: number; ry: number; rect?: boolean; wobble: number; center: string[]; ring: string[]; count: number; rows?: boolean; lamps: boolean }
 const PLAZA_LOOKS: Record<string, PlazaLook> = {
-  round: { rx: 4.4, ry: 4.2, wobble: 0, center: ["bd-capital-fountain"], ring: ["bd-prop-bench_wood", "bd-prop-planter_round", "bd-prop-bench_wood", "bd-prop-flower_cart", "bd-prop-planter_round"], count: 5, lamps: true },
+  round: { rx: 4.4, ry: 4.2, wobble: 0, center: ["bd-capital-fountain"], ring: [...CIVIC_BENCH_PLANTER_POOL, "bd-v8-out-alchemist-herb-cart"], count: 5, lamps: true },
   market: { rx: 7.4, ry: 2.4, rect: true, wobble: 0, center: ["bd-prop-column_monument"], rows: true, count: 8, lamps: false,
-    ring: ["bd-prop-stall_veg", "bd-prop-stall_cheese_meat", "bd-prop-stall_jug_bottle", "bd-prop-stall_herb_flower", "bd-pick-walled-market-cloth-stall", "bd-prop-veg_cart", "bd-prop-crate_apple", "bd-prop-crate_cabbage"] },
-  green: { rx: 5.2, ry: 3.4, wobble: 0.12, center: ["bd-tree-d43edd", "bd-tree-5844f6", "bd-tree-b1d104"], ring: ["bd-prop-bench_wood", "bd-prop-flowerbed", "bd-prop-bench_wood", "bd-obj-notice-board", "bd-prop-flowerbed"], count: 5, lamps: false },
-  statue: { rx: 4.5, ry: 3.4, rect: true, wobble: 0, center: ["bd-prop-statue_sage"], ring: ["bd-prop-planter_round", "bd-prop-hedge", "bd-prop-flowerbed", "bd-prop-bench_wood", "bd-prop-tree_planter", "bd-prop-planter_round"], count: 6, lamps: true },
+    ring: ["bd-prop-stall_veg", "bd-prop-stall_cheese_meat", "bd-prop-stall_jug_bottle", "bd-prop-stall_herb_flower", "bd-pick-walled-market-cloth-stall", ...CIVIC_STALL_POOL, "bd-prop-veg_cart", "bd-prop-crate_apple", "bd-prop-crate_cabbage"] },
+  green: { rx: 5.2, ry: 3.4, wobble: 0.12, center: ["bd-tree-d43edd", "bd-tree-5844f6", "bd-tree-b1d104"], ring: ["bd-prop-bench_wood", "bd-v8-out-plaza-curved-stone-bench", "bd-prop-flowerbed", "bd-obj-notice-board", "bd-v8-out-floral-stone-planter-long", "bd-v8-out-flower-bouquet-wheelbarrow"], count: 5, lamps: false },
+  statue: { rx: 4.5, ry: 3.4, rect: true, wobble: 0, center: ["bd-prop-statue_sage"], ring: ["bd-prop-planter_round", "bd-v8-out-floral-stone-planter-long", "bd-prop-hedge", "bd-prop-flowerbed", "bd-prop-bench_wood", "bd-v8-out-plaza-curved-stone-bench", "bd-prop-tree_planter"], count: 6, lamps: true },
 };
-const WALL_HUG = /door_pots|flowerbox|planter|woodpile/;
+const WALL_HUG = /door_pots|flowerbox|planter|woodpile|log-shelter/;
 const FREE = 0, ROAD = 1, WATERC = 2, PLAZAC = 3, BLD = 4, PROP = 5, FIELD = 6, KEEP = 7, POND_RING = 8, FENCE = 9;
 /** 비워 둔 걸음 자리(울타리 문 앞에서 길까지 — 바닥은 바탕 그대로, 나무·소품·밭이 앉지 않는다). */
 const CLEAR = 10;
@@ -487,15 +613,31 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
     : spec0.trees !== LEAF_TREES || forestType === "broadleaf" ? spec0
     : forestType === "conifer" ? { ...spec0, trees: CONIFER_TREES, shrubs: CONIFER_SHRUBS }
     : { ...spec0, trees: [...LEAF_TREES.slice(0, 7), ...CONIFER_TREES], shrubs: [...LEAF_SHRUBS.slice(0, 3), ...CONIFER_SHRUBS] };
-  const spec: ThemeSpec = roofs === "classic" && (theme === "river" || theme === "coast")
+  const rusticTone = roofs === "log" || roofs === "moss";
+  const spec: ThemeSpec = theme === "river" || theme === "coast"
     ? {
       ...specBase,
-      trees: forestType === "conifer" ? specBase.trees : [...CLASSIC_TREES, ...CLASSIC_TREES, ...specBase.trees],
-      ...(theme === "coast"
-        ? {
-          work: ["bd-fable-fish-stall", "bd-fable-mooring-cargo", ...specBase.work],
-          workOnWater: ["bd-fable-harbor-boat", ...(specBase.workOnWater ?? [])],
-        }
+      trees: roofs === "classic" && forestType !== "conifer"
+        ? [...CLASSIC_TREES, ...CLASSIC_TREES, ...specBase.trees]
+        : specBase.trees,
+      plazaRing: theme === "coast"
+        ? [...new Set([...specBase.plazaRing, ...COAST_PLAZA_POOL])]
+        : rusticTone
+          ? [...new Set([...specBase.plazaRing, ...RUSTIC_PLAZA_POOL])]
+          : [...new Set([...specBase.plazaRing, ...CIVIC_STALL_POOL, ...CIVIC_BENCH_PLANTER_POOL])],
+      home: theme === "coast"
+        ? [...new Set([...specBase.home, ...COAST_HOME_POOL])]
+        : rusticTone
+          ? [...new Set([...specBase.home, ...RUSTIC_HOME_POOL])]
+          : [...new Set([...specBase.home, ...CIVIC_HOME_POOL])],
+      work: theme === "coast"
+        ? [...new Set([...specBase.work, ...COAST_WORK_EXTRA])]
+        : [...new Set([...specBase.work, ...RIVER_WORK_EXTRA])],
+      ...(theme === "coast" && roofs === "classic"
+        ? { workOnWater: ["bd-fable-harbor-boat", ...(specBase.workOnWater ?? [])] }
+        : {}),
+      ...(specBase.field
+        ? { field: { ...specBase.field, edge: [...new Set([...DIVERSE_FIELD_EDGE, ...specBase.field.edge])] } }
         : {}),
     }
     : specBase;
@@ -2035,10 +2177,28 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
   const flatCells = (cells: number[]): boolean => !hasTerrain || (cells.length === 0 || cells.every((c) => lv[c] === lv[cells[0]!] && !rampCells.has(c)));
   /** 새 길 칸이 절벽 끝(바로 남쪽이 낮은 단, 경사로 아님) 위가 아닌가 — 절벽 끝 바로 위의 길은 어색하다(RIM_GAP 규칙). */
   const offRim = (cells: number[]): boolean => !hasTerrain || cells.every((c) => !(c + W < W * H && lv[c + W]! < lv[c]! && !rampCells.has(c + W)));
+  const propUses = new Map<string, number>();
+  const placedProps: { id: string; x: number; y: number }[] = [];
+  /** 이미 많이 놓였거나 반경 10칸 안에 같은 기물이 있으면 후순위로 미뤄 한 맵 안 복붙 현상을 막는다. */
+  const pickDiverseProp = (pool: readonly string[], cx: number, cy: number): Kit => {
+    let bestId = pool[0]!;
+    let bestScore = Infinity;
+    for (const id of pool) {
+      const used = propUses.get(id) ?? 0;
+      const near = placedProps.some((p) => p.id === id && Math.hypot(p.x - cx, p.y - cy) <= 10);
+      const s = rand() + used * 2.2 + (near ? 5.0 : 0);
+      if (s < bestScore) { bestScore = s; bestId = id; }
+    }
+    return K(bestId);
+  };
   const claim = (k: Kit, x: number, y: number, v: number, record: boolean) => {
     for (let j = 0; j < k.h; j += 1) for (let i = 0; i < k.w; i += 1) {
       set(x + i, y + j, v);
       const r = k.def.rows[j]; if (r && ((r.tiles[i] ?? -1) >= 0 || (r.upperTiles?.[i] ?? -1) >= 0) && inMap(x + i, y + j)) cover[idx(x + i, y + j)] = 1;
+    }
+    if (v === PROP && !record) {
+      propUses.set(k.id, (propUses.get(k.id) ?? 0) + 1);
+      placedProps.push({ id: k.id, x: x + k.w * 0.5, y: y + k.h * 0.5 });
     }
     stamps.push({ kit: k.id, x, y, record, v });
   };
@@ -2203,7 +2363,7 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
   const cluster = (ids: readonly string[], cx: number, cy: number, n: number, radius: number, v = PROP): number => {
     const pool = have(ids); if (!pool.length) return 0; let placed = 0;
     for (let t = 0; t < n * 25 && placed < n; t += 1) {
-      const k = K(choice(pool));
+      const k = v === PROP ? pickDiverseProp(pool, cx, cy) : K(choice(pool));
       const x = Math.round(cx + (rand() * 2 - 1) * radius) - Math.floor(k.w / 2), y = Math.round(cy + (rand() * 2 - 1) * radius * 0.7) - k.h + 1;
       if (!propFits(k, x, y)) continue;
       claim(k, x, y, v, false); placed += 1;
@@ -2299,27 +2459,46 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
       }
     }
     const ring = have(look.ring);
-    // 둘레 기물의 발(아래 두 줄)은 판석 위·길 줄 밖에 — 좌판 차양 같은 윗줄(사람 위에 그려지는 칸)은 광장 밖 빈 땅이나 길 줄 위로 걸쳐도 된다
+    // 둘레 기물의 발(아래 두 줄)은 판석 위·길 줄 밖에 — 좌판 차양 같은 막히지 않은 윗줄(사람 위에 그려지는 칸)은 광장 밖 빈 땅이나 길 줄 위로 걸쳐도 된다
+    const rowBlocks = (k: Kit, j: number): boolean => {
+      const r = k.def.rows[j]; if (!r) return false;
+      for (let i = 0; i < k.w; i += 1) for (const t of [r.tiles?.[i] ?? -1, r.upperTiles?.[i] ?? -1]) {
+        if (t >= 0) { const p = ts.passability?.[t]; if (p && (!p.up || !p.down || !p.left || !p.right)) return true; }
+      }
+      return false;
+    };
     const standsAt = (k: Kit, x: number, y: number): boolean => {
-      if (!fits(k, x, y, 0, (v) => v === PLAZAC || v === FREE)) return false;
-      for (let j = Math.max(0, k.h - 2); j < k.h; j += 1) for (let i = 0; i < k.w; i += 1) { const c = idx(x + i, y + j); if (occ[c] !== PLAZAC || main.cells.has(c) || throughPlaza.has(c) || (sq && !sqInner.has(c))) return false; }
-      return true;
+      const topUnblocked = (j: number) => j < k.h - 1 && !rowBlocks(k, j);
+      for (let j = 0; j < k.h; j += 1) {
+        if (!inMap(x, y + j) || !inMap(x + k.w - 1, y + j)) return false;
+        const unblk = topUnblocked(j);
+        for (let i = 0; i < k.w; i += 1) {
+          const c = idx(x + i, y + j), v = occ[c];
+          if (unblk) {
+            if (v !== PLAZAC && v !== FREE && v !== ROAD) return false;
+            if ((!sq || sqInner.has(c)) && (main.cells.has(c) || throughPlaza.has(c))) return false;
+          } else {
+            if (v !== PLAZAC || main.cells.has(c) || throughPlaza.has(c) || (sq && !sqInner.has(c))) return false;
+          }
+        }
+      }
+      return fits(k, x, y, 0, (v) => v === PLAZAC || v === FREE || v === ROAD);
     };
     if (sq && look.rows && ring.length) {
       // 읍의 광장: 남쪽 안줄에 좌판을 한 줄로 세우고(가운데 들목은 비운다) 북쪽 안줄에는 낮은 기물 — 테 줄과 가운데는 사람이 다닌다
-      let turn = 0; const mx = Math.round((sq.x0 + sq.x1) / 2);
+      const mx = Math.round((sq.x0 + sq.x1) / 2);
       for (const rowY of [sq.y1 - 1, sq.y0 + 1]) for (let x = sq.x0 + 1; x < sq.x1 && n < look.count + 4; ) {
-        // 그 자리에 서는 첫 기물(차례부터 한 바퀴) — 좌판이 못 서는 좁은 광장에는 수레·상자·긴 의자가 선다
-        const k = ring.map((_, i) => K(ring[(turn + i) % ring.length]!)).find((kk) => Math.abs(x + (kk.w - 1) / 2 - mx) >= kk.w / 2 + 1.5 && x + kk.w <= sq.x1 && standsAt(kk, x, rowY - kk.h + 1));
+        // 폭 2 이상 좌판·수레를 1×1 상자 폴백보다 먼저 보되, 덜 쓴 좌판부터 골라 색깔 차양 좌판이 다양하게 늘어서게 한다
+        const ordered = [...ring].sort((a, b) => ((K(b).w >= 2 ? 1 : 0) - (K(a).w >= 2 ? 1 : 0)) || ((propUses.get(a) ?? 0) - (propUses.get(b) ?? 0)) || (rand() - 0.5));
+        const k = ordered.map(K).find((kk) => Math.abs(x + (kk.w - 1) / 2 - mx) >= kk.w / 2 + 1.5 && x + kk.w <= sq.x1 && standsAt(kk, x, rowY - kk.h + 1));
         if (!k) { x += 1; continue; }
-        claim(k, x, rowY - k.h + 1, PROP, false); n += 1; turn += 1; x += k.w + 1;
+        claim(k, x, rowY - k.h + 1, PROP, false); n += 1; x += k.w + 1;
       }
     } else if (look.rows && ring.length) {
       // 장터 거리: 북쪽 줄·남쪽 줄에 좌판을 번갈아 — 가운데 줄은 사람이 다니는 길로 비운다
-      let turn = 0;
       for (const rowY of [cy - pry + 1, cy + pry]) for (let x = plazaX - prx; x <= plazaX + prx && n < look.count + 2; ) {
-        const k = K(ring[turn % ring.length]!); const y = rowY - k.h + 1;
-        if (standsAt(k, x, y)) { claim(k, x, y, PROP, false); n += 1; turn += 1; x += k.w + 1; } else x += 1;
+        const k = pickDiverseProp(ring, x, rowY); const y = rowY - k.h + 1;
+        if (standsAt(k, x, y)) { claim(k, x, y, PROP, false); n += 1; x += k.w + 1; } else x += 1;
       }
     } else if (ring.length) {
       // 둘레: 가운데에서 타원 둘레만큼 떨어진 판석 자리를 각도 순으로 훑어, 서로 세 칸 넘게 띄워 놓는다
@@ -2327,8 +2506,10 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
       for (const c of plazaCells) { const x = c % W, y = (c - x) / W; const r = Math.hypot((x - plazaX) / Math.max(1, prx - 1.2), (y - plazaCy) / Math.max(1, pry - 0.8)); if (r > 0.55) spots.push({ x, y, a: Math.atan2(y - plazaCy, x - plazaX), off: Math.abs(r - 1) }); }
       const phase = rand() * 6.28; const put: { x: number; y: number }[] = [];
       for (let t = 0; t < look.count; t += 1) {
-        const want = phase + (t / look.count) * 6.28; const k = K(ring[t % ring.length]!);
+        const want = phase + (t / look.count) * 6.28;
         const near = spots.map((sp) => ({ sp, d: Math.abs(Math.atan2(Math.sin(sp.a - want), Math.cos(sp.a - want))) + sp.off * 0.6 })).sort((p, q) => p.d - q.d).slice(0, 14);
+        const cx = near[0]?.sp.x ?? plazaX, cy0 = near[0]?.sp.y ?? plazaCy;
+        const k = pickDiverseProp(ring, cx, cy0);
         for (const { sp } of near) {
           const x = sp.x - Math.floor(k.w / 2), y = sp.y - k.h + 1;
           if (put.some((q) => Math.abs(q.x - sp.x) + Math.abs(q.y - sp.y) < 3) || !standsAt(k, x, y)) continue;
@@ -3045,7 +3226,7 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
   for (const h of placedHouses) {
     if (rand() > 0.5) continue;
     const k = K(h.id); const pool = have(spec.home); if (!pool.length) break;
-    const p = K(choice(pool));
+    const p = pickDiverseProp(pool, h.x + k.w * 0.5, h.y + k.h);
     // 화분·화단 상자·장작더미는 벽에 붙인다(틈 0칸) — 한 칸 띄우면 「벽에 붙지 않고 풀밭에 홀로 놓인 화단」으로 읽혔다(2026-10-29 야외 VQA vm1 argon·vm2 flash).
     // 빨래 건조대·그물 걸이처럼 서 있는 것만 한 칸 띄운다. 붙일 자리가 없으면 화단은 놓지 않는다(띄워 놓으면 다시 떠 보인다).
     const gaps = WALL_HUG.test(p.id) ? [0] : [1];
@@ -4351,7 +4532,13 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
       undo.set(s, { w: k.w, h: k.h, layers });
     }
     const prevPlacementCount = draft.maps[mapId]!.structurePlacements?.length ?? 0;
-    try { const put = () => withoutAutoShadow(() => withTreePick(treePicks.get(s), () => stampObjectTool.run(draft, { objectId: `kit:${TS_ID}/${s.kit}`, mapId, x: s.x, y: s.y }))); if (roofsAsked) withoutHouseSet(put); else put(); stamped += 1; }
+    const propFallbackKey = !activeKitLook() && !s.record ? `town|${mapId}|${seed}` : undefined;
+    try {
+      const put = () => withoutAutoShadow(() => withTreePick(treePicks.get(s), () => stampObjectTool.run(draft, { objectId: `kit:${TS_ID}/${s.kit}`, mapId, x: s.x, y: s.y })));
+      const runPut = () => (roofsAsked ? withoutHouseSet(put) : put());
+      if (propFallbackKey) withKitLook(propFallbackKey, () => withoutHouseSet(put)); else runPut();
+      stamped += 1;
+    }
     catch (e) {
       failedStamps.add(s);
       // 물 칠하기의 한 칸 틈 메우기가 물로 바꾼 뭍 칸(계획은 뭍)에 선 소품: 발이 물 위라 놓이지 않는다. 계획이 틀린 것이 아니라 칠하기가 물가를 편 것이라

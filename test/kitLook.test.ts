@@ -214,4 +214,22 @@ describe("킷 변형 고르기", () => {
     expect(lookKit(ts, a, key, "map|4|26")).toBe(a);
     expect(lookKit(ts, b, key, "map|4|26")).toBe(b);
   });
+
+  it("variantScope === 'site' 인 ai.variantOf 산재 소품은 한 맵 안에서도 찍는 좌표(x,y)마다 갈린다", () => {
+    const { project, mapId, tilesetId } = projectWithVariants();
+    const ts = project.tilesets[tilesetId]!;
+    const base = ts.structureKits!.find((k) => k.id === BASE)!;
+    base.ai = { ...base.ai!, variantScope: "site" };
+    const ctx = { project, currentMapId: mapId, assistantRun: true, lookKey: GAMES[2]! };
+    const spots = [{ x: 2, y: 2 }, { x: 6, y: 2 }, { x: 10, y: 2 }, { x: 2, y: 6 }, { x: 6, y: 6 }, { x: 10, y: 6 }, { x: 14, y: 6 }, { x: 14, y: 2 }];
+    const picked = new Set<string>();
+    for (const spot of spots) {
+      const site = `${mapId}|${spot.x}|${spot.y}`;
+      const expected = lookKit(ts, base, ctx.lookKey, site);
+      expect(runTool(ctx, "stamp_object", { objectId: `kit:${tilesetId}/${BASE}`, mapId, x: spot.x, y: spot.y }).ok).toBe(true);
+      expect(upperAt(ctx.project, mapId, spot.x, spot.y)).toBe(expected.rows[0]!.upperTiles![0]);
+      picked.add(expected.id);
+    }
+    expect(picked.size).toBeGreaterThan(1);
+  });
 });

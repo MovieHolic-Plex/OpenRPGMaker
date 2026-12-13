@@ -577,5 +577,15 @@ MD 사본 `tiledata/beodeul-city/references/bd-pick-doc-*.md`. 입구 메타데�
 - **신규 클래식 RPG 2-Layer 가옥 20종 (`cat73_easyrpg_harbor_houses` + `cat74_easyrpg_village_homes`, `bd-bgen-m100-erpg-*`, 묶음 `bd:classic-rpg-houses`):**
   - `cat73`(항구·읍 10종): 석조 박공 민가·반목조 길드 여관·항무청·통나무 목수집·어부 민가·교차박공 상가주택·부두 선술집·도르래 보세창고·화덕 빵집·통나무 약초방.
   - `cat74`(마을 소형민가·상점·예배당·길드 10종): 4×5 소형 민가 4종(적기와 박공집·청기와 석조집·통나무 산골집·적벽돌 민가), 5~6×5 중형 상점·시설 4종(검과 방패 무구점·물약 잡화상점·화덕 모루 대장간·너와지붕 시골 농가), 8×7 대형 공공 2종(청기와 종탑 예배당·2층 모험가 길드관). `harness/building-gen/building_gen/bake_catalog100.py` 로 `pin_diffs = 0` 조건으로 구웠다.
-  - **마을 빌더 옵트인 선택지 (`roofs: "classic"`):** `beodeulVillage.ts` `BEODEUL_ROOF_PALETTES` 에 `"classic"` 을 추가(`DEFAULT_ROOFS` 는 변경하지 않아 기본 시드 마을은 그대로 유지). `roofs: "classic"` 지정 시 `small`(4×5)·`medium`(5~6×5)·`large`(7~8×7) 전 체급의 주택·앵커·랜드마크·일터가 클래식 RPG 20종으로 구성되며 Fable-DNA 분수대·수양버들·참나무·포구 기물과 어우러진다. 기존 프로젝트 자동 이관은 `beodeulCity.ts`(`BEODEUL_FABLE_KIT_PREFIX`, `BEODEUL_MODULAR_GROUP_IDS`), 실내 방 매핑은 `beodeulKitUse.ts` 가 담당한다.
+  - **마을 빌더 옵트인 선택지 (`roofs: "classic"`):** `beodeulVillage.ts` `BEODEUL_ROOF_PALETTES` 에 `"classic"` 을 추가(`DEFAULT_ROOFS` 는 변경하지 않아 기본 시드 마을은 그대로 유지). `roofs: "classic"` 지정 시 `small`(4×5)·`medium`(5~6×5)·`large`(7~8×7) 전 체급의 주택·앵커·랜드마크와 폴백 일터(`kindWork` 마을 종류 일터는 기존 우선순위 유지)가 클래식 RPG 20종 풀을 우선 사용하며 Fable-DNA 분수대·수양버들·참나무·포구 기물과 어우러진다. 기존 프로젝트 자동 이관은 `beodeulCity.ts`(`BEODEUL_FABLE_KIT_PREFIX`, `BEODEUL_MODULAR_GROUP_IDS`), 실내 방 매핑은 `beodeulKitUse.ts` 가 담당한다.
 - **3/4 관문:** **3/4 관문 미통과 — 오너 면제**(`owner-fable-dna-beodeul-sheer-2026-12-11`, `owner-beodeul-fable-dna-harbor-2026-12-11`, `owner-building-gen-catalog100-2026-12-06`, 출구 `bundle, shared`).
+
+## 야외 오브젝트 3계층 Variant 시스템 (`variantScope` · 화풍별 Role Pool · 반경 10칸 중복 억제, 2026-12-12)
+
+- **배경:** 기존 `kitLook.ts` `ai.variantOf` 가 좌표(`site`)를 해시에 넣지 않아 한 맵 안에서는 허수아비·상자·화분이 100% 동일 도트로 복제되었고, 단독 호출 시 `activeKitLook` 미주입으로 변형이 꺼졌으며, 시트에 이미 구워진 `bd-v8-out-*`(70종) 야외 기물이 마을 빌더 풀에 연결되지 않았다.
+- **계층 1 · `ai.variantScope?: "game" | "site"` (`src/project/types/base.ts` · `src/project/kitLook.ts` · `scripts/content/beodeul-objects/bake.py`):**
+  - `"game"`(기본, 설치물): 우물·벤치·가로등(`bd-v8-out-wrought-gaslight-double`·`stone-bridge-lantern-pillar` 동형 변형 포함)·이정표(`stone-cairn-trail-marker` 포함)·화로·계선주는 마을/게임 단위로 한 양식을 유지한다(`test/kitLook.test.ts` 호환).
+  - `"site"`(산재 소품 12가족·40킷): 상자·통·채소수레·빨래대·짚가리·장작더미·화분·꽃상자·화단·허수아비(`bd-v8-out-scarecrow-wizard-hat` 동형 변형 포함)·입간판·짐더미는 `look|key|groupKey|mapId|x|y` 로 찍는 좌표마다 다른 변형 도트를 고른다.
+- **계층 2 & 3 · 화풍별 Role Pool + 반경 10칸 거리 중복 억제 (`src/editor/tools/beodeulVillage.ts`):**
+  - `bd-v8-out-*` 마을용 선별 기물(6색 차양 노점·꽃수레·연금손수레·돌벤치·제라늄 긴화분·처마 장작더미·밀짚 벌통·약초밭·어물전·부두 캡스턴 등, 공성 병기·던전 유물 원천 제외)과 `bd-obj-*`·`bd-fable-*` 를 지붕 화풍(`civic` vs `rustic` vs `coast`) 및 농장 가장자리(`DIVERSE_FIELD_EDGE` 12종)에 편입했다.
+  - `pickDiverseProp`(`rand + uses×2.2 + near10×5.0`)이 이미 놓인 횟수와 반경 10칸 이내 동일 기물에 페널티를 부여해 한 광장·한 농장에 같은 기물이 연달아 서지 않게 하며, 비기록 소품 도장(`!s.record`)은 `activeKitLook` 이 없을 때도 `town|mapId|seed` 폴백 키(`withoutHouseSet`)로 변형이 상시 작동한다.
