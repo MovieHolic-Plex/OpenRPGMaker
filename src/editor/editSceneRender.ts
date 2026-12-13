@@ -16,6 +16,7 @@ import { renderWalkEncounterOverlay } from "@/editor/walkEncounterOverlay";
 import { repaintEditGrid } from "@/editor/editSceneViewChrome";
 import { invalidateCullingWindow, resetCullableTiles, trackCullableTile, untrackCullableTile } from "@/player/playSceneTileCulling";
 import { mapTileSize } from "@/project/tileGeometry";
+import { effectiveTilesetForMap } from "@/project/tilesetLook";
 import type { GameMap, MapId } from "@/project/types";
 import { reliefCellLiftPx } from "@/project/relief/screen";
 import { RELIEF_MAX_LEVEL } from "@/project/relief/types";
@@ -289,7 +290,7 @@ export function renderEditSceneTileCells(
 }
 
 function renderTiles(context: EditSceneRenderContext, map: GameMap, mapOnlyCapture: boolean): number {
-  const tileset = store.getCurrent().tilesets[map.tilesetId];
+  const tileset = effectiveTilesetForMap(store.getCurrent(), map);
   if (!tileset) return 0;
   const activeLayer = mapOnlyCapture ? "event" : presentationLayer();
   const window = mapOnlyCapture || !context.tileIndex || !shouldLazilyRenderEditMap(map)
@@ -365,7 +366,7 @@ function renderTileCellLayer(
   x: number,
   y: number
 ): Phaser.GameObjects.GameObject[] {
-  const tileset = store.getCurrent().tilesets[map.tilesetId];
+  const tileset = effectiveTilesetForMap(store.getCurrent(), map);
   if (!tileset) return [];
   const objects: Phaser.GameObjects.GameObject[] = [];
   const i = y * map.width + x;

@@ -93,7 +93,7 @@ export function pruneBeodeulGrassGrain(project: Project, map: GameMap): number {
 /** 그 맵의 타일셋에 적힌(또는 지금 도구가 적을) 겉모습의 풀 결을 깐다 — 다 지은 맵에 마지막으로 부른다. 겉모습에 grain 이 없으면 아무것도 하지 않는다. */
 export function layBeodeulGrassGrainForLook(project: Project, mapId: string, seed: number): BeodeulGrassGrainReport {
   const map = project.maps[mapId], ts = map && readTileset(project.tilesets, map.tilesetId);
-  const look = ts ? activeTilesetLook(ts) : undefined;
+  const look = map?.tilesetLook ?? (ts ? activeTilesetLook(ts) : undefined);
   if (!map || !ts || !look?.grain) return { cells: 0, variants: 0, drift: 0, sprigs: 0 };
   return layBeodeulGrassGrain(project, map, look.grain, { seed, ground: tilesetLookGround(ts.id, look) });
 }
@@ -118,7 +118,7 @@ export function featherBeodeulGrassAround(
   const ts = project.tilesets[map.tilesetId];
   const table = ts ? tilesetStandTableFor(ts.id) : undefined;
   if (!ts || !table?.grain || ts.image.type !== "bundled" || ts.image.id !== table.image) return empty;
-  const look = activeTilesetLook(ts);
+  const look = map.tilesetLook ?? activeTilesetLook(ts);
   if (!look?.grain || !table.grains?.[look.grain]) return empty;
   const margin = Math.max(1, Math.min(8, options?.margin ?? 4));
   let x0 = Math.max(0, Math.floor(bounds.x) - margin);
@@ -380,7 +380,7 @@ export const BEODEUL_GRASS_TOOLS: readonly ToolDefinition[] = [{
       area = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
     }
     if (area && !(area.w > 0 && area.h > 0 && area.x < map.width && area.y < map.height && area.x + area.w > 0 && area.y + area.h > 0)) throw new ToolError(`area 가 맵(${map.width}×${map.height}) 밖입니다.`, { code: "out-of-bounds", mapId });
-    const look = activeTilesetLook(ts), ground = tilesetLookGround(ts.id, look);
+    const look = map.tilesetLook ?? activeTilesetLook(ts), ground = tilesetLookGround(ts.id, look);
     const seed = Number.isFinite(Number(args.seed)) ? Math.floor(Number(args.seed)) : (map.width * 131 + map.height * 17 + (area ? area.x * 7 + area.y * 13 : 0)) | 0;
     const cleared = clearBeodeulGrassGrain(project, map, area);
     if (kind === "clear") return { summary: `풀 결 ${cleared}칸을 걷었습니다.`, data: { mapId, cleared } };

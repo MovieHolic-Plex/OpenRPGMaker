@@ -43,6 +43,13 @@ export function validateMaps(value: unknown, skipValidatedMapIds?: ReadonlySet<s
     const width = requireNumber(`map ${id}.width`, map.width);
     const height = requireNumber(`map ${id}.height`, map.height);
     requireString(`map ${id}.tilesetId`, map.tilesetId);
+    if (map.tilesetLook !== undefined) {
+      const look = requireRecord(`map ${id}.tilesetLook`, map.tilesetLook);
+      assert(requireString(`map ${id}.tilesetLook.textureKey`, look.textureKey).length > 0, `map ${id}: tilesetLook.textureKey 는 빈 문자열일 수 없습니다.`);
+      for (const part of ["surface", "trees", "woods", "houses", "plaza", "stand", "meadow", "grain", "standKey", "water", "waterKey", "cliff", "dungeon"]) {
+        if (look[part] !== undefined) requireString(`map ${id}.tilesetLook.${part}`, look[part]);
+      }
+    }
     requireNumber(`map ${id}.tileSize`, map.tileSize);
     const expected = width * height;
     assert(requireArray(`map ${id}.lowerTiles`, map.lowerTiles).length === expected, `map ${id}: lowerTiles 길이 불일치.`);

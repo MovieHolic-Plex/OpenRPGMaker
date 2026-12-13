@@ -6,12 +6,15 @@ import wildFrontierCliffFamilies from "@/assets/wildFrontierCliffFamilies.json" 
 import { canMove, isPassable } from "@/project/collision";
 import { autotileGroupsForTileset } from "@/project/defaults/autotileGroups";
 import { autotileEditTriggersGroup, autotileLayerView, shapeAutotileGroupAround } from "@/project/defaults/autotileEngine";
+import { tilesetStand } from "@/assets/tilesetStands";
 import { activeTilesetLook, lookKit } from "@/project/kitLook";
 import { compactMapLayers, layerTileAt, setLayerTileAt } from "@/project/mapLayers";
 import { addMapLocation } from "@/project/mapNamedLocations";
 import { captureStructureTiles, makeStructurePlacement, structureRectFitsMap } from "@/project/structurePlacements";
-import { projectTilesetLook } from "@/project/tilesetLook";
+import { BEODEUL_BIOME_PRESETS, projectTilesetLook, resolvePerMapTilesetLook, withTilesetLookView } from "@/project/tilesetLook";
 import type { AutotileGroup, GameMap, Project, StructureKitDef, StructurePlacement, TilesetDef, TilesetLook } from "@/project/types";
+import { composeTreesPlaced } from "@/project/defaults/treeComposer";
+import { beodeulForestComposer, paintBeodeulDarkGrass, planBeodeulCanopy, planBeodeulForest, raiseBeodeulCrowns, shapeBeodeulCanopyMask, writeBeodeulCanopy, type BeodeulForestType } from "./beodeulForest";
 import { dressBeodeulGround } from "./beodeulGroundTools";
 import { resolveFlatCliffSpec } from "../flatGridTerrain";
 import { layBeodeulGroundCover } from "./beodeulGroundCover";
@@ -77,6 +80,26 @@ export interface CanvasVignette {
   readonly parts?: readonly CanvasVignettePart[];
   /** 기존 위층 물체와 겹치는 파츠는 건너뛴다(기본 true). */
   readonly avoidOverlap?: boolean;
+}
+
+export interface CanvasForest {
+  /**
+   * 'canopy' (기본): 짙고 울창한 연속 수관 심연림(막힘 + 바이옴 수종 4층 수관 머리 + 앞줄 나무).
+   * 'woodland': 짙은 풀 숲 바닥(dark grass) 위에 2~4층 다층 수종이 줄기를 드러내며 겹쳐 서는 자연 수림.
+   */
+  readonly mode?: "canopy" | "woodland";
+  /** woodland 모드 수림 구성(생략 시 맵 바이옴 stand 에 맞춰 broadleaf/conifer/mixed 자동 선택). */
+  readonly forestType?: BeodeulForestType;
+  /** canopy 모드 밀도('dense'=물결진 유기적 숲 덩이 · 'impassable'=꽉 찬 울창한 산림 벽). */
+  readonly density?: "dense" | "impassable";
+  readonly rects?: readonly CanvasRect[];
+  readonly ellipses?: readonly CanvasRect[];
+  readonly paths?: readonly CanvasPath[];
+  /** true(기본)면 직선 사각형을 유기적 물결 경계로 흔들어 자연스러운 숲 윤곽을 만든다. */
+  readonly organic?: boolean;
+  /** true(기본)면 숲 바깥 가장자리 1~3칸에 중형 나무·어린 묘목·덤불 천이대(skirt)를 자동 배치한다. */
+  readonly skirt?: boolean;
+  readonly seed?: number;
 }
 
 export interface CanvasScatter {
@@ -214,6 +237,10 @@ export interface VillageCanvasLayout {
   readonly tilesetId?: string;
   readonly width?: number;
   readonly height?: number;
+  /** 버들항 맵별 바이옴 프리셋("meadow" | "steppe" | "mosswood" | "autumn" | "birch" | "highland" | "coast" | "frontier" | "terra" | "brickrow"). */
+  readonly biome?: string;
+  /** 버들항 맵별 세부 겉모습 오버라이드(surface · stand · meadow · grain · water · houses · cliff · seed). */
+  readonly look?: Partial<TilesetLook> & { readonly seed?: string };
   readonly baseMaterial?: string;
   /** patch 모드에서 깨진/중복 상층 타일을 먼저 비울 사각형 목록. */
   readonly clearUpperRects?: readonly CanvasRect[];
@@ -230,6 +257,8 @@ export interface VillageCanvasLayout {
   /** 투명 비정형 비네트(건물+주변 소품/나무 묶음 + 선택적 유기적 마당). 사각형 블록 경계를 없앤다. */
   readonly vignettes?: readonly CanvasVignette[];
   readonly stamps?: readonly CanvasStamp[];
+  /** 대면적 심연 수관림('canopy') 또는 어두운 숲바닥 다층 수림('woodland') + 자동 가장자리 천이 스커트. */
+  readonly forests?: readonly CanvasForest[];
   /** 외곽 방풍림·군락 덤불·들꽃 등 유기적 포아송+군락 흩뿌리기(도로·물·건물·문 앞 자동 회피, Y깊이 정렬). */
   readonly scatter?: readonly CanvasScatter[];
 }
@@ -330,6 +359,25 @@ export const VILLAGE_CANVAS_SCHEMA = {
     tilesetId: { type: "string", description: "chipset id (inferred from spec.style or target map if omitted)" },
     width: { type: "integer", description: "map width in tiles (20–80; typical 44–54 villages, 56–64 large walled capitals/ports; optional in patch mode)" },
     height: { type: "integer", description: "map height in tiles (16–80; typical 34–42 villages, 44–50 large towns/cities; optional in patch mode)" },
+    biome: {
+      type: "string",
+      enum: Object.keys(BEODEUL_BIOME_PRESETS),
+      description: "optional per-map biome preset for beodeul_city (meadow | steppe | mosswood | autumn | birch | highland | coast | frontier | terra | brickrow) — gives each map in the same game a distinct ground palette, road stone, meadow flowers/clover, water hue, and forest species",
+    },
+    look: {
+      type: "object",
+      description: "optional fine-grained per-map TilesetLook override for beodeul_city (surface, stand, meadow, grain, water, houses, cliff, seed)",
+      properties: {
+        surface: { type: "string" },
+        stand: { type: "string" },
+        meadow: { type: "string" },
+        grain: { type: "string" },
+        water: { type: "string" },
+        houses: { type: "string" },
+        cliff: { type: "string" },
+        seed: { type: "string" },
+      },
+    },
     baseMaterial: { type: "string", description: "optional base fill material id/name from catalog replacing default ground (replace mode only)" },
     clearUpperRects: { type: "array", items: RECT_ITEM, description: "optional upper-layer cleanup rectangles (useful in patch mode)" },
     plateaus: {
@@ -514,6 +562,31 @@ export const VILLAGE_CANVAS_SCHEMA = {
       },
     },
     stamps: { type: "array", items: STAMP_ITEM, description: "trees, bushes, stalls, vehicles, benches, signs, rocks, docks, boats, ships, props" },
+    forests: {
+      type: "array",
+      description: "sweeping continuous deep-forest canopy masses (mode:'canopy') or multi-layer overlapping dark-floor woodlands (mode:'woodland') with optional feathered sapling/shrub edge skirt",
+      items: {
+        type: "object",
+        properties: {
+          mode: { type: "string", enum: ["canopy", "woodland"] },
+          forestType: { type: "string", enum: ["broadleaf", "conifer", "mixed"] },
+          density: { type: "string", enum: ["dense", "impassable"] },
+          rects: { type: "array", items: RECT_ITEM },
+          ellipses: { type: "array", items: RECT_ITEM },
+          paths: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: { points: { type: "array", items: POINT_ITEM }, width: { type: "integer" } },
+              required: ["points"],
+            },
+          },
+          organic: { type: "boolean" },
+          skirt: { type: "boolean" },
+          seed: { type: "integer" },
+        },
+      },
+    },
     scatter: {
       type: "array",
       description: "organic clustered tree groves, perimeter forest framing, and undergrowth clumps (auto-avoids roads, water, buildings, door fronts; Y-sorted)",
@@ -2238,14 +2311,14 @@ function beodeulCanvasCatalog(ts: TilesetDef): string {
     "# Medieval Fantasy Village, Town & Grand City Canvas Catalog (chipset beodeul_city, 16px cells) — direct LLM authoring",
     "Design a DENSE, COHESIVE, HANDCRAFTED medieval fantasy settlement tailored to the user's request! Right-size the canvas so buildings pack tightly with ZERO empty wasteland: **rural/riverside/farm/forest villages `44×34–52×40`** (8–14 cottages/farmhouses/mills + fields/rivers/bridges), **large walled capitals / port trade cities `56×44–64×50`** (16–24 buildings — DO NOT oversize to `76×56` with sparse scattered kits!).",
     "",
-    "## 1. Organic Ground, Road & Plaza Blending (NEVER make rigid rectangular Lego slabs!)",
-    "- **Living Town Ground (`beodeul_grass`)**: default base — engine auto-dresses open grass/earth with look-matched grass grain, organic 1–2 tile road shoulders/verges, roadside wildflowers/pebbles/bushes, tree stands, and foundations! **KEEP living green gardens, courtyard lawns, tree pockets & hedges woven between building rows even inside walled capitals** — NEVER flood 100% of an entire city or open harbour with one giant flat stone rectangle!",
+    "## 1. Per-Map Biome & Organic Ground, Road & Plaza Blending (NEVER make identical maps or rigid rectangular Lego slabs!)",
+    "- **Per-Map Biome (`biome` / `look` — vary across every map in a game!)**: Pass `biome: \"meadow\" | \"steppe\" | \"mosswood\" | \"autumn\" | \"birch\" | \"highland\" | \"coast\" | \"frontier\" | \"terra\" | \"brickrow\"` (or fine-grained `look: { surface: \"mosswood\"|\"steppe\"|\"coast\"|\"heath\"|\"frontier\"|\"terra\"|\"brickrow\", stand: \"oakwood\"|\"maplewood\"|\"birchwood\"|\"pinewood\"|\"willowbank\"|\"olivegrove\"|\"cypresshill\"|\"oldforest\"|\"sunnyslope\", meadow: \"flowers\"|\"clover\"|\"lush\"|\"rough\"|\"dry\"|\"heath\", water: \"clear\"|\"jade\"|\"deep\"|\"tarn\", grain: \"flowery\"|\"tufted\"|\"drift\"|\"stony\", houses: \"white\"|\"stone\"|\"timber\"|\"brick\" }`) so every village, forest clearing, mountain town, oasis post, and harbour port has its own distinct ground palette, road stone, meadow bloom, water hue, and forest species!",
+    "- **Living Town Ground (`beodeul_grass`)**: base ground — automatically pixel-harmonized to the map's `biome`/`look` and dressed on Layer 2 with look-matched grass grain, meadow flowers/clover/moss patches, 1–2 tile road shoulders/verges, tree stands, and foundations! **KEEP living green gardens, courtyard lawns, tree pockets & hedges woven between building rows even inside walled capitals** — NEVER flood 100% of an entire city or open harbour with one giant flat stone rectangle!",
     "- **Curbed Focal Plazas & Harbour Quays (`beodeul_plaza_autotile`, alias `beodeul_stone_court`)**: 4×4 varied flagstones with rounded 47-blob curbed edges! Use ONLY for genuine gathering squares (royal forecourt, cathedral parvis, market plaza `12×7–18×9`, village well square `6×5–9×6`, and the harbour stone wharf strip along the water) — compose stepped/chamfered shapes rather than one huge monotonous box!",
     "- **Stepped Medieval Stone Avenues (`beodeul_road_autotile`, width `2`)**: curbed stone streets that seamlessly open into `beodeul_plaza_autotile` squares! Use `width: 2` and multi-point stepped/gently-jogging paths (`1–2` tile lateral jogs around blocks/corners) so avenues read like authentic medieval streets.",
-    "- **Organic Wavy Dirt/Sand Lanes & Rural Trails (`beodeul_sand_autotile`, width `2`)**: feathered wavy-edged earthen lane that blends organically into every biome ground! ALWAYS use `beodeul_sand_autotile` for rural/riverside village lanes, outer countryside exits, hillside trails, residential back-alleys, smithy/service yards, and coastal fringes (list `beodeul_sand_autotile` BEFORE stone roads/plazas in `surfaces[]`).",
-    "- **Water / Harbour / River / Canal (`beodeul_canal_lake_47`, blocked unless bridged)**: ONLY use this water material! Engine auto-renders crisp 3/4 stone quay embankment walls wherever it borders `beodeul_plaza_autotile`/`beodeul_road_autotile`, organic rounded grassy banks wherever it borders `beodeul_grass`, and 3-band shimmering water depth!",
+    "- **Organic Wavy Dirt/Sand Lanes, Yards & Snowy Trails (`beodeul_sand_autotile`, `beodeul_yard_dirt`, `beodeul_yard_cobble`, `beodeul_yard_flag`, `beodeul_snow_road`, width `2`)**: feathered wavy-edged earthen lanes, cobbled/flagged house yards, and snow-dusted mountain roads! ALWAYS use `beodeul_sand_autotile` (or `beodeul_yard_*` / `beodeul_snow_road`) for rural/riverside village lanes, outer countryside exits, hillside trails, residential back-alleys, smithy/service yards, and coastal fringes (list earthen/yard surfaces BEFORE stone roads/plazas in `surfaces[]`).",
+    "- **Water / Harbour / River / Canal (`beodeul_canal_lake_47`, blocked unless bridged)**: engine auto-renders crisp 3/4 stone quay embankment walls wherever it borders `beodeul_plaza_autotile`/`beodeul_road_autotile`, organic rounded biome banks wherever it borders `beodeul_grass`, and 3-band shimmering water depth in the map's `water` hue (`clear` | `jade` | `deep` | `tarn`)!",
     "- **Rural Farmland & Fields**: `farmland` (tilled brown crop fields), `farmland_watered` (dark watered furrows), `beodeul_farm_lane` (farm dirt path) — dress fields with `bd-c-wheat-patch`, `bd-pick-riverside-mill-haystack`, `bd-pick-riverside-mill-scarecrow`, `bd-pick-riverside-mill-wheat-stooks-a/b`, and paddock rails!",
-    "- **STRICT PALETTE DISCIPLINE**: Use ONLY the materials above! Do NOT mix random unlooked biome floors.",
     "",
     "## 2. Official 3/4 Stone Town Walls (`wallRings`) — for Walled Capitals & Citadel Cities",
     "- Pass `wallRings: [{ x, y, w, h, gate: { x } }]` (no wallKitH/material needed!). Code automatically builds official 3/4 medieval ashlar stone walls with battlements, 4 corner + mid watchtowers, north parapet stairs, a 4×8 arched south gatehouse (auto-snapped to your incoming south road!), and automatic N/W/E postern gates!",
@@ -2357,7 +2430,8 @@ function beodeulCanvasCatalog(ts: TilesetDef): string {
     `- Rural, Riverside Mill, Farm & Forest Hamlet Kits (buildings + props): ${fmt(["bd-bgen-m100-grain-windmill", "bd-bgen-m100-river-watermill", "bd-out-cabin", "bd-out-cabin-small", "bd-v4-waterwheel-mill", "bd-pick-riverside-mill-waterwheel", "bd-pick-riverside-mill-sluice-gate", "bd-c-wheat-patch", "bd-pick-riverside-mill-haystack", "bd-pick-riverside-mill-wheat-stooks-a", "bd-pick-riverside-mill-wheat-stooks-b", "bd-pick-riverside-mill-scarecrow", "bd-pick-riverside-mill-flour-cart", "bd-pick-riverside-mill-laundry-line", "bd-pick-riverside-mill-millstones", "bd-obj-well-pump", "bd-obj-well-sweep", "bd-obj-paddock-rail", "bd-obj-paddock-gate", "bd-obj-picket-fence", "bd-out-woodpile", "bd-v4-campfire-kettle"])}`,
     `- Market Stalls, Carts & Trade Goods: ${fmt(["bd-prop-stall_cheese_meat", "bd-prop-stall_jug_bottle", "bd-prop-stall_herb_flower", "bd-prop-stall_veg", "bd-fable-fish-stall", "bd-obj-bread-stall", "bd-obj-spice-stall", "bd-prop-flower_cart", "bd-prop-veg_cart", "bd-obj-loaded-wagon", "bd-prop-table_mugs", "bd-prop-parasol_table", "bd-prop-goods_pile", "bd-obj-barrel-pyramid"])}`,
     `- Royal Plaza, Gardens, Stonework, Stairs & Civic Props: ${fmt(["bd-capital-fountain", "bd-fable-harbor-fountain", "bd-fable-terrace-stairs", "bd-fable-quay-plaza-4x4", "bd-fable-plaza-curb-4x1", "bd-fable-boulevard-4x2", "bd-fable-avenue-ns-2x2", "bd-fable-avenue-junction-2x2", "bd-garden-formal", "bd-prop-statue_sage", "bd-prop-column_monument", "bd-prop-well_roofed", "bd-capital-banner-pole", "bd-capital-lamp-double", "bd-capital-lamp", "bd-prop-bench_wood", "bd-obj-bench-stone", "bd-obj-lion-statue", "bd-prop-flowerbed", "bd-obj-rose-arch"])}`,
-    `- Trees & Hedges (auto-styled in project tree stand + weeping willows & harbor oaks): ${fmt(["bd-tree-d43edd", "bd-tree-5844f6", "bd-tree-1a786c", "bd-tree-d61d7e", "bd-tree-03a8f7", "bd-tree-3e8732", "bd-tree-f4f319", "bd-fable-willow-grand", "bd-fable-willow-waterside", "bd-fable-oak-harbor", "bd-prop-tree_planter", "bd-prop-hedge", "bd-mpart-cypress-tub"])}`,
+    `- Trees, Biome Forests & Hedges (STYLE COHESION RULE: always use the unified \`bd-tree-*\` family across sizes \`4×5\` / \`3×4\` / \`3×3\` / \`1×3\` / \`2×2\` — \`biome\` / \`look.stand\` automatically skins all \`bd-tree-*\` kits into a cohesive multi-species biome forest with matching outline, shading & color temperature! NEVER mix special quest/alien trees like \`bd-v5-tree-*\`, \`bd-v6-golden-tree-*\`, \`bd-v8-out-sacred-worldtree-*\`, or desert palms onto ordinary maps!): ${fmt(["bd-tree-d43edd", "bd-tree-5844f6", "bd-tree-b1d104", "bd-tree-1a786c", "bd-tree-d61d7e", "bd-tree-1e09f0", "bd-tree-03a8f7", "bd-tree-3e8732", "bd-tree-a80c85", "bd-tree-7ecdb8", "bd-tree-eef4bc", "bd-tree-28ad5e", "bd-tree-f4f319", "bd-tree-e9d9b3", "bd-tree-47e17a", "bd-mpart-bush-c", "bd-mpart-bush-e", "bd-prop-hedge", "bd-prop-tree_planter", "bd-mpart-cypress-tub"])}`,
+    "- **Sweeping Deep Forests & Multi-Layer Woodlands (`forests[]`)**: For real dense forests, mountain woods, sacred groves, or wild perimeters, pass `forests: [{ mode: \"canopy\" | \"woodland\", ellipses?: [{x,y,w,h}], rects?: [{x,y,w,h}], paths?: [{points, width:6..14}], organic: true, skirt: true }]` — `mode:\"canopy\"` builds seamless biome-matched deep forest canopy + Layer-4 emergent tree crowns + front trunks, `mode:\"woodland\"` composes dark-grass multi-layer overlapping trees (`broadleaf`|`conifer`|`mixed`), and `skirt:true` feathers the outer edge with medium trees, saplings & bushes!",
     "",
     "## 6. Layout Rules (Cohesive Medieval Art Style, Flush Terraced Rows & Clean 3/4 Depth Stacking!)",
     "- **100% Unified Medieval Style**: Use ONLY the hand-pixelled medieval kits listed above (`bd-bgen-*`, `bd-house-mk-*`, `bd-house-rv-*`, `bd-bld-ref-*`, `bd-manor-*`, `beodeulHouseSets` `bd-house-h*`, `bd-v5/v6-bld-*`). Do NOT fetch off-style decorative sprites or retired block kits!",
@@ -3038,6 +3112,7 @@ function stampScatter(
   stoneWallBands: readonly StoneWallBand[],
   baseTileIds: ReadonlySet<number>,
   warnings: string[],
+  maskCells?: ReadonlySet<number>,
 ): { stamped: number; skipped: number } {
   const W = map.width;
   const H = map.height;
@@ -3065,6 +3140,7 @@ function stampScatter(
   const explicitSpacing = sc.minSpacing != null ? Math.max(1, Number(sc.minSpacing)) : undefined;
 
   const inTarget = (x: number, y: number): boolean => {
+    if (maskCells) return x >= 0 && y >= 0 && x < W && y < H && maskCells.has(y * W + x);
     if (region === "all") return true;
     if (region === "rects") {
       return (sc.rects ?? []).some((r) => x >= r.x && y >= r.y && x < r.x + r.w && y < r.y + r.h);
@@ -3090,7 +3166,7 @@ function stampScatter(
       if (stoneWallBands.some((wb) => hitsStoneWallBand(wb, x, y, kit.width, kit.height))) continue;
       const anchorX = x + Math.floor(kit.width / 2);
       const anchorY = y + kit.height - 1;
-      if (!inTarget(anchorX, anchorY) && !inTarget(x, y)) continue;
+      if (maskCells ? !inTarget(anchorX, anchorY) : (!inTarget(anchorX, anchorY) && !inTarget(x, y))) continue;
       const hVal = (cellHash(x + seed * 31, y + seed * 71) & 0xffff) / 0xffff;
       const clumpNoise = smoothNoise2D(anchorX, anchorY, 4.5, seed + 5);
       const threshold = density * (1 - clump * 0.55 + clump * 1.55 * clumpNoise);
@@ -3293,6 +3369,382 @@ function stampBuildingRows(
   return { stamped, skipped };
 }
 
+function beodeulTreeEnsembleForLook(
+  kits: Map<string, StructureKitDef>,
+  look: TilesetLook | undefined,
+): {
+  readonly mainTrees: readonly StructureKitDef[];
+  readonly watersideTrees: readonly StructureKitDef[];
+  readonly plazaBedTrees: readonly StructureKitDef[];
+} {
+  // 한 맵 안의 모든 수목은 tex_beodeul_stands(bd-tree-* + bd-mpart-*) 단일 화풍·단일 색감 가족만 사용한다.
+  // 다른 세대/작가 에셋(bd-v5-tree-*, bd-v6-golden-*, bd-v8-out-sacred-*, bd-fable-*, 사막 야자 등)이나
+  // 색감이 튀는 loud 꽃나무·고사목(bd-tree-bdd36e)을 섞지 않고, 같은 화풍 안에서 주 수종(dominant 3배) +
+  // 조화 곁 수종(companion 2배) + 크기 변주(4×5·3×4·3×3·1×3·2×2) + 개체 변형(standVariantKit)으로만 다양화한다.
+  const toWeightedKits = (ids: readonly string[]): StructureKitDef[] =>
+    ids.map((id) => kits.get(id)).filter((k): k is StructureKitDef => Boolean(k));
+  const toUniqueKits = (ids: readonly string[]): StructureKitDef[] =>
+    [...new Set(ids)].map((id) => kits.get(id)).filter((k): k is StructureKitDef => Boolean(k));
+
+  const stand = tilesetStand("beodeul_city", look?.stand);
+  const loud = new Set<string>([...(stand?.loud ?? []), "bd-tree-bdd36e"]);
+  const calm = (ids: readonly string[] | undefined): string[] =>
+    (ids ?? []).filter((id) => !loud.has(id));
+
+  const dom = calm(stand?.kits.dominant);
+  const comp = calm(stand?.kits.companion);
+  const row = calm(stand?.kits.row);
+  const water = calm(stand?.kits.water);
+  const shrubs = calm(stand?.kits.shrub).slice(0, 4);
+
+  const weightedStandIds = stand && (dom.length || comp.length)
+    ? [
+        ...dom.flatMap((id) => [id, id, id]),
+        ...comp.flatMap((id) => [id, id]),
+        ...row.slice(0, 2),
+        ...shrubs,
+      ]
+    : [
+        "bd-tree-d43edd",
+        "bd-tree-1a786c",
+        "bd-tree-03a8f7",
+        "bd-tree-3e8732",
+        "bd-tree-5844f6",
+        "bd-tree-f4f319",
+        "bd-tree-47e17a",
+      ];
+
+  const mainTrees = toWeightedKits([...weightedStandIds, "bd-mpart-bush-c", "bd-mpart-bush-e"]);
+  const watersideIds = water.length
+    ? [...water.flatMap((id) => [id, id, id]), ...dom.slice(0, 2)]
+    : weightedStandIds;
+  const watersideTrees = toWeightedKits(watersideIds);
+  const plazaBedTrees = toUniqueKits([
+    ...row,
+    ...dom.filter((id) => (kits.get(id)?.width ?? 9) <= 3 && (kits.get(id)?.height ?? 9) <= 3),
+    ...comp.filter((id) => (kits.get(id)?.width ?? 9) <= 3 && (kits.get(id)?.height ?? 9) <= 3),
+    "bd-tree-eef4bc",
+    "bd-tree-28ad5e",
+    "bd-mpart-cypress-tub",
+    ...shrubs.slice(0, 2),
+    "bd-mpart-bush-c",
+    "bd-mpart-bush-e",
+  ]);
+
+  const fallback = toUniqueKits(["bd-tree-3e8732", "bd-tree-03a8f7", "bd-tree-f4f319"]);
+  return {
+    mainTrees: mainTrees.length ? mainTrees : fallback,
+    watersideTrees: watersideTrees.length ? watersideTrees : (mainTrees.length ? mainTrees : fallback),
+    plazaBedTrees: plazaBedTrees.length ? plazaBedTrees : fallback,
+  };
+}
+
+const CONIFER_STAND_IDS: ReadonlySet<string> = new Set(["firwood", "pinewood", "highwood", "cypresshill"]);
+const MIXED_STAND_IDS: ReadonlySet<string> = new Set(["oldforest", "sunnyslope", "garrigue"]);
+
+function collectCanvasForestCells(
+  W: number,
+  H: number,
+  f: CanvasForest,
+  seed: number,
+): { readonly raw: Set<number>; readonly organic: Set<number> } {
+  const raw = new Set<number>();
+  const organic = new Set<number>();
+  const isOrganic = f.organic !== false;
+  const density = f.density ?? "dense";
+
+  for (const r of f.rects ?? []) {
+    const x0 = Math.max(0, Math.floor(r.x));
+    const y0 = Math.max(0, Math.floor(r.y));
+    const x1 = Math.min(W, Math.floor(r.x + r.w));
+    const y1 = Math.min(H, Math.floor(r.y + r.h));
+    const cx = r.x + r.w / 2;
+    const cy = r.y + r.h / 2;
+    const rx = Math.max(1.5, r.w / 2);
+    const ry = Math.max(1.5, r.h / 2);
+    const wob = ((spatialHash(x0 + seed, y0 * 11 + seed) & 0xffff) / 0xffff) * Math.PI * 2;
+    for (let y = y0; y < y1; y++) {
+      for (let x = x0; x < x1; x++) {
+        const idx = y * W + x;
+        raw.add(idx);
+        if (!isOrganic) {
+          organic.add(idx);
+          continue;
+        }
+        const touchesMapBorder =
+          (x <= 1 && x0 <= 1) ||
+          (x >= W - 2 && x1 >= W - 1) ||
+          (y <= 1 && y0 <= 1) ||
+          (y >= H - 2 && y1 >= H - 1);
+        if (touchesMapBorder) {
+          organic.add(idx);
+          continue;
+        }
+        const ex = (x + 0.5 - cx) / rx;
+        const ey = (y + 0.5 - cy) / ry;
+        const ang = Math.atan2(ey, ex);
+        const wave = 0.16 * Math.sin(ang * 3 + wob) + 0.10 * Math.sin(ang * 5 + wob * 1.9);
+        const jit = (smoothNoise2D(x, y, 3.2, seed + 29) - 0.5) * 0.24;
+        const pNorm = Math.pow(Math.abs(ex), 3.2) + Math.pow(Math.abs(ey), 3.2);
+        const lim = (density === "impassable" ? 1.18 : 1.02) + wave + jit;
+        if (pNorm <= lim) organic.add(idx);
+      }
+    }
+  }
+
+  for (const e of f.ellipses ?? []) {
+    const rx = Math.max(1, e.w / 2);
+    const ry = Math.max(1, e.h / 2);
+    const cx = e.x + rx;
+    const cy = e.y + ry;
+    const pad = isOrganic ? 2 : 0;
+    const x0 = Math.max(0, Math.floor(e.x - pad));
+    const y0 = Math.max(0, Math.floor(e.y - pad));
+    const x1 = Math.min(W, Math.ceil(e.x + e.w + pad));
+    const y1 = Math.min(H, Math.ceil(e.y + e.h + pad));
+    const wob = ((spatialHash(Math.round(cx) + seed, Math.round(cy) * 13 + seed) & 0xffff) / 0xffff) * Math.PI * 2;
+    for (let y = y0; y < y1; y++) {
+      for (let x = x0; x < x1; x++) {
+        const idx = y * W + x;
+        const ex = (x + 0.5 - cx) / rx;
+        const ey = (y + 0.5 - cy) / ry;
+        const d2 = ex * ex + ey * ey;
+        if (d2 <= 1.25) raw.add(idx);
+        if (!isOrganic) {
+          if (d2 <= 1.0) organic.add(idx);
+          continue;
+        }
+        const ang = Math.atan2(ey, ex);
+        const wave = 0.20 * Math.sin(ang * 3 + wob) + 0.11 * Math.sin(ang * 5 + wob * 2.1);
+        const jit = (smoothNoise2D(x, y, 3.0, seed + 47) - 0.5) * 0.24;
+        if (d2 <= (density === "impassable" ? 1.02 : 0.90) + wave + jit) organic.add(idx);
+      }
+    }
+  }
+
+  for (const p of f.paths ?? []) {
+    const pts = p.points ?? [];
+    if (!pts.length) continue;
+    const radius = Math.max(1.5, Math.min(18, (p.width ?? 6) / 2));
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i]!;
+      const b = pts[i + 1] ?? a;
+      const steps = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) * 1.5));
+      for (let s = 0; s <= steps; s++) {
+        const px = a.x + ((b.x - a.x) * s) / steps;
+        const py = a.y + ((b.y - a.y) * s) / steps;
+        const rCeil = Math.ceil(radius + 2);
+        const x0 = Math.max(0, Math.floor(px - rCeil));
+        const y0 = Math.max(0, Math.floor(py - rCeil));
+        const x1 = Math.min(W - 1, Math.ceil(px + rCeil));
+        const y1 = Math.min(H - 1, Math.ceil(py + rCeil));
+        for (let y = y0; y <= y1; y++) {
+          for (let x = x0; x <= x1; x++) {
+            const idx = y * W + x;
+            const dist = Math.hypot(x - px, y - py);
+            if (dist <= radius + 1.2) raw.add(idx);
+            const wob = isOrganic ? (smoothNoise2D(x, y, 3.4, seed + 71) - 0.5) * 1.6 : 0;
+            if (dist <= radius + wob) organic.add(idx);
+          }
+        }
+      }
+    }
+  }
+
+  return { raw, organic };
+}
+
+function stampBeodeulCanvasForests(
+  draft: Project,
+  map: GameMap,
+  ts: TilesetDef,
+  kits: Map<string, StructureKitDef>,
+  forests: readonly CanvasForest[],
+  protectedCells: ReadonlySet<number>,
+  lookKey?: string,
+  lookTaken?: readonly (TilesetLook | undefined)[],
+): number {
+  const W = map.width;
+  const H = map.height;
+  const activeLook = map.tilesetLook ?? activeTilesetLook(ts) ?? projectTilesetLook(draft, ts.id, lookKey, lookTaken);
+  const lookTs: TilesetDef = withTilesetLookView(ts, activeLook);
+  const ensemble = beodeulTreeEnsembleForLook(kits, activeLook);
+  const standId = activeLook?.stand;
+  const defaultForestType: BeodeulForestType =
+    standId && CONIFER_STAND_IDS.has(standId)
+      ? "conifer"
+      : standId && MIXED_STAND_IDS.has(standId)
+        ? "mixed"
+        : "broadleaf";
+  const canopyStyle = activeLook?.surface === "snow" ? "snow" : "leaf";
+
+  let added = 0;
+  const allCoreForest = new Set<number>();
+  const priorForestTreeCells = new Set<number>();
+
+  for (let fi = 0; fi < forests.length; fi++) {
+    const f = forests[fi]!;
+    const fSeed = (f.seed ?? (spatialHash(W * 31 + fi * 17, H * 29 + fi * 43) & 0x7fffffff)) || (1301 + fi * 97);
+    const { raw, organic } = collectCanvasForestCells(W, H, f, fSeed);
+    const cellOk = (c: number): boolean => {
+      if (protectedCells.has(c) || priorForestTreeCells.has(c)) return false;
+      const lo = map.lowerTiles[c] ?? -1;
+      if (isWaterTile(ts, lo) || isRoadOrYardTile(ts, lo)) return false;
+      const ps = ts.passability[lo];
+      if (ps && !ps.up && !ps.down && !ps.left && !ps.right) return false;
+      return layerTileAt(map, 2, c) < 0 && layerTileAt(map, 3, c) < 0 && layerTileAt(map, 4, c) < 0;
+    };
+
+    const mask = new Set<number>();
+    for (const c of organic) {
+      if (cellOk(c)) mask.add(c);
+    }
+    if (!mask.size) continue;
+
+    let plantedCore = new Set<number>();
+    if (f.mode === "woodland") {
+      const fType = f.forestType ?? defaultForestType;
+      const isCustomSurface = Boolean(activeLook?.surface && activeLook.surface !== "grass");
+      const canHoldCell = (x: number, y: number) => {
+        const c = y * W + x;
+        return !protectedCells.has(c) && !priorForestTreeCells.has(c) && !isWaterTile(ts, map.lowerTiles[c] ?? -1);
+      };
+      const def = beodeulForestComposer(draft, lookTs, fType);
+      const plan = planBeodeulForest(map, def, fType, (x, y) => mask.has(y * W + x), canHoldCell, fSeed);
+      // Restrict writes strictly to this entry's mask, planned tree overhang, and 1-cell apron so a second
+      // woodland entry with the same forestType never clears tree tiles owned by an earlier forest entry.
+      const entryWriteCells = new Set<number>(mask);
+      for (const c of [...mask, ...plan.dark]) {
+        const cx = c % W, cy = Math.floor(c / W);
+        for (let dy = -1; dy <= 1; dy++) {
+          for (let dx = -1; dx <= 1; dx++) {
+            const nx = cx + dx, ny = cy + dy;
+            if (nx >= 0 && ny >= 0 && nx < W && ny < H) entryWriteCells.add(ny * W + nx);
+          }
+        }
+      }
+      for (const p of plan.placements) {
+        for (let dy = 0; dy < p.sprite.h; dy++) {
+          for (let dx = 0; dx < p.sprite.w; dx++) {
+            if ((p.sprite.tiles[dy * p.sprite.w + dx] ?? -1) < 0) continue;
+            const nx = p.x0 + dx, ny = p.y0 + dy;
+            if (nx >= 0 && ny >= 0 && nx < W && ny < H) entryWriteCells.add(ny * W + nx);
+          }
+        }
+      }
+      for (let c = 0; c < W * H; c++) {
+        if ((plan.shade[c] ?? 0) > 0) entryWriteCells.add(c);
+      }
+      const entryWrite = (x: number, y: number) => {
+        const c = y * W + x;
+        return entryWriteCells.has(c) && !protectedCells.has(c) && !priorForestTreeCells.has(c);
+      };
+      composeTreesPlaced(map, def, plan.placements, plan.shade, (x, y) => mask.has(y * W + x), canHoldCell, entryWrite);
+      if (!isCustomSurface) {
+        // Default grass surface gets dark-grass autotile floor; custom biome surfaces skip raw green 11628
+        // so layBeodeulGroundCover dresses the woodland floor seamlessly with stand.floor.
+        paintBeodeulDarkGrass(draft, map, lookTs, "plain", plan.dark, entryWrite);
+      }
+      for (const c of entryWriteCells) {
+        if (layerTileAt(map, 2, c) >= 0 || layerTileAt(map, 3, c) >= 0 || layerTileAt(map, 4, c) >= 0) {
+          priorForestTreeCells.add(c);
+        }
+      }
+      plantedCore = new Set<number>(plan.dark);
+      added += plan.placements.length;
+      if (!plantedCore.size) plantedCore = mask;
+    } else {
+      shapeBeodeulCanopyMask(W, H, mask, {
+        canFill: (c) => raw.has(c) && cellOk(c),
+        minComponent: 9,
+        minExtent: 3,
+        fillCorners: false,
+      });
+      if (!mask.size) continue;
+      const plan = planBeodeulCanopy(W, H, canopyStyle, mask);
+      added += writeBeodeulCanopy(draft, map, lookTs, plan);
+      plantedCore = new Set<number>(plan.canopy.keys());
+      if (canopyStyle === "leaf") {
+        raiseBeodeulCrowns(map, lookTs, plantedCore, fSeed);
+      }
+      for (const c of [...plan.canopy.keys(), ...plan.shade.keys()]) priorForestTreeCells.add(c);
+    }
+
+    for (const c of plantedCore) allCoreForest.add(c);
+
+    // Ecotone feathered outer skirt: medium/small stand trees (dist 1..2) -> low shrubs/undergrowth (dist 1..3)
+    if (f.skirt !== false && plantedCore.size > 0) {
+      const edgeMedium = ensemble.mainTrees.filter((k) => k.width <= 3 && k.height <= 4 && k.height >= 2);
+      const edgeLow = [
+        ...ensemble.plazaBedTrees.filter((k) => k.width <= 2 && k.height <= 2),
+        kits.get("bd-mpart-bush-c"),
+        kits.get("bd-mpart-bush-e"),
+      ].filter((k): k is StructureKitDef => Boolean(k));
+
+      const skirtRing: { x: number; y: number; dist: number }[] = [];
+      for (let y = 1; y < H - 1; y++) {
+        for (let x = 1; x < W - 1; x++) {
+          const c = y * W + x;
+          if (allCoreForest.has(c) || !cellOk(c) || map.lowerTiles[c] !== BEODEUL_GRASS_TILE) continue;
+          let minD = 99;
+          for (let dy = -3; dy <= 3; dy++) {
+            for (let dx = -3; dx <= 3; dx++) {
+              const nx = x + dx, ny = y + dy;
+              if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+              if (plantedCore.has(ny * W + nx)) {
+                const d = Math.max(Math.abs(dx), Math.abs(dy));
+                if (d < minD) minD = d;
+              }
+            }
+          }
+          if (minD >= 1 && minD <= 3) skirtRing.push({ x, y, dist: minD });
+        }
+      }
+
+      const skirtTaken = new Uint8Array(W * H);
+      for (const cell of skirtRing) {
+        const hv = spatialHash(cell.x * 19 + fSeed, cell.y * 23 + fSeed);
+        const wantMed = cell.dist <= 2 && edgeMedium.length > 0 && (hv % 100) < (cell.dist === 1 ? 30 : 16);
+        const wantLow = !wantMed && edgeLow.length > 0 && (hv % 100) < (cell.dist <= 2 ? 34 : 18);
+        const pool = wantMed ? edgeMedium : wantLow ? edgeLow : [];
+        if (!pool.length) continue;
+        const cand = pool[(hv >>> 5) % pool.length]!;
+        const tx = cell.x;
+        const ty = cell.y - cand.height + 1;
+        if (tx < 0 || ty < 0 || tx + cand.width > W || ty + cand.height > H) continue;
+        let fits = true;
+        for (let dy = 0; dy < cand.height && fits; dy++) {
+          for (let dx = 0; dx < cand.width; dx++) {
+            const ci = (ty + dy) * W + (tx + dx);
+            const isBaseRow = dy === cand.height - 1;
+            if (skirtTaken[ci] || protectedCells.has(ci)) { fits = false; break; }
+            if (isBaseRow) {
+              if (allCoreForest.has(ci) || map.lowerTiles[ci] !== BEODEUL_GRASS_TILE || layerTileAt(map, 3, ci) >= 0) {
+                fits = false;
+                break;
+              }
+            } else if (layerTileAt(map, 3, ci) >= 0 && !allCoreForest.has(ci)) {
+              fits = false;
+              break;
+            }
+          }
+        }
+        if (!fits) continue;
+        stampKitDirect(map, cand, tx, ty, true, lookTs, lookKey);
+        for (let dy = 0; dy < cand.height; dy++) {
+          for (let dx = 0; dx < cand.width; dx++) {
+            const ci = (ty + dy) * W + (tx + dx);
+            skirtTaken[ci] = 1;
+            if (kitHasCell(cand, dx, dy)) priorForestTreeCells.add(ci);
+          }
+        }
+        added += 1;
+      }
+    }
+  }
+  return added;
+}
+
 function polishBeodeulCanvas(
   draft: Project,
   map: GameMap,
@@ -3310,7 +3762,9 @@ function polishBeodeulCanvas(
   const seed = (spatialHash(W * 13 + placedBuildings.length, H * 17 + stoneWallBands.length) & 0x7fffffff) || 1004;
   let extraProps = 0;
 
-  const activeLook = activeTilesetLook(ts) ?? projectTilesetLook(draft, ts.id, lookKey, lookTaken);
+  const activeLook = map.tilesetLook ?? activeTilesetLook(ts) ?? projectTilesetLook(draft, ts.id, lookKey, lookTaken);
+  const lookTs: TilesetDef = withTilesetLookView(ts, activeLook);
+  const treeEnsemble = beodeulTreeEnsembleForLook(kits, activeLook);
 
   // 0. 건물·표면 중첩 뒤 남은 길·광장·모랫길 오토타일 경계 재정렬(audit_terrain autotile-seam 0 유지)
   const UNIFIED_ROAD_SURFACES = new Set(["terra", "frontier", "heath", "steppe"]);
@@ -3381,7 +3835,7 @@ function polishBeodeulCanvas(
       }
     }
     try {
-      layBeodeulWaterSurface(map, ts, {
+      layBeodeulWaterSurface(map, lookTs, {
         wet: (c) => wetMask[c] === 1 || bridgeCells.has(c),
         open: (c) => map.lowerTiles[c] === canalBody && !bridgeCells.has(c) && layerTileAt(map, 2, c) < 0 && layerTileAt(map, 3, c) < 0,
         hardEdge: (c) => hardMask[c] === 1,
@@ -3421,9 +3875,7 @@ function polishBeodeulCanvas(
           }
         }
       }
-      const bedTrees = ["bd-tree-3e8732", "bd-tree-03a8f7", "bd-tree-f4f319", "bd-mpart-bush-c", "bd-mpart-bush-e"]
-        .map((id) => kits.get(id))
-        .filter((k): k is StructureKitDef => Boolean(k));
+      const bedTrees = treeEnsemble.plazaBedTrees;
       const bedDecals = ["bd-pick-deep-forest-path-wild-a", "bd-pick-deep-forest-path-wild-b", "bd-pick-wheat-roman-road-wild-a"]
         .map((id) => kits.get(id))
         .filter((k): k is StructureKitDef => Boolean(k));
@@ -3456,13 +3908,17 @@ function polishBeodeulCanvas(
       if (changedPlazaCells.length) {
         const lowerView = autotileLayerView(map, 1);
         shapeAutotileGroupAround(lowerView, plazaAg, changedPlazaCells);
+        const usedBedIds = new Set<string>();
         for (const bed of carvedBeds) {
           const fitTrees = bedTrees.filter((k) => k.width <= bed.w && k.height <= bed.h);
           if (fitTrees.length) {
-            const tk = fitTrees[spatialHash(bed.x * 7 + seed, bed.y * 11) % fitTrees.length]!;
+            const fresh = fitTrees.filter((k) => !usedBedIds.has(k.id));
+            const pool = fresh.length ? fresh : fitTrees;
+            const tk = pool[spatialHash(bed.x * 7 + seed, bed.y * 11) % pool.length]!;
+            usedBedIds.add(tk.id);
             const tx = bed.x + Math.floor((bed.w - tk.width) / 2);
             const ty = bed.y + bed.h - tk.height;
-            stampKitDirect(map, tk, tx, ty, true, ts, lookKey);
+            stampKitDirect(map, tk, tx, ty, true, lookTs, lookKey);
             extraProps += 1;
           }
           for (let dy = 0; dy < bed.h; dy++) {
@@ -3471,7 +3927,7 @@ function polishBeodeulCanvas(
               if (layerTileAt(map, 3, ci) >= 0 || layerTileAt(map, 4, ci) >= 0) continue;
               if (bedDecals.length && (spatialHash(bed.x + dx + seed, bed.y + dy * 17) % 3) === 0) {
                 const dk = bedDecals[spatialHash(bed.x + dx, bed.y + dy + seed) % bedDecals.length]!;
-                stampKitDirect(map, dk, bed.x + dx, bed.y + dy, true, ts, lookKey);
+                stampKitDirect(map, dk, bed.x + dx, bed.y + dy, true, lookTs, lookKey);
               }
             }
           }
@@ -3480,11 +3936,9 @@ function polishBeodeulCanvas(
     }
   }
 
-  // 2. 성곽 바깥 및 외곽 미사용 풀밭(737)에 자연 수림 테두리 프레이밍
+  // 2. 성곽 바깥 및 외곽 미사용 풀밭(737)에 바이옴·물가 수종을 섞은 자연 수림 테두리 프레이밍(근거리 동일 수목 복제 억제)
   if (N >= 900) {
-    const treeKits = ["bd-tree-3e8732", "bd-tree-03a8f7", "bd-tree-f4f319", "bd-mpart-bush-c", "bd-mpart-bush-e"]
-      .map((id) => kits.get(id))
-      .filter((k): k is StructureKitDef => Boolean(k));
+    const treeKits = treeEnsemble.mainTrees;
     if (treeKits.length > 0) {
       const blocked = new Uint8Array(N);
       const markPad = (x0: number, y0: number, x1: number, y1: number, pad: number) => {
@@ -3505,6 +3959,17 @@ function polishBeodeulCanvas(
       for (const b of placedBuildings) markPad(b.x, b.y, b.x + b.kit.width - 1, b.y + b.kit.height - 1, 2);
       const inAnyWallInterior = (x: number, y: number, w: number, h: number) =>
         stoneWallBands.some((wb) => x + w - 1 >= wb.x0 && x <= wb.x1 && y + h - 1 >= wb.y0 - 2 && y <= wb.y1 + 6);
+      const nearWaterAt = (x: number, y: number): boolean => {
+        if (!hasCanalWater) return false;
+        for (let dy = -3; dy <= 5; dy++) {
+          for (let dx = -3; dx <= 5; dx++) {
+            const nx = x + dx, ny = y + dy;
+            if (nx >= 0 && ny >= 0 && nx < W && ny < H && wetMask[ny * W + nx]) return true;
+          }
+        }
+        return false;
+      };
+      const placedTrees: { id: string; x: number; y: number }[] = [];
 
       for (let y = 0; y < H - 2; y += 2) {
         for (let x = 0; x < W - 2; x += 2) {
@@ -3512,21 +3977,32 @@ function polishBeodeulCanvas(
           if (!isOuterEdge && stoneWallBands.length === 0) continue;
           const hval = spatialHash(x + seed, y * 7 + seed);
           if ((hval % 100) > (isOuterEdge ? 52 : 34)) continue;
-          const kit = treeKits[hval % treeKits.length]!;
-          if (x + kit.width > W || y + kit.height > H) continue;
-          if (stoneWallBands.length > 0 && inAnyWallInterior(x, y, kit.width, kit.height)) continue;
-          let ok = true;
-          for (let dy = 0; dy < kit.height && ok; dy++) {
-            for (let dx = 0; dx < kit.width; dx++) {
-              const idx = (y + dy) * W + (x + dx);
-              if (blocked[idx] || map.lowerTiles[idx] !== BEODEUL_GRASS_TILE || map.upperTiles[idx]! >= 0) {
-                ok = false;
-                break;
+          const basePool = nearWaterAt(x, y) ? treeEnsemble.watersideTrees : treeKits;
+          let kit: StructureKitDef | undefined;
+          for (let step = 0; step < basePool.length; step++) {
+            const cand = basePool[(hval + step * 3) % basePool.length]!;
+            if (x + cand.width > W || y + cand.height > H) continue;
+            if (stoneWallBands.length > 0 && inAnyWallInterior(x, y, cand.width, cand.height)) continue;
+            const dupNear = basePool.length > 2 && placedTrees.some((p) => p.id === cand.id && Math.hypot(p.x - x, p.y - y) < 7);
+            if (dupNear && step < basePool.length - 1) continue;
+            let fits = true;
+            for (let dy = 0; dy < cand.height && fits; dy++) {
+              for (let dx = 0; dx < cand.width; dx++) {
+                const idx = (y + dy) * W + (x + dx);
+                if (blocked[idx] || map.lowerTiles[idx] !== BEODEUL_GRASS_TILE || map.upperTiles[idx]! >= 0) {
+                  fits = false;
+                  break;
+                }
               }
             }
+            if (fits) {
+              kit = cand;
+              break;
+            }
           }
-          if (!ok) continue;
-          stampKitDirect(map, kit, x, y, true, ts, lookKey);
+          if (!kit) continue;
+          stampKitDirect(map, kit, x, y, true, lookTs, lookKey);
+          placedTrees.push({ id: kit.id, x, y });
           markPad(x, y, x + kit.width - 1, y + kit.height - 1, 1);
           extraProps += 1;
         }
@@ -4473,6 +4949,19 @@ export function layVillageCanvasInDraft(
   const W = map.width;
   const H = map.height;
   const mapId = map.id;
+  if (tilesetId === "beodeul_city" && (mode === "replace" || layout.biome || layout.look)) {
+    const existingLook = mode === "patch" ? (map.tilesetLook ?? ts.look) : undefined;
+    const resolvedLook = resolvePerMapTilesetLook(draft, tilesetId, {
+      mapId,
+      biome: layout.biome,
+      look: layout.look,
+      baseLook: existingLook,
+      seedKey: options.lookKey ? `${options.lookKey}|${map.name || mapId}` : `${map.name || layout.name || mapId}|${W}x${H}`,
+      extraTaken: options.lookTaken,
+    });
+    if (resolvedLook) map.tilesetLook = resolvedLook;
+  }
+  const lookTs: TilesetDef = withTilesetLookView(ts, map.tilesetLook);
   const kits = kitsOfTileset(ts);
   const errors: string[] = [];
   const warnings: string[] = [];
@@ -4561,7 +5050,7 @@ export function layVillageCanvasInDraft(
   }
 
   // Depth-sorted 4-layer compositor (2층 ground decals · 3층 upperTiles · 4층 upperOverlayTiles)
-  const composer = new CanvasLayerComposer(map, ts, mode === "patch", options.lookKey);
+  const composer = new CanvasLayerComposer(map, lookTs, mode === "patch", options.lookKey);
 
   const placedBuildings: PlacedBuildingEntry[] = [];
   const pendingPlacements: PendingPlacement[] = [];
@@ -4902,6 +5391,70 @@ export function layVillageCanvasInDraft(
 
   // Flush Y-sorted multi-layer stacks into 2층(lowerOverlayTiles) · 3층(upperTiles) · 4층(upperOverlayTiles)
   const { layeredCells, threeDeepCells } = composer.flush();
+
+  // 6b-2. Sweeping deep canopy forests & multi-layer dark-floor woodlands (`layout.forests`)
+  if (layout.forests?.length) {
+    const forestProtected = new Set<number>([...cliffProtectedCells, ...stairProtectedCells, ...bridgeCells, ...buildingBodyCells]);
+    for (const wb of stoneWallBands) {
+      for (let y = Math.max(0, wb.y0 - 3); y <= Math.min(H - 1, wb.y1 + 6); y++) {
+        for (let x = Math.max(0, wb.x0 - 1); x <= Math.min(W - 1, wb.x1 + 1); x++) {
+          if (hitsStoneWallBand(wb, x, y, 1, 1)) {
+            forestProtected.add(y * W + x);
+          }
+        }
+      }
+    }
+    for (const b of placedBuildings) {
+      for (const ent of entrancePartsOf(b.kit)) {
+        const fx = b.x + ent.dx;
+        const fy = b.y + entranceFrontDy(ts, b.kit, ent);
+        const w = Math.max(1, ent.w ?? 1);
+        for (let dy = -1; dy <= 2; dy++) {
+          for (let dx = -1; dx <= w; dx++) {
+            const gx = fx + dx, gy = fy + dy;
+            if (gx >= 0 && gy >= 0 && gx < W && gy < H) forestProtected.add(gy * W + gx);
+          }
+        }
+      }
+    }
+    if (tilesetId === "beodeul_city") {
+      stampedProps += stampBeodeulCanvasForests(draft, map, ts, kits, layout.forests, forestProtected, options.lookKey, options.lookTaken);
+    } else {
+      // Other outdoor chipsets: convert each forest region (rects, ellipses, and paths with organic shaping) into overlapping multi-tree scatter
+      const fallbackTreeIds = [...kits.values()]
+        .filter((k) => !isBuildingKit(k) && /\b(tree|pine|oak|birch|maple|bamboo|willow|palm|forest|bush|shrub)\b/i.test(`${k.id} ${k.name}`))
+        .slice(0, 10)
+        .map((k) => k.id);
+      if (fallbackTreeIds.length) {
+        const fbComposer = new CanvasLayerComposer(map, ts, true);
+        for (let fi = 0; fi < layout.forests.length; fi++) {
+          const f = layout.forests[fi]!;
+          const fSeed = f.seed ?? (901 + fi * 37);
+          const { organic } = collectCanvasForestCells(W, H, f, fSeed);
+          const maskCells = new Set<number>();
+          for (const c of organic) {
+            if (!forestProtected.has(c)) maskCells.add(c);
+          }
+          if (!maskCells.size) continue;
+          const res = stampScatter(
+            map,
+            ts,
+            fbComposer,
+            tilesetId,
+            kits,
+            { kitIds: fallbackTreeIds, region: "all", density: 0.72, clump: 0.85, overlap: true, seed: fSeed },
+            forestProtected,
+            stoneWallBands,
+            baseTileIds,
+            warnings,
+            maskCells,
+          );
+          stampedProps += res.stamped;
+        }
+        fbComposer.flush();
+      }
+    }
+  }
 
   // 들판 자연 강가에서 bd-pick-riverside-mill-waterwheel 맨 아래 줄(석축 운하용 파란 물보라 기둥)이 풀밭에 떠 보이지 않게 정리한다.
   for (const ww of waterwheelsToTrim) {

@@ -18,6 +18,7 @@ import type {
   Terms,
   TilesetDef,
   TilesetId,
+  TilesetLook,
   TroopId,
   VariableDef,
 } from "./base";
@@ -52,6 +53,11 @@ export interface GameMap {
   width: number;
   height: number;
   tilesetId: TilesetId;
+  /**
+   * 맵별 타일셋 바이옴·수종·물빛·풀결 겉모습 오버라이드(선택).
+   * 지정하면 공유 `tileset.look` 대신 이 맵에만 적용되어 한 게임 안에서도 맵마다 서로 다른 땅·숲·물빛을 그린다(`effectiveTilesetForMap`).
+   */
+  tilesetLook?: TilesetLook;
   tileSize: number;
   /** Native-pixel art extending north of ground y=0. Camera framing only; no extra walkable rows. */
   visualTopOverhangPx?: number;

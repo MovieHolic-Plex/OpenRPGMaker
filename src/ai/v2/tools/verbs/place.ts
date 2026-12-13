@@ -344,7 +344,7 @@ export function placeVerbs(c: VerbContext) {
         const noLegacyBuilder = !builderFor(spec);
         const requireBespokeCanvas = noLegacyBuilder
           || canvasTid === "wild_frontier"
-          || (Boolean(env.contextEpoch) && canvasTid === "joseon_baram");
+          || (Boolean(env.contextEpoch) && (canvasTid === "joseon_baram" || canvasTid === "beodeul_city"));
         const bounceKey = `outdoor-canvas:${canvasTid}:${spec.name}`;
         if (canvasTid && !(spec.mapId && session.places.has(spec.mapId)) && (requireBespokeCanvas || (env.contextEpoch && !layoutSession(session).cards.has(bounceKey)))) {
           const alreadyShown = layoutSession(session).cards.has(bounceKey);

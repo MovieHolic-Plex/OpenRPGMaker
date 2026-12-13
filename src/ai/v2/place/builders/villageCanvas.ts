@@ -87,6 +87,7 @@ export function hasVillageCanvas(spec: Pick<PlaceSpec, "villageCanvas"> | undefi
     (Array.isArray(c.surfaces) && c.surfaces.length > 0)
     || (Array.isArray(c.buildings) && c.buildings.length > 0)
     || (Array.isArray(c.plateaus) && c.plateaus.length > 0)
+    || (Array.isArray(c.forests) && c.forests.length > 0)
   );
 }
 

@@ -9,11 +9,147 @@
 // 언제: 조수 실행(게임 열쇠 lookKey)이 «아직 그 칩셋으로 지은 맵이 없는» 프로젝트에 처음 맵을 지을 때 한 번. 이미 그 칩셋 맵이 있는
 // 프로젝트(이 기능 전에 만든 게임·손으로 만든 게임)는 고르지 않는다 — 한 게임 안에서는 늘 같은 겉모습이고, 옛 맵이 바뀌지 않는다.
 // 요청 낱말은 보지 않는다. 모델이 읽는 글도 없다.
-import { tilesetLookOptions, tilesetLookTableFor, TILESET_LOOK_PARTS, type TilesetLookTable } from "@/assets/tilesetLooks";
+import { tilesetLookOptions, tilesetLookTableFor, TILESET_LOOK_PARTS, type TilesetLookPart, type TilesetLookTable } from "@/assets/tilesetLooks";
 import { tilesetStandTableFor } from "@/assets/tilesetStands";
 import { tilesetWaterTableFor } from "@/assets/tilesetWater";
 import { lookHash } from "./kitLook";
-import type { GameMap, Project, TilesetLook } from "./types";
+import type { GameMap, Project, TilesetDef, TilesetLook } from "./types";
+
+/**
+ * 맵별 `map.tilesetLook` 오버라이드가 있으면 타일셋에 씌운 라이브 Proxy 뷰를 돌려주고, 없으면 원래 타일셋을 그대로 돌려준다.
+ * - `look` 읽기만 맵별 값을 돌려주고 `count`·`tileGrafts`·`passability`·`priority`·`tileMeta` 읽기/쓰기는 원본 타일셋에 실시간 위임하므로
+ *   `translateTiles` 가 새 이식 슬롯을 추가해도 절대 슬롯 번호가 어긋나거나 유실되지 않는다.
+ * - `(tileset, look)` 쌍마다 같은 Proxy 참조를 재사용하므로 `WeakMap<object, ...>` 이식·텍스처 캐시가 매 프레임 적중한다.
+ */
+const mapLookWrappers = new WeakMap<TilesetDef, WeakMap<TilesetLook, TilesetDef>>();
+
+export function withTilesetLookView(base: TilesetDef, look: TilesetLook | undefined): TilesetDef {
+  if (!look || base.look === look) return base;
+  let byLook = mapLookWrappers.get(base);
+  if (!byLook) {
+    byLook = new WeakMap();
+    mapLookWrappers.set(base, byLook);
+  }
+  let wrapped = byLook.get(look);
+  if (!wrapped) {
+    wrapped = new Proxy(base, {
+      get(target, prop) {
+        if (prop === "look") return look;
+        return Reflect.get(target, prop);
+      },
+      set(target, prop, value) {
+        if (prop === "look") return true;
+        return Reflect.set(target, prop, value);
+      },
+    });
+    byLook.set(look, wrapped);
+  }
+  return wrapped;
+}
+
+export function effectiveTilesetForMap(
+  project: Pick<Project, "tilesets"> | undefined,
+  map: Pick<GameMap, "tilesetId" | "tilesetLook"> | undefined,
+): TilesetDef | undefined {
+  if (!project || !map) return undefined;
+  const base = project.tilesets[map.tilesetId];
+  if (!base) return undefined;
+  return withTilesetLookView(base, map.tilesetLook);
+}
+
+/** 버들항 야외 맵이 장소마다 뚜렷이 다른 땅·길·물·숲 톤을 고르되 한 맵 안에서는 화풍·색온도가 통일되도록 맞춘 10대 바이옴 프리셋. */
+export const BEODEUL_BIOME_PRESETS: Readonly<Record<string, Partial<Record<TilesetLookPart, string>>>> = {
+  meadow: { surface: "", stand: "oakwood", meadow: "flowers", grain: "flowery", water: "clear", cliff: "earth" },
+  steppe: { surface: "steppe", stand: "poplars", meadow: "clover", grain: "tufted", water: "clear", cliff: "strata" },
+  mosswood: { surface: "mosswood", stand: "firwood", meadow: "lush", grain: "tufted", water: "jade", cliff: "ledge" },
+  autumn: { surface: "steppe", stand: "beechwood", meadow: "rough", grain: "drift", water: "tarn", cliff: "rubble" },
+  birch: { surface: "heath", stand: "birchwood", meadow: "heath", grain: "flowery", water: "clear", cliff: "crag" },
+  highland: { surface: "heath", stand: "highwood", meadow: "heath", grain: "stony", water: "deep", cliff: "rock" },
+  coast: { surface: "coast", stand: "pinewood", meadow: "clover", grain: "drift", water: "deep", cliff: "crag" },
+  frontier: { surface: "frontier", stand: "garrigue", meadow: "dry", grain: "stony", water: "tarn", cliff: "strata" },
+  terra: { surface: "terra", stand: "cypresshill", meadow: "dry", grain: "drift", water: "jade", cliff: "strata" },
+  brickrow: { surface: "brickrow", stand: "oakwood", meadow: "clover", grain: "tufted", water: "deep", cliff: "ledge" },
+};
+
+export function finalizeTilesetLook(table: TilesetLookTable, partial: Partial<TilesetLook>): TilesetLook {
+  const out: TilesetLook = { textureKey: table.texture };
+  for (const part of TILESET_LOOK_PARTS) {
+    const val = partial[part];
+    if (typeof val !== "string" || !val) continue;
+    const valid = tilesetLookOptions(table, part).filter(Boolean);
+    if (valid.includes(val)) out[part] = val;
+  }
+  const stands = tilesetStandTableFor(table.tilesetId);
+  if (stands && (out.stand || out.meadow || out.grain)) out.standKey = stands.texture;
+  const waters = tilesetWaterTableFor(table.tilesetId);
+  if (waters && out.water) out.waterKey = waters.texture;
+  return out;
+}
+
+/**
+ * 맵 하나에 걸 바이옴/겉모습을 해석한다:
+ * - `biome`(프리셋 이름) 또는 `rawLook`(갈래별 지정 / `seed`)가 주어지면 우선 적용하고 비운 갈래는 `seedKey` 해시로 채운다.
+ * - 아무것도 안 주어졌을 때도 같은 프로젝트 안에 이미 다른 버들항 맵이 있으면 형제 맵들의 `look`(`taken`)을 피해 새 바이옴을 고른다.
+ */
+export function resolvePerMapTilesetLook(
+  project: Pick<Project, "tilesets" | "maps">,
+  tilesetId: string,
+  options: {
+    readonly mapId?: string;
+    readonly biome?: string;
+    readonly look?: Partial<TilesetLook> & { readonly seed?: string };
+    readonly baseLook?: TilesetLook;
+    readonly seedKey?: string;
+    readonly extraTaken?: readonly (TilesetLook | undefined)[];
+  },
+): TilesetLook | undefined {
+  const ts = project.tilesets[tilesetId];
+  const table = tilesetLookTableFor(tilesetId);
+  if (!ts || !table || ts.image.type !== "bundled" || ts.image.id !== table.image) return undefined;
+
+  const presetKey = (options.biome ?? "").trim().toLowerCase();
+  const preset = presetKey ? BEODEUL_BIOME_PRESETS[presetKey] : undefined;
+  const rawLook = options.look;
+  const hasExplicit = Boolean(preset || (rawLook && Object.keys(rawLook).length > 0));
+
+  const otherMaps = Object.values(project.maps).filter((m) => m.id !== options.mapId && m.tilesetId === tilesetId && authored(m));
+  const siblingLooks: (TilesetLook | undefined)[] = [
+    ...(options.extraTaken ?? []),
+    ...otherMaps.map((m) => m.tilesetLook ?? ts.look),
+  ];
+
+  // 단일 맵에서 호출자가 이미 ts.look 을 손으로 지정해 둔 경우(예: 단위 테스트) 명시 요청이 없으면 그대로 존중한다.
+  if (!hasExplicit && otherMaps.length === 0 && ts.look) {
+    return ts.look;
+  }
+
+  const explicitSeed = rawLook?.seed?.trim();
+  const seed = explicitSeed
+    || (options.seedKey?.trim())
+    || `${tilesetId}|${options.mapId ?? "map"}|${otherMaps.length}`;
+  const autoBase = (!preset && !explicitSeed && options.baseLook)
+    ? options.baseLook
+    : (chooseTilesetLook(table, seed, siblingLooks) ?? { textureKey: table.texture });
+  const merged: Partial<TilesetLook> = { ...autoBase };
+
+  if (preset) {
+    for (const part of TILESET_LOOK_PARTS) {
+      const v = preset[part];
+      if (v === undefined) continue;
+      if (v === "" || v === "default" || v === "none") delete merged[part];
+      else merged[part] = v;
+    }
+  }
+  if (rawLook) {
+    for (const part of TILESET_LOOK_PARTS) {
+      const v = (rawLook as Record<string, unknown>)[part];
+      if (v === undefined) continue;
+      if (v === "" || v === "default" || v === "none") delete merged[part];
+      else if (typeof v === "string") merged[part] = v;
+    }
+  }
+  return finalizeTilesetLook(table, merged);
+}
 
 /**
  * 함께 고르지 않는 짝(바닥과 길이 같은 색이라 길이 안 보이는 조합 등)은 표가 겉모습 묶음으로 이미 걸렀다 — 여기서는 갈래마다 따로 고른다.
