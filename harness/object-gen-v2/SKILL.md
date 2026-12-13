@@ -21,10 +21,13 @@ description: >
 3. **Strict Palette Lock & Binary Alpha**
    - Every opaque pixel MUST match an exact RGB value from the target locked palette (`palettes/fable-city.json` by default) → **`palette_violations == 0`**.
    - Alpha MUST be strictly `0` or `255` → **`alpha_violations == 0`** (no semi-transparent anti-aliasing halos).
-4. **Pure 1-Pass Batch Throughput**
-   - Group targets into cohesive thematic packs of **5–6 sprites per Carbon Medium worker** (e.g., 8 workers × 5 sprites = 40 sprites in ~12–15 minutes).
-   - Workers read 2–3 gold-standard reference PNGs (`references/`) + any old sprites to replace **before** writing code, then write **one** clean Python(Pillow) generator script for all 5–6 sprites, validate `palette_violations == 0` & `alpha_violations == 0` programmatically, save `1×` and `4×` (NEAREST) PNGs, and **stop immediately** (no per-sprite multi-pass image inspection loop).
-   - The coordinator then runs `object-gen-v2 verify` + `object-gen-v2 sheet` to visually inspect all 40 sprites at once on 4× contact sheets and selectively rerolls only sprites with genuine visual flaws.
+4. **Pure 1-Pass Batch Throughput & Hard Worker Context Cap (STRICT — 2026-12-13)**
+   - **NEVER overload a single worker with 50–191 sprites or a 2,000+ line monolithic script** (context fatigue degrades later sprites into flat 0° profiles or skewed isometric boxes). Enforce strict per-worker ceilings:
+     - **Vehicles & S/M Buildings (`≥4×2`)**: **2–4 unique chassis (max 4–6 sprites) per Carbon Medium worker** (color/flip variants derived programmatically from clean parameterized chassis modules, never hand-pasted 50× in one file).
+     - **Modular Part Kits (`building-gen`, street stalls/pojangmacha)**: **1 kit (8–16 parts) per worker**.
+     - **Small Props (`≤3×3`)**: **max 10–12 sprites per worker**.
+   - Workers read 2–3 gold-standard reference PNGs (`references/`) + any old sprites to replace **before** writing code, then write **one** clean Python(Pillow) generator script, validate `palette_violations == 0` & `alpha_violations == 0` programmatically, save `1×` and `4×` (NEAREST) PNGs, and **stop immediately** (no per-sprite multi-pass image inspection loop).
+   - The coordinator then runs `object-gen-v2 verify` + `object-gen-v2 sheet` to visually inspect sprites on 4× contact sheets and selectively rerolls only sprites with genuine visual flaws.
 
 ## Worker Brief Template
 
@@ -39,7 +42,8 @@ Give each Carbon Medium (`thought_level: medium`) worker:
 
 When generating **modern urban / Korean city buildings, vehicles, or street trees**, anchor strictly to the Urban Gold Standards in `references/` (`index.json#urbanStandards`):
 
-1. **Unified City Vehicle Scale Table (Anchored to `mc-prop-kr-porter-blue-r` `5×2` & `mc-prop-kr-porter-nose` `2×3`)**
+1. **Unified City Vehicle Scale & Type C Orthographic 3/4 Camera Law (Anchored to `mc-prop-kr-porter-blue-r` `5×2`, `mc-prop-kr-porter-nose` `2×3`, and Type C `mc-veh-*` fleet)**
+   - **Type C Orthographic 3/4 Perspective (MANDATORY):** Every horizontal edge (roof north edge, roof eave, hood/trunk top, beltline, chassis bottom sill) MUST stay **strictly horizontal (0° slope)** with **30–36% visible roof/cargo top plane** (sunroof, rooftop HVAC pods, ladders, lightbars, cargo ribs). **BOTH 0° flat side-scroller profiles (`FAIL_A`) AND diagonal/isometric skewed front windshields (`FAIL_B`, parallelogram nose) are strictly banned.**
    - Never mix mismatched legacy footprints (`5×3` balloon sedans, `3×3` bloated front cars, or `5×2` compressed city buses). Enforce `urbanClass` in `spec.json` / `--urban-class`:
      - `bike-side`: **`2×2`** (`32×32`) · `bike-nose`: **`1×2`** (`16×32`)
      - `car-side` (승용차·세단·택시·경찰차·SUV 가로 측면 3/4): **`4×2`** (`64×32` px, body length `56–62px` — strictly 1 step smaller than a `5×2` 1-ton truck!)

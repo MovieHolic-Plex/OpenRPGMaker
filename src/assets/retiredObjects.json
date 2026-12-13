@@ -1892,6 +1892,36 @@
         "reason": "Pre-Fable/Pre-Neon 구형 정리(2026-12-08, Tier C 선별): 단독 기물로 부적합한 모듈 조각·바닥/마당 견본·던전 면 블록 은퇴",
         "audit": "pre-fable-cull-2026-12-08",
         "verdict": "RETIRE_PRE_FABLE"
+      },
+      "bd-obj-loaded-wagon": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0-deg side elevation; roof/deck plane missing or a sliver (2026-12-13)"
+      },
+      "bd-pick-desert-oasis-temple": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): Desert temple: sandstone wall is pure front elevation, roof top is a thin band — no 3/4 roof depth. (2026-12-13)"
+      },
+      "bd-pick-headland-lighthouse-lighthouse": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_Q_SLOP): 14x19 headland lighthouse is half-rendered/broken (split white slab, floating red cap, shadow block) — retire. (2026-12-13)"
+      },
+      "bd-pick-snowfield-hall": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): Snowfield hall: roof reduced to narrow trapezoid strip over a tall flat timber facade; lacks 3/4 roof depth. (2026-12-13)"
+      },
+      "bd-v4-carriage-wreck": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "bd-v4-journey-wagon": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0-deg side elevation; roof/deck plane missing or a sliver (2026-12-13)"
+      },
+      "bd-v5-escort-wagon-camp": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0-deg side elevation; roof/deck plane missing or a sliver (2026-12-13)"
+      },
+      "bd-v6-peace-envoy-carriage": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0-deg side elevation; roof/deck plane missing or a sliver (2026-12-13)"
+      },
+      "bd-v8-out-armored-treasury-carriage": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "bd-v8-out-covered-merchant-wagon": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
       }
     },
     "desert_east": {
@@ -2607,6 +2637,15 @@
         "reason": "Pre-Fable/Pre-Neon 구형 정리(2026-12-08, Tier B, <2026-11-12 미교체): Fable 5.2·Gemini Neon/Carbon 이전 구형 에셋 은퇴",
         "audit": "pre-fable-cull-2026-12-08",
         "verdict": "RETIRE_PRE_FABLE"
+      },
+      "de-ogv2-caravan-royal-howdah-litter": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): Palanquin/litter drawn as flat front elevation, no top plane (2026-12-13)"
+      },
+      "de-stall-carpet-1": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 차양이 납작한 띠, 지붕·카운터 윗면 깊이 없음 — 0° 정면 입면도 (2026-12-13)"
+      },
+      "de-stall-lantern-1": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 평면 차양·정면 매대, 3/4 윗면 깊이 없음 — 0° 정면 입면도 (2026-12-13)"
       }
     },
     "emerald_monster_climate": {
@@ -3756,6 +3795,21 @@
         "audit": "pre-fable-cull-2026-12-08",
         "verdict": "RETIRE_PRE_FABLE",
         "replacedBy": "gm-ogv2-shovel-mound"
+      },
+      "gm-ogv2-black-hearse-carriage": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0-deg side elevation; roof/deck plane missing or a sliver (2026-12-13)"
+      },
+      "gm-w04-veh-cab": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0-deg side elevation; roof/deck plane missing or a sliver (2026-12-13)"
+      },
+      "gm-w04-veh-crg": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "gm-w04-veh-hrs": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "gm-w04-vil-crt": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 수레 손잡이·바퀴가 측면/사선으로 그려져 직교 3/4 격자와 충돌(skew 0.5) (2026-12-13)"
       }
     },
     "joseon_baram": {
@@ -16637,6 +16691,216 @@
         "reason": "Pre-Fable/Pre-Neon 구형 정리(2026-12-08, Tier A, <2026-11-12 미교체): Fable 5.2·Gemini Neon/Carbon 이전 구형 에셋 은퇴",
         "audit": "pre-fable-cull-2026-12-08",
         "verdict": "RETIRE_PRE_FABLE"
+      },
+      "jp-bldg-f-house-gable-a": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): front-gable shown as 0deg triangular elevation; no roof top plane / side eaves (2026-12-13)"
+      },
+      "jp-bldg-f-machiya-gable": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): front-gable machiya as flat 0deg triangular elevation, no roof top plane (2026-12-13)"
+      },
+      "jp-bldg-f-sake": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): front-gable sake shop as flat 0deg triangular elevation, no roof top plane (2026-12-13)"
+      },
+      "jp-c-train-car-a": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 왼쪽 앞머리가 사선으로 기울고 지붕 기물이 어긋남 (2026-12-13)"
+      },
+      "jp-c-train-car-b": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL): 직교 3/4 시야각(유형 C) 미달 (2026-12-13)"
+      },
+      "jp-j01-tractor-blue-s": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-j01-tractor-red-s": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-j01-tractor-rusty-s": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_Q_SLOP): 잡초에 묻힌 형체 불명 덩어리, 트랙터 해부 구조 판독 불가 (2026-12-13)"
+      },
+      "jp-j02-bus-rural-micro-s": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-j02-bus-rust-base-s": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-j02-bus-rust-horror-s": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-j02-bus-rust-ivy-s": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-j02-bus-rust-shed-s": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-j02-bus-rust-snow-s": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-j02-bus-showa-grn-s": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-j02-bus-showa-red-s": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-j02-coin-seimai-booth": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 코인정미소 부스가 정면 입면도(간판·유리문 정면), 지붕 윗면 깊이 없음 (2026-12-13)"
+      },
+      "jp-j11-koban-patrol-bike": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-j16-ambulance-jp-sd": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞유리·운전석이 사선으로 기울거나 지붕이 평행사변형으로 밀린 아이소/사선 3/4 시점 (2026-12-13)"
+      },
+      "jp-j16-classic-wagon-w": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-j16-comm-bus-mini": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞유리·운전석이 사선으로 기울거나 지붕이 평행사변형으로 밀린 아이소/사선 3/4 시점 (2026-12-13)"
+      },
+      "jp-j16-courier-truck-j": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞유리·운전석이 사선으로 기울거나 지붕이 평행사변형으로 밀린 아이소/사선 3/4 시점 (2026-12-13)"
+      },
+      "jp-j16-dekotora-chrome": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞유리·운전석이 사선으로 기울거나 지붕이 평행사변형으로 밀린 아이소/사선 3/4 시점 (2026-12-13)"
+      },
+      "jp-j16-dump-truck-jp": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 캡 지붕이 얇은 띠뿐이고 적재함이 평면 측면, 기준 포터처럼 적재함 바닥면이 안 보임 (2026-12-13)"
+      },
+      "jp-j16-firetruck-jp-sd": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞유리·운전석이 사선으로 기울거나 지붕이 평행사변형으로 밀린 아이소/사선 3/4 시점 (2026-12-13)"
+      },
+      "jp-j16-firetruck-mini": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-j16-forklift-wh-jp": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-j16-garbage-truck-b": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞유리·운전석이 사선으로 기울거나 지붕이 평행사변형으로 밀린 아이소/사선 3/4 시점 (2026-12-13)"
+      },
+      "jp-j16-hatchback-red-sd": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞유리·운전석이 사선으로 기울거나 지붕이 평행사변형으로 밀린 아이소/사선 3/4 시점 (2026-12-13)"
+      },
+      "jp-j16-keitora-dump-sd": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-j16-keitora-farm-sd": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-j16-keitora-veg-sd": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 캡이 평면 측면이고 적재함 바닥면이 보이지 않음(기준 포터와 비교해 윗면 부족) (2026-12-13)"
+      },
+      "jp-j16-keitora-white-sd": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-j16-keivan-camper-j": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞유리·운전석이 사선으로 기울거나 지붕이 평행사변형으로 밀린 아이소/사선 3/4 시점 (2026-12-13)"
+      },
+      "jp-j16-konbini-truck-j": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞유리·운전석이 사선으로 기울거나 지붕이 평행사변형으로 밀린 아이소/사선 3/4 시점 (2026-12-13)"
+      },
+      "jp-j16-mini-excavator": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-j16-minivan-white-sd": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-j16-patocar-sd": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-j16-roadpatrol-yl": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-j16-scooter-retro-c": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-j16-sedan-silver-sd": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-j16-showa-3wheel-tr": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞유리·운전석이 사선으로 기울거나 지붕이 평행사변형으로 밀린 아이소/사선 3/4 시점 (2026-12-13)"
+      },
+      "jp-j16-sport-coupe-wh": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-j16-tanker-fuel-jp": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞유리·운전석이 사선으로 기울거나 지붕이 평행사변형으로 밀린 아이소/사선 3/4 시점 (2026-12-13)"
+      },
+      "jp-j16-taxi-black-sd": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-j16-taxi-green-sd": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-j16-tow-truck-jp": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞유리·운전석이 사선으로 기울거나 지붕이 평행사변형으로 밀린 아이소/사선 3/4 시점 (2026-12-13)"
+      },
+      "jp-j16-tractor-red-jp": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-j18-ruin-car-wreck": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-j18-ruin-forklift-a": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-ogv2-in-wh-forklift": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_Q_SLOP): 1×3 폭에 짓눌린 지게차, 비례가 무너져 판독 어려움 (2026-12-13)"
+      },
+      "jp-ogv2-inaka-keitora-white": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 캡 지붕·앞유리가 사선으로 밀린 평행사변형 (2026-12-13)"
+      },
+      "jp-ogv2-inaka-red-tractor": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞유리·운전석이 사선으로 기울거나 지붕이 평행사변형으로 밀린 아이소/사선 3/4 시점 (2026-12-13)"
+      },
+      "jp-ogv2-prop-ad-truck": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞유리·운전석이 사선으로 기울거나 지붕이 평행사변형으로 밀린 아이소/사선 3/4 시점 (2026-12-13)"
+      },
+      "jp-ogv2-prop-ad-truck-r": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL): 직교 3/4 시야각(유형 C) 미달 (2026-12-13)"
+      },
+      "jp-ogv2-prop-bus": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞유리·운전석이 사선으로 기울거나 지붕이 평행사변형으로 밀린 아이소/사선 3/4 시점 (2026-12-13)"
+      },
+      "jp-ogv2-prop-bus-r": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL): 직교 3/4 시야각(유형 C) 미달 (2026-12-13)"
+      },
+      "jp-ogv2-prop-train10": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞유리·운전석이 사선으로 기울거나 지붕이 평행사변형으로 밀린 아이소/사선 3/4 시점 (2026-12-13)"
+      },
+      "jp-ogv2-prop-train10-b": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL): 직교 3/4 시야각(유형 C) 미달 (2026-12-13)"
+      },
+      "jp-ogv2-prop-train10-y": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞유리·운전석이 사선으로 기울거나 지붕이 평행사변형으로 밀린 아이소/사선 3/4 시점 (2026-12-13)"
+      },
+      "jp-ogv2-prop-train8": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞유리·운전석이 사선으로 기울거나 지붕이 평행사변형으로 밀린 아이소/사선 3/4 시점 (2026-12-13)"
+      },
+      "jp-ogv2-prop-train8-b": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL): 직교 3/4 시야각(유형 C) 미달 (2026-12-13)"
+      },
+      "jp-ogv2-prop-train8-g": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞유리·운전석이 사선으로 기울거나 지붕이 평행사변형으로 밀린 아이소/사선 3/4 시점 (2026-12-13)"
+      },
+      "jp-ogv2-prop-train8-y": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞유리·운전석이 사선으로 기울거나 지붕이 평행사변형으로 밀린 아이소/사선 3/4 시점 (2026-12-13)"
+      },
+      "jp-ogv2-prop-van-silver-r": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL): 직교 3/4 시야각(유형 C) 미달 (2026-12-13)"
+      },
+      "jp-ogv2-prop-van-white": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞유리·운전석이 사선으로 기울거나 지붕이 평행사변형으로 밀린 아이소/사선 3/4 시점 (2026-12-13)"
+      },
+      "jp-ogv2-st-car-keitruck": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞유리·운전석이 사선으로 기울거나 지붕이 평행사변형으로 밀린 아이소/사선 3/4 시점 (2026-12-13)"
+      },
+      "jp-ogv2-st-car-sedan": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞유리·운전석이 사선으로 기울거나 지붕이 평행사변형으로 밀린 아이소/사선 3/4 시점 (2026-12-13)"
+      },
+      "jp-ogv2-st-car-van": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞유리·운전석이 사선으로 기울거나 지붕이 평행사변형으로 밀린 아이소/사선 3/4 시점 (2026-12-13)"
+      },
+      "jp-ogv2-st-scooter--pave": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
       }
     },
     "modern_campus": {
@@ -17474,6 +17738,12 @@
         "audit": "pre-fable-cull-2026-12-08",
         "verdict": "RETIRE_PRE_FABLE",
         "replacedBy": "mc-ogv2-in-washing-machine"
+      },
+      "mc-w03-fst-trk": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "mc-w03-trn-bus": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
       }
     },
     "modern_city": {
@@ -18371,51 +18641,31 @@
       },
       "mc-prop-kr-city-bus-blue-r": {
         "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 시내버스) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-kr-city-bus-blue-r 로 대체 (2026-12-01)",
-        "replacedBy": "mc-ogv2-prop-kr-city-bus-blue-r"
+        "replacedBy": "mc-veh-bus-a"
       },
       "mc-prop-kr-city-bus-r": {
         "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 시내버스) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-kr-city-bus-r 로 대체 (2026-12-01)",
-        "replacedBy": "mc-ogv2-prop-kr-city-bus-r"
+        "replacedBy": "mc-veh-bus-a"
       },
       "mc-prop-kr-express-bus-r": {
         "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 고속버스) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-kr-express-bus-r 로 대체 (2026-12-01)",
-        "replacedBy": "mc-ogv2-prop-kr-express-bus-r"
+        "replacedBy": "mc-veh-bus-a"
       },
       "mc-prop-kr-firetruck-r": {
         "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 소방차) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-kr-firetruck-r 로 대체 (2026-12-01)",
-        "replacedBy": "mc-ogv2-prop-kr-firetruck-r"
+        "replacedBy": "mc-veh-firetruck-a"
       },
       "mc-prop-kr-intercity-bus-r": {
         "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 시외버스) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-kr-intercity-bus-r 로 대체 (2026-12-01)",
-        "replacedBy": "mc-ogv2-prop-kr-intercity-bus-r"
+        "replacedBy": "mc-veh-bus-c"
       },
       "mc-prop-kr-maeul-bus-r": {
         "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 마을버스) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-kr-maeul-bus-r 로 대체 (2026-12-01)",
-        "replacedBy": "mc-ogv2-prop-kr-maeul-bus-r"
+        "replacedBy": "mc-veh-bus-c"
       },
       "mc-in-r13-jumbo-park-box-truck-e": {
         "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 트럭) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-in-r13-jumbo-park-box-truck-e 로 대체 (2026-12-01)",
         "replacedBy": "mc-ogv2-in-r13-jumbo-park-box-truck-e"
-      },
-      "mc-veh-bus-a": {
-        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 버스) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-veh-bus-a 로 대체 (2026-12-01)",
-        "replacedBy": "mc-ogv2-veh-bus-a"
-      },
-      "mc-veh-bus-c": {
-        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 버스) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-veh-bus-c 로 대체 (2026-12-01)",
-        "replacedBy": "mc-ogv2-veh-bus-c"
-      },
-      "mc-veh-firetruck-a": {
-        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 소방차) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-veh-firetruck-a 로 대체 (2026-12-01)",
-        "replacedBy": "mc-ogv2-veh-firetruck-a"
-      },
-      "mc-veh-firetruck-b": {
-        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 소방차) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-veh-firetruck-b 로 대체 (2026-12-01)",
-        "replacedBy": "mc-ogv2-veh-firetruck-b"
-      },
-      "mc-veh-firetruck-c": {
-        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 소방차) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-veh-firetruck-c 로 대체 (2026-12-01)",
-        "replacedBy": "mc-ogv2-veh-firetruck-c"
       },
       "mc-prop-blossom-a": {
         "reason": "Hydrogen 전수 감사 P0 (단순한 막대사탕형 둥근 나무와 평면 음영) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-blossom-a 로 대체 (2026-12-01)",
@@ -18539,19 +18789,7 @@
       },
       "mc-prop-kr-express-bus-l": {
         "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 고속버스) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-kr-express-bus-l 로 대체 (2026-12-01)",
-        "replacedBy": "mc-ogv2-prop-kr-express-bus-l"
-      },
-      "mc-veh-bus-a-l": {
-        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 버스) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-veh-bus-a-l 로 대체 (2026-12-01)",
-        "replacedBy": "mc-ogv2-veh-bus-a-l"
-      },
-      "mc-veh-firetruck-a-l": {
-        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 소방차) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-veh-firetruck-a-l 로 대체 (2026-12-01)",
-        "replacedBy": "mc-ogv2-veh-firetruck-a-l"
-      },
-      "mc-veh-firetruck-b-l": {
-        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 소방차) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-veh-firetruck-b-l 로 대체 (2026-12-01)",
-        "replacedBy": "mc-ogv2-veh-firetruck-b-l"
+        "replacedBy": "mc-veh-bus-a-l"
       },
       "mc-bld-tower10-A": {
         "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
@@ -21908,6 +22146,120 @@
         "audit": "pre-fable-cull-2026-12-08",
         "verdict": "RETIRE_PRE_FABLE",
         "replacedBy": "mc-ogv2-in-r13-jumbo-officetel-studio-bed-desk"
+      },
+      "mc-c-pub-fire-truck": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞유리·운전석이 사선으로 기울거나 지붕이 평행사변형으로 밀린 아이소/사선 3/4 시점 (2026-12-13)"
+      },
+      "mc-ogv2-prop-kr-city-bus-blue-r": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞면 모서리가 사선으로 꺾이고 창이 비스듬히 밀림, FAIL_B 앵커와 같은 이소 스큐 (2026-12-13)",
+        "replacedBy": "mc-veh-bus-a"
+      },
+      "mc-ogv2-prop-kr-city-bus-r": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞면 모서리가 사선으로 꺾이고 창이 비스듬히 밀림, FAIL_B 앵커와 같은 이소 스큐 (2026-12-13)",
+        "replacedBy": "mc-veh-bus-a"
+      },
+      "mc-ogv2-prop-kr-express-bus-l": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL): 직교 3/4 시야각(유형 C) 미달 (2026-12-13)",
+        "replacedBy": "mc-veh-bus-a-l"
+      },
+      "mc-ogv2-prop-kr-express-bus-r": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞유리·운전석이 사선으로 기울거나 지붕이 평행사변형으로 밀린 아이소/사선 3/4 시점 (2026-12-13)",
+        "replacedBy": "mc-veh-bus-a"
+      },
+      "mc-ogv2-prop-kr-firetruck-r": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞면 모서리가 사선으로 꺾이고 창이 비스듬히 밀림, FAIL_B 앵커와 같은 이소 스큐 (2026-12-13)",
+        "replacedBy": "mc-veh-firetruck-a"
+      },
+      "mc-ogv2-prop-kr-intercity-bus-r": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞면 모서리가 사선으로 꺾이고 창이 비스듬히 밀림, FAIL_B 앵커와 같은 이소 스큐 (2026-12-13)",
+        "replacedBy": "mc-veh-bus-c"
+      },
+      "mc-ogv2-prop-kr-maeul-bus-r": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞면 모서리가 사선으로 꺾이고 창이 비스듬히 밀림, FAIL_B 앵커와 같은 이소 스큐 (2026-12-13)",
+        "replacedBy": "mc-veh-bus-c"
+      },
+      "mc-ogv2-prop-moto-c": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 오토바이 측면 프로필, 극소형 (2026-12-13)"
+      },
+      "mc-ogv2-veh-bus-a": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞유리·운전석이 사선으로 기울거나 지붕이 평행사변형으로 밀린 아이소/사선 3/4 시점 (2026-12-13)",
+        "replacedBy": "mc-veh-bus-a"
+      },
+      "mc-ogv2-veh-bus-a-l": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL): 직교 3/4 시야각(유형 C) 미달 (2026-12-13)",
+        "replacedBy": "mc-veh-bus-a-l"
+      },
+      "mc-ogv2-veh-bus-c": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL): 직교 3/4 시야각(유형 C) 미달 (2026-12-13)",
+        "replacedBy": "mc-veh-bus-c"
+      },
+      "mc-ogv2-veh-firetruck-a": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 앞유리·운전석이 사선으로 기울거나 지붕이 평행사변형으로 밀린 아이소/사선 3/4 시점 (2026-12-13)",
+        "replacedBy": "mc-veh-firetruck-a"
+      },
+      "mc-ogv2-veh-firetruck-a-l": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL): 직교 3/4 시야각(유형 C) 미달 (2026-12-13)",
+        "replacedBy": "mc-veh-firetruck-a-l"
+      },
+      "mc-ogv2-veh-firetruck-b": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL): 직교 3/4 시야각(유형 C) 미달 (2026-12-13)",
+        "replacedBy": "mc-veh-firetruck-b"
+      },
+      "mc-ogv2-veh-firetruck-b-l": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL): 직교 3/4 시야각(유형 C) 미달 (2026-12-13)",
+        "replacedBy": "mc-veh-firetruck-b-l"
+      },
+      "mc-ogv2-veh-firetruck-c": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL): 직교 3/4 시야각(유형 C) 미달 (2026-12-13)",
+        "replacedBy": "mc-veh-firetruck-c"
+      },
+      "mc-prop-kr-scooter-delivery": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_Q_SLOP): 스쿠터와 배달통이 뭉쳐 시점을 읽기 어려움 (2026-12-13)"
+      },
+      "mo2k-c18-forklift-yellow": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 지게차 순수 측면 프로필 (2026-12-13)"
+      },
+      "mo2k-c18-mini-excavator": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 미니 굴착기 순수 측면 프로필 (2026-12-13)"
+      },
+      "mo2k-c19-ambulance-119-s": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0° 측면 입면: 지붕 윗면이 1~3px 선뿐(<15%), FAIL_A 기준 앵커와 같은 형태 (2026-12-13)"
+      },
+      "mo2k-c19-camper-van-rv-s": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0° 측면 입면: 지붕 윗면이 1~3px 선뿐(<15%), FAIL_A 기준 앵커와 같은 형태 (2026-12-13)"
+      },
+      "mo2k-c19-cargo-van-white-s": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0° 측면 입면: 지붕 윗면이 1~3px 선뿐(<15%), FAIL_A 기준 앵커와 같은 형태 (2026-12-13)"
+      },
+      "mo2k-c19-courier-box-tr-s": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0° 측면 입면: 지붕 윗면이 1~3px 선뿐(<15%), FAIL_A 기준 앵커와 같은 형태 (2026-12-13)"
+      },
+      "mo2k-c19-cruiser-moto-s": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 크루저 바이크 측면 프로필 (2026-12-13)"
+      },
+      "mo2k-c19-escooter-share-n": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_Q_SLOP): 1×2 킥보드, 선 몇 개뿐이라 판독 불가 (2026-12-13)"
+      },
+      "mo2k-c19-garbage-truck-s": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0° 측면 입면: 지붕 윗면이 1~3px 선뿐(<15%), FAIL_A 기준 앵커와 같은 형태 (2026-12-13)"
+      },
+      "mo2k-c19-moto-delivery-s": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 배달 스쿠터 측면 프로필 (2026-12-13)"
+      },
+      "mo2k-c19-sedan-black-s": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0° 측면 입면: 지붕 윗면이 1~3px 선뿐(<15%), FAIL_A 기준 앵커와 같은 형태 (2026-12-13)"
+      },
+      "mo2k-c19-sedan-navy-s": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0° 측면 입면: 지붕 윗면이 1~3px 선뿐(<15%), FAIL_A 기준 앵커와 같은 형태 (2026-12-13)"
+      },
+      "mo2k-c19-taxi-black-s": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0° 측면 입면: 지붕 윗면이 1~3px 선뿐(<15%), FAIL_A 기준 앵커와 같은 형태 (2026-12-13)"
+      },
+      "mo2k-c19-truck-semi-ct-s": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 컨테이너 윗면 없이 정면만 보임 (2026-12-13)"
+      },
+      "mo2k-c19-truck-wingbody-s": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 윙바디 트럭: FAIL_A 앵커와 같은 박스 측면 (2026-12-13)"
       }
     },
     "monster_coast": {
@@ -22678,6 +23030,21 @@
         "reason": "Pre-Fable/Pre-Neon 구형 정리(2026-12-08, Tier B, <2026-11-12 미교체): Fable 5.2·Gemini Neon/Carbon 이전 구형 에셋 은퇴",
         "audit": "pre-fable-cull-2026-12-08",
         "verdict": "RETIRE_PRE_FABLE"
+      },
+      "ph-w04-veh-rft": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 통나무 단면 쌓인 정면 입면, 뗏목 윗면 부족 (2026-12-13)"
+      },
+      "ph-w04-veh-trv": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 트라보아 대각선 배치 (2026-12-13)"
+      },
+      "ph-w04-veh-wgn": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 수레 바퀴 0도 측면, 윗면 얇음 (2026-12-13)"
+      },
+      "pr-f18-veh-dugout-outrigger-canoe": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 노·아웃리거 대각 배치, 구성 혼란 (2026-12-13)"
+      },
+      "pr-f18-veh-mammoth-travois-sled": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 끌개썰매 대각 사선 (2026-12-13)"
       }
     },
     "sengoku_edo": {
@@ -23235,6 +23602,12 @@
         "audit": "pre-fable-cull-2026-12-08",
         "verdict": "RETIRE_PRE_FABLE",
         "replacedBy": "se-ogv2-in-lantern-hang"
+      },
+      "se-f18-str-siege-yagura-watchtower": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): Scaffold watchtower as flat lattice elevation. (2026-12-13)"
+      },
+      "se-f18-veh-daimyo-norimono-palanquin": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 가마 정면 입면, 지붕 윗면 없음 (2026-12-13)"
       }
     },
     "sf_station": {
@@ -24130,6 +24503,30 @@
         "audit": "pre-fable-cull-2026-12-08",
         "verdict": "RETIRE_PRE_FABLE",
         "replacedBy": "sf-ogv2-fire-extinguisher"
+      },
+      "sf-ogv2-cargo-rover-6x6": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 로버 앞면이 비스듬히 보이는 투시 기울임 (2026-12-13)"
+      },
+      "sf-ogv2-rover": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 로버 앞·옆이 사선으로 보임 (2026-12-13)"
+      },
+      "sf-ogv2-shuttle": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 셔틀 대각 투시 (2026-12-13)"
+      },
+      "sf-ogv2-shuttle-craft-docked": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 셔틀 대각 투시 (2026-12-13)"
+      },
+      "sf-ogv2-street-pod-truck": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 호버 트럭 측면 입면, 윗면 거의 없음 (2026-12-13)"
+      },
+      "sf-w02-out-rover": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 로버 앞면 사선 기울임 (2026-12-13)"
+      },
+      "sf-w02-trn-bus": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 호버 밴 측면, 지붕 띠 얇음 (2026-12-13)"
+      },
+      "sf-w02-trn-car": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 호버 세단 측면 입면 (2026-12-13)"
       }
     },
     "steampunk_city": {
@@ -24713,6 +25110,45 @@
         "reason": "Pre-Fable/Pre-Neon 구형 정리(2026-12-08, Tier A, <2026-11-12 미교체): Fable 5.2·Gemini Neon/Carbon 이전 구형 에셋 은퇴",
         "audit": "pre-fable-cull-2026-12-08",
         "verdict": "RETIRE_PRE_FABLE"
+      },
+      "sp-ogv2-airship-docked": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 비행선 측면 입면 (2026-12-13)"
+      },
+      "sp-ogv2-coach": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 객차 측면, 지붕 윗면 얇음 (2026-12-13)"
+      },
+      "sp-ogv2-mini-airship-skiff": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 비행정 측면 입면 (2026-12-13)"
+      },
+      "sp-ogv2-steam-carriage-r": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 증기마차 앞부분 비스듬함(후보 표시) (2026-12-13)"
+      },
+      "sp-ogv2-steam-tram": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 전차 앞면 사선 노출 (2026-12-13)"
+      },
+      "sp-ogv2-v3-hansom-cab-r": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 한섬 앞뒤 사선 기울임 (2026-12-13)"
+      },
+      "sp-ogv2-v3-steam-omnibus-r": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 옴니버스 계단·앞면 사선 (2026-12-13)"
+      },
+      "sp-v2-bld-rotunda-pump-house": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): Dome and drum in pure side elevation, no ground ellipse/top. (2026-12-13)"
+      },
+      "sp-v2-house-35": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): Flat-roof box facade; parapet strip only, no readable top plane. (2026-12-13)"
+      },
+      "sp-v2-house-37": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): Crystal-palace glass grid as flat front slab, no roof depth. (2026-12-13)"
+      },
+      "sp-v2-house-38": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): Crystal-palace glass grid as flat front slab, no roof depth. (2026-12-13)"
+      },
+      "sp-v2-prop-brass-airship-dirigible": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 비행선 측면 입면 (2026-12-13)"
+      },
+      "sp-v2-prop-pullman-coach": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 풀먼 객차 측면 입면, 지붕은 측창 띠 (2026-12-13)"
       }
     },
     "wasteland_ruins": {
@@ -25114,6 +25550,48 @@
         "audit": "pre-fable-cull-2026-12-08",
         "verdict": "RETIRE_PRE_FABLE",
         "replacedBy": "wr-ogv2-wl-crates-plastic"
+      },
+      "wl-f18-veh-armored-fuel-tanker": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 탱크로리 앞면 사선 투시 (2026-12-13)"
+      },
+      "wl-f18-veh-scrap-chopper-trike": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 초퍼 0도 측면 (2026-12-13)"
+      },
+      "wl-ogv2-car-rust-h": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_Q_SLOP): 형체 불명, 간판 글자만 보임 (2026-12-13)"
+      },
+      "wl-ogv2-van-rust": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 승합차 사선·지저분 (2026-12-13)"
+      },
+      "wl-w01-hwy-car": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 폐차 앞면 사선 (2026-12-13)"
+      },
+      "wl-w02-brg-trk": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 전복 트럭 투시 기울임 (2026-12-13)"
+      },
+      "wl-w02-mil-apc": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 장갑차 대각 3/4 (2026-12-13)"
+      },
+      "wl-w03-veh-bik": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 바이크 사선 기울임 (2026-12-13)"
+      },
+      "wl-w03-veh-bug": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 버기 앞면 사선 (2026-12-13)"
+      },
+      "wl-w03-veh-bus": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 요새 버스 앞·옆 사선 (2026-12-13)"
+      },
+      "wl-w03-veh-flb": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 트럭 캡 앞면 사선 노출 (2026-12-13)"
+      },
+      "wl-w03-veh-rig": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 워 리그 앞면 사선 (2026-12-13)"
+      },
+      "wl-w03-veh-tnk": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 탱크 끝 타원 노출, 사선 (2026-12-13)"
+      },
+      "wl-w05-cnv-trk": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 호송 트럭 앞면 사선 (2026-12-13)"
       }
     },
     "wizarding_world": {
@@ -27024,6 +27502,9 @@
       },
       "wz-furn-fireplace": {
         "reason": "v1 flat legacy piece superseded by v2/v4 Beodeul-standard 3/4 furniture & stairs"
+      },
+      "wz-w02-st-carriage": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 마차 앞면 사선 3/4 (2026-12-13)"
       }
     },
     "farm_valley": {
@@ -27082,6 +27563,24 @@
       "fm-f18-bld-flower-conservatory": {
         "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
         "replacedBy": "building-gen"
+      },
+      "fm-f18-veh-combine-harvester": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "fm-f18-veh-hay-wagon": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "fm-f18-veh-milk-delivery-van": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "fm-w01-eq-tractor": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0-deg side elevation; roof/deck plane missing or a sliver (2026-12-13)"
+      },
+      "fm-w02-trn-truck": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "fm-w03-rnc-wagon": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
       }
     },
     "pirate_isles": {
@@ -28026,6 +28525,15 @@
         "reason": "Pre-Fable/Pre-Neon 구형 정리(2026-12-08, Tier B, <2026-11-12 미교체): Fable 5.2·Gemini Neon/Carbon 이전 구형 에셋 은퇴",
         "audit": "pre-fable-cull-2026-12-08",
         "verdict": "RETIRE_PRE_FABLE"
+      },
+      "pi-f18-str-reef-beacon-lighthouse": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): Lighthouse shaft as pure side elevation; no top plane. (2026-12-13)"
+      },
+      "pi-f18-veh-crimson-sloop-corsair": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "pi-f18-veh-whaler-jolly-boat": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
       }
     },
     "sky_island": {
@@ -28573,6 +29081,21 @@
         "audit": "pre-fable-cull-2026-12-08",
         "verdict": "RETIRE_PRE_FABLE",
         "replacedBy": "si-ogv2-plant"
+      },
+      "si-f18-str-wind-turbine-tower": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Windmill blades/cap drawn in angled perspective. (2026-12-13)"
+      },
+      "si-f18-veh-balloon-cruiser": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 열기구 정면 입면, 윗면 없음 (2026-12-13)"
+      },
+      "si-f18-veh-cloud-skiff-h": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 스키프 곤돌라 측면 입면 (2026-12-13)"
+      },
+      "si-f18-veh-corvette-airship": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 코르벳 비공정 투시 기울임, 형태 혼란 (2026-12-13)"
+      },
+      "si-ogv2-airship": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 비공정 측면 입면, 갑판 윗면 없음 (2026-12-13)"
       }
     },
     "hunter_gate": {
@@ -28619,6 +29142,48 @@
       "hg-f18-str-raid-command-tent": {
         "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
         "replacedBy": "building-gen"
+      },
+      "hg-f18-dng-excavator-drill-rig": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "hg-f18-veh-armored-apc": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "hg-f18-veh-guild-supercar": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0-deg side elevation; roof/deck plane missing or a sliver (2026-12-13)"
+      },
+      "hg-f18-veh-mana-ambulance": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "hg-f18-veh-raid-equipment-truck": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "hg-f18-veh-recon-moto-pair": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_Q_SLOP): Muddled silhouette, unreadable vehicle form at native size (2026-12-13)"
+      },
+      "hg-w02-brk-tax": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_Q_SLOP): Muddled silhouette, unreadable vehicle form at native size (2026-12-13)"
+      },
+      "hg-w02-med-van": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "hg-w02-min-trk": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "hg-w02-red-van": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "hg-w02-veh-arm": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "hg-w02-veh-bik": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0-deg side elevation; roof/deck plane missing or a sliver (2026-12-13)"
+      },
+      "hg-w02-veh-cmd": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "hg-w02-veh-suv": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
       }
     },
     "occult_zombie": {
@@ -28673,6 +29238,51 @@
       "oz-f18-bld-bamboo-hermit-hut": {
         "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
         "replacedBy": "building-gen"
+      },
+      "oz-f18-veh-burned-taxi-sedan": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0-deg side elevation; roof/deck plane missing or a sliver (2026-12-13)"
+      },
+      "oz-f18-veh-delivery-scooter-duo": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_Q_SLOP): Muddled silhouette, unreadable vehicle form at native size (2026-12-13)"
+      },
+      "oz-f18-veh-military-decon-truck": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "oz-f18-veh-police-cruiser-wreck": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "oz-f18-veh-quarantine-ambulance": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "oz-f18-veh-quarantine-bus": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "oz-w03-veh-amb": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "oz-w03-veh-burn": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0-deg side elevation; roof/deck plane missing or a sliver (2026-12-13)"
+      },
+      "oz-w03-veh-bus": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "oz-w03-veh-mil": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "oz-w03-veh-pol": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "oz-w03-veh-suv": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "oz-w03-veh-taxi": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "oz-w03-veh-truck": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "oz-w03-veh-van": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
       }
     },
     "cyberpunk_city": {
@@ -28942,6 +29552,72 @@
         "audit": "hydrogen-4-medium-city-2026-12-07",
         "verdict": "RETIRE_REMAKE",
         "replacedBy": "cp-ogv2-in-neon-window-shrine"
+      },
+      "cp-ogv2-prop-corp-apc-r": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0-deg side elevation; roof/deck plane missing or a sliver (2026-12-13)"
+      },
+      "cp-ogv2-prop-cyber-bike-r": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0-deg side elevation; roof/deck plane missing or a sliver (2026-12-13)"
+      },
+      "cp-ogv2-prop-cyber-taxi-r": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "cp-ogv2-prop-neon-coupe-r": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "cp-ogv2-prop-scooter-delivery-box": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0-deg side elevation; roof/deck plane missing or a sliver (2026-12-13)"
+      },
+      "cp-ogv2-prop-scooter-row-3": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "cp-ogv2-prop-scrap-cyber-cart": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0-deg side elevation; roof/deck plane missing or a sliver (2026-12-13)"
+      },
+      "cp-ogv2-prop-trauma-van-r": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "cp-v1-bld-08": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): Honeycomb lodging 6x8: rooftop reduced to thin strip, tall flat facade — 0deg elevation. (2026-12-13)"
+      },
+      "cp-v1-bld-39": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): all-glass curtain-wall facade slab, no roof plane / 3/4 depth (2026-12-13)"
+      },
+      "cp-v1-bld-40": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): all-glass facade slab, no roof plane / 3/4 depth (2026-12-13)"
+      },
+      "cp-w03-con-excv": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "cp-w03-trn-car": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0-deg side elevation; roof/deck plane missing or a sliver (2026-12-13)"
+      },
+      "cp-w03-veh-amb": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "cp-w03-veh-bike": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0-deg side elevation; roof/deck plane missing or a sliver (2026-12-13)"
+      },
+      "cp-w03-veh-fork": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0-deg side elevation; roof/deck plane missing or a sliver (2026-12-13)"
+      },
+      "cp-w03-veh-scoot": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0-deg side elevation; roof/deck plane missing or a sliver (2026-12-13)"
+      },
+      "cp-w03-veh-spin": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0-deg side elevation; roof/deck plane missing or a sliver (2026-12-13)"
+      },
+      "cp-w03-veh-sport": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "cp-w03-veh-taxi": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "cp-w03-veh-truck": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "cp-w03-veh-van": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
       }
     },
     "snow_north": {
@@ -29537,6 +30213,33 @@
         "audit": "pre-fable-cull-2026-12-08",
         "verdict": "RETIRE_PRE_FABLE",
         "replacedBy": "sn-ogv2-firepit"
+      },
+      "sn-f18-str-nordic-fort-gate": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): Fort gate: flat front gable, snow roof trapezoid without side eaves. (2026-12-13)"
+      },
+      "sn-f18-veh-expedition-dog-sled": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 개썰매 사선 기울임·혼란 (2026-12-13)"
+      },
+      "sn-f18-veh-reindeer-sleigh": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 순록 썰매 대각 3/4 (2026-12-13)"
+      },
+      "sn-f18-veh-viking-drakkar-longship": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 롱쉽 정면 투시 기울임 (2026-12-13)"
+      },
+      "sn-w04-veh-crg": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 화물썰매 날 사선, 기울임 (2026-12-13)"
+      },
+      "sn-w04-veh-dog": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 개썰매 0도 측면 (2026-12-13)"
+      },
+      "sn-w04-veh-kay": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 카약 얇은 0도 측면 (2026-12-13)"
+      },
+      "sn-w04-veh-rnd": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 순록 썰매 0도 측면 (2026-12-13)"
+      },
+      "sn-w04-veh-tob": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 토보건 측면, 윗면 부족 (2026-12-13)"
       }
     },
     "murim_wuxia": {
@@ -29579,6 +30282,98 @@
       "mu-f18-bld-shadow-assassin-pavilion": {
         "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
         "replacedBy": "building-gen"
+      },
+      "mu-f18-veh-escort-treasure-wagon": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "mu-f18-veh-sect-noble-carriage": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "mu-w02-st-sedan": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): Palanquin/litter drawn as flat front elevation, no top plane (2026-12-13)"
+      }
+    },
+    "beodeul_massing": {},
+    "beodeul_reviewed": {
+      "bd-house-rv-r10-01": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): Log cabin: pure front-gable elevation triangle, no receding roof plane. (2026-12-13)"
+      },
+      "bd-house-rv-r10-03": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): Log cabin: front-gable elevation, flat 0deg. (2026-12-13)"
+      },
+      "bd-house-rv-r10-04": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): Log 2F: front-gable elevation, no 3/4 roof plane. (2026-12-13)"
+      },
+      "bd-house-rv-r10-05": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): Log 2F: front-gable elevation, flat. (2026-12-13)"
+      },
+      "bd-house-rv-r10-06": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): Log 2F: front-gable elevation, flat. (2026-12-13)"
+      },
+      "bd-house-rv-r3-02": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_Q_SLOP): Twin brass gables form crude W-shaped spikes, roof barely reads — slop. (2026-12-13)"
+      },
+      "bd-house-rv-r3-05": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_Q_SLOP): Spire house: mismatched spire/stone wing, crude gable triangle, inconsistent perspective. (2026-12-13)"
+      },
+      "bd-house-rv-r3-07": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_Q_SLOP): 12x9 courtyard inn: hollow broken massing, floating roofs — retire. (2026-12-13)"
+      },
+      "bd-house-rv-r3-08": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_Q_SLOP): 10x8 weapon shop: disjoint mismatched blocks and roofs — broken. (2026-12-13)"
+      },
+      "bd-house-rv-r6-07": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_Q_SLOP): Weaving shop: truncated half-gable and mismatched annex, crude join. (2026-12-13)"
+      },
+      "bd-house-rv-r6-08": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_Q_SLOP): Scribe house: red tile block pasted onto facade as wall, broken roof logic. (2026-12-13)"
+      },
+      "bd-house-rv-r6-09": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_Q_SLOP): Star-shaped bulb roof crude/blobby, not credible architecture. (2026-12-13)"
+      },
+      "bd-house-rv-r6-10": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_Q_SLOP): Chapel: broken mushroom tower fused to thatched box, disjoint — retire. (2026-12-13)"
+      },
+      "bd-house-rv-r9-03": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_Q_SLOP): 9x9: two disjoint roofs floating, broken join. (2026-12-13)"
+      },
+      "bd-house-rv-r9-06": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_Q_SLOP): 10x12: tiny low annex + narrow tower, broken composition. (2026-12-13)"
+      },
+      "bd-house-rv-r9-07": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_Q_SLOP): 10x10 twin-gable hollow massing (dup of 139), crude. (2026-12-13)"
+      },
+      "bd-house-rv-r9-10": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_Q_SLOP): 11x9: mismatched thatch/shingle roofs collide, broken. (2026-12-13)"
+      },
+      "bd-house-rv-r9-15": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_Q_SLOP): 9x10 rowhouse pair: crude disjoint roofs. (2026-12-13)"
+      },
+      "bd-house-rv-r9-16": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_Q_SLOP): 10x9: blue hip and orange side wing collide, broken roof logic. (2026-12-13)"
+      },
+      "bd-house-rv-r9-19": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_Q_SLOP): 10x9: disjoint left wing roof, broken join. (2026-12-13)"
+      }
+    },
+    "wild_frontier": {
+      "wf-gerudo-palace-hall": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): Palace hall as flat sandstone elevation; no roof plane. (2026-12-13)"
+      },
+      "wf-hyrule-castle-bastion-wing": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): Castle wall/gatehouse flat elevation; battlements edge-on. (2026-12-13)"
+      },
+      "wf-hyrule-castle-gatehouse": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): Castle wall/gatehouse flat elevation; battlements edge-on. (2026-12-13)"
+      },
+      "wf-hyrule-castle-observatory": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): Flat stone front with dome in side elevation. (2026-12-13)"
+      },
+      "wf-lurelin-chief-pavilion": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_Q_SLOP): Incoherent L-massing: roof blocks misaligned, side roof seen in skew, broken architecture. (2026-12-13)"
+      },
+      "wf-rito-elder-lodge": {
+        "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): Lodge reads as flat deck+gable elevation; roof plane barely visible. (2026-12-13)"
       }
     }
   }
