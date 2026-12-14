@@ -1,0 +1,173 @@
+{
+  "note": "object-gate owner-waive manifest for owner-poj2-exp-2026-12-13 (pojangmacha-v2 expansion: 11 parts + 5 2-layer compounds).",
+  "items": [
+    {
+      "png": "tiledata/modern-campus/pojangmacha-v2/parts/mc-poj2-ov-bungeoppang.png",
+      "kind": "structure",
+      "id": "mc-poj2-ov-bungeoppang",
+      "label": "modern_city/mc-poj2-ov-bungeoppang",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modern-campus/pojangmacha-v2/parts/mc-poj2-ov-skewer.png",
+      "kind": "structure",
+      "id": "mc-poj2-ov-skewer",
+      "label": "modern_city/mc-poj2-ov-skewer",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modern-campus/pojangmacha-v2/parts/mc-poj2-ov-ramen.png",
+      "kind": "structure",
+      "id": "mc-poj2-ov-ramen",
+      "label": "modern_city/mc-poj2-ov-ramen",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modern-campus/pojangmacha-v2/parts/mc-poj2-ov-bazaar.png",
+      "kind": "structure",
+      "id": "mc-poj2-ov-bazaar",
+      "label": "modern_city/mc-poj2-ov-bazaar",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modern-campus/pojangmacha-v2/parts/mc-poj2-seat-table.png",
+      "kind": "structure",
+      "id": "mc-poj2-seat-table",
+      "label": "modern_city/mc-poj2-seat-table",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modern-campus/pojangmacha-v2/parts/mc-poj2-wing-l-top.png",
+      "kind": "structure",
+      "id": "mc-poj2-wing-l-top",
+      "label": "modern_city/mc-poj2-wing-l-top",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modern-campus/pojangmacha-v2/parts/mc-poj2-wing-l-mid.png",
+      "kind": "structure",
+      "id": "mc-poj2-wing-l-mid",
+      "label": "modern_city/mc-poj2-wing-l-mid",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modern-campus/pojangmacha-v2/parts/mc-poj2-wing-l-end.png",
+      "kind": "structure",
+      "id": "mc-poj2-wing-l-end",
+      "label": "modern_city/mc-poj2-wing-l-end",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modern-campus/pojangmacha-v2/parts/mc-poj2-wing-r-top.png",
+      "kind": "structure",
+      "id": "mc-poj2-wing-r-top",
+      "label": "modern_city/mc-poj2-wing-r-top",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modern-campus/pojangmacha-v2/parts/mc-poj2-wing-r-mid.png",
+      "kind": "structure",
+      "id": "mc-poj2-wing-r-mid",
+      "label": "modern_city/mc-poj2-wing-r-mid",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modern-campus/pojangmacha-v2/parts/mc-poj2-wing-r-end.png",
+      "kind": "structure",
+      "id": "mc-poj2-wing-r-end",
+      "label": "modern_city/mc-poj2-wing-r-end",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modern-campus/pojangmacha-v2/assembled/bungeoppang-3x3/lower.png",
+      "kind": "structure",
+      "id": "mc-poj2-bungeoppang-3x3:lower.png",
+      "label": "modern_city/mc-poj2-bungeoppang-3x3:lower.png",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modern-campus/pojangmacha-v2/assembled/bungeoppang-3x3/upper.png",
+      "kind": "structure",
+      "id": "mc-poj2-bungeoppang-3x3:upper.png",
+      "label": "modern_city/mc-poj2-bungeoppang-3x3:upper.png",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modern-campus/pojangmacha-v2/assembled/bungeoppang-3x3/flat.png",
+      "kind": "structure",
+      "id": "mc-poj2-bungeoppang-3x3:flat.png",
+      "label": "modern_city/mc-poj2-bungeoppang-3x3:flat.png",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modern-campus/pojangmacha-v2/assembled/ramen-yatai-4x3/lower.png",
+      "kind": "structure",
+      "id": "mc-poj2-ramen-yatai-4x3:lower.png",
+      "label": "modern_city/mc-poj2-ramen-yatai-4x3:lower.png",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modern-campus/pojangmacha-v2/assembled/ramen-yatai-4x3/upper.png",
+      "kind": "structure",
+      "id": "mc-poj2-ramen-yatai-4x3:upper.png",
+      "label": "modern_city/mc-poj2-ramen-yatai-4x3:upper.png",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modern-campus/pojangmacha-v2/assembled/ramen-yatai-4x3/flat.png",
+      "kind": "structure",
+      "id": "mc-poj2-ramen-yatai-4x3:flat.png",
+      "label": "modern_city/mc-poj2-ramen-yatai-4x3:flat.png",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modern-campus/pojangmacha-v2/assembled/side-wing-2x4/lower.png",
+      "kind": "structure",
+      "id": "mc-poj2-side-wing-2x4:lower.png",
+      "label": "modern_city/mc-poj2-side-wing-2x4:lower.png",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modern-campus/pojangmacha-v2/assembled/lcorner-6x5/lower.png",
+      "kind": "structure",
+      "id": "mc-poj2-lcorner-6x5:lower.png",
+      "label": "modern_city/mc-poj2-lcorner-6x5:lower.png",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modern-campus/pojangmacha-v2/assembled/lcorner-6x5/upper.png",
+      "kind": "structure",
+      "id": "mc-poj2-lcorner-6x5:upper.png",
+      "label": "modern_city/mc-poj2-lcorner-6x5:upper.png",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modern-campus/pojangmacha-v2/assembled/lcorner-6x5/flat.png",
+      "kind": "structure",
+      "id": "mc-poj2-lcorner-6x5:flat.png",
+      "label": "modern_city/mc-poj2-lcorner-6x5:flat.png",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modern-campus/pojangmacha-v2/assembled/ualley-8x5/lower.png",
+      "kind": "structure",
+      "id": "mc-poj2-ualley-8x5:lower.png",
+      "label": "modern_city/mc-poj2-ualley-8x5:lower.png",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modern-campus/pojangmacha-v2/assembled/ualley-8x5/upper.png",
+      "kind": "structure",
+      "id": "mc-poj2-ualley-8x5:upper.png",
+      "label": "modern_city/mc-poj2-ualley-8x5:upper.png",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modern-campus/pojangmacha-v2/assembled/ualley-8x5/flat.png",
+      "kind": "structure",
+      "id": "mc-poj2-ualley-8x5:flat.png",
+      "label": "modern_city/mc-poj2-ualley-8x5:flat.png",
+      "chipset": "modern_city"
+    }
+  ]
+}
