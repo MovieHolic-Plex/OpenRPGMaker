@@ -1312,15 +1312,15 @@
       "index": 1
     },
     {
-      "id": "boss_p50_tower_world_golem_atlas",
+      "id": "boss_p50_tower_world_titan_atlas",
       "name": "대지 거신 아틀라스",
       "desc": "3×5 초거대 타워 최종보스(48×80) — Awe-inspiring 3x5 (48x80, 4.2 heads tall!) World-Bearing Stone Colossus Atlas! Ancient ruined temple-crown & mossy monolith horns atop its head (y=2..16), glowi",
       "genre": "fantasy",
       "role": "3×5 초거대 타워 최종보스(48×80)",
       "tags": [
         "대지 거신 아틀라스",
-        "tower world golem atlas",
-        "tower-world-golem-atlas",
+        "tower world titan atlas",
+        "tower-world-titan-atlas",
         "fantasy",
         "보스",
         "거대 보스",
