@@ -5,7 +5,7 @@ import { runTool } from "@/editor/tools/toolRunner";
 import { markUserTileRuntimeMetadata, setTileLayerOverride } from "@/editor/runtimeTileMetadata";
 import { passableFlag, blockedFlag } from "@/project/tilesetPassage";
 import { sha256HexText } from "@/util/sha256";
-import type { Project } from "@/project/types";
+import { cloneProjectSharingStoreOwnedEntries } from "@/project/projectClone";
 import type { ElectronBridgeSession, SharedWire } from "./support/electronBridgeSession";
 
 // 저장소만 바꿔 끼운다. 와이어 직렬화·store 로드 정규화·변이 추적·영수증·generate_map 은 전부 실제 코드다.
@@ -31,7 +31,11 @@ describe("generator real store palette identity", () => {
       const store = await freshStore();
       await store.load();
       await store.flush();
-      const ctx = { project: structuredClone(store.getCurrent()) };
+      // structuredClone(store.getCurrent()) 은 지연 번들 타일셋 40여 개를 전부 펼쳐 복사했고, 아래 타일셋 사본이 한 번 더 그랬다 —
+      // 첫 케이스 절반에 힙이 2GB → 6GB 로 뛰어 워커가 죽었다(#5984, ci-vitest-files 49307896138). 스토어 항목은 공유하는 복제를 쓰고,
+      // 이 시험이 제자리에서 고치는 wilds 정의만 따로 깊은 복사한다.
+      const ctx = { project: cloneProjectSharingStoreOwnedEntries(store.getCurrent()) };
+      ctx.project.tilesets = { ...ctx.project.tilesets, scarloxy_chipset_wilds: structuredClone(ctx.project.tilesets.scarloxy_chipset_wilds!) };
       // 2026-10-07 정리 뒤 generate_map 프로필은 Scarloxy 셋만 남았다(mapGenerationProfiles.ts). 옛 합본 마을 자리는
       // wilds(동굴=wilds 배치)가, native-upper 는 grassland(장애물 48 이 upper 고체)가 맡는다. 385 는 두 프로필 모두 쓰지 않는 칸이다.
       const ts = ctx.project.tilesets.scarloxy_chipset_wilds!;
@@ -41,14 +45,18 @@ describe("generator real store palette identity", () => {
         ts.passability[385] = lower ? passableFlag() : blockedFlag();
         markUserTileRuntimeMetadata(ts, 385, { passage: lower ? "passable" : "solid" });
       }
-      const rulesBefore = structuredClone(ctx.project.tilesets);
+      // 규칙 불변: generate_map 이 쓰는 타일셋은 깊게 비교하고, 나머지는 같은 정의 객체가 그대로 있는지(키·동일성) 본다.
+      const usedTilesetId = mode === "native-upper" ? "scarloxy_chipset_grassland" : "scarloxy_chipset_wilds";
+      const tilesetsBefore = { ...ctx.project.tilesets };
+      const usedBefore = structuredClone(ctx.project.tilesets[usedTilesetId]!);
       const result = runTool(ctx, "generate_map", {
         name: "지하실", theme: "cave", id: "map_cellar", entrance: { y: 8, x: 1 },
-        pois: [{ x: 9, y: 2 }], border: "wall", height: 10, width: 12,
-        ...(mode === "native-upper" ? { tilesetId: "scarloxy_chipset_grassland" } : { tilesetId: "scarloxy_chipset_wilds" }),
+        pois: [{ x: 9, y: 2 }], border: "wall", height: 10, width: 12, tilesetId: usedTilesetId,
       });
       expect(result.ok, result.summary).toBe(true);
-      expect(ctx.project.tilesets).toEqual(rulesBefore);
+      expect(ctx.project.tilesets[usedTilesetId]).toEqual(usedBefore);
+      expect(Object.keys(ctx.project.tilesets)).toEqual(Object.keys(tilesetsBefore));
+      for (const [id, before] of Object.entries(tilesetsBefore)) if (id !== usedTilesetId) expect(ctx.project.tilesets[id], id).toBe(before);
       store.replace(ctx.project);
       const identity = await sha256HexText(serializeForComparison(store.getCurrent()));
       const saved = await store.flush();
