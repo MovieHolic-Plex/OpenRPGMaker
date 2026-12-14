@@ -6,6 +6,51 @@
 
 <!-- releases -->
 
+## 0.645.0 — 2026-12-14
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r095 47종 (적대적 VQA 통과) (#5970) (`c74ce2e`)
+- **object-gen-v2** — Gemination 판타지 기물 r094 48종 (적대적 VQA 통과) (#5969) (`e014ed5`)
+- **object-gen-v2** — Gemination 판타지 기물 r093 48종 (적대적 VQA 통과) (#5968) (`8343c4a`)
+- **object-gen-v2** — Gemination 판타지 기물 r092 48종 (적대적 VQA 통과) (#5967) (`47507cd`)
+- **object-gen-v2** — Gemination 판타지 기물 r091 47종 (적대적 VQA 통과) (#5966) (`4d9f6bc`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r095 47종 (적대적 VQA 통과) (#5970) (`c74ce2e`)
+- **object-gen-v2** — Gemination 판타지 기물 r094 48종 (적대적 VQA 통과) (#5969) (`e014ed5`)
+- **object-gen-v2** — Gemination 판타지 기물 r093 48종 (적대적 VQA 통과) (#5968) (`8343c4a`)
+- **object-gen-v2** — Gemination 판타지 기물 r092 48종 (적대적 VQA 통과) (#5967) (`47507cd`)
+- **object-gen-v2** — Gemination 판타지 기물 r091 47종 (적대적 VQA 통과) (#5966) (`4d9f6bc`)
+- **object-gen-v2** — Gemination 판타지 기물 r089 48종 (적대적 VQA 통과) (#5959) (`719b664`)
+- **object-gen-v2** — Gemination 판타지 기물 r090 42종 (적대적 VQA 통과) (#5961) (`de223a7`)
+- **map,village-canvas,object-gen-v2** — per-map biome tilesetLook, forests[] engine & Derek Yu v3.1 craft laws (#5958) (`92b50a3`)
+- **object-gen-v2** — upgrade to v5 2-axis craft spine, MaterialCanvas engine, and chipset style-sheets (#5962) (`2ce9fa0`)
+- **object-gen-v2** — Gemination 판타지 기물 r088 48종 (적대적 VQA 통과) (#5956) (`626f91c`)
+- **object-gen-v2,object-gate** — upgrade to v3 context hard-cap, remove synthetic view34-guide, expand view34-pairs to 8 real pairs (#5955) (`fac8554`)
+
+### 수정
+
+- **ai** — resolve latest Codex client version dynamically so gpt-6.3-astra and future models refresh & run (#5954) (`1b78576`)
+
+<details>
+<summary>개발</summary>
+
+### 테스트
+
+- **ci** — align self-hosted runner contract expectations with CI_MDC2 kill-switch (#5964) (#5965) (`89821d3`)
+
+### CI
+
+- honor vars.CI_MDC2=='off' in auto-release, ci-related-tests, desktop-release, security-audit (fall back to GitHub-hosted runners while mdc2 runners are offline) (#5964) (`3d8cdbc`)
+
+### 기타
+
+- **monsters** — remaster all 64 field monsters & 48x48 giant bosses with gpt-6.3-astra (#5963) (`95108c7`)
+
+</details>
+
 ## 0.644.0 — 2026-12-13
 
 ### 주요 변경
