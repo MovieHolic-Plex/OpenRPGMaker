@@ -310,7 +310,7 @@ def bake_all() -> None:
         count = max([count0] + [t + 1 for t in own_cells.values()])
 
         rows_data: list[dict[str, Any]] = []
-        placements: list[tuple[int, Image.Image, bool]] = []
+        placements: list[tuple[int, int, int, Image.Image, bool]] = []
         for gy in range(h):
             upper_row: list[int] = []
             is_overhang = gy == 0
@@ -327,7 +327,7 @@ def bake_all() -> None:
                     own_cells[key] = tid
                     count += 1
                 upper_row.append(tid)
-                placements.append((tid, cell, is_overhang))
+                placements.append((tid, gx, gy, cell, is_overhang))
             rows_data.append({"tiles": [-1] * w, "upperTiles": upper_row})
 
         # Persist pin allocation BEFORE publishing sheet & tileset JSONs
@@ -346,16 +346,34 @@ def bake_all() -> None:
             ts["passability"].append(dict(PASS))
         while len(ts["priority"]) < count:
             ts["priority"].append("lower")
-        if isinstance(ts.get("terrainTag"), list):
-            while len(ts["terrainTag"]) < count:
-                ts["terrainTag"].append(0)
+        if isinstance(ts.get("terrain"), list):
+            while len(ts["terrain"]) < count:
+                ts["terrain"].append(0)
+        if isinstance(ts.get("tileMeta"), list):
+            while len(ts["tileMeta"]) < count:
+                ts["tileMeta"].append(None)
 
-        for tid, cell, is_overhang in placements:
+        for tid, gx, gy, cell, is_overhang in placements:
             tx = (tid % cols) * T
             ty = (tid // cols) * T
             sheet.paste(cell, (tx, ty))
             ts["passability"][tid] = dict(PASS if is_overhang else SOLID)
             ts["priority"][tid] = "upper" if is_overhang else "lower"
+            if isinstance(ts.get("terrain"), list):
+                ts["terrain"][tid] = 0
+            if isinstance(ts.get("tileMeta"), list):
+                ts["tileMeta"][tid] = {
+                    "label": f"{cfg['name']} ({gx},{gy})",
+                    "description": f"{cfg['desc']} (3/4 관문 미통과 — 오너 면제 {WAIVER_BATCH_ID})",
+                    "role": "prop",
+                    "passage": "passable" if is_overhang else "solid",
+                    "defaultLayer": "upper",
+                    "layerBacking": "none",
+                    "tags": [*cfg["tags"], cfg["name"]],
+                    "source": "bundled-default",
+                    "confidence": "high",
+                    "repeatability": "fixed",
+                }
 
         after_arr = np.asarray(sheet)
         prior_changed = 0
