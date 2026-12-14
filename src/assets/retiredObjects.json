@@ -1974,6 +1974,10 @@
       "bd-pick-walled-market-wagon": {
         "reason": "전 월드 Type C 정투영 3/4 차량 전면 리메이크(Tier-1 시점 불량 구형 차량 퇴역) → bd-veh-market-wagon-a (3/4 관문 미통과 — 오너 면제 owner-vehicles-type-c-all-worlds-2026-12-14, 2026-12-14)",
         "replacedBy": "bd-veh-market-wagon-a"
+      },
+      "bd-pick-wizard-tower-wizard-tower": {
+        "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by bd-bgen-m100-mage-spire-tower (2026-12-14)",
+        "replacedBy": "bd-bgen-m100-mage-spire-tower"
       }
     },
     "desert_east": {
@@ -4105,6 +4109,10 @@
         "reason": "Pre-Fable/Pre-Neon 구형 정리(2026-12-08, Tier C 선별): 평면 벽면·천장·계단 조각 슬라이스 은퇴",
         "audit": "pre-fable-cull-2026-12-08",
         "verdict": "RETIRE_PRE_FABLE"
+      },
+      "jb-ogv2-mtn-shingle-hut": {
+        "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by jb-thatch_house_3 (2026-12-14)",
+        "replacedBy": "jb-thatch_house_3"
       }
     },
     "jp_city": {
@@ -25868,6 +25876,10 @@
       "wl-w12-wrecked-sedan": {
         "reason": "전 월드 Type C 정투영 3/4 차량 전면 리메이크(Tier-1 시점 불량 구형 차량 퇴역) → wl-veh-armored-buggy-b (3/4 관문 미통과 — 오너 면제 owner-vehicles-type-c-all-worlds-2026-12-14, 2026-12-14)",
         "replacedBy": "wl-veh-armored-buggy-b"
+      },
+      "wl-ogv2-bld-vault-blastdoor": {
+        "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by wl-bgen-scrap-warlord-citadel (2026-12-14)",
+        "replacedBy": "wl-bgen-scrap-warlord-citadel"
       }
     },
     "wizarding_world": {
@@ -27785,6 +27797,18 @@
       "wz-v2-prop-thestral-carriage": {
         "reason": "전 월드 Type C 정투영 3/4 차량 전면 리메이크(Tier-1 시점 불량 구형 차량 퇴역) → wz-veh-magic-coach-a (3/4 관문 미통과 — 오너 면제 owner-vehicles-type-c-all-worlds-2026-12-14, 2026-12-14)",
         "replacedBy": "wz-veh-magic-coach-a"
+      },
+      "wz-v2-bld-astronomy-tower": {
+        "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by wz-bgen-astronomy-great-hall (2026-12-14)",
+        "replacedBy": "wz-bgen-astronomy-great-hall"
+      },
+      "wz-v2-bld-clocktower": {
+        "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by wz-ogv2-bld-owl-post-tower (2026-12-14)",
+        "replacedBy": "wz-ogv2-bld-owl-post-tower"
+      },
+      "wz-v2-bld-great-hall": {
+        "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by wz-bgen-astronomy-great-hall (2026-12-14)",
+        "replacedBy": "wz-bgen-astronomy-great-hall"
       }
     },
     "farm_valley": {
@@ -27889,6 +27913,10 @@
       "fm-w03-hrb-stall": {
         "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → fm-market2-market-5x5 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
         "replacedBy": "fm-market2-market-5x5"
+      },
+      "fm-bld-dutch-windmill": {
+        "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by fm-bgen-windmill-winery-terrace (2026-12-14)",
+        "replacedBy": "fm-bgen-windmill-winery-terrace"
       }
     },
     "pirate_isles": {
@@ -29591,6 +29619,18 @@
       },
       "oz-w03-veh-van": {
         "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "oz-bld-decon-medical-tent": {
+        "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by oz-bgen-quarantine-trauma-hospital (2026-12-14)",
+        "replacedBy": "oz-bgen-quarantine-trauma-hospital"
+      },
+      "oz-bld-looted-mart": {
+        "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by oz-bgen-skybridge-apartments (2026-12-14)",
+        "replacedBy": "oz-bgen-skybridge-apartments"
+      },
+      "oz-bld-military-checkpoint": {
+        "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by oz-bgen-sealed-police-precinct (2026-12-14)",
+        "replacedBy": "oz-bgen-sealed-police-precinct"
       }
     },
     "cyberpunk_city": {
@@ -29974,6 +30014,14 @@
       "cp-w03-slm-shack": {
         "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → cp-stall2-courtyard-5x5 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
         "replacedBy": "cp-stall2-courtyard-5x5"
+      },
+      "cp-v1-bld-41": {
+        "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by cp-bgen-megacorp-arcology-spire (2026-12-14)",
+        "replacedBy": "cp-bgen-megacorp-arcology-spire"
+      },
+      "cp-v1-bld-holo-obelisk-tower": {
+        "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by cp-ogv2-prop-holo-ad-totem-cyan (2026-12-14)",
+        "replacedBy": "cp-ogv2-prop-holo-ad-totem-cyan"
       }
     },
     "snow_north": {
@@ -30647,9 +30695,58 @@
       },
       "mu-w02-st-sedan": {
         "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): Palanquin/litter drawn as flat front elevation, no top plane (2026-12-13)"
+      },
+      "mu-bld-demon-hall": {
+        "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by mu-bgen-demon-cult-terrace-altar (2026-12-14)",
+        "replacedBy": "mu-bgen-demon-cult-terrace-altar"
+      },
+      "mu-bld-scripture-tower": {
+        "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by mu-bgen-bell-scripture-pavilion (2026-12-14)",
+        "replacedBy": "mu-bgen-bell-scripture-pavilion"
+      },
+      "mu-bld-sect-main-hall": {
+        "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by mu-bgen-orthodox-sect-palace (2026-12-14)",
+        "replacedBy": "mu-bgen-orthodox-sect-palace"
+      },
+      "mu-ogv2-bld-scripture-tower": {
+        "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by mu-bgen-bell-scripture-pavilion (2026-12-14)",
+        "replacedBy": "mu-bgen-bell-scripture-pavilion"
+      },
+      "mu-ogv2-bld-sect-main-hall": {
+        "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by mu-bgen-orthodox-sect-palace (2026-12-14)",
+        "replacedBy": "mu-bgen-orthodox-sect-palace"
+      },
+      "mu-w12-sutra-pagoda": {
+        "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by mu-bgen-bell-scripture-pavilion (2026-12-14)",
+        "replacedBy": "mu-bgen-bell-scripture-pavilion"
       }
     },
-    "beodeul_massing": {},
+    "beodeul_massing": {
+      "bd-house-mk-barracks": {
+        "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by bd-bgen-m100-stone-barracks-hall (2026-12-14)",
+        "replacedBy": "bd-bgen-m100-stone-barracks-hall"
+      },
+      "bd-house-mk-chapel": {
+        "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by bd-bgen-m100-nested-gable-chapel (2026-12-14)",
+        "replacedBy": "bd-bgen-m100-nested-gable-chapel"
+      },
+      "bd-house-mk-great-hall": {
+        "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by bd-bgen-m100-colonnade-senate-hall (2026-12-14)",
+        "replacedBy": "bd-bgen-m100-colonnade-senate-hall"
+      },
+      "bd-house-mk-manor": {
+        "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by bd-bgen-m100-twin-pavilion-manor (2026-12-14)",
+        "replacedBy": "bd-bgen-m100-twin-pavilion-manor"
+      },
+      "bd-house-mk-town-hall": {
+        "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by bd-bgen-m100-tshape-town-hall (2026-12-14)",
+        "replacedBy": "bd-bgen-m100-tshape-town-hall"
+      },
+      "bd-house-mk-warehouse": {
+        "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by bd-bgen-m100-flatroof-maritime-warehouse (2026-12-14)",
+        "replacedBy": "bd-bgen-m100-flatroof-maritime-warehouse"
+      }
+    },
     "beodeul_reviewed": {
       "bd-house-rv-r10-01": {
         "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): Log cabin: pure front-gable elevation triangle, no receding roof plane. (2026-12-13)"
@@ -30710,6 +30807,10 @@
       },
       "bd-house-rv-r9-19": {
         "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_Q_SLOP): 10x9: disjoint left wing roof, broken join. (2026-12-13)"
+      },
+      "bd-house-rv-r7-08": {
+        "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by bd-bgen-m100-flatroof-stone-villa (2026-12-14)",
+        "replacedBy": "bd-bgen-m100-flatroof-stone-villa"
       }
     },
     "wild_frontier": {

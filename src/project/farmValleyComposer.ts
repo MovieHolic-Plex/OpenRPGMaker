@@ -765,7 +765,7 @@ function buildOrchardWineryMarket(
   }
   const wineryPlaced = b.placeBuildingChoice(["fm-bgen-windmill-winery-terrace"], 2, 14);
   if (!wineryPlaced) {
-    b.placeBuilding("fm-bld-dutch-windmill", 4, 15);
+    b.placeBuilding("fm-f18-bld-riverside-millhouse", 4, 15);
     b.placeBuilding("fm-bld-stone-grain-silo", 11, 15);
   }
 

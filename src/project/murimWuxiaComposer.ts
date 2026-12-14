@@ -109,6 +109,8 @@ const BLD_NAME: Readonly<Record<string, string>> = {
   "mu-w12-herb-drying-pavilion": "약왕곡 약초 공방",
   "mu-w12-sutra-pagoda": "장경각 삼층 목탑",
   "mu-w12-alchemy-furnace-hall": "단약방 팔괘 연단전",
+  "mu-f18-bld-orthodox-master-hall": "정파 대웅보전",
+  "mu-f18-bld-unorthodox-venom-hall": "사파 혈마전",
 };
 
 function mulberry(seed: number): () => number {
@@ -470,12 +472,11 @@ export function composeMurimWuxia(spec: MurimSpec, pal: MurimPalette): MurimResu
       ? b.placeBuildingChoice(["mu-bgen-orthodox-sect-palace"], cx - 8, 4, upperRoadY, "stone")
       : undefined;
     if (!placedSectCompound) {
-      const mainHallKit = pal.kit("mu-ogv2-bld-sect-main-hall") ? "mu-ogv2-bld-sect-main-hall" : "mu-bld-sect-main-hall";
-      b.placeBuilding(mainHallKit, cx - 3, 4, upperRoadY, "stone");
+      b.placeBuilding("mu-f18-bld-orthodox-master-hall", cx - 3, 4, upperRoadY, "stone");
       b.placeBuilding("mu-bld-zhangmen-hall", 11, 6, upperRoadY, "stone");
-      b.placeBuilding("mu-w12-sutra-pagoda", W - 17, 3, upperRoadY, "stone");
+      b.placeBuilding("mu-bgen-bell-scripture-pavilion", W - 17, 3, upperRoadY, "stone");
     } else {
-      b.placeBuildingChoice(["mu-bgen-bell-scripture-pavilion", "mu-w12-sutra-pagoda"], W - 16, 4, upperRoadY, "stone");
+      b.placeBuildingChoice(["mu-bgen-bell-scripture-pavilion"], W - 16, 4, upperRoadY, "stone");
     }
 
     // Lower Sanctuary Wings: Martial Dojo & Octagonal Alchemy Furnace Hall
@@ -648,7 +649,7 @@ export function composeMurimWuxia(spec: MurimSpec, pal: MurimPalette): MurimResu
       ? b.placeBuildingChoice(["mu-bgen-demon-cult-terrace-altar"], cx - 8, 4, upperRoadY, "stone")
       : undefined;
     if (!placedDemonCompound) {
-      b.placeBuilding("mu-bld-demon-hall", cx - 3, 4, upperRoadY, "stone");
+      b.placeBuilding("mu-f18-bld-unorthodox-venom-hall", cx - 3, 4, upperRoadY, "stone");
       b.placeBuilding("mu-w12-alchemy-furnace-hall", 11, 4, upperRoadY, "stone");
       b.placeBuilding("mu-w12-black-market-den", W - 17, 4, upperRoadY, "stone");
     }

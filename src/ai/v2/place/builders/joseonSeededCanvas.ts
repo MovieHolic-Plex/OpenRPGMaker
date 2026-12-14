@@ -205,7 +205,7 @@ export function joseonSeededVillageCanvas(seed: number): { readonly archetype: J
           { kitId: "jb-ogv2-tpl-bell-pavilion", x: 16, y: 7, label: "범종각" },
           { kitId: "jb-ogv2-tpl-pagoda5", x: 30, y: 7, label: "오층석탑" },
           { kitId: "jb-ogv2-tpl-iljumun", x: 22, y: 15, label: "일주문" },
-          { kitId: "jb-ogv2-mtn-shingle-hut", x: 9, y: 18, label: "산촌 너와집" },
+          { kitId: "jb-thatch_house_3", x: 9, y: 18, label: "산촌 초가집" },
           { kitId: "jb-thatch_jumak", x: 9, y: 27, label: "고갯길 주막" },
           { kitId: "jb-ogv2-mtn-post-stable", x: 28, y: 18, label: "산촌 역참" },
           { kitId: pick(rng, thatchSmall), x: 28, y: 30, label: "약초꾼 집" },
