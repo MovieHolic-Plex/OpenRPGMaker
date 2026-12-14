@@ -1132,8 +1132,8 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
 
     // 3. South Kowloon Forecourt: L-shaped Chainlink Yard (Ref #1!), Hawker Stalls + Red Ramen Tables, Rickshaw & Utility Poles!
     b.placeProp("cp-v1-prop-chainlink-yard-l", 3, H - 4, ["sidewalk", "alley", "tarmac"], 0);
-    b.placeHawkerVignette("cp-v1-prop-yatai-ramen-stall", 9, H - 4, ["sidewalk", "alley", "tarmac"]);
-    b.placeHawkerVignette("cp-v1-prop-yatai-takoyaki-stall", alleyE + 2, H - 4, ["sidewalk", "alley", "tarmac"]);
+    b.placeHawkerVignette("cp-stall2-ramen-3x3", 9, H - 4, ["sidewalk", "alley", "tarmac"]);
+    b.placeHawkerVignette("cp-stall2-cyberware-3x3", alleyE + 2, H - 4, ["sidewalk", "alley", "tarmac"]);
     b.placeProp("cp-v1-prop-cyber-rickshaw", alleyW + 2, H - 3, ["sidewalk", "alley", "tarmac"], 0);
     b.placeProp("cp-v1-prop-utility-pole-trans", quayX - 1, 2, ["sidewalk", "alley"], 0);
     b.placeProp("cp-v1-prop-utility-pole-trans", quayX - 1, t2Y - 5, ["sidewalk", "alley"], 0);
@@ -1250,7 +1250,7 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
     b.fillPartyCracks(["sidewalk", "tarmac", "alley"]);
 
     // Newsstand Kiosk + Curbside Traffic (Spinners, Taxis, Coupes, Rickshaws, Scooter Rows, Cargo Trikes!)
-    b.placeProp("cp-v1-prop-newsstand-kiosk", 3, H - 4, ["tarmac", "sidewalk"], 0);
+    b.placeProp("cp-stall2-cyberware-3x3", 3, H - 4, ["tarmac", "sidewalk"], 0);
     b.lineHorizontal(
       ["cp-v1-prop-cyber-taxi-r", "cp-v1-prop-scooter-row-3", "cp-v1-prop-spinner-police-r", "cp-v1-prop-cyber-rickshaw", "cp-v1-prop-neon-coupe-r"],
       7,
@@ -1383,9 +1383,9 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
     // Central Hawker Bazaar: Holo-Koi Fountain + Full Yatai + Red Ramen Table + Izakaya Table Vignettes!
     b.placeProp("cp-v1-prop-holo-koi-fountain", cx + 2, t1Y + 5, ["plaza", "sidewalk"], 0);
     const stalls = [
-      "cp-v1-prop-yatai-ramen-stall",
-      "cp-v1-prop-yatai-takoyaki-stall",
-      "cp-v1-prop-yatai-drink-bar",
+      "cp-stall2-ramen-3x3",
+      "cp-stall2-cyberware-3x3",
+      "cp-stall2-ramen-skewer-4x3",
       "cp-v1-prop-yatai-cyberware-stall",
       "cp-v1-prop-yatai-skewer-stall",
     ];
@@ -1401,7 +1401,7 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
     ] as const) {
       b.placeHawkerVignette(stalls[(seed + stIdx++) % stalls.length]!, sx, sy, ["plaza", "sidewalk"]);
     }
-    b.placeProp("cp-v1-prop-newsstand-kiosk", W - 11, t1Y + 3, ["plaza", "sidewalk"], 0);
+    b.placeProp("cp-stall2-cyberware-3x3", W - 11, t1Y + 3, ["plaza", "sidewalk"], 0);
 
     // Outer Delivery Alleys packed with scooters, rickshaws, beer crates, generators & trash bags!
     for (let y = 4; y < H - 4; y += 4) {
@@ -1721,8 +1721,8 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
     b.hugStorefrontClutter("cyber_mall", ["plaza", "pavement", "turf"]);
     b.fillPartyCracks(["plaza", "pavement"]);
 
-    b.placeProp("cp-v1-prop-newsstand-kiosk", 3, H - 4, ["plaza", "pavement"], 0);
-    b.placeHawkerVignette("cp-v1-prop-yatai-drink-bar", W - 10, H - 4, ["plaza", "pavement"]);
+    b.placeProp("cp-stall2-cyberware-3x3", 3, H - 4, ["plaza", "pavement"], 0);
+    b.placeHawkerVignette("cp-stall2-ramen-3x3", W - 10, H - 4, ["plaza", "pavement"]);
     b.lineHorizontal(
       [
         "cp-v1-prop-scooter-row-3",

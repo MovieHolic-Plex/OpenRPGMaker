@@ -325,12 +325,10 @@ const MEADOW = [...pick("deep-forest-path", "wild-a wild-b wild-c heath-a heath-
 
 // 화풍 친화형 야외 기물 Role Pool (bd-v8-out 마을용 선별 + bd-obj + bd-fable — 공성 병기·던전 유물은 원천 제외)
 const CIVIC_STALL_POOL = [
-  "bd-v8-out-stall-weapons-red-awning",
-  "bd-v8-out-stall-potions-violet-awning",
-  "bd-v8-out-stall-armor-blue-awning",
-  "bd-v8-out-stall-bakery-gold-awning",
-  "bd-v8-out-stall-fruits-green-awning",
-  "bd-v8-out-stall-curios-teal-awning",
+  "bd-market2-bakery-3x3",
+  "bd-market2-produce-3x3",
+  "bd-market2-bakery-cheese-4x3",
+  "bd-market2-flower-produce-4x3",
   "bd-obj-awning-booth",
   "bd-obj-bread-stall",
   "bd-obj-apple-bins",
@@ -361,9 +359,8 @@ const RUSTIC_PLAZA_POOL = [
 ];
 const COAST_PLAZA_POOL = [
   "bd-fable-fish-stall",
-  "bd-v8-out-fishmonger-ice-stall",
-  "bd-v8-out-stall-fruits-green-awning",
-  "bd-v8-out-stall-curios-teal-awning",
+  "bd-market2-produce-3x3",
+  "bd-market2-flower-produce-4x3",
   "bd-v8-out-outdoor-tavern-picnic-set",
   "bd-v8-out-harbor-capstan-anchor",
   "bd-fable-quay-cargo",
@@ -425,7 +422,7 @@ const RIVER_WORK_EXTRA = [
 const COAST_WORK_EXTRA = [
   "bd-fable-fish-stall",
   "bd-fable-quay-cargo",
-  "bd-v8-out-fishmonger-ice-stall",
+  "bd-market2-produce-3x3",
   "bd-v8-out-harbor-capstan-anchor",
   "bd-v8-out-grain-sack-pallet-crane",
   "bd-obj-capstan",
@@ -510,7 +507,7 @@ interface PlazaLook { rx: number; ry: number; rect?: boolean; wobble: number; ce
 const PLAZA_LOOKS: Record<string, PlazaLook> = {
   round: { rx: 4.4, ry: 4.2, wobble: 0, center: ["bd-capital-fountain"], ring: [...CIVIC_BENCH_PLANTER_POOL, "bd-v8-out-alchemist-herb-cart"], count: 5, lamps: true },
   market: { rx: 7.4, ry: 2.4, rect: true, wobble: 0, center: ["bd-prop-column_monument"], rows: true, count: 8, lamps: false,
-    ring: ["bd-prop-stall_veg", "bd-prop-stall_cheese_meat", "bd-prop-stall_jug_bottle", "bd-prop-stall_herb_flower", "bd-pick-walled-market-cloth-stall", ...CIVIC_STALL_POOL, "bd-prop-veg_cart", "bd-prop-crate_apple", "bd-prop-crate_cabbage"] },
+    ring: ["bd-prop-stall_veg", "bd-prop-stall_cheese_meat", "bd-prop-stall_jug_bottle", "bd-prop-stall_herb_flower", "bd-market2-bakery-3x3", ...CIVIC_STALL_POOL, "bd-prop-veg_cart", "bd-prop-crate_apple", "bd-prop-crate_cabbage"] },
   green: { rx: 5.2, ry: 3.4, wobble: 0.12, center: ["bd-tree-d43edd", "bd-tree-5844f6", "bd-tree-b1d104"], ring: ["bd-prop-bench_wood", "bd-v8-out-plaza-curved-stone-bench", "bd-prop-flowerbed", "bd-obj-notice-board", "bd-v8-out-floral-stone-planter-long", "bd-v8-out-flower-bouquet-wheelbarrow"], count: 5, lamps: false },
   statue: { rx: 4.5, ry: 3.4, rect: true, wobble: 0, center: ["bd-prop-statue_sage"], ring: ["bd-prop-planter_round", "bd-v8-out-floral-stone-planter-long", "bd-prop-hedge", "bd-prop-flowerbed", "bd-prop-bench_wood", "bd-v8-out-plaza-curved-stone-bench", "bd-prop-tree_planter"], count: 6, lamps: true },
 };
