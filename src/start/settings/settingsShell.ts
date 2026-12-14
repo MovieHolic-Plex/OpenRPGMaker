@@ -10,6 +10,8 @@ import { el } from "@/util/dom";
 import { getLocale, LOCALE_NATIVE_NAMES, setLocale, SUPPORTED_LOCALES, type SupportedLocale } from "@/i18n";
 import { APP_VERSION } from "@/brand";
 import { renderAppUpdateControl } from "@/app/appUpdateChip";
+import { formatUpdateBytes, type AppUpdateStatus } from "../../../electron/shared/appUpdate";
+import { toast } from "@/util/toast";
 import { startIcon } from "../icons";
 import { ASSISTANT_ENGINE_CHANGED_EVENT } from "./localAgents";
 import "../aiModalStyles";
@@ -217,6 +219,7 @@ function renderGeneral(): { readonly element: HTMLElement; readonly dispose: () 
   preview.checked = readSmallTaskPreviewPreference();
   preview.addEventListener("change", () => writeSmallTaskPreviewPreference(preview.checked));
   const updateControl = renderAppUpdateControl({ testIdPrefix: "settings-update" });
+  const updatePrefs = renderAutoUpdateToggle();
   const element = el("div", { class: "st-info ai-settings-content", children: [
     el("div", { class: "st-section", children: [
       el("h3", { text: "언어" }),
@@ -225,25 +228,110 @@ function renderGeneral(): { readonly element: HTMLElement; readonly dispose: () 
     ] }),
     el("div", { class: "st-section", children: [
       el("p", { children: [el("label", { class: "ai-compat-toggle", children: [preview, "AI가 고친 내용을 적용 전에 보기"] })] }),
-      ...renderAutoUpdateToggle(),
+      ...updatePrefs.elements,
       ...(updateControl ? [updateControl.element] : []),
     ] }),
   ] });
-  return { element, dispose: () => updateControl?.dispose() };
+  return { element, dispose: () => { updatePrefs.dispose(); updateControl?.dispose(); } };
 }
 
-/** 데스크톱 앱에서만 보인다. 끄면 자동 확인·내려받기를 하지 않는다(수동 확인은 별도 단추로 동작). */
-function renderAutoUpdateToggle(): HTMLElement[] {
+/** 데스크톱 앱에서만 보인다. 자동 확인·백그라운드 내려받기·종료 시 적용·캐시 정리를 제어한다. */
+function renderAutoUpdateToggle(): { readonly elements: HTMLElement[]; dispose(): void } {
   const update = window.oprn?.update;
-  if (!update) return [];
+  if (!update) return { elements: [], dispose: () => {} };
   const toggle = el("input", { attrs: { type: "checkbox" }, dataset: { testid: "settings-auto-update" } });
+  const autoDownload = el("input", { attrs: { type: "checkbox" }, dataset: { testid: "settings-auto-download" } });
+  const installOnQuit = el("input", { attrs: { type: "checkbox" }, dataset: { testid: "settings-install-on-quit" } });
   toggle.disabled = true;
-  void update.status().then((status) => {
+  autoDownload.disabled = true;
+  installOnQuit.disabled = true;
+
+  const cacheRow = el("p");
+  cacheRow.style.display = "none";
+  const clearCacheBtn = el("button", {
+    attrs: { type: "button" },
+    dataset: { testid: "settings-clear-update-cache" },
+    text: "업데이트 캐시 비우기",
+  });
+  Object.assign(clearCacheBtn.style, {
+    height: "30px",
+    padding: "0 12px",
+    borderRadius: "var(--radius-s, 6px)",
+    border: "1px solid var(--border-default, rgba(127, 127, 127, 0.35))",
+    background: "transparent",
+    color: "var(--text-2, inherit)",
+    font: "500 12.5px/1 var(--font-ui, system-ui, sans-serif)",
+    cursor: "pointer",
+  });
+  cacheRow.append(clearCacheBtn);
+
+  const applyStatus = (status: AppUpdateStatus): void => {
+    const isOff = status.mode === "off";
+    const isAutoMode = status.mode === "auto";
     toggle.checked = status.enabled;
-    toggle.disabled = status.mode === "off";
-  }, () => {});
-  toggle.addEventListener("change", () => void update.setEnabled(toggle.checked));
-  return [el("p", { children: [el("label", { class: "ai-compat-toggle", children: [toggle, "자동 업데이트"] })] })];
+    toggle.disabled = isOff;
+    autoDownload.checked = status.autoDownload !== false;
+    autoDownload.disabled = !isAutoMode || !status.enabled;
+    installOnQuit.checked = status.installOnQuit !== false;
+    installOnQuit.disabled = !isAutoMode || !status.enabled;
+    const bytes = status.cacheSizeBytes;
+    const canClear = Boolean(update.clearCache) && status.state.kind !== "downloading" && typeof bytes === "number" && bytes > 1024 * 1024;
+    if (canClear) {
+      const sizeText = formatUpdateBytes(bytes);
+      clearCacheBtn.textContent = sizeText ? `업데이트 캐시 비우기 (${sizeText})` : "업데이트 캐시 비우기";
+      clearCacheBtn.disabled = false;
+      cacheRow.style.display = "";
+    } else {
+      cacheRow.style.display = "none";
+    }
+  };
+
+  const offState = update.onState((payload) => {
+    if (payload && typeof payload === "object" && "mode" in payload) {
+      applyStatus(payload as AppUpdateStatus);
+    }
+  });
+  void update.status().then(applyStatus, () => {});
+
+  toggle.addEventListener("change", () => {
+    const call = update.setPrefs ? update.setPrefs({ enabled: toggle.checked }) : update.setEnabled(toggle.checked);
+    void call.then(applyStatus, () => {});
+  });
+  autoDownload.addEventListener("change", () => {
+    if (!update.setPrefs) return;
+    void update.setPrefs({ autoDownload: autoDownload.checked }).then(applyStatus, () => {});
+  });
+  installOnQuit.addEventListener("change", () => {
+    if (!update.setPrefs) return;
+    void update.setPrefs({ installOnQuit: installOnQuit.checked }).then(applyStatus, () => {});
+  });
+  clearCacheBtn.addEventListener("click", () => {
+    if (!update.clearCache) return;
+    clearCacheBtn.disabled = true;
+    clearCacheBtn.textContent = "비우는 중…";
+    void update.clearCache().then((next) => {
+      applyStatus(next);
+      toast("업데이트 캐시를 비웠어요.", "ok");
+    }, () => {
+      clearCacheBtn.disabled = false;
+      toast("업데이트 캐시를 비우지 못했어요.", "error");
+    });
+  });
+
+  const subOpts = el("div");
+  Object.assign(subOpts.style, { paddingLeft: "20px", display: "flex", flexDirection: "column", gap: "4px" });
+  if (update.setPrefs) {
+    subOpts.append(
+      el("p", { children: [el("label", { class: "ai-compat-toggle", children: [autoDownload, "새 버전 백그라운드 자동 내려받기 (끄면 알림만 받아요)"] })] }),
+      el("p", { children: [el("label", { class: "ai-compat-toggle", children: [installOnQuit, "앱을 닫을 때 준비된 업데이트 자동 적용"] })] }),
+    );
+  }
+  const elements: HTMLElement[] = [
+    el("p", { children: [el("label", { class: "ai-compat-toggle", children: [toggle, "자동 업데이트"] })] }),
+    ...(subOpts.childElementCount > 0 ? [subOpts] : []),
+    cacheRow,
+  ];
+  return { elements, dispose: offState };
 }
 
 function renderAbout(): { readonly element: HTMLElement; readonly dispose: () => void } {

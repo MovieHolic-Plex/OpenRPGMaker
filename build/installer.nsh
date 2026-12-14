@@ -255,7 +255,10 @@
 !macroend
 
 ; 업그레이드·재설치 시 기존 설치 폴더를 O(1) 동일 볼륨 이름 변경으로 즉시 비우고 정리한다.
-; Defender·탐색기가 구버전 파일 하나를 잠시 잡고 있어도 `$INSTDIR` 는 즉시 비워지므로 새 설치가 멈추지 않는다.
+; - 정상 자동 업데이트에서 앱이 이미 종료된 경우 느린 PowerShell 프로세스 스캔을 건너뛰고 곧바로 O(1) Rename 을 시도한다.
+; - Rename 이 잠금으로 실패할 때만 OPRN_FORCE_STOP_PROCESSES 로 잔여 워커를 정리하고 1회 재시도한다.
+; - Rename 성공 후 설치 드라이브 여유 공간이 충분(>= 4,500 MB)하면 2,200+개 파일 동기 삭제(5~15초)를 건너뛰고
+;   새 앱 부팅 후 백그라운드 비동기 정리(scheduleCleanupStagedOldInstallDirs)에 맡겨 체감 설치 시간을 단축한다.
 !macro OPRN_STAGE_AND_CLEAN_DIR _DIR
   Push $0
   Push $1
@@ -268,18 +271,29 @@
     System::Call 'kernel32::GetTickCount()i.r8'
     ClearErrors
     Rename "$0" "$0.old-$8"
+    ${If} ${Errors}
+      !insertmacro OPRN_LOG "staging rename busy on first try for $0, stopping residual processes and retrying"
+      !insertmacro OPRN_FORCE_STOP_PROCESSES
+      Sleep 200
+      ClearErrors
+      Rename "$0" "$0.old-$8"
+    ${EndIf}
     ${IfNot} ${Errors}
       !insertmacro OPRN_LOG "staged old dir: $0 -> $0.old-$8"
-      ClearErrors
-      RMDir /r "$0.old-$8"
-      ${If} ${FileExists} "$0.old-$8\*.*"
+      ${If} $oprnDeferOldDirCleanup == "1"
+        !insertmacro OPRN_LOG "deferred old dir cleanup to app background ($0.old-$8)"
+      ${Else}
         ClearErrors
-        RMDir /r /REBOOTOK "$0.old-$8"
-        !insertmacro OPRN_LOG "scheduled leftover old dir cleanup on reboot: $0.old-$8"
+        RMDir /r "$0.old-$8"
+        ${If} ${FileExists} "$0.old-$8\*.*"
+          ClearErrors
+          RMDir /r /REBOOTOK "$0.old-$8"
+          !insertmacro OPRN_LOG "scheduled leftover old dir cleanup on reboot: $0.old-$8"
+        ${EndIf}
+        ClearErrors
       ${EndIf}
-      ClearErrors
     ${Else}
-      !insertmacro OPRN_LOG "staging rename busy for $0, falling back to force remove"
+      !insertmacro OPRN_LOG "staging rename still busy for $0, falling back to force remove"
       !insertmacro OPRN_FORCE_REMOVE_DIR "$0"
     ${EndIf}
   ${EndIf}
@@ -373,6 +387,7 @@
     Var /GLOBAL oprnProcessesStopped
   !else
     Var /GLOBAL oprnBypassedOldUninstaller
+    Var /GLOBAL oprnDeferOldDirCleanup
   !endif
 !macroend
 
@@ -382,15 +397,28 @@
     StrCpy $oprnProcessesStopped "1"
   !else
     !insertmacro OPRN_LOG "phase: check_app_running (instdir=$INSTDIR)"
-    !insertmacro OPRN_SET_BANNER_TEXT "기존 앱 종료를 확인하고 있습니다..."
+    !insertmacro OPRN_SET_BANNER_TEXT "OPRN Studio v${VERSION} 업데이트 준비 중 (1/3)..."
     ${If} ${isUpdated}
       ; 자동 업데이트 시 기존 앱이 스스로 저장·종료할 시간을 최대 3초까지 대기(이미 종료됐으면 0ms 통과)
       !insertmacro OPRN_WAIT_APP_EXIT 12
+      ; 기존 OPRN Studio.exe 가 이미 정상 종료됐으면 느린 PowerShell 스캔(2~5초)을 생략한다.
+      ; 혹시 잔여 워커가 파일을 잡고 있으면 아래 OPRN_STAGE_AND_CLEAN_DIR 의 Rename 재시도에서 즉시 정리한다.
+      Push $0
+      nsProcess::_FindProcess /NOUNLOAD "${APP_EXECUTABLE_FILENAME}"
+      Pop $0
+      nsProcess::_Unload
+      ${If} $0 == 0
+        !insertmacro OPRN_LOG "app still running after wait, stopping residual processes"
+        !insertmacro OPRN_FORCE_STOP_PROCESSES
+      ${EndIf}
+      Pop $0
+    ${Else}
+      !insertmacro OPRN_FORCE_STOP_PROCESSES
     ${EndIf}
-    !insertmacro OPRN_FORCE_STOP_PROCESSES
 
     ; 파괴적 정리(레지스트리 변경·기존 폴더 삭제) 전에 디스크 여유 공간을 먼저 점검한다.
     ; 기존 설치 폴더가 있으면 정리 후 회수될 크기를 합산해 판정하고, 부족하면 기존 설치를 건드리지 않은 채 종료한다.
+    StrCpy $oprnDeferOldDirCleanup "0"
     Push $0
     Push $1
     Push $2
@@ -410,7 +438,12 @@
     ${DriveSpace} "$0" "/D=F /S=M" $1
     StrCpy $2 "$TEMP" 3
     ${DriveSpace} "$2" "/D=F /S=M" $3
-    !insertmacro OPRN_LOG "disk_free_mb_pre: inst($0)=$1 temp($2)=$3 existing_mb=$4"
+    ; 설치 드라이브 여유가 4,500 MB 이상이면 기존 .old-* 폴더 동기 삭제를 새 앱 부팅 후 백그라운드로 미룬다.
+    ${If} $1 != ""
+    ${AndIf} $1 >= 4500
+      StrCpy $oprnDeferOldDirCleanup "1"
+    ${EndIf}
+    !insertmacro OPRN_LOG "disk_free_mb_pre: inst($0)=$1 temp($2)=$3 existing_mb=$4 defer_cleanup=$oprnDeferOldDirCleanup"
     ${IfNot} ${Silent}
       ${If} $1 != ""
         IntOp $7 $1 + $4
@@ -477,6 +510,7 @@
   StrCpy $oprnCleanupIncomplete "0"
   StrCpy $oprnPurgeData "0"
   StrCpy $oprnBypassedOldUninstaller "0"
+  StrCpy $oprnDeferOldDirCleanup "0"
 
   ; 설치기 자체 복구 제거 모드: `OPRN.Studio-Setup.exe --uninstall` 또는 `/UNINSTALL`
   ; (완전 삭제: `--uninstall --purge` 또는 `/UNINSTALL --purge`)
@@ -601,7 +635,7 @@
 
     ${If} $R9 == "1"
     ${OrIf} $oprnBypassedOldUninstaller == "1"
-      !insertmacro OPRN_SET_BANNER_TEXT "이전 버전을 정리하고 있습니다..."
+      !insertmacro OPRN_SET_BANNER_TEXT "OPRN Studio v${VERSION} 업데이트 준비 중 (1/3)..."
       Push $R8
       ReadRegStr $R8 SHELL_CONTEXT "${INSTALL_REGISTRY_KEY}" InstallLocation
       ${If} $R8 != ""
@@ -610,7 +644,9 @@
       ${EndIf}
       ${If} $INSTDIR != ""
         !insertmacro OPRN_STAGE_AND_CLEAN_DIR "$INSTDIR"
-        !insertmacro OPRN_SWEEP_STAGED_OLD_DIRS "$INSTDIR"
+        ${If} $oprnDeferOldDirCleanup != "1"
+          !insertmacro OPRN_SWEEP_STAGED_OLD_DIRS "$INSTDIR"
+        ${EndIf}
       ${EndIf}
       Pop $R8
 
@@ -633,7 +669,7 @@
   ; (디스크 여유 공간 부족 여부는 파괴적 정리 전 `customCheckAppRunning` 에서 이미 검증했다.)
   ${If} "${_ALLOW_BYPASS}" == "1"
     !ifndef BUILD_UNINSTALLER
-      !insertmacro OPRN_SET_BANNER_TEXT "새 버전 파일 압축을 풀고 있습니다... (잠시만 기다려 주세요)"
+      !insertmacro OPRN_SET_BANNER_TEXT "OPRN Studio v${VERSION} 새 버전 파일 적용 중 (2/3)..."
       !insertmacro OPRN_LOG "phase: extract_app_package"
     !endif
   ${EndIf}
@@ -650,8 +686,10 @@
 !macroend
 
 !macro customInstall
-  !insertmacro OPRN_SET_BANNER_TEXT "설치를 마무리하고 있습니다..."
-  !insertmacro OPRN_SWEEP_STAGED_OLD_DIRS "$INSTDIR"
+  !insertmacro OPRN_SET_BANNER_TEXT "OPRN Studio v${VERSION} 설치 마무리 중 (3/3)..."
+  ${If} $oprnDeferOldDirCleanup != "1"
+    !insertmacro OPRN_SWEEP_STAGED_OLD_DIRS "$INSTDIR"
+  ${EndIf}
   !insertmacro OPRN_LOG "phase: install_complete"
 !macroend
 

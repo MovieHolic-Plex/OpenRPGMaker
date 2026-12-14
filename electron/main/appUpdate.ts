@@ -3,8 +3,9 @@
 // 공급자는 GitHub 릴리스다(공개 저장소). 패키지 안 app-update.yml(electron-builder publish 설정)이 주소를 갖는다.
 // 릴리스 워크플로가 latest.yml·latest-linux.yml·blockmap 을 올린 판부터 실제로 받는다 — 그 전 판은 확인이 404 로 끝나고 조용히 넘어간다.
 import { app, BrowserWindow, ipcMain, shell } from "electron";
-import { appendFileSync, existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { appendFileSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { readdir, rm, stat } from "node:fs/promises";
+import { basename, dirname, join } from "node:path";
 import { OPRN_CHANNELS } from "../shared/channels";
 import {
   APP_UPDATE_CHECK_TIMEOUT_MS,
@@ -14,45 +15,70 @@ import {
   appUpdateModeFor,
   appUpdateQuitAndInstallOptions,
   compareSemver,
+  isReleaseNoteHeading,
   isSafeReleaseDownloadUrl,
   portableDownloadUrl,
   releasesLatestPageUrl,
+  resolveValidReopenProjectDirs,
   restoreLaunchEnv,
   shouldRefreshPreparedUpdate,
   snapshotLaunchEnv,
   summarizeReleaseNotes,
   summarizeReleaseNotesRangeDetailed,
-  isReleaseNoteHeading,
-  type ReleaseFeedEntry,
-  type ReleaseNotesRangeSummary,
   type AppUpdateMode,
+  type AppUpdatePrefsPatch,
+  type AppUpdateReopenProjects,
   type AppUpdateState,
   type AppUpdateStatus,
   type AppUpdateWhatsNew,
+  type ReleaseFeedEntry,
+  type ReleaseNotesRangeSummary,
 } from "../shared/appUpdate";
 
 type Updater = typeof import("electron-updater").autoUpdater;
+type CancellationTokenCtor = typeof import("electron-updater").CancellationToken;
+type CancellationTokenInstance = InstanceType<CancellationTokenCtor>;
 
 interface StoredPrefs {
   enabled: boolean;
+  /** 새 버전 감지 시 백그라운드 자동 내려받기 여부(기본 true). false 면 알림만 띄우고 사용자가 원할 때 받는다. */
+  autoDownload: boolean;
+  /** 앱을 닫을 때 준비된 업데이트를 자동 설치할지 여부(기본 true). */
+  installOnQuit: boolean;
+  /** 상단 업데이트 칩 알림을 잠시 숨기는 만료 시각(epoch ms). */
+  snoozedUntil?: number | null;
   /** 받아 둔 판의 「바뀐 점」. 그 판으로 켜졌을 때 한 번 보이고 지운다. */
   pending?: AppUpdateWhatsNew;
+  /** 「지금 업데이트」 재시작 직전에 열려 있던 프로젝트 폴더 목록. 새 판 부팅 시 한 번 복원하고 지운다. */
+  reopenAfterUpdate?: AppUpdateReopenProjects;
+}
+
+export interface RegisterAppUpdateOptions {
+  /** 업데이트 재시작 후 다시 열 프로젝트 폴더 목록(포커스된 창 우선). */
+  readonly getOpenProjectDirs?: () => readonly string[];
 }
 
 let mode: AppUpdateMode = "off";
 let state: AppUpdateState = { kind: "idle" };
-let prefs: StoredPrefs = { enabled: true };
+let prefs: StoredPrefs = { enabled: true, autoDownload: true, installOnQuit: true, snoozedUntil: null };
 let whatsNew: AppUpdateWhatsNew | null = null;
 let updater: Updater | null = null;
+let CancellationTokenClass: CancellationTokenCtor | null = null;
 let attachPromise: Promise<void> | null = null;
 let firstCheckTimer: ReturnType<typeof setTimeout> | null = null;
 let timer: ReturnType<typeof setInterval> | null = null;
+let cleanupOldDirsTimer: ReturnType<typeof setTimeout> | null = null;
 let installing = false;
 let checkInFlight = false;
 let manualCheckInFlight = false;
 let manualDownloadOwned = false;
+let activeDownloadToken: CancellationTokenInstance | null = null;
+let activeDownloadCancelled = false;
+let lastProgressBroadcastAt = 0;
+let cachedCacheSizeBytes: number | null = null;
 let preparedFallbackOnCheckError: Extract<AppUpdateState, { readonly kind: "ready" | "available" }> | null = null;
 let readyRefreshInFlight: Promise<AppUpdateStatus> | null = null;
+let openProjectDirsProvider: (() => readonly string[]) | null = null;
 /** 켜질 때의 경로 환경 변수. 이 모듈은 main.ts 가 import 할 때 평가되므로 startApp 이 값을 쓰기 전이다. */
 const launchEnv = snapshotLaunchEnv(process.env);
 
@@ -72,7 +98,9 @@ function e2eNote(event: string, detail: Record<string, unknown> = {}): void {
 
 function readPrefs(): StoredPrefs {
   try {
-    if (!existsSync(prefsPath())) return { enabled: true };
+    if (!existsSync(prefsPath())) {
+      return { enabled: true, autoDownload: true, installOnQuit: true, snoozedUntil: null };
+    }
     const raw = JSON.parse(readFileSync(prefsPath(), "utf8")) as Partial<StoredPrefs>;
     const rawPending = raw.pending;
     const pending: AppUpdateWhatsNew | undefined =
@@ -92,9 +120,30 @@ function readPrefs(): StoredPrefs {
             lines: rawPending.lines.filter((line): line is string => typeof line === "string"),
           }
         : undefined;
-    return { enabled: raw.enabled !== false, ...(pending ? { pending } : {}) };
+    const rawReopen = raw.reopenAfterUpdate;
+    const reopenAfterUpdate: AppUpdateReopenProjects | undefined =
+      rawReopen && Array.isArray(rawReopen.dirs) && typeof rawReopen.savedAt === "number" && Number.isFinite(rawReopen.savedAt)
+        ? {
+            dirs: rawReopen.dirs.filter((d): d is string => typeof d === "string" && d.trim().length > 0),
+            savedAt: rawReopen.savedAt,
+            ...(typeof rawReopen.targetVersion === "string" && rawReopen.targetVersion.trim()
+              ? { targetVersion: rawReopen.targetVersion.trim() }
+              : {}),
+          }
+        : undefined;
+    const snoozedUntil = typeof raw.snoozedUntil === "number" && Number.isFinite(raw.snoozedUntil) && raw.snoozedUntil > Date.now()
+      ? raw.snoozedUntil
+      : null;
+    return {
+      enabled: raw.enabled !== false,
+      autoDownload: raw.autoDownload !== false,
+      installOnQuit: raw.installOnQuit !== false,
+      snoozedUntil,
+      ...(pending ? { pending } : {}),
+      ...(reopenAfterUpdate ? { reopenAfterUpdate } : {}),
+    };
   } catch {
-    return { enabled: true };
+    return { enabled: true, autoDownload: true, installOnQuit: true, snoozedUntil: null };
   }
 }
 
@@ -106,8 +155,125 @@ function writePrefs(): void {
   }
 }
 
+/**
+ * 업데이트 재시작 직전에 열려 있던 프로젝트 폴더 목록을 한 번 꺼내고 기록을 지운다.
+ * `main.ts` 의 `startApp` 초입(첫 창 생성 직전)에 호출되므로 `registerAppUpdate()` 전에도 독립 동작한다.
+ */
+export function takePendingUpdateReopenDirs(): string[] {
+  if (e2eLog()) return [];
+  const stored = readPrefs();
+  if (!stored.reopenAfterUpdate) return [];
+  const validDirs = resolveValidReopenProjectDirs(stored.reopenAfterUpdate)
+    .filter((dir) => existsSync(join(dir, "project.sqlite")));
+  delete stored.reopenAfterUpdate;
+  prefs = { ...prefs, ...stored };
+  delete prefs.reopenAfterUpdate;
+  writePrefs();
+  return validDirs;
+}
+
+/**
+ * 이번 부팅이 업데이트 직후라면 스플래시에 표시할 버전 문자열을 미리 본다(소비하지 않음).
+ */
+export function peekPendingUpdateSplashVersion(): string | null {
+  if (e2eLog()) return null;
+  const stored = readPrefs();
+  if (stored.pending?.version === app.getVersion()) return stored.pending.version;
+  if (stored.reopenAfterUpdate && resolveValidReopenProjectDirs(stored.reopenAfterUpdate).length > 0) {
+    return app.getVersion();
+  }
+  return null;
+}
+
+function resolveUpdaterCacheDir(): string | null {
+  const helper = (updater as unknown as { downloadedUpdateHelper?: { cacheDir?: unknown } } | null)?.downloadedUpdateHelper;
+  if (typeof helper?.cacheDir === "string" && helper.cacheDir) return helper.cacheDir;
+  if (process.platform === "win32" && process.env.LOCALAPPDATA) {
+    const candidate = join(process.env.LOCALAPPDATA, "oprn-updater");
+    if (existsSync(candidate)) return candidate;
+  }
+  return null;
+}
+
+async function computeDirSizeBytes(dir: string): Promise<number> {
+  let total = 0;
+  try {
+    const entries = await readdir(dir, { withFileTypes: true });
+    for (const entry of entries) {
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) {
+        total += await computeDirSizeBytes(full);
+      } else if (entry.isFile()) {
+        try {
+          total += (await stat(full)).size;
+        } catch {
+          // ignore
+        }
+      }
+    }
+  } catch {
+    return 0;
+  }
+  return total;
+}
+
+async function refreshCacheSizeAsync(): Promise<number | null> {
+  const dir = resolveUpdaterCacheDir();
+  if (!dir || !existsSync(dir)) {
+    cachedCacheSizeBytes = 0;
+    return 0;
+  }
+  const size = await computeDirSizeBytes(dir);
+  cachedCacheSizeBytes = size;
+  return size;
+}
+
+/**
+ * Windows NSIS 가 업데이트 속도를 높이기 위해 O(1) Rename 으로 미뤄 둔 `$INSTDIR.old-<tick>` 형제 폴더를
+ * 새 앱 부팅 뒤 백그라운드에서 조용히 정리한다.
+ */
+function scheduleCleanupStagedOldInstallDirs(): void {
+  if (process.platform !== "win32" || !app.isPackaged || e2eLog()) return;
+  if (cleanupOldDirsTimer) clearTimeout(cleanupOldDirsTimer);
+  cleanupOldDirsTimer = setTimeout(() => {
+    cleanupOldDirsTimer = null;
+    void (async () => {
+      try {
+        const installDir = dirname(process.execPath);
+        const parentDir = dirname(installDir);
+        const base = basename(installDir);
+        if (!base || parentDir === installDir) return;
+        const prefix = `${base}.old-`;
+        const entries = await readdir(parentDir, { withFileTypes: true });
+        for (const entry of entries) {
+          if (!entry.isDirectory()) continue;
+          if (!entry.name.startsWith(prefix)) continue;
+          const suffix = entry.name.slice(prefix.length);
+          if (!/^\d+$/.test(suffix)) continue;
+          const target = join(parentDir, entry.name);
+          await rm(target, { recursive: true, force: true }).catch(() => {});
+        }
+      } catch {
+        // 정리 실패는 치명적이지 않으므로 조용히 넘긴다.
+      }
+    })();
+  }, 12_000);
+}
+
 function status(): AppUpdateStatus {
-  return { mode, enabled: prefs.enabled, currentVersion: app.getVersion(), state };
+  const activeSnooze = typeof prefs.snoozedUntil === "number" && prefs.snoozedUntil > Date.now()
+    ? prefs.snoozedUntil
+    : null;
+  return {
+    mode,
+    enabled: prefs.enabled,
+    autoDownload: prefs.autoDownload,
+    installOnQuit: prefs.installOnQuit,
+    snoozedUntil: activeSnooze,
+    cacheSizeBytes: cachedCacheSizeBytes,
+    currentVersion: app.getVersion(),
+    state,
+  };
 }
 
 function setState(next: AppUpdateState): void {
@@ -116,6 +282,15 @@ function setState(next: AppUpdateState): void {
   for (const window of BrowserWindow.getAllWindows()) {
     if (!window.isDestroyed()) window.webContents.send(OPRN_CHANNELS.updateState, payload);
   }
+}
+
+function isCancellationError(error: unknown): boolean {
+  if (activeDownloadCancelled) return true;
+  if (error instanceof Error) {
+    if (error.name === "CancellationError") return true;
+    if (/cancelled/i.test(error.message)) return true;
+  }
+  return false;
 }
 
 function friendlyUpdateError(error: unknown): string {
@@ -364,15 +539,67 @@ function adoptWhatsNew(): void {
   }
 }
 
+function beginUpdaterDownload(meta: {
+  readonly version: string;
+  readonly releaseNotes?: readonly string[];
+  readonly versionCount?: number;
+  readonly omittedVersionCount?: number;
+  readonly moreThanFetched?: boolean;
+}): void {
+  if (!updater || mode !== "auto") return;
+  activeDownloadCancelled = false;
+  lastProgressBroadcastAt = 0;
+  const token = CancellationTokenClass ? new CancellationTokenClass() : undefined;
+  activeDownloadToken = token ?? null;
+  // 첫 download-progress 가 오기 전(blockmap 차등 계산)에는 percent 를 비워 「준비 중…」으로 알린다(0% 정체 방지).
+  setState({
+    kind: "downloading",
+    version: meta.version,
+    ...(meta.versionCount ? { versionCount: meta.versionCount } : {}),
+    ...(meta.omittedVersionCount ? { omittedVersionCount: meta.omittedVersionCount } : {}),
+    ...(meta.moreThanFetched ? { moreThanFetched: true as const } : {}),
+    ...(meta.releaseNotes && meta.releaseNotes.length > 0 ? { releaseNotes: meta.releaseNotes } : {}),
+  });
+  void updater.downloadUpdate(token).catch((error: unknown) => {
+    if (token && activeDownloadToken === token) activeDownloadToken = null;
+    if (token?.cancelled || isCancellationError(error)) {
+      activeDownloadCancelled = false;
+      const cur = state.kind === "downloading" && state.version === meta.version ? state : null;
+      setState({
+        kind: "available",
+        version: meta.version,
+        downloadUrl: releasesLatestPageUrl(),
+        canAutoDownload: true,
+        cancelled: true,
+        ...(cur?.versionCount ? { versionCount: cur.versionCount } : meta.versionCount ? { versionCount: meta.versionCount } : {}),
+        ...(cur?.omittedVersionCount ? { omittedVersionCount: cur.omittedVersionCount } : meta.omittedVersionCount ? { omittedVersionCount: meta.omittedVersionCount } : {}),
+        ...(cur?.moreThanFetched || meta.moreThanFetched ? { moreThanFetched: true as const } : {}),
+        ...(cur?.releaseNotes && cur.releaseNotes.length > 0
+          ? { releaseNotes: cur.releaseNotes }
+          : meta.releaseNotes && meta.releaseNotes.length > 0
+            ? { releaseNotes: meta.releaseNotes }
+            : {}),
+      });
+      return;
+    }
+    // 일반 오류는 autoUpdater "error" 이벤트 핸들러가 이미 처리한다.
+    console.warn("[update] 내려받기 실패:", error instanceof Error ? error.message : String(error));
+  });
+}
+
 async function attachUpdater(): Promise<void> {
   if (updater) return;
   if (attachPromise) return attachPromise;
   attachPromise = (async () => {
-    const { autoUpdater } = await import("electron-updater");
+    const mod = await import("electron-updater");
+    const { autoUpdater } = mod;
     updater = autoUpdater;
+    CancellationTokenClass = mod.CancellationToken ?? null;
     autoUpdater.logger = { info: () => {}, debug: () => {}, warn: (m: unknown) => console.warn("[update]", m), error: (m: unknown) => console.warn("[update]", m) };
-    autoUpdater.autoDownload = mode === "auto";
-    autoUpdater.autoInstallOnAppQuit = mode === "auto" && prefs.enabled;
+    // autoDownload 를 false 로 두고 update-available 에서 CancellationToken 으로 직접 제어한다.
+    // 그래야 취소·재개·알림 전용 모드를 모두 지원하면서도 e2e·자동 다운로드 계약이 동일하게 유지된다.
+    autoUpdater.autoDownload = false;
+    autoUpdater.autoInstallOnAppQuit = mode === "auto" && prefs.enabled && prefs.installOnQuit;
     autoUpdater.autoRunAppAfterInstall = true;
     autoUpdater.allowPrerelease = false;
     autoUpdater.allowDowngrade = false;
@@ -389,23 +616,43 @@ async function attachUpdater(): Promise<void> {
           ...(releaseNotes.length > 0 ? { releaseNotes } : {}),
         });
       } else {
-        manualDownloadOwned = manualCheckInFlight;
-        // 첫 download-progress 가 오기 전(blockmap 차등 계산)에는 percent 를 비워 「준비 중…」으로 알린다(0% 정체 방지).
-        setState({
-          kind: "downloading",
-          version: info.version,
-          ...(releaseNotes.length > 0 ? { releaseNotes } : {}),
-        });
+        const shouldAutoDownload = Boolean(e2eLog()) || prefs.autoDownload || manualCheckInFlight;
+        if (shouldAutoDownload) {
+          manualDownloadOwned = manualCheckInFlight;
+          beginUpdaterDownload({
+            version: info.version,
+            ...(releaseNotes.length > 0 ? { releaseNotes } : {}),
+          });
+        } else {
+          manualDownloadOwned = false;
+          setState({
+            kind: "available",
+            version: info.version,
+            downloadUrl: releasesLatestPageUrl(),
+            canAutoDownload: true,
+            ...(releaseNotes.length > 0 ? { releaseNotes } : {}),
+          });
+        }
       }
       hydrateReleaseNotes(info.version, releaseNotes);
     });
     autoUpdater.on("download-progress", (progress) => {
       if (state.kind !== "downloading") return;
       const percent = Math.max(0, Math.min(100, Math.round(progress.percent ?? 0)));
-      if (state.percent === percent) return;
+      const transferredBytes = typeof progress.transferred === "number" && Number.isFinite(progress.transferred) ? Math.max(0, Math.round(progress.transferred)) : undefined;
+      const totalBytes = typeof progress.total === "number" && Number.isFinite(progress.total) && progress.total > 0 ? Math.round(progress.total) : undefined;
+      const bytesPerSecond = typeof progress.bytesPerSecond === "number" && Number.isFinite(progress.bytesPerSecond) && progress.bytesPerSecond > 0
+        ? Math.round(progress.bytesPerSecond)
+        : undefined;
+      const now = Date.now();
+      if (state.percent === percent && now - lastProgressBroadcastAt < 350) return;
+      lastProgressBroadcastAt = now;
       setState({
         ...state,
         percent,
+        ...(transferredBytes !== undefined ? { transferredBytes } : {}),
+        ...(totalBytes !== undefined ? { totalBytes } : {}),
+        ...(bytesPerSecond !== undefined ? { bytesPerSecond } : {}),
       });
     });
     autoUpdater.on("update-not-available", () => {
@@ -419,6 +666,8 @@ async function attachUpdater(): Promise<void> {
       }
     });
     autoUpdater.on("update-downloaded", (info) => {
+      activeDownloadToken = null;
+      activeDownloadCancelled = false;
       manualDownloadOwned = false;
       const fromDownloaded = summarizeReleaseNotes(info.releaseNotes, RELEASE_NOTES_MAX_ITEMS);
       const prevDownloading = state.kind === "downloading" && state.version === info.version ? state : null;
@@ -444,6 +693,7 @@ async function attachUpdater(): Promise<void> {
         ...(releaseNotes.length > 0 ? { releaseNotes } : {}),
       });
       hydrateReleaseNotes(info.version, releaseNotes);
+      void refreshCacheSizeAsync();
       e2eNote("downloaded", { to: info.version });
       // e2e: install = 칩을 누른 것과 같다, quit = 칩을 안 누르고 앱을 끈 것과 같다(끌 때 설치).
       if (e2eLog()) {
@@ -452,6 +702,8 @@ async function attachUpdater(): Promise<void> {
       }
     });
     autoUpdater.on("error", (error) => {
+      if (isCancellationError(error)) return;
+      activeDownloadToken = null;
       console.warn("[update] 오류:", error instanceof Error ? error.message : String(error));
       const wasInstalling = installing;
       if (wasInstalling) installing = false;
@@ -476,6 +728,10 @@ async function attachUpdater(): Promise<void> {
 
 /** 사용자가 직접 「업데이트 확인」을 눌렀을 때 실행한다. 자동 업데이트 토글과 무관하게 동작한다. */
 export async function checkForAppUpdateNow(): Promise<AppUpdateStatus> {
+  if (prefs.snoozedUntil) {
+    prefs.snoozedUntil = null;
+    writePrefs();
+  }
   if (readyRefreshInFlight) {
     return readyRefreshInFlight;
   }
@@ -512,6 +768,101 @@ export async function checkForAppUpdateNow(): Promise<AppUpdateStatus> {
   }
   const previousAvailable = state.kind === "available" ? state : null;
   return runManualUpdaterCheck(previousAvailable);
+}
+
+/** 알림 전용 모드 또는 취소된 상태에서 사용자가 직접 인앱 내려받기를 시작한다. */
+export async function startAppUpdateDownload(): Promise<AppUpdateStatus> {
+  if (mode !== "auto" || installing) return status();
+  if (state.kind === "downloading" || state.kind === "ready") return status();
+  if (prefs.snoozedUntil) {
+    prefs.snoozedUntil = null;
+    writePrefs();
+  }
+  if (state.kind === "available" && state.canAutoDownload && updater) {
+    manualDownloadOwned = true;
+    beginUpdaterDownload({
+      version: state.version,
+      releaseNotes: state.releaseNotes,
+      versionCount: state.versionCount,
+      omittedVersionCount: state.omittedVersionCount,
+      moreThanFetched: state.moreThanFetched,
+    });
+    return status();
+  }
+  return checkForAppUpdateNow();
+}
+
+/** 진행 중인 다운로드를 즉시 취소하고 다시 받을 수 있는 대기 상태(`available`)로 되돌린다. */
+export function cancelAppUpdateDownload(): AppUpdateStatus {
+  if (state.kind !== "downloading") return status();
+  const prev = state;
+  activeDownloadCancelled = true;
+  manualDownloadOwned = false;
+  const token = activeDownloadToken;
+  activeDownloadToken = null;
+  if (token) {
+    try {
+      token.cancel();
+    } catch {
+      // 이미 취소됨
+    }
+  }
+  setState({
+    kind: "available",
+    version: prev.version,
+    downloadUrl: releasesLatestPageUrl(),
+    canAutoDownload: true,
+    cancelled: true,
+    ...(prev.versionCount ? { versionCount: prev.versionCount } : {}),
+    ...(prev.omittedVersionCount ? { omittedVersionCount: prev.omittedVersionCount } : {}),
+    ...(prev.moreThanFetched ? { moreThanFetched: true as const } : {}),
+    ...(prev.releaseNotes && prev.releaseNotes.length > 0 ? { releaseNotes: prev.releaseNotes } : {}),
+  });
+  return status();
+}
+
+/** 업데이터 캐시(임시 설치기·blockmap)를 비운다. 다운로드·설치 중에는 건너뛴다. */
+export async function clearUpdaterCache(): Promise<AppUpdateStatus> {
+  if (installing || state.kind === "downloading") return status();
+  const dir = resolveUpdaterCacheDir();
+  if (dir && existsSync(dir)) {
+    try {
+      for (const entry of readdirSync(dir)) {
+        // 진단 로그(install.log)는 유지하고 대용량 설치기·pending·blockmap 만 지운다.
+        if (entry === "install.log" || entry === "install.log.prev") continue;
+        rmSync(join(dir, entry), { recursive: true, force: true });
+      }
+    } catch (error) {
+      console.warn("[update] 캐시 정리 실패:", error);
+    }
+  }
+  await refreshCacheSizeAsync();
+  if (state.kind === "ready") {
+    delete prefs.pending;
+    writePrefs();
+    setState({ kind: "idle" });
+  } else {
+    setState(state);
+  }
+  return status();
+}
+
+function applyPrefsPatch(patch: AppUpdatePrefsPatch): AppUpdateStatus {
+  if (typeof patch.enabled === "boolean") prefs.enabled = patch.enabled;
+  if (typeof patch.autoDownload === "boolean") prefs.autoDownload = patch.autoDownload;
+  if (typeof patch.installOnQuit === "boolean") prefs.installOnQuit = patch.installOnQuit;
+  if (patch.snoozedUntil === null) {
+    prefs.snoozedUntil = null;
+  } else if (typeof patch.snoozedUntil === "number" && Number.isFinite(patch.snoozedUntil) && patch.snoozedUntil > Date.now()) {
+    prefs.snoozedUntil = Math.round(patch.snoozedUntil);
+  }
+  writePrefs();
+  if (updater) {
+    updater.autoInstallOnAppQuit = mode === "auto" && prefs.enabled && prefs.installOnQuit;
+  }
+  schedule();
+  setState(state);
+  return status();
 }
 
 async function runManualUpdaterCheck(
@@ -576,6 +927,18 @@ export function installAppUpdate(): boolean {
   if (!updater || state.kind !== "ready" || installing) return false;
   const activeUpdater = updater;
   installing = true;
+  // 업데이트 재시작 후 작업 중이던 프로젝트(들)를 자동으로 다시 열 수 있게 기록한다.
+  if (!e2eLog()) {
+    const openDirs = (openProjectDirsProvider?.() ?? []).filter((dir) => typeof dir === "string" && dir.trim().length > 0);
+    if (openDirs.length > 0) {
+      prefs.reopenAfterUpdate = {
+        dirs: [...new Set(openDirs)],
+        savedAt: Date.now(),
+        targetVersion: state.version,
+      };
+      writePrefs();
+    }
+  }
   // 새 판은 이 실행의 process.env 를 물려받는다 — 이 실행이 쓴 워커·렌더러 경로를 떼야 새 판이 자기 경로를 찾는다.
   restoreLaunchEnv(process.env, launchEnv);
   e2eNote("install");
@@ -604,10 +967,12 @@ export function isInstallingAppUpdate(): boolean {
   return installing;
 }
 
-export function registerAppUpdate(): void {
+export function registerAppUpdate(options: RegisterAppUpdateOptions = {}): void {
+  openProjectDirsProvider = options.getOpenProjectDirs ?? null;
   mode = appUpdateModeFor({ platform: process.platform, isPackaged: app.isPackaged, env: process.env });
   prefs = readPrefs();
   adoptWhatsNew();
+  scheduleCleanupStagedOldInstallDirs();
   // registerAppUpdate 는 startApp 이 워커·렌더러 경로를 정한 뒤에 불린다. e2e 는 새 판이 옛 판 경로를 물려받지 않았는지 본다.
   e2eNote("start", {
     mode,
@@ -616,8 +981,13 @@ export function registerAppUpdate(): void {
     resolved: { rendererDir: process.env.OPRN_RENDERER_DIR ?? null, workerBin: process.env.OPRN_OH_MY_PI_WORKER_BIN ?? null },
   });
 
-  ipcMain.handle(OPRN_CHANNELS.updateStatus, () => status());
+  ipcMain.handle(OPRN_CHANNELS.updateStatus, async () => {
+    await refreshCacheSizeAsync();
+    return status();
+  });
   ipcMain.handle(OPRN_CHANNELS.updateCheck, () => checkForAppUpdateNow());
+  ipcMain.handle(OPRN_CHANNELS.updateDownload, () => startAppUpdateDownload());
+  ipcMain.handle(OPRN_CHANNELS.updateCancel, () => cancelAppUpdateDownload());
   ipcMain.handle(OPRN_CHANNELS.updateInstall, () => installAppUpdate());
   ipcMain.handle(OPRN_CHANNELS.updateOpenDownload, () => {
     if (state.kind === "available" && isSafeReleaseDownloadUrl(state.downloadUrl)) {
@@ -630,16 +1000,19 @@ export function registerAppUpdate(): void {
     return taken;
   });
   ipcMain.handle(OPRN_CHANNELS.updateSetEnabled, (_event, enabled: unknown) => {
-    prefs.enabled = enabled === true;
-    writePrefs();
-    if (updater) updater.autoInstallOnAppQuit = mode === "auto" && prefs.enabled;
-    schedule();
-    setState(state);
-    return status();
+    return applyPrefsPatch({ enabled: enabled === true });
   });
+  ipcMain.handle(OPRN_CHANNELS.updateSetPrefs, (_event, rawPatch: unknown) => {
+    const patch = (rawPatch && typeof rawPatch === "object" ? rawPatch : {}) as AppUpdatePrefsPatch;
+    return applyPrefsPatch(patch);
+  });
+  ipcMain.handle(OPRN_CHANNELS.updateClearCache, () => clearUpdaterCache());
 
   if (mode === "off") return;
-  void attachUpdater().then(schedule, (error) => {
+  void attachUpdater().then(() => {
+    void refreshCacheSizeAsync();
+    schedule();
+  }, (error) => {
     console.warn("[update] 업데이트 모듈을 읽지 못했습니다:", error);
   });
 }
