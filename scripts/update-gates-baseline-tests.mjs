@@ -6,7 +6,11 @@
 // 러너째 죽은 샤드가 있으면 그 파일들의 실패 여부를 알 수 없으므로 쓰지 않고 멈춘다.
 //
 // 사용:
-//   node scripts/update-gates-baseline-tests.mjs <ci-full runId> [--from <dir>] [--out <path>] [--repo <owner/name>]
+//   node scripts/update-gates-baseline-tests.mjs <ci-full runId> [--fill <다른 ci-full runId>] [--allow-missing <파일,…>] [--from <dir>] [--out <path>] [--repo <owner/name>]
+//
+//   --allow-missing: 어느 판에서도 워커가 뜨지 못해 리포트에 남지 않는 파일(예: 2026-12-14 jsdom 패키지가 없어 «Failed to start forks
+//   worker» 로 뜨지 못하는 `@vitest-environment jsdom` 파일 4개). 이름으로 준 파일만 덮임 검사에서 빼고 testFiles 에는 남긴다
+//   (실패로 적지 않는다 — 돌지 않은 파일은 통과도 실패도 알 수 없다). note 에 남는다.
 //
 // 규칙:
 //   - failedFiles = 모든 샤드의 실패 파일 합집합 − 그 판에서 단독 재실행으로 통과한 파일(flakeRetries).
@@ -25,11 +29,12 @@ const option = (name) => {
   const index = args.indexOf(name);
   return index >= 0 ? args[index + 1] : null;
 };
-const optionNames = new Set(["--from", "--out", "--repo", "--fill"]);
+const optionNames = new Set(["--from", "--out", "--repo", "--fill", "--allow-missing"]);
 const runId = args.find((arg, index) => !arg.startsWith("--") && !optionNames.has(args[index - 1]));
 const fillRunId = option("--fill");
+const allowMissing = new Set((option("--allow-missing") ?? "").split(",").map((file) => file.trim()).filter(Boolean));
 if (!runId || !/^\d+$/u.test(runId) || (fillRunId != null && !/^\d+$/u.test(fillRunId))) {
-  console.error("사용: node scripts/update-gates-baseline-tests.mjs <ci-full runId> [--fill <다른 ci-full runId>] [--from <dir>] [--out <path>] [--repo <owner/name>]");
+  console.error("사용: node scripts/update-gates-baseline-tests.mjs <ci-full runId> [--fill <다른 ci-full runId>] [--allow-missing <파일,…>] [--from <dir>] [--out <path>] [--repo <owner/name>]");
   process.exit(2);
 }
 const outPath = resolve(option("--out") ?? ".omo/gates-baseline.json");
@@ -68,7 +73,13 @@ const fill = fillRunId ? loadRun(fillRunId) : null;
 const filledFrom = new Set();
 if (fill) for (const file of filesOf(fill.reports)) if (!ran.has(file) && expectedFiles.includes(file)) filledFrom.add(file);
 const covered = new Set([...ran, ...filledFrom]);
-const missing = expectedFiles.filter((file) => !covered.has(file));
+const stale = [...allowMissing].filter((file) => !expectedFiles.includes(file) || covered.has(file));
+if (stale.length > 0) {
+  console.error(`--allow-missing 에 준 파일이 그 커밋에 없거나 이미 리포트에 있다 — 빼라: ${stale.join(", ")}`);
+  process.exit(1);
+}
+const missing = expectedFiles.filter((file) => !covered.has(file) && !allowMissing.has(file));
+for (const file of allowMissing) covered.add(file);
 if (missing.length > 0) {
   console.error(`run ${runId}${fill ? ` + ${fillRunId}` : ""}: 샤드 리포트가 시험 파일 ${missing.length}개를 덮지 못한다(러너째 죽은 샤드?) — 기준선을 쓰지 않는다. --fill <다른 ci-full> 로 채울 수 있다.`);
   console.error(missing.slice(0, 20).join("\n"));
@@ -96,7 +107,7 @@ const tests = {
   testFiles: [...covered].sort(),
   unhandledErrors: reports.some((report) => report.tests?.unhandledErrors === true),
   failedFileTags,
-  note: `ci-full ${runId} (${commit.slice(0, 10)}) 샤드 리포트 ${primary.shards}개${fill ? ` + ci-full ${fillRunId} 에서 빠진 파일 ${filledFrom.size}개` : ""}로 갱신 — scripts/update-gates-baseline-tests.mjs`,
+  note: `ci-full ${runId} (${commit.slice(0, 10)}) 샤드 리포트 ${primary.shards}개${fill ? ` + ci-full ${fillRunId} 에서 빠진 파일 ${filledFrom.size}개` : ""}로 갱신${allowMissing.size ? ` (리포트 없이 둔 파일 ${allowMissing.size}개: ${[...allowMissing].sort().join(", ")})` : ""} — scripts/update-gates-baseline-tests.mjs`,
 };
 const next = { ...previous, ranAt: new Date().toISOString(), tests, gitHead: commit };
 writeFileSync(outPath, `${JSON.stringify(next, null, 2)}\n`, "utf8");
