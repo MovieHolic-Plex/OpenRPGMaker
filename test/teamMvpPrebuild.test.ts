@@ -5,7 +5,7 @@ import { createBlankProject } from "@/project/defaults";
 import { runTool } from "@/editor/tools/toolRunner";
 import { projectLint } from "@/project/lint/projectLint";
 import { isPassableLanding } from "@/project/collision";
-import { prebuildMvpWorld, dungeonTypeFor } from "@/ai/piAgent/teamMvpPrebuild";
+import { prebuildMvpWorld, dungeonTypeFor, explicitNonBeodeulTileset } from "@/ai/piAgent/teamMvpPrebuild";
 import { checkTeamMvp, mvpBuilderProblems } from "@/ai/piAgent/teamMvp";
 import { MVP_REACHED_SWITCH } from "@/project/gameBlueprint";
 import type { Project } from "@/project/types";
@@ -58,6 +58,33 @@ describe("prebuildMvpWorld", () => {
     expect(dungeonTypeFor("dungeon", "깊은 숲")).toBe("forest");
     expect(dungeonTypeFor("dungeon", "마물의 동굴")).toBe("cave");
     expect(dungeonTypeFor("field", "들판")).toBe("forest");
+  });
+
+  it("skips Beodeul prebuilding when an explicit non-Beodeul tileset (e.g. sky_island) is requested and reports actual post-prebuild map dimensions & gates", () => {
+    expect(explicitNonBeodeulTileset("타일셋: sky_island (이 공용 번들 타일셋으로 맵을 깐다)")).toBe("sky_island");
+    expect(explicitNonBeodeulTileset("oprn-sky 비공정")).toBe("sky_island");
+    expect(explicitNonBeodeulTileset("강변 마을과 깊은 숲")).toBeUndefined();
+
+    const skipped = prebuildMvpWorld(skeleton(), [
+      { mapId: "map_blank_start", role: "interior", label: "비공정 지하 감옥" },
+      { mapId: "map_forest", role: "field", label: "상부 갑판" },
+    ], { requestText: "타일셋: sky_island\n무대: 구름바다 비공정" });
+    expect(skipped.built).toEqual([]);
+    expect(skipped.skipped.map((s) => s.mapId)).toEqual(["map_blank_start", "map_forest"]);
+    expect(skipped.skipped.every((s) => s.why.includes("sky_island"))).toBe(true);
+    expect(skipped.maps.every((m) => !m.prebuilt)).toBe(true);
+
+    const built = prebuildMvpWorld(skeleton(), [{ mapId: "map_forest", role: "interior", label: "할머니 집 부엌" }]);
+    const summary = built.maps.find((m) => m.mapId === "map_forest")!;
+    const room = built.project.maps.map_forest!;
+    expect(summary).toMatchObject({ mapId: "map_forest", width: room.width, height: room.height, tilesetId: "atlas_biome_interior", prebuilt: true });
+    expect(summary.gates.length).toBeGreaterThan(0);
+    for (const gate of summary.gates) {
+      expect(gate.x).toBeGreaterThanOrEqual(0);
+      expect(gate.x).toBeLessThan(room.width);
+      expect(gate.y).toBeGreaterThanOrEqual(0);
+      expect(gate.y).toBeLessThan(room.height);
+    }
   });
 });
 

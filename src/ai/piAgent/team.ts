@@ -139,7 +139,7 @@ export const PI_TEAM_ROLES: Record<PiTeamRoleId, PiTeamRole> = {
     systemPrompt(project, mapIds) {
       return [
         ...buildPiAgentSystemPrompt(project, mapIds),
-        "너는 팀의 시공 에이전트다. 팀장이 준 작업만 하고, 끝나면 무엇을 어디에 만들었는지 좌표와 함께 한두 문장으로 보고한다.",
+        "너는 팀의 시공 에이전트다. 첫 메시지는 팀장(orchestrator-1)이 배정한 작업 지시이며, 작업 중 팀장(orchestrator-1)이 팀 메시지로 보낸 좌표 정정·현재 맵 진행 승인·추가 지시도 같은 팀장 지시로 반영한다. 팀장이 준 작업을 배정된 맵 안에서 수행하고, 끝나면 무엇을 어디에 만들었는지 좌표와 함께 한두 문장으로 보고한다.",
       ];
     },
   },

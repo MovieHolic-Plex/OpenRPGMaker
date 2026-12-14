@@ -9,6 +9,7 @@ import { createBlankProject } from "@/project/defaults";
 import type { Project } from "@/project/types";
 import { buildWelcomeFreeTextPrompt } from "@/editor/welcomeGenrePresets";
 import { runPiTeam, teamTimeoutLeftMs, type RunPiTeamOptions } from "../scripts/lib/piTeamRuntime";
+import { teamCommunicationPrompt } from "../scripts/lib/piTeamMessaging";
 
 function seeded(): Project {
   const ctx = { project: createBlankProject() };
@@ -190,6 +191,44 @@ describe("첫 MVP 팀장의 세계 뼈대", () => {
       return doneWith(child.project);
     } });
     expect(names).not.toContain("build_world");
+  });
+
+  it("build_world 는 프리빌드 뒤 실제 크기·타일셋·문 좌표를 actualMaps 로 돌려주고, 0키 변경 철수 시 1회 재배정을 허용하며 실제 변경 뒤에는 재차 배정을 막는다", async () => {
+    let worldReply: Record<string, unknown> = {};
+    const reassignErrors: string[] = [];
+    let townRuns = 0;
+    let workerPrompt = "";
+    await runPiTeam({ ...request(seeded()), task: buildWelcomeFreeTextPrompt("용사가 마을에서 출발해 동굴의 마물을 물리치는 모험 게임을 만들어 줘.") }, { runAgent: async (child, options) => {
+      if (options.extraTools?.some((t) => t.name === "assign_map_agent")) {
+        worldReply = await callTool(options.extraTools, "build_world", { plan });
+        await callTool(options.extraTools, "assign_map_agent", { mapId: "map_town", task: "1차 배정" });
+        await callTool(options.extraTools, "wait_agents", {});
+        // 1차 배정이 0키 변경으로 끝났으면 복구용 1회 재배정을 허용한다.
+        await callTool(options.extraTools, "assign_map_agent", { mapId: "map_town", task: "실제 좌표로 복구 배정" });
+        await callTool(options.extraTools, "wait_agents", {});
+        // 2차 배정이 실제 변경을 남겼으면 finish 전 추가 배정은 막는다.
+        await callTool(options.extraTools, "assign_map_agent", { mapId: "map_town", task: "불필요한 3차 보강" })
+          .catch((error: Error) => { reassignErrors.push(error.message); return {}; });
+      } else {
+        workerPrompt = (child.systemPrompt ?? []).join("\n");
+        townRuns += 1;
+        if (townRuns === 1) return doneWith(child.project, []);
+        return doneWith(built(child.project, "map_town", "복구된 마을"), ["maps.map_town"]);
+      }
+      return doneWith(child.project);
+    } });
+    const actualMaps = worldReply.actualMaps as { mapId: string; width: number; height: number; prebuilt: boolean }[];
+    expect(Array.isArray(actualMaps)).toBe(true);
+    const townActual = actualMaps.find((m) => m.mapId === "map_town")!;
+    expect(townActual.prebuilt).toBe(true);
+    expect(townActual.width).toBeGreaterThanOrEqual(36);
+    expect(worldReply.buildWorld).toBeUndefined();
+    expect(townRuns).toBe(2);
+    expect(reassignErrors).toHaveLength(1);
+    expect(reassignErrors[0]).toContain("이미 끝났다");
+    expect(workerPrompt).toContain("팀장(orchestrator-1)이 메시지로 보낸 좌표 정정");
+    expect(teamCommunicationPrompt("builder-1")).toContain("팀장(orchestrator-1)이 메시지로 보낸 좌표 정정");
+    expect(teamCommunicationPrompt("orchestrator-1")).toContain("사용자 지시·권한을 변경하지 않는다");
   });
 });
 
