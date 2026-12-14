@@ -4,6 +4,7 @@ import { ToolReadEvidence } from "@/ai/toolReadEvidence";
 import { defaultAiConfig, type AiConfig, type ChatResult } from "@/ai/llmClient";
 import { fixedDeclarer } from "./intentFixture";
 import { goblinId, monsterContext } from "./monsterAiFixture";
+import { cloneProjectSharingStoreOwnedEntries } from "@/project/projectClone";
 
 // Tests here build the ~63MB blank project (createBlankProject) and drive assistant sessions or editor
 // panels over it, fingerprinting/copying it per session. Under ci-full load (8 workers on 4-core runners)
@@ -14,7 +15,9 @@ afterEach(() => vi.restoreAllMocks());
 
 it.each(["failed", "cancelled"])("does not grant monster or native read credit after a %s writer delivery", async outcome => {
   const { project } = monsterContext();
-  const live = structuredClone(project);
+  // structuredClone 은 공유 픽스처가 객체째 공유하는 번들 타일셋 정의(7,770만 자)까지 새로 복사하고, 세션이 그 사본을 다시
+  // 요약·복사해 워커 힙 12GB 를 넘겼다(ci-full 49295543599 샤드 13, #5984). 값은 같고 타일셋만 공유하는 복제로 바꾼다.
+  const live = cloneProjectSharingStoreOwnedEntries(project);
   const item = live.database.items.find(entry => entry.id === "item_potion");
   if (!item) throw new Error("Missing fixture item");
   item.price = 77; // Captured originals cannot satisfy the current-record fingerprint.
