@@ -456,9 +456,9 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
     b.paintRounded({ x: 9, y: 8, w: W - 18, h: H - 17 }, "stone", 3);
     const placedHall = b.placeBuildingChoice(["wz-bgen-astronomy-great-hall"], cx - 8, 2, 15, "stone");
     if (!placedHall) {
-      b.placeBuilding("wz-v2-bld-great-hall", cx - 4, 2, 13, "stone");
-      b.placeBuilding("wz-v2-bld-clocktower", 10, 4, 15, "stone");
-      b.placeBuilding("wz-v2-bld-astronomy-tower", W - 15, 4, 15, "stone");
+      b.placeBuilding("wz-bgen-diagon-spellbook-arcade", cx - 4, 2, 13, "stone");
+      b.placeBuilding("wz-ogv2-bld-owl-post-tower", 10, 4, 15, "stone");
+      b.placeBuilding("wz-bgen-herbology-glass-cloister", W - 15, 4, 15, "stone");
     }
     b.placeBuildingChoice(["wz-bgen-owlery-dorm-skybridge", "wz-v2-bld-greenhouse"], 8, cy + 2, cy, "stone");
     b.placeBuilding("wz-ogv2-bld-owl-post-tower", W - 15, cy + 3, cy, "stone");
@@ -512,7 +512,7 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
     b.roadLine(0, cy, W - 1, cy, 2, "stone");
     b.paintRounded({ x: 9, y: 7, w: pitchW + 2, h: pitchH + 2 }, "stone", 4);
     b.paintRounded({ x: 10, y: 8, w: pitchW, h: pitchH }, "turf", 4);
-    b.placeBuilding("wz-v2-bld-clocktower", 3, 3, cy, "stone");
+    b.placeBuilding("wz-ogv2-bld-owl-post-tower", 3, 3, cy, "stone");
     b.placeBuilding("wz-v2-bld-hagrid-hut", W - 8, 4, cy, "stone");
     b.placeProp("wz-v2-qd-tower-crimson", 11, 4, ["grass", "stone", "turf"], 0);
     b.placeProp("wz-v2-qd-tower-emerald", W - 14, 4, ["grass", "stone", "turf"], 0);
@@ -542,8 +542,8 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
     b.reserve({ x: lakeX - 1, y: cy - 1, w: 6, h: 3 });
     b.paintRounded({ x: cx - 1, y: 8, w: W - cx - 4, h: 10 }, "stone", 3);
     b.placeBuildingChoice(["wz-bgen-potions-boathouse-terrace", "wz-v2-bld-boathouse"], cx + 2, 3, 14, "stone");
-    b.placeBuilding("wz-v2-bld-astronomy-tower", W - 12, 4, 15, "stone");
-    b.placeBuildingChoice(["wz-bgen-diagon-spellbook-arcade", "wz-v2-bld-great-hall"], cx + 2, cy + 2, cy, "stone");
+    b.placeBuilding("wz-ogv2-bld-owl-post-tower", W - 12, 4, 15, "stone");
+    b.placeBuildingChoice(["wz-bgen-diagon-spellbook-arcade", "wz-bgen-astronomy-great-hall"], cx + 2, cy + 2, cy, "stone");
     b.placeBuilding("wz-v2-bld-hagrid-hut", 3, 5, cy, "stone");
     b.placeProp("wz-v2-prop-magic-boat", lakeX, 7, ["water"], 0);
     b.placeProp("wz-v2-prop-magic-boat", lakeX + 1, cy + 6, ["water"], 0);
@@ -577,7 +577,7 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
     b.placeBuildingChoice(["wz-bgen-herbology-glass-cloister", "wz-v2-bld-greenhouse"], 8, 2, 13, "stone");
     b.placeBuilding("wz-v2-bld-greenhouse", cx + 3, 4, 13, "stone");
     b.placeBuilding("wz-ogv2-bld-apothecary-magic", W - 14, 4, 14, "stone");
-    b.placeBuildingChoice(["wz-bgen-diagon-spellbook-arcade", "wz-v2-bld-clocktower"], 9, cy + 2, cy, "stone");
+    b.placeBuildingChoice(["wz-bgen-diagon-spellbook-arcade", "wz-ogv2-bld-owl-post-tower"], 9, cy + 2, cy, "stone");
     b.placeBuilding("wz-v2-bld-tome-scroll-shop", W - 15, cy + 3, cy, "stone");
     b.placeProp("wz-v4-nat-courtyard-hedge", 10, 12, ["stone"], 0);
     b.placeProp("wz-v4-nat-courtyard-hedge", cx + 3, 12, ["stone"], 0);

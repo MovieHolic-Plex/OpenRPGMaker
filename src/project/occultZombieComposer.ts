@@ -699,7 +699,7 @@ function composeQuarantineDistrict(pal: OccultZombiePalette, W: number, H: numbe
   const villa1X = neX + alleySplitW + 4;
   const villa1Y = neY + 1 + jitter;
   if (!placedNeCompound) {
-    st.stampKit("oz-bld-looted-mart", martX, martY + 1, { asBuilding: true });
+    st.stampKit("oz-f18-bld-shuttered-convenience", martX, martY + 1, { asBuilding: true });
     st.stampKit("oz-bld-old-redbrick-villa", villa1X, villa1Y, { asBuilding: true });
   }
 
@@ -723,8 +723,8 @@ function composeQuarantineDistrict(pal: OccultZombiePalette, W: number, H: numbe
     ? ["oz-bgen-barricaded-high-school", "oz-bgen-civil-defense-bunker"]
     : ["oz-bgen-sealed-police-precinct", "oz-bgen-civil-defense-bunker"];
   if (!st.stampBuildingChoice(seChoices, milX + 1, milY)) {
-    st.stampKit("oz-bld-military-checkpoint", milX, milY, { asBuilding: true });
-    st.stampKit("oz-bld-decon-medical-tent", tentX, tentY, { asBuilding: true });
+    st.stampKit("oz-f18-bld-barricaded-police-box", milX, milY, { asBuilding: true });
+    st.stampKit("oz-f18-bld-fire-rescue-station", tentX, tentY, { asBuilding: true });
   }
 
   const mustReach: OccultZombieCell[] = [

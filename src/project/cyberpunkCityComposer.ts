@@ -171,7 +171,6 @@ const UNIQUE_HERO_BUILDINGS = new Set<string>([
   "cp-v1-bld-33",
   "cp-v1-bld-34",
   "cp-v1-bld-38",
-  "cp-v1-bld-41",
 ]);
 
 function canonMask8(m: number): number {
@@ -1607,7 +1606,7 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
       [1, 0],
     );
 
-    b.placeProp("cp-v1-bld-holo-obelisk-tower", cx - 5, t1Y + 2, ["turf", "plaza", "pavement"], 0);
+    b.placeProp("cp-ogv2-prop-holo-ad-totem-cyan", cx - 4, t1Y + 4, ["turf", "plaza", "pavement"], 0);
     b.placeProp("cp-v1-prop-holo-koi-fountain", cx + 2, t1Y + 4, ["turf", "plaza", "pavement"], 0);
     b.placeOverheadArch("cp-v1-prop-skybridge-gantry", cx - 3, t2Y + 2);
     b.placeOverheadSpan("cp-v1-over-holo-ribbon-4w", cx - 2, s1WalkY - 1, ["plaza", "pavement"]);
