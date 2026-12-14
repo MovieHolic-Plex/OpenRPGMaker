@@ -1923,10 +1923,6 @@
       "bd-v8-out-covered-merchant-wagon": {
         "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
       },
-      "bd-obj-awning-booth": {
-        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → bd-market2-bakery-3x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
-        "replacedBy": "bd-market2-bakery-3x3"
-      },
       "bd-pick-desert-oasis-stall": {
         "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → bd-market2-produce-3x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
         "replacedBy": "bd-market2-produce-3x3"

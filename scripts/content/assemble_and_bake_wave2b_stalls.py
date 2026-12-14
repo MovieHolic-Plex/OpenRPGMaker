@@ -336,7 +336,6 @@ WORLD_CONFIGS: list[dict[str, Any]] = [
             },
         ]),
         "retire": {
-            "bd-obj-awning-booth": "bd-market2-bakery-3x3",
             "bd-pick-desert-oasis-stall": "bd-market2-produce-3x3",
             "bd-pick-swamp-stilt-stall": "bd-market2-produce-3x3",
             "bd-pick-walled-market-cloth-stall": "bd-market2-flower-produce-4x3",
@@ -809,7 +808,6 @@ def bake_all() -> None:
                 "height": h,
                 "tileSize": T,
                 "rows": rows,
-                "parts": [{"id": "door", "kind": "entrance", **door, "note": "출입구"}],
                 "learnedFrom": "db-authored",
                 "ai": {
                     "description": f"{c['desc']} — 3/4 관문 미통과 — 오너 면제({WAIVER_BATCH_ID}).",
