@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.650.1 — 2026-12-14
+
+### 주요 변경
+
+- **ai** — resolve team authority inversion, themed-tileset prebuild mismatch, and no-op reassignment deadlock (#5999) (`6c62a6c`)
+
+### 수정
+
+- **ai** — resolve team authority inversion, themed-tileset prebuild mismatch, and no-op reassignment deadlock (#5999) (`6c62a6c`)
+
 ## 0.650.0 — 2026-12-14
 
 ### 주요 변경
