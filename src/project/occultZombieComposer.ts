@@ -691,7 +691,7 @@ function composeQuarantineDistrict(pal: OccultZombiePalette, W: number, H: numbe
   // --- Stamp Major Landmarks & Buildings (building-gen modular compounds first, compact fallbacks) ---
   const hospX = nwX + 2 + jitter;
   const hospY = nwY + 1;
-  st.stampBuildingChoice(["oz-bgen-quarantine-trauma-hospital", "oz-bld-abandoned-hospital"], hospX, hospY);
+  st.stampBuildingChoice(["oz-bgen-quarantine-trauma-hospital"], hospX, hospY);
 
   const martX = neX + 1;
   const martY = neY + 1;

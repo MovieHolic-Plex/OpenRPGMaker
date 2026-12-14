@@ -1,0 +1,18 @@
+{
+  "cells": {
+    "fm-bus2-shelter:0,0": 5654,
+    "fm-bus2-shelter:0,1": 5658,
+    "fm-bus2-shelter:0,2": 5662,
+    "fm-bus2-shelter:1,0": 5655,
+    "fm-bus2-shelter:1,1": 5659,
+    "fm-bus2-shelter:1,2": 5663,
+    "fm-bus2-shelter:2,0": 5656,
+    "fm-bus2-shelter:2,1": 5660,
+    "fm-bus2-shelter:2,2": 5664,
+    "fm-bus2-shelter:3,0": 5657,
+    "fm-bus2-shelter:3,1": 5661,
+    "fm-bus2-shelter:3,2": 5665
+  },
+  "kitId": "fm-bus2-shelter",
+  "world": "farm_valley"
+}

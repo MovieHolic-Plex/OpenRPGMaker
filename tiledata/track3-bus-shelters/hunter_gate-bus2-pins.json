@@ -1,0 +1,18 @@
+{
+  "cells": {
+    "hg-bus2-shelter:0,0": 6314,
+    "hg-bus2-shelter:0,1": 6318,
+    "hg-bus2-shelter:0,2": 6322,
+    "hg-bus2-shelter:1,0": 6315,
+    "hg-bus2-shelter:1,1": 6319,
+    "hg-bus2-shelter:1,2": 6323,
+    "hg-bus2-shelter:2,0": 6316,
+    "hg-bus2-shelter:2,1": 6320,
+    "hg-bus2-shelter:2,2": 6324,
+    "hg-bus2-shelter:3,0": 6317,
+    "hg-bus2-shelter:3,1": 6321,
+    "hg-bus2-shelter:3,2": 6325
+  },
+  "kitId": "hg-bus2-shelter",
+  "world": "hunter_gate"
+}

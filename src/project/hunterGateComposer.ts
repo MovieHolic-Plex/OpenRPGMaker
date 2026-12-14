@@ -536,11 +536,11 @@ function composeRedGateOutbreak(
   };
   const preferArcade = seed !== 1 && rng() < 0.5;
   const guildHallCands = preferArcade
-    ? ["hg-bgen-artifact-auction-arcade", "hg-bgen-raid-guild-canopy-hall", "hg-bld-top-guild-tower"]
-    : ["hg-bgen-raid-guild-canopy-hall", "hg-bgen-artifact-auction-arcade", "hg-bld-top-guild-tower"];
+    ? ["hg-bgen-artifact-auction-arcade", "hg-bgen-raid-guild-canopy-hall"]
+    : ["hg-bgen-raid-guild-canopy-hall", "hg-bgen-artifact-auction-arcade"];
   const skylineGroups: readonly (readonly string[])[] = [
     ["hg-bgen-manacore-skybridge-labs", "hg-bld-awakening-clinic"],
-    ["hg-bgen-awakener-association-hq", "hg-bld-hunter-assoc-hq"],
+    ["hg-bgen-awakener-association-hq"],
     guildHallCands,
   ];
   const skylineRot = seed === 1 ? 0 : Math.floor(rng() * 3);

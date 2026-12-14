@@ -1978,6 +1978,22 @@
       "bd-pick-wizard-tower-wizard-tower": {
         "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by bd-bgen-m100-mage-spire-tower (2026-12-14)",
         "replacedBy": "bd-bgen-m100-mage-spire-tower"
+      },
+      "bd-facility-cafe": {
+        "replacedBy": "bd-bgen-m100-pergola-rooftop-cafe",
+        "reason": "Track 3: legacy facility monolith retired in favor of modular bgen-m100 cafe"
+      },
+      "bd-facility-smithy": {
+        "replacedBy": "bd-bgen-m100-village-smithy",
+        "reason": "Track 3: legacy facility monolith retired in favor of modular bgen-m100 smithy"
+      },
+      "bd-facility-tavern": {
+        "replacedBy": "bd-bgen-m100-balcony-grand-tavern",
+        "reason": "Track 3: legacy facility monolith retired in favor of modular bgen-m100 tavern"
+      },
+      "bd-facility-village-hall": {
+        "replacedBy": "bd-bgen-m100-tshape-town-hall",
+        "reason": "Track 3: legacy facility monolith retired in favor of modular bgen-m100 town hall"
       }
     },
     "desert_east": {
@@ -3930,6 +3946,14 @@
       "gm-w04-vil-stl": {
         "reason": "Wave 2C+2D 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → gm-stall2-herbs-relics-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2cd-stalls-2026-12-14, 2026-12-14)",
         "replacedBy": "gm-stall2-herbs-relics-4x3"
+      },
+      "gm-w04-veh-trp": {
+        "replacedBy": "gm-veh-black-hearse-a",
+        "reason": "Track 3: legacy gothic carriage trap retired in favor of Type C orthographic 3/4 gm-veh-black-hearse-a"
+      },
+      "gm-w12-manor-main-wing": {
+        "replacedBy": "gm-bgen-vampire-rose-manor",
+        "reason": "Track 3: legacy gothic manor wing retired in favor of modular gm-bgen-vampire-rose-manor"
       }
     },
     "joseon_baram": {
@@ -4137,6 +4161,46 @@
       "jb-ogv2-port-fish-stall": {
         "reason": "Wave 2C+2D 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → jb-stall2-fish-gookbap-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2cd-stalls-2026-12-14, 2026-12-14)",
         "replacedBy": "jb-stall2-fish-gookbap-4x3"
+      },
+      "jb-fort_gate": {
+        "replacedBy": "jb-gungnae_gate_small_6",
+        "reason": "Track 3: legacy fort gate monolith retired in favor of clean jb-gungnae_gate_small_6"
+      },
+      "jb-gn_g2_inn_6": {
+        "replacedBy": "jb-giwa_house_6",
+        "reason": "Track 3: legacy multi-story inn monolith retired in favor of clean jb-giwa_house_6"
+      },
+      "jb-gn_g3_inn_7": {
+        "replacedBy": "jb-giwa_haengnang_7",
+        "reason": "Track 3: legacy multi-story inn monolith retired in favor of clean jb-giwa_haengnang_7"
+      },
+      "jb-gnf_palace_hall_wide_14": {
+        "replacedBy": "jb-gwanah_7",
+        "reason": "Track 3: legacy wide palace hall monolith retired in favor of clean jb-gwanah_7"
+      },
+      "jb-palace_hall_5": {
+        "replacedBy": "jb-gwanah_5",
+        "reason": "Track 3: legacy palace hall monolith retired in favor of clean jb-gwanah_5"
+      },
+      "jb-palace_hall_5g": {
+        "replacedBy": "jb-gwanah_5b",
+        "reason": "Track 3: legacy palace hall monolith retired in favor of clean jb-gwanah_5b"
+      },
+      "jb-palace_hall_7": {
+        "replacedBy": "jb-gwanah_7",
+        "reason": "Track 3: legacy palace hall monolith retired in favor of clean jb-gwanah_7"
+      },
+      "jb-palace_hall_wide_8": {
+        "replacedBy": "jb-gwanah_7",
+        "reason": "Track 3: legacy wide palace hall monolith retired in favor of clean jb-gwanah_7"
+      },
+      "jb-tower_sulsa_5": {
+        "replacedBy": "jb-gungnae_tower_corner_4",
+        "reason": "Track 3: legacy tower monolith retired in favor of clean jb-gungnae_tower_corner_4"
+      },
+      "jb-tower_yesik_7": {
+        "replacedBy": "jb-giwa_seowon",
+        "reason": "Track 3: legacy tower hall monolith retired in favor of clean jb-giwa_seowon"
       }
     },
     "jp_city": {
@@ -17265,6 +17329,66 @@
       "jp-j03-hamaya-kumade-st": {
         "reason": "Wave 2C+2D 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → jp-shrine2-hamaya-ema-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2cd-stalls-2026-12-14, 2026-12-14)",
         "replacedBy": "jp-shrine2-hamaya-ema-4x3"
+      },
+      "jp-bldg-f-byoin": {
+        "replacedBy": "jp-recipe-shutter-office",
+        "reason": "Track 3: legacy monolithic jp_city building retired in favor of modular jp-recipe building"
+      },
+      "jp-bldg-f-danchi": {
+        "replacedBy": "jp-recipe-garage-flats",
+        "reason": "Track 3: legacy monolithic jp_city building retired in favor of modular jp-recipe building"
+      },
+      "jp-bldg-f-depato": {
+        "replacedBy": "jp-recipe-wide-konbini",
+        "reason": "Track 3: legacy monolithic jp_city building retired in favor of modular jp-recipe building"
+      },
+      "jp-bldg-f-eki": {
+        "replacedBy": "jp-recipe-big-setback",
+        "reason": "Track 3: legacy monolithic jp_city building retired in favor of modular jp-recipe building"
+      },
+      "jp-bldg-f-ekimae": {
+        "replacedBy": "jp-recipe-konbini-block",
+        "reason": "Track 3: legacy monolithic jp_city building retired in favor of modular jp-recipe building"
+      },
+      "jp-bldg-f-hotel": {
+        "replacedBy": "jp-recipe-izakaya-tower",
+        "reason": "Track 3: legacy monolithic jp_city building retired in favor of modular jp-recipe building"
+      },
+      "jp-bldg-f-mansion": {
+        "replacedBy": "jp-recipe-garage-tall",
+        "reason": "Track 3: legacy monolithic jp_city building retired in favor of modular jp-recipe building"
+      },
+      "jp-bldg-f-office": {
+        "replacedBy": "jp-recipe-shutter-office",
+        "reason": "Track 3: legacy monolithic jp_city building retired in favor of modular jp-recipe building"
+      },
+      "jp-bldg-f-osento": {
+        "replacedBy": "jp-recipe-izakaya-alt",
+        "reason": "Track 3: legacy monolithic jp_city building retired in favor of modular jp-recipe building"
+      },
+      "jp-bldg-f-shiyakusho": {
+        "replacedBy": "jp-recipe-big-setback",
+        "reason": "Track 3: legacy monolithic jp_city building retired in favor of modular jp-recipe building"
+      },
+      "jp-bldg-f-tower": {
+        "replacedBy": "jp-recipe-izakaya-tower",
+        "reason": "Track 3: legacy monolithic jp_city building retired in favor of modular jp-recipe building"
+      },
+      "jp-ogv2-bldg-supermarket": {
+        "replacedBy": "jp-recipe-wide-konbini",
+        "reason": "Track 3: legacy ogv2 monolithic supermarket retired in favor of modular jp-recipe-wide-konbini"
+      },
+      "jp-ogv2-recipe-office-shutter": {
+        "replacedBy": "jp-recipe-narrow-shutter",
+        "reason": "Track 3: legacy ogv2 recipe building retired in favor of modular jp-recipe-narrow-shutter"
+      },
+      "jp-ogv2-recipe-setback-shop": {
+        "replacedBy": "jp-recipe-setback-shop",
+        "reason": "Track 3: legacy ogv2 recipe building retired in favor of modular jp-recipe-setback-shop"
+      },
+      "jp-ogv2-recipe-shutter-office": {
+        "replacedBy": "jp-recipe-shutter-office",
+        "reason": "Track 3: legacy ogv2 recipe building retired in favor of modular jp-recipe-shutter-office"
       }
     },
     "modern_campus": {
@@ -25873,6 +25997,102 @@
       "sp-w01-cty-ksk": {
         "reason": "Wave 2C+2D 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → sp-stall2-newsboy-3x3 (3/4 관문 미통과 — 오너 면제 owner-wave2cd-stalls-2026-12-14, 2026-12-14)",
         "replacedBy": "sp-stall2-newsboy-3x3"
+      },
+      "sp-ogv2-bld-airship-mooring": {
+        "replacedBy": "sp-bgen-airship-gantry-skybridge",
+        "reason": "Track 3: legacy airship mooring retired in favor of modular sp-bgen-airship-gantry-skybridge"
+      },
+      "sp-ogv2-bld-locomotive-depot": {
+        "replacedBy": "sp-bgen-steam-station-arcade",
+        "reason": "Track 3: legacy locomotive depot retired in favor of modular sp-bgen-steam-station-arcade"
+      },
+      "sp-v4-airship-mooring-pylon": {
+        "replacedBy": "sp-bgen-airship-gantry-skybridge",
+        "reason": "Track 3: legacy airship pylon retired in favor of modular sp-bgen-airship-gantry-skybridge"
+      },
+      "sp-v4-ind-gatehouse-10w": {
+        "replacedBy": "sp-bgen-boiler-foundry-courtyard",
+        "reason": "Track 3: legacy gatehouse monolith retired in favor of modular sp-bgen-boiler-foundry-courtyard"
+      },
+      "sp-v4-verdigris-tank-rig": {
+        "replacedBy": "sp-v4-sub-boiler-shed",
+        "reason": "Track 3: legacy tank rig monolith retired in favor of sp-v4-sub-boiler-shed"
+      },
+      "sp-v4-viaduct-arch-depot": {
+        "replacedBy": "sp-bgen-steam-station-arcade",
+        "reason": "Track 3: legacy viaduct depot retired in favor of modular sp-bgen-steam-station-arcade"
+      },
+      "sp-v4-viaduct-arch-workshop": {
+        "replacedBy": "sp-bgen-clockwork-workshop",
+        "reason": "Track 3: legacy viaduct workshop retired in favor of modular sp-bgen-clockwork-workshop"
+      },
+      "sp-v2-house-12": {
+        "replacedBy": "sp-bgen-town-rowhouse",
+        "reason": "Track 3: legacy steampunk v2 house monolith retired in favor of modular sp-bgen building"
+      },
+      "sp-v2-house-13": {
+        "replacedBy": "sp-bgen-terrace-cottage",
+        "reason": "Track 3: legacy steampunk v2 house monolith retired in favor of modular sp-bgen building"
+      },
+      "sp-v2-house-15": {
+        "replacedBy": "sp-bgen-brass-gear-shop",
+        "reason": "Track 3: legacy steampunk v2 house monolith retired in favor of modular sp-bgen building"
+      },
+      "sp-v2-house-16": {
+        "replacedBy": "sp-bgen-steam-bakery",
+        "reason": "Track 3: legacy steampunk v2 house monolith retired in favor of modular sp-bgen building"
+      },
+      "sp-v2-house-20": {
+        "replacedBy": "sp-bgen-royal-apothecary",
+        "reason": "Track 3: legacy steampunk v2 house monolith retired in favor of modular sp-bgen building"
+      },
+      "sp-v2-house-21": {
+        "replacedBy": "sp-bgen-clockwork-workshop",
+        "reason": "Track 3: legacy steampunk v2 house monolith retired in favor of modular sp-bgen building"
+      },
+      "sp-v2-house-23": {
+        "replacedBy": "sp-bgen-canal-warehouse",
+        "reason": "Track 3: legacy steampunk v2 house monolith retired in favor of modular sp-bgen building"
+      },
+      "sp-v2-house-24": {
+        "replacedBy": "sp-bgen-gaslamp-tavern",
+        "reason": "Track 3: legacy steampunk v2 house monolith retired in favor of modular sp-bgen building"
+      },
+      "sp-v2-house-25": {
+        "replacedBy": "sp-bgen-town-rowhouse",
+        "reason": "Track 3: legacy steampunk v2 house monolith retired in favor of modular sp-bgen building"
+      },
+      "sp-v2-house-26": {
+        "replacedBy": "sp-bgen-terrace-cottage",
+        "reason": "Track 3: legacy steampunk v2 house monolith retired in favor of modular sp-bgen building"
+      },
+      "sp-v2-house-27": {
+        "replacedBy": "sp-bgen-brass-gear-shop",
+        "reason": "Track 3: legacy steampunk v2 house monolith retired in favor of modular sp-bgen building"
+      },
+      "sp-v2-house-30": {
+        "replacedBy": "sp-bgen-steam-bakery",
+        "reason": "Track 3: legacy steampunk v2 house monolith retired in favor of modular sp-bgen building"
+      },
+      "sp-v2-house-31": {
+        "replacedBy": "sp-bgen-royal-apothecary",
+        "reason": "Track 3: legacy steampunk v2 house monolith retired in favor of modular sp-bgen building"
+      },
+      "sp-v2-house-32": {
+        "replacedBy": "sp-bgen-clockwork-workshop",
+        "reason": "Track 3: legacy steampunk v2 house monolith retired in favor of modular sp-bgen building"
+      },
+      "sp-v2-house-33": {
+        "replacedBy": "sp-bgen-canal-warehouse",
+        "reason": "Track 3: legacy steampunk v2 house monolith retired in favor of modular sp-bgen building"
+      },
+      "sp-v2-house-34": {
+        "replacedBy": "sp-bgen-gaslamp-tavern",
+        "reason": "Track 3: legacy steampunk v2 house monolith retired in favor of modular sp-bgen building"
+      },
+      "sp-v2-house-40": {
+        "replacedBy": "sp-bgen-town-rowhouse",
+        "reason": "Track 3: legacy steampunk v2 house monolith retired in favor of modular sp-bgen building"
       }
     },
     "wasteland_ruins": {
@@ -26360,6 +26580,18 @@
       "wl-w01-mkt-stl": {
         "reason": "Wave 2C+2D 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → wl-stall2-plaza-5x5 (3/4 관문 미통과 — 오너 면제 owner-wave2cd-stalls-2026-12-14, 2026-12-14)",
         "replacedBy": "wl-stall2-plaza-5x5"
+      },
+      "wl-ogv2-rusted-bus-shelter": {
+        "replacedBy": "wl-bus2-shelter",
+        "reason": "Track 3: legacy rusted bus shelter replaced by Carbon Medium orthographic 3/4 wl-bus2-shelter"
+      },
+      "wl-w03-stm-bus": {
+        "replacedBy": "wl-bus2-shelter",
+        "reason": "Track 3: legacy storm bus stop replaced by Carbon Medium orthographic 3/4 wl-bus2-shelter"
+      },
+      "wl-w12-rusted-bus-shelter": {
+        "replacedBy": "wl-bus2-shelter",
+        "reason": "Track 3: legacy w12 bus shelter replaced by Carbon Medium orthographic 3/4 wl-bus2-shelter"
       }
     },
     "wizarding_world": {
@@ -28297,6 +28529,18 @@
       "wz-w02-st-chestnut": {
         "reason": "Wave 2C+2D 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → wz-stall2-sweets-owls-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2cd-stalls-2026-12-14, 2026-12-14)",
         "replacedBy": "wz-stall2-sweets-owls-4x3"
+      },
+      "inn-corner-annex": {
+        "replacedBy": "wz-bgen-diagon-spellbook-arcade",
+        "reason": "Track 3: legacy ref34 monolith retired in favor of modular wz-bgen-diagon-spellbook-arcade"
+      },
+      "lodge-porch-cruciform": {
+        "replacedBy": "wz-bgen-astronomy-great-hall",
+        "reason": "Track 3: legacy ref34 monolith retired in favor of modular wz-bgen-astronomy-great-hall"
+      },
+      "townhouse-twin-u": {
+        "replacedBy": "wz-bgen-owlery-dorm-skybridge",
+        "reason": "Track 3: legacy ref34 monolith retired in favor of modular wz-bgen-owlery-dorm-skybridge"
       }
     },
     "farm_valley": {
@@ -28405,6 +28649,10 @@
       "fm-bld-dutch-windmill": {
         "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by fm-bgen-windmill-winery-terrace (2026-12-14)",
         "replacedBy": "fm-bgen-windmill-winery-terrace"
+      },
+      "fm-w02-trn-bus": {
+        "replacedBy": "fm-bus2-shelter",
+        "reason": "Track 3: legacy bus shelter replaced by Carbon Medium orthographic 3/4 fm-bus2-shelter"
       }
     },
     "pirate_isles": {
@@ -30092,6 +30340,18 @@
       },
       "hg-w02-veh-suv": {
         "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "hg-bld-hunter-assoc-hq": {
+        "replacedBy": "hg-bgen-awakener-association-hq",
+        "reason": "Track 3: legacy hunter HQ monolith retired in favor of modular hg-bgen-awakener-association-hq"
+      },
+      "hg-bld-top-guild-tower": {
+        "replacedBy": "hg-bgen-raid-guild-canopy-hall",
+        "reason": "Track 3: legacy guild tower monolith retired in favor of modular hg-bgen-raid-guild-canopy-hall"
+      },
+      "hg-w02-brk-bus": {
+        "replacedBy": "hg-bus2-shelter",
+        "reason": "Track 3: legacy bus stop replaced by Carbon Medium orthographic 3/4 hg-bus2-shelter"
       }
     },
     "occult_zombie": {
@@ -30247,6 +30507,14 @@
       "oz-w04-aly-poj": {
         "reason": "Wave 2C+2D 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → oz-stall2-talismans-rations-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2cd-stalls-2026-12-14, 2026-12-14)",
         "replacedBy": "oz-stall2-talismans-rations-4x3"
+      },
+      "oz-bld-abandoned-hospital": {
+        "replacedBy": "oz-bgen-quarantine-trauma-hospital",
+        "reason": "Track 3: legacy hospital monolith retired in favor of modular oz-bgen-quarantine-trauma-hospital"
+      },
+      "oz-w03-rd-bus": {
+        "replacedBy": "oz-bus2-shelter",
+        "reason": "Track 3: legacy bus stop replaced by Carbon Medium orthographic 3/4 oz-bus2-shelter"
       }
     },
     "cyberpunk_city": {
@@ -30638,6 +30906,114 @@
       "cp-v1-bld-holo-obelisk-tower": {
         "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by cp-ogv2-prop-holo-ad-totem-cyan (2026-12-14)",
         "replacedBy": "cp-ogv2-prop-holo-ad-totem-cyan"
+      },
+      "cp-v1-bld-11": {
+        "replacedBy": "cp-bgen-megacorp-arcology-spire",
+        "reason": "Track 3: legacy cyberpunk v1 monolith building retired in favor of modular cp-bgen building"
+      },
+      "cp-v1-bld-12": {
+        "replacedBy": "cp-bgen-kowloon-skybridge-hab",
+        "reason": "Track 3: legacy cyberpunk v1 monolith building retired in favor of modular cp-bgen building"
+      },
+      "cp-v1-bld-13": {
+        "replacedBy": "cp-bgen-nightmarket-tech-arcade",
+        "reason": "Track 3: legacy cyberpunk v1 monolith building retired in favor of modular cp-bgen building"
+      },
+      "cp-v1-bld-14": {
+        "replacedBy": "cp-bgen-trauma-ripperdoc-clinic",
+        "reason": "Track 3: legacy cyberpunk v1 monolith building retired in favor of modular cp-bgen building"
+      },
+      "cp-v1-bld-15": {
+        "replacedBy": "cp-bgen-syndicate-club-courtyard",
+        "reason": "Track 3: legacy cyberpunk v1 monolith building retired in favor of modular cp-bgen building"
+      },
+      "cp-v1-bld-16": {
+        "replacedBy": "cp-bgen-megacorp-arcology-spire",
+        "reason": "Track 3: legacy cyberpunk v1 monolith building retired in favor of modular cp-bgen building"
+      },
+      "cp-v1-bld-17": {
+        "replacedBy": "cp-bgen-kowloon-skybridge-hab",
+        "reason": "Track 3: legacy cyberpunk v1 monolith building retired in favor of modular cp-bgen building"
+      },
+      "cp-v1-bld-18": {
+        "replacedBy": "cp-bgen-nightmarket-tech-arcade",
+        "reason": "Track 3: legacy cyberpunk v1 monolith building retired in favor of modular cp-bgen building"
+      },
+      "cp-v1-bld-19": {
+        "replacedBy": "cp-bgen-trauma-ripperdoc-clinic",
+        "reason": "Track 3: legacy cyberpunk v1 monolith building retired in favor of modular cp-bgen building"
+      },
+      "cp-v1-bld-20": {
+        "replacedBy": "cp-bgen-syndicate-club-courtyard",
+        "reason": "Track 3: legacy cyberpunk v1 monolith building retired in favor of modular cp-bgen building"
+      },
+      "cp-v1-bld-21": {
+        "replacedBy": "cp-bgen-megacorp-arcology-spire",
+        "reason": "Track 3: legacy cyberpunk v1 monolith building retired in favor of modular cp-bgen building"
+      },
+      "cp-v1-bld-22": {
+        "replacedBy": "cp-bgen-kowloon-skybridge-hab",
+        "reason": "Track 3: legacy cyberpunk v1 monolith building retired in favor of modular cp-bgen building"
+      },
+      "cp-v1-bld-23": {
+        "replacedBy": "cp-bgen-nightmarket-tech-arcade",
+        "reason": "Track 3: legacy cyberpunk v1 monolith building retired in favor of modular cp-bgen building"
+      },
+      "cp-v1-bld-24": {
+        "replacedBy": "cp-bgen-trauma-ripperdoc-clinic",
+        "reason": "Track 3: legacy cyberpunk v1 monolith building retired in favor of modular cp-bgen building"
+      },
+      "cp-v1-bld-25": {
+        "replacedBy": "cp-bgen-syndicate-club-courtyard",
+        "reason": "Track 3: legacy cyberpunk v1 monolith building retired in favor of modular cp-bgen building"
+      },
+      "cp-v1-bld-26": {
+        "replacedBy": "cp-bgen-megacorp-arcology-spire",
+        "reason": "Track 3: legacy cyberpunk v1 monolith building retired in favor of modular cp-bgen building"
+      },
+      "cp-v1-bld-27": {
+        "replacedBy": "cp-bgen-kowloon-skybridge-hab",
+        "reason": "Track 3: legacy cyberpunk v1 monolith building retired in favor of modular cp-bgen building"
+      },
+      "cp-v1-bld-28": {
+        "replacedBy": "cp-bgen-nightmarket-tech-arcade",
+        "reason": "Track 3: legacy cyberpunk v1 monolith building retired in favor of modular cp-bgen building"
+      },
+      "cp-v1-bld-29": {
+        "replacedBy": "cp-bgen-trauma-ripperdoc-clinic",
+        "reason": "Track 3: legacy cyberpunk v1 monolith building retired in favor of modular cp-bgen building"
+      },
+      "cp-v1-bld-30": {
+        "replacedBy": "cp-bgen-syndicate-club-courtyard",
+        "reason": "Track 3: legacy cyberpunk v1 monolith building retired in favor of modular cp-bgen building"
+      },
+      "cp-v1-bld-31": {
+        "replacedBy": "cp-bgen-megacorp-arcology-spire",
+        "reason": "Track 3: legacy cyberpunk v1 monolith building retired in favor of modular cp-bgen building"
+      },
+      "cp-v1-bld-32": {
+        "replacedBy": "cp-bgen-kowloon-skybridge-hab",
+        "reason": "Track 3: legacy cyberpunk v1 monolith building retired in favor of modular cp-bgen building"
+      },
+      "cp-v1-bld-33": {
+        "replacedBy": "cp-bgen-nightmarket-tech-arcade",
+        "reason": "Track 3: legacy cyberpunk v1 monolith building retired in favor of modular cp-bgen building"
+      },
+      "cp-v1-bld-34": {
+        "replacedBy": "cp-bgen-trauma-ripperdoc-clinic",
+        "reason": "Track 3: legacy cyberpunk v1 monolith building retired in favor of modular cp-bgen building"
+      },
+      "cp-v1-bld-36": {
+        "replacedBy": "cp-bgen-syndicate-club-courtyard",
+        "reason": "Track 3: legacy cyberpunk v1 monolith building retired in favor of modular cp-bgen building"
+      },
+      "cp-v1-bld-37": {
+        "replacedBy": "cp-bgen-megacorp-arcology-spire",
+        "reason": "Track 3: legacy cyberpunk v1 monolith building retired in favor of modular cp-bgen building"
+      },
+      "cp-v1-bld-42": {
+        "replacedBy": "cp-bgen-kowloon-skybridge-hab",
+        "reason": "Track 3: legacy cyberpunk v1 monolith building retired in favor of modular cp-bgen building"
       }
     },
     "snow_north": {
@@ -31437,6 +31813,26 @@
       "bd-house-mk-warehouse": {
         "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by bd-bgen-m100-flatroof-maritime-warehouse (2026-12-14)",
         "replacedBy": "bd-bgen-m100-flatroof-maritime-warehouse"
+      },
+      "bd-house-mk-cross-house": {
+        "replacedBy": "bd-bgen-m100-country-squire-manor",
+        "reason": "Track 3: legacy massing house retired in favor of modular bgen-m100 manor"
+      },
+      "bd-house-mk-longhouse": {
+        "replacedBy": "bd-bgen-m100-lshape-farmhouse",
+        "reason": "Track 3: legacy massing longhouse retired in favor of modular bgen-m100 farmhouse"
+      },
+      "bd-house-mk-thouse": {
+        "replacedBy": "bd-bgen-m100-tshape-town-hall",
+        "reason": "Track 3: legacy massing T-house retired in favor of modular bgen-m100 hall"
+      },
+      "bd-house-mk-tithe-barn": {
+        "replacedBy": "bd-bgen-m100-horse-stable-barn",
+        "reason": "Track 3: legacy massing tithe barn retired in favor of modular bgen-m100 barn"
+      },
+      "bd-house-mk-tower-house": {
+        "replacedBy": "bd-bgen-m100-timber-watchtower",
+        "reason": "Track 3: legacy massing tower house retired in favor of modular bgen-m100 watchtower"
       }
     },
     "beodeul_reviewed": {
@@ -31503,6 +31899,50 @@
       "bd-house-rv-r7-08": {
         "reason": "Track 1 Tier-1 perspective-broken building retired -> replaced by bd-bgen-m100-flatroof-stone-villa (2026-12-14)",
         "replacedBy": "bd-bgen-m100-flatroof-stone-villa"
+      },
+      "bd-house-rv-r3-01": {
+        "replacedBy": "bd-bgen-m100-thatch-cottage-1f",
+        "reason": "Track 3: legacy reviewed monolith retired in favor of modular bgen-m100 cottage"
+      },
+      "bd-house-rv-r3-06": {
+        "replacedBy": "bd-bgen-m100-narrow-thatch-gable",
+        "reason": "Track 3: legacy reviewed monolith retired in favor of modular bgen-m100 gable"
+      },
+      "bd-house-rv-r3-10": {
+        "replacedBy": "bd-bgen-m100-timber-2f-townhouse",
+        "reason": "Track 3: legacy reviewed monolith retired in favor of modular bgen-m100 townhouse"
+      },
+      "bd-house-rv-r6-02": {
+        "replacedBy": "bd-bgen-m100-veranda-gable-home",
+        "reason": "Track 3: legacy reviewed monolith retired in favor of modular bgen-m100 home"
+      },
+      "bd-house-rv-r6-06": {
+        "replacedBy": "bd-bgen-m100-leanto-barrel-home",
+        "reason": "Track 3: legacy reviewed monolith retired in favor of modular bgen-m100 home"
+      },
+      "bd-house-rv-r7-09": {
+        "replacedBy": "bd-bgen-m100-storybook-country-inn",
+        "reason": "Track 3: legacy reviewed monolith retired in favor of modular bgen-m100 inn"
+      },
+      "bd-house-rv-r8-02": {
+        "replacedBy": "bd-bgen-m100-brick-awning-inn",
+        "reason": "Track 3: legacy reviewed monolith retired in favor of modular bgen-m100 inn"
+      },
+      "bd-house-rv-r9-05": {
+        "replacedBy": "bd-bgen-m100-coaching-courtyard-inn",
+        "reason": "Track 3: legacy reviewed monolith retired in favor of modular bgen-m100 inn"
+      },
+      "bd-house-rv-r9-08": {
+        "replacedBy": "bd-bgen-m100-riverside-twin-gable-inn",
+        "reason": "Track 3: legacy reviewed monolith retired in favor of modular bgen-m100 inn"
+      },
+      "bd-house-rv-r9-13": {
+        "replacedBy": "bd-bgen-m100-arcade-market-hall",
+        "reason": "Track 3: legacy reviewed monolith retired in favor of modular bgen-m100 market hall"
+      },
+      "bd-house-rv-r9-14": {
+        "replacedBy": "bd-bgen-m100-clocktower-council-hall",
+        "reason": "Track 3: legacy reviewed monolith retired in favor of modular bgen-m100 council hall"
       }
     },
     "wild_frontier": {
@@ -31539,6 +31979,20 @@
       "wf-w01-trd-hrb": {
         "reason": "Wave 2C+2D 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → wf-stall2-herbs-3x3 (3/4 관문 미통과 — 오너 면제 owner-wave2cd-stalls-2026-12-14, 2026-12-14)",
         "replacedBy": "wf-stall2-herbs-3x3"
+      },
+      "wf-hyrule-castle-sanctum": {
+        "replacedBy": "wf-zora-palace-sanctum",
+        "reason": "Track 3: legacy castle sanctum monolith retired in favor of clean wf-zora-palace-sanctum"
+      },
+      "wf-temple-of-time-cathedral": {
+        "replacedBy": "wf-kakariko-impa-manor",
+        "reason": "Track 3: legacy temple monolith retired in favor of clean wf-kakariko-impa-manor"
+      }
+    },
+    "beodeul_forms": {
+      "bd-house-form-long": {
+        "replacedBy": "bd-bgen-m100-lshape-farmhouse",
+        "reason": "Track 3: legacy long-form monolith retired in favor of modular bgen-m100 farmhouse"
       }
     }
   }
