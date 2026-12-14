@@ -13,6 +13,7 @@
 
 import { forEachProjectScript, scriptCalls } from "@/project/script/effects";
 import { deserialize, serialize } from "./io";
+import { cloneProjectSharingSharedDictionaries } from "./projectClone";
 import type { Command, EventPage, GameEvent, MapId, MapTreeNode, Project } from "./types";
 import { isQuestGraphDef, type AnyQuestDef } from "./quest/questDef";
 import { mapPresentItemBranches, presentItemBranchLists } from "@/project/eventCommands/presentItemBranches";
@@ -156,7 +157,7 @@ export function planMapDeletions(
   if (!impact) {
     return { ok: false, block: { code: "missing-map", message: `맵(${targets[targets.length - 1]})이 존재하지 않습니다.` } };
   }
-  const preview = structuredClone(project);
+  const preview = cloneProjectSharingSharedDictionaries(project);
   applyMapDeletions(preview, mapIds, options);
   try {
     deserialize(serialize(preview));

@@ -203,22 +203,22 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
 
   const reuse = where.reuse;
   const existingMap = reuse ? run.ctx.project.maps[reuse] : undefined;
+  const directReuse = reuse && existingMap && (existingMap.tilesetId === tilesetId || isBlankMap(existingMap)) ? reuse : undefined;
   let reuseId: string | undefined;
   let spare: string | undefined;
-  if (reuse && existingMap && existingMap.tilesetId !== tilesetId) {
-    const tmp = run.call("create_map", { name: "임시", width: 3, height: 3, tilesetId: existingMap.tilesetId });
+  if (reuse && existingMap && !directReuse) {
+    const tmp = run.call("create_map", { name: "임시", width: 3, height: 3, tilesetId });
     spare = tmp.ok ? (tmp.data as { mapId?: string } | undefined)?.mapId : undefined;
     const removed = run.call("remove_map", { mapId: reuse });
     if (removed.ok) reuseId = reuse;
     else warnings.push(`빈 맵 ${reuse} 를 비우지 못해 새 맵에 지었다(${String(removed.summary ?? "").slice(0, 120)})`);
   }
-  const sameTsReuse = reuse && existingMap && existingMap.tilesetId === tilesetId ? reuse : undefined;
 
   const res = run.call("lay_village_canvas", {
     canvas: { ...canvas, tilesetId },
     tilesetId,
     name: spec.name,
-    ...(sameTsReuse ? { mapId: sameTsReuse } : reuseId ?? where.newId ? { id: reuseId ?? where.newId } : {}),
+    ...(directReuse ? { mapId: directReuse } : reuseId ?? where.newId ? { id: reuseId ?? where.newId } : {}),
   });
   if (spare && run.ctx.project.maps[spare]) run.call("remove_map", { mapId: spare });
 
@@ -238,7 +238,7 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
   const project = run.ctx.project;
   const map = project.maps[mapId]!;
   const ent = data.entrance ?? entranceOf(project, map);
-  if ((reuseId ?? sameTsReuse) && (reuseId ?? sameTsReuse) === project.startMapId) {
+  if ((reuseId ?? directReuse) && (reuseId ?? directReuse) === project.startMapId) {
     run.call("set_start_position", { mapId, x: ent.x, y: ent.y });
   }
   const entrance = project.startMapId === mapId && project.startPos

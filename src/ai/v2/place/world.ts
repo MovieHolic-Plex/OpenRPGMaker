@@ -499,7 +499,7 @@ export const isComposedWorld = (world: WorldSetting | undefined): world is World
  * 후보는 프로젝트에 칩셋이 실제로 있는 세계만.
  */
 export function pickWorld(project: Pick<Project, "tilesets" | "maps">, projectKey: string | undefined, request: string, task: string = request): WorldSetting | undefined {
-  const have = WORLDS.filter((w) => project.tilesets[w.tilesetId]);
+  const have = WORLDS.filter((w) => Object.prototype.hasOwnProperty.call(project.tilesets, w.tilesetId));
   const lived = Object.values(project.maps).filter((m) => isLivedMap(m));
   if (lived.length) return have.find((w) => w.composer && lived.some((m) => m.tilesetId === w.tilesetId));
   const declared = declaredTurn(task)?.world;
