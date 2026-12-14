@@ -23,6 +23,18 @@ export const MIN_FILE_SEC = 1;
 // 표에 `overheadSec` 가 있으면 그 값을 쓴다.
 export const DEFAULT_OVERHEAD_SEC = 12;
 
+// 파일 하나가 워커 힙 6656MB(호스티드 16GB · 워커 2개 예산)를 넘는 시험. 이 파일이 든 샤드는 워커 1개로 도는데,
+// verify-gates 가 `OPRN_VITEST_WORKERS=1` 을 주면 vitestBudget 이 힙 12288MB 를 잡는다(`--maxWorkers=1` 만으로는 6656MB 그대로다).
+// 그러지 않으면 워커가 SIGABRT 로 죽고 러너까지 메모리가 말라 «hosted runner lost communication» 으로 잡이 약 45분 늦게 끝난다.
+export const MEMORY_HEAVY_FILES = new Map([
+  // ci-full 48745625732·48953910826·49078735494 샤드 20(모두 러너 소실), ci-vitest-files 49240098250:
+  // «Worker exited unexpectedly with signal SIGABRT … while running test file test/aiPfx7.test.ts», 힙 6648MB 에서 FATAL.
+  ["test/aiPfx7.test.ts", "워커 힙 6656MB 초과 (2026-12-14)"],
+]);
+
+// 워커 1개 샤드의 부하 배율. 다른 샤드는 호스티드 예산으로 워커 2개라 같은 파일 합이면 벽시계가 두 배다.
+export const SINGLE_WORKER_LOAD_FACTOR = 2;
+
 /**
  * vitest.config.ts 의 `include`/`exclude` 와 같은 규칙. 설정을 고치면 여기도 고친다(시험이 어긋남을 잡는다).
  *   include: test/**\/*.test.ts
@@ -68,11 +80,15 @@ export function medianSec(table) {
  * @param {readonly string[]} files 중복 없는 파일 경로
  * @param {Record<string, {sec: number}>} table `.omo/test-timings.json` 의 `files`
  * @param {number} count 샤드 수
+ * 메모리가 큰 파일(`heavy`)이 있고 샤드가 둘 이상이면 마지막 샤드를 워커 1개 샤드로 정해 그 파일들을 먼저 넣고,
+ * 그 샤드에 들어가는 파일의 비용은 `SINGLE_WORKER_LOAD_FACTOR` 배로 얼다.
+ *
  * @param {number} [overheadSec] 파일마다 더하는 고정비(초, 기본 0)
- * @returns {{ shards: { files: string[], sec: number }[], medianSec: number, unknown: number }}
+ * @param {ReadonlySet<string> | ReadonlyMap<string, unknown>} [heavy] 워커 1개로 돌아야 하는 파일
+ * @returns {{ shards: { files: string[], sec: number, singleWorker: boolean }[], medianSec: number, unknown: number }}
  *   `shards[i]` 가 샤드 i+1 이다. 각 `files` 는 경로순이다.
  */
-export function assignShards(files, table, count, overheadSec = 0) {
+export function assignShards(files, table, count, overheadSec = 0, heavy = new Set()) {
   if (!Number.isInteger(count) || count < 1) throw new Error(`샤드 수는 1 이상의 정수여야 한다: ${count}`);
   const fallback = medianSec(table);
   let unknown = 0;
@@ -86,14 +102,25 @@ export function assignShards(files, table, count, overheadSec = 0) {
   };
   const items = [...new Set(files)].map((file) => ({ file, cost: costOf(file) }));
   items.sort((a, b) => b.cost - a.cost || (a.file < b.file ? -1 : a.file > b.file ? 1 : 0));
-  const shards = Array.from({ length: count }, () => ({ files: [], sec: 0 }));
+  const shards = Array.from({ length: count }, () => ({ files: [], sec: 0, singleWorker: false }));
+  const place = (shard, file, cost) => {
+    shard.files.push(file);
+    shard.sec += shard.singleWorker ? cost * SINGLE_WORKER_LOAD_FACTOR : cost;
+  };
+  const heavyItems = count > 1 ? items.filter(({ file }) => heavy.has(file)) : [];
+  if (heavyItems.length > 0) {
+    const single = shards[count - 1];
+    single.singleWorker = true;
+    for (const { file, cost } of heavyItems) place(single, file, cost);
+  }
+  const placed = new Set(heavyItems.map(({ file }) => file));
   for (const { file, cost } of items) {
+    if (placed.has(file)) continue;
     let best = shards[0];
     for (const shard of shards) {
       if (shard.sec < best.sec || (shard.sec === best.sec && shard.files.length < best.files.length)) best = shard;
     }
-    best.files.push(file);
-    best.sec += cost;
+    place(best, file, cost);
   }
   for (const shard of shards) shard.files.sort();
   return { shards, medianSec: fallback, unknown };
@@ -139,11 +166,11 @@ export function planVitestShard({ root = process.cwd(), index, count, timingsPat
   const collisions = findFilterCollisions(all);
   if (collisions.length > 0) return { files: null, reason: `경로가 다른 경로의 부분 문자열인 쌍 ${collisions.length}개 (예: ${collisions[0].join(" ⊂ ")})` };
   const overheadSec = Number.isFinite(timings.overheadSec) ? timings.overheadSec : DEFAULT_OVERHEAD_SEC;
-  const plan = assignShards(all, timings.files, count, overheadSec);
+  const plan = assignShards(all, timings.files, count, overheadSec, MEMORY_HEAVY_FILES);
   const shard = plan.shards[index - 1];
   // 빈 목록을 vitest 에 넘기면 «필터 없음» = 전체 스위트가 돈다. 절대 넘기지 않는다.
   if (!shard || shard.files.length === 0) return { files: null, reason: `샤드 ${index}/${count} 에 배정된 파일이 없음` };
-  return { files: shard.files, sec: shard.sec, total: all.length, unknown: plan.unknown, medianSec: plan.medianSec, overheadSec, loads: plan.shards.map((s) => s.sec) };
+  return { files: shard.files, sec: shard.sec, singleWorker: shard.singleWorker, total: all.length, unknown: plan.unknown, medianSec: plan.medianSec, overheadSec, loads: plan.shards.map((s) => s.sec) };
 }
 
 // ---- 표 생성 (scripts/update-test-timings.mjs 가 쓴다) ------------------------------------------------
@@ -205,4 +232,29 @@ export function measureOverheadSec(shardReports) {
   if (gaps.length === 0) return null;
   gaps.sort((a, b) => a - b);
   return Math.round(gaps[gaps.length >> 1] * 10) / 10;
+}
+
+/**
+ * 이번 회차들에서 리포트를 못 남긴 파일의 값을 이전 표에서 이어받는다.
+ *
+ * 러너째 죽는 샤드(2026-12 ci-full 샤드 20: «hosted runner lost communication», 리포트 0개)의 파일은
+ * 새 측정이 없다. 표에서 빠지면 중앙값으로 추정돼 그 샤드가 또 과소평가된다. 지금 트리에 없는 파일은 버린다.
+ *
+ * @param {Record<string, {sec: number, n: number}>} fresh 이번 회차들로 만든 표
+ * @param {Record<string, {sec: number, n: number}> | null | undefined} previous 이전 표의 `files`
+ * @param {readonly string[]} existing 지금 트리의 시험 파일(`listVitestTestFiles`)
+ * @returns {{ files: Record<string, {sec: number, n: number}>, carried: string[] }} 경로순 표와 이어받은 파일
+ */
+export function carryOverTimings(fresh, previous, existing) {
+  const files = { ...fresh };
+  const carried = [];
+  for (const file of existing) {
+    if (files[file] || !Number.isFinite(previous?.[file]?.sec)) continue;
+    files[file] = previous[file];
+    carried.push(file);
+  }
+  const live = new Set(existing);
+  const sorted = {};
+  for (const file of Object.keys(files).sort()) if (live.has(file)) sorted[file] = files[file];
+  return { files: sorted, carried };
 }

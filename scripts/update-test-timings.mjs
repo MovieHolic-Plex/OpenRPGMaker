@@ -7,7 +7,10 @@
 // 사용:
 //   node scripts/update-test-timings.mjs <runId> [<runId>...]   # gh run download 로 받아 평균
 //   node scripts/update-test-timings.mjs 45328461701 --from /tmp/dl   # <from>/<runId>/ 에 이미 받은 것을 쓴다
+//   node scripts/update-test-timings.mjs --latest 10                # 최근 완료된 ci-full 10회(정기 갱신은 이 한 줄)
 //   옵션: --out <경로>(기본 .omo/test-timings.json) --repo <owner/name> --commit <sha>
+//
+// 이번 회차들에 리포트가 없는 파일(러너째 죽은 샤드)은 기존 표 값을 이어받는다(carryOverTimings). 지금 트리에 없는 파일은 빠진다.
 //
 // 입력은 회차마다 아티팩트 `gates-report-shard-*` 의 `gates-vitest-report.json` 이다
 // (`testResults[].name`, `endTime - startTime`). 병합 규칙은 mergeTimingRuns 의 주석을 본다.
@@ -16,22 +19,31 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { measureOverheadSec, mergeTimingRuns, TIMINGS_FILE } from "./lib/vitestShardPlan.mjs";
+import { carryOverTimings, listVitestTestFiles, loadTimings, measureOverheadSec, mergeTimingRuns, TIMINGS_FILE } from "./lib/vitestShardPlan.mjs";
 
 const args = process.argv.slice(2);
 const option = (name) => {
   const index = args.indexOf(name);
   return index >= 0 ? args[index + 1] : null;
 };
-const optionNames = new Set(["--from", "--out", "--repo", "--commit"]);
-const runIds = args.filter((arg, index) => !arg.startsWith("--") && !optionNames.has(args[index - 1]));
+const optionNames = new Set(["--from", "--out", "--repo", "--commit", "--latest"]);
+const repoArgs = option("--repo") ? ["--repo", option("--repo")] : [];
+const latest = option("--latest");
+const runIds = latest ? latestCiFullRuns(Number(latest)) : args.filter((arg, index) => !arg.startsWith("--") && !optionNames.has(args[index - 1]));
 if (runIds.length === 0 || runIds.some((id) => !/^\d+$/u.test(id))) {
-  console.error("사용: node scripts/update-test-timings.mjs <runId> [<runId>...] [--from <dir>] [--out <path>] [--repo <owner/name>] [--commit <sha>]");
+  console.error("사용: node scripts/update-test-timings.mjs <runId> [<runId>...] | --latest <n> [--from <dir>] [--out <path>] [--repo <owner/name>] [--commit <sha>]");
   process.exit(2);
 }
 const outPath = resolve(option("--out") ?? TIMINGS_FILE);
 const fromDir = option("--from");
-const repoArgs = option("--repo") ? ["--repo", option("--repo")] : [];
+
+/** 최근 완료된 ci-full 실행 id(새것부터). 기준선 회귀로 빨간 판도 샤드 리포트는 남기므로 결론은 가리지 않는다. */
+function latestCiFullRuns(count) {
+  if (!Number.isInteger(count) || count < 1) throw new Error(`--latest 는 1 이상의 정수여야 한다: ${count}`);
+  const result = spawnSync("gh", ["run", "list", ...repoArgs, "--workflow", "ci-full.yml", "--status", "completed", "--limit", String(count * 2), "--json", "databaseId,conclusion"], { encoding: "utf8" });
+  if (result.status !== 0) throw new Error(`gh run list 실패 (exit=${result.status}): ${result.stderr}`);
+  return JSON.parse(result.stdout).filter((run) => run.conclusion !== "cancelled" && run.conclusion !== "skipped").slice(0, count).map((run) => String(run.databaseId));
+}
 
 function findReports(dir, found = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -68,7 +80,8 @@ for (const runId of runIds) {
   if (!option("--commit") && existsSync(commitFile)) commit = readFileSync(commitFile, "utf8").trim();
 }
 
-const files = mergeTimingRuns(runs);
+const { files, carried } = carryOverTimings(mergeTimingRuns(runs), loadTimings(outPath)?.files, listVitestTestFiles());
+if (carried.length > 0) console.log(`이번 회차에 리포트가 없어 기존 표 값을 이어받은 파일 ${carried.length}개`);
 const overheadSec = measureOverheadSec(shardReports);
 const lines = Object.entries(files).map(([file, entry]) => `    ${JSON.stringify(file)}: ${JSON.stringify(entry)}`);
 const body =

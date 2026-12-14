@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import test from "node:test";
 import {
   assignShards,
+  carryOverTimings,
   findFilterCollisions,
   isVitestTestFile,
   listVitestTestFiles,
@@ -165,4 +166,32 @@ test("measureOverheadSec: 샤드 안 파일 사이 간격의 중앙값", () => {
   ];
   assert.equal(measureOverheadSec([shard]), 12);
   assert.equal(measureOverheadSec([[{ startTime: 0, endTime: 1 }]]), null);
+});
+
+test("assignShards: 메모리가 큰 파일은 마지막 샤드(워커 1개)에 모이고, 그 샤드는 부하를 두 배로 잔다", () => {
+  const { files, table } = makeSuite(200);
+  const heavy = new Set([files[3], files[50]]);
+  const { shards } = assignShards(files, table, 8, 0, heavy);
+  assert.deepEqual(shards.map((s) => s.singleWorker), [false, false, false, false, false, false, false, true]);
+  assert.ok([...heavy].every((file) => shards[7].files.includes(file)));
+  assert.ok(shards.slice(0, 7).every((s) => [...heavy].every((file) => !s.files.includes(file))));
+  const raw = (file) => Math.max(table[file]?.sec ?? 0, MIN_FILE_SEC);
+  const singleRaw = shards[7].files.reduce((sum, file) => sum + (table[file] ? raw(file) : 0), 0);
+  assert.ok(shards[7].sec >= singleRaw * 2 - 1e-9, `워커 1개 샤드 부하 ${shards[7].sec} >= 2 × ${singleRaw}`);
+  assert.deepEqual(assignShards(files, table, 1, 0, heavy).shards[0].singleWorker, false);
+  assert.deepEqual(shards.flatMap((s) => s.files).sort(), [...files].sort());
+});
+
+test("carryOverTimings: 리포트가 없는 파일은 이전 값을 잇고, 새 측정이 이기며, 지운 파일은 버린다", () => {
+  const fresh = { "test/a.test.ts": { sec: 5, n: 2 } };
+  const previous = {
+    "test/a.test.ts": { sec: 99, n: 1 },
+    "test/lost.test.ts": { sec: 120, n: 1 },
+    "test/deleted.test.ts": { sec: 7, n: 1 },
+  };
+  const existing = ["test/a.test.ts", "test/lost.test.ts", "test/new.test.ts"];
+  const { files, carried } = carryOverTimings(fresh, previous, existing);
+  assert.deepEqual(files, { "test/a.test.ts": { sec: 5, n: 2 }, "test/lost.test.ts": { sec: 120, n: 1 } });
+  assert.deepEqual(carried, ["test/lost.test.ts"]);
+  assert.deepEqual(carryOverTimings(fresh, null, existing).files, fresh);
 });
