@@ -206,3 +206,28 @@ export function measureOverheadSec(shardReports) {
   gaps.sort((a, b) => a - b);
   return Math.round(gaps[gaps.length >> 1] * 10) / 10;
 }
+
+/**
+ * 이번 회차들에서 리포트를 못 남긴 파일의 값을 이전 표에서 이어받는다.
+ *
+ * 러너째 죽는 샤드(2026-12 ci-full 샤드 20: «hosted runner lost communication», 리포트 0개)의 파일은
+ * 새 측정이 없다. 표에서 빠지면 중앙값으로 추정돼 그 샤드가 또 과소평가된다. 지금 트리에 없는 파일은 버린다.
+ *
+ * @param {Record<string, {sec: number, n: number}>} fresh 이번 회차들로 만든 표
+ * @param {Record<string, {sec: number, n: number}> | null | undefined} previous 이전 표의 `files`
+ * @param {readonly string[]} existing 지금 트리의 시험 파일(`listVitestTestFiles`)
+ * @returns {{ files: Record<string, {sec: number, n: number}>, carried: string[] }} 경로순 표와 이어받은 파일
+ */
+export function carryOverTimings(fresh, previous, existing) {
+  const files = { ...fresh };
+  const carried = [];
+  for (const file of existing) {
+    if (files[file] || !Number.isFinite(previous?.[file]?.sec)) continue;
+    files[file] = previous[file];
+    carried.push(file);
+  }
+  const live = new Set(existing);
+  const sorted = {};
+  for (const file of Object.keys(files).sort()) if (live.has(file)) sorted[file] = files[file];
+  return { files: sorted, carried };
+}

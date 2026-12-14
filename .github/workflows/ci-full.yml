@@ -146,7 +146,7 @@ jobs:
     steps:
       - id: plan
         env:
-          SHARDS: ${{ vars.CI_FULL_SHARDS || '24' }}
+          SHARDS: ${{ vars.CI_FULL_SHARDS || '36' }}
         run: |
           set -euo pipefail
           [[ "$SHARDS" =~ ^[1-9][0-9]?$ ]] || { echo "::error::CI_FULL_SHARDS 는 1~99 정수여야 한다: $SHARDS"; exit 1; }
@@ -165,6 +165,10 @@ jobs:
     # 반씩(--shard=1/16·2/16) 돌리면 둘 다 끝났다(ci-vitest-files 40308924284·40308932285) → 샤드 16.
     # 2026-11-24: 샤드 24 · 동시 12. 2026-11-25: 샤드 수 = 동시 자리 = shard-plan 의 한 줄(위 머리말).
     timeout-minutes: 300
+    # 2026-12-14: 워커 2개 × 힙 6656MB(합 13GB > 예산 11GiB)는 두 워커가 함께 커지면 러너째 죽었다(매 판 샤드 하나 보고서 없음).
+    # 워커 1개 × 12288MB 로 돌리고 샤드를 24→36 으로 늘렸다: ci-full 49295543599 러너 소실 0 · 보고서 36/36 · 60→47.7분(openwiki/testing.md).
+    env:
+      OPRN_VITEST_WORKERS: "1"
     strategy:
       fail-fast: false
       max-parallel: ${{ fromJSON(needs.shard-plan.outputs.n) }}

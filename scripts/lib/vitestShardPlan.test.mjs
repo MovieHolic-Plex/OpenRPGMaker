@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import test from "node:test";
 import {
   assignShards,
+  carryOverTimings,
   findFilterCollisions,
   isVitestTestFile,
   listVitestTestFiles,
@@ -165,4 +166,18 @@ test("measureOverheadSec: 샤드 안 파일 사이 간격의 중앙값", () => {
   ];
   assert.equal(measureOverheadSec([shard]), 12);
   assert.equal(measureOverheadSec([[{ startTime: 0, endTime: 1 }]]), null);
+});
+
+test("carryOverTimings: 리포트가 없는 파일은 이전 값을 잇고, 새 측정이 이기며, 지운 파일은 버린다", () => {
+  const fresh = { "test/a.test.ts": { sec: 5, n: 2 } };
+  const previous = {
+    "test/a.test.ts": { sec: 99, n: 1 },
+    "test/lost.test.ts": { sec: 120, n: 1 },
+    "test/deleted.test.ts": { sec: 7, n: 1 },
+  };
+  const existing = ["test/a.test.ts", "test/lost.test.ts", "test/new.test.ts"];
+  const { files, carried } = carryOverTimings(fresh, previous, existing);
+  assert.deepEqual(files, { "test/a.test.ts": { sec: 5, n: 2 }, "test/lost.test.ts": { sec: 120, n: 1 } });
+  assert.deepEqual(carried, ["test/lost.test.ts"]);
+  assert.deepEqual(carryOverTimings(fresh, null, existing).files, fresh);
 });
