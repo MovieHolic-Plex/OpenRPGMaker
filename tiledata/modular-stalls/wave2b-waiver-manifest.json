@@ -1,0 +1,670 @@
+{
+  "note": "object-gate owner-waive manifest for owner-wave2b-stalls-2026-12-14 (Wave 2B 5-world 2-layer modular stalls: 44 unique parts + 25 compiled compounds).",
+  "items": [
+    {
+      "png": "tiledata/modular-stalls/cp_stall2/parts/cp-stall2-roof-l.png",
+      "kind": "structure",
+      "id": "cp-stall2-roof-l",
+      "label": "cyberpunk_city/cp-stall2-roof-l",
+      "chipset": "cyberpunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/cp_stall2/parts/cp-stall2-roof-m.png",
+      "kind": "structure",
+      "id": "cp-stall2-roof-m",
+      "label": "cyberpunk_city/cp-stall2-roof-m",
+      "chipset": "cyberpunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/cp_stall2/parts/cp-stall2-roof-r.png",
+      "kind": "structure",
+      "id": "cp-stall2-roof-r",
+      "label": "cyberpunk_city/cp-stall2-roof-r",
+      "chipset": "cyberpunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/cp_stall2/parts/cp-stall2-bay-l.png",
+      "kind": "structure",
+      "id": "cp-stall2-bay-l",
+      "label": "cyberpunk_city/cp-stall2-bay-l",
+      "chipset": "cyberpunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/cp_stall2/parts/cp-stall2-bay-m.png",
+      "kind": "structure",
+      "id": "cp-stall2-bay-m",
+      "label": "cyberpunk_city/cp-stall2-bay-m",
+      "chipset": "cyberpunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/cp_stall2/parts/cp-stall2-bay-r.png",
+      "kind": "structure",
+      "id": "cp-stall2-bay-r",
+      "label": "cyberpunk_city/cp-stall2-bay-r",
+      "chipset": "cyberpunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/cp_stall2/parts/cp-stall2-ov-ramen.png",
+      "kind": "structure",
+      "id": "cp-stall2-ov-ramen",
+      "label": "cyberpunk_city/cp-stall2-ov-ramen",
+      "chipset": "cyberpunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/cp_stall2/parts/cp-stall2-ov-skewer.png",
+      "kind": "structure",
+      "id": "cp-stall2-ov-skewer",
+      "label": "cyberpunk_city/cp-stall2-ov-skewer",
+      "chipset": "cyberpunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/cp_stall2/parts/cp-stall2-ov-drinks.png",
+      "kind": "structure",
+      "id": "cp-stall2-ov-drinks",
+      "label": "cyberpunk_city/cp-stall2-ov-drinks",
+      "chipset": "cyberpunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/cp_stall2/parts/cp-stall2-ov-cyberware.png",
+      "kind": "structure",
+      "id": "cp-stall2-ov-cyberware",
+      "label": "cyberpunk_city/cp-stall2-ov-cyberware",
+      "chipset": "cyberpunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/cp_stall2/parts/cp-stall2-seat-table.png",
+      "kind": "structure",
+      "id": "cp-stall2-seat-table",
+      "label": "cyberpunk_city/cp-stall2-seat-table",
+      "chipset": "cyberpunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/cp_stall2/assembled/cyberpunk_city/ramen-3x3/lower.png",
+      "kind": "structure",
+      "id": "cp-stall2-ramen-3x3:lower.png",
+      "label": "cyberpunk_city/cp-stall2-ramen-3x3:lower.png",
+      "chipset": "cyberpunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/cp_stall2/assembled/cyberpunk_city/ramen-3x3/flat.png",
+      "kind": "structure",
+      "id": "cp-stall2-ramen-3x3:flat.png",
+      "label": "cyberpunk_city/cp-stall2-ramen-3x3:flat.png",
+      "chipset": "cyberpunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/cp_stall2/assembled/cyberpunk_city/cyberware-3x3/flat.png",
+      "kind": "structure",
+      "id": "cp-stall2-cyberware-3x3:flat.png",
+      "label": "cyberpunk_city/cp-stall2-cyberware-3x3:flat.png",
+      "chipset": "cyberpunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/cp_stall2/assembled/cyberpunk_city/ramen-skewer-4x3/lower.png",
+      "kind": "structure",
+      "id": "cp-stall2-ramen-skewer-4x3:lower.png",
+      "label": "cyberpunk_city/cp-stall2-ramen-skewer-4x3:lower.png",
+      "chipset": "cyberpunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/cp_stall2/assembled/cyberpunk_city/ramen-skewer-4x3/upper.png",
+      "kind": "structure",
+      "id": "cp-stall2-ramen-skewer-4x3:upper.png",
+      "label": "cyberpunk_city/cp-stall2-ramen-skewer-4x3:upper.png",
+      "chipset": "cyberpunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/cp_stall2/assembled/cyberpunk_city/ramen-skewer-4x3/flat.png",
+      "kind": "structure",
+      "id": "cp-stall2-ramen-skewer-4x3:flat.png",
+      "label": "cyberpunk_city/cp-stall2-ramen-skewer-4x3:flat.png",
+      "chipset": "cyberpunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/cp_stall2/assembled/cyberpunk_city/drink-tech-4x3/upper.png",
+      "kind": "structure",
+      "id": "cp-stall2-drink-tech-4x3:upper.png",
+      "label": "cyberpunk_city/cp-stall2-drink-tech-4x3:upper.png",
+      "chipset": "cyberpunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/cp_stall2/assembled/cyberpunk_city/drink-tech-4x3/flat.png",
+      "kind": "structure",
+      "id": "cp-stall2-drink-tech-4x3:flat.png",
+      "label": "cyberpunk_city/cp-stall2-drink-tech-4x3:flat.png",
+      "chipset": "cyberpunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/cp_stall2/assembled/cyberpunk_city/courtyard-5x5/lower.png",
+      "kind": "structure",
+      "id": "cp-stall2-courtyard-5x5:lower.png",
+      "label": "cyberpunk_city/cp-stall2-courtyard-5x5:lower.png",
+      "chipset": "cyberpunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/cp_stall2/assembled/cyberpunk_city/courtyard-5x5/upper.png",
+      "kind": "structure",
+      "id": "cp-stall2-courtyard-5x5:upper.png",
+      "label": "cyberpunk_city/cp-stall2-courtyard-5x5:upper.png",
+      "chipset": "cyberpunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/cp_stall2/assembled/cyberpunk_city/courtyard-5x5/flat.png",
+      "kind": "structure",
+      "id": "cp-stall2-courtyard-5x5:flat.png",
+      "label": "cyberpunk_city/cp-stall2-courtyard-5x5:flat.png",
+      "chipset": "cyberpunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/se_yatai2/parts/se-yatai2-roof-l.png",
+      "kind": "structure",
+      "id": "se-yatai2-roof-l",
+      "label": "sengoku_edo/se-yatai2-roof-l",
+      "chipset": "sengoku_edo"
+    },
+    {
+      "png": "tiledata/modular-stalls/se_yatai2/parts/se-yatai2-roof-m.png",
+      "kind": "structure",
+      "id": "se-yatai2-roof-m",
+      "label": "sengoku_edo/se-yatai2-roof-m",
+      "chipset": "sengoku_edo"
+    },
+    {
+      "png": "tiledata/modular-stalls/se_yatai2/parts/se-yatai2-roof-r.png",
+      "kind": "structure",
+      "id": "se-yatai2-roof-r",
+      "label": "sengoku_edo/se-yatai2-roof-r",
+      "chipset": "sengoku_edo"
+    },
+    {
+      "png": "tiledata/modular-stalls/se_yatai2/parts/se-yatai2-bay-l.png",
+      "kind": "structure",
+      "id": "se-yatai2-bay-l",
+      "label": "sengoku_edo/se-yatai2-bay-l",
+      "chipset": "sengoku_edo"
+    },
+    {
+      "png": "tiledata/modular-stalls/se_yatai2/parts/se-yatai2-bay-m.png",
+      "kind": "structure",
+      "id": "se-yatai2-bay-m",
+      "label": "sengoku_edo/se-yatai2-bay-m",
+      "chipset": "sengoku_edo"
+    },
+    {
+      "png": "tiledata/modular-stalls/se_yatai2/parts/se-yatai2-bay-r.png",
+      "kind": "structure",
+      "id": "se-yatai2-bay-r",
+      "label": "sengoku_edo/se-yatai2-bay-r",
+      "chipset": "sengoku_edo"
+    },
+    {
+      "png": "tiledata/modular-stalls/se_yatai2/parts/se-yatai2-ov-dango.png",
+      "kind": "structure",
+      "id": "se-yatai2-ov-dango",
+      "label": "sengoku_edo/se-yatai2-ov-dango",
+      "chipset": "sengoku_edo"
+    },
+    {
+      "png": "tiledata/modular-stalls/se_yatai2/parts/se-yatai2-ov-soba.png",
+      "kind": "structure",
+      "id": "se-yatai2-ov-soba",
+      "label": "sengoku_edo/se-yatai2-ov-soba",
+      "chipset": "sengoku_edo"
+    },
+    {
+      "png": "tiledata/modular-stalls/se_yatai2/parts/se-yatai2-ov-fish.png",
+      "kind": "structure",
+      "id": "se-yatai2-ov-fish",
+      "label": "sengoku_edo/se-yatai2-ov-fish",
+      "chipset": "sengoku_edo"
+    },
+    {
+      "png": "tiledata/modular-stalls/se_yatai2/parts/se-yatai2-ov-masks.png",
+      "kind": "structure",
+      "id": "se-yatai2-ov-masks",
+      "label": "sengoku_edo/se-yatai2-ov-masks",
+      "chipset": "sengoku_edo"
+    },
+    {
+      "png": "tiledata/modular-stalls/se_yatai2/parts/se-yatai2-seat-bench.png",
+      "kind": "structure",
+      "id": "se-yatai2-seat-bench",
+      "label": "sengoku_edo/se-yatai2-seat-bench",
+      "chipset": "sengoku_edo"
+    },
+    {
+      "png": "tiledata/modular-stalls/se_yatai2/assembled/sengoku_edo/dango-3x3/lower.png",
+      "kind": "structure",
+      "id": "se-yatai2-dango-3x3:lower.png",
+      "label": "sengoku_edo/se-yatai2-dango-3x3:lower.png",
+      "chipset": "sengoku_edo"
+    },
+    {
+      "png": "tiledata/modular-stalls/se_yatai2/assembled/sengoku_edo/dango-3x3/flat.png",
+      "kind": "structure",
+      "id": "se-yatai2-dango-3x3:flat.png",
+      "label": "sengoku_edo/se-yatai2-dango-3x3:flat.png",
+      "chipset": "sengoku_edo"
+    },
+    {
+      "png": "tiledata/modular-stalls/se_yatai2/assembled/sengoku_edo/soba-3x3/flat.png",
+      "kind": "structure",
+      "id": "se-yatai2-soba-3x3:flat.png",
+      "label": "sengoku_edo/se-yatai2-soba-3x3:flat.png",
+      "chipset": "sengoku_edo"
+    },
+    {
+      "png": "tiledata/modular-stalls/se_yatai2/assembled/sengoku_edo/festival-4x3/lower.png",
+      "kind": "structure",
+      "id": "se-yatai2-festival-4x3:lower.png",
+      "label": "sengoku_edo/se-yatai2-festival-4x3:lower.png",
+      "chipset": "sengoku_edo"
+    },
+    {
+      "png": "tiledata/modular-stalls/se_yatai2/assembled/sengoku_edo/festival-4x3/upper.png",
+      "kind": "structure",
+      "id": "se-yatai2-festival-4x3:upper.png",
+      "label": "sengoku_edo/se-yatai2-festival-4x3:upper.png",
+      "chipset": "sengoku_edo"
+    },
+    {
+      "png": "tiledata/modular-stalls/se_yatai2/assembled/sengoku_edo/festival-4x3/flat.png",
+      "kind": "structure",
+      "id": "se-yatai2-festival-4x3:flat.png",
+      "label": "sengoku_edo/se-yatai2-festival-4x3:flat.png",
+      "chipset": "sengoku_edo"
+    },
+    {
+      "png": "tiledata/modular-stalls/se_yatai2/assembled/sengoku_edo/soba-dango-4x3/upper.png",
+      "kind": "structure",
+      "id": "se-yatai2-soba-dango-4x3:upper.png",
+      "label": "sengoku_edo/se-yatai2-soba-dango-4x3:upper.png",
+      "chipset": "sengoku_edo"
+    },
+    {
+      "png": "tiledata/modular-stalls/se_yatai2/assembled/sengoku_edo/soba-dango-4x3/flat.png",
+      "kind": "structure",
+      "id": "se-yatai2-soba-dango-4x3:flat.png",
+      "label": "sengoku_edo/se-yatai2-soba-dango-4x3:flat.png",
+      "chipset": "sengoku_edo"
+    },
+    {
+      "png": "tiledata/modular-stalls/se_yatai2/assembled/sengoku_edo/ochaya-5x5/lower.png",
+      "kind": "structure",
+      "id": "se-yatai2-ochaya-5x5:lower.png",
+      "label": "sengoku_edo/se-yatai2-ochaya-5x5:lower.png",
+      "chipset": "sengoku_edo"
+    },
+    {
+      "png": "tiledata/modular-stalls/se_yatai2/assembled/sengoku_edo/ochaya-5x5/upper.png",
+      "kind": "structure",
+      "id": "se-yatai2-ochaya-5x5:upper.png",
+      "label": "sengoku_edo/se-yatai2-ochaya-5x5:upper.png",
+      "chipset": "sengoku_edo"
+    },
+    {
+      "png": "tiledata/modular-stalls/se_yatai2/assembled/sengoku_edo/ochaya-5x5/flat.png",
+      "kind": "structure",
+      "id": "se-yatai2-ochaya-5x5:flat.png",
+      "label": "sengoku_edo/se-yatai2-ochaya-5x5:flat.png",
+      "chipset": "sengoku_edo"
+    },
+    {
+      "png": "tiledata/modular-stalls/bd_market2/parts/bd-market2-roof-l.png",
+      "kind": "structure",
+      "id": "bd-market2-roof-l",
+      "label": "beodeul_city/bd-market2-roof-l",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/bd_market2/parts/bd-market2-roof-m.png",
+      "kind": "structure",
+      "id": "bd-market2-roof-m",
+      "label": "beodeul_city/bd-market2-roof-m",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/bd_market2/parts/bd-market2-roof-r.png",
+      "kind": "structure",
+      "id": "bd-market2-roof-r",
+      "label": "beodeul_city/bd-market2-roof-r",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/bd_market2/parts/bd-market2-bay-l.png",
+      "kind": "structure",
+      "id": "bd-market2-bay-l",
+      "label": "beodeul_city/bd-market2-bay-l",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/bd_market2/parts/bd-market2-bay-m.png",
+      "kind": "structure",
+      "id": "bd-market2-bay-m",
+      "label": "beodeul_city/bd-market2-bay-m",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/bd_market2/parts/bd-market2-bay-r.png",
+      "kind": "structure",
+      "id": "bd-market2-bay-r",
+      "label": "beodeul_city/bd-market2-bay-r",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/bd_market2/parts/bd-market2-ov-bakery.png",
+      "kind": "structure",
+      "id": "bd-market2-ov-bakery",
+      "label": "beodeul_city/bd-market2-ov-bakery",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/bd_market2/parts/bd-market2-ov-cheese.png",
+      "kind": "structure",
+      "id": "bd-market2-ov-cheese",
+      "label": "beodeul_city/bd-market2-ov-cheese",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/bd_market2/parts/bd-market2-ov-flowers.png",
+      "kind": "structure",
+      "id": "bd-market2-ov-flowers",
+      "label": "beodeul_city/bd-market2-ov-flowers",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/bd_market2/parts/bd-market2-ov-produce.png",
+      "kind": "structure",
+      "id": "bd-market2-ov-produce",
+      "label": "beodeul_city/bd-market2-ov-produce",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/bd_market2/parts/bd-market2-seat-barrel.png",
+      "kind": "structure",
+      "id": "bd-market2-seat-barrel",
+      "label": "beodeul_city/bd-market2-seat-barrel",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/bd_market2/assembled/beodeul_city/bakery-3x3/lower.png",
+      "kind": "structure",
+      "id": "bd-market2-bakery-3x3:lower.png",
+      "label": "beodeul_city/bd-market2-bakery-3x3:lower.png",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/bd_market2/assembled/beodeul_city/bakery-3x3/flat.png",
+      "kind": "structure",
+      "id": "bd-market2-bakery-3x3:flat.png",
+      "label": "beodeul_city/bd-market2-bakery-3x3:flat.png",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/bd_market2/assembled/beodeul_city/produce-3x3/flat.png",
+      "kind": "structure",
+      "id": "bd-market2-produce-3x3:flat.png",
+      "label": "beodeul_city/bd-market2-produce-3x3:flat.png",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/bd_market2/assembled/beodeul_city/bakery-cheese-4x3/lower.png",
+      "kind": "structure",
+      "id": "bd-market2-bakery-cheese-4x3:lower.png",
+      "label": "beodeul_city/bd-market2-bakery-cheese-4x3:lower.png",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/bd_market2/assembled/beodeul_city/bakery-cheese-4x3/upper.png",
+      "kind": "structure",
+      "id": "bd-market2-bakery-cheese-4x3:upper.png",
+      "label": "beodeul_city/bd-market2-bakery-cheese-4x3:upper.png",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/bd_market2/assembled/beodeul_city/bakery-cheese-4x3/flat.png",
+      "kind": "structure",
+      "id": "bd-market2-bakery-cheese-4x3:flat.png",
+      "label": "beodeul_city/bd-market2-bakery-cheese-4x3:flat.png",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/bd_market2/assembled/beodeul_city/flower-produce-4x3/upper.png",
+      "kind": "structure",
+      "id": "bd-market2-flower-produce-4x3:upper.png",
+      "label": "beodeul_city/bd-market2-flower-produce-4x3:upper.png",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/bd_market2/assembled/beodeul_city/flower-produce-4x3/flat.png",
+      "kind": "structure",
+      "id": "bd-market2-flower-produce-4x3:flat.png",
+      "label": "beodeul_city/bd-market2-flower-produce-4x3:flat.png",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/bd_market2/assembled/beodeul_city/plaza-5x5/lower.png",
+      "kind": "structure",
+      "id": "bd-market2-plaza-5x5:lower.png",
+      "label": "beodeul_city/bd-market2-plaza-5x5:lower.png",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/bd_market2/assembled/beodeul_city/plaza-5x5/upper.png",
+      "kind": "structure",
+      "id": "bd-market2-plaza-5x5:upper.png",
+      "label": "beodeul_city/bd-market2-plaza-5x5:upper.png",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/bd_market2/assembled/beodeul_city/plaza-5x5/flat.png",
+      "kind": "structure",
+      "id": "bd-market2-plaza-5x5:flat.png",
+      "label": "beodeul_city/bd-market2-plaza-5x5:flat.png",
+      "chipset": "beodeul_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/bd_market2/assembled/farm_valley/flower-3x3/flat.png",
+      "kind": "structure",
+      "id": "fm-market2-flower-3x3:flat.png",
+      "label": "farm_valley/fm-market2-flower-3x3:flat.png",
+      "chipset": "farm_valley"
+    },
+    {
+      "png": "tiledata/modular-stalls/bd_market2/assembled/farm_valley/cheese-bakery-4x3/upper.png",
+      "kind": "structure",
+      "id": "fm-market2-cheese-bakery-4x3:upper.png",
+      "label": "farm_valley/fm-market2-cheese-bakery-4x3:upper.png",
+      "chipset": "farm_valley"
+    },
+    {
+      "png": "tiledata/modular-stalls/bd_market2/assembled/farm_valley/cheese-bakery-4x3/flat.png",
+      "kind": "structure",
+      "id": "fm-market2-cheese-bakery-4x3:flat.png",
+      "label": "farm_valley/fm-market2-cheese-bakery-4x3:flat.png",
+      "chipset": "farm_valley"
+    },
+    {
+      "png": "tiledata/modular-stalls/bd_market2/assembled/farm_valley/harvest-4x3/upper.png",
+      "kind": "structure",
+      "id": "fm-market2-harvest-4x3:upper.png",
+      "label": "farm_valley/fm-market2-harvest-4x3:upper.png",
+      "chipset": "farm_valley"
+    },
+    {
+      "png": "tiledata/modular-stalls/bd_market2/assembled/farm_valley/harvest-4x3/flat.png",
+      "kind": "structure",
+      "id": "fm-market2-harvest-4x3:flat.png",
+      "label": "farm_valley/fm-market2-harvest-4x3:flat.png",
+      "chipset": "farm_valley"
+    },
+    {
+      "png": "tiledata/modular-stalls/bd_market2/assembled/farm_valley/market-5x5/upper.png",
+      "kind": "structure",
+      "id": "fm-market2-market-5x5:upper.png",
+      "label": "farm_valley/fm-market2-market-5x5:upper.png",
+      "chipset": "farm_valley"
+    },
+    {
+      "png": "tiledata/modular-stalls/bd_market2/assembled/farm_valley/market-5x5/flat.png",
+      "kind": "structure",
+      "id": "fm-market2-market-5x5:flat.png",
+      "label": "farm_valley/fm-market2-market-5x5:flat.png",
+      "chipset": "farm_valley"
+    },
+    {
+      "png": "tiledata/modular-stalls/de_bazaar2/parts/de-bazaar2-roof-l.png",
+      "kind": "structure",
+      "id": "de-bazaar2-roof-l",
+      "label": "desert_east/de-bazaar2-roof-l",
+      "chipset": "desert_east"
+    },
+    {
+      "png": "tiledata/modular-stalls/de_bazaar2/parts/de-bazaar2-roof-m.png",
+      "kind": "structure",
+      "id": "de-bazaar2-roof-m",
+      "label": "desert_east/de-bazaar2-roof-m",
+      "chipset": "desert_east"
+    },
+    {
+      "png": "tiledata/modular-stalls/de_bazaar2/parts/de-bazaar2-roof-r.png",
+      "kind": "structure",
+      "id": "de-bazaar2-roof-r",
+      "label": "desert_east/de-bazaar2-roof-r",
+      "chipset": "desert_east"
+    },
+    {
+      "png": "tiledata/modular-stalls/de_bazaar2/parts/de-bazaar2-bay-l.png",
+      "kind": "structure",
+      "id": "de-bazaar2-bay-l",
+      "label": "desert_east/de-bazaar2-bay-l",
+      "chipset": "desert_east"
+    },
+    {
+      "png": "tiledata/modular-stalls/de_bazaar2/parts/de-bazaar2-bay-m.png",
+      "kind": "structure",
+      "id": "de-bazaar2-bay-m",
+      "label": "desert_east/de-bazaar2-bay-m",
+      "chipset": "desert_east"
+    },
+    {
+      "png": "tiledata/modular-stalls/de_bazaar2/parts/de-bazaar2-bay-r.png",
+      "kind": "structure",
+      "id": "de-bazaar2-bay-r",
+      "label": "desert_east/de-bazaar2-bay-r",
+      "chipset": "desert_east"
+    },
+    {
+      "png": "tiledata/modular-stalls/de_bazaar2/parts/de-bazaar2-ov-spices.png",
+      "kind": "structure",
+      "id": "de-bazaar2-ov-spices",
+      "label": "desert_east/de-bazaar2-ov-spices",
+      "chipset": "desert_east"
+    },
+    {
+      "png": "tiledata/modular-stalls/de_bazaar2/parts/de-bazaar2-ov-carpets.png",
+      "kind": "structure",
+      "id": "de-bazaar2-ov-carpets",
+      "label": "desert_east/de-bazaar2-ov-carpets",
+      "chipset": "desert_east"
+    },
+    {
+      "png": "tiledata/modular-stalls/de_bazaar2/parts/de-bazaar2-ov-lanterns.png",
+      "kind": "structure",
+      "id": "de-bazaar2-ov-lanterns",
+      "label": "desert_east/de-bazaar2-ov-lanterns",
+      "chipset": "desert_east"
+    },
+    {
+      "png": "tiledata/modular-stalls/de_bazaar2/parts/de-bazaar2-ov-tea.png",
+      "kind": "structure",
+      "id": "de-bazaar2-ov-tea",
+      "label": "desert_east/de-bazaar2-ov-tea",
+      "chipset": "desert_east"
+    },
+    {
+      "png": "tiledata/modular-stalls/de_bazaar2/parts/de-bazaar2-seat-rugs.png",
+      "kind": "structure",
+      "id": "de-bazaar2-seat-rugs",
+      "label": "desert_east/de-bazaar2-seat-rugs",
+      "chipset": "desert_east"
+    },
+    {
+      "png": "tiledata/modular-stalls/de_bazaar2/assembled/desert_east/spices-3x3/lower.png",
+      "kind": "structure",
+      "id": "de-bazaar2-spices-3x3:lower.png",
+      "label": "desert_east/de-bazaar2-spices-3x3:lower.png",
+      "chipset": "desert_east"
+    },
+    {
+      "png": "tiledata/modular-stalls/de_bazaar2/assembled/desert_east/spices-3x3/flat.png",
+      "kind": "structure",
+      "id": "de-bazaar2-spices-3x3:flat.png",
+      "label": "desert_east/de-bazaar2-spices-3x3:flat.png",
+      "chipset": "desert_east"
+    },
+    {
+      "png": "tiledata/modular-stalls/de_bazaar2/assembled/desert_east/lanterns-3x3/flat.png",
+      "kind": "structure",
+      "id": "de-bazaar2-lanterns-3x3:flat.png",
+      "label": "desert_east/de-bazaar2-lanterns-3x3:flat.png",
+      "chipset": "desert_east"
+    },
+    {
+      "png": "tiledata/modular-stalls/de_bazaar2/assembled/desert_east/carpets-lanterns-4x3/lower.png",
+      "kind": "structure",
+      "id": "de-bazaar2-carpets-lanterns-4x3:lower.png",
+      "label": "desert_east/de-bazaar2-carpets-lanterns-4x3:lower.png",
+      "chipset": "desert_east"
+    },
+    {
+      "png": "tiledata/modular-stalls/de_bazaar2/assembled/desert_east/carpets-lanterns-4x3/upper.png",
+      "kind": "structure",
+      "id": "de-bazaar2-carpets-lanterns-4x3:upper.png",
+      "label": "desert_east/de-bazaar2-carpets-lanterns-4x3:upper.png",
+      "chipset": "desert_east"
+    },
+    {
+      "png": "tiledata/modular-stalls/de_bazaar2/assembled/desert_east/carpets-lanterns-4x3/flat.png",
+      "kind": "structure",
+      "id": "de-bazaar2-carpets-lanterns-4x3:flat.png",
+      "label": "desert_east/de-bazaar2-carpets-lanterns-4x3:flat.png",
+      "chipset": "desert_east"
+    },
+    {
+      "png": "tiledata/modular-stalls/de_bazaar2/assembled/desert_east/spices-tea-4x3/upper.png",
+      "kind": "structure",
+      "id": "de-bazaar2-spices-tea-4x3:upper.png",
+      "label": "desert_east/de-bazaar2-spices-tea-4x3:upper.png",
+      "chipset": "desert_east"
+    },
+    {
+      "png": "tiledata/modular-stalls/de_bazaar2/assembled/desert_east/spices-tea-4x3/flat.png",
+      "kind": "structure",
+      "id": "de-bazaar2-spices-tea-4x3:flat.png",
+      "label": "desert_east/de-bazaar2-spices-tea-4x3:flat.png",
+      "chipset": "desert_east"
+    },
+    {
+      "png": "tiledata/modular-stalls/de_bazaar2/assembled/desert_east/souk-5x5/lower.png",
+      "kind": "structure",
+      "id": "de-bazaar2-souk-5x5:lower.png",
+      "label": "desert_east/de-bazaar2-souk-5x5:lower.png",
+      "chipset": "desert_east"
+    },
+    {
+      "png": "tiledata/modular-stalls/de_bazaar2/assembled/desert_east/souk-5x5/upper.png",
+      "kind": "structure",
+      "id": "de-bazaar2-souk-5x5:upper.png",
+      "label": "desert_east/de-bazaar2-souk-5x5:upper.png",
+      "chipset": "desert_east"
+    },
+    {
+      "png": "tiledata/modular-stalls/de_bazaar2/assembled/desert_east/souk-5x5/flat.png",
+      "kind": "structure",
+      "id": "de-bazaar2-souk-5x5:flat.png",
+      "label": "desert_east/de-bazaar2-souk-5x5:flat.png",
+      "chipset": "desert_east"
+    }
+  ]
+}
