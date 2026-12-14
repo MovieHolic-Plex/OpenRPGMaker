@@ -556,11 +556,11 @@ function tickActionTimers(scene: PlaySceneContext, state: ActionCombatSceneState
   const cooldownBefore = state.swingCooldownMs;
   state.swingCooldownMs = Math.max(0, cooldownBefore - deltaMs);
   const buffered = tickAttackBuffer(state.attackBuffer, cooldownBefore, deltaMs);
-  if (buffered.fired && state.commitment.phase === "idle" && state.guardBreakMs <= 0 && state.estus.drinkingRemainingMs <= 0) {
+  if (buffered.fired && !commitOut.movementLocked && state.guardBreakMs <= 0 && state.estus.drinkingRemainingMs <= 0) {
     performActionCombatSwing(scene, state);
   }
   if (state.config.staminaEnabled) {
-    // 가드 유지·스윙 커밋먼트·회피 무적·가드 브레이크 중에는 회복하지 않으며, 소비 직후 리젠 정지 지연(850ms/1400ms)을 지킨다.
+    // 가드 유지·커밋먼트 발묶임·소울라이크 회피 무적·가드 브레이크 중에는 회복하지 않으며, 소비 직후 리젠 정지 지연(850ms/1400ms)을 지킨다.
     const before = state.stamina;
     const regenOut = tickStaminaRegen({
       stamina: state.stamina,
@@ -570,8 +570,8 @@ function tickActionTimers(scene: PlaySceneContext, state: ActionCombatSceneState
       deltaMs,
       blocked:
         state.guarding
-        || state.dodgeIframesMs > 0
-        || state.commitment.phase !== "idle"
+        || (state.config.ruleset === "soulslike" && state.dodgeIframesMs > 0)
+        || commitOut.movementLocked
         || state.guardBreakMs > 0,
     });
     state.stamina = regenOut.stamina;
@@ -1064,7 +1064,10 @@ function updatePlayerGuard(scene: PlaySceneContext, state: ActionCombatSceneStat
     deltaMs,
     requested,
     dodging: state.dodgeIframesMs > 0 || state.dodgeRecoveryMs > 0,
-    locked: state.guardBreakMs > 0 || state.commitment.phase !== "idle" || state.estus.drinkingRemainingMs > 0,
+    locked:
+      state.guardBreakMs > 0
+      || currentCommitmentStatus(state.commitment).movementLocked
+      || state.estus.drinkingRemainingMs > 0,
   });
   state.stamina = outcome.stamina;
   state.guarding = outcome.guarding;
@@ -1289,7 +1292,7 @@ export function tryActionCombatSwing(scene: PlaySceneContext): void {
   if (!state || scene.running || !scene.inputEnabled) return;
   if ((state.bonfireRespawnTimerMs ?? 0) > 0 || state.guardBreakMs > 0 || state.estus.drinkingRemainingMs > 0) return;
   // 커밋먼트 진행 중이거나 쿨다운 중 입력은 버퍼에 기록해 두면 종료 프레임에 한 번 발화한다.
-  if (state.swingCooldownMs > 0 || state.commitment.phase !== "idle") {
+  if (state.swingCooldownMs > 0 || currentCommitmentStatus(state.commitment).movementLocked) {
     bufferAttackPress(state.attackBuffer);
     return;
   }

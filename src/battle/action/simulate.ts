@@ -432,7 +432,7 @@ function simulateExtendedCombat(
       deltaMs: STEP_MS,
       requested: wantGuard,
       dodging: dodge.invulnerable || dodge.inRecovery,
-      locked: guardBreakMs > 0 || commitment.phase !== "idle" || estus.drinkingRemainingMs > 0,
+      locked: guardBreakMs > 0 || commitTick.movementLocked || estus.drinkingRemainingMs > 0,
     });
     stamina = guard.stamina;
 
@@ -445,8 +445,8 @@ function simulateExtendedCombat(
       deltaMs: STEP_MS,
       blocked:
         guard.guarding
-        || dodge.invulnerable
-        || commitment.phase !== "idle"
+        || (isSouls && dodge.invulnerable)
+        || commitTick.movementLocked
         || guardBreakMs > 0,
     });
     stamina = regenOut.stamina;
