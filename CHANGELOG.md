@@ -6,6 +6,25 @@
 
 <!-- releases -->
 
+## 0.649.0 — 2026-12-14
+
+### 주요 변경
+
+- **update** — 에디터 업데이트 재시작 시 작업하던 프로젝트를 자동 복원하고, 다운로드 용량·속도·취소·스누즈·NSIS 고속 설치를 지원하도록 업데이트 과정을 개편했어요. (#5995) (`7ef3f0d`)
+
+### 기능
+
+- **update** — 에디터 업데이트 재시작 시 작업하던 프로젝트를 자동 복원하고, 다운로드 용량·속도·취소·스누즈·NSIS 고속 설치를 지원하도록 업데이트 과정을 개편했어요. (#5995) (`7ef3f0d`)
+
+<details>
+<summary>개발</summary>
+
+### 잡무
+
+- **world-assets** — Track 1 retire all 25 Tier-1 perspective-broken buildings -> bgen replacements (#5986) (`14e6cda`)
+
+</details>
+
 ## 0.648.2 — 2026-12-14
 
 <details>
