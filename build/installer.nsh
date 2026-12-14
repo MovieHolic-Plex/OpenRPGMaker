@@ -382,12 +382,12 @@
   Var /GLOBAL oprnNeedsReboot
   Var /GLOBAL oprnCleanupIncomplete
   Var /GLOBAL oprnPurgeData
-  Var /GLOBAL oprnDeferOldDirCleanup
   !ifdef BUILD_UNINSTALLER
     Var /GLOBAL oprnInteractiveUninstall
     Var /GLOBAL oprnProcessesStopped
   !else
     Var /GLOBAL oprnBypassedOldUninstaller
+    Var /GLOBAL oprnDeferOldDirCleanup
   !endif
 !macroend
 
