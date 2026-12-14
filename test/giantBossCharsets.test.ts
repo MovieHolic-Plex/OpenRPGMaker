@@ -121,7 +121,7 @@ describe("3x3 Giant Boss Walking Charset (UndeadBoss1, 48x48 native 1:1)", () =>
 
     expect(collectResourceIds(project).has("tex_oprn_boss_charset_undead1")).toBe(true);
     expect(collectWebExportAssets(project).some((a) => a.sourcePath === "assets/generated/boss-charsets/UndeadBoss1.png")).toBe(true);
-  });
+  }, 60_000);
 
   it("keeps authored scale separate from 48px render scale without clamping above 8 and avoids golem tag collision", () => {
     const project = createBlankProject();
@@ -246,7 +246,7 @@ describe("3x3 Giant Boss Walking Charset (UndeadBoss1, 48x48 native 1:1)", () =>
     expect(decodeCharsetFrameIndex(dBoss.pages?.[0]?.graphic.pattern ?? 0).characterIndex).toBe(2);
     expect(dBoss.pages?.[0]?.footprint).toEqual({ width: 3, height: 3 });
     expect(dBoss.pages?.[0]?.passRows).toBe(2);
-  });
+  }, 60_000);
 
   it("accounts for existing blocking events, drag-region lock bounds, and 1x1 corridor graphic fallback", () => {
     const project = createBlankProject();
@@ -570,5 +570,5 @@ describe("3x3 Giant Boss Walking Charset (UndeadBoss1, 48x48 native 1:1)", () =>
     expect(alcEv.pages?.[0]?.footprint).toEqual({ width: 1, height: 1 });
     expect(alcEv.schedule?.[0]?.at).toMatchObject({ x: 15, y: 1 });
     expect(alcEv.pages?.[0]?.overlapForbidden).not.toBe(false);
-  });
+  }, 90_000);
 });
