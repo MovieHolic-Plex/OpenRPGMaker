@@ -1922,6 +1922,54 @@
       },
       "bd-v8-out-covered-merchant-wagon": {
         "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "bd-pick-desert-oasis-stall": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → bd-market2-produce-3x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "bd-market2-produce-3x3"
+      },
+      "bd-pick-swamp-stilt-stall": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → bd-market2-produce-3x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "bd-market2-produce-3x3"
+      },
+      "bd-pick-walled-market-cloth-stall": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → bd-market2-flower-produce-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "bd-market2-flower-produce-4x3"
+      },
+      "bd-v5-arcane-curio-stall": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → bd-market2-bakery-cheese-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "bd-market2-bakery-cheese-4x3"
+      },
+      "bd-v5-guild-weapon-stall": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → bd-market2-bakery-cheese-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "bd-market2-bakery-cheese-4x3"
+      },
+      "bd-v8-out-fishmonger-ice-stall": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → bd-market2-produce-3x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "bd-market2-produce-3x3"
+      },
+      "bd-v8-out-stall-armor-blue-awning": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → bd-market2-plaza-5x5 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "bd-market2-plaza-5x5"
+      },
+      "bd-v8-out-stall-bakery-gold-awning": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → bd-market2-bakery-3x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "bd-market2-bakery-3x3"
+      },
+      "bd-v8-out-stall-curios-teal-awning": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → bd-market2-flower-produce-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "bd-market2-flower-produce-4x3"
+      },
+      "bd-v8-out-stall-fruits-green-awning": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → bd-market2-produce-3x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "bd-market2-produce-3x3"
+      },
+      "bd-v8-out-stall-potions-violet-awning": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → bd-market2-bakery-cheese-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "bd-market2-bakery-cheese-4x3"
+      },
+      "bd-v8-out-stall-weapons-red-awning": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → bd-market2-plaza-5x5 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "bd-market2-plaza-5x5"
       }
     },
     "desert_east": {
@@ -2646,6 +2694,62 @@
       },
       "de-stall-lantern-1": {
         "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 평면 차양·정면 매대, 3/4 윗면 깊이 없음 — 0° 정면 입면도 (2026-12-13)"
+      },
+      "de-ogv2-brass-lamp-lantern-stall": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → de-bazaar2-lanterns-3x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "de-bazaar2-lanterns-3x3"
+      },
+      "de-ogv2-magic-carpet-merchant-stall": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → de-bazaar2-carpets-lanterns-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "de-bazaar2-carpets-lanterns-4x3"
+      },
+      "de-w01-bzr-frt": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → de-bazaar2-spices-3x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "de-bazaar2-spices-3x3"
+      },
+      "de-w01-bzr-spc": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → de-bazaar2-spices-3x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "de-bazaar2-spices-3x3"
+      },
+      "de-w01-bzr-tea": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → de-bazaar2-spices-tea-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "de-bazaar2-spices-tea-4x3"
+      },
+      "de-w01-crf-gls": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → de-bazaar2-lanterns-3x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "de-bazaar2-lanterns-3x3"
+      },
+      "de-w01-crf-lmp": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → de-bazaar2-lanterns-3x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "de-bazaar2-lanterns-3x3"
+      },
+      "de-w01-fod-bak": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → de-bazaar2-spices-tea-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "de-bazaar2-spices-tea-4x3"
+      },
+      "de-w01-fod-jce": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → de-bazaar2-spices-tea-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "de-bazaar2-spices-tea-4x3"
+      },
+      "de-w01-fod-keb": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → de-bazaar2-spices-3x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "de-bazaar2-spices-3x3"
+      },
+      "de-w01-rug-stl": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → de-bazaar2-carpets-lanterns-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "de-bazaar2-carpets-lanterns-4x3"
+      },
+      "de-w01-shp-bks": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → de-bazaar2-carpets-lanterns-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "de-bazaar2-carpets-lanterns-4x3"
+      },
+      "de-w01-shp-inc": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → de-bazaar2-spices-3x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "de-bazaar2-spices-3x3"
+      },
+      "de-w01-shp-prf": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → de-bazaar2-souk-5x5 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "de-bazaar2-souk-5x5"
       }
     },
     "emerald_monster_climate": {
@@ -23684,6 +23788,70 @@
       },
       "se-f18-veh-daimyo-norimono-palanquin": {
         "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 가마 정면 입면, 지붕 윗면 없음 (2026-12-13)"
+      },
+      "se-f18-prop-ochaya-dango-tea-stall": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → se-yatai2-ochaya-5x5 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "se-yatai2-ochaya-5x5"
+      },
+      "se-ogv2-stall-fish": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → se-yatai2-festival-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "se-yatai2-festival-4x3"
+      },
+      "se-ogv2-stall-food": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → se-yatai2-soba-3x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "se-yatai2-soba-3x3"
+      },
+      "se-ogv2-stall-veg": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → se-yatai2-festival-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "se-yatai2-festival-4x3"
+      },
+      "se-ogv2-yatai-sushi-soba": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → se-yatai2-soba-dango-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "se-yatai2-soba-dango-4x3"
+      },
+      "se-w02-fud-oden": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → se-yatai2-soba-3x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "se-yatai2-soba-3x3"
+      },
+      "se-w02-fud-soba": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → se-yatai2-soba-3x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "se-yatai2-soba-3x3"
+      },
+      "se-w02-fud-sush": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → se-yatai2-festival-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "se-yatai2-festival-4x3"
+      },
+      "se-w02-fud-temp": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → se-yatai2-soba-dango-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "se-yatai2-soba-dango-4x3"
+      },
+      "se-w02-shp-ukiy": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → se-yatai2-festival-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "se-yatai2-festival-4x3"
+      },
+      "se-w02-snt-bell": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → se-yatai2-festival-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "se-yatai2-festival-4x3"
+      },
+      "se-w04-fst-fish": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → se-yatai2-festival-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "se-yatai2-festival-4x3"
+      },
+      "se-w04-fst-ice": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → se-yatai2-dango-3x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "se-yatai2-dango-3x3"
+      },
+      "se-w04-fst-ring": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → se-yatai2-festival-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "se-yatai2-festival-4x3"
+      },
+      "se-w04-fst-tako": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → se-yatai2-soba-dango-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "se-yatai2-soba-dango-4x3"
+      },
+      "se-w05-ons-dng": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → se-yatai2-dango-3x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "se-yatai2-dango-3x3"
       }
     },
     "sf_station": {
@@ -27657,6 +27825,34 @@
       },
       "fm-w03-rnc-wagon": {
         "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "fm-f18-prop-bakery-pie-stall": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → fm-market2-bakery-3x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "fm-market2-bakery-3x3"
+      },
+      "fm-f18-prop-cheese-honey-stall": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → fm-market2-cheese-bakery-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "fm-market2-cheese-bakery-4x3"
+      },
+      "fm-f18-prop-flower-stall": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → fm-market2-flower-3x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "fm-market2-flower-3x3"
+      },
+      "fm-w01-mkt-stall-a": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → fm-market2-harvest-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "fm-market2-harvest-4x3"
+      },
+      "fm-w01-mkt-stall-b": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → fm-market2-harvest-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "fm-market2-harvest-4x3"
+      },
+      "fm-w01-mkt-stall-c": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → fm-market2-cheese-bakery-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "fm-market2-cheese-bakery-4x3"
+      },
+      "fm-w03-hrb-stall": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → fm-market2-market-5x5 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "fm-market2-market-5x5"
       }
     },
     "pirate_isles": {
@@ -29694,6 +29890,54 @@
       },
       "cp-w03-veh-van": {
         "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): Diagonal 3/4: front face and side both shown / wheels offset diagonally / windshield sheared (2026-12-13)"
+      },
+      "cp-ogv2-prop-newsstand-kiosk": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → cp-stall2-cyberware-3x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "cp-stall2-cyberware-3x3"
+      },
+      "cp-ogv2-prop-yatai-cyberware-stall": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → cp-stall2-cyberware-3x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "cp-stall2-cyberware-3x3"
+      },
+      "cp-ogv2-prop-yatai-drink-bar": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → cp-stall2-drink-tech-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "cp-stall2-drink-tech-4x3"
+      },
+      "cp-ogv2-prop-yatai-ramen-stall": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → cp-stall2-ramen-3x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "cp-stall2-ramen-3x3"
+      },
+      "cp-ogv2-prop-yatai-skewer-stall": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → cp-stall2-ramen-skewer-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "cp-stall2-ramen-skewer-4x3"
+      },
+      "cp-ogv2-prop-yatai-takoyaki-stall": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → cp-stall2-ramen-skewer-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "cp-stall2-ramen-skewer-4x3"
+      },
+      "cp-v1-prop-newsstand-kiosk": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → cp-stall2-cyberware-3x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "cp-stall2-cyberware-3x3"
+      },
+      "cp-v1-prop-yatai-drink-bar": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → cp-stall2-drink-tech-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "cp-stall2-drink-tech-4x3"
+      },
+      "cp-v1-prop-yatai-ramen-stall": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → cp-stall2-ramen-3x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "cp-stall2-ramen-3x3"
+      },
+      "cp-v1-prop-yatai-takoyaki-stall": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → cp-stall2-ramen-skewer-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "cp-stall2-ramen-skewer-4x3"
+      },
+      "cp-w01-mkt-ramen": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → cp-stall2-ramen-skewer-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "cp-stall2-ramen-skewer-4x3"
+      },
+      "cp-w03-slm-shack": {
+        "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → cp-stall2-courtyard-5x5 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
+        "replacedBy": "cp-stall2-courtyard-5x5"
       }
     },
     "snow_north": {

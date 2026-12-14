@@ -1,0 +1,5731 @@
+{
+ "schema": "oprn-object-gate-owner-waiver/1",
+ "id": "owner-wave2b-stalls-2026-12-14",
+ "owner": "구워도 되고 앞으로는 전부 오너 면제다 / 알아서 하고",
+ "decidedAt": "2026-12-14",
+ "recordedBy": "coordinator (standing owner waiver 2026-11-12 + 2026-12-14)",
+ "contexts": [
+  "bundle",
+  "shared"
+ ],
+ "note": "Wave 2B 5-world 2-Layer modular stalls (44 parts + 25 compounds)",
+ "items": [
+  {
+   "pixelSha256": "71e1a6d874759f5100238dd68180268451677987917c7348f4bbc213d7693461",
+   "kind": "structure",
+   "label": "cyberpunk_city/cyberpunk_city/cp-stall2-roof-l",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "a8ba096fcfb6a055"
+    ],
+    "24": [
+     "431a07bf2c70bff9",
+     "4a887880ef024151",
+     "5403604a2101d61e",
+     "645d98850c13c766",
+     "8442f0dd07c284ee",
+     "b38740e1d8de13bd"
+    ],
+    "32": [
+     "3307fba66b6fbeef",
+     "71dc5ade794a642d",
+     "74b86f8b9842c618",
+     "9757a84f5008a61a",
+     "cd52be3d7a7b878e",
+     "ced98a4142b64001"
+    ],
+    "48": [
+     "1d6ce9e3c408cef7",
+     "44ba00d5822c2bfc",
+     "9c59647334151382",
+     "b945c4552fc205a2",
+     "c57164468e901d44",
+     "d3ea9e03ff870139"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "97f1e10f63bcb1b06a57a7d86fc313684d4421c2692cd9b7260276435f7022e3",
+   "kind": "structure",
+   "label": "cyberpunk_city/cyberpunk_city/cp-stall2-roof-m",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "5bb47e696ac18af3"
+    ],
+    "24": [
+     "158e2ee1ee241e46",
+     "3d581354f20550c4",
+     "8a858c0e4eed3417",
+     "8ca62344d0b6c656",
+     "bdd55f249e5c1bf4",
+     "fc52a44cc11f5f4d"
+    ],
+    "32": [
+     "2d35cdf181f4ac41",
+     "2f8b0add03ff5234",
+     "8de42b4794a8b6e9",
+     "bc3329be84e68e0d",
+     "bc3eb6b329997157",
+     "c4cf2cad9f8757f9"
+    ],
+    "48": [
+     "0bbd1499731391f3",
+     "130df37c58d4ce8c",
+     "315bb80fbbeef79e",
+     "7e63f1aa32300f8d",
+     "b607a6e524888235",
+     "bbca98f33bb36c39"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a2dcd5fec97746416bf1cb589591ffc82fc2a3705ce24b6498d7e4ea54081a84",
+   "kind": "structure",
+   "label": "cyberpunk_city/cyberpunk_city/cp-stall2-roof-r",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "a9c45dc19a1700d0"
+    ],
+    "24": [
+     "3692e7ff2d7c0865",
+     "75a4185947cac745",
+     "7ee1eec6e4b01a6d",
+     "c9291d60fe85ccfa",
+     "cd797737dc6ea448",
+     "ce6d95f103dc4242"
+    ],
+    "32": [
+     "2889a69d07f77699",
+     "421838fc03a376ef",
+     "74b41d7a7504160f",
+     "df33b3231bf3b061",
+     "e123ebd2779f9b13",
+     "f4309d70eea6a8cb"
+    ],
+    "48": [
+     "095514da9c950d79",
+     "10ca7d72e89e7678",
+     "1a525b12b5f2e863",
+     "9ccc302fbd83bc9c",
+     "c9160840fd53c1c2",
+     "edcf75529b0a1749"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "cb9f966c2f40c4075b880ea25de7485fcdbe886292088a3e13503b8203abda83",
+   "kind": "structure",
+   "label": "cyberpunk_city/cyberpunk_city/cp-stall2-bay-l",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "b40ea3bdb0e03f7a",
+     "efaf2ced34e12478"
+    ],
+    "24": [
+     "02e5b0e05cec0fa1",
+     "1e018e8c4c21d626",
+     "3076d48acc5860f3",
+     "367b67e11d67e122",
+     "59959b0283e987ec",
+     "5d66df7b6147873d",
+     "62dab5e8255798f6",
+     "966d13f14d7fac31",
+     "a32badb71757460f",
+     "af41aa5905f286e5",
+     "b3eebd0c41713639",
+     "beef5adbd6472470"
+    ],
+    "32": [
+     "31ff2b8403b65fb6",
+     "644344917369b66d",
+     "f7667a7d7e2b89b4"
+    ],
+    "48": [
+     "282a176063ff2d0f",
+     "2c0d5517bf09921c",
+     "31b5bb2ad09de21e",
+     "548459b809a7f325",
+     "d526d7890962dc3b",
+     "d794df0d6842111e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4e0192a8bfff73ba722bb7b03a2b5cd3c2e068708a7038e99e15de84dbba8cf4",
+   "kind": "structure",
+   "label": "cyberpunk_city/cyberpunk_city/cp-stall2-bay-m",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "18a5b26f2ce72b5e",
+     "e571a53d8e0a3dbe"
+    ],
+    "24": [
+     "06017fa138d79327",
+     "1a076ce7851b39b6",
+     "2c8fdc6165fdae85",
+     "378fc5283c8e5fcb",
+     "6ce8377d2e127443",
+     "70f88542e020935e",
+     "8b973cbdc089d150",
+     "98d2ec0795aa0426",
+     "a1768141ad0f41a6",
+     "a72601d6589c7e4f",
+     "e7f4874b0bae5c7e",
+     "eb756c827af54d67"
+    ],
+    "32": [
+     "351ab7232ea7e160",
+     "7e973fd651c678cc",
+     "e5b8d56bf29f30cf"
+    ],
+    "48": [
+     "38a4949d847c50d8",
+     "6d337f911a16d95c",
+     "7ac79db9f3c86561",
+     "c53b181ec983dc4c",
+     "cf3fa59d66149abb",
+     "d9a85c840953e8a7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9fc22668c04b9327692cba2317ce20eac1857e56db34dd2e4f23117de456940f",
+   "kind": "structure",
+   "label": "cyberpunk_city/cyberpunk_city/cp-stall2-bay-r",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "8dd2f60e8c1d1fab",
+     "dbb97bf337b91b70"
+    ],
+    "24": [
+     "0009721976729d52",
+     "012dcf9755d58dda",
+     "0f8fa3d3d238c136",
+     "147becbc0888cc64",
+     "38e6535d18ce82a8",
+     "49e3fe30d6b079b3",
+     "4fd599cea8898b4f",
+     "6e1082f63cee9b57",
+     "a697835b31430d87",
+     "cbfe6a4afa645dab",
+     "d9988333956310e5",
+     "fd5b1ca004e17670"
+    ],
+    "32": [
+     "3759773dcb8557a1",
+     "854683a70be0e980",
+     "906f7a861cdf7ad5"
+    ],
+    "48": [
+     "28d41adf335a0a47",
+     "5591fe70bde67cd0",
+     "98fd7c4fb3dbe9d4",
+     "be3f1d8377ee7f2b",
+     "c95b8bfea49ceed5",
+     "dab0d2a980fb5bbb"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9bdd4d53a0313e53a37f7029d75c932210abe55240cdf7d506f5f5ad0e0ecbb3",
+   "kind": "structure",
+   "label": "cyberpunk_city/cyberpunk_city/cp-stall2-ov-ramen",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "564a7191fbe21f2a",
+     "da9ee9bc8ade00e7"
+    ],
+    "24": [
+     "1b2f18828ab865e2",
+     "1f558ccf37ea13df",
+     "4f26b6cab6e2ae03",
+     "52ce3e4c887cf8da",
+     "571a07db850f7ffd",
+     "5ccf5f2e8123f004",
+     "71c008a440d05bbe",
+     "72712c23875d9144",
+     "827c35a9af40d689",
+     "ba52fa3d5bd7ba55",
+     "e4bda48006ee7459",
+     "eb4dbe7686e6329b"
+    ],
+    "32": [
+     "25ac2c2d887511a0",
+     "6b3a493421c0916b",
+     "e05e9a684a81e677"
+    ],
+    "48": [
+     "05f32402e53b462f",
+     "1ac2d3789af63456",
+     "4da34c23685f00e4",
+     "4e8648d42330ca44",
+     "71f789032ede1eba",
+     "ee41be04e4d42e24"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a6d9cd86205a14b7e53ea2cee4e33368fc09f39d05447d663f7433bd8763f5b4",
+   "kind": "structure",
+   "label": "cyberpunk_city/cyberpunk_city/cp-stall2-ov-skewer",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "9758d78e63724656",
+     "b97100e3be06f9c8"
+    ],
+    "24": [
+     "10ae5d9b114062af",
+     "39471d0ffa39694c",
+     "610168cbc17df6c4",
+     "77352fbdef74fcff",
+     "a260aeaa5427a761",
+     "ada568c1db32f6d1",
+     "b23d0c1008494780",
+     "c0e8cdb8086d2b33",
+     "e40a1352d408cc11",
+     "e44c5983e559aa25",
+     "eb2bff1cba77a718",
+     "efb400969a804cbb"
+    ],
+    "32": [
+     "2a84e1bc39ba9111",
+     "b0d1ad012545408d",
+     "d2653494318d3ccf"
+    ],
+    "48": [
+     "163b7eb82d6935b8",
+     "1dd05e4581bbe913",
+     "3f72885ca03602c2",
+     "658ef9810013ee11",
+     "792d72eabe9e2603",
+     "aa8d80e47dac753f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5391c7eea245d960a495df11203d4f10f119e1592a70ab03e4def99eea742453",
+   "kind": "structure",
+   "label": "cyberpunk_city/cyberpunk_city/cp-stall2-ov-drinks",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "7a80b6aba78d1105",
+     "fde94da62c039e09"
+    ],
+    "24": [
+     "1e21c065083975ff",
+     "4454c6d4aeb47168",
+     "4952ea09dc72ade3",
+     "6f96280b173f3107",
+     "732b9fc7d85163fe",
+     "8112523aee3cc095",
+     "872185ee33cd89ec",
+     "906dcf3edd1c48e3",
+     "a7c9a5e92fed4003",
+     "b9a64e3ff263aa21",
+     "be0c85073feb80a6",
+     "e9b820b31cde1367"
+    ],
+    "32": [
+     "3eb60072156cea87",
+     "4cf65c51dc8fa2d4",
+     "918817e0a2c10782"
+    ],
+    "48": [
+     "0ee5722dc94f2a99",
+     "121804b280c68b84",
+     "141bfad5dc47400f",
+     "3a4670013b6cd94b",
+     "47ac012b0b443029",
+     "ff591087e1cd35fe"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d87d56a125e7cf541659d60266cde596b59275702399cbd8a8464211809b3638",
+   "kind": "structure",
+   "label": "cyberpunk_city/cyberpunk_city/cp-stall2-ov-cyberware",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "e48f57418242e36f",
+     "f2e9f45e34e9c224"
+    ],
+    "24": [
+     "04a3af87f4016ad7",
+     "2f69ca77ff664d94",
+     "3dcad1fd2c3ddc6b",
+     "429a67d9872f9f28",
+     "90ae1e86224cc0f4",
+     "9482bf65d95b819e",
+     "bbc6634dcb6d2e73",
+     "dc9d1056c1e97384",
+     "e2286b8f3b7c63c7",
+     "e3390a5d0755488c",
+     "ea07dbd7f85dc222",
+     "f0fb117d156ed589"
+    ],
+    "32": [
+     "444fe3381706dd19",
+     "9e41b1ecc74ffb14",
+     "abb4f2773021c81d"
+    ],
+    "48": [
+     "31323cf11a9e30e0",
+     "4f9baccf37de5cd3",
+     "786574d71d97ae47",
+     "a1848b53dc019566",
+     "cc1646395b249417",
+     "d28521e967c63bf8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5f2c2680a62694be2e7a97ca170092446467e2c05d02a788626594ccce7335c7",
+   "kind": "structure",
+   "label": "cyberpunk_city/cyberpunk_city/cp-stall2-seat-table",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "09713a7bd767300b",
+     "2a73c8d62120c8a2",
+     "9e48b8bb03fe22a4",
+     "b7523eebfd7affa8"
+    ],
+    "24": [
+     "25074f6e34c06f1b",
+     "2c9914a64ad2bb47",
+     "386ec6f9730c9ff5",
+     "4e30fd97044ede7d",
+     "585e5e1a163da0d9",
+     "68e16d5c1c5fcb4e",
+     "6abed5c6e4bfd666",
+     "6b22eed9f44b7018",
+     "70e1267ad9d97b18",
+     "72e3ef465ffcd5c9",
+     "87b2fccd11c1ac05",
+     "89c6a4107baf59b7",
+     "8aeca7cb09cb3aa9",
+     "9b71cbb419922ecc",
+     "a01e977ee94d3816",
+     "c9be30c0e15b6067",
+     "d3d063903dae4418",
+     "d860f81e189d0db0",
+     "e53c63c3375c45d4",
+     "ea856c1a74c8a85e",
+     "ecb19760d8454d6b",
+     "f0edf9736f46d602"
+    ],
+    "32": [
+     "4e0c4aa468ee11e2"
+    ],
+    "48": [
+     "026c0ddacb5dce1e",
+     "3a1437c0662b79fa",
+     "76cd90dd61a736c4",
+     "c4d7688c3a92c853",
+     "ca22e8370819acd7",
+     "ff74778254992456"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "87f2a258ece9f50a00fb98d7eb6138a737c0c096b485229caaf774ab28075fc6",
+   "kind": "structure",
+   "label": "cyberpunk_city/cyberpunk_city/cp-stall2-ramen-3x3:lower.png",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "18a5b26f2ce72b5e",
+     "5bb47e696ac18af3",
+     "8dd2f60e8c1d1fab",
+     "a8ba096fcfb6a055",
+     "a9c45dc19a1700d0",
+     "b40ea3bdb0e03f7a",
+     "dbb97bf337b91b70",
+     "e571a53d8e0a3dbe",
+     "efaf2ced34e12478"
+    ],
+    "24": [
+     "0852cfbb218df14b",
+     "67b406c29ae2b686",
+     "6b1b855680348ff3",
+     "d87395ce4b0a594e"
+    ],
+    "32": [
+     "1719e832fa289b6d",
+     "1efa842b585f9aeb",
+     "27134dcace7a5506",
+     "2889a69d07f77699",
+     "2e4dbdedf937a8d5",
+     "381454415b19f5c2",
+     "3da69eb70ab37d2f",
+     "55b37159a8954354",
+     "59f5c3d4f9becf29",
+     "5b28a5c7e3545ce5",
+     "87eb8d090feeb82c",
+     "8ef83cf9e24918ce",
+     "8f40acea56e9d1b1",
+     "906f7a861cdf7ad5",
+     "94d260e1bb72dc7f",
+     "a30b1b287acea884",
+     "b380830baabfda97",
+     "c1fc3b8dd39383dc",
+     "c2c17ddde5dd4b73",
+     "ced98a4142b64001",
+     "e4a9510c016f32c3",
+     "f03d163f51ddf797",
+     "f3ec686d17f87f16",
+     "f7667a7d7e2b89b4"
+    ],
+    "48": [
+     "3dd1ff56a44fa062"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b6a8203697fa9fc31c0a3a9d3b7d159a9f0483450cf1afed4ef66a1590dc3bdf",
+   "kind": "structure",
+   "label": "cyberpunk_city/cyberpunk_city/cp-stall2-ramen-3x3:flat.png",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "5bb47e696ac18af3",
+     "6ddb1698f289d90b",
+     "8dd2f60e8c1d1fab",
+     "97d1bea73f3bca44",
+     "a8ba096fcfb6a055",
+     "a9c45dc19a1700d0",
+     "b40ea3bdb0e03f7a",
+     "dbb97bf337b91b70",
+     "efaf2ced34e12478"
+    ],
+    "24": [
+     "3d4e69afae6831b3",
+     "96ca037d362fe714",
+     "9784e97f4f5217ea",
+     "9d571df27684d2cc"
+    ],
+    "32": [
+     "0676f1686c21609e",
+     "0e1f51ece3829a44",
+     "1572ccd578c09e0e",
+     "1efa842b585f9aeb",
+     "2889a69d07f77699",
+     "35a5ee317beeec68",
+     "381454415b19f5c2",
+     "3da69eb70ab37d2f",
+     "6955551b8b0583ff",
+     "83ec7bbc10f8a24c",
+     "87eb8d090feeb82c",
+     "8ce88643e5295842",
+     "8f40acea56e9d1b1",
+     "906f7a861cdf7ad5",
+     "9dbc3b9ed902a605",
+     "b120c12f0f82bd6d",
+     "b380830baabfda97",
+     "c1fc3b8dd39383dc",
+     "ced98a4142b64001",
+     "f03d163f51ddf797",
+     "f3c2eb93ca18e608",
+     "f7667a7d7e2b89b4",
+     "f942d1c902cf4b26",
+     "fbe99aab372e31e3"
+    ],
+    "48": [
+     "79ed3f6545df72b3"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a2fc3f5e2383aed6423ead4ce773f259e64c53060d9cfe07acde06c8c3b36679",
+   "kind": "structure",
+   "label": "cyberpunk_city/cyberpunk_city/cp-stall2-cyberware-3x3:flat.png",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "45515f27d359cc1d",
+     "5bb47e696ac18af3",
+     "7a3eeb844056abde",
+     "8dd2f60e8c1d1fab",
+     "a8ba096fcfb6a055",
+     "a9c45dc19a1700d0",
+     "b40ea3bdb0e03f7a",
+     "dbb97bf337b91b70",
+     "efaf2ced34e12478"
+    ],
+    "24": [
+     "02cc13aef7d117f3",
+     "2476a0611f12b557",
+     "9919c6fc542ccd15",
+     "c0f79a0baa90fb59"
+    ],
+    "32": [
+     "021a215155128f47",
+     "1efa842b585f9aeb",
+     "203e66b225f8f7a4",
+     "2889a69d07f77699",
+     "367da85f1177ed12",
+     "381454415b19f5c2",
+     "3da69eb70ab37d2f",
+     "70a6a371b71a37aa",
+     "87eb8d090feeb82c",
+     "8b27509ba65f3566",
+     "8f40acea56e9d1b1",
+     "906f7a861cdf7ad5",
+     "a033d1320db6462e",
+     "b380830baabfda97",
+     "c1fc3b8dd39383dc",
+     "c2bf3086e2735773",
+     "c53c8e9254c44263",
+     "c7e924688184ef6a",
+     "ced98a4142b64001",
+     "d6f8d3179ef8ea36",
+     "da3cc6b446ce40bb",
+     "ed17ab8db03bab23",
+     "f03d163f51ddf797",
+     "f7667a7d7e2b89b4"
+    ],
+    "48": [
+     "c6caba45400fecca"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "475199a54c6dcdd3257d0f8da7ec212289a27e6f145d80aa2a5fb0557b8baa6d",
+   "kind": "structure",
+   "label": "cyberpunk_city/cyberpunk_city/cp-stall2-ramen-skewer-4x3:lower.png",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "18a5b26f2ce72b5e",
+     "5bb47e696ac18af3",
+     "8dd2f60e8c1d1fab",
+     "a8ba096fcfb6a055",
+     "a9c45dc19a1700d0",
+     "b40ea3bdb0e03f7a",
+     "dbb97bf337b91b70",
+     "e571a53d8e0a3dbe",
+     "efaf2ced34e12478"
+    ],
+    "24": [
+     "0102e8d00dcbed50",
+     "0852cfbb218df14b",
+     "147becbc0888cc64",
+     "26edb4fe233b8a91",
+     "32c44bf52a642051",
+     "3c3598ba1976ca63",
+     "40396a89660e8cff",
+     "4fef0c7afa8da363",
+     "67b406c29ae2b686",
+     "6b1b855680348ff3",
+     "70519262de01f635",
+     "a5248b7c22e3e264",
+     "ae271e32f516195e",
+     "b3eebd0c41713639",
+     "cd06e0b218a23e58",
+     "d0a0fb615759d0d0",
+     "d87395ce4b0a594e",
+     "ec6507934664bd5e"
+    ],
+    "32": [
+     "1719e832fa289b6d",
+     "2e4dbdedf937a8d5",
+     "3da69eb70ab37d2f",
+     "59f5c3d4f9becf29",
+     "87eb8d090feeb82c",
+     "94d260e1bb72dc7f",
+     "a30b1b287acea884",
+     "f3ec686d17f87f16"
+    ],
+    "48": [
+     "0cf2744cac1c2654",
+     "2d3e4ebbfaf7dcfe",
+     "4aacbf659856cd42",
+     "ae8e2f18a67fcb0c",
+     "f9cd90efa3b2a194",
+     "fbb241f0600b62cc"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d9d26c39d8af2c703c24df97d92cda1daea636ae3ef0af41b3af446c93a8d00c",
+   "kind": "structure",
+   "label": "cyberpunk_city/cyberpunk_city/cp-stall2-ramen-skewer-4x3:upper.png",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "564a7191fbe21f2a",
+     "9758d78e63724656",
+     "b97100e3be06f9c8",
+     "da9ee9bc8ade00e7"
+    ],
+    "24": [
+     "0bcb41f98b29ee53",
+     "2de53721d3ca4157",
+     "38c1668efc5c9bf4",
+     "4a451bc8c0ea666e",
+     "4db75d03bb10ef09",
+     "6480a59525881b1c",
+     "6af9e48c98b0ebc6",
+     "914cabde23782909",
+     "974ff6977b40c379",
+     "a44cfd5707a3eba3",
+     "b653080892d56f10",
+     "c45cef6e5bcfbf20",
+     "edf0112903b379af",
+     "f071ce61125b83b3"
+    ],
+    "32": [
+     "6b3a493421c0916b",
+     "8760f5cf7ad23ad8",
+     "d2653494318d3ccf",
+     "e4b3de4f946b44dc",
+     "f8b8ab401f0e29e6",
+     "ffdba774f978dc62"
+    ],
+    "48": [
+     "1dd05e4581bbe913",
+     "4251375356f73de1",
+     "6001c2a222fdb6a7",
+     "71f789032ede1eba"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c6a08a8e63fe3ce5a2f885e237e7d58d0423f34b7070bb7db9555904bcc35d9a",
+   "kind": "structure",
+   "label": "cyberpunk_city/cyberpunk_city/cp-stall2-ramen-skewer-4x3:flat.png",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "5bb47e696ac18af3",
+     "6ddb1698f289d90b",
+     "8dd2f60e8c1d1fab",
+     "97d1bea73f3bca44",
+     "a8ba096fcfb6a055",
+     "a9c45dc19a1700d0",
+     "b40ea3bdb0e03f7a",
+     "dbb97bf337b91b70",
+     "e30642b96abed261",
+     "efaf2ced34e12478",
+     "f9d1834fa5d0a59f"
+    ],
+    "24": [
+     "081892caeb3a1d1f",
+     "147becbc0888cc64",
+     "2fdc4108ecfa649e",
+     "30f838461d54703c",
+     "40396a89660e8cff",
+     "514af2238e949b18",
+     "7168b3df28de46da",
+     "76de3a177be50051",
+     "7ed018af589ea1ec",
+     "88e7ef2ebcb0844f",
+     "96ca037d362fe714",
+     "98ec85121e0f250c",
+     "9b79a790b001388f",
+     "9d571df27684d2cc",
+     "b3eebd0c41713639",
+     "beedab0b6724ce51",
+     "c91eccaccf37e9c0",
+     "ec6507934664bd5e"
+    ],
+    "32": [
+     "3da69eb70ab37d2f",
+     "5cd73d702ea64a0d",
+     "607a4569d9a940dc",
+     "7242ec68a6f78246",
+     "83ec7bbc10f8a24c",
+     "87eb8d090feeb82c",
+     "f942d1c902cf4b26",
+     "fbe99aab372e31e3"
+    ],
+    "48": [
+     "2d3e4ebbfaf7dcfe",
+     "30bde5e10bd99030",
+     "8c3eeb8dc40dcacc",
+     "9e1db14347cfa794",
+     "a90d54d91c1a0a95",
+     "f9cd90efa3b2a194"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "196cf80b6f400a77a3c8b4c7d739307e09923c8d7b8b1eaa25302a83a94b9f63",
+   "kind": "structure",
+   "label": "cyberpunk_city/cyberpunk_city/cp-stall2-drink-tech-4x3:upper.png",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "7a80b6aba78d1105",
+     "e48f57418242e36f",
+     "f2e9f45e34e9c224",
+     "fde94da62c039e09"
+    ],
+    "24": [
+     "080ddbf63db75ab5",
+     "3041147def66a09a",
+     "43c0f66a0dd2cac3",
+     "46103327c448a069",
+     "50d9afa7ee511b1b",
+     "51e78ecb7520d1dc",
+     "540cc04f9a71b630",
+     "5e0af2ff54688242",
+     "9cf96b42f8a70ba1",
+     "9fa1ad5eb52fc250",
+     "c5611174245bc454",
+     "d54469d1d7f6ec84",
+     "edde15c52f6b5560",
+     "fc6d20971733fac7"
+    ],
+    "32": [
+     "0a09378cf39f63c4",
+     "33875f2ef2c112c7",
+     "444fe3381706dd19",
+     "4cf65c51dc8fa2d4",
+     "68e2d3b795fa8cfc",
+     "ece607b5a6770d10"
+    ],
+    "48": [
+     "4f9baccf37de5cd3",
+     "69e5a087908121a1",
+     "e486b173279487d8",
+     "ff591087e1cd35fe"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "be79aaf71c9c143ec44ec561c77d003e2153a2a91336fed47309c6234716cefa",
+   "kind": "structure",
+   "label": "cyberpunk_city/cyberpunk_city/cp-stall2-drink-tech-4x3:flat.png",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "45515f27d359cc1d",
+     "5bb47e696ac18af3",
+     "7a3eeb844056abde",
+     "8dd2f60e8c1d1fab",
+     "a8ba096fcfb6a055",
+     "a9c45dc19a1700d0",
+     "b40ea3bdb0e03f7a",
+     "bbf164818b3b5561",
+     "d5a826003cae1843",
+     "dbb97bf337b91b70",
+     "efaf2ced34e12478"
+    ],
+    "24": [
+     "02cc13aef7d117f3",
+     "147becbc0888cc64",
+     "3ddbe41dbcae29cd",
+     "3f839db122f78e0d",
+     "40396a89660e8cff",
+     "481777561c1262dc",
+     "73144a1c0fdf5b6e",
+     "8ed1e35b748bab8e",
+     "9613574bb89ed475",
+     "9919c6fc542ccd15",
+     "a46a7f109fd6cfd1",
+     "af2f13079d02434a",
+     "b062739249f26526",
+     "b3eebd0c41713639",
+     "c4d3f264145482ca",
+     "eb3b628c06a1543d",
+     "ec6507934664bd5e",
+     "f8dda50e104dd6d1"
+    ],
+    "32": [
+     "3c5981b22ef5075e",
+     "3da69eb70ab37d2f",
+     "54e0a725fb73226b",
+     "65ab5dabab0f26c4",
+     "87eb8d090feeb82c",
+     "c7e924688184ef6a",
+     "d6f8d3179ef8ea36",
+     "ed17ab8db03bab23"
+    ],
+    "48": [
+     "05f6ece6cfe6ca8f",
+     "2d3e4ebbfaf7dcfe",
+     "350d0649e6106b04",
+     "993af13cd0d501b5",
+     "9fb3764d0f2ecdd3",
+     "f9cd90efa3b2a194"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "11535855814ad384f21c13d02df033dc1e1125d50845d0fcf65ddd389ab3eb99",
+   "kind": "structure",
+   "label": "cyberpunk_city/cyberpunk_city/cp-stall2-courtyard-5x5:lower.png",
+   "width": 80,
+   "height": 80,
+   "cells": {
+    "16": [
+     "09713a7bd767300b",
+     "18a5b26f2ce72b5e",
+     "2a73c8d62120c8a2",
+     "5bb47e696ac18af3",
+     "8dd2f60e8c1d1fab",
+     "9e48b8bb03fe22a4",
+     "a8ba096fcfb6a055",
+     "a9c45dc19a1700d0",
+     "b40ea3bdb0e03f7a",
+     "b7523eebfd7affa8",
+     "dbb97bf337b91b70",
+     "e571a53d8e0a3dbe",
+     "efaf2ced34e12478"
+    ],
+    "24": [
+     "047b007d97322d36",
+     "06fe40d08d8bcb36",
+     "0852cfbb218df14b",
+     "0e72105815821c34",
+     "147becbc0888cc64",
+     "20e71bcfa67d2491",
+     "25d3e95ba58b12aa",
+     "283415a8bf7234a8",
+     "2c9914a64ad2bb47",
+     "32c44bf52a642051",
+     "386ec6f9730c9ff5",
+     "40396a89660e8cff",
+     "43d5cfdc7fb50eac",
+     "47ce01d49bfa42ec",
+     "4e30fd97044ede7d",
+     "585e5e1a163da0d9",
+     "5ce9ef0ad188a272",
+     "67b406c29ae2b686",
+     "682d7733c3132f21",
+     "68e16d5c1c5fcb4e",
+     "6abed5c6e4bfd666",
+     "6b1b855680348ff3",
+     "6b22eed9f44b7018",
+     "6b54b8da100d1b6a",
+     "70e1267ad9d97b18",
+     "725e7ced1d0b5324",
+     "72a85f8299308eda",
+     "81f7f5ad090edd2d",
+     "87b2fccd11c1ac05",
+     "88cfbc5bc167f3b7",
+     "89399a4129e638c4",
+     "8aeca7cb09cb3aa9",
+     "8cde6562c6dd09be",
+     "8e797ce4bcf76439",
+     "925c52c3f43844ca",
+     "96c49893edbc9752",
+     "9b71cbb419922ecc",
+     "9bb2421934319b98",
+     "9c560452dc2e617a",
+     "a8ab722f86b47261",
+     "aa8f80bd5aea670f",
+     "ae271e32f516195e",
+     "b12648f871470706",
+     "b3eebd0c41713639",
+     "b4465c8246a78706",
+     "b751daa51d132668",
+     "b8b6e6ae1d4cdf2c",
+     "b96ef8694488d8f7",
+     "c9be30c0e15b6067",
+     "cccbf12b4fcb321b",
+     "cd06e0b218a23e58",
+     "d0a0fb615759d0d0",
+     "d3d063903dae4418",
+     "d42a2a1169ac9cdb",
+     "d860f81e189d0db0",
+     "d87395ce4b0a594e",
+     "d9686ea8e7c3c7dd",
+     "e53397b3bf9360d6",
+     "e53c63c3375c45d4",
+     "ea856c1a74c8a85e",
+     "ead087010a4c23ab",
+     "ec6507934664bd5e",
+     "ecb19760d8454d6b",
+     "ed6435b8c70e6f4b",
+     "f07f8e7c932cb00b",
+     "f0edf9736f46d602",
+     "f3c9e1a076549027",
+     "f6d2bda9f8ca90bd",
+     "f8cdc0664da4b6fc",
+     "fb4d58d9ac59e9a0"
+    ],
+    "32": [
+     "025acbe79a95eee5",
+     "05b0382396abfa96",
+     "13612b4bf8f67aba",
+     "1719e832fa289b6d",
+     "1b17dec6f637af60",
+     "1e6d9f3c06b5a5dc",
+     "1efa842b585f9aeb",
+     "1f6561c0ab44a31a",
+     "27134dcace7a5506",
+     "2889a69d07f77699",
+     "2b3b401d4bd89033",
+     "381454415b19f5c2",
+     "3da69eb70ab37d2f",
+     "3eba9e1380a79974",
+     "408aa59132abca39",
+     "40ad0324f7df8219",
+     "4365e0a136927aaa",
+     "4e0c4aa468ee11e2",
+     "54ecbcc821b2e2b4",
+     "55b37159a8954354",
+     "59f5c3d4f9becf29",
+     "5b28a5c7e3545ce5",
+     "71a6568eaffea94f",
+     "779e4d299e07c8fb",
+     "87eb8d090feeb82c",
+     "8ef83cf9e24918ce",
+     "8f40acea56e9d1b1",
+     "906f7a861cdf7ad5",
+     "94d260e1bb72dc7f",
+     "9ac5678cc7929ccf",
+     "9f98e949f1d66e70",
+     "a30b1b287acea884",
+     "a8887a70f9676f9e",
+     "b380830baabfda97",
+     "b82d13c6b7dcbb0d",
+     "b92571e2d4ff6284",
+     "bf8f326b3a9193a9",
+     "c1fc3b8dd39383dc",
+     "c2c17ddde5dd4b73",
+     "ced98a4142b64001",
+     "f03d163f51ddf797",
+     "f3ec686d17f87f16",
+     "f7667a7d7e2b89b4"
+    ],
+    "48": [
+     "0599a04c41809788",
+     "0cf2744cac1c2654",
+     "1318247a731ca6c0",
+     "166a3b31a1d1ae98",
+     "20a04dc00ea43c01",
+     "4aacbf659856cd42",
+     "5029be684cb887f7",
+     "597cb016c87482e1",
+     "63aaebe1035a5abb",
+     "715b84954d335feb",
+     "76d3328687a01e6a",
+     "7a58c19e7c6bd45a",
+     "91f6c71d8900bf1a",
+     "9a10472ea14d9b8f",
+     "ae8e2f18a67fcb0c",
+     "bcbcbcd742848b45",
+     "ca22e8370819acd7",
+     "d1c4dfdea4b3d769",
+     "d2277b53428023aa",
+     "db4a4a0f53c6235d",
+     "dd4c2307d9d57866",
+     "f90f5a4aa6f8f6e6",
+     "fbb241f0600b62cc"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b7e4173662837c81bf241cd6925685aae06d2e6cf90553f22d75c0004213486c",
+   "kind": "structure",
+   "label": "cyberpunk_city/cyberpunk_city/cp-stall2-courtyard-5x5:upper.png",
+   "width": 80,
+   "height": 80,
+   "cells": {
+    "16": [
+     "564a7191fbe21f2a",
+     "7a80b6aba78d1105",
+     "9758d78e63724656",
+     "b97100e3be06f9c8",
+     "da9ee9bc8ade00e7",
+     "fde94da62c039e09"
+    ],
+    "24": [
+     "0230174ffa4168a2",
+     "031c6405f0adf59a",
+     "0fd90e73239a36ab",
+     "2ca97a348df6a0b5",
+     "39482700f00e2359",
+     "571a07db850f7ffd",
+     "5bdfe3eb40105bbe",
+     "6133f660bd231c22",
+     "6480a59525881b1c",
+     "71c008a440d05bbe",
+     "72131a650ff7891d",
+     "727fed372c83a2aa",
+     "7dee81fdcebe0253",
+     "88c4b5f61bba8f85",
+     "914cabde23782909",
+     "94abdfa44acd2ec8",
+     "974ff6977b40c379",
+     "98f8052486935eb9",
+     "9ee13caa4cd7cb95",
+     "a14f003a0da4295a",
+     "a549ed96a74e5e62",
+     "a707c2db61629bfc",
+     "a70ca89367660dd5",
+     "b23d0c1008494780",
+     "b653080892d56f10",
+     "b67355072814bab5",
+     "c0e8cdb8086d2b33",
+     "c6164576b1872987",
+     "d09ef1bff7a3d5e1",
+     "d224237c983e3b0f",
+     "d802ad05b03ded41",
+     "f18a94fc39bf0967"
+    ],
+    "32": [
+     "02627dc0ce39af61",
+     "0eb8530cd6dea05a",
+     "16dcef7210163422",
+     "18cbbe8d1df9779b",
+     "1e252a022bda0be9",
+     "24e0c24283a9834b",
+     "280405632d7226d6",
+     "2d96694d69d46b33",
+     "429ae7e9fa78431c",
+     "600a23d3591ebaa9",
+     "6618dab1202869a5",
+     "6b3a493421c0916b",
+     "6d00648dfb953482",
+     "8760f5cf7ad23ad8",
+     "a7883c4cbf304f10",
+     "d2653494318d3ccf",
+     "e03012b6a43a9cf8",
+     "e4a1d38afd7e574d",
+     "e4b3de4f946b44dc",
+     "f8b8ab401f0e29e6",
+     "ffdba774f978dc62"
+    ],
+    "48": [
+     "0eb3de444bed3747",
+     "1dd05e4581bbe913",
+     "1f7650eebbedf38d",
+     "3cd4061118e6c459",
+     "48802d707068fbe9",
+     "60223f9a9f9d09ac",
+     "64b0becffa983cf4",
+     "6767e711deaba34e",
+     "6bf990f945e69fb0",
+     "71b86b46274c4899",
+     "71f789032ede1eba",
+     "759a7e19044984b0",
+     "82245071e75e186e",
+     "a8fbe34d6584ddde",
+     "b5301aeaca00f5ec",
+     "b6fbbd40e165f870",
+     "d2851b68591b6e1e",
+     "e329468bfd4b9300"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ea01420e20c43bb672cdc4ed7c67c0ef1fe39ace75f937c597ef9a7a1ef90dd7",
+   "kind": "structure",
+   "label": "cyberpunk_city/cyberpunk_city/cp-stall2-courtyard-5x5:flat.png",
+   "width": 80,
+   "height": 80,
+   "cells": {
+    "16": [
+     "09713a7bd767300b",
+     "2a73c8d62120c8a2",
+     "5bb47e696ac18af3",
+     "6ddb1698f289d90b",
+     "8dd2f60e8c1d1fab",
+     "97d1bea73f3bca44",
+     "9e48b8bb03fe22a4",
+     "a8ba096fcfb6a055",
+     "a9c45dc19a1700d0",
+     "b40ea3bdb0e03f7a",
+     "b7523eebfd7affa8",
+     "bbf164818b3b5561",
+     "d5a826003cae1843",
+     "dbb97bf337b91b70",
+     "e30642b96abed261",
+     "efaf2ced34e12478",
+     "f9d1834fa5d0a59f"
+    ],
+    "24": [
+     "065ef4adfdcbcc3b",
+     "06fe40d08d8bcb36",
+     "081f732e9bdb9616",
+     "0e72105815821c34",
+     "147becbc0888cc64",
+     "1af84d3b57729e53",
+     "24b2495a189be8a3",
+     "24c18f9c061c6e98",
+     "25d3e95ba58b12aa",
+     "283415a8bf7234a8",
+     "2a01008301c543c2",
+     "2c9914a64ad2bb47",
+     "2f6c82905ddfb3fd",
+     "37320d9ed9a8c9ec",
+     "386ec6f9730c9ff5",
+     "3d77cc6eaf6a16d9",
+     "4019e6c215f2431d",
+     "40396a89660e8cff",
+     "4d95685fa66281c7",
+     "4e30fd97044ede7d",
+     "55256201489367ff",
+     "585e5e1a163da0d9",
+     "659e99985e0decdc",
+     "682d7733c3132f21",
+     "68e16d5c1c5fcb4e",
+     "6abed5c6e4bfd666",
+     "6b22eed9f44b7018",
+     "6b54b8da100d1b6a",
+     "704a943a183a3c70",
+     "70e1267ad9d97b18",
+     "725e7ced1d0b5324",
+     "76de3a177be50051",
+     "80b8ef685548f7ca",
+     "8175e322606a20d2",
+     "82f28039b616d03d",
+     "838d870201441927",
+     "8435f4a134a1e8d9",
+     "87b2fccd11c1ac05",
+     "89399a4129e638c4",
+     "8aeca7cb09cb3aa9",
+     "8cde6562c6dd09be",
+     "96ca037d362fe714",
+     "9b71cbb419922ecc",
+     "9bb2421934319b98",
+     "9c560452dc2e617a",
+     "9d50871da274cbe4",
+     "9d571df27684d2cc",
+     "a40eb9adf4c40b48",
+     "a8ab722f86b47261",
+     "aa8f80bd5aea670f",
+     "b0126b77cf006688",
+     "b12648f871470706",
+     "b3eebd0c41713639",
+     "b4465c8246a78706",
+     "b751daa51d132668",
+     "b96ef8694488d8f7",
+     "bae12d633a6a3221",
+     "c1a71d5a3aea2178",
+     "c91eccaccf37e9c0",
+     "c9be30c0e15b6067",
+     "d3d063903dae4418",
+     "d860f81e189d0db0",
+     "da2aed27b05836f2",
+     "e0818e759b9ad10b",
+     "e53397b3bf9360d6",
+     "e53c63c3375c45d4",
+     "e60a93e8958ab146",
+     "ea7d69e51bf2935a",
+     "ea856c1a74c8a85e",
+     "ead087010a4c23ab",
+     "ec6507934664bd5e",
+     "ecb19760d8454d6b",
+     "f0edf9736f46d602",
+     "f3c9e1a076549027",
+     "f6d2bda9f8ca90bd",
+     "fb4d58d9ac59e9a0"
+    ],
+    "32": [
+     "0676f1686c21609e",
+     "0732d10f6757afce",
+     "07769152f222c6d1",
+     "106cc5c7b6718af7",
+     "1efa842b585f9aeb",
+     "2515fd7f8cf615f8",
+     "2889a69d07f77699",
+     "381454415b19f5c2",
+     "3da69eb70ab37d2f",
+     "3eba9e1380a79974",
+     "408aa59132abca39",
+     "40ad0324f7df8219",
+     "4365e0a136927aaa",
+     "4bf2c774cbd8158a",
+     "4e0c4aa468ee11e2",
+     "545ac85bb9cc84ef",
+     "54ecbcc821b2e2b4",
+     "607a4569d9a940dc",
+     "71a6568eaffea94f",
+     "7242ec68a6f78246",
+     "7282838721a1caf0",
+     "779e4d299e07c8fb",
+     "83ec7bbc10f8a24c",
+     "87eb8d090feeb82c",
+     "8f40acea56e9d1b1",
+     "906f7a861cdf7ad5",
+     "9b652cfb2ca2bb29",
+     "9f98e949f1d66e70",
+     "b120c12f0f82bd6d",
+     "b380830baabfda97",
+     "b82d13c6b7dcbb0d",
+     "b92571e2d4ff6284",
+     "bf8f326b3a9193a9",
+     "bfb7b467dd11d0aa",
+     "c1fc3b8dd39383dc",
+     "ced98a4142b64001",
+     "d1d40362993b9ba9",
+     "e0878a2a032ee446",
+     "e7d1c97d18105018",
+     "e9281df7232fdf0f",
+     "f03d163f51ddf797",
+     "f3c2eb93ca18e608",
+     "f7667a7d7e2b89b4",
+     "f942d1c902cf4b26",
+     "fbe99aab372e31e3"
+    ],
+    "48": [
+     "185483180df2cea1",
+     "20a04dc00ea43c01",
+     "2243d15e0322d487",
+     "30bde5e10bd99030",
+     "362c44d88ff4ab2c",
+     "377145819ac371b4",
+     "5b0596b8a83ea2fa",
+     "70c09ed544345375",
+     "7a58c19e7c6bd45a",
+     "9e1db14347cfa794",
+     "a102c3d81ee6818c",
+     "a25b57eefbe69fa7",
+     "ad5d2a95fcd3321b",
+     "b9ce2b5ea15e3bfc",
+     "bcbcbcd742848b45",
+     "ca22e8370819acd7",
+     "dcb0af3a1928e6c5",
+     "dd8104f3769fe1d5",
+     "ebcf258b673a77de",
+     "f0a2fb685af1698a",
+     "f154afcb1dc0d3f7",
+     "f63cbb4bf77524c0",
+     "f90f5a4aa6f8f6e6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "aa7d701ebc5a7c8ab336c6cdc9d40d7e23ab1ebcc3f2b2596925ee02637313c5",
+   "kind": "structure",
+   "label": "sengoku_edo/sengoku_edo/se-yatai2-roof-l",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "4b83661edd997e93"
+    ],
+    "24": [
+     "29c13887f171eb7f",
+     "3183330baf9dab8a",
+     "31d7a184b0fbd2b9",
+     "689aa489d639f8f1",
+     "76cf9420c8c2dfb4",
+     "e21d7f4e15f3531c"
+    ],
+    "32": [
+     "360273957c9f9afe",
+     "b171b89cad179368",
+     "c245b02081ab4429",
+     "c5b0f591fe5de12e",
+     "c695155173fa4897",
+     "cb9e02853d032159"
+    ],
+    "48": [
+     "0214235ad0481097",
+     "3946af5f38ebdc07",
+     "8909edad764a24c4",
+     "8c875c936b3c0804",
+     "b1fc2f8d9a31948b",
+     "eee56971f6f36992"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e31551b3749faac8532660445acf8042db4d9a5b57d81ddf9140d1e54188ae52",
+   "kind": "structure",
+   "label": "sengoku_edo/sengoku_edo/se-yatai2-roof-m",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "06a778e83129df3e"
+    ],
+    "24": [
+     "1d7bf3657a33f3a6",
+     "3088e0154329914f",
+     "b0e9974402985d91",
+     "cd0dcd02d46654b9",
+     "d30f518bc27c8be3",
+     "f135474bbf018598"
+    ],
+    "32": [
+     "0119b861b678f982",
+     "0610492c65077b67",
+     "15506a7d41816edf",
+     "2cb56bfc35bc4e9d",
+     "3bce18531ea5e842",
+     "b35af5aca8817699"
+    ],
+    "48": [
+     "2a617b20a4b10d12",
+     "823effbfffbc1ab7",
+     "b30b15cf385fa06f",
+     "e5288ef26a466e5c",
+     "eea464dcb17e2c75",
+     "f163e8ee5b363d22"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e27c4fbeaccfb673c065eae64fc8125e6fc2a85d30041a8148d98047bed91a9c",
+   "kind": "structure",
+   "label": "sengoku_edo/sengoku_edo/se-yatai2-roof-r",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "264bb5b9c1945275"
+    ],
+    "24": [
+     "036423376de3b88f",
+     "1d1ec696d8b80bb8",
+     "323457a08d8bd3ce",
+     "32ef6d0f769775b4",
+     "6aa16da49716d132",
+     "e3c0ec87dd1e0548"
+    ],
+    "32": [
+     "02727d83cec8791e",
+     "0c48fcc6e92570b8",
+     "ad8d68608de81cbb",
+     "aec5de6bbbc33216",
+     "b8ebe03df7d8b5cc",
+     "d408df3020c17e8a"
+    ],
+    "48": [
+     "4e5c914e743d84f2",
+     "661bd15521b1c35d",
+     "6c54969592a7b126",
+     "964345d0304f11cd",
+     "c3e39c2e2697fba0",
+     "dd96d64cd5698a64"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "01424e938896fede508a8b25035e4d7557a01dbfa378575b28983eb546b61f6f",
+   "kind": "structure",
+   "label": "sengoku_edo/sengoku_edo/se-yatai2-bay-l",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0cd55174402c3da6",
+     "6b06dab93c9f46e4"
+    ],
+    "24": [
+     "1fe9d5598dba5d12",
+     "24df8f0c89b5ba78",
+     "33fd62ea8211116a",
+     "3f4cbf0d91cedb42",
+     "4ad2836c4dcc1a7e",
+     "68d63deb57a11bb2",
+     "8022ec0a66f33c7d",
+     "8ca260fd93c7cb28",
+     "b935203d200cf110",
+     "c58921946b981c3a",
+     "cbf23c5d4cf5ade0",
+     "f70e176ed301c696"
+    ],
+    "32": [
+     "256c06304c17321b",
+     "9958dc80d8deaa28",
+     "aa1d0beb9cdc347c"
+    ],
+    "48": [
+     "28aa9b617f6b729c",
+     "5f52418f5472ee43",
+     "6ff8fc9246a1f30f",
+     "8c5e570b8012ccba",
+     "93e83a61f413e072",
+     "f23389db075b0b2d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d092f8038c787301411b79851a307b5fee6f456a2bca70eb3a42ccb9e37911b2",
+   "kind": "structure",
+   "label": "sengoku_edo/sengoku_edo/se-yatai2-bay-m",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2d1df1a692bccfcd",
+     "43d82220125c2421"
+    ],
+    "24": [
+     "19e56a92105a995f",
+     "19ec4b611a36a7f4",
+     "365122053de11ea3",
+     "3966a218c8596b63",
+     "3c17474ac8839d53",
+     "43b568373753904a",
+     "483c1ec544b008a7",
+     "5e7942bc5f754b11",
+     "70e44ae8db8c3579",
+     "7ef0375640cbb0a6",
+     "9cefc64358fba7f1",
+     "e0d2be939ed690f9"
+    ],
+    "32": [
+     "12a6bbe1814ec684",
+     "a31978917c5dbd07",
+     "b3248755c3b06ad8"
+    ],
+    "48": [
+     "7e6b438617c3c1ac",
+     "80ad21abafc63df4",
+     "83d2ddd949a50d62",
+     "9efb12406e4be563",
+     "9f6439b06499a21d",
+     "ded54a59af0b0b30"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "dc7f97d4cc7e848eded804815cef9735f376b3261b01654bc74aa96c4127f98d",
+   "kind": "structure",
+   "label": "sengoku_edo/sengoku_edo/se-yatai2-bay-r",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "bb40e16a3617cacf",
+     "f7cfbeeb380eee31"
+    ],
+    "24": [
+     "0ed60d223c1ceb5e",
+     "18ba99dfbffaa12b",
+     "1be97503aaddac7e",
+     "204cd1218a5660a3",
+     "4c7e8be72716fb29",
+     "5200d00b75a82862",
+     "6a7ce5f95f13f414",
+     "6f37cc92e86a605d",
+     "776126e6fe9551ec",
+     "9ddd0259fdfac5b7",
+     "c22c3d47be54b36f",
+     "cd80c431232eeef2"
+    ],
+    "32": [
+     "678bcdffba2a42d7",
+     "a20cd42f1e0b1282",
+     "c05928a360e3b557"
+    ],
+    "48": [
+     "1029037eb42d3f0d",
+     "1b14e68b9dfe7f78",
+     "256853b877380aa5",
+     "7dfc920de8559d56",
+     "c61b6c4a7d4be69b",
+     "db1e277277aae837"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6fc7b34225090d55742bf3c4c532f615a5c30e41de585cf2b62226dbcc56723f",
+   "kind": "structure",
+   "label": "sengoku_edo/sengoku_edo/se-yatai2-ov-dango",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "693585e3fcfa3971",
+     "92c4aa83ca429fda"
+    ],
+    "24": [
+     "0cd133d7fc1a476c",
+     "2476d24f95251684",
+     "2eab80793de3bc6b",
+     "3a0b82aeeecdbc4e",
+     "3fdf52c59ee71b58",
+     "58e13f982f4bd3ed",
+     "5e9c76eecce0fa7a",
+     "841836999b6be4d7",
+     "abcd6713dbdc6a52",
+     "adc2785a376904a7",
+     "c50b135f6f34be85",
+     "e6eacc2be09e7069"
+    ],
+    "32": [
+     "172fd54d475c79d2",
+     "18031f1429a60183",
+     "1fedf24ece691297"
+    ],
+    "48": [
+     "424dc9db3ad296f5",
+     "a60483f69cc6faca",
+     "d2be1d759afa0225",
+     "d4350c9d5b8dbdb2",
+     "eb9a75a672c80638",
+     "fae56d0f334bb067"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7e5b5650978b4a1e9016b4a92e6a3b6cb2240ad4f2b8f505bb2b9405f1b6190f",
+   "kind": "structure",
+   "label": "sengoku_edo/sengoku_edo/se-yatai2-ov-soba",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "d44ebbda2ed029c0",
+     "dbf7a8d2552e6814"
+    ],
+    "24": [
+     "27403df4daf3ebd0",
+     "332740949920b7f1",
+     "3d7c526658a6eab5",
+     "47afbddd7d628f3e",
+     "567ba4c8f99b05c2",
+     "66440a0fc77d00ae",
+     "ad49f13db9f8982f",
+     "b155082dfa5e1def",
+     "bd49e58f60e6a42d",
+     "ceab59d9e54e4f8a",
+     "f7a370898cbb94d5",
+     "fec65667a5a56270"
+    ],
+    "32": [
+     "49b109004bfdeae4",
+     "739dcd36fe576654",
+     "8a23c23b5c8fac08"
+    ],
+    "48": [
+     "2c3cbae6b015550a",
+     "a3054f421b7743f0",
+     "af854acdad4abc64",
+     "d5e9cd5bffbad68b",
+     "d7e8b2e2bfdacbc6",
+     "fe87c9df39b5d783"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "87c32b8e67e6bcbb0f44f81a0c5e7f99ce268094fa8abb050ac2a33a25c434b9",
+   "kind": "structure",
+   "label": "sengoku_edo/sengoku_edo/se-yatai2-ov-fish",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "724079235d820a2b",
+     "89eee921866f0d73"
+    ],
+    "24": [
+     "0862cf6c165f7e18",
+     "1a55ff79e74b56fd",
+     "1b20d5d287940363",
+     "435730bbc3698879",
+     "5d25f8329cccc98d",
+     "6f546ee0a2b8b485",
+     "7ad02891da473bfd",
+     "8b790c1d936f6a97",
+     "b71a8471a929ad58",
+     "cd6d80470110bbb0",
+     "e5d7e042757e326f",
+     "f448db9ced24f5ad"
+    ],
+    "32": [
+     "2fd6bebd69dd1325",
+     "8002f610b40bd5d4",
+     "ca49a7a6a7858d98"
+    ],
+    "48": [
+     "18a225050e0d00f3",
+     "646a3f9791498736",
+     "7c61de4205189dea",
+     "e9e5247b3a72f8b7",
+     "f3dc00a22994c73f",
+     "f419d20a475faea1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d24ec29b0459832ef6e1e2a5c14990b51ffd72f186ab12226e680fd8d9483c1e",
+   "kind": "structure",
+   "label": "sengoku_edo/sengoku_edo/se-yatai2-ov-masks",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "6381899afa50f824",
+     "f7765c40a588cdec"
+    ],
+    "24": [
+     "0e43cd94558fc4bd",
+     "4d19fe632fc59599",
+     "6c5984a9d7d5d713",
+     "8197ce2722ef9159",
+     "87c6be4676605f4d",
+     "a121a1b51b905916",
+     "a72f0752f6761a43",
+     "e9fad309d949045a",
+     "f4b95ebc92544bde"
+    ],
+    "32": [
+     "722f600d39e10284",
+     "98665aa0787d7d57",
+     "9d1a3785510794fb"
+    ],
+    "48": [
+     "461110ac691ed7d3",
+     "4cee48a190f4e430",
+     "b5af881974cae6a6",
+     "b8a06297ba287d19",
+     "baeea99ea69f6d23",
+     "db9ee91eb0018191"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "58bcbf516d85b377e69490546b24e062717177b2ad283260f27cec503efb9d00",
+   "kind": "structure",
+   "label": "sengoku_edo/sengoku_edo/se-yatai2-seat-bench",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0f23b031ab5a9fa2",
+     "79a7bb0be3c1c02f",
+     "874092c91f757e55",
+     "d6a93fa3991bb4f5"
+    ],
+    "24": [
+     "02babce85fb1c9e5",
+     "1e2cfd0815f73ab0",
+     "2074b20ec1331f1d",
+     "31b94c3d9e15fadd",
+     "3efdebe743f7b277",
+     "50195cadb50fe097",
+     "5c64071e780ff4cc",
+     "619758d7d1ff2eff",
+     "65e22e838f6be71a",
+     "6bb22bbc3bf84102",
+     "74e5f0ec62fa48cb",
+     "888518c36daa0061",
+     "8f4976aa576c8efb",
+     "9b896280b0e337a4",
+     "9bf53f99a72469ee",
+     "c3c4e1233a0e1f04",
+     "cac1333a122d515c",
+     "cd4ca3bd3444c9b0",
+     "d421f445a8902e26",
+     "d795bba926360d89",
+     "da4d9db6327b4427",
+     "dc1c28d6e7d271a3",
+     "f2b40edb7d398cec",
+     "f54eb6b68c35d7e5"
+    ],
+    "32": [
+     "4abc922a9b105bb1"
+    ],
+    "48": [
+     "0e41b6452f0b1a96",
+     "806bb8304ed1a9fa",
+     "9b7723c1b4b0e766",
+     "9d60e2056912b077",
+     "dc2c4ace6fbf28a5",
+     "fada742e1cdcc55c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3c735f4e81560091ddf82b2282f42fe9133598ae8544081d5af51245028c64ab",
+   "kind": "structure",
+   "label": "sengoku_edo/sengoku_edo/se-yatai2-dango-3x3:lower.png",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "06a778e83129df3e",
+     "0cd55174402c3da6",
+     "264bb5b9c1945275",
+     "2d1df1a692bccfcd",
+     "43d82220125c2421",
+     "4b83661edd997e93",
+     "6b06dab93c9f46e4",
+     "bb40e16a3617cacf",
+     "f7cfbeeb380eee31"
+    ],
+    "24": [
+     "b278aea57189da5a",
+     "b4ffdc7d5ed4ae02",
+     "d13772fe89c45ac8",
+     "ddbdce2c8cf67063"
+    ],
+    "32": [
+     "0134ea04667c2c2c",
+     "0272bc2111a53380",
+     "06a15aac6416f2eb",
+     "0c48fcc6e92570b8",
+     "23f5e443ce5d14ac",
+     "28703f5597891cae",
+     "294bbb1a26dbb513",
+     "2dd1ca59efa73a9f",
+     "360273957c9f9afe",
+     "9958dc80d8deaa28",
+     "9b564a09bffba899",
+     "a9350ed73ca62c1b",
+     "b0ebd524f3817367",
+     "bf81def47204885c",
+     "c05928a360e3b557",
+     "cd838d83be00d271",
+     "d3df5fa8c492e187",
+     "db951f41b67e9cac",
+     "dfb9c8cd2eb292ce",
+     "e9095aa7f7b22b69",
+     "ec18d538b781accd",
+     "f9b3d0b1f4ced176",
+     "fad5ef47e2d1d171",
+     "fd1209e1954c4431"
+    ],
+    "48": [
+     "203be666b6dfb3ae"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a979dbbc01fb3936c8fe6455be795e4b03d2605fe1f818db665b719258f22c3b",
+   "kind": "structure",
+   "label": "sengoku_edo/sengoku_edo/se-yatai2-dango-3x3:flat.png",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "06a778e83129df3e",
+     "0cd55174402c3da6",
+     "264bb5b9c1945275",
+     "4b83661edd997e93",
+     "6a38d26377674f82",
+     "6b06dab93c9f46e4",
+     "bb40e16a3617cacf",
+     "e6cdc308386b55bf",
+     "f7cfbeeb380eee31"
+    ],
+    "24": [
+     "7afdcf3b8a5ca19f",
+     "85a136274dbc4681",
+     "9261df6c3e16c3da",
+     "b4ffdc7d5ed4ae02"
+    ],
+    "32": [
+     "055abee59f2122ee",
+     "0c48fcc6e92570b8",
+     "20f239cb9fae2f19",
+     "23f5e443ce5d14ac",
+     "2b349ac4aa275b70",
+     "360273957c9f9afe",
+     "39be807ca380b671",
+     "49abd1242b4dd865",
+     "4ae689733de1ebe2",
+     "4f1cdf4b5b6266e3",
+     "79674695e9d0d7f5",
+     "7daf6222ffdedaa8",
+     "9958dc80d8deaa28",
+     "9b37b6e2f5a84da7",
+     "9b564a09bffba899",
+     "a9350ed73ca62c1b",
+     "b9a6c824c8e23e85",
+     "bf81def47204885c",
+     "c05928a360e3b557",
+     "c25084fc99bd5c15",
+     "cd838d83be00d271",
+     "db951f41b67e9cac",
+     "e9095aa7f7b22b69",
+     "fd1209e1954c4431"
+    ],
+    "48": [
+     "d2a64b54776cdcc0"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ddaf878e9aacc5f6fc34ae2cdc5e750d0b15a37f44a0d8cdc7188f1335a1242a",
+   "kind": "structure",
+   "label": "sengoku_edo/sengoku_edo/se-yatai2-soba-3x3:flat.png",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "06a778e83129df3e",
+     "0cd55174402c3da6",
+     "264bb5b9c1945275",
+     "4b83661edd997e93",
+     "52abd0a96a84ea20",
+     "6b06dab93c9f46e4",
+     "a0f8014e236c9f17",
+     "bb40e16a3617cacf",
+     "f7cfbeeb380eee31"
+    ],
+    "24": [
+     "016b012939f5f70d",
+     "8a5155a04fc15416",
+     "e6d53adc55801b12",
+     "ef51e1a76a012af6"
+    ],
+    "32": [
+     "07155fb47328de65",
+     "0c48fcc6e92570b8",
+     "23f5e443ce5d14ac",
+     "2b0bb349ead9efe7",
+     "2e5ee3534823a745",
+     "360273957c9f9afe",
+     "453763514676ad93",
+     "53f068e8d62a88f3",
+     "5e4d3d6b1281507c",
+     "69bdf921712f8081",
+     "6bf9a7459a3200a8",
+     "7d02c87f54b832bc",
+     "9958dc80d8deaa28",
+     "9b564a09bffba899",
+     "a51c308c2d560b52",
+     "a9350ed73ca62c1b",
+     "bf81def47204885c",
+     "c05928a360e3b557",
+     "c0a22ae22171fca8",
+     "c32a0f49b1c29173",
+     "cd838d83be00d271",
+     "db951f41b67e9cac",
+     "e9095aa7f7b22b69",
+     "fd1209e1954c4431"
+    ],
+    "48": [
+     "eaf914dcfe590ccb"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "49b5261d2a64d1e21d83e6a8a3d5c01a199ddc2569d793a32a7dc3c7cf5716d2",
+   "kind": "structure",
+   "label": "sengoku_edo/sengoku_edo/se-yatai2-festival-4x3:lower.png",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "06a778e83129df3e",
+     "0cd55174402c3da6",
+     "264bb5b9c1945275",
+     "2d1df1a692bccfcd",
+     "43d82220125c2421",
+     "4b83661edd997e93",
+     "6b06dab93c9f46e4",
+     "bb40e16a3617cacf",
+     "f7cfbeeb380eee31"
+    ],
+    "24": [
+     "036d09c911b63125",
+     "21da6232df6e41e5",
+     "348187faae17cebe",
+     "4c62643c08613c2c",
+     "68d63deb57a11bb2",
+     "6f37cc92e86a605d",
+     "7bbe42ea06416076",
+     "7ee4b83ce9e5a532",
+     "9397a4386d96475d",
+     "a584b60f6da4ebfc",
+     "b08613a164424d58",
+     "b278aea57189da5a",
+     "b4ffdc7d5ed4ae02",
+     "ba909f157aaa7779",
+     "d0165457acde30fa",
+     "d13772fe89c45ac8",
+     "ddbdce2c8cf67063",
+     "f75bf7ff7d0979b0"
+    ],
+    "32": [
+     "0134ea04667c2c2c",
+     "06a15aac6416f2eb",
+     "28703f5597891cae",
+     "d3df5fa8c492e187",
+     "e9095aa7f7b22b69",
+     "ec18d538b781accd",
+     "f9b3d0b1f4ced176",
+     "fd1209e1954c4431"
+    ],
+    "48": [
+     "165fd430d59d7f94",
+     "42b15432a7a33793",
+     "5afa2e9adca1d0a6",
+     "b7ca3f76c57d0268",
+     "b7e113874d5d1c7b",
+     "bd1cc68f8f0d46a7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "065e03c80e9fcaf5f923345848c9e5e0411343d510593335dbc5129ecf838013",
+   "kind": "structure",
+   "label": "sengoku_edo/sengoku_edo/se-yatai2-festival-4x3:upper.png",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "6381899afa50f824",
+     "724079235d820a2b",
+     "89eee921866f0d73",
+     "f7765c40a588cdec"
+    ],
+    "24": [
+     "1857ca71d58855e9",
+     "1f30d207d7d19bf2",
+     "31dae3a7f3c74b1f",
+     "5905e0e1c71f17c9",
+     "60d7847f0cd00f0b",
+     "6abea9a62e735994",
+     "7ca3514ab21ddcce",
+     "87c6be4676605f4d",
+     "9a40f74b1956fdf5",
+     "c4f981fc44931fb0",
+     "c7f2d389bc4f3452",
+     "e37b2c0d80563802",
+     "e88db332573518fa",
+     "f596ebdf790784b0"
+    ],
+    "32": [
+     "2fd6bebd69dd1325",
+     "519cbe0908388ed6",
+     "6440aa0b4b7d5889",
+     "98665aa0787d7d57",
+     "a433ce2ee41c743e",
+     "e9753f40ef45803f"
+    ],
+    "48": [
+     "095109a6e69a4d7e",
+     "461110ac691ed7d3",
+     "542eafa51aa70763",
+     "7c61de4205189dea"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a0b8a4682a872fd001f16c80bcfcb0eb4773b47c7d717eeaa7ce5ef7d9ffaad1",
+   "kind": "structure",
+   "label": "sengoku_edo/sengoku_edo/se-yatai2-festival-4x3:flat.png",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "06a778e83129df3e",
+     "0cd55174402c3da6",
+     "264bb5b9c1945275",
+     "2c9d1007e82841a6",
+     "4b83661edd997e93",
+     "6b06dab93c9f46e4",
+     "760c6f800416488a",
+     "b33f4aff44aa729b",
+     "bb40e16a3617cacf",
+     "c8ce3884f424c50c",
+     "f7cfbeeb380eee31"
+    ],
+    "24": [
+     "1aa66071be5f6467",
+     "21da6232df6e41e5",
+     "2c71a3787bf42211",
+     "3f5ccb963c7cc0a4",
+     "447d1c9d5ec65e8b",
+     "50d77974669f2cf5",
+     "5427c60da4c74297",
+     "68d63deb57a11bb2",
+     "6f37cc92e86a605d",
+     "81f9243412d260c2",
+     "867d038b1b359e20",
+     "a584b60f6da4ebfc",
+     "ac9526a4919020ff",
+     "b01cda423875bc7c",
+     "c248006d62f7b8a4",
+     "c8562434184e02c5",
+     "cd737c6c7bfe9e61",
+     "dc9270b34c5eeaec"
+    ],
+    "32": [
+     "06a196d526b99461",
+     "418f2c2e708df5f6",
+     "6d5370c5ba25c2e3",
+     "b0ed579651254d57",
+     "dfeefaa8ec252265",
+     "e4312e3124368632",
+     "e9095aa7f7b22b69",
+     "fd1209e1954c4431"
+    ],
+    "48": [
+     "165fd430d59d7f94",
+     "7540ce7754fbefc4",
+     "94c5907989cbc583",
+     "aae64567fac5a402",
+     "b7ca3f76c57d0268",
+     "c74e2b48454dcdc3"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "886ea5c494bb30f58a3834f6e68eae9fa69d8b1699faf03fda70d2343e4cd8cc",
+   "kind": "structure",
+   "label": "sengoku_edo/sengoku_edo/se-yatai2-soba-dango-4x3:upper.png",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "693585e3fcfa3971",
+     "92c4aa83ca429fda",
+     "d44ebbda2ed029c0",
+     "dbf7a8d2552e6814"
+    ],
+    "24": [
+     "150594fc508d9e25",
+     "1636cd83ffd4b2f5",
+     "26267a3067470bf5",
+     "4272c0ef6d2f4b7e",
+     "85806cf2ef1b518d",
+     "9529da3642bc1e50",
+     "ae38e8e5288b8080",
+     "bc190ee0b7a5b564",
+     "cdfbad728880630e",
+     "f152fd31667631ed",
+     "f22ced78f21456fd",
+     "fac111e71dc27eff"
+    ],
+    "32": [
+     "11c1ff6ab95ff5df",
+     "1fedf24ece691297",
+     "2004ac8e4ab72124",
+     "8a23c23b5c8fac08",
+     "9b8f3cac8b276189",
+     "f43618cd134f03fb"
+    ],
+    "48": [
+     "3a2fe37c5f2854fc",
+     "a3054f421b7743f0",
+     "c3d8ff91f3dada94",
+     "eb9a75a672c80638"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e1275700b02e0fdb29c0fbf19d2439d8f704ddcba4e4fd6188dde05d41027913",
+   "kind": "structure",
+   "label": "sengoku_edo/sengoku_edo/se-yatai2-soba-dango-4x3:flat.png",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "06a778e83129df3e",
+     "0cd55174402c3da6",
+     "264bb5b9c1945275",
+     "4b83661edd997e93",
+     "52abd0a96a84ea20",
+     "6a38d26377674f82",
+     "6b06dab93c9f46e4",
+     "a0f8014e236c9f17",
+     "bb40e16a3617cacf",
+     "e6cdc308386b55bf",
+     "f7cfbeeb380eee31"
+    ],
+    "24": [
+     "101f9e26ccd78ea2",
+     "21da6232df6e41e5",
+     "33b16b006029b0dc",
+     "3e699ad63dea1762",
+     "68d63deb57a11bb2",
+     "6f37cc92e86a605d",
+     "7afdcf3b8a5ca19f",
+     "8a5155a04fc15416",
+     "8bae7adffeae5c43",
+     "9e4024af42f1c097",
+     "a1b10d730f4da287",
+     "a3ae2c56a6f546cf",
+     "a584b60f6da4ebfc",
+     "a8ada4bb891982d9",
+     "b4ffdc7d5ed4ae02",
+     "d0165457acde30fa",
+     "e65b3e770cc7de51",
+     "e6d53adc55801b12"
+    ],
+    "32": [
+     "39be807ca380b671",
+     "4f1cdf4b5b6266e3",
+     "53f068e8d62a88f3",
+     "69bdf921712f8081",
+     "6bf9a7459a3200a8",
+     "9b37b6e2f5a84da7",
+     "e9095aa7f7b22b69",
+     "fd1209e1954c4431"
+    ],
+    "48": [
+     "165fd430d59d7f94",
+     "37b6520f6b4398c8",
+     "6b726be1404b3aeb",
+     "7dd638c17ec13f23",
+     "b7ca3f76c57d0268",
+     "b7e2de32977087aa"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9ba6f73d8fea7a28fcf6598b26dc14eb7e6ce18d4f878945b18ce24a235cc68d",
+   "kind": "structure",
+   "label": "sengoku_edo/sengoku_edo/se-yatai2-ochaya-5x5:lower.png",
+   "width": 80,
+   "height": 80,
+   "cells": {
+    "16": [
+     "06a778e83129df3e",
+     "0cd55174402c3da6",
+     "0f23b031ab5a9fa2",
+     "264bb5b9c1945275",
+     "2d1df1a692bccfcd",
+     "43d82220125c2421",
+     "4b83661edd997e93",
+     "6b06dab93c9f46e4",
+     "79a7bb0be3c1c02f",
+     "874092c91f757e55",
+     "bb40e16a3617cacf",
+     "d6a93fa3991bb4f5",
+     "f7cfbeeb380eee31"
+    ],
+    "24": [
+     "02babce85fb1c9e5",
+     "036d09c911b63125",
+     "07e2152c50827872",
+     "0a6738747e3735a4",
+     "0cfde361afff1185",
+     "1e2cfd0815f73ab0",
+     "2074b20ec1331f1d",
+     "20a5ef3b31fbf3c6",
+     "21da6232df6e41e5",
+     "26142a06e2c83e9c",
+     "31b94c3d9e15fadd",
+     "348187faae17cebe",
+     "34f86134c944344e",
+     "3f2aaea59e615771",
+     "4fd2078cbba79023",
+     "50195cadb50fe097",
+     "50a3d2dc862e9ed4",
+     "55d0c9a3cac67c39",
+     "5c64071e780ff4cc",
+     "615c5e44177c6a1f",
+     "619758d7d1ff2eff",
+     "65e22e838f6be71a",
+     "68d63deb57a11bb2",
+     "693cc75ebd341c78",
+     "6b4c1457f894f537",
+     "6f37cc92e86a605d",
+     "74e5f0ec62fa48cb",
+     "7e1602f8c3e2c19f",
+     "888518c36daa0061",
+     "89a2aa449e79490a",
+     "8f4976aa576c8efb",
+     "9397a4386d96475d",
+     "954148c9a9435f21",
+     "a27f2f0536a7e183",
+     "a584b60f6da4ebfc",
+     "ab6211f655aaa5bd",
+     "ae8548c71f1e0968",
+     "af95900604272be3",
+     "b08613a164424d58",
+     "b278aea57189da5a",
+     "b4ffdc7d5ed4ae02",
+     "b579c97693b41381",
+     "b8bc9654fcf18e71",
+     "bf19c6049e0098f8",
+     "c14ff5b383096b07",
+     "cac1333a122d515c",
+     "cd4ca3bd3444c9b0",
+     "cf1e9b5753cc2b5a",
+     "d0fa13ec9b31cb98",
+     "d13772fe89c45ac8",
+     "d421f445a8902e26",
+     "d795bba926360d89",
+     "da4d9db6327b4427",
+     "daebd6a05e9a1c53",
+     "dc1c28d6e7d271a3",
+     "ddbdce2c8cf67063",
+     "e40f1425f2b4276a",
+     "e6b23e9a7db17720",
+     "f54eb6b68c35d7e5",
+     "f7db41905e40137d",
+     "fc833d2586c81d73",
+     "ffc1cc316f78b620"
+    ],
+    "32": [
+     "0272bc2111a53380",
+     "049a110546c9f821",
+     "062d20f24dbeb260",
+     "06a15aac6416f2eb",
+     "095529a8ec910dcb",
+     "0c48fcc6e92570b8",
+     "1cade9fd8f86ff62",
+     "23f5e443ce5d14ac",
+     "255a2f84d3190ba3",
+     "28703f5597891cae",
+     "294bbb1a26dbb513",
+     "2c68a96849e2c4b2",
+     "3133ba8090863144",
+     "342028de698a2317",
+     "360273957c9f9afe",
+     "4abc922a9b105bb1",
+     "4f6dc1e4692f5a4e",
+     "6061c56802a3d15c",
+     "6496a0cfe4ece4da",
+     "6c4e26a198965c0f",
+     "6fc133111d07c525",
+     "7ed509e3613b3ff8",
+     "9958dc80d8deaa28",
+     "9b564a09bffba899",
+     "a83f5c5112b702d2",
+     "a9350ed73ca62c1b",
+     "b0ebd524f3817367",
+     "b24c9238c664f2ae",
+     "bf81def47204885c",
+     "c05928a360e3b557",
+     "cd838d83be00d271",
+     "ce30f61f8aa57ffe",
+     "d3df5fa8c492e187",
+     "db951f41b67e9cac",
+     "de3b68662ee74299",
+     "dfb9c8cd2eb292ce",
+     "e7eb84992b99684a",
+     "e9095aa7f7b22b69",
+     "ec18d538b781accd",
+     "f9b3d0b1f4ced176",
+     "fad5ef47e2d1d171",
+     "fc381a239ac4e40e",
+     "fd1209e1954c4431"
+    ],
+    "48": [
+     "0042df0c37a6e708",
+     "30285f3fd3325382",
+     "30db968b5084cb66",
+     "42b15432a7a33793",
+     "581a214a6ff77044",
+     "5afa2e9adca1d0a6",
+     "61f0767e8a234ccf",
+     "6fa9f342c99fa614",
+     "788c8e0e7d31b674",
+     "ab4f557a88ee6fa7",
+     "b1c807491bec22a9",
+     "b7e113874d5d1c7b",
+     "bb6ee66fa8d26705",
+     "bd1cc68f8f0d46a7",
+     "cde8b19fadbdbc8b",
+     "d0806c85d5d14fab",
+     "d2a55181d38e7287",
+     "dbd5b1b9bf99f014",
+     "dc2c4ace6fbf28a5",
+     "e61e52a49c323258",
+     "edccb553ca479409",
+     "ef94b5b000a27cf1",
+     "f7988b0373539de6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "13c71bba90c823a8893ca5b2e5288e3698d027dfb7d71534aeeec44c64bb9972",
+   "kind": "structure",
+   "label": "sengoku_edo/sengoku_edo/se-yatai2-ochaya-5x5:upper.png",
+   "width": 80,
+   "height": 80,
+   "cells": {
+    "16": [
+     "6381899afa50f824",
+     "693585e3fcfa3971",
+     "92c4aa83ca429fda",
+     "d44ebbda2ed029c0",
+     "dbf7a8d2552e6814",
+     "f7765c40a588cdec"
+    ],
+    "24": [
+     "0bb626264c973f19",
+     "0c32bc652af6360f",
+     "0cfcfe95373d867e",
+     "30996c79764e5890",
+     "31437a57f8fed0bd",
+     "346fa50d24d3cc91",
+     "470e6baad055de98",
+     "47dad9c6c85d5704",
+     "4ac8b1a94e00de34",
+     "4e7ae876d986b915",
+     "5947368de2d75c59",
+     "5f90313ad47f1643",
+     "62cbc452f86e471a",
+     "65de4e4febb22630",
+     "66440a0fc77d00ae",
+     "6ee6f5e64884c9c5",
+     "87c6be4676605f4d",
+     "93b728353be09731",
+     "9cbc184675893eb2",
+     "a121a1b51b905916",
+     "a8eec5753e54fe45",
+     "abc8db6db3a25b2b",
+     "abcd6713dbdc6a52",
+     "acf3a872bf044813",
+     "b2578534d305123d",
+     "b622c758ca5f0ea5",
+     "dc9bc0b1ad442e75",
+     "e0b6bcf10734b899",
+     "e6eacc2be09e7069",
+     "f496d7ed8cbc3c69",
+     "f52c8520dd6c3dc9",
+     "fbfb5fd14c5d2e11"
+    ],
+    "32": [
+     "06a7a8af78f2c5e3",
+     "172fd54d475c79d2",
+     "1b4d92a6f8d7cb42",
+     "2f2f2597751c5759",
+     "313c278608ce2673",
+     "3a57fc95d195f9c5",
+     "3c069812282bbbf3",
+     "3eb634e57d22e5ea",
+     "489dda7c5eb53612",
+     "722f600d39e10284",
+     "892a41d11d97a08b",
+     "907f9cecc0d4477c",
+     "92aa242c8179b4e6",
+     "96cb0c7b1f57445a",
+     "9c76a29f0f2b015c",
+     "aa38b6d5e79b19c9",
+     "c0b42d1ff6aaa872",
+     "d024f7aae7b4d1a1",
+     "e1037be93f937a8d",
+     "ede5983a4e2d9e2a",
+     "f64201e0bb0d1df5"
+    ],
+    "48": [
+     "088d34edec2c8f2a",
+     "224cdf20b881c666",
+     "263eeb4d77e36c0d",
+     "32e6facce3ddde72",
+     "4037252e044b4b8e",
+     "450b16cac2434780",
+     "4cee48a190f4e430",
+     "4e55a758cf774bf3",
+     "781491bce2e176c4",
+     "8b6b60acad9f4872",
+     "8edbf64a751c9d3d",
+     "998ea0a5a8c2c5e5",
+     "9ee802df242c7e61",
+     "a30fac54d5f694cf",
+     "a60483f69cc6faca",
+     "adf1fdfe61876eef",
+     "e9450605e865987e",
+     "ede34658e730f65e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "72bb36dfe2ce6a5224d064e85e65393749fdf342a787ae9274b689eaf32b57fd",
+   "kind": "structure",
+   "label": "sengoku_edo/sengoku_edo/se-yatai2-ochaya-5x5:flat.png",
+   "width": 80,
+   "height": 80,
+   "cells": {
+    "16": [
+     "06a778e83129df3e",
+     "0cd55174402c3da6",
+     "0f23b031ab5a9fa2",
+     "264bb5b9c1945275",
+     "4b83661edd997e93",
+     "52abd0a96a84ea20",
+     "6a38d26377674f82",
+     "6b06dab93c9f46e4",
+     "79a7bb0be3c1c02f",
+     "874092c91f757e55",
+     "a0f8014e236c9f17",
+     "b33f4aff44aa729b",
+     "bb40e16a3617cacf",
+     "c8ce3884f424c50c",
+     "d6a93fa3991bb4f5",
+     "e6cdc308386b55bf",
+     "f7cfbeeb380eee31"
+    ],
+    "24": [
+     "02babce85fb1c9e5",
+     "07e2152c50827872",
+     "0a6738747e3735a4",
+     "0cfde361afff1185",
+     "139781606bfea83a",
+     "1c12d48a0b505dbd",
+     "1e2cfd0815f73ab0",
+     "1fc8cbb8858868a5",
+     "2074b20ec1331f1d",
+     "21da6232df6e41e5",
+     "248e4340c615181c",
+     "26142a06e2c83e9c",
+     "2fadc86bfe4ce339",
+     "31b94c3d9e15fadd",
+     "364334984fe643b7",
+     "36ebd35ffad1bd38",
+     "3e7f7f2d001e7e7a",
+     "3ffbb66250359ba3",
+     "40794c34d077d368",
+     "4fd2078cbba79023",
+     "50195cadb50fe097",
+     "55d0c9a3cac67c39",
+     "56286a289d767288",
+     "598f8357484678d9",
+     "5c64071e780ff4cc",
+     "619758d7d1ff2eff",
+     "65e22e838f6be71a",
+     "67dce22ab4c5af92",
+     "68d63deb57a11bb2",
+     "690904b5706dea78",
+     "693cc75ebd341c78",
+     "6e64a29c485cf02e",
+     "6f37cc92e86a605d",
+     "74e5f0ec62fa48cb",
+     "7e1602f8c3e2c19f",
+     "802dc86aaece15fc",
+     "85a136274dbc4681",
+     "867d038b1b359e20",
+     "888518c36daa0061",
+     "8f4976aa576c8efb",
+     "9261df6c3e16c3da",
+     "954148c9a9435f21",
+     "967572d893a12e13",
+     "a27f2f0536a7e183",
+     "a57ec105c9ce5e2a",
+     "a584b60f6da4ebfc",
+     "aeca97cd9df62850",
+     "af95900604272be3",
+     "b579c97693b41381",
+     "b8bc9654fcf18e71",
+     "bb610280eba318a0",
+     "c14ff5b383096b07",
+     "c27867e356a5b0b3",
+     "cac1333a122d515c",
+     "cb1ef0b6a275871b",
+     "cd4ca3bd3444c9b0",
+     "cd57490732fe380a",
+     "ce96707efc5b8fa6",
+     "d0fa13ec9b31cb98",
+     "d421f445a8902e26",
+     "d67415ac740233ff",
+     "d795bba926360d89",
+     "da4d9db6327b4427",
+     "dc1c28d6e7d271a3",
+     "e40f1425f2b4276a",
+     "e6b23e9a7db17720",
+     "e844ff65546a1198",
+     "e8da6876507d221d",
+     "e9ba7097859e5f19",
+     "ee479cd3491c121e",
+     "f54eb6b68c35d7e5",
+     "f7db41905e40137d",
+     "fc833d2586c81d73",
+     "ffc1cc316f78b620"
+    ],
+    "32": [
+     "049a110546c9f821",
+     "055abee59f2122ee",
+     "095529a8ec910dcb",
+     "0c48fcc6e92570b8",
+     "1afc584ba3295b4d",
+     "20f239cb9fae2f19",
+     "23f5e443ce5d14ac",
+     "25d7bb2fac429ac6",
+     "2b349ac4aa275b70",
+     "2c68a96849e2c4b2",
+     "342028de698a2317",
+     "360273957c9f9afe",
+     "3b4b2f0340879861",
+     "3cf8e297939850b7",
+     "4abc922a9b105bb1",
+     "4f6dc1e4692f5a4e",
+     "60fa6c59dfba7953",
+     "61a9c99fdc8fbdaf",
+     "6496a0cfe4ece4da",
+     "6908901101034446",
+     "6c4e26a198965c0f",
+     "6fc133111d07c525",
+     "74b21715b334cb1e",
+     "7daf6222ffdedaa8",
+     "8cc632dfee296df4",
+     "9958dc80d8deaa28",
+     "9b564a09bffba899",
+     "a104d030f3550bb8",
+     "a9350ed73ca62c1b",
+     "aee437876b2bc810",
+     "b24c9238c664f2ae",
+     "b9a6c824c8e23e85",
+     "bf81def47204885c",
+     "c05928a360e3b557",
+     "c25084fc99bd5c15",
+     "cd838d83be00d271",
+     "ce30f61f8aa57ffe",
+     "d395d33594b87020",
+     "db951f41b67e9cac",
+     "e4a0f78134d96f9d",
+     "e7eb84992b99684a",
+     "e9095aa7f7b22b69",
+     "f069cba3c9ce307b",
+     "f15af3ee9908f8a5",
+     "fd1209e1954c4431"
+    ],
+    "48": [
+     "0042df0c37a6e708",
+     "0a0e8370cd497cf5",
+     "13b149ec78ab587c",
+     "14c73eac42d50951",
+     "178bf61accc56232",
+     "26206f779fa7cb82",
+     "3ad69464007f7f9d",
+     "4b2359bc69c1c661",
+     "58eec004c1018274",
+     "64ab6a94fda0fe1a",
+     "73bd56716b2dec74",
+     "788c8e0e7d31b674",
+     "8b3f8ebf6c9e5cb0",
+     "9d00c9622dfc3eed",
+     "b6d80d72106a0fae",
+     "bc7de33c2873929a",
+     "cde8b19fadbdbc8b",
+     "ce179933d0ce8de2",
+     "dc2c4ace6fbf28a5",
+     "ddb042dd21de4b29",
+     "e5f5f7b767e18838",
+     "f258dc3852817f6f",
+     "f7988b0373539de6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e14cfb923c241cb2213c42e443b81254bf1cd0e35b9259ea057a331037865077",
+   "kind": "structure",
+   "label": "beodeul_city/beodeul_city/bd-market2-roof-l",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "4e41f96da88f2735"
+    ],
+    "24": [
+     "24cafe0fe97d7cf8",
+     "4de1a0422ee1ad48",
+     "6673552125a1a00b",
+     "69f821d678cc509e",
+     "73d62b8edec094f0",
+     "b87de60c24847f2e"
+    ],
+    "32": [
+     "1a84c800ae5bea13",
+     "40861a137c27f6a5",
+     "9189dd6340c526dc",
+     "a1d30f6e9e76e7cd",
+     "e0009eb6decb36f2",
+     "f2e24fc44f6121b6"
+    ],
+    "48": [
+     "52441be30ff6f3f0",
+     "60e453365c19674f",
+     "9d557dcb8c1f1f04",
+     "a8c7e43a71a707cc",
+     "aa623021265ea39f",
+     "ee16dad0527c06de"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f56332fe85e8b82a85ce18697011927ab9011293f363f9448bb44be8a35400a5",
+   "kind": "structure",
+   "label": "beodeul_city/beodeul_city/bd-market2-roof-m",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "8c2130c216187c9b"
+    ],
+    "24": [
+     "09d56a66367d215b",
+     "43863d8bf4713b94",
+     "da2405e7619dc472",
+     "ee538823b277487d",
+     "f55361ce8be83b38",
+     "f91da75352527f92"
+    ],
+    "32": [
+     "002e56da7b0ceb97",
+     "0ce46e59c93d0cbc",
+     "11811178a6e17e43",
+     "95fec8fc4dd35750",
+     "b588312f309ee299",
+     "cc8a01ac424ada6c"
+    ],
+    "48": [
+     "09ddf07393cce102",
+     "0a83aa67b940f509",
+     "0e2a2dab0b8ffb58",
+     "16db0a262d3a756f",
+     "4a65980997eae5db",
+     "f2cbc6d952899e9f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "73cfb6305e02d665a3c4b2374f64f02d449507a1e7ccd2358860d862dc9565d7",
+   "kind": "structure",
+   "label": "beodeul_city/beodeul_city/bd-market2-roof-r",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "1e7cdffc38cd6de1"
+    ],
+    "24": [
+     "00de1525cae51123",
+     "26266e79f5fd15bc",
+     "5a9287cc95d3e820",
+     "a71364f03e64c139",
+     "c579d6b7aacee47e",
+     "f3d02d8f5eb0f061"
+    ],
+    "32": [
+     "04875b737f56b540",
+     "1d34a146ffb4facd",
+     "3155a82419d3fc90",
+     "60d56cbc20023871",
+     "70d861e0920ac0a0",
+     "e156bb97d1dca66e"
+    ],
+    "48": [
+     "0f69c1b27a8d1be1",
+     "2a106ed5bbf0491a",
+     "567ea6f395e05c77",
+     "68d6736dcf484d5a",
+     "af6c798359178310",
+     "dd5c1ce5bd26685d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1ec5ac248d8642c1bbaaa639471a5414811bdbb1bfcac9a26377f0d2732377cc",
+   "kind": "structure",
+   "label": "beodeul_city/beodeul_city/bd-market2-bay-l",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "d1c0e0165ea61f1c",
+     "ffac2d9367d8df89"
+    ],
+    "24": [
+     "13dea60113c4aaf5",
+     "22d11552e0dbda37",
+     "49bff9d448716453",
+     "6afb218b62e9a6e2",
+     "735e961a8ce36219",
+     "76cd7daba1f8821f",
+     "7bc508ecb5395e85",
+     "a4c76947e110a4db",
+     "bea5b15c261d2dbb",
+     "d2b2f0b456e03eb8",
+     "f1b52fd369e85079",
+     "fc5b4b7129f47a2b"
+    ],
+    "32": [
+     "73e8eb2895a2c21e",
+     "a13368ff87828d53",
+     "d8fa487bdb32feb5"
+    ],
+    "48": [
+     "5cadbe44961a3f8f",
+     "83d4813cf594637d",
+     "91b4d44f81480ba5",
+     "a4f3c1a063c3bf99",
+     "bd3eb88517c6445f",
+     "c15b92d97904ebdd"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3670393de5c97dd7c84e53efb893daf4b1a2a4093da39f9d87d9abf9ce3f2b16",
+   "kind": "structure",
+   "label": "beodeul_city/beodeul_city/bd-market2-bay-m",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0652aa2ead947167",
+     "eb1bc4665b9cf6f4"
+    ],
+    "24": [
+     "1fc671a9922e6756",
+     "24158223c030005a",
+     "35b52766897562fe",
+     "4b91a3d354616af6",
+     "7876dfe3b50a86e9",
+     "78b1fcbada51fe02",
+     "7ba893bb131118af",
+     "8da5e50304b9f8c9",
+     "a0366e48893e4e10",
+     "a6690eb5c22fb2bb",
+     "cbe248a259211ad7",
+     "eebd4fa8f4e7b042"
+    ],
+    "32": [
+     "535ff47abb2a697e",
+     "a27b5dbb362bba16",
+     "d5e9cebcc28492ec"
+    ],
+    "48": [
+     "0debb01efdc1b0a6",
+     "0e3626fa19ab3772",
+     "3a69dbee0bdbc37c",
+     "3c0544c0cdfbc4c0",
+     "e59f2d003b36fd34",
+     "e7edb633551ec08e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "da6962783cce07fd3a63f45ee8b1ed137d416bcac5c76d33e07f792d41ad9a5d",
+   "kind": "structure",
+   "label": "beodeul_city/beodeul_city/bd-market2-bay-r",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2d8a2d36a3a1a7e6",
+     "5cfcd3ac3c0da30e"
+    ],
+    "24": [
+     "003827c70d0c97fd",
+     "0cbc1877cfefd45e",
+     "159f4fb9a374ba30",
+     "1ae4c44a3d601ecf",
+     "60e12c1f14f0c466",
+     "993ef986f1c5274a",
+     "b19de8eb496efb11",
+     "bf994457e869705a",
+     "ce7d90a616c7df5b",
+     "d2e59bfd1b97b440",
+     "d6733b99c85f12f7",
+     "f9e2076cd347eeef"
+    ],
+    "32": [
+     "639faaeacfff75a7",
+     "9cbe2947e713e407",
+     "d6756fdaecd40d05"
+    ],
+    "48": [
+     "2468200189580b21",
+     "70d87c8edf3f34e3",
+     "77aff25f58ed8de9",
+     "8da990d52b29c95e",
+     "ac1f12819c4c1fbc",
+     "ca843181dee3baa1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7d13e9326f38df8a7e8f4698624e1f4d27723017ae319f6a858b18620ca81fde",
+   "kind": "structure",
+   "label": "beodeul_city/beodeul_city/bd-market2-ov-bakery",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "17da4ea6a0ad3d79",
+     "8a23d4b66f78cf4b"
+    ],
+    "24": [
+     "1a2a1dcc0fa9e507",
+     "2b9aab68c98fac15",
+     "3576c6b44084ffc7",
+     "3b2045b1f1f2bf64",
+     "5ad43b6346256997",
+     "6637e50b95553596",
+     "a36a54fed5317b8f",
+     "ae61786f2160b627",
+     "b633084222a04242",
+     "c165415c1faef623",
+     "d573934f5aafff80",
+     "f7bb65abf7742a99"
+    ],
+    "32": [
+     "2569c5c0b5759a05",
+     "42569990c6395d9d",
+     "f63429ecc0220411"
+    ],
+    "48": [
+     "4748cb3d19f40cb8",
+     "889cecce09f88f71",
+     "ad153114ffa3d331",
+     "b4e4b3edd00e268e",
+     "c590040cee647949",
+     "fd09ba7a5282803a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b9ff3fee3ab4981e6e8b39417375c96a8c59b3d37923b1a4548b73828c759aff",
+   "kind": "structure",
+   "label": "beodeul_city/beodeul_city/bd-market2-ov-cheese",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "5013595629354e08",
+     "98d6d30a1d5163b8"
+    ],
+    "24": [
+     "0f79893f3e0652c7",
+     "2048ef43799cc3ef",
+     "35d5f1f5d2900aab",
+     "4451fa188ce2b417",
+     "488e5a369fd5f76a",
+     "62336bc4317d0234",
+     "6cb369acaaa7ff3d",
+     "786e3519b68c7962",
+     "a4bdf77ea078d531",
+     "a5820750b6ccf2e0",
+     "afaa99b6c0c6b165",
+     "b7822a900672d570"
+    ],
+    "32": [
+     "02a931f6a430b770",
+     "400b9569c8a814e1",
+     "fb01e775b75c38f0"
+    ],
+    "48": [
+     "1dc5824064dca19f",
+     "32475aac1997aef7",
+     "3feb66c6870e6372",
+     "6372f2c4b7b1756b",
+     "76cdac91d405b8ff",
+     "d59d4201e7931328"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b56f557eba05702e0e117a8fb194e8b0107fdaebbc62217f6f38797d6772fe1f",
+   "kind": "structure",
+   "label": "beodeul_city/beodeul_city/bd-market2-ov-flowers",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "55054cab4dc71a8c",
+     "e6390a2622dec243"
+    ],
+    "24": [
+     "0805ca3e4c924f07",
+     "1a1cdf88339878f2",
+     "3e2a85a3f56c61c1",
+     "67efc1b178c38a6f",
+     "6fb15716bc7090de",
+     "989cf2dc62044be0",
+     "98ac5ae884a85215",
+     "a88f63d98702bfb2",
+     "a90c7466f2b9d9cf",
+     "ba88702f722b71fe",
+     "c355936d70f4cf34",
+     "d2963497246a4adc"
+    ],
+    "32": [
+     "488b4fec7fdc55ff",
+     "7c0c1199d892f46c",
+     "d9ae9f2bc5cbd9ac"
+    ],
+    "48": [
+     "01f6d63c05b74f8a",
+     "0ce1b99ef8661fc9",
+     "a60ee82c7d0598e5",
+     "b9ffb6530aab7727",
+     "c7de73e55961b421",
+     "dce7c0cd8423acee"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7e6ca88fec66f5a81f6d8b139ad4829eb7301dbbde3805ee7df40862856fb172",
+   "kind": "structure",
+   "label": "beodeul_city/beodeul_city/bd-market2-ov-produce",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "59016c5e4f32190a",
+     "d2630bdf6d354cdb"
+    ],
+    "24": [
+     "00133e0f345fc184",
+     "3cf6ec2fb98adf46",
+     "422e25a619d43382",
+     "6fceab88cda4afb0",
+     "7ff4f474577759cf",
+     "89a3f4639635e252",
+     "942c3312dcde13bf",
+     "a4852cccc5eec808",
+     "c1aeaa0938efe485",
+     "c87c77be46559043",
+     "ca71bbb414d2d673",
+     "df8ccee92e63527c"
+    ],
+    "32": [
+     "342246c8bc871570",
+     "6e9077fcbb0f64e8",
+     "cdcdb9adc4dd4165"
+    ],
+    "48": [
+     "4f06e81ec748a600",
+     "75650e898d2c869e",
+     "bfc4e191f52c60c0",
+     "c857d049a28f5fcb",
+     "d519a9703119c91e",
+     "d6d9b91910ae5c80"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "bd7ec1ff55c7ad9c3caa8498e363534d6f51955a3ef1e8fa4a6711b1f0e7100f",
+   "kind": "structure",
+   "label": "beodeul_city/beodeul_city/bd-market2-seat-barrel",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "b85c99279f334efc",
+     "cfd536720abbf27f",
+     "d6270db48d366eb9",
+     "f636915abeb7f204"
+    ],
+    "24": [
+     "067f46e0e1edc5f9",
+     "10575e9cf4cd702b",
+     "15ae9643399f2759",
+     "1f116a7c640fa960",
+     "3c017c1262d8fc6f",
+     "492109fb8afa1e79",
+     "539f6e9ee3618955",
+     "6048538fbde931d4",
+     "605908f03861eae8",
+     "8a194b24c33daac7",
+     "bff83136e55ee582",
+     "d1028609bb04f708",
+     "e9c16939f99b4ded",
+     "ea03d0d4bde4b358",
+     "ebd21e2ce29ec413",
+     "ec68bbd8c034a9e6",
+     "ee8cf86d5dddca68",
+     "f47b43d85a25a128",
+     "f872178c97231288",
+     "fa6060b511a0e052",
+     "fd0573244f2762f3"
+    ],
+    "32": [
+     "12feb3f915c7d0be"
+    ],
+    "48": [
+     "0d5e9a3248e331d3",
+     "64ab3fbaa3b30815",
+     "83faf0f1a03fc57e",
+     "9982c92102eef15c",
+     "a4175cb600eefc85",
+     "ff064d13d27c8a81"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "50d21d0c74d884ca2ae5b23f523e1c4cd13e460b6fbf9a3cbbab7da7d0184ad1",
+   "kind": "structure",
+   "label": "beodeul_city/beodeul_city/bd-market2-bakery-3x3:lower.png",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0652aa2ead947167",
+     "1e7cdffc38cd6de1",
+     "2d8a2d36a3a1a7e6",
+     "4e41f96da88f2735",
+     "5cfcd3ac3c0da30e",
+     "8c2130c216187c9b",
+     "d1c0e0165ea61f1c",
+     "eb1bc4665b9cf6f4",
+     "ffac2d9367d8df89"
+    ],
+    "24": [
+     "0a299980a95eac95",
+     "6837abbccaa53866",
+     "96a4178ada85545c",
+     "d9ff73222ddbc4bf"
+    ],
+    "32": [
+     "090925047f6a02e4",
+     "13ecc8bfd2bacc38",
+     "17afa1a10bb1e46b",
+     "2e1fc4e7c7278b26",
+     "397e6c8d69e32177",
+     "405fcb2cb893502a",
+     "474e480acc6e0c95",
+     "4a1e7c392c0867a3",
+     "4d4e188dfdcd3731",
+     "5ddf41f3eea6b9ea",
+     "604aa5e74d240ec8",
+     "60d56cbc20023871",
+     "639faaeacfff75a7",
+     "726f87268a47ded8",
+     "73e8eb2895a2c21e",
+     "7e2ad51c727d69ec",
+     "82f5af91022637a6",
+     "c2c096000df04e21",
+     "d1ec0eba1bed641f",
+     "e3e3154ec66037ba",
+     "e8294900a3351485",
+     "e87842652bc9216e",
+     "f2e24fc44f6121b6",
+     "fc389b5655546df3"
+    ],
+    "48": [
+     "1bd9fdd4002f83c8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "72cad08a1fd14662e32da8f0e0976a8055df4afa3ff355489eb4d84931ad199a",
+   "kind": "structure",
+   "label": "beodeul_city/beodeul_city/bd-market2-bakery-3x3:flat.png",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0bf151c974ba3d12",
+     "1e7cdffc38cd6de1",
+     "2d8a2d36a3a1a7e6",
+     "4e41f96da88f2735",
+     "5cfcd3ac3c0da30e",
+     "8c2130c216187c9b",
+     "95d87703715b1b6d",
+     "d1c0e0165ea61f1c",
+     "ffac2d9367d8df89"
+    ],
+    "24": [
+     "0aa7d908e99f9777",
+     "a3af317dded5455f",
+     "af1f9603c3f1e96f",
+     "fca8585049c6be6c"
+    ],
+    "32": [
+     "090925047f6a02e4",
+     "13ecc8bfd2bacc38",
+     "2187536bc5938065",
+     "266a9c41d15a2771",
+     "2e1fc4e7c7278b26",
+     "39862ee19ea946ff",
+     "44e465e702db029f",
+     "5ddf41f3eea6b9ea",
+     "60d56cbc20023871",
+     "639faaeacfff75a7",
+     "73e8eb2895a2c21e",
+     "7d98768785859de3",
+     "7e2ad51c727d69ec",
+     "886c5de32c4f474f",
+     "a069326c1d81d031",
+     "c043a858bc7bc293",
+     "c2a9ad8466b449d5",
+     "c2c096000df04e21",
+     "d0440ccb7080682c",
+     "e3e3154ec66037ba",
+     "e87842652bc9216e",
+     "ebe8b5b6f4b375c7",
+     "f2e24fc44f6121b6",
+     "fb758cd077e93bb4"
+    ],
+    "48": [
+     "883f52c703ac4e23"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "204049a0fec177b0dc8c164fe798fe1d9f569809360c55d6c8a9380891bb739c",
+   "kind": "structure",
+   "label": "beodeul_city/beodeul_city/bd-market2-produce-3x3:flat.png",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0b60623b00c1a2fe",
+     "1e7cdffc38cd6de1",
+     "2d8a2d36a3a1a7e6",
+     "4e41f96da88f2735",
+     "5cfcd3ac3c0da30e",
+     "8c2130c216187c9b",
+     "a281c126c0962b52",
+     "d1c0e0165ea61f1c",
+     "ffac2d9367d8df89"
+    ],
+    "24": [
+     "3908be8ae368e29b",
+     "6c192f4d82cea6bc",
+     "ee210da7a1662aba",
+     "fa798e208dfd6960"
+    ],
+    "32": [
+     "090925047f6a02e4",
+     "0e3b96ffc84441df",
+     "1225e6e7b9818b61",
+     "13ecc8bfd2bacc38",
+     "186bef934b49dfbf",
+     "2e1fc4e7c7278b26",
+     "301ad865cf78adc7",
+     "322a81c58a811c70",
+     "48bd53c04c708602",
+     "59104303fbbe2cf6",
+     "5ddf41f3eea6b9ea",
+     "60d56cbc20023871",
+     "639faaeacfff75a7",
+     "6a2c8649881dbb07",
+     "73e8eb2895a2c21e",
+     "774fd3bbb32ee141",
+     "7dc5f4941ebbbd16",
+     "7e2ad51c727d69ec",
+     "c2c096000df04e21",
+     "e0a83f12d6881e24",
+     "e3e3154ec66037ba",
+     "e87842652bc9216e",
+     "ea165694606075b6",
+     "f2e24fc44f6121b6"
+    ],
+    "48": [
+     "3bb15abdb2af6cea"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "aa1cbcad2fb9ffa5d6677eab5cec70d72bd99ee9ecc5456c64fd0af3551afef8",
+   "kind": "structure",
+   "label": "beodeul_city/beodeul_city/bd-market2-bakery-cheese-4x3:lower.png",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0652aa2ead947167",
+     "1e7cdffc38cd6de1",
+     "2d8a2d36a3a1a7e6",
+     "4e41f96da88f2735",
+     "5cfcd3ac3c0da30e",
+     "8c2130c216187c9b",
+     "d1c0e0165ea61f1c",
+     "eb1bc4665b9cf6f4",
+     "ffac2d9367d8df89"
+    ],
+    "24": [
+     "03120f8662a18555",
+     "0a299980a95eac95",
+     "1ae4c44a3d601ecf",
+     "1c460885fa8545df",
+     "20ddb5cad83127ae",
+     "22d11552e0dbda37",
+     "4c09b3c128255c12",
+     "6837abbccaa53866",
+     "764e772c8e634140",
+     "767d9c8ffae9da14",
+     "7ea870b6e438b7ba",
+     "96a4178ada85545c",
+     "971c855755621911",
+     "d9ff73222ddbc4bf",
+     "e184e7cdcea96dc4",
+     "e2f29667c9750b30",
+     "ecf9fb97c61d07e2"
+    ],
+    "32": [
+     "2e1fc4e7c7278b26",
+     "405fcb2cb893502a",
+     "474e480acc6e0c95",
+     "604aa5e74d240ec8",
+     "c2c096000df04e21",
+     "d1ec0eba1bed641f",
+     "e8294900a3351485",
+     "fc389b5655546df3"
+    ],
+    "48": [
+     "3d8e30e036707414",
+     "65548944e0b4d6ee",
+     "b4afd766edac62e3",
+     "be0f6dd5980613cf",
+     "d65af4d1a9badf03",
+     "ea9ea6815d3958d6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "73fb857e5b9c47a297b232b8ef148dda70e11b5dbf322ff74b2348015b8e10e6",
+   "kind": "structure",
+   "label": "beodeul_city/beodeul_city/bd-market2-bakery-cheese-4x3:upper.png",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "17da4ea6a0ad3d79",
+     "5013595629354e08",
+     "8a23d4b66f78cf4b",
+     "98d6d30a1d5163b8"
+    ],
+    "24": [
+     "08d3eeef0c8352aa",
+     "1322aeb600189e4b",
+     "1f43fc7f76b81d68",
+     "952e78236e53babe",
+     "b6b03e12268ab3ab",
+     "bcba7f0f0eabf929",
+     "dac9e6ab197855bf",
+     "ddd028369dc148dd",
+     "e3eeda60ec8288ff",
+     "e42dbce2b40ebcc5",
+     "f3e06417c54245d5",
+     "fc421bf59a9e0aba"
+    ],
+    "32": [
+     "02a931f6a430b770",
+     "3915aaf618c965df",
+     "a3a771db6ea158a0",
+     "c55934b76e73d0b9",
+     "f63429ecc0220411",
+     "feee5f6d64838404"
+    ],
+    "48": [
+     "0cb962b2f9122d94",
+     "1dc5824064dca19f",
+     "eb68f34271e4a21f",
+     "fd09ba7a5282803a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "30f1e3afb7cb90f9b75d689b694b682fddf4c4d3b00f52f073fdc7f2fc0c788e",
+   "kind": "structure",
+   "label": "beodeul_city/beodeul_city/bd-market2-bakery-cheese-4x3:flat.png",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0bf151c974ba3d12",
+     "1e7cdffc38cd6de1",
+     "2d8a2d36a3a1a7e6",
+     "4e41f96da88f2735",
+     "5cfcd3ac3c0da30e",
+     "6834f08295ec6a75",
+     "8c2130c216187c9b",
+     "95d87703715b1b6d",
+     "d1c0e0165ea61f1c",
+     "d8938daa0d9b5bd0",
+     "ffac2d9367d8df89"
+    ],
+    "24": [
+     "0aa7d908e99f9777",
+     "1ae4c44a3d601ecf",
+     "20ddb5cad83127ae",
+     "22d11552e0dbda37",
+     "38de43ec84eb09d4",
+     "419f46f208cf32e7",
+     "4c09b3c128255c12",
+     "73b7fe04dcf28943",
+     "774cf187e81816ab",
+     "7a0f338a10e5db96",
+     "a495845cb6c82945",
+     "b0e2b07d68033602",
+     "b53fcd4e8efd1381",
+     "d125df650f6bb3ab",
+     "d926b91effac10ce",
+     "e184e7cdcea96dc4",
+     "e2f29667c9750b30",
+     "fca8585049c6be6c"
+    ],
+    "32": [
+     "2187536bc5938065",
+     "266a9c41d15a2771",
+     "2e1fc4e7c7278b26",
+     "8d9b051065cedf45",
+     "c2c096000df04e21",
+     "dcb848cfc0f5858a",
+     "e74b62771c4be24f",
+     "fb758cd077e93bb4"
+    ],
+    "48": [
+     "21a6ac9793e6ec4b",
+     "4ddaf7c8149f8a11",
+     "65548944e0b4d6ee",
+     "91deeb50816f6c2a",
+     "b241ea4abbe04d87",
+     "ea9ea6815d3958d6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "419591aa7237d960840abd33008830b417f1b90014f53241ac497f360cbfadcc",
+   "kind": "structure",
+   "label": "beodeul_city/beodeul_city/bd-market2-flower-produce-4x3:upper.png",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "55054cab4dc71a8c",
+     "59016c5e4f32190a",
+     "d2630bdf6d354cdb",
+     "e6390a2622dec243"
+    ],
+    "24": [
+     "1778340275a029b7",
+     "25b520785b725834",
+     "4fedeb8a10092489",
+     "50825157f1cc6518",
+     "61c85757ac6553c7",
+     "6d716082e7ff3195",
+     "7fb241b8c1c3ac7b",
+     "9c4b16361f59b79b",
+     "ac224b749d8bbcad",
+     "b68494603dfa96be",
+     "e3b167dea11a64de",
+     "fb81b7c0eae183c4",
+     "fd8eb7b9f8a40bb5"
+    ],
+    "32": [
+     "1a368b4c85fa98d7",
+     "488b4fec7fdc55ff",
+     "67f02c2a3502d9ae",
+     "6e9077fcbb0f64e8",
+     "850bbb1e6ad19db1",
+     "adf1b6b16d610665"
+    ],
+    "48": [
+     "0ce1b99ef8661fc9",
+     "a14b9f0791b047a4",
+     "d6d9b91910ae5c80",
+     "f725236a8f0f3327"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3051d43054a8ee63af82701900a00525a97be60a4b3e0d9073114e8b7fa28c1b",
+   "kind": "structure",
+   "label": "beodeul_city/beodeul_city/bd-market2-flower-produce-4x3:flat.png",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0b60623b00c1a2fe",
+     "18356efdda6b1c76",
+     "1e7cdffc38cd6de1",
+     "2d8a2d36a3a1a7e6",
+     "4e41f96da88f2735",
+     "5cfcd3ac3c0da30e",
+     "8c2130c216187c9b",
+     "a281c126c0962b52",
+     "d1c0e0165ea61f1c",
+     "d787b6f7686c2bfd",
+     "ffac2d9367d8df89"
+    ],
+    "24": [
+     "1ae4c44a3d601ecf",
+     "1f5437828e52a2cf",
+     "20ddb5cad83127ae",
+     "22d11552e0dbda37",
+     "2f8c7bf68083dc58",
+     "325f45937f0e4bdd",
+     "3288b6a32bc4f549",
+     "3c54cfaa57e17da5",
+     "3e1f96ebd97ab3ab",
+     "4c09b3c128255c12",
+     "6ab0cf64615a8daf",
+     "9b5812d5babbdf1b",
+     "a731b9a2281e4b6d",
+     "b51a971d29cf1e68",
+     "bd08ca57b3cc92b6",
+     "e2f29667c9750b30",
+     "ee210da7a1662aba",
+     "fa798e208dfd6960"
+    ],
+    "32": [
+     "1225e6e7b9818b61",
+     "186bef934b49dfbf",
+     "2e1fc4e7c7278b26",
+     "48bd53c04c708602",
+     "7041c60333031490",
+     "a1553213143bb355",
+     "c2c096000df04e21",
+     "e0f2b98c9a2d5e13"
+    ],
+    "48": [
+     "1f29c6fb51301481",
+     "65548944e0b4d6ee",
+     "83c96b82cdf65a88",
+     "d708084bfcfaedca",
+     "ea9ea6815d3958d6",
+     "f37d62d323ad04f5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "69f8328bcd5c4271e4c3f696f9799d23fab0cff90e9f73c1a230c28546e1c9ff",
+   "kind": "structure",
+   "label": "beodeul_city/beodeul_city/bd-market2-plaza-5x5:lower.png",
+   "width": 80,
+   "height": 80,
+   "cells": {
+    "16": [
+     "0652aa2ead947167",
+     "1e7cdffc38cd6de1",
+     "2d8a2d36a3a1a7e6",
+     "4e41f96da88f2735",
+     "5cfcd3ac3c0da30e",
+     "8c2130c216187c9b",
+     "b85c99279f334efc",
+     "cfd536720abbf27f",
+     "d1c0e0165ea61f1c",
+     "d6270db48d366eb9",
+     "eb1bc4665b9cf6f4",
+     "f636915abeb7f204",
+     "ffac2d9367d8df89"
+    ],
+    "24": [
+     "067f46e0e1edc5f9",
+     "0a299980a95eac95",
+     "10575e9cf4cd702b",
+     "15ae9643399f2759",
+     "1ae4c44a3d601ecf",
+     "1f36e463ece921db",
+     "1f87e16e28a71c19",
+     "20758fcb9681dd4e",
+     "219456f417c53332",
+     "22d11552e0dbda37",
+     "24a54958645720a4",
+     "34738b9131213262",
+     "3c017c1262d8fc6f",
+     "417f45338565ee2b",
+     "430a2038e6e79c81",
+     "492109fb8afa1e79",
+     "4c09b3c128255c12",
+     "539f6e9ee3618955",
+     "5a84c7228f32df36",
+     "5cfb4b4913e7981d",
+     "6048538fbde931d4",
+     "605908f03861eae8",
+     "6111c24a4ad1c62d",
+     "62248904f2e4b8b4",
+     "65b4913450d038f3",
+     "6837abbccaa53866",
+     "6c68dc4df3139b72",
+     "764e772c8e634140",
+     "7c0a29a480cfd3e8",
+     "7ea870b6e438b7ba",
+     "866bd5d43d27f78d",
+     "871f8fa0ccd1b1e9",
+     "89b8578b9188cc47",
+     "95720232a1e948c0",
+     "96a4178ada85545c",
+     "971c855755621911",
+     "a2d655cc0f9e869b",
+     "a4f9aedb8ec863b9",
+     "b16933263c1e1c2b",
+     "b287fd6522879ac2",
+     "bff83136e55ee582",
+     "c143b598055c698f",
+     "cb2680681fd5a580",
+     "d03ea247f7610cb8",
+     "d1028609bb04f708",
+     "d1bf287ab499f3a4",
+     "d9ff73222ddbc4bf",
+     "e2f29667c9750b30",
+     "e8da894a8ebc6186",
+     "e9c16939f99b4ded",
+     "ea03d0d4bde4b358",
+     "eaae6dd0f6f1c9c3",
+     "ebd21e2ce29ec413",
+     "ee62a428a2717008",
+     "ee8cf86d5dddca68",
+     "f384f848c9a2675d",
+     "f872178c97231288",
+     "f903f35e95a161d6",
+     "fa6060b511a0e052",
+     "fa7fe706244531dd",
+     "fd0573244f2762f3"
+    ],
+    "32": [
+     "090925047f6a02e4",
+     "0bf4e4d2b0b9373b",
+     "12feb3f915c7d0be",
+     "13ecc8bfd2bacc38",
+     "16169f35faf08003",
+     "17afa1a10bb1e46b",
+     "2650dc59e754a5f2",
+     "2ae20a851ffa9e56",
+     "2e1fc4e7c7278b26",
+     "3897978b068f0699",
+     "405fcb2cb893502a",
+     "41d381effd268f06",
+     "474e480acc6e0c95",
+     "4a1e7c392c0867a3",
+     "4d4e188dfdcd3731",
+     "5ddf41f3eea6b9ea",
+     "60d56cbc20023871",
+     "639faaeacfff75a7",
+     "69e9d79853a54fe6",
+     "6a6207673f9f34a4",
+     "726f87268a47ded8",
+     "73e8eb2895a2c21e",
+     "7e2ad51c727d69ec",
+     "80325f191c15ae1c",
+     "81f42274581f03d5",
+     "82a060b5cbe45013",
+     "82f5af91022637a6",
+     "8ef6413829de42de",
+     "9399c43f6db46734",
+     "a078ada82d11413b",
+     "c178a1a27a6a20e2",
+     "c25a5c92ec9e6168",
+     "c2c096000df04e21",
+     "c667c48e7e6c0254",
+     "d1ec0eba1bed641f",
+     "e3e3154ec66037ba",
+     "e4236ee2967c100b",
+     "e8294900a3351485",
+     "e87842652bc9216e",
+     "f2e24fc44f6121b6",
+     "f5b98ec674b2ae58",
+     "fc389b5655546df3"
+    ],
+    "48": [
+     "02c421841ab04a5d",
+     "053817b4173f25ba",
+     "15eabf087fe8e32c",
+     "198df5944f351758",
+     "32c5cd539e504128",
+     "34a74f3b2d5e8ad1",
+     "3b043386b751f640",
+     "3d8e30e036707414",
+     "5855258b728f507d",
+     "6f394dd0b3c1be02",
+     "7083d124c3ae6a72",
+     "8dab2a8d55af3bd5",
+     "9f5c249e4288ed40",
+     "a0e2a154ea5b8c0d",
+     "a4175cb600eefc85",
+     "b0c8ad60a4cae542",
+     "b4afd766edac62e3",
+     "be0f6dd5980613cf",
+     "cb57a0013ca63a10",
+     "d65af4d1a9badf03",
+     "e7950e005084d1f4",
+     "f3ba359a49ea342a",
+     "f557c0dc5c80faf1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d946959c2c750a8eb74ab7119c8f37f16a3b1720e3e54d004d4ea7ae768e87a8",
+   "kind": "structure",
+   "label": "beodeul_city/beodeul_city/bd-market2-plaza-5x5:upper.png",
+   "width": 80,
+   "height": 80,
+   "cells": {
+    "16": [
+     "17da4ea6a0ad3d79",
+     "5013595629354e08",
+     "59016c5e4f32190a",
+     "8a23d4b66f78cf4b",
+     "98d6d30a1d5163b8",
+     "d2630bdf6d354cdb"
+    ],
+    "24": [
+     "051f97fc3f567330",
+     "08d3eeef0c8352aa",
+     "09621c82675bf140",
+     "0d3c96757f0451a9",
+     "1778340275a029b7",
+     "32a3667027ba8e4c",
+     "46f5e2cf8478f8f7",
+     "58ad9ed744580530",
+     "6ad84db921668f9f",
+     "6fceab88cda4afb0",
+     "7824a54ddb840a49",
+     "78781e27ae3ee895",
+     "89a3f4639635e252",
+     "8b1e05311cdfc65e",
+     "939843a541e26eb5",
+     "ae61786f2160b627",
+     "b42945c04ba4ca41",
+     "b7225d244a64c12d",
+     "bcba7f0f0eabf929",
+     "c165415c1faef623",
+     "c2c4223e517aeadb",
+     "dac9e6ab197855bf",
+     "dbbdf50a2a2fa044",
+     "ddd028369dc148dd",
+     "e3eeda60ec8288ff",
+     "e41fb6648b46f1e8",
+     "e50072a05ade6e3e",
+     "eb9f6b0fd79a0c14",
+     "f3e06417c54245d5",
+     "f64bcee035ca232d",
+     "fbdc24a2f30c9f63",
+     "fd8eb7b9f8a40bb5"
+    ],
+    "32": [
+     "1396aa10b1c716c5",
+     "1c0e3dd39fe793c2",
+     "41e947cdadc01340",
+     "497889f93523e8cf",
+     "4e4d01f8d1fd9488",
+     "557544e2e57a2ae3",
+     "5c320c648627907a",
+     "5de77c260fcb8705",
+     "669405a29ac321bf",
+     "670d1de5b55082c4",
+     "67f02c2a3502d9ae",
+     "6e9077fcbb0f64e8",
+     "8fb7b4736e093642",
+     "adf1b6b16d610665",
+     "b3d54b99e82343b6",
+     "b4ed432a2708f86e",
+     "be92f30b9a41b539",
+     "c55934b76e73d0b9",
+     "d3e5738aeace95f3",
+     "f63429ecc0220411",
+     "feee5f6d64838404"
+    ],
+    "48": [
+     "02bda1ea8595ffb8",
+     "0c24a6e9cf571a04",
+     "18d3035909097360",
+     "2de68ae958d04463",
+     "329cd098bb09da43",
+     "3581dfecbd745745",
+     "4a3a0a2beb86bc85",
+     "5d7de3b1ad3956bd",
+     "9c9dd5af51a0fde5",
+     "a426e878ac386987",
+     "b2298d0ba9909e65",
+     "bfd599abcf56a194",
+     "c2b3bc58d1177530",
+     "c49f864f86bd143a",
+     "d6d9b91910ae5c80",
+     "eb68f34271e4a21f",
+     "fd09ba7a5282803a",
+     "fdbafad8d55c1c3b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "19b8f80faf29411ed9255e948a6d8cef2610893de52f502ab0b7d8edad6edbe2",
+   "kind": "structure",
+   "label": "beodeul_city/beodeul_city/bd-market2-plaza-5x5:flat.png",
+   "width": 80,
+   "height": 80,
+   "cells": {
+    "16": [
+     "0b60623b00c1a2fe",
+     "0bf151c974ba3d12",
+     "1e7cdffc38cd6de1",
+     "2d8a2d36a3a1a7e6",
+     "4e41f96da88f2735",
+     "5cfcd3ac3c0da30e",
+     "6834f08295ec6a75",
+     "8c2130c216187c9b",
+     "95d87703715b1b6d",
+     "a281c126c0962b52",
+     "b85c99279f334efc",
+     "cfd536720abbf27f",
+     "d1c0e0165ea61f1c",
+     "d6270db48d366eb9",
+     "d8938daa0d9b5bd0",
+     "f636915abeb7f204",
+     "ffac2d9367d8df89"
+    ],
+    "24": [
+     "0274b137ad7c83c8",
+     "067f46e0e1edc5f9",
+     "07ddc3fe31e91ebf",
+     "0aa7d908e99f9777",
+     "0bb83a4fa93dfd15",
+     "10575e9cf4cd702b",
+     "12f4ad67bde0d4ec",
+     "15ae9643399f2759",
+     "1ae4c44a3d601ecf",
+     "1be926d7bee5f973",
+     "20758fcb9681dd4e",
+     "219456f417c53332",
+     "22c39fc4dd88bdc6",
+     "22d11552e0dbda37",
+     "23e2dd9a5e4d7c30",
+     "24a54958645720a4",
+     "2911a963986a46ce",
+     "34738b9131213262",
+     "34bfc019efcedd4b",
+     "3c017c1262d8fc6f",
+     "417f45338565ee2b",
+     "430a2038e6e79c81",
+     "436e2438b9dad1c8",
+     "492109fb8afa1e79",
+     "49e8b418980e9dc8",
+     "4c09b3c128255c12",
+     "50807abdc99dced0",
+     "539f6e9ee3618955",
+     "59c7104eb9cf4638",
+     "5b99d4bec411b628",
+     "5cfb4b4913e7981d",
+     "5f9ac9cd63afc621",
+     "6048538fbde931d4",
+     "605908f03861eae8",
+     "6111c24a4ad1c62d",
+     "62248904f2e4b8b4",
+     "65b4913450d038f3",
+     "6c68dc4df3139b72",
+     "774cf187e81816ab",
+     "7a0f338a10e5db96",
+     "7dfde65ed0d21f8b",
+     "866bd5d43d27f78d",
+     "89531f2952eeedbb",
+     "95720232a1e948c0",
+     "9fbb84c23e1d36c3",
+     "a495845cb6c82945",
+     "aabf906905f3e689",
+     "b287fd6522879ac2",
+     "b29ef40a98f60270",
+     "bac242c78fceae1e",
+     "bff83136e55ee582",
+     "c143b598055c698f",
+     "cb2680681fd5a580",
+     "d1028609bb04f708",
+     "d125df650f6bb3ab",
+     "d1bf287ab499f3a4",
+     "e2f29667c9750b30",
+     "e9c16939f99b4ded",
+     "ea03d0d4bde4b358",
+     "eaae6dd0f6f1c9c3",
+     "ebd21e2ce29ec413",
+     "ec303b448dee150c",
+     "ee210da7a1662aba",
+     "ee62a428a2717008",
+     "ee8cf86d5dddca68",
+     "f2333d2796d1fb5f",
+     "f872178c97231288",
+     "f9ec17848ad4ad19",
+     "fa6060b511a0e052",
+     "fa798e208dfd6960",
+     "fca8585049c6be6c",
+     "fd0573244f2762f3"
+    ],
+    "32": [
+     "090925047f6a02e4",
+     "1225e6e7b9818b61",
+     "12feb3f915c7d0be",
+     "13ecc8bfd2bacc38",
+     "186bef934b49dfbf",
+     "2187536bc5938065",
+     "2327eade2bca790c",
+     "266a9c41d15a2771",
+     "2ae20a851ffa9e56",
+     "2b3441afae56647e",
+     "2e1fc4e7c7278b26",
+     "322a81c58a811c70",
+     "3897978b068f0699",
+     "581b83d47ff55630",
+     "59fe12cec1dcb000",
+     "5ddf41f3eea6b9ea",
+     "60d56cbc20023871",
+     "639faaeacfff75a7",
+     "69e9d79853a54fe6",
+     "6a6207673f9f34a4",
+     "73e8eb2895a2c21e",
+     "774fd3bbb32ee141",
+     "7d98768785859de3",
+     "7e2ad51c727d69ec",
+     "80325f191c15ae1c",
+     "87e5ff741735bb0d",
+     "8c2645403f8162bd",
+     "8ef6413829de42de",
+     "a078ada82d11413b",
+     "aebda2911c340c7a",
+     "c178a1a27a6a20e2",
+     "c2a9ad8466b449d5",
+     "c2c096000df04e21",
+     "cb86db0ea49f98c7",
+     "e3e3154ec66037ba",
+     "e4236ee2967c100b",
+     "e87842652bc9216e",
+     "ebe8b5b6f4b375c7",
+     "ed9946757eb15ff3",
+     "f2e24fc44f6121b6",
+     "f5b98ec674b2ae58",
+     "f837453e454fecbb",
+     "f949e2f95390820c",
+     "fb758cd077e93bb4"
+    ],
+    "48": [
+     "15eabf087fe8e32c",
+     "2204615e115c304b",
+     "32c5cd539e504128",
+     "3c2cb1b0a99f8230",
+     "3c5576a71339d080",
+     "40b3d41f20413613",
+     "477fc0b60513555d",
+     "4ddaf7c8149f8a11",
+     "4e46d3915bdca5a4",
+     "795572a5536eb30e",
+     "83c96b82cdf65a88",
+     "92631b63af18920e",
+     "9950d996812794aa",
+     "9cf9ace49b6929b6",
+     "9f5c249e4288ed40",
+     "9f9e80a8015b0f02",
+     "a4175cb600eefc85",
+     "b241ea4abbe04d87",
+     "bb6bc67cb4d17aea",
+     "c8bf33746d40e761",
+     "cb57a0013ca63a10",
+     "d4133efc8fa2c4ce",
+     "e53c25963ac0b31b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e63543485f54bd3808ede1cf13d687675d58b1f6d817fa96e77042d5fecd899b",
+   "kind": "structure",
+   "label": "farm_valley/farm_valley/fm-market2-flower-3x3:flat.png",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "18356efdda6b1c76",
+     "1e7cdffc38cd6de1",
+     "2d8a2d36a3a1a7e6",
+     "4e41f96da88f2735",
+     "5cfcd3ac3c0da30e",
+     "8c2130c216187c9b",
+     "d1c0e0165ea61f1c",
+     "d787b6f7686c2bfd",
+     "ffac2d9367d8df89"
+    ],
+    "24": [
+     "073fe8f88d9980ea",
+     "1f5437828e52a2cf",
+     "3a7b432a65bf2ac4",
+     "bd08ca57b3cc92b6"
+    ],
+    "32": [
+     "0075588b59c1ed0a",
+     "090925047f6a02e4",
+     "13ecc8bfd2bacc38",
+     "1fc3eaa8e9c8572a",
+     "1fea516b03d61e56",
+     "2e1fc4e7c7278b26",
+     "3fabccc1152b0478",
+     "5ddf41f3eea6b9ea",
+     "60d56cbc20023871",
+     "639faaeacfff75a7",
+     "7041c60333031490",
+     "73e8eb2895a2c21e",
+     "7e2ad51c727d69ec",
+     "a1553213143bb355",
+     "be79d1d0e193d509",
+     "c2c096000df04e21",
+     "d533ec11ea3f9f6c",
+     "d68b76330439007f",
+     "da2361699e088005",
+     "e0f2b98c9a2d5e13",
+     "e3e3154ec66037ba",
+     "e87842652bc9216e",
+     "ed7e00ffe281068d",
+     "f2e24fc44f6121b6"
+    ],
+    "48": [
+     "330b2c1818eedc15"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "722fa061c310f936cb3925a02d9a1ea731ae64342543c57278a798aa0e7f4ff1",
+   "kind": "structure",
+   "label": "farm_valley/farm_valley/fm-market2-cheese-bakery-4x3:upper.png",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "17da4ea6a0ad3d79",
+     "5013595629354e08",
+     "8a23d4b66f78cf4b",
+     "98d6d30a1d5163b8"
+    ],
+    "24": [
+     "0ca2eb7c6b2bd9a8",
+     "19227a3784f4a4ea",
+     "23ad80fafcf67cff",
+     "3d276671348bf5db",
+     "403c7d48c1578f7a",
+     "8d8dd375d0acdfad",
+     "971b94fb83a6e92f",
+     "9b2d21813de46422",
+     "ae9162a2adfc9a6d",
+     "b6695e4afd2ff8c1",
+     "c5409c621522b90a",
+     "dc23933eb9b17736"
+    ],
+    "32": [
+     "2569c5c0b5759a05",
+     "3fb3162a0b7e60e3",
+     "5149b2a11b517395",
+     "91f06ff62402a3b5",
+     "d2bd58ccdc2e330e",
+     "fb01e775b75c38f0"
+    ],
+    "48": [
+     "215dfc2b940ca014",
+     "4748cb3d19f40cb8",
+     "7c99a82daac606a3",
+     "d59d4201e7931328"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8ca4c15a25decb1e25ee182b9b8f37f80c9255069db0a65a4bc8092a327e44b3",
+   "kind": "structure",
+   "label": "farm_valley/farm_valley/fm-market2-cheese-bakery-4x3:flat.png",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0bf151c974ba3d12",
+     "1e7cdffc38cd6de1",
+     "2d8a2d36a3a1a7e6",
+     "4e41f96da88f2735",
+     "5cfcd3ac3c0da30e",
+     "6834f08295ec6a75",
+     "8c2130c216187c9b",
+     "95d87703715b1b6d",
+     "d1c0e0165ea61f1c",
+     "d8938daa0d9b5bd0",
+     "ffac2d9367d8df89"
+    ],
+    "24": [
+     "10864653ef12c81f",
+     "1ae4c44a3d601ecf",
+     "20ddb5cad83127ae",
+     "22d11552e0dbda37",
+     "4c09b3c128255c12",
+     "54632233b33d2d29",
+     "56c79fa8bd4c02a4",
+     "5bd1ac5311625ada",
+     "5d1ba050a55eadc5",
+     "6062c5e86a66536a",
+     "85bd4b27f9af8865",
+     "8dfc73960b43d894",
+     "a3af317dded5455f",
+     "af1f9603c3f1e96f",
+     "ce1a152ea5e2bd7c",
+     "e184e7cdcea96dc4",
+     "e2f29667c9750b30",
+     "f8f64e6037c7fd4c"
+    ],
+    "32": [
+     "2e1fc4e7c7278b26",
+     "44e465e702db029f",
+     "51f0f432df665675",
+     "886c5de32c4f474f",
+     "c043a858bc7bc293",
+     "c2c096000df04e21",
+     "da9b27510941d16c",
+     "ebe87358c03e403a"
+    ],
+    "48": [
+     "1a633430fffc5bca",
+     "2852eddf6c2baa36",
+     "3f31827acaa4f9a0",
+     "65548944e0b4d6ee",
+     "8840c1a56fa13bbe",
+     "ea9ea6815d3958d6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "093bd94e0f43c615c2c71769a2988049fcbcead7454d736378372acd15edebae",
+   "kind": "structure",
+   "label": "farm_valley/farm_valley/fm-market2-harvest-4x3:upper.png",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "55054cab4dc71a8c",
+     "59016c5e4f32190a",
+     "d2630bdf6d354cdb",
+     "e6390a2622dec243"
+    ],
+    "24": [
+     "188b0a8568221dc7",
+     "25e1b79345d80246",
+     "2da060679cfecdf0",
+     "3d5ebe88c4e07f10",
+     "5b04c798c329e4a7",
+     "6829ac2a9f419715",
+     "6b11625b57848fb5",
+     "6c318b9d24fddc7f",
+     "9a5236787e846d1e",
+     "a56fd8e95f387b45",
+     "c3126a8b453d10f6",
+     "d4adfc1a448ae3e3",
+     "df3b34367d4ebf74"
+    ],
+    "32": [
+     "13bd6b9dd4f6f0c2",
+     "3283fa699969be08",
+     "342246c8bc871570",
+     "9d6628135bc68aac",
+     "c3e688da3623ad53",
+     "d9ae9f2bc5cbd9ac"
+    ],
+    "48": [
+     "3f67e441f30d39d5",
+     "a60ee82c7d0598e5",
+     "c857d049a28f5fcb",
+     "ec7103fe5594a9fe"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b963be392b17d83ae67dee8d972996ff666bdc4f03b39203712a458801a1e70a",
+   "kind": "structure",
+   "label": "farm_valley/farm_valley/fm-market2-harvest-4x3:flat.png",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0b60623b00c1a2fe",
+     "18356efdda6b1c76",
+     "1e7cdffc38cd6de1",
+     "2d8a2d36a3a1a7e6",
+     "4e41f96da88f2735",
+     "5cfcd3ac3c0da30e",
+     "8c2130c216187c9b",
+     "a281c126c0962b52",
+     "d1c0e0165ea61f1c",
+     "d787b6f7686c2bfd",
+     "ffac2d9367d8df89"
+    ],
+    "24": [
+     "024888314c893238",
+     "073fe8f88d9980ea",
+     "1ae4c44a3d601ecf",
+     "22d11552e0dbda37",
+     "3684b2ec7bad5adf",
+     "3908be8ae368e29b",
+     "3a7b432a65bf2ac4",
+     "4c09b3c128255c12",
+     "6c192f4d82cea6bc",
+     "7df39f61ae73d3c0",
+     "8b280184b4c14738",
+     "8e63d522a18523b1",
+     "95877f153a660c38",
+     "a0fbc49d630ff757",
+     "bea39f0ac2997ede",
+     "c203219dc962885c",
+     "e184e7cdcea96dc4",
+     "e2f29667c9750b30"
+    ],
+    "32": [
+     "0e3b96ffc84441df",
+     "1fc3eaa8e9c8572a",
+     "1fea516b03d61e56",
+     "2e1fc4e7c7278b26",
+     "59104303fbbe2cf6",
+     "6a2c8649881dbb07",
+     "c2c096000df04e21",
+     "da2361699e088005"
+    ],
+    "48": [
+     "173422b70793c46e",
+     "31775c6ef1714a67",
+     "65548944e0b4d6ee",
+     "ad23f652d2bd2833",
+     "ea29e0cf8d931008",
+     "ea9ea6815d3958d6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "91741324a5a79b35ea3970c9747faa809af48c08db4cbfb8360a437b12386aa3",
+   "kind": "structure",
+   "label": "farm_valley/farm_valley/fm-market2-market-5x5:upper.png",
+   "width": 80,
+   "height": 80,
+   "cells": {
+    "16": [
+     "17da4ea6a0ad3d79",
+     "5013595629354e08",
+     "59016c5e4f32190a",
+     "8a23d4b66f78cf4b",
+     "98d6d30a1d5163b8",
+     "d2630bdf6d354cdb"
+    ],
+    "24": [
+     "06fd5080d2269d90",
+     "1134c952f45fd778",
+     "188b0a8568221dc7",
+     "188d91ce6a46e2cb",
+     "23ad80fafcf67cff",
+     "2d5eb97c013e2829",
+     "3b2045b1f1f2bf64",
+     "4b93192824c8f57b",
+     "51a0cec6d5769469",
+     "53cfa85db36b1c90",
+     "5440b75a5c804bb2",
+     "598009640305c0e2",
+     "5ad43b6346256997",
+     "6e545ae78ca664c9",
+     "7a90777fe1b315ed",
+     "8d8dd375d0acdfad",
+     "95603b72c8c081c8",
+     "971b94fb83a6e92f",
+     "9b2d21813de46422",
+     "9b8e7bfbbc0a3b1b",
+     "a4852cccc5eec808",
+     "ae9162a2adfc9a6d",
+     "b4debfafb9908c68",
+     "b5959d9b10a87a1e",
+     "ba11b766db8c66ea",
+     "bd6a2d5e4451e08f",
+     "c3126a8b453d10f6",
+     "ca71bbb414d2d673",
+     "d83bbc0d5782d0b9",
+     "dc23933eb9b17736",
+     "df0ac382c8c13e62",
+     "f61fdc440d62a5b3"
+    ],
+    "32": [
+     "005197b70a488de4",
+     "08527e553b75e9ea",
+     "13bd6b9dd4f6f0c2",
+     "2569c5c0b5759a05",
+     "342246c8bc871570",
+     "433fad1923fd465f",
+     "5149b2a11b517395",
+     "5f1f38152256987f",
+     "71746dcd651e3fae",
+     "7d52be6496a4af1a",
+     "89117b6f4c181d2b",
+     "89c3e538571135fe",
+     "a479fc3f07c9fbfc",
+     "a5fac2b64fe80fa3",
+     "bde73a7ae3f59464",
+     "bec0ebc2be9782da",
+     "c3e688da3623ad53",
+     "c7ee408aaf6a09dd",
+     "ca87670d568a36c8",
+     "cd90189904103ec8",
+     "d2bd58ccdc2e330e"
+    ],
+    "48": [
+     "002dad7cd004ad54",
+     "215dfc2b940ca014",
+     "228bcd9ac83aec6d",
+     "234c9ef3c394524d",
+     "2609ecaa27683ca0",
+     "37de1b8102623028",
+     "4748cb3d19f40cb8",
+     "59c64dece85f900e",
+     "5f61ecdafff6d8a7",
+     "6a24216ef3b83ca6",
+     "87042235992ed02a",
+     "8d28fbb5370d458f",
+     "97219ecfc0676b18",
+     "9f43b7f2511cc9f2",
+     "bf2c8de6b3ae673e",
+     "c857d049a28f5fcb",
+     "d3f719dc1259fc98",
+     "ea9cd52118ea89f7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0eba1ba41248714d7dd309a93ee67b89566e63abbf46730991a925ee7a3e3fc3",
+   "kind": "structure",
+   "label": "farm_valley/farm_valley/fm-market2-market-5x5:flat.png",
+   "width": 80,
+   "height": 80,
+   "cells": {
+    "16": [
+     "0b60623b00c1a2fe",
+     "0bf151c974ba3d12",
+     "1e7cdffc38cd6de1",
+     "2d8a2d36a3a1a7e6",
+     "4e41f96da88f2735",
+     "5cfcd3ac3c0da30e",
+     "6834f08295ec6a75",
+     "8c2130c216187c9b",
+     "95d87703715b1b6d",
+     "a281c126c0962b52",
+     "b85c99279f334efc",
+     "cfd536720abbf27f",
+     "d1c0e0165ea61f1c",
+     "d6270db48d366eb9",
+     "d8938daa0d9b5bd0",
+     "f636915abeb7f204",
+     "ffac2d9367d8df89"
+    ],
+    "24": [
+     "067f46e0e1edc5f9",
+     "0a3a3299469549d4",
+     "10575e9cf4cd702b",
+     "10864653ef12c81f",
+     "15ae9643399f2759",
+     "1ae4c44a3d601ecf",
+     "20758fcb9681dd4e",
+     "219456f417c53332",
+     "22d11552e0dbda37",
+     "24a54958645720a4",
+     "34738b9131213262",
+     "36250141ee0b7a53",
+     "367b5091b34b31fc",
+     "3908be8ae368e29b",
+     "3c017c1262d8fc6f",
+     "3fdd940dde94a78b",
+     "417f45338565ee2b",
+     "430a2038e6e79c81",
+     "492109fb8afa1e79",
+     "497746096fd973a4",
+     "4c09b3c128255c12",
+     "539f6e9ee3618955",
+     "5cfb4b4913e7981d",
+     "5e9855551fbbc863",
+     "6048538fbde931d4",
+     "605908f03861eae8",
+     "6062c5e86a66536a",
+     "6111c24a4ad1c62d",
+     "62248904f2e4b8b4",
+     "65b4913450d038f3",
+     "69a25ba06b3950c2",
+     "6c192f4d82cea6bc",
+     "6c68dc4df3139b72",
+     "70a884dea5d103b1",
+     "771886810bbbaece",
+     "77ffbf16809d58d0",
+     "7c89ae9482f0abee",
+     "822f611ee3c123e9",
+     "85bd4b27f9af8865",
+     "866bd5d43d27f78d",
+     "866fc97f2a4f2d13",
+     "917450580bc59318",
+     "95720232a1e948c0",
+     "95aa4122544974f5",
+     "9ee3bd2a5b553811",
+     "a3af317dded5455f",
+     "a4841a009f19393a",
+     "af1f9603c3f1e96f",
+     "b1abfdf0ac80aa60",
+     "b287fd6522879ac2",
+     "bff83136e55ee582",
+     "c143b598055c698f",
+     "cb0cba64d4d2292b",
+     "cb2680681fd5a580",
+     "cee188934c62f609",
+     "d1028609bb04f708",
+     "d1bf287ab499f3a4",
+     "d2119c8dc704ffce",
+     "dc7ab2b39ece0309",
+     "def4bf3b2f3ebf14",
+     "e2f29667c9750b30",
+     "e624c0daf28d834a",
+     "e9c16939f99b4ded",
+     "ea03d0d4bde4b358",
+     "eaae6dd0f6f1c9c3",
+     "ebd21e2ce29ec413",
+     "ee62a428a2717008",
+     "ee8cf86d5dddca68",
+     "f872178c97231288",
+     "f8f64e6037c7fd4c",
+     "fa6060b511a0e052",
+     "fd0573244f2762f3"
+    ],
+    "32": [
+     "05ca0b65568dd71d",
+     "090925047f6a02e4",
+     "0e3b96ffc84441df",
+     "12feb3f915c7d0be",
+     "13ecc8bfd2bacc38",
+     "18a21c0c38640f6b",
+     "1e9f8f5a30079c01",
+     "2ae20a851ffa9e56",
+     "2e1fc4e7c7278b26",
+     "301ad865cf78adc7",
+     "352c8f7148513494",
+     "3897978b068f0699",
+     "39862ee19ea946ff",
+     "4d4fe3332312ce04",
+     "59104303fbbe2cf6",
+     "5ddf41f3eea6b9ea",
+     "60d56cbc20023871",
+     "639faaeacfff75a7",
+     "69e9d79853a54fe6",
+     "6a2c8649881dbb07",
+     "6a6207673f9f34a4",
+     "73e8eb2895a2c21e",
+     "7dc5f4941ebbbd16",
+     "7e2ad51c727d69ec",
+     "80325f191c15ae1c",
+     "886c5de32c4f474f",
+     "8ef6413829de42de",
+     "9abe91c0e5081090",
+     "a069326c1d81d031",
+     "a078ada82d11413b",
+     "b304bf712036e510",
+     "ba0d2a2a03f18bba",
+     "beb8cf0ee15fc30a",
+     "c043a858bc7bc293",
+     "c178a1a27a6a20e2",
+     "c2c096000df04e21",
+     "e0a83f12d6881e24",
+     "e3e3154ec66037ba",
+     "e407cf4a3b63ae69",
+     "e4236ee2967c100b",
+     "e87842652bc9216e",
+     "f2e24fc44f6121b6",
+     "f5b98ec674b2ae58",
+     "febf5ca8f54bb230"
+    ],
+    "48": [
+     "028ffe2abfa854d9",
+     "0517d79afdda44e7",
+     "15eabf087fe8e32c",
+     "1a633430fffc5bca",
+     "2852eddf6c2baa36",
+     "2b93cd12d2f9e8c9",
+     "32c5cd539e504128",
+     "385577d55361218a",
+     "400f73aaef234dcc",
+     "4398721a31b30778",
+     "4e8b69f5c96d62f2",
+     "602b158713e4e5ad",
+     "6fa8e71cb37c754a",
+     "70f01189729c75dc",
+     "82bdc5205ff60cc2",
+     "8648ed998e0fecae",
+     "88320f2c1fadbc4e",
+     "9f5c249e4288ed40",
+     "a0eea7ed6b4c36cc",
+     "a4175cb600eefc85",
+     "cb57a0013ca63a10",
+     "d001c6a0f8eeafb9",
+     "ea29e0cf8d931008"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e1a4440cfd6dd4f0676d46a5f8ee656412f1164530e0dedb77079cf3016b6003",
+   "kind": "structure",
+   "label": "desert_east/desert_east/de-bazaar2-roof-l",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "1336feb2878f6fc7"
+    ],
+    "24": [
+     "204f89d895abbfc9",
+     "4dd7041eccee6abd",
+     "5adf20f48a393e11",
+     "5c72b9b3e0d00353",
+     "a53a4ded7f49847d",
+     "dc83e17b52934065"
+    ],
+    "32": [
+     "00b2093b574d887b",
+     "20e1d0789bcf9b28",
+     "5e4603d73d6fbc9f",
+     "65940862a338e483",
+     "7b4061e2bded592a",
+     "d76ecad7a7b6536b"
+    ],
+    "48": [
+     "296c3f7ea91126c6",
+     "372ab8557d9f7126",
+     "5fa1fc4a626af41b",
+     "88407cca3c590554",
+     "a306024cb5935852",
+     "d83810bc90ce8faa"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "fcefa91256ef605272dc9f39d784ca24b64eac49528aeef910f8a450f317d8df",
+   "kind": "structure",
+   "label": "desert_east/desert_east/de-bazaar2-roof-m",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "59068c7dc2bdea1e"
+    ],
+    "24": [
+     "00f1a1057a8e28fb",
+     "0e65476844259d3c",
+     "2b6a78750ab25254",
+     "3edb07942b19ef4b",
+     "4e0097242dab502b",
+     "61379e1d696c005c"
+    ],
+    "32": [
+     "3b02633a7d91222a",
+     "47d7309e02390a95",
+     "6d15519b651e98ea",
+     "89fcf69bbfa4f0b2",
+     "cd2aa7b3c36868ae",
+     "f71682982d70bbf6"
+    ],
+    "48": [
+     "2d7dbede0d82a184",
+     "39241b408db9ed25",
+     "53280060c70b47a5",
+     "83a01251e5d7bbb2",
+     "cd438086d63d3307",
+     "f51e2e34b1a9461c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0dc272659a4828e285980b31cdde5dadaa0326404f9324e5f316a01927ea4f50",
+   "kind": "structure",
+   "label": "desert_east/desert_east/de-bazaar2-roof-r",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "fd388d6e7cf5a88a"
+    ],
+    "24": [
+     "1b620ffa5ef863fa",
+     "51a3a8c7f4ac6152",
+     "7cc919c40e3f10ae",
+     "88f73992a735ca9f",
+     "c63fa21585a6103f",
+     "feed34c3d6dadbfd"
+    ],
+    "32": [
+     "110c71a8033931bd",
+     "15aca7822b0e0122",
+     "15beff5f26427ce0",
+     "5663371053d584a1",
+     "7cfcbed1dac9df1c",
+     "ef8115a5bb5b3dc3"
+    ],
+    "48": [
+     "2fc877e8a721fd16",
+     "6c73fb77ae2111f3",
+     "d14fbcd5f81aa5cf",
+     "d21fdce45dd7e25b",
+     "e40396b4cce77742",
+     "eb9782776750f18e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "fd767b0d5ef8b78ab2a3fac45ee0a21da821a5346c3c05b55d585f6b011138d4",
+   "kind": "structure",
+   "label": "desert_east/desert_east/de-bazaar2-bay-l",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "5eb3deeb300a4698",
+     "f0fc5849fd76a6e1"
+    ],
+    "24": [
+     "0e2ba36e7c128c35",
+     "1fc2e8f0ee122806",
+     "457e7b7990593887",
+     "4ee57a975fb2a36a",
+     "4fed0b1895fabff4",
+     "50e0e3e0d88c1937",
+     "7ac7753455b8158e",
+     "ab2693635b827287",
+     "b18f8ff2d0e5b7e9",
+     "baaf12175988dc27",
+     "e7d0fc1af902b6c7",
+     "f30d0d6811f05cad"
+    ],
+    "32": [
+     "4b88fe9dc72cba2a",
+     "74a1f93fc20971eb",
+     "e77d4cf5cbc14a58"
+    ],
+    "48": [
+     "1541aa0414a9ffcc",
+     "7c53ff06a65bb3f2",
+     "82a698e560b89237",
+     "9f4819bd3a055fb6",
+     "a0522fff7bf5e8dd",
+     "bdef2489c46d9be5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d57a4f319dca9656f8d970b1c70c7b7fe1e931988c5155b907e5f4f4ebfa06a2",
+   "kind": "structure",
+   "label": "desert_east/desert_east/de-bazaar2-bay-m",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "ca0da9bb2c34ffe5",
+     "e65405163653f6be"
+    ],
+    "24": [
+     "0145819185ee7edd",
+     "0bf7f559dd1279ed",
+     "17d4dc1d3f38cb66",
+     "268c7bdb50419f83",
+     "3d4e5cdc1089b384",
+     "484e44b7167c73fd",
+     "5c1473487ec91836",
+     "79902b9302e09fac",
+     "b24eacdc56187bac",
+     "c0daa8c594c9b3fb",
+     "dce578f9a67a5155",
+     "f43227cffe0f1f67"
+    ],
+    "32": [
+     "76552843afaa09de",
+     "96d066a089d357ae",
+     "bf2914b0f0213476"
+    ],
+    "48": [
+     "3923b0f4ce7fa00b",
+     "3a346c4e6c9e3fd9",
+     "5f5ca66cae10fe9f",
+     "60bfbf26d4d07318",
+     "c283291e70f71f94",
+     "ed1a137f384159bc"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "883862e383eb25e311636a80eab78a4a29a7f696dedf3780a0b5ea61d1527c02",
+   "kind": "structure",
+   "label": "desert_east/desert_east/de-bazaar2-bay-r",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "7e75243174cfb18c",
+     "8777cf802bd97031"
+    ],
+    "24": [
+     "1860cd166b76d6d1",
+     "4559c3882981dae3",
+     "527978d9eec5c156",
+     "528700d86af9ecf9",
+     "57242749edacf6a8",
+     "7bdd9a3e373a62da",
+     "9ae8b752036d2171",
+     "a3797723f08fa810",
+     "ac614d47ae73cdf5",
+     "c872f382e95a711c",
+     "e1adc9a9b049efda",
+     "fbfa7e8cd87230d2"
+    ],
+    "32": [
+     "09bb27f9acbaddb3",
+     "54c26313f869561a",
+     "b20021bb855f3ee9"
+    ],
+    "48": [
+     "1c65e1df5c9040a9",
+     "555daa4413689638",
+     "5aeef61d714b6819",
+     "5c3ab8c55f9de02d",
+     "aaf172a396a31f23",
+     "c77e8eb0c20c07c5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "41a3228b7e0f0dd5cc98c147edb76ad140ed1194c00792bf4eed7b141ff81b54",
+   "kind": "structure",
+   "label": "desert_east/desert_east/de-bazaar2-ov-spices",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "9470dcce58405ec8",
+     "e65c1f5b8ca0137b"
+    ],
+    "24": [
+     "18c2fa86dfbdeb43",
+     "339ec2b17b956647",
+     "5476931f04bef1fc",
+     "602cd9904b0e4ea2",
+     "695b2cf484fe3490",
+     "86f1b7e2f44aac75",
+     "961678de756c812b",
+     "befe6f421e224a8e",
+     "d1b9057cf48d3e31",
+     "d95e5bc193e95557",
+     "e285b279eddffc90",
+     "fb730f5702774204"
+    ],
+    "32": [
+     "5101824acb4ebd19",
+     "53ff16a3b508b18f",
+     "d58f4655d2a39c81"
+    ],
+    "48": [
+     "81cc0a902a70fcb8",
+     "9323721ad67eff75",
+     "9b02d9a50da0164b",
+     "ef21f55e3055b8df",
+     "f0ecba317e35eb43",
+     "f1ffe38bf6d1b7b9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "fdbef3f6da031cdabbfe5c42063971c7878a75fa829d55f2cb6a8679666cef74",
+   "kind": "structure",
+   "label": "desert_east/desert_east/de-bazaar2-ov-carpets",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "28a1ef09d7b01724",
+     "37e09a6d365409c8"
+    ],
+    "24": [
+     "1057be6c0587a55c",
+     "111b0694d0a31880",
+     "1f2921005adb7df2",
+     "37c351aeb7eb37d9",
+     "37ca726e3b48a9cd",
+     "4493d983303fc6cf",
+     "766d81108a307093",
+     "8173aa1fbc099839",
+     "94ec65d7fedb33a9",
+     "95442bacef575c1a",
+     "b5c096806847d7a8",
+     "f0932210a230465b"
+    ],
+    "32": [
+     "0dce5da168270da7",
+     "a35ac34a84ffd155",
+     "bd443cea782ee000"
+    ],
+    "48": [
+     "08a11fe0ed15ff8e",
+     "0ebe408d5df26d5d",
+     "5eb3839eb346c2ac",
+     "a8e9eb9c979e88a9",
+     "eee4fd25d45c61c9",
+     "f76a36118835ce79"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "217044303df9b207f24ab7f90a6800f17ee95c10f0b3f675e811fa3328edfef1",
+   "kind": "structure",
+   "label": "desert_east/desert_east/de-bazaar2-ov-lanterns",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "144a01311041da58",
+     "d6583f5f266530ba"
+    ],
+    "24": [
+     "1c85eb7b6bcf576b",
+     "32a952e6babb47d1",
+     "51371ffc037f3593",
+     "554a04311d6b421e",
+     "56bd77b1be6a4466",
+     "6045bea396c91086",
+     "63165f83ed1e6cd6",
+     "699575948d18dfa4",
+     "6e8fe70e3462999a",
+     "8c1bc091a4bf3d73",
+     "af274002c33b1f4c",
+     "c895220efa1bbde4"
+    ],
+    "32": [
+     "04ef795373accf98",
+     "29f83e8738dbefdc",
+     "9c1b441d4664e9c1"
+    ],
+    "48": [
+     "13a7265a9417b43d",
+     "8917ee0c46459bbc",
+     "8a86a426c4e1ad1d",
+     "a6c19db88c98e061",
+     "ed333d8ebaf1dfea",
+     "fc487851dc838218"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6a6dafc43636242d2e52e0c2c98b1c3903146c01b5ede2c3e6dbb3268b8d1fe9",
+   "kind": "structure",
+   "label": "desert_east/desert_east/de-bazaar2-ov-tea",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "62246c65bd6640f8",
+     "bc7d096ec1b9af3e"
+    ],
+    "24": [
+     "002ef0ad105dca31",
+     "1555837b7d1206a6",
+     "42de9327553313f1",
+     "4dec6cc82d160261",
+     "7c4b0b4a11365274",
+     "8cd7214a4bd80f5d",
+     "a9bdba68a1df6464",
+     "c663608d03926829",
+     "cda161677decfeb7",
+     "eac89f6b3d814d09",
+     "eee088a92245373b",
+     "f08414aca6cd9254"
+    ],
+    "32": [
+     "021eff20249c8210",
+     "34111d64756e2d6d",
+     "c3c74d8f75f4403c"
+    ],
+    "48": [
+     "4936ce4c40247300",
+     "748ac8d2382fc51c",
+     "908e3b766f0ded89",
+     "9f81e416e944616a",
+     "a3d31dc77f95a827",
+     "edab2ad84a0a418d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "512a645174631cadb27b7a4389a98d5a7bc4112780c467fc657b95e2e755a72a",
+   "kind": "structure",
+   "label": "desert_east/desert_east/de-bazaar2-seat-rugs",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0d87613d6ae0d8ce",
+     "1e66fdb14965b99a",
+     "6fbea5653212d524",
+     "92204ca2fb0c9f18"
+    ],
+    "24": [
+     "03dbddf7e525346e",
+     "072b970cfad74c5c",
+     "1cb2a0f92769174a",
+     "2b2aba6fb5abc373",
+     "33c15c978565b952",
+     "42d02515ad3c31e6",
+     "462a4d1569b21a07",
+     "4d3fa91890518007",
+     "532d429bbfb7506e",
+     "71f3b3acfdd3b41f",
+     "846cd4f0cc94b319",
+     "8e97805b962aded8",
+     "990e1ab669686c37",
+     "a24d63cde8ad0c88",
+     "ac84098ee76cec7a",
+     "d7c45f461f73871b",
+     "de090ed2f20f01ef",
+     "f9bd5820bea4a035"
+    ],
+    "32": [
+     "647ed243177a90f6"
+    ],
+    "48": [
+     "44a6d516923f09b4",
+     "6e34e9fa4af36055",
+     "83a98fde19a61d54",
+     "acffbebb8e10e9d7",
+     "d38636c4f63507ab",
+     "f0eea7ad30e37e19"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "57153d6483845a38d358750731dd874b2c18155fe5aff484ce48cde3d1283382",
+   "kind": "structure",
+   "label": "desert_east/desert_east/de-bazaar2-spices-3x3:lower.png",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1336feb2878f6fc7",
+     "59068c7dc2bdea1e",
+     "5eb3deeb300a4698",
+     "7e75243174cfb18c",
+     "8777cf802bd97031",
+     "ca0da9bb2c34ffe5",
+     "e65405163653f6be",
+     "f0fc5849fd76a6e1",
+     "fd388d6e7cf5a88a"
+    ],
+    "24": [
+     "36d4ce995dd2dd8e",
+     "413179f0ef798e9b",
+     "9185ef90f7357ae8",
+     "b7e935d37fa149c5"
+    ],
+    "32": [
+     "014b2d2fb9ace955",
+     "20e1d0789bcf9b28",
+     "26f38cbfd94973cd",
+     "2743c6510d434774",
+     "387c1e0dca780368",
+     "38b05ac03b0a79f5",
+     "3d32af2aab4e9d4c",
+     "47615cf9f82bb272",
+     "54c26313f869561a",
+     "749098abb2e0b647",
+     "78841e5fe6f3e1a5",
+     "806b7de1c3e5a80f",
+     "88a03c1a71f3aac2",
+     "905bc5e918c3dd42",
+     "92cbd69f41e0c26b",
+     "9e678804624e00c5",
+     "a96a7da698748f54",
+     "ad6a9423379860b8",
+     "bd9f460946ee0a00",
+     "d467843cc52acb3d",
+     "e47346b5da17a380",
+     "e77d4cf5cbc14a58",
+     "ef8115a5bb5b3dc3",
+     "f532506c8673c266"
+    ],
+    "48": [
+     "7ee3945a04d4a8c3"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2cbddce1447d1612be67b08e82a1f56e8e25379017639c9e2a7c9e062df52367",
+   "kind": "structure",
+   "label": "desert_east/desert_east/de-bazaar2-spices-3x3:flat.png",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1336feb2878f6fc7",
+     "57e7343f298c81f2",
+     "59068c7dc2bdea1e",
+     "5eb3deeb300a4698",
+     "7e75243174cfb18c",
+     "8777cf802bd97031",
+     "b8ef06762fb9b7a0",
+     "f0fc5849fd76a6e1",
+     "fd388d6e7cf5a88a"
+    ],
+    "24": [
+     "03866266250940e1",
+     "0e77205201e135c3",
+     "2ee33d78ef2e1de8",
+     "898290a0e2a570b7"
+    ],
+    "32": [
+     "014b2d2fb9ace955",
+     "1c0bdbdf82406659",
+     "20e1d0789bcf9b28",
+     "2be4f20c0103538c",
+     "3a1481f8fcc5d0e3",
+     "47615cf9f82bb272",
+     "4e8b35e6f83dd2cb",
+     "538061dded97450f",
+     "54c26313f869561a",
+     "5a6c503d48c8eefd",
+     "749098abb2e0b647",
+     "85b9c59575c373a5",
+     "8ba379b603d86e17",
+     "905bc5e918c3dd42",
+     "9e678804624e00c5",
+     "a019eebb685bc15e",
+     "a20b7b91a38b1682",
+     "ad6a9423379860b8",
+     "e47346b5da17a380",
+     "e50b471cb7a6c591",
+     "e77d4cf5cbc14a58",
+     "ebdd64e8d0c974e1",
+     "ef8115a5bb5b3dc3",
+     "f532506c8673c266"
+    ],
+    "48": [
+     "28dd21ca38b65b0a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "309b9dfefe9f61841f9287215c0543ee7e261d22d2c495eb0e7da44bcc62c77e",
+   "kind": "structure",
+   "label": "desert_east/desert_east/de-bazaar2-lanterns-3x3:flat.png",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1336feb2878f6fc7",
+     "3e788ef451cae023",
+     "59068c7dc2bdea1e",
+     "5eb3deeb300a4698",
+     "7e75243174cfb18c",
+     "8777cf802bd97031",
+     "c2d2eb8d2c1c1ea9",
+     "f0fc5849fd76a6e1",
+     "fd388d6e7cf5a88a"
+    ],
+    "24": [
+     "0f1cf6009345562e",
+     "50edff20937e1d06",
+     "e88d48ff60d6905c",
+     "e914dd103e3baf39"
+    ],
+    "32": [
+     "014b2d2fb9ace955",
+     "0f9f3b00da0f1099",
+     "20e1d0789bcf9b28",
+     "47615cf9f82bb272",
+     "4b709994ba800f85",
+     "54c26313f869561a",
+     "65373bcdb290eb34",
+     "741339b1bc127723",
+     "749098abb2e0b647",
+     "75f91f758b67db83",
+     "7ac783d31ca3176e",
+     "7ac89716beef6a24",
+     "8328571e19615007",
+     "83e8a73b3c5186aa",
+     "905bc5e918c3dd42",
+     "9e678804624e00c5",
+     "a34b3eff2c663be1",
+     "a821e3b549eed2d4",
+     "ad6a9423379860b8",
+     "dc831eac59904fe5",
+     "e47346b5da17a380",
+     "e77d4cf5cbc14a58",
+     "ef8115a5bb5b3dc3",
+     "f532506c8673c266"
+    ],
+    "48": [
+     "b00279a64faed1a1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "10da688d9196a4cdb33a9a878383955e9ca0b9b6e543b1541b1b0810b53d1e8b",
+   "kind": "structure",
+   "label": "desert_east/desert_east/de-bazaar2-carpets-lanterns-4x3:lower.png",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1336feb2878f6fc7",
+     "59068c7dc2bdea1e",
+     "5eb3deeb300a4698",
+     "7e75243174cfb18c",
+     "8777cf802bd97031",
+     "ca0da9bb2c34ffe5",
+     "e65405163653f6be",
+     "f0fc5849fd76a6e1",
+     "fd388d6e7cf5a88a"
+    ],
+    "24": [
+     "1366620cd0372913",
+     "14a6aa97db62ee03",
+     "1860cd166b76d6d1",
+     "19eb95f86f74c973",
+     "36d4ce995dd2dd8e",
+     "413179f0ef798e9b",
+     "489b1eeaa6484232",
+     "4ee57a975fb2a36a",
+     "9185ef90f7357ae8",
+     "9f9e0db8afaa0b79",
+     "b7e935d37fa149c5",
+     "b83eb8e0c024fcff",
+     "bad2ec6d3323ea21",
+     "c46c778639e3edd5",
+     "d5122c8e2325a67e",
+     "d7b0f5d731907eee",
+     "eb4c141cf3427ff7",
+     "fbe876cd9d35a49e"
+    ],
+    "32": [
+     "26f38cbfd94973cd",
+     "2743c6510d434774",
+     "38b05ac03b0a79f5",
+     "749098abb2e0b647",
+     "78841e5fe6f3e1a5",
+     "806b7de1c3e5a80f",
+     "88a03c1a71f3aac2",
+     "905bc5e918c3dd42"
+    ],
+    "48": [
+     "19fc4e95f5e28911",
+     "2a0918c603dec651",
+     "6a22952a5f3030bd",
+     "9d6a896ce504890a",
+     "befe3a3a76aa4988",
+     "de0729b705d755e8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "cd17a48c62a5e57fad74681eae894810602261912bf9bcbe0924d51144bd2910",
+   "kind": "structure",
+   "label": "desert_east/desert_east/de-bazaar2-carpets-lanterns-4x3:upper.png",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "144a01311041da58",
+     "28a1ef09d7b01724",
+     "37e09a6d365409c8",
+     "d6583f5f266530ba"
+    ],
+    "24": [
+     "0fd05653408daf62",
+     "2137b459790c3ed5",
+     "4245ddcc6dfddfe5",
+     "42b87a5c72fd3dd1",
+     "585f5216a16db004",
+     "585f77b21ce1b88b",
+     "6a931bb772563666",
+     "7b1652b70ec85009",
+     "93e6df4de60b5832",
+     "baee9706e6153e50",
+     "c142b4279990b718",
+     "cf32cb58b7bd3081",
+     "e04636aa6bfcaf32",
+     "fa98de33e9abf5b3"
+    ],
+    "32": [
+     "40203ef5235affdc",
+     "9c1b441d4664e9c1",
+     "b5ae889a1c90f5bb",
+     "bd443cea782ee000",
+     "c1c1854661a6fcff",
+     "d114e7c4c5c2287b"
+    ],
+    "48": [
+     "13a7265a9417b43d",
+     "41239b14268cae48",
+     "6b721b37aad83854",
+     "eee4fd25d45c61c9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c34afd1d64179d9652504a0a53264cf2f0e6e313a02f0410a05dc871c4aed68f",
+   "kind": "structure",
+   "label": "desert_east/desert_east/de-bazaar2-carpets-lanterns-4x3:flat.png",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1336feb2878f6fc7",
+     "3e788ef451cae023",
+     "506f88859cfd3fe5",
+     "59068c7dc2bdea1e",
+     "5eb3deeb300a4698",
+     "7e75243174cfb18c",
+     "8777cf802bd97031",
+     "97393e237a4d1321",
+     "c2d2eb8d2c1c1ea9",
+     "f0fc5849fd76a6e1",
+     "fd388d6e7cf5a88a"
+    ],
+    "24": [
+     "02c4ce723eba4c40",
+     "053082033eed5d28",
+     "088547c5e0886a93",
+     "0f1cf6009345562e",
+     "14a6aa97db62ee03",
+     "1860cd166b76d6d1",
+     "2bd8882239d359ed",
+     "489b1eeaa6484232",
+     "4ee57a975fb2a36a",
+     "8776473488491b3f",
+     "ab9f59c7f015b722",
+     "bbe158752400a5f8",
+     "c21fac7c0683cafa",
+     "d2be9b93c0638ca2",
+     "d56da3eb4748a9e6",
+     "d9f113ae4b552505",
+     "e649ef34a17e7502",
+     "e914dd103e3baf39"
+    ],
+    "32": [
+     "1ec75846bb0173ac",
+     "38da29314ac3ed1d",
+     "4b709994ba800f85",
+     "741339b1bc127723",
+     "749098abb2e0b647",
+     "7ac783d31ca3176e",
+     "905bc5e918c3dd42",
+     "f28cf0f25145117c"
+    ],
+    "48": [
+     "0d8f221eb05ef3df",
+     "19fc4e95f5e28911",
+     "25e876161d2a058a",
+     "2a0918c603dec651",
+     "4d61f44e70392338",
+     "96846de3dab023eb"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "336ae85e211cc9fd6a0decbc11d2854da95200ac24248bcbabb64a88a4823af0",
+   "kind": "structure",
+   "label": "desert_east/desert_east/de-bazaar2-spices-tea-4x3:upper.png",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "62246c65bd6640f8",
+     "9470dcce58405ec8",
+     "bc7d096ec1b9af3e",
+     "e65c1f5b8ca0137b"
+    ],
+    "24": [
+     "1a996855d160a355",
+     "411bc7dbc5cd61ba",
+     "51bb7f258a020908",
+     "53e0e007d56f4090",
+     "5c0f465a79dcbe5d",
+     "6f8a10818a6dcf27",
+     "7994e21dde3d3b1c",
+     "864aa4d4d42c3711",
+     "91b736faddbe4f9b",
+     "a53a4babc2ce9b18",
+     "bae1957b7bf6610a",
+     "d4bfcf2cd434f26b",
+     "f0bacb87cb2a2dde"
+    ],
+    "32": [
+     "16d01b8837b58393",
+     "6a10fe9312a589f1",
+     "7e9cf6a2bb8abcf3",
+     "994c93e5f67c7331",
+     "c3c74d8f75f4403c",
+     "d58f4655d2a39c81"
+    ],
+    "48": [
+     "7e10087a07f0c52a",
+     "9333a28be7582a04",
+     "9b02d9a50da0164b",
+     "edab2ad84a0a418d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c1f336cbb7ca1e206614a3d359f9c4bc999a7cd66ea36a392b7e3117115cc784",
+   "kind": "structure",
+   "label": "desert_east/desert_east/de-bazaar2-spices-tea-4x3:flat.png",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "040fa229170432d2",
+     "1336feb2878f6fc7",
+     "57e7343f298c81f2",
+     "59068c7dc2bdea1e",
+     "5eb3deeb300a4698",
+     "7e75243174cfb18c",
+     "8777cf802bd97031",
+     "8dec585a0714449c",
+     "b8ef06762fb9b7a0",
+     "f0fc5849fd76a6e1",
+     "fd388d6e7cf5a88a"
+    ],
+    "24": [
+     "03866266250940e1",
+     "0e4ffb30b2e0d4f4",
+     "0e77205201e135c3",
+     "14a6aa97db62ee03",
+     "155495cc3799f56c",
+     "1860cd166b76d6d1",
+     "19eb95f86f74c973",
+     "1fea10a1abf3b301",
+     "489b1eeaa6484232",
+     "4ee57a975fb2a36a",
+     "5329bc8a45a47386",
+     "6e5bd9ea10ce0b5c",
+     "70f243333fe1b069",
+     "7d07292952e59b0f",
+     "964d8c48b6bf2a6f",
+     "a658a79427f06989",
+     "e50de9995e9c0ae9",
+     "fe1942ac659af387"
+    ],
+    "32": [
+     "13403b74176b7e65",
+     "4e8b35e6f83dd2cb",
+     "749098abb2e0b647",
+     "7f860a0ba6513c3d",
+     "8ba379b603d86e17",
+     "905bc5e918c3dd42",
+     "958bc562e4d985de",
+     "e50b471cb7a6c591"
+    ],
+    "48": [
+     "19fc4e95f5e28911",
+     "1d42b221a64fe308",
+     "2a0918c603dec651",
+     "57ecb97b50500715",
+     "c4621831d895910b",
+     "c9e1e5440f746b55"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "fef18fc68231ad75d014b42ee21221d59ce257eacb10bb737378b28110f06d6c",
+   "kind": "structure",
+   "label": "desert_east/desert_east/de-bazaar2-souk-5x5:lower.png",
+   "width": 80,
+   "height": 80,
+   "cells": {
+    "16": [
+     "0d87613d6ae0d8ce",
+     "1336feb2878f6fc7",
+     "1e66fdb14965b99a",
+     "59068c7dc2bdea1e",
+     "5eb3deeb300a4698",
+     "6fbea5653212d524",
+     "7e75243174cfb18c",
+     "8777cf802bd97031",
+     "92204ca2fb0c9f18",
+     "ca0da9bb2c34ffe5",
+     "e65405163653f6be",
+     "f0fc5849fd76a6e1",
+     "fd388d6e7cf5a88a"
+    ],
+    "24": [
+     "02c18e7a550330e9",
+     "03dbddf7e525346e",
+     "072b970cfad74c5c",
+     "12aa48d4f6a7358d",
+     "1366620cd0372913",
+     "14a6aa97db62ee03",
+     "1813549a22b70ec1",
+     "1860cd166b76d6d1",
+     "1cb2a0f92769174a",
+     "221078ef1e8b1f5c",
+     "2ae9e3a85baba211",
+     "2b2aba6fb5abc373",
+     "2cf8e9242243ca9c",
+     "2ebcaef36f5669ba",
+     "33c15c978565b952",
+     "36d4ce995dd2dd8e",
+     "3bfb9ce68ed12aa9",
+     "413179f0ef798e9b",
+     "417151decf82974e",
+     "42d02515ad3c31e6",
+     "462a4d1569b21a07",
+     "489b1eeaa6484232",
+     "4d3fa91890518007",
+     "4ee57a975fb2a36a",
+     "5212061d4264c395",
+     "532d429bbfb7506e",
+     "5368dcb95003fe0e",
+     "5b69800377c6b240",
+     "629896190163c731",
+     "64a3b68fb7f1525a",
+     "64bda7ef06a21492",
+     "6bdf8797bd82baf7",
+     "6ef91ed53b1ed8b1",
+     "71f3b3acfdd3b41f",
+     "846cd4f0cc94b319",
+     "868328307e57ff65",
+     "8e97805b962aded8",
+     "9185ef90f7357ae8",
+     "990e1ab669686c37",
+     "a24d63cde8ad0c88",
+     "a3a83b13d4584bd1",
+     "a527ec2efb119208",
+     "a635ef8f1daf53c2",
+     "a8c6b7c8e3599764",
+     "ac84098ee76cec7a",
+     "af24cc240e1bddf4",
+     "b2b5e867df23b786",
+     "b619d2f64ac12189",
+     "b7e935d37fa149c5",
+     "bad2ec6d3323ea21",
+     "c46c778639e3edd5",
+     "c4e1c268fb96a285",
+     "c92bc66fd123bcd0",
+     "ca5c9a11728b82d2",
+     "d7c45f461f73871b",
+     "de090ed2f20f01ef",
+     "e1399cae9bdbeafd",
+     "e9ab66b5dffaa2a6",
+     "eb4c141cf3427ff7",
+     "f0c02860817d34e4",
+     "f23df3c118f592c6",
+     "f4daab0b1a434eef",
+     "f67ac3a5eea63b41",
+     "f9bd5820bea4a035",
+     "ff9b15a7bbbe366d"
+    ],
+    "32": [
+     "014b2d2fb9ace955",
+     "11469c9540c107a1",
+     "12de4b3968d6732c",
+     "1aa1c071d326d06d",
+     "1bb8cdb616a4a3c8",
+     "1e553fe90f23f275",
+     "20e1d0789bcf9b28",
+     "26f38cbfd94973cd",
+     "2d1e34f6581e5e07",
+     "387c1e0dca780368",
+     "38b05ac03b0a79f5",
+     "3f08069791e9471f",
+     "47615cf9f82bb272",
+     "54c26313f869561a",
+     "5b8d35c7275bec04",
+     "5f64bc1b04b64ba1",
+     "647ed243177a90f6",
+     "6afa4726dbf41ff0",
+     "6fa0f7541546d502",
+     "749098abb2e0b647",
+     "78841e5fe6f3e1a5",
+     "7f5900ecf8d3dd32",
+     "806b7de1c3e5a80f",
+     "88a03c1a71f3aac2",
+     "8af7b2762b22bd22",
+     "905bc5e918c3dd42",
+     "92cbd69f41e0c26b",
+     "9c6b63c50a51b890",
+     "9e678804624e00c5",
+     "a96a7da698748f54",
+     "ad6a9423379860b8",
+     "ae2d935d1af6f0b1",
+     "b897e539f6357cee",
+     "b8d0671e2726ba94",
+     "bd9f460946ee0a00",
+     "d02240f17571f7a5",
+     "d467843cc52acb3d",
+     "e47346b5da17a380",
+     "e77d4cf5cbc14a58",
+     "e8ab965d34374355",
+     "ef8115a5bb5b3dc3",
+     "f532506c8673c266"
+    ],
+    "48": [
+     "1674ec629a4284e7",
+     "21577a62f6ce04eb",
+     "266acded1035674b",
+     "2e50d6a9200370c4",
+     "345f22ca6465f41a",
+     "44a6d516923f09b4",
+     "58ebecfcc6630440",
+     "5c47ae86e355f9a4",
+     "6a22952a5f3030bd",
+     "9d6a896ce504890a",
+     "a123698e38a2ef51",
+     "ad44dcd67680e9ac",
+     "befe3a3a76aa4988",
+     "c6f7af0de7c1fe20",
+     "cbafecaaf43e2e9a",
+     "ccd50ed10dbe02a0",
+     "ccdd73be5647083c",
+     "d404db9fd9e92f10",
+     "de0729b705d755e8",
+     "f36b42ec0d174b98",
+     "fbf905c5e73f5b88",
+     "fcb48a66d1b77a63",
+     "ff65aacb0fd1d904"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3f8aa9af1fe16d08532c807cc905c4c3e4b7bb3df6823367a8f898e544d34e16",
+   "kind": "structure",
+   "label": "desert_east/desert_east/de-bazaar2-souk-5x5:upper.png",
+   "width": 80,
+   "height": 80,
+   "cells": {
+    "16": [
+     "28a1ef09d7b01724",
+     "37e09a6d365409c8",
+     "62246c65bd6640f8",
+     "9470dcce58405ec8",
+     "bc7d096ec1b9af3e",
+     "e65c1f5b8ca0137b"
+    ],
+    "24": [
+     "08f9d64d469000cc",
+     "098f01007ea402de",
+     "1a996855d160a355",
+     "265fb4ffe6db570f",
+     "2fd014df95940ab1",
+     "411bc7dbc5cd61ba",
+     "42de9327553313f1",
+     "577d91b2ca847152",
+     "5d7f03e88edc9764",
+     "6a59a5de7869b54e",
+     "6c65524773ac63ab",
+     "6d0faf1baa1e7ebd",
+     "7019dae71e1b6de6",
+     "776b74280b169dd3",
+     "79caf42e34c693cf",
+     "864aa4d4d42c3711",
+     "86f1b7e2f44aac75",
+     "8b8cc11cbff87190",
+     "9eab09ab005a172e",
+     "a53a4babc2ce9b18",
+     "ad761aa704d6aaf0",
+     "bc4270f89de4038d",
+     "c35eff3d1f40d93f",
+     "cff6f190be41d62f",
+     "d1b9057cf48d3e31",
+     "d47d296a36a6dadc",
+     "d6c1f3c8176dbbf6",
+     "dd17bbb1e5b65135",
+     "e174a9a477379972",
+     "e41dc62668a85d7e",
+     "eaa18382b8c9609d",
+     "f08414aca6cd9254"
+    ],
+    "32": [
+     "15fc00bd401e3ad3",
+     "16d01b8837b58393",
+     "2a8eb41a2db43a54",
+     "38616eebbc4a5beb",
+     "3b829695ac5d3e77",
+     "3f0a4a4332c1e7f2",
+     "400565cc94e3739e",
+     "5cc59a13636b45f9",
+     "69d7a6dd8ae670e3",
+     "6a10fe9312a589f1",
+     "7e9cf6a2bb8abcf3",
+     "8131a2714824b7f5",
+     "836b13daffb5cb9a",
+     "994c93e5f67c7331",
+     "b458c442da677826",
+     "b6a52b135805aded",
+     "c3c74d8f75f4403c",
+     "c479a490a45081cb",
+     "d58f4655d2a39c81",
+     "d776c33558b0e200",
+     "fa6682324ea0c6ae"
+    ],
+    "48": [
+     "14a309230122586b",
+     "542584cb8dac9d0b",
+     "5a20c019e5c03ae1",
+     "6070277de08a2c96",
+     "693b24812f229ef8",
+     "7b983c426811c839",
+     "872bb41755b6e7d3",
+     "9a6e8e3f6ef28878",
+     "9b02d9a50da0164b",
+     "ad38493e5eed96b0",
+     "afb289c108ee3bff",
+     "c2d6e8f910377384",
+     "dfde07757b926cc5",
+     "edab2ad84a0a418d",
+     "f500cc049c0f399a",
+     "f87e24a2a79babf8",
+     "fa50c9094d550b63",
+     "fe04a31cd4527d45"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "11aa9eed7df9c173476f3af4b56b68285392a63dbfd944605ca1551640bd34bf",
+   "kind": "structure",
+   "label": "desert_east/desert_east/de-bazaar2-souk-5x5:flat.png",
+   "width": 80,
+   "height": 80,
+   "cells": {
+    "16": [
+     "040fa229170432d2",
+     "0d87613d6ae0d8ce",
+     "1336feb2878f6fc7",
+     "1e66fdb14965b99a",
+     "506f88859cfd3fe5",
+     "57e7343f298c81f2",
+     "59068c7dc2bdea1e",
+     "5eb3deeb300a4698",
+     "6fbea5653212d524",
+     "7e75243174cfb18c",
+     "8777cf802bd97031",
+     "8dec585a0714449c",
+     "92204ca2fb0c9f18",
+     "97393e237a4d1321",
+     "b8ef06762fb9b7a0",
+     "f0fc5849fd76a6e1",
+     "fd388d6e7cf5a88a"
+    ],
+    "24": [
+     "0027c24461b8d464",
+     "03866266250940e1",
+     "03dbddf7e525346e",
+     "072b970cfad74c5c",
+     "0b3b3f34e7570f45",
+     "0c5a8ce856fc55e0",
+     "0e77205201e135c3",
+     "12aa48d4f6a7358d",
+     "14a6aa97db62ee03",
+     "17e54d6f74ed527d",
+     "1860cd166b76d6d1",
+     "1cb2a0f92769174a",
+     "1cb3387c76f4751d",
+     "1d3a226780e884f1",
+     "1fea10a1abf3b301",
+     "2b2aba6fb5abc373",
+     "2cf8e9242243ca9c",
+     "30bf7f4cddd4690b",
+     "33c15c978565b952",
+     "417151decf82974e",
+     "42d02515ad3c31e6",
+     "454ef72d99ecccc4",
+     "462a4d1569b21a07",
+     "489b1eeaa6484232",
+     "4d03188f32d5eef7",
+     "4d3fa91890518007",
+     "4ee57a975fb2a36a",
+     "5212061d4264c395",
+     "5329bc8a45a47386",
+     "532d429bbfb7506e",
+     "5368dcb95003fe0e",
+     "629896190163c731",
+     "6309adbb73c574fa",
+     "64a3b68fb7f1525a",
+     "68e7620f69452e92",
+     "6ef91ed53b1ed8b1",
+     "71f3b3acfdd3b41f",
+     "7f415ce0276a666c",
+     "82bdd10de881e60d",
+     "830d40dcf9cfedbd",
+     "846cd4f0cc94b319",
+     "868328307e57ff65",
+     "8ad9ece36732929a",
+     "8add4040d12d3ff6",
+     "8e97805b962aded8",
+     "988eca2d4b4c5b63",
+     "990e1ab669686c37",
+     "9ad25ac730abaa28",
+     "9e07d726537dbac6",
+     "9e5a830d41c68aed",
+     "a24d63cde8ad0c88",
+     "a2508eb1ff430d1b",
+     "a3a83b13d4584bd1",
+     "a8c6b7c8e3599764",
+     "ac84098ee76cec7a",
+     "acd7273acf6f13c8",
+     "ae163f56a471f11f",
+     "ae79253cdefae0cf",
+     "b150033839f91b24",
+     "b619d2f64ac12189",
+     "c4e1c268fb96a285",
+     "c92bc66fd123bcd0",
+     "ca5c9a11728b82d2",
+     "cf03822a67617b76",
+     "d7c45f461f73871b",
+     "db83a6f35ecc43dc",
+     "de090ed2f20f01ef",
+     "e741286690d49739",
+     "e9ab66b5dffaa2a6",
+     "f0c02860817d34e4",
+     "f23df3c118f592c6",
+     "f4daab0b1a434eef",
+     "f9bd5820bea4a035"
+    ],
+    "32": [
+     "014b2d2fb9ace955",
+     "132d10e5486f7a52",
+     "1b65f40adcd7640f",
+     "1e553fe90f23f275",
+     "20e1d0789bcf9b28",
+     "2be4f20c0103538c",
+     "2ccc17755948f22a",
+     "2d1e34f6581e5e07",
+     "385067c72445af92",
+     "4291a62bcc0e1752",
+     "47615cf9f82bb272",
+     "4e8b35e6f83dd2cb",
+     "538061dded97450f",
+     "54c26313f869561a",
+     "58092a076c826ca0",
+     "647ed243177a90f6",
+     "6dc51f230dcb2b65",
+     "6fa0f7541546d502",
+     "749098abb2e0b647",
+     "7f5900ecf8d3dd32",
+     "7f860a0ba6513c3d",
+     "7ff92af69b44c603",
+     "80add2c7a7ca718e",
+     "8444cc6120d36f97",
+     "85b9c59575c373a5",
+     "8af7b2762b22bd22",
+     "8ba379b603d86e17",
+     "905bc5e918c3dd42",
+     "958bc562e4d985de",
+     "9c6b63c50a51b890",
+     "9e678804624e00c5",
+     "ad6a9423379860b8",
+     "add12ea7ff691a37",
+     "ae2d935d1af6f0b1",
+     "b897e539f6357cee",
+     "b8d0671e2726ba94",
+     "b933d00712a9f626",
+     "c0d0eb3022dc8bf9",
+     "e47346b5da17a380",
+     "e50b471cb7a6c591",
+     "e77d4cf5cbc14a58",
+     "e8ab965d34374355",
+     "ef8115a5bb5b3dc3",
+     "f532506c8673c266"
+    ],
+    "48": [
+     "07a8f5324d0a4b87",
+     "1a026eab50d3c342",
+     "1d42b221a64fe308",
+     "244a106ea3d82c25",
+     "2509cd45f0b4ac9d",
+     "266acded1035674b",
+     "29475fbf9ce11ca2",
+     "29cbbfddee363c98",
+     "43560d9ecbf29d01",
+     "44a6d516923f09b4",
+     "598e31827ef9d2f4",
+     "5c6d4017a57f6076",
+     "63c06471c1c4bf04",
+     "65141074e8fd5553",
+     "68293d2119b0e18f",
+     "8205b83f64f1e493",
+     "a78a11593c88a537",
+     "c021d9da8b526644",
+     "c9e1e5440f746b55",
+     "ccdd73be5647083c",
+     "cf6c52e95defe782",
+     "f36b42ec0d174b98",
+     "ff65aacb0fd1d904"
+    ]
+   }
+  }
+ ]
+}
