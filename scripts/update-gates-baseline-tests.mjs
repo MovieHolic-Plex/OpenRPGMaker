@@ -25,45 +25,62 @@ const option = (name) => {
   const index = args.indexOf(name);
   return index >= 0 ? args[index + 1] : null;
 };
-const optionNames = new Set(["--from", "--out", "--repo"]);
+const optionNames = new Set(["--from", "--out", "--repo", "--fill"]);
 const runId = args.find((arg, index) => !arg.startsWith("--") && !optionNames.has(args[index - 1]));
-if (!runId || !/^\d+$/u.test(runId)) {
-  console.error("사용: node scripts/update-gates-baseline-tests.mjs <ci-full runId> [--from <dir>] [--out <path>] [--repo <owner/name>]");
+const fillRunId = option("--fill");
+if (!runId || !/^\d+$/u.test(runId) || (fillRunId != null && !/^\d+$/u.test(fillRunId))) {
+  console.error("사용: node scripts/update-gates-baseline-tests.mjs <ci-full runId> [--fill <다른 ci-full runId>] [--from <dir>] [--out <path>] [--repo <owner/name>]");
   process.exit(2);
 }
 const outPath = resolve(option("--out") ?? ".omo/gates-baseline.json");
 const repoArgs = option("--repo") ? ["--repo", option("--repo")] : [];
 
-function download() {
+function download(id) {
   const fromDir = option("--from");
-  const dir = fromDir ? join(resolve(fromDir), runId) : mkdtempSync(join(tmpdir(), `gates-baseline-${runId}-`));
+  const dir = fromDir ? join(resolve(fromDir), id) : mkdtempSync(join(tmpdir(), `gates-baseline-${id}-`));
   if (fromDir && existsSync(dir)) return dir;
   mkdirSync(dir, { recursive: true });
-  const result = spawnSync("gh", ["run", "download", runId, ...repoArgs, "--pattern", "gates-report-shard-*", "--dir", dir], { stdio: "inherit" });
-  if (result.status !== 0) throw new Error(`gh run download ${runId} 실패 (exit=${result.status})`);
+  const result = spawnSync("gh", ["run", "download", id, ...repoArgs, "--pattern", "gates-report-shard-*", "--dir", dir], { stdio: "inherit" });
+  if (result.status !== 0) throw new Error(`gh run download ${id} 실패 (exit=${result.status})`);
   return dir;
 }
 
-const dir = download();
-const shardDirs = readdirSync(dir).filter((name) => /^gates-report-shard-\d+$/u.test(name));
-const reports = shardDirs.map((name) => JSON.parse(readFileSync(join(dir, name, "gates-report.json"), "utf8")));
-const commits = new Set(shardDirs.map((name) => readFileSync(join(dir, name, "commit.txt"), "utf8").trim()));
-if (commits.size !== 1) throw new Error(`샤드 리포트의 커밋이 하나가 아니다: ${[...commits].join(", ")}`);
-const [commit] = commits;
+/** 한 판의 샤드 리포트를 읽는다. 샤드마다 커밋이 같아야 한다. */
+function loadRun(id) {
+  const dir = download(id);
+  const shardDirs = readdirSync(dir).filter((name) => /^gates-report-shard-\d+$/u.test(name));
+  const commits = new Set(shardDirs.map((name) => readFileSync(join(dir, name, "commit.txt"), "utf8").trim()));
+  if (commits.size !== 1) throw new Error(`run ${id}: 샤드 리포트의 커밋이 하나가 아니다: ${[...commits].join(", ")}`);
+  const reports = shardDirs.map((name) => JSON.parse(readFileSync(join(dir, name, "gates-report.json"), "utf8")));
+  return { reports, commit: [...commits][0], shards: shardDirs.length };
+}
+
+const primary = loadRun(runId);
+const { commit } = primary;
 
 const expected = spawnSync("git", ["ls-tree", "-r", "--name-only", commit, "test"], { encoding: "utf8" });
 if (expected.status !== 0) throw new Error(`git ls-tree ${commit} 실패 — git fetch origin ${commit} 를 먼저 한다`);
 const expectedFiles = expected.stdout.split("\n").filter(isVitestTestFile);
-const ran = new Set(reports.flatMap((report) => report.tests?.testFiles ?? []));
-const missing = expectedFiles.filter((file) => !ran.has(file));
+const filesOf = (reports) => new Set(reports.flatMap((report) => report.tests?.testFiles ?? []));
+const ran = filesOf(primary.reports);
+// 러너째 죽은 샤드가 덮지 못한 파일은 --fill 판의 리포트에서만 가져온다(그 파일의 실패 여부도 그 판 것). 나머지 파일은 기준 판만 본다.
+const fill = fillRunId ? loadRun(fillRunId) : null;
+const filledFrom = new Set();
+if (fill) for (const file of filesOf(fill.reports)) if (!ran.has(file) && expectedFiles.includes(file)) filledFrom.add(file);
+const covered = new Set([...ran, ...filledFrom]);
+const missing = expectedFiles.filter((file) => !covered.has(file));
 if (missing.length > 0) {
-  console.error(`run ${runId}: 샤드 리포트 ${shardDirs.length}개가 시험 파일 ${missing.length}개를 덮지 못한다(러너째 죽은 샤드?) — 기준선을 쓰지 않는다.`);
+  console.error(`run ${runId}${fill ? ` + ${fillRunId}` : ""}: 샤드 리포트가 시험 파일 ${missing.length}개를 덮지 못한다(러너째 죽은 샤드?) — 기준선을 쓰지 않는다. --fill <다른 ci-full> 로 채울 수 있다.`);
   console.error(missing.slice(0, 20).join("\n"));
   process.exit(1);
 }
 
-const flaky = new Set(reports.flatMap((report) => report.flakeRetries ?? []));
-const failed = [...new Set(reports.flatMap((report) => report.tests?.failedFiles ?? []))].filter((file) => !flaky.has(file)).sort();
+const only = (reports, keep) => reports.flatMap((report) => (report.tests?.failedFiles ?? []).filter(keep));
+const flaky = new Set([...primary.reports, ...(fill?.reports ?? [])].flatMap((report) => report.flakeRetries ?? []));
+const failed = [...new Set([...only(primary.reports, () => true), ...(fill ? only(fill.reports, (file) => filledFrom.has(file)) : [])])]
+  .filter((file) => !flaky.has(file))
+  .sort();
+const reports = primary.reports;
 const sum = (key) => reports.reduce((total, report) => total + (report.tests?.[key] ?? 0), 0);
 const previous = JSON.parse(readFileSync(outPath, "utf8"));
 const previousTags = previous.tests?.failedFileTags ?? {};
@@ -76,10 +93,10 @@ const tests = {
   failedCount: sum("failedCount"),
   passedCount: sum("passedCount"),
   failedFiles: failed,
-  testFiles: [...ran].sort(),
+  testFiles: [...covered].sort(),
   unhandledErrors: reports.some((report) => report.tests?.unhandledErrors === true),
   failedFileTags,
-  note: `ci-full ${runId} (${commit.slice(0, 10)}) 샤드 리포트 ${shardDirs.length}개로 갱신 — scripts/update-gates-baseline-tests.mjs`,
+  note: `ci-full ${runId} (${commit.slice(0, 10)}) 샤드 리포트 ${primary.shards}개${fill ? ` + ci-full ${fillRunId} 에서 빠진 파일 ${filledFrom.size}개` : ""}로 갱신 — scripts/update-gates-baseline-tests.mjs`,
 };
 const next = { ...previous, ranAt: new Date().toISOString(), tests, gitHead: commit };
 writeFileSync(outPath, `${JSON.stringify(next, null, 2)}\n`, "utf8");
@@ -87,5 +104,5 @@ writeFileSync(outPath, `${JSON.stringify(next, null, 2)}\n`, "utf8");
 const before = new Set(previous.tests?.failedFiles ?? []);
 const added = failed.filter((file) => !before.has(file));
 const removed = [...before].filter((file) => !failed.includes(file));
-console.log(`${outPath}: run ${runId} · 커밋 ${commit.slice(0, 10)} · 샤드 ${shardDirs.length}개 · 시험 파일 ${ran.size}개`);
+console.log(`${outPath}: run ${runId} · 커밋 ${commit.slice(0, 10)} · 샤드 ${primary.shards}개 · 시험 파일 ${covered.size}개${fill ? ` (그중 ${filledFrom.size}개는 run ${fillRunId}, 커밋 ${fill.commit.slice(0, 10)})` : ""}`);
 console.log(`실패 파일 ${before.size} → ${failed.length} (새로 빨강 ${added.length}, 이제 통과 ${removed.length}, 플레이크 제외 ${flaky.size})`);
