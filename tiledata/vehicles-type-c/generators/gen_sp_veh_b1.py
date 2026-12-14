@@ -32,7 +32,7 @@ from pathlib import Path
 
 from PIL import Image
 
-REPO_ROOT = Path("/home/main/.t3/worktrees/OpenRPGMaker/t3-ebddb79b-1cf492a9db981dab")
+REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT / "harness" / "object-gen-v2"))
 
 from objectgen_v2.palette import SpriteReport, load_palette, verify_sprite  # noqa: E402

@@ -312,6 +312,9 @@ def bake_all() -> None:
         for it in by_world[world]:
             oid = it["id"]
             im = Image.open(it["png"]).convert("RGBA")
+            assert (im.width, im.height) == (it["w"] * T, it["h"] * T), (
+                f"[{world}/{oid}] PNG size {im.size} != expected {(it['w'] * T, it['h'] * T)}"
+            )
             w, h = im.width // T, im.height // T
             name_ko, extra_tags = VEHICLE_LABELS[oid]
             tags = list(dict.fromkeys([
@@ -412,13 +415,13 @@ def bake_all() -> None:
         sh["count"] = count
         sh["rows"] = need_rows
 
-        out_sheet.save(png_path, optimize=True)
-        ts_path.write_text(json.dumps(ts, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-        sh_path.write_text(json.dumps(sh, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         pins_path.write_text(
             json.dumps({"version": 1, "waiverBatch": WAIVER_BATCH_ID, "cells": own_cells}, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
+        out_sheet.save(png_path, optimize=True)
+        ts_path.write_text(json.dumps(ts, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        sh_path.write_text(json.dumps(sh, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(
             f"BAKED {world:16s}: +{len(new_kits):2d} vehicles | "
             f"tiles {count0:5d}->{count:5d} (+{count - count0:3d}) | prior_changed={changed_prior} | sheet={out_sheet.size}"
