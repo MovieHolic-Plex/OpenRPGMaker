@@ -10,25 +10,25 @@
   "gate": {
     "bundle_open": 340,
     "owner_waiver": {
-      "batch": "owner-world-obj-desert-east-de01-de04-2026-12-11",
+      "batch": "owner-v5-remaster-desert-east-2026-12-14",
       "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
       "count": 340
     }
   },
-  "kits_before": 315,
-  "kits_after": 655,
+  "kits_before": 675,
+  "kits_after": 675,
   "kits_added": 340,
   "tileGroups_added": 4,
-  "tiles_before": 2992,
-  "tiles_after": 5557,
-  "cells_baked": 2565,
+  "tiles_before": 5617,
+  "tiles_after": 5617,
+  "cells_baked": 2564,
   "sheet_size_before": [
     768,
-    1008
+    1888
   ],
   "sheet_size_after": [
     768,
-    1856
+    1888
   ],
   "prior_tiles_changed": 0
 }

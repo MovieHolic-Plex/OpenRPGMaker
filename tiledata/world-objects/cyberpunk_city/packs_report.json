@@ -3,7 +3,7 @@
   "world": "cyberpunk_city",
   "totalPacks": 3,
   "totalSprites": 300,
-  "totalTiles": 1988,
+  "totalTiles": 1990,
   "packs": [
     {
       "category": "cp01_neon_street_market_bar",
@@ -34,7 +34,7 @@
       "packId": "world-obj-cyberpunk-city-cp03",
       "nameKo": "차량·지하철·정비소·빈민가·항만",
       "sprites": 100,
-      "tiles": 711,
+      "tiles": 713,
       "sheetSize": [
         384,
         480

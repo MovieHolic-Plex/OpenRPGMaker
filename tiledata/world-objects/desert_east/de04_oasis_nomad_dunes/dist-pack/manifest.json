@@ -27,14 +27,14 @@
         "id": "tex_world-obj-desert-east-de04",
         "name": "world-obj-desert-east-de04.png",
         "kind": "tileset",
-        "blob": "16a0b79dcf27d7a803671a0208fa01eb0f3d8046cd8a4cbf7151b36e869d724a",
+        "blob": "440b9429d8637303614f2f7f3f6a556b15e5a27bc1cb1379db7694c1d765f7a3",
         "mime": "image/png",
         "meta": {
           "width": 384,
           "height": 256,
           "tileSize": 16,
           "tilesPerRow": 24,
-          "frameCount": 370
+          "frameCount": 369
         },
         "generation": {
           "method": "generative-model",
@@ -54,7 +54,7 @@
         "kind": "custom",
         "tileSize": 16,
         "tilesPerRow": 24,
-        "count": 370,
+        "count": 369,
         "passability": [
           {
             "up": true,
@@ -1905,12 +1905,6 @@
             "right": false
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
             "up": true,
             "down": true,
             "left": true,
@@ -2586,7 +2580,6 @@
           "lower",
           "lower",
           "lower",
-          "lower",
           "upper",
           "upper",
           "upper",
@@ -2650,7 +2643,6 @@
           "lower"
         ],
         "terrain": [
-          0,
           0,
           0,
           0,
@@ -9716,6 +9708,29 @@
             "confidence": "high"
           },
           {
+            "label": "삼각 돛 달린 사막 모래 돛단배 (2,1)",
+            "description": "Part of kit de-w04-eng-skf. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "사막·동양",
+              "de04_oasis_nomad_dunes",
+              "오아시스",
+              "야자숲",
+              "베두인",
+              "유목민",
+              "야영지",
+              "사막",
+              "관개",
+              "모래선",
+              "삼각 돛 달린 사막 모래 돛단배"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
             "label": "삼각 돛 달린 사막 모래 돛단배 (3,1)",
             "description": "Part of kit de-w04-eng-skf. Stamp as a whole kit.",
             "role": "prop",
@@ -9743,52 +9758,6 @@
             "description": "Part of kit de-w04-eng-skf. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
-            "defaultLayer": "upper",
-            "tags": [
-              "desert_east",
-              "사막·동양",
-              "de04_oasis_nomad_dunes",
-              "오아시스",
-              "야자숲",
-              "베두인",
-              "유목민",
-              "야영지",
-              "사막",
-              "관개",
-              "모래선",
-              "삼각 돛 달린 사막 모래 돛단배"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "삼각 돛 달린 사막 모래 돛단배 (5,1)",
-            "description": "Part of kit de-w04-eng-skf. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
-            "tags": [
-              "desert_east",
-              "사막·동양",
-              "de04_oasis_nomad_dunes",
-              "오아시스",
-              "야자숲",
-              "베두인",
-              "유목민",
-              "야영지",
-              "사막",
-              "관개",
-              "모래선",
-              "삼각 돛 달린 사막 모래 돛단배"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "삼각 돛 달린 사막 모래 돛단배 (1,2)",
-            "description": "Part of kit de-w04-eng-skf. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "desert_east",
@@ -14055,10 +14024,10 @@
                 ],
                 "upperTiles": [
                   -1,
-                  -1,
                   291,
                   292,
-                  293
+                  293,
+                  -1
                 ]
               },
               {
@@ -14070,11 +14039,11 @@
                   -1
                 ],
                 "upperTiles": [
+                  -1,
                   294,
                   295,
                   296,
-                  297,
-                  298
+                  297
                 ]
               },
               {
@@ -14086,11 +14055,11 @@
                   -1
                 ],
                 "upperTiles": [
+                  298,
                   299,
                   300,
                   301,
-                  302,
-                  303
+                  302
                 ]
               },
               {
@@ -14102,11 +14071,11 @@
                   -1
                 ],
                 "upperTiles": [
+                  303,
                   304,
                   305,
                   306,
-                  307,
-                  308
+                  307
                 ]
               }
             ],
@@ -14158,10 +14127,10 @@
                 ],
                 "upperTiles": [
                   -1,
+                  308,
                   309,
                   310,
-                  311,
-                  312
+                  311
                 ]
               },
               {
@@ -14173,11 +14142,11 @@
                   -1
                 ],
                 "upperTiles": [
+                  312,
                   313,
                   314,
                   315,
-                  316,
-                  317
+                  316
                 ]
               },
               {
@@ -14189,11 +14158,11 @@
                   -1
                 ],
                 "upperTiles": [
+                  317,
                   318,
                   319,
                   320,
-                  321,
-                  322
+                  321
                 ]
               }
             ],
@@ -14242,9 +14211,9 @@
                   -1
                 ],
                 "upperTiles": [
+                  322,
                   323,
-                  324,
-                  325
+                  324
                 ]
               },
               {
@@ -14254,9 +14223,9 @@
                   -1
                 ],
                 "upperTiles": [
+                  325,
                   326,
-                  327,
-                  328
+                  327
                 ]
               },
               {
@@ -14266,9 +14235,9 @@
                   -1
                 ],
                 "upperTiles": [
+                  328,
                   329,
-                  330,
-                  331
+                  330
                 ]
               },
               {
@@ -14278,9 +14247,9 @@
                   -1
                 ],
                 "upperTiles": [
+                  331,
                   332,
-                  333,
-                  334
+                  333
                 ]
               },
               {
@@ -14290,9 +14259,9 @@
                   -1
                 ],
                 "upperTiles": [
+                  334,
                   335,
-                  336,
-                  337
+                  336
                 ]
               }
             ],
@@ -14342,10 +14311,10 @@
                   -1
                 ],
                 "upperTiles": [
+                  337,
                   338,
                   339,
-                  340,
-                  341
+                  340
                 ]
               },
               {
@@ -14356,10 +14325,10 @@
                   -1
                 ],
                 "upperTiles": [
+                  341,
                   342,
                   343,
-                  344,
-                  345
+                  344
                 ]
               },
               {
@@ -14370,10 +14339,10 @@
                   -1
                 ],
                 "upperTiles": [
+                  345,
                   346,
                   347,
-                  348,
-                  349
+                  348
                 ]
               }
             ],
@@ -14422,9 +14391,9 @@
                   -1
                 ],
                 "upperTiles": [
+                  349,
                   350,
-                  351,
-                  352
+                  351
                 ]
               },
               {
@@ -14434,9 +14403,9 @@
                   -1
                 ],
                 "upperTiles": [
+                  352,
                   353,
-                  354,
-                  355
+                  354
                 ]
               }
             ],
@@ -14485,9 +14454,9 @@
                   -1
                 ],
                 "upperTiles": [
+                  355,
                   356,
-                  357,
-                  358
+                  357
                 ]
               },
               {
@@ -14497,9 +14466,9 @@
                   -1
                 ],
                 "upperTiles": [
+                  358,
                   359,
-                  360,
-                  361
+                  360
                 ]
               }
             ],
@@ -14549,10 +14518,10 @@
                   -1
                 ],
                 "upperTiles": [
+                  361,
                   362,
                   363,
-                  364,
-                  365
+                  364
                 ]
               },
               {
@@ -14563,10 +14532,10 @@
                   -1
                 ],
                 "upperTiles": [
+                  365,
                   366,
                   367,
-                  368,
-                  369
+                  368
                 ]
               }
             ],
@@ -14605,18 +14574,18 @@
     }
   },
   "previews": [
-    "b624778f5343496ddb1a224acb9623f6a50eb06aa18091a3079eabac916f0fc2"
+    "a8dacaf925f46f670a493bcc6ef73012a7f4db212e6ebe3ecd69c64dbdceab2a"
   ],
   "blobs": [
     {
-      "sha256": "16a0b79dcf27d7a803671a0208fa01eb0f3d8046cd8a4cbf7151b36e869d724a",
+      "sha256": "440b9429d8637303614f2f7f3f6a556b15e5a27bc1cb1379db7694c1d765f7a3",
       "mime": "image/png",
-      "bytes": 49135
+      "bytes": 55966
     },
     {
-      "sha256": "b624778f5343496ddb1a224acb9623f6a50eb06aa18091a3079eabac916f0fc2",
+      "sha256": "a8dacaf925f46f670a493bcc6ef73012a7f4db212e6ebe3ecd69c64dbdceab2a",
       "mime": "image/png",
-      "bytes": 58399
+      "bytes": 65692
     }
   ]
 }
