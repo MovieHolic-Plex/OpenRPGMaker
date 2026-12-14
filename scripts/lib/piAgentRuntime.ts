@@ -2555,6 +2555,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
   // 남의 변경(체크포인트 ACK)은 섀도우에 조용히 옮긴다 — 다시 흘리면 사람 편집이 AI 시공으로 보이고 따라가기 카메라가 그쪽으로 간다.
   absorbIntoGhostShadow = (sent, ack) => { ghostShadow = absorbForeignMapChanges(ghostShadow, sent.maps, ack.maps); };
   const repeats = new PiRepeatBreaker();
+  let lastWaitSnapshot: string | undefined;
   const toolArgs = new Map<string, unknown>();
   const unsubscribe = agent.subscribe((event: { type: string; [key: string]: unknown }) => {
     if (event.type === "message_update") {
@@ -2657,8 +2658,27 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
       // 완료 시점의 query 를 우선 쓰고, 끝내 인자가 비어 있는 웹 검색은 서로 다른 검색을 동일 호출로 오판하지 않게 반복 검사에서 제외한다.
       const emptyWebSearch = name === WEB_SEARCH_TOOL && (!args || (typeof args === "object" && Object.keys(args as Record<string, unknown>).length === 0));
       // wait_agents 는 팀장 자신이 맵을 고치지 않고 백그라운드 팀원 완료·메시지 도착을 기다리는 동기화 도구다.
-      // 병렬 팀원 3명 이상이 차례로 완료될 때 agent_finished/messages/completed 진전이 있으면 퇴행 루프로 오판하지 않는다.
-      const waitProgressed = name === "wait_agents" && /"reason"\s*:\s*"(?:agent_finished|messages|completed)"/u.test(modelText);
+      // 직전 wait_agents 관측과 비교해 실제로 새 완료·진전이 생겼을 때만 반복 카운터를 리셋하고, 변화 없는 재호출(이미 completed·미열람 메일 정체)은 그대로 감지한다.
+      let waitProgressed = false;
+      if (name === "wait_agents") {
+        let snapshot = modelText;
+        let reason = "";
+        try {
+          const parsed = JSON.parse(modelText) as {
+            reason?: unknown;
+            unreadMessages?: unknown;
+            agents?: Array<{ agentId?: unknown; state?: unknown; turns?: unknown; toolCalls?: unknown }>;
+          };
+          reason = typeof parsed.reason === "string" ? parsed.reason : "";
+          const agents = Array.isArray(parsed.agents)
+            ? parsed.agents.map((a) => `${String(a.agentId ?? "")}:${String(a.state ?? "")}:${String(a.turns ?? "")}:${String(a.toolCalls ?? "")}`).sort()
+            : [];
+          snapshot = JSON.stringify({ reason, unreadMessages: Boolean(parsed.unreadMessages), agents });
+        } catch { /* fallback to raw modelText */ }
+        waitProgressed = (reason === "agent_finished" || reason === "messages" || reason === "completed")
+          && snapshot !== lastWaitSnapshot;
+        lastWaitSnapshot = snapshot;
+      }
       const repeat = emptyWebSearch ? undefined : repeats.observe(name, args, changed || waitProgressed);
       if (repeat?.action === "steer") {
         emit({ type: "execution_status", name: "repeat_guard", ok: false, summary: repeat.message });

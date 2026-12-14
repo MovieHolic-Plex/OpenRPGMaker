@@ -63,6 +63,8 @@ describe("prebuildMvpWorld", () => {
   it("skips Beodeul prebuilding when an explicit non-Beodeul tileset (e.g. sky_island) is requested and reports actual post-prebuild map dimensions & gates", () => {
     expect(explicitNonBeodeulTileset("타일셋: sky_island (이 공용 번들 타일셋으로 맵을 깐다)")).toBe("sky_island");
     expect(explicitNonBeodeulTileset("oprn-sky 비공정")).toBe("sky_island");
+    expect(explicitNonBeodeulTileset("타일셋: modern_campus")).toBe("modern_campus");
+    expect(explicitNonBeodeulTileset("campus 교실")).toBe("modern_campus");
     expect(explicitNonBeodeulTileset("강변 마을과 깊은 숲")).toBeUndefined();
 
     const skipped = prebuildMvpWorld(skeleton(), [

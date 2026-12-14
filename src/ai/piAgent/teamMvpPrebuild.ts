@@ -74,7 +74,7 @@ const NON_BEODEUL_TILESET_TOKENS: readonly (readonly [string, readonly string[]]
   ["wild_frontier", ["wild_frontier", "wild-frontier"]],
   ["modern_city", ["modern_city", "modern-city"]],
   ["jp_city", ["jp_city", "jp-city"]],
-  ["campus", ["campus"]],
+  ["modern_campus", ["modern_campus", "modern-campus", "campus"]],
 ];
 
 function tokenAppears(lowerText: string, token: string): boolean {

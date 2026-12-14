@@ -1052,7 +1052,10 @@ export async function runPiTeam(request: PiAgentRequest, options: RunPiTeamOptio
         working = ctx.project;
         emit({ type: "agent_event", agentId: "orchestrator-1", event: { type: "assistant", text: "세계 뼈대를 직접 선언했습니다(build_world)." } });
         // 장소 맵은 런타임이 생성기로 바로 짓는다(src/ai/piAgent/teamMvpPrebuild.ts) — 맵 담당은 사람·이벤트·끝 지점만 놓는다.
-        const nodeHints = nodes.filter((node) => typeof node?.mapId === "string");
+        const nodeHints = nodes
+          .filter((node) => typeof node?.mapId === "string")
+          .map((node) => ({ ...node, mapId: node.mapId.trim() }))
+          .filter((node) => node.mapId.length > 0);
         const pre = prebuildMvpWorld(working, nodeHints, { requestText: request.task });
         working = pre.project;
         for (const mapId of pre.built) prebuilt.add(mapId);
