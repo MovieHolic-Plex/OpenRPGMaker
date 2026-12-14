@@ -7,6 +7,7 @@ import { isGenrePresetBriefRequest, isStartScreenRequest } from "@/ai/genrePrese
 import { isFreshProject } from "@/ai/v2/request/scope";
 import { isGoalCommand } from "./goalCommand";
 import { isMonsterRequestTurn, withoutIntentNote } from "./monsterGameRequest";
+import { explicitNonBeodeulTileset } from "./teamMvpPrebuild";
 import { deckFromHeader } from "@/ai/variation/pick";
 
 export interface FirstMvpRoute {
@@ -34,6 +35,15 @@ export function firstMvpRoute(project: Pick<Project, "maps" | "endings"> & { rea
     // 장르 프리셋 요청은 adventure-jrpg 또는 명시적 모험/JRPG 요청일 때만 adventure 덱 기본값을 허용한다 —
     // 비회상 스토리 어드벤처나 일반 프리셋 팀 실행("장르 프리셋: 작은 첫 구간")이 adventure 팀으로 오분류되지 않게.
     const cleaned = withoutIntentNote(text);
+    // sky_island·sf_station 등 비버들항 전용 타일셋이 명시된 기획은 버들항 전용 프리빌더(teamMvpPrebuild)가 뭉개지 않도록 v2 단일(전용 구성기/villageCanvas)로 보낸다.
+    const themedTileset = explicitNonBeodeulTileset(cleaned);
+    if (themedTileset) {
+      return {
+        firstMvp: true,
+        team: false,
+        why: `whole game with explicit themed tileset (${themedTileset}): v2 single uses that world's composer instead of the Beodeul team prebuilder`,
+      };
+    }
     const headerDeck = deckFromHeader(cleaned);
     const deck = headerDeck ?? (project.system?.genre === "adventure-jrpg" ? "adventure" : undefined);
     return deck === "recall" || deck === "adventure"

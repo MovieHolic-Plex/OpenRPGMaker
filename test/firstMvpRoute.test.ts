@@ -64,6 +64,9 @@ describe("firstMvpRoute", () => {
     const jrpg = fresh();
     jrpg.system.genre = "adventure-jrpg";
     expect(firstMvpRoute(jrpg, "장르 프리셋: 모험 JRPG\n\n확정 기획 요약:\n사용자 문장: 사막 유적을 탐험하는 모험")).toMatchObject({ firstMvp: true, team: true });
+    // sky_island·sf_station 등 비버들항 전용 타일셋이 명시된 기획은 버들항 전용 팀 프리빌더 대신 v2 단일(전용 구성기)로 간다.
+    expect(firstMvpRoute(jrpg, "장르 프리셋: 납치된 공주님, 용사를 구하러 가다 (모험 JRPG)\n타일셋: sky_island")).toMatchObject({ firstMvp: true, team: false });
+    expect(firstMvpRoute(jrpg, "장르 프리셋: 모험 JRPG\n타일셋: sf_station")).toMatchObject({ firstMvp: true, team: false });
   });
 });
 
