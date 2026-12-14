@@ -29,7 +29,7 @@ import { tmpdir } from "node:os";
 import { dirname, resolve } from "node:path";
 import { classifyTestFailures } from "./lib/gatesRegression.mjs";
 import { assertCiOnlyTests } from "./lib/ciOnlyTests.mjs";
-import { MEMORY_HEAVY_FILES, planVitestShard, TIMINGS_FILE } from "./lib/vitestShardPlan.mjs";
+import { planVitestShard, TIMINGS_FILE } from "./lib/vitestShardPlan.mjs";
 
 assertCiOnlyTests("npm run gates");
 
@@ -185,17 +185,11 @@ function testsGate() {
   // (run 45328461701). 표가 없거나 계획이 안전하지 않으면 예전처럼 `--shard=` 로 물러난다.
   // 판정(실패 파일만 기준선 대조 · 플레이크 단독 재실행)은 vitest 가 돌린 파일의 리포트만 보므로 그대로다.
   let shardFiles = null;
-  let shardEnv;
   if (shardArg) {
     const [shardIndex, shardCount] = shardArg.split("/").map((part) => Number(part));
     const plan = planVitestShard({ index: shardIndex, count: shardCount });
     if (plan.files) {
       shardFiles = plan.files;
-      // 메모리가 큰 파일(MEMORY_HEAVY_FILES)이 든 샤드는 워커 1개 × 힙 12GB 로 돈다(vitestBudget 의 OPRN_VITEST_WORKERS 분기).
-      if (plan.singleWorker) {
-        shardEnv = { ...process.env, OPRN_VITEST_WORKERS: "1" };
-        console.log(`[verify-gates] vitest shard ${shardArg} — 메모리가 큰 파일이 들어 워커 1개로 돈다 (OPRN_VITEST_WORKERS=1)`);
-      }
       console.log(
         `[verify-gates] vitest shard ${shardArg} — 시간 균형 목록 ${plan.files.length}/${plan.total}파일, 예상 ${Math.round(plan.sec)}초` +
         ` (표에 없는 ${plan.unknown}파일은 중앙값 ${plan.medianSec}초, 샤드 예상 ${Math.round(Math.min(...plan.loads))}~${Math.round(Math.max(...plan.loads))}초)`,
@@ -225,7 +219,7 @@ function testsGate() {
     "--maxWorkers=8",
     "--minWorkers=1",
     ...changedArgs,
-  ], shardEnv, streamTests ? { stdio: "inherit" } : {});
+  ], undefined, streamTests ? { stdio: "inherit" } : {});
 
   if (!existsSync(reportPath)) {
     // 여기서 죽는 경우가 진짜 곤란한 경우다 — 리포트가 없으니 무엇이 실패했는지도 모른다.
@@ -559,7 +553,7 @@ if (baseline && regressions.length > 0 && !flag("--no-flake-retry") && !flakeSki
       "--maxWorkers=1",
       "--minWorkers=1",
       match[1],
-    ], MEMORY_HEAVY_FILES.has(match[1]) ? { ...process.env, OPRN_VITEST_WORKERS: "1" } : undefined);
+    ]);
     let soloFailures = null;
     if (existsSync(soloPath)) {
       try {
