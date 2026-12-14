@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.648.0 — 2026-12-14
+
+### 주요 변경
+
+- **world-assets** — All 19-world Type C 3/4 vehicles (+86 variants, retire 9 Tier-1 broken) (#5977) (`83526d2`)
+
+### 기능
+
+- **world-assets** — All 19-world Type C 3/4 vehicles (+86 variants, retire 9 Tier-1 broken) (#5977) (`83526d2`)
+
 ## 0.647.0 — 2026-12-14
 
 ### 주요 변경
