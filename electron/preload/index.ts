@@ -196,9 +196,13 @@ const bridge = {
   update: {
     status: invoke(OPRN_CHANNELS.updateStatus),
     check: invoke(OPRN_CHANNELS.updateCheck),
+    download: invoke(OPRN_CHANNELS.updateDownload),
+    cancel: invoke(OPRN_CHANNELS.updateCancel),
     install: invoke(OPRN_CHANNELS.updateInstall),
     openDownload: invoke(OPRN_CHANNELS.updateOpenDownload),
     setEnabled: invoke(OPRN_CHANNELS.updateSetEnabled),
+    setPrefs: invoke(OPRN_CHANNELS.updateSetPrefs),
+    clearCache: invoke(OPRN_CHANNELS.updateClearCache),
     takeWhatsNew: invoke(OPRN_CHANNELS.updateTakeWhatsNew),
     onState: (callback: (payload: unknown) => void): (() => void) => {
       const listener = (_event: unknown, payload: unknown): void => callback(payload);

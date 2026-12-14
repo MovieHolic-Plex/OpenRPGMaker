@@ -14,7 +14,8 @@ import { PRODUCT_BRAND } from "../../src/brand";
 import { AGENT_CHANNELS, createAgentHost, dispatchAgentChannel, type AgentHost } from "./agentHost";
 import { registerAssetBrowser } from "./assetBrowser";
 import { acceptStoreDeepLink, registerAssetStore } from "./assetStore";
-import { isInstallingAppUpdate, registerAppUpdate } from "./appUpdate";
+import { isInstallingAppUpdate, peekPendingUpdateSplashVersion, registerAppUpdate, takePendingUpdateReopenDirs } from "./appUpdate";
+import { shortVersion } from "../shared/appUpdate";
 import { findStoreDeepLinkArg } from "../../src/assetStore/deepLink";
 import { electronUserArgIndex, inspectCliProjectArgs, inspectCurrentCliProject, projectDirFromOpenPath } from "./cliProject";
 import { decideAfterCloseFlush, decideCloseResponse, type CloseSaveMode } from "../shared/closeFlow";
@@ -1124,10 +1125,23 @@ export async function startApp(boot: BootContext): Promise<void> {
   activeSplash = splash;
   const cli = inspectCurrentCliProject();
   warnIgnoredCliPaths(cli.ignored);
-  // open-file 이 ready 전에 왔으면 명령줄과 같이 첫 창이 그 프로젝트를 연다. 스플래시를 기다리면 편집기 신호가 없어 6초 숨는다.
-  const openedAtBoot = cli.dir ?? peekPendingProjectDir();
+  const pendingUpdateSplashVer = peekPendingUpdateSplashVersion();
+  const pendingOpenFileDir = peekPendingProjectDir();
+  const updateReopenDirs = !cli.dir && !pendingOpenFileDir && process.env.OPRN_SMOKE_PAGE === undefined
+    ? takePendingUpdateReopenDirs()
+    : [];
+  if (pendingUpdateSplashVer) {
+    splash?.setStatus?.(
+      updateReopenDirs.length > 0
+        ? `v${shortVersion(pendingUpdateSplashVer)} 업데이트 완료 · 작업하던 프로젝트를 여는 중…`
+        : `v${shortVersion(pendingUpdateSplashVer)} 업데이트 완료 · 준비하는 중…`,
+    );
+  }
+  // open-file 이 ready 전에 왔거나 업데이트 재시작 직전 열려 있던 프로젝트가 있으면 첫 창이 바로 그 프로젝트를 연다.
+  const openedAtBoot = cli.dir ?? pendingOpenFileDir ?? updateReopenDirs[0] ?? null;
   if (cli.dir) console.log(`[project] 명령줄 폴더를 엽니다: ${cli.dir}`);
-  else if (openedAtBoot) console.log(`[project] 연 폴더를 엽니다: ${openedAtBoot}`);
+  else if (pendingOpenFileDir) console.log(`[project] 연 폴더를 엽니다: ${pendingOpenFileDir}`);
+  else if (updateReopenDirs.length > 0) console.log(`[update] 업데이트 전 열려 있던 프로젝트 ${updateReopenDirs.length}개를 복원합니다: ${updateReopenDirs[0]}`);
   mainMark("createWindow");
   const firstWindow = createWindow({
     splash: openedAtBoot ? undefined : () => splash,
@@ -1175,6 +1189,9 @@ export async function startApp(boot: BootContext): Promise<void> {
   registerAssetProtocol(sessions);
   // 렌더러는 이 동기 블록이 끝나기 전에는 IPC 를 보낼 수 없다 — 문서를 먼저 걸고 아래 처리기를 같은 틱에 붙인다(약 50ms 앞당김).
   if (!firstWindow.isDestroyed()) loadWindowContent(firstWindow);
+  for (const extraDir of updateReopenDirs.slice(1)) {
+    createWindow({ projectDir: extraDir });
+  }
   mainMark("windowLoading");
   ipcMain.handle(OPRN_CHANNELS.lifecycleFlushDone, (event, requestId: unknown, ok: unknown) => {
     if (event.senderFrame?.parent != null) return false;
@@ -1460,7 +1477,19 @@ export async function startApp(boot: BootContext): Promise<void> {
   }
   registerAssetBrowser();
   registerAssetStore({ hasProject: (webContentsId) => sessions.get(webContentsId) !== null });
-  registerAppUpdate();
+  registerAppUpdate({
+    getOpenProjectDirs: () => {
+      const windows = [...appWindows].filter((window) => !window.isDestroyed());
+      // 포커스된 창의 프로젝트를 첫 번째로 두어 업데이트 뒤 가장 먼저 복원되게 한다.
+      windows.sort((a, b) => Number(b.isFocused()) - Number(a.isFocused()));
+      const dirs: string[] = [];
+      for (const window of windows) {
+        const dir = sessions.get(window.webContents.id)?.projectDir;
+        if (dir) dirs.push(dir);
+      }
+      return dirs;
+    },
+  });
   registerDeepLinkProtocol();
   mainMark("handlersRegistered");
   // 첫 실행 인자(Windows·Linux)와 본체를 읽기 전에 온 링크·두 번째 실행을 이제 처리한다. 이후 것은 바로 받는다.
