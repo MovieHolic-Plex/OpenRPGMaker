@@ -6,6 +6,18 @@
 
 <!-- releases -->
 
+## 0.646.0 — 2026-12-14
+
+### 주요 변경
+
+- **modern_city** — expand modular 2-layer pojangmacha-v2 kit (11 parts + 5 compounds, retire 19 monolithic/v1 stalls) (#5960) (`b88bcc1`)
+- **object-gen-v2** — Gemination 판타지 기물 r096 48종 (적대적 VQA 통과) (#5972) (`5c9cdfc`)
+
+### 기능
+
+- **modern_city** — expand modular 2-layer pojangmacha-v2 kit (11 parts + 5 compounds, retire 19 monolithic/v1 stalls) (#5960) (`b88bcc1`)
+- **object-gen-v2** — Gemination 판타지 기물 r096 48종 (적대적 VQA 통과) (#5972) (`5c9cdfc`)
+
 ## 0.645.0 — 2026-12-14
 
 ### 주요 변경
