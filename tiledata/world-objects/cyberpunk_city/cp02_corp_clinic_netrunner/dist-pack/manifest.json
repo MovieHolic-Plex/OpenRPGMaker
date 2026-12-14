@@ -24,7 +24,7 @@
         "id": "tex_world-obj-cyberpunk-city-cp02",
         "name": "world-obj-cyberpunk-city-cp02.png",
         "kind": "tileset",
-        "blob": "385ff603bdd02da9d31cda6d44ae18eaeb44f6f14e373817b052d5b387ac889b",
+        "blob": "9284f1b8dea6b5447407b77e9faf258cb73a2fce2b012106b7edd41a14cbcbaf",
         "mime": "image/png",
         "meta": {
           "width": 384,
@@ -24741,18 +24741,18 @@
     }
   },
   "previews": [
-    "47b6e934915fd2308c2664beef109b01af57b8a3111ee4bdf826741aee135d7c"
+    "78da238467a817994873f76e0072c2eb5b3b15d60734ce43233ddf7fb87c426d"
   ],
   "blobs": [
     {
-      "sha256": "385ff603bdd02da9d31cda6d44ae18eaeb44f6f14e373817b052d5b387ac889b",
+      "sha256": "9284f1b8dea6b5447407b77e9faf258cb73a2fce2b012106b7edd41a14cbcbaf",
       "mime": "image/png",
-      "bytes": 84452
+      "bytes": 94566
     },
     {
-      "sha256": "47b6e934915fd2308c2664beef109b01af57b8a3111ee4bdf826741aee135d7c",
+      "sha256": "78da238467a817994873f76e0072c2eb5b3b15d60734ce43233ddf7fb87c426d",
       "mime": "image/png",
-      "bytes": 104834
+      "bytes": 115904
     }
   ]
 }

@@ -146,9 +146,22 @@ def cmd_pack(world_id: str, filter_codes: list[str]) -> None:
             slug = cat["slug"]
             pack_id = f"world-obj-{world_id.replace('_', '-')}-{cat['code']}"
             pal_path = cat["palette"]
+            v5_pal = ROOT / "harness" / "object-gen-v2" / "chipsets" / world_id / "palette.json"
             stage_cat = stage_root / slug
             pieces_stage = stage_cat / "pieces"
             pieces_stage.mkdir(parents=True, exist_ok=True)
+            pack_pal_path = pal_path
+            if v5_pal.exists() and v5_pal.resolve() != pal_path.resolve():
+                merged_ramps: dict[str, list[str]] = {}
+                for p_idx, p_src in enumerate((pal_path, v5_pal)):
+                    pd = json.loads(p_src.read_text(encoding="utf-8"))
+                    if isinstance(pd.get("ramps"), dict):
+                        for rk, rv in pd["ramps"].items():
+                            merged_ramps[f"p{p_idx}_{rk}"] = rv
+                    elif isinstance(pd.get("colors"), list):
+                        merged_ramps[f"p{p_idx}_colors"] = pd["colors"]
+                pack_pal_path = stage_cat / "merged_palette.json"
+                pack_pal_path.write_text(json.dumps({"ramps": merged_ramps}, indent=2) + "\n", encoding="utf-8")
 
             spec_items = []
             cat_tags = [t for t in re.split(r"[·/\s]+", cat["nameKo"]) if t]
@@ -200,7 +213,7 @@ def cmd_pack(world_id: str, filter_codes: list[str]) -> None:
             dist_dir = cat["dir"] / "dist-pack"
             if dist_dir.exists():
                 shutil.rmtree(dist_dir)
-            build_store_pack(st_spec, dist_dir, tiles_per_row=24, palette_override=pal_path)
+            build_store_pack(st_spec, dist_dir, tiles_per_row=24, palette_override=pack_pal_path)
 
             mf = json.loads((dist_dir / "manifest.json").read_text(encoding="utf-8"))
             ts_id = next(iter(mf["content"]["tilesets"]))

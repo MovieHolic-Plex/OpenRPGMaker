@@ -27,7 +27,7 @@
         "id": "tex_world-obj-desert-east-de03",
         "name": "world-obj-desert-east-de03.png",
         "kind": "tileset",
-        "blob": "58ada2a3ca63836335011bb872b40a1b9902c0c149ba458b8cabda3c4324cbe4",
+        "blob": "e5b74f38bb16c8cc6c36c897064a4f44eea3879878bf364b12705788b7c48f6e",
         "mime": "image/png",
         "meta": {
           "width": 384,
@@ -30553,18 +30553,18 @@
     }
   },
   "previews": [
-    "5a2f8e1aa72eb5ccbd6f587134545fe8d233359a3c8ff635be2c045113299d2b"
+    "f47f492289c112a3c47ed55fac427cae82a7b2033a817f769397e0ed756bd757"
   ],
   "blobs": [
     {
-      "sha256": "58ada2a3ca63836335011bb872b40a1b9902c0c149ba458b8cabda3c4324cbe4",
+      "sha256": "e5b74f38bb16c8cc6c36c897064a4f44eea3879878bf364b12705788b7c48f6e",
       "mime": "image/png",
-      "bytes": 69362
+      "bytes": 74895
     },
     {
-      "sha256": "5a2f8e1aa72eb5ccbd6f587134545fe8d233359a3c8ff635be2c045113299d2b",
+      "sha256": "f47f492289c112a3c47ed55fac427cae82a7b2033a817f769397e0ed756bd757",
       "mime": "image/png",
-      "bytes": 86843
+      "bytes": 92909
     }
   ]
 }

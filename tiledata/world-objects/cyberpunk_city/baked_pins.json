@@ -1986,5 +1986,8 @@
   "cp-w03-con-plate:2,0": 8017,
   "cp-w03-con-plate:0,1": 8018,
   "cp-w03-con-plate:1,1": 8019,
-  "cp-w03-con-plate:2,1": 8020
+  "cp-w03-con-plate:2,1": 8020,
+  "cp-w03-veh-sport:3,0": 8021,
+  "cp-w03-gar-lift:1,0": 8022,
+  "cp-w03-gar-lift:2,0": 8023
 }

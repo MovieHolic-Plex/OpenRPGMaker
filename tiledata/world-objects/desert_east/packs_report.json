@@ -3,7 +3,7 @@
   "world": "desert_east",
   "totalPacks": 4,
   "totalSprites": 340,
-  "totalTiles": 2565,
+  "totalTiles": 2564,
   "packs": [
     {
       "category": "de01_grand_bazaar_caravanserai",
@@ -46,7 +46,7 @@
       "packId": "world-obj-desert-east-de04",
       "nameKo": "오아시스 야자숲·베두인 유목민 야영지·사막 관개·모래선",
       "sprites": 40,
-      "tiles": 370,
+      "tiles": 369,
       "sheetSize": [
         384,
         256
