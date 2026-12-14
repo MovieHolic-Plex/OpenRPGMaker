@@ -53,6 +53,9 @@ const CHARACTERS = (catalog as { readonly characters: readonly GiantBossCharacte
 
 function sheetDisplayTitle(s: GiantBossSheetRecord): string {
   const stem = s.fileName.replace(/\.png$/u, "");
+  if (s.id.includes("tower")) return `${stem} · 초거대 타워 보스(3×5 · 48×80) · OPRN`;
+  if (s.id.includes("wide")) return `${stem} · 거대 익룡·기마 보스(4×4 · 64×64) · OPRN`;
+  if (s.id.includes("tall")) return `${stem} · 거대 직립 보스(3×4 · 48×64) · OPRN`;
   if (s.id.includes("fantasy")) return `${stem} · 거대 판타지 보스(3×3) · OPRN`;
   return `${stem} · 거대 언데드 보스(3×3) · OPRN`;
 }
@@ -61,7 +64,9 @@ export const GIANT_BOSS_CHARSET_ASSETS: readonly GiantBossCharsetAsset[] = SHEET
   category: "charset",
   id: s.id,
   name: sheetDisplayTitle(s),
-  sourcePath: s.id.includes("fantasy") ? "scripts/asset-gen/oprn-charset/fantasy_boss1.py" : "oprn/boss-charsets/undead-boss-3x3",
+  sourcePath: s.sheet >= 3
+    ? `oprn/boss-charsets/${s.fileName.replace(/\.png$/u, "").toLowerCase()}`
+    : (s.id.includes("fantasy") ? "scripts/asset-gen/oprn-charset/fantasy_boss1.py" : "oprn/boss-charsets/undead-boss-3x3"),
   path: s.path,
   fileName: s.fileName,
   textureKey: s.textureKey,
