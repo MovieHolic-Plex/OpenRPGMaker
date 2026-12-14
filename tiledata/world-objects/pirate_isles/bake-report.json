@@ -9,25 +9,25 @@
   "gate": {
     "bundle_open": 270,
     "owner_waiver": {
-      "batch": "owner-world-obj-pirate-isles-pi01-pi03-2026-12-11",
+      "batch": "owner-v5-remaster-16worlds-2026-12-14",
       "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
       "count": 270
     }
   },
-  "kits_before": 408,
-  "kits_after": 678,
+  "kits_before": 682,
+  "kits_after": 682,
   "kits_added": 270,
   "tileGroups_added": 3,
-  "tiles_before": 3586,
-  "tiles_after": 5326,
+  "tiles_before": 5361,
+  "tiles_after": 5361,
   "cells_baked": 1740,
   "sheet_size_before": [
     768,
-    1200
+    1792
   ],
   "sheet_size_after": [
     768,
-    1776
+    1792
   ],
   "prior_tiles_changed": 0
 }

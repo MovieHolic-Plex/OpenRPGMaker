@@ -27,7 +27,7 @@
         "id": "tex_world-obj-pirate-isles-pi02",
         "name": "world-obj-pirate-isles-pi02.png",
         "kind": "tileset",
-        "blob": "6cf8b1d9aef9185d87f2954db38835ebebfa2c1e6cfa18e6f67dab5ed438d78f",
+        "blob": "1c70bc63ecb45ea89a4c6a711b969909eea5ec12c8a53535d5c0c28c274647d5",
         "mime": "image/png",
         "meta": {
           "width": 384,
@@ -29015,18 +29015,18 @@
     }
   },
   "previews": [
-    "746ba7a5bcfbece147c9c1596fb905ce075cae583510517c2cc8b2be34a4fbbf"
+    "e4161a26a5ea9048e7ca9b9bf6761aae2b424870901e4b46e9187b76456d559e"
   ],
   "blobs": [
     {
-      "sha256": "6cf8b1d9aef9185d87f2954db38835ebebfa2c1e6cfa18e6f67dab5ed438d78f",
+      "sha256": "1c70bc63ecb45ea89a4c6a711b969909eea5ec12c8a53535d5c0c28c274647d5",
       "mime": "image/png",
-      "bytes": 88602
+      "bytes": 91506
     },
     {
-      "sha256": "746ba7a5bcfbece147c9c1596fb905ce075cae583510517c2cc8b2be34a4fbbf",
+      "sha256": "e4161a26a5ea9048e7ca9b9bf6761aae2b424870901e4b46e9187b76456d559e",
       "mime": "image/png",
-      "bytes": 105892
+      "bytes": 108989
     }
   ]
 }

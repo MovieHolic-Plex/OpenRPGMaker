@@ -26,7 +26,7 @@
         "id": "tex_world-obj-occult-zombie-oz04",
         "name": "world-obj-occult-zombie-oz04.png",
         "kind": "tileset",
-        "blob": "c55fd2811a5190cc6251d2130661210d331698c4e8cc2538907c6e62a72776b6",
+        "blob": "9124ee718e64cbd923a4f0fd67bce52bfb61bf43b4b8c18e9f65d8a46a694ded",
         "mime": "image/png",
         "meta": {
           "width": 384,
@@ -7268,18 +7268,18 @@
     }
   },
   "previews": [
-    "ca7fbc3874b3edad72edbce7f0bc210cf2cf77b42f4385416cf03937a5236e2e"
+    "4ecee505e494e7771b85ff26f0f8a3157abedd1d74b4684b25257163fae039da"
   ],
   "blobs": [
     {
-      "sha256": "c55fd2811a5190cc6251d2130661210d331698c4e8cc2538907c6e62a72776b6",
+      "sha256": "9124ee718e64cbd923a4f0fd67bce52bfb61bf43b4b8c18e9f65d8a46a694ded",
       "mime": "image/png",
-      "bytes": 26067
+      "bytes": 26681
     },
     {
-      "sha256": "ca7fbc3874b3edad72edbce7f0bc210cf2cf77b42f4385416cf03937a5236e2e",
+      "sha256": "4ecee505e494e7771b85ff26f0f8a3157abedd1d74b4684b25257163fae039da",
       "mime": "image/png",
-      "bytes": 30999
+      "bytes": 31728
     }
   ]
 }

@@ -3,7 +3,7 @@
   "world": "snow_north",
   "totalPacks": 4,
   "totalSprites": 350,
-  "totalTiles": 2534,
+  "totalTiles": 2535,
   "packs": [
     {
       "category": "sn01_nordic_meadhall_village",
@@ -46,7 +46,7 @@
       "packId": "world-obj-snow-north-sn04",
       "nameKo": "극지 탐험대 베이스캠프·이글루·개썰매·동계 수송",
       "sprites": 50,
-      "tiles": 321,
+      "tiles": 322,
       "sheetSize": [
         384,
         224

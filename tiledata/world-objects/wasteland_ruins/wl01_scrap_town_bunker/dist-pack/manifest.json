@@ -26,14 +26,14 @@
         "id": "tex_world-obj-wasteland-ruins-wl01",
         "name": "world-obj-wasteland-ruins-wl01.png",
         "kind": "tileset",
-        "blob": "e5eadad39203dac344454055a4e353e5225fb5cf926de860ea45a7f0b312948e",
+        "blob": "8611069749bc6b9212b520dfe4cd2c2c947898463c0fb31eadb57758e0cc40bd",
         "mime": "image/png",
         "meta": {
           "width": 384,
           "height": 480,
           "tileSize": 16,
           "tilesPerRow": 24,
-          "frameCount": 710
+          "frameCount": 711
         },
         "generation": {
           "method": "generative-model",
@@ -53,7 +53,7 @@
         "kind": "custom",
         "tileSize": 16,
         "tilesPerRow": 24,
-        "count": 710,
+        "count": 711,
         "passability": [
           {
             "up": true,
@@ -3980,6 +3980,12 @@
             "right": true
           },
           {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
             "up": false,
             "down": false,
             "left": false,
@@ -4971,6 +4977,7 @@
           "upper",
           "upper",
           "upper",
+          "upper",
           "lower",
           "lower",
           "lower",
@@ -5029,6 +5036,7 @@
           "lower"
         ],
         "terrain": [
+          0,
           0,
           0,
           0,
@@ -19476,6 +19484,27 @@
             "confidence": "high"
           },
           {
+            "label": "불탄 승용차 폐차 잔해 (4,1)",
+            "description": "Part of kit wl-w01-hwy-car. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wasteland_ruins",
+              "폐허·황무지",
+              "wl01_scrap_town_bunker",
+              "고철",
+              "요새",
+              "살롱",
+              "차고",
+              "벙커",
+              "시장",
+              "불탄 승용차 폐차 잔해"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
             "label": "불탄 승용차 폐차 잔해 (1,2)",
             "description": "Part of kit wl-w01-hwy-car. Stamp as a whole kit.",
             "role": "prop",
@@ -26748,7 +26777,7 @@
                   651,
                   652,
                   653,
-                  -1
+                  654
                 ]
               },
               {
@@ -26759,10 +26788,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  654,
                   655,
                   656,
-                  657
+                  657,
+                  658
                 ]
               },
               {
@@ -26773,10 +26802,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  658,
                   659,
                   660,
-                  661
+                  661,
+                  662
                 ]
               }
             ],
@@ -26824,10 +26853,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  662,
                   663,
                   664,
-                  665
+                  665,
+                  666
                 ]
               },
               {
@@ -26838,10 +26867,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  666,
                   667,
                   668,
-                  669
+                  669,
+                  670
                 ]
               }
             ],
@@ -26887,8 +26916,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  670,
-                  671
+                  671,
+                  672
                 ]
               },
               {
@@ -26897,8 +26926,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  672,
-                  673
+                  673,
+                  674
                 ]
               },
               {
@@ -26907,8 +26936,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  674,
-                  675
+                  675,
+                  676
                 ]
               }
             ],
@@ -26956,10 +26985,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  676,
                   677,
                   678,
-                  679
+                  679,
+                  680
                 ]
               },
               {
@@ -26970,10 +26999,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  680,
                   681,
                   682,
-                  683
+                  683,
+                  684
                 ]
               },
               {
@@ -26984,10 +27013,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  684,
                   685,
                   686,
-                  687
+                  687,
+                  688
                 ]
               }
             ],
@@ -27033,8 +27062,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  688,
-                  689
+                  689,
+                  690
                 ]
               },
               {
@@ -27043,8 +27072,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  690,
-                  691
+                  691,
+                  692
                 ]
               },
               {
@@ -27053,8 +27082,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  692,
-                  693
+                  693,
+                  694
                 ]
               }
             ],
@@ -27096,8 +27125,8 @@
             "rows": [
               {
                 "tiles": [
-                  694,
-                  695
+                  695,
+                  696
                 ],
                 "upperTiles": [
                   -1,
@@ -27106,8 +27135,8 @@
               },
               {
                 "tiles": [
-                  696,
-                  697
+                  697,
+                  698
                 ],
                 "upperTiles": [
                   -1,
@@ -27153,8 +27182,8 @@
             "rows": [
               {
                 "tiles": [
-                  698,
-                  699
+                  699,
+                  700
                 ],
                 "upperTiles": [
                   -1,
@@ -27163,8 +27192,8 @@
               },
               {
                 "tiles": [
-                  700,
-                  701
+                  701,
+                  702
                 ],
                 "upperTiles": [
                   -1,
@@ -27210,10 +27239,10 @@
             "rows": [
               {
                 "tiles": [
-                  702,
                   703,
                   704,
-                  705
+                  705,
+                  706
                 ],
                 "upperTiles": [
                   -1,
@@ -27224,10 +27253,10 @@
               },
               {
                 "tiles": [
-                  706,
                   707,
                   708,
-                  709
+                  709,
+                  710
                 ],
                 "upperTiles": [
                   -1,
@@ -27270,18 +27299,18 @@
     }
   },
   "previews": [
-    "8abfbea31cad69dfb2406e9ba4d6f09b9c4efe5be763376b3297027f85827751"
+    "3a55b7cfcf7e310c702cd792c6e4c2e6e73824dc0ead2f738da3505171db6c1d"
   ],
   "blobs": [
     {
-      "sha256": "e5eadad39203dac344454055a4e353e5225fb5cf926de860ea45a7f0b312948e",
+      "sha256": "8611069749bc6b9212b520dfe4cd2c2c947898463c0fb31eadb57758e0cc40bd",
       "mime": "image/png",
-      "bytes": 79846
+      "bytes": 95772
     },
     {
-      "sha256": "8abfbea31cad69dfb2406e9ba4d6f09b9c4efe5be763376b3297027f85827751",
+      "sha256": "3a55b7cfcf7e310c702cd792c6e4c2e6e73824dc0ead2f738da3505171db6c1d",
       "mime": "image/png",
-      "bytes": 97437
+      "bytes": 115511
     }
   ]
 }

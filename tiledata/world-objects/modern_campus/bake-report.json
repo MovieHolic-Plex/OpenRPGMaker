@@ -9,25 +9,25 @@
   "gate": {
     "bundle_open": 280,
     "owner_waiver": {
-      "batch": "owner-world-obj-modern-campus-mc01-mc03-2026-12-11",
+      "batch": "owner-v5-remaster-16worlds-2026-12-14",
       "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
       "count": 280
     }
   },
-  "kits_before": 395,
-  "kits_after": 675,
+  "kits_before": 679,
+  "kits_after": 679,
   "kits_added": 280,
   "tileGroups_added": 3,
-  "tiles_before": 3768,
-  "tiles_after": 5438,
+  "tiles_before": 5496,
+  "tiles_after": 5496,
   "cells_baked": 1670,
   "sheet_size_before": [
     768,
-    1264
+    1840
   ],
   "sheet_size_after": [
     768,
-    1824
+    1840
   ],
   "prior_tiles_changed": 0
 }

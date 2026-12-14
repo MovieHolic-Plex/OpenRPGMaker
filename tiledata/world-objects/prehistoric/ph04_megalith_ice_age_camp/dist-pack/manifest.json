@@ -27,7 +27,7 @@
         "id": "tex_world-obj-prehistoric-ph04",
         "name": "world-obj-prehistoric-ph04.png",
         "kind": "tileset",
-        "blob": "b690e3191da82b4b3ac9a29d1538c6f56528b20960f3296ae71e9e18f70e1e20",
+        "blob": "b140cd224caa21ccc0eaac5a3f4850448295a8e370a11c91baf8ab4f152dc176",
         "mime": "image/png",
         "meta": {
           "width": 384,
@@ -15225,18 +15225,18 @@
     }
   },
   "previews": [
-    "82bf462b0030e86a88a7164a6fdd27fd4255772f8e9926b5eeef7ad815d63629"
+    "fc84fa7d644cea1a7e94bfab0cbb173b0b17a52161c7fd3481ad4cc133396301"
   ],
   "blobs": [
     {
-      "sha256": "b690e3191da82b4b3ac9a29d1538c6f56528b20960f3296ae71e9e18f70e1e20",
+      "sha256": "b140cd224caa21ccc0eaac5a3f4850448295a8e370a11c91baf8ab4f152dc176",
       "mime": "image/png",
-      "bytes": 53566
+      "bytes": 55337
     },
     {
-      "sha256": "82bf462b0030e86a88a7164a6fdd27fd4255772f8e9926b5eeef7ad815d63629",
+      "sha256": "fc84fa7d644cea1a7e94bfab0cbb173b0b17a52161c7fd3481ad4cc133396301",
       "mime": "image/png",
-      "bytes": 63815
+      "bytes": 65905
     }
   ]
 }

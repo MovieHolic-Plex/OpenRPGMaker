@@ -3,7 +3,7 @@
   "world": "occult_zombie",
   "totalPacks": 4,
   "totalSprites": 330,
-  "totalTiles": 2187,
+  "totalTiles": 2188,
   "packs": [
     {
       "category": "oz01_shaman_alley_market_subway",
@@ -22,7 +22,7 @@
       "packId": "world-obj-occult-zombie-oz02",
       "nameKo": "폐병원·학교·격리소·지구대·연구소·방공호",
       "sprites": 100,
-      "tiles": 670,
+      "tiles": 671,
       "sheetSize": [
         384,
         448

@@ -2,30 +2,33 @@
   "world": "sf_station",
   "dry": false,
   "categories": [
+    "sf01_bridge_medbay_lab",
+    "sf02_hangar_cargo_outpost",
+    "sf03_orbital_plaza_industry",
     "sf04_cryo_reactor_xenolab_fleet"
   ],
   "gate": {
-    "bundle_open": 90,
+    "bundle_open": 390,
     "owner_waiver": {
-      "batch": "owner-world-obj-sf-station-topoff-sf04-2026-12-11",
+      "batch": "owner-v5-remaster-16worlds-2026-12-14",
       "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
-      "count": 90
+      "count": 390
     }
   },
-  "kits_before": 592,
-  "kits_after": 682,
-  "kits_added": 90,
-  "tileGroups_added": 1,
-  "tiles_before": 4322,
-  "tiles_after": 4933,
-  "cells_baked": 611,
+  "kits_before": 686,
+  "kits_after": 686,
+  "kits_added": 390,
+  "tileGroups_added": 4,
+  "tiles_before": 4987,
+  "tiles_after": 4987,
+  "cells_baked": 2443,
   "sheet_size_before": [
     768,
-    1456
+    1664
   ],
   "sheet_size_after": [
     768,
-    1648
+    1664
   ],
   "prior_tiles_changed": 0
 }

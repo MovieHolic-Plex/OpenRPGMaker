@@ -7,25 +7,25 @@
   "gate": {
     "bundle_open": 30,
     "owner_waiver": {
-      "batch": "owner-world-obj-steampunk-city-topoff-sp01-2026-12-11",
+      "batch": "owner-v5-remaster-16worlds-2026-12-14",
       "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
       "count": 30
     }
   },
-  "kits_before": 591,
-  "kits_after": 621,
+  "kits_before": 625,
+  "kits_after": 625,
   "kits_added": 30,
   "tileGroups_added": 1,
-  "tiles_before": 11903,
-  "tiles_after": 12125,
+  "tiles_before": 12187,
+  "tiles_after": 12187,
   "cells_baked": 222,
   "sheet_size_before": [
     768,
-    3968
+    4064
   ],
   "sheet_size_after": [
     768,
-    4048
+    4064
   ],
   "prior_tiles_changed": 0
 }

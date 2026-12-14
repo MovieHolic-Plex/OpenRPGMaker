@@ -27,7 +27,7 @@
         "id": "tex_world-obj-wizarding-world-w03",
         "name": "world-obj-wizarding-world-w03.png",
         "kind": "tileset",
-        "blob": "379ba647e3f8201558f1100996680c66fa0ac82291859f15bdadd311e0d3645e",
+        "blob": "8f800fc7076a60e0442f62154a365dd9178435f2d5360c37091672261db46556",
         "mime": "image/png",
         "meta": {
           "width": 384,
@@ -24165,18 +24165,18 @@
     }
   },
   "previews": [
-    "76e7b9354cfaa2472186a948b76c74311783af4c289301177a459d0051555a40"
+    "eb7849c9460690a7457453104263087f2ac4763250bb1501542f1550a9e15799"
   ],
   "blobs": [
     {
-      "sha256": "379ba647e3f8201558f1100996680c66fa0ac82291859f15bdadd311e0d3645e",
+      "sha256": "8f800fc7076a60e0442f62154a365dd9178435f2d5360c37091672261db46556",
       "mime": "image/png",
-      "bytes": 104804
+      "bytes": 105003
     },
     {
-      "sha256": "76e7b9354cfaa2472186a948b76c74311783af4c289301177a459d0051555a40",
+      "sha256": "eb7849c9460690a7457453104263087f2ac4763250bb1501542f1550a9e15799",
       "mime": "image/png",
-      "bytes": 125632
+      "bytes": 125851
     }
   ]
 }

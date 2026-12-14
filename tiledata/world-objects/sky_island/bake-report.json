@@ -10,25 +10,25 @@
   "gate": {
     "bundle_open": 330,
     "owner_waiver": {
-      "batch": "owner-world-obj-sky-island-si01-si04-2026-12-11",
+      "batch": "owner-v5-remaster-16worlds-2026-12-14",
       "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
       "count": 330
     }
   },
-  "kits_before": 284,
-  "kits_after": 614,
+  "kits_before": 618,
+  "kits_after": 618,
   "kits_added": 330,
   "tileGroups_added": 4,
-  "tiles_before": 3607,
-  "tiles_after": 6229,
+  "tiles_before": 6283,
+  "tiles_after": 6283,
   "cells_baked": 2622,
   "sheet_size_before": [
     768,
-    1216
+    2096
   ],
   "sheet_size_after": [
     768,
-    2080
+    2096
   ],
   "prior_tiles_changed": 0
 }

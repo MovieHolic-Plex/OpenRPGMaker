@@ -27,7 +27,7 @@
         "id": "tex_world-obj-wild-frontier-wf01",
         "name": "world-obj-wild-frontier-wf01.png",
         "kind": "tileset",
-        "blob": "10af60f9a60acb9c2e8322d0630d0c25c04ee153ea47ca5387de7e76fc5e0f29",
+        "blob": "488d07f702fb79735ce266fa128e75081659a9423f80eeb0c35d57c01cff0c9c",
         "mime": "image/png",
         "meta": {
           "width": 384,
@@ -20562,18 +20562,18 @@
     }
   },
   "previews": [
-    "d2f277fd364af576acbf95bbfa6644d097a9a504c81f9da2854f6f20e2fb0616"
+    "d4ba6575e30254c1d39366868055104de9ffe2b739426b161afcfdcb389581fe"
   ],
   "blobs": [
     {
-      "sha256": "10af60f9a60acb9c2e8322d0630d0c25c04ee153ea47ca5387de7e76fc5e0f29",
+      "sha256": "488d07f702fb79735ce266fa128e75081659a9423f80eeb0c35d57c01cff0c9c",
       "mime": "image/png",
-      "bytes": 54062
+      "bytes": 56510
     },
     {
-      "sha256": "d2f277fd364af576acbf95bbfa6644d097a9a504c81f9da2854f6f20e2fb0616",
+      "sha256": "d4ba6575e30254c1d39366868055104de9ffe2b739426b161afcfdcb389581fe",
       "mime": "image/png",
-      "bytes": 65520
+      "bytes": 68546
     }
   ]
 }

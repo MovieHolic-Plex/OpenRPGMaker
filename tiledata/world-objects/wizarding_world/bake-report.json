@@ -2,26 +2,29 @@
   "world": "wizarding_world",
   "dry": false,
   "categories": [
+    "w01_academy_classrooms_library",
+    "w02_diagon_hogsmeade_shops",
+    "w03_herbology_forest_grounds",
     "w04_arcane_observatory_duel_vault"
   ],
   "gate": {
-    "bundle_open": 100,
+    "bundle_open": 400,
     "owner_waiver": {
-      "batch": "owner-world-obj-wizarding-world-topoff-w04-2026-12-11",
+      "batch": "owner-v5-remaster-16worlds-2026-12-14",
       "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
-      "count": 100
+      "count": 400
     }
   },
-  "kits_before": 1039,
-  "kits_after": 1139,
-  "kits_added": 100,
-  "tileGroups_added": 1,
-  "tiles_before": 8032,
-  "tiles_after": 8714,
-  "cells_baked": 682,
+  "kits_before": 1141,
+  "kits_after": 1141,
+  "kits_added": 400,
+  "tileGroups_added": 4,
+  "tiles_before": 8734,
+  "tiles_after": 8734,
+  "cells_baked": 2390,
   "sheet_size_before": [
     768,
-    2688
+    2912
   ],
   "sheet_size_after": [
     768,

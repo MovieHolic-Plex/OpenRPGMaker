@@ -27,7 +27,7 @@
         "id": "tex_world-obj-wasteland-ruins-wl05",
         "name": "world-obj-wasteland-ruins-wl05.png",
         "kind": "tileset",
-        "blob": "029b6fa5d53c87e228f88682fc8c03798cb63a0e350efe7540fd3a2469709d17",
+        "blob": "0a6a91071aa54425284ce2ab47276c6b956a5124fecf71e0f9efe18ca354f222",
         "mime": "image/png",
         "meta": {
           "width": 384,
@@ -15155,18 +15155,18 @@
     }
   },
   "previews": [
-    "e64ae4e0676a03e297cb085774acd05ac82a1ec203cf93bdc46541a65f325287"
+    "bef9ff17b7ae88c24600fa305bac7237eadc4b89b7da57a6ba3600a8a5d47095"
   ],
   "blobs": [
     {
-      "sha256": "029b6fa5d53c87e228f88682fc8c03798cb63a0e350efe7540fd3a2469709d17",
+      "sha256": "0a6a91071aa54425284ce2ab47276c6b956a5124fecf71e0f9efe18ca354f222",
       "mime": "image/png",
-      "bytes": 44181
+      "bytes": 45108
     },
     {
-      "sha256": "e64ae4e0676a03e297cb085774acd05ac82a1ec203cf93bdc46541a65f325287",
+      "sha256": "bef9ff17b7ae88c24600fa305bac7237eadc4b89b7da57a6ba3600a8a5d47095",
       "mime": "image/png",
-      "bytes": 53444
+      "bytes": 54572
     }
   ]
 }

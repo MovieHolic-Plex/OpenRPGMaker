@@ -2,30 +2,33 @@
   "world": "farm_valley",
   "dry": false,
   "categories": [
+    "fm01_crops_orchard_greenhouse",
+    "fm02_village_shops_craft",
+    "fm03_ranch_forest_mine_harbor",
     "fm04_winery_festival_apiary"
   ],
   "gate": {
-    "bundle_open": 30,
+    "bundle_open": 330,
     "owner_waiver": {
-      "batch": "owner-world-obj-farm-valley-topoff-fm04-2026-12-11",
+      "batch": "owner-v5-remaster-16worlds-2026-12-14",
       "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
-      "count": 30
+      "count": 330
     }
   },
-  "kits_before": 486,
-  "kits_after": 516,
-  "kits_added": 30,
-  "tileGroups_added": 1,
-  "tiles_before": 5377,
-  "tiles_after": 5592,
-  "cells_baked": 215,
+  "kits_before": 537,
+  "kits_after": 537,
+  "kits_added": 330,
+  "tileGroups_added": 4,
+  "tiles_before": 5654,
+  "tiles_after": 5654,
+  "cells_baked": 2041,
   "sheet_size_before": [
     768,
-    1808
+    1888
   ],
   "sheet_size_after": [
     768,
-    1872
+    1888
   ],
   "prior_tiles_changed": 0
 }

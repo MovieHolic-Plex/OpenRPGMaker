@@ -3,14 +3,14 @@
   "world": "wasteland_ruins",
   "totalPacks": 5,
   "totalSprites": 380,
-  "totalTiles": 2778,
+  "totalTiles": 2782,
   "packs": [
     {
       "category": "wl01_scrap_town_bunker",
       "packId": "world-obj-wasteland-ruins-wl01",
       "nameKo": "고철 요새·살롱·차고·벙커·시장",
       "sprites": 100,
-      "tiles": 710,
+      "tiles": 711,
       "sheetSize": [
         384,
         480
@@ -22,7 +22,7 @@
       "packId": "world-obj-wasteland-ruins-wl02",
       "nameKo": "폐허 도시·제철소·발전소·지하철·군기지",
       "sprites": 100,
-      "tiles": 757,
+      "tiles": 759,
       "sheetSize": [
         384,
         512
@@ -34,7 +34,7 @@
       "packId": "world-obj-wasteland-ruins-wl03",
       "nameKo": "사막 유목민·개조 차량·변이 둥지·위성 잔해",
       "sprites": 100,
-      "tiles": 738,
+      "tiles": 739,
       "sheetSize": [
         384,
         496

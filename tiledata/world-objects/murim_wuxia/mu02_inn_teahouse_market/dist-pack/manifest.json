@@ -26,7 +26,7 @@
         "id": "tex_world-obj-murim-wuxia-mu02",
         "name": "world-obj-murim-wuxia-mu02.png",
         "kind": "tileset",
-        "blob": "f369a2ead48a519b02961185d257cc4bc0d3219290ff711aff39bd37df14b366",
+        "blob": "b6e69f146b2c83b80ede8aca6314def94715e3829a2425fd0d2a627e289a89dc",
         "mime": "image/png",
         "meta": {
           "width": 384,
@@ -27502,18 +27502,18 @@
     }
   },
   "previews": [
-    "f343326e3095ed7dbf82be1654708f244e6f40ad04f2d0eb5033fa75632a86c5"
+    "1390acc66595126aa60e62e327bd7f339f0676ee0ba02868f749162ab928b296"
   ],
   "blobs": [
     {
-      "sha256": "f369a2ead48a519b02961185d257cc4bc0d3219290ff711aff39bd37df14b366",
+      "sha256": "b6e69f146b2c83b80ede8aca6314def94715e3829a2425fd0d2a627e289a89dc",
       "mime": "image/png",
-      "bytes": 116635
+      "bytes": 117145
     },
     {
-      "sha256": "f343326e3095ed7dbf82be1654708f244e6f40ad04f2d0eb5033fa75632a86c5",
+      "sha256": "1390acc66595126aa60e62e327bd7f339f0676ee0ba02868f749162ab928b296",
       "mime": "image/png",
-      "bytes": 138904
+      "bytes": 139551
     }
   ]
 }

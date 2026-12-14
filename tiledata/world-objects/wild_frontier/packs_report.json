@@ -3,7 +3,7 @@
   "world": "wild_frontier",
   "totalPacks": 2,
   "totalSprites": 150,
-  "totalTiles": 1038,
+  "totalTiles": 1039,
   "packs": [
     {
       "category": "wf01_stable_camp_outpost_craft",
@@ -22,7 +22,7 @@
       "packId": "world-obj-wild-frontier-wf02",
       "nameKo": "야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상",
       "sprites": 70,
-      "tiles": 547,
+      "tiles": 548,
       "sheetSize": [
         384,
         368

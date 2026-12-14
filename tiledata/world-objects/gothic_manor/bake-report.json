@@ -10,25 +10,25 @@
   "gate": {
     "bundle_open": 350,
     "owner_waiver": {
-      "batch": "owner-world-obj-gothic-manor-gm01-gm04-2026-12-11",
+      "batch": "owner-v5-remaster-16worlds-2026-12-14",
       "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
       "count": 350
     }
   },
-  "kits_before": 295,
-  "kits_after": 645,
+  "kits_before": 649,
+  "kits_after": 649,
   "kits_added": 350,
   "tileGroups_added": 4,
-  "tiles_before": 3356,
-  "tiles_after": 6013,
+  "tiles_before": 6053,
+  "tiles_after": 6053,
   "cells_baked": 2657,
   "sheet_size_before": [
     768,
-    1120
+    2032
   ],
   "sheet_size_after": [
     768,
-    2016
+    2032
   ],
   "prior_tiles_changed": 0
 }
