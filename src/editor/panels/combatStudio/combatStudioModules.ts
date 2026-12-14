@@ -7,7 +7,8 @@
 import { editorState } from "@/editor/editorState";
 import { recordProjectSnapshot } from "@/editor/mapEditHistory";
 import { selectEditorMap } from "@/editor/mapSelection";
-import { renderBattleScreenTab } from "@/editor/panels/databaseBattleScreenTab";
+import { renderBattleScreenTab, renderFieldHudSkinThumb } from "@/editor/panels/databaseBattleScreenTab";
+import { selectField } from "@/editor/panels/databaseControls";
 import { renderComboTechTab } from "@/editor/panels/databaseComboTechView";
 import { renderFactionsTab } from "@/editor/panels/databaseFactionView";
 import { renderMonsterSpeciesTab } from "@/editor/panels/databaseMonsterSpeciesView";
@@ -18,10 +19,17 @@ import { isActionBattleMode } from "@/project/battleMethod";
 import { factionStance, resolveFactionTable } from "@/project/factions";
 import {
   applyFieldCommandPreset,
+  FIELD_COMMAND_HUD_SKINS,
+  FIELD_COMMAND_HUD_SKIN_SPECS,
+  FIELD_COMMAND_HUD_WINDOW_LABELS,
+  FIELD_COMMAND_HUD_WINDOWS,
   FIELD_COMMAND_PRESET_DESCRIPTIONS,
   FIELD_COMMAND_PRESET_LABELS,
   FIELD_COMMAND_PRESETS,
+  isFieldCommandHudWindow,
+  normalizeFieldCommandConfig,
   resolveFieldCommandConfig,
+  selectFieldCommandHudSkin,
 } from "@/project/fieldCommandCombat";
 import { store } from "@/project/store";
 import { el } from "@/util/dom";
@@ -173,12 +181,12 @@ export function renderCombatStudioRtsTab(host: HTMLElement): void {
                 class: "db-cs-card-title",
                 children: [
                   el("span", { text: "🚩 RTS 다진영 자율 교전 · 분대 시야 프리뷰" }),
-                  el("span", { class: "db-cs-badge is-warn", text: "실시간 필드 전용" }),
+                  el("span", { class: "db-cs-badge is-warn", text: "심리스 필드 연동" }),
                 ],
               }),
               el("p", {
                 class: "db-cs-card-sub",
-                text: "실시간 액션 및 자율 필드 맵에서 NPC끼리 아래 우호·적대 행렬(-2~+2)에 따라 시야 내 자율 교전·동맹 지원 사격을 수행합니다.",
+                text: "필드 위 심볼 몬스터·진영 NPC끼리 아래 우호·적대 행렬(-2~+2)에 따라 시야 내 자율 교전 및 동맹 엄호를 수행합니다.",
               }),
             ],
           }),
@@ -475,7 +483,7 @@ export function renderCombatStudioFieldTacticsTab(host: HTMLElement): void {
         click: () => {
           recordProjectSnapshot();
           store.update((draft) => {
-            draft.system.fieldCommand = applyFieldCommandPreset(preset);
+            draft.system.fieldCommand = applyFieldCommandPreset(preset, draft.system.fieldCommand);
           }, { scope: "system", label: "현장 전술 프리셋 변경" });
           rerender();
         },
@@ -491,9 +499,64 @@ export function renderCombatStudioFieldTacticsTab(host: HTMLElement): void {
     ],
   });
 
+  const hudSkinBtns = FIELD_COMMAND_HUD_SKINS.map((skin) => {
+    const spec = FIELD_COMMAND_HUD_SKIN_SPECS[skin];
+    const selected = cfg.hudSkin === skin;
+    return el("button", {
+      class: `db-cs-engine-card${selected ? " is-selected" : ""}`,
+      attrs: { type: "button", "aria-pressed": String(selected) },
+      dataset: { testid: `cs-fc-hud-skin-${skin}` },
+      children: [
+        renderFieldHudSkinThumb(skin, "auto"),
+        el("strong", { text: spec.label }),
+        el("span", { class: "db-cs-engine-card-desc", text: spec.summary }),
+      ],
+      on: {
+        click: () => {
+          if (selected && !cfg.hudCustomized) return;
+          recordProjectSnapshot();
+          store.update((draft) => {
+            draft.system.fieldCommand = selectFieldCommandHudSkin(draft.system.fieldCommand, skin);
+          }, { scope: "system", label: `현장 전투 HUD 전환: ${spec.label}` });
+          toast(`현장 전투 HUD를 「${spec.label}」으로 전환했습니다`, "ok");
+          rerender();
+        },
+      },
+    });
+  });
+
+  const hudCard = el("section", {
+    class: "db-cs-card",
+    dataset: { testid: "cs-fc-hud-skin-card" },
+    children: [
+      el("div", {
+        class: "db-cs-card-head",
+        children: [
+          el("h2", { class: "db-cs-card-title", text: "🖼 현장 전투 HUD 프리셋 (8종) & 창 질감" }),
+          selectField(
+            "창 질감",
+            "cs-fc-hud-window",
+            cfg.hudWindow,
+            FIELD_COMMAND_HUD_WINDOWS.map((id) => ({ id, name: FIELD_COMMAND_HUD_WINDOW_LABELS[id] })),
+            (value) => {
+              if (!isFieldCommandHudWindow(value)) return;
+              recordProjectSnapshot();
+              store.update((draft) => {
+                const base = draft.system.fieldCommand ?? applyFieldCommandPreset(cfg.preset);
+                draft.system.fieldCommand = normalizeFieldCommandConfig({ ...base, enabled: true, hudWindow: value });
+              }, { scope: "system", label: "현장 전투 창 질감 변경" });
+              rerender();
+            },
+          ),
+        ],
+      }),
+      el("div", { class: "db-cs-addon-grid", attrs: { style: "grid-template-columns:repeat(4,1fr);" }, children: hudSkinBtns }),
+    ],
+  });
+
   const terrainCard = el("section", { class: "db-cs-card" });
   renderTerrainTab(terrainCard);
-  host.replaceChildren(presetCard, terrainCard);
+  host.replaceChildren(presetCard, hudCard, terrainCard);
 }
 
 export function renderCombatStudioRulesTab(host: HTMLElement): void {

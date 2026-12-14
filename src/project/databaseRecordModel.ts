@@ -343,6 +343,10 @@ export function normalizeSystemRecords(system: Partial<SystemRecords> & Pick<Sys
   // 진형 굴림·도주 가산 — 기본(굴림 없음·가산 0)은 저장하지 않는다(옛 JSON 바이트 유지).
   if (system.battleFormationRoll === true) records.battleFormationRoll = true;
   if (system.pointerMovement === true) records.pointerMovement = true;
+  if (system.movementMode === "pixel" || system.movementMode === "grid") {
+    // 기본값("grid") 생략 규약: 명시적으로 "pixel" 을 고른 프로젝트만 필드를 남긴다.
+    if (system.movementMode === "pixel") records.movementMode = "pixel";
+  }
   if (system.occlusionSilhouette === "on" || system.occlusionSilhouette === "off") {
     records.occlusionSilhouette = system.occlusionSilhouette;
   }

@@ -5,12 +5,14 @@
 // - 턴제 / 몬스터 포획 / 현장 전술 모드: 각 엔진에 맞는 네이티브 몬스터 에디터를 깔끔하게 임베드.
 
 import { isEnemyAttackShape } from "@/battle/action/areaPattern";
+import { simulateActionCombat } from "@/battle/action/simulate";
+import { inferWeaponArchetype } from "@/battle/action/weaponArchetypes";
 import { updateDatabaseRecord } from "@/editor/databaseActions";
 import { selectEditorMap } from "@/editor/mapSelection";
-import { numberField, selectField, textField } from "@/editor/panels/databaseControls";
+import { numberField, selectField, textField, toggleSwitch } from "@/editor/panels/databaseControls";
 import { resolveEditorEnemyFieldChip } from "@/editor/panels/databaseEnemyFieldChipPreview";
 import { renderRecordTab } from "@/editor/panels/databaseRecordViews";
-import { DEFAULT_ATTACK_COOLDOWN_MS, resolveActionCombatConfig } from "@/project/actionCombat";
+import { resolveActionCombatConfig, resolveRuntimeEnemyActionProfile } from "@/project/actionCombat";
 import { battleMethodOf } from "@/project/battleMethod";
 import { DEFAULT_ENEMY_FACTION_ID, resolveFactionTable } from "@/project/factions";
 import { store } from "@/project/store";
@@ -19,6 +21,7 @@ import { el } from "@/util/dom";
 import { toast } from "@/util/toast";
 import { CS_SPRITE_URLS, drawCharsetCell, drawStudioTileGrid, loadCombatStudioSheet } from "./combatStudioSprites";
 import { getCombatStudioState, setCombatStudioSelection } from "./combatStudioState";
+import { REALTIME_ACTION_STUDIO_ENABLED } from "../../../../electron/shared/realtimeAction";
 
 let filterProjectMapsOnly = true;
 
@@ -53,9 +56,10 @@ function findMapWithEnemy(project: Project, enemyId: string): { readonly mapId: 
   return null;
 }
 
-/** 실시간 액션 물리 파라미터 기반 30회 교전 추정 시뮬레이터 (턴제 공식 배제). */
+/** 실제 순수 규칙 엔진(simulateActionCombat) 기반 30회 교전 실측 시뮬레이터(보스 슈퍼아머·체간 자연회복·롤캐치·에스트 반영). */
 function simulateActionEncounter(project: Project, enemy: EnemyRecord): {
   readonly winRatePct: number;
+  readonly mashWinRatePct: number;
   readonly avgSec: number;
   readonly avgBreaks: number;
   readonly verdict: string;
@@ -63,31 +67,87 @@ function simulateActionEncounter(project: Project, enemy: EnemyRecord): {
 } {
   const cfg = resolveActionCombatConfig(project);
   const hero = project.database.actors[0];
-  const heroHp = hero?.parameterCurves.maxHp[2] ?? 95;
-  const heroAtk = (hero?.parameterCurves.attack[2] ?? 18) + (project.system.actionCombat?.allies ? 8 : 0);
-  const swingSec = Math.max(0.18, cfg.swingCooldownMs / 1000);
-  const effectivePlayerDps = (Math.max(4, heroAtk - Math.round(enemy.stats.defense * 0.35)) / swingSec) * 0.62;
+  const heroLvlIdx = Math.max(0, Math.min((hero?.parameterCurves.maxHp.length ?? 1) - 1, (hero?.initialLevel ?? 1) - 1));
+  const weapon = project.database.equipment.find((e) => e.id === hero?.initialEquipment?.weapon)
+    ?? project.database.equipment.find((e) => e.slot === "weapon");
+  const shield = project.database.equipment.find((e) => e.id === hero?.initialEquipment?.shield);
+  const heroHp = hero?.parameterCurves.maxHp[heroLvlIdx] ?? 180;
+  const heroAtk =
+    (hero?.parameterCurves.attack[heroLvlIdx] ?? 20)
+    + (weapon?.statBonuses.attack ?? 0)
+    + (project.system.actionCombat?.allies ? 6 : 0);
+  const heroDef = (hero?.parameterCurves.defense[heroLvlIdx] ?? 8) + (shield?.statBonuses.defense ?? 0);
+  const arch = inferWeaponArchetype(weapon?.id, weapon?.name, weapon?.actionWeapon?.archetype);
 
-  const prof = enemy.actionProfile;
-  const atk = prof?.attack;
-  const baseDmg = atk?.damage ?? Math.max(6, enemy.stats.attack);
-  const windup = atk?.windupMs ?? 520;
-  const cd = Math.max(700, (atk?.cooldownMs ?? DEFAULT_ATTACK_COOLDOWN_MS) + windup);
-  const dodgeAvoidFactor = Math.min(0.78, (cfg.dodgeIframesMs + cfg.parryWindowMs + windup * 0.45) / 1450);
-  const extraDps = (prof?.extraAttacks ?? []).reduce((sum, ex) => sum + (ex.damage / Math.max(1.4, (ex.windupMs + 900) / 1000)) * 0.35, 0);
-  const rawEnemyDps = (baseDmg / (cd / 1000)) + extraDps;
-  const netEnemyDps = Math.max(1.2, rawEnemyDps * (1 - dodgeAvoidFactor));
+  const prof = resolveRuntimeEnemyActionProfile(enemy);
+  const simEnemy = {
+    maxHp: enemy.stats.maxHp,
+    defense: enemy.stats.defense,
+    contactDamage: prof.contactDamage ?? Math.max(4, Math.round(enemy.stats.attack * 0.4)),
+    attack: prof.attack,
+    extraAttacks: prof.extraAttacks,
+    boss: prof.boss === true,
+    maxPoise: prof.maxPoise,
+    phaseThresholds: prof.phaseThresholds,
+  };
 
-  const avgSec = Math.max(3, Math.round((enemy.stats.maxHp / Math.max(3, effectivePlayerDps)) * 10) / 10);
-  const totalIncoming = netEnemyDps * avgSec;
-  const survivalRatio = heroHp / Math.max(1, totalIncoming);
-  const winRatePct = Math.max(8, Math.min(98, Math.round((survivalRatio / (survivalRatio + 0.55)) * 100)));
-  const maxPoise = prof?.boss ? (prof.maxPoise ?? 60) : 0;
-  const avgBreaks = maxPoise > 0 ? Math.round(((avgSec / swingSec) * 0.45 * 14 / maxPoise) * 10) / 10 : 0;
+  const basePlayer = {
+    maxHp: heroHp,
+    attack: heroAtk,
+    defense: heroDef,
+    swingCooldownMs: weapon?.actionWeapon?.swingCooldownMs ?? cfg.swingCooldownMs,
+    swingDamageBonus: (weapon?.actionWeapon?.swingDamageBonus ?? 0) + cfg.swingDamageBonus,
+    ruleset: cfg.ruleset,
+    archetype: arch,
+    startupMs: weapon?.actionWeapon?.startupMs,
+    activeMs: weapon?.actionWeapon?.activeMs,
+    recoveryMs: weapon?.actionWeapon?.recoveryMs,
+    swingStaminaCost: cfg.swingStaminaCost,
+    staminaRegenPerSec: cfg.staminaRegenPerSec,
+    staminaRegenDelayMs: cfg.staminaRegenDelayMs,
+    dodgeCost: cfg.dodgeStaminaCost,
+    dodgeIframesMs: cfg.dodgeIframesMs,
+    dodgeRecoveryMs: cfg.dodgeRecoveryMs,
+    guardReductionPercent: cfg.guardDamageReductionPercent,
+    guardDrainPerSec: cfg.guardStaminaDrainPerSec,
+    guardStability: shield?.actionWeapon?.shieldStability ?? cfg.guardStability,
+    estusCharges: cfg.estusMaxCharges,
+    estusHealPercent: cfg.estusHealPercent,
+    estusDrinkMs: cfg.estusDrinkMs,
+    poiseDamage: weapon?.actionWeapon?.poiseDamage,
+  } as const;
 
-  if (winRatePct >= 82) return { winRatePct, avgSec, avgBreaks, verdict: "수월함", badgeClass: "is-ok" };
-  if (winRatePct >= 55) return { winRatePct, avgSec, avgBreaks, verdict: "적정 긴장감", badgeClass: "is-accent" };
-  return { winRatePct, avgSec, avgBreaks, verdict: "고난도 위협", badgeClass: "is-danger" };
+  const trials = 30;
+  let skilledWins = 0;
+  let mashWins = 0;
+  let totalDurationMs = 0;
+  let totalBreaks = 0;
+
+  for (let i = 1; i <= trials; i += 1) {
+    const skilled = simulateActionCombat(
+      { ...basePlayer, strategy: cfg.ruleset === "soulslike" ? "souls-disciplined" : "default" },
+      simEnemy,
+      i * 97 + 13,
+    );
+    if (skilled.winner === "player") skilledWins += 1;
+    totalDurationMs += skilled.durationMs;
+    totalBreaks += skilled.poiseBreaks ?? 0;
+
+    const mash = simulateActionCombat({ ...basePlayer, strategy: "mash" }, simEnemy, i * 97 + 13);
+    if (mash.winner === "player") mashWins += 1;
+  }
+
+  const winRatePct = Math.round((skilledWins / trials) * 100);
+  const mashWinRatePct = Math.round((mashWins / trials) * 100);
+  const avgSec = Math.max(1, Math.round((totalDurationMs / trials / 1000) * 10) / 10);
+  const avgBreaks = Math.round((totalBreaks / trials) * 10) / 10;
+
+  if (cfg.ruleset === "soulslike" && mashWinRatePct <= 10 && winRatePct >= 15 && winRatePct <= 75) {
+    return { winRatePct, mashWinRatePct, avgSec, avgBreaks, verdict: "소울라이크 진검승부", badgeClass: "is-danger" };
+  }
+  if (winRatePct >= 82) return { winRatePct, mashWinRatePct, avgSec, avgBreaks, verdict: "수월함", badgeClass: "is-ok" };
+  if (winRatePct >= 45) return { winRatePct, mashWinRatePct, avgSec, avgBreaks, verdict: "적정 긴장감", badgeClass: "is-accent" };
+  return { winRatePct, mashWinRatePct, avgSec, avgBreaks, verdict: "악몽 난이도", badgeClass: "is-danger" };
 }
 
 function drawBossActionPreviewCanvas(canvas: HTMLCanvasElement, project: Project, enemy: EnemyRecord): void {
@@ -159,9 +219,19 @@ function drawBossActionPreviewCanvas(canvas: HTMLCanvasElement, project: Project
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Floor telegraph for extra circle/arc or basic attack
+    // Floor telegraph or Soulslike spriteTell cue
+    const isSpriteTell = resolveActionCombatConfig(project).telegraphStyle === "spriteTell";
     const circleExtra = (prof?.extraAttacks ?? []).find((e) => e.shape === "circle") ?? prof?.attack;
-    if (circleExtra) {
+    if (isSpriteTell) {
+      ctx.strokeStyle = "#f97316";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx - 4, cy - 22, 16, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = "#fff3b0";
+      ctx.fillRect(cx - 12, cy - 23, 16, 2);
+      ctx.fillRect(cx - 5, cy - 30, 2, 16);
+    } else if (circleExtra) {
       const rPx = Math.min(76, 26 + circleExtra.range * 18);
       ctx.fillStyle = "rgba(239, 68, 68, 0.24)";
       ctx.strokeStyle = "#f87171";
@@ -181,7 +251,7 @@ function drawBossActionPreviewCanvas(canvas: HTMLCanvasElement, project: Project
     const projAttack = prof?.attack?.kind === "projectile"
       ? prof.attack
       : (prof?.extraAttacks ?? []).find((e) => e.kind === "projectile");
-    if (projAttack) {
+    if (projAttack && !isSpriteTell) {
       ctx.strokeStyle = "#38bdf8";
       ctx.lineWidth = 2.8;
       ctx.beginPath();
@@ -204,7 +274,13 @@ function drawBossActionPreviewCanvas(canvas: HTMLCanvasElement, project: Project
 
     ctx.fillStyle = "#fca5a5";
     ctx.font = "bold 10.5px sans-serif";
-    ctx.fillText(`감지 ${prof?.aggroRange ?? 5}칸 · 발밑 예고장판`, 348, 22);
+    ctx.fillText(
+      isSpriteTell
+        ? `감지 ${prof?.aggroRange ?? 5}칸 · 도트 예비동작 (장판 없음)`
+        : `감지 ${prof?.aggroRange ?? 5}칸 · 발밑 예고장판`,
+      332,
+      22,
+    );
   };
 
   paint(null, null);
@@ -226,8 +302,8 @@ export function renderCombatStudioEnemiesTab(
   const project = store.getCurrent();
   const method = battleMethodOf(project);
 
-  // 실시간 액션 이외의 주 엔진에서는 해당 엔진의 네이티브 몬스터 스튜디오를 그대로 장착한다.
-  if (method !== "action") {
+  // 실시간 액션이 닫혀 있거나 다른 주 엔진일 때는 네이티브 턴제·포획·심리스 몬스터 스튜디오를 장착한다.
+  if (!REALTIME_ACTION_STUDIO_ENABLED || method !== "action") {
     const wrap = el("div", { class: "database-panel", attrs: { style: "width:100%;height:100%;overflow:auto;" } });
     const redrawNative = (): void => {
       wrap.replaceChildren();
@@ -332,11 +408,11 @@ export function renderCombatStudioEnemiesTab(
         el("div", { class: "db-cs-rail-summary-kicker", text: "⚡ 실시간 액션 물리 시뮬 (n=30)" }),
         el("div", {
           class: "db-cs-rail-summary-main",
-          text: `${sim.verdict} · 승률 ${sim.winRatePct}%`,
+          text: `${sim.verdict} · 숙련 ${sim.winRatePct}%`,
         }),
         el("div", {
           class: "db-cs-rail-summary-kicker",
-          text: `평균 ${sim.avgSec}초${sim.avgBreaks > 0 ? ` · BREAK ${sim.avgBreaks}회` : ""}`,
+          text: `무지성 맞딜 ${sim.mashWinRatePct}% · 평균 ${sim.avgSec}초${sim.avgBreaks > 0 ? ` · BREAK ${sim.avgBreaks}회` : ""}`,
         }),
       ],
     }),
@@ -453,8 +529,23 @@ export function renderCombatStudioEnemiesTab(
               numberField("피해량", "db-cs-enemy-basic-dmg", basicAtk.damage, (v) => patchActionProfile((d) => { if (d.attack) d.attack.damage = v; }), { min: 1, max: 9999 }),
               numberField("사거리(칸)", "db-cs-enemy-basic-range", basicAtk.range, (v) => patchActionProfile((d) => { if (d.attack) d.attack.range = v; }), { min: 1, max: 20 }),
               numberField("후딜(ms)", "db-cs-enemy-basic-recover", basicAtk.recoverMs ?? 450, (v) => patchActionProfile((d) => { if (d.attack) d.attack.recoverMs = v; }), { min: 50, max: 5000 }),
+              numberField("타격 도약(칸)", "db-cs-enemy-basic-lunge", basicAtk.lungeTiles ?? 0, (v) => patchActionProfile((d) => {
+                if (!d.attack) return;
+                if (v > 0) d.attack.lungeTiles = v;
+                else delete d.attack.lungeTiles;
+              }), { min: 0, max: 4 }),
+              numberField("연계 후속타 번호(-1=없음)", "db-cs-enemy-basic-combo", basicAtk.comboNextIndex ?? -1, (v) => patchActionProfile((d) => {
+                if (!d.attack) return;
+                if (v >= 0) d.attack.comboNextIndex = v;
+                else delete d.attack.comboNextIndex;
+              }), { min: -1, max: 3 }),
             ],
           }),
+          toggleSwitch("엇박 딜레이 페인트 (이른 패닉 구르기 롤캐치)", "db-cs-enemy-basic-feint", basicAtk.delayFeint === true, (checked) => patchActionProfile((d) => {
+            if (!d.attack) return;
+            if (checked) d.attack.delayFeint = true;
+            else delete d.attack.delayFeint;
+          })),
         ],
       }),
     );
@@ -531,8 +622,26 @@ export function renderCombatStudioEnemiesTab(
                 const t = d.extraAttacks?.[idx];
                 if (t) t.damage = v;
               }), { min: 1, max: 9999 }),
+              numberField("타격 도약(칸)", `db-cs-ex-lunge-${idx}`, ex.lungeTiles ?? 0, (v) => patchActionProfile((d) => {
+                const t = d.extraAttacks?.[idx];
+                if (!t) return;
+                if (v > 0) t.lungeTiles = v;
+                else delete t.lungeTiles;
+              }), { min: 0, max: 4 }),
+              numberField("연계 후속타(-1=없음)", `db-cs-ex-combo-${idx}`, ex.comboNextIndex ?? -1, (v) => patchActionProfile((d) => {
+                const t = d.extraAttacks?.[idx];
+                if (!t) return;
+                if (v >= 0) t.comboNextIndex = v;
+                else delete t.comboNextIndex;
+              }), { min: -1, max: 3 }),
             ],
           }),
+          toggleSwitch("에스트 회복 사냥 추격기 (healPunish)", `db-cs-ex-healpunish-${idx}`, ex.healPunish === true, (checked) => patchActionProfile((d) => {
+            const t = d.extraAttacks?.[idx];
+            if (!t) return;
+            if (checked) t.healPunish = true;
+            else delete t.healPunish;
+          })),
         ],
       }),
     );

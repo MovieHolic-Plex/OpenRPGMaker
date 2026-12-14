@@ -7,7 +7,14 @@ import type {
   EnemyFieldBossProfile,
   EnemyRecord,
   FieldBossBreakEffect,
+  FieldCommandCommandLayout,
+  FieldCommandDamageStyle,
+  FieldCommandEnemyHudMode,
+  FieldCommandFieldGuides,
+  FieldCommandHudSkin,
+  FieldCommandHudWindow,
   FieldCommandMapMode,
+  FieldCommandPartyLayout,
   FieldCommandPreset,
   FieldSkillComboZone,
   FieldSkillDisplace,
@@ -23,6 +30,270 @@ import type {
 } from "@/project/types";
 
 export const FIELD_COMMAND_PRESETS: readonly FieldCommandPreset[] = ["classic", "tacticalMove", "terrainPhysics"];
+export const FIELD_COMMAND_HUD_SKINS: readonly FieldCommandHudSkin[] = [
+  "splitSlot",
+  "classicDock",
+  "actorRing",
+  "topArcade",
+  "portraitCards",
+  "grimoireLedger",
+  "minimalStrip",
+  "cinemaBare",
+];
+export const FIELD_COMMAND_PARTY_LAYOUTS: readonly FieldCommandPartyLayout[] = [
+  "splitTube",
+  "bottomTable",
+  "portraitCards",
+  "topBoxes",
+  "compactPills",
+  "angledStrip",
+];
+export const FIELD_COMMAND_COMMAND_LAYOUTS: readonly FieldCommandCommandLayout[] = [
+  "slotPopup",
+  "classic3Line",
+  "classic2Col",
+  "actorKeys",
+  "bottomIcons",
+  "slashFan",
+];
+export const FIELD_COMMAND_HUD_WINDOWS: readonly FieldCommandHudWindow[] = [
+  "auto",
+  "darkSteel",
+  "slate",
+  "royalBlue",
+  "goldBevel",
+  "parchment",
+  "obsidian",
+  "popSlash",
+  "bare",
+];
+export const FIELD_COMMAND_ENEMY_HUD_MODES: readonly FieldCommandEnemyHudMode[] = [
+  "bottomList",
+  "bossOnly",
+  "always",
+  "minimal",
+];
+export const FIELD_COMMAND_FIELD_GUIDES: readonly FieldCommandFieldGuides[] = [
+  "purePixel",
+  "aimOnly",
+  "fullTactical",
+];
+export const FIELD_COMMAND_DAMAGE_STYLES: readonly FieldCommandDamageStyle[] = [
+  "pixelBounce",
+  "modernPop",
+];
+
+export const DEFAULT_FIELD_COMMAND_HUD_SKIN: FieldCommandHudSkin = "splitSlot";
+export const DEFAULT_FIELD_COMMAND_HUD_WINDOW: FieldCommandHudWindow = "auto";
+export const DEFAULT_FIELD_COMMAND_ENEMY_HUD: FieldCommandEnemyHudMode = "bottomList";
+
+export interface FieldCommandHudAxes {
+  readonly partyLayout: FieldCommandPartyLayout;
+  readonly commandLayout: FieldCommandCommandLayout;
+  readonly enemyPlate: FieldCommandEnemyHudMode;
+  readonly fieldGuides: FieldCommandFieldGuides;
+  readonly window: Exclude<FieldCommandHudWindow, "auto">;
+  readonly turnOrder: boolean;
+  readonly damageStyle: FieldCommandDamageStyle;
+  readonly qteRing: boolean;
+}
+
+export interface FieldCommandHudSkinSpec {
+  readonly id: FieldCommandHudSkin;
+  readonly label: string;
+  readonly summary: string;
+  readonly description: string;
+  readonly defaultWindow: Exclude<FieldCommandHudWindow, "auto">;
+  readonly axes: FieldCommandHudAxes;
+}
+
+export const FIELD_COMMAND_HUD_SKIN_SPECS: Readonly<Record<FieldCommandHudSkin, FieldCommandHudSkinSpec>> = {
+  splitSlot: {
+    id: "splitSlot",
+    label: "다크스틸 2창 · 슬롯 팝업 (기본)",
+    summary: "2창 밀착 · 1~3열 팝업 · Y 상하반전",
+    description: "석재 다크스틸 입체 베벨의 [좌 39% 적 이름 | 우 61% HP : MP 캡슐 튜브] 2창 밀착 밴드 위에 턴이 찬 파티원의 전용 열(1·2·3열)마다 3줄 소형 팝업이 솟아오르고, 하위 기술창은 하단 전면 2분할(기술 목록 | 3인 잔여 MP 차감표)로 변신하며 Y 키로 상·하단을 즉시 반전합니다.",
+    defaultWindow: "darkSteel",
+    axes: {
+      partyLayout: "splitTube",
+      commandLayout: "slotPopup",
+      enemyPlate: "bottomList",
+      fieldGuides: "purePixel",
+      window: "darkSteel",
+      turnOrder: false,
+      damageStyle: "pixelBounce",
+      qteRing: false,
+    },
+  },
+  classicDock: {
+    id: "classicDock",
+    label: "감청색 고전 3창 도크",
+    summary: "적 목록 · 고정 3줄 명령 · TIME 표",
+    description: "감청색 은테 도트 창 3개([적 이름·수량 | 중앙 고정 3줄 명령 | 3인 NAME·HP/최대·MP·TIME])를 나란히 둔 고전 3창 분리 도크 배치입니다.",
+    defaultWindow: "royalBlue",
+    axes: {
+      partyLayout: "bottomTable",
+      commandLayout: "classic3Line",
+      enemyPlate: "bottomList",
+      fieldGuides: "purePixel",
+      window: "royalBlue",
+      turnOrder: false,
+      damageStyle: "pixelBounce",
+      qteRing: false,
+    },
+  },
+  actorRing: {
+    id: "actorRing",
+    label: "캐릭터 옆 키 링 & 턴 바",
+    summary: "영웅 인접 [1~5] · 상단 턴 순서",
+    description: "행동 차례인 영웅 캐릭터 옆에 단축키 팔레트가 뜨고 상단 턴 순서 타임라인과 저스트 타이밍 링, 슬림 미니 초상 바를 제공하는 모던 전술 배치입니다.",
+    defaultWindow: "obsidian",
+    axes: {
+      partyLayout: "compactPills",
+      commandLayout: "actorKeys",
+      enemyPlate: "bossOnly",
+      fieldGuides: "aimOnly",
+      window: "obsidian",
+      turnOrder: true,
+      damageStyle: "modernPop",
+      qteRing: true,
+    },
+  },
+  topArcade: {
+    id: "topArcade",
+    label: "상단 파티 박스 & 아이콘 독",
+    summary: "상단 3인 상자 · 하단 아이콘 바",
+    description: "파티 상태 상자 3개를 화면 상단에 배치하고 하단 중앙에 컴팩트 아이콘 커맨드 독만 두어 캐릭터 발밑과 남쪽 전장 시야를 활짝 여는 아케이드 배치입니다.",
+    defaultWindow: "slate",
+    axes: {
+      partyLayout: "topBoxes",
+      commandLayout: "bottomIcons",
+      enemyPlate: "bossOnly",
+      fieldGuides: "aimOnly",
+      window: "slate",
+      turnOrder: false,
+      damageStyle: "pixelBounce",
+      qteRing: false,
+    },
+  },
+  portraitCards: {
+    id: "portraitCards",
+    label: "왕국 초상 카드 & 보스 바",
+    summary: "42px 얼굴 카드 · 상단 레이드 바",
+    description: "영웅 도트 얼굴 초상화가 박힌 3인 부양 카드, 상단 적/보스 크레스트와 턴 타임라인, 사거리·합체기 전술 가이드를 완비한 하이판타지 배치입니다.",
+    defaultWindow: "goldBevel",
+    axes: {
+      partyLayout: "portraitCards",
+      commandLayout: "classic2Col",
+      enemyPlate: "always",
+      fieldGuides: "fullTactical",
+      window: "goldBevel",
+      turnOrder: true,
+      damageStyle: "modernPop",
+      qteRing: false,
+    },
+  },
+  grimoireLedger: {
+    id: "grimoireLedger",
+    label: "양피지 전술 서책 & 턴 표",
+    summary: "상단 양피지 패 · 2열 전술서 · 턴표",
+    description: "따뜻한 양피지 잉크 질감 위에 상단 3인 명패와 행동 순서 두루마리, 좌하단 2열 전술 교범 도크와 공간 사거리 가이드를 펼치는 고전 전술 서책 배치입니다.",
+    defaultWindow: "parchment",
+    axes: {
+      partyLayout: "topBoxes",
+      commandLayout: "classic2Col",
+      enemyPlate: "bossOnly",
+      fieldGuides: "fullTactical",
+      window: "parchment",
+      turnOrder: true,
+      damageStyle: "modernPop",
+      qteRing: false,
+    },
+  },
+  minimalStrip: {
+    id: "minimalStrip",
+    label: "어반 사선 블레이드",
+    summary: "사선 컬러 블록 · 네온 수치 바",
+    description: "기울어진 고대비 사선 커맨드 블레이드와 우하단 무테 타이포 스트립, 상단 턴 오더 칩과 저스트 패링으로 속도감을 극대화한 스타일리시 배치입니다.",
+    defaultWindow: "popSlash",
+    axes: {
+      partyLayout: "angledStrip",
+      commandLayout: "slashFan",
+      enemyPlate: "bossOnly",
+      fieldGuides: "aimOnly",
+      window: "popSlash",
+      turnOrder: true,
+      damageStyle: "modernPop",
+      qteRing: true,
+    },
+  },
+  cinemaBare: {
+    id: "cinemaBare",
+    label: "시네마틱 무테 레터박스",
+    summary: "상하 영화 띠 · 테두리 없는 HUD",
+    description: "상하단 얇은 시네마틱 레터박스와 모든 창 테두리를 걷어낸 순수 타이포그래피로 타일맵 아트워크와 연출 몰입감을 90% 이상 살립니다.",
+    defaultWindow: "bare",
+    axes: {
+      partyLayout: "angledStrip",
+      commandLayout: "actorKeys",
+      enemyPlate: "minimal",
+      fieldGuides: "purePixel",
+      window: "bare",
+      turnOrder: false,
+      damageStyle: "pixelBounce",
+      qteRing: false,
+    },
+  },
+};
+
+export const FIELD_COMMAND_PARTY_LAYOUT_LABELS: Readonly<Record<FieldCommandPartyLayout, string>> = {
+  splitTube: "하단 2분할 캡슐 튜브 표 (HP : MP)",
+  bottomTable: "하단 3창 도트 표 (HP/최대 · TIME)",
+  portraitCards: "우하단 42px 얼굴 초상 카드",
+  topBoxes: "상단 가로 3인 상자",
+  compactPills: "우하단 슬림 미니 초상 바",
+  angledStrip: "우하단 무테 사선 스트립",
+};
+
+export const FIELD_COMMAND_COMMAND_LAYOUT_LABELS: Readonly<Record<FieldCommandCommandLayout, string>> = {
+  slotPopup: "1·2·3열 슬롯별 팝업 & 전면 하위창",
+  classic3Line: "고전 중앙 고정 3줄 창 (◄기술/합체►)",
+  classic2Col: "하단 2열 전술 도크",
+  actorKeys: "캐릭터 옆 키 버튼 팔레트",
+  bottomIcons: "하단 중앙 아이콘 독",
+  slashFan: "스타일리시 사선 블레이드",
+};
+
+export const FIELD_COMMAND_HUD_WINDOW_LABELS: Readonly<Record<FieldCommandHudWindow, string>> = {
+  auto: "프리셋 기본 창",
+  darkSteel: "석재 다크스틸 입체 베벨",
+  slate: "청회색 은테 도트",
+  royalBlue: "감청색 은테 고전 창",
+  goldBevel: "왕국 금테 베벨",
+  parchment: "따뜻한 양피지",
+  obsidian: "칠흑 다크 글래스",
+  popSlash: "크림슨·블랙 사선 팝",
+  bare: "테두리 없음 (레터박스)",
+};
+
+export const FIELD_COMMAND_ENEMY_HUD_LABELS: Readonly<Record<FieldCommandEnemyHudMode, string>> = {
+  bottomList: "좌하단 고전 적 이름·마릿수 창",
+  bossOnly: "거대보스·차징만 상단 표시",
+  always: "상단 적 상태판 + 머리 위 바 상시",
+  minimal: "적 상태판 숨김 (현장 커서만)",
+};
+
+export const FIELD_COMMAND_FIELD_GUIDES_LABELS: Readonly<Record<FieldCommandFieldGuides, string>> = {
+  purePixel: "순수 도트 전장 ([ ] 브래킷 + 손가락 커서)",
+  aimOnly: "조준 중에만 범위 도형 표시",
+  fullTactical: "전체 전술 가이드 (조준선·오브·범위)",
+};
+
+export const FIELD_COMMAND_DAMAGE_STYLE_LABELS: Readonly<Record<FieldCommandDamageStyle, string>> = {
+  pixelBounce: "고전 순백 도트 바운스 (274)",
+  modernPop: "외곽선 팝아웃 & 전술 배지 (-274!)",
+};
+
 export const FIELD_BOSS_BREAK_EFFECTS: readonly FieldBossBreakEffect[] = [
   "atkDown",
   "breathNarrow",
@@ -38,7 +309,7 @@ export const FIELD_COMMAND_PRESET_LABELS: Readonly<Record<FieldCommandPreset, st
 };
 
 export const FIELD_COMMAND_PRESET_DESCRIPTIONS: Readonly<Record<FieldCommandPreset, string>> = {
-  classic: "턴당 직접 이동 없이 도약·몰이 기술과 차징 브레이크·합체기로 템포 있게 싸웁니다.",
+  classic: "수동 이동 커맨드 없이 실시간 배회하는 적들이 뭉치는 순간 직선·원형·2~3인 합체기로 쓸어 담는 정통 ATB입니다.",
   tacticalMove: "내 차례마다 원형 반경 안을 걸어 직선 관통·합체기 각도를 직접 맞추고 장판을 피합니다.",
   terrainPhysics: "반경 이동에 더해 기둥 시야 엄폐, 넉백 벽 격돌(+50%), 수면 감전 연쇄·용암 반응이 작동합니다.",
 };
@@ -59,6 +330,18 @@ export interface ResolvedFieldCommandConfig {
   readonly waterChainLightning: boolean;
   readonly lavaHazardPercent: number;
   readonly enemyRoamRadius: number;
+  readonly hudSkin: FieldCommandHudSkin;
+  readonly hudPartyLayout: FieldCommandPartyLayout;
+  readonly hudCommandLayout: FieldCommandCommandLayout;
+  readonly hudWindow: FieldCommandHudWindow;
+  readonly effectiveHudWindow: Exclude<FieldCommandHudWindow, "auto">;
+  readonly hudEnemyPlate: FieldCommandEnemyHudMode;
+  readonly hudFieldGuides: FieldCommandFieldGuides;
+  readonly hudTurnOrder: boolean;
+  readonly hudDamageStyle: FieldCommandDamageStyle;
+  readonly hudQteRing: boolean;
+  readonly hudPresetGear: boolean;
+  readonly hudCustomized: boolean;
 }
 
 function clampNum(value: unknown, min: number, max: number, fallback: number): number {
@@ -79,7 +362,48 @@ export function isFieldCommandMapMode(value: unknown): value is FieldCommandMapM
   return value === "off" || isFieldCommandPreset(value);
 }
 
-export function presetDefaults(preset: FieldCommandPreset): Omit<ResolvedFieldCommandConfig, "enabled"> {
+export function isFieldCommandHudSkin(value: unknown): value is FieldCommandHudSkin {
+  return typeof value === "string" && (FIELD_COMMAND_HUD_SKINS as readonly string[]).includes(value);
+}
+
+export function isFieldCommandPartyLayout(value: unknown): value is FieldCommandPartyLayout {
+  return typeof value === "string" && (FIELD_COMMAND_PARTY_LAYOUTS as readonly string[]).includes(value);
+}
+
+export function isFieldCommandCommandLayout(value: unknown): value is FieldCommandCommandLayout {
+  return typeof value === "string" && (FIELD_COMMAND_COMMAND_LAYOUTS as readonly string[]).includes(value);
+}
+
+export function isFieldCommandHudWindow(value: unknown): value is FieldCommandHudWindow {
+  return typeof value === "string" && (FIELD_COMMAND_HUD_WINDOWS as readonly string[]).includes(value);
+}
+
+export function isFieldCommandEnemyHudMode(value: unknown): value is FieldCommandEnemyHudMode {
+  return typeof value === "string" && (FIELD_COMMAND_ENEMY_HUD_MODES as readonly string[]).includes(value);
+}
+
+export function isFieldCommandFieldGuides(value: unknown): value is FieldCommandFieldGuides {
+  return typeof value === "string" && (FIELD_COMMAND_FIELD_GUIDES as readonly string[]).includes(value);
+}
+
+export function isFieldCommandDamageStyle(value: unknown): value is FieldCommandDamageStyle {
+  return typeof value === "string" && (FIELD_COMMAND_DAMAGE_STYLES as readonly string[]).includes(value);
+}
+
+export function effectiveFieldCommandHudWindow(
+  skin: FieldCommandHudSkin,
+  hudWindow: FieldCommandHudWindow,
+): Exclude<FieldCommandHudWindow, "auto"> {
+  if (hudWindow !== "auto") return hudWindow;
+  return FIELD_COMMAND_HUD_SKIN_SPECS[skin].defaultWindow;
+}
+
+type PresetRuleDefaults = Pick<
+  ResolvedFieldCommandConfig,
+  "preset" | "moveRadiusTiles" | "terrainPhysics" | "wallSlamBonusPercent" | "waterChainLightning" | "lavaHazardPercent" | "enemyRoamRadius"
+>;
+
+export function presetDefaults(preset: FieldCommandPreset): PresetRuleDefaults {
   switch (preset) {
     case "classic":
       return {
@@ -89,7 +413,7 @@ export function presetDefaults(preset: FieldCommandPreset): Omit<ResolvedFieldCo
         wallSlamBonusPercent: 50,
         waterChainLightning: false,
         lavaHazardPercent: 0,
-        enemyRoamRadius: 1.5,
+        enemyRoamRadius: 2.2,
       };
     case "tacticalMove":
       return {
@@ -99,7 +423,7 @@ export function presetDefaults(preset: FieldCommandPreset): Omit<ResolvedFieldCo
         wallSlamBonusPercent: 50,
         waterChainLightning: false,
         lavaHazardPercent: 0,
-        enemyRoamRadius: 1.5,
+        enemyRoamRadius: 1.8,
       };
     case "terrainPhysics":
       return {
@@ -109,14 +433,33 @@ export function presetDefaults(preset: FieldCommandPreset): Omit<ResolvedFieldCo
         wallSlamBonusPercent: 50,
         waterChainLightning: true,
         lavaHazardPercent: 20,
-        enemyRoamRadius: 1.5,
+        enemyRoamRadius: 1.8,
       };
   }
 }
 
-export function applyFieldCommandPreset(preset: FieldCommandPreset): SystemFieldCommandCombat {
-  const base = presetDefaults(preset);
+function copyHudOverrides(prev?: Partial<SystemFieldCommandCombat>): Partial<SystemFieldCommandCombat> {
+  if (!prev) return {};
   return {
+    ...(prev.hudSkin ? { hudSkin: prev.hudSkin } : {}),
+    ...(prev.hudPartyLayout ? { hudPartyLayout: prev.hudPartyLayout } : {}),
+    ...(prev.hudCommandLayout ? { hudCommandLayout: prev.hudCommandLayout } : {}),
+    ...(prev.hudWindow ? { hudWindow: prev.hudWindow } : {}),
+    ...(prev.hudEnemyPlate ? { hudEnemyPlate: prev.hudEnemyPlate } : {}),
+    ...(prev.hudFieldGuides ? { hudFieldGuides: prev.hudFieldGuides } : {}),
+    ...(prev.hudTurnOrder !== undefined ? { hudTurnOrder: prev.hudTurnOrder } : {}),
+    ...(prev.hudDamageStyle ? { hudDamageStyle: prev.hudDamageStyle } : {}),
+    ...(prev.hudQteRing !== undefined ? { hudQteRing: prev.hudQteRing } : {}),
+    ...(prev.hudPresetGear !== undefined ? { hudPresetGear: prev.hudPresetGear } : {}),
+  };
+}
+
+export function applyFieldCommandPreset(
+  preset: FieldCommandPreset,
+  prev?: Partial<SystemFieldCommandCombat>,
+): SystemFieldCommandCombat {
+  const base = presetDefaults(preset);
+  return normalizeFieldCommandConfig({
     enabled: true,
     preset,
     moveRadiusTiles: base.moveRadiusTiles,
@@ -125,15 +468,38 @@ export function applyFieldCommandPreset(preset: FieldCommandPreset): SystemField
     waterChainLightning: base.waterChainLightning,
     lavaHazardPercent: base.lavaHazardPercent,
     enemyRoamRadius: base.enemyRoamRadius,
-  };
+    ...copyHudOverrides(prev),
+  })!;
+}
+
+/** HUD 프리셋 카드를 선택할 때: 전술 물리 규칙은 보존하고, 세부 HUD 축 오버라이드만 선택한 스킨 기본값으로 초기화한다. */
+export function selectFieldCommandHudSkin(
+  prev: Partial<SystemFieldCommandCombat> | undefined,
+  skin: FieldCommandHudSkin,
+): SystemFieldCommandCombat {
+  const base = prev ?? applyFieldCommandPreset("classic");
+  return normalizeFieldCommandConfig({
+    enabled: true,
+    preset: base.preset ?? "classic",
+    moveRadiusTiles: base.moveRadiusTiles,
+    terrainPhysics: base.terrainPhysics,
+    wallSlamBonusPercent: base.wallSlamBonusPercent,
+    waterChainLightning: base.waterChainLightning,
+    lavaHazardPercent: base.lavaHazardPercent,
+    enemyRoamRadius: base.enemyRoamRadius,
+    hudSkin: skin,
+    ...(base.hudPresetGear ? { hudPresetGear: true } : {}),
+  })!;
 }
 
 export function normalizeFieldCommandConfig(
   raw: Partial<SystemFieldCommandCombat> | undefined,
 ): SystemFieldCommandCombat | undefined {
   if (!raw || typeof raw !== "object") return undefined;
-  const preset: FieldCommandPreset = isFieldCommandPreset(raw.preset) ? raw.preset : "tacticalMove";
+  const preset: FieldCommandPreset = isFieldCommandPreset(raw.preset) ? raw.preset : "classic";
   const defaults = presetDefaults(preset);
+  const skin: FieldCommandHudSkin = isFieldCommandHudSkin(raw.hudSkin) ? raw.hudSkin : DEFAULT_FIELD_COMMAND_HUD_SKIN;
+  const skinAxes = FIELD_COMMAND_HUD_SKIN_SPECS[skin].axes;
   const out: SystemFieldCommandCombat = {
     enabled: raw.enabled === true,
     preset,
@@ -144,6 +510,35 @@ export function normalizeFieldCommandConfig(
   if (raw.waterChainLightning !== undefined) out.waterChainLightning = raw.waterChainLightning === true;
   if (raw.lavaHazardPercent !== undefined) out.lavaHazardPercent = clampInt(raw.lavaHazardPercent, 0, 90, defaults.lavaHazardPercent);
   if (raw.enemyRoamRadius !== undefined) out.enemyRoamRadius = clampNum(raw.enemyRoamRadius, 0, 4, defaults.enemyRoamRadius);
+
+  if (skin !== DEFAULT_FIELD_COMMAND_HUD_SKIN) out.hudSkin = skin;
+  if (isFieldCommandPartyLayout(raw.hudPartyLayout) && raw.hudPartyLayout !== skinAxes.partyLayout) {
+    out.hudPartyLayout = raw.hudPartyLayout;
+  }
+  if (isFieldCommandCommandLayout(raw.hudCommandLayout) && raw.hudCommandLayout !== skinAxes.commandLayout) {
+    out.hudCommandLayout = raw.hudCommandLayout;
+  }
+  if (isFieldCommandHudWindow(raw.hudWindow) && raw.hudWindow !== DEFAULT_FIELD_COMMAND_HUD_WINDOW && raw.hudWindow !== skinAxes.window) {
+    out.hudWindow = raw.hudWindow;
+  }
+  if (isFieldCommandEnemyHudMode(raw.hudEnemyPlate) && raw.hudEnemyPlate !== skinAxes.enemyPlate) {
+    out.hudEnemyPlate = raw.hudEnemyPlate;
+  }
+  if (isFieldCommandFieldGuides(raw.hudFieldGuides) && raw.hudFieldGuides !== skinAxes.fieldGuides) {
+    out.hudFieldGuides = raw.hudFieldGuides;
+  }
+  if (typeof raw.hudTurnOrder === "boolean" && raw.hudTurnOrder !== skinAxes.turnOrder) {
+    out.hudTurnOrder = raw.hudTurnOrder;
+  }
+  if (isFieldCommandDamageStyle(raw.hudDamageStyle) && raw.hudDamageStyle !== skinAxes.damageStyle) {
+    out.hudDamageStyle = raw.hudDamageStyle;
+  }
+  if (typeof raw.hudQteRing === "boolean" && raw.hudQteRing !== skinAxes.qteRing) {
+    out.hudQteRing = raw.hudQteRing;
+  }
+  if (raw.hudPresetGear === true) {
+    out.hudPresetGear = true;
+  }
   return out;
 }
 
@@ -389,7 +784,7 @@ export function isFieldCommandEnabled(project: Pick<Project, "system">, map?: Ga
 }
 
 /**
- * 현재 맵·세션 변수(`fc_preset` = 1|2|3)를 반영한 최종 현장 커맨드 전투 규칙을 해석한다.
+ * 현재 맵·세션 변수(`fc_preset` = 1|2|3, `fc_hud_skin` = 1..6)를 반영한 최종 현장 커맨드 전투 규칙과 8축 HUD 구성을 해석한다.
  */
 export function resolveFieldCommandConfig(
   project: Pick<Project, "system">,
@@ -405,11 +800,51 @@ export function resolveFieldCommandConfig(
       : varOverride === 3
         ? "terrainPhysics"
         : undefined;
+  const hudVar = variables?.["fc_hud_skin"];
+  const varHudSkin: FieldCommandHudSkin | undefined =
+    typeof hudVar === "number" && hudVar >= 1 && hudVar <= FIELD_COMMAND_HUD_SKINS.length
+      ? FIELD_COMMAND_HUD_SKINS[Math.round(hudVar) - 1]
+      : undefined;
   const mapPreset: FieldCommandPreset | undefined =
     map?.fieldCommandPreset && isFieldCommandPreset(map.fieldCommandPreset) ? map.fieldCommandPreset : undefined;
-  const preset: FieldCommandPreset = varPreset ?? mapPreset ?? (isFieldCommandPreset(sys?.preset) ? sys.preset : "tacticalMove");
+  const preset: FieldCommandPreset = varPreset ?? mapPreset ?? (isFieldCommandPreset(sys?.preset) ? sys.preset : "classic");
   const base = presetDefaults(preset);
   const explicitPresetOverride = Boolean(varPreset || mapPreset);
+
+  const hudSkin: FieldCommandHudSkin = varHudSkin ?? (isFieldCommandHudSkin(sys?.hudSkin) ? sys.hudSkin : DEFAULT_FIELD_COMMAND_HUD_SKIN);
+  const skinAxes = FIELD_COMMAND_HUD_SKIN_SPECS[hudSkin].axes;
+  // 세션 변수로 스킨을 런타임 오버라이드 중이면 해당 프리셋 고유 8축을 그대로 보여준다.
+  const useSavedAxes = !varHudSkin;
+
+  const hudPartyLayout: FieldCommandPartyLayout =
+    useSavedAxes && isFieldCommandPartyLayout(sys?.hudPartyLayout) ? sys.hudPartyLayout : skinAxes.partyLayout;
+  const hudCommandLayout: FieldCommandCommandLayout =
+    useSavedAxes && isFieldCommandCommandLayout(sys?.hudCommandLayout) ? sys.hudCommandLayout : skinAxes.commandLayout;
+  const hudWindow: FieldCommandHudWindow =
+    useSavedAxes && isFieldCommandHudWindow(sys?.hudWindow) ? sys.hudWindow : DEFAULT_FIELD_COMMAND_HUD_WINDOW;
+  const effectiveHudWindow = effectiveFieldCommandHudWindow(hudSkin, hudWindow);
+  const hudEnemyPlate: FieldCommandEnemyHudMode =
+    useSavedAxes && isFieldCommandEnemyHudMode(sys?.hudEnemyPlate) ? sys.hudEnemyPlate : skinAxes.enemyPlate;
+  const hudFieldGuides: FieldCommandFieldGuides =
+    useSavedAxes && isFieldCommandFieldGuides(sys?.hudFieldGuides) ? sys.hudFieldGuides : skinAxes.fieldGuides;
+  const hudTurnOrder: boolean =
+    useSavedAxes && typeof sys?.hudTurnOrder === "boolean" ? sys.hudTurnOrder : skinAxes.turnOrder;
+  const hudDamageStyle: FieldCommandDamageStyle =
+    useSavedAxes && isFieldCommandDamageStyle(sys?.hudDamageStyle) ? sys.hudDamageStyle : skinAxes.damageStyle;
+  const hudQteRing: boolean =
+    useSavedAxes && typeof sys?.hudQteRing === "boolean" ? sys.hudQteRing : skinAxes.qteRing;
+  const hudPresetGear = sys?.hudPresetGear === true;
+
+  const hudCustomized =
+    hudPartyLayout !== skinAxes.partyLayout
+    || hudCommandLayout !== skinAxes.commandLayout
+    || effectiveHudWindow !== skinAxes.window
+    || hudEnemyPlate !== skinAxes.enemyPlate
+    || hudFieldGuides !== skinAxes.fieldGuides
+    || hudTurnOrder !== skinAxes.turnOrder
+    || hudDamageStyle !== skinAxes.damageStyle
+    || hudQteRing !== skinAxes.qteRing;
+
   return {
     enabled: isFieldCommandEnabled(project, map),
     preset,
@@ -419,5 +854,17 @@ export function resolveFieldCommandConfig(
     waterChainLightning: explicitPresetOverride ? base.waterChainLightning : (sys?.waterChainLightning ?? base.waterChainLightning),
     lavaHazardPercent: explicitPresetOverride ? base.lavaHazardPercent : (sys?.lavaHazardPercent ?? base.lavaHazardPercent),
     enemyRoamRadius: sys?.enemyRoamRadius ?? base.enemyRoamRadius,
+    hudSkin,
+    hudPartyLayout,
+    hudCommandLayout,
+    hudWindow,
+    effectiveHudWindow,
+    hudEnemyPlate,
+    hudFieldGuides,
+    hudTurnOrder,
+    hudDamageStyle,
+    hudQteRing,
+    hudPresetGear,
+    hudCustomized,
   };
 }

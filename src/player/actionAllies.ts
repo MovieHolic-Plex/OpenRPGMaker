@@ -20,6 +20,7 @@ import type { Project, SystemActionCombat } from "@/project/types";
 import type { PlaySession } from "@/project/session";
 import type { ActionCombatSceneState, ActionEnemyState } from "@/player/actionCombatTypes";
 import type { PlaySceneContext } from "@/player/playSceneTypes";
+import { notifySubtileFollowerStrike, readSubtileFollowerLogicalTile } from "@/player/subtileFollowerMotion";
 
 export const DEFAULT_ALLY_REACH_TILES = 1;
 export const DEFAULT_ALLY_COOLDOWN_MS = 900;
@@ -163,7 +164,10 @@ export function updateActionAlliesForScene(
     onLeaderSwitched?.();
     scene.refreshRuntimeSurfaces();
   }
-  const allies = partyAllyCombatants(project, scene.session, scene.map);
+  const allies = partyAllyCombatants(project, scene.session, scene.map).map((ally) => {
+    const liveTile = readSubtileFollowerLogicalTile(scene, ally.actorId);
+    return liveTile ? { ...ally, x: liveTile.x, y: liveTile.y } : ally;
+  });
   if (allies.length === 0) return;
   const targets: EnemyTarget[] = [];
   for (const enemy of state.enemies.values()) {
@@ -176,6 +180,7 @@ export function updateActionAlliesForScene(
     const enemy = state.enemies.get(strike.eventId);
     const pos = enemyPosition(strike.eventId);
     if (!enemy || enemy.dying || !pos) continue;
+    notifySubtileFollowerStrike(scene, strike.actorId, pos.x, pos.y);
     hit(enemy, allySwingDamage(project, scene.session, strike.actorId, enemy, state.config.swingDamageBonus), pos.x, pos.y);
   }
 }

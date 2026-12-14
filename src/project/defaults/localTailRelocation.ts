@@ -89,6 +89,7 @@ export function relocateLocalTail(project: RelocationProject, tilesetId: string,
     record && Object.fromEntries(Object.entries(record).map(([key, v]) => [String(re(Number(key))), v]));
   if (tileset.ledgeDirections) tileset.ledgeDirections = rekey(tileset.ledgeDirections);
   if (tileset.slideTiles) tileset.slideTiles = rekey(tileset.slideTiles);
+  if (tileset.collisionShapes) tileset.collisionShapes = rekey(tileset.collisionShapes);
 
   // 그 칩셋을 쓰는 맵
   const users = new Set<string>();

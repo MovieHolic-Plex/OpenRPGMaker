@@ -12,6 +12,7 @@ import { walkGame } from "./makeGame";
 import { unreachableEvents } from "../judge/eventReach";
 import { isEscapeBlueprint } from "../request/scope";
 import { WORLD_CANON_TONES } from "@/project/world/canon";
+import { REALTIME_ACTION_STUDIO_ENABLED } from "../../../../electron/shared/realtimeAction";
 
 export type Obj = Record<string, unknown>;
 export const obj = (v: unknown): Obj | undefined => (v && typeof v === "object" && !Array.isArray(v) ? (v as Obj) : undefined);
@@ -45,7 +46,13 @@ export const WRITE_BLUEPRINT_SCHEMA = {
     hud: { type: "string", enum: [...BLUEPRINT_HUD_CHOICES], description: "Field HUD theme (off = objective line only)" },
     scale: { type: "string", enum: ["mvp", "small", "full"], description: "mvp (default for a new game) = first playable version: 3 to 5 places, one core loop, 3 to 6 steps, 5-10 minutes from start to the last step. An mvp has NO ending: the last step is the stopping point and the assistant tells the user the first version is done (the ending field is only the planned goal of the full game, not built). The user grows it later («다음 지역 만들어 줘»). small = the request asks for a short or tiny game (a new game's first blueprint counts small as mvp: no ending). full = only when the user explicitly asks for a big, long or complete full-size game (many regions, 40 minutes+). The gates count this blueprint's own places and steps for mvp and small." },
     battles: { type: "boolean", description: "false only if the request says fights are not needed" },
-    battleMethod: { type: "string", enum: ["side", "fieldCommand", "action", "monster"], description: "primary combat engine when requested: side (turn-based JRPG), fieldCommand (seamless on-map ATB/combo), action (real-time 2D swing/dodge/parry), monster (Gen1 capture)" },
+    battleMethod: {
+      type: "string",
+      enum: REALTIME_ACTION_STUDIO_ENABLED ? ["side", "fieldCommand", "action", "monster"] : ["side", "fieldCommand", "monster"],
+      description: REALTIME_ACTION_STUDIO_ENABLED
+        ? "primary combat engine when requested: side (turn-based JRPG), fieldCommand (seamless on-map ATB/combo), action (real-time 2D swing/dodge/parry), monster (Gen1 capture)"
+        : "primary combat engine when requested: side (turn-based JRPG), fieldCommand (seamless on-map ATB/spatial/combo), monster (Gen1 capture)",
+    },
     cast: { type: "object", description: "the hero, 2–3 companions and the boss of this game — code makes their actors, class, signature skill and profile", properties: {
       hero: { type: "object", properties: { name: { type: "string" }, role: { type: "string", description: "class or role word (becomes the class name)" }, looks: { type: "string", description: "sex and age" }, bio: { type: "string", description: "one line about them" }, skill: { type: "string", description: "name of their signature skill" } }, required: ["name"] },
       companions: { type: "array", maxItems: 3, items: { type: "object", properties: { name: { type: "string" }, role: { type: "string" }, looks: { type: "string" }, bio: { type: "string" }, skill: { type: "string" } }, required: ["name"] } },

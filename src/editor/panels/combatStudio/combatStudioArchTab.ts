@@ -8,11 +8,17 @@ import { recordProjectSnapshot } from "@/editor/mapEditHistory";
 import { selectEditorMap } from "@/editor/mapSelection";
 import { renderBattleMethodVisualThumb } from "@/editor/panels/databaseBattleVisualCards";
 import { toggleSwitch } from "@/editor/panels/databaseControls";
+import { applyActionRuleset, resolveActionCombatConfig } from "@/project/actionCombat";
 import { applyBattleMethod, BATTLE_METHOD_LABELS, battleMethodOf, type BattleMethod } from "@/project/battleMethod";
 import { store } from "@/project/store";
 import type { GameMap } from "@/project/types";
 import { el } from "@/util/dom";
 import { toast } from "@/util/toast";
+import {
+  REALTIME_ACTION_SHELVED_BODY,
+  REALTIME_ACTION_SHELVED_TITLE,
+  REALTIME_ACTION_STUDIO_ENABLED,
+} from "../../../../electron/shared/realtimeAction";
 import {
   countProjectTacticsEvents,
   isRtsAddonEnabled,
@@ -81,7 +87,10 @@ export function renderCombatStudioArchTab(
   const tacticsSummary = countProjectTacticsEvents(project);
 
   // 1. Primary Engine Cards
-  const engineCards = ENGINE_SPECS.map((spec) => {
+  const visibleSpecs = REALTIME_ACTION_STUDIO_ENABLED
+    ? ENGINE_SPECS
+    : ENGINE_SPECS.filter((spec) => spec.id !== "action");
+  const engineCards = visibleSpecs.map((spec) => {
     const selected = spec.id === currentMethod;
     const thumb = renderBattleMethodVisualThumb(spec.id, project);
     thumb.style.borderRadius = "6px";
@@ -151,6 +160,166 @@ export function renderCombatStudioArchTab(
       el("div", { class: "db-cs-engine-grid", children: engineCards }),
     ],
   });
+
+  // 1-B. Action Combat Ruleset Selector (Arcade vs Soulslike Hardcore) or Shelved Migration Notice
+  const actionCfg = resolveActionCombatConfig(project);
+  const isSouls = actionCfg.ruleset === "soulslike";
+  const shelvedMigrationCard = !REALTIME_ACTION_STUDIO_ENABLED && currentMethod === "action"
+    ? el("section", {
+        class: "db-cs-card",
+        dataset: { testid: "cs-action-shelved-banner" },
+        children: [
+          el("div", {
+            class: "db-cs-card-head",
+            children: [
+              el("div", {
+                children: [
+                  el("h2", {
+                    class: "db-cs-card-title",
+                    children: [
+                      el("span", { text: REALTIME_ACTION_SHELVED_TITLE }),
+                      el("span", { class: "db-cs-badge is-warn", text: "실험 보류" }),
+                    ],
+                  }),
+                  el("p", { class: "db-cs-card-sub", text: REALTIME_ACTION_SHELVED_BODY }),
+                ],
+              }),
+              el("div", {
+                class: "db-cs-topbar-trail",
+                children: [
+                  el("button", {
+                    class: "db-cs-btn is-primary",
+                    attrs: { type: "button" },
+                    dataset: { testid: "cs-migrate-to-field-command" },
+                    text: "🎯 심리스 현장 커맨드로 전환",
+                    on: {
+                      click: () => {
+                        recordProjectSnapshot();
+                        store.update((draft) => {
+                          applyBattleMethod(draft, "fieldCommand");
+                        }, { scope: "system", label: "주 전투 엔진 전환: 현장 커맨드" });
+                        toast("주 전투 엔진을 「현장 커맨드 (심리스)」로 전환했습니다", "ok");
+                        callbacks.onStructureChange();
+                      },
+                    },
+                  }),
+                  el("button", {
+                    class: "db-cs-btn",
+                    attrs: { type: "button" },
+                    dataset: { testid: "cs-migrate-to-side-turn" },
+                    text: "📋 측면 파티 턴제로 전환",
+                    on: {
+                      click: () => {
+                        recordProjectSnapshot();
+                        store.update((draft) => {
+                          applyBattleMethod(draft, "side");
+                        }, { scope: "system", label: "주 전투 엔진 전환: 측면 파티" });
+                        toast("주 전투 엔진을 「측면 파티 (턴제)」로 전환했습니다", "ok");
+                        callbacks.onStructureChange();
+                      },
+                    },
+                  }),
+                ],
+              }),
+            ],
+          }),
+        ],
+      })
+    : null;
+  const rulesetCard = REALTIME_ACTION_STUDIO_ENABLED && currentMethod === "action"
+    ? el("section", {
+        class: "db-cs-card",
+        dataset: { testid: "cs-action-ruleset-card" },
+        children: [
+          el("div", {
+            class: "db-cs-card-head",
+            children: [
+              el("div", {
+                children: [
+                  el("h2", {
+                    class: "db-cs-card-title",
+                    children: [
+                      el("span", { text: "①-B 실시간 액션 물리 룰셋" }),
+                      el("span", {
+                        class: `db-cs-badge ${isSouls ? "is-danger" : "is-ok"}`,
+                        text: isSouls ? "🔥 소울라이크 하드코어" : "⚡ 경쾌 아케이드",
+                      }),
+                    ],
+                  }),
+                  el("p", {
+                    class: "db-cs-card-sub",
+                    text: "기존 라이트 유저용 젤다풍 경쾌 액션을 유지하거나, 엘든링·다크소울식 선후딜 커밋먼트·롤캐치·가드 브레이크·에스트 루프로 전환합니다.",
+                  }),
+                ],
+              }),
+            ],
+          }),
+          el("div", {
+            class: "db-cs-addon-grid",
+            children: [
+              el("button", {
+                class: `db-cs-engine-card${!isSouls ? " is-selected" : ""}`,
+                attrs: { type: "button", "aria-pressed": String(!isSouls) },
+                dataset: { testid: "cs-ruleset-arcade" },
+                children: [
+                  el("div", {
+                    class: "db-cs-engine-card-title",
+                    children: [
+                      el("span", { text: "⚡ 경쾌 아케이드 (젤다풍 기본)" }),
+                      el("span", { class: `db-cs-badge${!isSouls ? " is-accent" : ""}`, text: !isSouls ? "✓ 적용 중" : "기본" }),
+                    ],
+                  }),
+                  el("p", {
+                    class: "db-cs-engine-card-desc",
+                    text: "버튼 즉시 타격 판정, 스윙 중 자유 이동, 직관적인 바닥 예고 장판, 빠른 스태미나 회복으로 누구나 쾌적하게 즐기는 액션입니다.",
+                  }),
+                ],
+                on: {
+                  click: () => {
+                    if (!isSouls) return;
+                    recordProjectSnapshot();
+                    store.update((draft) => {
+                      draft.system.actionCombat = applyActionRuleset(draft.system.actionCombat, "arcade");
+                    }, { scope: "system", label: "액션 룰셋 전환: 경쾌 아케이드" });
+                    toast("「경쾌 아케이드」 물리 룰셋으로 전환했습니다", "ok");
+                    callbacks.onStructureChange();
+                  },
+                },
+              }),
+              el("button", {
+                class: `db-cs-engine-card${isSouls ? " is-selected" : ""}`,
+                attrs: { type: "button", "aria-pressed": String(isSouls) },
+                dataset: { testid: "cs-ruleset-soulslike" },
+                children: [
+                  el("div", {
+                    class: "db-cs-engine-card-title",
+                    children: [
+                      el("span", { text: "🔥 소울라이크 하드코어 (선·후딜 & 롤캐치)" }),
+                      el("span", { class: `db-cs-badge${isSouls ? " is-danger" : ""}`, text: isSouls ? "✓ 적용 중" : "고난도" }),
+                    ],
+                  }),
+                  el("p", {
+                    class: "db-cs-engine-card-desc",
+                    text: "3단 선딜·판정·발묶임 후딜, 구르기 190ms 롤캐치, 방패 안정도 가드 브레이크, 보스 엇박 콤보·도트 예비동작(장판 제거), 에스트(H)·화톳불·혈흔 회수를 활성화합니다.",
+                  }),
+                ],
+                on: {
+                  click: () => {
+                    if (isSouls) return;
+                    recordProjectSnapshot();
+                    store.update((draft) => {
+                      draft.system.actionCombat = applyActionRuleset(draft.system.actionCombat, "soulslike");
+                    }, { scope: "system", label: "액션 룰셋 전환: 소울라이크 하드코어" });
+                    toast("「소울라이크 하드코어」 물리 룰셋을 적용했습니다", "ok");
+                    callbacks.onStructureChange();
+                  },
+                },
+              }),
+            ],
+          }),
+        ],
+      })
+    : null;
 
   // 2. Hybrid Add-on Modules
   const rtsCard = el("div", {
@@ -238,7 +407,7 @@ export function renderCombatStudioArchTab(
     const isActionMap = currentMethod === "action" && project.system.actionCombat?.enabled === true && map.actionCombat === true;
     const isFieldMap = currentMethod === "fieldCommand" && project.system.fieldCommand?.enabled === true;
 
-    const modeCell = currentMethod === "action"
+    const modeCell = REALTIME_ACTION_STUDIO_ENABLED && currentMethod === "action"
       ? el("button", {
           class: `db-cs-btn${isActionMap ? " is-primary" : ""}`,
           attrs: { type: "button" },
@@ -265,7 +434,7 @@ export function renderCombatStudioArchTab(
           text: isFieldMap ? "🎯 심리스 현장 전술" : `📋 ${BATTLE_METHOD_LABELS[currentMethod]}`,
         });
 
-    const alliesBadge = currentMethod === "action"
+    const alliesBadge = REALTIME_ACTION_STUDIO_ENABLED && currentMethod === "action"
       ? el("span", {
           class: `db-cs-badge${project.system.actionCombat?.allies ? " is-ok" : ""}`,
           text: project.system.actionCombat?.allies ? "동료 AI ON (V)" : "단독 조작",
@@ -314,7 +483,7 @@ export function renderCombatStudioArchTab(
     });
   });
 
-  const syncAllMapsBtn = currentMethod === "action"
+  const syncAllMapsBtn = REALTIME_ACTION_STUDIO_ENABLED && currentMethod === "action"
     ? el("button", {
         class: "db-cs-btn is-primary",
         attrs: { type: "button" },
@@ -384,5 +553,11 @@ export function renderCombatStudioArchTab(
     ],
   });
 
-  host.replaceChildren(primaryCard, hybridCard, matrixCard);
+  host.replaceChildren(
+    ...(shelvedMigrationCard ? [shelvedMigrationCard] : []),
+    primaryCard,
+    ...(rulesetCard ? [rulesetCard] : []),
+    hybridCard,
+    matrixCard,
+  );
 }

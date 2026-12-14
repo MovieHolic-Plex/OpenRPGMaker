@@ -42,6 +42,7 @@ export function createDevShowcaseProjectForLocation(): Project | null {
   if (params.has(DEV_FRESH_PROJECT_PARAM)) return createBlankProject();
   if (!params.has(DEV_PROJECT_PARAM)) return null;
   if (params.get(DEV_PROJECT_PARAM) === "action-rpg") return createRuinsWardenActionGameProject();
+  if (params.get(DEV_PROJECT_PARAM) === "soulslike-rpg") return createRuinsWardenActionGameProject({ ruleset: "soulslike" });
   if (params.has("scarloxyDemo")) return createScarloxyDemoProject();
   return null;
 }

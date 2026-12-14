@@ -93,7 +93,13 @@ export class ActionHud {
 
   update(model: ActionHudModel): void {
     const baseWeapon = model.weaponName ?? "맨손";
-    const suffix = model.counterReady ? " · ⚡카운터" : model.comboLabel ? ` · ${model.comboLabel}` : "";
+    const suffix = model.statusTag
+      ? ` · ${model.statusTag}`
+      : model.counterReady
+        ? " · ⚡카운터"
+        : model.comboLabel
+          ? ` · ${model.comboLabel}`
+          : "";
     this.weapon.textContent = `${baseWeapon}${suffix}`;
     this.controls.textContent = ACTION_CONTROLS_GUIDE.split("\n").filter((_line, index) => {
       const id = ACTION_CONTROL_BINDINGS[index].id;
@@ -126,8 +132,28 @@ export class ActionHud {
   }
 
   private renderSlots(model: ActionHudModel): void {
-    this.slotRow.style.display = model.skillSlotNames.length > 0 ? "" : "none";
+    const hasEstus = (model.estusMaxCharges ?? 0) > 0;
+    const hasSkills = model.skillSlotNames.length > 0;
+    this.slotRow.style.display = hasSkills || hasEstus ? "" : "none";
     this.slotRow.replaceChildren();
+    if (hasEstus) {
+      const estusChip = el("span", "action-hud-slot", "action-hud-estus");
+      const charges = model.estusCharges ?? 0;
+      const maxCharges = model.estusMaxCharges ?? 0;
+      const drinkRatio = Math.max(0, Math.min(1, model.estusDrinkRatio ?? 0));
+      estusChip.textContent = drinkRatio > 0 ? "H 음용" : `H:${charges}/${maxCharges}`;
+      estusChip.style.flex = "0 0 auto";
+      estusChip.style.maxWidth = "none";
+      estusChip.style.padding = "0 5px";
+      estusChip.classList.toggle("is-active", charges > 0);
+      estusChip.classList.toggle("is-cooling", drinkRatio > 0.02 || charges <= 0);
+      if (drinkRatio > 0.02) {
+        estusChip.style.setProperty("--slot-cd", `${Math.round(drinkRatio * 100)}%`);
+      } else if (charges <= 0) {
+        estusChip.style.setProperty("--slot-cd", "100%");
+      }
+      this.slotRow.append(estusChip);
+    }
     const cdRatio = Math.max(0, Math.min(1, model.skillCooldownRatio ?? 0));
     model.skillSlotNames.forEach((name, index) => {
       const isActive = index === model.activeSkillSlot;

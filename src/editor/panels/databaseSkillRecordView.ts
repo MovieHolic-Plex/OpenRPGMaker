@@ -4,6 +4,7 @@ import { fieldSkillFields } from "./databaseFieldSkillForm";
 import { skillCombatRuleCard, skillInputSequenceFields } from "@/editor/panels/databaseCombatRuleFields";
 import { isActionBattleMode, isFieldBattleMode, isFieldCommandMode } from "@/project/battleMethod";
 import { resolveFieldSkillProfile } from "@/project/fieldCommandCombat";
+import { REALTIME_ACTION_STUDIO_ENABLED } from "../../../electron/shared/realtimeAction";
 // 스킬 탭 인스펙터 (2026-08 모던 개편).
 //
 // 개편 전 문제(감사 H 축 P0): `skillComposer()` 를 폼 맨 앞에 prepend 하는데, 그 안의
@@ -207,7 +208,7 @@ export function renderSkillRecordForm(form: HTMLElement, record: SkillRecord): v
     collapsible: !actionMode,
     collapsed: actionMode ? false : !advancedOpen(Boolean(record.actionSkill)),
     children: [
-      el("div", {
+      ...(REALTIME_ACTION_STUDIO_ENABLED ? [el("div", {
         class: "db-cs-db-jump-banner",
         children: [
           el("div", {
@@ -231,7 +232,7 @@ export function renderSkillRecordForm(form: HTMLElement, record: SkillRecord): v
             },
           }),
         ],
-      }),
+      })] : []),
       actionBody,
     ],
   });

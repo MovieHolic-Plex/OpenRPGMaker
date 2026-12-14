@@ -12,11 +12,12 @@ import {
 } from "@/assets/giantBossCharsets";
 import { composeDungeon } from "@/editor/dungeonKit/beodeul/compose";
 import { ACTOR_LEVEL_MAX } from "../actorModel";
-import { normalizeActionCombatConfig } from "../actionCombat";
+import { applyActionRuleset, normalizeActionCombatConfig } from "../actionCombat";
 import { propFxId } from "../containerFx";
 import { normalizeEnemyRecord } from "../databaseEnemyTroopRecordModel";
 import { autotileVariantForMask } from "./autotileEngine";
 import type {
+  ActionCombatRuleset,
   ActionSkillProfile,
   ActionWeaponProfile,
   ActorParameterCurves,
@@ -337,34 +338,39 @@ function makeDirectEnemyEvent(spec: {
   };
 }
 
-export function createRuinsWardenActionGameProject(): Project {
+export function createRuinsWardenActionGameProject(options?: { readonly ruleset?: ActionCombatRuleset }): Project {
+  const isSouls = options?.ruleset === "soulslike";
   const project = createBlankProject({ tilesetIds: [DEFAULT_TILESET_ID] });
   delete project.system.opening;
-  project.meta.title = "고대 유적의 파수꾼: 세 개의 무기";
+  project.meta.title = isSouls
+    ? "고대 유적의 파수꾼 — 소울라이크 하드코어"
+    : "고대 유적의 파수꾼: 세 개의 무기";
   if (project.system.titleScreen) {
-    project.system.titleScreen.title = "고대 유적의 파수꾼";
+    project.system.titleScreen.title = isSouls ? "고대 유적의 파수꾼: 심연의 불씨" : "고대 유적의 파수꾼";
   }
   project.system.genre = "action-rpg";
-  project.system.companions = { fromParty: true, gap: 2, formation: "line" };
-  project.system.actionCombat = normalizeActionCombatConfig({
-    enabled: true,
-    allies: true,
-    playerIframesMs: 550,
-    swingCooldownMs: 280,
-    dodgeStaminaCost: 20,
-    dodgeIframesMs: 320,
-    guardDamageReductionPercent: 60,
-    guardStaminaDrainPerSec: 16,
-    hitstopMs: 70,
-    hurtHitstopMs: 110,
-    cameraShakePercent: 105,
-    parryWindowMs: 170,
-    counterMultiplier: 1.55,
-    knockbackScale: 1.1,
-    staminaRegenPerSec: 24,
-    swingStaminaCost: 8,
-    hud: { hearts: true, stamina: true, enemyHpBars: "always" },
-  });
+  project.system.companions = isSouls ? { fromParty: false } : { fromParty: true, gap: 2, formation: "line" };
+  project.system.actionCombat = isSouls
+    ? applyActionRuleset({ enabled: true, allies: false }, "soulslike")
+    : normalizeActionCombatConfig({
+        enabled: true,
+        allies: true,
+        playerIframesMs: 550,
+        swingCooldownMs: 280,
+        dodgeStaminaCost: 20,
+        dodgeIframesMs: 320,
+        guardDamageReductionPercent: 60,
+        guardStaminaDrainPerSec: 16,
+        hitstopMs: 70,
+        hurtHitstopMs: 110,
+        cameraShakePercent: 105,
+        parryWindowMs: 170,
+        counterMultiplier: 1.55,
+        knockbackScale: 1.1,
+        staminaRegenPerSec: 24,
+        swingStaminaCost: 8,
+        hud: { hearts: true, stamina: true, enemyHpBars: "always" },
+      });
 
   while (project.switches.length < 2) {
     const idx = project.switches.length + 1;
@@ -699,20 +705,75 @@ export function createRuinsWardenActionGameProject(): Project {
       enemyAction(DEFAULT_SKILL_ID, 45),
       enemyAction("sk_boss_boneshatter", 85, { kind: "hp", minPercent: 0, maxPercent: 55 }),
     ],
-    actionProfile: {
-      boss: true,
-      bossTitle: "심층 제단의 불멸 골룡",
-      maxPoise: 44,
-      phaseThresholds: [55],
-      knockbackResist: 0.95,
-      aggroRange: 11,
-      moveIntervalMs: 410,
-      attack: { kind: "melee", shape: "arc", windupMs: 560, recoverMs: 460, damage: 18, range: 1, cooldownMs: 1020 },
-      extraAttacks: [
-        { kind: "melee", shape: "circle", windupMs: 680, recoverMs: 520, damage: 22, range: 2, cooldownMs: 1380, hpBelowPercent: 55 },
-        { kind: "projectile", windupMs: 480, recoverMs: 380, damage: 15, range: 8, cooldownMs: 1120, projectileSpeedTilesPerSec: 8 },
-      ],
-    },
+    actionProfile: isSouls
+      ? {
+          boss: true,
+          bossTitle: "심층 제단의 불멸 골룡",
+          maxPoise: 96,
+          phaseThresholds: [60, 28],
+          knockbackResist: 1,
+          aggroRange: 12,
+          moveIntervalMs: 350,
+          attack: {
+            kind: "melee",
+            shape: "arc",
+            windupMs: 520,
+            recoverMs: 480,
+            damage: 38,
+            range: 1,
+            cooldownMs: 920,
+            lungeTiles: 1,
+            turnTrackingRatio: 0.6,
+            comboNextIndex: 1,
+          },
+          extraAttacks: [
+            {
+              kind: "melee",
+              shape: "circle",
+              windupMs: 680,
+              recoverMs: 680,
+              damage: 52,
+              range: 2,
+              cooldownMs: 1320,
+              lungeTiles: 1,
+              delayFeint: true,
+            },
+            {
+              kind: "projectile",
+              windupMs: 400,
+              recoverMs: 460,
+              damage: 42,
+              range: 9,
+              cooldownMs: 1080,
+              projectileSpeedTilesPerSec: 10,
+              healPunish: true,
+            },
+            {
+              kind: "dash",
+              hpBelowPercent: 60,
+              windupMs: 470,
+              recoverMs: 580,
+              damage: 48,
+              range: 4,
+              cooldownMs: 1220,
+              healPunish: true,
+            },
+          ],
+        }
+      : {
+          boss: true,
+          bossTitle: "심층 제단의 불멸 골룡",
+          maxPoise: 44,
+          phaseThresholds: [55],
+          knockbackResist: 0.95,
+          aggroRange: 11,
+          moveIntervalMs: 410,
+          attack: { kind: "melee", shape: "arc", windupMs: 560, recoverMs: 460, damage: 18, range: 1, cooldownMs: 1020 },
+          extraAttacks: [
+            { kind: "melee", shape: "circle", windupMs: 680, recoverMs: 520, damage: 22, range: 2, cooldownMs: 1380, hpBelowPercent: 55 },
+            { kind: "projectile", windupMs: 480, recoverMs: 380, damage: 15, range: 8, cooldownMs: 1120, projectileSpeedTilesPerSec: 8 },
+          ],
+        },
   });
   project.database.enemies.push(campSlime, ruinSentry, ruinCaster, frostWolf, bossAbaddon);
 
@@ -727,6 +788,11 @@ export function createRuinsWardenActionGameProject(): Project {
     clearBannerText: "회랑 제압 완료 — 북쪽 심층 제단 석문이 열렸다!",
   };
   const sanctumMap = buildSanctumBossDungeonMap(baseMap, tileset);
+  sanctumMap.actionArena = {
+    onClearSwitchId: bossDefeatedSwitchId,
+    clearBannerText: "불멸 골룡 아바돈 토벌 — 심층 제단 봉인 해제!",
+    ...(isSouls ? { fogGate: true, bonfire: { x: 9, y: 15 } } : {}),
+  };
 
   // Map 1 이벤트: 대장장이 안내 · 무기 보급 상자(iprop:treasure-chest) · 연습 슬라임 · 북쪽 유적 계단 진입
   campMap.events = [
@@ -1137,8 +1203,9 @@ export function createRuinsWardenActionGameProject(): Project {
   };
   project.startMapId = campMap.id;
   project.startPos = { x: 9, y: 10 };
-  project.system.startActorIds = [lead.id, companion.id];
-  project.session.partyActorIds = [lead.id, companion.id];
+  const activeParty = isSouls ? [lead.id] : [lead.id, companion.id];
+  project.system.startActorIds = activeParty;
+  project.session.partyActorIds = activeParty;
 
   return project;
 }

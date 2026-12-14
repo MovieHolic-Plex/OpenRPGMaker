@@ -262,6 +262,19 @@ export function validateTileset(id: string, value: unknown): void {
       assert(["up", "down", "left", "right", "ice", "stop"].includes(rule as string), `tileset ${id}: slideTiles[${tile}] 규칙 오류`);
     }
   }
+  if (tileset.collisionShapes !== undefined) {
+    const shapes = requireRecord(`tileset ${id}.collisionShapes`, tileset.collisionShapes);
+    const validShapes = new Set([
+      "none", "full", "bottomHalf", "topHalf", "leftHalf", "rightHalf",
+      "wallBase", "pillar", "slopeNE", "slopeNW", "slopeSE", "slopeSW",
+      "q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10", "q11", "q12", "q13", "q14", "q15",
+    ]);
+    for (const [tile, shape] of Object.entries(shapes)) {
+      const index = Number(tile);
+      assert(Number.isInteger(index) && index >= 0 && index < count, `tileset ${id}: collisionShapes 타일 ${tile} 범위 밖`);
+      assert(typeof shape === "string" && validShapes.has(shape), `tileset ${id}: collisionShapes[${tile}] 형상 오류`);
+    }
+  }
   if (tileset.counterTiles !== undefined) {
     // 위 한계는 걸지 않는다 — 공방 칸을 떼었다 붙이는 동안 count 가 잠시 줄 수 있고, 범위 밖 번호는 그냥 안 맞을 뿐이다.
     for (const tile of requireArray(`tileset ${id}.counterTiles`, tileset.counterTiles)) {

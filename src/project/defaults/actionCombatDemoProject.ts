@@ -6,7 +6,7 @@ import {
 import { ACTOR_LEVEL_MAX } from "../actorModel";
 import { createBlankProject } from "./blankProject";
 import { DEFAULT_TILESET_ID } from "./constants";
-import { normalizeActionCombatConfig } from "../actionCombat";
+import { applyActionRuleset, normalizeActionCombatConfig } from "../actionCombat";
 import { normalizeEnemyRecord, normalizeTroopRecord } from "../databaseEnemyTroopRecordModel";
 import type {
   ActionSkillProfile,
@@ -25,7 +25,8 @@ export type ActionShowcaseVariant =
   | "sword-combo"
   | "parry-deflect"
   | "weapon-rig"
-  | "boss-arena";
+  | "boss-arena"
+  | "soulslike-boss";
 
 function phaseTileFromGroup(
   tileset: TilesetDef | undefined,
@@ -199,18 +200,21 @@ function upsertActionSkill(
 export function createActionCombatShowcaseProject(variant: ActionShowcaseVariant = "default"): Project {
   const project = createBlankProject({ tilesetIds: [DEFAULT_TILESET_ID] });
   delete project.system.opening;
-  project.meta.title = "고대 유적의 파수꾼 — Action RPG";
+  const isSouls = variant === "soulslike-boss";
+  project.meta.title = isSouls ? "고대 유적의 파수꾼 — 소울라이크 보스전" : "고대 유적의 파수꾼 — Action RPG";
   project.system.genre = "action-rpg";
-  project.system.actionCombat = normalizeActionCombatConfig({
-    enabled: true,
-    playerIframesMs: 520,
-    swingCooldownMs: 280,
-    dodgeStaminaCost: 22,
-    dodgeIframesMs: 320,
-    guardDamageReductionPercent: 60,
-    guardStaminaDrainPerSec: 16,
-    hud: { hearts: true, stamina: true, enemyHpBars: "always" },
-  });
+  project.system.actionCombat = isSouls
+    ? applyActionRuleset({ enabled: true }, "soulslike")
+    : normalizeActionCombatConfig({
+        enabled: true,
+        playerIframesMs: 520,
+        swingCooldownMs: 280,
+        dodgeStaminaCost: 22,
+        dodgeIframesMs: 320,
+        guardDamageReductionPercent: 60,
+        guardStaminaDrainPerSec: 16,
+        hud: { hearts: true, stamina: true, enemyHpBars: "always" },
+      });
 
   // 5대 무기 아키타입 + 방패 세팅
   upsertWeapon(project, {
@@ -346,22 +350,67 @@ export function createActionCombatShowcaseProject(variant: ActionShowcaseVariant
   const colossus = normalizeEnemyRecord({
     id: "enemy_ruin_colossus",
     name: "고대 유적 거신",
-    stats: { maxHp: 300, maxMp: 40, attack: 24, defense: 6, mind: 18, agility: 12 },
+    stats: { maxHp: isSouls ? 460 : 300, maxMp: 40, attack: isSouls ? 46 : 24, defense: isSouls ? 12 : 6, mind: 18, agility: 12 },
     rewards: { exp: 180, gold: 150, dropRatePercent: 0 },
-    actionProfile: {
-      boss: true,
-      bossTitle: "봉인된 제단의 수호자",
-      maxPoise: 40,
-      phaseThresholds: [55],
-      knockbackResist: 1,
-      aggroRange: 10,
-      moveIntervalMs: 400,
-      attack: { kind: "melee", shape: "arc", windupMs: 560, recoverMs: 460, damage: 20, range: 1, cooldownMs: 980 },
-      extraAttacks: [
-        { kind: "melee", shape: "circle", windupMs: 650, recoverMs: 480, damage: 24, range: 2, cooldownMs: 1200, hpBelowPercent: 55 },
-        { kind: "projectile", windupMs: 460, recoverMs: 360, damage: 16, range: 8, cooldownMs: 1050, projectileSpeedTilesPerSec: 8 },
-      ],
-    },
+    actionProfile: isSouls
+      ? {
+          boss: true,
+          bossTitle: "심연의 서약 수호자",
+          maxPoise: 108,
+          phaseThresholds: [60, 28],
+          knockbackResist: 1,
+          aggroRange: 11,
+          moveIntervalMs: 360,
+          attack: {
+            kind: "melee",
+            shape: "arc",
+            windupMs: 520,
+            recoverMs: 420,
+            damage: 44,
+            range: 1,
+            cooldownMs: 880,
+            lungeTiles: 1,
+            turnTrackingRatio: 0.6,
+            comboNextIndex: 1,
+          },
+          extraAttacks: [
+            {
+              kind: "melee",
+              shape: "circle",
+              windupMs: 680,
+              recoverMs: 600,
+              damage: 58,
+              range: 2,
+              cooldownMs: 1250,
+              lungeTiles: 1,
+              delayFeint: true,
+            },
+            {
+              kind: "projectile",
+              windupMs: 380,
+              recoverMs: 400,
+              damage: 48,
+              range: 9,
+              cooldownMs: 1020,
+              projectileSpeedTilesPerSec: 10,
+              healPunish: true,
+            },
+          ],
+        }
+      : {
+          boss: true,
+          bossTitle: "봉인된 제단의 수호자",
+          maxPoise: 40,
+          phaseThresholds: [55],
+          knockbackResist: 1,
+          aggroRange: 10,
+          moveIntervalMs: 400,
+          attack: { kind: "melee", shape: "arc", windupMs: 560, recoverMs: 460, damage: 20, range: 1, cooldownMs: 980 },
+          extraAttacks: [
+            { kind: "melee", shape: "circle", windupMs: 650, recoverMs: 480, damage: 24, range: 2, cooldownMs: 1200, hpBelowPercent: 55 },
+            { kind: "projectile", windupMs: 460, recoverMs: 360, damage: 16, range: 8, cooldownMs: 1050, projectileSpeedTilesPerSec: 8 },
+          ],
+        },
   });
 
   project.database.enemies.push(sentry, caster, colossus);
@@ -371,7 +420,8 @@ export function createActionCombatShowcaseProject(variant: ActionShowcaseVariant
   );
 
   const map = project.maps[project.startMapId]!;
-  map.name = variant === "boss-arena" ? "거신의 제단" : "고대 유적 광장";
+  const isBossArena = variant === "boss-arena" || isSouls;
+  map.name = isBossArena ? "거신의 제단" : "고대 유적 광장";
   map.actionCombat = true;
   map.encounterRate = 0;
   map.safeZones = [];
@@ -381,12 +431,13 @@ export function createActionCombatShowcaseProject(variant: ActionShowcaseVariant
   const clearSwitchId = project.switches[0]?.id ?? "sw_0001";
   map.actionArena = {
     onClearSwitchId: clearSwitchId,
-    clearBannerText: variant === "boss-arena" ? "고대 유적 거신 토벌 — 제단 봉인 해제!" : "유적 전초기지 제압 완료!",
+    clearBannerText: isBossArena ? "고대 유적 거신 토벌 — 제단 봉인 해제!" : "유적 전초기지 제압 완료!",
+    ...(isSouls ? { fogGate: true, bonfire: { x: 4, y: 7 } } : {}),
   };
 
   project.startPos = { x: 6, y: 7 };
 
-  if (variant === "boss-arena") {
+  if (isBossArena) {
     map.fieldSpawns = [];
     map.events = [
       {

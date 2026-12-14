@@ -8,6 +8,7 @@ import {
   setMapCloudShadows, setMapClimate, setMapSunlight, setMapTransit,
 } from "@/editor/actions";
 import { FIELD_COMMAND_PRESET_LABELS, isFieldCommandMapMode, isFieldCommandPreset } from "@/project/fieldCommandCombat";
+import { REALTIME_ACTION_STUDIO_ENABLED } from "../../../electron/shared/realtimeAction";
 import { mapRoadBands, planMapTransit } from "@/editor/tools/transitTools";
 import { normalizeMapTransit, transitVehicle, type MapTransitRoute } from "@/project/mapTransit";
 import { appendGroupedTilesetOptions } from "@/editor/tilesetSelectOptions";
@@ -2080,12 +2081,43 @@ function renderSpawnsTab(host: HTMLElement, map: import("@/project/types").GameM
     }, { scope: "map", mapId: map.id });
     rerender(host);
   });
-  section.append(
-    el("label", {
-      class: "map-encounter-heading",
-      children: [actionToggleInput, el("span", { text: " 이 맵에서 실시간 2D 액션 전투 사용" })],
-    }),
-  );
+  const moveModeSelect = el("select", {
+    dataset: { testid: "map-props-movement-mode" },
+    children: [
+      el("option", { attrs: { value: "inherit" }, text: "프로젝트·전투 규칙 상속 (기본)" }),
+      el("option", { attrs: { value: "grid" }, text: "고전 타일 격자 이동 (16px 스텝 강제)" }),
+      el("option", { attrs: { value: "pixel" }, text: "서브타일 자유 이동 (1px 연속·모서리 활주)" }),
+    ],
+  }) as HTMLSelectElement;
+  moveModeSelect.value = map.movementMode ?? "inherit";
+  moveModeSelect.addEventListener("change", () => {
+    const val = moveModeSelect.value;
+    store.update((draft) => {
+      const target = draft.maps[map.id];
+      if (!target) return;
+      if (val === "grid" || val === "pixel") target.movementMode = val;
+      else delete target.movementMode;
+    }, { scope: "map", mapId: map.id });
+  });
+
+  if (REALTIME_ACTION_STUDIO_ENABLED || map.actionCombat === true) {
+    section.append(
+      el("label", {
+        class: "map-encounter-heading",
+        children: [actionToggleInput, el("span", { text: " 이 맵에서 실시간 2D 액션 전투 사용" })],
+      }),
+    );
+  }
+  if (REALTIME_ACTION_STUDIO_ENABLED || map.movementMode !== undefined) {
+    section.append(
+      el("div", {
+        class: "map-props-field-stack",
+        children: [
+          el("label", { children: [el("span", { text: "이 맵의 이동 물리 모드" }), moveModeSelect] }),
+        ],
+      }),
+    );
+  }
 
   if (map.actionCombat === true) {
     const clearSwInput = el("input", {

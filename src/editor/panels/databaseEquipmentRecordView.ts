@@ -20,6 +20,7 @@ import { actorDerivedStats } from "@/battle/battleBattlers";
 import { normalizeActorRecord } from "@/project/actorModel";
 import { isActionWeaponArchetype, type ActionWeaponArchetype } from "@/battle/action/weaponArchetypes";
 import { DEFAULT_SWING_COOLDOWN_MS, DEFAULT_SWING_RANGE } from "@/project/actionCombat";
+import { REALTIME_ACTION_STUDIO_ENABLED } from "../../../electron/shared/realtimeAction";
 import {
   canEquip,
   effectiveActorEquipment,
@@ -993,7 +994,7 @@ function actionWeaponFields(record: EquipmentRecord): HTMLElement[] {
     });
   };
   return [
-    el("div", {
+    ...(REALTIME_ACTION_STUDIO_ENABLED ? [el("div", {
       class: "db-cs-db-jump-banner",
       children: [
         el("div", {
@@ -1017,7 +1018,7 @@ function actionWeaponFields(record: EquipmentRecord): HTMLElement[] {
           },
         }),
       ],
-    }),
+    })] : []),
     selectField(
       "무기 모션 유형 (비우면 무기 이름·분류로 자동 판별)",
       "db-field-equipment-action-weapon-archetype",

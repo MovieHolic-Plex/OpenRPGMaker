@@ -4,15 +4,23 @@
 
 import { isEnemyAttackShape } from "@/battle/action/areaPattern";
 import { normalizePhaseThresholds } from "@/battle/action/bossPhase";
+import {
+  DEFAULT_ESTUS_DRINK_MS,
+  DEFAULT_ESTUS_HEAL_PERCENT,
+  DEFAULT_ESTUS_MAX_CHARGES,
+  SOULSLIKE_STAMINA_REGEN_DELAY_MS,
+} from "@/battle/action/commitment";
 import { MAX_ENEMY_KIT_EXTRA_ATTACKS } from "@/battle/action/enemyKit";
-import { GUARD_MAX_DAMAGE_REDUCTION_PERCENT } from "@/battle/action/guard";
+import { DEFAULT_GUARD_STABILITY, GUARD_MAX_DAMAGE_REDUCTION_PERCENT } from "@/battle/action/guard";
 import { isActionWeaponArchetype } from "@/battle/action/weaponArchetypes";
 import { normalizeChargeTiers } from "@/battle/battleInputSequence";
 
 import type {
   ActionCombatHudConfig,
+  ActionCombatRuleset,
   ActionFeelPresetId,
   ActionSkillProfile,
+  ActionTelegraphStyle,
   ActionWeaponProfile,
   EnemyActionAttack,
   EnemyActionProfile,
@@ -27,6 +35,8 @@ export const DEFAULT_SWING_COOLDOWN_MS = 350;
 export const DEFAULT_SWING_RANGE = 1;
 export const DEFAULT_DODGE_STAMINA_COST = 25;
 export const DEFAULT_DODGE_IFRAMES_MS = 300;
+export const DEFAULT_SOULSLIKE_DODGE_IFRAMES_MS = 220;
+export const DEFAULT_SOULSLIKE_DODGE_RECOVERY_MS = 190;
 export const DEFAULT_GUARD_DAMAGE_REDUCTION_PERCENT = 50;
 export const DEFAULT_GUARD_STAMINA_DRAIN_PER_SEC = 20;
 export const DEFAULT_HITSTOP_MS = 70;
@@ -37,6 +47,63 @@ export const DEFAULT_COUNTER_MULTIPLIER = 1.35;
 export const DEFAULT_KNOCKBACK_SCALE = 1;
 export const DEFAULT_STAMINA_REGEN_PER_SEC = 20;
 export const DEFAULT_SWING_STAMINA_COST = 10;
+
+export function isActionCombatRuleset(value: unknown): value is ActionCombatRuleset {
+  return value === "arcade" || value === "soulslike";
+}
+
+export function isActionTelegraphStyle(value: unknown): value is ActionTelegraphStyle {
+  return value === "floor" || value === "spriteTell";
+}
+
+export function applyActionRuleset(
+  base: Partial<SystemActionCombat> | undefined,
+  ruleset: ActionCombatRuleset,
+): SystemActionCombat {
+  if (ruleset === "soulslike") {
+    return normalizeActionCombatConfig({
+      ...(base ?? {}),
+      enabled: true,
+      ruleset: "soulslike",
+      feelPreset: "heavy",
+      playerIframesMs: 420,
+      swingCooldownMs: 420,
+      dodgeIframesMs: DEFAULT_SOULSLIKE_DODGE_IFRAMES_MS,
+      dodgeRecoveryMs: DEFAULT_SOULSLIKE_DODGE_RECOVERY_MS,
+      dodgeStaminaCost: 26,
+      staminaRegenDelayMs: SOULSLIKE_STAMINA_REGEN_DELAY_MS,
+      staminaRegenPerSec: 22,
+      swingStaminaCost: 16,
+      guardDamageReductionPercent: 80,
+      guardStaminaDrainPerSec: 10,
+      guardStability: DEFAULT_GUARD_STABILITY,
+      parryWindowMs: 130,
+      counterMultiplier: 1.9,
+      hitstopMs: 95,
+      hurtHitstopMs: 135,
+      cameraShakePercent: 130,
+      estusMaxCharges: DEFAULT_ESTUS_MAX_CHARGES,
+      estusHealPercent: DEFAULT_ESTUS_HEAL_PERCENT,
+      estusDrinkMs: DEFAULT_ESTUS_DRINK_MS,
+      noCombatPause: true,
+      telegraphStyle: "spriteTell",
+      bonfireRespawn: true,
+      hud: { ...(base?.hud ?? {}), hearts: true, stamina: true, enemyHpBars: base?.hud?.enemyHpBars ?? "damaged" },
+    })!;
+  }
+  const copy: Partial<SystemActionCombat> = { ...(base ?? {}), enabled: true };
+  delete copy.ruleset;
+  delete copy.dodgeRecoveryMs;
+  delete copy.staminaRegenDelayMs;
+  delete copy.guardStability;
+  delete copy.estusMaxCharges;
+  delete copy.estusHealPercent;
+  delete copy.estusDrinkMs;
+  delete copy.noCombatPause;
+  delete copy.telegraphStyle;
+  delete copy.bonfireRespawn;
+  return applyActionFeelPreset(copy, "standard");
+}
 
 export interface ActionFeelPresetValues {
   readonly label: string;
@@ -167,6 +234,7 @@ export function detectActionFeelPreset(cfg: ResolvedActionCombatConfig, explicit
 }
 
 export interface ResolvedActionCombatConfig {
+  readonly ruleset: ActionCombatRuleset;
   readonly feelPreset: ActionFeelPresetId;
   readonly playerIframesMs: number;
   readonly swingCooldownMs: number;
@@ -179,6 +247,15 @@ export interface ResolvedActionCombatConfig {
   readonly staminaEnabled: boolean;
   readonly dodgeStaminaCost: number;
   readonly dodgeIframesMs: number;
+  readonly dodgeRecoveryMs: number;
+  readonly staminaRegenDelayMs: number;
+  readonly guardStability: number;
+  readonly estusMaxCharges: number;
+  readonly estusHealPercent: number;
+  readonly estusDrinkMs: number;
+  readonly noCombatPause: boolean;
+  readonly telegraphStyle: ActionTelegraphStyle;
+  readonly bonfireRespawn: boolean;
   /** 가드 중 피해 감소율(%). 0..90. */
   readonly guardDamageReductionPercent: number;
   /** 가드 유지 초당 스태미나 소모. */
@@ -193,6 +270,7 @@ export interface ResolvedActionCombatConfig {
   readonly swingStaminaCost: number;
   readonly enemyHpBars: "always" | "damaged" | "never";
   readonly fourWayMovement: boolean;
+  readonly subtileMovement: boolean;
 }
 
 function clampInt(value: unknown, min: number, max: number, fallback: number): number {
@@ -225,15 +303,26 @@ export function normalizeActionCombatConfig(config: Partial<SystemActionCombat> 
   if (!config || typeof config !== "object") return undefined;
   const hud = normalizeActionCombatHud(config.hud);
   const out: SystemActionCombat = { enabled: config.enabled === true };
+  if (isActionCombatRuleset(config.ruleset) && config.ruleset !== "arcade") out.ruleset = config.ruleset;
   if (isActionFeelPresetId(config.feelPreset) && config.feelPreset !== "standard") out.feelPreset = config.feelPreset;
   if (config.playerIframesMs !== undefined) out.playerIframesMs = clampInt(config.playerIframesMs, 0, 10000, DEFAULT_PLAYER_IFRAMES_MS);
   if (config.swingCooldownMs !== undefined) out.swingCooldownMs = clampInt(config.swingCooldownMs, 50, 5000, DEFAULT_SWING_COOLDOWN_MS);
   if (config.swingDamageBonus !== undefined) out.swingDamageBonus = clampInt(config.swingDamageBonus, 0, 9999, 0);
   // 에디터에서 켤 수 있는 토글이므로 정규화가 값을 삼키면 안 된다(기본 false 는 저장하지 않는다).
   if (config.fourWayMovement === true) out.fourWayMovement = true;
+  if (config.subtileMovement === false) out.subtileMovement = false;
   if (config.allies === true) out.allies = true;
   if (config.dodgeStaminaCost !== undefined) out.dodgeStaminaCost = clampInt(config.dodgeStaminaCost, 0, 100, DEFAULT_DODGE_STAMINA_COST);
   if (config.dodgeIframesMs !== undefined) out.dodgeIframesMs = clampInt(config.dodgeIframesMs, 0, 3000, DEFAULT_DODGE_IFRAMES_MS);
+  if (config.dodgeRecoveryMs !== undefined) out.dodgeRecoveryMs = clampInt(config.dodgeRecoveryMs, 0, 1500, 0);
+  if (config.staminaRegenDelayMs !== undefined) out.staminaRegenDelayMs = clampInt(config.staminaRegenDelayMs, 0, 3000, 0);
+  if (config.guardStability !== undefined) out.guardStability = clampInt(config.guardStability, 0, 85, DEFAULT_GUARD_STABILITY);
+  if (config.estusMaxCharges !== undefined) out.estusMaxCharges = clampInt(config.estusMaxCharges, 0, 15, 0);
+  if (config.estusHealPercent !== undefined) out.estusHealPercent = clampInt(config.estusHealPercent, 10, 100, DEFAULT_ESTUS_HEAL_PERCENT);
+  if (config.estusDrinkMs !== undefined) out.estusDrinkMs = clampInt(config.estusDrinkMs, 200, 2500, DEFAULT_ESTUS_DRINK_MS);
+  if (config.noCombatPause !== undefined) out.noCombatPause = config.noCombatPause === true;
+  if (isActionTelegraphStyle(config.telegraphStyle) && config.telegraphStyle !== "floor") out.telegraphStyle = config.telegraphStyle;
+  if (config.bonfireRespawn !== undefined) out.bonfireRespawn = config.bonfireRespawn === true;
   if (config.guardDamageReductionPercent !== undefined) {
     out.guardDamageReductionPercent = clampInt(config.guardDamageReductionPercent, 0, GUARD_MAX_DAMAGE_REDUCTION_PERCENT, DEFAULT_GUARD_DAMAGE_REDUCTION_PERCENT);
   }
@@ -266,6 +355,10 @@ export function normalizeActionWeaponProfile(profile: Partial<ActionWeaponProfil
   if (profile.knockbackScale !== undefined) out.knockbackScale = clampFloat(profile.knockbackScale, 0, 2.5, 1);
   if (profile.poiseDamage !== undefined) out.poiseDamage = clampInt(profile.poiseDamage, 1, 200, 12);
   if (profile.visualScale !== undefined) out.visualScale = clampFloat(profile.visualScale, 0.5, 2, 1);
+  if (profile.startupMs !== undefined) out.startupMs = clampInt(profile.startupMs, 30, 1500, 165);
+  if (profile.activeMs !== undefined) out.activeMs = clampInt(profile.activeMs, 30, 800, 85);
+  if (profile.recoveryMs !== undefined) out.recoveryMs = clampInt(profile.recoveryMs, 40, 2000, 230);
+  if (profile.shieldStability !== undefined) out.shieldStability = clampInt(profile.shieldStability, 0, 85, DEFAULT_GUARD_STABILITY);
   return Object.keys(out).length > 0 ? out : undefined;
 }
 
@@ -307,6 +400,17 @@ export function normalizeEnemyActionAttack(attack: Partial<EnemyActionAttack> | 
   if (attack.projectileSpeedTilesPerSec !== undefined) {
     out.projectileSpeedTilesPerSec = clampInt(attack.projectileSpeedTilesPerSec, 1, 30, DEFAULT_PROJECTILE_SPEED_TILES_PER_SEC);
   }
+  if (attack.comboNextIndex !== undefined) {
+    const cIdx = clampInt(attack.comboNextIndex, -1, MAX_ENEMY_KIT_EXTRA_ATTACKS, -1);
+    if (cIdx >= 0) out.comboNextIndex = cIdx;
+  }
+  if (attack.turnTrackingRatio !== undefined) out.turnTrackingRatio = clampFloat(attack.turnTrackingRatio, 0, 0.85, 0.55);
+  if (attack.lungeTiles !== undefined) {
+    const lunge = clampInt(attack.lungeTiles, 0, 4, 0);
+    if (lunge > 0) out.lungeTiles = lunge;
+  }
+  if (attack.healPunish === true) out.healPunish = true;
+  if (attack.delayFeint === true) out.delayFeint = true;
   return out;
 }
 
@@ -346,29 +450,47 @@ export function isActionCombatMap(project: Project, map: GameMap | undefined | n
 
 export function resolveActionCombatConfig(project: Project): ResolvedActionCombatConfig {
   const raw = project.system.actionCombat;
+  const ruleset: ActionCombatRuleset = raw?.ruleset === "soulslike" ? "soulslike" : "arcade";
+  const isSouls = ruleset === "soulslike";
   const base: Omit<ResolvedActionCombatConfig, "feelPreset"> = {
-    playerIframesMs: clampInt(raw?.playerIframesMs, 0, 10000, DEFAULT_PLAYER_IFRAMES_MS),
-    swingCooldownMs: clampInt(raw?.swingCooldownMs, 50, 5000, DEFAULT_SWING_COOLDOWN_MS),
+    ruleset,
+    playerIframesMs: clampInt(raw?.playerIframesMs, 0, 10000, isSouls ? 420 : DEFAULT_PLAYER_IFRAMES_MS),
+    swingCooldownMs: clampInt(raw?.swingCooldownMs, 50, 5000, isSouls ? 420 : DEFAULT_SWING_COOLDOWN_MS),
     swingDamageBonus: clampInt(raw?.swingDamageBonus, 0, 9999, 0),
     swingRange: DEFAULT_SWING_RANGE,
     hearts: raw?.hud?.hearts !== false,
-    // hud.stamina 는 표시 토글일 뿐이다. 소모/회피 규칙은 액션 맵에서 항상 돈다.
-    stamina: raw?.hud?.stamina === true,
+    // hud.stamina 는 표시 토글일 뿐이다. 소울라이크에서는 생략 시에도 스태미나 게이지를 기본 표시한다.
+    stamina: isSouls ? raw?.hud?.stamina !== false : raw?.hud?.stamina === true,
     staminaEnabled: true,
-    dodgeStaminaCost: clampInt(raw?.dodgeStaminaCost, 0, 100, DEFAULT_DODGE_STAMINA_COST),
-    dodgeIframesMs: clampInt(raw?.dodgeIframesMs, 0, 3000, DEFAULT_DODGE_IFRAMES_MS),
-    guardDamageReductionPercent: clampInt(raw?.guardDamageReductionPercent, 0, GUARD_MAX_DAMAGE_REDUCTION_PERCENT, DEFAULT_GUARD_DAMAGE_REDUCTION_PERCENT),
-    guardStaminaDrainPerSec: clampInt(raw?.guardStaminaDrainPerSec, 0, 100, DEFAULT_GUARD_STAMINA_DRAIN_PER_SEC),
-    hitstopMs: clampInt(raw?.hitstopMs, 0, 250, DEFAULT_HITSTOP_MS),
-    hurtHitstopMs: clampInt(raw?.hurtHitstopMs, 0, 300, DEFAULT_HURT_HITSTOP_MS),
-    cameraShakePercent: clampInt(raw?.cameraShakePercent, 0, 300, DEFAULT_CAMERA_SHAKE_PERCENT),
-    parryWindowMs: clampInt(raw?.parryWindowMs, 40, 500, DEFAULT_PARRY_WINDOW_MS),
-    counterMultiplier: clampFloat(raw?.counterMultiplier, 1, 4, DEFAULT_COUNTER_MULTIPLIER),
+    dodgeStaminaCost: clampInt(raw?.dodgeStaminaCost, 0, 100, isSouls ? 26 : DEFAULT_DODGE_STAMINA_COST),
+    dodgeIframesMs: clampInt(raw?.dodgeIframesMs, 0, 3000, isSouls ? DEFAULT_SOULSLIKE_DODGE_IFRAMES_MS : DEFAULT_DODGE_IFRAMES_MS),
+    dodgeRecoveryMs: clampInt(raw?.dodgeRecoveryMs, 0, 1500, isSouls ? DEFAULT_SOULSLIKE_DODGE_RECOVERY_MS : 0),
+    staminaRegenDelayMs: clampInt(raw?.staminaRegenDelayMs, 0, 3000, isSouls ? SOULSLIKE_STAMINA_REGEN_DELAY_MS : 0),
+    guardStability: clampInt(raw?.guardStability, 0, 85, DEFAULT_GUARD_STABILITY),
+    estusMaxCharges: clampInt(raw?.estusMaxCharges, 0, 15, isSouls ? DEFAULT_ESTUS_MAX_CHARGES : 0),
+    estusHealPercent: clampInt(raw?.estusHealPercent, 10, 100, DEFAULT_ESTUS_HEAL_PERCENT),
+    estusDrinkMs: clampInt(raw?.estusDrinkMs, 200, 2500, DEFAULT_ESTUS_DRINK_MS),
+    noCombatPause: raw?.noCombatPause !== undefined ? raw.noCombatPause === true : isSouls,
+    telegraphStyle: isActionTelegraphStyle(raw?.telegraphStyle) ? raw.telegraphStyle : (isSouls ? "spriteTell" : "floor"),
+    bonfireRespawn: raw?.bonfireRespawn !== undefined ? raw.bonfireRespawn === true : isSouls,
+    guardDamageReductionPercent: clampInt(
+      raw?.guardDamageReductionPercent,
+      0,
+      GUARD_MAX_DAMAGE_REDUCTION_PERCENT,
+      isSouls ? 80 : DEFAULT_GUARD_DAMAGE_REDUCTION_PERCENT,
+    ),
+    guardStaminaDrainPerSec: clampInt(raw?.guardStaminaDrainPerSec, 0, 100, isSouls ? 10 : DEFAULT_GUARD_STAMINA_DRAIN_PER_SEC),
+    hitstopMs: clampInt(raw?.hitstopMs, 0, 250, isSouls ? 95 : DEFAULT_HITSTOP_MS),
+    hurtHitstopMs: clampInt(raw?.hurtHitstopMs, 0, 300, isSouls ? 135 : DEFAULT_HURT_HITSTOP_MS),
+    cameraShakePercent: clampInt(raw?.cameraShakePercent, 0, 300, isSouls ? 130 : DEFAULT_CAMERA_SHAKE_PERCENT),
+    parryWindowMs: clampInt(raw?.parryWindowMs, 40, 500, isSouls ? 130 : DEFAULT_PARRY_WINDOW_MS),
+    counterMultiplier: clampFloat(raw?.counterMultiplier, 1, 4, isSouls ? 1.9 : DEFAULT_COUNTER_MULTIPLIER),
     knockbackScale: clampFloat(raw?.knockbackScale, 0, 2.5, DEFAULT_KNOCKBACK_SCALE),
-    staminaRegenPerSec: clampInt(raw?.staminaRegenPerSec, 1, 100, DEFAULT_STAMINA_REGEN_PER_SEC),
-    swingStaminaCost: clampInt(raw?.swingStaminaCost, 0, 50, DEFAULT_SWING_STAMINA_COST),
+    staminaRegenPerSec: clampInt(raw?.staminaRegenPerSec, 1, 100, isSouls ? 22 : DEFAULT_STAMINA_REGEN_PER_SEC),
+    swingStaminaCost: clampInt(raw?.swingStaminaCost, 0, 50, isSouls ? 16 : DEFAULT_SWING_STAMINA_COST),
     enemyHpBars: raw?.hud?.enemyHpBars ?? "damaged",
     fourWayMovement: raw?.fourWayMovement === true,
+    subtileMovement: raw?.fourWayMovement === true ? false : raw?.subtileMovement !== false,
   };
   return {
     ...base,

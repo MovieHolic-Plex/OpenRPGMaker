@@ -176,6 +176,9 @@ export function validateSystem(value: unknown): void {
   }
   if (system.shinyRate !== undefined) requireNumber("system.shinyRate", system.shinyRate);
   if (system.pointerMovement !== undefined) requireBoolean("system.pointerMovement", system.pointerMovement);
+  if (system.movementMode !== undefined) {
+    assert(system.movementMode === "grid" || system.movementMode === "pixel", "system.movementMode 는 grid | pixel");
+  }
   if (system.touchControls !== undefined) {
     const touchControls = requireRecord("system.touchControls", system.touchControls);
     requireOnlyFields("system.touchControls", touchControls, ["tapToMove", "stick", "haptics", "runButton"]);

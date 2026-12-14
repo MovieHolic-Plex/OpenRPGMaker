@@ -262,6 +262,17 @@ export function isGuardKey(key: string): boolean {
   return getKeysForAction("guard").includes(normalizeKey(key));
 }
 
+// 전용 순간 회피(액션 전투 한정). Shift 홀드는 순수 질주에 배정하고, 회피는 가드(C)·교대(V) 옆의 B 또는 Ctrl 로 분리한다.
+export function isDodgeKey(key: string): boolean {
+  const normalized = normalizeKey(key);
+  return normalized === "b" || normalized === "control";
+}
+
+// 소울라이크 실시간 에스트 플라스크 음용 키(액션 전투 한정). 이동(WASD)·확인(Z/Space/E)·가드(C)·회피(B)·교대(V)·스킬(Q/R)과 겹치지 않는다.
+export function isEstusFlaskKey(key: string): boolean {
+  return normalizeKey(key) === "h";
+}
+
 // 액션 전투에서 스윙으로 라우팅되는 키. 확인 키 전체를 공격으로 받는다 —
 // Space 만 공격이고 Z 는 조사로 남던 반쪽 라우팅이 결함이었다.
 export function isAttackKey(key: string): boolean {

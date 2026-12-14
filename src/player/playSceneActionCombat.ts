@@ -1,6 +1,5 @@
 import { terrainHeight, terrainBlocksProjectile, terrainLineOfSight, terrainVisionRange } from "@/project/terrainGameplay";
 import { mapTileSize } from "@/project/tileGeometry";
-import { playerCharacterScale } from "@/player/playerCharacterScale";
 import { runtimeMapWorldScale } from "@/player/runtimeViewScale";
 import { canPayActionSkill } from "@/battle/action/skillEffects";
 import { actionFieldSlow } from "./actionFieldSlow";
@@ -27,8 +26,10 @@ import {
   applyBossPoiseDamage,
   BOSS_BREAK_DAMAGE_MULTIPLIER,
   BOSS_BREAK_DURATION_MS,
+  BOSS_RIPOSTE_DAMAGE_MULTIPLIER,
   bossTempoScale,
   checkBossPhaseTransition,
+  consumeBossRiposte,
   createBossRuntimeState,
   POISE_DAMAGE_FINISHER,
   POISE_DAMAGE_HEAVY,
@@ -37,9 +38,35 @@ import {
   POISE_DAMAGE_SKILL,
   tickBossRuntimeState,
 } from "@/battle/action/bossPhase";
+import {
+  armStaminaRegenDelay,
+  createEstusFlaskState,
+  createSwingCommitmentState,
+  currentCommitmentStatus,
+  interruptCommitmentOnHit,
+  interruptEstusDrink,
+  resetSwingCommitment,
+  resolveWeaponCommitmentFrames,
+  startSwingCommitment,
+  tickEstusDrink,
+  tickStaminaRegen,
+  tickSwingCommitment,
+  tryRollCancelCommitment,
+  tryStartEstusDrink,
+} from "@/battle/action/commitment";
 import { resolveKnockback } from "@/battle/action/knockback";
 import { resolveDodgeStep } from "@/battle/action/dodge";
-import { guardedDamage, resolveGuardStep } from "@/battle/action/guard";
+import {
+  footHalfExtents,
+  SUBTILE_PILLAR_OFFSET_Y,
+  SUBTILE_PILLAR_RADIUS,
+} from "@/battle/action/subtilePhysics";
+import { readSceneSubtilePosition, triggerSceneSubtileDodgeRoll } from "@/player/subtileState";
+import { reliefLiftPx, spriteReliefLiftPx } from "@/player/playSceneRelief";
+import { resolvePlayerBody } from "@/project/playerFootprint";
+import { reliefAllowsStep } from "@/project/relief/walk";
+import { resolveCellCollisionShape } from "@/project/tilesetSubCollision";
+import { GUARD_BREAK_DAMAGE_MULTIPLIER, guardedDamage, resolveGuardImpact, resolveGuardStep } from "@/battle/action/guard";
 import {
   advanceGuardHoldWindow,
   BACKSTAB_DAMAGE_MULTIPLIER,
@@ -130,7 +157,22 @@ import {
   syncDetachedIdleWeapon,
 } from "@/player/actionWeaponRig";
 import { doorWalkInActive } from "@/player/playSceneDoorEntry";
-import { hasLeadActor1PoseSheets, restorePlayerBasePose, syncPlayerAutoPose } from "@/player/playerAutoPose";
+import { placePlayerOnCurrentMap } from "@/player/playSceneMapCommands";
+import {
+  collectArenaExitTiles,
+  dropBloodstainOnDeath,
+  ensureInitialBonfireForScene,
+  getSoulslikeSessionState,
+  recordSoulslikeBonfire,
+  tryReclaimBloodstain,
+} from "@/player/soulslikeLoop";
+import { restorePlayerBasePose, syncPlayerAutoPose } from "@/player/playerAutoPose";
+import {
+  resetCharacterLocomotion,
+  syncCharacterLocomotion,
+  triggerCharacterHurtJolt,
+  triggerCharacterSwingPulse,
+} from "@/player/characterLocomotion";
 import type { ActionCombatObservation, ActionCombatOutcome } from "@/testing/actionCombatProof";
 
 const combatObservers = new WeakMap<PlaySceneContext, Set<(entry: ActionCombatObservation) => void>>();
@@ -201,6 +243,80 @@ export function isActionCombatSceneActive(scene: PlaySceneContext): boolean {
   return scene.actionCombatState !== null;
 }
 
+export function isActionPlayerMovementLocked(scene: PlaySceneContext): boolean {
+  const state = scene.actionCombatState;
+  if (!state) return false;
+  if ((state.bonfireRespawnTimerMs ?? 0) > 0) return true;
+  if (state.guardBreakMs > 0) return true;
+  if (state.estus.drinkingRemainingMs > 0) return true;
+  return currentCommitmentStatus(state.commitment).movementLocked;
+}
+
+export function canAimDuringActionStartup(scene: PlaySceneContext): boolean {
+  const state = scene.actionCombatState;
+  if (!state || state.guardBreakMs > 0 || state.estus.drinkingRemainingMs > 0) return false;
+  const c = state.commitment;
+  return c.phase === "startup" && c.frames !== null && c.phaseElapsedMs <= c.frames.startupMs * 0.45;
+}
+
+export function canRollCancelActionCommitment(scene: PlaySceneContext): boolean {
+  const state = scene.actionCombatState;
+  if (!state) return false;
+  if ((state.bonfireRespawnTimerMs ?? 0) > 0 || state.guardBreakMs > 0 || state.estus.drinkingRemainingMs > 0) return false;
+  if (state.dodgeIframesMs > 0 || state.dodgeRecoveryMs > 0) return false;
+  return tryRollCancelCommitment(state.commitment);
+}
+
+/** 소울라이크 noCombatPause: 적대 액션 적이 교전 중일 때 ESC 상태 메뉴를 열어도 전투 시간이 흐른다. */
+export function shouldKeepActionCombatLiveDuringMenu(scene: PlaySceneContext): boolean {
+  const state = scene.actionCombatState;
+  if (!state || !state.config.noCombatPause || scene.running) return false;
+  const canvas = scene.game?.canvas;
+  const root = canvas?.parentElement?.closest(".play-stage") ?? canvas?.ownerDocument;
+  if (!root || root.querySelector("[data-testid='game-over-screen'], [data-testid='ending-screen']")) return false;
+  if (!root.querySelector("[data-testid='main-menu']")) return false;
+  for (const enemy of state.enemies.values()) {
+    if (enemy.hp > 0 && !enemy.dying && (enemy.targetId === PLAYER_COMBATANT_ID || enemy.mode !== "combat")) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/** 화톳불(축복) 휴식: 파티 전원 완전 회복 + 에스트 충전 + 리스폰 좌표 갱신 + 일반 적 부활. */
+export function restAtActionBonfire(scene: PlaySceneContext, label?: string): void {
+  const project = store.getCurrent();
+  for (const actorId of scene.session.partyActorIds) {
+    syncActorVitals(project, scene.session.actorVitals, actorId);
+    const v = scene.session.actorVitals[actorId];
+    if (v) {
+      v.hp = v.maxHp;
+      v.mp = v.maxMp;
+    }
+    if (scene.session.actorStateIds?.[actorId]) {
+      scene.session.actorStateIds[actorId] = scene.session.actorStateIds[actorId]!.filter((s) => s !== "state_death");
+    }
+  }
+  const cfg = scene.actionCombatState?.config ?? resolveActionCombatConfig(project);
+  recordSoulslikeBonfire(
+    scene.session,
+    { mapId: scene.map.id, x: scene.tileX, y: scene.tileY, facing: scene.facing, label },
+    cfg.estusMaxCharges,
+  );
+  const state = scene.actionCombatState;
+  if (state) {
+    state.stamina = ACTION_STAMINA_MAX;
+    state.staminaRegenDelayMs = 0;
+    state.guardBreakMs = 0;
+    state.estus.maxCharges = cfg.estusMaxCharges;
+    state.estus.charges = cfg.estusMaxCharges;
+    state.estus.drinkingRemainingMs = 0;
+    state.arenaBannerText = label ? `${label} — 화톳불 휴식 · 에스트 충전 완료` : "화톳불 휴식 · 에스트 플라스크 충전 완료";
+    state.arenaBannerMs = 2400;
+    state.lastHudSignature = "";
+  }
+}
+
 export function initializeActionCombatForScene(scene: PlaySceneContext): void {
   destroyActionCombatVisuals(scene);
   const project = store.getCurrent();
@@ -210,6 +326,17 @@ export function initializeActionCombatForScene(scene: PlaySceneContext): void {
     return;
   }
   const config = resolveActionCombatConfig(project);
+  const estus = createEstusFlaskState(config.estusMaxCharges);
+  const soulsSession = getSoulslikeSessionState(scene.session);
+  if (config.estusMaxCharges > 0) {
+    if (soulsSession.estusCharges === undefined) {
+      soulsSession.estusCharges = config.estusMaxCharges;
+    }
+    estus.charges = Math.max(0, Math.min(config.estusMaxCharges, soulsSession.estusCharges));
+  }
+  if (config.bonfireRespawn) {
+    ensureInitialBonfireForScene(project, scene.map, scene.session, scene.tileX, scene.tileY, scene.facing);
+  }
   const state: ActionCombatSceneState = {
     config,
     factions: resolveFactionTable(project.factions),
@@ -219,12 +346,17 @@ export function initializeActionCombatForScene(scene: PlaySceneContext): void {
     projectileSerial: 0,
     playerIframesMs: 0,
     dodgeIframesMs: 0,
+    dodgeRecoveryMs: 0,
     dodgeRollMs: 0,
     playerFlashMs: 0,
     swingCooldownMs: 0,
     combo: createComboTracker(),
+    commitment: createSwingCommitmentState(),
     attackBuffer: createAttackBuffer(),
     stamina: ACTION_STAMINA_MAX,
+    staminaRegenDelayMs: 0,
+    guardBreakMs: 0,
+    estus,
     guarding: false,
     guardHeldMs: -1,
     counterEmpowerMs: 0,
@@ -241,7 +373,7 @@ export function initializeActionCombatForScene(scene: PlaySceneContext): void {
   syncActionEnemiesForScene(scene);
   const hasBoss = [...state.enemies.values()].some((enemy) => enemy.bossState?.isBoss);
   const hostEl = scene.game?.canvas?.closest?.(".play-stage") ?? null;
-  if (!state.hud && (config.hearts || config.stamina || hasBoss || scene.map.actionArena)) {
+  if (!state.hud && (config.hearts || config.stamina || config.estusMaxCharges > 0 || hasBoss || scene.map.actionArena)) {
     state.hud = mountActionHud(hostEl instanceof HTMLElement ? hostEl : null) ?? undefined;
     state.hud?.setHpVisible(config.hearts);
   }
@@ -253,6 +385,10 @@ export function initializeActionCombatForScene(scene: PlaySceneContext): void {
   updateActionHudModel(scene, state);
   state.projectileGraphics = scene.add.graphics();
   state.projectileGraphics.setDepth(COMBAT_DEPTH + 1);
+  state.fogGateGraphics = scene.add.graphics();
+  state.fogGateGraphics.setDepth(COMBAT_DEPTH + 1);
+  state.bloodstainGraphics = scene.add.graphics();
+  state.bloodstainGraphics.setDepth(characterDepth("same", 0) - 5);
   if (config.enemyHpBars !== "never") {
     state.barsGraphics = scene.add.graphics();
     state.barsGraphics.setDepth(COMBAT_DEPTH);
@@ -270,9 +406,12 @@ function destroyActionCombatVisuals(scene: PlaySceneContext): void {
   state.hud?.destroy();
   state.barsGraphics?.destroy();
   state.projectileGraphics?.destroy();
+  state.fogGateGraphics?.destroy();
+  state.bloodstainGraphics?.destroy();
   state.debugGraphics?.destroy();
   syncDetachedGuardShield(scene, false);
   syncDetachedIdleWeapon(scene, false);
+  resetCharacterLocomotion(scene);
   scene.player.clearTint();
   scene.actionCombatState = null;
   restorePlayerBasePose(scene);
@@ -284,16 +423,29 @@ export function updateActionCombatForScene(scene: PlaySceneContext, deltaMs: num
   if (scene.running) {
     syncDetachedGuardShield(scene, false);
     syncDetachedIdleWeapon(scene, false);
-    if (!scene.playerHop && !doorWalkInActive(scene)) restorePlayerBasePose(scene);
+    if (!scene.playerHop && !doorWalkInActive(scene)) {
+      restorePlayerBasePose(scene);
+      resetCharacterLocomotion(scene);
+    }
     return;
   }
   // 히트스톱: 남은 시간이 있으면 이번 프레임 갱신을 건너뛴다(입력 큐는 막지 않음).
   const hitstop = consumeHitstop(state.hitstopMs, deltaMs);
   state.hitstopMs = hitstop.nextRemainingMs;
   if (hitstop.skipUpdate) return;
+  if ((state.bonfireRespawnTimerMs ?? 0) > 0) {
+    state.bonfireRespawnTimerMs = Math.max(0, (state.bonfireRespawnTimerMs ?? 0) - deltaMs);
+    if (state.bonfireRespawnTimerMs === 0) {
+      completeSoulslikeBonfireRespawn(scene, state);
+      return;
+    }
+    updateActionHudModel(scene, state);
+    return;
+  }
   syncActionEnemiesForScene(scene);
-  // 슬롯 순환 엣지는 이동/조사 경로가 아니라 여기서 바로 소모한다.
+  // 슬롯 순환 및 에스트 음용(H) 엣지는 이동/조사 경로가 아니라 여기서 바로 소모한다.
   if (scene.input_.consumeSkillCycleEdge()) cycleActionSkillSlotForScene(scene, state);
+  if (scene.input_.consumeFlaskEdge?.()) tryDrinkActionEstusFlask(scene, state);
   const quickSlot = scene.input_.consumeQuickSkillSlot?.() ?? null;
   if (quickSlot !== null && !scene.map.farmableArea?.length) {
     refreshActionSkillSlots(scene, state);
@@ -317,6 +469,7 @@ export function updateActionCombatForScene(scene: PlaySceneContext, deltaMs: num
       () => {
         state.skillCharge = undefined;
         restorePlayerBasePose(scene);
+        resetCharacterLocomotion(scene);
         refreshActionSkillSlots(scene, state);
       },
     );
@@ -330,10 +483,15 @@ export function updateActionCombatForScene(scene: PlaySceneContext, deltaMs: num
     (enemy, profile, elementId) => hitProfileEnemy(scene, state, enemy, profile, elementId));
   applyContactDamage(scene, state);
   syncPlayerAutoPose(scene);
-  const usesDetachedRig = !hasLeadActor1PoseSheets(scene);
-  syncDetachedGuardShield(scene, usesDetachedRig && state.guarding, state.parryFlashMs > 0);
-  syncDetachedIdleWeapon(scene, usesDetachedRig && !state.guarding);
+  syncCharacterLocomotion(scene, deltaMs);
+  syncDetachedGuardShield(scene, state.guarding, state.parryFlashMs > 0);
+  syncDetachedIdleWeapon(
+    scene,
+    state.dodgeIframesMs <= 0 && !state.skillCharge,
+    deltaMs,
+  );
   redrawProjectileTrails(scene, state.projectileGraphics, state.projectiles);
+  redrawSoulslikeFieldOverlays(scene, state, deltaMs);
   redrawEnemyHpBars(scene, state);
   redrawDebugHitboxes(scene, state);
   updateActionHudModel(scene, state);
@@ -355,32 +513,78 @@ function tickActionTimers(scene: PlaySceneContext, state: ActionCombatSceneState
   state.dodgeRollMs = Math.max(0, state.dodgeRollMs - deltaMs);
   state.counterEmpowerMs = Math.max(0, state.counterEmpowerMs - deltaMs);
   state.parryFlashMs = Math.max(0, state.parryFlashMs - deltaMs);
+  state.guardBreakMs = Math.max(0, state.guardBreakMs - deltaMs);
   if (state.arenaBannerMs && state.arenaBannerMs > 0) {
     state.arenaBannerMs = Math.max(0, state.arenaBannerMs - deltaMs);
     if (state.arenaBannerMs === 0) state.arenaBannerText = undefined;
   }
   tickComboTracker(state.combo, deltaMs);
-  // 쿨다운 중 눌린 공격은 버퍼에 기록되고, 쿨다운이 끝나는 프레임에 딱 한 번 발화한다.
+
+  // 소울라이크 3단 공격 커밋먼트(선딜 → 유효 판정 발화 → 발묶임 후딜) 진행.
+  const commitOut = tickSwingCommitment(state.commitment, deltaMs);
+  if (commitOut.triggerStrike) {
+    executeCommittedActionCombatStrike(scene, state);
+  }
+
+  // 실시간 에스트 플라스크(H 키) 제자리 음용 타이머 진행.
+  if (state.estus.drinkingRemainingMs > 0) {
+    const project = store.getCurrent();
+    const leadId = scene.session.partyActorIds[0];
+    if (leadId) {
+      syncActorVitals(project, scene.session.actorVitals, leadId);
+      const vitals = scene.session.actorVitals[leadId];
+      if (vitals && vitals.hp > 0) {
+        const estusOut = tickEstusDrink(state.estus, deltaMs, state.config.estusHealPercent, vitals.maxHp);
+        if (estusOut.completedHealAmount > 0) {
+          const beforeHp = vitals.hp;
+          vitals.hp = Math.min(vitals.maxHp, vitals.hp + estusOut.completedHealAmount);
+          const actualHeal = vitals.hp - beforeHp;
+          const tile = mapTileSize(scene.map);
+          const pPos = playerFractionalTilePosition(scene);
+          const wx = characterSpriteX(pPos.x, tile);
+          const wy = characterSpriteY(pPos.y, tile) - 22;
+          spawnShockwaveRing(scene, wx, wy + 12, { color: 0xffd166, maxRadiusPx: 26, durationMs: 260 });
+          spawnDamageNumber(scene, wx, wy, `에스트 +${Math.max(1, actualHeal)}`, "#9be37e", true);
+          playActionSe(SE_SWING_RESOURCE_ID);
+          if (state.playerFlashMs <= 0) scene.player.clearTint();
+        }
+      }
+    }
+  }
+
+  // 쿨다운 중 눌린 공격은 버퍼에 기록되고, 커밋먼트와 쿨다운이 모두 끝나는 프레임에 딱 한 번 발화한다.
   const cooldownBefore = state.swingCooldownMs;
   state.swingCooldownMs = Math.max(0, cooldownBefore - deltaMs);
   const buffered = tickAttackBuffer(state.attackBuffer, cooldownBefore, deltaMs);
-  if (buffered.fired) performActionCombatSwing(scene, state);
+  if (buffered.fired && !commitOut.movementLocked && state.guardBreakMs <= 0 && state.estus.drinkingRemainingMs <= 0) {
+    performActionCombatSwing(scene, state);
+  }
   if (state.config.staminaEnabled) {
-    // 가드를 잡고 있는 동안은 회복하지 않는다 — 그러지 않으면 드레인이 리젬에 상쇄되어 상시 가드가 공짜가 된다.
-    if (!state.guarding) {
-      const before = state.stamina;
-      const regenPerSec = state.config.staminaRegenPerSec ?? ACTION_STAMINA_REGEN_PER_SEC;
-      state.stamina = Math.min(ACTION_STAMINA_MAX, state.stamina + (regenPerSec * deltaMs) / 1000);
-      if (state.stamina > before) observeCombat(scene, "stamina-recovered", before, state.stamina);
-    }
+    // 가드 유지·커밋먼트 발묶임·소울라이크 회피 무적·가드 브레이크 중에는 회복하지 않으며, 소비 직후 리젠 정지 지연(850ms/1400ms)을 지킨다.
+    const before = state.stamina;
+    const regenOut = tickStaminaRegen({
+      stamina: state.stamina,
+      staminaMax: ACTION_STAMINA_MAX,
+      regenPerSec: state.config.staminaRegenPerSec ?? ACTION_STAMINA_REGEN_PER_SEC,
+      regenDelayMs: state.staminaRegenDelayMs,
+      deltaMs,
+      blocked:
+        state.guarding
+        || (state.config.ruleset === "soulslike" && state.dodgeIframesMs > 0)
+        || commitOut.movementLocked
+        || state.guardBreakMs > 0,
+    });
+    state.stamina = regenOut.stamina;
+    state.staminaRegenDelayMs = regenOut.regenDelayMs;
+    if (state.stamina > before) observeCombat(scene, "stamina-recovered", before, state.stamina);
   }
   if (state.playerFlashMs > 0) {
     state.playerFlashMs = Math.max(0, state.playerFlashMs - deltaMs);
-    if (state.playerFlashMs === 0) scene.player.clearTint();
+    if (state.playerFlashMs === 0 && state.estus.drinkingRemainingMs <= 0) scene.player.clearTint();
   }
   for (const enemy of state.enemies.values()) {
     if (enemy.bossState) {
-      tickBossRuntimeState(enemy.bossState, deltaMs);
+      tickBossRuntimeState(enemy.bossState, deltaMs, { ruleset: state.config.ruleset });
     }
     if (enemy.groggyMs && enemy.groggyMs > 0) {
       enemy.groggyMs = Math.max(0, enemy.groggyMs - deltaMs);
@@ -395,6 +599,7 @@ function tickActionTimers(scene: PlaySceneContext, state: ActionCombatSceneState
       if (enemy.forcedTargetMs === 0) enemy.forcedTargetId = undefined;
     }
   }
+  checkSoulslikeBloodstainReclaim(scene, state);
 }
 
 function effectiveEnemyFootprint(
@@ -461,6 +666,11 @@ export function syncActionEnemiesForScene(scene: PlaySceneContext): void {
           knockbackResist: profile.knockbackResist ?? (bossState?.isBoss ? 0.9 : 0),
           footprint,
           passRows,
+          homeTile: {
+            x: instance.x,
+            y: instance.y,
+            direction: scene.eventPositions[instance.eventId]?.direction ?? "down",
+          },
           flashMs: 0,
           mode: "combat",
           modeTimerMs: 0,
@@ -535,6 +745,11 @@ export function syncActionEnemiesForScene(scene: PlaySceneContext): void {
         knockbackResist: profile.knockbackResist ?? (bossState?.isBoss ? 1 : 0),
         footprint,
         passRows,
+        homeTile: {
+          x: view.x,
+          y: view.y,
+          direction: view.direction ?? "down",
+        },
         flashMs: 0,
         mode: "combat",
         modeTimerMs: 0,
@@ -614,11 +829,18 @@ function combatantRefs(scene: PlaySceneContext, state: ActionCombatSceneState): 
   return refs;
 }
 
-// 대상이 이번 프레임에 점유한 칸들. 플레이어는 이동 중 예약 칸까지 포함한다(기존 판정과 동일).
+// 대상이 이번 프레임에 점유한 칸들. 플레이어는 이동 중 예약 칸 및 서브타일 위치를 포함한다.
 function targetTiles(scene: PlaySceneContext, targetId: string): { x: number; y: number }[] {
   if (targetId === PLAYER_COMBATANT_ID) {
     const tiles = [{ x: scene.tileX, y: scene.tileY }];
-    if (scene.moving) tiles.push({ x: scene.movingTo.x, y: scene.movingTo.y });
+    const sub = readSceneSubtilePosition(scene);
+    if (sub) {
+      const rx = Math.round(sub.x);
+      const ry = Math.round(sub.y);
+      if (!tiles.some((t) => t.x === rx && t.y === ry)) tiles.push({ x: rx, y: ry });
+    } else if (scene.moving) {
+      tiles.push({ x: scene.movingTo.x, y: scene.movingTo.y });
+    }
     return tiles;
   }
   const pos = enemyTilePosition(scene, targetId);
@@ -758,8 +980,10 @@ function enemyTilePosition(scene: PlaySceneContext, eventId: string): { x: numbe
   return { x: Math.round(pos.x), y: Math.round(pos.y) };
 }
 
-/** 보간 이동 중인 플레이어의 실시간 소수 타일 좌표(정지 중이면 정수 tileX/tileY). */
+/** 보간/서브타일 이동 중인 플레이어의 실시간 소수 타일 좌표(정지 중이면 정수 tileX/tileY). */
 function playerFractionalTilePosition(scene: PlaySceneContext): { readonly x: number; readonly y: number } {
+  const subtile = readSceneSubtilePosition(scene);
+  if (subtile) return subtile;
   if (
     scene.moving
     && scene.movingFrom
@@ -784,27 +1008,47 @@ function enemyBodyRectAt(enemy: ActionEnemyState, x: number, y: number): Footpri
   return footprintBounds(x, y, enemy.footprint);
 }
 
-// Shift 새 눌림 + 이동이 결합될 때 1회 버스트 회피 롤을 발동한다.
-// 누른 채 계속 달릴 때 스태미나가 0까지 연속 증발하던 문제를 막고, 잔상·가속을 함께 부여한다.
+// Shift 새 눌림 + 이동(또는 전용 회피 B/Ctrl)이 결합될 때 1회 버스트 회피 롤을 발동한다.
+// 소울라이크 모드에서는 구르기 후딜(dodgeRecoveryMs) 동안 다음 회피가 잠기고 롤캐치에 노출된다.
 function updatePlayerDodge(scene: PlaySceneContext, state: ActionCombatSceneState, deltaMs: number): void {
   const dodgeArmed = typeof scene.input_.isDodgeArmed === "function"
     ? scene.input_.isDodgeArmed()
     : scene.dashing;
-  const requested = state.config.staminaEnabled && !state.guarding && dodgeArmed && scene.moving && scene.inputEnabled;
+  const canRollNow =
+    state.guardBreakMs <= 0
+    && state.estus.drinkingRemainingMs <= 0
+    && (state.commitment.phase === "idle" || currentCommitmentStatus(state.commitment).canRollCancel);
+  const requested =
+    state.config.staminaEnabled
+    && !state.guarding
+    && canRollNow
+    && dodgeArmed
+    && scene.moving
+    && scene.inputEnabled;
   const outcome = resolveDodgeStep({
     stamina: state.stamina,
     cost: state.config.dodgeStaminaCost,
     iframesMs: state.config.dodgeIframesMs,
     activeIframesMs: state.dodgeIframesMs,
+    recoveryMs: state.config.dodgeRecoveryMs,
+    activeRecoveryMs: state.dodgeRecoveryMs,
     deltaMs,
     requested,
   });
   const before = state.stamina;
   state.stamina = outcome.stamina;
   state.dodgeIframesMs = outcome.iframesRemainingMs;
+  state.dodgeRecoveryMs = outcome.recoveryRemainingMs;
   if (outcome.started) {
     scene.input_.consumeDodgeArm?.();
+    resetSwingCommitment(state.commitment);
+    state.staminaRegenDelayMs = armStaminaRegenDelay(
+      state.staminaRegenDelayMs,
+      state.config.staminaRegenDelayMs,
+      state.stamina,
+    );
     state.dodgeRollMs = Math.min(260, Math.max(170, outcome.iframesRemainingMs));
+    triggerSceneSubtileDodgeRoll(scene, scene.facing, state.dodgeRollMs + Math.round(state.config.dodgeRecoveryMs * 0.25));
     spawnDodgeAfterimages(scene);
   }
   if (state.stamina < before) observeCombat(scene, "stamina-spent", before, state.stamina);
@@ -819,12 +1063,16 @@ function updatePlayerGuard(scene: PlaySceneContext, state: ActionCombatSceneStat
     drainPerSec: state.config.guardStaminaDrainPerSec,
     deltaMs,
     requested,
-    dodging: state.dodgeIframesMs > 0,
+    dodging: state.dodgeIframesMs > 0 || state.dodgeRecoveryMs > 0,
+    locked:
+      state.guardBreakMs > 0
+      || currentCommitmentStatus(state.commitment).movementLocked
+      || state.estus.drinkingRemainingMs > 0,
   });
   state.stamina = outcome.stamina;
   state.guarding = outcome.guarding;
   state.guardMultiplier = outcome.damageMultiplier;
-  state.guardHeldMs = advanceGuardHoldWindow(state.guardHeldMs, requested, deltaMs);
+  state.guardHeldMs = advanceGuardHoldWindow(state.guardHeldMs, outcome.guarding && requested, deltaMs);
 }
 
 function applyContactDamage(scene: PlaySceneContext, state: ActionCombatSceneState): void {
@@ -921,10 +1169,11 @@ function damagePlayer(
       const attacker = state.enemies.get(eventId);
       if (attacker && !attacker.dying && attacker.hp > 0) {
         if (attacker.bossState) {
-          const poiseRes = applyBossPoiseDamage(attacker.bossState, POISE_DAMAGE_PARRY);
+          const poiseRes = applyBossPoiseDamage(attacker.bossState, POISE_DAMAGE_PARRY, { ruleset: state.config.ruleset });
           if (poiseRes.triggeredBreak) {
-            staggerActionEnemy(scene, attacker, BOSS_BREAK_DURATION_MS);
-            attacker.groggyMs = BOSS_BREAK_DURATION_MS;
+            const breakMs = poiseRes.breakDurationMs || BOSS_BREAK_DURATION_MS;
+            staggerActionEnemy(scene, attacker, breakMs);
+            attacker.groggyMs = breakMs;
             const bPos = enemyTilePosition(scene, attacker.eventId);
             if (bPos) {
               const bx = characterSpriteX(bPos.x, tile);
@@ -944,7 +1193,44 @@ function damagePlayer(
     return "parry";
   }
 
-  const dealt = defense.damageDealt;
+  let dealt = defense.damageDealt;
+  let guardBrokenNow = false;
+  if (defense.kind === "guard" && state.config.ruleset === "soulslike") {
+    const beforeSt = state.stamina;
+    const impact = resolveGuardImpact({
+      stamina: state.stamina,
+      incomingDamage: damage,
+      reductionPercent: state.config.guardDamageReductionPercent,
+      stability: leadShieldStability(scene, state),
+    });
+    state.stamina = impact.nextStamina;
+    if (state.stamina < beforeSt) observeCombat(scene, "stamina-spent", beforeSt, state.stamina);
+    state.staminaRegenDelayMs = armStaminaRegenDelay(
+      state.staminaRegenDelayMs,
+      state.config.staminaRegenDelayMs,
+      state.stamina,
+    );
+    dealt = impact.damageDealt;
+    if (impact.guardBroken) {
+      guardBrokenNow = true;
+      state.guardBreakMs = impact.guardBreakMs;
+      state.guarding = false;
+      shakeActionCamera(scene, state, 190, 0.019);
+      spawnShockwaveRing(scene, playerWorldX, playerWorldY + 12, { color: 0xff595e, maxRadiusPx: 34, durationMs: 320 });
+    }
+  }
+
+  let rollCaught = false;
+  let drinkInterrupted = false;
+  if (defense.kind === "hit") {
+    rollCaught = state.dodgeRecoveryMs > 0 && state.dodgeIframesMs <= 0;
+    const commitHit = interruptCommitmentOnHit(state.commitment);
+    drinkInterrupted = interruptEstusDrink(state.estus);
+    const vulnMult = state.guardBreakMs > 0 ? GUARD_BREAK_DAMAGE_MULTIPLIER : 1;
+    const armorMult = 1 - commitHit.hyperArmorReduction;
+    dealt = Math.max(1, Math.round(dealt * vulnMult * armorMult));
+  }
+
   if (dealt <= 0) return "ignored";
   const project = store.getCurrent();
   const leadId = scene.session.partyActorIds[0];
@@ -958,16 +1244,36 @@ function damagePlayer(
   state.playerIframesMs = state.config.playerIframesMs;
   state.playerFlashMs = PLAYER_FLASH_MS;
   state.hitstopMs = Math.max(state.hitstopMs, state.config.hurtHitstopMs ?? HITSTOP_PLAYER_HURT_MS);
-  setFillTint(scene.player, state.guarding ? 0x88bbff : 0xff7777);
+  triggerCharacterHurtJolt(scene, _fromTileX, _fromTileY);
+  setFillTint(scene.player, guardBrokenNow ? 0xff4444 : state.guarding ? 0x88bbff : 0xff7777);
   shakeActionCamera(scene, state, 90, 0.006);
   playActionSe(SE_PLAYER_HURT_RESOURCE_ID);
-  // 플레이어 피격 숫자는 적 위치가 아니라 플레이어 머리 위에 띄운다.
-  spawnDamageNumber(scene, playerWorldX, playerWorldY, `-${dealt}`, state.guarding ? "#9bd0ff" : "#ff6655");
+  // noCombatPause 중 상태 메뉴가 열려 있을 때 피격당하면 즉시 메뉴를 닫아 전투 화면으로 복귀시킨다.
+  if (state.config.noCombatPause && typeof window !== "undefined") {
+    const root = scene.game?.canvas?.parentElement?.closest(".play-stage") ?? scene.game?.canvas?.ownerDocument;
+    if (root?.querySelector("[data-testid='main-menu']")) {
+      window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    }
+  }
+  const hurtTag = guardBrokenNow
+    ? `GUARD BREAK! -${dealt}`
+    : drinkInterrupted
+      ? `음용 차단! -${dealt}`
+      : rollCaught
+        ? `ROLL CATCH! -${dealt}`
+        : `-${dealt}`;
+  const hurtColor = guardBrokenNow ? "#ff8a80" : state.guarding ? "#9bd0ff" : "#ff6655";
+  spawnDamageNumber(scene, playerWorldX, playerWorldY, hurtTag, hurtColor, guardBrokenNow || rollCaught);
   if (vitals.hp <= 0) killPartyForActionCombat(scene);
   return "damaged";
 }
 
 function killPartyForActionCombat(scene: PlaySceneContext): void {
+  const state = scene.actionCombatState;
+  if (state?.config.bonfireRespawn) {
+    beginSoulslikeDeathAndBonfireRespawn(scene, state);
+    return;
+  }
   const project = store.getCurrent();
   for (const actorId of scene.session.partyActorIds) {
     syncActorVitals(project, scene.session.actorVitals, actorId);
@@ -984,8 +1290,9 @@ function killPartyForActionCombat(scene: PlaySceneContext): void {
 export function tryActionCombatSwing(scene: PlaySceneContext): void {
   const state = scene.actionCombatState;
   if (!state || scene.running || !scene.inputEnabled) return;
-  // 쿨다운 중 입력은 유지된다: 버퍼에 기록해 두면 쿨다운이 끝나는 프레임에 한 번 발화한다.
-  if (state.swingCooldownMs > 0) {
+  if ((state.bonfireRespawnTimerMs ?? 0) > 0 || state.guardBreakMs > 0 || state.estus.drinkingRemainingMs > 0) return;
+  // 커밋먼트 진행 중이거나 쿨다운 중 입력은 버퍼에 기록해 두면 종료 프레임에 한 번 발화한다.
+  if (state.swingCooldownMs > 0 || currentCommitmentStatus(state.commitment).movementLocked) {
     bufferAttackPress(state.attackBuffer);
     return;
   }
@@ -993,25 +1300,57 @@ export function tryActionCombatSwing(scene: PlaySceneContext): void {
 }
 
 function performActionCombatSwing(scene: PlaySceneContext, state: ActionCombatSceneState): void {
+  if (state.guardBreakMs > 0 || state.estus.drinkingRemainingMs > 0 || state.dodgeIframesMs > 0 || state.dodgeRecoveryMs > 0) return;
   const swingCost = state.config.swingStaminaCost ?? ACTION_SWING_STAMINA_COST;
   if (state.config.staminaEnabled && state.stamina < swingCost) return;
   const lead = leadActorSwingProfile(scene);
   if (!lead) return;
   const step = advanceComboSwing(state.combo, lead.archetype, lead.cooldownMs);
-  state.swingCooldownMs = Math.max(50, Math.round(lead.cooldownMs * step.cooldownMultiplier));
+  const frames = resolveWeaponCommitmentFrames(
+    lead.archetype,
+    step,
+    { startupMs: lead.startupMs, activeMs: lead.activeMs, recoveryMs: lead.recoveryMs },
+    lead.cooldownMs,
+    state.config.ruleset,
+  );
+  state.swingCooldownMs = frames.totalMs;
   if (state.config.staminaEnabled) {
     const before = state.stamina;
     state.stamina = Math.max(0, state.stamina - swingCost);
+    state.staminaRegenDelayMs = armStaminaRegenDelay(
+      state.staminaRegenDelayMs,
+      state.config.staminaRegenDelayMs,
+      state.stamina,
+    );
     observeCombat(scene, "stamina-spent", before, state.stamina);
   }
+
+  const started = startSwingCommitment(state.commitment, lead.archetype, step, frames);
+  if (!started.strikeImmediately) {
+    // 소울라이크 선딜(startupMs) 구간: 이동이 잠긴 채 무기를 뒤로 당기는 예비 동작을 먼저 보여준다.
+    state.playerFlashMs = Math.min(110, frames.startupMs);
+    setFillTint(scene.player, 0xffe8b3);
+    syncPlayerAutoPose(scene);
+    syncCharacterLocomotion(scene, 0);
+    return;
+  }
+
+  executeCommittedActionCombatStrike(scene, state);
+}
+
+function executeCommittedActionCombatStrike(scene: PlaySceneContext, state: ActionCombatSceneState): void {
+  const lead = leadActorSwingProfile(scene);
+  if (!lead) return;
+  const step = state.commitment.step ?? state.combo.lastStep ?? advanceComboSwing(state.combo, lead.archetype, lead.cooldownMs);
   const pPos = playerFractionalTilePosition(scene);
   flashSwingArc(scene, scene.facing, lead.range, lead.archetype, step, pPos);
-  pulsePlayerSwing(scene, step, scene.facing);
+  pulsePlayerSwing(scene, step, scene.facing, lead.archetype, state.swingCooldownMs);
   syncPlayerAutoPose(scene);
-  // Actor1 포함 모든 캐릭터 스윙 시 실제 장착 무기 도트 블레이드 피벗 스윙을 함께 재생해 시각적 타격 궤적을 명확히 한다.
-  playDetachedWeaponSwing(scene, scene.facing, lead.archetype, step, Math.min(230, Math.max(135, state.swingCooldownMs)));
+  syncCharacterLocomotion(scene, 0);
+  playDetachedWeaponSwing(scene, scene.facing, lead.archetype, step, Math.min(240, Math.max(135, state.swingCooldownMs)));
   playActionSe(SE_SWING_RESOURCE_ID);
   const project = store.getCurrent();
+  const isSouls = state.config.ruleset === "soulslike";
   const counterActive = state.counterEmpowerMs > 0;
   const counterMult = counterActive ? (state.config.counterMultiplier ?? COUNTER_DAMAGE_MULTIPLIER) : 1;
   const stepDamageMult = step.finisher && lead.finisherMultiplier !== undefined
@@ -1033,24 +1372,58 @@ function performActionCombatSwing(scene: PlaySceneContext, state: ActionCombatSc
     const backstab = lead.archetype === "dagger" && isBehindFacing(pPos.x, pPos.y, pos.x, pos.y, enemyFacing);
     const spearTip = lead.archetype === "spear" && isSpearTipSweetSpot(pPos.x, pPos.y, pos.x, pos.y, lead.range);
     const bossBroken = (enemy.bossState?.brokenMs ?? 0) > 0;
-    const groggyMult = bossBroken
-      ? BOSS_BREAK_DAMAGE_MULTIPLIER
-      : (enemy.groggyMs ?? 0) > 0
-        ? 1.35
-        : 1;
+    const parriedGroggy = !bossBroken && (enemy.groggyMs ?? 0) > 0;
+    const closeEnoughForRiposte = Math.hypot(pos.x - pPos.x, pos.y - pPos.y) <= Math.max(1.85, enemy.footprint.width + 0.65);
+
+    let riposteTriggered = false;
+    let groggyMult = 1;
+    if (isSouls && closeEnoughForRiposte && (bossBroken || parriedGroggy)) {
+      if (bossBroken && enemy.bossState) {
+        consumeBossRiposte(enemy.bossState);
+      }
+      enemy.groggyMs = 0;
+      riposteTriggered = true;
+      groggyMult = BOSS_RIPOSTE_DAMAGE_MULTIPLIER;
+    } else if (bossBroken) {
+      groggyMult = BOSS_BREAK_DAMAGE_MULTIPLIER;
+    } else if (parriedGroggy) {
+      groggyMult = 1.35;
+    }
+
     const posMult = (backstab ? BACKSTAB_DAMAGE_MULTIPLIER : 1) * (spearTip ? SPEAR_TIP_DAMAGE_MULTIPLIER : 1);
     const typeMult = typeChartMultiplierForTypes(project, lead.elementId, [], monsterTypesForRecord(project, enemy.enemyId));
     const damage = Math.max(1, Math.round(base * stepDamageMult * counterMult * groggyMult * posMult * typeMult));
-    const tag = bossBroken ? "BREAK" : counterActive ? "COUNTER!" : backstab ? "BACKSTAB!" : spearTip ? "CRITICAL!" : undefined;
-    const heavyWallSlam = lead.archetype === "heavy" || step.finisher;
+    const tag = riposteTriggered
+      ? "치명 일격!"
+      : bossBroken
+        ? "BREAK"
+        : counterActive
+          ? "COUNTER!"
+          : backstab
+            ? "BACKSTAB!"
+            : spearTip
+              ? "CRITICAL!"
+              : undefined;
+    const heavyWallSlam = riposteTriggered || lead.archetype === "heavy" || step.finisher;
     const defaultPoise = lead.archetype === "heavy"
       ? POISE_DAMAGE_HEAVY
       : step.finisher
         ? POISE_DAMAGE_FINISHER
         : POISE_DAMAGE_LIGHT;
-    const poiseDamage = lead.poiseDamage !== undefined
-      ? Math.round(lead.poiseDamage * (step.finisher ? 1.45 : 1))
-      : defaultPoise;
+    const poiseDamage = riposteTriggered
+      ? 0
+      : lead.poiseDamage !== undefined
+        ? Math.round(lead.poiseDamage * (step.finisher ? 1.45 : 1))
+        : defaultPoise;
+    if (riposteTriggered) {
+      state.hitstopMs = Math.max(state.hitstopMs, 165);
+      const tile = mapTileSize(scene.map);
+      spawnShockwaveRing(scene, characterSpriteX(pos.x, tile), characterSpriteY(pos.y, tile) - 12, {
+        color: 0xff4d6d,
+        maxRadiusPx: 46,
+        durationMs: 360,
+      });
+    }
     const before = enemy.hp;
     hitActionEnemy(scene, state, enemy, damage, pos.x, pos.y, {
       tag,
@@ -1283,10 +1656,13 @@ function hitActionEnemy(
         state.arenaBannerText = `${enemy.enemyName ?? "보스"} · Phase ${phaseCheck.phase} 각성!`;
         state.arenaBannerMs = 2000;
       }
-      const poiseRes = applyBossPoiseDamage(enemy.bossState, options?.poiseDamage ?? POISE_DAMAGE_LIGHT);
+      const poiseRes = applyBossPoiseDamage(enemy.bossState, options?.poiseDamage ?? POISE_DAMAGE_LIGHT, {
+        ruleset: state.config.ruleset,
+      });
       if (poiseRes.triggeredBreak) {
-        staggerActionEnemy(scene, enemy, BOSS_BREAK_DURATION_MS);
-        enemy.groggyMs = BOSS_BREAK_DURATION_MS;
+        const breakMs = poiseRes.breakDurationMs || BOSS_BREAK_DURATION_MS;
+        staggerActionEnemy(scene, enemy, breakMs);
+        enemy.groggyMs = breakMs;
         shakeActionCamera(scene, state, 210, 0.021);
         spawnShockwaveRing(scene, worldX, worldY + 4, { color: 0xffcf5c, maxRadiusPx: 44, durationMs: 360 });
         spawnDamageNumber(scene, worldX, worldY - 16, "BREAK!", "#ffcf5c", true);
@@ -1594,6 +1970,9 @@ interface LeadSwingProfile {
   readonly finisherMultiplier?: number;
   readonly knockbackScale?: number;
   readonly poiseDamage?: number;
+  readonly startupMs?: number;
+  readonly activeMs?: number;
+  readonly recoveryMs?: number;
 }
 
 function leadActorSwingProfile(scene: PlaySceneContext): LeadSwingProfile | null {
@@ -1624,7 +2003,258 @@ function leadActorSwingProfile(scene: PlaySceneContext): LeadSwingProfile | null
     finisherMultiplier: profile?.finisherMultiplier,
     knockbackScale: profile?.knockbackScale,
     poiseDamage: profile?.poiseDamage,
+    startupMs: profile?.startupMs,
+    activeMs: profile?.activeMs,
+    recoveryMs: profile?.recoveryMs,
   };
+}
+
+function leadShieldStability(scene: PlaySceneContext, state: ActionCombatSceneState): number {
+  const project = store.getCurrent();
+  const leadId = scene.session.partyActorIds[0];
+  const actor = project.database.actors.find((entry) => entry.id === leadId);
+  if (!actor) return state.config.guardStability;
+  const shieldId = effectiveActorEquipment(
+    project,
+    actor,
+    scene.session.actorEquipment?.[actor.id],
+    effectiveActorClassId(project, scene.session, actor.id),
+  ).shield;
+  const shield = project.database.equipment.find((entry) => entry.id === shieldId);
+  if (shield?.actionWeapon?.shieldStability !== undefined) return shield.actionWeapon.shieldStability;
+  if (shield) {
+    const defBonus = shield.statBonuses?.defense ?? 0;
+    return Math.min(82, Math.max(35, state.config.guardStability + Math.round((defBonus - 8) * 1.2)));
+  }
+  return Math.max(25, state.config.guardStability - 15);
+}
+
+function tryDrinkActionEstusFlask(scene: PlaySceneContext, state: ActionCombatSceneState): void {
+  if (state.config.estusMaxCharges <= 0 || scene.running || !scene.inputEnabled) return;
+  const project = store.getCurrent();
+  const leadId = scene.session.partyActorIds[0];
+  if (!leadId) return;
+  syncActorVitals(project, scene.session.actorVitals, leadId);
+  const vitals = scene.session.actorVitals[leadId];
+  if (!vitals) return;
+  const busy =
+    (state.bonfireRespawnTimerMs ?? 0) > 0
+    || state.guardBreakMs > 0
+    || state.commitment.phase !== "idle"
+    || state.dodgeIframesMs > 0
+    || state.dodgeRecoveryMs > 0
+    || scene.moving;
+  const tile = mapTileSize(scene.map);
+  const pPos = playerFractionalTilePosition(scene);
+  const wx = characterSpriteX(pPos.x, tile);
+  const wy = characterSpriteY(pPos.y, tile) - 22;
+
+  if (state.estus.charges <= 0) {
+    spawnDamageNumber(scene, wx, wy, "에스트 소진!", "#94a3b8");
+    return;
+  }
+  if (vitals.hp >= vitals.maxHp) {
+    spawnDamageNumber(scene, wx, wy, "HP 가득 참", "#94a3b8");
+    return;
+  }
+  if (!tryStartEstusDrink(state.estus, state.config.estusDrinkMs, vitals.hp, vitals.maxHp, busy)) {
+    return;
+  }
+  getSoulslikeSessionState(scene.session).estusCharges = state.estus.charges;
+  setFillTint(scene.player, 0xffd166);
+  spawnShockwaveRing(scene, wx, wy + 12, { color: 0xffd166, maxRadiusPx: 18, durationMs: state.config.estusDrinkMs });
+  spawnDamageNumber(scene, wx, wy, "에스트 음용...", "#ffe082");
+  state.lastHudSignature = "";
+}
+
+function beginSoulslikeDeathAndBonfireRespawn(scene: PlaySceneContext, state: ActionCombatSceneState): void {
+  if ((state.bonfireRespawnTimerMs ?? 0) > 0) return;
+  const project = store.getCurrent();
+  ensureInitialBonfireForScene(project, scene.map, scene.session, scene.tileX, scene.tileY, scene.facing);
+  const stain = dropBloodstainOnDeath(scene.session, scene.map.id, scene.tileX, scene.tileY);
+  resetSwingCommitment(state.commitment);
+  interruptEstusDrink(state.estus);
+  state.guardBreakMs = 0;
+  state.guarding = false;
+  state.fogGateActive = false;
+  state.bonfireRespawnTimerMs = 1050;
+  setFillTint(scene.player, 0xaa2222);
+  shakeActionCamera(scene, state, 240, 0.022);
+  const lostMsg = stain && stain.gold > 0 ? ` (${stain.gold}G 혈흔 유실)` : "";
+  state.arenaBannerText = `YOU DIED — 화톳불에서 부활합니다${lostMsg}`;
+  state.arenaBannerMs = 2500;
+  state.lastHudSignature = "";
+}
+
+function completeSoulslikeBonfireRespawn(scene: PlaySceneContext, state: ActionCombatSceneState): void {
+  const project = store.getCurrent();
+  const souls = getSoulslikeSessionState(scene.session);
+  const bonfire = souls.bonfire ?? ensureInitialBonfireForScene(project, scene.map, scene.session, scene.tileX, scene.tileY, scene.facing);
+
+  for (const actorId of scene.session.partyActorIds) {
+    syncActorVitals(project, scene.session.actorVitals, actorId);
+    const vitals = scene.session.actorVitals[actorId];
+    if (vitals) {
+      vitals.hp = vitals.maxHp;
+      vitals.mp = vitals.maxMp;
+    }
+    if (scene.session.actorStateIds?.[actorId]) {
+      scene.session.actorStateIds[actorId] = scene.session.actorStateIds[actorId]!.filter((s) => s !== "state_death");
+    }
+  }
+
+  souls.estusCharges = state.config.estusMaxCharges;
+  state.estus.maxCharges = state.config.estusMaxCharges;
+  state.estus.charges = state.config.estusMaxCharges;
+  state.estus.drinkingRemainingMs = 0;
+  state.stamina = ACTION_STAMINA_MAX;
+  state.staminaRegenDelayMs = 0;
+  state.guardBreakMs = 0;
+  state.playerIframesMs = 900;
+  state.fogGateActive = false;
+  scene.player.clearTint();
+
+  for (const projectile of state.projectiles) projectile.object.destroy();
+  state.projectiles.length = 0;
+
+  if (bonfire.mapId !== scene.map.id && project.maps[bonfire.mapId]) {
+    void scene.transferTo({
+      mapId: bonfire.mapId,
+      x: bonfire.x,
+      y: bonfire.y,
+      direction: bonfire.facing,
+      fade: "black",
+    });
+    return;
+  }
+
+  // 같은 맵 내 화톳불 리스폰: 비보스 처치 적 및 살아 있는 보스의 체력·체간·위치를 초기화한다.
+  state.defeatedEventPages?.clear();
+  for (const enemy of state.enemies.values()) {
+    cleanupEnemyVisuals(scene, enemy);
+    enemy.hp = enemy.maxHp;
+    enemy.mode = "combat";
+    enemy.modeTimerMs = 0;
+    enemy.attackCooldownMs = 600;
+    enemy.targetId = undefined;
+    enemy.forcedTargetId = undefined;
+    enemy.forcedTargetMs = 0;
+    enemy.queuedComboIndex = undefined;
+    enemy.groggyMs = 0;
+    if (enemy.bossState) {
+      enemy.bossState.poise = enemy.bossState.maxPoise;
+      enemy.bossState.brokenMs = 0;
+      enemy.bossState.roarMs = 0;
+      enemy.bossState.phase = 1;
+      enemy.bossState.timeSincePoiseHitMs = 0;
+      enemy.bossState.triggeredThresholds.clear();
+    }
+    if (enemy.homeTile) {
+      moveRuntimeEventPosition(scene.eventPositions, enemy.eventId, enemy.homeTile.x, enemy.homeTile.y, enemy.homeTile.direction);
+      const sp = scene.eventSprites.get(enemy.eventId);
+      if (sp) {
+        const tile = mapTileSize(scene.map);
+        sp.setPosition(footprintSpriteX(enemy.homeTile.x, enemy.footprint, tile), characterSpriteY(enemy.homeTile.y, tile));
+      }
+    }
+  }
+  placePlayerOnCurrentMap(scene, bonfire.x, bonfire.y);
+  scene.facing = bonfire.facing;
+  refreshSceneEntitiesAfterActionDefeat(scene);
+  syncActionEnemiesForScene(scene);
+  state.arenaBannerText = "화톳불 귀환 · 에스트 충전 (사망 지점의 혈흔을 회수하세요)";
+  state.arenaBannerMs = 2600;
+  state.lastHudSignature = "";
+}
+
+function checkSoulslikeBloodstainReclaim(scene: PlaySceneContext, state: ActionCombatSceneState): void {
+  const reclaimed = tryReclaimBloodstain(scene.session, scene.map.id, scene.tileX, scene.tileY);
+  if (!reclaimed) return;
+  const tile = mapTileSize(scene.map);
+  const wx = characterSpriteX(scene.tileX, tile);
+  const wy = characterSpriteY(scene.tileY, tile) - 20;
+  spawnShockwaveRing(scene, wx, wy + 10, { color: 0x52ffb8, maxRadiusPx: 32, durationMs: 320 });
+  const label = reclaimed.gold > 0 ? `혈흔 회수! +${reclaimed.gold}G` : "유실 혈흔 회수!";
+  spawnDamageNumber(scene, wx, wy, label, "#6ee7b7", true);
+  state.arenaBannerText = label;
+  state.arenaBannerMs = 2200;
+  state.lastHudSignature = "";
+}
+
+let soulslikeOverlayPulseMs = 0;
+
+function redrawSoulslikeFieldOverlays(scene: PlaySceneContext, state: ActionCombatSceneState, deltaMs: number): void {
+  soulslikeOverlayPulseMs = (soulslikeOverlayPulseMs + Math.max(0, deltaMs)) % 2400;
+  const pulse = 0.55 + 0.35 * Math.sin((soulslikeOverlayPulseMs / 2400) * Math.PI * 2);
+  const tile = mapTileSize(scene.map);
+
+  // 1) 보스 어그로 진입 시 출입구 안개문(Fog Gate) 자동 봉쇄
+  const fogAllowed =
+    (state.config.ruleset === "soulslike" || scene.map.actionArena?.fogGate === true)
+    && scene.map.actionArena?.fogGate !== false;
+  const bossAggroed = fogAllowed && [...state.enemies.values()].some(
+    (e) => e.bossState?.isBoss && e.hp > 0 && !e.dying && (e.targetId === PLAYER_COMBATANT_ID || e.mode !== "combat"),
+  );
+  if (bossAggroed && !state.fogGateActive) {
+    state.fogGateActive = true;
+  } else if (!bossAggroed && state.fogGateActive) {
+    state.fogGateActive = false;
+  }
+
+  const fg = state.fogGateGraphics;
+  if (fg) {
+    fg.clear();
+    if (state.fogGateActive) {
+      const exits = collectArenaExitTiles(store.getCurrent(), scene.map, scene.session, scene.eventPositions);
+      for (const exit of exits) {
+        const rx = characterSpriteX(exit.x, tile) - tile / 2;
+        const ry = characterSpriteY(exit.y, tile) - tile;
+        fg.fillStyle(0x0f172a, 0.72);
+        fg.fillRect(rx - 2, ry - 5, tile + 4, tile + 6);
+        fg.fillStyle(0x94a3b8, 0.58 * pulse);
+        fg.fillRect(rx, ry - 4, tile, tile + 4);
+        fg.fillStyle(0xf1f5f9, 0.78 * pulse);
+        fg.fillRect(rx + 2, ry - 3, 3, tile + 2);
+        fg.fillRect(rx + Math.max(4, tile - 5), ry - 3, 3, tile + 2);
+        fg.fillStyle(0x38bdf8, 0.45 * pulse);
+        fg.fillRect(rx + 5, ry - 2, Math.max(2, tile - 10), tile);
+      }
+    }
+  }
+
+  // 2) 화톳불(Bonfire) 거점 & 사망 지점 유실 혈흔(Bloodstain) 렌더링
+  const bg = state.bloodstainGraphics;
+  if (bg) {
+    bg.clear();
+    const bonfire = scene.map.actionArena?.bonfire;
+    if (bonfire && (state.config.ruleset === "soulslike" || state.config.bonfireRespawn)) {
+      const bx = characterSpriteX(bonfire.x, tile);
+      const by = characterSpriteY(bonfire.y, tile) - tile * 0.35;
+      // 재의 화로 석조 테두리 + 꽂힌 나선검 + 일렁이는 불꽃
+      bg.fillStyle(0xf97316, 0.24 * pulse);
+      bg.fillCircle(bx, by - 1, tile * 0.62);
+      bg.fillStyle(0x334155, 0.92);
+      bg.fillCircle(bx, by + 2, tile * 0.34);
+      bg.fillStyle(0xea580c, 0.88 * pulse);
+      bg.fillCircle(bx, by, tile * 0.23);
+      bg.fillStyle(0xfef08a, 0.95);
+      bg.fillCircle(bx, by - 1, tile * 0.12);
+      bg.fillStyle(0xcbd5e1, 0.95);
+      bg.fillRect(bx - 1, by - 9, 2, 9);
+      bg.fillRect(bx - 3, by - 7, 6, 1.5);
+    }
+    const stain = getSoulslikeSessionState(scene.session).bloodstain;
+    if (stain && stain.mapId === scene.map.id) {
+      const cx = characterSpriteX(stain.x, tile);
+      const cy = characterSpriteY(stain.y, tile) - tile * 0.45;
+      bg.fillStyle(0x10b981, 0.32 * pulse);
+      bg.fillCircle(cx, cy, tile * 0.56);
+      bg.fillStyle(0x34d399, 0.88 * pulse);
+      bg.fillCircle(cx, cy - 2, tile * 0.28);
+      bg.fillStyle(0xfef08a, 0.98);
+      bg.fillCircle(cx, cy - 2, tile * 0.13);
+    }
+  }
 }
 
 function leadActorStats(scene: PlaySceneContext): { attack: number; defense: number } | null {
@@ -1749,30 +2379,19 @@ function flashSwingArc(
   });
 }
 
-function pulsePlayerSwing(scene: PlaySceneContext, step?: ComboStepSpec, facing?: Dir): void {
-  scene.tweens.killTweensOf(scene.player);
-  const baseScale = playerCharacterScale(scene);
-  const stretch = step?.finisher ? 1.28 : 1.19;
-  const squash = step?.finisher ? 0.8 : 0.86;
-  scene.player.setScale(baseScale, baseScale);
-  const d = facing ? dirDelta(facing) : { x: 0, y: 0 };
-  const canLunge = !scene.moving && typeof scene.player?.x === "number" && typeof scene.player?.y === "number";
-  const tile = mapTileSize(scene.map);
-  const anchorX = characterSpriteX(scene.tileX, tile);
-  const anchorY = characterSpriteY(scene.tileY, tile);
-  const lungePx = step?.finisher ? 5.8 : 3.8;
-  scene.tweens.add({
-    targets: scene.player,
-    scaleX: baseScale * stretch,
-    scaleY: baseScale * squash,
-    ...(canLunge ? { x: anchorX + d.x * lungePx, y: anchorY + d.y * lungePx } : {}),
-    duration: Math.round(SWING_VFX_MS * 0.28),
-    yoyo: true,
-    ease: "Quad.easeOut",
-    onComplete: () => {
-      scene.player.setScale(baseScale, baseScale);
-      if (canLunge && !scene.moving) scene.player.setPosition(anchorX, anchorY);
-    },
+function pulsePlayerSwing(
+  scene: PlaySceneContext,
+  step?: ComboStepSpec,
+  facing?: Dir,
+  archetype?: ActionWeaponArchetype,
+  cooldownMs?: number,
+): void {
+  scene.tweens?.killTweensOf?.(scene.player);
+  triggerCharacterSwingPulse(scene, {
+    facing: facing ?? scene.facing,
+    finisher: step?.finisher === true,
+    thrust: archetype === "spear",
+    durationMs: Math.min(220, Math.max(145, Math.round((cooldownMs ?? SWING_VFX_MS) * 0.72))),
   });
 }
 
@@ -1918,17 +2537,30 @@ function updateActionHudModel(scene: PlaySceneContext, state: ActionCombatSceneS
   const comboActive = (state.combo.windowRemainingMs > 0 || state.swingCooldownMs > 0) && state.combo.lastStep;
   const comboLabel = comboActive && state.combo.lastStep ? `${state.combo.lastStep.stepIndex + 1}타` : undefined;
   const counterReady = state.counterEmpowerMs > 0;
+  const statusTag = state.guardBreakMs > 0
+    ? "🛡가드붕괴!"
+    : state.estus.drinkingRemainingMs > 0
+      ? "🧪음용중"
+      : state.commitment.phase === "startup"
+        ? "선딜"
+        : state.commitment.phase === "recovery" && (state.commitment.frames?.startupMs ?? 0) > 0
+          ? "후딜"
+          : undefined;
+  const estusDrinkRatio = state.estus.drinkTotalMs > 0
+    ? Math.round((state.estus.drinkingRemainingMs / state.estus.drinkTotalMs) * 20) / 20
+    : 0;
   const cdRatio = Math.round(actionSkillCooldownRatio(scene) * 20) / 20;
   const boss = resolveActiveBossHudModel(state);
   const bannerText = (state.arenaBannerMs ?? 0) > 0 ? state.arenaBannerText : undefined;
   const bossSig = boss ? `${boss.name}:${boss.phase}:${boss.hp}:${boss.poise}:${Math.ceil(boss.brokenMs / 100)}` : "";
-  const signature = `${weaponId}/${weaponName}|${comboLabel ?? ""}|${counterReady}|${vitals.hp}/${vitals.maxHp}|${vitals.mp}/${vitals.maxMp}|${Math.round(state.stamina)}|${state.config.stamina}|${state.skillSlotIds.join(",")}|${cdRatio}|${state.activeSkillSlot}|${state.guarding}|${bossSig}|${bannerText ?? ""}`;
+  const signature = `${weaponId}/${weaponName}|${comboLabel ?? ""}|${statusTag ?? ""}|${counterReady}|${vitals.hp}/${vitals.maxHp}|${vitals.mp}/${vitals.maxMp}|${Math.round(state.stamina)}|${state.config.stamina}|${state.estus.charges}/${state.estus.maxCharges}:${estusDrinkRatio}|${state.skillSlotIds.join(",")}|${cdRatio}|${state.activeSkillSlot}|${state.guarding}|${bossSig}|${bannerText ?? ""}`;
   if (signature === state.lastHudSignature) return;
   state.lastHudSignature = signature;
   state.hud.update({
     weaponName,
     comboLabel,
     counterReady,
+    statusTag,
     hp: vitals.hp,
     maxHp: vitals.maxHp,
     mp: vitals.mp,
@@ -1936,6 +2568,9 @@ function updateActionHudModel(scene: PlaySceneContext, state: ActionCombatSceneS
     stamina: Math.round(state.stamina),
     staminaMax: ACTION_STAMINA_MAX,
     showStamina: state.config.stamina,
+    estusCharges: state.estus.charges,
+    estusMaxCharges: state.estus.maxCharges,
+    estusDrinkRatio,
     skillSlotNames: actionSkillSlotNames(project, state.skillSlotIds),
     skillCooldownRatio: cdRatio,
     activeSkillSlot: state.activeSkillSlot,
@@ -1974,12 +2609,114 @@ function redrawDebugHitboxes(scene: PlaySceneContext, state: ActionCombatSceneSt
   g.clear();
   const tile = mapTileSize(scene.map);
   const pPos = playerFractionalTilePosition(scene);
+  const project = store.getCurrent();
+  const subtileActive = readSceneSubtilePosition(scene) !== null;
 
-  // 플레이어 몸체(녹색)
-  g.lineStyle(1, 0x4ade80, 0.95);
-  g.fillStyle(0x4ade80, 0.14);
-  g.fillRect(pPos.x * tile, pPos.y * tile, tile, tile);
-  g.strokeRect(pPos.x * tile, pPos.y * tile, tile, tile);
+  if (subtileActive) {
+    // 주변 9×7 타일의 서브타일 지형 충돌체(원형 기둥·반칸 난간·45° 경사·단차 절벽)를 시각화한다.
+    const acx = scene.tileX;
+    const acy = scene.tileY;
+    for (let dy = -3; dy <= 3; dy += 1) {
+      for (let dx = -4; dx <= 4; dx += 1) {
+        const tx = acx + dx;
+        const ty = acy + dy;
+        if (!inBounds(scene.map, tx, ty)) continue;
+        const cellLiftPx = reliefLiftPx(scene.map, tx, ty, tile);
+        // 단차 절벽(reliefAllowsStep 차단 경계) 마젠타 안전선(3D 고도 들림 보정 반영)
+        for (const [nx, ny, ex0, ey0, ex1, ey1] of [
+          [tx, ty - 1, tx * tile, ty * tile - cellLiftPx, (tx + 1) * tile, ty * tile - cellLiftPx],
+          [tx, ty + 1, tx * tile, (ty + 1) * tile - cellLiftPx, (tx + 1) * tile, (ty + 1) * tile - cellLiftPx],
+          [tx - 1, ty, tx * tile, ty * tile - cellLiftPx, tx * tile, (ty + 1) * tile - cellLiftPx],
+          [tx + 1, ty, (tx + 1) * tile, ty * tile - cellLiftPx, (tx + 1) * tile, (ty + 1) * tile - cellLiftPx],
+        ] as const) {
+          if (inBounds(scene.map, nx, ny) && !reliefAllowsStep(scene.map.relief, tx, ty, nx, ny)) {
+            g.lineStyle(2.0, 0xf43f5e, 0.96);
+            g.beginPath();
+            g.moveTo(ex0, ey0);
+            g.lineTo(ex1, ey1);
+            g.strokePath();
+          }
+        }
+        const shape = resolveCellCollisionShape(project, scene.map, tx, ty);
+        if (shape === "none") continue;
+        if (shape === "pillar") {
+          const cxPx = (tx + 0.5) * tile;
+          const cyPx = (ty + 0.5 + SUBTILE_PILLAR_OFFSET_Y) * tile - cellLiftPx;
+          const rPx = SUBTILE_PILLAR_RADIUS * tile;
+          g.lineStyle(1.8, 0xf59e0b, 1);
+          g.fillStyle(0xfbbf24, 0.28);
+          g.fillCircle(cxPx, cyPx, rPx);
+          g.strokeCircle(cxPx, cyPx, rPx);
+        } else if (shape === "bottomHalf" || shape === "q12") {
+          g.lineStyle(1, 0xfbbf24, 0.9);
+          g.fillStyle(0xfbbf24, 0.2);
+          g.fillRect(tx * tile, (ty + 0.5) * tile - cellLiftPx, tile, tile * 0.5);
+          g.strokeRect(tx * tile, (ty + 0.5) * tile - cellLiftPx, tile, tile * 0.5);
+        } else if (shape === "topHalf" || shape === "q3") {
+          g.lineStyle(1, 0xfbbf24, 0.9);
+          g.fillStyle(0xfbbf24, 0.2);
+          g.fillRect(tx * tile, ty * tile - cellLiftPx, tile, tile * 0.5);
+          g.strokeRect(tx * tile, ty * tile - cellLiftPx, tile, tile * 0.5);
+        } else if (shape === "leftHalf" || shape === "q5") {
+          g.lineStyle(1, 0xfbbf24, 0.9);
+          g.fillStyle(0xfbbf24, 0.2);
+          g.fillRect(tx * tile, ty * tile - cellLiftPx, tile * 0.5, tile);
+          g.strokeRect(tx * tile, ty * tile - cellLiftPx, tile * 0.5, tile);
+        } else if (shape === "rightHalf" || shape === "q10") {
+          g.lineStyle(1, 0xfbbf24, 0.9);
+          g.fillStyle(0xfbbf24, 0.2);
+          g.fillRect((tx + 0.5) * tile, ty * tile - cellLiftPx, tile * 0.5, tile);
+          g.strokeRect((tx + 0.5) * tile, ty * tile - cellLiftPx, tile * 0.5, tile);
+        } else if (shape === "wallBase") {
+          g.lineStyle(1, 0xfbbf24, 0.9);
+          g.fillStyle(0xfbbf24, 0.22);
+          g.fillRect(tx * tile, (ty + 0.62) * tile - cellLiftPx, tile, tile * 0.38);
+          g.strokeRect(tx * tile, (ty + 0.62) * tile - cellLiftPx, tile, tile * 0.38);
+        } else if (shape.startsWith("slope")) {
+          g.lineStyle(1.2, 0xa78bfa, 0.92);
+          g.fillStyle(0xa78bfa, 0.22);
+          const l = tx * tile;
+          const r = (tx + 1) * tile;
+          const t = ty * tile - cellLiftPx;
+          const b = (ty + 1) * tile - cellLiftPx;
+          const pts =
+            shape === "slopeNW"
+              ? [{ x: l, y: t }, { x: r, y: t }, { x: l, y: b }]
+              : shape === "slopeNE"
+                ? [{ x: l, y: t }, { x: r, y: t }, { x: r, y: b }]
+                : shape === "slopeSW"
+                  ? [{ x: l, y: t }, { x: l, y: b }, { x: r, y: b }]
+                  : [{ x: r, y: t }, { x: r, y: b }, { x: l, y: b }];
+          g.fillPoints(pts as Phaser.Math.Vector2[], true, true);
+          g.strokePoints(pts as Phaser.Math.Vector2[], true, true);
+        } else {
+          g.lineStyle(0.8, 0x94a3b8, 0.55);
+          g.fillStyle(0x64748b, 0.14);
+          g.fillRect(tx * tile, ty * tile - cellLiftPx, tile, tile);
+          g.strokeRect(tx * tile, ty * tile - cellLiftPx, tile, tile);
+        }
+      }
+    }
+
+    // 플레이어 실제 서브타일 발밑 충돌 상자(에메랄드 9.0×7.0px, 3D 단차 들림 반영)
+    const body = resolvePlayerBody(project, scene.session);
+    const { halfW, halfH } = footHalfExtents(body.footprint, body.passRows);
+    const playerLiftPx = scene.player ? spriteReliefLiftPx(scene.map, { x: (pPos.x + 0.5) * tile, y: (pPos.y + 1) * tile }) : 0;
+    const fxPx = (pPos.x + 0.5 - halfW) * tile;
+    const fyPx = (pPos.y + 0.5 - halfH) * tile - playerLiftPx;
+    const fwPx = halfW * 2 * tile;
+    const fhPx = halfH * 2 * tile;
+    g.lineStyle(1.6, 0x34d399, 1);
+    g.fillStyle(0x10b981, 0.34);
+    g.fillRect(fxPx, fyPx, fwPx, fhPx);
+    g.strokeRect(fxPx, fyPx, fwPx, fhPx);
+  } else {
+    // 고전 격자 모드 플레이어 몸체(녹색 16×16)
+    g.lineStyle(1, 0x4ade80, 0.95);
+    g.fillStyle(0x4ade80, 0.14);
+    g.fillRect(pPos.x * tile, pPos.y * tile, tile, tile);
+    g.strokeRect(pPos.x * tile, pPos.y * tile, tile, tile);
+  }
 
   // 현재 무기 스윙 판정칸(시안)
   const lead = leadActorSwingProfile(scene);
@@ -2170,22 +2907,27 @@ function updateEnemyModes(scene: PlaySceneContext, state: ActionCombatSceneState
     switch (enemy.mode) {
       case "combat": {
         if (!attack || enemy.attackCooldownMs > 0 || !target) break;
+        const targetHealing = target.id === PLAYER_COMBATANT_ID && state.estus.drinkingRemainingMs > 0;
         if (enemy.attackKit.length > 1) {
           const picked = pickEnemyAttack(enemy.attackKit, enemy.lastAttackIndex, {
             distance: cheby,
             aligned: dx === 0 || dy === 0,
             hpPercent: (enemy.hp / Math.max(1, enemy.maxHp)) * 100,
+            queuedComboIndex: enemy.queuedComboIndex,
+            targetHealing,
           });
+          enemy.queuedComboIndex = undefined;
           const chosen = picked >= 0 ? enemy.attackKit[picked] : undefined;
           if (chosen) {
             enemy.lastAttackIndex = picked;
             enemy.actionAttack = chosen;
-            startWindup(scene, enemy, chosen, pos.x, pos.y, dx, dy);
+            startWindup(scene, state, enemy, chosen, pos.x, pos.y, dx, dy);
           }
           break;
         }
-        if (attackIsEligible(attack, { distance: cheby, aligned: dx === 0 || dy === 0, hpPercent: 100 })) {
-          startWindup(scene, enemy, attack, pos.x, pos.y, dx, dy);
+        enemy.queuedComboIndex = undefined;
+        if (attackIsEligible(attack, { distance: cheby, aligned: dx === 0 || dy === 0, hpPercent: 100, targetHealing })) {
+          startWindup(scene, state, enemy, attack, pos.x, pos.y, dx, dy);
         }
         break;
       }
@@ -2193,10 +2935,30 @@ function updateEnemyModes(scene: PlaySceneContext, state: ActionCombatSceneState
         enemy.modeTimerMs -= deltaMs;
         if (enemy.modeTimerMs <= 0) executeStrike(scene, state, enemy, attack, pos);
         else if (attack) {
-          // 타격 직전 90ms 동안 텔레그래프와 적 스프라이트가 밝게 튀어 패링/회피 타이밍을 알려준다.
-          const parryCue = enemy.modeTimerMs <= 90;
-          enemy.telegraph?.setAlpha(parryCue ? 0.88 : telegraphAlpha(attack.windupMs - enemy.modeTimerMs, attack.windupMs));
-          if (parryCue) scene.eventSprites.get(enemy.eventId)?.setTint?.(0xffdf88);
+          const totalWindup = Math.max(100, enemy.initialWindupMs ?? attack.windupMs);
+          const elapsed = Math.max(0, totalWindup - enemy.modeTimerMs);
+          const trackingRatio = attack.turnTrackingRatio ?? (state.config.ruleset === "soulslike" ? 0.55 : 0);
+          if (trackingRatio > 0 && target && elapsed <= totalWindup * trackingRatio && (dx !== 0 || dy !== 0)) {
+            const nextDir = dominantAxisDir(dx, dy);
+            const curDir = scene.eventPositions[enemy.eventId]?.direction ?? "down";
+            if (nextDir !== curDir) {
+              if (mover) mover.facing = nextDir;
+              moveRuntimeEventPosition(scene.eventPositions, enemy.eventId, pos.x, pos.y, nextDir);
+              if (state.config.telegraphStyle !== "spriteTell") {
+                enemy.telegraph?.destroy();
+                enemy.telegraph = undefined;
+                drawTelegraph(scene, state, enemy, attack, pos.x, pos.y, nextDir, dx, dy);
+              }
+            }
+          }
+          // 타격 직전 105ms 동안 적 스프라이트·예고가 밝게 튀어 패링/구르기 타이밍을 알려준다.
+          const parryCue = enemy.modeTimerMs <= 105;
+          if (state.config.telegraphStyle === "spriteTell") {
+            updateSpriteTellWindup(scene, enemy, attack, pos.x, pos.y, elapsed / totalWindup, parryCue);
+          } else {
+            enemy.telegraph?.setAlpha(parryCue ? 0.88 : telegraphAlpha(elapsed, totalWindup));
+            if (parryCue) scene.eventSprites.get(enemy.eventId)?.setTint?.(0xffdf88);
+          }
         }
         break;
       }
@@ -2205,6 +2967,7 @@ function updateEnemyModes(scene: PlaySceneContext, state: ActionCombatSceneState
         break;
       }
       case "stagger": {
+        enemy.queuedComboIndex = undefined;
         const staggered = tickStagger({
           modeTimerMs: enemy.modeTimerMs,
           deltaMs,
@@ -2218,16 +2981,39 @@ function updateEnemyModes(scene: PlaySceneContext, state: ActionCombatSceneState
       }
       case "recover": {
         enemy.modeTimerMs -= deltaMs;
-        if (enemy.modeTimerMs <= 0) endRecover(scene, enemy, attack);
+        if (enemy.modeTimerMs <= 0) {
+          if (enemy.queuedComboIndex !== undefined) {
+            enemy.mode = "combat";
+            enemy.attackCooldownMs = 0;
+            if (mover) mover.actionFrozen = false;
+            if (enemy.flashMs <= 0) scene.eventSprites.get(enemy.eventId)?.clearTint();
+          } else {
+            endRecover(scene, enemy, attack);
+          }
+        }
         break;
       }
     }
   }
 }
 
-function startWindup(scene: PlaySceneContext, enemy: ActionEnemyState, attack: EnemyActionAttack, ex: number, ey: number, dx: number, dy: number): void {
+function startWindup(
+  scene: PlaySceneContext,
+  state: ActionCombatSceneState,
+  enemy: ActionEnemyState,
+  attack: EnemyActionAttack,
+  ex: number,
+  ey: number,
+  dx: number,
+  dy: number,
+): void {
   enemy.mode = "windup";
-  enemy.modeTimerMs = attack.windupMs;
+  const tempo = enemy.bossState ? bossTempoScale(enemy.bossState.phase) : 1;
+  const windupDuration = state.config.ruleset === "soulslike"
+    ? Math.max(120, Math.round(attack.windupMs * tempo * (attack.delayFeint ? 1.24 : 1)))
+    : attack.windupMs;
+  enemy.modeTimerMs = windupDuration;
+  enemy.initialWindupMs = windupDuration;
   const mover = scene.autonomousNPCs.get(enemy.eventId);
   const wasInterpolating = mover?.activeMove != null;
   if (mover) {
@@ -2247,18 +3033,17 @@ function startWindup(scene: PlaySceneContext, enemy: ActionEnemyState, attack: E
   const dir = dominantAxisDir(dx, dy);
   moveRuntimeEventPosition(scene.eventPositions, enemy.eventId, ex, ey, dir);
   startWindupTelegraph(scene, enemy, sprite);
-  drawTelegraph(scene, enemy, attack, ex, ey, dir, dx, dy);
+  drawTelegraph(scene, state, enemy, attack, ex, ey, dir, dx, dy);
 }
 
-// windup 예고 시각화: 공격 범위는 캐릭터 발밑 바닥 예고 칸(drawTelegraph)이 명확히 보여주므로,
-// 몬스터 고유의 도트 원화 색감(예: 푸른 서리 늑대·보라 마도사)을 왜곡하는 주황 스프라이트 틴트는 입히지 않는다.
+// windup 예고 시각화: 공격 범위는 캐릭터 발밑 바닥 예고 칸(drawTelegraph) 또는 도트 예비동작(spriteTell)이 보여준다.
 function startWindupTelegraph(_scene: PlaySceneContext, _enemy: ActionEnemyState, sprite: Phaser.GameObjects.Sprite | undefined): void {
   if (!sprite) return;
   stopWindupTelegraph(_scene, _enemy);
   sprite.setAlpha?.(1);
 }
 
-// windup 종료/취소 시 예고 시각화 원복. tint 가 남으면 적이 계속 빨갛게 보인다.
+// windup 종료/취소 시 예고 시각화 원복. tint 나 코일 오프셋이 남지 않도록 정위치로 되돌린다.
 function stopWindupTelegraph(scene: PlaySceneContext, enemy: ActionEnemyState): void {
   if (enemy.windupTween) {
     enemy.windupTween.stop();
@@ -2267,12 +3052,81 @@ function stopWindupTelegraph(scene: PlaySceneContext, enemy: ActionEnemyState): 
   const sprite = scene.eventSprites.get(enemy.eventId);
   if (!sprite) return;
   sprite.setAlpha(1);
+  const pos = scene.eventPositions[enemy.eventId];
+  if (pos && !enemy.knockbackTween) {
+    const tile = mapTileSize(scene.map);
+    sprite.setPosition(footprintSpriteX(pos.x, enemy.footprint, tile), characterSpriteY(pos.y, tile));
+  }
   // 피격 흰색 플래시가 진행 중이면 그 tint 를 지우지 않는다.
   if (enemy.flashMs <= 0) sprite.clearTint();
 }
 
-function drawTelegraph(scene: PlaySceneContext, enemy: ActionEnemyState, attack: EnemyActionAttack, ex: number, ey: number, dir: Dir, dx: number, dy: number): void {
+/** 소울라이크 도트 예비동작(spriteTell): MMO 바닥 정답 장판을 치우고 적 몸의 백스텝 코일·안광 섬광·타격 직전 칼날 번뜩임만으로 모션을 읽게 한다. */
+function updateSpriteTellWindup(
+  scene: PlaySceneContext,
+  enemy: ActionEnemyState,
+  attack: EnemyActionAttack,
+  ex: number,
+  ey: number,
+  progress01: number,
+  parryCue: boolean,
+): void {
+  const tile = mapTileSize(scene.map);
+  const sprite = scene.eventSprites.get(enemy.eventId);
+  const dir = scene.eventPositions[enemy.eventId]?.direction ?? "down";
+  const d = dirDelta(dir);
+  const baseX = footprintSpriteX(ex, enemy.footprint, tile);
+  const baseY = characterSpriteY(ey, tile);
+  // 엇박(delayFeint)은 60~85% 구간에서 무기를 치켜든 채 정지해 이른 패닉 구르기를 유도한다.
+  const coilCurve = attack.delayFeint && progress01 > 0.56 && progress01 < 0.86
+    ? 1
+    : Math.sin(Math.min(1, progress01 * 1.15) * (Math.PI * 0.5));
+  const coilPx = (enemy.bossState?.isBoss ? 5.2 : 3.4) * coilCurve;
+  if (sprite && !enemy.knockbackTween) {
+    sprite.setPosition(baseX - d.x * coilPx, baseY - d.y * coilPx - coilCurve * 1.6);
+    if (parryCue) {
+      sprite.setTint?.(0xfff1a8);
+    } else if (attack.healPunish) {
+      sprite.setTint?.(0xff8a80);
+    } else if (enemy.flashMs <= 0) {
+      sprite.clearTint?.();
+    }
+  }
+  const g = enemy.telegraph;
+  if (!g) return;
+  g.clear();
+  const headY = baseY - Math.max(14, enemy.footprint.height * tile * 0.62);
+  const eyeX = baseX + d.x * 4;
+  const ringColor = parryCue ? 0xfff3b0 : attack.delayFeint ? 0xf97316 : 0xef4444;
+  const radius = (enemy.bossState?.isBoss ? 13 : 8) * (0.65 + progress01 * 0.5);
+  g.lineStyle(parryCue ? 2.2 : 1.4, ringColor, parryCue ? 0.95 : 0.62);
+  g.strokeCircle(eyeX, headY, radius);
+  // 십자 안광 번뜩임
+  const flare = parryCue ? 7 : 4;
+  g.fillStyle(parryCue ? 0xffffff : 0xff6b6b, parryCue ? 0.95 : 0.8);
+  g.fillRect(eyeX - flare, headY - 1, flare * 2, 2);
+  g.fillRect(eyeX - 1, headY - flare, 2, flare * 2);
+  g.setAlpha(1);
+}
+
+function drawTelegraph(
+  scene: PlaySceneContext,
+  state: ActionCombatSceneState,
+  enemy: ActionEnemyState,
+  attack: EnemyActionAttack,
+  ex: number,
+  ey: number,
+  dir: Dir,
+  dx: number,
+  dy: number,
+): void {
   const graphics = scene.add.graphics();
+  if (state.config.telegraphStyle === "spriteTell") {
+    graphics.setDepth(COMBAT_DEPTH + 2);
+    enemy.telegraph = graphics;
+    updateSpriteTellWindup(scene, enemy, attack, ex, ey, 0, false);
+    return;
+  }
   // 바닥 예고 칸은 지형·바닥 해치 위, 모든 서 있는 캐릭터(same=200,000+) 아래에 그려 주인공/동료 도트를 주황 베일로 덮지 않는다.
   graphics.setDepth(characterDepth("same", 0) - 10);
   graphics.fillStyle(0xff3322, 1);
@@ -2312,6 +3166,53 @@ function drawTelegraph(scene: PlaySceneContext, enemy: ActionEnemyState, attack:
   graphics.setAlpha(telegraphAlpha(0, attack.windupMs));
 }
 
+function tryEnemyStrikeLunge(
+  scene: PlaySceneContext,
+  state: ActionCombatSceneState,
+  enemy: ActionEnemyState,
+  from: { readonly x: number; readonly y: number },
+  dir: Dir,
+  lungeTiles: number,
+): { readonly x: number; readonly y: number } {
+  if (lungeTiles <= 0) return from;
+  const project = store.getCurrent();
+  const delta = dirDelta(dir);
+  let curX = from.x;
+  let curY = from.y;
+  for (let step = 1; step <= lungeTiles; step += 1) {
+    const nx = curX + delta.x;
+    const ny = curY + delta.y;
+    const nextRect = enemyBodyRectAt(enemy, nx, ny);
+    let blocked = false;
+    for (let ry = nextRect.top; ry <= nextRect.bottom && !blocked; ry += 1) {
+      for (let rx = nextRect.left; rx <= nextRect.right; rx += 1) {
+        if (!inBounds(scene.map, rx, ry) || !isPassable(project, scene.map, rx, ry)) {
+          blocked = true;
+          break;
+        }
+        if ((rx === scene.tileX && ry === scene.tileY) || otherEnemyOccupiesTile(scene, state, enemy.eventId, rx, ry)) {
+          blocked = true;
+          break;
+        }
+      }
+    }
+    if (blocked) break;
+    curX = nx;
+    curY = ny;
+  }
+  if (curX !== from.x || curY !== from.y) {
+    moveRuntimeEventPosition(scene.eventPositions, enemy.eventId, curX, curY, dir);
+    const sprite = scene.eventSprites.get(enemy.eventId);
+    if (sprite) {
+      const tile = mapTileSize(scene.map);
+      const tx = footprintSpriteX(curX, enemy.footprint, tile);
+      const ty = characterSpriteY(curY, tile);
+      scene.tweens?.add?.({ targets: sprite, x: tx, y: ty, duration: 80, ease: "Cubic.easeOut" });
+    }
+  }
+  return { x: curX, y: curY };
+}
+
 function executeStrike(scene: PlaySceneContext, state: ActionCombatSceneState, enemy: ActionEnemyState, attack: EnemyActionAttack | undefined, pos: { x: number; y: number }): void {
   enemy.telegraph?.destroy();
   enemy.telegraph = undefined;
@@ -2324,16 +3225,17 @@ function executeStrike(scene: PlaySceneContext, state: ActionCombatSceneState, e
   const targetId = enemy.targetId;
   const tiles = targetId !== undefined ? targetTiles(scene, targetId) : [];
   if (attack.kind === "melee") {
+    const defaultBossLunge = state.config.ruleset === "soulslike" && enemy.bossState?.isBoss ? 1 : 0;
+    const strikeOrigin = tryEnemyStrikeLunge(scene, state, enemy, pos, dir, attack.lungeTiles ?? defaultBossLunge);
     // 스윙 원점은 앵커가 아니라 **몸 사각의 앞면**이다 — 3x3 적이 팔을 뻗으면 사거리가
     // 앵커에서만 자라는 게 아니라 몸통 폭 전체에서 자란다. 1x1 이면 앵커 한 칸이라 항등이다.
-    // 대상 선택은 main 의 진영/타깃 모델을 그대로 쓴다(플레이어 전용이 아니다).
-    const arc = enemyMeleeCells(attack.shape, dir, pos.x, pos.y, attack.range, enemy.footprint);
+    const arc = enemyMeleeCells(attack.shape, dir, strikeOrigin.x, strikeOrigin.y, attack.range, enemy.footprint);
     const hit = tiles.find((tile) => cellInArc(arc, tile.x, tile.y));
     if (hit && targetId !== undefined) {
       damageActionTarget(scene, state, enemy, targetId, attack.damage, hit.x, hit.y);
     }
     if (enemy.mode !== "stagger") {
-      enterRecover(enemy, attack);
+      enterRecoverOrQueueCombo(state, enemy, attack, strikeOrigin, tiles[0]);
     }
     return;
   }
@@ -2353,7 +3255,7 @@ function executeStrike(scene: PlaySceneContext, state: ActionCombatSceneState, e
       maxRangeTiles: attack.range,
       color: 0xff7733,
     });
-    enterRecover(enemy, attack);
+    enterRecoverOrQueueCombo(state, enemy, attack, pos, tiles[0]);
     return;
   }
   const delta = dirDelta(dir);
@@ -2361,6 +3263,33 @@ function executeStrike(scene: PlaySceneContext, state: ActionCombatSceneState, e
   const nextY = pos.y + delta.y;
   enemy.dash = { dirX: delta.x, dirY: delta.y, tilesLeft: attack.range, stepProgressMs: 0, fromX: pos.x, fromY: pos.y, toX: nextX, toY: nextY };
   enemy.mode = "dash";
+}
+
+function enterRecoverOrQueueCombo(
+  state: ActionCombatSceneState,
+  enemy: ActionEnemyState,
+  attack: EnemyActionAttack,
+  enemyPos: { readonly x: number; readonly y: number },
+  targetPos: { readonly x: number; readonly y: number } | undefined,
+): void {
+  if (
+    state.config.ruleset === "soulslike"
+    && attack.comboNextIndex !== undefined
+    && attack.comboNextIndex >= 0
+    && attack.comboNextIndex < enemy.attackKit.length
+    && targetPos
+  ) {
+    const nextAtk = enemy.attackKit[attack.comboNextIndex];
+    const dist = Math.max(Math.abs(targetPos.x - enemyPos.x), Math.abs(targetPos.y - enemyPos.y));
+    const maxChainDist = (nextAtk?.range ?? attack.range) + (nextAtk?.lungeTiles ?? 1) + 1;
+    if (dist <= maxChainDist) {
+      enemy.queuedComboIndex = attack.comboNextIndex;
+      enemy.mode = "recover";
+      enemy.modeTimerMs = Math.min(180, Math.max(95, Math.round(attack.recoverMs * 0.35)));
+      return;
+    }
+  }
+  enterRecover(enemy, attack);
 }
 
 function enterRecover(enemy: ActionEnemyState, attack: EnemyActionAttack): void {
@@ -2489,8 +3418,9 @@ function spawnProjectileFrom(scene: PlaySceneContext, state: ActionCombatSceneSt
 function updateProjectiles(scene: PlaySceneContext, state: ActionCombatSceneState, deltaMs: number): void {
   if (state.projectiles.length === 0) return;
   const project = store.getCurrent();
+  const subPos = readSceneSubtilePosition(scene);
   const playerTiles = [{ x: scene.tileX, y: scene.tileY }];
-  if (scene.moving) playerTiles.push({ x: scene.movingTo.x, y: scene.movingTo.y });
+  if (!subPos && scene.moving) playerTiles.push({ x: scene.movingTo.x, y: scene.movingTo.y });
   for (let i = state.projectiles.length - 1; i >= 0; i -= 1) {
     const p = state.projectiles[i]!;
     let remaining = p.speedTilesPerMs * deltaMs;
@@ -2508,11 +3438,14 @@ function updateProjectiles(scene: PlaySceneContext, state: ActionCombatSceneStat
       blocked = !inBounds(scene.map, tx, ty) || !isPassable(project, scene.map, tx, ty) || terrainBlocksProjectile(scene.map, tx, ty, p.flightHeight);
       if (blocked) break;
       // 유탄 명중: 발사자 진영에 우호(1 이상)가 아닌 전투원은 전부 맞는다.
-      // 같은 진영은 대각선 기본값이 동맹(2)이라 자연하게 아군 오사에서 면제된다.
+      // 서브타일 모드에서는 정수 반올림 칸 대신 실제 연속 발·몸통 원형 반경(0.46타일)으로 정밀 판정해 반 칸(8px) 옆걸음 회피가 작동한다!
+      const hitsPlayer = subPos
+        ? Math.hypot(p.x - subPos.x, p.y - subPos.y) <= 0.46
+        : playerTiles.some((t) => t.x === tx && t.y === ty);
       if (
         p.ownerId !== PLAYER_COMBATANT_ID
         && isHittableByFaction(effectiveFactionStance(state.factions, state.factionStanceOverrides, p.ownerFactionId, PLAYER_FACTION_ID))
-        && playerTiles.some((t) => t.x === tx && t.y === ty)
+        && hitsPlayer
       ) {
         const result = damagePlayer(scene, state, p.damage, tx, ty, p.ownerId);
         if (result === "parry" && state.projectiles.length < 128) {

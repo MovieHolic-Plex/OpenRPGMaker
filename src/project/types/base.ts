@@ -91,6 +91,55 @@ export interface PassFlag {
   right: boolean;
 }
 
+/**
+ * 필드 주인공 이동 물리 모드.
+ * - "grid": 고전 RPG Maker/포켓몬식 1칸(16px) 단위 타일 스텝 이동(기본, 0% 회귀).
+ * - "pixel": 서브타일(1px/연속 실수) 8방향 자유 이동 + 모서리 슬라이딩 + 서브타일 충돌체.
+ */
+export type MovementMode = "grid" | "pixel";
+
+/** 맵별 이동 모드 오버라이드. 생략/"inherit" = 프로젝트·액션 전투 기본 규칙을 따른다. */
+export type MapMovementMode = "inherit" | MovementMode;
+
+/**
+ * 서브타일 이동("pixel") 모드에서 막힌(X) 타일 한 칸(16×16)이 갖는 세부 충돌 형상.
+ * - "none": 지형 차단 없음(열림)
+ * - "full": 칸 전체(16×16) 차단
+ * - "bottomHalf" | "topHalf" | "leftHalf" | "rightHalf": 상/하/좌/우 절반(8px) 차단
+ * - "wallBase": 하단 6px 얇은 기단·난간 차단
+ * - "pillar": 중앙 원형 기둥·나무 밑동·배럴·횃불(r ≈ 0.32 타일) 차단 — 360° 모서리 활주
+ * - "slopeNE" | "slopeNW" | "slopeSE" | "slopeSW": 45° 대각선 벽·물가 모서리 차단(이름은 막힌 삼각 영역 방향)
+ * - "q1".."q15": 2×2 서브타일(8×8px 4분면: 1=NW, 2=NE, 4=SW, 8=SE) 비트마스크 차단
+ */
+export type TileCollisionShapeCode =
+  | "none"
+  | "full"
+  | "bottomHalf"
+  | "topHalf"
+  | "leftHalf"
+  | "rightHalf"
+  | "wallBase"
+  | "pillar"
+  | "slopeNE"
+  | "slopeNW"
+  | "slopeSE"
+  | "slopeSW"
+  | "q1"
+  | "q2"
+  | "q3"
+  | "q4"
+  | "q5"
+  | "q6"
+  | "q7"
+  | "q8"
+  | "q9"
+  | "q10"
+  | "q11"
+  | "q12"
+  | "q13"
+  | "q14"
+  | "q15";
+
 export interface TileAiMetadata {
   label: string;
   description: string;
@@ -618,6 +667,11 @@ export interface TilesetDef {
    * `stop` 칸이나 막힌 칸 앞에서 멈춘다. 생략 = 미끄러짐 없음(기존 동작). 판정은 `@/project/slideTiles`.
    */
   slideTiles?: Record<string, SlideRule>;
+  /**
+   * 서브타일("pixel") 이동 전용 타일별 세부 충돌 형상 오버라이드. 타일 번호(문자열) → 형상 코드.
+   * 생략된 타일은 런타임이 통행표(O/X/★)와 픽셀 알파 실루엣에서 비파괴 추론해 WeakMap 에 캐시한다.
+   */
+  collisionShapes?: Record<string, TileCollisionShapeCode>;
   /**
    * 카운터 속성(RPG Maker 「카운터」, 2026-10-22). 타일 번호 목록. 주인공 정면 칸이 이 타일이면 조사 버튼이
    * 그 너머(최대 두 칸 연속 카운터를 넘어) 칸의 이벤트에 닿는다 — 카운터 뒤 상점 주인, 식탁 건너편 사람.

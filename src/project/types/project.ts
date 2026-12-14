@@ -95,6 +95,8 @@ export interface GameMap {
   safeZones?: Rect[];
   // system.actionCombat.enabled 일 때 이 맵의 필드 스폰 접촉을 턴제 대신 실시간 액션으로 라우팅.
   actionCombat?: boolean;
+  /** 이 맵 전용 이동 물리 오버라이드("inherit"=기본 규칙 상속, "grid"=타일 격자 강제, "pixel"=서브타일 자유 이동 강제). */
+  movementMode?: import("./base").MapMovementMode;
   /** 액션 아레나/방 클리어 규칙: 맵 안 적대 액션 적 전멸 시 스위치를 켜고 배너를 띄운다. */
   actionArena?: ActionArenaDef;
   /** 이 맵 전용 현장 커맨드 전투 프리셋(① classic · ② tacticalMove · ③ terrainPhysics · off=표준 전투 강제). 생략 시 system.fieldCommand 를 따른다. */
@@ -656,6 +658,10 @@ export interface ProjectFactions {
 export interface ActionArenaDef {
   onClearSwitchId?: string;
   clearBannerText?: string;
+  /** 보스 어그로 중 출입구(playerTouch 이동 이벤트)를 안개문으로 봉쇄할지 여부. 소울라이크 모드에서는 생략 시 true. */
+  fogGate?: boolean;
+  /** 이 맵의 기본 화톳불(축복) 리스폰 좌표. 생략 시 맵 진입점/시작 좌표를 쓴다. */
+  bonfire?: { x: number; y: number };
 }
 
 export interface FieldSpawnDef {

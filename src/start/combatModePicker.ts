@@ -4,6 +4,7 @@
 // 런처 번들에 들어가므로 무거운 편집기 모듈을 끌어오지 않는다.
 import "./combatModePicker.css";
 import { el } from "@/util/dom";
+import { REALTIME_ACTION_STUDIO_ENABLED } from "../../electron/shared/realtimeAction";
 
 export type StartAdventureCombatMode = "side" | "fieldCommand" | "action";
 
@@ -12,7 +13,7 @@ export const START_COMBAT_ACTION_DIRECTIVE = "전투 방식: 실시간 2D 액션
 
 export function startCombatDirectiveFor(mode: StartAdventureCombatMode | undefined): string {
   if (mode === "fieldCommand") return START_COMBAT_FIELD_DIRECTIVE;
-  if (mode === "action") return START_COMBAT_ACTION_DIRECTIVE;
+  if (mode === "action") return REALTIME_ACTION_STUDIO_ENABLED ? START_COMBAT_ACTION_DIRECTIVE : START_COMBAT_FIELD_DIRECTIVE;
   return "";
 }
 
@@ -56,19 +57,24 @@ export function createStartCombatModePicker(
   initial: StartAdventureCombatMode = "side",
   onChange?: (mode: StartAdventureCombatMode) => void,
 ): StartCombatModePicker {
-  let current: StartAdventureCombatMode = initial;
+  const visibleOptions = REALTIME_ACTION_STUDIO_ENABLED
+    ? OPTIONS
+    : OPTIONS.filter((opt) => opt.id !== "action");
+  const normalizeMode = (m: StartAdventureCombatMode): StartAdventureCombatMode =>
+    !REALTIME_ACTION_STUDIO_ENABLED && m === "action" ? "fieldCommand" : m;
+  let current: StartAdventureCombatMode = normalizeMode(initial);
   const cards: HTMLButtonElement[] = [];
 
   const sync = (): void => {
     cards.forEach((btn, idx) => {
-      const opt = OPTIONS[idx]!;
+      const opt = visibleOptions[idx]!;
       const active = opt.id === current;
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-checked", String(active));
     });
   };
 
-  for (const opt of OPTIONS) {
+  for (const opt of visibleOptions) {
     const btn = el("button", {
       class: "scmp-card",
       attrs: { type: "button", role: "radio", "aria-checked": String(opt.id === current) },
@@ -119,7 +125,9 @@ export function createStartCombatModePicker(
       }),
       el("p", {
         class: "scmp-upcoming",
-        text: "※ 실시간 2D 액션 RPG · RTS 다진영 자율 교전 · 8×6 격자 SRPG는 에디터 상단 [⚔ 전투 스튜디오]에서 언제든 전환·조합할 수 있습니다.",
+        text: REALTIME_ACTION_STUDIO_ENABLED
+          ? "※ 실시간 2D 액션 RPG · RTS 다진영 자율 교전 · 8×6 격자 SRPG는 에디터 상단 [⚔ 전투 스튜디오]에서 언제든 전환·조합할 수 있습니다."
+          : "※ 몬스터 포획 턴제 · 8×6 전술 격자 SRPG · 다진영 자율 교전 보조 모듈은 에디터 상단 [⚔ 전투 스튜디오]에서 언제든 전환·조합할 수 있습니다.",
       }),
     ],
   });
@@ -128,7 +136,7 @@ export function createStartCombatModePicker(
     element,
     value: () => current,
     setValue: (next) => {
-      current = next;
+      current = normalizeMode(next);
       sync();
     },
   };
