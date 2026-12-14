@@ -6,6 +6,21 @@
 
 <!-- releases -->
 
+## 0.648.2 — 2026-12-14
+
+<details>
+<summary>개발</summary>
+
+### 테스트
+
+- **map** — generateMapPaletteReload 가 스토어 모듈 그래프를 케이스마다 쌓아 워커 힙을 넘기던 것 고침 (#5984) (#5992) (`3c7b237`)
+
+### 기타
+
+- **world-objects** — remaster all remaining 216 FAIL props across 16 worlds with object-gen v5 (#5993) (`056e7fe`)
+
+</details>
+
 ## 0.648.1 — 2026-12-14
 
 <details>
