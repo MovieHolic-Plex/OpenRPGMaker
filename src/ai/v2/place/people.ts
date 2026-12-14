@@ -8,7 +8,7 @@
 import type { Dir, GameEvent, GameMap, Project } from "@/project/types";
 import { applyCharsetLabelOverrides, CHARSET_SEMANTICS, type CharsetSemanticEntry } from "@/assets/charsetSemantics";
 import { findNpcGraphicMatches } from "@/assets/charsetQuery";
-import { matchGiantBossCharset } from "@/assets/giantBossCharsets";
+import { GIANT_BOSS_CHARSET_SEMANTICS, matchGiantBossCharset } from "@/assets/giantBossCharsets";
 import { charsetFamilyOf } from "@/project/charsetFamily";
 import { sharedCharacterSemantics } from "@/project/sharedCharacters";
 import { appearancePrimaryPortrait, findAppearanceForCharset } from "@/project/characterAppearances";
@@ -102,7 +102,7 @@ function isCatalogWalkablePerson(entry: CharsetSemanticEntry): boolean {
 
 function allCharsetEntries(project: Project): readonly CharsetSemanticEntry[] {
   const overrides = (project as unknown as { charsetLabels?: Parameters<typeof applyCharsetLabelOverrides>[1] }).charsetLabels;
-  const base = applyCharsetLabelOverrides([...CHARSET_SEMANTICS, ...sharedCharacterSemantics()], overrides);
+  const base = applyCharsetLabelOverrides([...CHARSET_SEMANTICS, ...GIANT_BOSS_CHARSET_SEMANTICS, ...sharedCharacterSemantics()], overrides);
   const seen = new Set(base.map((e) => `${e.textureKey}#${e.characterIndex}`));
   const extras: CharsetSemanticEntry[] = [];
   for (const [id, asset] of Object.entries(project.assets?.uploaded ?? {})) {
