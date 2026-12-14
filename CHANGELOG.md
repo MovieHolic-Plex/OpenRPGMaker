@@ -6,6 +6,17 @@
 
 <!-- releases -->
 
+## 0.646.1 — 2026-12-14
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **monsters** — add 50 proportioned giant boss charsets (3x4, 4x4, 3x5) authored with gpt-6.3-astra (#5971) (`af2577e`)
+
+</details>
+
 ## 0.646.0 — 2026-12-14
 
 ### 주요 변경
