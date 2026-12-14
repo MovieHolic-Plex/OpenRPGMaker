@@ -1,0 +1,2469 @@
+{
+  "note": "object-gate owner-waive manifest for owner-wave2cd-stalls-2026-12-14 (Wave 2C+2D 16-world 2-layer modular stalls: 176 unique parts + 85 compiled compounds).",
+  "items": [
+    {
+      "png": "tiledata/modular-stalls/jp_yatai2/parts/jp-yatai2-roof-l.png",
+      "kind": "structure",
+      "id": "jp-yatai2-roof-l",
+      "label": "jp_city/jp-yatai2-roof-l",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_yatai2/parts/jp-yatai2-roof-m.png",
+      "kind": "structure",
+      "id": "jp-yatai2-roof-m",
+      "label": "jp_city/jp-yatai2-roof-m",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_yatai2/parts/jp-yatai2-roof-r.png",
+      "kind": "structure",
+      "id": "jp-yatai2-roof-r",
+      "label": "jp_city/jp-yatai2-roof-r",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_yatai2/parts/jp-yatai2-bay-l.png",
+      "kind": "structure",
+      "id": "jp-yatai2-bay-l",
+      "label": "jp_city/jp-yatai2-bay-l",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_yatai2/parts/jp-yatai2-bay-m.png",
+      "kind": "structure",
+      "id": "jp-yatai2-bay-m",
+      "label": "jp_city/jp-yatai2-bay-m",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_yatai2/parts/jp-yatai2-bay-r.png",
+      "kind": "structure",
+      "id": "jp-yatai2-bay-r",
+      "label": "jp_city/jp-yatai2-bay-r",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_yatai2/parts/jp-yatai2-ov-takoyaki.png",
+      "kind": "structure",
+      "id": "jp-yatai2-ov-takoyaki",
+      "label": "jp_city/jp-yatai2-ov-takoyaki",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_yatai2/parts/jp-yatai2-ov-kakigori.png",
+      "kind": "structure",
+      "id": "jp-yatai2-ov-kakigori",
+      "label": "jp_city/jp-yatai2-ov-kakigori",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_yatai2/parts/jp-yatai2-ov-mujin.png",
+      "kind": "structure",
+      "id": "jp-yatai2-ov-mujin",
+      "label": "jp_city/jp-yatai2-ov-mujin",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_yatai2/parts/jp-yatai2-ov-ramen.png",
+      "kind": "structure",
+      "id": "jp-yatai2-ov-ramen",
+      "label": "jp_city/jp-yatai2-ov-ramen",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_yatai2/parts/jp-yatai2-seat-bench.png",
+      "kind": "structure",
+      "id": "jp-yatai2-seat-bench",
+      "label": "jp_city/jp-yatai2-seat-bench",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_yatai2/assembled/jp_city_jp-yatai2/takoyaki-3x3/lower.png",
+      "kind": "structure",
+      "id": "jp-yatai2-takoyaki-3x3:lower.png",
+      "label": "jp_city/jp-yatai2-takoyaki-3x3:lower.png",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_yatai2/assembled/jp_city_jp-yatai2/takoyaki-3x3/flat.png",
+      "kind": "structure",
+      "id": "jp-yatai2-takoyaki-3x3:flat.png",
+      "label": "jp_city/jp-yatai2-takoyaki-3x3:flat.png",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_yatai2/assembled/jp_city_jp-yatai2/kakigori-3x3/flat.png",
+      "kind": "structure",
+      "id": "jp-yatai2-kakigori-3x3:flat.png",
+      "label": "jp_city/jp-yatai2-kakigori-3x3:flat.png",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_yatai2/assembled/jp_city_jp-yatai2/takoyaki-kakigori-4x3/lower.png",
+      "kind": "structure",
+      "id": "jp-yatai2-takoyaki-kakigori-4x3:lower.png",
+      "label": "jp_city/jp-yatai2-takoyaki-kakigori-4x3:lower.png",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_yatai2/assembled/jp_city_jp-yatai2/takoyaki-kakigori-4x3/upper.png",
+      "kind": "structure",
+      "id": "jp-yatai2-takoyaki-kakigori-4x3:upper.png",
+      "label": "jp_city/jp-yatai2-takoyaki-kakigori-4x3:upper.png",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_yatai2/assembled/jp_city_jp-yatai2/takoyaki-kakigori-4x3/flat.png",
+      "kind": "structure",
+      "id": "jp-yatai2-takoyaki-kakigori-4x3:flat.png",
+      "label": "jp_city/jp-yatai2-takoyaki-kakigori-4x3:flat.png",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_yatai2/assembled/jp_city_jp-yatai2/mujin-ramen-4x3/upper.png",
+      "kind": "structure",
+      "id": "jp-yatai2-mujin-ramen-4x3:upper.png",
+      "label": "jp_city/jp-yatai2-mujin-ramen-4x3:upper.png",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_yatai2/assembled/jp_city_jp-yatai2/mujin-ramen-4x3/flat.png",
+      "kind": "structure",
+      "id": "jp-yatai2-mujin-ramen-4x3:flat.png",
+      "label": "jp_city/jp-yatai2-mujin-ramen-4x3:flat.png",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_yatai2/assembled/jp_city_jp-yatai2/plaza-5x5/lower.png",
+      "kind": "structure",
+      "id": "jp-yatai2-plaza-5x5:lower.png",
+      "label": "jp_city/jp-yatai2-plaza-5x5:lower.png",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_yatai2/assembled/jp_city_jp-yatai2/plaza-5x5/upper.png",
+      "kind": "structure",
+      "id": "jp-yatai2-plaza-5x5:upper.png",
+      "label": "jp_city/jp-yatai2-plaza-5x5:upper.png",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_yatai2/assembled/jp_city_jp-yatai2/plaza-5x5/flat.png",
+      "kind": "structure",
+      "id": "jp-yatai2-plaza-5x5:flat.png",
+      "label": "jp_city/jp-yatai2-plaza-5x5:flat.png",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_shrine2/parts/jp-shrine2-roof-l.png",
+      "kind": "structure",
+      "id": "jp-shrine2-roof-l",
+      "label": "jp_city/jp-shrine2-roof-l",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_shrine2/parts/jp-shrine2-roof-m.png",
+      "kind": "structure",
+      "id": "jp-shrine2-roof-m",
+      "label": "jp_city/jp-shrine2-roof-m",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_shrine2/parts/jp-shrine2-roof-r.png",
+      "kind": "structure",
+      "id": "jp-shrine2-roof-r",
+      "label": "jp_city/jp-shrine2-roof-r",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_shrine2/parts/jp-shrine2-bay-l.png",
+      "kind": "structure",
+      "id": "jp-shrine2-bay-l",
+      "label": "jp_city/jp-shrine2-bay-l",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_shrine2/parts/jp-shrine2-bay-m.png",
+      "kind": "structure",
+      "id": "jp-shrine2-bay-m",
+      "label": "jp_city/jp-shrine2-bay-m",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_shrine2/parts/jp-shrine2-bay-r.png",
+      "kind": "structure",
+      "id": "jp-shrine2-bay-r",
+      "label": "jp_city/jp-shrine2-bay-r",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_shrine2/parts/jp-shrine2-ov-omamori.png",
+      "kind": "structure",
+      "id": "jp-shrine2-ov-omamori",
+      "label": "jp_city/jp-shrine2-ov-omamori",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_shrine2/parts/jp-shrine2-ov-hamaya.png",
+      "kind": "structure",
+      "id": "jp-shrine2-ov-hamaya",
+      "label": "jp_city/jp-shrine2-ov-hamaya",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_shrine2/parts/jp-shrine2-ov-omikuji.png",
+      "kind": "structure",
+      "id": "jp-shrine2-ov-omikuji",
+      "label": "jp_city/jp-shrine2-ov-omikuji",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_shrine2/parts/jp-shrine2-ov-ema.png",
+      "kind": "structure",
+      "id": "jp-shrine2-ov-ema",
+      "label": "jp_city/jp-shrine2-ov-ema",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_shrine2/parts/jp-shrine2-seat-teabench.png",
+      "kind": "structure",
+      "id": "jp-shrine2-seat-teabench",
+      "label": "jp_city/jp-shrine2-seat-teabench",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_shrine2/assembled/jp_city_jp-shrine2/omamori-3x3/lower.png",
+      "kind": "structure",
+      "id": "jp-shrine2-omamori-3x3:lower.png",
+      "label": "jp_city/jp-shrine2-omamori-3x3:lower.png",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_shrine2/assembled/jp_city_jp-shrine2/omamori-3x3/flat.png",
+      "kind": "structure",
+      "id": "jp-shrine2-omamori-3x3:flat.png",
+      "label": "jp_city/jp-shrine2-omamori-3x3:flat.png",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_shrine2/assembled/jp_city_jp-shrine2/omikuji-3x3/flat.png",
+      "kind": "structure",
+      "id": "jp-shrine2-omikuji-3x3:flat.png",
+      "label": "jp_city/jp-shrine2-omikuji-3x3:flat.png",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_shrine2/assembled/jp_city_jp-shrine2/omamori-omikuji-4x3/lower.png",
+      "kind": "structure",
+      "id": "jp-shrine2-omamori-omikuji-4x3:lower.png",
+      "label": "jp_city/jp-shrine2-omamori-omikuji-4x3:lower.png",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_shrine2/assembled/jp_city_jp-shrine2/omamori-omikuji-4x3/upper.png",
+      "kind": "structure",
+      "id": "jp-shrine2-omamori-omikuji-4x3:upper.png",
+      "label": "jp_city/jp-shrine2-omamori-omikuji-4x3:upper.png",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_shrine2/assembled/jp_city_jp-shrine2/omamori-omikuji-4x3/flat.png",
+      "kind": "structure",
+      "id": "jp-shrine2-omamori-omikuji-4x3:flat.png",
+      "label": "jp_city/jp-shrine2-omamori-omikuji-4x3:flat.png",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_shrine2/assembled/jp_city_jp-shrine2/hamaya-ema-4x3/upper.png",
+      "kind": "structure",
+      "id": "jp-shrine2-hamaya-ema-4x3:upper.png",
+      "label": "jp_city/jp-shrine2-hamaya-ema-4x3:upper.png",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_shrine2/assembled/jp_city_jp-shrine2/hamaya-ema-4x3/flat.png",
+      "kind": "structure",
+      "id": "jp-shrine2-hamaya-ema-4x3:flat.png",
+      "label": "jp_city/jp-shrine2-hamaya-ema-4x3:flat.png",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_shrine2/assembled/jp_city_jp-shrine2/plaza-5x5/lower.png",
+      "kind": "structure",
+      "id": "jp-shrine2-plaza-5x5:lower.png",
+      "label": "jp_city/jp-shrine2-plaza-5x5:lower.png",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_shrine2/assembled/jp_city_jp-shrine2/plaza-5x5/upper.png",
+      "kind": "structure",
+      "id": "jp-shrine2-plaza-5x5:upper.png",
+      "label": "jp_city/jp-shrine2-plaza-5x5:upper.png",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/jp_shrine2/assembled/jp_city_jp-shrine2/plaza-5x5/flat.png",
+      "kind": "structure",
+      "id": "jp-shrine2-plaza-5x5:flat.png",
+      "label": "jp_city/jp-shrine2-plaza-5x5:flat.png",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/mc_kiosk2/parts/mc-kiosk2-roof-l.png",
+      "kind": "structure",
+      "id": "mc-kiosk2-roof-l",
+      "label": "modern_city/mc-kiosk2-roof-l",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/mc_kiosk2/parts/mc-kiosk2-roof-m.png",
+      "kind": "structure",
+      "id": "mc-kiosk2-roof-m",
+      "label": "modern_city/mc-kiosk2-roof-m",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/mc_kiosk2/parts/mc-kiosk2-roof-r.png",
+      "kind": "structure",
+      "id": "mc-kiosk2-roof-r",
+      "label": "modern_city/mc-kiosk2-roof-r",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/mc_kiosk2/parts/mc-kiosk2-bay-l.png",
+      "kind": "structure",
+      "id": "mc-kiosk2-bay-l",
+      "label": "modern_city/mc-kiosk2-bay-l",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/mc_kiosk2/parts/mc-kiosk2-bay-m.png",
+      "kind": "structure",
+      "id": "mc-kiosk2-bay-m",
+      "label": "modern_city/mc-kiosk2-bay-m",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/mc_kiosk2/parts/mc-kiosk2-bay-r.png",
+      "kind": "structure",
+      "id": "mc-kiosk2-bay-r",
+      "label": "modern_city/mc-kiosk2-bay-r",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/mc_kiosk2/parts/mc-kiosk2-ov-news.png",
+      "kind": "structure",
+      "id": "mc-kiosk2-ov-news",
+      "label": "modern_city/mc-kiosk2-ov-news",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/mc_kiosk2/parts/mc-kiosk2-ov-coffee.png",
+      "kind": "structure",
+      "id": "mc-kiosk2-ov-coffee",
+      "label": "modern_city/mc-kiosk2-ov-coffee",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/mc_kiosk2/parts/mc-kiosk2-ov-flowers.png",
+      "kind": "structure",
+      "id": "mc-kiosk2-ov-flowers",
+      "label": "modern_city/mc-kiosk2-ov-flowers",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/mc_kiosk2/parts/mc-kiosk2-ov-snacks.png",
+      "kind": "structure",
+      "id": "mc-kiosk2-ov-snacks",
+      "label": "modern_city/mc-kiosk2-ov-snacks",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/mc_kiosk2/parts/mc-kiosk2-seat-cafe.png",
+      "kind": "structure",
+      "id": "mc-kiosk2-seat-cafe",
+      "label": "modern_city/mc-kiosk2-seat-cafe",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/mc_kiosk2/assembled/modern_city_mc-kiosk2/news-3x3/lower.png",
+      "kind": "structure",
+      "id": "mc-kiosk2-news-3x3:lower.png",
+      "label": "modern_city/mc-kiosk2-news-3x3:lower.png",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/mc_kiosk2/assembled/modern_city_mc-kiosk2/news-3x3/flat.png",
+      "kind": "structure",
+      "id": "mc-kiosk2-news-3x3:flat.png",
+      "label": "modern_city/mc-kiosk2-news-3x3:flat.png",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/mc_kiosk2/assembled/modern_city_mc-kiosk2/coffee-3x3/flat.png",
+      "kind": "structure",
+      "id": "mc-kiosk2-coffee-3x3:flat.png",
+      "label": "modern_city/mc-kiosk2-coffee-3x3:flat.png",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/mc_kiosk2/assembled/modern_city_mc-kiosk2/news-coffee-4x3/lower.png",
+      "kind": "structure",
+      "id": "mc-kiosk2-news-coffee-4x3:lower.png",
+      "label": "modern_city/mc-kiosk2-news-coffee-4x3:lower.png",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/mc_kiosk2/assembled/modern_city_mc-kiosk2/news-coffee-4x3/upper.png",
+      "kind": "structure",
+      "id": "mc-kiosk2-news-coffee-4x3:upper.png",
+      "label": "modern_city/mc-kiosk2-news-coffee-4x3:upper.png",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/mc_kiosk2/assembled/modern_city_mc-kiosk2/news-coffee-4x3/flat.png",
+      "kind": "structure",
+      "id": "mc-kiosk2-news-coffee-4x3:flat.png",
+      "label": "modern_city/mc-kiosk2-news-coffee-4x3:flat.png",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/mc_kiosk2/assembled/modern_city_mc-kiosk2/flowers-snacks-4x3/upper.png",
+      "kind": "structure",
+      "id": "mc-kiosk2-flowers-snacks-4x3:upper.png",
+      "label": "modern_city/mc-kiosk2-flowers-snacks-4x3:upper.png",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/mc_kiosk2/assembled/modern_city_mc-kiosk2/flowers-snacks-4x3/flat.png",
+      "kind": "structure",
+      "id": "mc-kiosk2-flowers-snacks-4x3:flat.png",
+      "label": "modern_city/mc-kiosk2-flowers-snacks-4x3:flat.png",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/mc_kiosk2/assembled/modern_city_mc-kiosk2/plaza-5x5/lower.png",
+      "kind": "structure",
+      "id": "mc-kiosk2-plaza-5x5:lower.png",
+      "label": "modern_city/mc-kiosk2-plaza-5x5:lower.png",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/mc_kiosk2/assembled/modern_city_mc-kiosk2/plaza-5x5/upper.png",
+      "kind": "structure",
+      "id": "mc-kiosk2-plaza-5x5:upper.png",
+      "label": "modern_city/mc-kiosk2-plaza-5x5:upper.png",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/mc_kiosk2/assembled/modern_city_mc-kiosk2/plaza-5x5/flat.png",
+      "kind": "structure",
+      "id": "mc-kiosk2-plaza-5x5:flat.png",
+      "label": "modern_city/mc-kiosk2-plaza-5x5:flat.png",
+      "chipset": "modern_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/sp_stall2/parts/sp-stall2-roof-l.png",
+      "kind": "structure",
+      "id": "sp-stall2-roof-l",
+      "label": "steampunk_city/sp-stall2-roof-l",
+      "chipset": "steampunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/sp_stall2/parts/sp-stall2-roof-m.png",
+      "kind": "structure",
+      "id": "sp-stall2-roof-m",
+      "label": "steampunk_city/sp-stall2-roof-m",
+      "chipset": "steampunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/sp_stall2/parts/sp-stall2-roof-r.png",
+      "kind": "structure",
+      "id": "sp-stall2-roof-r",
+      "label": "steampunk_city/sp-stall2-roof-r",
+      "chipset": "steampunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/sp_stall2/parts/sp-stall2-bay-l.png",
+      "kind": "structure",
+      "id": "sp-stall2-bay-l",
+      "label": "steampunk_city/sp-stall2-bay-l",
+      "chipset": "steampunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/sp_stall2/parts/sp-stall2-bay-m.png",
+      "kind": "structure",
+      "id": "sp-stall2-bay-m",
+      "label": "steampunk_city/sp-stall2-bay-m",
+      "chipset": "steampunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/sp_stall2/parts/sp-stall2-bay-r.png",
+      "kind": "structure",
+      "id": "sp-stall2-bay-r",
+      "label": "steampunk_city/sp-stall2-bay-r",
+      "chipset": "steampunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/sp_stall2/parts/sp-stall2-ov-clockwork.png",
+      "kind": "structure",
+      "id": "sp-stall2-ov-clockwork",
+      "label": "steampunk_city/sp-stall2-ov-clockwork",
+      "chipset": "steampunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/sp_stall2/parts/sp-stall2-ov-newsboy.png",
+      "kind": "structure",
+      "id": "sp-stall2-ov-newsboy",
+      "label": "steampunk_city/sp-stall2-ov-newsboy",
+      "chipset": "steampunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/sp_stall2/parts/sp-stall2-ov-elixir.png",
+      "kind": "structure",
+      "id": "sp-stall2-ov-elixir",
+      "label": "steampunk_city/sp-stall2-ov-elixir",
+      "chipset": "steampunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/sp_stall2/parts/sp-stall2-ov-tea.png",
+      "kind": "structure",
+      "id": "sp-stall2-ov-tea",
+      "label": "steampunk_city/sp-stall2-ov-tea",
+      "chipset": "steampunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/sp_stall2/parts/sp-stall2-seat-iron.png",
+      "kind": "structure",
+      "id": "sp-stall2-seat-iron",
+      "label": "steampunk_city/sp-stall2-seat-iron",
+      "chipset": "steampunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/sp_stall2/assembled/steampunk_city_sp-stall2/clockwork-3x3/lower.png",
+      "kind": "structure",
+      "id": "sp-stall2-clockwork-3x3:lower.png",
+      "label": "steampunk_city/sp-stall2-clockwork-3x3:lower.png",
+      "chipset": "steampunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/sp_stall2/assembled/steampunk_city_sp-stall2/clockwork-3x3/flat.png",
+      "kind": "structure",
+      "id": "sp-stall2-clockwork-3x3:flat.png",
+      "label": "steampunk_city/sp-stall2-clockwork-3x3:flat.png",
+      "chipset": "steampunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/sp_stall2/assembled/steampunk_city_sp-stall2/newsboy-3x3/flat.png",
+      "kind": "structure",
+      "id": "sp-stall2-newsboy-3x3:flat.png",
+      "label": "steampunk_city/sp-stall2-newsboy-3x3:flat.png",
+      "chipset": "steampunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/sp_stall2/assembled/steampunk_city_sp-stall2/clockwork-newsboy-4x3/lower.png",
+      "kind": "structure",
+      "id": "sp-stall2-clockwork-newsboy-4x3:lower.png",
+      "label": "steampunk_city/sp-stall2-clockwork-newsboy-4x3:lower.png",
+      "chipset": "steampunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/sp_stall2/assembled/steampunk_city_sp-stall2/clockwork-newsboy-4x3/upper.png",
+      "kind": "structure",
+      "id": "sp-stall2-clockwork-newsboy-4x3:upper.png",
+      "label": "steampunk_city/sp-stall2-clockwork-newsboy-4x3:upper.png",
+      "chipset": "steampunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/sp_stall2/assembled/steampunk_city_sp-stall2/clockwork-newsboy-4x3/flat.png",
+      "kind": "structure",
+      "id": "sp-stall2-clockwork-newsboy-4x3:flat.png",
+      "label": "steampunk_city/sp-stall2-clockwork-newsboy-4x3:flat.png",
+      "chipset": "steampunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/sp_stall2/assembled/steampunk_city_sp-stall2/elixir-tea-4x3/upper.png",
+      "kind": "structure",
+      "id": "sp-stall2-elixir-tea-4x3:upper.png",
+      "label": "steampunk_city/sp-stall2-elixir-tea-4x3:upper.png",
+      "chipset": "steampunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/sp_stall2/assembled/steampunk_city_sp-stall2/elixir-tea-4x3/flat.png",
+      "kind": "structure",
+      "id": "sp-stall2-elixir-tea-4x3:flat.png",
+      "label": "steampunk_city/sp-stall2-elixir-tea-4x3:flat.png",
+      "chipset": "steampunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/sp_stall2/assembled/steampunk_city_sp-stall2/plaza-5x5/lower.png",
+      "kind": "structure",
+      "id": "sp-stall2-plaza-5x5:lower.png",
+      "label": "steampunk_city/sp-stall2-plaza-5x5:lower.png",
+      "chipset": "steampunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/sp_stall2/assembled/steampunk_city_sp-stall2/plaza-5x5/upper.png",
+      "kind": "structure",
+      "id": "sp-stall2-plaza-5x5:upper.png",
+      "label": "steampunk_city/sp-stall2-plaza-5x5:upper.png",
+      "chipset": "steampunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/sp_stall2/assembled/steampunk_city_sp-stall2/plaza-5x5/flat.png",
+      "kind": "structure",
+      "id": "sp-stall2-plaza-5x5:flat.png",
+      "label": "steampunk_city/sp-stall2-plaza-5x5:flat.png",
+      "chipset": "steampunk_city"
+    },
+    {
+      "png": "tiledata/modular-stalls/mu_stall2/parts/mu-stall2-roof-l.png",
+      "kind": "structure",
+      "id": "mu-stall2-roof-l",
+      "label": "murim_wuxia/mu-stall2-roof-l",
+      "chipset": "murim_wuxia"
+    },
+    {
+      "png": "tiledata/modular-stalls/mu_stall2/parts/mu-stall2-roof-m.png",
+      "kind": "structure",
+      "id": "mu-stall2-roof-m",
+      "label": "murim_wuxia/mu-stall2-roof-m",
+      "chipset": "murim_wuxia"
+    },
+    {
+      "png": "tiledata/modular-stalls/mu_stall2/parts/mu-stall2-roof-r.png",
+      "kind": "structure",
+      "id": "mu-stall2-roof-r",
+      "label": "murim_wuxia/mu-stall2-roof-r",
+      "chipset": "murim_wuxia"
+    },
+    {
+      "png": "tiledata/modular-stalls/mu_stall2/parts/mu-stall2-bay-l.png",
+      "kind": "structure",
+      "id": "mu-stall2-bay-l",
+      "label": "murim_wuxia/mu-stall2-bay-l",
+      "chipset": "murim_wuxia"
+    },
+    {
+      "png": "tiledata/modular-stalls/mu_stall2/parts/mu-stall2-bay-m.png",
+      "kind": "structure",
+      "id": "mu-stall2-bay-m",
+      "label": "murim_wuxia/mu-stall2-bay-m",
+      "chipset": "murim_wuxia"
+    },
+    {
+      "png": "tiledata/modular-stalls/mu_stall2/parts/mu-stall2-bay-r.png",
+      "kind": "structure",
+      "id": "mu-stall2-bay-r",
+      "label": "murim_wuxia/mu-stall2-bay-r",
+      "chipset": "murim_wuxia"
+    },
+    {
+      "png": "tiledata/modular-stalls/mu_stall2/parts/mu-stall2-ov-baozi.png",
+      "kind": "structure",
+      "id": "mu-stall2-ov-baozi",
+      "label": "murim_wuxia/mu-stall2-ov-baozi",
+      "chipset": "murim_wuxia"
+    },
+    {
+      "png": "tiledata/modular-stalls/mu_stall2/parts/mu-stall2-ov-tea.png",
+      "kind": "structure",
+      "id": "mu-stall2-ov-tea",
+      "label": "murim_wuxia/mu-stall2-ov-tea",
+      "chipset": "murim_wuxia"
+    },
+    {
+      "png": "tiledata/modular-stalls/mu_stall2/parts/mu-stall2-ov-herbs.png",
+      "kind": "structure",
+      "id": "mu-stall2-ov-herbs",
+      "label": "murim_wuxia/mu-stall2-ov-herbs",
+      "chipset": "murim_wuxia"
+    },
+    {
+      "png": "tiledata/modular-stalls/mu_stall2/parts/mu-stall2-ov-blades.png",
+      "kind": "structure",
+      "id": "mu-stall2-ov-blades",
+      "label": "murim_wuxia/mu-stall2-ov-blades",
+      "chipset": "murim_wuxia"
+    },
+    {
+      "png": "tiledata/modular-stalls/mu_stall2/parts/mu-stall2-seat-tea.png",
+      "kind": "structure",
+      "id": "mu-stall2-seat-tea",
+      "label": "murim_wuxia/mu-stall2-seat-tea",
+      "chipset": "murim_wuxia"
+    },
+    {
+      "png": "tiledata/modular-stalls/mu_stall2/assembled/murim_wuxia_mu-stall2/baozi-3x3/lower.png",
+      "kind": "structure",
+      "id": "mu-stall2-baozi-3x3:lower.png",
+      "label": "murim_wuxia/mu-stall2-baozi-3x3:lower.png",
+      "chipset": "murim_wuxia"
+    },
+    {
+      "png": "tiledata/modular-stalls/mu_stall2/assembled/murim_wuxia_mu-stall2/baozi-3x3/flat.png",
+      "kind": "structure",
+      "id": "mu-stall2-baozi-3x3:flat.png",
+      "label": "murim_wuxia/mu-stall2-baozi-3x3:flat.png",
+      "chipset": "murim_wuxia"
+    },
+    {
+      "png": "tiledata/modular-stalls/mu_stall2/assembled/murim_wuxia_mu-stall2/tea-3x3/flat.png",
+      "kind": "structure",
+      "id": "mu-stall2-tea-3x3:flat.png",
+      "label": "murim_wuxia/mu-stall2-tea-3x3:flat.png",
+      "chipset": "murim_wuxia"
+    },
+    {
+      "png": "tiledata/modular-stalls/mu_stall2/assembled/murim_wuxia_mu-stall2/baozi-tea-4x3/lower.png",
+      "kind": "structure",
+      "id": "mu-stall2-baozi-tea-4x3:lower.png",
+      "label": "murim_wuxia/mu-stall2-baozi-tea-4x3:lower.png",
+      "chipset": "murim_wuxia"
+    },
+    {
+      "png": "tiledata/modular-stalls/mu_stall2/assembled/murim_wuxia_mu-stall2/baozi-tea-4x3/upper.png",
+      "kind": "structure",
+      "id": "mu-stall2-baozi-tea-4x3:upper.png",
+      "label": "murim_wuxia/mu-stall2-baozi-tea-4x3:upper.png",
+      "chipset": "murim_wuxia"
+    },
+    {
+      "png": "tiledata/modular-stalls/mu_stall2/assembled/murim_wuxia_mu-stall2/baozi-tea-4x3/flat.png",
+      "kind": "structure",
+      "id": "mu-stall2-baozi-tea-4x3:flat.png",
+      "label": "murim_wuxia/mu-stall2-baozi-tea-4x3:flat.png",
+      "chipset": "murim_wuxia"
+    },
+    {
+      "png": "tiledata/modular-stalls/mu_stall2/assembled/murim_wuxia_mu-stall2/herbs-blades-4x3/upper.png",
+      "kind": "structure",
+      "id": "mu-stall2-herbs-blades-4x3:upper.png",
+      "label": "murim_wuxia/mu-stall2-herbs-blades-4x3:upper.png",
+      "chipset": "murim_wuxia"
+    },
+    {
+      "png": "tiledata/modular-stalls/mu_stall2/assembled/murim_wuxia_mu-stall2/herbs-blades-4x3/flat.png",
+      "kind": "structure",
+      "id": "mu-stall2-herbs-blades-4x3:flat.png",
+      "label": "murim_wuxia/mu-stall2-herbs-blades-4x3:flat.png",
+      "chipset": "murim_wuxia"
+    },
+    {
+      "png": "tiledata/modular-stalls/mu_stall2/assembled/murim_wuxia_mu-stall2/plaza-5x5/lower.png",
+      "kind": "structure",
+      "id": "mu-stall2-plaza-5x5:lower.png",
+      "label": "murim_wuxia/mu-stall2-plaza-5x5:lower.png",
+      "chipset": "murim_wuxia"
+    },
+    {
+      "png": "tiledata/modular-stalls/mu_stall2/assembled/murim_wuxia_mu-stall2/plaza-5x5/upper.png",
+      "kind": "structure",
+      "id": "mu-stall2-plaza-5x5:upper.png",
+      "label": "murim_wuxia/mu-stall2-plaza-5x5:upper.png",
+      "chipset": "murim_wuxia"
+    },
+    {
+      "png": "tiledata/modular-stalls/mu_stall2/assembled/murim_wuxia_mu-stall2/plaza-5x5/flat.png",
+      "kind": "structure",
+      "id": "mu-stall2-plaza-5x5:flat.png",
+      "label": "murim_wuxia/mu-stall2-plaza-5x5:flat.png",
+      "chipset": "murim_wuxia"
+    },
+    {
+      "png": "tiledata/modular-stalls/si_stall2/parts/si-stall2-roof-l.png",
+      "kind": "structure",
+      "id": "si-stall2-roof-l",
+      "label": "sky_island/si-stall2-roof-l",
+      "chipset": "sky_island"
+    },
+    {
+      "png": "tiledata/modular-stalls/si_stall2/parts/si-stall2-roof-m.png",
+      "kind": "structure",
+      "id": "si-stall2-roof-m",
+      "label": "sky_island/si-stall2-roof-m",
+      "chipset": "sky_island"
+    },
+    {
+      "png": "tiledata/modular-stalls/si_stall2/parts/si-stall2-roof-r.png",
+      "kind": "structure",
+      "id": "si-stall2-roof-r",
+      "label": "sky_island/si-stall2-roof-r",
+      "chipset": "sky_island"
+    },
+    {
+      "png": "tiledata/modular-stalls/si_stall2/parts/si-stall2-bay-l.png",
+      "kind": "structure",
+      "id": "si-stall2-bay-l",
+      "label": "sky_island/si-stall2-bay-l",
+      "chipset": "sky_island"
+    },
+    {
+      "png": "tiledata/modular-stalls/si_stall2/parts/si-stall2-bay-m.png",
+      "kind": "structure",
+      "id": "si-stall2-bay-m",
+      "label": "sky_island/si-stall2-bay-m",
+      "chipset": "sky_island"
+    },
+    {
+      "png": "tiledata/modular-stalls/si_stall2/parts/si-stall2-bay-r.png",
+      "kind": "structure",
+      "id": "si-stall2-bay-r",
+      "label": "sky_island/si-stall2-bay-r",
+      "chipset": "sky_island"
+    },
+    {
+      "png": "tiledata/modular-stalls/si_stall2/parts/si-stall2-ov-crystals.png",
+      "kind": "structure",
+      "id": "si-stall2-ov-crystals",
+      "label": "sky_island/si-stall2-ov-crystals",
+      "chipset": "sky_island"
+    },
+    {
+      "png": "tiledata/modular-stalls/si_stall2/parts/si-stall2-ov-compass.png",
+      "kind": "structure",
+      "id": "si-stall2-ov-compass",
+      "label": "sky_island/si-stall2-ov-compass",
+      "chipset": "sky_island"
+    },
+    {
+      "png": "tiledata/modular-stalls/si_stall2/parts/si-stall2-ov-fruits.png",
+      "kind": "structure",
+      "id": "si-stall2-ov-fruits",
+      "label": "sky_island/si-stall2-ov-fruits",
+      "chipset": "sky_island"
+    },
+    {
+      "png": "tiledata/modular-stalls/si_stall2/parts/si-stall2-ov-charms.png",
+      "kind": "structure",
+      "id": "si-stall2-ov-charms",
+      "label": "sky_island/si-stall2-ov-charms",
+      "chipset": "sky_island"
+    },
+    {
+      "png": "tiledata/modular-stalls/si_stall2/parts/si-stall2-seat-cloud.png",
+      "kind": "structure",
+      "id": "si-stall2-seat-cloud",
+      "label": "sky_island/si-stall2-seat-cloud",
+      "chipset": "sky_island"
+    },
+    {
+      "png": "tiledata/modular-stalls/si_stall2/assembled/sky_island_si-stall2/crystals-3x3/lower.png",
+      "kind": "structure",
+      "id": "si-stall2-crystals-3x3:lower.png",
+      "label": "sky_island/si-stall2-crystals-3x3:lower.png",
+      "chipset": "sky_island"
+    },
+    {
+      "png": "tiledata/modular-stalls/si_stall2/assembled/sky_island_si-stall2/crystals-3x3/flat.png",
+      "kind": "structure",
+      "id": "si-stall2-crystals-3x3:flat.png",
+      "label": "sky_island/si-stall2-crystals-3x3:flat.png",
+      "chipset": "sky_island"
+    },
+    {
+      "png": "tiledata/modular-stalls/si_stall2/assembled/sky_island_si-stall2/compass-3x3/flat.png",
+      "kind": "structure",
+      "id": "si-stall2-compass-3x3:flat.png",
+      "label": "sky_island/si-stall2-compass-3x3:flat.png",
+      "chipset": "sky_island"
+    },
+    {
+      "png": "tiledata/modular-stalls/si_stall2/assembled/sky_island_si-stall2/crystals-compass-4x3/lower.png",
+      "kind": "structure",
+      "id": "si-stall2-crystals-compass-4x3:lower.png",
+      "label": "sky_island/si-stall2-crystals-compass-4x3:lower.png",
+      "chipset": "sky_island"
+    },
+    {
+      "png": "tiledata/modular-stalls/si_stall2/assembled/sky_island_si-stall2/crystals-compass-4x3/upper.png",
+      "kind": "structure",
+      "id": "si-stall2-crystals-compass-4x3:upper.png",
+      "label": "sky_island/si-stall2-crystals-compass-4x3:upper.png",
+      "chipset": "sky_island"
+    },
+    {
+      "png": "tiledata/modular-stalls/si_stall2/assembled/sky_island_si-stall2/crystals-compass-4x3/flat.png",
+      "kind": "structure",
+      "id": "si-stall2-crystals-compass-4x3:flat.png",
+      "label": "sky_island/si-stall2-crystals-compass-4x3:flat.png",
+      "chipset": "sky_island"
+    },
+    {
+      "png": "tiledata/modular-stalls/si_stall2/assembled/sky_island_si-stall2/fruits-charms-4x3/upper.png",
+      "kind": "structure",
+      "id": "si-stall2-fruits-charms-4x3:upper.png",
+      "label": "sky_island/si-stall2-fruits-charms-4x3:upper.png",
+      "chipset": "sky_island"
+    },
+    {
+      "png": "tiledata/modular-stalls/si_stall2/assembled/sky_island_si-stall2/fruits-charms-4x3/flat.png",
+      "kind": "structure",
+      "id": "si-stall2-fruits-charms-4x3:flat.png",
+      "label": "sky_island/si-stall2-fruits-charms-4x3:flat.png",
+      "chipset": "sky_island"
+    },
+    {
+      "png": "tiledata/modular-stalls/si_stall2/assembled/sky_island_si-stall2/plaza-5x5/lower.png",
+      "kind": "structure",
+      "id": "si-stall2-plaza-5x5:lower.png",
+      "label": "sky_island/si-stall2-plaza-5x5:lower.png",
+      "chipset": "sky_island"
+    },
+    {
+      "png": "tiledata/modular-stalls/si_stall2/assembled/sky_island_si-stall2/plaza-5x5/upper.png",
+      "kind": "structure",
+      "id": "si-stall2-plaza-5x5:upper.png",
+      "label": "sky_island/si-stall2-plaza-5x5:upper.png",
+      "chipset": "sky_island"
+    },
+    {
+      "png": "tiledata/modular-stalls/si_stall2/assembled/sky_island_si-stall2/plaza-5x5/flat.png",
+      "kind": "structure",
+      "id": "si-stall2-plaza-5x5:flat.png",
+      "label": "sky_island/si-stall2-plaza-5x5:flat.png",
+      "chipset": "sky_island"
+    },
+    {
+      "png": "tiledata/modular-stalls/sn_stall2/parts/sn-stall2-roof-l.png",
+      "kind": "structure",
+      "id": "sn-stall2-roof-l",
+      "label": "snow_north/sn-stall2-roof-l",
+      "chipset": "snow_north"
+    },
+    {
+      "png": "tiledata/modular-stalls/sn_stall2/parts/sn-stall2-roof-m.png",
+      "kind": "structure",
+      "id": "sn-stall2-roof-m",
+      "label": "snow_north/sn-stall2-roof-m",
+      "chipset": "snow_north"
+    },
+    {
+      "png": "tiledata/modular-stalls/sn_stall2/parts/sn-stall2-roof-r.png",
+      "kind": "structure",
+      "id": "sn-stall2-roof-r",
+      "label": "snow_north/sn-stall2-roof-r",
+      "chipset": "snow_north"
+    },
+    {
+      "png": "tiledata/modular-stalls/sn_stall2/parts/sn-stall2-bay-l.png",
+      "kind": "structure",
+      "id": "sn-stall2-bay-l",
+      "label": "snow_north/sn-stall2-bay-l",
+      "chipset": "snow_north"
+    },
+    {
+      "png": "tiledata/modular-stalls/sn_stall2/parts/sn-stall2-bay-m.png",
+      "kind": "structure",
+      "id": "sn-stall2-bay-m",
+      "label": "snow_north/sn-stall2-bay-m",
+      "chipset": "snow_north"
+    },
+    {
+      "png": "tiledata/modular-stalls/sn_stall2/parts/sn-stall2-bay-r.png",
+      "kind": "structure",
+      "id": "sn-stall2-bay-r",
+      "label": "snow_north/sn-stall2-bay-r",
+      "chipset": "snow_north"
+    },
+    {
+      "png": "tiledata/modular-stalls/sn_stall2/parts/sn-stall2-ov-furs.png",
+      "kind": "structure",
+      "id": "sn-stall2-ov-furs",
+      "label": "snow_north/sn-stall2-ov-furs",
+      "chipset": "snow_north"
+    },
+    {
+      "png": "tiledata/modular-stalls/sn_stall2/parts/sn-stall2-ov-stew.png",
+      "kind": "structure",
+      "id": "sn-stall2-ov-stew",
+      "label": "snow_north/sn-stall2-ov-stew",
+      "chipset": "snow_north"
+    },
+    {
+      "png": "tiledata/modular-stalls/sn_stall2/parts/sn-stall2-ov-mead.png",
+      "kind": "structure",
+      "id": "sn-stall2-ov-mead",
+      "label": "snow_north/sn-stall2-ov-mead",
+      "chipset": "snow_north"
+    },
+    {
+      "png": "tiledata/modular-stalls/sn_stall2/parts/sn-stall2-ov-smith.png",
+      "kind": "structure",
+      "id": "sn-stall2-ov-smith",
+      "label": "snow_north/sn-stall2-ov-smith",
+      "chipset": "snow_north"
+    },
+    {
+      "png": "tiledata/modular-stalls/sn_stall2/parts/sn-stall2-seat-hearth.png",
+      "kind": "structure",
+      "id": "sn-stall2-seat-hearth",
+      "label": "snow_north/sn-stall2-seat-hearth",
+      "chipset": "snow_north"
+    },
+    {
+      "png": "tiledata/modular-stalls/sn_stall2/assembled/snow_north_sn-stall2/furs-3x3/lower.png",
+      "kind": "structure",
+      "id": "sn-stall2-furs-3x3:lower.png",
+      "label": "snow_north/sn-stall2-furs-3x3:lower.png",
+      "chipset": "snow_north"
+    },
+    {
+      "png": "tiledata/modular-stalls/sn_stall2/assembled/snow_north_sn-stall2/furs-3x3/flat.png",
+      "kind": "structure",
+      "id": "sn-stall2-furs-3x3:flat.png",
+      "label": "snow_north/sn-stall2-furs-3x3:flat.png",
+      "chipset": "snow_north"
+    },
+    {
+      "png": "tiledata/modular-stalls/sn_stall2/assembled/snow_north_sn-stall2/stew-3x3/flat.png",
+      "kind": "structure",
+      "id": "sn-stall2-stew-3x3:flat.png",
+      "label": "snow_north/sn-stall2-stew-3x3:flat.png",
+      "chipset": "snow_north"
+    },
+    {
+      "png": "tiledata/modular-stalls/sn_stall2/assembled/snow_north_sn-stall2/furs-stew-4x3/lower.png",
+      "kind": "structure",
+      "id": "sn-stall2-furs-stew-4x3:lower.png",
+      "label": "snow_north/sn-stall2-furs-stew-4x3:lower.png",
+      "chipset": "snow_north"
+    },
+    {
+      "png": "tiledata/modular-stalls/sn_stall2/assembled/snow_north_sn-stall2/furs-stew-4x3/upper.png",
+      "kind": "structure",
+      "id": "sn-stall2-furs-stew-4x3:upper.png",
+      "label": "snow_north/sn-stall2-furs-stew-4x3:upper.png",
+      "chipset": "snow_north"
+    },
+    {
+      "png": "tiledata/modular-stalls/sn_stall2/assembled/snow_north_sn-stall2/furs-stew-4x3/flat.png",
+      "kind": "structure",
+      "id": "sn-stall2-furs-stew-4x3:flat.png",
+      "label": "snow_north/sn-stall2-furs-stew-4x3:flat.png",
+      "chipset": "snow_north"
+    },
+    {
+      "png": "tiledata/modular-stalls/sn_stall2/assembled/snow_north_sn-stall2/mead-smith-4x3/upper.png",
+      "kind": "structure",
+      "id": "sn-stall2-mead-smith-4x3:upper.png",
+      "label": "snow_north/sn-stall2-mead-smith-4x3:upper.png",
+      "chipset": "snow_north"
+    },
+    {
+      "png": "tiledata/modular-stalls/sn_stall2/assembled/snow_north_sn-stall2/mead-smith-4x3/flat.png",
+      "kind": "structure",
+      "id": "sn-stall2-mead-smith-4x3:flat.png",
+      "label": "snow_north/sn-stall2-mead-smith-4x3:flat.png",
+      "chipset": "snow_north"
+    },
+    {
+      "png": "tiledata/modular-stalls/sn_stall2/assembled/snow_north_sn-stall2/plaza-5x5/lower.png",
+      "kind": "structure",
+      "id": "sn-stall2-plaza-5x5:lower.png",
+      "label": "snow_north/sn-stall2-plaza-5x5:lower.png",
+      "chipset": "snow_north"
+    },
+    {
+      "png": "tiledata/modular-stalls/sn_stall2/assembled/snow_north_sn-stall2/plaza-5x5/upper.png",
+      "kind": "structure",
+      "id": "sn-stall2-plaza-5x5:upper.png",
+      "label": "snow_north/sn-stall2-plaza-5x5:upper.png",
+      "chipset": "snow_north"
+    },
+    {
+      "png": "tiledata/modular-stalls/sn_stall2/assembled/snow_north_sn-stall2/plaza-5x5/flat.png",
+      "kind": "structure",
+      "id": "sn-stall2-plaza-5x5:flat.png",
+      "label": "snow_north/sn-stall2-plaza-5x5:flat.png",
+      "chipset": "snow_north"
+    },
+    {
+      "png": "tiledata/modular-stalls/wl_stall2/parts/wl-stall2-roof-l.png",
+      "kind": "structure",
+      "id": "wl-stall2-roof-l",
+      "label": "wasteland_ruins/wl-stall2-roof-l",
+      "chipset": "wasteland_ruins"
+    },
+    {
+      "png": "tiledata/modular-stalls/wl_stall2/parts/wl-stall2-roof-m.png",
+      "kind": "structure",
+      "id": "wl-stall2-roof-m",
+      "label": "wasteland_ruins/wl-stall2-roof-m",
+      "chipset": "wasteland_ruins"
+    },
+    {
+      "png": "tiledata/modular-stalls/wl_stall2/parts/wl-stall2-roof-r.png",
+      "kind": "structure",
+      "id": "wl-stall2-roof-r",
+      "label": "wasteland_ruins/wl-stall2-roof-r",
+      "chipset": "wasteland_ruins"
+    },
+    {
+      "png": "tiledata/modular-stalls/wl_stall2/parts/wl-stall2-bay-l.png",
+      "kind": "structure",
+      "id": "wl-stall2-bay-l",
+      "label": "wasteland_ruins/wl-stall2-bay-l",
+      "chipset": "wasteland_ruins"
+    },
+    {
+      "png": "tiledata/modular-stalls/wl_stall2/parts/wl-stall2-bay-m.png",
+      "kind": "structure",
+      "id": "wl-stall2-bay-m",
+      "label": "wasteland_ruins/wl-stall2-bay-m",
+      "chipset": "wasteland_ruins"
+    },
+    {
+      "png": "tiledata/modular-stalls/wl_stall2/parts/wl-stall2-bay-r.png",
+      "kind": "structure",
+      "id": "wl-stall2-bay-r",
+      "label": "wasteland_ruins/wl-stall2-bay-r",
+      "chipset": "wasteland_ruins"
+    },
+    {
+      "png": "tiledata/modular-stalls/wl_stall2/parts/wl-stall2-ov-scrap.png",
+      "kind": "structure",
+      "id": "wl-stall2-ov-scrap",
+      "label": "wasteland_ruins/wl-stall2-ov-scrap",
+      "chipset": "wasteland_ruins"
+    },
+    {
+      "png": "tiledata/modular-stalls/wl_stall2/parts/wl-stall2-ov-water.png",
+      "kind": "structure",
+      "id": "wl-stall2-ov-water",
+      "label": "wasteland_ruins/wl-stall2-ov-water",
+      "chipset": "wasteland_ruins"
+    },
+    {
+      "png": "tiledata/modular-stalls/wl_stall2/parts/wl-stall2-ov-ammo.png",
+      "kind": "structure",
+      "id": "wl-stall2-ov-ammo",
+      "label": "wasteland_ruins/wl-stall2-ov-ammo",
+      "chipset": "wasteland_ruins"
+    },
+    {
+      "png": "tiledata/modular-stalls/wl_stall2/parts/wl-stall2-ov-meds.png",
+      "kind": "structure",
+      "id": "wl-stall2-ov-meds",
+      "label": "wasteland_ruins/wl-stall2-ov-meds",
+      "chipset": "wasteland_ruins"
+    },
+    {
+      "png": "tiledata/modular-stalls/wl_stall2/parts/wl-stall2-seat-drum.png",
+      "kind": "structure",
+      "id": "wl-stall2-seat-drum",
+      "label": "wasteland_ruins/wl-stall2-seat-drum",
+      "chipset": "wasteland_ruins"
+    },
+    {
+      "png": "tiledata/modular-stalls/wl_stall2/assembled/wasteland_ruins_wl-stall2/scrap-3x3/lower.png",
+      "kind": "structure",
+      "id": "wl-stall2-scrap-3x3:lower.png",
+      "label": "wasteland_ruins/wl-stall2-scrap-3x3:lower.png",
+      "chipset": "wasteland_ruins"
+    },
+    {
+      "png": "tiledata/modular-stalls/wl_stall2/assembled/wasteland_ruins_wl-stall2/scrap-3x3/flat.png",
+      "kind": "structure",
+      "id": "wl-stall2-scrap-3x3:flat.png",
+      "label": "wasteland_ruins/wl-stall2-scrap-3x3:flat.png",
+      "chipset": "wasteland_ruins"
+    },
+    {
+      "png": "tiledata/modular-stalls/wl_stall2/assembled/wasteland_ruins_wl-stall2/water-3x3/flat.png",
+      "kind": "structure",
+      "id": "wl-stall2-water-3x3:flat.png",
+      "label": "wasteland_ruins/wl-stall2-water-3x3:flat.png",
+      "chipset": "wasteland_ruins"
+    },
+    {
+      "png": "tiledata/modular-stalls/wl_stall2/assembled/wasteland_ruins_wl-stall2/scrap-water-4x3/lower.png",
+      "kind": "structure",
+      "id": "wl-stall2-scrap-water-4x3:lower.png",
+      "label": "wasteland_ruins/wl-stall2-scrap-water-4x3:lower.png",
+      "chipset": "wasteland_ruins"
+    },
+    {
+      "png": "tiledata/modular-stalls/wl_stall2/assembled/wasteland_ruins_wl-stall2/scrap-water-4x3/upper.png",
+      "kind": "structure",
+      "id": "wl-stall2-scrap-water-4x3:upper.png",
+      "label": "wasteland_ruins/wl-stall2-scrap-water-4x3:upper.png",
+      "chipset": "wasteland_ruins"
+    },
+    {
+      "png": "tiledata/modular-stalls/wl_stall2/assembled/wasteland_ruins_wl-stall2/scrap-water-4x3/flat.png",
+      "kind": "structure",
+      "id": "wl-stall2-scrap-water-4x3:flat.png",
+      "label": "wasteland_ruins/wl-stall2-scrap-water-4x3:flat.png",
+      "chipset": "wasteland_ruins"
+    },
+    {
+      "png": "tiledata/modular-stalls/wl_stall2/assembled/wasteland_ruins_wl-stall2/ammo-meds-4x3/upper.png",
+      "kind": "structure",
+      "id": "wl-stall2-ammo-meds-4x3:upper.png",
+      "label": "wasteland_ruins/wl-stall2-ammo-meds-4x3:upper.png",
+      "chipset": "wasteland_ruins"
+    },
+    {
+      "png": "tiledata/modular-stalls/wl_stall2/assembled/wasteland_ruins_wl-stall2/ammo-meds-4x3/flat.png",
+      "kind": "structure",
+      "id": "wl-stall2-ammo-meds-4x3:flat.png",
+      "label": "wasteland_ruins/wl-stall2-ammo-meds-4x3:flat.png",
+      "chipset": "wasteland_ruins"
+    },
+    {
+      "png": "tiledata/modular-stalls/wl_stall2/assembled/wasteland_ruins_wl-stall2/plaza-5x5/lower.png",
+      "kind": "structure",
+      "id": "wl-stall2-plaza-5x5:lower.png",
+      "label": "wasteland_ruins/wl-stall2-plaza-5x5:lower.png",
+      "chipset": "wasteland_ruins"
+    },
+    {
+      "png": "tiledata/modular-stalls/wl_stall2/assembled/wasteland_ruins_wl-stall2/plaza-5x5/upper.png",
+      "kind": "structure",
+      "id": "wl-stall2-plaza-5x5:upper.png",
+      "label": "wasteland_ruins/wl-stall2-plaza-5x5:upper.png",
+      "chipset": "wasteland_ruins"
+    },
+    {
+      "png": "tiledata/modular-stalls/wl_stall2/assembled/wasteland_ruins_wl-stall2/plaza-5x5/flat.png",
+      "kind": "structure",
+      "id": "wl-stall2-plaza-5x5:flat.png",
+      "label": "wasteland_ruins/wl-stall2-plaza-5x5:flat.png",
+      "chipset": "wasteland_ruins"
+    },
+    {
+      "png": "tiledata/modular-stalls/pi_stall2/parts/pi-stall2-roof-l.png",
+      "kind": "structure",
+      "id": "pi-stall2-roof-l",
+      "label": "pirate_isles/pi-stall2-roof-l",
+      "chipset": "pirate_isles"
+    },
+    {
+      "png": "tiledata/modular-stalls/pi_stall2/parts/pi-stall2-roof-m.png",
+      "kind": "structure",
+      "id": "pi-stall2-roof-m",
+      "label": "pirate_isles/pi-stall2-roof-m",
+      "chipset": "pirate_isles"
+    },
+    {
+      "png": "tiledata/modular-stalls/pi_stall2/parts/pi-stall2-roof-r.png",
+      "kind": "structure",
+      "id": "pi-stall2-roof-r",
+      "label": "pirate_isles/pi-stall2-roof-r",
+      "chipset": "pirate_isles"
+    },
+    {
+      "png": "tiledata/modular-stalls/pi_stall2/parts/pi-stall2-bay-l.png",
+      "kind": "structure",
+      "id": "pi-stall2-bay-l",
+      "label": "pirate_isles/pi-stall2-bay-l",
+      "chipset": "pirate_isles"
+    },
+    {
+      "png": "tiledata/modular-stalls/pi_stall2/parts/pi-stall2-bay-m.png",
+      "kind": "structure",
+      "id": "pi-stall2-bay-m",
+      "label": "pirate_isles/pi-stall2-bay-m",
+      "chipset": "pirate_isles"
+    },
+    {
+      "png": "tiledata/modular-stalls/pi_stall2/parts/pi-stall2-bay-r.png",
+      "kind": "structure",
+      "id": "pi-stall2-bay-r",
+      "label": "pirate_isles/pi-stall2-bay-r",
+      "chipset": "pirate_isles"
+    },
+    {
+      "png": "tiledata/modular-stalls/pi_stall2/parts/pi-stall2-ov-rum.png",
+      "kind": "structure",
+      "id": "pi-stall2-ov-rum",
+      "label": "pirate_isles/pi-stall2-ov-rum",
+      "chipset": "pirate_isles"
+    },
+    {
+      "png": "tiledata/modular-stalls/pi_stall2/parts/pi-stall2-ov-fish.png",
+      "kind": "structure",
+      "id": "pi-stall2-ov-fish",
+      "label": "pirate_isles/pi-stall2-ov-fish",
+      "chipset": "pirate_isles"
+    },
+    {
+      "png": "tiledata/modular-stalls/pi_stall2/parts/pi-stall2-ov-spices.png",
+      "kind": "structure",
+      "id": "pi-stall2-ov-spices",
+      "label": "pirate_isles/pi-stall2-ov-spices",
+      "chipset": "pirate_isles"
+    },
+    {
+      "png": "tiledata/modular-stalls/pi_stall2/parts/pi-stall2-ov-loot.png",
+      "kind": "structure",
+      "id": "pi-stall2-ov-loot",
+      "label": "pirate_isles/pi-stall2-ov-loot",
+      "chipset": "pirate_isles"
+    },
+    {
+      "png": "tiledata/modular-stalls/pi_stall2/parts/pi-stall2-seat-barrel.png",
+      "kind": "structure",
+      "id": "pi-stall2-seat-barrel",
+      "label": "pirate_isles/pi-stall2-seat-barrel",
+      "chipset": "pirate_isles"
+    },
+    {
+      "png": "tiledata/modular-stalls/pi_stall2/assembled/pirate_isles_pi-stall2/rum-3x3/lower.png",
+      "kind": "structure",
+      "id": "pi-stall2-rum-3x3:lower.png",
+      "label": "pirate_isles/pi-stall2-rum-3x3:lower.png",
+      "chipset": "pirate_isles"
+    },
+    {
+      "png": "tiledata/modular-stalls/pi_stall2/assembled/pirate_isles_pi-stall2/rum-3x3/flat.png",
+      "kind": "structure",
+      "id": "pi-stall2-rum-3x3:flat.png",
+      "label": "pirate_isles/pi-stall2-rum-3x3:flat.png",
+      "chipset": "pirate_isles"
+    },
+    {
+      "png": "tiledata/modular-stalls/pi_stall2/assembled/pirate_isles_pi-stall2/fish-3x3/flat.png",
+      "kind": "structure",
+      "id": "pi-stall2-fish-3x3:flat.png",
+      "label": "pirate_isles/pi-stall2-fish-3x3:flat.png",
+      "chipset": "pirate_isles"
+    },
+    {
+      "png": "tiledata/modular-stalls/pi_stall2/assembled/pirate_isles_pi-stall2/rum-fish-4x3/lower.png",
+      "kind": "structure",
+      "id": "pi-stall2-rum-fish-4x3:lower.png",
+      "label": "pirate_isles/pi-stall2-rum-fish-4x3:lower.png",
+      "chipset": "pirate_isles"
+    },
+    {
+      "png": "tiledata/modular-stalls/pi_stall2/assembled/pirate_isles_pi-stall2/rum-fish-4x3/upper.png",
+      "kind": "structure",
+      "id": "pi-stall2-rum-fish-4x3:upper.png",
+      "label": "pirate_isles/pi-stall2-rum-fish-4x3:upper.png",
+      "chipset": "pirate_isles"
+    },
+    {
+      "png": "tiledata/modular-stalls/pi_stall2/assembled/pirate_isles_pi-stall2/rum-fish-4x3/flat.png",
+      "kind": "structure",
+      "id": "pi-stall2-rum-fish-4x3:flat.png",
+      "label": "pirate_isles/pi-stall2-rum-fish-4x3:flat.png",
+      "chipset": "pirate_isles"
+    },
+    {
+      "png": "tiledata/modular-stalls/pi_stall2/assembled/pirate_isles_pi-stall2/spices-loot-4x3/upper.png",
+      "kind": "structure",
+      "id": "pi-stall2-spices-loot-4x3:upper.png",
+      "label": "pirate_isles/pi-stall2-spices-loot-4x3:upper.png",
+      "chipset": "pirate_isles"
+    },
+    {
+      "png": "tiledata/modular-stalls/pi_stall2/assembled/pirate_isles_pi-stall2/spices-loot-4x3/flat.png",
+      "kind": "structure",
+      "id": "pi-stall2-spices-loot-4x3:flat.png",
+      "label": "pirate_isles/pi-stall2-spices-loot-4x3:flat.png",
+      "chipset": "pirate_isles"
+    },
+    {
+      "png": "tiledata/modular-stalls/pi_stall2/assembled/pirate_isles_pi-stall2/plaza-5x5/lower.png",
+      "kind": "structure",
+      "id": "pi-stall2-plaza-5x5:lower.png",
+      "label": "pirate_isles/pi-stall2-plaza-5x5:lower.png",
+      "chipset": "pirate_isles"
+    },
+    {
+      "png": "tiledata/modular-stalls/pi_stall2/assembled/pirate_isles_pi-stall2/plaza-5x5/upper.png",
+      "kind": "structure",
+      "id": "pi-stall2-plaza-5x5:upper.png",
+      "label": "pirate_isles/pi-stall2-plaza-5x5:upper.png",
+      "chipset": "pirate_isles"
+    },
+    {
+      "png": "tiledata/modular-stalls/pi_stall2/assembled/pirate_isles_pi-stall2/plaza-5x5/flat.png",
+      "kind": "structure",
+      "id": "pi-stall2-plaza-5x5:flat.png",
+      "label": "pirate_isles/pi-stall2-plaza-5x5:flat.png",
+      "chipset": "pirate_isles"
+    },
+    {
+      "png": "tiledata/modular-stalls/jb_stall2/parts/jb-stall2-roof-l.png",
+      "kind": "structure",
+      "id": "jb-stall2-roof-l",
+      "label": "joseon_baram/jb-stall2-roof-l",
+      "chipset": "joseon_baram"
+    },
+    {
+      "png": "tiledata/modular-stalls/jb_stall2/parts/jb-stall2-roof-m.png",
+      "kind": "structure",
+      "id": "jb-stall2-roof-m",
+      "label": "joseon_baram/jb-stall2-roof-m",
+      "chipset": "joseon_baram"
+    },
+    {
+      "png": "tiledata/modular-stalls/jb_stall2/parts/jb-stall2-roof-r.png",
+      "kind": "structure",
+      "id": "jb-stall2-roof-r",
+      "label": "joseon_baram/jb-stall2-roof-r",
+      "chipset": "joseon_baram"
+    },
+    {
+      "png": "tiledata/modular-stalls/jb_stall2/parts/jb-stall2-bay-l.png",
+      "kind": "structure",
+      "id": "jb-stall2-bay-l",
+      "label": "joseon_baram/jb-stall2-bay-l",
+      "chipset": "joseon_baram"
+    },
+    {
+      "png": "tiledata/modular-stalls/jb_stall2/parts/jb-stall2-bay-m.png",
+      "kind": "structure",
+      "id": "jb-stall2-bay-m",
+      "label": "joseon_baram/jb-stall2-bay-m",
+      "chipset": "joseon_baram"
+    },
+    {
+      "png": "tiledata/modular-stalls/jb_stall2/parts/jb-stall2-bay-r.png",
+      "kind": "structure",
+      "id": "jb-stall2-bay-r",
+      "label": "joseon_baram/jb-stall2-bay-r",
+      "chipset": "joseon_baram"
+    },
+    {
+      "png": "tiledata/modular-stalls/jb_stall2/parts/jb-stall2-ov-pots.png",
+      "kind": "structure",
+      "id": "jb-stall2-ov-pots",
+      "label": "joseon_baram/jb-stall2-ov-pots",
+      "chipset": "joseon_baram"
+    },
+    {
+      "png": "tiledata/modular-stalls/jb_stall2/parts/jb-stall2-ov-cloth.png",
+      "kind": "structure",
+      "id": "jb-stall2-ov-cloth",
+      "label": "joseon_baram/jb-stall2-ov-cloth",
+      "chipset": "joseon_baram"
+    },
+    {
+      "png": "tiledata/modular-stalls/jb_stall2/parts/jb-stall2-ov-fish.png",
+      "kind": "structure",
+      "id": "jb-stall2-ov-fish",
+      "label": "joseon_baram/jb-stall2-ov-fish",
+      "chipset": "joseon_baram"
+    },
+    {
+      "png": "tiledata/modular-stalls/jb_stall2/parts/jb-stall2-ov-gookbap.png",
+      "kind": "structure",
+      "id": "jb-stall2-ov-gookbap",
+      "label": "joseon_baram/jb-stall2-ov-gookbap",
+      "chipset": "joseon_baram"
+    },
+    {
+      "png": "tiledata/modular-stalls/jb_stall2/parts/jb-stall2-seat-pyeongsang.png",
+      "kind": "structure",
+      "id": "jb-stall2-seat-pyeongsang",
+      "label": "joseon_baram/jb-stall2-seat-pyeongsang",
+      "chipset": "joseon_baram"
+    },
+    {
+      "png": "tiledata/modular-stalls/jb_stall2/assembled/joseon_baram_jb-stall2/pots-3x3/lower.png",
+      "kind": "structure",
+      "id": "jb-stall2-pots-3x3:lower.png",
+      "label": "joseon_baram/jb-stall2-pots-3x3:lower.png",
+      "chipset": "joseon_baram"
+    },
+    {
+      "png": "tiledata/modular-stalls/jb_stall2/assembled/joseon_baram_jb-stall2/pots-3x3/flat.png",
+      "kind": "structure",
+      "id": "jb-stall2-pots-3x3:flat.png",
+      "label": "joseon_baram/jb-stall2-pots-3x3:flat.png",
+      "chipset": "joseon_baram"
+    },
+    {
+      "png": "tiledata/modular-stalls/jb_stall2/assembled/joseon_baram_jb-stall2/cloth-3x3/flat.png",
+      "kind": "structure",
+      "id": "jb-stall2-cloth-3x3:flat.png",
+      "label": "joseon_baram/jb-stall2-cloth-3x3:flat.png",
+      "chipset": "joseon_baram"
+    },
+    {
+      "png": "tiledata/modular-stalls/jb_stall2/assembled/joseon_baram_jb-stall2/pots-cloth-4x3/lower.png",
+      "kind": "structure",
+      "id": "jb-stall2-pots-cloth-4x3:lower.png",
+      "label": "joseon_baram/jb-stall2-pots-cloth-4x3:lower.png",
+      "chipset": "joseon_baram"
+    },
+    {
+      "png": "tiledata/modular-stalls/jb_stall2/assembled/joseon_baram_jb-stall2/pots-cloth-4x3/upper.png",
+      "kind": "structure",
+      "id": "jb-stall2-pots-cloth-4x3:upper.png",
+      "label": "joseon_baram/jb-stall2-pots-cloth-4x3:upper.png",
+      "chipset": "joseon_baram"
+    },
+    {
+      "png": "tiledata/modular-stalls/jb_stall2/assembled/joseon_baram_jb-stall2/pots-cloth-4x3/flat.png",
+      "kind": "structure",
+      "id": "jb-stall2-pots-cloth-4x3:flat.png",
+      "label": "joseon_baram/jb-stall2-pots-cloth-4x3:flat.png",
+      "chipset": "joseon_baram"
+    },
+    {
+      "png": "tiledata/modular-stalls/jb_stall2/assembled/joseon_baram_jb-stall2/fish-gookbap-4x3/upper.png",
+      "kind": "structure",
+      "id": "jb-stall2-fish-gookbap-4x3:upper.png",
+      "label": "joseon_baram/jb-stall2-fish-gookbap-4x3:upper.png",
+      "chipset": "joseon_baram"
+    },
+    {
+      "png": "tiledata/modular-stalls/jb_stall2/assembled/joseon_baram_jb-stall2/fish-gookbap-4x3/flat.png",
+      "kind": "structure",
+      "id": "jb-stall2-fish-gookbap-4x3:flat.png",
+      "label": "joseon_baram/jb-stall2-fish-gookbap-4x3:flat.png",
+      "chipset": "joseon_baram"
+    },
+    {
+      "png": "tiledata/modular-stalls/jb_stall2/assembled/joseon_baram_jb-stall2/plaza-5x5/lower.png",
+      "kind": "structure",
+      "id": "jb-stall2-plaza-5x5:lower.png",
+      "label": "joseon_baram/jb-stall2-plaza-5x5:lower.png",
+      "chipset": "joseon_baram"
+    },
+    {
+      "png": "tiledata/modular-stalls/jb_stall2/assembled/joseon_baram_jb-stall2/plaza-5x5/upper.png",
+      "kind": "structure",
+      "id": "jb-stall2-plaza-5x5:upper.png",
+      "label": "joseon_baram/jb-stall2-plaza-5x5:upper.png",
+      "chipset": "joseon_baram"
+    },
+    {
+      "png": "tiledata/modular-stalls/jb_stall2/assembled/joseon_baram_jb-stall2/plaza-5x5/flat.png",
+      "kind": "structure",
+      "id": "jb-stall2-plaza-5x5:flat.png",
+      "label": "joseon_baram/jb-stall2-plaza-5x5:flat.png",
+      "chipset": "joseon_baram"
+    },
+    {
+      "png": "tiledata/modular-stalls/sf_stall2/parts/sf-stall2-roof-l.png",
+      "kind": "structure",
+      "id": "sf-stall2-roof-l",
+      "label": "sf_station/sf-stall2-roof-l",
+      "chipset": "sf_station"
+    },
+    {
+      "png": "tiledata/modular-stalls/sf_stall2/parts/sf-stall2-roof-m.png",
+      "kind": "structure",
+      "id": "sf-stall2-roof-m",
+      "label": "sf_station/sf-stall2-roof-m",
+      "chipset": "sf_station"
+    },
+    {
+      "png": "tiledata/modular-stalls/sf_stall2/parts/sf-stall2-roof-r.png",
+      "kind": "structure",
+      "id": "sf-stall2-roof-r",
+      "label": "sf_station/sf-stall2-roof-r",
+      "chipset": "sf_station"
+    },
+    {
+      "png": "tiledata/modular-stalls/sf_stall2/parts/sf-stall2-bay-l.png",
+      "kind": "structure",
+      "id": "sf-stall2-bay-l",
+      "label": "sf_station/sf-stall2-bay-l",
+      "chipset": "sf_station"
+    },
+    {
+      "png": "tiledata/modular-stalls/sf_stall2/parts/sf-stall2-bay-m.png",
+      "kind": "structure",
+      "id": "sf-stall2-bay-m",
+      "label": "sf_station/sf-stall2-bay-m",
+      "chipset": "sf_station"
+    },
+    {
+      "png": "tiledata/modular-stalls/sf_stall2/parts/sf-stall2-bay-r.png",
+      "kind": "structure",
+      "id": "sf-stall2-bay-r",
+      "label": "sf_station/sf-stall2-bay-r",
+      "chipset": "sf_station"
+    },
+    {
+      "png": "tiledata/modular-stalls/sf_stall2/parts/sf-stall2-ov-noodle.png",
+      "kind": "structure",
+      "id": "sf-stall2-ov-noodle",
+      "label": "sf_station/sf-stall2-ov-noodle",
+      "chipset": "sf_station"
+    },
+    {
+      "png": "tiledata/modular-stalls/sf_stall2/parts/sf-stall2-ov-tech.png",
+      "kind": "structure",
+      "id": "sf-stall2-ov-tech",
+      "label": "sf_station/sf-stall2-ov-tech",
+      "chipset": "sf_station"
+    },
+    {
+      "png": "tiledata/modular-stalls/sf_stall2/parts/sf-stall2-ov-med.png",
+      "kind": "structure",
+      "id": "sf-stall2-ov-med",
+      "label": "sf_station/sf-stall2-ov-med",
+      "chipset": "sf_station"
+    },
+    {
+      "png": "tiledata/modular-stalls/sf_stall2/parts/sf-stall2-ov-synth.png",
+      "kind": "structure",
+      "id": "sf-stall2-ov-synth",
+      "label": "sf_station/sf-stall2-ov-synth",
+      "chipset": "sf_station"
+    },
+    {
+      "png": "tiledata/modular-stalls/sf_stall2/parts/sf-stall2-seat-pod.png",
+      "kind": "structure",
+      "id": "sf-stall2-seat-pod",
+      "label": "sf_station/sf-stall2-seat-pod",
+      "chipset": "sf_station"
+    },
+    {
+      "png": "tiledata/modular-stalls/sf_stall2/assembled/sf_station_sf-stall2/noodle-3x3/lower.png",
+      "kind": "structure",
+      "id": "sf-stall2-noodle-3x3:lower.png",
+      "label": "sf_station/sf-stall2-noodle-3x3:lower.png",
+      "chipset": "sf_station"
+    },
+    {
+      "png": "tiledata/modular-stalls/sf_stall2/assembled/sf_station_sf-stall2/noodle-3x3/flat.png",
+      "kind": "structure",
+      "id": "sf-stall2-noodle-3x3:flat.png",
+      "label": "sf_station/sf-stall2-noodle-3x3:flat.png",
+      "chipset": "sf_station"
+    },
+    {
+      "png": "tiledata/modular-stalls/sf_stall2/assembled/sf_station_sf-stall2/tech-3x3/flat.png",
+      "kind": "structure",
+      "id": "sf-stall2-tech-3x3:flat.png",
+      "label": "sf_station/sf-stall2-tech-3x3:flat.png",
+      "chipset": "sf_station"
+    },
+    {
+      "png": "tiledata/modular-stalls/sf_stall2/assembled/sf_station_sf-stall2/noodle-tech-4x3/lower.png",
+      "kind": "structure",
+      "id": "sf-stall2-noodle-tech-4x3:lower.png",
+      "label": "sf_station/sf-stall2-noodle-tech-4x3:lower.png",
+      "chipset": "sf_station"
+    },
+    {
+      "png": "tiledata/modular-stalls/sf_stall2/assembled/sf_station_sf-stall2/noodle-tech-4x3/upper.png",
+      "kind": "structure",
+      "id": "sf-stall2-noodle-tech-4x3:upper.png",
+      "label": "sf_station/sf-stall2-noodle-tech-4x3:upper.png",
+      "chipset": "sf_station"
+    },
+    {
+      "png": "tiledata/modular-stalls/sf_stall2/assembled/sf_station_sf-stall2/noodle-tech-4x3/flat.png",
+      "kind": "structure",
+      "id": "sf-stall2-noodle-tech-4x3:flat.png",
+      "label": "sf_station/sf-stall2-noodle-tech-4x3:flat.png",
+      "chipset": "sf_station"
+    },
+    {
+      "png": "tiledata/modular-stalls/sf_stall2/assembled/sf_station_sf-stall2/med-synth-4x3/upper.png",
+      "kind": "structure",
+      "id": "sf-stall2-med-synth-4x3:upper.png",
+      "label": "sf_station/sf-stall2-med-synth-4x3:upper.png",
+      "chipset": "sf_station"
+    },
+    {
+      "png": "tiledata/modular-stalls/sf_stall2/assembled/sf_station_sf-stall2/med-synth-4x3/flat.png",
+      "kind": "structure",
+      "id": "sf-stall2-med-synth-4x3:flat.png",
+      "label": "sf_station/sf-stall2-med-synth-4x3:flat.png",
+      "chipset": "sf_station"
+    },
+    {
+      "png": "tiledata/modular-stalls/sf_stall2/assembled/sf_station_sf-stall2/plaza-5x5/lower.png",
+      "kind": "structure",
+      "id": "sf-stall2-plaza-5x5:lower.png",
+      "label": "sf_station/sf-stall2-plaza-5x5:lower.png",
+      "chipset": "sf_station"
+    },
+    {
+      "png": "tiledata/modular-stalls/sf_stall2/assembled/sf_station_sf-stall2/plaza-5x5/upper.png",
+      "kind": "structure",
+      "id": "sf-stall2-plaza-5x5:upper.png",
+      "label": "sf_station/sf-stall2-plaza-5x5:upper.png",
+      "chipset": "sf_station"
+    },
+    {
+      "png": "tiledata/modular-stalls/sf_stall2/assembled/sf_station_sf-stall2/plaza-5x5/flat.png",
+      "kind": "structure",
+      "id": "sf-stall2-plaza-5x5:flat.png",
+      "label": "sf_station/sf-stall2-plaza-5x5:flat.png",
+      "chipset": "sf_station"
+    },
+    {
+      "png": "tiledata/modular-stalls/oz_stall2/parts/oz-stall2-roof-l.png",
+      "kind": "structure",
+      "id": "oz-stall2-roof-l",
+      "label": "occult_zombie/oz-stall2-roof-l",
+      "chipset": "occult_zombie"
+    },
+    {
+      "png": "tiledata/modular-stalls/oz_stall2/parts/oz-stall2-roof-m.png",
+      "kind": "structure",
+      "id": "oz-stall2-roof-m",
+      "label": "occult_zombie/oz-stall2-roof-m",
+      "chipset": "occult_zombie"
+    },
+    {
+      "png": "tiledata/modular-stalls/oz_stall2/parts/oz-stall2-roof-r.png",
+      "kind": "structure",
+      "id": "oz-stall2-roof-r",
+      "label": "occult_zombie/oz-stall2-roof-r",
+      "chipset": "occult_zombie"
+    },
+    {
+      "png": "tiledata/modular-stalls/oz_stall2/parts/oz-stall2-bay-l.png",
+      "kind": "structure",
+      "id": "oz-stall2-bay-l",
+      "label": "occult_zombie/oz-stall2-bay-l",
+      "chipset": "occult_zombie"
+    },
+    {
+      "png": "tiledata/modular-stalls/oz_stall2/parts/oz-stall2-bay-m.png",
+      "kind": "structure",
+      "id": "oz-stall2-bay-m",
+      "label": "occult_zombie/oz-stall2-bay-m",
+      "chipset": "occult_zombie"
+    },
+    {
+      "png": "tiledata/modular-stalls/oz_stall2/parts/oz-stall2-bay-r.png",
+      "kind": "structure",
+      "id": "oz-stall2-bay-r",
+      "label": "occult_zombie/oz-stall2-bay-r",
+      "chipset": "occult_zombie"
+    },
+    {
+      "png": "tiledata/modular-stalls/oz_stall2/parts/oz-stall2-ov-talismans.png",
+      "kind": "structure",
+      "id": "oz-stall2-ov-talismans",
+      "label": "occult_zombie/oz-stall2-ov-talismans",
+      "chipset": "occult_zombie"
+    },
+    {
+      "png": "tiledata/modular-stalls/oz_stall2/parts/oz-stall2-ov-rations.png",
+      "kind": "structure",
+      "id": "oz-stall2-ov-rations",
+      "label": "occult_zombie/oz-stall2-ov-rations",
+      "chipset": "occult_zombie"
+    },
+    {
+      "png": "tiledata/modular-stalls/oz_stall2/parts/oz-stall2-ov-hardware.png",
+      "kind": "structure",
+      "id": "oz-stall2-ov-hardware",
+      "label": "occult_zombie/oz-stall2-ov-hardware",
+      "chipset": "occult_zombie"
+    },
+    {
+      "png": "tiledata/modular-stalls/oz_stall2/parts/oz-stall2-ov-wetmarket.png",
+      "kind": "structure",
+      "id": "oz-stall2-ov-wetmarket",
+      "label": "occult_zombie/oz-stall2-ov-wetmarket",
+      "chipset": "occult_zombie"
+    },
+    {
+      "png": "tiledata/modular-stalls/oz_stall2/parts/oz-stall2-seat-crates.png",
+      "kind": "structure",
+      "id": "oz-stall2-seat-crates",
+      "label": "occult_zombie/oz-stall2-seat-crates",
+      "chipset": "occult_zombie"
+    },
+    {
+      "png": "tiledata/modular-stalls/oz_stall2/assembled/occult_zombie_oz-stall2/talismans-3x3/lower.png",
+      "kind": "structure",
+      "id": "oz-stall2-talismans-3x3:lower.png",
+      "label": "occult_zombie/oz-stall2-talismans-3x3:lower.png",
+      "chipset": "occult_zombie"
+    },
+    {
+      "png": "tiledata/modular-stalls/oz_stall2/assembled/occult_zombie_oz-stall2/talismans-3x3/flat.png",
+      "kind": "structure",
+      "id": "oz-stall2-talismans-3x3:flat.png",
+      "label": "occult_zombie/oz-stall2-talismans-3x3:flat.png",
+      "chipset": "occult_zombie"
+    },
+    {
+      "png": "tiledata/modular-stalls/oz_stall2/assembled/occult_zombie_oz-stall2/rations-3x3/flat.png",
+      "kind": "structure",
+      "id": "oz-stall2-rations-3x3:flat.png",
+      "label": "occult_zombie/oz-stall2-rations-3x3:flat.png",
+      "chipset": "occult_zombie"
+    },
+    {
+      "png": "tiledata/modular-stalls/oz_stall2/assembled/occult_zombie_oz-stall2/talismans-rations-4x3/lower.png",
+      "kind": "structure",
+      "id": "oz-stall2-talismans-rations-4x3:lower.png",
+      "label": "occult_zombie/oz-stall2-talismans-rations-4x3:lower.png",
+      "chipset": "occult_zombie"
+    },
+    {
+      "png": "tiledata/modular-stalls/oz_stall2/assembled/occult_zombie_oz-stall2/talismans-rations-4x3/upper.png",
+      "kind": "structure",
+      "id": "oz-stall2-talismans-rations-4x3:upper.png",
+      "label": "occult_zombie/oz-stall2-talismans-rations-4x3:upper.png",
+      "chipset": "occult_zombie"
+    },
+    {
+      "png": "tiledata/modular-stalls/oz_stall2/assembled/occult_zombie_oz-stall2/talismans-rations-4x3/flat.png",
+      "kind": "structure",
+      "id": "oz-stall2-talismans-rations-4x3:flat.png",
+      "label": "occult_zombie/oz-stall2-talismans-rations-4x3:flat.png",
+      "chipset": "occult_zombie"
+    },
+    {
+      "png": "tiledata/modular-stalls/oz_stall2/assembled/occult_zombie_oz-stall2/hardware-wetmarket-4x3/upper.png",
+      "kind": "structure",
+      "id": "oz-stall2-hardware-wetmarket-4x3:upper.png",
+      "label": "occult_zombie/oz-stall2-hardware-wetmarket-4x3:upper.png",
+      "chipset": "occult_zombie"
+    },
+    {
+      "png": "tiledata/modular-stalls/oz_stall2/assembled/occult_zombie_oz-stall2/hardware-wetmarket-4x3/flat.png",
+      "kind": "structure",
+      "id": "oz-stall2-hardware-wetmarket-4x3:flat.png",
+      "label": "occult_zombie/oz-stall2-hardware-wetmarket-4x3:flat.png",
+      "chipset": "occult_zombie"
+    },
+    {
+      "png": "tiledata/modular-stalls/oz_stall2/assembled/occult_zombie_oz-stall2/plaza-5x5/lower.png",
+      "kind": "structure",
+      "id": "oz-stall2-plaza-5x5:lower.png",
+      "label": "occult_zombie/oz-stall2-plaza-5x5:lower.png",
+      "chipset": "occult_zombie"
+    },
+    {
+      "png": "tiledata/modular-stalls/oz_stall2/assembled/occult_zombie_oz-stall2/plaza-5x5/upper.png",
+      "kind": "structure",
+      "id": "oz-stall2-plaza-5x5:upper.png",
+      "label": "occult_zombie/oz-stall2-plaza-5x5:upper.png",
+      "chipset": "occult_zombie"
+    },
+    {
+      "png": "tiledata/modular-stalls/oz_stall2/assembled/occult_zombie_oz-stall2/plaza-5x5/flat.png",
+      "kind": "structure",
+      "id": "oz-stall2-plaza-5x5:flat.png",
+      "label": "occult_zombie/oz-stall2-plaza-5x5:flat.png",
+      "chipset": "occult_zombie"
+    },
+    {
+      "png": "tiledata/modular-stalls/gm_stall2/parts/gm-stall2-roof-l.png",
+      "kind": "structure",
+      "id": "gm-stall2-roof-l",
+      "label": "gothic_manor/gm-stall2-roof-l",
+      "chipset": "gothic_manor"
+    },
+    {
+      "png": "tiledata/modular-stalls/gm_stall2/parts/gm-stall2-roof-m.png",
+      "kind": "structure",
+      "id": "gm-stall2-roof-m",
+      "label": "gothic_manor/gm-stall2-roof-m",
+      "chipset": "gothic_manor"
+    },
+    {
+      "png": "tiledata/modular-stalls/gm_stall2/parts/gm-stall2-roof-r.png",
+      "kind": "structure",
+      "id": "gm-stall2-roof-r",
+      "label": "gothic_manor/gm-stall2-roof-r",
+      "chipset": "gothic_manor"
+    },
+    {
+      "png": "tiledata/modular-stalls/gm_stall2/parts/gm-stall2-bay-l.png",
+      "kind": "structure",
+      "id": "gm-stall2-bay-l",
+      "label": "gothic_manor/gm-stall2-bay-l",
+      "chipset": "gothic_manor"
+    },
+    {
+      "png": "tiledata/modular-stalls/gm_stall2/parts/gm-stall2-bay-m.png",
+      "kind": "structure",
+      "id": "gm-stall2-bay-m",
+      "label": "gothic_manor/gm-stall2-bay-m",
+      "chipset": "gothic_manor"
+    },
+    {
+      "png": "tiledata/modular-stalls/gm_stall2/parts/gm-stall2-bay-r.png",
+      "kind": "structure",
+      "id": "gm-stall2-bay-r",
+      "label": "gothic_manor/gm-stall2-bay-r",
+      "chipset": "gothic_manor"
+    },
+    {
+      "png": "tiledata/modular-stalls/gm_stall2/parts/gm-stall2-ov-herbs.png",
+      "kind": "structure",
+      "id": "gm-stall2-ov-herbs",
+      "label": "gothic_manor/gm-stall2-ov-herbs",
+      "chipset": "gothic_manor"
+    },
+    {
+      "png": "tiledata/modular-stalls/gm_stall2/parts/gm-stall2-ov-relics.png",
+      "kind": "structure",
+      "id": "gm-stall2-ov-relics",
+      "label": "gothic_manor/gm-stall2-ov-relics",
+      "chipset": "gothic_manor"
+    },
+    {
+      "png": "tiledata/modular-stalls/gm_stall2/parts/gm-stall2-ov-candles.png",
+      "kind": "structure",
+      "id": "gm-stall2-ov-candles",
+      "label": "gothic_manor/gm-stall2-ov-candles",
+      "chipset": "gothic_manor"
+    },
+    {
+      "png": "tiledata/modular-stalls/gm_stall2/parts/gm-stall2-ov-silver.png",
+      "kind": "structure",
+      "id": "gm-stall2-ov-silver",
+      "label": "gothic_manor/gm-stall2-ov-silver",
+      "chipset": "gothic_manor"
+    },
+    {
+      "png": "tiledata/modular-stalls/gm_stall2/parts/gm-stall2-seat-stone.png",
+      "kind": "structure",
+      "id": "gm-stall2-seat-stone",
+      "label": "gothic_manor/gm-stall2-seat-stone",
+      "chipset": "gothic_manor"
+    },
+    {
+      "png": "tiledata/modular-stalls/gm_stall2/assembled/gothic_manor_gm-stall2/herbs-3x3/lower.png",
+      "kind": "structure",
+      "id": "gm-stall2-herbs-3x3:lower.png",
+      "label": "gothic_manor/gm-stall2-herbs-3x3:lower.png",
+      "chipset": "gothic_manor"
+    },
+    {
+      "png": "tiledata/modular-stalls/gm_stall2/assembled/gothic_manor_gm-stall2/herbs-3x3/flat.png",
+      "kind": "structure",
+      "id": "gm-stall2-herbs-3x3:flat.png",
+      "label": "gothic_manor/gm-stall2-herbs-3x3:flat.png",
+      "chipset": "gothic_manor"
+    },
+    {
+      "png": "tiledata/modular-stalls/gm_stall2/assembled/gothic_manor_gm-stall2/relics-3x3/flat.png",
+      "kind": "structure",
+      "id": "gm-stall2-relics-3x3:flat.png",
+      "label": "gothic_manor/gm-stall2-relics-3x3:flat.png",
+      "chipset": "gothic_manor"
+    },
+    {
+      "png": "tiledata/modular-stalls/gm_stall2/assembled/gothic_manor_gm-stall2/herbs-relics-4x3/lower.png",
+      "kind": "structure",
+      "id": "gm-stall2-herbs-relics-4x3:lower.png",
+      "label": "gothic_manor/gm-stall2-herbs-relics-4x3:lower.png",
+      "chipset": "gothic_manor"
+    },
+    {
+      "png": "tiledata/modular-stalls/gm_stall2/assembled/gothic_manor_gm-stall2/herbs-relics-4x3/upper.png",
+      "kind": "structure",
+      "id": "gm-stall2-herbs-relics-4x3:upper.png",
+      "label": "gothic_manor/gm-stall2-herbs-relics-4x3:upper.png",
+      "chipset": "gothic_manor"
+    },
+    {
+      "png": "tiledata/modular-stalls/gm_stall2/assembled/gothic_manor_gm-stall2/herbs-relics-4x3/flat.png",
+      "kind": "structure",
+      "id": "gm-stall2-herbs-relics-4x3:flat.png",
+      "label": "gothic_manor/gm-stall2-herbs-relics-4x3:flat.png",
+      "chipset": "gothic_manor"
+    },
+    {
+      "png": "tiledata/modular-stalls/gm_stall2/assembled/gothic_manor_gm-stall2/candles-silver-4x3/upper.png",
+      "kind": "structure",
+      "id": "gm-stall2-candles-silver-4x3:upper.png",
+      "label": "gothic_manor/gm-stall2-candles-silver-4x3:upper.png",
+      "chipset": "gothic_manor"
+    },
+    {
+      "png": "tiledata/modular-stalls/gm_stall2/assembled/gothic_manor_gm-stall2/candles-silver-4x3/flat.png",
+      "kind": "structure",
+      "id": "gm-stall2-candles-silver-4x3:flat.png",
+      "label": "gothic_manor/gm-stall2-candles-silver-4x3:flat.png",
+      "chipset": "gothic_manor"
+    },
+    {
+      "png": "tiledata/modular-stalls/gm_stall2/assembled/gothic_manor_gm-stall2/plaza-5x5/lower.png",
+      "kind": "structure",
+      "id": "gm-stall2-plaza-5x5:lower.png",
+      "label": "gothic_manor/gm-stall2-plaza-5x5:lower.png",
+      "chipset": "gothic_manor"
+    },
+    {
+      "png": "tiledata/modular-stalls/gm_stall2/assembled/gothic_manor_gm-stall2/plaza-5x5/upper.png",
+      "kind": "structure",
+      "id": "gm-stall2-plaza-5x5:upper.png",
+      "label": "gothic_manor/gm-stall2-plaza-5x5:upper.png",
+      "chipset": "gothic_manor"
+    },
+    {
+      "png": "tiledata/modular-stalls/gm_stall2/assembled/gothic_manor_gm-stall2/plaza-5x5/flat.png",
+      "kind": "structure",
+      "id": "gm-stall2-plaza-5x5:flat.png",
+      "label": "gothic_manor/gm-stall2-plaza-5x5:flat.png",
+      "chipset": "gothic_manor"
+    },
+    {
+      "png": "tiledata/modular-stalls/pr_stall2/parts/pr-stall2-roof-l.png",
+      "kind": "structure",
+      "id": "pr-stall2-roof-l",
+      "label": "prehistoric/pr-stall2-roof-l",
+      "chipset": "prehistoric"
+    },
+    {
+      "png": "tiledata/modular-stalls/pr_stall2/parts/pr-stall2-roof-m.png",
+      "kind": "structure",
+      "id": "pr-stall2-roof-m",
+      "label": "prehistoric/pr-stall2-roof-m",
+      "chipset": "prehistoric"
+    },
+    {
+      "png": "tiledata/modular-stalls/pr_stall2/parts/pr-stall2-roof-r.png",
+      "kind": "structure",
+      "id": "pr-stall2-roof-r",
+      "label": "prehistoric/pr-stall2-roof-r",
+      "chipset": "prehistoric"
+    },
+    {
+      "png": "tiledata/modular-stalls/pr_stall2/parts/pr-stall2-bay-l.png",
+      "kind": "structure",
+      "id": "pr-stall2-bay-l",
+      "label": "prehistoric/pr-stall2-bay-l",
+      "chipset": "prehistoric"
+    },
+    {
+      "png": "tiledata/modular-stalls/pr_stall2/parts/pr-stall2-bay-m.png",
+      "kind": "structure",
+      "id": "pr-stall2-bay-m",
+      "label": "prehistoric/pr-stall2-bay-m",
+      "chipset": "prehistoric"
+    },
+    {
+      "png": "tiledata/modular-stalls/pr_stall2/parts/pr-stall2-bay-r.png",
+      "kind": "structure",
+      "id": "pr-stall2-bay-r",
+      "label": "prehistoric/pr-stall2-bay-r",
+      "chipset": "prehistoric"
+    },
+    {
+      "png": "tiledata/modular-stalls/pr_stall2/parts/pr-stall2-ov-amber.png",
+      "kind": "structure",
+      "id": "pr-stall2-ov-amber",
+      "label": "prehistoric/pr-stall2-ov-amber",
+      "chipset": "prehistoric"
+    },
+    {
+      "png": "tiledata/modular-stalls/pr_stall2/parts/pr-stall2-ov-flint.png",
+      "kind": "structure",
+      "id": "pr-stall2-ov-flint",
+      "label": "prehistoric/pr-stall2-ov-flint",
+      "chipset": "prehistoric"
+    },
+    {
+      "png": "tiledata/modular-stalls/pr_stall2/parts/pr-stall2-ov-meats.png",
+      "kind": "structure",
+      "id": "pr-stall2-ov-meats",
+      "label": "prehistoric/pr-stall2-ov-meats",
+      "chipset": "prehistoric"
+    },
+    {
+      "png": "tiledata/modular-stalls/pr_stall2/parts/pr-stall2-ov-totems.png",
+      "kind": "structure",
+      "id": "pr-stall2-ov-totems",
+      "label": "prehistoric/pr-stall2-ov-totems",
+      "chipset": "prehistoric"
+    },
+    {
+      "png": "tiledata/modular-stalls/pr_stall2/parts/pr-stall2-seat-bone.png",
+      "kind": "structure",
+      "id": "pr-stall2-seat-bone",
+      "label": "prehistoric/pr-stall2-seat-bone",
+      "chipset": "prehistoric"
+    },
+    {
+      "png": "tiledata/modular-stalls/pr_stall2/assembled/prehistoric_pr-stall2/amber-3x3/lower.png",
+      "kind": "structure",
+      "id": "pr-stall2-amber-3x3:lower.png",
+      "label": "prehistoric/pr-stall2-amber-3x3:lower.png",
+      "chipset": "prehistoric"
+    },
+    {
+      "png": "tiledata/modular-stalls/pr_stall2/assembled/prehistoric_pr-stall2/amber-3x3/flat.png",
+      "kind": "structure",
+      "id": "pr-stall2-amber-3x3:flat.png",
+      "label": "prehistoric/pr-stall2-amber-3x3:flat.png",
+      "chipset": "prehistoric"
+    },
+    {
+      "png": "tiledata/modular-stalls/pr_stall2/assembled/prehistoric_pr-stall2/flint-3x3/flat.png",
+      "kind": "structure",
+      "id": "pr-stall2-flint-3x3:flat.png",
+      "label": "prehistoric/pr-stall2-flint-3x3:flat.png",
+      "chipset": "prehistoric"
+    },
+    {
+      "png": "tiledata/modular-stalls/pr_stall2/assembled/prehistoric_pr-stall2/amber-flint-4x3/lower.png",
+      "kind": "structure",
+      "id": "pr-stall2-amber-flint-4x3:lower.png",
+      "label": "prehistoric/pr-stall2-amber-flint-4x3:lower.png",
+      "chipset": "prehistoric"
+    },
+    {
+      "png": "tiledata/modular-stalls/pr_stall2/assembled/prehistoric_pr-stall2/amber-flint-4x3/upper.png",
+      "kind": "structure",
+      "id": "pr-stall2-amber-flint-4x3:upper.png",
+      "label": "prehistoric/pr-stall2-amber-flint-4x3:upper.png",
+      "chipset": "prehistoric"
+    },
+    {
+      "png": "tiledata/modular-stalls/pr_stall2/assembled/prehistoric_pr-stall2/amber-flint-4x3/flat.png",
+      "kind": "structure",
+      "id": "pr-stall2-amber-flint-4x3:flat.png",
+      "label": "prehistoric/pr-stall2-amber-flint-4x3:flat.png",
+      "chipset": "prehistoric"
+    },
+    {
+      "png": "tiledata/modular-stalls/pr_stall2/assembled/prehistoric_pr-stall2/meats-totems-4x3/upper.png",
+      "kind": "structure",
+      "id": "pr-stall2-meats-totems-4x3:upper.png",
+      "label": "prehistoric/pr-stall2-meats-totems-4x3:upper.png",
+      "chipset": "prehistoric"
+    },
+    {
+      "png": "tiledata/modular-stalls/pr_stall2/assembled/prehistoric_pr-stall2/meats-totems-4x3/flat.png",
+      "kind": "structure",
+      "id": "pr-stall2-meats-totems-4x3:flat.png",
+      "label": "prehistoric/pr-stall2-meats-totems-4x3:flat.png",
+      "chipset": "prehistoric"
+    },
+    {
+      "png": "tiledata/modular-stalls/pr_stall2/assembled/prehistoric_pr-stall2/plaza-5x5/lower.png",
+      "kind": "structure",
+      "id": "pr-stall2-plaza-5x5:lower.png",
+      "label": "prehistoric/pr-stall2-plaza-5x5:lower.png",
+      "chipset": "prehistoric"
+    },
+    {
+      "png": "tiledata/modular-stalls/pr_stall2/assembled/prehistoric_pr-stall2/plaza-5x5/upper.png",
+      "kind": "structure",
+      "id": "pr-stall2-plaza-5x5:upper.png",
+      "label": "prehistoric/pr-stall2-plaza-5x5:upper.png",
+      "chipset": "prehistoric"
+    },
+    {
+      "png": "tiledata/modular-stalls/pr_stall2/assembled/prehistoric_pr-stall2/plaza-5x5/flat.png",
+      "kind": "structure",
+      "id": "pr-stall2-plaza-5x5:flat.png",
+      "label": "prehistoric/pr-stall2-plaza-5x5:flat.png",
+      "chipset": "prehistoric"
+    },
+    {
+      "png": "tiledata/modular-stalls/wz_stall2/parts/wz-stall2-roof-l.png",
+      "kind": "structure",
+      "id": "wz-stall2-roof-l",
+      "label": "wizarding_world/wz-stall2-roof-l",
+      "chipset": "wizarding_world"
+    },
+    {
+      "png": "tiledata/modular-stalls/wz_stall2/parts/wz-stall2-roof-m.png",
+      "kind": "structure",
+      "id": "wz-stall2-roof-m",
+      "label": "wizarding_world/wz-stall2-roof-m",
+      "chipset": "wizarding_world"
+    },
+    {
+      "png": "tiledata/modular-stalls/wz_stall2/parts/wz-stall2-roof-r.png",
+      "kind": "structure",
+      "id": "wz-stall2-roof-r",
+      "label": "wizarding_world/wz-stall2-roof-r",
+      "chipset": "wizarding_world"
+    },
+    {
+      "png": "tiledata/modular-stalls/wz_stall2/parts/wz-stall2-bay-l.png",
+      "kind": "structure",
+      "id": "wz-stall2-bay-l",
+      "label": "wizarding_world/wz-stall2-bay-l",
+      "chipset": "wizarding_world"
+    },
+    {
+      "png": "tiledata/modular-stalls/wz_stall2/parts/wz-stall2-bay-m.png",
+      "kind": "structure",
+      "id": "wz-stall2-bay-m",
+      "label": "wizarding_world/wz-stall2-bay-m",
+      "chipset": "wizarding_world"
+    },
+    {
+      "png": "tiledata/modular-stalls/wz_stall2/parts/wz-stall2-bay-r.png",
+      "kind": "structure",
+      "id": "wz-stall2-bay-r",
+      "label": "wizarding_world/wz-stall2-bay-r",
+      "chipset": "wizarding_world"
+    },
+    {
+      "png": "tiledata/modular-stalls/wz_stall2/parts/wz-stall2-ov-potions.png",
+      "kind": "structure",
+      "id": "wz-stall2-ov-potions",
+      "label": "wizarding_world/wz-stall2-ov-potions",
+      "chipset": "wizarding_world"
+    },
+    {
+      "png": "tiledata/modular-stalls/wz_stall2/parts/wz-stall2-ov-wands.png",
+      "kind": "structure",
+      "id": "wz-stall2-ov-wands",
+      "label": "wizarding_world/wz-stall2-ov-wands",
+      "chipset": "wizarding_world"
+    },
+    {
+      "png": "tiledata/modular-stalls/wz_stall2/parts/wz-stall2-ov-sweets.png",
+      "kind": "structure",
+      "id": "wz-stall2-ov-sweets",
+      "label": "wizarding_world/wz-stall2-ov-sweets",
+      "chipset": "wizarding_world"
+    },
+    {
+      "png": "tiledata/modular-stalls/wz_stall2/parts/wz-stall2-ov-owls.png",
+      "kind": "structure",
+      "id": "wz-stall2-ov-owls",
+      "label": "wizarding_world/wz-stall2-ov-owls",
+      "chipset": "wizarding_world"
+    },
+    {
+      "png": "tiledata/modular-stalls/wz_stall2/parts/wz-stall2-seat-pub.png",
+      "kind": "structure",
+      "id": "wz-stall2-seat-pub",
+      "label": "wizarding_world/wz-stall2-seat-pub",
+      "chipset": "wizarding_world"
+    },
+    {
+      "png": "tiledata/modular-stalls/wz_stall2/assembled/wizarding_world_wz-stall2/potions-3x3/lower.png",
+      "kind": "structure",
+      "id": "wz-stall2-potions-3x3:lower.png",
+      "label": "wizarding_world/wz-stall2-potions-3x3:lower.png",
+      "chipset": "wizarding_world"
+    },
+    {
+      "png": "tiledata/modular-stalls/wz_stall2/assembled/wizarding_world_wz-stall2/potions-3x3/flat.png",
+      "kind": "structure",
+      "id": "wz-stall2-potions-3x3:flat.png",
+      "label": "wizarding_world/wz-stall2-potions-3x3:flat.png",
+      "chipset": "wizarding_world"
+    },
+    {
+      "png": "tiledata/modular-stalls/wz_stall2/assembled/wizarding_world_wz-stall2/wands-3x3/flat.png",
+      "kind": "structure",
+      "id": "wz-stall2-wands-3x3:flat.png",
+      "label": "wizarding_world/wz-stall2-wands-3x3:flat.png",
+      "chipset": "wizarding_world"
+    },
+    {
+      "png": "tiledata/modular-stalls/wz_stall2/assembled/wizarding_world_wz-stall2/potions-wands-4x3/lower.png",
+      "kind": "structure",
+      "id": "wz-stall2-potions-wands-4x3:lower.png",
+      "label": "wizarding_world/wz-stall2-potions-wands-4x3:lower.png",
+      "chipset": "wizarding_world"
+    },
+    {
+      "png": "tiledata/modular-stalls/wz_stall2/assembled/wizarding_world_wz-stall2/potions-wands-4x3/upper.png",
+      "kind": "structure",
+      "id": "wz-stall2-potions-wands-4x3:upper.png",
+      "label": "wizarding_world/wz-stall2-potions-wands-4x3:upper.png",
+      "chipset": "wizarding_world"
+    },
+    {
+      "png": "tiledata/modular-stalls/wz_stall2/assembled/wizarding_world_wz-stall2/potions-wands-4x3/flat.png",
+      "kind": "structure",
+      "id": "wz-stall2-potions-wands-4x3:flat.png",
+      "label": "wizarding_world/wz-stall2-potions-wands-4x3:flat.png",
+      "chipset": "wizarding_world"
+    },
+    {
+      "png": "tiledata/modular-stalls/wz_stall2/assembled/wizarding_world_wz-stall2/sweets-owls-4x3/upper.png",
+      "kind": "structure",
+      "id": "wz-stall2-sweets-owls-4x3:upper.png",
+      "label": "wizarding_world/wz-stall2-sweets-owls-4x3:upper.png",
+      "chipset": "wizarding_world"
+    },
+    {
+      "png": "tiledata/modular-stalls/wz_stall2/assembled/wizarding_world_wz-stall2/sweets-owls-4x3/flat.png",
+      "kind": "structure",
+      "id": "wz-stall2-sweets-owls-4x3:flat.png",
+      "label": "wizarding_world/wz-stall2-sweets-owls-4x3:flat.png",
+      "chipset": "wizarding_world"
+    },
+    {
+      "png": "tiledata/modular-stalls/wz_stall2/assembled/wizarding_world_wz-stall2/plaza-5x5/lower.png",
+      "kind": "structure",
+      "id": "wz-stall2-plaza-5x5:lower.png",
+      "label": "wizarding_world/wz-stall2-plaza-5x5:lower.png",
+      "chipset": "wizarding_world"
+    },
+    {
+      "png": "tiledata/modular-stalls/wz_stall2/assembled/wizarding_world_wz-stall2/plaza-5x5/upper.png",
+      "kind": "structure",
+      "id": "wz-stall2-plaza-5x5:upper.png",
+      "label": "wizarding_world/wz-stall2-plaza-5x5:upper.png",
+      "chipset": "wizarding_world"
+    },
+    {
+      "png": "tiledata/modular-stalls/wz_stall2/assembled/wizarding_world_wz-stall2/plaza-5x5/flat.png",
+      "kind": "structure",
+      "id": "wz-stall2-plaza-5x5:flat.png",
+      "label": "wizarding_world/wz-stall2-plaza-5x5:flat.png",
+      "chipset": "wizarding_world"
+    },
+    {
+      "png": "tiledata/modular-stalls/wf_stall2/parts/wf-stall2-roof-l.png",
+      "kind": "structure",
+      "id": "wf-stall2-roof-l",
+      "label": "wild_frontier/wf-stall2-roof-l",
+      "chipset": "wild_frontier"
+    },
+    {
+      "png": "tiledata/modular-stalls/wf_stall2/parts/wf-stall2-roof-m.png",
+      "kind": "structure",
+      "id": "wf-stall2-roof-m",
+      "label": "wild_frontier/wf-stall2-roof-m",
+      "chipset": "wild_frontier"
+    },
+    {
+      "png": "tiledata/modular-stalls/wf_stall2/parts/wf-stall2-roof-r.png",
+      "kind": "structure",
+      "id": "wf-stall2-roof-r",
+      "label": "wild_frontier/wf-stall2-roof-r",
+      "chipset": "wild_frontier"
+    },
+    {
+      "png": "tiledata/modular-stalls/wf_stall2/parts/wf-stall2-bay-l.png",
+      "kind": "structure",
+      "id": "wf-stall2-bay-l",
+      "label": "wild_frontier/wf-stall2-bay-l",
+      "chipset": "wild_frontier"
+    },
+    {
+      "png": "tiledata/modular-stalls/wf_stall2/parts/wf-stall2-bay-m.png",
+      "kind": "structure",
+      "id": "wf-stall2-bay-m",
+      "label": "wild_frontier/wf-stall2-bay-m",
+      "chipset": "wild_frontier"
+    },
+    {
+      "png": "tiledata/modular-stalls/wf_stall2/parts/wf-stall2-bay-r.png",
+      "kind": "structure",
+      "id": "wf-stall2-bay-r",
+      "label": "wild_frontier/wf-stall2-bay-r",
+      "chipset": "wild_frontier"
+    },
+    {
+      "png": "tiledata/modular-stalls/wf_stall2/parts/wf-stall2-ov-apples.png",
+      "kind": "structure",
+      "id": "wf-stall2-ov-apples",
+      "label": "wild_frontier/wf-stall2-ov-apples",
+      "chipset": "wild_frontier"
+    },
+    {
+      "png": "tiledata/modular-stalls/wf_stall2/parts/wf-stall2-ov-herbs.png",
+      "kind": "structure",
+      "id": "wf-stall2-ov-herbs",
+      "label": "wild_frontier/wf-stall2-ov-herbs",
+      "chipset": "wild_frontier"
+    },
+    {
+      "png": "tiledata/modular-stalls/wf_stall2/parts/wf-stall2-ov-arrows.png",
+      "kind": "structure",
+      "id": "wf-stall2-ov-arrows",
+      "label": "wild_frontier/wf-stall2-ov-arrows",
+      "chipset": "wild_frontier"
+    },
+    {
+      "png": "tiledata/modular-stalls/wf_stall2/parts/wf-stall2-ov-fish.png",
+      "kind": "structure",
+      "id": "wf-stall2-ov-fish",
+      "label": "wild_frontier/wf-stall2-ov-fish",
+      "chipset": "wild_frontier"
+    },
+    {
+      "png": "tiledata/modular-stalls/wf_stall2/parts/wf-stall2-seat-camp.png",
+      "kind": "structure",
+      "id": "wf-stall2-seat-camp",
+      "label": "wild_frontier/wf-stall2-seat-camp",
+      "chipset": "wild_frontier"
+    },
+    {
+      "png": "tiledata/modular-stalls/wf_stall2/assembled/wild_frontier_wf-stall2/apples-3x3/lower.png",
+      "kind": "structure",
+      "id": "wf-stall2-apples-3x3:lower.png",
+      "label": "wild_frontier/wf-stall2-apples-3x3:lower.png",
+      "chipset": "wild_frontier"
+    },
+    {
+      "png": "tiledata/modular-stalls/wf_stall2/assembled/wild_frontier_wf-stall2/apples-3x3/flat.png",
+      "kind": "structure",
+      "id": "wf-stall2-apples-3x3:flat.png",
+      "label": "wild_frontier/wf-stall2-apples-3x3:flat.png",
+      "chipset": "wild_frontier"
+    },
+    {
+      "png": "tiledata/modular-stalls/wf_stall2/assembled/wild_frontier_wf-stall2/herbs-3x3/flat.png",
+      "kind": "structure",
+      "id": "wf-stall2-herbs-3x3:flat.png",
+      "label": "wild_frontier/wf-stall2-herbs-3x3:flat.png",
+      "chipset": "wild_frontier"
+    },
+    {
+      "png": "tiledata/modular-stalls/wf_stall2/assembled/wild_frontier_wf-stall2/apples-herbs-4x3/lower.png",
+      "kind": "structure",
+      "id": "wf-stall2-apples-herbs-4x3:lower.png",
+      "label": "wild_frontier/wf-stall2-apples-herbs-4x3:lower.png",
+      "chipset": "wild_frontier"
+    },
+    {
+      "png": "tiledata/modular-stalls/wf_stall2/assembled/wild_frontier_wf-stall2/apples-herbs-4x3/upper.png",
+      "kind": "structure",
+      "id": "wf-stall2-apples-herbs-4x3:upper.png",
+      "label": "wild_frontier/wf-stall2-apples-herbs-4x3:upper.png",
+      "chipset": "wild_frontier"
+    },
+    {
+      "png": "tiledata/modular-stalls/wf_stall2/assembled/wild_frontier_wf-stall2/apples-herbs-4x3/flat.png",
+      "kind": "structure",
+      "id": "wf-stall2-apples-herbs-4x3:flat.png",
+      "label": "wild_frontier/wf-stall2-apples-herbs-4x3:flat.png",
+      "chipset": "wild_frontier"
+    },
+    {
+      "png": "tiledata/modular-stalls/wf_stall2/assembled/wild_frontier_wf-stall2/arrows-fish-4x3/upper.png",
+      "kind": "structure",
+      "id": "wf-stall2-arrows-fish-4x3:upper.png",
+      "label": "wild_frontier/wf-stall2-arrows-fish-4x3:upper.png",
+      "chipset": "wild_frontier"
+    },
+    {
+      "png": "tiledata/modular-stalls/wf_stall2/assembled/wild_frontier_wf-stall2/arrows-fish-4x3/flat.png",
+      "kind": "structure",
+      "id": "wf-stall2-arrows-fish-4x3:flat.png",
+      "label": "wild_frontier/wf-stall2-arrows-fish-4x3:flat.png",
+      "chipset": "wild_frontier"
+    },
+    {
+      "png": "tiledata/modular-stalls/wf_stall2/assembled/wild_frontier_wf-stall2/plaza-5x5/lower.png",
+      "kind": "structure",
+      "id": "wf-stall2-plaza-5x5:lower.png",
+      "label": "wild_frontier/wf-stall2-plaza-5x5:lower.png",
+      "chipset": "wild_frontier"
+    },
+    {
+      "png": "tiledata/modular-stalls/wf_stall2/assembled/wild_frontier_wf-stall2/plaza-5x5/upper.png",
+      "kind": "structure",
+      "id": "wf-stall2-plaza-5x5:upper.png",
+      "label": "wild_frontier/wf-stall2-plaza-5x5:upper.png",
+      "chipset": "wild_frontier"
+    },
+    {
+      "png": "tiledata/modular-stalls/wf_stall2/assembled/wild_frontier_wf-stall2/plaza-5x5/flat.png",
+      "kind": "structure",
+      "id": "wf-stall2-plaza-5x5:flat.png",
+      "label": "wild_frontier/wf-stall2-plaza-5x5:flat.png",
+      "chipset": "wild_frontier"
+    }
+  ]
+}
