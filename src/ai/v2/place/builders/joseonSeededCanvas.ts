@@ -146,9 +146,9 @@ export function joseonSeededVillageCanvas(seed: number): { readonly archetype: J
           { kitId: pick(rng, giwaMed), x: 35, y: 25, label: "약방 기와집" },
         ],
         stamps: [
-          { kitId: "jb-market_stall", x: cx - 7, y: cy - 4 },
-          { kitId: "jb-market_stall_cloth", x: cx - 3, y: cy - 4 },
-          { kitId: "jb-market_stall_pots", x: cx + 3, y: cy - 4 },
+          { kitId: "jb-stall2-pots-3x3", x: cx - 7, y: cy - 4 },
+          { kitId: "jb-stall2-cloth-3x3", x: cx - 3, y: cy - 4 },
+          { kitId: "jb-stall2-pots-3x3", x: cx + 3, y: cy - 4 },
           { kitId: "jb-well", x: cx - 2, y: cy + 3 },
           { kitId: "jb-pyeongsang", x: cx + 4, y: cy + 3 },
           { kitId: "jb-lantern", x: cx - 4, y: cy - 1 },
@@ -264,8 +264,8 @@ export function joseonSeededVillageCanvas(seed: number): { readonly archetype: J
         { kitId: "jb-thatch_jumak", x: 34, y: 26, label: "성안 주막" },
       ],
       stamps: [
-        { kitId: "jb-market_stall_cloth", x: 20, y: 27 },
-        { kitId: "jb-market_stall", x: 30, y: 20 },
+        { kitId: "jb-stall2-cloth-3x3", x: 20, y: 27 },
+        { kitId: "jb-stall2-pots-3x3", x: 30, y: 20 },
         { kitId: "jb-well", x: 23, y: 20 },
         { kitId: "jb-lantern", x: 25, y: 40 },
         { kitId: "jb-lantern", x: 30, y: 40 },

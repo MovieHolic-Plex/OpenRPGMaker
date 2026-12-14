@@ -957,7 +957,7 @@ function fillRemainingPockets(b: Board, kind: WastelandKind, spawn: Pt, must: re
     shanty: [
       "wl-w12-fuel-tank-skid",
       "wl-w12-burn-barrel-camp",
-      "wl-w12-salvage-market-stall",
+      "wl-stall2-scrap-water-4x3",
       "wl-ogv2-scrap-generator",
       "wl-ogv2-caravan-water-trough",
       "wl-ogv2-hydro-planter-trough",
@@ -1127,8 +1127,8 @@ function composeShanty(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] } {
     );
 
     // ── 중앙 벙커 슬래브 장터 & 모닥불 야영 광장
-    b.stampFirst(["wl-w12-salvage-market-stall"], [{ x: plazaX + 1, y: plazaY + 1 }], spawn, must, { role: "prop" });
-    b.stampFirst(["wl-ogv2-scrap-barter-stall"], [{ x: plazaX + plazaW - 5, y: plazaY + 1 }], spawn, must, { role: "prop" });
+    b.stampFirst(["wl-stall2-scrap-water-4x3"], [{ x: plazaX + 1, y: plazaY + 1 }], spawn, must, { role: "prop" });
+    b.stampFirst(["wl-stall2-ammo-meds-4x3"], [{ x: plazaX + plazaW - 5, y: plazaY + 1 }], spawn, must, { role: "prop" });
     b.stampFirst(["wl-w12-burn-barrel-camp"], [{ x: plazaX + 1, y: plazaY + plazaH - 3 }], spawn, must, { role: "prop" });
     b.stampFirst(["wl-ogv2-weapon-armor-bench"], [{ x: plazaX + plazaW - 4, y: plazaY + plazaH - 3 }], spawn, must, { role: "prop" });
     areas.push({ name: "고물 거래 장터 광장", x: plazaX, y: plazaY, w: plazaW, h: plazaH, tag: "market-plaza" });
@@ -1207,7 +1207,7 @@ function composeShanty(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] } {
       [1, 1],
       "slab",
     );
-    b.stampFirst(["wl-w12-salvage-market-stall"], [{ x: plazaX + 1, y: plazaY + 1 }], spawn, must, { role: "prop" });
+    b.stampFirst(["wl-stall2-scrap-water-4x3"], [{ x: plazaX + 1, y: plazaY + 1 }], spawn, must, { role: "prop" });
     b.stampFirst(["wl-w12-burn-barrel-camp"], [{ x: plazaX + plazaW - 4, y: plazaY + 1 }], spawn, must, { role: "prop" });
   }
 
@@ -1338,14 +1338,14 @@ function composeSettlement(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] }
       );
     } else {
       b.stampFirst(
-        ["wl-w12-salvage-market-stall"],
+        ["wl-stall2-scrap-water-4x3"],
         [{ x: citX0 + 6, y: citWalkY + 1 }, { x: citX0 + 5, y: citWalkY + 1 }],
         spawn,
         must,
         { role: "prop" },
       );
       b.stampFirst(
-        ["wl-ogv2-scrap-barter-stall"],
+        ["wl-stall2-ammo-meds-4x3"],
         [{ x: citX1 - 9, y: citWalkY + 1 }, { x: gateRoadX + 6, y: citWalkY + 1 }],
         spawn,
         must,
@@ -1363,7 +1363,7 @@ function composeSettlement(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] }
     // 실내 기물(wl-w12-in-*) 완전 배제 — 순수 야외 정착지 기물만 자연스럽게 분산!
     b.scatterPropsInBox(
       [
-        "wl-w12-salvage-market-stall",
+        "wl-stall2-scrap-water-4x3",
         "wl-w12-burn-barrel-camp",
         "wl-ogv2-weapon-armor-bench",
         "wl-ogv2-hydro-planter-trough",
@@ -1446,7 +1446,7 @@ function composeSettlement(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] }
     if (hx - hzx0 >= 6) {
       b.paintRect(hzx0 + 1, southY0, hx - hzx0 - 2, southH, "slab");
       b.stampFirst(["wl-w12-fuel-tank-skid"], [{ x: hzx0 + 2, y: southY0 + 1 }], spawn, must, { role: "prop" });
-      b.stampFirst(["wl-ogv2-scrap-barter-stall", "wl-w12-salvage-market-stall"], [{ x: hzx0 + 2, y: southY1 - 3 }], spawn, must, { role: "prop" });
+      b.stampFirst(["wl-stall2-ammo-meds-4x3", "wl-stall2-scrap-water-4x3"], [{ x: hzx0 + 2, y: southY1 - 3 }], spawn, must, { role: "prop" });
       b.scatterPropsInBox(
         ["wl-w12-burn-barrel-camp", "wl-w12-dead-joshua-cactus", "wl-veh-armored-buggy-a"],
         2,
@@ -1595,8 +1595,8 @@ function composeRuinedCity(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] }
     b.buildVerticalWall(l1x1, wallFootY + 1, botFootY, [], spawn, must);
 
     b.stampFirst(["wl-w12-rusted-bus-shelter"], [{ x: l1x0 + 2, y: botFootY - 2 }], spawn, must, { role: "prop" });
-    b.stampFirst(["wl-w12-salvage-market-stall"], [{ x: l1x0 + 1, y: wallFootY + 2 }], spawn, must, { role: "prop" });
-    b.stampFirst(["wl-ogv2-scrap-barter-stall"], [{ x: l1x1 - 4, y: wallFootY + 2 }], spawn, must, { role: "prop" });
+    b.stampFirst(["wl-stall2-scrap-water-4x3"], [{ x: l1x0 + 1, y: wallFootY + 2 }], spawn, must, { role: "prop" });
+    b.stampFirst(["wl-stall2-ammo-meds-4x3"], [{ x: l1x1 - 4, y: wallFootY + 2 }], spawn, must, { role: "prop" });
     areas.push({
       name: "버스 바리케이드 고철 기지",
       x: l1x0,

@@ -582,16 +582,16 @@ export function composeMurimWuxia(spec: MurimSpec, pal: MurimPalette): MurimResu
 
     b.placePropNear("mu-w12-horse-tethering-post", 18, northRoadY + 2, 3, ["stone", "dirt", "grass"], 0);
     b.placePropNear("mu-w12-wine-jar-pyramid", 23, northRoadY + 2, 3, ["stone", "dirt", "grass"], 0);
-    b.placePropNear("mu-prop-baozi-stall", 18, cy - 5, 3, ["stone", "dirt", "grass"], 0);
+    b.placePropNear("mu-stall2-baozi-3x3", 18, cy - 5, 3, ["stone", "dirt", "grass"], 0);
     b.placePropNear("mu-prop-escort-cart", 22, cy - 5, 4, ["stone", "dirt", "grass"], 0);
     b.placePropNear("mu-prop-escort-cart", 6, southRoadY + 2, 3, ["dirt", "grass", "stone"], 0);
-    b.placePropNear("mu-w12-tea-stall-canopy", cx + 3, northRoadY + 2, 3, ["stone", "dirt", "grass"], 0);
-    b.placePropNear("mu-w12-diviner-stall", cx + 8, northRoadY + 2, 3, ["stone", "dirt", "grass"], 0);
+    b.placePropNear("mu-stall2-tea-3x3", cx + 3, northRoadY + 2, 3, ["stone", "dirt", "grass"], 0);
+    b.placePropNear("mu-stall2-herbs-blades-4x3", cx + 8, northRoadY + 2, 3, ["stone", "dirt", "grass"], 0);
     b.placePropNear("mu-ogv2-inn-wine-jars-counter", cx + 3, cy - 4, 3, ["stone", "dirt", "grass"], 0);
-    b.placePropNear("mu-prop-baozi-stall", cx + 7, cy - 4, 2, ["stone", "dirt", "grass"], 0);
+    b.placePropNear("mu-stall2-baozi-3x3", cx + 7, cy - 4, 2, ["stone", "dirt", "grass"], 0);
     b.placePropNear("mu-prop-courtyard-well", cx - 6, southRoadY + 2, 3, ["grass", "dirt", "stone"], 0);
     b.placePropNear("mu-w12-wine-jar-pyramid", dockX - 2, dockY + 4, 3, ["stone", "grass", "dirt"], 0);
-    b.placePropNear("mu-w12-tea-stall-canopy", cx + 3, southRoadY + 2, 2, ["grass", "dirt", "stone"], 0);
+    b.placePropNear("mu-stall2-tea-3x3", cx + 3, southRoadY + 2, 2, ["grass", "dirt", "stone"], 0);
     b.placePropNear("mu-nat-stone-lantern", cx - 3, northRoadY - 3, 2, ["grass", "dirt"], 0);
     b.placePropNear("mu-nat-stone-lantern", cx + 2, northRoadY - 3, 2, ["grass", "dirt"], 0);
     b.placePropNear("mu-terrain-lotus-water", riverX + 4, cy + 4, 2, ["grass"], 0);
@@ -723,7 +723,7 @@ export function composeMurimWuxia(spec: MurimSpec, pal: MurimPalette): MurimResu
     b.placePropNear("mu-ogv2-ancient-sword-stele", cx + 9, 6, 2, ["grass"], 0);
     b.placePropNear("mu-nat-taihu-rock", cx - 5, 12, 2, ["grass"], 0);
     b.placePropNear("mu-dojo-meditation-dais", cx - 5, cy + 4, 2, ["grass"], 0);
-    b.placePropNear("mu-w12-tea-stall-canopy", 7, cy - 5, 2, ["grass", "dirt"], 0);
+    b.placePropNear("mu-stall2-tea-3x3", 7, cy - 5, 2, ["grass", "dirt"], 0);
     b.placePropNear("mu-w12-weeping-willow", streamX - 5, 11, 2, ["grass"], 0);
     b.placePropNear("mu-w12-weeping-willow", streamX + 5, H - 7, 2, ["grass"], 0);
     b.placePropNear("mu-w12-red-maple-tree", W - 6, 12, 2, ["grass"], 0);
@@ -826,8 +826,8 @@ export function composeMurimWuxia(spec: MurimSpec, pal: MurimPalette): MurimResu
 
     // Canal Willows, Chess Pavilion, Tea Canopy & Taihu Rocks
     b.placePropNear("mu-w12-stone-chess-pavilion", cx - 4, northSt + 2, 2, ["grass", "stone"], 0);
-    b.placePropNear("mu-w12-tea-stall-canopy", cx + 3, northSt + 2, 2, ["grass", "stone"], 0);
-    b.placePropNear("mu-w12-diviner-stall", cx + 9, northSt + 2, 2, ["grass", "stone"], 0);
+    b.placePropNear("mu-stall2-tea-3x3", cx + 3, northSt + 2, 2, ["grass", "stone"], 0);
+    b.placePropNear("mu-stall2-herbs-blades-4x3", cx + 9, northSt + 2, 2, ["grass", "stone"], 0);
     b.placePropNear("mu-nat-taihu-rock", 7, northSt + 2, 2, ["grass", "stone"], 0);
     b.placePropNear("mu-prop-courtyard-well", cx + 10, cy + 4, 2, ["grass", "stone"], 0);
     b.placePropNear("mu-w12-weeping-willow", canalX - 5, 14, 2, ["grass"], 0);
