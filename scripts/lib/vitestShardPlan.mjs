@@ -32,6 +32,9 @@ export const MEMORY_HEAVY_FILES = new Map([
   ["test/aiPfx7.test.ts", "워커 힙 6656MB 초과 (2026-12-14)"],
   // ci-full 49241434483 샤드 8(작업 취소·리포트 없음), ci-vitest-files 49248991728 단독: 힙 6650MB 에서 FATAL·SIGABRT.
   ["test/editorPfx34.test.ts", "워커 힙 6656MB 초과 (2026-12-14)"],
+  // ci-full 49250242345·49269169152 샤드 22(두 판 모두 러너 소실), 그 샤드 앞 묶음 24파일만 돌린 ci-vitest-files 49280228027:
+  // 이 파일 워커가 FATAL(힙 초과). 뒷 묶음 25파일(49280277999)은 FATAL 0.
+  ["test/eventValidationRecoveryFields.test.ts", "워커 힙 6656MB 초과 (2026-12-14)"],
 ]);
 
 // 워커 1개 샤드의 부하 배율. 다른 샤드는 호스티드 예산으로 워커 2개라 같은 파일 합이면 벽시계가 두 배다.
