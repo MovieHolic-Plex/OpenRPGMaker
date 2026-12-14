@@ -138,7 +138,7 @@ export function joseonSeededVillageCanvas(seed: number): { readonly archetype: J
         ],
         buildings: [
           { kitId: "jb-gwanah_7", x: cx - 12, y: 7, label: "마을 관아" },
-          { kitId: "jb-gn_g2_inn_6", x: cx + 4, y: 5, label: "큰 주막 객잔" },
+          { kitId: "jb-giwa_house_6", x: cx + 4, y: 5, label: "큰 주막 객잔" },
           { kitId: pick(rng, giwaMed), x: 6, y: 13, label: "포목상 기와집" },
           { kitId: "jb-thatch_smithy", x: 38, y: 13, label: "대장간" },
           { kitId: "jb-thatch_jumak", x: 6, y: 24, label: "장터 주막" },

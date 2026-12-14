@@ -142,8 +142,7 @@ const KIT_CAPS: Readonly<Record<string, number>> = {
   "wl-w12-siren-radio-mast": 2,
   "wl-ogv2-radio-beacon-mast": 2,
   "wl-veh-fuel-tanker-b": 2,
-  "wl-w12-rusted-bus-shelter": 2,
-  "wl-ogv2-rusted-bus-shelter": 1,
+  "wl-bus2-shelter": 2,
   "wl-ogv2-mutant-specimen-vat": 1,
   "wl-ogv2-caravan-water-trough": 1,
   "wl-ogv2-hydro-planter-trough": 1,
@@ -1213,7 +1212,7 @@ function composeShanty(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] } {
 
   // ── 남쪽 5차선 타르막 국도 차량(북 차선 roadY..roadY+1, 남 차선 roadY+3..roadY+4 — 100% 타르막 차선 안!)
   b.stampFirst(["wl-veh-fuel-tanker-b"], [{ x: 4, y: roadY }, { x: 6, y: roadY }], spawn, must, { role: "prop" });
-  b.stampFirst(["wl-w12-rusted-bus-shelter"], [{ x: Wd - 15, y: roadY }, { x: Wd - 17, y: roadY }], spawn, must, { role: "prop" });
+  b.stampFirst(["wl-bus2-shelter"], [{ x: Wd - 15, y: roadY }, { x: Wd - 17, y: roadY }], spawn, must, { role: "prop" });
   b.stampFirst(["wl-veh-armored-buggy-b"], [{ x: 12, y: roadY + 3 }, { x: Wd - 9, y: roadY + 3 }], spawn, must, { role: "prop" });
 
   return { areas, spawn, must };
@@ -1463,7 +1462,7 @@ function composeSettlement(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] }
 
   // ── 5차선 타르막 대로 위 수송 호송대 (북 차선 roadY..roadY+1, 남 차선 roadY+3..roadY+4 -> 보도 침범 0!)
   b.stampFirst(["wl-veh-fuel-tanker-b"], [{ x: 4, y: roadY }, { x: aveX + 6, y: roadY }], spawn, must, { role: "prop" });
-  b.stampFirst(["wl-w12-rusted-bus-shelter"], [{ x: Wd - 14, y: roadY + 3 }, { x: 12, y: roadY + 3 }], spawn, must, { role: "prop" });
+  b.stampFirst(["wl-bus2-shelter"], [{ x: Wd - 14, y: roadY + 3 }, { x: 12, y: roadY + 3 }], spawn, must, { role: "prop" });
   b.stampFirst(["wl-veh-armored-buggy-b"], [{ x: Math.max(4, aveX - 9), y: roadY + 3 }, { x: aveX + 6, y: roadY + 3 }], spawn, must, { role: "prop" });
 
   return { areas, spawn, must };
@@ -1594,7 +1593,7 @@ function composeRuinedCity(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] }
     b.buildVerticalWall(l1x0, wallFootY + 1, botFootY, [], spawn, must);
     b.buildVerticalWall(l1x1, wallFootY + 1, botFootY, [], spawn, must);
 
-    b.stampFirst(["wl-w12-rusted-bus-shelter"], [{ x: l1x0 + 2, y: botFootY - 2 }], spawn, must, { role: "prop" });
+    b.stampFirst(["wl-bus2-shelter"], [{ x: l1x0 + 2, y: botFootY - 2 }], spawn, must, { role: "prop" });
     b.stampFirst(["wl-stall2-scrap-water-4x3"], [{ x: l1x0 + 1, y: wallFootY + 2 }], spawn, must, { role: "prop" });
     b.stampFirst(["wl-stall2-ammo-meds-4x3"], [{ x: l1x1 - 4, y: wallFootY + 2 }], spawn, must, { role: "prop" });
     areas.push({
@@ -1679,7 +1678,7 @@ function composeRuinedCity(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] }
   // ── 스크랩 하이웨이 차선 위 차량(모든 바퀴와 차체가 100% 타르막 내부에 정렬!)
   b.stampFirst(["wl-veh-fuel-tanker-b"], [{ x: 4, y: hy }], spawn, must, { role: "prop" });
   b.stampFirst(["wl-veh-fuel-tanker-b"], [{ x: vx1 + 5, y: hy + 3 }], spawn, must, { role: "prop" });
-  b.stampFirst(["wl-w12-rusted-bus-shelter"], [{ x: u2x0 + 6, y: hy + 3 }], spawn, must, { role: "prop" });
+  b.stampFirst(["wl-bus2-shelter"], [{ x: u2x0 + 6, y: hy + 3 }], spawn, must, { role: "prop" });
   b.stampFirst(["wl-veh-armored-buggy-b"], [{ x: vx1 - 6, y: hy }], spawn, must, { role: "prop" });
   b.stampFirst(["wl-veh-armored-buggy-b"], [{ x: Wd - 7, y: hy }], spawn, must, { role: "prop" });
   b.stampFirst(["wl-w12-sandbag-mg-nest"], [{ x: vx0 - 5, y: hy + 3 }], spawn, must, { role: "wall" });

@@ -2347,7 +2347,7 @@ function composeSteampunkV2Outdoor(
     stampStructureSafe(b, "sp-ogv2-bgen-rail-semaphore", W - 4, railY - 2, "prop", true);
 
     if (placedPump && pumpX + 16 <= W) {
-      stampStructureSafe(b, "sp-v4-verdigris-tank-rig", pumpX + 10, rowFaceY - 6, "prop");
+      stampStructureSafe(b, "sp-v4-sub-boiler-shed", pumpX + 10, rowFaceY - 6, "prop");
     }
 
     // Alternating Ivy & Plain South Retaining Embankment Walls + Closing Red-Brick End Piers (`sp-ogv2-bgen-wall-end-pier-1w`)!
@@ -2714,7 +2714,7 @@ function composeSteampunkV2Outdoor(
   b.finalizeGround();
 
   if (dockPlacedPump) {
-    stampStructureSafe(b, "sp-v4-verdigris-tank-rig", eastPumpX + 10, northQuayY - 8, "prop");
+    stampStructureSafe(b, "sp-v4-sub-boiler-shed", eastPumpX + 10, northQuayY - 8, "prop");
   }
 
   // Alternating Ivy & Plain South Embankment Walls + Closing Brick Piers (`sp-ogv2-bgen-wall-end-pier-1w`) all the way to Canal & East Border!

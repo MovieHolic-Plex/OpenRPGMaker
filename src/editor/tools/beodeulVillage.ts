@@ -303,15 +303,15 @@ export interface BeodeulVillageOptions {
 }
 /** 지형 먼저: 맨 윗단 길의 높은 곳 건물(평지붕 저택·예배당·천문대·등대 · 사원·성자 무덤 · 회관·목욕집 · 사당). */
 const TIER_LANDMARKS: Partial<Record<BeodeulVillageTheme, string[]>> = {
-  river: [...m100("flatroof-stone-villa nested-gable-chapel flatroof-town-archive stargazing-terrace-house colonnade-flat-sanctuary"), "bd-house-mk-tower-house", "bd-bgen-m100-village-timber-bell-chapel", "bd-bgen-m100-country-squire-manor"],
-  coast: [...m100("coastal-stone-lighthouse offset-beacon-watchhouse flatroof-harbour-customs nested-gable-chapel"), "bd-house-mk-tower-house", "bd-bgen-m100-coastal-bell-chapel"],
+  river: [...m100("flatroof-stone-villa nested-gable-chapel flatroof-town-archive stargazing-terrace-house colonnade-flat-sanctuary"), "bd-bgen-m100-timber-watchtower", "bd-bgen-m100-village-timber-bell-chapel", "bd-bgen-m100-country-squire-manor"],
+  coast: [...m100("coastal-stone-lighthouse offset-beacon-watchhouse flatroof-harbour-customs nested-gable-chapel"), "bd-bgen-m100-timber-watchtower", "bd-bgen-m100-coastal-bell-chapel"],
   desert: ["bd-pick-desert-oasis-temple", "bd-pick-desert-oasis-shrine"],
   snow: ["bd-pick-snowfield-hall", "bd-pick-snowfield-bath"],
   swamp: ["bd-pick-swamp-stilt-shrine", "bd-pick-swamp-stilt-hall"],
 };
 /** 지형 먼저: 낮은 단 아랫길의 일터 건물(대장간·방앗간·풍차·헛간·창고). */
 const LOW_WORKS: Partial<Record<BeodeulVillageTheme, string[]>> = {
-  river: [...m100("village-smithy river-watermill grain-windmill farm-granary-barn leather-saddlery grain-drying-flat-barn"), "bd-farm-barn", "bd-house-mk-tithe-barn", "bd-house-mk-granary-mill"],
+  river: [...m100("village-smithy river-watermill grain-windmill farm-granary-barn leather-saddlery grain-drying-flat-barn"), "bd-farm-barn", "bd-bgen-m100-horse-stable-barn", "bd-house-mk-granary-mill"],
   coast: [...m100("dockside-crane-workshop timber-fish-smokehouse flatroof-maritime-warehouse ship-chandlers-hall"), "bd-farm-barn", "bd-bgen-m100-brick-bonded-warehouse"],
   snow: ["bd-pick-snowfield-shed"],
   swamp: ["bd-pick-swamp-stilt-pierhut"],

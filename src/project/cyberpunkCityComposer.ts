@@ -164,12 +164,6 @@ const UNIQUE_HERO_BUILDINGS = new Set<string>([
   "cp-bgen-nightmarket-tech-arcade",
   "cp-bgen-trauma-ripperdoc-clinic",
   "cp-bgen-syndicate-club-courtyard",
-  "cp-v1-bld-26",
-  "cp-v1-bld-27",
-  "cp-v1-bld-28",
-  "cp-v1-bld-32",
-  "cp-v1-bld-33",
-  "cp-v1-bld-34",
   "cp-v1-bld-38",
 ]);
 

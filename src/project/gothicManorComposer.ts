@@ -615,10 +615,9 @@ function buildManorEstate(b: ManorBoard, rng: () => number): GothicManorCell {
   // 2. Sealed Pier-to-Pier Stone-Iron Perimeter Enclosure + Open 2-Tile Wrought-Iron Carriageway Gate
   b.stampSealedEstatePerimeter(westX, eastX, gateX, gateY);
 
-  // 3. Grand Estate Buildings (building-gen rose manor centerpiece first, legacy wing fallback; seed swaps side wings)
-  const placedManor = b.placeBuildingChoice(["gm-bgen-vampire-rose-manor"], cx - 8, 3, 16, "cobble-dark");
+  // 3. Grand Estate Buildings (building-gen rose manor centerpiece; seed swaps side wings)
+  const placedManor = b.placeBuildingChoice(["gm-bgen-vampire-rose-manor", "gm-bgen-gargoyle-belfry-abbey"], cx - 8, 3, 16, "cobble-dark");
   if (!placedManor) {
-    b.placeBuilding("gm-w12-manor-main-wing", cx - 5, 4, 16, "cobble-dark");
     b.placeBuilding("gm-w12-clock-belltower", flip ? cx + 7 : cx - 12, 3, 15, "cobble-dark");
     b.paintTerrain({ x: flip ? cx + 6 : cx - 11, y: 14, w: 5, h: 3 }, "cobble-dark", true);
     b.placeBuilding("gm-ogv2-bld-mausoleum-crypt", flip ? cx - 12 : cx + 8, 5, 15, "cobble-dark");
