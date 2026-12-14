@@ -1,0 +1,586 @@
+{
+  "note": "object-gate owner-waive manifest for owner-vehicles-type-c-all-worlds-2026-12-14 (All 19 worlds Type C Orthographic 3/4 vehicles: 86 variants).",
+  "items": [
+    {
+      "png": "tiledata/vehicles-type-c/jp_city/jp-veh-keitora-a.png",
+      "kind": "other",
+      "id": "jp-veh-keitora-a",
+      "label": "jp_city/jp-veh-keitora-a",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/jp_city/jp-veh-keitora-b.png",
+      "kind": "other",
+      "id": "jp-veh-keitora-b",
+      "label": "jp_city/jp-veh-keitora-b",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/jp_city/jp-veh-keitora-c.png",
+      "kind": "other",
+      "id": "jp-veh-keitora-c",
+      "label": "jp_city/jp-veh-keitora-c",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/jp_city/jp-veh-taxi-jp-a.png",
+      "kind": "other",
+      "id": "jp-veh-taxi-jp-a",
+      "label": "jp_city/jp-veh-taxi-jp-a",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/jp_city/jp-veh-taxi-jp-b.png",
+      "kind": "other",
+      "id": "jp-veh-taxi-jp-b",
+      "label": "jp_city/jp-veh-taxi-jp-b",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/jp_city/jp-veh-taxi-jp-c.png",
+      "kind": "other",
+      "id": "jp-veh-taxi-jp-c",
+      "label": "jp_city/jp-veh-taxi-jp-c",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/jp_city/jp-veh-police-jp-a.png",
+      "kind": "other",
+      "id": "jp-veh-police-jp-a",
+      "label": "jp_city/jp-veh-police-jp-a",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/jp_city/jp-veh-police-jp-b.png",
+      "kind": "other",
+      "id": "jp-veh-police-jp-b",
+      "label": "jp_city/jp-veh-police-jp-b",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/jp_city/jp-veh-bus-jp-a.png",
+      "kind": "other",
+      "id": "jp-veh-bus-jp-a",
+      "label": "jp_city/jp-veh-bus-jp-a",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/jp_city/jp-veh-bus-jp-b.png",
+      "kind": "other",
+      "id": "jp-veh-bus-jp-b",
+      "label": "jp_city/jp-veh-bus-jp-b",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/jp_city/jp-veh-bus-jp-c.png",
+      "kind": "other",
+      "id": "jp-veh-bus-jp-c",
+      "label": "jp_city/jp-veh-bus-jp-c",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/jp_city/jp-veh-train-jp-g.png",
+      "kind": "other",
+      "id": "jp-veh-train-jp-g",
+      "label": "jp_city/jp-veh-train-jp-g",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/jp_city/jp-veh-train-jp-y.png",
+      "kind": "other",
+      "id": "jp-veh-train-jp-y",
+      "label": "jp_city/jp-veh-train-jp-y",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/jp_city/jp-veh-train-jp-b.png",
+      "kind": "other",
+      "id": "jp-veh-train-jp-b",
+      "label": "jp_city/jp-veh-train-jp-b",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/jp_city/jp-veh-mamachari-jp-sora.png",
+      "kind": "other",
+      "id": "jp-veh-mamachari-jp-sora",
+      "label": "jp_city/jp-veh-mamachari-jp-sora",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/jp_city/jp-veh-mamachari-jp-midori.png",
+      "kind": "other",
+      "id": "jp-veh-mamachari-jp-midori",
+      "label": "jp_city/jp-veh-mamachari-jp-midori",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/jp_city/jp-veh-mamachari-jp-aka.png",
+      "kind": "other",
+      "id": "jp-veh-mamachari-jp-aka",
+      "label": "jp_city/jp-veh-mamachari-jp-aka",
+      "chipset": "jp_city"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/cyberpunk_city/cp-veh-cyber-taxi-a.png",
+      "kind": "other",
+      "id": "cp-veh-cyber-taxi-a",
+      "label": "cyberpunk_city/cp-veh-cyber-taxi-a",
+      "chipset": "cyberpunk_city"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/cyberpunk_city/cp-veh-cyber-taxi-b.png",
+      "kind": "other",
+      "id": "cp-veh-cyber-taxi-b",
+      "label": "cyberpunk_city/cp-veh-cyber-taxi-b",
+      "chipset": "cyberpunk_city"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/cyberpunk_city/cp-veh-cyber-taxi-c.png",
+      "kind": "other",
+      "id": "cp-veh-cyber-taxi-c",
+      "label": "cyberpunk_city/cp-veh-cyber-taxi-c",
+      "chipset": "cyberpunk_city"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/cyberpunk_city/cp-veh-corp-apc-a.png",
+      "kind": "other",
+      "id": "cp-veh-corp-apc-a",
+      "label": "cyberpunk_city/cp-veh-corp-apc-a",
+      "chipset": "cyberpunk_city"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/cyberpunk_city/cp-veh-corp-apc-b.png",
+      "kind": "other",
+      "id": "cp-veh-corp-apc-b",
+      "label": "cyberpunk_city/cp-veh-corp-apc-b",
+      "chipset": "cyberpunk_city"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/wasteland_ruins/wl-veh-armored-buggy-a.png",
+      "kind": "other",
+      "id": "wl-veh-armored-buggy-a",
+      "label": "wasteland_ruins/wl-veh-armored-buggy-a",
+      "chipset": "wasteland_ruins"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/wasteland_ruins/wl-veh-armored-buggy-b.png",
+      "kind": "other",
+      "id": "wl-veh-armored-buggy-b",
+      "label": "wasteland_ruins/wl-veh-armored-buggy-b",
+      "chipset": "wasteland_ruins"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/wasteland_ruins/wl-veh-fuel-tanker-a.png",
+      "kind": "other",
+      "id": "wl-veh-fuel-tanker-a",
+      "label": "wasteland_ruins/wl-veh-fuel-tanker-a",
+      "chipset": "wasteland_ruins"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/wasteland_ruins/wl-veh-fuel-tanker-b.png",
+      "kind": "other",
+      "id": "wl-veh-fuel-tanker-b",
+      "label": "wasteland_ruins/wl-veh-fuel-tanker-b",
+      "chipset": "wasteland_ruins"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/occult_zombie/oz-veh-burned-taxi-a.png",
+      "kind": "other",
+      "id": "oz-veh-burned-taxi-a",
+      "label": "occult_zombie/oz-veh-burned-taxi-a",
+      "chipset": "occult_zombie"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/occult_zombie/oz-veh-burned-taxi-b.png",
+      "kind": "other",
+      "id": "oz-veh-burned-taxi-b",
+      "label": "occult_zombie/oz-veh-burned-taxi-b",
+      "chipset": "occult_zombie"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/occult_zombie/oz-veh-decon-truck-a.png",
+      "kind": "other",
+      "id": "oz-veh-decon-truck-a",
+      "label": "occult_zombie/oz-veh-decon-truck-a",
+      "chipset": "occult_zombie"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/occult_zombie/oz-veh-decon-truck-b.png",
+      "kind": "other",
+      "id": "oz-veh-decon-truck-b",
+      "label": "occult_zombie/oz-veh-decon-truck-b",
+      "chipset": "occult_zombie"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/hunter_gate/hg-veh-guild-supercar-a.png",
+      "kind": "other",
+      "id": "hg-veh-guild-supercar-a",
+      "label": "hunter_gate/hg-veh-guild-supercar-a",
+      "chipset": "hunter_gate"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/hunter_gate/hg-veh-guild-supercar-b.png",
+      "kind": "other",
+      "id": "hg-veh-guild-supercar-b",
+      "label": "hunter_gate/hg-veh-guild-supercar-b",
+      "chipset": "hunter_gate"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/hunter_gate/hg-veh-raid-truck-a.png",
+      "kind": "other",
+      "id": "hg-veh-raid-truck-a",
+      "label": "hunter_gate/hg-veh-raid-truck-a",
+      "chipset": "hunter_gate"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/hunter_gate/hg-veh-raid-truck-b.png",
+      "kind": "other",
+      "id": "hg-veh-raid-truck-b",
+      "label": "hunter_gate/hg-veh-raid-truck-b",
+      "chipset": "hunter_gate"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/steampunk_city/sp-veh-steam-carriage-a.png",
+      "kind": "other",
+      "id": "sp-veh-steam-carriage-a",
+      "label": "steampunk_city/sp-veh-steam-carriage-a",
+      "chipset": "steampunk_city"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/steampunk_city/sp-veh-steam-carriage-b.png",
+      "kind": "other",
+      "id": "sp-veh-steam-carriage-b",
+      "label": "steampunk_city/sp-veh-steam-carriage-b",
+      "chipset": "steampunk_city"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/steampunk_city/sp-veh-steam-tram-a.png",
+      "kind": "other",
+      "id": "sp-veh-steam-tram-a",
+      "label": "steampunk_city/sp-veh-steam-tram-a",
+      "chipset": "steampunk_city"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/steampunk_city/sp-veh-steam-tram-b.png",
+      "kind": "other",
+      "id": "sp-veh-steam-tram-b",
+      "label": "steampunk_city/sp-veh-steam-tram-b",
+      "chipset": "steampunk_city"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/sf_station/sf-veh-shuttle-pod-a.png",
+      "kind": "other",
+      "id": "sf-veh-shuttle-pod-a",
+      "label": "sf_station/sf-veh-shuttle-pod-a",
+      "chipset": "sf_station"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/sf_station/sf-veh-shuttle-pod-b.png",
+      "kind": "other",
+      "id": "sf-veh-shuttle-pod-b",
+      "label": "sf_station/sf-veh-shuttle-pod-b",
+      "chipset": "sf_station"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/sf_station/sf-veh-cargo-rover-a.png",
+      "kind": "other",
+      "id": "sf-veh-cargo-rover-a",
+      "label": "sf_station/sf-veh-cargo-rover-a",
+      "chipset": "sf_station"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/sf_station/sf-veh-cargo-rover-b.png",
+      "kind": "other",
+      "id": "sf-veh-cargo-rover-b",
+      "label": "sf_station/sf-veh-cargo-rover-b",
+      "chipset": "sf_station"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/farm_valley/fm-veh-tractor-a.png",
+      "kind": "other",
+      "id": "fm-veh-tractor-a",
+      "label": "farm_valley/fm-veh-tractor-a",
+      "chipset": "farm_valley"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/farm_valley/fm-veh-tractor-b.png",
+      "kind": "other",
+      "id": "fm-veh-tractor-b",
+      "label": "farm_valley/fm-veh-tractor-b",
+      "chipset": "farm_valley"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/farm_valley/fm-veh-hay-wagon-a.png",
+      "kind": "other",
+      "id": "fm-veh-hay-wagon-a",
+      "label": "farm_valley/fm-veh-hay-wagon-a",
+      "chipset": "farm_valley"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/farm_valley/fm-veh-hay-wagon-b.png",
+      "kind": "other",
+      "id": "fm-veh-hay-wagon-b",
+      "label": "farm_valley/fm-veh-hay-wagon-b",
+      "chipset": "farm_valley"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/farm_valley/fm-veh-hay-wagon-c.png",
+      "kind": "other",
+      "id": "fm-veh-hay-wagon-c",
+      "label": "farm_valley/fm-veh-hay-wagon-c",
+      "chipset": "farm_valley"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/snow_north/sn-veh-dog-sled-a.png",
+      "kind": "other",
+      "id": "sn-veh-dog-sled-a",
+      "label": "snow_north/sn-veh-dog-sled-a",
+      "chipset": "snow_north"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/snow_north/sn-veh-dog-sled-b.png",
+      "kind": "other",
+      "id": "sn-veh-dog-sled-b",
+      "label": "snow_north/sn-veh-dog-sled-b",
+      "chipset": "snow_north"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/snow_north/sn-veh-reindeer-sleigh-a.png",
+      "kind": "other",
+      "id": "sn-veh-reindeer-sleigh-a",
+      "label": "snow_north/sn-veh-reindeer-sleigh-a",
+      "chipset": "snow_north"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/snow_north/sn-veh-reindeer-sleigh-b.png",
+      "kind": "other",
+      "id": "sn-veh-reindeer-sleigh-b",
+      "label": "snow_north/sn-veh-reindeer-sleigh-b",
+      "chipset": "snow_north"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/gothic_manor/gm-veh-black-hearse-a.png",
+      "kind": "other",
+      "id": "gm-veh-black-hearse-a",
+      "label": "gothic_manor/gm-veh-black-hearse-a",
+      "chipset": "gothic_manor"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/gothic_manor/gm-veh-black-hearse-b.png",
+      "kind": "other",
+      "id": "gm-veh-black-hearse-b",
+      "label": "gothic_manor/gm-veh-black-hearse-b",
+      "chipset": "gothic_manor"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/gothic_manor/gm-veh-noble-coach-a.png",
+      "kind": "other",
+      "id": "gm-veh-noble-coach-a",
+      "label": "gothic_manor/gm-veh-noble-coach-a",
+      "chipset": "gothic_manor"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/gothic_manor/gm-veh-noble-coach-b.png",
+      "kind": "other",
+      "id": "gm-veh-noble-coach-b",
+      "label": "gothic_manor/gm-veh-noble-coach-b",
+      "chipset": "gothic_manor"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/modern_campus/mc-veh-campus-bus-a.png",
+      "kind": "other",
+      "id": "mc-veh-campus-bus-a",
+      "label": "modern_campus/mc-veh-campus-bus-a",
+      "chipset": "modern_campus"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/modern_campus/mc-veh-campus-bus-b.png",
+      "kind": "other",
+      "id": "mc-veh-campus-bus-b",
+      "label": "modern_campus/mc-veh-campus-bus-b",
+      "chipset": "modern_campus"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/modern_campus/mc-veh-patrol-cart-a.png",
+      "kind": "other",
+      "id": "mc-veh-patrol-cart-a",
+      "label": "modern_campus/mc-veh-patrol-cart-a",
+      "chipset": "modern_campus"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/modern_campus/mc-veh-patrol-cart-b.png",
+      "kind": "other",
+      "id": "mc-veh-patrol-cart-b",
+      "label": "modern_campus/mc-veh-patrol-cart-b",
+      "chipset": "modern_campus"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/desert_east/de-veh-caravan-wagon-a.png",
+      "kind": "other",
+      "id": "de-veh-caravan-wagon-a",
+      "label": "desert_east/de-veh-caravan-wagon-a",
+      "chipset": "desert_east"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/desert_east/de-veh-caravan-wagon-b.png",
+      "kind": "other",
+      "id": "de-veh-caravan-wagon-b",
+      "label": "desert_east/de-veh-caravan-wagon-b",
+      "chipset": "desert_east"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/desert_east/de-veh-spice-cart-a.png",
+      "kind": "other",
+      "id": "de-veh-spice-cart-a",
+      "label": "desert_east/de-veh-spice-cart-a",
+      "chipset": "desert_east"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/desert_east/de-veh-spice-cart-b.png",
+      "kind": "other",
+      "id": "de-veh-spice-cart-b",
+      "label": "desert_east/de-veh-spice-cart-b",
+      "chipset": "desert_east"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/murim_wuxia/mu-veh-escort-wagon-a.png",
+      "kind": "other",
+      "id": "mu-veh-escort-wagon-a",
+      "label": "murim_wuxia/mu-veh-escort-wagon-a",
+      "chipset": "murim_wuxia"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/murim_wuxia/mu-veh-escort-wagon-b.png",
+      "kind": "other",
+      "id": "mu-veh-escort-wagon-b",
+      "label": "murim_wuxia/mu-veh-escort-wagon-b",
+      "chipset": "murim_wuxia"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/murim_wuxia/mu-veh-sect-carriage-a.png",
+      "kind": "other",
+      "id": "mu-veh-sect-carriage-a",
+      "label": "murim_wuxia/mu-veh-sect-carriage-a",
+      "chipset": "murim_wuxia"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/murim_wuxia/mu-veh-sect-carriage-b.png",
+      "kind": "other",
+      "id": "mu-veh-sect-carriage-b",
+      "label": "murim_wuxia/mu-veh-sect-carriage-b",
+      "chipset": "murim_wuxia"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/sengoku_edo/se-veh-daihachi-cart-a.png",
+      "kind": "other",
+      "id": "se-veh-daihachi-cart-a",
+      "label": "sengoku_edo/se-veh-daihachi-cart-a",
+      "chipset": "sengoku_edo"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/sengoku_edo/se-veh-daihachi-cart-b.png",
+      "kind": "other",
+      "id": "se-veh-daihachi-cart-b",
+      "label": "sengoku_edo/se-veh-daihachi-cart-b",
+      "chipset": "sengoku_edo"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/sengoku_edo/se-veh-daimyo-coach-a.png",
+      "kind": "other",
+      "id": "se-veh-daimyo-coach-a",
+      "label": "sengoku_edo/se-veh-daimyo-coach-a",
+      "chipset": "sengoku_edo"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/sengoku_edo/se-veh-daimyo-coach-b.png",
+      "kind": "other",
+      "id": "se-veh-daimyo-coach-b",
+      "label": "sengoku_edo/se-veh-daimyo-coach-b",
+      "chipset": "sengoku_edo"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/sky_island/si-veh-cloud-skiff-a.png",
+      "kind": "other",
+      "id": "si-veh-cloud-skiff-a",
+      "label": "sky_island/si-veh-cloud-skiff-a",
+      "chipset": "sky_island"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/sky_island/si-veh-cloud-skiff-b.png",
+      "kind": "other",
+      "id": "si-veh-cloud-skiff-b",
+      "label": "sky_island/si-veh-cloud-skiff-b",
+      "chipset": "sky_island"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/sky_island/si-veh-sky-dirigible-a.png",
+      "kind": "other",
+      "id": "si-veh-sky-dirigible-a",
+      "label": "sky_island/si-veh-sky-dirigible-a",
+      "chipset": "sky_island"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/sky_island/si-veh-sky-dirigible-b.png",
+      "kind": "other",
+      "id": "si-veh-sky-dirigible-b",
+      "label": "sky_island/si-veh-sky-dirigible-b",
+      "chipset": "sky_island"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/pirate_isles/pi-veh-corsair-boat-a.png",
+      "kind": "other",
+      "id": "pi-veh-corsair-boat-a",
+      "label": "pirate_isles/pi-veh-corsair-boat-a",
+      "chipset": "pirate_isles"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/pirate_isles/pi-veh-corsair-boat-b.png",
+      "kind": "other",
+      "id": "pi-veh-corsair-boat-b",
+      "label": "pirate_isles/pi-veh-corsair-boat-b",
+      "chipset": "pirate_isles"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/pirate_isles/pi-veh-rum-dray-a.png",
+      "kind": "other",
+      "id": "pi-veh-rum-dray-a",
+      "label": "pirate_isles/pi-veh-rum-dray-a",
+      "chipset": "pirate_isles"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/pirate_isles/pi-veh-rum-dray-b.png",
+      "kind": "other",
+      "id": "pi-veh-rum-dray-b",
+      "label": "pirate_isles/pi-veh-rum-dray-b",
+      "chipset": "pirate_isles"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/prehistoric/ph-veh-bone-travois-a.png",
+      "kind": "other",
+      "id": "ph-veh-bone-travois-a",
+      "label": "prehistoric/ph-veh-bone-travois-a",
+      "chipset": "prehistoric"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/prehistoric/ph-veh-bone-travois-b.png",
+      "kind": "other",
+      "id": "ph-veh-bone-travois-b",
+      "label": "prehistoric/ph-veh-bone-travois-b",
+      "chipset": "prehistoric"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/wizarding_world/wz-veh-magic-coach-a.png",
+      "kind": "other",
+      "id": "wz-veh-magic-coach-a",
+      "label": "wizarding_world/wz-veh-magic-coach-a",
+      "chipset": "wizarding_world"
+    },
+    {
+      "png": "tiledata/vehicles-type-c/wizarding_world/wz-veh-magic-coach-b.png",
+      "kind": "other",
+      "id": "wz-veh-magic-coach-b",
+      "label": "wizarding_world/wz-veh-magic-coach-b",
+      "chipset": "wizarding_world"
+    }
+  ]
+}

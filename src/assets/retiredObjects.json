@@ -1970,6 +1970,10 @@
       "bd-v8-out-stall-weapons-red-awning": {
         "reason": "Wave 2B 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → bd-market2-plaza-5x5 (3/4 관문 미통과 — 오너 면제 owner-wave2b-stalls-2026-12-14, 2026-12-14)",
         "replacedBy": "bd-market2-plaza-5x5"
+      },
+      "bd-pick-walled-market-wagon": {
+        "reason": "전 월드 Type C 정투영 3/4 차량 전면 리메이크(Tier-1 시점 불량 구형 차량 퇴역) → bd-veh-market-wagon-a (3/4 관문 미통과 — 오너 면제 owner-vehicles-type-c-all-worlds-2026-12-14, 2026-12-14)",
+        "replacedBy": "bd-veh-market-wagon-a"
       }
     },
     "desert_east": {
@@ -3914,6 +3918,10 @@
       },
       "gm-w04-vil-crt": {
         "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 수레 손잡이·바퀴가 측면/사선으로 그려져 직교 3/4 격자와 충돌(skew 0.5) (2026-12-13)"
+      },
+      "gm-w12-hearse-carriage": {
+        "reason": "전 월드 Type C 정투영 3/4 차량 전면 리메이크(Tier-1 시점 불량 구형 차량 퇴역) → gm-veh-black-hearse-a (3/4 관문 미통과 — 오너 면제 owner-vehicles-type-c-all-worlds-2026-12-14, 2026-12-14)",
+        "replacedBy": "gm-veh-black-hearse-a"
       }
     },
     "joseon_baram": {
@@ -17005,6 +17013,18 @@
       },
       "jp-ogv2-st-scooter--pave": {
         "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_A_FLAT_0DEG): 0도 순수 측면 입면도, 지붕 윗면 실종 또는 얇은 띠(<15%) (2026-12-13)"
+      },
+      "jp-c-car-black": {
+        "reason": "전 월드 Type C 정투영 3/4 차량 전면 리메이크(Tier-1 시점 불량 구형 차량 퇴역) → jp-veh-taxi-jp-c (3/4 관문 미통과 — 오너 면제 owner-vehicles-type-c-all-worlds-2026-12-14, 2026-12-14)",
+        "replacedBy": "jp-veh-taxi-jp-c"
+      },
+      "jp-c-car-silver": {
+        "reason": "전 월드 Type C 정투영 3/4 차량 전면 리메이크(Tier-1 시점 불량 구형 차량 퇴역) → jp-veh-keitora-a (3/4 관문 미통과 — 오너 면제 owner-vehicles-type-c-all-worlds-2026-12-14, 2026-12-14)",
+        "replacedBy": "jp-veh-keitora-a"
+      },
+      "jp-c-car-white": {
+        "reason": "전 월드 Type C 정투영 3/4 차량 전면 리메이크(Tier-1 시점 불량 구형 차량 퇴역) → jp-veh-keitora-b (3/4 관문 미통과 — 오너 면제 owner-vehicles-type-c-all-worlds-2026-12-14, 2026-12-14)",
+        "replacedBy": "jp-veh-keitora-b"
       }
     },
     "modern_campus": {
@@ -25836,6 +25856,18 @@
       },
       "wl-w05-cnv-trk": {
         "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 호송 트럭 앞면 사선 (2026-12-13)"
+      },
+      "wl-ogv2-armored-buggy": {
+        "reason": "전 월드 Type C 정투영 3/4 차량 전면 리메이크(Tier-1 시점 불량 구형 차량 퇴역) → wl-veh-armored-buggy-a (3/4 관문 미통과 — 오너 면제 owner-vehicles-type-c-all-worlds-2026-12-14, 2026-12-14)",
+        "replacedBy": "wl-veh-armored-buggy-a"
+      },
+      "wl-w12-armored-rig-truck": {
+        "reason": "전 월드 Type C 정투영 3/4 차량 전면 리메이크(Tier-1 시점 불량 구형 차량 퇴역) → wl-veh-fuel-tanker-b (3/4 관문 미통과 — 오너 면제 owner-vehicles-type-c-all-worlds-2026-12-14, 2026-12-14)",
+        "replacedBy": "wl-veh-fuel-tanker-b"
+      },
+      "wl-w12-wrecked-sedan": {
+        "reason": "전 월드 Type C 정투영 3/4 차량 전면 리메이크(Tier-1 시점 불량 구형 차량 퇴역) → wl-veh-armored-buggy-b (3/4 관문 미통과 — 오너 면제 owner-vehicles-type-c-all-worlds-2026-12-14, 2026-12-14)",
+        "replacedBy": "wl-veh-armored-buggy-b"
       }
     },
     "wizarding_world": {
@@ -27749,6 +27781,10 @@
       },
       "wz-w02-st-carriage": {
         "reason": "WAVE 1-3 Opus 5.5 적대적 VQA 불합격 (FAIL_B_ISO_SKEW): 마차 앞면 사선 3/4 (2026-12-13)"
+      },
+      "wz-v2-prop-thestral-carriage": {
+        "reason": "전 월드 Type C 정투영 3/4 차량 전면 리메이크(Tier-1 시점 불량 구형 차량 퇴역) → wz-veh-magic-coach-a (3/4 관문 미통과 — 오너 면제 owner-vehicles-type-c-all-worlds-2026-12-14, 2026-12-14)",
+        "replacedBy": "wz-veh-magic-coach-a"
       }
     },
     "farm_valley": {

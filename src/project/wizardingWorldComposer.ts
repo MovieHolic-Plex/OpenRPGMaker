@@ -497,7 +497,7 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
     b.placeBuilding("wz-v2-bld-joke-shop", W - 13, midY, cy, "snow");
     b.placeBuilding("wz-ogv2-bld-owl-post-tower", 9, cy + 2, southSt, "snow");
     b.placeBuilding("wz-v2-bld-hagrid-hut", W - 14, cy + 3, southSt, "snow");
-    b.placeProp("wz-v2-prop-thestral-carriage", cx + 4, cy + 4, ["snowfield", "snow"], 1);
+    b.placeProp("wz-veh-magic-coach-a", cx + 4, cy + 4, ["snowfield", "snow"], 1);
     b.placeProp("wz-v2-prop-magic-streetlamp", cx - 4, northSt + 2, ["snowfield", "snow"], 0);
     b.placeProp("wz-v2-prop-magic-streetlamp", cx + 3, southSt - 4, ["snowfield", "snow"], 0);
     const winterTrees = pal.kit("wz-v4-nat-snow-pine")
@@ -566,8 +566,8 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
     b.placeProp("wz-v2-nat-pumpkin-patch", 15, 7, ["grass", "dirt"], 0);
     b.placeProp("wz-v2-nat-pumpkin-patch", 15, 10, ["grass", "dirt"], 0);
     b.placeProp("wz-v4-nat-lake-reeds-rock", 6, 8, ["grass", "dirt"], 0);
-    b.placeProp("wz-v2-prop-thestral-carriage", cx + 4, cy + 4, ["grass", "dirt"], 1);
-    b.placeProp("wz-v2-prop-thestral-carriage", cx + 11, cy + 4, ["grass", "dirt"], 1);
+    b.placeProp("wz-veh-magic-coach-a", cx + 4, cy + 4, ["grass", "dirt"], 1);
+    b.placeProp("wz-veh-magic-coach-a", cx + 11, cy + 4, ["grass", "dirt"], 1);
     b.placeProp("wz-v2-nat-whomping-willow", W - 14, cy + 3, ["grass"], 1);
     b.scatterTrees(["wz-v2-nat-forbidden-pine", "wz-v4-nat-highland-oak", "wz-v2-nat-whomping-willow"], 22);
   } else {

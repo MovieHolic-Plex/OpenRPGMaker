@@ -141,7 +141,7 @@ const KIT_CAPS: Readonly<Record<string, number>> = {
   "wl-w12-sniper-watchtower": 4,
   "wl-w12-siren-radio-mast": 2,
   "wl-ogv2-radio-beacon-mast": 2,
-  "wl-w12-armored-rig-truck": 2,
+  "wl-veh-fuel-tanker-b": 2,
   "wl-w12-rusted-bus-shelter": 2,
   "wl-ogv2-rusted-bus-shelter": 1,
   "wl-ogv2-mutant-specimen-vat": 1,
@@ -152,8 +152,8 @@ const KIT_CAPS: Readonly<Record<string, number>> = {
   "wl-drums": 4,
   "wl-tyres": 4,
   "wl-crates": 4,
-  "wl-w12-wrecked-sedan": 3,
-  "wl-ogv2-armored-buggy": 2,
+  "wl-veh-armored-buggy-b": 3,
+  "wl-veh-armored-buggy-a": 2,
   "wl-car-rust-h": 2,
   "wl-car-rust-v": 2,
   "wl-van-rust": 2,
@@ -1212,9 +1212,9 @@ function composeShanty(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] } {
   }
 
   // ── 남쪽 5차선 타르막 국도 차량(북 차선 roadY..roadY+1, 남 차선 roadY+3..roadY+4 — 100% 타르막 차선 안!)
-  b.stampFirst(["wl-w12-armored-rig-truck"], [{ x: 4, y: roadY }, { x: 6, y: roadY }], spawn, must, { role: "prop" });
+  b.stampFirst(["wl-veh-fuel-tanker-b"], [{ x: 4, y: roadY }, { x: 6, y: roadY }], spawn, must, { role: "prop" });
   b.stampFirst(["wl-w12-rusted-bus-shelter"], [{ x: Wd - 15, y: roadY }, { x: Wd - 17, y: roadY }], spawn, must, { role: "prop" });
-  b.stampFirst(["wl-w12-wrecked-sedan"], [{ x: 12, y: roadY + 3 }, { x: Wd - 9, y: roadY + 3 }], spawn, must, { role: "prop" });
+  b.stampFirst(["wl-veh-armored-buggy-b"], [{ x: 12, y: roadY + 3 }, { x: Wd - 9, y: roadY + 3 }], spawn, must, { role: "prop" });
 
   return { areas, spawn, must };
 }
@@ -1448,7 +1448,7 @@ function composeSettlement(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] }
       b.stampFirst(["wl-w12-fuel-tank-skid"], [{ x: hzx0 + 2, y: southY0 + 1 }], spawn, must, { role: "prop" });
       b.stampFirst(["wl-ogv2-scrap-barter-stall", "wl-w12-salvage-market-stall"], [{ x: hzx0 + 2, y: southY1 - 3 }], spawn, must, { role: "prop" });
       b.scatterPropsInBox(
-        ["wl-w12-burn-barrel-camp", "wl-w12-dead-joshua-cactus", "wl-ogv2-armored-buggy"],
+        ["wl-w12-burn-barrel-camp", "wl-w12-dead-joshua-cactus", "wl-veh-armored-buggy-a"],
         2,
         hzx0,
         southY0,
@@ -1462,9 +1462,9 @@ function composeSettlement(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] }
   }
 
   // ── 5차선 타르막 대로 위 수송 호송대 (북 차선 roadY..roadY+1, 남 차선 roadY+3..roadY+4 -> 보도 침범 0!)
-  b.stampFirst(["wl-w12-armored-rig-truck"], [{ x: 4, y: roadY }, { x: aveX + 6, y: roadY }], spawn, must, { role: "prop" });
+  b.stampFirst(["wl-veh-fuel-tanker-b"], [{ x: 4, y: roadY }, { x: aveX + 6, y: roadY }], spawn, must, { role: "prop" });
   b.stampFirst(["wl-w12-rusted-bus-shelter"], [{ x: Wd - 14, y: roadY + 3 }, { x: 12, y: roadY + 3 }], spawn, must, { role: "prop" });
-  b.stampFirst(["wl-w12-wrecked-sedan"], [{ x: Math.max(4, aveX - 9), y: roadY + 3 }, { x: aveX + 6, y: roadY + 3 }], spawn, must, { role: "prop" });
+  b.stampFirst(["wl-veh-armored-buggy-b"], [{ x: Math.max(4, aveX - 9), y: roadY + 3 }, { x: aveX + 6, y: roadY + 3 }], spawn, must, { role: "prop" });
 
   return { areas, spawn, must };
 }
@@ -1547,7 +1547,7 @@ function composeRuinedCity(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] }
     "slab",
   );
   b.stampFirst(["wl-w12-fuel-tank-skid"], [{ x: u2x0 + 1, y: topFootY - 2 }], spawn, must, { role: "prop" });
-  b.stampFirst(["wl-ogv2-armored-buggy"], [{ x: u2x0 + 6, y: topFootY - 2 }], spawn, must, { role: "prop" });
+  b.stampFirst(["wl-veh-armored-buggy-a"], [{ x: u2x0 + 6, y: topFootY - 2 }], spawn, must, { role: "prop" });
   b.stampFirst(["wl-w12-siren-radio-mast"], [{ x: u2x1 - 1, y: topFootY - 4 }, { x: u2x0, y: 2 }], spawn, must, { role: "prop" });
   b.stampFirst(["wl-ogv2-oldworld-vending-relic"], [{ x: u2x0 + 1, y: 2 }, { x: u2x1 - 3, y: 2 }], spawn, must, { role: "prop" });
   areas.push({ name: "하이웨이 주유소·살룬 트럭스톱", x: u2x0, y: 2, w: u2x1 - u2x0 + 1, h: topFootY - 1, tag: "gas-truckstop" });
@@ -1677,11 +1677,11 @@ function composeRuinedCity(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] }
   }
 
   // ── 스크랩 하이웨이 차선 위 차량(모든 바퀴와 차체가 100% 타르막 내부에 정렬!)
-  b.stampFirst(["wl-w12-armored-rig-truck"], [{ x: 4, y: hy }], spawn, must, { role: "prop" });
-  b.stampFirst(["wl-w12-armored-rig-truck"], [{ x: vx1 + 5, y: hy + 3 }], spawn, must, { role: "prop" });
+  b.stampFirst(["wl-veh-fuel-tanker-b"], [{ x: 4, y: hy }], spawn, must, { role: "prop" });
+  b.stampFirst(["wl-veh-fuel-tanker-b"], [{ x: vx1 + 5, y: hy + 3 }], spawn, must, { role: "prop" });
   b.stampFirst(["wl-w12-rusted-bus-shelter"], [{ x: u2x0 + 6, y: hy + 3 }], spawn, must, { role: "prop" });
-  b.stampFirst(["wl-w12-wrecked-sedan"], [{ x: vx1 - 6, y: hy }], spawn, must, { role: "prop" });
-  b.stampFirst(["wl-w12-wrecked-sedan"], [{ x: Wd - 7, y: hy }], spawn, must, { role: "prop" });
+  b.stampFirst(["wl-veh-armored-buggy-b"], [{ x: vx1 - 6, y: hy }], spawn, must, { role: "prop" });
+  b.stampFirst(["wl-veh-armored-buggy-b"], [{ x: Wd - 7, y: hy }], spawn, must, { role: "prop" });
   b.stampFirst(["wl-w12-sandbag-mg-nest"], [{ x: vx0 - 5, y: hy + 3 }], spawn, must, { role: "wall" });
   // 세로 도로(vx0..vx0+2, vx1..vx1+2)에서 x=vx0 / x=vx1 은 2칸 폭 차량이 100% 타르막 위에 놓인다!
   b.stampFirst(["wl-car-rust-v"], [{ x: vx1, y: botTopY + 3 }, { x: vx0, y: 5 }], spawn, must, { role: "prop" });

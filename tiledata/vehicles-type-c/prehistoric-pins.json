@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "waiverBatch": "owner-vehicles-type-c-all-worlds-2026-12-14",
+  "cells": {
+    "ph:vehC:upper:P:a462221b428c596fa52b587f": 5458,
+    "ph:vehC:upper:P:e65a3ab3cc3e661772e257c1": 5459,
+    "ph:vehC:upper:P:bc4d36f254c41c778d4d7154": 5460,
+    "ph:vehC:upper:P:63052223adfbb490e85d3b8f": 5461,
+    "ph:vehC:lower:S:b71a0a67fda3ae679d70b172": 5462,
+    "ph:vehC:lower:S:23cf1c490ee8143fe5c91c76": 5463,
+    "ph:vehC:lower:S:e54574f466f591c784d8f31e": 5464,
+    "ph:vehC:lower:S:864b5dc0a17cf87dd6b3daa0": 5465,
+    "ph:vehC:upper:P:bc1cff008314046e5be77f17": 5466,
+    "ph:vehC:upper:P:08aff675d5479b0ac28d76d0": 5467,
+    "ph:vehC:upper:P:6a6b34b03b2dc28113bf929b": 5468,
+    "ph:vehC:upper:P:8da7d3c6a68517eea7f2f259": 5469,
+    "ph:vehC:lower:S:68674f892892db9677a5e23e": 5470,
+    "ph:vehC:lower:S:87cb66157eef144fefd30208": 5471,
+    "ph:vehC:lower:S:c701114b5f6f98c066c03e86": 5472,
+    "ph:vehC:lower:S:10385ef7cf30f0950f922217": 5473
+  }
+}
