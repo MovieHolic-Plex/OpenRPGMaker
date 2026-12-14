@@ -15,17 +15,19 @@ async function freshGraph(serializedProject?: () => Promise<string>) {
   session = null;
   vi.resetModules();
   if (serializedProject) wire.current = await serializedProject();
-  const { installElectronBridgeSession } = await import("./support/electronBridgeSession");
-  // 인스턴스를 새로 만들되 저장 위치는 공유한다 — 실제 브리지도 폴더의 파일이 정본이다.
-  session = await installElectronBridgeSession({ projectDir: "/tmp/oprn-palette-reload", projectId: "generator-contract", wire });
-  return {
-    store: (await import("@/project/store")).store,
+  // 편집기 모듈은 세션이 window 스텁(localStorage 없음)을 심기 전에 불러온다 — 모듈 초기화가 window 가 있으면
+  // localStorage 를 읽는다(databaseRecordViewSession). 예전 머리 import 도 window 가 없을 때 읽혔다.
+  const modules = {
     io: await import("@/project/io"),
     projectClone: await import("@/project/projectClone"),
     runTool: (await import("@/editor/tools/toolRunner")).runTool,
     tileMetadata: await import("@/editor/runtimeTileMetadata"),
     passage: await import("@/project/tilesetPassage"),
   };
+  const { installElectronBridgeSession } = await import("./support/electronBridgeSession");
+  // 인스턴스를 새로 만들되 저장 위치는 공유한다 — 실제 브리지도 폴더의 파일이 정본이다.
+  session = await installElectronBridgeSession({ projectDir: "/tmp/oprn-palette-reload", projectId: "generator-contract", wire });
+  return { ...modules, store: (await import("@/project/store")).store };
 }
 
 // 마지막 스토어 그래프를 케이스 끝에 놓아 준다 — 안 그러면 다음 케이스가 그 위에서 시작했다(GC 뒤 둘째 케이스 시작 4.1GB).
