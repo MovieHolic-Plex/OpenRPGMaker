@@ -37,15 +37,21 @@ src/editor/tools/fieldCommandTools.ts          # AI 조수 v2 전용 도구 3종
 
 ## 3. 스키마 정의
 
-- **시스템 (`SystemRecords.fieldCommand`)**: `enabled`, `preset` (`classic | tacticalMove | terrainPhysics`), `moveRadiusTiles`, `terrainPhysics`, `wallSlamBonusPercent`, `waterChainLightning`, `lavaHazardPercent`, `enemyRoamRadius`.
+- **시스템 (`SystemRecords.fieldCommand`)**: `enabled`, `preset` (`classic | tacticalMove | terrainPhysics`, 기본 `classic`), `moveRadiusTiles`, `terrainPhysics`, `wallSlamBonusPercent`, `waterChainLightning`, `lavaHazardPercent`, `enemyRoamRadius`, `hudSkin` (`splitSlot | classicDock | actorRing | topArcade | portraitCards | grimoireLedger | minimalStrip | cinemaBare`, 기본 `splitSlot`), 8축 조립 오버라이드(`hudPartyLayout`, `hudCommandLayout`, `hudWindow`, `hudEnemyPlate`, `hudFieldGuides`, `hudTurnOrder`, `hudDamageStyle`, `hudQteRing`), `hudPresetGear` (기본 `false`).
 - **맵 (`GameMap.fieldCommandPreset`)**: `"classic" | "tacticalMove" | "terrainPhysics" | "off"`.
 - **기술 (`SkillRecord.fieldSkill`)**: `shape` (`single | selfCircle | targetCircle | ray | cone`), `rangeTiles`, `radiusTiles`, `moveUser` (`none | leapAdjacent | dashThrough`), `displace` (`none | pullCenter | knockback`), `lineOfSight` (`wallBlocks | ignoreWalls`), `comboZone` (`none | cross | betweenLine | triangle`), `element`, `breaksCharge`.
 - **거대보스 (`EnemyRecord.fieldBoss`)**: `widthTiles`, `heightTiles`, `chargeTitle`, `chargeKind` (`cone | slam`), `chargeLocks`, `magmaCrystals`, `parts` (`partId`, `label`, `offsetX`, `offsetY`, `hpPercent`, `isCore`, `breakEffect`).
 
-## 4. RPG 표준 계약 및 모바일 대응
+## 4. RPG 표준 계약 · 16비트 정통 루프 · 8종×8축 조립형 HUD
 
-- **전투 커맨드**: `공격`, `현장 기술`, `연계 합체기`(2~3인 ATB≥85 동기화), `위치 이동`(턴당 1회 반경 이동), `아이템`(실제 인벤토리 조회·소모·부활·회복), `방어·대기`(+6MP 및 아군 합체 ATB 가속), `도주`(`canEscape`).
+- **전투 커맨드 & Active/Wait ATB 계약**:
+  - 루트 커맨드(`rootCommand`) 대기 중에는 `Wait` 모드에서도 적들이 자유롭게 배회·집결하고 ATB 100에 도달하면 실제 공격을 실행한 뒤 루트 커맨드를 즉시 복원한다(`skillMenu`·`itemMenu`·`targetSelect`·`moveSelect` 서브 메뉴 진입 시에만 `Wait` 일시정지, `Active` 모드는 계속 진행).
+  - 진입 방향 벡터(`scene.tileX - baseEnemyTileX`, `scene.tileY - baseEnemyTileY`)를 따라 파티가 자연스럽게 비대칭 산개한다.
 - **정산 계약**: 승리 시 `applyBattleRewardsToSession`을 통해 경험치·레벨업·신규 기술 습득·확률 드롭 아이템·골드·TP·마석 AP·도감(`recordBestiaryBattle`)·오토세이브가 표준 전투와 동일하게 반영된다. `canLose=false` 전멸 시 `applyBattleDefeat` 게임오버로 분기한다.
+- **다크스틸 2창 슬롯 팝업 기본값 & 8종 프리셋 × 8축 조립형 전술 HUD (2026-12-14, `fieldCommand.css` · `playSceneFieldCommand.ts` · `databaseBattleScreenTab.ts` · `combatStudioModules.ts`)**:
+  - **기본 프리셋 (`splitSlot` · 「다크스틸 2창 · 슬롯 팝업」)**: 석재 다크스틸 입체 베벨(`darkSteel`)의 `[좌 38.5% 적 이름 | 우 61.5% 미니 HP·MP 라벨 + 현재HP : MP + 캡슐 ATB 튜브]` 2창 무간격 밀착 밴드(`splitTube`) 위에, 턴이 찬 파티원의 전용 가로 열(`1·2·3열`, `slotPopup`)마다 3줄 소형 팝업(`공격 / 기술↔합체기 / 아이템`, 최대 3개 동시 병렬 표시)이 솟아오른다. 하위 기술·아이템 메뉴 진입 시 부유 창 중첩 없이 하단 밴드 전체가 `[좌 66% ◄단독/합체 기술► 목록 | 우 34% 3인 줄별 현재MP - 소모MP 차감표]` 2분할 창으로 통째 변신하고 반대편 화면 끝에는 1줄 설명 배너가 뜨며, 전장 위에서는 능동 영웅의 `[ ]` 4모서리 순백 브래킷과 합체 참여 영웅 전원을 동시에 가리키는 손가락 커서, `Y` 키 상·하단 즉시 플립이 작동한다.
+  - **에디터 교체형 8종 프리셋**: `자료집 › 전투 화면` 및 `전투 스튜디오 › 전술 HUD · 화면`에서 ① `다크스틸 2창 · 슬롯 팝업`(`splitSlot`), ② `감청색 고전 3창 도크`(`classicDock`, `[적 목록 | 중앙 고정 3줄 명령 | NAME·HP/최대·MP·TIME]`), ③ `캐릭터 옆 키 링 & 턴 바`(`actorRing`, 영웅 인접 `[1~5]` 팔레트 + 상단 턴 타임라인 + QTE), ④ `상단 파티 박스 & 아이콘 독`(`topArcade`, 상단 가로 3인 상자 + 하단 중앙 가로 아이콘 바), ⑤ `왕국 초상 카드 & 보스 바`(`portraitCards`, 42×42 얼굴 부양 카드 + 상단 적 크레스트 + 전체 전술 가이드), ⑥ `양피지 전술 서책 & 턴 표`(`grimoireLedger`, 양피지 명패·턴 두루마리·2열 전술 교범), ⑦ `어반 사선 블레이드`(`minimalStrip`, `popSlash` 고대비 사선 블레이드 + 네온 스트립), ⑧ `시네마틱 무테 레터박스`(`cinemaBare`, 상하 영화 레터박스 + 무테 타이포)로 즉시 교체한다.
+  - **세부 8축 직접 조립 (`hudCustomized` & `되돌리기`)**: 프리셋 선택 후 접이식 패널에서 `파티 배치(6종)` × `명령 배치(6종)` × `적 정보 표시(4종)` × `전장 가이드(3종)` × `창 질감(9종: auto+8스킨)` × `데미지 숫자(2종)` × `상단 턴 순서 타임라인` × `저스트 타이밍 링(QTE)`을 독립 오버라이드할 수 있으며, 프리셋과 달라지면 `사용자 설정` 배지와 `되돌리기` 버튼이 활성화된다.
 - **모바일·패드 터치**: 포인터가 `coarse`이거나 좁은 뷰포트(또는 우상단 `패드` 토글 시) 하단 가상 패드(`.fc-touch-pad`)가 표시되며, 타일 직접 탭 이동·대상 탭 조준·화면 탭 저스트 패링을 지원한다.
 
 ## 5. 전술 스킬 카탈로그 및 AI 조수 v2 도구

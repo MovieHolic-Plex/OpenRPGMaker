@@ -4,6 +4,7 @@
 // - 중앙: 실시간 2D 스윙 호 / 타격칸 격자 샌드박스 + 선딜·유효타격·역경직·후딜 밀리초 타임라인 바 + 선택 항목 판정 폼
 // - 우측: 인게임 F8 실시간 손맛 튜너와 1:1 정본을 공유하는 전역 손맛 슬라이더 도크
 
+import { resolveWeaponCommitmentFrames } from "@/battle/action/commitment";
 import { isActionWeaponArchetype, type ActionWeaponArchetype } from "@/battle/action/weaponArchetypes";
 import { updateDatabaseRecord } from "@/editor/databaseActions";
 import { recordProjectSnapshot } from "@/editor/mapEditHistory";
@@ -12,13 +13,22 @@ import { numberField, selectField, toggleSwitch } from "@/editor/panels/database
 import {
   ACTION_FEEL_PRESETS,
   applyActionFeelPreset,
+  applyActionRuleset,
   DEFAULT_SWING_COOLDOWN_MS,
   DEFAULT_SWING_RANGE,
   normalizeActionCombatConfig,
   resolveActionCombatConfig,
 } from "@/project/actionCombat";
 import { store } from "@/project/store";
-import type { ActionFeelPresetId, ActionWeaponProfile, EquipmentRecord, SkillRecord, SystemActionCombat } from "@/project/types";
+import type {
+  ActionCombatRuleset,
+  ActionFeelPresetId,
+  ActionTelegraphStyle,
+  ActionWeaponProfile,
+  EquipmentRecord,
+  SkillRecord,
+  SystemActionCombat,
+} from "@/project/types";
 import { el } from "@/util/dom";
 import { toast } from "@/util/toast";
 import { CS_SPRITE_URLS, drawCharsetCell, drawStudioTileGrid, loadCombatStudioSheet } from "./combatStudioSprites";
@@ -387,22 +397,43 @@ export function renderCombatStudioActionFeelTab(
     },
   });
 
-  // Frame timeline bar calculation
-  const totalCycleMs = mode === "weapons"
+  // Frame timeline bar calculation (true 3-stage commitment in soulslike / authored weapons)
+  const activeArch = activeWeapon ? inferWeaponArchetype(activeWeapon) : "sword";
+  const baseCycleMs = mode === "weapons"
     ? (activeWeapon?.actionWeapon?.swingCooldownMs ?? cfg.swingCooldownMs)
     : (activeSkill?.actionSkill?.cooldownMs ?? 400);
-  const windupMs = Math.round(totalCycleMs * 0.25);
-  const activeHitMs = Math.round(totalCycleMs * 0.35);
-  const recoverMs = Math.max(40, totalCycleMs - windupMs - activeHitMs);
-  const sumMs = windupMs + activeHitMs + cfg.hitstopMs + recoverMs;
+  const commitSpec = mode === "weapons"
+    ? resolveWeaponCommitmentFrames(
+        activeArch,
+        { cooldownMultiplier: 1, finisher: false, lungeTiles: 0.16 },
+        activeWeapon?.actionWeapon,
+        baseCycleMs,
+        cfg.ruleset,
+      )
+    : null;
+  const isCommittedTimeline = Boolean(commitSpec && commitSpec.startupMs > 0);
+  const windupMs = isCommittedTimeline ? commitSpec!.startupMs : Math.round(baseCycleMs * 0.25);
+  const activeHitMs = isCommittedTimeline ? commitSpec!.activeMs : Math.round(baseCycleMs * 0.35);
+  const recoverLockMs = isCommittedTimeline
+    ? commitSpec!.rollCancelAfterRecoveryMs
+    : Math.max(40, baseCycleMs - windupMs - activeHitMs);
+  const rollCancelWindowMs = isCommittedTimeline
+    ? Math.max(20, commitSpec!.recoveryMs - commitSpec!.rollCancelAfterRecoveryMs)
+    : 0;
+  const sumMs = windupMs + activeHitMs + cfg.hitstopMs + recoverLockMs + rollCancelWindowMs;
 
   const timelineCard = el("div", {
     class: "db-cs-card",
+    dataset: { testid: "cs-commitment-timeline-card" },
     children: [
       el("div", {
         class: "db-cs-slider-head",
         children: [
-          el("span", { text: `프레임 타임라인 (스윙/재사용 ${totalCycleMs}ms + 역경직 ${cfg.hitstopMs}ms)` }),
+          el("span", {
+            text: isCommittedTimeline
+              ? `소울라이크 3단 커밋먼트 (발묶임 ${windupMs + activeHitMs + recoverLockMs}ms + 롤캔슬 ${rollCancelWindowMs}ms)`
+              : `프레임 타임라인 (스윙/재사용 ${baseCycleMs}ms + 역경직 ${cfg.hitstopMs}ms)`,
+          }),
           el("strong", { text: `총 체감 템포 ${sumMs}ms` }),
         ],
       }),
@@ -411,24 +442,33 @@ export function renderCombatStudioActionFeelTab(
         children: [
           el("div", {
             class: "db-cs-frame-seg is-windup",
-            attrs: { style: `width:${Math.round((windupMs / sumMs) * 100)}%` },
-            text: `선딜 ${windupMs}ms`,
+            attrs: { style: `width:${Math.max(12, Math.round((windupMs / sumMs) * 100))}%` },
+            text: isCommittedTimeline ? `선딜 ${windupMs}ms` : `예비 ${windupMs}ms`,
           }),
           el("div", {
             class: "db-cs-frame-seg is-hit",
-            attrs: { style: `width:${Math.round((activeHitMs / sumMs) * 100)}%` },
-            text: `★ 유효타격 ${activeHitMs}ms`,
+            attrs: { style: `width:${Math.max(14, Math.round((activeHitMs / sumMs) * 100))}%` },
+            text: `★ 판정 ${activeHitMs}ms`,
           }),
           el("div", {
             class: "db-cs-frame-seg is-parry",
-            attrs: { style: `width:${Math.max(12, Math.round((cfg.hitstopMs / sumMs) * 100))}%` },
+            attrs: { style: `width:${Math.max(11, Math.round((cfg.hitstopMs / sumMs) * 100))}%` },
             text: `역경직 ${cfg.hitstopMs}ms`,
           }),
           el("div", {
             class: "db-cs-frame-seg is-recover",
-            attrs: { style: `width:${Math.round((recoverMs / sumMs) * 100)}%` },
-            text: `후딜 ${recoverMs}ms`,
+            attrs: { style: `width:${Math.max(14, Math.round((recoverLockMs / sumMs) * 100))}%` },
+            text: isCommittedTimeline ? `후딜 잠금 ${recoverLockMs}ms` : `후딜 ${recoverLockMs}ms`,
           }),
+          ...(rollCancelWindowMs > 0
+            ? [
+                el("div", {
+                  class: "db-cs-frame-seg is-parry",
+                  attrs: { style: `width:${Math.max(13, Math.round((rollCancelWindowMs / sumMs) * 100))}%` },
+                  text: `롤캔슬 ${rollCancelWindowMs}ms`,
+                }),
+              ]
+            : []),
         ],
       }),
     ],
@@ -438,7 +478,16 @@ export function renderCombatStudioActionFeelTab(
   let itemEditorCard: HTMLElement;
   if (mode === "weapons" && activeWeapon) {
     const patchWeaponNum = (
-      key: "swingRange" | "swingCooldownMs" | "swingDamageBonus" | "finisherMultiplier" | "knockbackScale" | "poiseDamage",
+      key:
+        | "swingRange"
+        | "swingCooldownMs"
+        | "swingDamageBonus"
+        | "finisherMultiplier"
+        | "knockbackScale"
+        | "poiseDamage"
+        | "startupMs"
+        | "activeMs"
+        | "recoveryMs",
       fallback: number,
       val: number,
     ) => {
@@ -486,6 +535,13 @@ export function renderCombatStudioActionFeelTab(
             numberField("보스 체간 감쇄(Poise)", "db-cs-weapon-poise", prof?.poiseDamage ?? 12, (v) => patchWeaponNum("poiseDamage", 12, v), { min: 1, max: 200 }),
             numberField("콤보 막타 배율(×)", "db-cs-weapon-finisher", prof?.finisherMultiplier ?? 1.35, (v) => patchWeaponNum("finisherMultiplier", 1.35, v), { min: 1, max: 3.5, step: 0.05 }),
             numberField("넉백 배율(×)", "db-cs-weapon-knockback", prof?.knockbackScale ?? 1, (v) => patchWeaponNum("knockbackScale", 1, v), { min: 0, max: 2.5, step: 0.05 }),
+            ...(cfg.ruleset === "soulslike" || prof?.startupMs !== undefined || prof?.recoveryMs !== undefined
+              ? [
+                  numberField("선딜 startup(ms)", "db-cs-weapon-startup", prof?.startupMs ?? (commitSpec?.startupMs ?? 165), (v) => patchWeaponNum("startupMs", 0, v), { min: 30, max: 1500 }),
+                  numberField("유효 판정 active(ms)", "db-cs-weapon-active", prof?.activeMs ?? (commitSpec?.activeMs ?? 85), (v) => patchWeaponNum("activeMs", 0, v), { min: 30, max: 800 }),
+                  numberField("발묶임 후딜 recovery(ms)", "db-cs-weapon-recovery", prof?.recoveryMs ?? (commitSpec?.recoveryMs ?? 230), (v) => patchWeaponNum("recoveryMs", 0, v), { min: 40, max: 2000 }),
+                ]
+              : []),
           ],
         }),
       ],
@@ -607,6 +663,16 @@ export function renderCombatStudioActionFeelTab(
     { id: "custom", name: "커스텀 · 세부 수치 조율" },
   ];
 
+  const rulesetOptions: readonly { readonly id: ActionCombatRuleset; readonly name: string }[] = [
+    { id: "arcade", name: "⚡ 경쾌 아케이드 (젤다풍)" },
+    { id: "soulslike", name: "🔥 소울라이크 하드코어" },
+  ];
+
+  const telegraphOptions: readonly { readonly id: ActionTelegraphStyle; readonly name: string }[] = [
+    { id: "spriteTell", name: "도트 예비동작 · 안광 (장판 제거)" },
+    { id: "floor", name: "바닥 예고 장판 (표준)" },
+  ];
+
   const rightPane = el("aside", {
     class: "db-cs-pane-right",
     dataset: { testid: "cs-f8-feel-dock" },
@@ -615,8 +681,19 @@ export function renderCombatStudioActionFeelTab(
         class: "db-cs-pane-right-head",
         children: [
           el("strong", { text: "전역 손맛 · F8 동기화" }),
-          el("span", { class: "db-cs-badge", text: "정본 직결" }),
+          el("span", {
+            class: `db-cs-badge ${cfg.ruleset === "soulslike" ? "is-danger" : ""}`,
+            text: cfg.ruleset === "soulslike" ? "소울라이크" : "정본 직결",
+          }),
         ],
+      }),
+      selectField("액션 물리 룰셋", "db-cs-action-ruleset", cfg.ruleset, rulesetOptions, (val) => {
+        const nextRuleset = val as ActionCombatRuleset;
+        recordProjectSnapshot();
+        store.update((draft) => {
+          draft.system.actionCombat = applyActionRuleset(draft.system.actionCombat, nextRuleset);
+        }, { scope: "system", label: `액션 물리 룰셋 변경: ${nextRuleset}` });
+        rerender();
       }),
       selectField("손맛 프리셋", "db-cs-feel-preset", cfg.feelPreset, presetOptions, (val) => {
         const presetId = val as ActionFeelPresetId;
@@ -634,6 +711,23 @@ export function renderCombatStudioActionFeelTab(
       makeSlider("패링 카운터 배율", " ×", cfg.counterMultiplier, 1, 3, 0.05, (counterMultiplier) => patchGlobalFeel({ counterMultiplier })),
       makeSlider("회피 무적 (i-frame)", " ms", cfg.dodgeIframesMs, 80, 600, 10, (dodgeIframesMs) => patchGlobalFeel({ dodgeIframesMs })),
       makeSlider("초당 스태미나 회복", " /초", cfg.staminaRegenPerSec, 5, 60, 1, (staminaRegenPerSec) => patchGlobalFeel({ staminaRegenPerSec })),
+      ...(cfg.ruleset === "soulslike"
+        ? [
+            makeSlider("구르기 후딜 (롤캐치)", " ms", cfg.dodgeRecoveryMs, 0, 450, 10, (dodgeRecoveryMs) => patchGlobalFeel({ dodgeRecoveryMs })),
+            makeSlider("스태미나 리젠 지연", " ms", cfg.staminaRegenDelayMs, 0, 1800, 50, (staminaRegenDelayMs) => patchGlobalFeel({ staminaRegenDelayMs })),
+            makeSlider("방패 기본 안정도", " %", cfg.guardStability, 0, 85, 5, (guardStability) => patchGlobalFeel({ guardStability })),
+            makeSlider("에스트 병 충전 (H)", " 회", cfg.estusMaxCharges, 0, 12, 1, (estusMaxCharges) => patchGlobalFeel({ estusMaxCharges })),
+            selectField("적 공격 예고 방식", "db-cs-telegraph-style", cfg.telegraphStyle, telegraphOptions, (val) => {
+              patchGlobalFeel({ telegraphStyle: val as ActionTelegraphStyle });
+            }),
+            toggleSwitch("전투 중 메뉴 노포즈 (시간 흐름)", "db-cs-feel-nopause", cfg.noCombatPause, (noCombatPause) => {
+              patchGlobalFeel({ noCombatPause });
+            }),
+            toggleSwitch("화톳불 부활 & 혈흔 회수 루프", "db-cs-feel-bonfire", cfg.bonfireRespawn, (bonfireRespawn) => {
+              patchGlobalFeel({ bonfireRespawn });
+            }),
+          ]
+        : []),
       toggleSwitch("동료 AI 동행 참전 (V 교대)", "db-cs-feel-allies", rawAc?.allies === true, (allies) => {
         recordProjectSnapshot();
         store.update((draft) => {
@@ -643,6 +737,19 @@ export function renderCombatStudioActionFeelTab(
             ...(allies ? { allies: true } : { allies: undefined }),
           };
         }, { scope: "system", label: "동료 AI 참전 전환" });
+        rerender();
+      }),
+      toggleSwitch("1px 서브타일 자유 이동·모서리 활주 (끄면 16px 격자)", "db-cs-feel-subtile", cfg.subtileMovement, (subtileMovement) => {
+        recordProjectSnapshot();
+        store.update((draft) => {
+          draft.system.actionCombat = {
+            ...(draft.system.actionCombat ?? { enabled: true }),
+            enabled: true,
+            ...(subtileMovement
+              ? { subtileMovement: undefined, fourWayMovement: undefined }
+              : { subtileMovement: false }),
+          };
+        }, { scope: "system", label: "서브타일 자유 이동 전환" });
         rerender();
       }),
       toggleSwitch("4방향 고정 이동 (끄면 8방향)", "db-cs-feel-fourway", cfg.fourWayMovement, (fourWayMovement) => {

@@ -1,11 +1,12 @@
 import type Phaser from "phaser";
 import type { AttackBufferState } from "@/battle/action/attackWindow";
 import type { BossRuntimeState } from "@/battle/action/bossPhase";
+import type { EstusFlaskState, SwingCommitmentState } from "@/battle/action/commitment";
 import type { ComboTrackerState } from "@/battle/action/weaponArchetypes";
 import type { ResolvedActionCombatConfig } from "@/project/actionCombat";
 import type { ResolvedFactionTable } from "@/project/factions";
 import type { FactionStanceOverrides } from "@/project/factionRuntime";
-import type { CharacterFootprint, EnemyActionAttack, EventPageActionEnemy } from "@/project/types";
+import type { CharacterFootprint, Dir, EnemyActionAttack, EventPageActionEnemy } from "@/project/types";
 import type { FieldSpawnRuntimeState } from "@/player/fieldSpawns";
 
 // "stagger" = 피겪 경직. 진행 중이던 선딜/돌진을 끊고 짧게 허점을 여는다(src/battle/action/stagger.ts).
@@ -100,6 +101,12 @@ export interface ActionEnemyState {
   forcedTargetMs: number;
   /** 패링/강타 그로기 남은 시간(ms). 0보다 크면 받는 피해가 1.35배로 증폭된다. */
   groggyMs?: number;
+  /** 소울라이크 분기형 보스 콤보 후속타 번호(attackKit 인덱스). */
+  queuedComboIndex?: number;
+  /** 이번 공격 선딜 전체 길이(ms). turnTrackingRatio 진행률 판정용. */
+  initialWindupMs?: number;
+  /** 화톳불 리스폰 시 보스/적을 제자리로 되돌릴 초기 배치 좌표. */
+  homeTile?: { readonly x: number; readonly y: number; readonly direction: Dir };
 }
 
 export interface ActionCombatSceneState {
@@ -113,15 +120,25 @@ export interface ActionCombatSceneState {
   playerIframesMs: number;
   /** 회피 성공으로 열린 단하한 무적 창의 남은 시간. */
   dodgeIframesMs: number;
+  /** 무적 종료 뒤 다음 회피까지 열리는 피격 가능 구르기 후딜(롤캐치 취약 창, ms). */
+  dodgeRecoveryMs: number;
   /** 버스트 회피 롤 이동 가속 남은 시간(ms). */
   dodgeRollMs: number;
   playerFlashMs: number;
   swingCooldownMs: number;
   /** 무기 아키타입별 연타 콤보 상태. */
   combo: ComboTrackerState;
+  /** 소울라이크 3단 공격 커밋먼트(선딜 → 유효 판정 → 발묶임 후딜) 상태. */
+  commitment: SwingCommitmentState;
   /** 쿨다운 중 눌린 공격을 기록하는 입력 버퍼 규칙 상태. */
   attackBuffer: AttackBufferState;
   stamina: number;
+  /** 스태미나 소비 후 자연 회복이 재개될 때까지 남은 정지 시간(ms). */
+  staminaRegenDelayMs: number;
+  /** 방패 스태미나 0 도달로 터진 GUARD BREAK 무방비 경직 남은 시간(ms). */
+  guardBreakMs: number;
+  /** 실시간 에스트 플라스크(H 키) 충전 및 제자리 음용 타이머 상태. */
+  estus: EstusFlaskState;
   /** 이번 프레임 홀드 가드가 서 있는가. */
   guarding: boolean;
   /** 가드 키를 새로 누른 뒤 경과한 시간(ms). 떼면 -1. 저스트 가드(패링) 판정용. */
@@ -144,6 +161,10 @@ export interface ActionCombatSceneState {
   fieldSpawnRuntime?: FieldSpawnRuntimeState;
   barsGraphics?: Phaser.GameObjects.Graphics;
   projectileGraphics?: Phaser.GameObjects.Graphics;
+  fogGateGraphics?: Phaser.GameObjects.Graphics;
+  bloodstainGraphics?: Phaser.GameObjects.Graphics;
+  fogGateActive?: boolean;
+  bonfireRespawnTimerMs?: number;
   debugGraphics?: Phaser.GameObjects.Graphics;
   debugHitboxes?: boolean;
   feelTuner?: { destroy(): void };
@@ -174,6 +195,7 @@ export interface ActionHudModel {
   readonly weaponName?: string;
   readonly comboLabel?: string;
   readonly counterReady?: boolean;
+  readonly statusTag?: string;
   readonly hp: number;
   readonly maxHp: number;
   readonly mp?: number;
@@ -181,6 +203,9 @@ export interface ActionHudModel {
   readonly stamina: number;
   readonly staminaMax: number;
   readonly showStamina: boolean;
+  readonly estusCharges?: number;
+  readonly estusMaxCharges?: number;
+  readonly estusDrinkRatio?: number;
   /** 슬롯에 올라은 액션 스킬 이름(표시용). */
   readonly skillSlotNames: readonly string[];
   readonly skillCooldownRatio?: number;

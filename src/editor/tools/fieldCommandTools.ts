@@ -15,6 +15,13 @@ import { normalizeSkillRecord } from "@/project/databaseRecordModel";
 import { standInOriginalArt } from "@/project/defaults/currentMonsterStandIns";
 import {
   FIELD_BOSS_BREAK_EFFECTS,
+  FIELD_COMMAND_COMMAND_LAYOUTS,
+  FIELD_COMMAND_DAMAGE_STYLES,
+  FIELD_COMMAND_ENEMY_HUD_MODES,
+  FIELD_COMMAND_FIELD_GUIDES,
+  FIELD_COMMAND_HUD_SKINS,
+  FIELD_COMMAND_HUD_WINDOWS,
+  FIELD_COMMAND_PARTY_LAYOUTS,
   FIELD_COMMAND_PRESETS,
   FIELD_SKILL_COMBO_ZONES,
   FIELD_SKILL_DISPLACES,
@@ -24,11 +31,19 @@ import {
   FIELD_SKILL_SHAPES,
   applyFieldCommandPreset,
   defaultFieldBossParts,
+  isFieldCommandCommandLayout,
+  isFieldCommandDamageStyle,
+  isFieldCommandEnemyHudMode,
+  isFieldCommandFieldGuides,
+  isFieldCommandHudSkin,
+  isFieldCommandHudWindow,
   isFieldCommandMapMode,
+  isFieldCommandPartyLayout,
   isFieldCommandPreset,
   normalizeEnemyFieldBossProfile,
   normalizeFieldCommandConfig,
   normalizeFieldSkillProfile,
+  selectFieldCommandHudSkin,
 } from "@/project/fieldCommandCombat";
 import { buildFieldMonsterEvent } from "@/project/fieldMonsterTemplate";
 import {
@@ -124,6 +139,45 @@ const setFieldCommandCombat: ToolDefinition = {
       waterChainLightning: { type: "boolean" },
       lavaHazardPercent: { type: "integer" },
       enemyRoamRadius: { type: "number" },
+      hudSkin: {
+        type: "string",
+        enum: [...FIELD_COMMAND_HUD_SKINS],
+        description:
+          "HUD 프리셋(8종): splitSlot(다크스틸 2창·슬롯 팝업·기본) | classicDock(감청색 고전 3창 도크) | actorRing(캐릭터 옆 키 링 & 턴 바) | topArcade(상단 파티 박스 & 아이콘 독) | portraitCards(왕국 초상 카드 & 보스 바) | grimoireLedger(양피지 전술 서책 & 턴 표) | minimalStrip(어반 사선 블레이드) | cinemaBare(시네마틱 무테 레터박스)",
+      },
+      hudPartyLayout: {
+        type: "string",
+        enum: [...FIELD_COMMAND_PARTY_LAYOUTS],
+        description: "파티 상태창 배치 축 오버라이드 (splitTube | bottomTable | portraitCards | topBoxes | compactPills | angledStrip)",
+      },
+      hudCommandLayout: {
+        type: "string",
+        enum: [...FIELD_COMMAND_COMMAND_LAYOUTS],
+        description: "명령창 배치 축 오버라이드 (slotPopup | classic3Line | classic2Col | actorKeys | bottomIcons | slashFan)",
+      },
+      hudWindow: {
+        type: "string",
+        enum: [...FIELD_COMMAND_HUD_WINDOWS],
+        description: "창 질감 오버라이드: auto | darkSteel | slate | royalBlue | goldBevel | parchment | obsidian | popSlash | bare",
+      },
+      hudEnemyPlate: {
+        type: "string",
+        enum: [...FIELD_COMMAND_ENEMY_HUD_MODES],
+        description: "적 정보 표시 축: bottomList(좌하단 적 목록·마릿수) | bossOnly(거대보스·차징만) | always(상시) | minimal(숨김)",
+      },
+      hudFieldGuides: {
+        type: "string",
+        enum: [...FIELD_COMMAND_FIELD_GUIDES],
+        description: "전장 가이드 축: purePixel(순수 도트 전장·손가락 커서만) | aimOnly(조준 중에만 도형) | fullTactical(전체 가이드)",
+      },
+      hudTurnOrder: { type: "boolean", description: "상단 턴 순서 타임라인 표시 여부" },
+      hudDamageStyle: {
+        type: "string",
+        enum: [...FIELD_COMMAND_DAMAGE_STYLES],
+        description: "데미지 숫자 연출: pixelBounce(고전 순백 도트 바운스) | modernPop(외곽선 팝아웃 & 배지)",
+      },
+      hudQteRing: { type: "boolean", description: "공격·방어 저스트 타이밍 링(QTE) 활성 여부" },
+      hudPresetGear: { type: "boolean", description: "전투 중 우상단 규칙·HUD 빠른 전환 기어 표시 여부" },
     },
     required: ["enabled"],
   },
@@ -131,11 +185,15 @@ const setFieldCommandCombat: ToolDefinition = {
     const map = typeof args.mapId === "string" && args.mapId.trim() ? requireMap(draft, args.mapId.trim()) : undefined;
     const preset: FieldCommandPreset = isFieldCommandPreset(args.preset)
       ? args.preset
-      : draft.system.fieldCommand?.preset ?? "terrainPhysics";
-    const seeded = applyFieldCommandPreset(preset);
+      : draft.system.fieldCommand?.preset ?? "classic";
+    const skinSwitched = isFieldCommandHudSkin(args.hudSkin) && args.hudSkin !== draft.system.fieldCommand?.hudSkin;
+    const baseCfg = skinSwitched
+      ? selectFieldCommandHudSkin(draft.system.fieldCommand, args.hudSkin as typeof FIELD_COMMAND_HUD_SKINS[number])
+      : draft.system.fieldCommand;
+    const seeded = applyFieldCommandPreset(preset, baseCfg);
     const normalized = normalizeFieldCommandConfig({
       ...seeded,
-      ...(draft.system.fieldCommand ?? {}),
+      ...(baseCfg ?? {}),
       enabled: args.enabled === true,
       preset,
       ...(typeof args.moveRadiusTiles === "number" ? { moveRadiusTiles: args.moveRadiusTiles } : {}),
@@ -144,6 +202,16 @@ const setFieldCommandCombat: ToolDefinition = {
       ...(typeof args.waterChainLightning === "boolean" ? { waterChainLightning: args.waterChainLightning } : {}),
       ...(typeof args.lavaHazardPercent === "number" ? { lavaHazardPercent: args.lavaHazardPercent } : {}),
       ...(typeof args.enemyRoamRadius === "number" ? { enemyRoamRadius: args.enemyRoamRadius } : {}),
+      ...(isFieldCommandHudSkin(args.hudSkin) ? { hudSkin: args.hudSkin } : {}),
+      ...(isFieldCommandPartyLayout(args.hudPartyLayout) ? { hudPartyLayout: args.hudPartyLayout } : {}),
+      ...(isFieldCommandCommandLayout(args.hudCommandLayout) ? { hudCommandLayout: args.hudCommandLayout } : {}),
+      ...(isFieldCommandHudWindow(args.hudWindow) ? { hudWindow: args.hudWindow } : {}),
+      ...(isFieldCommandEnemyHudMode(args.hudEnemyPlate) ? { hudEnemyPlate: args.hudEnemyPlate } : {}),
+      ...(isFieldCommandFieldGuides(args.hudFieldGuides) ? { hudFieldGuides: args.hudFieldGuides } : {}),
+      ...(typeof args.hudTurnOrder === "boolean" ? { hudTurnOrder: args.hudTurnOrder } : {}),
+      ...(isFieldCommandDamageStyle(args.hudDamageStyle) ? { hudDamageStyle: args.hudDamageStyle } : {}),
+      ...(typeof args.hudQteRing === "boolean" ? { hudQteRing: args.hudQteRing } : {}),
+      ...(typeof args.hudPresetGear === "boolean" ? { hudPresetGear: args.hudPresetGear } : {}),
     });
     draft.system.fieldCommand = normalized;
 

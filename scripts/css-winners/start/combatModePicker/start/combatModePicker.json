@@ -67,7 +67,7 @@
   "b7f26a9da58e": "[(unlayered)] pixelated",
   "c169df5847e1": "[(unlayered)] 11px",
   "c85f879b7748": "[(unlayered)] 8px",
-  "dd65157d8fad": "[(unlayered)] repeat(3, minmax(0, 1fr))",
+  "dd65157d8fad": "[(unlayered)] repeat(auto-fit, minmax(190px, 1fr))",
   "df71e412d5ef": "[(unlayered)] 8px",
   "e1ba5b4568a6": "[(unlayered)] column",
   "e38e09a738e2": "[(unlayered)] 8px",

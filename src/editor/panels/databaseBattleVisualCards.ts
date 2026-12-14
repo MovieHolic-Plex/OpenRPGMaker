@@ -535,7 +535,7 @@ export function renderActionBattleArenaPreview(project: Project): HTMLElement {
 }
 
 /** 우측 Aside 용 「현장 커맨드」 전술 전장 미리보기에 실제 4방향 보행칩을 덧그린다. */
-export function overlaySpritesOnFieldCommandArena(canvas: HTMLCanvasElement): void {
+export function overlaySpritesOnFieldCommandArena(canvas: HTMLCanvasElement, onDone?: () => void): void {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   void Promise.all([
@@ -550,5 +550,6 @@ export function overlaySpritesOnFieldCommandArena(canvas: HTMLCanvasElement): vo
     drawCharsetSprite(ctx, monImg, 0, 3, 11.5 * 20, 3.5 * 20, 24, 32, 1.1);
     drawCharsetSprite(ctx, undeadImg, 3, 3, 12.8 * 20, 4.5 * 20, 24, 32, 1.1);
     drawCharsetSprite(ctx, bossImg, 0, 3, 11.5 * 20, 7.5 * 20, 48, 48, 1.05);
+    onDone?.();
   });
 }

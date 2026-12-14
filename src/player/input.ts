@@ -11,6 +11,8 @@ import {
   isAttackKey,
   isConfirmKey,
   isDashKey,
+  isDodgeKey,
+  isEstusFlaskKey,
   isGuardKey,
   isLeaderSwitchKey,
   isSkillCycleKey,
@@ -106,10 +108,12 @@ export class RuntimeKeyHoldTracker {
   private pendingSkillEdge = false;
   private pendingSkillCycleEdge = false;
   private pendingLeaderSwitchEdge = false;
+  private pendingFlaskEdge = false;
+  private pendingDedicatedDodgeEdge = false;
   private pendingQuickSkillSlot: number | null = null;
   private attackMode = false;
   private dashHeld = false;
-  /** Shift 새 눌림마다 1회 회피 롤만 허용하는 무장 래치(누른 채 달릴 때 스태미나 연속 고갈 방지). */
+  /** 전용 회피 키(B/Ctrl) 또는 Shift 새 눌림 시 1회 회피를 무장한다(누른 채 계속 달려도 스태미나 연속 고갈 없음). */
   private dodgeArmed = false;
 
   setAttackMode(enabled: boolean): void {
@@ -117,6 +121,8 @@ export class RuntimeKeyHoldTracker {
     if (!enabled) {
       this.pendingAttackEdge = false;
       this.pendingQuickSkillSlot = null;
+      this.pendingFlaskEdge = false;
+      this.pendingDedicatedDodgeEdge = false;
       this.dodgeArmed = false;
     }
   }
@@ -127,8 +133,17 @@ export class RuntimeKeyHoldTracker {
   keyDown(key: string, repeat = false): void {
     if (repeat) return;
     if (isDashKey(key)) {
-      if (!this.dashHeld) this.dodgeArmed = true;
+      if (!this.dashHeld && this.attackMode && !playerAlwaysRun()) {
+        this.dodgeArmed = true;
+      }
       this.dashHeld = true;
+    }
+    if (this.attackMode && isDodgeKey(key)) {
+      this.dodgeArmed = true;
+      this.pendingDedicatedDodgeEdge = true;
+    }
+    if (this.attackMode && isEstusFlaskKey(key)) {
+      this.pendingFlaskEdge = true;
     }
     const normalized = normalizeKey(key);
     if (this.attackMode && (normalized === "1" || normalized === "2" || normalized === "3")) {
@@ -169,6 +184,8 @@ export class RuntimeKeyHoldTracker {
   keyUp(key: string): void {
     if (isDashKey(key)) {
       this.dashHeld = false;
+    }
+    if (isDodgeKey(key)) {
       this.dodgeArmed = false;
     }
     const normalized = normalizeKey(key);
@@ -194,6 +211,8 @@ export class RuntimeKeyHoldTracker {
     this.pendingSkillEdge = false;
     this.pendingSkillCycleEdge = false;
     this.pendingLeaderSwitchEdge = false;
+    this.pendingFlaskEdge = false;
+    this.pendingDedicatedDodgeEdge = false;
     this.pendingQuickSkillSlot = null;
   }
 
@@ -237,6 +256,18 @@ export class RuntimeKeyHoldTracker {
     return slot;
   }
 
+  consumeFlaskEdge(): boolean {
+    const edge = this.pendingFlaskEdge;
+    this.pendingFlaskEdge = false;
+    return edge;
+  }
+
+  consumeDedicatedDodgeEdge(): boolean {
+    const edge = this.pendingDedicatedDodgeEdge;
+    this.pendingDedicatedDodgeEdge = false;
+    return edge;
+  }
+
   consumeActionEdge(): boolean {
     const edge = this.pendingActionEdge;
     this.pendingActionEdge = false;
@@ -272,6 +303,8 @@ export class RuntimeKeyHoldTracker {
   clearPendingCombatSwitchEdges(): void {
     this.pendingSkillCycleEdge = false;
     this.pendingLeaderSwitchEdge = false;
+    this.pendingFlaskEdge = false;
+    this.pendingDedicatedDodgeEdge = false;
     this.pendingQuickSkillSlot = null;
     this.dodgeArmed = false;
   }
@@ -554,6 +587,16 @@ export class Input {
   consumeQuickSkillSlot(): number | null {
     const slot = this.runtimeKeys.consumeQuickSkillSlot();
     return this.enabled ? slot : null;
+  }
+
+  consumeFlaskEdge(): boolean {
+    const edge = this.runtimeKeys.consumeFlaskEdge();
+    return this.enabled ? edge : false;
+  }
+
+  consumeDedicatedDodgeEdge(): boolean {
+    const edge = this.runtimeKeys.consumeDedicatedDodgeEdge();
+    return this.enabled ? edge : false;
   }
 
   // 방향 지속 입력 주입(자동화용). dir을 눌린 상태로 설정한다.

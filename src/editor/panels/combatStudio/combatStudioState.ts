@@ -4,6 +4,7 @@
 import { battleMethodOf, BATTLE_METHOD_LABELS, type BattleMethod } from "@/project/battleMethod";
 import { resolveFactionTable } from "@/project/factions";
 import type { Command, Project } from "@/project/types";
+import { REALTIME_ACTION_STUDIO_ENABLED } from "../../../../electron/shared/realtimeAction";
 
 export type CombatStudioSectionId =
   | "arch"
@@ -116,7 +117,7 @@ export function isRtsAddonEnabled(project: Project): boolean {
   if (typeof stored.rts === "boolean") return stored.rts;
   const table = resolveFactionTable(project.factions);
   const method = battleMethodOf(project);
-  return (method === "action" || method === "fieldCommand") && table.size >= 2;
+  return (method === "fieldCommand" || (REALTIME_ACTION_STUDIO_ENABLED && method === "action")) && table.size >= 2;
 }
 
 export function isSrpgAddonEnabled(project: Project): boolean {
@@ -142,7 +143,7 @@ export function resolveCombatStudioSections(project: Project): readonly CombatSt
     },
   ];
 
-  if (method === "action") {
+  if (method === "action" && REALTIME_ACTION_STUDIO_ENABLED) {
     sections.push({
       id: "actionFeel",
       groupLabel: "실시간 액션",
@@ -189,13 +190,21 @@ export function resolveCombatStudioSections(project: Project): readonly CombatSt
       },
     );
   } else if (method === "fieldCommand") {
-    sections.push({
-      id: "fieldTactics",
-      groupLabel: "현장 전술",
-      label: "반경 · 지형",
-      axis: "primary",
-      tag: "",
-    });
+    sections.push(
+      {
+        id: "fieldTactics",
+        groupLabel: "현장 전술",
+        label: "반경 · 지형",
+        axis: "primary",
+        tag: "",
+      },
+      {
+        id: "battleLook",
+        label: "전술 HUD · 화면",
+        axis: "primary",
+        tag: "8종",
+      },
+    );
   }
 
   sections.push({
@@ -246,7 +255,8 @@ export function resolveCombatStudioSections(project: Project): readonly CombatSt
 
 export function combatStudioSummaryLabel(project: Project): string {
   const method = battleMethodOf(project);
-  const base = BATTLE_METHOD_LABELS[method];
+  const soulsSuffix = method === "action" && project.system.actionCombat?.ruleset === "soulslike" ? " (소울라이크)" : "";
+  const base = `${BATTLE_METHOD_LABELS[method]}${soulsSuffix}`;
   const extras: string[] = [];
   if (isRtsAddonEnabled(project)) extras.push("RTS");
   if (isSrpgAddonEnabled(project)) extras.push("격자");

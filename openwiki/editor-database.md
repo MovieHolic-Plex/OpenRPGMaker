@@ -8,6 +8,9 @@
   - 6개의 별개 창 대신 **단일 워크벤치 프레임 1개** 안에 **고정 공통 3축**(`1. 엔진 & 맵 배정표` · `몬스터·보스 패턴` · `속성 상성·상태이상`)을 유지하고, 선택한 **주 전투 엔진 모듈**(예: 실시간 액션의 `무기·스킬 & F8 손맛 공방`, 측면 턴제의 `적 그룹·전투 명령·도트 연출`, 포획의 `종족 도감`, 현장 전술의 `반경·지형 연쇄`)과 **하이브리드 보조 모듈**(`🚩 RTS 다진영 외교` · `♟ 8×6 격자 SRPG`)만 좌측 레일에 착탈식으로 조립한다.
 - **`자료집` 경량화 및 양방향 레코드 공유(`databaseModal.ts`):**
   - SQLite 정본(`store`)을 복제 없이 1:1 공유한다. `자료집` 헤더에 `[전투 분리(슬림)]`(`database-slim-combat-toggle`)과 `[⚔ 전투 스튜디오]`(`database-open-combat-studio`) 전환 단추를 두고, 무기(`databaseEquipmentRecordView.ts`)·스킬(`databaseSkillRecordView.ts`)·몬스터(`databaseEnemyRecordView.ts`)·전투 화면(`databaseBattleScreenTab.ts`)에서 해당 레코드를 유지한 채 원클릭으로 오간다.
+- **2026-12-11 범위 조정 — 실시간 2D 액션 보류, 전투 스튜디오 턴제·심리스 집중(`electron/shared/realtimeAction.ts`):**
+  - `REALTIME_ACTION_STUDIO_ENABLED = false` 동안 사용자 저작 표면은 **턴제**(`측면 파티 턴제·ATB` · `몬스터 대치 포획 턴제` · `♟ 8×6 전술 격자 SRPG`)와 **심리스**(`현장 커맨드 합체기` · `🚩 RTS 다진영 외교`)만 노출한다.
+  - 전투 스튜디오에서는 실시간 2D 액션 주 엔진 카드·소울라이크 규칙 카드·`무기·스킬 & F8 손맛 공방` 탭·점프 배너를 숨기되, 기존 `battleMethod: "action"` 저장 프로젝트를 열었을 때는 원클릭 전환 배너(`cs-action-shelved-banner`)를 표시한다. 시작 화면 전투 선택기(`src/start/combatModePicker.ts`)는 턴제 vs 심리스 2카드만 노출하며, 보존된 액션 런타임·물리 자산 목록과 재개 조건은 [runtime-action-combat.md](runtime-action-combat.md#2026-12-11-오너-결정-실시간-2d-액션-저작-표면-보류shelved-및-보존-자산-아카이브)에 기록했다.
 
 ## 파티 › 주인공 초상화 더블클릭·격자 피커·필터 및 미지정 폴백 (2026-11-28)
 

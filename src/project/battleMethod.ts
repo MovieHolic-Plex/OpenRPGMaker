@@ -61,8 +61,8 @@ export function applyBattleMethod(draft: Pick<Project, "system">, method: Battle
     delete draft.system.battleModel;
     const prev = draft.system.fieldCommand;
     draft.system.fieldCommand = prev
-      ? (normalizeFieldCommandConfig({ ...prev, enabled: true }) ?? applyFieldCommandPreset("tacticalMove"))
-      : applyFieldCommandPreset("tacticalMove");
+      ? (normalizeFieldCommandConfig({ ...prev, enabled: true }) ?? applyFieldCommandPreset("classic"))
+      : applyFieldCommandPreset("classic");
     if (draft.system.actionCombat?.enabled) {
       draft.system.actionCombat = { ...draft.system.actionCombat, enabled: false };
     }

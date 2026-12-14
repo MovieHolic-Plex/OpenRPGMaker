@@ -6,7 +6,9 @@
 import Phaser from "phaser";
 import { findCharsetAsset } from "@/assets/charsetCatalog";
 import { charsetFrameIndex, decodeCharsetFrameIndex, type CharsetDirection } from "@/assets/easyrpgRtp";
+import { resolveAssetResourceUrl } from "@/assets/generatedAssetResourceResolver";
 import type { BattleResult } from "@/battle/runtime";
+import { defaultActorFaceResourceId } from "@/project/actorFaceDefaults";
 import {
   buildFieldGrid,
   colossalAimPoint,
@@ -28,6 +30,8 @@ import { resolveActorAppearance } from "@/project/characterAppearances";
 import { mapCharacterSizeFactor } from "@/project/characterScale";
 import { normalizeCharacterFootprint } from "@/project/footprint";
 import {
+  FIELD_COMMAND_HUD_SKINS,
+  FIELD_COMMAND_HUD_SKIN_SPECS,
   FIELD_COMMAND_PRESETS,
   FIELD_COMMAND_PRESET_LABELS,
   defaultFieldBossParts,
@@ -190,6 +194,7 @@ interface FloatingPopup {
   color: string;
   ageMs: number;
   durationMs: number;
+  pixelBounce?: boolean;
 }
 
 interface SlashTrailFx {
@@ -527,20 +532,49 @@ export async function playFieldCommandBattle(
   const baseEnemyTileX = ownerEvent?.x ?? scene.tileX;
   const baseEnemyTileY = ownerEvent?.y ?? Math.max(2, scene.tileY - 4);
 
-  // Ensure party fans out cleanly 3~4 tiles below/away from enemy so melee & AoEs have room to breathe!
-  const partyAnchorY = Math.min(scene.map.height - 2, Math.max(scene.tileY, baseEnemyTileY + 3));
-  const partyAnchorX = scene.tileX;
+  // 진입 방향 벡터(남·북·좌·우)를 반영한 자연스러운 비대칭 산개 배치
+  const rawEntryDx = scene.tileX - baseEnemyTileX;
+  const rawEntryDy = scene.tileY - baseEnemyTileY;
+  const isHorizontalEntry = Math.abs(rawEntryDx) > Math.abs(rawEntryDy) * 1.15 && Math.abs(rawEntryDx) >= 1;
+  const isNorthEntry = !isHorizontalEntry && rawEntryDy < 0 && Math.abs(rawEntryDy) >= 1;
+  const entrySideX = rawEntryDx >= 0 ? 1 : -1;
+
+  const partyAnchorX = isHorizontalEntry
+    ? Math.max(2, Math.min(scene.map.width - 3, baseEnemyTileX + entrySideX * 3))
+    : Math.max(2, Math.min(scene.map.width - 3, scene.tileX));
+  const partyAnchorY = isHorizontalEntry
+    ? Math.max(2, Math.min(scene.map.height - 2, scene.tileY))
+    : isNorthEntry
+      ? Math.max(2, Math.min(scene.tileY, baseEnemyTileY - 3))
+      : Math.min(scene.map.height - 2, Math.max(scene.tileY, baseEnemyTileY + 3));
+  const partyInitFacing: CharsetDirection = isHorizontalEntry
+    ? (entrySideX > 0 ? "left" : "right")
+    : isNorthEntry
+      ? "down"
+      : "up";
 
   partyIds.forEach((actorId, idx) => {
     const record = project.database.actors.find((a) => a.id === actorId) ?? project.database.actors[0];
     if (!record) return;
     const stats = actorStats(project, session, record);
 
-    const candidateOffsets: Array<readonly [number, number]> = idx === 0
-      ? [[0, 0], [0, 1], [-1, 0], [1, 0], [0, 2]]
-      : idx === 1
-        ? [[-2, 1], [-2, 0], [-1, 1], [-3, 1], [0, 1]]
-        : [[2, 1], [2, 0], [1, 1], [3, 1], [0, 2]];
+    const candidateOffsets: Array<readonly [number, number]> = isHorizontalEntry
+      ? idx === 0
+        ? [[0, 0], [entrySideX, 0], [0, -1], [0, 1], [0, 2]]
+        : idx === 1
+          ? [[entrySideX, -1], [0, -2], [entrySideX, -2], [0, -1], [-1, 1]]
+          : [[0, 1], [entrySideX, 2], [entrySideX, 1], [0, 2], [1, 1]]
+      : isNorthEntry
+        ? idx === 0
+          ? [[0, 0], [0, -1], [-1, 0], [1, 0], [0, 1]]
+          : idx === 1
+            ? [[-2, -1], [-2, 0], [-1, -1], [-3, 0], [0, -1]]
+            : [[2, 0], [1, -1], [2, -1], [3, 0], [0, -2]]
+        : idx === 0
+          ? [[0, 0], [0, 1], [-1, 0], [1, 0], [0, 2]]
+          : idx === 1
+            ? [[-2, 1], [-2, 0], [-1, 1], [-3, 1], [0, 1]]
+            : [[2, 0], [2, 1], [1, 0], [3, 1], [0, 2]];
 
     let tx = partyAnchorX;
     let ty = partyAnchorY;
@@ -563,7 +597,7 @@ export async function playFieldCommandBattle(
     const startPxX = startFromSprite ? startFromSprite.x : (scene.tileX + 0.5) * tileSize;
     const startPxY = startFromSprite ? startFromSprite.y : (scene.tileY + 1) * tileSize;
 
-    const initFrame = charsetFrameIndex({ characterIndex: validBinding.characterIndex, direction: "up", pattern: 1 });
+    const initFrame = charsetFrameIndex({ characterIndex: validBinding.characterIndex, direction: partyInitFacing, pattern: 1 });
     const sp = scene.add.sprite(startPxX, startPxY, texKey, initFrame);
     sp.setOrigin(0.5, 1);
     sp.setScale(baseHeroScaleX, baseHeroScaleY);
@@ -571,7 +605,7 @@ export async function playFieldCommandBattle(
 
     const destPxX = (tx + 0.5) * tileSize;
     const destPxY = (ty + 1) * tileSize;
-    void animateUnitMove(scene, sp, validBinding, destPxX, destPxY, 270, "up");
+    void animateUnitMove(scene, sp, validBinding, destPxX, destPxY, 270, partyInitFacing);
 
     party.push({
       id: record.id,
@@ -818,13 +852,84 @@ export async function playFieldCommandBattle(
   tacCanvas.className = "fc-tactical-canvas";
   overlayRoot.append(tacCanvas);
 
+  const letterboxTop = el("div", { class: "fc-letterbox-top", dataset: { testid: "fc-letterbox-top" } });
+  const letterboxBottom = el("div", { class: "fc-letterbox-bottom", dataset: { testid: "fc-letterbox-bottom" } });
   const bossPlate = el("div", { class: "fc-boss-plate", dataset: { testid: "fc-boss-plate" } });
+  const turnOrderBar = el("div", { class: "fc-turn-order-bar", dataset: { testid: "fc-turn-order-bar" } });
   const topBanner = el("div", { class: "fc-top-banner", dataset: { testid: "fc-top-banner" } });
-  topBanner.textContent = `⚔ 현장 개전! ${troop.name} (${FIELD_COMMAND_PRESET_LABELS[config.preset]})`;
+  let bannerHideTimer: number | undefined;
+  const showTopCallout = (text: string, holdMs = 1750): void => {
+    if (bannerHideTimer !== undefined) {
+      window.clearTimeout(bannerHideTimer);
+      bannerHideTimer = undefined;
+    }
+    topBanner.textContent = text;
+    delete topBanner.dataset.hidden;
+    if (holdMs > 0) {
+      bannerHideTimer = window.setTimeout(() => {
+        topBanner.dataset.hidden = "true";
+        bannerHideTimer = undefined;
+      }, holdMs);
+    }
+  };
+  const hideTopCallout = (): void => {
+    if (bannerHideTimer !== undefined) {
+      window.clearTimeout(bannerHideTimer);
+      bannerHideTimer = undefined;
+    }
+    topBanner.dataset.hidden = "true";
+  };
+
   const presetBar = el("div", { class: "fc-preset-bar", dataset: { testid: "fc-preset-switcher" } });
 
+  const enemyListBox = el("div", { class: "fc-enemy-list-box", dataset: { testid: "fc-enemy-list-box" } });
   const cmdBox = el("div", { class: "fc-command-box", dataset: { testid: "fc-command-box" } });
   const partyBox = el("div", { class: "fc-party-box", dataset: { testid: "fc-party-box" } });
+  let hudFlipped = false;
+
+  function makePixelHandEl(visible: boolean): HTMLElement {
+    const wrap = el("span", { class: "fc-pixel-hand", attrs: { "aria-hidden": "true" } });
+    if (visible) {
+      wrap.innerHTML =
+        `<svg viewBox="0 0 18 12" width="18" height="12" shape-rendering="crispEdges">`
+        + `<rect x="1" y="3" width="11" height="8" fill="rgb(8,10,18)"/>`
+        + `<rect x="11" y="4" width="6" height="4" fill="rgb(8,10,18)"/>`
+        + `<rect x="4" y="1" width="5" height="3" fill="rgb(8,10,18)"/>`
+        + `<rect x="2" y="4" width="9" height="6" fill="rgb(255,255,255)"/>`
+        + `<rect x="11" y="5" width="5" height="2" fill="rgb(255,255,255)"/>`
+        + `<rect x="5" y="2" width="3" height="2" fill="rgb(255,255,255)"/>`
+        + `<rect x="2" y="8" width="9" height="2" fill="rgb(198,210,230)"/>`
+        + `</svg>`;
+    }
+    return wrap;
+  }
+
+  function syncHudThemeAttributes(): void {
+    overlayRoot.dataset.hudSkin = config.hudSkin;
+    overlayRoot.dataset.partyLayout = config.hudPartyLayout;
+    overlayRoot.dataset.commandLayout = config.hudCommandLayout;
+    overlayRoot.dataset.hudWindow = config.effectiveHudWindow;
+    overlayRoot.dataset.enemyHud = config.hudEnemyPlate;
+    overlayRoot.dataset.turnOrder = config.hudTurnOrder ? "true" : "false";
+    overlayRoot.dataset.hudFlipped = hudFlipped ? "true" : "false";
+    if (config.hudPresetGear) {
+      delete presetBar.dataset.hidden;
+    } else {
+      presetBar.dataset.hidden = "true";
+    }
+    if (config.hudCommandLayout !== "actorKeys") {
+      cmdBox.style.left = "";
+      cmdBox.style.top = "";
+      cmdBox.style.bottom = "";
+      cmdBox.style.transform = "";
+    }
+  }
+  syncHudThemeAttributes();
+  if (config.hudFieldGuides !== "purePixel") {
+    showTopCallout(`⚔ ${troop.name}`, 1500);
+  } else {
+    hideTopCallout();
+  }
 
   // 모바일·패드 터치 패드(포인터가 coarse 이거나 좁은 화면, 혹은 우상단 '터치' 토글 시 활성화)
   const touchPad = el("div", { class: "fc-touch-pad", dataset: { testid: "fc-touch-pad" } });
@@ -852,12 +957,25 @@ export async function playFieldCommandBattle(
     touchPad.append(tBtn);
   }
 
-  overlayRoot.append(bossPlate, topBanner, presetBar, cmdBox, partyBox, touchPad);
+  overlayRoot.append(
+    letterboxTop,
+    letterboxBottom,
+    bossPlate,
+    turnOrderBar,
+    topBanner,
+    presetBar,
+    enemyListBox,
+    cmdBox,
+    partyBox,
+    touchPad,
+  );
   viewportHost.append(overlayRoot);
   syncOverlayToCanvas();
 
   let uiPhase: UiPhase = { kind: "waiting" };
   let atbMode: "wait" | "active" = "wait";
+  let classicTechMode: "solo" | "combo" = "solo";
+  let lastTurnOrderSig = "";
   let finishBattleRef: ((res: BattleResult | null) => void) | undefined;
   const popups: FloatingPopup[] = [];
   const trails: SlashTrailFx[] = [];
@@ -870,6 +988,62 @@ export async function playFieldCommandBattle(
   let orbCounter = 0;
 
   function pushPopup(tileX: number, tileY: number, text: string, color = "#ffe878"): void {
+    if (config.hudDamageStyle === "pixelBounce") {
+      const trimmed = text.trim();
+      const healMatch = trimmed.match(/\+(\d+)\s*HP/i);
+      const mpMatch = trimmed.match(/\+(\d+)\s*MP/i);
+      const dmgMatch = trimmed.match(/(?:^|\s)-(\d+)!?$/);
+      if (healMatch) {
+        const recent = popups.filter((p) => p.ageMs < 360 && Math.hypot(p.x - tileX, p.y - tileY) <= 1.8).length;
+        popups.push({
+          x: tileX + ((recent % 3) - 1) * 0.2,
+          y: tileY - (recent % 4) * 0.36,
+          text: healMatch[1]!,
+          color: "#86efac",
+          ageMs: 0,
+          durationMs: 880,
+          pixelBounce: true,
+        });
+        return;
+      }
+      if (mpMatch && !trimmed.includes("합체 대기")) {
+        popups.push({
+          x: tileX,
+          y: tileY,
+          text: `${mpMatch[1]!} MP`,
+          color: "#7dd3fc",
+          ageMs: 0,
+          durationMs: 880,
+          pixelBounce: true,
+        });
+        return;
+      }
+      if (dmgMatch) {
+        const recent = popups.filter((p) => p.ageMs < 360 && Math.hypot(p.x - tileX, p.y - tileY) <= 1.8).length;
+        const isHeroHit = color === "#ff7b72" || color === "#fb923c";
+        const isCritTone = color === "#ffe878" || color === "#fde047" || color === "#79e2ff";
+        popups.push({
+          x: tileX + ((recent % 3) - 1) * 0.22,
+          y: tileY - (recent % 4) * 0.38,
+          text: dmgMatch[1]!,
+          color: isHeroHit ? "#fca5a5" : isCritTone ? "#fef9c3" : "#ffffff",
+          ageMs: 0,
+          durationMs: 860,
+          pixelBounce: true,
+        });
+        return;
+      }
+      // pixelBounce 모드에서는 장식성 이모지 말풍선 알약을 생략하고 파괴·회피 등 핵심 판정만 간결하게 띄운다
+      if (
+        trimmed.includes("합체 공명")
+        || trimmed.includes("BACK ATTACK")
+        || trimmed.includes("합체 대기")
+        || trimmed.includes("동시 관통")
+        || trimmed.includes("기력 +")
+      ) {
+        return;
+      }
+    }
     const recentNearby = popups.filter((p) => p.ageMs < 420 && Math.hypot(p.x - tileX, p.y - tileY) <= 2.4).length;
     const staggerY = -(recentNearby % 5) * 0.52;
     const staggerX = ((recentNearby % 3) - 1) * 0.25;
@@ -901,6 +1075,7 @@ export async function playFieldCommandBattle(
   }
 
   function spawnManaOrbNear(originX: number, originY: number, count = 1): void {
+    if (config.hudFieldGuides !== "fullTactical") return;
     const offsets = [[-3, 0], [3, 0], [-2, -1], [2, -1], [0, -1], [-3, 1], [3, 1], [-1, 2], [1, 2]] as const;
     let made = 0;
     for (const [dx, dy] of offsets) {
@@ -921,7 +1096,13 @@ export async function playFieldCommandBattle(
 
   // Spawn Volatile Magma Crystals on the battlefield (respecting EnemyFieldBossProfile.magmaCrystals if authored)
   function spawnBattlefieldCrystals(): void {
-    const desiredCount = enemies[0]?.record.fieldBoss?.magmaCrystals ?? (config.terrainPhysics ? 2 : 0);
+    const authoredCrystals = enemies[0]?.record.fieldBoss?.magmaCrystals;
+    const desiredCount =
+      typeof authoredCrystals === "number"
+        ? authoredCrystals
+        : config.terrainPhysics && config.hudFieldGuides === "fullTactical"
+          ? 2
+          : 0;
     if (desiredCount <= 0) return;
     const crystalOffsets = [[-2, 1], [2, 1], [-3, 2], [3, 2], [0, 1]] as const;
     let idx = 0;
@@ -957,6 +1138,7 @@ export async function playFieldCommandBattle(
   spawnManaOrbNear(partyAnchorX, partyAnchorY - 1, 2);
 
   async function runTimingWindow(mode: "offense" | "parry", targetX: number, targetY: number, durationMs = 390): Promise<boolean> {
+    if (!config.hudQteRing) return false;
     return await new Promise<boolean>((res) => {
       let settled = false;
       const finishPrompt = (ok: boolean): void => {
@@ -988,59 +1170,141 @@ export async function playFieldCommandBattle(
     });
   }
 
+  let presetDrawerExpanded = false;
+
+  function resolveHeroFaceUrl(actor: PartyCombatant): string | undefined {
+    const faceId = session.actorFaceResourceIds?.[actor.id]
+      ?? actor.record.faceResourceId
+      ?? defaultActorFaceResourceId(actor.record);
+    if (!faceId) return undefined;
+    return resolveAssetResourceUrl(faceId, { project }) ?? undefined;
+  }
+
   function renderPresetButtons(): void {
+    syncHudThemeAttributes();
     const touchActive = overlayRoot.dataset.touchControls === "true";
-    presetBar.replaceChildren(
-      ...FIELD_COMMAND_PRESETS.map((p) => {
-        const active = config.preset === p;
-        const btn = el("button", {
-          class: "fc-preset-btn",
-          text: p === "classic" ? "①정통" : p === "tacticalMove" ? "②이동" : "③지형",
-          attrs: { type: "button", title: FIELD_COMMAND_PRESET_LABELS[p] },
-          ...(active ? { dataset: { active: "true" } } : {}),
-        });
-        btn.addEventListener("click", (ev) => {
-          ev.stopPropagation();
-          session.variables["fc_preset"] = p === "classic" ? 1 : p === "tacticalMove" ? 2 : 3;
-          config = resolveFieldCommandConfig(project, scene.map, session.variables);
-          topBanner.textContent = `규칙 전환 ▶ ${FIELD_COMMAND_PRESET_LABELS[config.preset]}`;
-          renderPresetButtons();
-          renderCommandBox();
-        });
-        return btn;
-      }),
-      (() => {
-        const atbBtn = el("button", {
-          class: "fc-preset-btn",
-          text: atbMode === "active" ? "ATB:능동" : "ATB:대기",
-          attrs: { type: "button", title: "크로노식 ATB 시간 흐름 전환 (능동: 조준 중에도 적 이동 / 대기: 조준 중 정지)" },
-          dataset: { testid: "fc-toggle-atb-mode", ...(atbMode === "active" ? { active: "true" } : {}) },
-        });
-        atbBtn.addEventListener("click", (ev) => {
-          ev.stopPropagation();
-          atbMode = atbMode === "active" ? "wait" : "active";
-          topBanner.textContent = atbMode === "active"
-            ? "⏱ ATB 능동(ACTIVE): 조준 중에도 적이 움직입니다 — 일직선 교차 순간을 노리세요!"
-            : "⏸ ATB 대기(WAIT): 기술·부위 조준 중 적 시간이 멈춰 정밀 설계가 가능합니다.";
-          renderPresetButtons();
-        });
-        return atbBtn;
-      })(),
-      (() => {
-        const padBtn = el("button", {
-          class: "fc-preset-btn",
-          text: "패드",
-          attrs: { type: "button", title: "모바일·터치 가상 패드 표시 전환" },
-          dataset: { testid: "fc-toggle-touch", ...(touchActive ? { active: "true" } : {}) },
-        });
-        padBtn.addEventListener("click", (ev) => {
-          ev.stopPropagation();
-          overlayRoot.dataset.touchControls = overlayRoot.dataset.touchControls === "true" ? "false" : "true";
-          renderPresetButtons();
-        });
-        return padBtn;
-      })(),
-    );
+    if (presetDrawerExpanded) presetBar.dataset.expanded = "true";
+    else delete presetBar.dataset.expanded;
+
+    const shortPreset = config.preset === "classic" ? "정통 합체" : config.preset === "tacticalMove" ? "반경 이동" : "지형 전술";
+    const summaryBtn = el("button", {
+      class: "fc-preset-summary",
+      text: `⚙ ${shortPreset} · ${atbMode === "active" ? "능동" : "대기"}`,
+      attrs: { type: "button", title: "전술 규칙 · ATB · HUD 스킨 빠른 전환 열기/닫기" },
+    });
+    summaryBtn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      presetDrawerExpanded = !presetDrawerExpanded;
+      renderPresetButtons();
+    });
+
+    const drawer = el("div", {
+      class: "fc-preset-drawer",
+      children: [
+        ...FIELD_COMMAND_PRESETS.map((p) => {
+          const active = config.preset === p;
+          const btn = el("button", {
+            class: "fc-preset-btn",
+            text: p === "classic" ? "①정통" : p === "tacticalMove" ? "②이동" : "③지형",
+            attrs: { type: "button", title: FIELD_COMMAND_PRESET_LABELS[p] },
+            ...(active ? { dataset: { active: "true" } } : {}),
+          });
+          btn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            session.variables["fc_preset"] = p === "classic" ? 1 : p === "tacticalMove" ? 2 : 3;
+            config = resolveFieldCommandConfig(project, scene.map, session.variables);
+            showTopCallout(`❖ 전술 규칙 전환 ▸ ${FIELD_COMMAND_PRESET_LABELS[config.preset]}`, 1600);
+            renderPresetButtons();
+            renderPartyBox();
+            renderCommandBox();
+          });
+          return btn;
+        }),
+        (() => {
+          const skinIdx = FIELD_COMMAND_HUD_SKINS.indexOf(config.hudSkin);
+          const shortSkinMap: Record<typeof config.hudSkin, string> = {
+            splitSlot: "HUD:2창팝업",
+            classicDock: "HUD:고전3창",
+            actorRing: "HUD:키링",
+            topArcade: "HUD:상단독",
+            portraitCards: "HUD:초상",
+            grimoireLedger: "HUD:양피지",
+            minimalStrip: "HUD:사선",
+            cinemaBare: "HUD:무테",
+          };
+          const shortSkin = shortSkinMap[config.hudSkin];
+          const skinBtn = el("button", {
+            class: "fc-preset-btn",
+            text: shortSkin,
+            attrs: { type: "button", title: `HUD 배치 스킨 전환 (현재: ${FIELD_COMMAND_HUD_SKIN_SPECS[config.hudSkin].label})` },
+            dataset: { testid: "fc-cycle-hud-skin" },
+          });
+          skinBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            const nextIdx = ((skinIdx >= 0 ? skinIdx : 0) + 1) % FIELD_COMMAND_HUD_SKINS.length;
+            session.variables["fc_hud_skin"] = nextIdx + 1;
+            config = resolveFieldCommandConfig(project, scene.map, session.variables);
+            syncHudThemeAttributes();
+            showTopCallout(`❖ HUD 전환 ▸ ${FIELD_COMMAND_HUD_SKIN_SPECS[config.hudSkin].label}`, 1600);
+            renderPresetButtons();
+            renderPartyBox();
+            renderCommandBox();
+          });
+          return skinBtn;
+        })(),
+        (() => {
+          const flipBtn = el("button", {
+            class: "fc-preset-btn",
+            text: hudFlipped ? "↕상단" : "↕하단",
+            attrs: { type: "button", title: "HUD 상·하단 위치 반전 (단축키: Y)" },
+            dataset: { testid: "fc-toggle-hud-flip", ...(hudFlipped ? { active: "true" } : {}) },
+          });
+          flipBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            hudFlipped = !hudFlipped;
+            syncHudThemeAttributes();
+            renderPresetButtons();
+          });
+          return flipBtn;
+        })(),
+        (() => {
+          const atbBtn = el("button", {
+            class: "fc-preset-btn",
+            text: atbMode === "active" ? "ATB:능동" : "ATB:대기",
+            attrs: { type: "button", title: "ATB 시간 흐름 전환 (능동: 조준 중에도 적 이동 / 대기: 조준 중 정지)" },
+            dataset: { testid: "fc-toggle-atb-mode", ...(atbMode === "active" ? { active: "true" } : {}) },
+          });
+          atbBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            atbMode = atbMode === "active" ? "wait" : "active";
+            showTopCallout(
+              atbMode === "active"
+                ? "⏱ ATB 능동(ACTIVE) — 조준 중에도 적이 실시간 이동합니다!"
+                : "⏸ ATB 대기(WAIT) — 기술·부위 조준 중 적 시간이 정지합니다.",
+              1600,
+            );
+            renderPresetButtons();
+          });
+          return atbBtn;
+        })(),
+        (() => {
+          const padBtn = el("button", {
+            class: "fc-preset-btn",
+            text: "패드",
+            attrs: { type: "button", title: "모바일·터치 가상 패드 표시 전환" },
+            dataset: { testid: "fc-toggle-touch", ...(touchActive ? { active: "true" } : {}) },
+          });
+          padBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            overlayRoot.dataset.touchControls = overlayRoot.dataset.touchControls === "true" ? "false" : "true";
+            renderPresetButtons();
+          });
+          return padBtn;
+        })(),
+      ],
+    });
+
+    presetBar.replaceChildren(summaryBtn, drawer);
   }
   renderPresetButtons();
 
@@ -1088,7 +1352,7 @@ export async function playFieldCommandBattle(
         : readyIndices[(readyIndices.indexOf(curIdx) + 1) % readyIndices.length]!;
     if (nextIdx === curIdx) return false;
     uiPhase = { kind: "rootCommand", actorIdx: nextIdx, cursor: 0 };
-    topBanner.textContent = `⇄ 턴 교대 ▶ ${party[nextIdx]!.name} 먼저 행동! (Tab/클릭으로 대기 동료 전환)`;
+    showTopCallout(`⇄ 턴 교대 ▶ ${party[nextIdx]!.name} 먼저 행동`, 1250);
     renderPartyBox();
     renderCommandBox();
     return true;
@@ -1158,60 +1422,293 @@ export async function playFieldCommandBattle(
     }));
   }
 
-  function renderBossPlate(): void {
+  function renderEnemyListBox(): void {
     const foes = livingEnemies();
-    if (foes.length === 0) {
-      bossPlate.style.display = "none";
+    if (config.hudEnemyPlate !== "bottomList" || foes.length === 0 || uiPhase.kind === "finished") {
+      enemyListBox.style.display = "none";
       return;
     }
-    bossPlate.style.display = "flex";
+    enemyListBox.style.display = "flex";
+    const choices = buildAimChoices();
+    const aimedChoice = uiPhase.kind === "targetSelect" ? (choices[uiPhase.targetIdx] ?? choices[0]) : undefined;
+
+    const isSplitPane = config.hudPartyLayout === "splitTube";
+    const rows: HTMLElement[] = [];
+    const multiPartBoss = foes.find((f) => f.parts.length > 0);
+    if (multiPartBoss) {
+      const bossAimed = aimedChoice?.foe.id === multiPartBoss.id && (!aimedChoice.part || Boolean(aimedChoice.part.isCore));
+      const headRow = el("button", {
+        class: "fc-enemy-list-row",
+        attrs: { type: "button" },
+        dataset: { ...(bossAimed ? { active: "true" } : {}) },
+        children: [
+          el("span", {
+            class: "fc-enemy-list-name",
+            children: [
+              ...(isSplitPane
+                ? (bossAimed ? [makePixelHandEl(true)] : [])
+                : [el("span", { class: "fc-classic-cursor", text: bossAimed ? "▶" : "" })]),
+              el("span", { text: multiPartBoss.record.name || multiPartBoss.name }),
+            ],
+          }),
+          el("span", { class: "fc-enemy-list-count", text: multiPartBoss.groggyTurns > 0 ? "GROG" : isSplitPane ? "" : "1" }),
+        ],
+      });
+      headRow.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        if (uiPhase.kind !== "targetSelect") return;
+        const cIdx = choices.findIndex((c) => c.foe.id === multiPartBoss.id && (!c.part || c.part.isCore));
+        if (cIdx >= 0) {
+          if (uiPhase.targetIdx === cIdx) {
+            void executeActorSkill(uiPhase.actorIdx, uiPhase.skill, uiPhase.profile, cIdx);
+          } else {
+            uiPhase = { ...uiPhase, targetIdx: cIdx };
+            renderEnemyListBox();
+            renderCommandBox();
+          }
+        }
+      });
+      rows.push(headRow);
+
+      for (const pt of multiPartBoss.parts.filter((p) => !p.isCore && !p.broken).slice(0, 3)) {
+        const partAimed = aimedChoice?.foe.id === multiPartBoss.id && aimedChoice.part?.partId === pt.partId;
+        const pRow = el("button", {
+          class: "fc-enemy-list-row",
+          attrs: { type: "button" },
+          dataset: { part: "true", ...(partAimed ? { active: "true" } : {}) },
+          children: [
+            el("span", {
+              class: "fc-enemy-list-name",
+              children: [
+                ...(isSplitPane
+                  ? (partAimed ? [makePixelHandEl(true)] : [])
+                  : [el("span", { class: "fc-classic-cursor", text: partAimed ? "▶" : "" })]),
+                el("span", { text: isSplitPane ? pt.label : `└ ${pt.label}` }),
+              ],
+            }),
+            el("span", { class: "fc-enemy-list-count", text: "" }),
+          ],
+        });
+        pRow.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          if (uiPhase.kind !== "targetSelect") return;
+          const cIdx = choices.findIndex((c) => c.foe.id === multiPartBoss.id && c.part?.partId === pt.partId);
+          if (cIdx >= 0) {
+            if (uiPhase.targetIdx === cIdx) {
+              void executeActorSkill(uiPhase.actorIdx, uiPhase.skill, uiPhase.profile, cIdx);
+            } else {
+              uiPhase = { ...uiPhase, targetIdx: cIdx };
+              renderEnemyListBox();
+              renderCommandBox();
+            }
+          }
+        });
+        rows.push(pRow);
+      }
+    } else {
+      const grouped = new Map<string, { baseName: string; count: number; foeIds: string[] }>();
+      for (const f of foes) {
+        const baseName = (f.record.name || f.name).replace(/\s+[A-Z]$/, "");
+        const prev = grouped.get(baseName);
+        if (prev) {
+          prev.count += 1;
+          prev.foeIds.push(f.id);
+        } else {
+          grouped.set(baseName, { baseName, count: 1, foeIds: [f.id] });
+        }
+      }
+      for (const g of grouped.values()) {
+        const isAimed = Boolean(aimedChoice && g.foeIds.includes(aimedChoice.foe.id));
+        const gRow = el("button", {
+          class: "fc-enemy-list-row",
+          attrs: { type: "button" },
+          dataset: { ...(isAimed ? { active: "true" } : {}) },
+          children: [
+            el("span", {
+              class: "fc-enemy-list-name",
+              children: [
+                ...(isSplitPane
+                  ? (isAimed ? [makePixelHandEl(true)] : [])
+                  : [el("span", { class: "fc-classic-cursor", text: isAimed ? "▶" : "" })]),
+                el("span", { text: g.baseName }),
+              ],
+            }),
+            el("span", { class: "fc-enemy-list-count", text: isSplitPane && g.count <= 1 ? "" : String(g.count) }),
+          ],
+        });
+        gRow.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          if (uiPhase.kind !== "targetSelect") return;
+          const cIdx = choices.findIndex((c) => g.foeIds.includes(c.foe.id));
+          if (cIdx >= 0) {
+            if (g.foeIds.includes(choices[uiPhase.targetIdx]?.foe.id ?? "")) {
+              void executeActorSkill(uiPhase.actorIdx, uiPhase.skill, uiPhase.profile, uiPhase.targetIdx);
+            } else {
+              uiPhase = { ...uiPhase, targetIdx: cIdx };
+              renderEnemyListBox();
+              renderCommandBox();
+            }
+          }
+        });
+        rows.push(gRow);
+      }
+    }
+    enemyListBox.replaceChildren(...rows);
+  }
+
+  function renderTurnOrderBar(): void {
+    const foes = livingEnemies();
+    if (!config.hudTurnOrder || foes.length === 0 || uiPhase.kind === "finished") {
+      turnOrderBar.style.display = "none";
+      lastTurnOrderSig = "";
+      return;
+    }
+    turnOrderBar.style.display = "flex";
+    const activeHeroIdx =
+      uiPhase.kind === "rootCommand"
+      || uiPhase.kind === "skillMenu"
+      || uiPhase.kind === "itemMenu"
+      || uiPhase.kind === "moveSelect"
+      || uiPhase.kind === "targetSelect"
+        ? uiPhase.actorIdx
+        : -1;
+
+    interface ProjectedSlot {
+      key: string;
+      side: "ally" | "foe";
+      label: string;
+      faceUrl?: string;
+      isBoss?: boolean;
+      eta: number;
+    }
+    const candidates: ProjectedSlot[] = [];
+    party.forEach((p, idx) => {
+      if (p.hp <= 0) return;
+      const spd = Math.max(8, 25 + p.agi * 0.46);
+      const faceUrl = resolveHeroFaceUrl(p);
+      const shortName = p.name.slice(0, 3);
+      for (let cycle = 0; cycle < 2; cycle += 1) {
+        const eta = cycle === 0 && idx === activeHeroIdx
+          ? -1
+          : (Math.max(0, 100 - p.atb) + cycle * 100) / spd;
+        candidates.push({
+          key: `A:${p.id}:${cycle}`,
+          side: "ally",
+          label: shortName,
+          ...(faceUrl ? { faceUrl } : {}),
+          eta,
+        });
+      }
+    });
+    foes.forEach((f) => {
+      const spd = Math.max(8, (28 + f.agi * 0.48) * (f.groggyTurns > 0 ? 0.42 : 1));
+      const isBoss = f.parts.length > 0 || f.widthTiles >= 3 || f.maxHp >= 400;
+      const shortName = (f.record.name || f.name).replace(/\s+[A-Z]$/, "").slice(0, 3);
+      for (let cycle = 0; cycle < 2; cycle += 1) {
+        const eta = (Math.max(0, 100 - f.atb) + cycle * 100) / spd;
+        candidates.push({
+          key: `F:${f.id}:${cycle}`,
+          side: "foe",
+          label: shortName,
+          isBoss,
+          eta,
+        });
+      }
+    });
+    candidates.sort((a, b) => a.eta - b.eta);
+    const topSlots = candidates.slice(0, 6);
+    const sig = topSlots.map((s, i) => `${i === 0 ? "!" : ""}${s.key}`).join("|");
+    if (sig === lastTurnOrderSig) return;
+    lastTurnOrderSig = sig;
+
+    const nodes: HTMLElement[] = [el("span", { class: "fc-turn-order-label", text: "TURN" })];
+    topSlots.forEach((slot, idx) => {
+      const iconNode = slot.faceUrl
+        ? (() => {
+            const f = el("span", { class: "fc-turn-chip-face" });
+            f.style.backgroundImage = `url("${slot.faceUrl}")`;
+            return f;
+          })()
+        : el("span", { class: "fc-turn-chip-mark", text: slot.side === "ally" ? "⚔" : slot.isBoss ? "👑" : "◆" });
+      nodes.push(
+        el("div", {
+          class: "fc-turn-chip",
+          dataset: {
+            side: slot.side,
+            ...(idx === 0 ? { next: "true" } : {}),
+          },
+          children: [iconNode, el("span", { text: slot.label })],
+        }),
+      );
+    });
+    turnOrderBar.replaceChildren(...nodes);
+  }
+
+  function renderBossPlate(): void {
+    const foes = livingEnemies();
+    if (foes.length === 0 || config.hudEnemyPlate === "minimal") {
+      bossPlate.style.display = "none";
+      delete overlayRoot.dataset.bossPlateVisible;
+      return;
+    }
     const choices = buildAimChoices();
     const aimedChoice = uiPhase.kind === "targetSelect" ? (choices[uiPhase.targetIdx] ?? choices[0]) : undefined;
     const focused = aimedChoice?.foe ?? foes[0]!;
+    const isBoss = focused.parts.length > 0 || focused.widthTiles >= 3 || focused.maxHp >= 400;
+    const hasSpecialStance = Boolean(focused.charging) || Boolean(focused.counterStanceElement) || focused.groggyTurns > 0;
+    // bottomList 모드에서는 좌하단 적 이름·수량 창이 주력이므로, 속성 자물쇠 차징·반격 파훼가 걸렸을 때만 상단 경보를 보조 표시
+    if (config.hudEnemyPlate === "bottomList" && !focused.charging && !focused.counterStanceElement) {
+      bossPlate.style.display = "none";
+      delete overlayRoot.dataset.bossPlateVisible;
+      return;
+    }
+    if (config.hudEnemyPlate === "bossOnly" && !isBoss && !hasSpecialStance) {
+      bossPlate.style.display = "none";
+      delete overlayRoot.dataset.bossPlateVisible;
+      return;
+    }
+    bossPlate.style.display = "flex";
+    overlayRoot.dataset.bossPlateVisible = "true";
+    if (isBoss) bossPlate.dataset.boss = "true";
+    else delete bossPlate.dataset.boss;
+
     const pct = Math.max(0, Math.min(100, (focused.hp / Math.max(1, focused.maxHp)) * 100));
     const foeAtbPct = Math.max(0, Math.min(100, focused.atb));
+    const imminent = foeAtbPct >= 82;
 
-    const headRow = el("div", { class: "fc-boss-row" });
-    const titleSpan = el("span", { text: foes.length > 1 ? `${focused.name} 외 ${foes.length - 1}` : focused.name });
-    Object.assign(titleSpan.style, {
-      fontWeight: "700",
-      overflow: "hidden",
-      textOverflow: "ellipsis",
-      whiteSpace: "nowrap",
+    const headRow = el("div", {
+      class: "fc-boss-row",
+      children: [
+        el("span", {
+          class: "fc-boss-title",
+          text: `${isBoss ? "👑 " : "⚔ "}${foes.length > 1 ? `${focused.name} 외 ${foes.length - 1}` : focused.name}`,
+        }),
+        el("span", {
+          class: "fc-boss-hp-num",
+          text: `HP ${Math.max(0, focused.hp)} / ${focused.maxHp}`,
+        }),
+      ],
     });
-    const hpSpan = el("span", { text: `HP ${Math.max(0, focused.hp)}/${focused.maxHp}` });
-    Object.assign(hpSpan.style, {
-      fontSize: "10.5px",
-      fontFamily: "monospace",
-      color: "rgb(252, 165, 165)",
-      flexShrink: "0",
-    });
-    headRow.append(titleSpan, hpSpan);
 
-    const barBg = el("div", { class: "fc-boss-bar-track" });
-    const barFill = el("div", { class: "fc-boss-bar-fill" });
+    const barFill = el("div", {
+      class: "fc-boss-bar-fill",
+      ...(focused.groggyTurns > 0 ? { dataset: { groggy: "true" } } : {}),
+    });
     barFill.style.width = `${pct}%`;
-    if (focused.groggyTurns > 0) {
-      barFill.style.background = "linear-gradient(90deg, rgb(56, 189, 248), rgb(165, 243, 252))";
-    }
-    barBg.append(barFill);
+    const barBg = el("div", { class: "fc-boss-bar-track", children: [barFill] });
 
-    const atbRow = el("div", { class: "fc-boss-atb-row" });
-    const atbLbl = el("span", { text: foeAtbPct >= 82 ? "⚠ 공격 임박!" : "적 행동" });
-    Object.assign(atbLbl.style, {
-      fontSize: "9.5px",
-      color: foeAtbPct >= 82 ? "rgb(253, 224, 71)" : "rgb(148, 163, 184)",
-      fontWeight: foeAtbPct >= 82 ? "700" : "600",
-      flexShrink: "0",
+    const atbLbl = el("span", {
+      class: "fc-boss-atb-label",
+      text: imminent ? "⚠ 공격 임박!" : "적 행동 게이지",
+      ...(imminent ? { dataset: { imminent: "true" } } : {}),
     });
-    const atbTrack = el("div", { class: "fc-boss-atb-track" });
-    const atbFill = el("div", { class: "fc-boss-atb-fill" });
-    Object.assign(atbFill.style, {
-      width: `${foeAtbPct}%`,
-      background: foeAtbPct >= 82 ? "linear-gradient(90deg, rgb(249, 115, 22), rgb(253, 224, 71))" : "rgb(249, 115, 22)",
+    const atbFill = el("div", {
+      class: "fc-boss-atb-fill",
+      ...(imminent ? { dataset: { imminent: "true" } } : {}),
     });
-    atbTrack.append(atbFill);
-    atbRow.append(atbLbl, atbTrack);
+    atbFill.style.width = `${foeAtbPct}%`;
+    const atbTrack = el("div", { class: "fc-boss-atb-track", children: [atbFill] });
+    const atbRow = el("div", { class: "fc-boss-atb-row", children: [atbLbl, atbTrack] });
 
     const children: HTMLElement[] = [headRow, barBg, atbRow];
     if (focused.parts.length > 0) {
@@ -1221,50 +1718,61 @@ export async function playFieldCommandBattle(
         const roleTag = !pt.broken && pt.breakEffect === "stopRepair" ? "[수리]" : !pt.broken && pt.breakEffect === "shatterShield" ? "[실드]" : "";
         const chip = el("span", {
           class: "fc-boss-part-chip",
-          text: pt.isCore ? `${isAimed ? "🎯" : "◈"}${pt.label}(코어)` : pt.broken ? `✕${pt.label}` : `${isAimed ? "🎯" : "◆"}${pt.label}${roleTag} ${pt.hp}`,
-        });
-        Object.assign(chip.style, {
-          background: isAimed ? "rgba(250, 204, 21, 0.35)" : pt.broken ? "rgba(51,65,85,0.6)" : pt.isCore ? "rgba(180,83,9,0.45)" : "rgba(30,58,138,0.55)",
-          color: isAimed ? "rgb(254, 249, 195)" : pt.broken ? "rgb(100, 116, 139)" : pt.isCore ? "rgb(253, 224, 71)" : "rgb(186, 230, 253)",
-          outline: isAimed ? "1px solid rgb(250, 204, 21)" : "none",
-          textDecoration: pt.broken ? "line-through" : "none",
+          text: pt.isCore
+            ? `${isAimed ? "🎯 " : "◈ "}${pt.label}(코어)`
+            : pt.broken
+              ? `✕ ${pt.label} 파괴`
+              : `${isAimed ? "🎯 " : "◆ "}${pt.label}${roleTag} ${pt.hp}`,
+          dataset: {
+            ...(pt.isCore ? { core: "true" } : {}),
+            ...(isAimed ? { aimed: "true" } : {}),
+            ...(pt.broken ? { broken: "true" } : {}),
+          },
         });
         partRow.append(chip);
       }
       children.push(partRow);
     }
     if (focused.counterStanceElement) {
-      const cntRow = el("div", {
-        text: `⚡ 반격 태세 활성 (물리 피격 시 즉시 반격 · ${elementBadgeIcon(focused.counterStanceElement)}/합체기로 파훼!)`,
-      });
-      Object.assign(cntRow.style, { fontSize: "10px", fontWeight: "700", color: "rgb(251, 146, 60)" });
-      children.push(cntRow);
+      children.push(
+        el("div", {
+          class: "fc-boss-status",
+          text: `⚡ 반격 태세 — ${elementBadgeIcon(focused.counterStanceElement)} 또는 합체기로 파훼!`,
+        }),
+      );
     }
     if (focused.charging) {
-      const lockRow = el("div", { class: "fc-boss-locks" });
-      const lbl = el("span", { text: `🔒 ${focused.charging.title}:` });
-      Object.assign(lbl.style, { fontSize: "10px", fontWeight: "700", color: "rgb(253, 224, 71)" });
-      lockRow.append(lbl);
+      const lockRow = el("div", {
+        class: "fc-boss-locks",
+        children: [el("span", { class: "fc-boss-lock-title", text: `🔒 ${focused.charging.title}` })],
+      });
       for (const lk of focused.charging.locks) {
-        const pill = el("span", { class: "fc-boss-lock-chip", text: lk.broken ? "🔓" : elementBadgeIcon(lk.element) });
-        Object.assign(pill.style, {
-          background: lk.broken ? "rgba(34,197,94,0.28)" : "rgba(220,38,38,0.45)",
-          border: lk.broken ? "1px solid rgb(74, 222, 128)" : "1px solid rgb(252, 165, 165)",
-          color: lk.broken ? "rgb(134, 239, 172)" : "rgb(254, 242, 242)",
-        });
-        lockRow.append(pill);
+        lockRow.append(
+          el("span", {
+            class: "fc-boss-lock-chip",
+            text: lk.broken ? "🔓 해제" : elementBadgeIcon(lk.element),
+            ...(lk.broken ? { dataset: { broken: "true" } } : {}),
+          }),
+        );
       }
       children.push(lockRow);
     } else if (focused.groggyTurns > 0) {
-      const grog = el("div", { text: "💫 GROGGY! 받는 피해 1.6배 · 행동 둔화" });
-      Object.assign(grog.style, { fontSize: "10px", fontWeight: "700", color: "rgb(103, 232, 249)" });
-      children.push(grog);
+      children.push(
+        el("div", {
+          class: "fc-boss-status",
+          text: "💫 GROGGY! 받는 피해 1.6배 · 행동 둔화",
+          dataset: { groggy: "true" },
+        }),
+      );
     }
     bossPlate.replaceChildren(...children);
   }
 
   function renderPartyBox(): void {
+    syncHudThemeAttributes();
     renderBossPlate();
+    renderEnemyListBox();
+    renderTurnOrderBar();
     const activeIdx =
       uiPhase.kind === "rootCommand"
       || uiPhase.kind === "skillMenu"
@@ -1273,146 +1781,434 @@ export async function playFieldCommandBattle(
       || uiPhase.kind === "targetSelect"
         ? uiPhase.actorIdx
         : -1;
-    partyBox.replaceChildren(
-      ...party.map((p, idx) => {
-        const isTurn = idx === activeIdx;
-        const isReady = p.atb >= 85 && p.hp > 0;
-        const row = el("div", {
-          class: "fc-party-row",
-          dataset: {
-            testid: `fc-party-row-${p.id}`,
-            ...(isTurn ? { active: "true" } : {}),
-            ...(isReady && !isTurn ? { readySwap: "true" } : {}),
-          },
-        });
-        if (isReady && !isTurn) {
-          row.style.cursor = "pointer";
-          row.title = "클릭 또는 Tab 키로 이 동료부터 행동합니다";
-          row.addEventListener("click", (ev) => {
-            ev.stopPropagation();
-            swapReadyActor(idx);
-          });
-        }
 
-        const nm = el("span", { text: `${isTurn ? "▸" : isReady ? "★" : "·"} ${p.name}` });
-        Object.assign(nm.style, {
-          fontWeight: "700",
-          color: p.hp <= 0 ? "#64748b" : isTurn ? "#fef08a" : isReady ? "#7dd3fc" : "#f1f5f9",
-          whiteSpace: "nowrap",
-        });
+    const pLayout = config.hudPartyLayout;
+    const nodes: HTMLElement[] = [];
 
-        const hpPct = Math.max(0, Math.min(100, (p.hp / Math.max(1, p.maxHp)) * 100));
-        const hpWrap = el("div", {});
-        Object.assign(hpWrap.style, { display: "flex", flexDirection: "column", gap: "2px" });
-        const hpTxt = el("div", { text: `HP ${Math.max(0, p.hp)}/${p.maxHp}` });
-        Object.assign(hpTxt.style, {
-          fontSize: "9.5px",
-          fontFamily: "monospace",
-          fontWeight: "700",
-          color: hpPct <= 35 ? "#fca5a5" : hpPct <= 70 ? "#fde047" : "#86efac",
-          lineHeight: "1",
-        });
-        const hpTrack = el("div", {});
-        Object.assign(hpTrack.style, { height: "4px", borderRadius: "99px", background: "rgba(30,41,59,0.9)", overflow: "hidden" });
-        const hpFill = el("div", {});
-        Object.assign(hpFill.style, {
-          width: `${hpPct}%`,
-          height: "100%",
-          background: hpPct <= 35 ? "#ef4444" : hpPct <= 70 ? "#f59e0b" : "#22c55e",
-        });
-        hpTrack.append(hpFill);
-        hpWrap.append(hpTxt, hpTrack);
+    if (pLayout === "splitTube") {
+      nodes.push(
+        el("div", {
+          class: "fc-split-tube-head",
+          children: [
+            el("span"),
+            el("span", { text: "HP" }),
+            el("span"),
+            el("span", { text: "MP" }),
+            el("span"),
+          ],
+        }),
+      );
+    } else if (pLayout === "bottomTable") {
+      nodes.push(
+        el("div", {
+          class: "fc-party-table-head",
+          children: [
+            el("span", { text: "NAME" }),
+            el("span", { text: "HP" }),
+            el("span", { text: "MP" }),
+            el("span", { text: "TIME" }),
+          ],
+        }),
+      );
+    }
 
-        const mp = el("span", { text: `MP ${p.mp}` });
-        Object.assign(mp.style, {
-          fontSize: "10.5px",
-          fontFamily: "monospace",
-          color: "#93c5fd",
-          textAlign: "right",
+    for (let idx = 0; idx < party.length; idx += 1) {
+      const p = party[idx]!;
+      const isTurn = idx === activeIdx;
+      const isReady = p.atb >= 85 && p.hp > 0;
+      const isDead = p.hp <= 0;
+      const row = el("div", {
+        class: "fc-party-row",
+        dataset: {
+          testid: `fc-party-row-${p.id}`,
+          ...(isTurn ? { active: "true" } : {}),
+          ...(isReady && !isTurn ? { readySwap: "true" } : {}),
+          ...(isDead ? { dead: "true" } : {}),
+        },
+      });
+      if (isReady && !isTurn) {
+        row.title = "클릭 또는 Tab 키로 이 동료부터 행동합니다";
+        row.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          swapReadyActor(idx);
         });
+      }
 
-        const barWrap = el("div", {});
-        Object.assign(barWrap.style, {
-          height: "6px",
-          background: "rgba(15, 23, 42, 0.95)",
-          border: "1px solid rgba(148, 163, 184, 0.45)",
-          borderRadius: "999px",
-          overflow: "hidden",
-        });
-        const barFill = el("div", {});
-        const pct = Math.max(0, Math.min(100, p.atb));
-        Object.assign(barFill.style, {
-          width: `${pct}%`,
-          height: "100%",
-          background: pct >= 100
-            ? "linear-gradient(90deg, #facc15, #fef08a)"
-            : "linear-gradient(90deg, #38bdf8, #818cf8)",
-        });
-        barWrap.append(barFill);
+      const hpPct = Math.max(0, Math.min(100, (p.hp / Math.max(1, p.maxHp)) * 100));
+      const hpState = hpPct <= 30 ? "low" : hpPct <= 65 ? "mid" : "high";
+      const atbPct = Math.max(0, Math.min(100, p.atb));
 
-        row.append(nm, hpWrap, mp, barWrap);
-        return row;
-      }),
-    );
+      if (pLayout === "splitTube") {
+        const nameCell = el("span", { class: "fc-hero-name", text: p.name });
+        const hpCell = el("span", {
+          class: "fc-hp-val",
+          text: `${Math.max(0, p.hp)}`,
+          ...(hpState !== "high" ? { dataset: { state: hpState } } : {}),
+        });
+        const colonCell = el("span", { class: "fc-stat-colon", text: ":" });
+        const mpCell = el("span", { class: "fc-mp-val", text: `${p.mp}` });
+        const atbFill = el("div", {
+          class: "fc-atb-fill",
+          ...(atbPct >= 100 || isTurn ? { dataset: { full: "true" } } : {}),
+        });
+        atbFill.style.width = `${isTurn ? 100 : atbPct}%`;
+        const tubeCell = el("div", { class: "fc-capsule-tube", children: [atbFill] });
+        row.append(nameCell, hpCell, colonCell, mpCell, tubeCell);
+        nodes.push(row);
+        continue;
+      }
+
+      if (pLayout === "bottomTable") {
+        const cursorMark = isDead ? "✕" : isTurn ? "▶" : isReady ? "★" : p.defending ? "🛡" : "";
+        const nameCell = el("div", {
+          class: "fc-hero-name-row",
+          children: [
+            el("span", { class: "fc-classic-cursor", text: cursorMark }),
+            el("span", { class: "fc-hero-name", text: p.name }),
+          ],
+        });
+        const hpCell = el("div", {
+          class: "fc-stat-line",
+          children: [
+            el("span", {
+              class: "fc-hp-val",
+              text: `${Math.max(0, p.hp)} / ${p.maxHp}`,
+              ...(hpState !== "high" ? { dataset: { state: hpState } } : {}),
+            }),
+          ],
+        });
+        const mpCell = el("span", { class: "fc-mp-val", text: `${p.mp}` });
+        const atbFill = el("div", {
+          class: "fc-atb-fill",
+          ...(atbPct >= 100 ? { dataset: { full: "true" } } : {}),
+        });
+        atbFill.style.width = `${atbPct}%`;
+        const timeCell = el("div", {
+          class: "fc-mp-atb-row",
+          children: [el("div", { class: "fc-gauge-track", children: [atbFill] })],
+        });
+        row.append(nameCell, hpCell, mpCell, timeCell);
+        nodes.push(row);
+        continue;
+      }
+
+      if (pLayout === "angledStrip") {
+        const cursorMark = isDead ? "✕" : isTurn ? "▶" : isReady ? "★" : "";
+        const nameRow = el("div", {
+          class: "fc-hero-name-row",
+          children: [
+            el("span", {
+              class: "fc-cmd-label",
+              children: [
+                el("span", { class: "fc-classic-cursor", text: cursorMark }),
+                el("span", { class: "fc-hero-name", text: p.name }),
+              ],
+            }),
+            el("span", {
+              class: "fc-hp-val",
+              text: `${Math.max(0, p.hp)}`,
+              ...(hpState !== "high" ? { dataset: { state: hpState } } : {}),
+            }),
+          ],
+        });
+        const hpFill = el("div", {
+          class: "fc-hp-fill",
+          ...(hpState !== "high" ? { dataset: { state: hpState } } : {}),
+        });
+        hpFill.style.width = `${hpPct}%`;
+        const hpTrack = el("div", { class: "fc-gauge-track", children: [hpFill] });
+        const atbFill = el("div", {
+          class: "fc-atb-fill",
+          ...(atbPct >= 100 ? { dataset: { full: "true" } } : {}),
+        });
+        atbFill.style.width = `${atbPct}%`;
+        const mpAtbRow = el("div", {
+          class: "fc-mp-atb-row",
+          children: [
+            el("span", { class: "fc-mp-val", text: `MP ${p.mp}` }),
+            el("div", { class: "fc-gauge-track", children: [atbFill] }),
+          ],
+        });
+        row.append(nameRow, hpTrack, mpAtbRow);
+        nodes.push(row);
+        continue;
+      }
+
+      // portraitCards · compactPills · topBoxes
+      const faceUrl = resolveHeroFaceUrl(p);
+      const faceEl = faceUrl ? el("span", { class: "fc-hero-face" }) : null;
+      if (faceEl && faceUrl) {
+        faceEl.style.backgroundImage = `url("${faceUrl}")`;
+      }
+
+      const badgeNode = isDead
+        ? el("span", { class: "fc-hero-tag", text: "불능" })
+        : isTurn
+          ? el("span", { class: "fc-hero-tag", text: "TURN", dataset: { turn: "true" } })
+          : isReady
+            ? el("span", { class: "fc-hero-tag", text: "★합체" })
+            : p.defending
+              ? el("span", { class: "fc-hero-tag", text: "🛡방어" })
+              : null;
+
+      const nameRow = el("div", {
+        class: "fc-hero-name-row",
+        children: [
+          el("span", { class: "fc-hero-name", text: p.name }),
+          ...(badgeNode ? [badgeNode] : []),
+        ],
+      });
+
+      const statLine = el("div", {
+        class: "fc-stat-line",
+        children: [
+          el("span", { class: "fc-hp-label", text: "HP" }),
+          el("span", {
+            class: "fc-hp-val",
+            text: pLayout === "compactPills" || pLayout === "topBoxes" ? `${Math.max(0, p.hp)}` : `${Math.max(0, p.hp)}/${p.maxHp}`,
+            ...(hpState !== "high" ? { dataset: { state: hpState } } : {}),
+          }),
+        ],
+      });
+
+      const hpFill = el("div", {
+        class: "fc-hp-fill",
+        ...(hpState !== "high" ? { dataset: { state: hpState } } : {}),
+      });
+      hpFill.style.width = `${hpPct}%`;
+      const hpTrack = el("div", { class: "fc-gauge-track", children: [hpFill] });
+
+      const topRow = el("div", {
+        class: "fc-hero-top",
+        children: [
+          ...(faceEl ? [faceEl] : []),
+          el("div", { class: "fc-hero-meta", children: [nameRow, statLine, hpTrack] }),
+        ],
+      });
+
+      const atbFill = el("div", {
+        class: "fc-atb-fill",
+        ...(atbPct >= 100 ? { dataset: { full: "true" } } : {}),
+      });
+      atbFill.style.width = `${atbPct}%`;
+      const atbTrack = el("div", { class: "fc-gauge-track", children: [atbFill] });
+      const mpAtbRow = el("div", {
+        class: "fc-mp-atb-row",
+        children: [
+          el("span", { class: "fc-mp-val", text: `MP ${p.mp}` }),
+          atbTrack,
+        ],
+      });
+
+      row.append(topRow, mpAtbRow);
+      nodes.push(row);
+    }
+
+    partyBox.replaceChildren(...nodes);
   }
 
-  function rootCommandsFor(actor: PartyCombatant): Array<{ id: string; icon: string; label: string; sub: string; enabled: boolean }> {
+  interface RootCmdEntry {
+    id: string;
+    icon: string;
+    keyCap?: string;
+    label: string;
+    sub: string;
+    enabled: boolean;
+    canCycleTech?: boolean;
+  }
+
+  function rootCommandsFor(actor: PartyCombatant): RootCmdEntry[] {
     const learned = actorSkills(actor, false);
     const combos = actorSkills(actor, true);
     const usableItems = listUsableFieldBattleItems(project, session, actor.record);
     const basic = basicAttackSkill(actor, learned);
     const atkSub = basic.name === "원거리 마탄" ? "마탄+MP5" : basic.name === "견제 사격" ? "사격+MP5" : "돌격+MP5";
     const canMove = config.moveRadiusTiles > 0 && !actor.movedThisTurn;
-    return [
+    const cLayout = config.hudCommandLayout;
+
+    if (cLayout === "slotPopup") {
+      const showCombo = classicTechMode === "combo" && combos.length > 0;
+      const rows: RootCmdEntry[] = [
+        { id: "attack", icon: "⚔", label: "공격", sub: "", enabled: true },
+        {
+          id: showCombo ? "combo" : "skill",
+          icon: showCombo ? "★" : "✦",
+          label: showCombo ? "합체기" : "기술",
+          sub: combos.length > 0 ? "◄►" : "",
+          enabled: showCombo ? combos.length > 0 : learned.length > 0,
+          canCycleTech: combos.length > 0,
+        },
+        { id: "item", icon: "🧪", label: "아이템", sub: "", enabled: usableItems.length > 0 },
+      ];
+      if (config.moveRadiusTiles > 0) {
+        rows.push({
+          id: "move",
+          icon: "◈",
+          label: actor.movedThisTurn ? "이동완료" : "이동",
+          sub: "",
+          enabled: canMove,
+        });
+      }
+      return rows;
+    }
+
+    if (cLayout === "classic3Line") {
+      const showCombo = classicTechMode === "combo" && combos.length > 0;
+      const techSub = combos.length > 0
+        ? (showCombo ? `◄ ★${combos.length} ►` : `◄ 합체${combos.length} ►`)
+        : "";
+      const rows: RootCmdEntry[] = [
+        { id: "attack", icon: "⚔", label: "공격", sub: "", enabled: true },
+        {
+          id: showCombo ? "combo" : "skill",
+          icon: showCombo ? "★" : "✦",
+          label: showCombo ? "합체기" : "기술",
+          sub: techSub,
+          enabled: showCombo ? combos.length > 0 : learned.length > 0,
+          canCycleTech: combos.length > 0,
+        },
+        { id: "item", icon: "🧪", label: "아이템", sub: "", enabled: usableItems.length > 0 },
+      ];
+      if (config.moveRadiusTiles > 0) {
+        rows.push({
+          id: "move",
+          icon: "◈",
+          label: actor.movedThisTurn ? "이동완료" : "위치이동",
+          sub: "",
+          enabled: canMove,
+        });
+      }
+      return rows;
+    }
+
+    if (cLayout === "bottomIcons") {
+      const rows: RootCmdEntry[] = [
+        { id: "attack", icon: "⚔", label: "공격", sub: "", enabled: true },
+        { id: "skill", icon: "✦", label: "기술", sub: "", enabled: learned.length > 0 },
+        { id: "combo", icon: "★", label: "합체", sub: combos.length > 0 ? `${combos.length}` : "", enabled: combos.length > 0 },
+        ...(config.moveRadiusTiles > 0
+          ? [{ id: "move", icon: "◈", label: "이동", sub: "", enabled: canMove }]
+          : []),
+        { id: "item", icon: "🧪", label: "아이템", sub: "", enabled: usableItems.length > 0 },
+        { id: "defend", icon: "🛡", label: "방어", sub: "", enabled: true },
+      ];
+      return rows;
+    }
+
+    const baseList: RootCmdEntry[] = [
       { id: "attack", icon: "⚔", label: "공격", sub: atkSub, enabled: true },
-      { id: "skill", icon: "✦", label: "현장 기술", sub: `${learned.length}종`, enabled: learned.length > 0 },
-      { id: "combo", icon: "★", label: "연계 합체기", sub: combos.length > 0 ? `${combos.length}종 가능!` : "대기 중", enabled: combos.length > 0 },
+      { id: "skill", icon: "✦", label: cLayout === "actorKeys" ? "기술" : "현장 기술", sub: `${learned.length}종`, enabled: learned.length > 0 },
+      { id: "combo", icon: "★", label: cLayout === "actorKeys" ? "합체기" : "연계 합체기", sub: combos.length > 0 ? `★${combos.length}` : "대기", enabled: combos.length > 0 },
       ...(config.moveRadiusTiles > 0
-        ? [{ id: "move", icon: "◈", label: actor.movedThisTurn ? "이동 완료" : "위치 이동", sub: `${config.moveRadiusTiles}칸 반경`, enabled: canMove }]
+        ? [{ id: "move", icon: "◈", label: actor.movedThisTurn ? "이동 완료" : "위치 이동", sub: `${config.moveRadiusTiles}칸`, enabled: canMove }]
         : []),
       { id: "item", icon: "🧪", label: "아이템", sub: usableItems.length > 0 ? `${usableItems.length}종` : "없음", enabled: usableItems.length > 0 },
-      { id: "defend", icon: "⛨", label: "방어·대기", sub: "합체+22ATB", enabled: true },
-      ...(canEscape ? [{ id: "escape", icon: "🏃", label: "도주", sub: "이탈", enabled: true }] : []),
+      { id: "defend", icon: "🛡", label: cLayout === "actorKeys" ? "방어" : "방어·대기", sub: "합체+22ATB", enabled: true },
+      ...(canEscape && cLayout !== "actorKeys" ? [{ id: "escape", icon: "🏃", label: "도주", sub: "이탈", enabled: true }] : []),
     ];
+    if (cLayout === "actorKeys") {
+      baseList.forEach((item, i) => {
+        item.keyCap = String(i + 1);
+      });
+    }
+    return baseList;
   }
 
   function renderCommandBox(): void {
+    delete overlayRoot.dataset.bandMode;
     if (uiPhase.kind === "waiting" || uiPhase.kind === "busy" || uiPhase.kind === "finished") {
       cmdBox.style.display = "none";
       return;
     }
-    cmdBox.style.display = "flex";
+    const cLayout = config.hudCommandLayout;
+    const isSlotPopup = cLayout === "slotPopup";
+    const isClassic = cLayout === "classic3Line";
+    cmdBox.style.display = isSlotPopup && (uiPhase.kind === "skillMenu" || uiPhase.kind === "itemMenu") ? "grid" : "flex";
     const actor = party[uiPhase.actorIdx]!;
+    const miniFaceUrl = !isSlotPopup && !isClassic && cLayout !== "bottomIcons" ? resolveHeroFaceUrl(actor) : undefined;
+    const makeMiniFace = (): HTMLElement | null => {
+      if (!miniFaceUrl) return null;
+      const f = el("span", { class: "fc-cmd-mini-face" });
+      f.style.backgroundImage = `url("${miniFaceUrl}")`;
+      return f;
+    };
 
     if (uiPhase.kind === "moveSelect") {
-      cmdBox.style.width = "auto";
-      const row = el("div", { class: "fc-target-bar" });
-      const txt = el("span", { text: `◈ ${actor.name} 이동: 파란 칸 클릭 / 방향키+Z` });
-      txt.style.color = "rgb(125, 211, 252)";
-      txt.style.fontWeight = "600";
-      const cancelBtn = el("button", { class: "fc-action-btn", text: "취소(X)", attrs: { type: "button" } });
+      cmdBox.dataset.mode = "aim";
+      if (isSlotPopup) {
+        showTopCallout(`${actor.name} 위치 이동 — 파란 타일 선택 (취소: X)`, 0);
+        const cancelBtn = el("button", { class: "fc-action-btn", text: "이동 취소 (X)", attrs: { type: "button" } });
+        const aIdx = uiPhase.actorIdx;
+        cancelBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          uiPhase = { kind: "rootCommand", actorIdx: aIdx, cursor: 0 };
+          hideTopCallout();
+          renderCommandBox();
+        });
+        cmdBox.replaceChildren(cancelBtn);
+        return;
+      }
+      const mini = makeMiniFace();
+      const txt = el("span", {
+        class: "fc-target-title",
+        text: isClassic ? `◈ ${actor.name} 이동` : `◈ ${actor.name} 전술 이동`,
+        dataset: { move: "true" },
+      });
+      const cancelBtn = el("button", { class: "fc-action-btn", text: "취소 (X)", attrs: { type: "button" } });
       const aIdx = uiPhase.actorIdx;
       cancelBtn.addEventListener("click", (ev) => {
         ev.stopPropagation();
         uiPhase = { kind: "rootCommand", actorIdx: aIdx, cursor: 0 };
+        hideTopCallout();
         renderCommandBox();
       });
-      row.append(txt, cancelBtn);
+      const row = el("div", {
+        class: "fc-target-bar",
+        children: [
+          el("div", { class: "fc-target-head", children: [...(mini ? [mini] : []), txt] }),
+          el("div", {
+            class: "fc-target-actions",
+            children: [
+              ...(isClassic ? [] : [el("span", { class: "fc-cmd-hint", text: "파란 칸 클릭 / 방향키 + Z" })]),
+              cancelBtn,
+            ],
+          }),
+        ],
+      });
       cmdBox.replaceChildren(row);
       return;
     }
 
     if (uiPhase.kind === "targetSelect") {
-      cmdBox.style.width = "auto";
+      cmdBox.dataset.mode = "aim";
       const choices = buildAimChoices();
       const chosen = choices[uiPhase.targetIdx] ?? choices[0];
-      const row = el("div", { class: "fc-target-bar" });
-      const hint = choices.length > 1 ? " [←→ 전환]" : "";
-      const txt = el("span", { text: `🎯 ${uiPhase.skill.name} → ${chosen?.label ?? ""}${hint}` });
-      txt.style.color = "rgb(254, 240, 138)";
-      txt.style.fontWeight = "700";
-      const fireBtn = el("button", { class: "fc-action-btn", text: "발동(Z)", attrs: { type: "button" }, dataset: { primary: "true" } });
-      const cancelBtn = el("button", { class: "fc-action-btn", text: "취소(X)", attrs: { type: "button" } });
+      const shortSkill = uiPhase.skill.name.replace(/^합체기:\s*/, "");
+      if (isSlotPopup) {
+        const foeHpNote = chosen ? `${Math.max(0, chosen.foe.hp)}/${chosen.foe.maxHp}` : "";
+        const bannerLead = uiPhase.skill.id === "__fc_basic_attack"
+          ? `${chosen?.label ?? ""}  ${foeHpNote}`
+          : `${shortSkill} ▸ ${chosen?.label ?? ""}  (${foeHpNote})`;
+        showTopCallout(bannerLead.trim(), 0);
+        const snapPhase = uiPhase;
+        const cancelBtn = el("button", { class: "fc-action-btn", text: "조준 취소 (X)", attrs: { type: "button" } });
+        cancelBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          uiPhase = { kind: "rootCommand", actorIdx: snapPhase.actorIdx, cursor: 0 };
+          hideTopCallout();
+          renderEnemyListBox();
+          renderCommandBox();
+        });
+        cmdBox.replaceChildren(cancelBtn);
+        return;
+      }
+      const mini = makeMiniFace();
+      const txt = el("span", {
+        class: "fc-target-title",
+        text: isClassic ? `▸ ${chosen?.label ?? ""}` : `🎯 ${shortSkill} ▸ ${chosen?.label ?? ""}`,
+      });
+      const fireBtn = el("button", { class: "fc-action-btn", text: isClassic ? "발동" : "발동 (Z)", attrs: { type: "button" }, dataset: { primary: "true" } });
+      const cancelBtn = el("button", { class: "fc-action-btn", text: isClassic ? "취소" : "취소 (X)", attrs: { type: "button" } });
       const snapPhase = uiPhase;
       fireBtn.addEventListener("click", (ev) => {
         ev.stopPropagation();
@@ -1421,31 +2217,154 @@ export async function playFieldCommandBattle(
       cancelBtn.addEventListener("click", (ev) => {
         ev.stopPropagation();
         uiPhase = { kind: "rootCommand", actorIdx: snapPhase.actorIdx, cursor: 0 };
+        hideTopCallout();
+        renderEnemyListBox();
         renderCommandBox();
       });
-      row.append(txt, fireBtn, cancelBtn);
+      const row = el("div", {
+        class: "fc-target-bar",
+        children: [
+          ...(isClassic
+            ? [el("div", { class: "fc-cmd-header", children: [el("span", { text: shortSkill })] })]
+            : []),
+          el("div", { class: "fc-target-head", children: [...(mini ? [mini] : []), txt] }),
+          el("div", {
+            class: "fc-target-actions",
+            children: [
+              ...(isClassic
+                ? []
+                : [el("span", { class: "fc-cmd-hint", text: choices.length > 1 ? "← → 표적 전환" : "Z 즉시 발동" })]),
+              el("div", { class: "fc-cmd-header-lead", children: [fireBtn, cancelBtn] }),
+            ],
+          }),
+        ],
+      });
       cmdBox.replaceChildren(row);
       return;
     }
 
-    cmdBox.style.width = "224px";
     const readyAllyCount = party.filter((p) => p.hp > 0 && p.atb >= 85).length;
-    const header = el("div", { class: "fc-cmd-header" });
-    header.append(
-      el("span", { text: `▸ ${actor.name} 커맨드` }),
-      el("span", {
-        text: readyAllyCount > 1 ? "Tab교대 · Z" : "↑↓ · Z",
-        attrs: { style: "font-size:10px;color:rgb(148,163,184);font-weight:500;" },
-      }),
-    );
+
+    if (uiPhase.kind === "rootCommand" && isSlotPopup) {
+      delete cmdBox.dataset.mode;
+      if (bannerHideTimer === undefined) hideTopCallout();
+      const focusedIdx = uiPhase.actorIdx;
+      const focusedCursor = uiPhase.cursor;
+      const readySlots = party
+        .map((m, idx) => (m.hp > 0 && (idx === focusedIdx || m.atb >= 85) ? idx : -1))
+        .filter((idx) => idx >= 0);
+
+      const slotCards = readySlots.map((slotIdx) => {
+        const slotActor = party[slotIdx]!;
+        const isFocused = slotIdx === focusedIdx;
+        const cmds = rootCommandsFor(slotActor);
+        const phaseCursor = isFocused ? Math.min(focusedCursor, Math.max(0, cmds.length - 1)) : -1;
+
+        const card = el("div", {
+          class: "fc-slot-popup-card",
+          dataset: {
+            testid: `fc-slot-popup-${slotIdx}`,
+            slot: String(Math.min(2, slotIdx)),
+            ...(isFocused ? { focused: "true" } : {}),
+          },
+          children: cmds.map((c, rIdx) => {
+            const active = isFocused && rIdx === phaseCursor;
+            const btn = el("button", {
+              class: "fc-cmd-btn",
+              attrs: { type: "button" },
+              ...(active ? { dataset: { active: "true" } } : {}),
+            });
+            if (!c.enabled) btn.disabled = true;
+            const left = el("span", {
+              class: "fc-cmd-label",
+              children: [
+                makePixelHandEl(active),
+                el("span", { text: c.label }),
+              ],
+            });
+            const right = c.sub && isFocused
+              ? el("span", {
+                  class: "fc-cmd-sub",
+                  text: c.sub,
+                  ...(c.id === "combo" && c.enabled ? { dataset: { combo: "true" } } : {}),
+                })
+              : null;
+            if (right && c.canCycleTech) {
+              right.title = "클릭 또는 ◀ ▶ 키로 단독 기술 / 합체기 전환";
+              right.addEventListener("click", (ev) => {
+                ev.stopPropagation();
+                classicTechMode = classicTechMode === "solo" ? "combo" : "solo";
+                uiPhase = { kind: "rootCommand", actorIdx: slotIdx, cursor: rIdx };
+                renderCommandBox();
+              });
+            }
+            btn.append(left, ...(right ? [right] : []));
+            btn.addEventListener("mouseenter", () => {
+              if (isFocused && uiPhase.kind === "rootCommand" && uiPhase.cursor !== rIdx) {
+                uiPhase = { ...uiPhase, cursor: rIdx };
+                renderCommandBox();
+              }
+            });
+            btn.addEventListener("click", (ev) => {
+              ev.stopPropagation();
+              if (!isFocused) {
+                swapReadyActor(slotIdx);
+                uiPhase = { kind: "rootCommand", actorIdx: slotIdx, cursor: rIdx };
+                renderCommandBox();
+                return;
+              }
+              if (!c.enabled) return;
+              uiPhase = { kind: "rootCommand", actorIdx: slotIdx, cursor: rIdx };
+              triggerRootCommand(slotIdx, c.id);
+            });
+            return btn;
+          }),
+        });
+        return card;
+      });
+
+      cmdBox.replaceChildren(...slotCards);
+      return;
+    }
 
     if (uiPhase.kind === "rootCommand") {
-      const cmds = rootCommandsFor(actor);
-      const phaseCursor = uiPhase.cursor;
+      delete cmdBox.dataset.mode;
+      if (bannerHideTimer === undefined) hideTopCallout();
+      const mini = makeMiniFace();
       const actorIdx = uiPhase.actorIdx;
-      cmdBox.replaceChildren(
-        header,
-        ...cmds.map((c, idx) => {
+      const hintNodes: HTMLElement[] = [];
+      if (readyAllyCount > 1) {
+        hintNodes.push(el("span", { class: "fc-cmd-hint", text: isClassic ? "Tab" : "Tab 교대" }));
+      } else if (!isClassic && cLayout !== "bottomIcons") {
+        hintNodes.push(el("span", { class: "fc-cmd-hint", text: cLayout === "actorKeys" ? "1~5 · Z" : "↑↓ · Z" }));
+      }
+      if (isClassic && canEscape) {
+        const escBtn = el("button", { class: "fc-escape-chip", text: "도주", attrs: { type: "button", title: "전장 이탈" } });
+        escBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          triggerRootCommand(actorIdx, "escape");
+        });
+        hintNodes.push(escBtn);
+      }
+      const header = el("div", {
+        class: "fc-cmd-header",
+        children: [
+          el("div", {
+            class: "fc-cmd-header-lead",
+            children: [
+              ...(mini ? [mini] : []),
+              el("span", { text: isClassic || cLayout === "bottomIcons" ? `▶ ${actor.name}` : `${actor.name}의 차례` }),
+            ],
+          }),
+          ...(hintNodes.length > 0 ? [el("div", { class: "fc-cmd-header-lead", children: hintNodes })] : []),
+        ],
+      });
+
+      const cmds = rootCommandsFor(actor);
+      const phaseCursor = Math.min(uiPhase.cursor, Math.max(0, cmds.length - 1));
+      const listEl = el("div", {
+        class: "fc-cmd-list",
+        children: cmds.map((c, idx) => {
           const active = idx === phaseCursor;
           const btn = el("button", {
             class: "fc-cmd-btn",
@@ -1453,14 +2372,40 @@ export async function playFieldCommandBattle(
             ...(active ? { dataset: { active: "true" } } : {}),
           });
           if (!c.enabled) btn.disabled = true;
-          const left = el("span", { text: `${c.icon} ${c.label}` });
-          left.style.fontWeight = active ? "700" : "600";
-          const right = el("span", { text: c.sub });
-          Object.assign(right.style, {
-            fontSize: "10px",
-            color: !c.enabled ? "rgb(100,116,139)" : c.id === "combo" && c.enabled ? "rgb(253,224,71)" : "rgb(148,163,184)",
+          const left = el("span", {
+            class: "fc-cmd-label",
+            children: [
+              ...(c.keyCap
+                ? [el("span", { class: "fc-cmd-keycap", text: c.keyCap })]
+                : cLayout === "bottomIcons"
+                  ? []
+                  : [el("span", { class: "fc-cmd-cursor", text: active ? "▶" : "" })]),
+              el("span", { text: isClassic ? c.label : `${c.icon} ${c.label}` }),
+            ],
           });
-          btn.append(left, right);
+          const right = c.sub
+            ? el("span", {
+                class: "fc-cmd-sub",
+                text: c.sub,
+                ...(c.id === "combo" && c.enabled ? { dataset: { combo: "true" } } : {}),
+              })
+            : null;
+          if (right && c.canCycleTech) {
+            right.title = "클릭 또는 ◀ ▶ 키로 일반 기술 / 합체기 전환";
+            right.addEventListener("click", (ev) => {
+              ev.stopPropagation();
+              classicTechMode = classicTechMode === "solo" ? "combo" : "solo";
+              uiPhase = { kind: "rootCommand", actorIdx, cursor: idx };
+              renderCommandBox();
+            });
+          }
+          btn.append(left, ...(right ? [right] : []));
+          btn.addEventListener("mouseenter", () => {
+            if (uiPhase.kind === "rootCommand" && uiPhase.cursor !== idx) {
+              uiPhase = { ...uiPhase, cursor: idx };
+              renderCommandBox();
+            }
+          });
           btn.addEventListener("click", (ev) => {
             ev.stopPropagation();
             if (!c.enabled) return;
@@ -1469,26 +2414,103 @@ export async function playFieldCommandBattle(
           });
           return btn;
         }),
-      );
+      });
+      cmdBox.replaceChildren(header, listEl);
       return;
     }
 
     if (uiPhase.kind === "itemMenu") {
+      cmdBox.dataset.mode = "sub";
       const { items, cursor, actorIdx } = uiPhase;
-      const subHead = el("div", { class: "fc-cmd-header" });
+      const curItem = items[cursor]?.item;
+      if (curItem) showTopCallout(`${curItem.name} — ${curItem.description || "전투 소모품 사용"}`, 0);
+
+      if (isSlotPopup) {
+        overlayRoot.dataset.bandMode = "sub";
+        const backBtn = el("button", { class: "fc-escape-chip", text: "✕ 닫기", attrs: { type: "button" } });
+        backBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          uiPhase = { kind: "rootCommand", actorIdx, cursor: 2 };
+          hideTopCallout();
+          renderCommandBox();
+        });
+        const leftPane = el("div", {
+          class: "fc-sub-split-left",
+          children: [
+            el("div", {
+              class: "fc-sub-split-head",
+              children: [
+                el("button", { class: "fc-sub-cycle-btn", text: "◄ 소모 아이템 ►", attrs: { type: "button", disabled: "true" } }),
+                backBtn,
+              ],
+            }),
+            el("div", {
+              class: "fc-cmd-list",
+              children: items.map((entry, idx) => {
+                const active = idx === cursor;
+                const btn = el("button", {
+                  class: "fc-cmd-btn",
+                  attrs: { type: "button" },
+                  ...(active ? { dataset: { active: "true" } } : {}),
+                });
+                btn.append(
+                  el("span", {
+                    class: "fc-cmd-label",
+                    children: [makePixelHandEl(active), el("span", { text: entry.item.name })],
+                  }),
+                  el("span", { class: "fc-cmd-sub", text: `:${entry.count}` }),
+                );
+                btn.addEventListener("mouseenter", () => {
+                  if (uiPhase.kind === "itemMenu" && uiPhase.cursor !== idx) {
+                    uiPhase = { ...uiPhase, cursor: idx };
+                    renderCommandBox();
+                  }
+                });
+                btn.addEventListener("click", (ev) => {
+                  ev.stopPropagation();
+                  void executeFieldItemUse(actorIdx, entry.item);
+                });
+                if (active) queueMicrotask(() => btn.scrollIntoView({ block: "nearest" }));
+                return btn;
+              }),
+            }),
+          ],
+        });
+        const rightPane = el("div", {
+          class: "fc-sub-split-right",
+          children: [
+            el("div", { class: "fc-sub-mp-head", text: "HP : MP" }),
+            ...party.map((m, mIdx) =>
+              el("div", {
+                class: "fc-sub-mp-row",
+                ...(mIdx === actorIdx ? { dataset: { cast: "true" } } : {}),
+                children: [
+                  el("span", { text: m.name }),
+                  el("span", { text: `${Math.max(0, m.hp)} : ${m.mp}` }),
+                ],
+              }),
+            ),
+          ],
+        });
+        cmdBox.replaceChildren(leftPane, rightPane);
+        return;
+      }
+
       const backBtn = el("button", { class: "fc-action-btn", text: "← 뒤로", attrs: { type: "button" } });
       backBtn.addEventListener("click", (ev) => {
         ev.stopPropagation();
         uiPhase = { kind: "rootCommand", actorIdx, cursor: 0 };
+        hideTopCallout();
         renderCommandBox();
       });
-      subHead.append(el("span", { text: "🧪 전술 아이템" }), backBtn);
-      const curItem = items[cursor]?.item;
-      if (curItem) topBanner.textContent = `${curItem.name} · ${curItem.description || "전투 소모품 사용"}`;
+      const subHead = el("div", {
+        class: "fc-cmd-header",
+        children: [el("span", { text: isClassic ? "아이템" : "🧪 전술 아이템" }), backBtn],
+      });
 
-      cmdBox.replaceChildren(
-        subHead,
-        ...items.map((entry, idx) => {
+      const listEl = el("div", {
+        class: "fc-cmd-list",
+        children: items.map((entry, idx) => {
           const active = idx === cursor;
           const btn = el("button", {
             class: "fc-cmd-btn",
@@ -1496,8 +2518,14 @@ export async function playFieldCommandBattle(
             ...(active ? { dataset: { active: "true" } } : {}),
           });
           btn.append(
-            el("span", { text: entry.item.name }),
-            el("span", { text: `×${entry.count}`, attrs: { style: "font-size:10px;font-family:monospace;color:rgb(147,197,253);" } }),
+            el("span", {
+              class: "fc-cmd-label",
+              children: [
+                el("span", { class: "fc-cmd-cursor", text: active ? "▶" : "" }),
+                el("span", { text: entry.item.name }),
+              ],
+            }),
+            el("span", { class: "fc-cmd-sub", text: `×${entry.count}` }),
           );
           btn.addEventListener("mouseenter", () => {
             if (uiPhase.kind === "itemMenu" && uiPhase.cursor !== idx) {
@@ -1511,50 +2539,180 @@ export async function playFieldCommandBattle(
           });
           return btn;
         }),
-      );
+      });
+      cmdBox.replaceChildren(subHead, listEl);
       return;
     }
 
     if (uiPhase.kind === "skillMenu") {
+      cmdBox.dataset.mode = "sub";
       const { skills, cursor, actorIdx, isCombo } = uiPhase;
-      const subHead = el("div", {});
-      Object.assign(subHead.style, {
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        fontSize: "11px",
-        fontWeight: "700",
-        color: isCombo ? "#fde047" : "#7dd3fc",
-        borderBottom: "1px solid rgba(148,163,184,0.25)",
-        padding: "0 4px 4px 4px",
-      });
-      const backBtn = el("button", { text: "← 뒤로", attrs: { type: "button" } });
-      Object.assign(backBtn.style, {
-        fontSize: "10px",
-        padding: "1px 6px",
-        borderRadius: "4px",
-        border: "1px solid rgba(148,163,184,0.35)",
-        background: "rgba(30,41,59,0.7)",
-        color: "#cbd5e1",
-        cursor: "pointer",
-      });
+      const soloList = actorSkills(actor, false);
+      const comboList = actorSkills(actor, true);
+      const curSk = skills[cursor] ?? skills[0];
+      if (curSk) {
+        const cleanName = curSk.name.replace(/^합체기:\s*/, "");
+        showTopCallout(isSlotPopup ? `${cleanName} — ${curSk.description}` : `❖ ${cleanName} — ${curSk.description}`, 0);
+      }
+
+      if (isSlotPopup) {
+        overlayRoot.dataset.bandMode = "sub";
+        const canToggleType = isCombo ? soloList.length > 0 : comboList.length > 0;
+        const cycleLabel = isCombo
+          ? (curSk && (curSk.comboActorIds?.length ?? 0) >= 3 ? "◄ 3인 합체 기술 ►" : "◄ 2인 합체 기술 ►")
+          : (comboList.length > 0 ? "◄ 단독 기술 ►" : "단독 기술");
+        const cycleBtn = el("button", {
+          class: "fc-sub-cycle-btn",
+          text: cycleLabel,
+          attrs: { type: "button", title: canToggleType ? "클릭 또는 ◀ ▶ 키로 단독 기술 / 합체 기술 전환" : "단독 기술 목록" },
+        });
+        if (!canToggleType) cycleBtn.disabled = true;
+        cycleBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          const altList = isCombo ? soloList : comboList;
+          if (altList.length > 0) {
+            classicTechMode = isCombo ? "solo" : "combo";
+            uiPhase = { kind: "skillMenu", actorIdx, skills: altList, cursor: 0, isCombo: !isCombo };
+            renderCommandBox();
+          }
+        });
+
+        const backBtn = el("button", { class: "fc-escape-chip", text: "✕ 닫기", attrs: { type: "button" } });
+        backBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          uiPhase = { kind: "rootCommand", actorIdx, cursor: 1 };
+          hideTopCallout();
+          renderCommandBox();
+        });
+
+        const leftPane = el("div", {
+          class: "fc-sub-split-left",
+          children: [
+            el("div", { class: "fc-sub-split-head", children: [cycleBtn, backBtn] }),
+            el("div", {
+              class: "fc-cmd-list",
+              children: skills.map((sk, idx) => {
+                const participants = (sk.comboActorIds?.length ?? 0) >= 2
+                  ? party.filter((m) => sk.comboActorIds!.includes(m.id))
+                  : [actor];
+                const enoughMp = participants.every((m) => m.hp > 0 && m.mp >= sk.mpCost.flat);
+                const active = idx === cursor;
+                const btn = el("button", {
+                  class: "fc-cmd-btn",
+                  attrs: { type: "button" },
+                  ...(active ? { dataset: { active: "true" } } : {}),
+                });
+                if (!enoughMp) btn.disabled = true;
+                btn.append(
+                  el("span", {
+                    class: "fc-cmd-label",
+                    children: [makePixelHandEl(active), el("span", { text: sk.name.replace(/^합체기:\s*/, "") })],
+                  }),
+                );
+                btn.addEventListener("mouseenter", () => {
+                  if (uiPhase.kind === "skillMenu" && uiPhase.cursor !== idx) {
+                    uiPhase = { ...uiPhase, cursor: idx };
+                    renderCommandBox();
+                  }
+                });
+                btn.addEventListener("click", (ev) => {
+                  ev.stopPropagation();
+                  if (!enoughMp) return;
+                  openTargetSelect(actorIdx, sk);
+                });
+                if (active) queueMicrotask(() => btn.scrollIntoView({ block: "nearest" }));
+                return btn;
+              }),
+            }),
+          ],
+        });
+
+        const rightPane = el("div", {
+          class: "fc-sub-split-right",
+          children: [
+            el("div", { class: "fc-sub-mp-head", text: "MP" }),
+            ...party.map((m, mIdx) => {
+              const participates = curSk
+                ? ((curSk.comboActorIds?.length ?? 0) >= 2 ? curSk.comboActorIds!.includes(m.id) : mIdx === actorIdx)
+                : false;
+              const cost = curSk?.mpCost.flat ?? 0;
+              const shortMp = participates && m.mp < cost;
+              return el("div", {
+                class: "fc-sub-mp-row",
+                dataset: {
+                  ...(participates ? { cast: "true" } : {}),
+                  ...(shortMp ? { short: "true" } : {}),
+                },
+                children: [
+                  el("span", { text: `${m.mp}` }),
+                  el("span", { text: "-" }),
+                  el("span", { text: participates ? `${cost}` : "\u00a0" }),
+                ],
+              });
+            }),
+          ],
+        });
+
+        cmdBox.replaceChildren(leftPane, rightPane);
+        return;
+      }
+
+      const backBtn = el("button", { class: "fc-action-btn", text: "← 뒤로", attrs: { type: "button" } });
       backBtn.addEventListener("click", (ev) => {
         ev.stopPropagation();
-        uiPhase = { kind: "rootCommand", actorIdx, cursor: isCombo ? 2 : 1 };
+        uiPhase = { kind: "rootCommand", actorIdx, cursor: isCombo && !isClassic ? 2 : 1 };
+        hideTopCallout();
         renderCommandBox();
       });
-      subHead.append(el("span", { text: isCombo ? "★ 연계 합체기" : "✦ 현장 기술" }), backBtn);
 
-      const curSk = skills[cursor] ?? skills[0];
-      if (curSk) topBanner.textContent = `${curSk.name} · ${curSk.description}`;
+      const soloTab = el("button", {
+        class: "fc-cmd-mode-tab",
+        text: "✦ 기술",
+        attrs: { type: "button" },
+        ...(!isCombo ? { dataset: { active: "true" } } : {}),
+      });
+      if (soloList.length === 0) soloTab.disabled = true;
+      soloTab.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        if (isCombo && soloList.length > 0) {
+          classicTechMode = "solo";
+          uiPhase = { kind: "skillMenu", actorIdx, skills: soloList, cursor: 0, isCombo: false };
+          renderCommandBox();
+        }
+      });
 
-      cmdBox.replaceChildren(
-        subHead,
-        ...skills.map((sk, idx) => {
+      const comboTab = el("button", {
+        class: "fc-cmd-mode-tab",
+        text: comboList.length > 0 ? `★ 합체기(${comboList.length})` : "★ 합체기",
+        attrs: { type: "button" },
+        ...(isCombo ? { dataset: { active: "true" } } : {}),
+      });
+      if (comboList.length === 0) comboTab.disabled = true;
+      comboTab.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        if (!isCombo && comboList.length > 0) {
+          classicTechMode = "combo";
+          uiPhase = { kind: "skillMenu", actorIdx, skills: comboList, cursor: 0, isCombo: true };
+          renderCommandBox();
+        }
+      });
+
+      const subHead = el("div", {
+        class: "fc-cmd-header",
+        children: [
+          el("div", { class: "fc-cmd-mode-tabs", children: [soloTab, comboTab] }),
+          backBtn,
+        ],
+      });
+
+      const listEl = el("div", {
+        class: "fc-cmd-list",
+        children: skills.map((sk, idx) => {
           const prof = resolveFieldSkillProfile(sk);
           const shapeTag = sk.effect.kind === "healing" ? "치유"
-            : prof.comboZone === "triangle" ? "삼각"
-            : prof.comboZone === "betweenLine" ? "교차선"
+            : prof.comboZone === "triangle" ? "3인 삼각"
+            : prof.comboZone === "betweenLine" ? "2인 교차"
+            : prof.comboZone === "cross" ? "2인 십자"
             : prof.displace === "pullCenter" ? "몰이"
             : prof.displace === "knockback" ? "넉백"
             : prof.moveUser === "leapAdjacent" ? "도약"
@@ -1562,26 +2720,25 @@ export async function playFieldCommandBattle(
             : prof.shape === "targetCircle" ? "원형" : "단일";
           const enoughMp = actor.mp >= sk.mpCost.flat;
           const active = idx === cursor;
-          const btn = el("button", { attrs: { type: "button" } });
-          Object.assign(btn.style, {
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: "6px",
-            padding: "5px 7px",
-            fontSize: "11.5px",
-            borderRadius: "6px",
-            border: active ? "1px solid rgba(147, 197, 253, 0.55)" : "1px solid transparent",
-            cursor: enoughMp ? "pointer" : "not-allowed",
-            background: active ? "rgba(59, 130, 246, 0.34)" : "transparent",
-            color: !enoughMp ? "#475569" : active ? "#fef08a" : "#e2e8f0",
-            fontFamily: "inherit",
+          const btn = el("button", {
+            class: "fc-cmd-btn",
+            attrs: { type: "button" },
+            ...(active ? { dataset: { active: "true" } } : {}),
           });
-          const nm = el("span", { text: sk.name });
-          nm.style.fontWeight = active ? "700" : "500";
-          const meta = el("span", { text: `${shapeTag} · ${sk.mpCost.flat}` });
-          Object.assign(meta.style, { fontSize: "10px", fontFamily: "monospace", color: enoughMp ? "#93c5fd" : "#475569" });
-          btn.append(nm, meta);
+          if (!enoughMp) btn.disabled = true;
+          const left = el("span", {
+            class: "fc-cmd-label",
+            children: [
+              el("span", { class: "fc-cmd-cursor", text: active ? "▶" : "" }),
+              el("span", { text: sk.name.replace(/^합체기:\s*/, "") }),
+            ],
+          });
+          const meta = el("span", {
+            class: "fc-cmd-sub",
+            text: isClassic || cLayout === "classic2Col" ? `${sk.mpCost.flat} MP` : `${shapeTag} · MP ${sk.mpCost.flat}`,
+            ...(isCombo ? { dataset: { combo: "true" } } : {}),
+          });
+          btn.append(left, meta);
           btn.addEventListener("mouseenter", () => {
             if (uiPhase.kind === "skillMenu" && uiPhase.cursor !== idx) {
               uiPhase = { ...uiPhase, cursor: idx };
@@ -1595,7 +2752,9 @@ export async function playFieldCommandBattle(
           });
           return btn;
         }),
-      );
+      });
+
+      cmdBox.replaceChildren(subHead, listEl);
     }
   }
 
@@ -1618,7 +2777,7 @@ export async function playFieldCommandBattle(
       flashSpriteTint(mate.sprite, 0x86efac, 200);
       pushPopup(mate.x, mate.y - 0.8, `💚 +${healBase} HP`, "#86efac");
     }
-    topBanner.textContent = `✦ ${actor.name} 『${skill.name}』 발동! 전원 HP +${healBase} 회복!`;
+    showTopCallout(`✦ ${actor.name} 『${skill.name}』 발동! 전원 HP +${healBase}`, 1600);
     await new Promise<void>((res) => window.setTimeout(res, 380));
     uiPhase = { kind: "waiting" };
     renderPartyBox();
@@ -1632,7 +2791,12 @@ export async function playFieldCommandBattle(
     }
     const prof = resolveFieldSkillProfile(skill);
     uiPhase = { kind: "targetSelect", actorIdx, skill, profile: prof, targetIdx: 0 };
-    topBanner.textContent = `${skill.name} ▶ ${skill.description || "조준 대상을 선택하세요"}`;
+    if (skill.id === "__fc_basic_attack") {
+      hideTopCallout();
+    } else {
+      showTopCallout(`❖ ${skill.name.replace(/^합체기:\s*/, "")} — ${skill.description || "조준 대상을 선택하세요"}`, 0);
+    }
+    renderEnemyListBox();
     renderCommandBox();
   }
 
@@ -1690,7 +2854,7 @@ export async function playFieldCommandBattle(
       flashSpriteTint(tgt.sprite, 0x86efac, 200);
     }
 
-    topBanner.textContent = `🧪 ${actor.name} 『${item.name}』 사용 완료!`;
+    showTopCallout(`🧪 ${actor.name} 『${item.name}』 사용`, 1500);
     await new Promise<void>((res) => window.setTimeout(res, 380));
     uiPhase = { kind: "waiting" };
     renderPartyBox();
@@ -1723,7 +2887,7 @@ export async function playFieldCommandBattle(
       const occ = occupiedBattleTiles(actor);
       const tiles = computeReachableMoveTiles(grid, { x: actor.x, y: actor.y }, config.moveRadiusTiles, occ);
       uiPhase = { kind: "moveSelect", actorIdx, tiles, cursorTile: { x: actor.x, y: actor.y } };
-      topBanner.textContent = `${actor.name} 위치 이동 ▶ 일직선 각도·백어택 확보 및 장판 회피!`;
+      showTopCallout(`◈ ${actor.name} 위치 이동 — 파란 반경 내 각도·엄폐 위치 선택`, 0);
       renderCommandBox();
     } else if (cmdId === "defend") {
       actor.defending = true;
@@ -1740,7 +2904,7 @@ export async function playFieldCommandBattle(
       renderCommandBox();
     } else if (cmdId === "escape" && canEscape) {
       playBattleSample("easyrpg-sound-wind8", 0.28);
-      topBanner.textContent = `🏃 ${actor.name} 파티가 전장에서 안전하게 이탈했습니다!`;
+      showTopCallout(`🏃 ${actor.name} 파티가 전장에서 이탈했습니다`, 0);
       uiPhase = { kind: "finished", result: "escape" };
       renderCommandBox();
       window.setTimeout(() => finishBattleRef?.("escape"), 480);
@@ -1761,7 +2925,7 @@ export async function playFieldCommandBattle(
     actor.sprite.setDepth(characterSpriteDepth(actor.y));
     collectNearbyManaOrbs(actor);
     uiPhase = { kind: "rootCommand", actorIdx, cursor: 0 };
-    topBanner.textContent = `${actor.name} 위치 선점 완료! 백어택·동료 협공·폭뢰석 연쇄 각도를 확인하세요.`;
+    showTopCallout(`◈ ${actor.name} 위치 선점 완료`, 1200);
     renderPartyBox();
     renderCommandBox();
   }
@@ -1911,7 +3075,7 @@ export async function playFieldCommandBattle(
     if (outcome.blockedAtTile && outcome.hitIds.length === 0) {
       playBattleSample("easyrpg-sound-wall1", 0.28);
       pushPopup(outcome.blockedAtTile.x, outcome.blockedAtTile.y, "기둥 차폐됨!", "#ffb86c");
-      topBanner.textContent = "사선이 기둥에 막혔습니다! 옆으로 이동해 각도를 확보하세요.";
+      showTopCallout("사선이 기둥에 막혔습니다 — 옆으로 이동해 각도를 확보하세요", 1900);
       return;
     }
 
@@ -1957,9 +3121,14 @@ export async function playFieldCommandBattle(
     }
 
     const cleanSkillTitle = skill.name.replace(/^합체기:\s*/, "");
-    topBanner.textContent = partners.length > 0
-      ? `★ 합체기 『${cleanSkillTitle}』! 임팩트 순간 [Z/클릭] 저스트 히트!`
-      : `${actor.name} 『${skill.name}』! 수축 링 타이밍에 [Z/클릭]!`;
+    showTopCallout(
+      partners.length > 0
+        ? `★ ${partners.length + 1}인 합체기 『${cleanSkillTitle}』`
+        : skill.id === "__fc_basic_attack"
+          ? `⚔ ${actor.name} · ${skill.name}`
+          : `✦ ${actor.name} 『${cleanSkillTitle}』`,
+      1650,
+    );
 
     const aimWorld = chosenAim.aimPt;
     let restoreTwinCrossPositions: (() => Promise<void>) | undefined;
@@ -2352,8 +3521,31 @@ export async function playFieldCommandBattle(
     renderCommandBox();
   }
 
-  async function executeEnemyTurn(foe: EnemyCombatant): Promise<void> {
+  async function executeEnemyTurn(
+    foe: EnemyCombatant,
+    resumeRoot?: { readonly actorIdx: number; readonly cursor: number },
+  ): Promise<void> {
     if (foe.hp <= 0) return;
+    const finishEnemyTurn = (): void => {
+      if (resumeRoot && livingEnemies().length > 0) {
+        const readyHero = party[resumeRoot.actorIdx];
+        if (readyHero && readyHero.hp > 0 && readyHero.atb >= 100) {
+          const maxCur = Math.max(0, rootCommandsFor(readyHero).length - 1);
+          uiPhase = {
+            kind: "rootCommand",
+            actorIdx: resumeRoot.actorIdx,
+            cursor: Math.min(resumeRoot.cursor, maxCur),
+          };
+          renderPartyBox();
+          renderCommandBox();
+          return;
+        }
+      }
+      uiPhase = { kind: "waiting" };
+      renderPartyBox();
+      renderCommandBox();
+    };
+
     uiPhase = { kind: "busy" };
     renderCommandBox();
 
@@ -2363,12 +3555,15 @@ export async function playFieldCommandBattle(
       pushPopup(foe.x, foe.y - 1, foe.groggyTurns === 0 ? "그로기 회복!" : "💫 그로기 행동불능!", "#a5d6ff");
       if (foe.groggyTurns === 0) setEnemyPose(foe, "idle_a");
       await new Promise<void>((res) => window.setTimeout(res, 280));
-      uiPhase = { kind: "waiting" };
+      finishEnemyTurn();
       return;
     }
 
     const aliveParty = party.filter((p) => p.hp > 0);
-    if (aliveParty.length === 0) return;
+    if (aliveParty.length === 0) {
+      finishEnemyTurn();
+      return;
+    }
     const target = aliveParty.find((p) => p.id === foe.intentTargetId) ?? aliveParty[Math.floor(Math.random() * aliveParty.length)]!;
     foe.intentTargetId = undefined;
 
@@ -2409,7 +3604,10 @@ export async function playFieldCommandBattle(
       foe.charging = undefined;
       foe.atb = 0;
       setEnemyPose(foe, "attack");
-      topBanner.textContent = `💥 ${foe.name} 필살 『${ch.title}』 발동! [Z/클릭] 저스트 패링!`;
+      showTopCallout(
+        config.hudQteRing ? `💥 ${foe.name} 『${ch.title}』! [Z/클릭] 저스트 패링` : `💥 ${foe.name} 『${ch.title}』!`,
+        1550,
+      );
       const parried = await runTimingWindow("parry", target.x, target.y, 410);
       playBattleSample("easyrpg-sound-fire1", 0.36);
       void scene.shakeScreen({ intensity: 7, durationMs: 280 });
@@ -2437,8 +3635,7 @@ export async function playFieldCommandBattle(
       }
       await new Promise<void>((res) => window.setTimeout(res, 420));
       setEnemyPose(foe, "idle_a");
-      uiPhase = { kind: "waiting" };
-      renderPartyBox();
+      finishEnemyTurn();
       return;
     }
 
@@ -2465,11 +3662,11 @@ export async function playFieldCommandBattle(
       foe.atb = 54;
       setEnemyPose(foe, "charge");
       playBattleSample("easyrpg-sound-flash1", 0.26);
-      topBanner.textContent = `⚠ ${foe.name} 『${chargeTitle}』 차징! 약점 자물쇠(🔒)를 깨거나 장판 밖으로 이동하세요!`;
+      showTopCallout(`⚠ ${foe.name} 『${chargeTitle}』 차징 — 약점 자물쇠(🔒) 파훼 또는 장판 회피!`, 2400);
       pushPopup(foe.x, foe.y - 2, `🔒 약점 락 ${lockPool.length}개 생성!`, "#fde047");
       renderBossPlate();
       await new Promise<void>((res) => window.setTimeout(res, 380));
-      uiPhase = { kind: "waiting" };
+      finishEnemyTurn();
       return;
     }
 
@@ -2496,7 +3693,10 @@ export async function playFieldCommandBattle(
         const origY = foe.sprite.y;
         scene.tweens.add({ targets: foe.sprite, y: origY + 14, yoyo: true, duration: 190, ease: "Quad.easeOut" });
       }
-      topBanner.textContent = `⚔ ${foe.name} 『${sweepName}』 기습! [Z/클릭] 저스트 패링!`;
+      showTopCallout(
+        config.hudQteRing ? `⚔ ${foe.name} 『${sweepName}』! [Z/클릭] 패링` : `⚔ ${foe.name} 『${sweepName}』`,
+        1450,
+      );
       const parried = await runTimingWindow("parry", target.x, target.y, 400);
 
       playBattleSample("easyrpg-sound-blow3", 0.34);
@@ -2533,8 +3733,7 @@ export async function playFieldCommandBattle(
         await new Promise<void>((res) => window.setTimeout(res, 360));
       }
       if (foe.hp > 0) setEnemyPose(foe, "idle_a");
-      uiPhase = { kind: "waiting" };
-      renderPartyBox();
+      finishEnemyTurn();
       return;
     }
 
@@ -2567,8 +3766,7 @@ export async function playFieldCommandBattle(
       trails.push({ x0: foe.x, y0: foe.y, x1: target.x, y1: target.y, color: "#94a3b8", ageMs: 0, durationMs: 300 });
       pushPopup(target.x, target.y - 0.6, "기둥 엄폐 방어!", "#7ee787");
       await new Promise<void>((res) => window.setTimeout(res, 260));
-      uiPhase = { kind: "waiting" };
-      renderPartyBox();
+      finishEnemyTurn();
       return;
     }
 
@@ -2577,23 +3775,29 @@ export async function playFieldCommandBattle(
       setEnemyPose(foe, "attack");
       playBattleSample("easyrpg-sound-wind8", 0.26);
       trails.push({ x0: foe.x, y0: foe.y, x1: target.x, y1: target.y, color: rangedSpec.color, ageMs: 0, durationMs: 440 });
-      topBanner.textContent = `🏹 ${foe.name} 『${rangedSpec.label}』 조준 사격 ➔ ${target.name}! [Z/클릭] 저스트 패링!`;
+      if (config.hudFieldGuides !== "purePixel") {
+        showTopCallout(`🏹 ${foe.name} 『${rangedSpec.label}』 ➔ ${target.name}`, 1250);
+      }
     } else {
       // Physically sprint right up to the hero's face with 4-way field chipset walk cycle!
       setEnemyPose(foe, "attack");
       const rushPxX = (target.x + 0.5) * tileSize;
       const rushPxY = (target.y + 0.35) * tileSize;
-      trails.push({ x0: foe.x, y0: foe.y, x1: target.x, y1: target.y - 0.6, color: "#fb7185", ageMs: 0, durationMs: 380 });
+      if (config.hudFieldGuides !== "purePixel") {
+        trails.push({ x0: foe.x, y0: foe.y, x1: target.x, y1: target.y - 0.6, color: "#fb7185", ageMs: 0, durationMs: 380 });
+      }
       playBattleSample("easyrpg-sound-wind8", 0.24);
       await animateUnitMove(scene, foe.sprite, foe.charset, rushPxX, rushPxY, 210, foe.facing);
       foe.sprite.setDepth(characterSpriteDepth(target.y) + 1);
-      topBanner.textContent = `⚔ ${foe.name} 돌격 ➔ ${target.name}! 지금 [Z/클릭] 저스트 패링!`;
+      if (config.hudFieldGuides !== "purePixel") {
+        showTopCallout(`⚔ ${foe.name} ➔ ${target.name}`, 1150);
+      }
     }
     const parried = await runTimingWindow("parry", target.x, target.y, 390);
 
     playBattleSample("easyrpg-sound-blow3", 0.3);
     void scene.shakeScreen({ intensity: 4, durationMs: 170 });
-    shockRings.push({ x: target.x, y: target.y, maxRadiusTiles: 1.35, color: parried ? "#67e8f9" : "#ef4444", ageMs: 0, durationMs: 300 });
+    shockRings.push({ x: target.x, y: target.y, maxRadiusTiles: 1.25, color: parried ? "#67e8f9" : "#ef4444", ageMs: 0, durationMs: 260 });
 
     if (parried) {
       const chipDmg = Math.max(6, Math.round((foe.atk * 1.12 - target.def * 0.55) * 0.24));
@@ -2611,7 +3815,7 @@ export async function playFieldCommandBattle(
       const raw = Math.max(24, Math.round(foe.atk * 1.15 - target.def * 0.55));
       const dmg = target.defending ? Math.round(raw * 0.5) : raw;
       target.hp = Math.max(0, target.hp - dmg);
-      flashSpriteTint(target.sprite, 0xff5555, 220);
+      flashSpriteTint(target.sprite, 0xffffff, 130);
       pushPopup(target.x, target.y - 0.6, `-${dmg}!`, "#ff7b72");
     }
 
@@ -2626,8 +3830,7 @@ export async function playFieldCommandBattle(
       await new Promise<void>((res) => window.setTimeout(res, 220));
     }
 
-    uiPhase = { kind: "waiting" };
-    renderPartyBox();
+    finishEnemyTurn();
   }
 
   // ── 4. Tactical Canvas Renderer (Synced to Live Phaser Camera!) ──
@@ -2650,12 +3853,160 @@ export async function playFieldCommandBattle(
     };
   }
 
+  function drawPixelFingerCursor(ctx: CanvasRenderingContext2D, tipX: number, tipY: number): void {
+    // 16비트 고전 순백 손가락 포인터 커서 (검정 2px 도트 외곽선 + 순백 내부, 우측 끝점 tipX, tipY)
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+    const x = Math.round(tipX);
+    const y = Math.round(tipY);
+    // 검정 도트 외곽선
+    ctx.fillStyle = "rgb(8, 10, 18)";
+    ctx.fillRect(x - 24, y - 5, 16, 12);
+    ctx.fillRect(x - 10, y - 3, 12, 6);
+    ctx.fillRect(x - 20, y - 9, 7, 5);
+    // 순백 손등 · 검지 · 엄지
+    ctx.fillStyle = "rgb(255, 255, 255)";
+    ctx.fillRect(x - 22, y - 3, 13, 8);
+    ctx.fillRect(x - 9, y - 1, 9, 2);
+    ctx.fillRect(x - 18, y - 7, 4, 4);
+    // 연회색 음영 1줄
+    ctx.fillStyle = "rgb(198, 212, 236)";
+    ctx.fillRect(x - 22, y + 3, 12, 2);
+    ctx.restore();
+  }
+
+  function drawPixelSubCaret(ctx: CanvasRenderingContext2D, cx: number, cy: number): void {
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+    const x = Math.round(cx);
+    const y = Math.round(cy);
+    ctx.fillStyle = "rgb(8, 10, 18)";
+    ctx.fillRect(x - 6, y - 6, 12, 4);
+    ctx.fillRect(x - 4, y - 2, 8, 3);
+    ctx.fillRect(x - 2, y + 1, 4, 3);
+    ctx.fillStyle = "rgb(254, 240, 138)";
+    ctx.fillRect(x - 4, y - 4, 8, 2);
+    ctx.fillRect(x - 2, y - 2, 4, 2);
+    ctx.restore();
+  }
+
+  function drawPixelCornerBracket(
+    ctx: CanvasRenderingContext2D,
+    centerX: number,
+    centerY: number,
+    halfW: number,
+    halfH: number,
+  ): void {
+    // 16비트 정통 [ ] 4모서리 순백 캐릭터 포커스 브래킷 (검정 1px 외곽선 + 순백 2px 직각 코너)
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+    const lx = Math.round(centerX - halfW);
+    const rx = Math.round(centerX + halfW);
+    const ty = Math.round(centerY - halfH);
+    const by = Math.round(centerY + halfH);
+    const arm = Math.max(6, Math.round(Math.min(halfW, halfH) * 0.42));
+
+    const drawCorner = (x0: number, y0: number, dx: number, dy: number, color: string, pad: number): void => {
+      ctx.fillStyle = color;
+      const hx = dx > 0 ? x0 - pad : x0 - arm - pad;
+      const hw = arm + pad * 2;
+      const hy = dy > 0 ? y0 - pad : y0 - 2 - pad;
+      ctx.fillRect(hx, hy, hw, 2 + pad * 2);
+      const vx = dx > 0 ? x0 - pad : x0 - 2 - pad;
+      const vy = dy > 0 ? y0 - pad : y0 - arm - pad;
+      const vh = arm + pad * 2;
+      ctx.fillRect(vx, vy, 2 + pad * 2, vh);
+    };
+
+    for (const [cx, cy, dx, dy] of [
+      [lx, ty, 1, 1],
+      [rx, ty, -1, 1],
+      [lx, by, 1, -1],
+      [rx, by, -1, -1],
+    ] as const) {
+      drawCorner(cx, cy, dx, dy, "rgb(8, 10, 18)", 1);
+      drawCorner(cx, cy, dx, dy, "rgb(255, 255, 255)", 0);
+    }
+    ctx.restore();
+  }
+
   function renderTacticalCanvas(): void {
     syncOverlayToCanvas();
+    const liveSys = store.getCurrent();
+    const nextCfg = resolveFieldCommandConfig(liveSys, scene.map, session.variables);
+    if (
+      nextCfg.hudSkin !== config.hudSkin
+      || nextCfg.hudPartyLayout !== config.hudPartyLayout
+      || nextCfg.hudCommandLayout !== config.hudCommandLayout
+      || nextCfg.effectiveHudWindow !== config.effectiveHudWindow
+      || nextCfg.hudEnemyPlate !== config.hudEnemyPlate
+      || nextCfg.hudFieldGuides !== config.hudFieldGuides
+      || nextCfg.hudTurnOrder !== config.hudTurnOrder
+      || nextCfg.hudDamageStyle !== config.hudDamageStyle
+      || nextCfg.hudQteRing !== config.hudQteRing
+      || nextCfg.hudPresetGear !== config.hudPresetGear
+    ) {
+      config = nextCfg;
+      syncHudThemeAttributes();
+      renderPresetButtons();
+      renderPartyBox();
+      renderCommandBox();
+    }
     const rect = overlayRoot.getBoundingClientRect();
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     const cssW = Math.max(1, Math.round(rect.width));
     const cssH = Math.max(1, Math.round(rect.height));
+
+    // actorKeys 명령 배치: 행동 차례인 영웅 스프라이트 바로 옆으로 커맨드 팔레트를 투영·클램핑
+    if (
+      config.hudCommandLayout === "actorKeys"
+      && cmdBox.style.display !== "none"
+      && (uiPhase.kind === "rootCommand" || uiPhase.kind === "skillMenu" || uiPhase.kind === "itemMenu" || uiPhase.kind === "moveSelect" || uiPhase.kind === "targetSelect")
+    ) {
+      const actHero = party[uiPhase.actorIdx];
+      const hPt = actHero ? tileToOverlayPx(actHero.x, actHero.y) : undefined;
+      if (hPt && cssW > 120 && cssH > 120) {
+        const boxW = cmdBox.offsetWidth || 208;
+        const boxH = cmdBox.offsetHeight || 176;
+        const gap = Math.max(26, hPt.scaleX * 0.9);
+        const topSafe = config.hudPartyLayout === "topBoxes" ? 86 : config.hudTurnOrder ? 52 : 24;
+        const bottomSafe = config.hudPartyLayout === "topBoxes" ? 26 : 92;
+        const clampX = (x: number): number => Math.max(16, Math.min(cssW - boxW - 16, x));
+        const clampY = (y: number): number => Math.max(topSafe, Math.min(cssH - boxH - bottomSafe, y));
+        const unitPts = [
+          ...party.filter((ally) => ally.hp > 0).map((ally) => tileToOverlayPx(ally.x, ally.y)),
+          ...livingEnemies().map((foe) => tileToOverlayPx(foe.x, foe.y)),
+        ].filter((pt): pt is NonNullable<typeof pt> => Boolean(pt));
+        const countOverlap = (lx: number, ty: number): number =>
+          unitPts.filter((pt) => pt.sx + 20 >= lx && pt.sx - 20 <= lx + boxW && pt.sy + 14 >= ty && pt.sy - 38 <= ty + boxH).length;
+
+        const baseY = clampY(hPt.sy - boxH * 0.58);
+        const candidates: Array<readonly [number, number]> = [
+          [clampX(hPt.sx + gap), baseY],
+          [clampX(hPt.sx - gap - boxW), baseY],
+          [18, baseY],
+          [18, clampY(topSafe + 12)],
+          [clampX(cssW - boxW - 18), clampY(topSafe + 12)],
+        ];
+        let bestX = candidates[0]![0];
+        let bestY = candidates[0]![1];
+        let bestScore = Number.POSITIVE_INFINITY;
+        for (const [cx, cy] of candidates) {
+          const hits = countOverlap(cx, cy);
+          const distPenalty = Math.hypot(cx + boxW * 0.5 - hPt.sx, cy + boxH * 0.5 - hPt.sy) * 0.001;
+          const score = hits * 10 + distPenalty;
+          if (score < bestScore) {
+            bestScore = score;
+            bestX = cx;
+            bestY = cy;
+          }
+        }
+        cmdBox.style.left = `${Math.round(bestX)}px`;
+        cmdBox.style.top = `${Math.round(bestY)}px`;
+        cmdBox.style.bottom = "auto";
+        cmdBox.style.transform = "none";
+      }
+    }
     const bufW = Math.round(cssW * dpr);
     const bufH = Math.round(cssH * dpr);
     if (tacCanvas.width !== bufW || tacCanvas.height !== bufH) {
@@ -2666,6 +4017,8 @@ export async function playFieldCommandBattle(
     if (!ctx) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, cssW, cssH);
+
+    const guides = config.hudFieldGuides;
 
     // 0-A) Volatile Magma Crystals (`🔥폭뢰` — Explodes when hit by AoE/Ray/Knockback!)
     for (const cry of magmaCrystals) {
@@ -2679,7 +4032,6 @@ export async function playFieldCommandBattle(
       ctx.arc(cPt.sx, cPt.sy, 13 * pulse, 0, Math.PI * 2);
       ctx.fill();
 
-      // Faceted crimson crystal polygon
       ctx.fillStyle = "#ef4444";
       ctx.strokeStyle = "#fde047";
       ctx.lineWidth = 1.6;
@@ -2693,108 +4045,157 @@ export async function playFieldCommandBattle(
       ctx.fill();
       ctx.stroke();
 
-      ctx.font = "bold 9px sans-serif";
-      ctx.fillStyle = "#fed7aa";
-      ctx.fillText("🔥폭뢰", cPt.sx - 13, cPt.sy - 13);
+      if (guides !== "purePixel") {
+        ctx.font = "800 11.5px sans-serif";
+        ctx.strokeStyle = "rgba(6, 9, 22, 0.95)";
+        ctx.lineWidth = 3;
+        ctx.strokeText("🔥폭뢰", cPt.sx - 16, cPt.sy - 14);
+        ctx.fillStyle = "#fde68a";
+        ctx.fillText("🔥폭뢰", cPt.sx - 16, cPt.sy - 14);
+      }
       ctx.restore();
     }
 
-    // 0-B) Field Mana Orbs
-    for (const orb of manaOrbs) {
-      const oPt = tileToOverlayPx(orb.x, orb.y);
-      if (!oPt) continue;
-      const bob = Math.sin(performance.now() * 0.006 + orb.pulsePhase) * 3.5;
-      ctx.save();
-      ctx.fillStyle = "rgba(56, 189, 248, 0.25)";
-      ctx.beginPath();
-      ctx.arc(oPt.sx, oPt.sy + bob, 11, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#67e8f9";
-      ctx.strokeStyle = "#e0f2fe";
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.arc(oPt.sx, oPt.sy + bob, 6, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-      ctx.font = "bold 9px sans-serif";
-      ctx.fillStyle = "#bae6fd";
-      ctx.fillText("✦MP", oPt.sx - 10, oPt.sy + bob - 9);
-      ctx.restore();
-    }
-
-    // 0-C) Active Turn Hero Pulsing Ground Ring + Ally Resonance Link Tethers + Party Name Micro-Tags
-    for (let idx = 0; idx < party.length; idx += 1) {
-      const p = party[idx]!;
-      if (p.hp <= 0) continue;
-      const isAct = (uiPhase.kind === "rootCommand" || uiPhase.kind === "skillMenu" || uiPhase.kind === "moveSelect" || uiPhase.kind === "targetSelect")
-        && uiPhase.actorIdx === idx;
-      const drawPos = isAct && uiPhase.kind === "moveSelect" ? uiPhase.cursorTile : { x: p.x, y: p.y };
-      const pPt = tileToOverlayPx(drawPos.x, drawPos.y);
-      if (!pPt) continue;
-
-      if (isAct) {
-        const pulse = 0.88 + 0.14 * Math.sin(performance.now() * 0.007);
+    // 0-B) Field Mana Orbs (fullTactical 전용)
+    if (guides === "fullTactical") {
+      for (const orb of manaOrbs) {
+        const oPt = tileToOverlayPx(orb.x, orb.y);
+        if (!oPt) continue;
+        const bob = Math.sin(performance.now() * 0.006 + orb.pulsePhase) * 3.5;
         ctx.save();
-        ctx.strokeStyle = "rgba(250, 204, 21, 0.92)";
-        ctx.fillStyle = "rgba(250, 204, 21, 0.18)";
-        ctx.lineWidth = 2;
+        ctx.fillStyle = "rgba(56, 189, 248, 0.25)";
         ctx.beginPath();
-        ctx.ellipse(pPt.sx, pPt.sy + pPt.scaleY * 0.25, pPt.scaleX * 0.62 * pulse, pPt.scaleY * 0.36 * pulse, 0, 0, Math.PI * 2);
+        ctx.arc(oPt.sx, oPt.sy + bob, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#67e8f9";
+        ctx.strokeStyle = "#e0f2fe";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(oPt.sx, oPt.sy + bob, 6, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
-
-        for (const ally of party) {
-          if (ally.id === p.id || ally.hp <= 0) continue;
-          if (Math.hypot(ally.x - drawPos.x, ally.y - drawPos.y) <= 1.75) {
-            const alPt = tileToOverlayPx(ally.x, ally.y);
-            if (alPt) {
-              ctx.strokeStyle = "rgba(56, 189, 248, 0.88)";
-              ctx.lineWidth = 2.2;
-              ctx.setLineDash([4, 3]);
-              ctx.beginPath();
-              ctx.moveTo(pPt.sx, pPt.sy);
-              ctx.lineTo(alPt.sx, alPt.sy);
-              ctx.stroke();
-            }
-          }
-        }
+        ctx.font = "800 11px sans-serif";
+        ctx.strokeStyle = "rgba(6, 9, 22, 0.95)";
+        ctx.lineWidth = 3;
+        ctx.strokeText("✦MP", oPt.sx - 13, oPt.sy + bob - 10);
+        ctx.fillStyle = "#e0f2fe";
+        ctx.fillText("✦MP", oPt.sx - 13, oPt.sy + bob - 10);
         ctx.restore();
       }
     }
 
-    // 0-D) Enemy Intent Sniper Lines & Colossal Multi-Part Weakpoints
-    for (const foe of livingEnemies()) {
-      const fPt = tileToOverlayPx(foe.x, foe.y);
-      if (!fPt) continue;
-      if (foe.intentTargetId && !foe.charging && foe.groggyTurns === 0) {
-        const tgtHero = party.find((p) => p.id === foe.intentTargetId && p.hp > 0);
-        const hPt = tgtHero ? tileToOverlayPx(tgtHero.x, tgtHero.y) : undefined;
-        if (hPt) {
+    // 0-C) Active Turn Hero Pulsing Ground Ring (비-purePixel) vs 16비트 4모서리 [ ] 브래킷 & 합체 참여자 손가락 포인터 (purePixel / slotPopup)
+    if (guides === "purePixel") {
+      if (uiPhase.kind === "rootCommand" || uiPhase.kind === "moveSelect" || uiPhase.kind === "targetSelect") {
+        const actHero = party[uiPhase.actorIdx];
+        if (actHero && actHero.hp > 0) {
+          const drawPos = uiPhase.kind === "moveSelect" ? uiPhase.cursorTile : { x: actHero.x, y: actHero.y };
+          const pPt = tileToOverlayPx(drawPos.x, drawPos.y);
+          if (pPt) {
+            const breathe = Math.round(Math.sin(performance.now() * 0.008) * 1.2);
+            drawPixelCornerBracket(
+              ctx,
+              pPt.sx,
+              pPt.sy - pPt.scaleY * 0.36,
+              Math.max(15, pPt.scaleX * 0.56) + breathe,
+              Math.max(18, pPt.scaleY * 0.72) + breathe,
+            );
+          }
+        }
+      }
+    } else {
+      for (let idx = 0; idx < party.length; idx += 1) {
+        const p = party[idx]!;
+        if (p.hp <= 0) continue;
+        const isAct = (uiPhase.kind === "rootCommand" || uiPhase.kind === "skillMenu" || uiPhase.kind === "moveSelect" || uiPhase.kind === "targetSelect")
+          && uiPhase.actorIdx === idx;
+        const drawPos = isAct && uiPhase.kind === "moveSelect" ? uiPhase.cursorTile : { x: p.x, y: p.y };
+        const pPt = tileToOverlayPx(drawPos.x, drawPos.y);
+        if (!pPt) continue;
+
+        if (isAct) {
+          const pulse = 0.88 + 0.14 * Math.sin(performance.now() * 0.007);
           ctx.save();
-          ctx.strokeStyle = foe.atb >= 80 ? "rgba(251, 146, 60, 0.85)" : "rgba(248, 113, 113, 0.58)";
-          ctx.lineWidth = foe.atb >= 80 ? 2.2 : 1.5;
-          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = "rgba(250, 204, 21, 0.9)";
+          ctx.fillStyle = "rgba(250, 204, 21, 0.16)";
+          ctx.lineWidth = 1.8;
           ctx.beginPath();
-          ctx.moveTo(fPt.sx, fPt.sy);
-          ctx.lineTo(hPt.sx, hPt.sy);
+          ctx.ellipse(pPt.sx, pPt.sy + pPt.scaleY * 0.25, pPt.scaleX * 0.58 * pulse, pPt.scaleY * 0.34 * pulse, 0, 0, Math.PI * 2);
+          ctx.fill();
           ctx.stroke();
+
+          if (guides === "fullTactical") {
+            for (const ally of party) {
+              if (ally.id === p.id || ally.hp <= 0) continue;
+              if (Math.hypot(ally.x - drawPos.x, ally.y - drawPos.y) <= 1.75) {
+                const alPt = tileToOverlayPx(ally.x, ally.y);
+                if (alPt) {
+                  ctx.strokeStyle = "rgba(56, 189, 248, 0.88)";
+                  ctx.lineWidth = 2.2;
+                  ctx.setLineDash([4, 3]);
+                  ctx.beginPath();
+                  ctx.moveTo(pPt.sx, pPt.sy);
+                  ctx.lineTo(alPt.sx, alPt.sy);
+                  ctx.stroke();
+                }
+              }
+            }
+          }
           ctx.restore();
         }
       }
+    }
 
-      for (const pt of foe.parts) {
-        if (pt.broken) continue;
-        const pScreen = tileToOverlayPx(foe.x + pt.offsetX, foe.y + pt.offsetY);
-        if (!pScreen) continue;
-        ctx.save();
-        ctx.translate(pScreen.sx, pScreen.sy);
-        ctx.rotate(Math.PI / 4);
-        ctx.fillStyle = pt.isCore ? "rgba(250, 204, 21, 0.35)" : "rgba(56, 189, 248, 0.28)";
-        ctx.strokeStyle = pt.isCore ? "#fde047" : "#7dd3fc";
-        ctx.lineWidth = 1.8;
-        ctx.fillRect(-6, -6, 12, 12);
-        ctx.strokeRect(-6, -6, 12, 12);
-        ctx.restore();
+    // 0-C2) 기술·합체기 하위 메뉴 탐색 중 전장 위의 참여 영웅 전원(1~3인)을 순백 손가락 포인터로 동시에 지시
+    if (uiPhase.kind === "skillMenu" && (guides === "purePixel" || config.hudCommandLayout === "slotPopup")) {
+      const curSk = uiPhase.skills[uiPhase.cursor] ?? uiPhase.skills[0];
+      const participants = curSk && (curSk.comboActorIds?.length ?? 0) >= 2
+        ? party.filter((m) => m.hp > 0 && curSk.comboActorIds!.includes(m.id))
+        : [party[uiPhase.actorIdx]!].filter((m) => Boolean(m && m.hp > 0));
+      const bobX = Math.round(Math.sin(performance.now() * 0.012) * 2.5);
+      for (const mate of participants) {
+        const mPt = tileToOverlayPx(mate.x, mate.y);
+        if (mPt) {
+          drawPixelFingerCursor(ctx, mPt.sx - Math.max(13, mPt.scaleX * 0.44) + bobX, mPt.sy - Math.max(6, mPt.scaleY * 0.22));
+        }
+      }
+    }
+
+    // 0-D) Enemy Intent Sniper Lines (fullTactical 전용) & Colossal Multi-Part Weakpoints (purePixel 제외)
+    if (guides !== "purePixel") {
+      for (const foe of livingEnemies()) {
+        const fPt = tileToOverlayPx(foe.x, foe.y);
+        if (!fPt) continue;
+        if (guides === "fullTactical" && foe.intentTargetId && !foe.charging && foe.groggyTurns === 0) {
+          const tgtHero = party.find((p) => p.id === foe.intentTargetId && p.hp > 0);
+          const hPt = tgtHero ? tileToOverlayPx(tgtHero.x, tgtHero.y) : undefined;
+          if (hPt) {
+            ctx.save();
+            ctx.strokeStyle = foe.atb >= 80 ? "rgba(251, 146, 60, 0.85)" : "rgba(248, 113, 113, 0.58)";
+            ctx.lineWidth = foe.atb >= 80 ? 2.2 : 1.5;
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath();
+            ctx.moveTo(fPt.sx, fPt.sy);
+            ctx.lineTo(hPt.sx, hPt.sy);
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        for (const pt of foe.parts) {
+          if (pt.broken) continue;
+          const pScreen = tileToOverlayPx(foe.x + pt.offsetX, foe.y + pt.offsetY);
+          if (!pScreen) continue;
+          ctx.save();
+          ctx.translate(pScreen.sx, pScreen.sy);
+          ctx.rotate(Math.PI / 4);
+          ctx.fillStyle = pt.isCore ? "rgba(250, 204, 21, 0.35)" : "rgba(56, 189, 248, 0.28)";
+          ctx.strokeStyle = pt.isCore ? "#fde047" : "#7dd3fc";
+          ctx.lineWidth = 1.8;
+          ctx.fillRect(-6, -6, 12, 12);
+          ctx.strokeRect(-6, -6, 12, 12);
+          ctx.restore();
+        }
       }
     }
 
@@ -2826,21 +4227,42 @@ export async function playFieldCommandBattle(
       ctx.restore();
     }
 
-    // 2) Non-Colossal Enemy Overhead HP + Live ATB Micro-Bars (Bound to LIVE Sprite World Coordinates so dashes stay synced!)
-    for (const foe of livingEnemies()) {
-      if (foe.heightTiles >= 6) continue;
-      const liveTileX = foe.sprite.active ? foe.sprite.x / tileSize - 0.5 : foe.x;
-      const liveTileY = foe.sprite.active ? foe.sprite.y / tileSize - 1 : foe.y;
-      const topTileY = liveTileY - Math.max(1.25, foe.heightTiles * 0.85);
-      const pt = tileToOverlayPx(liveTileX, topTileY);
-      if (!pt) continue;
-      const bw = 46;
-      ctx.fillStyle = "rgba(10, 15, 30, 0.88)";
-      ctx.fillRect(pt.sx - bw / 2 - 1, pt.sy - 11, bw + 2, 10);
-      ctx.fillStyle = foe.groggyTurns > 0 ? "#38bdf8" : "#ef4444";
-      ctx.fillRect(pt.sx - bw / 2, pt.sy - 10, Math.max(0, (foe.hp / foe.maxHp) * bw), 4.5);
-      ctx.fillStyle = foe.atb >= 80 ? "#fde047" : "#fb923c";
-      ctx.fillRect(pt.sx - bw / 2, pt.sy - 4.5, Math.max(0, (Math.min(100, foe.atb) / 100) * bw), 2.5);
+    // 2) Non-Colossal Enemy Overhead HP + Live ATB Micro-Bars (hudEnemyPlate === "always" 또는 fullTactical 보조 시에만 노출)
+    const aimingNow = uiPhase.kind === "targetSelect";
+    if (guides !== "purePixel" && config.hudEnemyPlate !== "bottomList" && config.hudEnemyPlate !== "minimal") {
+      for (const foe of livingEnemies()) {
+        if (foe.heightTiles >= 6) continue;
+        const shouldShowOverhead =
+          config.hudEnemyPlate === "always"
+          || (guides === "fullTactical" && (aimingNow || foe.hp < foe.maxHp || foe.atb >= 82 || foe.groggyTurns > 0));
+        if (!shouldShowOverhead) continue;
+        const liveTileX = foe.sprite.active ? foe.sprite.x / tileSize - 0.5 : foe.x;
+        const liveTileY = foe.sprite.active ? foe.sprite.y / tileSize - 1 : foe.y;
+        const topTileY = liveTileY - Math.max(1.25, foe.heightTiles * 0.85);
+        const pt = tileToOverlayPx(liveTileX, topTileY);
+        if (!pt) continue;
+        const bw = 58;
+        const bx = pt.sx - bw / 2;
+        const by = pt.sy - 13;
+        ctx.save();
+        ctx.fillStyle = "rgba(8, 12, 26, 0.94)";
+        ctx.strokeStyle = foe.atb >= 80 ? "rgba(250, 204, 21, 0.85)" : "rgba(226, 232, 240, 0.45)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.roundRect(bx - 2, by - 2, bw + 4, 14, 4);
+        ctx.fill();
+        ctx.stroke();
+
+        const hpW = Math.max(0, (foe.hp / foe.maxHp) * bw);
+        ctx.fillStyle = foe.groggyTurns > 0 ? "#38bdf8" : "#ef4444";
+        ctx.fillRect(bx, by, hpW, 6);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.32)";
+        ctx.fillRect(bx, by, hpW, 2);
+
+        ctx.fillStyle = foe.atb >= 80 ? "#fde047" : "#fb923c";
+        ctx.fillRect(bx, by + 7.5, Math.max(0, (Math.min(100, foe.atb) / 100) * bw), 3);
+        ctx.restore();
+      }
     }
 
     // 3) Move Selection Reachable Blue Tiles (Preset ② & ③)
@@ -2857,7 +4279,7 @@ export async function playFieldCommandBattle(
       }
     }
 
-    // 4) Live Skill AoE Geometry Preview + Crystal Detonation Preview!
+    // 4) Live Skill Targeting: Pure 16-bit Pixel Finger Cursor vs Tactical AoE Geometry Preview!
     if (uiPhase.kind === "targetSelect") {
       const actor = party[uiPhase.actorIdx]!;
       const choices = buildAimChoices();
@@ -2883,207 +4305,233 @@ export async function playFieldCommandBattle(
         const cPt = tileToOverlayPx(actor.x, actor.y);
         const tPt = tileToOverlayPx(aimTile.x, aimTile.y);
         if (cPt && tPt) {
-          ctx.save();
-          ctx.setLineDash([6, 4]);
-          if (uiPhase.profile.comboZone === "triangle" && partners.length >= 2) {
-            const p1 = tileToOverlayPx(partners[0]!.x, partners[0]!.y);
-            const p2 = tileToOverlayPx(partners[1]!.x, partners[1]!.y);
-            if (p1 && p2) {
-              ctx.fillStyle = "rgba(88, 224, 255, 0.24)";
-              ctx.strokeStyle = "#9ef0ff";
-              ctx.lineWidth = 2.5;
-              ctx.beginPath();
-              ctx.moveTo(cPt.sx, cPt.sy);
-              ctx.lineTo(p1.sx, p1.sy);
-              ctx.lineTo(p2.sx, p2.sy);
-              ctx.closePath();
-              ctx.fill();
-              ctx.stroke();
-            }
-          } else if (uiPhase.profile.comboZone === "cross" && partners.length >= 1) {
-            const spanPxX = Math.max(1.85, uiPhase.profile.radiusTiles * 1.15) * cPt.scaleX;
-            const spanPxY = Math.max(1.85, uiPhase.profile.radiusTiles * 1.15) * cPt.scaleY;
-            ctx.setLineDash([]);
-            ctx.strokeStyle = "rgba(250, 204, 21, 0.32)";
-            ctx.lineWidth = Math.max(14, uiPhase.profile.radiusTiles * cPt.scaleX * 0.72);
-            ctx.beginPath();
-            ctx.moveTo(tPt.sx - spanPxX, tPt.sy + spanPxY);
-            ctx.lineTo(tPt.sx + spanPxX, tPt.sy - spanPxY);
-            ctx.moveTo(tPt.sx + spanPxX, tPt.sy + spanPxY);
-            ctx.lineTo(tPt.sx - spanPxX, tPt.sy - spanPxY);
-            ctx.stroke();
-            ctx.setLineDash([6, 4]);
-            ctx.strokeStyle = "#fef08a";
-            ctx.lineWidth = 2.6;
-            ctx.beginPath();
-            ctx.moveTo(tPt.sx - spanPxX, tPt.sy + spanPxY);
-            ctx.lineTo(tPt.sx + spanPxX, tPt.sy - spanPxY);
-            ctx.stroke();
-            ctx.strokeStyle = "#67e8f9";
-            ctx.beginPath();
-            ctx.moveTo(tPt.sx + spanPxX, tPt.sy + spanPxY);
-            ctx.lineTo(tPt.sx - spanPxX, tPt.sy - spanPxY);
-            ctx.stroke();
-          } else if (uiPhase.profile.comboZone === "betweenLine" && partners.length >= 1) {
-            const p1 = tileToOverlayPx(partners[0]!.x, partners[0]!.y);
-            if (p1) {
-              // Draw glowing Twin-Cross Laser Band (caster <-> partner & converging on target)!
-              ctx.setLineDash([]);
-              ctx.strokeStyle = "rgba(250, 204, 21, 0.34)";
-              ctx.lineWidth = Math.max(14, uiPhase.profile.radiusTiles * cPt.scaleX * 0.8);
-              ctx.beginPath();
-              ctx.moveTo(cPt.sx, cPt.sy);
-              ctx.lineTo(tPt.sx, tPt.sy);
-              ctx.moveTo(p1.sx, p1.sy);
-              ctx.lineTo(tPt.sx, tPt.sy);
-              ctx.moveTo(cPt.sx, cPt.sy);
-              ctx.lineTo(p1.sx, p1.sy);
-              ctx.stroke();
+          if (guides === "purePixel") {
+            const bobX = Math.round(Math.sin(performance.now() * 0.012) * 3);
+            const tipX = tPt.sx - Math.max(14, tPt.scaleX * 0.48) + bobX;
+            const tipY = tPt.sy - Math.max(8, tPt.scaleY * 0.28);
+            drawPixelFingerCursor(ctx, tipX, tipY);
 
+            // 직선·원형·합체기 범위 안에 함께 포착된 추가 적들 머리 위에 점멸 도트 마커를 찍어 범위 감각을 순수 도트로 전달
+            const extraHitIds = [...new Set([...preview.hitIds, ...preview.waterChainIds])].filter((id) => id !== target.id);
+            if (extraHitIds.length > 0 && Math.floor(performance.now() / 130) % 2 === 0) {
+              for (const eid of extraHitIds) {
+                const subFoe = enemies.find((e) => e.id === eid && e.hp > 0);
+                const sPt = subFoe ? tileToOverlayPx(subFoe.x, subFoe.y - Math.max(0.95, subFoe.heightTiles * 0.7)) : undefined;
+                if (sPt) drawPixelSubCaret(ctx, sPt.sx, sPt.sy);
+              }
+            }
+          } else {
+            ctx.save();
+            ctx.setLineDash([6, 4]);
+            if (uiPhase.profile.comboZone === "triangle" && partners.length >= 2) {
+              const p1 = tileToOverlayPx(partners[0]!.x, partners[0]!.y);
+              const p2 = tileToOverlayPx(partners[1]!.x, partners[1]!.y);
+              if (p1 && p2) {
+                ctx.fillStyle = "rgba(88, 224, 255, 0.24)";
+                ctx.strokeStyle = "#9ef0ff";
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.moveTo(cPt.sx, cPt.sy);
+                ctx.lineTo(p1.sx, p1.sy);
+                ctx.lineTo(p2.sx, p2.sy);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+              }
+            } else if (uiPhase.profile.comboZone === "cross" && partners.length >= 1) {
+              const spanPxX = Math.max(1.85, uiPhase.profile.radiusTiles * 1.15) * cPt.scaleX;
+              const spanPxY = Math.max(1.85, uiPhase.profile.radiusTiles * 1.15) * cPt.scaleY;
+              ctx.setLineDash([]);
+              ctx.strokeStyle = "rgba(250, 204, 21, 0.32)";
+              ctx.lineWidth = Math.max(14, uiPhase.profile.radiusTiles * cPt.scaleX * 0.72);
+              ctx.beginPath();
+              ctx.moveTo(tPt.sx - spanPxX, tPt.sy + spanPxY);
+              ctx.lineTo(tPt.sx + spanPxX, tPt.sy - spanPxY);
+              ctx.moveTo(tPt.sx + spanPxX, tPt.sy + spanPxY);
+              ctx.lineTo(tPt.sx - spanPxX, tPt.sy - spanPxY);
+              ctx.stroke();
               ctx.setLineDash([6, 4]);
               ctx.strokeStyle = "#fef08a";
-              ctx.lineWidth = 2.4;
+              ctx.lineWidth = 2.6;
               ctx.beginPath();
-              ctx.moveTo(cPt.sx, cPt.sy);
-              ctx.lineTo(tPt.sx, tPt.sy);
-              ctx.moveTo(p1.sx, p1.sy);
-              ctx.lineTo(tPt.sx, tPt.sy);
-              ctx.moveTo(cPt.sx, cPt.sy);
-              ctx.lineTo(p1.sx, p1.sy);
+              ctx.moveTo(tPt.sx - spanPxX, tPt.sy + spanPxY);
+              ctx.lineTo(tPt.sx + spanPxX, tPt.sy - spanPxY);
               ctx.stroke();
-            }
-          } else if (uiPhase.profile.shape === "ray") {
-            const dx = tPt.sx - cPt.sx, dy = tPt.sy - cPt.sy;
-            const len = Math.max(1, Math.hypot(dx, dy));
-            const endPt = preview.blockedAtTile ? tileToOverlayPx(preview.blockedAtTile.x, preview.blockedAtTile.y) : undefined;
-            const ex = endPt ? endPt.sx : cPt.sx + (dx / len) * cPt.scaleX * uiPhase.profile.rangeTiles;
-            const ey = endPt ? endPt.sy : cPt.sy + (dy / len) * cPt.scaleY * uiPhase.profile.rangeTiles;
-            ctx.strokeStyle = "rgba(124, 236, 255, 0.9)";
-            ctx.lineWidth = Math.max(14, uiPhase.profile.radiusTiles * 1.16 * cPt.scaleX);
-            ctx.globalAlpha = 0.32;
-            ctx.setLineDash([]);
-            ctx.beginPath();
-            ctx.moveTo(cPt.sx, cPt.sy);
-            ctx.lineTo(ex, ey);
-            ctx.stroke();
-            ctx.globalAlpha = 1.0;
-            ctx.lineWidth = 2;
-            ctx.setLineDash([5, 4]);
-            ctx.beginPath();
-            ctx.moveTo(cPt.sx, cPt.sy);
-            ctx.lineTo(ex, ey);
-            ctx.stroke();
-          } else if (uiPhase.profile.shape === "targetCircle" || uiPhase.profile.shape === "selfCircle") {
-            const center = uiPhase.profile.shape === "selfCircle" ? cPt : tPt;
-            ctx.fillStyle = "rgba(255, 168, 56, 0.24)";
-            ctx.strokeStyle = "#ffd066";
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.ellipse(center.sx, center.sy, cPt.scaleX * uiPhase.profile.radiusTiles, cPt.scaleY * uiPhase.profile.radiusTiles * 0.82, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-          }
-
-          // Highlight ⚡Water-Chained Lightning Targets across Conductive Water!
-          if (preview.waterChainIds.length > 0) {
-            ctx.setLineDash([4, 3]);
-            ctx.strokeStyle = "#67e8f9";
-            ctx.lineWidth = 2.4;
-            for (const cid of preview.waterChainIds) {
-              const cFoe = enemies.find((e) => e.id === cid && e.hp > 0);
-              const chPt = cFoe ? tileToOverlayPx(cFoe.x, cFoe.y) : undefined;
-              if (chPt) {
-                ctx.beginPath();
-                ctx.moveTo(tPt.sx, tPt.sy);
-                ctx.lineTo(chPt.sx, chPt.sy);
-                ctx.stroke();
-
+              ctx.strokeStyle = "#67e8f9";
+              ctx.beginPath();
+              ctx.moveTo(tPt.sx + spanPxX, tPt.sy + spanPxY);
+              ctx.lineTo(tPt.sx - spanPxX, tPt.sy - spanPxY);
+              ctx.stroke();
+            } else if (uiPhase.profile.comboZone === "betweenLine" && partners.length >= 1) {
+              const p1 = tileToOverlayPx(partners[0]!.x, partners[0]!.y);
+              if (p1) {
                 ctx.setLineDash([]);
-                ctx.fillStyle = "rgba(103, 232, 249, 0.24)";
+                ctx.strokeStyle = "rgba(250, 204, 21, 0.34)";
+                ctx.lineWidth = Math.max(14, uiPhase.profile.radiusTiles * cPt.scaleX * 0.8);
                 ctx.beginPath();
-                ctx.ellipse(chPt.sx, chPt.sy, chPt.scaleX * 0.85, chPt.scaleY * 0.72, 0, 0, Math.PI * 2);
-                ctx.fill();
+                ctx.moveTo(cPt.sx, cPt.sy);
+                ctx.lineTo(tPt.sx, tPt.sy);
+                ctx.moveTo(p1.sx, p1.sy);
+                ctx.lineTo(tPt.sx, tPt.sy);
+                ctx.moveTo(cPt.sx, cPt.sy);
+                ctx.lineTo(p1.sx, p1.sy);
                 ctx.stroke();
-                ctx.setLineDash([4, 3]);
-              }
-            }
-            ctx.setLineDash([]);
-          }
 
-          // Highlight triggered Magma Crystal Blast Zone!
-          let hitsCrystal = false;
-          for (const cry of magmaCrystals) {
-            if (!cry.exploded && wouldSkillHitCrystal(cry, { x: actor.x, y: actor.y }, target, uiPhase.profile, partners, preview.blockedAtTile)) {
-              hitsCrystal = true;
-              const crPt = tileToOverlayPx(cry.x, cry.y);
-              if (crPt) {
-                ctx.strokeStyle = "#fb923c";
-                ctx.fillStyle = "rgba(249, 115, 22, 0.22)";
-                ctx.lineWidth = 2;
+                ctx.setLineDash([6, 4]);
+                ctx.strokeStyle = "#fef08a";
+                ctx.lineWidth = 2.4;
                 ctx.beginPath();
-                ctx.ellipse(crPt.sx, crPt.sy, crPt.scaleX * 2.5, crPt.scaleY * 2.1, 0, 0, Math.PI * 2);
-                ctx.fill();
+                ctx.moveTo(cPt.sx, cPt.sy);
+                ctx.lineTo(tPt.sx, tPt.sy);
+                ctx.moveTo(p1.sx, p1.sy);
+                ctx.lineTo(tPt.sx, tPt.sy);
+                ctx.moveTo(cPt.sx, cPt.sy);
+                ctx.lineTo(p1.sx, p1.sy);
                 ctx.stroke();
               }
-            }
-          }
-
-          const posAdv = evaluatePositionalAdvantage({
-            casterId: actor.id,
-            caster: { x: actor.x, y: actor.y },
-            target: { x: target.x, y: target.y },
-            targetFacing: target.facing,
-            allies: party.map((p) => ({ id: p.id, x: p.x, y: p.y, alive: p.hp > 0 })),
-          });
-          const hitParts = target.parts.length > 0
-            ? evaluateHitColossalParts({
-                profile: uiPhase.profile,
-                caster: { x: actor.x, y: actor.y },
-                primaryTarget: { id: target.id, x: target.x, y: target.y, widthTiles: target.widthTiles, heightTiles: target.heightTiles, alive: true },
-                boss: { id: target.id, x: target.x, y: target.y, widthTiles: target.widthTiles, heightTiles: target.heightTiles, alive: true },
-                parts: target.parts,
-                comboPartners: partners.map((p) => ({ x: p.x, y: p.y })),
-                ...(preview.blockedAtTile ? { blockedAtTile: preview.blockedAtTile } : {}),
-                aimOverride: chosenAim.aimPt,
-                ...(chosenAim.part ? { aimedPartId: chosenAim.part.partId } : {}),
-              })
-            : [];
-
-          for (const pid of hitParts) {
-            const part = target.parts.find((pt) => pt.partId === pid);
-            const pScreen = part ? tileToOverlayPx(target.x + part.offsetX, target.y + part.offsetY) : undefined;
-            if (pScreen) {
+            } else if (uiPhase.profile.shape === "ray") {
+              const dx = tPt.sx - cPt.sx, dy = tPt.sy - cPt.sy;
+              const len = Math.max(1, Math.hypot(dx, dy));
+              const endPt = preview.blockedAtTile ? tileToOverlayPx(preview.blockedAtTile.x, preview.blockedAtTile.y) : undefined;
+              const ex = endPt ? endPt.sx : cPt.sx + (dx / len) * cPt.scaleX * uiPhase.profile.rangeTiles;
+              const ey = endPt ? endPt.sy : cPt.sy + (dy / len) * cPt.scaleY * uiPhase.profile.rangeTiles;
+              ctx.strokeStyle = "rgba(124, 236, 255, 0.9)";
+              ctx.lineWidth = Math.max(14, uiPhase.profile.radiusTiles * 1.16 * cPt.scaleX);
+              ctx.globalAlpha = 0.32;
               ctx.setLineDash([]);
-              ctx.strokeStyle = "#fef08a";
-              ctx.lineWidth = 2.5;
               ctx.beginPath();
-              ctx.arc(pScreen.sx, pScreen.sy, 13, 0, Math.PI * 2);
+              ctx.moveTo(cPt.sx, cPt.sy);
+              ctx.lineTo(ex, ey);
               ctx.stroke();
+              ctx.globalAlpha = 1.0;
+              ctx.lineWidth = 2;
+              ctx.setLineDash([5, 4]);
+              ctx.beginPath();
+              ctx.moveTo(cPt.sx, cPt.sy);
+              ctx.lineTo(ex, ey);
+              ctx.stroke();
+            } else if (uiPhase.profile.shape === "targetCircle" || uiPhase.profile.shape === "selfCircle") {
+              const center = uiPhase.profile.shape === "selfCircle" ? cPt : tPt;
+              ctx.fillStyle = "rgba(255, 168, 56, 0.24)";
+              ctx.strokeStyle = "#ffd066";
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.ellipse(center.sx, center.sy, cPt.scaleX * uiPhase.profile.radiusTiles, cPt.scaleY * uiPhase.profile.radiusTiles * 0.82, 0, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.stroke();
+            } else {
+              // single target reticle
+              const bobX = Math.round(Math.sin(performance.now() * 0.012) * 3);
+              drawPixelFingerCursor(ctx, tPt.sx - Math.max(14, tPt.scaleX * 0.48) + bobX, tPt.sy - Math.max(8, tPt.scaleY * 0.28));
             }
+
+            if (preview.waterChainIds.length > 0) {
+              ctx.setLineDash([4, 3]);
+              ctx.strokeStyle = "#67e8f9";
+              ctx.lineWidth = 2.4;
+              for (const cid of preview.waterChainIds) {
+                const cFoe = enemies.find((e) => e.id === cid && e.hp > 0);
+                const chPt = cFoe ? tileToOverlayPx(cFoe.x, cFoe.y) : undefined;
+                if (chPt) {
+                  ctx.beginPath();
+                  ctx.moveTo(tPt.sx, tPt.sy);
+                  ctx.lineTo(chPt.sx, chPt.sy);
+                  ctx.stroke();
+
+                  ctx.setLineDash([]);
+                  ctx.fillStyle = "rgba(103, 232, 249, 0.24)";
+                  ctx.beginPath();
+                  ctx.ellipse(chPt.sx, chPt.sy, chPt.scaleX * 0.85, chPt.scaleY * 0.72, 0, 0, Math.PI * 2);
+                  ctx.fill();
+                  ctx.stroke();
+                  ctx.setLineDash([4, 3]);
+                }
+              }
+              ctx.setLineDash([]);
+            }
+
+            let hitsCrystal = false;
+            for (const cry of magmaCrystals) {
+              if (!cry.exploded && wouldSkillHitCrystal(cry, { x: actor.x, y: actor.y }, target, uiPhase.profile, partners, preview.blockedAtTile)) {
+                hitsCrystal = true;
+                const crPt = tileToOverlayPx(cry.x, cry.y);
+                if (crPt) {
+                  ctx.strokeStyle = "#fb923c";
+                  ctx.fillStyle = "rgba(249, 115, 22, 0.22)";
+                  ctx.lineWidth = 2;
+                  ctx.beginPath();
+                  ctx.ellipse(crPt.sx, crPt.sy, crPt.scaleX * 2.5, crPt.scaleY * 2.1, 0, 0, Math.PI * 2);
+                  ctx.fill();
+                  ctx.stroke();
+                }
+              }
+            }
+
+            const posAdv = evaluatePositionalAdvantage({
+              casterId: actor.id,
+              caster: { x: actor.x, y: actor.y },
+              target: { x: target.x, y: target.y },
+              targetFacing: target.facing,
+              allies: party.map((p) => ({ id: p.id, x: p.x, y: p.y, alive: p.hp > 0 })),
+            });
+            const hitParts = target.parts.length > 0
+              ? evaluateHitColossalParts({
+                  profile: uiPhase.profile,
+                  caster: { x: actor.x, y: actor.y },
+                  primaryTarget: { id: target.id, x: target.x, y: target.y, widthTiles: target.widthTiles, heightTiles: target.heightTiles, alive: true },
+                  boss: { id: target.id, x: target.x, y: target.y, widthTiles: target.widthTiles, heightTiles: target.heightTiles, alive: true },
+                  parts: target.parts,
+                  comboPartners: partners.map((p) => ({ x: p.x, y: p.y })),
+                  ...(preview.blockedAtTile ? { blockedAtTile: preview.blockedAtTile } : {}),
+                  aimOverride: chosenAim.aimPt,
+                  ...(chosenAim.part ? { aimedPartId: chosenAim.part.partId } : {}),
+                })
+              : [];
+
+            for (const pid of hitParts) {
+              const part = target.parts.find((pt) => pt.partId === pid);
+              const pScreen = part ? tileToOverlayPx(target.x + part.offsetX, target.y + part.offsetY) : undefined;
+              if (pScreen) {
+                ctx.setLineDash([]);
+                ctx.strokeStyle = "#fef08a";
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.arc(pScreen.sx, pScreen.sy, 13, 0, Math.PI * 2);
+                ctx.stroke();
+              }
+            }
+
+            const totalHits = preview.hitIds.length + preview.waterChainIds.length;
+            const bonusTags: string[] = [];
+            if (hitParts.length >= 2) bonusTags.push(`★${hitParts.length}부위 관통`);
+            if (hitsCrystal) bonusTags.push("💥폭뢰유폭");
+            if (posAdv.isBackstab) bonusTags.push("🗡백어택×1.5");
+            if (posAdv.linkedAllyIds.length > 0 && partners.length === 0 && guides === "fullTactical") bonusTags.push("🔗협공");
+            if (preview.waterChainIds.length > 0) bonusTags.push("⚡수면감전");
+
+            if (guides === "fullTactical" || totalHits > 1 || bonusTags.length > 0 || preview.blockedAtTile) {
+              const badgeTxt = preview.blockedAtTile && totalHits === 0
+                ? "✖ 기둥 차폐됨!"
+                : `${totalHits} HIT${bonusTags.length > 0 ? " · " + bonusTags.join(" · ") : ""}`;
+              ctx.setLineDash([]);
+              ctx.font = "800 13.5px sans-serif";
+              const tw = ctx.measureText(badgeTxt).width;
+              const bw = tw + 22;
+              const bh = 26;
+              const bx = tPt.sx - bw / 2;
+              const by = tPt.sy - 48;
+              ctx.fillStyle = "rgba(14, 19, 44, 0.95)";
+              ctx.strokeStyle = totalHits > 0 ? "#facc15" : "#fb7185";
+              ctx.lineWidth = 1.8;
+              ctx.beginPath();
+              ctx.roundRect(bx, by, bw, bh, 7);
+              ctx.fill();
+              ctx.stroke();
+              ctx.fillStyle = totalHits > 0 ? "#fef9c3" : "#fecdd3";
+              ctx.fillText(badgeTxt, tPt.sx - tw / 2, by + 18);
+            }
+            ctx.restore();
           }
-
-          const totalHits = preview.hitIds.length + preview.waterChainIds.length;
-          const bonusTags: string[] = [];
-          if (hitParts.length >= 2) bonusTags.push(`★${hitParts.length}부위 관통`);
-          if (hitsCrystal) bonusTags.push("💥폭뢰유폭");
-          if (posAdv.isBackstab) bonusTags.push("🗡백어택×1.5");
-          if (posAdv.linkedAllyIds.length > 0 && partners.length === 0) bonusTags.push("🔗협공");
-          if (preview.waterChainIds.length > 0) bonusTags.push("⚡수면감전");
-
-          const badgeTxt = preview.blockedAtTile && totalHits === 0
-            ? "✖ 기둥 차폐됨!"
-            : `${totalHits} HIT${bonusTags.length > 0 ? " · " + bonusTags.join(" · ") : ""}`;
-          ctx.setLineDash([]);
-          ctx.font = "bold 11.5px sans-serif";
-          const tw = ctx.measureText(badgeTxt).width;
-          ctx.fillStyle = "rgba(9, 14, 32, 0.92)";
-          ctx.fillRect(tPt.sx - tw / 2 - 8, tPt.sy - 42, tw + 16, 20);
-          ctx.strokeStyle = totalHits > 0 ? "#fde047" : "#f87171";
-          ctx.lineWidth = 1.4;
-          ctx.strokeRect(tPt.sx - tw / 2 - 8, tPt.sy - 42, tw + 16, 20);
-          ctx.fillStyle = totalHits > 0 ? "#fef08a" : "#fca5a5";
-          ctx.fillText(badgeTxt, tPt.sx - tw / 2, tPt.sy - 28);
-          ctx.restore();
         }
       }
     }
@@ -3094,13 +4542,13 @@ export async function playFieldCommandBattle(
       if (rPt) {
         const elapsed = performance.now() - activeTimingPrompt.startedAt;
         const progress = Math.max(0, Math.min(1, elapsed / activeTimingPrompt.durationMs));
-        const outerR = 46 - progress * 30;
+        const outerR = 52 - progress * 34;
         const isSweet = progress >= 0.24;
         ctx.save();
-        ctx.strokeStyle = activeTimingPrompt.mode === "parry" ? "rgba(103, 232, 249, 0.92)" : "rgba(250, 204, 21, 0.92)";
-        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = activeTimingPrompt.mode === "parry" ? "rgba(103, 232, 249, 0.95)" : "rgba(250, 204, 21, 0.95)";
+        ctx.lineWidth = 3;
         ctx.beginPath();
-        ctx.arc(rPt.sx, rPt.sy, 16, 0, Math.PI * 2);
+        ctx.arc(rPt.sx, rPt.sy, 18, 0, Math.PI * 2);
         ctx.stroke();
 
         ctx.strokeStyle = activeTimingPrompt.resolved === "perfect"
@@ -3108,18 +4556,23 @@ export async function playFieldCommandBattle(
           : isSweet
             ? "#fef08a"
             : "#cbd5e1";
-        ctx.lineWidth = isSweet ? 3.5 : 2;
+        ctx.lineWidth = isSweet ? 4 : 2.2;
         ctx.beginPath();
-        ctx.arc(rPt.sx, rPt.sy, Math.max(12, outerR), 0, Math.PI * 2);
+        ctx.arc(rPt.sx, rPt.sy, Math.max(13, outerR), 0, Math.PI * 2);
         ctx.stroke();
 
-        const lbl = activeTimingPrompt.mode === "parry" ? "⚡ 패링 [Z/클릭!]" : "★ 타이밍 [Z/클릭!]";
-        ctx.font = "bold 11px sans-serif";
+        const lbl = activeTimingPrompt.mode === "parry" ? "⚡ 패링 [Z / 클릭!]" : "★ 저스트 [Z / 클릭!]";
+        ctx.font = "800 14px sans-serif";
         const w = ctx.measureText(lbl).width;
-        ctx.fillStyle = "rgba(9, 14, 32, 0.92)";
-        ctx.fillRect(rPt.sx - w / 2 - 6, rPt.sy + 22, w + 12, 18);
-        ctx.fillStyle = activeTimingPrompt.mode === "parry" ? "#67e8f9" : "#fef08a";
-        ctx.fillText(lbl, rPt.sx - w / 2, rPt.sy + 35);
+        ctx.fillStyle = "rgba(14, 19, 44, 0.95)";
+        ctx.strokeStyle = activeTimingPrompt.mode === "parry" ? "#38bdf8" : "#facc15";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(rPt.sx - w / 2 - 11, rPt.sy + 24, w + 22, 26, 7);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = activeTimingPrompt.mode === "parry" ? "#bae6fd" : "#fef9c3";
+        ctx.fillText(lbl, rPt.sx - w / 2, rPt.sy + 42);
         ctx.restore();
       }
     }
@@ -3158,19 +4611,59 @@ export async function playFieldCommandBattle(
     for (const pop of popups) {
       const pt = tileToOverlayPx(pop.x, pop.y);
       if (!pt) continue;
-      const lift = (pop.ageMs / pop.durationMs) * 26;
-      const alpha = Math.min(1, 2.2 * (1 - pop.ageMs / pop.durationMs));
+      const progress = pop.ageMs / pop.durationMs;
+      const lift = progress * 34;
+      const alpha = Math.min(1, 2.3 * (1 - progress));
+      const isPureDamageNum = /^[-+]\d+/.test(pop.text.trim()) && pop.text.trim().length <= 8;
       ctx.save();
       ctx.globalAlpha = Math.max(0, alpha);
-      ctx.font = "bold 12.5px 'Pretendard', sans-serif";
-      const tw = ctx.measureText(pop.text).width;
-      ctx.fillStyle = "rgba(7, 11, 24, 0.92)";
-      ctx.fillRect(pt.sx - tw / 2 - 6, pt.sy - 24 - lift, tw + 12, 18);
-      ctx.strokeStyle = "rgba(0, 0, 0, 0.9)";
-      ctx.lineWidth = 2.5;
-      ctx.strokeText(pop.text, pt.sx - tw / 2, pt.sy - 10 - lift);
-      ctx.fillStyle = pop.color;
-      ctx.fillText(pop.text, pt.sx - tw / 2, pt.sy - 10 - lift);
+      if (pop.pixelBounce) {
+        const bounce = progress < 0.44
+          ? Math.sin((progress / 0.44) * Math.PI) * 18
+          : progress < 0.72
+            ? Math.sin(((progress - 0.44) / 0.28) * Math.PI) * 5.5
+            : 0;
+        const px = Math.round(pt.sx);
+        const py = Math.round(pt.sy - 12 - bounce);
+        ctx.font = "900 21px 'NeoDunggeunmo', 'Galmuri11', monospace";
+        ctx.textAlign = "center";
+        ctx.lineJoin = "miter";
+        ctx.fillStyle = "rgb(6, 9, 18)";
+        ctx.fillText(pop.text, px + 2, py + 2);
+        ctx.strokeStyle = "rgb(6, 9, 18)";
+        ctx.lineWidth = 3.5;
+        ctx.strokeText(pop.text, px, py);
+        ctx.fillStyle = pop.color;
+        ctx.fillText(pop.text, px, py);
+      } else if (isPureDamageNum) {
+        const popScale = progress < 0.16 ? 1 + (1 - progress / 0.16) * 0.34 : 1;
+        ctx.translate(pt.sx, pt.sy - 16 - lift);
+        ctx.scale(popScale, popScale);
+        ctx.font = "900 22px 'Pretendard', system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = "rgba(5, 8, 20, 0.98)";
+        ctx.lineWidth = 5;
+        ctx.strokeText(pop.text, 0, 0);
+        ctx.fillStyle = pop.color;
+        ctx.fillText(pop.text, 0, 0);
+      } else {
+        ctx.font = "800 14px 'Pretendard', system-ui, sans-serif";
+        const tw = ctx.measureText(pop.text).width;
+        const pw = tw + 18;
+        const ph = 24;
+        const px = pt.sx - pw / 2;
+        const py = pt.sy - 30 - lift;
+        ctx.fillStyle = "rgba(13, 18, 42, 0.94)";
+        ctx.strokeStyle = "rgba(246, 199, 96, 0.72)";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.roundRect(px, py, pw, ph, 7);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = pop.color;
+        ctx.fillText(pop.text, pt.sx - tw / 2, py + 17);
+      }
       ctx.restore();
     }
   }
@@ -3178,7 +4671,7 @@ export async function playFieldCommandBattle(
   // ── 5. Keyboard + Pointer Click Handlers ──
   const onKeyUp = (event: KeyboardEvent): void => {
     const key = keyboardEventKey(event);
-    if (isConfirmKey(key) || isCancelKey(key) || Boolean(directionForKey(key)) || key === "Tab" || key === " ") {
+    if (isConfirmKey(key) || isCancelKey(key) || Boolean(directionForKey(key)) || key === "Tab" || key === " " || key === "y" || key === "Y" || /^[1-6]$/.test(key)) {
       event.preventDefault();
       event.stopImmediatePropagation();
     }
@@ -3189,9 +4682,18 @@ export async function playFieldCommandBattle(
     const confirm = isConfirmKey(key) || key === " ";
     const cancel = isCancelKey(key);
     const dir = directionForKey(key);
-    if (confirm || cancel || Boolean(dir) || key === "Tab" || key === "q" || key === "Q") {
+    const numSlot = /^[1-6]$/.test(key) ? Number(key) - 1 : -1;
+    if (confirm || cancel || Boolean(dir) || key === "Tab" || key === "q" || key === "Q" || key === "y" || key === "Y" || numSlot >= 0) {
       event.preventDefault();
       event.stopImmediatePropagation();
+    }
+    if (key === "y" || key === "Y") {
+      if (uiPhase.kind !== "finished") {
+        hudFlipped = !hudFlipped;
+        syncHudThemeAttributes();
+        renderPresetButtons();
+      }
+      return;
     }
     if (activeTimingPrompt && !activeTimingPrompt.resolved && confirm) {
       activeTimingPrompt.onTrigger?.();
@@ -3204,51 +4706,118 @@ export async function playFieldCommandBattle(
     }
 
     if (uiPhase.kind === "rootCommand") {
-      const cmds = rootCommandsFor(party[uiPhase.actorIdx]!);
-      if (dir === "up" || dir === "down") {
-        event.preventDefault();
+      const actor = party[uiPhase.actorIdx]!;
+      const cmds = rootCommandsFor(actor);
+      const cLayout = config.hudCommandLayout;
+      if (numSlot >= 0 && numSlot < cmds.length) {
+        const chosen = cmds[numSlot];
+        if (chosen?.enabled) {
+          uiPhase = { ...uiPhase, cursor: numSlot };
+          triggerRootCommand(uiPhase.actorIdx, chosen.id);
+        }
+        return;
+      }
+      if (cLayout === "bottomIcons" && (dir === "left" || dir === "right" || dir === "up" || dir === "down")) {
+        const delta = dir === "left" || dir === "up" ? -1 : 1;
+        uiPhase = { ...uiPhase, cursor: (uiPhase.cursor + delta + cmds.length) % cmds.length };
+        renderCommandBox();
+      } else if (dir === "up" || dir === "down") {
         const delta = dir === "up" ? -1 : 1;
         uiPhase = { ...uiPhase, cursor: (uiPhase.cursor + delta + cmds.length) % cmds.length };
         renderCommandBox();
+      } else if ((dir === "left" || dir === "right") && cLayout === "slotPopup") {
+        const combos = actorSkills(actor, true);
+        if (uiPhase.cursor === 1 && combos.length > 0) {
+          classicTechMode = classicTechMode === "solo" ? "combo" : "solo";
+          renderCommandBox();
+        } else {
+          const curActorIdx = uiPhase.actorIdx;
+          const readyIndices = party.map((m, i) => (m.hp > 0 && (i === curActorIdx || m.atb >= 85) ? i : -1)).filter((i) => i >= 0);
+          if (readyIndices.length > 1) {
+            const curPos = readyIndices.indexOf(curActorIdx);
+            const delta = dir === "left" ? -1 : 1;
+            const targetIdx = readyIndices[(curPos + delta + readyIndices.length) % readyIndices.length]!;
+            swapReadyActor(targetIdx);
+          } else if (combos.length > 0) {
+            classicTechMode = classicTechMode === "solo" ? "combo" : "solo";
+            uiPhase = { ...uiPhase, cursor: 1 };
+            renderCommandBox();
+          }
+        }
+      } else if ((dir === "left" || dir === "right") && cLayout === "classic3Line") {
+        const combos = actorSkills(actor, true);
+        if (combos.length > 0) {
+          classicTechMode = classicTechMode === "solo" ? "combo" : "solo";
+          uiPhase = { ...uiPhase, cursor: 1 };
+          renderCommandBox();
+        }
+      } else if ((dir === "left" || dir === "right") && cLayout === "classic2Col" && cmds.length > 4) {
+        const nextCursor = uiPhase.cursor < 4
+          ? Math.min(cmds.length - 1, uiPhase.cursor + 4)
+          : uiPhase.cursor - 4;
+        uiPhase = { ...uiPhase, cursor: nextCursor };
+        renderCommandBox();
       } else if (confirm) {
-        event.preventDefault();
         const chosen = cmds[uiPhase.cursor];
         if (chosen?.enabled) triggerRootCommand(uiPhase.actorIdx, chosen.id);
+      } else if (cancel && cLayout === "slotPopup" && canEscape && event.shiftKey) {
+        triggerRootCommand(uiPhase.actorIdx, "escape");
       }
       return;
     }
 
+    const usesTwoColDrawer =
+      config.hudCommandLayout === "classic3Line"
+      || config.hudCommandLayout === "classic2Col"
+      || config.hudCommandLayout === "bottomIcons";
+
     if (uiPhase.kind === "itemMenu") {
-      if (dir === "up" || dir === "down") {
-        event.preventDefault();
-        const delta = dir === "up" ? -1 : 1;
-        uiPhase = { ...uiPhase, cursor: (uiPhase.cursor + delta + uiPhase.items.length) % uiPhase.items.length };
+      const cols = usesTwoColDrawer && uiPhase.items.length > 1 ? 2 : 1;
+      if (dir === "up" || dir === "down" || (cols === 2 && (dir === "left" || dir === "right"))) {
+        const delta = cols === 2
+          ? (dir === "left" ? -1 : dir === "right" ? 1 : dir === "up" ? -2 : 2)
+          : (dir === "up" ? -1 : 1);
+        uiPhase = { ...uiPhase, cursor: (uiPhase.cursor + delta + uiPhase.items.length * 2) % uiPhase.items.length };
         renderCommandBox();
       } else if (confirm) {
-        event.preventDefault();
         const entry = uiPhase.items[uiPhase.cursor];
         if (entry) void executeFieldItemUse(uiPhase.actorIdx, entry.item);
       } else if (cancel) {
-        event.preventDefault();
         uiPhase = { kind: "rootCommand", actorIdx: uiPhase.actorIdx, cursor: 0 };
+        hideTopCallout();
         renderCommandBox();
       }
       return;
     }
 
     if (uiPhase.kind === "skillMenu") {
-      if (dir === "up" || dir === "down") {
-        event.preventDefault();
-        const delta = dir === "up" ? -1 : 1;
-        uiPhase = { ...uiPhase, cursor: (uiPhase.cursor + delta + uiPhase.skills.length) % uiPhase.skills.length };
+      const actor = party[uiPhase.actorIdx]!;
+      const cols = usesTwoColDrawer && uiPhase.skills.length > 1 ? 2 : 1;
+      if ((dir === "left" || dir === "right") && cols === 1) {
+        const altList = actorSkills(actor, !uiPhase.isCombo);
+        if (altList.length > 0) {
+          classicTechMode = !uiPhase.isCombo ? "combo" : "solo";
+          uiPhase = { kind: "skillMenu", actorIdx: uiPhase.actorIdx, skills: altList, cursor: 0, isCombo: !uiPhase.isCombo };
+          renderCommandBox();
+        }
+        return;
+      }
+      if (dir === "up" || dir === "down" || (cols === 2 && (dir === "left" || dir === "right"))) {
+        const delta = cols === 2
+          ? (dir === "left" ? -1 : dir === "right" ? 1 : dir === "up" ? -2 : 2)
+          : (dir === "up" ? -1 : 1);
+        uiPhase = { ...uiPhase, cursor: (uiPhase.cursor + delta + uiPhase.skills.length * 2) % uiPhase.skills.length };
         renderCommandBox();
       } else if (confirm) {
-        event.preventDefault();
         const sk = uiPhase.skills[uiPhase.cursor];
-        if (sk && party[uiPhase.actorIdx]!.mp >= sk.mpCost.flat) openTargetSelect(uiPhase.actorIdx, sk);
+        if (sk && actor.mp >= sk.mpCost.flat) openTargetSelect(uiPhase.actorIdx, sk);
       } else if (cancel) {
-        event.preventDefault();
-        uiPhase = { kind: "rootCommand", actorIdx: uiPhase.actorIdx, cursor: uiPhase.isCombo ? 2 : 1 };
+        uiPhase = {
+          kind: "rootCommand",
+          actorIdx: uiPhase.actorIdx,
+          cursor: uiPhase.isCombo && config.hudCommandLayout !== "classic3Line" && config.hudCommandLayout !== "slotPopup" ? 2 : 1,
+        };
+        hideTopCallout();
         renderCommandBox();
       }
       return;
@@ -3256,7 +4825,6 @@ export async function playFieldCommandBattle(
 
     if (uiPhase.kind === "moveSelect") {
       if (dir) {
-        event.preventDefault();
         const stepVec = dir === "up" ? [0, -1] : dir === "down" ? [0, 1] : dir === "left" ? [-1, 0] : [1, 0];
         const nx = uiPhase.cursorTile.x + stepVec[0]!;
         const ny = uiPhase.cursorTile.y + stepVec[1]!;
@@ -3264,11 +4832,10 @@ export async function playFieldCommandBattle(
           uiPhase = { ...uiPhase, cursorTile: { x: nx, y: ny } };
         }
       } else if (confirm) {
-        event.preventDefault();
         void executeMoveStep(uiPhase.actorIdx, uiPhase.cursorTile);
       } else if (cancel) {
-        event.preventDefault();
         uiPhase = { kind: "rootCommand", actorIdx: uiPhase.actorIdx, cursor: 0 };
+        hideTopCallout();
         renderCommandBox();
       }
       return;
@@ -3277,17 +4844,17 @@ export async function playFieldCommandBattle(
     if (uiPhase.kind === "targetSelect") {
       const choices = buildAimChoices();
       if (dir === "left" || dir === "up" || dir === "right" || dir === "down") {
-        event.preventDefault();
         const delta = dir === "left" || dir === "up" ? -1 : 1;
         uiPhase = { ...uiPhase, targetIdx: (uiPhase.targetIdx + delta + choices.length) % Math.max(1, choices.length) };
         renderCommandBox();
         renderBossPlate();
+        renderEnemyListBox();
       } else if (confirm) {
-        event.preventDefault();
         void executeActorSkill(uiPhase.actorIdx, uiPhase.skill, uiPhase.profile, uiPhase.targetIdx);
       } else if (cancel) {
-        event.preventDefault();
         uiPhase = { kind: "rootCommand", actorIdx: uiPhase.actorIdx, cursor: 0 };
+        hideTopCallout();
+        renderEnemyListBox();
         renderCommandBox();
       }
     }
@@ -3333,6 +4900,7 @@ export async function playFieldCommandBattle(
         uiPhase = { ...uiPhase, targetIdx: idx };
         renderCommandBox();
         renderBossPlate();
+        renderEnemyListBox();
       }
     }
   };
@@ -3402,6 +4970,10 @@ export async function playFieldCommandBattle(
     const finish = (res: BattleResult | null): void => {
       if (cleaned) return;
       cleaned = true;
+      if (bannerHideTimer !== undefined) {
+        window.clearTimeout(bannerHideTimer);
+        bannerHideTimer = undefined;
+      }
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("keydown", onKeyDown, true);
       window.removeEventListener("keyup", onKeyUp, true);
@@ -3512,7 +5084,7 @@ export async function playFieldCommandBattle(
         renderCommandBox();
         playBattleSample("easyrpg-sound-flash1", 0.3);
         const settled = runSettleOnce("victory");
-        topBanner.textContent = "★ 현장 제압 완료! (무전환 3인 탐험 복귀)";
+        showTopCallout("★ 현장 제압 완료!", 0);
         if (settled.summary) {
           overlayRoot.append(createFieldVictoryCard(settled.summary));
         }
@@ -3520,17 +5092,23 @@ export async function playFieldCommandBattle(
       } else if (party.every((p) => p.hp <= 0) && uiPhase.kind !== "busy" && uiPhase.kind !== "finished") {
         uiPhase = { kind: "finished", result: "defeat" };
         renderCommandBox();
-        topBanner.textContent = canLose ? "전열 재정비 후 복귀합니다..." : "파티가 전멸했습니다...";
+        showTopCallout(canLose ? "전열 재정비 후 복귀합니다..." : "파티가 전멸했습니다...", 0);
         window.setTimeout(() => finish("defeat"), 900);
       }
 
-      // Chrono ATB 2.0:
-      // - Allies charge all the way to 100 ATB so Dual/Triple Techs & Tab Turn-Swapping unlock naturally!
-      // - In 'active' ATB mode, enemies keep roaming & charging even inside skillMenu/targetSelect so live AoE geometry shifts dynamically!
-      if (uiPhase.kind === "rootCommand" || uiPhase.kind === "skillMenu" || uiPhase.kind === "itemMenu" || uiPhase.kind === "targetSelect") {
+      // 16비트 정통 Active / Wait ATB 계약:
+      // - 루트 커맨드(rootCommand) 대기 중에는 Wait 모드에서도 적들이 자유롭게 배회·집결하고 ATB 100에 도달하면 실제 공격을 가한다(공격 직후 루트 커맨드 즉시 복원)!
+      // - 기술·아이템 서브 메뉴(skillMenu/itemMenu)와 조준·이동(targetSelect/moveSelect) 안에서는 Wait 모드가 시간과 배회를 정지시키고, Active 모드는 계속 흐른다.
+      if (
+        uiPhase.kind === "rootCommand"
+        || uiPhase.kind === "skillMenu"
+        || uiPhase.kind === "itemMenu"
+        || uiPhase.kind === "targetSelect"
+        || uiPhase.kind === "moveSelect"
+      ) {
         const isSubMenu = uiPhase.kind !== "rootCommand";
-        const allyRate = atbMode === "active" ? 0.65 : isSubMenu ? 0 : 0.52;
-        const foeRate = atbMode === "active" ? 0.68 : isSubMenu ? 0 : 0.24;
+        const allyRate = atbMode === "active" ? 0.68 : isSubMenu ? 0 : 0.62;
+        const foeRate = atbMode === "active" ? 0.7 : isSubMenu ? 0 : 0.56;
         const prevComboReady = uiPhase.kind === "rootCommand" ? actorSkills(party[uiPhase.actorIdx]!, true).length : -1;
         const prevReadyCount = party.filter((p) => p.hp > 0 && p.atb >= 85).length;
 
@@ -3542,13 +5120,17 @@ export async function playFieldCommandBattle(
           }
         }
         const nextReadyCount = party.filter((p) => p.hp > 0 && p.atb >= 85).length;
-        if (uiPhase.kind === "rootCommand" && (actorSkills(party[uiPhase.actorIdx]!, true).length !== prevComboReady || nextReadyCount !== prevReadyCount)) {
+        const nextComboReady = uiPhase.kind === "rootCommand" ? actorSkills(party[uiPhase.actorIdx]!, true).length : -1;
+        if (uiPhase.kind === "rootCommand" && (nextComboReady !== prevComboReady || nextReadyCount !== prevReadyCount)) {
+          if (config.hudCommandLayout === "slotPopup" && prevComboReady <= 0 && nextComboReady > 0) {
+            classicTechMode = "combo";
+          }
           renderCommandBox();
         }
         if (foeRate > 0) {
           for (const foe of livingEnemies()) {
             if (foe.groggyTurns > 0) continue;
-            foe.atb = Math.min(atbMode === "active" ? 100 : 97, foe.atb + (dt / 1000) * (28 + foe.agi * 0.48) * foeRate);
+            foe.atb = Math.min(100, foe.atb + (dt / 1000) * (28 + foe.agi * 0.48) * foeRate);
             if (foe.atb >= 45 && !foe.intentTargetId && !foe.charging) {
               const aliveHeroes = party.filter((p) => p.hp > 0);
               if (aliveHeroes.length > 0) {
@@ -3556,10 +5138,10 @@ export async function playFieldCommandBattle(
                 foe.intentTargetId = picked.id;
               }
             }
-            if (atbMode === "active" && config.enemyRoamRadius > 0 && foe.widthTiles < 4 && foe.heightTiles < 6 && !foe.charging) {
+            if (config.enemyRoamRadius > 0 && foe.widthTiles < 4 && foe.heightTiles < 6 && !foe.charging) {
               foe.roamCooldownMs -= dt;
               if (foe.roamCooldownMs <= 0) {
-                foe.roamCooldownMs = 1350 + Math.random() * 650;
+                foe.roamCooldownMs = 1250 + Math.random() * 750;
                 const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]] as const;
                 const [dx, dy] = dirs[Math.floor(Math.random() * dirs.length)]!;
                 const nx = foe.x + dx, ny = foe.y + dy;
@@ -3569,16 +5151,16 @@ export async function playFieldCommandBattle(
                   foe.y = ny;
                   const nearHero = party.find((p) => p.hp > 0 && p.id === foe.intentTargetId) ?? party.find((p) => p.hp > 0);
                   foe.facing = nearHero ? cardinalDirectionBetween(nx, ny, nearHero.x, nearHero.y, "down") : "down";
-                  void animateUnitMove(scene, foe.sprite, foe.charset, footprintCenterPixelX(nx, foe.widthTiles, tileSize), (ny + 1) * tileSize, 280, foe.facing);
+                  void animateUnitMove(scene, foe.sprite, foe.charset, footprintCenterPixelX(nx, foe.widthTiles, tileSize), (ny + 1) * tileSize, 270, foe.facing);
                   foe.sprite.setDepth(characterSpriteDepth(ny));
                 }
               }
             }
           }
-          if (atbMode === "active") {
+          if (uiPhase.kind === "rootCommand") {
             const readyFoe = livingEnemies().find((e) => e.atb >= 100);
-            if (readyFoe && uiPhase.kind === "rootCommand") {
-              void executeEnemyTurn(readyFoe);
+            if (readyFoe) {
+              void executeEnemyTurn(readyFoe, { actorIdx: uiPhase.actorIdx, cursor: uiPhase.cursor });
             }
           }
         }
@@ -3631,8 +5213,10 @@ export async function playFieldCommandBattle(
           void executeEnemyTurn(readyEnemy);
         } else if (readyActorIdx >= 0) {
           party[readyActorIdx]!.defending = false;
+          if (config.hudCommandLayout === "slotPopup") {
+            classicTechMode = actorSkills(party[readyActorIdx]!, true).length > 0 ? "combo" : "solo";
+          }
           uiPhase = { kind: "rootCommand", actorIdx: readyActorIdx, cursor: 0 };
-          topBanner.textContent = `${party[readyActorIdx]!.name}의 커맨드 입력 (${FIELD_COMMAND_PRESET_LABELS[config.preset]})`;
           renderCommandBox();
         }
         renderPartyBox();

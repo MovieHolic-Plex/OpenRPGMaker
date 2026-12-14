@@ -6,6 +6,7 @@ import { recordProjectSnapshot } from "@/editor/mapEditHistory";
 import { updateDatabaseRecord } from "@/editor/databaseActions";
 import { emptyToUndefined, field, numberField, selectField, sliderStepperField, textField, toggleSwitch } from "@/editor/panels/databaseControls";
 import { isEnemyAttackShape } from "@/battle/action/areaPattern";
+import { REALTIME_ACTION_STUDIO_ENABLED } from "../../../electron/shared/realtimeAction";
 import { damageTypeRatesFields } from "@/editor/panels/databaseDamageTypeRatesFields";
 import { ENEMY_COLLAPSE_EFFECTS, ENEMY_COLLAPSE_LABELS, normalizeEnemyCollapseEffect } from "@/project/enemyCollapse";
 import { capturePreviewLine } from "@/editor/panels/databaseCapturePreview";
@@ -1294,7 +1295,7 @@ function actionCombatFields(record: EnemyRecord, rerender: () => void): HTMLElem
     { id: "dash", name: "돌진" },
   ];
   const fields: HTMLElement[] = [
-    el("div", {
+    ...(REALTIME_ACTION_STUDIO_ENABLED ? [el("div", {
       class: "db-cs-db-jump-banner db-enemy-wide-field",
       children: [
         el("div", {
@@ -1318,7 +1319,7 @@ function actionCombatFields(record: EnemyRecord, rerender: () => void): HTMLElem
           },
         }),
       ],
-    }),
+    })] : []),
     numberField("접촉 데미지", "db-field-enemy-contact-damage", profile?.contactDamage ?? 0, (value) =>
       patchProfile((draft) => {
         draft.contactDamage = value;

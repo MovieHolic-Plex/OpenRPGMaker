@@ -347,3 +347,55 @@ ignored. No project-service content writes are part of these checks.
 추가하고, 투사체는 발사 시 비행 높이를 스냅샷하여 중간 지형에 충돌시킨다.
 `PlayScene.update`는 `terrainWater`와 `terrainVision`의 맵/위치/규칙 캐시를 동기화한다.
 기존 맵은 옵션이 없으므로 투사체/시야 동작이 바뀌지 않는다.
+
+## Soulslike hardcore ruleset (`ruleset: "soulslike"`, 2026-12-10)
+
+`SystemActionCombat.ruleset` defaults to `"arcade"` (omitted when `"arcade"` so existing projects and `action-combat-v1` proofs remain byte-identical). Setting `ruleset: "soulslike"` (via Combat Studio, F8 live tuner, `applyActionRuleset`, or `set_action_combat`) activates the 4-pillar Soulslike combat model without disturbing arcade projects:
+
+1. **3-Stage Attack Commitment & Stamina Physics (`src/battle/action/commitment.ts`, `dodge.ts`, `guard.ts`)**:
+   - Weapons resolve `startupMs → activeMs → recoveryMs` frames (`resolveWeaponCommitmentFrames`, overridable per weapon via `ActionWeaponProfile.{startupMs,activeMs,recoveryMs}`). Player walking is locked during commitment; hits fire at `startup → active` (interruptible if struck during `startup` without heavy finisher hyper-armor), and dodge roll-cancel opens only in the final 42% of `recoveryMs`.
+   - Dodge splits into `dodgeIframesMs` (`220ms`) followed by vulnerable `dodgeRecoveryMs` (`190ms`) where panic-rolling is locked and exposed to boss roll-catches (`ROLL CATCH!`). Spending stamina arms `staminaRegenDelayMs` (`850ms`, `1400ms` on exhaustion).
+   - Blocking in `soulslike` evaluates shield `stability` (`resolveGuardImpact`, `ActionWeaponProfile.shieldStability` / `SystemActionCombat.guardStability`); exhausting stamina triggers **`GUARD BREAK!`** (`1200ms` helpless stun with `1.6×` incoming instability damage).
+2. **Boss Combo Chains, Turn-Tracking, Lunge, Poise Decay & Sprite Tell (`bossPhase.ts`, `enemyKit.ts`, `playSceneActionCombat.ts`)**:
+   - `EnemyActionAttack` supports `comboNextIndex` (immediate follow-up chain when target stays in range), `turnTrackingRatio` (default `0.55` directional tracking during early windup), `lungeTiles` (forward strike step), `delayFeint` (delayed coil to bait early rolls), and `healPunish` (prioritizes gap-closer/projectile when player drinks Estus).
+   - Boss poise regenerates naturally after `6000ms` without poise hits (`SOULSLIKE_POISE_REGEN_DELAY_MS`), caps single-hit non-parry poise chunking, and allows a close-range frontal **Riposte (`치명 일격! 2.2×`)** via `consumeBossRiposte` that immediately consumes break.
+   - `telegraphStyle: "spriteTell"` suppresses MMO red floor boxes and instead coils the enemy sprite backward with crimson eye cross-flare and a `105ms` pre-strike white-gold glint.
+3. **Real-Time Estus Flask (`H`), No-Pause Menu, Fog Gate & Bonfire Corpse Run (`src/player/soulslikeLoop.ts`)**:
+   - `H` (`isEstusFlaskKey`) drinks a finite Estus Flask (`estusMaxCharges`, default `4`) over `estusDrinkMs` (`780ms` stationary lock; interrupted on hit).
+   - `noCombatPause: true` keeps autonomous movers, spawns, and `updateActionCombat` running in real time even while `[data-testid="main-menu"]` is open during active combat.
+   - Boss aggro seals arena transfer exits with a shimmering **Fog Gate** (`isFogGateBlockingTransferEvent`), and `bonfireRespawn: true` replaces Title Game Over with Bonfire respawn, Estus refill, boss/enemy reset, and a glowing **Bloodstain (`혈흔`)** at the death tile holding dropped gold (lost if the player dies again before reclaiming).
+4. **Combat Studio & Headless Physics Simulator (`simulate.ts`, `combatStudio*.ts`)**:
+   - `simulateActionCombat` models full Soulslike commitment, roll-catch, guard break, 6s poise decay, combo chains, and Estus flasks across `"mash"` vs `"souls-disciplined"` strategies, powering the 30-trial Combat Studio simulator.
+
+## Dual movement mode: Sub-tile (`"pixel"`) locomotion, companion ribbon tracking & 4-dir guard-strafe (2026-12-11)
+
+While classic JRPG maps default to `"grid"` movement (`resolveMapMovementMode`, `src/project/movementMode.ts`), action-combat maps (`"pixel"` default when action combat is active, overridable per project or map via `movementMode: "grid" | "pixel"`) run continuous 60Hz sub-tile physics (`src/battle/action/subtilePhysics.ts`, `src/player/playSceneSubtile.ts`) while preserving full compatibility with integer-tile triggers, step counts, save snapshots, forced routes, ledge hops, furniture pushes, and ice slides:
+
+- **Sub-tile collision shapes & 3D `map.relief` cliff safety (`tilesetSubCollision.ts`, `subtilePhysics.ts`)**: Resolves freestanding pillar circles, `2×2` sub-quads, diagonal slopes, `±6px` doorway corner-sliding, `map.relief` sheer-cliff rims, and forward Z-ray interaction queries (`subtileActionCandidateCells`).
+- **3/4 top-down diagonal & wall-slide facing alignment (`playSceneSubtile.ts`)**: Non-guard 45° diagonal movement prioritizes horizontal side-profile (`left` / `right`) and aligns `scene.facing` to actual post-collision displacement along walls/cliffs, eliminating camera-staring sideways crab-walks.
+- **4-direction locked-facing Guard-Strafe (`playSceneSubtile.ts`, `playerAutoPose.ts`, `actionWeaponRig.ts`)**: Holding Guard (`C`) locks `scene.facing` toward the threat while strafing laterally/diagonally at `0.68×` speed with 1:1 ground-distance stride stepping (`SUBTILE_STRAFE_STRIDE_TILES = 0.23`), using two-handed weapon cross-guard or separated shield-forward + hip-chambered 1H weapon poses (replacing static front-only Actor1 Slot 5 overrides).
+- **Continuous companion ribbon-carrot tracking (`subtileFollowerMotion.ts`, `playSceneFollowers.ts`, `actionAllies.ts`)**: Party companions project onto the leader's collision-tested sub-tile ribbon polyline with a `0.56`-tile lookahead carrot, hero-speed feedforward + hysteresis deadband, personal-space diagonal yielding, `readSubtileFollowerWorldTile` surface-refresh preservation, and live strike-target orientation (`notifySubtileFollowerStrike`).
+
+## 2026-12-11 오너 결정: 실시간 2D 액션 저작 표면 보류(Shelved) 및 보존 자산 아카이브
+
+- **단일 스위치:** `electron/shared/realtimeAction.ts` (`REALTIME_ACTION_STUDIO_ENABLED = false`, `electron/shared/lifeSim.ts` 의 `LIFE_SIM_ENABLED = false` 와 동일한 저장소 패턴).
+- **결정 배경 (왜 지금은 보류하는가):**
+  1. **4방향 3프레임 도트 규격의 한계:** RM2000 `24×32` 4방향 걷기 시트 위에 60Hz 자유 각도 이동·방어 게걸음·무기 오버레이를 얹으면, 서브타일 물리·리본 추적을 보정해도 대각선 시선·상하체 분리 타격 모션에서 고전 2D 액션 RPG 수준의 자연스러운 자세가 나오지 않는다.
+  2. **적 이동계 비대칭:** 주인공과 파티 동료는 연속 서브타일(`"pixel"`)로 움직이는 반면 맵 적 이벤트 본체는 정수 칸(`16×16`) 보간 이동기에 묶여 있어 실시간 근접 교전 간격과 회피 감각이 어긋난다.
+  3. **저작 도구 미비:** 타일셋 `2×2` 서브충돌(`tilesetSubCollision.ts`)은 자동 추론만 있고 에디터 칩셋 탭에 수동 브러시가 아직 없다.
+- **보류 중 사용자 표면 범위 (전투 스튜디오 = 턴제 + 심리스 전용):**
+  - **`⚔ 전투 스튜디오` 유지:** 주 전투 엔진 카드는 **턴제 2종**(`측면 파티 턴제·ATB` · `몬스터 대치 포획 턴제`)과 **심리스 1종**(`현장 커맨드 합체기`) 3카드만 노출하고, 보조 모듈(`🚩 RTS 다진영 외교` · `♟ 8×6 전술 격자 SRPG`)은 그대로 유지한다(`combatStudioState.ts`, `combatStudioArchTab.ts`, `combatStudioEnemiesTab.ts`). `무기·스킬 & F8 손맛 공방` 탭과 `아케이드 vs 소울라이크` 규칙 카드·맵별 실시간 액션 일괄 스위치는 숨긴다.
+  - **신규 게임·자료집·인스펙터·AI 라우팅:** 시작 화면 전투 선택기(`src/start/combatModePicker.ts`)는 `턴제(측면 파티)` vs `심리스(현장 커맨드)` 2종만 제시한다. `자료집 › 전투 화면`(`databaseBattleScreenTab.ts`), 맵 속성(`mapProps.ts`), 이벤트 쪽(`pageProps.ts`)에서는 이미 해당 프로젝트/맵/이벤트에 액션이 켜진 기존 저장본을 열었을 때만 설정을 보여 주고(전투 스튜디오 상단 `cs-action-shelved-banner` 에서 원클릭으로 턴제·심리스 전환 가능), 신규 프로젝트에는 노출하지 않는다. AI 청사진(`write_blueprint`, `conceptMake.ts`, `projectInterviewStartup.ts`)도 `"side" | "fieldCommand" | "monster"` 로만 라우팅하며 `"action"` 요청은 `"fieldCommand"` 로 폴백한다.
+  - **하위 호환 및 단위 테스트 보존:** 기존 저장 프로젝트(`battleMethod: "action"`), 런타임 물리·전투 루프, 저수준 `자료집` 레코드 필드 및 AI 동사(`set_action_combat`, `make_action_enemy`) 계약은 삭제하지 않고 100% 보존한다.
+- **보존된 기술 자산 목록 (삭제 금지 · 추후 재개 시 재사용):**
+  - **이중 이동 모드 & 60Hz 서브타일 물리:** `src/project/movementMode.ts`, `src/project/tilesetSubCollision.ts`, `src/battle/action/subtilePhysics.ts`, `src/player/subtileState.ts`, `src/player/playSceneSubtile.ts`.
+  - **연속 리본 동료 추적 & 교전 시선 정렬:** `src/player/subtileFollowerMotion.ts`, `src/player/playSceneFollowers.ts`, `src/player/actionAllies.ts`.
+  - **달리기 시트 합성 & 4방향 무기/방패 리그:** `src/player/characterRunSheet.ts`, `src/player/characterLocomotion.ts`, `src/player/actionWeaponRig.ts`, `src/player/playerAutoPose.ts`.
+  - **아케이드·소울라이크 전투 규칙·시뮬레이터·F8 튜너·데모:** `src/battle/action/{commitment,dodge,guard,bossPhase,enemyKit,simulate}.ts`, `src/player/soulslikeLoop.ts`, `src/player/actionCombatTunerOverlay.ts`, `src/editor/panels/combatStudio/combatStudioActionFeelTab.ts`, `src/demo/ruinsWardenActionGame.ts`.
+- **재개 전 선행 조건 (`REALTIME_ACTION_STUDIO_ENABLED = true` 전환 조건):**
+  1. 8방향 또는 상·하체 분리 공격/방어 전용 액션 스프라이트 파이프라인 확보.
+  2. 적 이벤트의 연속 서브타일 조향(steering)·장애물 우회 추적기 통합.
+  3. `자료집 › 칩셋` 내 `2×2` 서브충돌·히트박스 브러시 편집기 제공.
+
+
+

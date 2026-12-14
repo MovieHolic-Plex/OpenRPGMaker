@@ -138,7 +138,7 @@
   "343e6e0060e1": "[database] left",
   "3544fad1a78b": "[database] 28px",
   "35d14889c6db": "[database] 13.5px",
-  "361d0a983ea2": "[database] repeat(4, minmax(0, 1fr))",
+  "361d0a983ea2": "[database] repeat(auto-fit, minmax(220px, 1fr))",
   "369593454bbc": "[database] var(--db-studio-accent-soft)",
   "371d9ed2720a": "[database] 10px 12px",
   "3773cc8438b3": "[database] 10px",

@@ -1,5 +1,5 @@
 import { normalizeEnemyRecord, normalizeTroopRecord } from "@/project/databaseEnemyTroopRecordModel";
-import { normalizeActionCombatConfig, normalizeEnemyActionProfile } from "@/project/actionCombat";
+import { applyActionRuleset, isActionCombatRuleset, normalizeActionCombatConfig, normalizeEnemyActionProfile } from "@/project/actionCombat";
 import { applyBattleMethod } from "@/project/battleMethod";
 import { normalizeProjectFactions, PLAYER_FACTION_ID } from "@/project/factions";
 import { requireMap } from "./mapHelpers";
@@ -24,6 +24,11 @@ const actionAttackSchema: JsonSchema = {
     range: { type: "integer" },
     cooldownMs: { type: "integer" },
     projectileSpeedTilesPerSec: { type: "integer" },
+    comboNextIndex: { type: "integer", description: "소울라이크 보스 콤보 연계: 이 공격 직후 근접 시 즉시 이어질 다음 패턴 번호(0=기본공격, 1..3=extraAttacks)." },
+    turnTrackingRatio: { type: "number", description: "선딜 중 플레이어 이동 방향으로 회전 추적하는 비율(0..0.85)." },
+    lungeTiles: { type: "integer", description: "타격 순간 전방으로 파고드는 도약 거리(칸, 0..4)." },
+    healPunish: { type: "boolean", description: "true면 플레이어가 에스트(회복약)를 마시는 틈을 포착해 최우선 발동한다." },
+    delayFeint: { type: "boolean", description: "true면 선딜 말미에 엇박 정지 연출을 넣어 이른 패닉 구르기를 롤캐치한다." },
   },
   required: ["kind", "windupMs", "recoverMs", "damage", "range"],
 };
@@ -56,12 +61,20 @@ const setActionCombat: ToolDefinition = {
       enabled: { type: "boolean" },
       mapId: { type: "string", description: "특정 맵 하나만 액션 전투로 켜거나 끌 때 지정." },
       allMaps: { type: "boolean", description: "true면 프로젝트의 모든 맵에 actionCombat을 일괄 동기화하고 주 전투 방식을 실시간 액션으로 전환한다(게임 전체를 액션 RPG로 바꿀 때 사용)." },
+      ruleset: { type: "string", enum: ["arcade", "soulslike"], description: "물리 룰셋: arcade=경쾌 젤다풍(기본), soulslike=엘든링·다크소울식 3단 선후딜 커밋먼트·구르기 롤캐치·방패 가드붕괴·에스트(H)·화톳불·안개문." },
       feelPreset: { type: "string", enum: ["arcade", "standard", "heavy", "custom"], description: "원클릭 손맛 프리셋(arcade=경쾌, standard=표준, heavy=묵직, custom=직접 조절)." },
       playerIframesMs: { type: "integer" },
       swingCooldownMs: { type: "integer" },
       swingDamageBonus: { type: "integer" },
       dodgeStaminaCost: { type: "integer" },
       dodgeIframesMs: { type: "integer" },
+      dodgeRecoveryMs: { type: "integer", description: "구르기 무적 종료 후 열리는 피격 가능 후딜(롤캐치 창, ms)." },
+      staminaRegenDelayMs: { type: "integer", description: "스태미나 소비 후 회복 재개까지 정지 지연(ms)." },
+      guardStability: { type: "integer", description: "방패 기본 안정도(0~85). 0 도달 시 1.2초 GUARD BREAK." },
+      estusMaxCharges: { type: "integer", description: "실시간 에스트 플라스크(H키) 최대 충전 수(0~15)." },
+      noCombatPause: { type: "boolean", description: "true면 교전 중 ESC 메뉴를 열어도 전투 시간이 흐른다." },
+      telegraphStyle: { type: "string", enum: ["floor", "spriteTell"], description: "적 예고 방식: floor=바닥 장판, spriteTell=도트 예비동작·안광(장판 제거)." },
+      bonfireRespawn: { type: "boolean", description: "true면 사망 시 Game Over 대신 화톳불 부활 및 사망 지점 혈흔 회수 루프를 사용한다." },
       guardDamageReductionPercent: { type: "integer" },
       guardStaminaDrainPerSec: { type: "integer" },
       hitstopMs: { type: "integer", description: "적 타격 시 역경직 ms (0~250)." },
@@ -88,7 +101,10 @@ const setActionCombat: ToolDefinition = {
     if (args.enabled === true && allMaps) {
       applyBattleMethod(draft, "action");
     }
-    const existing: Partial<import("@/project/types").SystemActionCombat> = draft.system.actionCombat ?? {};
+    const existingBase: Partial<import("@/project/types").SystemActionCombat> = draft.system.actionCombat ?? {};
+    const existing: Partial<import("@/project/types").SystemActionCombat> = isActionCombatRuleset(args.ruleset)
+      ? applyActionRuleset(existingBase, args.ruleset)
+      : existingBase;
     const hud = {
       ...(existing.hud ?? {}),
       ...(args.hearts !== undefined ? { hearts: args.hearts === true } : {}),
@@ -98,12 +114,20 @@ const setActionCombat: ToolDefinition = {
     const normalized = normalizeActionCombatConfig({
       ...existing,
       enabled: args.enabled === true,
+      ...(isActionCombatRuleset(args.ruleset) ? { ruleset: args.ruleset } : {}),
       ...(typeof args.feelPreset === "string" ? { feelPreset: args.feelPreset as import("@/project/types").ActionFeelPresetId } : {}),
       ...(args.playerIframesMs !== undefined ? { playerIframesMs: args.playerIframesMs as number } : {}),
       ...(args.swingCooldownMs !== undefined ? { swingCooldownMs: args.swingCooldownMs as number } : {}),
       ...(args.swingDamageBonus !== undefined ? { swingDamageBonus: args.swingDamageBonus as number } : {}),
       ...(typeof args.dodgeStaminaCost === "number" ? { dodgeStaminaCost: args.dodgeStaminaCost } : {}),
       ...(typeof args.dodgeIframesMs === "number" ? { dodgeIframesMs: args.dodgeIframesMs } : {}),
+      ...(typeof args.dodgeRecoveryMs === "number" ? { dodgeRecoveryMs: args.dodgeRecoveryMs } : {}),
+      ...(typeof args.staminaRegenDelayMs === "number" ? { staminaRegenDelayMs: args.staminaRegenDelayMs } : {}),
+      ...(typeof args.guardStability === "number" ? { guardStability: args.guardStability } : {}),
+      ...(typeof args.estusMaxCharges === "number" ? { estusMaxCharges: args.estusMaxCharges } : {}),
+      ...(typeof args.noCombatPause === "boolean" ? { noCombatPause: args.noCombatPause } : {}),
+      ...(args.telegraphStyle === "floor" || args.telegraphStyle === "spriteTell" ? { telegraphStyle: args.telegraphStyle } : {}),
+      ...(typeof args.bonfireRespawn === "boolean" ? { bonfireRespawn: args.bonfireRespawn } : {}),
       ...(typeof args.guardDamageReductionPercent === "number" ? { guardDamageReductionPercent: args.guardDamageReductionPercent } : {}),
       ...(typeof args.guardStaminaDrainPerSec === "number" ? { guardStaminaDrainPerSec: args.guardStaminaDrainPerSec } : {}),
       ...(typeof args.hitstopMs === "number" ? { hitstopMs: args.hitstopMs } : {}),

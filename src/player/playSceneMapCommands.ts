@@ -33,6 +33,7 @@ import { abortHop } from "@/player/characterHopRuntime";
 import { CHASE_ENTRY_GRACE_MS, extendChaseSpawnGrace, startArrivalShield } from "@/player/chaseSpawnGrace";
 import { holdForMapAssets, prefetchMapAssets } from "@/player/scenePreload";
 import { clearFurniturePush, furniturePushPosition } from "@/player/furniturePushAnimation";
+import { resetSceneSubtileState } from "@/player/subtileState";
 
 type FlashScreenStep = Extract<StepResult, { kind: "flashScreen" }>;
 type ShakeScreenStep = Extract<StepResult, { kind: "shakeScreen" }>;
@@ -175,6 +176,7 @@ export async function transferTo(scene: PlaySceneContext, request: TransferReque
   scene.tileY = landing.y;
   scene.session.x = landing.x;
   scene.session.y = landing.y;
+  resetSceneSubtileState(scene, landing.x, landing.y);
   // 다른 맵에 들어섰다 — 입구 가까운 추격자가 들어서자마자 붙잡지 않게 잠깐 기다리게 하고(정지 유예), 도착 칸 곁에 있는 동안
   // 짧게 새로 알아채지 못하게 한다(도착 보호). 저작한 시야는 깎지 않는다(@/player/chaseSpawnGrace).
   if (request.mapId !== departureMapId) {
@@ -238,6 +240,7 @@ export function placePlayerOnCurrentMap(scene: PlaySceneContext, x: number, y: n
   scene.tileY = y;
   scene.session.x = x;
   scene.session.y = y;
+  resetSceneSubtileState(scene, x, y);
   const placedMap = runtimeMap(scene.map, scene.session);
   resetFollowerTrailNearPlayer(scene.session, placedMap, project.system.companions, {
     project, facing: scene.facing, blocked: (bx, by) => findBlockingRuntimeEventAtInMap(project, placedMap, scene.session, scene.eventPositions, bx, by) !== undefined,

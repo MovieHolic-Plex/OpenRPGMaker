@@ -2,6 +2,7 @@
 import type { PiToolShape } from "@/ai/piAgent/toolAdapter";
 import { oneProjectGame } from "../../request/readers";
 import { applyBattleMethod } from "@/project/battleMethod";
+import { REALTIME_ACTION_STUDIO_ENABLED } from "../../../../../electron/shared/realtimeAction";
 import { applyBlueprintAssembly, isPlaceholderTitle } from "@/project/blueprintAssembly";
 import { applyUiLook, uiLookById, uiLookHint } from "@/project/uiLook";
 import { applyBlueprintOpening } from "@/editor/tools/blueprintOpening";
@@ -117,11 +118,15 @@ export function blueprintVerbs(c: VerbContext) {
       env.ctx.project.gameBlueprint = parsed.blueprint;
       const assembled = applyBlueprintAssembly(env.ctx.project);
       if (parsed.blueprint.battleMethod) {
-        applyBattleMethod(env.ctx.project, parsed.blueprint.battleMethod);
-        if (parsed.blueprint.battleMethod === "action") {
+        const effectiveMethod =
+          !REALTIME_ACTION_STUDIO_ENABLED && parsed.blueprint.battleMethod === "action"
+            ? "fieldCommand"
+            : parsed.blueprint.battleMethod;
+        applyBattleMethod(env.ctx.project, effectiveMethod);
+        if (effectiveMethod === "action") {
           for (const m of Object.values(env.ctx.project.maps)) m.actionCombat = true;
         }
-        assembled.push(`battleMethod ${parsed.blueprint.battleMethod}`);
+        assembled.push(`battleMethod ${effectiveMethod}`);
       }
       // 모델이 고른 HUD·UI 모습은 바로 입힌다(끝맺음을 기다리지 않는다 — 짓는 동안의 화면 검수도 그 모습으로 본다). 안 골랐으면 끝맺음이 게임의 사실로 고른다.
       // 앞 청사진에서 물려받은 hud 만으로는 이미 저작된 fieldHud(font·panel 등)를 덮어쓰지 않는다.

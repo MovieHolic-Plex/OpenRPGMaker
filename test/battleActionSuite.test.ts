@@ -1862,5 +1862,115 @@ describe("hitbox", () => {
         visualScale: 1.25,
       });
     });
+
+    it("enforces soulslike commitment, roll-catch recovery, shield guard-break, 6s poise regen, and crushes mindless mash", async () => {
+      const {
+        createSwingCommitmentState,
+        resolveWeaponCommitmentFrames,
+        startSwingCommitment,
+        tickSwingCommitment,
+        tryRollCancelCommitment,
+      } = await import("@/battle/action/commitment");
+      const { resolveGuardImpact } = await import("@/battle/action/guard");
+      const { consumeBossRiposte } = await import("@/battle/action/bossPhase");
+      const { applyActionRuleset } = await import("@/project/actionCombat");
+
+      // 1) 3-stage swing commitment: startup locks movement and delays strike; roll-cancel opens only in late recovery
+      const frames = resolveWeaponCommitmentFrames(
+        "heavy",
+        { cooldownMultiplier: 1.24, finisher: false, lungeTiles: 0.18 },
+        undefined,
+        420,
+        "soulslike",
+      );
+      expect(frames.startupMs).toBeGreaterThan(200);
+      const commit = createSwingCommitmentState();
+      const started = startSwingCommitment(
+        commit,
+        "heavy",
+        { stepIndex: 0, totalSteps: 2, damageMultiplier: 1.22, cooldownMultiplier: 1.24, sweepDeg: 156, reverseSweep: false, finisher: false, lungeTiles: 0.18 },
+        frames,
+      );
+      expect(started.strikeImmediately).toBe(false);
+      expect(tryRollCancelCommitment(commit)).toBe(false);
+      const hitTick = tickSwingCommitment(commit, frames.startupMs + 10);
+      expect(hitTick.triggerStrike).toBe(true);
+      expect(hitTick.movementLocked).toBe(true);
+      tickSwingCommitment(commit, frames.activeMs + frames.rollCancelAfterRecoveryMs + 15);
+      expect(tryRollCancelCommitment(commit)).toBe(true);
+
+      // 2) Post-roll vulnerable recovery window (roll-catch)
+      const rollStart = resolveDodgeStep({
+        stamina: 100,
+        cost: 26,
+        iframesMs: 220,
+        activeIframesMs: 0,
+        recoveryMs: 190,
+        activeRecoveryMs: 0,
+        deltaMs: 16,
+        requested: true,
+      });
+      expect(rollStart.started).toBe(true);
+      expect(rollStart.invulnerable).toBe(true);
+      const rollCatchWindow = resolveDodgeStep({
+        stamina: rollStart.stamina,
+        cost: 26,
+        iframesMs: 220,
+        activeIframesMs: rollStart.iframesRemainingMs,
+        recoveryMs: 190,
+        activeRecoveryMs: rollStart.recoveryRemainingMs,
+        deltaMs: 230,
+        requested: true,
+      });
+      expect(rollCatchWindow.invulnerable).toBe(false);
+      expect(rollCatchWindow.inRecovery).toBe(true);
+      expect(rollCatchWindow.started).toBe(false);
+
+      // 3) Shield stability & GUARD BREAK at low stamina
+      const broken = resolveGuardImpact({ stamina: 8, incomingDamage: 48, reductionPercent: 80, stability: 55 });
+      expect(broken.guardBroken).toBe(true);
+      expect(broken.nextStamina).toBe(0);
+      expect(broken.guardBreakMs).toBe(1200);
+
+      // 4) Boss 6s natural poise recovery & frontal Riposte consumption
+      const soulsBoss = createBossRuntimeState({ boss: true, maxPoise: 100, phaseThresholds: [60] })!;
+      applyBossPoiseDamage(soulsBoss, 30, { ruleset: "soulslike" });
+      const poiseAfterHit = soulsBoss.poise;
+      tickBossRuntimeState(soulsBoss, 3000, { ruleset: "soulslike" });
+      expect(soulsBoss.poise).toBe(poiseAfterHit);
+      tickBossRuntimeState(soulsBoss, 4500, { ruleset: "soulslike" });
+      expect(soulsBoss.poise).toBeGreaterThan(poiseAfterHit);
+
+      soulsBoss.brokenMs = 1650;
+      expect(consumeBossRiposte(soulsBoss)).toBe(true);
+      expect(soulsBoss.brokenMs).toBe(0);
+      expect(soulsBoss.poise).toBe(100);
+
+      // 5) Ruleset preset & simulator proof: mindless mash loses in soulslike while disciplined play can win
+      const soulsCfg = applyActionRuleset({ enabled: true }, "soulslike");
+      expect(soulsCfg.ruleset).toBe("soulslike");
+      expect(soulsCfg.telegraphStyle).toBe("spriteTell");
+      expect(soulsCfg.noCombatPause).toBe(true);
+
+      const abaddonSim = {
+        maxHp: 520,
+        defense: 14,
+        contactDamage: 18,
+        boss: true,
+        maxPoise: 112,
+        phaseThresholds: [60, 28],
+        attack: { kind: "melee" as const, windupMs: 520, recoverMs: 420, damage: 46, range: 1, cooldownMs: 880, comboNextIndex: 1 },
+        extraAttacks: [
+          { kind: "melee" as const, shape: "circle" as const, windupMs: 680, recoverMs: 620, damage: 62, range: 2, cooldownMs: 1280, delayFeint: true },
+          { kind: "projectile" as const, windupMs: 390, recoverMs: 420, damage: 50, range: 9, cooldownMs: 1020, healPunish: true },
+        ],
+      };
+      const mashRes = simulateActionCombat(
+        { maxHp: 280, attack: 48, defense: 18, swingCooldownMs: 420, ruleset: "soulslike", strategy: "mash" },
+        abaddonSim,
+        101,
+      );
+      expect(mashRes.winner).toBe("enemy");
+    });
   });
 });

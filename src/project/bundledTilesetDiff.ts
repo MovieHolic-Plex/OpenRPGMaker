@@ -491,7 +491,7 @@ function bundleBeforeInsertion(base: Record<string, unknown>, { at, size }: Inse
       case "structureKits": out[key] = kept(value, (kit) => (isRecord(kit) ? { ...kit, rows: deep(kit.rows) } : kit)); break;
       case "autotileGroups": case "tileGroups": case "palettePresets": case "materialSlots": out[key] = kept(value, deep); break;
       case "counterTiles": out[key] = kept(value, (tile) => (typeof tile === "number" ? re(tile) : tile)); break;
-      case "ledgeDirections": case "slideTiles": {
+      case "ledgeDirections": case "slideTiles": case "collisionShapes": {
         if (!isRecord(value)) { out[key] = value; break; }
         const record: Record<string, unknown> = {};
         for (const [tile, inner] of Object.entries(value)) {

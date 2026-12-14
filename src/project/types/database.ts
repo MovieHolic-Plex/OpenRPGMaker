@@ -579,10 +579,54 @@ export interface ActionWeaponProfile {
   poiseDamage?: number;
   /** 분리형 무기 피벗(비-Actor1) 시각 크기 배율(0.5~2.0). 생략 시 1.0. */
   visualScale?: number;
+  /** 소울라이크 3단 커밋먼트 선딜(ms). 생략 시 아키타입 기본. */
+  startupMs?: number;
+  /** 소울라이크 3단 커밋먼트 유효 판정(ms). 생략 시 아키타입 기본. */
+  activeMs?: number;
+  /** 소울라이크 3단 커밋먼트 발묶임 후딜(ms). 생략 시 아키타입 기본. */
+  recoveryMs?: number;
+  /** 방패 장비 전용 가드 안정도(0~85). 높을수록 피격 스태미나 차감이 줄어든다. */
+  shieldStability?: number;
 }
 
 export type FieldCommandPreset = "classic" | "tacticalMove" | "terrainPhysics";
 export type FieldCommandMapMode = FieldCommandPreset | "off";
+export type FieldCommandHudSkin =
+  | "splitSlot"
+  | "classicDock"
+  | "actorRing"
+  | "topArcade"
+  | "portraitCards"
+  | "grimoireLedger"
+  | "minimalStrip"
+  | "cinemaBare";
+export type FieldCommandHudWindow =
+  | "auto"
+  | "darkSteel"
+  | "slate"
+  | "royalBlue"
+  | "goldBevel"
+  | "parchment"
+  | "obsidian"
+  | "popSlash"
+  | "bare";
+export type FieldCommandPartyLayout =
+  | "splitTube"
+  | "bottomTable"
+  | "portraitCards"
+  | "topBoxes"
+  | "compactPills"
+  | "angledStrip";
+export type FieldCommandCommandLayout =
+  | "slotPopup"
+  | "classic3Line"
+  | "classic2Col"
+  | "actorKeys"
+  | "bottomIcons"
+  | "slashFan";
+export type FieldCommandEnemyHudMode = "bottomList" | "bossOnly" | "always" | "minimal";
+export type FieldCommandFieldGuides = "purePixel" | "aimOnly" | "fullTactical";
+export type FieldCommandDamageStyle = "pixelBounce" | "modernPop";
 export type FieldSkillShape = "single" | "selfCircle" | "targetCircle" | "ray" | "cone";
 export type FieldSkillMoveUser = "none" | "leapAdjacent" | "dashThrough";
 export type FieldSkillDisplace = "none" | "pullCenter" | "knockback";
@@ -644,6 +688,26 @@ export interface SystemFieldCommandCombat {
   waterChainLightning?: boolean;
   lavaHazardPercent?: number;
   enemyRoamRadius?: number;
+  /** 현장 커맨드 전투 HUD 프리셋(8종). 생략 = "splitSlot"(다크스틸 2창 · 슬롯 팝업). */
+  hudSkin?: FieldCommandHudSkin;
+  /** 파티 스테이터스 배치 축 오버라이드. 생략 = 프리셋 기본. */
+  hudPartyLayout?: FieldCommandPartyLayout;
+  /** 커맨드 창 배치 축 오버라이드. 생략 = 프리셋 기본. */
+  hudCommandLayout?: FieldCommandCommandLayout;
+  /** 현장 커맨드 전투 창 질감 오버라이드. 생략 = "auto"(프리셋 기본 창). */
+  hudWindow?: FieldCommandHudWindow;
+  /** 적 이름·체력 노출 방식 오버라이드. 생략 = 프리셋 기본("bottomList" 등). */
+  hudEnemyPlate?: FieldCommandEnemyHudMode;
+  /** 전장 바닥 전술 가이드 밀도("purePixel" | "aimOnly" | "fullTactical"). 생략 = 프리셋 기본. */
+  hudFieldGuides?: FieldCommandFieldGuides;
+  /** 상단 실시간 행동 순서(Turn Order) 타임라인 바 표시 오버라이드. */
+  hudTurnOrder?: boolean;
+  /** 타격 데미지 숫자 연출("pixelBounce" | "modernPop") 오버라이드. */
+  hudDamageStyle?: FieldCommandDamageStyle;
+  /** 타격·피격 수축 원형 링(저스트 히트/패링 QTE) 활성 오버라이드. */
+  hudQteRing?: boolean;
+  /** 전투 중 우상단 전술 규칙·HUD 빠른 전환 기어(⚙) 노출 여부. 생략 = false. */
+  hudPresetGear?: boolean;
 }
 
 export interface ActionSkillProfile {
@@ -991,6 +1055,16 @@ export interface EnemyActionAttack {
   cooldownMs?: number;
   /** 투사체 속도(타일/초). 기본 6. */
   projectileSpeedTilesPerSec?: number;
+  /** 공격 직후 대상이 근접 사거리 내에 남았을 때 즉시 연계할 다음 패턴 번호(0=기본 공격, 1..3=추가 공격). */
+  comboNextIndex?: number;
+  /** 선딜 중 플레이어 이동 방향으로 고개를 따라 돌리는 비율(0..0.85). 소울라이크 기본 0.55. */
+  turnTrackingRatio?: number;
+  /** 타격 순간 전방으로 파고드는 도약 거리(칸, 0..4). */
+  lungeTiles?: number;
+  /** true 면 플레이어가 에스트(회복약)를 마시는 틈을 포착해 최우선 발동한다. */
+  healPunish?: boolean;
+  /** true 면 선딜 말미에 엇박 정지 연출을 넣어 이른 패닉 구르기를 롤캐치한다. */
+  delayFeint?: boolean;
 }
 
 export interface EnemyActionProfile {
@@ -2305,6 +2379,11 @@ export interface SystemRecords {
   /** 맵을 클릭(탭)하면 주인공이 경로를 찾아 걸어간다(명작 공백 #32). 생략 = 꺼짐. */
   pointerMovement?: boolean;
   /**
+   * 프로젝트 전역 기본 이동 물리("grid"=고전 1칸 스텝 기본, "pixel"=서브타일 자유 이동).
+   * 생략하면 고전 JRPG/수집/농장 맵은 "grid" 를 유지하고, 실시간 액션 전투 맵만 서브타일 이동을 기본 활성화한다.
+   */
+  movementMode?: import("./base").MovementMode;
+  /**
    * 휴대폰·태블릿 조작(터치 UI): 맵 탭 걷기·조이스틱 방식·진동·달리기 단추. 생략 = 기본(모두 켬, 조이스틱 auto).
    * 데스크톱 플레이는 읽지 않는다. project/touchControls.ts.
    */
@@ -2648,9 +2727,13 @@ export interface ActionCombatHudConfig {
 }
 
 export type ActionFeelPresetId = "arcade" | "standard" | "heavy" | "custom";
+export type ActionCombatRuleset = "arcade" | "soulslike";
+export type ActionTelegraphStyle = "floor" | "spriteTell";
 
 export interface SystemActionCombat {
   enabled: boolean;
+  /** 액션 전투 규칙 아키텍처("arcade"=경쾌 젤다풍 기본, "soulslike"=3단 선후딜·롤캐치·가드붕괴·에스트·화톳불 하드코어). */
+  ruleset?: ActionCombatRuleset;
   /** 원클릭 손맛 프리셋("arcade"=경쾌, "standard"=표준, "heavy"=묵직, "custom"=세부 조정). */
   feelPreset?: ActionFeelPresetId;
   /** true 면 따라오는 파티 동료가 가까운 적을 스스로 때리고, V 키로 조작 캐릭터(선두)를 바꾼다. 없으면 꺼짐. */
@@ -2663,10 +2746,33 @@ export interface SystemActionCombat {
   swingDamageBonus?: number;
   /** true면 액션 전투 맵에서 대각 이동을 끄고 4방향 그리드 이동만 허용(클식 서바이벌 호러 감각). */
   fourWayMovement?: boolean;
+  /**
+   * 액션 전투 맵에서 서브타일("pixel") 자유 이동·모서리 슬라이딩·8방향 벡터 구르기를 쓸지 여부.
+   * 생략 시 fourWayMovement 가 꺼져 있으면 기본 true. false 로 명시하면 액션 맵도 고전 1칸 그리드 스텝으로 돈다.
+   */
+  subtileMovement?: boolean;
   /** 회피(대시) 1회 스태미나 비용. 기본 25. 0이면 공짜 회피. */
   dodgeStaminaCost?: number;
-  /** 회피 성공 시 열리는 무적 창. 기본 300ms. */
+  /** 회피 성공 시 열리는 무적 창. 기본 300ms(소울라이크 기본 220ms). */
   dodgeIframesMs?: number;
+  /** 구르기 무적 종료 직후 다음 회피 전까지 열리는 피격 가능 후딜(롤캐치 창, ms). 아케이드 0, 소울라이크 기본 190ms. */
+  dodgeRecoveryMs?: number;
+  /** 스태미나 소비 후 자연 회복이 재개될 때까지의 정지 지연(ms). 아케이드 0, 소울라이크 기본 850ms. */
+  staminaRegenDelayMs?: number;
+  /** 기본 방패 안정도(0~85). 가드 피격 시 스태미나 충격 차감을 줄이며 0 도달 시 GUARD BREAK 가 터진다. */
+  guardStability?: number;
+  /** 실시간 에스트 플라스크(H 키) 최대 충전 횟수(0~15). 아케이드 0, 소울라이크 기본 4. */
+  estusMaxCharges?: number;
+  /** 에스트 1회 음용 시 최대 HP 대비 회복 비율(%, 10~100). 기본 45%. */
+  estusHealPercent?: number;
+  /** 에스트 제자리 음용 발묶임 시간(ms, 200~2500). 기본 780ms. */
+  estusDrinkMs?: number;
+  /** true 면 적과 교전 중 ESC 메뉴를 열어도 실시간 전투가 멈추지 않는다(포션 시간정지 치즈 차단). */
+  noCombatPause?: boolean;
+  /** 적 공격 예고 방식("floor"=MMO 바닥 장판, "spriteTell"=도트 예비동작·안광 섬광). */
+  telegraphStyle?: ActionTelegraphStyle;
+  /** true 면 사망 시 타이틀 Game Over 대신 마지막 화톳불 리스폰 + 에스트 충전 + 사망 지점 혈흔 드랍 루프를 탄다. */
+  bonfireRespawn?: boolean;
   /** 홀드 가드 중 피해 감소율(%). 기본 50, 최대 90 — 완전 방어는 없다. */
   guardDamageReductionPercent?: number;
   /** 가드 유지 초당 스태미나 소모. 기본 20. 0이면 공짜 가드. */

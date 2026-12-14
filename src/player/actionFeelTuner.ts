@@ -4,6 +4,7 @@
 
 import {
   applyActionFeelPreset,
+  applyActionRuleset,
   normalizeActionCombatConfig,
   resolveActionCombatConfig,
 } from "@/project/actionCombat";
@@ -122,6 +123,25 @@ export function mountActionFeelTuner(
     presetRow.append(btn);
   }
 
+  const soulsBtn = document.createElement("button");
+  soulsBtn.type = "button";
+  soulsBtn.className = "action-feel-preset-btn";
+  soulsBtn.dataset.testid = "action-feel-ruleset-soulslike";
+  soulsBtn.textContent = "🔥 소울라이크";
+  soulsBtn.addEventListener("click", () => {
+    const cur = scene.actionCombatState?.config.ruleset === "soulslike";
+    const next = applyActionRuleset(currentRawActionCombat(), cur ? "arcade" : "soulslike");
+    applyLivePatch(next);
+    if (scene.actionCombatState) {
+      scene.actionCombatState.estus.maxCharges = scene.actionCombatState.config.estusMaxCharges;
+      scene.actionCombatState.estus.charges = scene.actionCombatState.config.estusMaxCharges;
+    }
+    statusLine.textContent = cur ? "아케이드(젤다풍) 룰셋 복원됨" : "🔥 소울라이크(선후딜·롤캐치·에스트) 활성!";
+    toggleBtn.blur();
+    soulsBtn.blur();
+  });
+  presetRow.append(soulsBtn);
+
   const slidersBox = document.createElement("div");
   slidersBox.className = "action-feel-tuner-sliders";
 
@@ -217,7 +237,32 @@ export function mountActionFeelTuner(
     dummyBtn.blur();
   });
 
-  actionsRow.append(hitboxBtn, refillBtn, ...(onSpawnDummy ? [dummyBtn] : []));
+  const moveModeBtn = document.createElement("button");
+  moveModeBtn.type = "button";
+  moveModeBtn.className = "action-feel-action-btn";
+  moveModeBtn.dataset.testid = "action-feel-subtile-toggle";
+  const updateMoveModeBtnLabel = (): void => {
+    const cfg = scene.actionCombatState?.config ?? resolveActionCombatConfig(store.getCurrent());
+    const subtileOn = cfg.subtileMovement && !cfg.fourWayMovement;
+    moveModeBtn.textContent = subtileOn ? "이동: 자유(1px)" : "이동: 격자(16px)";
+    moveModeBtn.classList.toggle("is-active", subtileOn);
+  };
+  moveModeBtn.addEventListener("click", () => {
+    const raw = currentRawActionCombat();
+    const currentlySubtile = raw.fourWayMovement !== true && raw.subtileMovement !== false;
+    const next = normalizeActionCombatConfig({
+      ...raw,
+      enabled: true,
+      ...(currentlySubtile ? { subtileMovement: false } : { subtileMovement: undefined, fourWayMovement: undefined }),
+    })!;
+    applyLivePatch(next);
+    statusLine.textContent = currentlySubtile
+      ? "고전 16px 타일 격자 스텝 이동으로 전환됨"
+      : "1px 서브타일 자유 이동 + 모서리 슬라이딩 활성!";
+    moveModeBtn.blur();
+  });
+
+  actionsRow.append(moveModeBtn, hitboxBtn, refillBtn, ...(onSpawnDummy ? [dummyBtn] : []));
 
   const saveBtn = document.createElement("button");
   saveBtn.type = "button";
@@ -243,13 +288,15 @@ export function mountActionFeelTuner(
   function syncControlsFromState(): void {
     const cfg = scene.actionCombatState?.config ?? resolveActionCombatConfig(store.getCurrent());
     for (const [id, btn] of presetButtons) {
-      btn.classList.toggle("is-active", cfg.feelPreset === id);
+      btn.classList.toggle("is-active", cfg.ruleset !== "soulslike" && cfg.feelPreset === id);
     }
+    soulsBtn.classList.toggle("is-active", cfg.ruleset === "soulslike");
     for (const [key, entry] of sliderInputs) {
       const val = cfg[key];
       entry.input.value = String(val);
       entry.readout.textContent = entry.spec.format(val);
     }
+    updateMoveModeBtnLabel();
     updateHitboxBtnLabel();
   }
 

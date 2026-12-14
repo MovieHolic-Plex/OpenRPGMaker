@@ -3,6 +3,7 @@
 import { conceptBrief } from "@/concepts/brief";
 import type { GameConcept } from "@/concepts/format";
 import { applyBattleMethod, briefRequestsActionCombat, briefRequestsFieldCommand } from "@/project/battleMethod";
+import { REALTIME_ACTION_STUDIO_ENABLED } from "../../electron/shared/realtimeAction";
 import type { GameDesignBrief, GamePresetId } from "@/project/gameDesignBrief";
 import { newProjectChoiceById } from "@/editor/newProjectChoices";
 import { store } from "@/project/store";
@@ -43,8 +44,12 @@ export function menuBriefHandler(deps: Omit<EditorMakeDeps, "made"> & { readonly
     const seed = await createProjectStartSeed(brief.presetId, title, "ai", "wide");
     if (briefRequestsFieldCommand(brief)) applyBattleMethod(seed, "fieldCommand");
     else if (briefRequestsActionCombat(brief)) {
-      applyBattleMethod(seed, "action");
-      if (seed.maps[seed.startMapId]) seed.maps[seed.startMapId]!.actionCombat = true;
+      if (REALTIME_ACTION_STUDIO_ENABLED) {
+        applyBattleMethod(seed, "action");
+        if (seed.maps[seed.startMapId]) seed.maps[seed.startMapId]!.actionCombat = true;
+      } else {
+        applyBattleMethod(seed, "fieldCommand");
+      }
     }
     seed.gameDesignBrief = { ...brief, generationPending: true };
     const { saveOrConfirmLeave, withFolderSwitchEditsHeld } = await import("@/editor/leaveProject");
@@ -80,8 +85,12 @@ export function welcomeBriefHandler(deps: Omit<EditorMakeDeps, "made"> & { reado
     if (playResolution) seed.system.playResolution = playResolution;
     if (briefRequestsFieldCommand(brief)) applyBattleMethod(seed, "fieldCommand");
     else if (briefRequestsActionCombat(brief)) {
-      applyBattleMethod(seed, "action");
-      if (seed.maps[seed.startMapId]) seed.maps[seed.startMapId]!.actionCombat = true;
+      if (REALTIME_ACTION_STUDIO_ENABLED) {
+        applyBattleMethod(seed, "action");
+        if (seed.maps[seed.startMapId]) seed.maps[seed.startMapId]!.actionCombat = true;
+      } else {
+        applyBattleMethod(seed, "fieldCommand");
+      }
     }
     seed.gameDesignBrief = { ...brief, generationPending: true };
     const adopt = deps.adopt ?? (async (project: Project) => {
