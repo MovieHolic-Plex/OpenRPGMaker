@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.651.0 — 2026-12-14
+
+### 주요 변경
+
+- **world-assets** — complete 20-world living ecosystems, town-life animations, and 234 building-gen modular compounds (#5998) (`fd0bd14`)
+
+### 기능
+
+- **world-assets** — complete 20-world living ecosystems, town-life animations, and 234 building-gen modular compounds (#5998) (`fd0bd14`)
+
 ## 0.650.1 — 2026-12-14
 
 ### 주요 변경
