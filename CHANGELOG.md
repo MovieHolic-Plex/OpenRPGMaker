@@ -6,6 +6,18 @@
 
 <!-- releases -->
 
+## 0.647.0 — 2026-12-14
+
+### 주요 변경
+
+- **world-assets** — Wave 2B 5-world 2-Layer modular stalls (+80 kits, retire 62 monolithic) (#5975) (`94d7118`)
+- **object-gen-v2** — Gemination 판타지 기물 r097 48종 (적대적 VQA 통과) (#5976) (`fbf9712`)
+
+### 기능
+
+- **world-assets** — Wave 2B 5-world 2-Layer modular stalls (+80 kits, retire 62 monolithic) (#5975) (`94d7118`)
+- **object-gen-v2** — Gemination 판타지 기물 r097 48종 (적대적 VQA 통과) (#5976) (`fbf9712`)
+
 ## 0.646.1 — 2026-12-14
 
 <details>
