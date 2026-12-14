@@ -30,6 +30,8 @@ export const MEMORY_HEAVY_FILES = new Map([
   // ci-full 48745625732·48953910826·49078735494 샤드 20(모두 러너 소실), ci-vitest-files 49240098250:
   // «Worker exited unexpectedly with signal SIGABRT … while running test file test/aiPfx7.test.ts», 힙 6648MB 에서 FATAL.
   ["test/aiPfx7.test.ts", "워커 힙 6656MB 초과 (2026-12-14)"],
+  // ci-full 49241434483 샤드 8(작업 취소·리포트 없음), ci-vitest-files 49248991728 단독: 힙 6650MB 에서 FATAL·SIGABRT.
+  ["test/editorPfx34.test.ts", "워커 힙 6656MB 초과 (2026-12-14)"],
 ]);
 
 // 워커 1개 샤드의 부하 배율. 다른 샤드는 호스티드 예산으로 워커 2개라 같은 파일 합이면 벽시계가 두 배다.
