@@ -24,7 +24,17 @@ async function freshStore() {
   return (await import("@/project/store")).store;
 }
 
-afterEach(() => { session?.dispose(); session = null; vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.useRealTimers(); });
+// 모듈 레지스트리가 마지막 스토어(모듈 그래프 한 벌, 약 2.2GB)를 다음 resetModules 까지 붙잡는다 — 케이스가 끝날 때 놓아 준다.
+// 안 그러면 다음 케이스가 그 위에서 시작해 워커 힙을 넘겼다(GC 뒤 실측: 둘째 케이스 시작 4.1GB → FATAL, #5984, ci-vitest-files 49314981281).
+afterEach(() => {
+  vi.clearAllTimers();
+  session?.dispose();
+  session = null;
+  vi.resetModules();
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+  vi.useRealTimers();
+});
 
 describe("generator real store palette identity", () => {
   it.each(["captured", "authored-lower", "authored-upper", "native-upper"])(
