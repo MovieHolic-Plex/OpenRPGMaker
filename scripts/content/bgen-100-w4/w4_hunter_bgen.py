@@ -823,6 +823,231 @@ def generate_parts(parts_dir: Path) -> list[dict[str, Any]]:
     cv.hline(36, 43, 3, cv.c("teal", 5))
     cv.save(parts_dir, "hg_crown_manacore_5w")
 
+    # ==========================================================================
+    # 31..38. HUNTER DISTRICT EVERYDAY TOWN PARTS (M 8x7..9x7 & L 10x8)
+    # ==========================================================================
+    # 31. hg_portal_exchange_3w (3x2 = 48x32px, portal, grounded=True — mana crystal appraisal/exchange vault door)
+    cv = reg("hg_portal_exchange_3w", "마정석 감정·환전 보안 금고문 3w", "portal", 3, 2, grounded=True)
+    for y in range(26):
+        for x in range(48):
+            cv.set(x, y, platinum_cladding_px(cv, x, y, 121))
+    paint_grounded_plinth(cv, 0, 47, 31, seed=121)
+    # Projecting platinum & gold-amber assay lintel (y=1..7) with glowing cyan mana crystal diamond
+    cv.rect(2, 1, 45, 7, cv.c("steel", 2))
+    cv.hline(2, 45, 1, cv.c("coolwhite", 5))
+    cv.hline(4, 43, 6, cv.c("orange", 4))
+    for dy in range(-2, 3):
+        span = 2 - abs(dy)
+        cv.hline(23 - span, 24 + span, 4 + dy, cv.c("teal", 5 if dy == 0 else 4))
+    # Armored sapphire bank doors (x=9..38, y=8..28)
+    cv.rect(9, 8, 38, 28, cv.c("glass", 1))
+    for px0 in (3, 40):
+        cv.rect(px0, 8, px0 + 4, 29, cv.c("coolwhite", 4))
+        cv.vline(px0, 8, 29, cv.c("steel", 1))
+    for y in range(9, 29):
+        for x in range(11, 37):
+            if x in (11, 23, 24, 36) or y == 18:
+                cv.set(x, y, cv.c("coolwhite", 4))
+            else:
+                cv.set(x, y, cyan_curtain_glass_px(cv, x - 11, y - 9, 26, 20))
+    cv.hline(10, 37, 29, cv.c("coolwhite", 3))
+    cv.hline(10, 37, 30, cv.c("concrete", 2))
+    cv.hline(10, 37, 31, cv.c("pavement", 1))
+    cv.save(parts_dir, "hg_portal_exchange_3w")
+
+    # 32. hg_arcade_armory_3w (3x2 = 48x32px, arcade_bay, grounded=True — hunter artifact weapon/armor showcase)
+    cv = reg("hg_arcade_armory_3w", "아티팩트 무구 쇼윈도 회랑 3w", "arcade_bay", 3, 2, grounded=True)
+    cv.rect(0, 0, 47, 4, cv.c("steel", 2))
+    cv.hline(0, 47, 0, cv.c("coolwhite", 5))
+    cv.hline(2, 45, 3, cv.c("orange", 4))
+    cv.rect(5, 5, 42, 20, cv.c("navy", 1))
+    for y in range(21, 26):
+        for x in range(5, 43):
+            cv.set(x, y, cv.c("pavement", 3 if ((x // 4) + (y // 2)) % 2 == 0 else 2))
+    # Left 3/4 display pedestal (`윗면` visible!) + glowing cyan runic greatsword
+    cv.rect(10, 19, 19, 24, cv.c("concrete", 3))
+    cv.hline(10, 19, 19, cv.c("coolwhite", 5))
+    cv.vline(14, 8, 18, cv.c("teal", 5))
+    cv.vline(15, 9, 18, cv.c("glass", 5))
+    cv.hline(12, 17, 15, cv.c("orange", 4))
+    # Right 3/4 display pedestal (`윗면` visible!) + amber-violet S-rank aegis shield
+    cv.rect(28, 19, 37, 24, cv.c("concrete", 3))
+    cv.hline(28, 37, 19, cv.c("coolwhite", 5))
+    cv.rect(30, 11, 35, 17, cv.c("orange", 4))
+    cv.rect(31, 12, 34, 16, cv.c("pink", 4))
+    for px0, pw in ((0, 5), (22, 4), (43, 5)):
+        for y in range(5, 26):
+            cv.rect(px0, y, px0 + pw - 1, y, cv.c("coolwhite", 4 if y % 6 != 0 else 2))
+            cv.set(px0, y, cv.c("steel", 1))
+    paint_grounded_plinth(cv, 0, 47, 31, seed=133)
+    cv.save(parts_dir, "hg_arcade_armory_3w")
+
+    # 33. hg_portal_armory_3w (3x2 = 48x32px, portal, grounded=True — artifact weapon shop entrance)
+    cv = reg("hg_portal_armory_3w", "아티팩트 무구 상점 아치 정문 3w", "portal", 3, 2, grounded=True)
+    for y in range(26):
+        for x in range(48):
+            cv.set(x, y, platinum_cladding_px(cv, x, y, 145))
+    paint_grounded_plinth(cv, 0, 47, 31, seed=145)
+    cv.rect(3, 1, 44, 8, cv.c("steel", 1))
+    cv.frame(3, 1, 44, 8, cv.c("orange", 4))
+    cv.hline(12, 35, 4, cv.c("orange", 5))
+    cv.hline(18, 29, 5, cv.c("teal", 5))
+    cv.rect(9, 9, 38, 28, cv.c("steel", 2))
+    for y in range(10, 29):
+        for x in range(11, 37):
+            if x in (11, 23, 24, 36):
+                cv.set(x, y, cv.c("orange", 4))
+            else:
+                cv.set(x, y, cv.c("glass", 3 if (x + y) % 5 != 0 else 5))
+    cv.hline(10, 37, 29, cv.c("coolwhite", 3))
+    cv.hline(10, 37, 30, cv.c("concrete", 2))
+    cv.hline(10, 37, 31, cv.c("pavement", 1))
+    cv.save(parts_dir, "hg_portal_armory_3w")
+
+    # 34. hg_canopy_healer_5w (5x3 = 80x48px, canopy_portal, grounded=True — healer mana-recovery medical center)
+    cv = reg("hg_canopy_healer_5w", "마력 회복·힐러 메디컬 센터 캐노피 5w", "canopy_portal", 5, 3, grounded=True)
+    for y in range(44):
+        for x in range(80):
+            cv.set(x, y, platinum_cladding_px(cv, x, y, 157))
+    # Sleek platinum & emerald-teal Healer Canopy fascia (y=0..8 — Geneva-safe emerald cross, zero red on white!)
+    cv.rect(0, 0, 79, 8, cv.c("steel", 2))
+    cv.hline(0, 79, 0, cv.c("white", 6))
+    cv.hline(0, 79, 1, cv.c("coolwhite", 4))
+    cv.hline(3, 76, 4, cv.c("green", 4))
+    cv.hline(3, 76, 5, cv.c("teal", 5))
+    cv.hline(0, 79, 7, cv.c("coolwhite", 4))
+    cv.hline(0, 79, 8, cv.c("steel", 1))
+    # Emerald healer cross emblem on fascia center (x=37..42, y=2..6)
+    cv.rect(39, 2, 40, 6, cv.c("green", 5))
+    cv.rect(37, 3, 42, 5, cv.c("teal", 5))
+    # Glazed mana-healing triage atrium (`x=14..65, y=12..41`)
+    cv.rect(14, 12, 65, 41, cv.c("glass", 1))
+    for y in range(13, 41):
+        for x in range(16, 64):
+            if x in (16, 31, 48, 63) or y == 25:
+                cv.set(x, y, cv.c("white", 5))
+            elif 20 <= x <= 27 and 27 <= y <= 38:
+                cv.set(x, y, cv.c("green", 4 if y % 3 != 0 else 5))
+            elif 52 <= x <= 59 and 27 <= y <= 38:
+                cv.set(x, y, cv.c("teal", 4 if y % 3 != 0 else 5))
+            else:
+                cv.set(x, y, cyan_curtain_glass_px(cv, x - 16, y - 13, 48, 28))
+    # Grounded white-granite drop-off apron (`y=41..47`, opaque under columns at y=44..47!)
+    cv.rect(0, 41, 79, 44, cv.c("concrete", 4))
+    cv.hline(0, 79, 41, cv.c("white", 5))
+    for x in range(80):
+        hz = (x // 5) % 2 == 0
+        cv.set(x, 45, cv.c("teal", 4) if hz else cv.c("pavement", 2))
+        cv.set(x, 46, cv.c("pavement", 1))
+        cv.set(x, 47, cv.c("asphalt", 1))
+    cv.save(parts_dir, "hg_canopy_healer_5w")
+
+    # 35. hg_canopy_cafe_4w (4x3 = 64x48px, canopy_portal, grounded=True — hunter potion & supply lounge cafe)
+    cv = reg("hg_canopy_cafe_4w", "헌터 포션·보급 라운지 카페 캐노피 4w", "canopy_portal", 4, 3, grounded=True)
+    for y in range(44):
+        for x in range(64):
+            cv.set(x, y, platinum_cladding_px(cv, x, y, 169))
+    # Striped dark-steel & amber-gold hunter cafe awning (y=0..8)
+    for y in range(0, 9):
+        for x in range(64):
+            st = (x // 4) % 2 == 0
+            if y == 0:
+                cv.set(x, y, cv.c("coolwhite", 5))
+            elif y == 8:
+                cv.set(x, y, cv.c("steel", 1))
+            else:
+                cv.set(x, y, cv.c("orange", 4 if y < 5 else 3) if st else cv.c("navy", 3 if y < 5 else 2))
+    # Flanking potion-rack & lounge bay windows (x=5..17 and x=46..58, y=13..39)
+    for wx0, wx1 in ((5, 17), (46, 58)):
+        cv.rect(wx0, 13, wx1, 39, cv.c("steel", 1))
+        cv.rect(wx0 + 1, 14, wx1 - 1, 38, cv.c("navy", 2))
+        for sy_p, rmp in ((20, "teal"), (28, "pink"), (36, "orange")):
+            cv.hline(wx0 + 1, wx1 - 1, sy_p, cv.c("coolwhite", 4))
+            for px_b in range(wx0 + 2, wx1 - 2, 3):
+                cv.rect(px_b, sy_p - 4, px_b + 1, sy_p - 1, cv.c(rmp, 5))
+    # Central warm-lit lounge glass door (x=20..43, y=12..41)
+    cv.rect(20, 12, 43, 41, cv.c("steel", 2))
+    cv.hline(20, 43, 12, cv.c("orange", 4))
+    for y in range(14, 41):
+        for x in range(22, 42):
+            if x in (31, 32) or y == 25:
+                cv.set(x, y, cv.c("coolwhite", 4))
+            else:
+                cv.set(x, y, cv.c("glass", 4 if (x + y) % 5 == 0 else 3))
+    # Full-width grounded cafe terrace deck (`y=41..47`, opaque under columns at y=44..47!)
+    cv.rect(0, 41, 63, 44, cv.c("concrete", 3))
+    cv.hline(0, 63, 41, cv.c("coolwhite", 5))
+    for x in range(64):
+        cv.set(x, 45, cv.c("orange", 3) if (x // 4) % 2 == 0 else cv.c("pavement", 2))
+        cv.set(x, 46, cv.c("pavement", 1))
+        cv.set(x, 47, cv.c("asphalt", 1))
+    cv.save(parts_dir, "hg_canopy_cafe_4w")
+
+    # 36. hg_wall_container_m (1x2 = 16x32px, wall_mid — tactical corrugated steel raid container module wall)
+    cv = reg("hg_wall_container_m", "게이트 전술 지휘 컨테이너 골강판 외벽", "wall_mid", 1, 2)
+    for y in range(28):
+        for x in range(16):
+            if y in (0, 1):
+                cv.set(x, y, cv.c("coolwhite", 4 if y == 0 else 3))
+            elif y in (22, 23):
+                hz = ((x + y) // 3) % 2 == 0
+                cv.set(x, y, cv.c("orange", 4) if hz else cv.c("steel", 1))
+            else:
+                rib = x % 4
+                cv.set(x, y, cv.c("navy", 4 if rib == 1 else (3 if rib in (0, 2) else 2)))
+    # Armored tactical sensor slit window (x=3..12, y=6..16)
+    cv.rect(3, 6, 12, 16, cv.c("steel", 1))
+    for y in range(7, 16):
+        for x in range(4, 12):
+            cv.set(x, y, cv.c("teal", 5 if (x + y) == 14 else 3))
+    paint_spandrel_band(cv, 0, 15, y_top=28)
+    cv.save(parts_dir, "hg_wall_container_m")
+
+    # 37. hg_crown_radar_tower_4w (4x3 = 64x48px, tower_top, pavilion_34, minSideEavePx=12)
+    cv = reg("hg_crown_radar_tower_4w", "게이트 마나파 감시 레이더 관제탑 크라운", "tower_top", 4, 3, projection="pavilion_34", minSideEavePx=12)
+    # Twin dimensional-wave telemetry masts at top (y=0..11)
+    cv.vline(21, 1, 11, cv.c("coolwhite", 5)); cv.rect(19, 1, 23, 3, cv.c("teal", 5))
+    cv.vline(42, 3, 11, cv.c("coolwhite", 4)); cv.rect(40, 3, 44, 4, cv.c("orange", 5))
+    # Overhanging 3/4 octagonal tactical bridge head (`x=3..60, y=9..29`, vertical side eaves y=13..29 = 17px >= 12px!)
+    for y in range(9, 30):
+        u = min(1.0, max(0.0, (y - 9) / 4.0))
+        xl = int(round(11 - u * 8))   # -> 3
+        xr = int(round(52 + u * 8))   # -> 60 (w_roof = 58)
+        for x in range(xl, xr + 1):
+            if x in (xl, xr) or y == 29:
+                cv.set(x, y, cv.c("steel", 1))
+            elif y <= 13:
+                cv.set(x, y, cv.c("coolwhite", 5 if x < 34 else 3))
+            elif y in (15, 27):
+                cv.set(x, y, cv.c("orange", 4) if y == 27 else cv.c("teal", 4))
+            elif 12 <= x <= 51 and 17 <= y <= 25:
+                cv.set(x, y, cv.c("coolwhite", 4) if x % 8 == 0 else cv.c("teal", 5 if y == 19 else 3))
+            else:
+                cv.set(x, y, cv.c("steel", 4 if x < 32 else 2))
+    # Stepped soffit collar (`y=30..33`) + narrower container shaft neck (`x=11..52, y=34..47`, w_shaft=42, overhang=16px >= 8px!)
+    cv.rect(7, 30, 56, 33, cv.c("steel", 2))
+    for y in range(34, 48):
+        for x in range(11, 53):
+            if x in (11, 52):
+                cv.set(x, y, cv.c("steel", 1))
+            elif y in (45, 46):
+                cv.set(x, y, cv.c("teal", 4) if y == 45 else cv.c("steel", 3))
+            else:
+                cv.set(x, y, cv.c("navy", 4 if (x % 4 == 1) else 3))
+    cv.save(parts_dir, "hg_crown_radar_tower_4w")
+
+    # 38. hg_sign_potion_2w (2x1 = 32x16px, prop_addon — mana potion flask & guild star signboard)
+    cv = reg("hg_sign_potion_2w", "헌터 포션·보급 픽토그램 현판 2w", "prop_addon", 2, 1)
+    cv.rect(2, 2, 29, 13, cv.c("steel", 1))
+    cv.frame(3, 3, 28, 12, cv.c("coolwhite", 5))
+    cv.rect(4, 4, 27, 11, cv.c("navy", 1))
+    # Glowing cyan potion flask on left + amber guild diamond on right
+    cv.rect(9, 4, 10, 6, cv.c("coolwhite", 5))
+    cv.rect(7, 7, 12, 10, cv.c("teal", 5))
+    cv.rect(19, 6, 23, 9, cv.c("orange", 5))
+    cv.set(21, 5, cv.c("orange", 5)); cv.set(21, 10, cv.c("orange", 4))
+    cv.save(parts_dir, "hg_sign_potion_2w")
+
     return defs
 
 
@@ -1118,6 +1343,226 @@ def build_compounds() -> list[dict[str, Any]]:
                 wall_1f_macro(10, 7, 3),
             ],
         },
+        # 7. Mana Crystal Appraisal & Exchange (`cruciform_portico`, M 9x7 = 63)
+        {
+            "id": "hg-bgen-mana-crystal-exchange",
+            "name": "마정석 감정·환전 거래소",
+            "topology": "cruciform_portico",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 3, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 4, "w": 3, "h": 1},
+            "labels": {
+                "ko": "마정석 거래소",
+                "en": "MANA EXCHANGE",
+                "ja": "魔晶石取引所",
+                "zh": "魔晶石交易所",
+            },
+            "description": "던전 채굴 마정석의 순도를 정밀 감정하고 즉시 환전하는 플래티넘 금고형 포티코 거래소.",
+            "tags": ["hunter", "mana-crystal", "exchange", "bank", "portico"],
+            "passableCells": [
+                [0, 6], [1, 6], [2, 6], [6, 6], [7, 6], [8, 6],
+            ],
+            "stamps": [
+                # Flanking Assay Vault Wings (x=0..8, y=1..5)
+                deck_macro(0, 1, 9, 2),
+                wall_up_macro(0, 3, 9),
+                {"part": "hg_win_atrium_2w", "x": 1, "y": 3},
+                {"part": "hg_win_atrium_2w", "x": 6, "y": 3},
+                wall_1f_macro(0, 4, 9),
+                # Central Cruciform Penthouse & Projecting South Exchange Vault Portico (x=2..6 / x=3..5)
+                deck_macro(2, 0, 5, 2),
+                deck_macro(3, 3, 3, 2),
+                {"part": "hg_portal_exchange_3w", "x": 3, "y": 5},
+                {"part": "hg_sign_led_3w", "x": 3, "y": 4},
+            ],
+        },
+        # 8. Awakener Artifact Weapon Armory (`arcade_hall`, M 9x7 = 63)
+        {
+            "id": "hg-bgen-artifact-weapon-armory",
+            "name": "각성자 아티팩트 무구 상점",
+            "topology": "arcade_hall",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 4, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 4, "w": 3, "h": 1},
+            "labels": {
+                "ko": "아티팩트 무구점",
+                "en": "HUNTER ARMORY",
+                "ja": "遺物武具店",
+                "zh": "觉醒者武具店",
+            },
+            "description": "1층 룬 대검·이지스 방패 쇼윈도 열주 회랑과 2층 마나 각인 대장간을 결합한 각성자 전용 무구 상점.",
+            "tags": ["hunter", "armory", "weapon-shop", "artifact", "arcade"],
+            "passableCells": [[1, 6], [7, 6]],
+            "stamps": [
+                # Stepped 2F Engraving Forge Penthouse (x=2..6, y=0..1) over Armory Hall (x=0..8, y=1..4)
+                deck_macro(0, 1, 9, 2),
+                deck_macro(2, 0, 5, 2),
+                wall_up_macro(0, 3, 9),
+                {"part": "hg_win_atrium_2w", "x": 1, "y": 3},
+                {"part": "hg_win_atrium_2w", "x": 6, "y": 3},
+                # 1F Artifact Weapon Showcase Arcades + Central Armory Entrance (y=5..6)
+                {"part": "hg_arcade_armory_3w", "x": 0, "y": 5},
+                {"part": "hg_portal_armory_3w", "x": 3, "y": 5},
+                {"part": "hg_arcade_armory_3w", "x": 6, "y": 5},
+                {"part": "hg_sign_led_3w", "x": 3, "y": 4},
+            ],
+        },
+        # 9. Awakening Healer Medical Clinic (`canopy_annex`, M 9x7 = 63)
+        {
+            "id": "hg-bgen-awakening-healer-clinic",
+            "name": "마력 회복·힐러 메디컬 센터",
+            "topology": "canopy_annex",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 3, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 3, "w": 3, "h": 1},
+            "labels": {
+                "ko": "힐러 메디컬센터",
+                "en": "HEALER CLINIC",
+                "ja": "ヒーラー医療院",
+                "zh": "治疗师医疗中心",
+            },
+            "description": "레이드 부상 헌터의 마력 역류와 외상을 치유하는 에메랄드 마나 회복 포드와 돌출 응급 캐노피를 갖춘 힐러 클리닉.",
+            "tags": ["hunter", "healer", "clinic", "medical", "canopy"],
+            "passableCells": [[0, 6], [1, 6], [7, 6], [8, 6]],
+            "stamps": [
+                # Main Healer Ward Block (x=0..8, y=0..5)
+                deck_macro(0, 1, 9, 2),
+                deck_macro(2, 0, 5, 2),
+                wall_up_macro(0, 3, 9),
+                wall_1f_macro(0, 4, 9),
+                # Projecting South 5w Healer Canopy (x=2..6, y=2..6) + Unbroken Steel Columns (`C5` PASS!)
+                deck_macro(2, 2, 5, 2),
+                {"part": "hg_canopy_healer_5w", "x": 2, "y": 4},
+                {"part": "hg_col_steel_3h", "x": 2, "y": 4},
+                {"part": "hg_col_steel_3h", "x": 6, "y": 4},
+                {"part": "hg_sign_led_3w", "x": 3, "y": 3},
+            ],
+        },
+        # 10. Hunter Potion & Supply Lounge Cafe (`canopy_annex`, M 8x7 = 56)
+        {
+            "id": "hg-bgen-hunter-supply-cafe",
+            "name": "헌터 포션·보급 라운지 카페",
+            "topology": "canopy_annex",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 3, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 3, "w": 2, "h": 1},
+            "labels": {
+                "ko": "헌터 보급카페",
+                "en": "POTION LOUNGE",
+                "ja": "補給ラウンジ",
+                "zh": "猎人补给咖啡馆",
+            },
+            "description": "게이트 진입 전 고농축 마나 포션과 전투 식량을 보급받고 파티원을 모집하는 테라스 캐노피 라운지 카페.",
+            "tags": ["hunter", "cafe", "potion", "supply", "canopy"],
+            "passableCells": [[0, 6], [1, 6], [6, 6], [7, 6]],
+            "stamps": [
+                # Main Lounge & Apothecary Building (x=0..7, y=0..5)
+                deck_macro(0, 1, 8, 2),
+                deck_macro(2, 0, 4, 2),
+                wall_up_macro(0, 3, 8),
+                wall_1f_macro(0, 4, 8),
+                # Projecting South 4w Cafe Canopy (x=2..5, y=2..6) + Unbroken Steel Columns (`C5` PASS!)
+                deck_macro(2, 2, 4, 2),
+                {"part": "hg_canopy_cafe_4w", "x": 2, "y": 4},
+                {"part": "hg_col_steel_3h", "x": 2, "y": 4},
+                {"part": "hg_col_steel_3h", "x": 5, "y": 4},
+                {"part": "hg_sign_potion_2w", "x": 3, "y": 3},
+            ],
+        },
+        # 11. Gate Tactical Raid Command Outpost (`asymmetric_tower_l`, L 10x8 = 80)
+        {
+            "id": "hg-bgen-raid-command-outpost",
+            "name": "게이트 전술 지휘 컨테이너 초소",
+            "topology": "asymmetric_tower_l",
+            "tier": "large",
+            "w": 10,
+            "h": 8,
+            "door": {"dx": 2, "dy": 7, "w": 2, "h": 1},
+            "signSlot": {"dx": 1, "dy": 4, "w": 3, "h": 1},
+            "labels": {
+                "ko": "게이트 전술초소",
+                "en": "RAID OUTPOST",
+                "ja": "戦術指揮哨所",
+                "zh": "裂隙战术哨所",
+            },
+            "description": "좌측 마나파 감시 레이더 관제탑과 방폭 격벽문, 우측 적층형 전술 컨테이너 브리핑 동이 ㄱ자로 결합된 현장 지휘 초소.",
+            "tags": ["hunter", "outpost", "command", "container", "radar"],
+            "passableCells": [[5, 7], [6, 7], [7, 7], [8, 7], [9, 7]],
+            "stamps": [
+                # Receding East Tactical Container Briefing Wing (x=4..9, y=2..6)
+                deck_macro(4, 2, 6, 2),
+                {
+                    "macro": "wall_span", "x": 4, "y": 4, "w": 6,
+                    "left": "hg_wall_container_m",
+                    "mids": ["hg_wall_container_m", "hg_wall_up_mB"],
+                    "right": "hg_wall_up_r",
+                },
+                wall_1f_macro(4, 5, 6, left="hg_wall_1f_mB"),
+                # Forward-Projecting West Radar Command Tower (x=0..4, y=0..7)
+                deck_macro(0, 2, 5, 2),
+                {"part": "hg_crown_radar_tower_4w", "x": 0, "y": 0},
+                {
+                    "macro": "wall_span", "x": 0, "y": 4, "w": 5,
+                    "left": "hg_wall_up_l",
+                    "mids": ["hg_wall_container_m", "hg_wall_up_mB"],
+                    "right": "hg_wall_up_r",
+                },
+                {"part": "hg_portal_bunker_5w", "x": 0, "y": 5},
+                {"part": "hg_sign_led_3w", "x": 1, "y": 4},
+            ],
+        },
+        # 12. Loot Appraisal & Guild Brokerage Hall (`courtyard_u`, L 10x8 = 80)
+        {
+            "id": "hg-bgen-appraisal-auction-hall",
+            "name": "전리품 경매·길드 중개소",
+            "topology": "courtyard_u",
+            "tier": "large",
+            "w": 10,
+            "h": 8,
+            "door": {"dx": 4, "dy": 4, "w": 2, "h": 1},
+            "signSlot": {"dx": 4, "dy": 2, "w": 2, "h": 1},
+            "labels": {
+                "ko": "전리품 중개소",
+                "en": "LOOT AUCTION",
+                "ja": "戦利品仲介所",
+                "zh": "战利品拍卖行",
+            },
+            "description": "몬스터 코어와 마수 부산물을 계량·경매하는 남향 하역 중정을 ㄷ자 플래티넘 보관 금고동이 감싸는 길드 중개소.",
+            "tags": ["hunter", "auction", "appraisal", "brokerage", "courtyard"],
+            "passableCells": [
+                [3, 5], [4, 5], [5, 5], [6, 5],
+                [3, 6], [4, 6], [5, 6], [6, 6],
+                [3, 7], [4, 7], [5, 7], [6, 7],
+            ],
+            "stamps": [
+                # Continuous U-shaped Roof Deck (North x=0..9 y=0..1 + West x=0..2 y=0..3 + East x=7..9 y=0..3)
+                deck_macro(0, 0, 10, 2),
+                deck_macro(0, 0, 3, 4),
+                deck_macro(7, 0, 3, 4),
+                {"part": "hg_deck_n", "x": 2, "y": 0},
+                {"part": "hg_deck_n", "x": 7, "y": 0},
+                {"part": "hg_deck_c", "x": 2, "y": 1},
+                {"part": "hg_deck_c", "x": 7, "y": 1},
+                # North Brokerage Atrium & VIP Auction Portal (x=3..6, y=2..4)
+                wall_1f_macro(3, 3, 4, left="hg_wall_1f_mA", right="hg_wall_1f_mA"),
+                {"part": "hg_portal_auction_4w", "x": 3, "y": 2},
+                # West & East Vault Wings (x=0..2 and x=7..9, y=4..7)
+                wall_up_macro(0, 4, 3),
+                {"part": "hg_win_atrium_2w", "x": 0, "y": 4},
+                wall_1f_macro(0, 6, 3),
+                wall_up_macro(7, 4, 3),
+                {"part": "hg_win_atrium_2w", "x": 8, "y": 4},
+                wall_1f_macro(7, 6, 3),
+            ],
+        },
     ]
 
 
@@ -1127,8 +1572,8 @@ def main() -> None:
     compounds = build_compounds()
     doc = {
         "kitId": "hunter-gate-bgen-v1",
-        "title": "헌터·차원게이트(hunter_gate) 조립형 중·대형(L·XL) 건축 키트 v1",
-        "summary": "각성자협회·S급 방벽기지·마정석 연구동·레이드 길드·아티팩트 거래소·헌터 아카데미 6종 조립 키트",
+        "title": "헌터·차원게이트(hunter_gate) 조립형 중·대형(M·L·XL) 건축 키트 v1",
+        "summary": "각성자협회·S급 방벽기지·마정석 연구동·레이드 길드·아티팩트 거래소·헌터 아카데미 및 헌터 타운 상업·전술 시설 12종 조립 키트",
         "model": "gemini-4-carbon (thought_level: medium)",
         "license": "CC0",
         "palette": "../../../harness/building-gen/palettes/hunter-gate.json",

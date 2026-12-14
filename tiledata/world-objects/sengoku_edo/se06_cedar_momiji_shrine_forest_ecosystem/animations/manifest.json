@@ -1,0 +1,2413 @@
+{
+  "schema": "oprn-world-forest-animations/1",
+  "world": "sengoku_edo",
+  "category": "se06_cedar_momiji_shrine_forest_ecosystem",
+  "animatedKits": 41,
+  "changingCells": 348,
+  "tailTilesNeeded": 1044,
+  "countsByArchetype": {
+    "breeze": 32,
+    "water": 6,
+    "fire": 2,
+    "glow": 2
+  },
+  "entries": {
+    "se-w06-elder-shimenawa-sugi": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-elder-shimenawa-sugi/f1.png",
+        "animations/se-w06-elder-shimenawa-sugi/f2.png",
+        "animations/se-w06-elder-shimenawa-sugi/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "3,0": 3.9,
+        "4,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "3,1": 3.9,
+        "4,1": 3.9,
+        "0,2": 3.9,
+        "1,2": 3.9,
+        "2,2": 3.9,
+        "3,2": 3.9,
+        "4,2": 3.9,
+        "1,3": 3.9,
+        "2,3": 3.9,
+        "3,3": 3.9
+      }
+    },
+    "se-w06-elder-momiji-waterfall": {
+      "modes": [
+        "water",
+        "breeze"
+      ],
+      "fps": 5.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-elder-momiji-waterfall/f1.png",
+        "animations/se-w06-elder-momiji-waterfall/f2.png",
+        "animations/se-w06-elder-momiji-waterfall/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "2,0": 2.1,
+        "3,0": 2.1,
+        "4,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1,
+        "2,1": 2.1,
+        "3,1": 2.1,
+        "4,1": 2.1,
+        "0,2": 2.1,
+        "1,2": 2.1,
+        "2,2": 5.5,
+        "3,2": 5.5,
+        "4,2": 2.1,
+        "2,3": 5.5,
+        "3,3": 5.5,
+        "4,3": 2.1,
+        "1,4": 5.5,
+        "2,4": 5.5,
+        "3,4": 5.5,
+        "4,4": 5.5
+      }
+    },
+    "se-w06-grove-sugi-pilgrim": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-grove-sugi-pilgrim/f1.png",
+        "animations/se-w06-grove-sugi-pilgrim/f2.png",
+        "animations/se-w06-grove-sugi-pilgrim/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "3,0": 3.9,
+        "4,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "3,1": 3.9,
+        "4,1": 3.9,
+        "0,2": 3.9,
+        "1,2": 3.9,
+        "3,2": 3.9,
+        "4,2": 3.9
+      }
+    },
+    "se-w06-arch-bamboo-momiji": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-arch-bamboo-momiji/f1.png",
+        "animations/se-w06-arch-bamboo-momiji/f2.png",
+        "animations/se-w06-arch-bamboo-momiji/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "cellFps": {
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "3,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "3,1": 3.9,
+        "4,1": 3.9,
+        "0,2": 3.9,
+        "1,2": 3.9,
+        "3,2": 3.9,
+        "4,2": 3.9,
+        "0,3": 3.9,
+        "1,3": 3.9,
+        "3,3": 3.9,
+        "4,3": 3.9
+      }
+    },
+    "se-w06-tree-ancient-sugi": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-tree-ancient-sugi/f1.png",
+        "animations/se-w06-tree-ancient-sugi/f2.png",
+        "animations/se-w06-tree-ancient-sugi/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "0,2": 3.5,
+        "1,2": 3.5,
+        "2,2": 3.5,
+        "0,3": 3.5,
+        "1,3": 3.5,
+        "2,3": 3.5
+      }
+    },
+    "se-w06-tree-crimson-momiji": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-tree-crimson-momiji/f1.png",
+        "animations/se-w06-tree-crimson-momiji/f2.png",
+        "animations/se-w06-tree-crimson-momiji/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "3,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "3,1": 3.5,
+        "0,2": 3.5,
+        "1,2": 3.5,
+        "2,2": 3.5,
+        "3,2": 3.5
+      }
+    },
+    "se-w06-tree-yama-zakura": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-tree-yama-zakura/f1.png",
+        "animations/se-w06-tree-yama-zakura/f2.png",
+        "animations/se-w06-tree-yama-zakura/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "3,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7,
+        "3,1": 2.7,
+        "0,2": 2.7,
+        "1,2": 2.7,
+        "2,2": 2.7,
+        "3,2": 2.7
+      }
+    },
+    "se-w06-tree-shidare-zakura": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-tree-shidare-zakura/f1.png",
+        "animations/se-w06-tree-shidare-zakura/f2.png",
+        "animations/se-w06-tree-shidare-zakura/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "3,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "3,1": 3.5,
+        "0,2": 3.5,
+        "1,2": 3.5,
+        "2,2": 3.5,
+        "3,2": 3.5
+      }
+    },
+    "se-w06-tree-akamatsu-pine": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-tree-akamatsu-pine/f1.png",
+        "animations/se-w06-tree-akamatsu-pine/f2.png",
+        "animations/se-w06-tree-akamatsu-pine/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "1,0": 2.4,
+        "2,0": 2.4,
+        "3,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "2,1": 2.4,
+        "3,1": 2.4,
+        "0,2": 2.4,
+        "1,2": 2.4,
+        "2,2": 2.4,
+        "3,2": 2.4
+      }
+    },
+    "se-w06-tree-moso-bamboo": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-tree-moso-bamboo/f1.png",
+        "animations/se-w06-tree-moso-bamboo/f2.png",
+        "animations/se-w06-tree-moso-bamboo/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1,
+        "0,2": 3.1,
+        "1,2": 3.1,
+        "2,2": 3.1,
+        "0,3": 3.1,
+        "1,3": 3.1,
+        "2,3": 3.1
+      }
+    },
+    "se-w06-tree-temple-ginkgo": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-tree-temple-ginkgo/f1.png",
+        "animations/se-w06-tree-temple-ginkgo/f2.png",
+        "animations/se-w06-tree-temple-ginkgo/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7,
+        "0,2": 2.7,
+        "1,2": 2.7,
+        "2,2": 2.7
+      }
+    },
+    "se-w06-tree-hinoki-cypress": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-tree-hinoki-cypress/f1.png",
+        "animations/se-w06-tree-hinoki-cypress/f2.png",
+        "animations/se-w06-tree-hinoki-cypress/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "0,2": 3.9,
+        "1,2": 3.9,
+        "2,2": 3.9
+      }
+    },
+    "se-w06-tree-sugi-sapling": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-tree-sugi-sapling/f1.png",
+        "animations/se-w06-tree-sugi-sapling/f2.png",
+        "animations/se-w06-tree-sugi-sapling/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4
+      }
+    },
+    "se-w06-bush-tsubaki-camellia": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-bush-tsubaki-camellia/f1.png",
+        "animations/se-w06-bush-tsubaki-camellia/f2.png",
+        "animations/se-w06-bush-tsubaki-camellia/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9
+      }
+    },
+    "se-w06-bush-ajisai-hydrangea": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-bush-ajisai-hydrangea/f1.png",
+        "animations/se-w06-bush-ajisai-hydrangea/f2.png",
+        "animations/se-w06-bush-ajisai-hydrangea/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1
+      }
+    },
+    "se-w06-bush-satsuki-azalea": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-bush-satsuki-azalea/f1.png",
+        "animations/se-w06-bush-satsuki-azalea/f2.png",
+        "animations/se-w06-bush-satsuki-azalea/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5
+      }
+    },
+    "se-w06-bush-sasa-bamboo": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-bush-sasa-bamboo/f1.png",
+        "animations/se-w06-bush-sasa-bamboo/f2.png",
+        "animations/se-w06-bush-sasa-bamboo/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9
+      }
+    },
+    "se-w06-fern-yama-shida": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-fern-yama-shida/f1.png",
+        "animations/se-w06-fern-yama-shida/f2.png",
+        "animations/se-w06-fern-yama-shida/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4
+      }
+    },
+    "se-w06-bush-yamabuki-gold": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-bush-yamabuki-gold/f1.png",
+        "animations/se-w06-bush-yamabuki-gold/f2.png",
+        "animations/se-w06-bush-yamabuki-gold/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1
+      }
+    },
+    "se-w06-water-shishiodoshi": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-water-shishiodoshi/f1.png",
+        "animations/se-w06-water-shishiodoshi/f2.png",
+        "animations/se-w06-water-shishiodoshi/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "1,0": 6.5,
+        "1,1": 6.5,
+        "2,1": 6.5
+      }
+    },
+    "se-w06-water-mountain-cascade": {
+      "modes": [
+        "water"
+      ],
+      "fps": 5.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-water-mountain-cascade/f1.png",
+        "animations/se-w06-water-mountain-cascade/f2.png",
+        "animations/se-w06-water-mountain-cascade/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "1,0": 5.5,
+        "2,0": 5.5,
+        "0,1": 5.5,
+        "1,1": 5.5,
+        "2,1": 5.5,
+        "3,1": 5.5,
+        "1,2": 5.5,
+        "2,2": 5.5
+      }
+    },
+    "se-w06-ruin-moss-toro-lantern": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 7.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-ruin-moss-toro-lantern/f1.png",
+        "animations/se-w06-ruin-moss-toro-lantern/f2.png",
+        "animations/se-w06-ruin-moss-toro-lantern/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 7.4,
+        "1,0": 7.4,
+        "0,1": 7.4,
+        "1,1": 7.4
+      }
+    },
+    "se-w06-fungi-tsukiyo-glow": {
+      "modes": [
+        "glow"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-fungi-tsukiyo-glow/f1.png",
+        "animations/se-w06-fungi-tsukiyo-glow/f2.png",
+        "animations/se-w06-fungi-tsukiyo-glow/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4
+      }
+    },
+    "se-w06-craft-takibi-bonfire": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 6.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-craft-takibi-bonfire/f1.png",
+        "animations/se-w06-craft-takibi-bonfire/f2.png",
+        "animations/se-w06-craft-takibi-bonfire/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.8,
+        "1,0": 6.8,
+        "0,1": 6.8,
+        "1,1": 6.8
+      }
+    },
+    "se-w06-log-bamboo-bundle": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-log-bamboo-bundle/f1.png",
+        "animations/se-w06-log-bamboo-bundle/f2.png",
+        "animations/se-w06-log-bamboo-bundle/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5
+      }
+    },
+    "se-w06-water-sakura-puddle": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-water-sakura-puddle/f1.png",
+        "animations/se-w06-water-sakura-puddle/f2.png",
+        "animations/se-w06-water-sakura-puddle/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.5,
+        "1,0": 6.5,
+        "0,1": 6.5,
+        "1,1": 6.5
+      }
+    },
+    "se-w06-flora-bamboo-leaf-drift": {
+      "modes": [
+        "glow"
+      ],
+      "fps": 3.2,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-flora-bamboo-leaf-drift/f1.png",
+        "animations/se-w06-flora-bamboo-leaf-drift/f2.png",
+        "animations/se-w06-flora-bamboo-leaf-drift/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.2,
+        "1,0": 3.2,
+        "0,1": 3.2,
+        "1,1": 3.2
+      }
+    },
+    "se-w06-tree-ancient-sugi-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-tree-ancient-sugi-v2/f1.png",
+        "animations/se-w06-tree-ancient-sugi-v2/f2.png",
+        "animations/se-w06-tree-ancient-sugi-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "0,2": 3.5,
+        "1,2": 3.5,
+        "2,2": 3.5,
+        "0,3": 3.5,
+        "1,3": 3.5
+      }
+    },
+    "se-w06-tree-ancient-sugi-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-tree-ancient-sugi-v3/f1.png",
+        "animations/se-w06-tree-ancient-sugi-v3/f2.png",
+        "animations/se-w06-tree-ancient-sugi-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "0,2": 3.5,
+        "1,2": 3.5,
+        "2,2": 3.5,
+        "0,3": 3.5,
+        "1,3": 3.5,
+        "2,3": 3.5
+      }
+    },
+    "se-w06-tree-crimson-momiji-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-tree-crimson-momiji-v2/f1.png",
+        "animations/se-w06-tree-crimson-momiji-v2/f2.png",
+        "animations/se-w06-tree-crimson-momiji-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "3,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "3,1": 3.9,
+        "0,2": 3.9,
+        "1,2": 3.9
+      }
+    },
+    "se-w06-tree-crimson-momiji-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-tree-crimson-momiji-v3/f1.png",
+        "animations/se-w06-tree-crimson-momiji-v3/f2.png",
+        "animations/se-w06-tree-crimson-momiji-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "3,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "3,1": 3.5,
+        "0,2": 3.5,
+        "1,2": 3.5,
+        "2,2": 3.5,
+        "3,2": 3.5
+      }
+    },
+    "se-w06-tree-yama-zakura-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-tree-yama-zakura-v2/f1.png",
+        "animations/se-w06-tree-yama-zakura-v2/f2.png",
+        "animations/se-w06-tree-yama-zakura-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "3,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "3,1": 3.9
+      }
+    },
+    "se-w06-tree-yama-zakura-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-tree-yama-zakura-v3/f1.png",
+        "animations/se-w06-tree-yama-zakura-v3/f2.png",
+        "animations/se-w06-tree-yama-zakura-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "3,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "3,1": 3.9
+      }
+    },
+    "se-w06-tree-akamatsu-pine-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-tree-akamatsu-pine-v2/f1.png",
+        "animations/se-w06-tree-akamatsu-pine-v2/f2.png",
+        "animations/se-w06-tree-akamatsu-pine-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "1,0": 2.1,
+        "2,0": 2.1,
+        "3,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1,
+        "2,1": 2.1,
+        "3,1": 2.1,
+        "0,2": 2.1,
+        "1,2": 2.1,
+        "2,2": 2.1,
+        "3,2": 2.1
+      }
+    },
+    "se-w06-tree-akamatsu-pine-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-tree-akamatsu-pine-v3/f1.png",
+        "animations/se-w06-tree-akamatsu-pine-v3/f2.png",
+        "animations/se-w06-tree-akamatsu-pine-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "1,0": 2.4,
+        "2,0": 2.4,
+        "3,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "2,1": 2.4,
+        "3,1": 2.4,
+        "1,2": 2.4,
+        "2,2": 2.4,
+        "3,2": 2.4
+      }
+    },
+    "se-w06-tree-moso-bamboo-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-tree-moso-bamboo-v2/f1.png",
+        "animations/se-w06-tree-moso-bamboo-v2/f2.png",
+        "animations/se-w06-tree-moso-bamboo-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "2,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "2,1": 2.4,
+        "0,2": 2.4,
+        "1,2": 2.4,
+        "2,2": 2.4,
+        "0,3": 2.4,
+        "1,3": 2.4,
+        "2,3": 2.4
+      }
+    },
+    "se-w06-tree-moso-bamboo-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-tree-moso-bamboo-v3/f1.png",
+        "animations/se-w06-tree-moso-bamboo-v3/f2.png",
+        "animations/se-w06-tree-moso-bamboo-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7,
+        "0,2": 2.7,
+        "1,2": 2.7,
+        "2,2": 2.7,
+        "0,3": 2.7,
+        "1,3": 2.7,
+        "2,3": 2.7
+      }
+    },
+    "se-w06-bush-ajisai-hydrangea-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-bush-ajisai-hydrangea-v2/f1.png",
+        "animations/se-w06-bush-ajisai-hydrangea-v2/f2.png",
+        "animations/se-w06-bush-ajisai-hydrangea-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1
+      }
+    },
+    "se-w06-bush-ajisai-hydrangea-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-bush-ajisai-hydrangea-v3/f1.png",
+        "animations/se-w06-bush-ajisai-hydrangea-v3/f2.png",
+        "animations/se-w06-bush-ajisai-hydrangea-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9
+      }
+    },
+    "se-w06-water-sakura-puddle-v2": {
+      "modes": [
+        "water"
+      ],
+      "fps": 5.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-water-sakura-puddle-v2/f1.png",
+        "animations/se-w06-water-sakura-puddle-v2/f2.png",
+        "animations/se-w06-water-sakura-puddle-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 5.5,
+        "1,0": 5.5,
+        "0,1": 5.5,
+        "1,1": 5.5
+      }
+    },
+    "se-w06-water-sakura-puddle-v3": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-w06-water-sakura-puddle-v3/f1.png",
+        "animations/se-w06-water-sakura-puddle-v3/f2.png",
+        "animations/se-w06-water-sakura-puddle-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.5,
+        "1,0": 6.5,
+        "0,1": 6.5,
+        "1,1": 6.5
+      }
+    }
+  }
+}

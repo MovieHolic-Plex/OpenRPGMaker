@@ -1,0 +1,30 @@
+{
+  "world": "modern_city",
+  "dry": false,
+  "gate": {
+    "bundle_open": 144,
+    "owner_waiver": {
+      "batch": "owner-modern-urban-life-2026-12-14",
+      "note": "3/4 관문 미통과 — 오너 면제 (owner-modern-urban-life-2026-12-14)"
+    }
+  },
+  "kits_before": 6317,
+  "kits_after": 6353,
+  "kits_added": 36,
+  "base_kits": 20,
+  "variants_added": 16,
+  "animation_strips_added": 81,
+  "tiles_before": 47083,
+  "tiles_after": 47463,
+  "new_tile_slots": 380,
+  "cells_baked": 380,
+  "sheet_size_before": [
+    768,
+    15696
+  ],
+  "sheet_size_after": [
+    768,
+    15824
+  ],
+  "prior_tiles_changed": 0
+}

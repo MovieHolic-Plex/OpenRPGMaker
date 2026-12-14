@@ -562,6 +562,62 @@ def make_gable_parts(pal: LoadedPalette) -> list[tuple[dict[str, Any], Image.Ima
         "h": 2,
     }, cv_f.to_image()))
 
+    # 10b. sp_gable_valley_3w (3x2 = 48x32): Compact 3-tile '^' valley join for town shop wings
+    cv_v3 = Canvas(3, 2, pal)
+    for y in range(32):
+        half_span = min(22, 2 + int(y * 1.25))
+        xl = max(2, 24 - half_span)
+        xr = min(45, 23 + half_span)
+        for x in range(xl, xr + 1):
+            if x in (23, 24):
+                col = yl[5] if x == 23 else og[3]
+            elif x in (xl, xr):
+                col = tl[4] if x == xl else st[2]
+            elif x < 23:
+                col = slate_mansard_px(cv_v3, x + y // 2, y, tone=1, seed=45)
+            else:
+                col = slate_mansard_px(cv_v3, x - y // 2, y, tone=-1, seed=45)
+            cv_v3.px(x, y, col)
+    out.append(({
+        "id": "sp_gable_valley_3w",
+        "name": "스팀펑크 3칸 상점 박공 골(^) 결합",
+        "role": "gable_valley",
+        "w": 3,
+        "h": 2,
+    }, cv_v3.to_image()))
+
+    # 10c. sp_gable_shop_3w (3x2 = 48x32): Compact 3-tile brass gear & bullseye dormer shop gable
+    cv_f3 = Canvas(3, 2, pal)
+    for y in range(32):
+        ridge_half = min(22, 3 + int(y * 0.9))
+        for x in range(2, 46):
+            dist = abs(x - 23.5)
+            if dist <= ridge_half - 4:
+                col = flemish_brick_px(cv_f3, x, y, seed=47)
+            elif dist <= ridge_half:
+                col = yl[5] if x < 24 else og[3]
+            else:
+                col = slate_mansard_px(cv_f3, x, y, tone=1 if x < 24 else -1, seed=49)
+            if x in (2, 45):
+                col = st[1]
+            cv_f3.px(x, y, col)
+    cv_f3.rect(2, 28, 45, 31, st[3])
+    cv_f3.hline(3, 44, 28, cr[4])
+    cv_f3.hline(2, 45, 31, st[1])
+    cv_f3.disc(23.5, 18, 6.2, 6.2, og[2])
+    cv_f3.disc(23.5, 18, 4.8, 4.8, yl[4])
+    cv_f3.disc(23.5, 18, 3.2, 3.2, pal.ramps["glass"][5])
+    cv_f3.vline(23, 14, 22, yl[3])
+    cv_f3.hline(19, 28, 18, yl[3])
+    cv_f3.vline(23, 0, 4, yl[5])
+    out.append(({
+        "id": "sp_gable_shop_3w",
+        "name": "스팀펑크 3칸 황동 기어·원형창 상점 박공",
+        "role": "gable_front",
+        "w": 3,
+        "h": 2,
+    }, cv_f3.to_image()))
+
     return out
 
 
@@ -938,6 +994,94 @@ def make_openings_and_portals(pal: LoadedPalette) -> list[tuple[dict[str, Any], 
         "w": 4,
         "h": 3,
     }, cv_sb.to_image()))
+
+    # 26b. sp_win_vitrine_shop (2x2 = 32x32): Victorian brass shopfront bay vitrine with aether flasks & cogs
+    cv_vt = Canvas(2, 2, pal)
+    cv_vt.rect(3, 3, 28, 6, tl[3])
+    cv_vt.hline(2, 29, 6, yl[4])
+    cv_vt.rect(3, 7, 28, 25, dw[1])
+    cv_vt.rect(4, 8, 27, 24, gl[3])
+    # Glowing cyan/emerald aether flasks (left pane) & gleaming brass automaton gears/goggles (right pane)
+    cv_vt.disc(9.5, 19.5, 3.0, 3.2, tl[5])
+    cv_vt.rect(9, 14, 10, 17, cr[6])
+    cv_vt.disc(21.5, 18.5, 3.8, 3.8, yl[5])
+    cv_vt.disc(21.5, 18.5, 1.8, 1.8, og[3])
+    for mx in (3, 15, 28):
+        cv_vt.vline(mx, 7, 25, yl[4])
+    cv_vt.hline(4, 27, 13, yl[3])
+    cv_vt.rect(2, 25, 29, 27, wd[3])
+    cv_vt.hline(2, 29, 25, yl[4])
+    out.append(({
+        "id": "sp_win_vitrine_shop",
+        "name": "빅토리아 황동 쇼윈도·에테르 진열창",
+        "role": "window",
+        "w": 2,
+        "h": 2,
+    }, cv_vt.to_image()))
+
+    # 26c. sp_arcade_tram_bay (4x2 = 64x32, arcade_bay, grounded: True): Cast-iron depot arch with 3/4 steam-tram cab
+    cv_tr = Canvas(4, 2, pal)
+    cv_tr.rect(2, 0, 61, 27, pv[0])
+    for y in range(19, 28):
+        for x in range(2, 62):
+            cv_tr.px(x, y, pv[2] if (x + y) % 3 else pv[1])
+    # Embedded steel tram rails in 3/4 perspective on left arch (`x=10..25`)
+    for rx_rail in (12, 22):
+        cv_tr.vline(rx_rail, 20, 27, st[4])
+    # 3/4 Crimson & Brass Steam-Tram Cab nose parked inside left arch (`x=10..25, y=8..24`)
+    ak = pal.ramps["aka"]
+    cv_tr.rect(10, 8, 24, 10, tl[3])
+    cv_tr.hline(11, 23, 7, yl[4])
+    cv_tr.rect(10, 11, 24, 23, ak[4])
+    cv_tr.rect(12, 12, 16, 16, gl[5])
+    cv_tr.rect(18, 12, 22, 16, gl[5])
+    cv_tr.hline(10, 24, 17, yl[4])
+    cv_tr.disc(17, 20, 2.2, 2.2, yl[5])  # glowing brass tram headlamp!
+    # Right arch (`x=37..54`): Pressurized brass telegraph accumulator & steam valve bank
+    cv_tr.rect(39, 11, 45, 23, yl[4])
+    cv_tr.disc(42, 11, 3.0, 1.8, yl[5])
+    cv_tr.rect(47, 13, 52, 23, tl[3])
+    cv_tr.disc(49.5, 13, 2.5, 1.5, tl[5])
+    # Cast-iron lacy spandrel arch header + 3 pillars
+    cv_tr.rect(2, 0, 61, 5, st[3])
+    cv_tr.hline(2, 61, 0, st[5])
+    cv_tr.hline(2, 61, 5, yl[4])
+    for px0, px1 in ((2, 7), (28, 35), (56, 61)):
+        cv_tr.rect(px0, 5, px1, 26, st[2])
+        cv_tr.vline(px0 + 1, 5, 26, st[4])
+        for k in range(1, 5):
+            if px1 + k <= 61:
+                cv_tr.px(px1 + k, 5 + k, yl[3] if k == 2 else st[3])
+            if px0 - k >= 2:
+                cv_tr.px(px0 - k, 5 + k, yl[3] if k == 2 else st[3])
+    paint_dark_iron_plinth(cv_tr, 2, 61, 32)
+    out.append(({
+        "id": "sp_arcade_tram_bay",
+        "name": "스팀펑크 주철 아치 증기전차 차고 베이",
+        "role": "arcade_bay",
+        "w": 4,
+        "h": 2,
+        "grounded": True,
+    }, cv_tr.to_image()))
+
+    # 26d. sp_addon_telegraph_mast (2x2 = 32x32, prop_addon): Rooftop brass telegraph cross-arm & aether insulator mast
+    cv_tm = Canvas(2, 2, pal)
+    cv_tm.rect(14, 3, 17, 29, st[3])
+    cv_tm.vline(15, 1, 29, yl[4])
+    for cy_arm, hw in ((7, 10), (14, 12), (21, 8)):
+        cv_tm.rect(15 - hw, cy_arm, 16 + hw, cy_arm + 1, wd[3])
+        cv_tm.hline(15 - hw, 16 + hw, cy_arm, yl[4])
+        for ix in (15 - hw + 1, 15 - hw // 2, 16 + hw // 2, 16 + hw - 1):
+            cv_tm.rect(ix, cy_arm - 2, ix + 1, cy_arm - 1, gl[5])
+    cv_tm.rect(10, 27, 21, 31, st[2])
+    cv_tm.hline(10, 21, 27, yl[4])
+    out.append(({
+        "id": "sp_addon_telegraph_mast",
+        "name": "증기 전신국 황동 애자 안테나 마스트",
+        "role": "prop_addon",
+        "w": 2,
+        "h": 2,
+    }, cv_tm.to_image()))
 
     return out
 
@@ -1323,6 +1467,101 @@ def build_compounds() -> list[dict[str, Any]]:
         {"part": "sp_arcade_concourse", "x": 8, "y": 6},
     ]
 
+    # 7. sp-bgen-clockmaker-automaton-shop (asymmetric_tower_l, medium, 9x7 = 63)
+    c7_stamps: list[dict[str, Any]] = [
+        # Left Watchmaker & Automaton Workshop Wing (x=0..5, y=1..5) + Steam Flue
+        {"part": "sp_chimney_steam_dual", "x": 1, "y": 0},
+        {"macro": "ridge_span", "x": 0, "y": 1, "w": 6, "left": "sp_roof_mansard_l", "mids": mansard_mids, "right": "sp_roof_mansard_r"},
+        {"macro": "wall_span", "x": 0, "y": 4, "w": 6, "left": "sp_wall_plinth_l", "mids": ["sp_wall_plinth_mA"], "right": "sp_wall_plinth_mA"},
+        {"part": "sp_portal_brass_arch", "x": 1, "y": 3},
+        {"part": "sp_stair_overbite_2w", "x": 2, "y": 5},
+        # Right 4w Big-Ben Clockmaker Belfry Spire stepping +1 tile south (x=5..8, y=0..6)
+        {"part": "sp_tower_bigben_top", "x": 5, "y": 0},
+        {"macro": "wall_span", "x": 5, "y": 4, "w": 4, "left": "sp_wall_brick_mA", "mids": brick_mids, "right": "sp_wall_brick_r"},
+        {"macro": "wall_span", "x": 5, "y": 5, "w": 4, "left": "sp_wall_plinth_l", "mids": ["sp_wall_plinth_mA"], "right": "sp_wall_plinth_r"},
+        {"part": "sp_win_vitrine_shop", "x": 6, "y": 5},
+    ]
+
+    # 8. sp-bgen-aether-alchemist-apothecary (canopy_annex, medium, 8x7 = 56)
+    c8_stamps: list[dict[str, Any]] = [
+        # Left 6w Vaulted Crystal-Glass Conservatory & Apothecary Main Block (x=0..5, y=0..5)
+        {"macro": "ridge_span", "x": 0, "y": 0, "w": 6, "left": "sp_roof_crystal_l", "mids": ["sp_roof_crystal_mA"], "right": "sp_roof_crystal_r"},
+        {"macro": "wall_span", "x": 0, "y": 3, "w": 6, "left": "sp_wall_brick_l", "mids": brick_mids, "right": "sp_wall_brick_mA"},
+        {"macro": "wall_span", "x": 0, "y": 4, "w": 6, "left": "sp_wall_plinth_l", "mids": ["sp_wall_plinth_mA"], "right": "sp_wall_plinth_mA"},
+        # Projecting Mahogany & Verdigris Canopy + Cast-Iron Columns (P10+C5) + Overbite Stair (C6)
+        {"part": "sp_canopy_mahogany", "x": 1, "y": 3},
+        {"part": "sp_col_castiron_3h", "x": 1, "y": 3},
+        {"part": "sp_col_castiron_3h", "x": 4, "y": 3},
+        {"part": "sp_stair_overbite_2w", "x": 2, "y": 5},
+        # Stepped-down Right Alembic Showcase Annex (x=6..7, y=1..5)
+        {"part": "sp_roof_mansard_r", "x": 6, "y": 1},
+        {"macro": "wall_span", "x": 5, "y": 4, "w": 3, "left": "sp_wall_plinth_mA", "mids": ["sp_wall_plinth_mA"], "right": "sp_wall_plinth_r"},
+        {"part": "sp_win_vitrine_shop", "x": 6, "y": 4},
+    ]
+
+    # 9. sp-bgen-brass-boiler-pub (arcade_hall, medium, 9x7 = 63)
+    c9_stamps: list[dict[str, Any]] = [
+        {"part": "sp_chimney_steam_dual", "x": 6, "y": 0},
+        {"macro": "ridge_span", "x": 0, "y": 1, "w": 9, "left": "sp_roof_mansard_l", "mids": mansard_mids, "right": "sp_roof_mansard_r"},
+        {"macro": "wall_span", "x": 0, "y": 4, "w": 9, "left": "sp_wall_plinth_l", "mids": ["sp_wall_plinth_mA"], "right": "sp_wall_plinth_r"},
+        # Right 1F Open Cast-Iron Copper-Boiler Taproom Arcade (x=5..8, y=4..5)
+        {"part": "sp_arcade_concourse", "x": 5, "y": 4},
+        # Left Forward-Stepping Clock-Gable Tavern Entrance (x=1..4, stepping +1 tile south to y=6)
+        {"part": "sp_gable_valley_4w", "x": 1, "y": 1},
+        {"part": "sp_gable_clock_4w", "x": 1, "y": 2},
+        {"part": "sp_portal_brass_arch", "x": 1, "y": 4},
+    ]
+
+    # 10. sp-bgen-telegraph-press-office (cruciform_portico, medium, 8x7 = 56)
+    c10_stamps: list[dict[str, Any]] = [
+        {"part": "sp_addon_telegraph_mast", "x": 3, "y": 0},
+        {"macro": "ridge_span", "x": 0, "y": 1, "w": 8, "left": "sp_roof_mansard_l", "mids": mansard_mids, "right": "sp_roof_mansard_r"},
+        {"macro": "wall_span", "x": 0, "y": 4, "w": 8, "left": "sp_wall_plinth_l", "mids": ["sp_wall_plinth_mA"], "right": "sp_wall_plinth_r"},
+        {"part": "sp_win_vitrine_shop", "x": 0, "y": 4},
+        {"part": "sp_win_arch_brass", "x": 6, "y": 4},
+        # Central South-Projecting Telegraph & Gazette Portico (`凸` stepping +1 tile south to y=6)
+        {"part": "sp_gable_valley_4w", "x": 2, "y": 1},
+        {"part": "sp_gable_clock_4w", "x": 2, "y": 2},
+        {"part": "sp_portal_brass_arch", "x": 2, "y": 4},
+    ]
+
+    # 11. sp-bgen-steam-tram-depot (arcade_hall, large, 10x8 = 80)
+    c11_stamps: list[dict[str, Any]] = [
+        {"part": "sp_chimney_steam_dual", "x": 1, "y": 0},
+        {"part": "sp_addon_telegraph_mast", "x": 6, "y": 0},
+        {"macro": "ridge_span", "x": 0, "y": 1, "w": 10, "left": "sp_roof_crystal_l", "mids": ["sp_roof_crystal_mA"], "right": "sp_roof_crystal_r"},
+        {"macro": "band_span", "x": 0, "y": 4, "w": 10, "left": "sp_band_rivet_l", "mids": ["sp_band_rivet_m"], "right": "sp_band_rivet_r"},
+        {"macro": "wall_span", "x": 0, "y": 5, "w": 10, "left": "sp_wall_plinth_l", "mids": ["sp_wall_plinth_mA"], "right": "sp_wall_plinth_r"},
+        # Left 1F Open Cast-Iron Steam-Tram Carhouse Arcade (x=1..4, y=5..6)
+        {"part": "sp_arcade_tram_bay", "x": 1, "y": 5},
+        # Right Forward-Stepping Dispatch Terminal Pavilion (x=5..8, stepping +1 tile south to y=7)
+        {"macro": "gable_wing", "x": 5, "y": 1, "valley": "sp_gable_valley_4w", "slope": "sp_gable_slope_4w", "slopeRows": 0, "front": "sp_gable_clock_4w"},
+        {"part": "sp_portal_brass_arch", "x": 5, "y": 5},
+    ]
+
+    # 12. sp-bgen-goggle-tailor-arcade (courtyard_u, large, 10x8 = 80)
+    c12_stamps: list[dict[str, Any]] = [
+        # North Tailor & Aviator-Goggle Gallery Main Block (x=0..9, y=0..5) + Central Brass Dome
+        {"macro": "ridge_span", "x": 0, "y": 0, "w": 10, "left": "sp_roof_mansard_l", "mids": mansard_mids, "right": "sp_roof_mansard_r"},
+        {"part": "sp_crown_mooring_dome", "x": 3, "y": 0},
+        {"macro": "wall_span", "x": 0, "y": 3, "w": 10, "left": "sp_wall_brick_l", "mids": brick_mids, "right": "sp_wall_brick_r"},
+        {"macro": "wall_span", "x": 0, "y": 4, "w": 10, "left": "sp_wall_plinth_l", "mids": ["sp_wall_plinth_mA"], "right": "sp_wall_plinth_r"},
+        {"part": "sp_portal_brass_arch", "x": 3, "y": 3},
+        {"part": "sp_stair_overbite_2w", "x": 4, "y": 5},
+        # West 3w Boutique Wing projecting to y=7 (x=0..2, y=1..7)
+        {"part": "sp_gable_valley_3w", "x": 0, "y": 1},
+        {"part": "sp_gable_shop_3w", "x": 0, "y": 3},
+        {"macro": "wall_span", "x": 0, "y": 5, "w": 3, "left": "sp_wall_brick_l", "mids": ["sp_wall_brick_mA"], "right": "sp_wall_brick_r"},
+        {"macro": "wall_span", "x": 0, "y": 6, "w": 3, "left": "sp_wall_plinth_l", "mids": ["sp_wall_plinth_mA"], "right": "sp_wall_plinth_r"},
+        {"part": "sp_win_vitrine_shop", "x": 0, "y": 6},
+        # East 3w Goggle & Brasswork Wing projecting to y=7 (x=7..9, y=1..7)
+        {"part": "sp_gable_valley_3w", "x": 7, "y": 1},
+        {"part": "sp_gable_shop_3w", "x": 7, "y": 3},
+        {"macro": "wall_span", "x": 7, "y": 5, "w": 3, "left": "sp_wall_brick_l", "mids": ["sp_wall_brick_mA"], "right": "sp_wall_brick_r"},
+        {"macro": "wall_span", "x": 7, "y": 6, "w": 3, "left": "sp_wall_plinth_l", "mids": ["sp_wall_plinth_mA"], "right": "sp_wall_plinth_r"},
+        {"part": "sp_win_vitrine_shop", "x": 7, "y": 6},
+    ]
+
     return [
         {
             "id": "sp-bgen-clockwork-parliament-spire",
@@ -1448,6 +1687,124 @@ def build_compounds() -> list[dict[str, Any]]:
             "description": "마호가니·청동 돌출 캐노피와 전고 주철 통기둥, 오버바이트 석계단을 갖춘 3층 호텔 본관에 우측 증기 양조 탭룸 별관을 결합한 빅토리아 가스등 호텔.",
             "stamps": c6_stamps,
         },
+        {
+            "id": "sp-bgen-clockmaker-automaton-shop",
+            "name": "태엽 오토마톤 시계 공방",
+            "topology": "asymmetric_tower_l",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 2, "dy": 5, "w": 2, "h": 1},
+            "signSlot": {"dx": 4, "dy": 3, "w": 1, "h": 1},
+            "labels": {
+                "ko": "태엽 시계공방",
+                "en": "CLOCKMAKER",
+                "ja": "歯車時計工房",
+                "zh": "发条钟表坊",
+            },
+            "tags": ["steampunk", "shop", "clockmaker", "automaton", "watchmaker"],
+            "description": "4면 황동 발광 시계탑과 오토마톤 기어 쇼윈도가 남향 돌출된 우측 종탑에 슬레이트 맨사드 적벽돌 공방과 황동 아치 현관을 결합한 시계 공방.",
+            "stamps": c7_stamps,
+        },
+        {
+            "id": "sp-bgen-aether-alchemist-apothecary",
+            "name": "증기 에테르 연금 약국",
+            "topology": "canopy_annex",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 2, "dy": 5, "w": 2, "h": 1},
+            "signSlot": {"dx": 4, "dy": 4, "w": 1, "h": 1},
+            "labels": {
+                "ko": "에테르 약국",
+                "en": "APOTHECARY",
+                "ja": "エーテル薬局",
+                "zh": "以太炼金药房",
+            },
+            "tags": ["steampunk", "apothecary", "alchemy", "aether", "potion-shop"],
+            "description": "주철 유리 볼트 온실 지붕과 마호가니·청동 캐노피 현관, 전고 주철 통기둥 본관 우측에 에테르 플라스크 진열 증류 별관을 덧붙인 연금 약국.",
+            "stamps": c8_stamps,
+        },
+        {
+            "id": "sp-bgen-brass-boiler-pub",
+            "name": "황동 보일러 선술집 주점",
+            "topology": "arcade_hall",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 2, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 4, "dy": 4, "w": 1, "h": 1},
+            "labels": {
+                "ko": "보일러 주점",
+                "en": "BOILER PUB",
+                "ja": "蒸気酒場",
+                "zh": "铜炉蒸汽酒馆",
+            },
+            "tags": ["steampunk", "pub", "tavern", "boiler", "brewery"],
+            "description": "우측 1층 개방 주철 아케이드 안에 구리 증기 양조 보일러와 오크통이 드러나고 좌측으로 황동 시계 박공 현관이 돌출된 동네 보일러 주점.",
+            "stamps": c9_stamps,
+        },
+        {
+            "id": "sp-bgen-telegraph-press-office",
+            "name": "증기 전신국·신문 인쇄소",
+            "topology": "cruciform_portico",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 3, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 5, "dy": 4, "w": 1, "h": 1},
+            "labels": {
+                "ko": "증기 전신국",
+                "en": "TELEGRAPH",
+                "ja": "蒸気電信局",
+                "zh": "蒸汽电报报馆",
+            },
+            "tags": ["steampunk", "telegraph", "press", "newspaper", "office"],
+            "description": "옥상 황동 애자 안테나 마스트와 슬레이트 맨사드 지붕 아래 남향 시계 박공 포티코가 凸자로 돌출된 빅토리아 증기 전신국·신문 인쇄소.",
+            "stamps": c10_stamps,
+        },
+        {
+            "id": "sp-bgen-steam-tram-depot",
+            "name": "주철 아치 증기 전차 차고지",
+            "topology": "arcade_hall",
+            "tier": "large",
+            "w": 10,
+            "h": 8,
+            "door": {"dx": 6, "dy": 7, "w": 2, "h": 1},
+            "signSlot": {"dx": 8, "dy": 5, "w": 1, "h": 1},
+            "labels": {
+                "ko": "증기전차 차고",
+                "en": "TRAM DEPOT",
+                "ja": "蒸気電車庫",
+                "zh": "蒸汽电车库",
+            },
+            "tags": ["steampunk", "tram", "depot", "station", "arcade"],
+            "description": "철골 유리 볼트 지붕 아래 붉은 증기전차 전면부와 궤도가 보이는 개방 주철 차고 아케이드와 우측 배차 대합실 박공 현관을 결합한 전차 차고지.",
+            "stamps": c11_stamps,
+        },
+        {
+            "id": "sp-bgen-goggle-tailor-arcade",
+            "name": "빅토리아 양장·고글 상점가",
+            "topology": "courtyard_u",
+            "tier": "large",
+            "w": 10,
+            "h": 8,
+            "door": {"dx": 4, "dy": 5, "w": 2, "h": 1},
+            "signSlot": {"dx": 6, "dy": 3, "w": 1, "h": 1},
+            "labels": {
+                "ko": "고글 양장점",
+                "en": "TAILOR SHOP",
+                "ja": "ゴーグル洋装店",
+                "zh": "风镜裁缝商街",
+            },
+            "passableCells": [
+                [3, 6], [6, 6],
+                [3, 7], [4, 7], [5, 7], [6, 7],
+            ],
+            "tags": ["steampunk", "tailor", "goggles", "boutique", "courtyard"],
+            "description": "청동 돔이 솟은 중앙 양장 본관과 좌·우 3칸 황동 쇼윈도 박공 부티크 날개가 도심 쇼핑 중정을 ㄷ자로 감싸는 빅토리아 양장·고글 상점가.",
+            "stamps": c12_stamps,
+        },
     ]
 
 
@@ -1464,7 +1821,7 @@ def main() -> int:
     authored.extend(make_towers_chimneys_columns(pal))
     authored.append(make_stair_part(pal))
 
-    assert 24 <= len(authored) <= 30, f"Expected 24..30 parts, got {len(authored)}"
+    assert 24 <= len(authored) <= 36, f"Expected 24..36 parts, got {len(authored)}"
 
     parts_manifest: list[dict[str, Any]] = []
     for pdef, im in authored:
@@ -1475,8 +1832,8 @@ def main() -> int:
 
     kit_doc = {
         "kitId": "steampunk-city-bgen-v1",
-        "title": "스팀펑크 시티(steampunk_city) 조립형 중·대형(L·XL) 6종 시공 건축 키트 v1",
-        "summary": "빅토리아 적벽돌·주철·황동 태엽·수정궁 유리 볼트 조립 부품 30종 및 다중 토폴로지 랜드마크 6종",
+        "title": "스팀펑크 시티(steampunk_city) 조립형 중·대형(M·L·XL) 12종 시공 건축 키트 v1",
+        "summary": "빅토리아 적벽돌·주철·황동 태엽·수정궁 유리 볼트 조립 부품 35종 및 다중 토폴로지 랜드마크·시가 상점 12종",
         "model": "gemini-4-carbon (thought_level: medium)",
         "license": "CC0",
         "palette": PALETTE_REL,

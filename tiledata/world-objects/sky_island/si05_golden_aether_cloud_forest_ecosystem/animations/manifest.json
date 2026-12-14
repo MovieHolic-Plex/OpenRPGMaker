@@ -1,0 +1,2124 @@
+{
+  "schema": "oprn-world-forest-animations/1",
+  "world": "sky_island",
+  "category": "si05_golden_aether_cloud_forest_ecosystem",
+  "animatedKits": 34,
+  "changingCells": 312,
+  "tailTilesNeeded": 936,
+  "countsByArchetype": {
+    "water": 4,
+    "breeze": 29,
+    "glow": 2,
+    "fire": 1,
+    "micro_life": 1
+  },
+  "entries": {
+    "si-w05-elder-cloud-waterfall-tree": {
+      "modes": [
+        "water",
+        "breeze"
+      ],
+      "fps": 6.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-elder-cloud-waterfall-tree/f1.png",
+        "animations/si-w05-elder-cloud-waterfall-tree/f2.png",
+        "animations/si-w05-elder-cloud-waterfall-tree/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "3,0": 2.7,
+        "4,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7,
+        "3,1": 2.7,
+        "4,1": 2.7,
+        "0,2": 2.7,
+        "1,2": 2.7,
+        "3,2": 2.7,
+        "4,2": 2.7,
+        "0,3": 2.7,
+        "1,3": 2.7,
+        "2,3": 6.5,
+        "3,3": 6.5,
+        "4,3": 6.5,
+        "2,4": 6.5,
+        "3,4": 6.5
+      }
+    },
+    "si-w05-elder-aether-prism-banyan": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-elder-aether-prism-banyan/f1.png",
+        "animations/si-w05-elder-aether-prism-banyan/f2.png",
+        "animations/si-w05-elder-aether-prism-banyan/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "3,0": 3.5,
+        "4,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "3,1": 3.5,
+        "4,1": 3.5,
+        "0,2": 3.5,
+        "1,2": 2.8,
+        "2,2": 2.8,
+        "3,2": 2.8,
+        "4,2": 3.5,
+        "0,3": 3.5,
+        "1,3": 2.8,
+        "2,3": 2.8,
+        "3,3": 2.8,
+        "1,4": 2.8,
+        "2,4": 2.8,
+        "3,4": 2.8
+      }
+    },
+    "si-w05-grove-celestial-ginkgo": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-grove-celestial-ginkgo/f1.png",
+        "animations/si-w05-grove-celestial-ginkgo/f2.png",
+        "animations/si-w05-grove-celestial-ginkgo/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "3,0": 3.5,
+        "4,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "3,1": 3.5,
+        "4,1": 3.5,
+        "1,2": 3.5,
+        "2,2": 3.5,
+        "3,2": 3.5,
+        "4,2": 3.5
+      }
+    },
+    "si-w05-arch-marble-gold-bough": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-arch-marble-gold-bough/f1.png",
+        "animations/si-w05-arch-marble-gold-bough/f2.png",
+        "animations/si-w05-arch-marble-gold-bough/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "2,0": 2.1,
+        "3,0": 2.1,
+        "4,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1,
+        "2,1": 2.1,
+        "3,1": 2.1,
+        "4,1": 2.1,
+        "0,2": 2.1,
+        "1,2": 2.1,
+        "3,2": 2.1,
+        "4,2": 2.1
+      }
+    },
+    "si-w05-tree-golden-sky-oak": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-tree-golden-sky-oak/f1.png",
+        "animations/si-w05-tree-golden-sky-oak/f2.png",
+        "animations/si-w05-tree-golden-sky-oak/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "3,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "3,1": 3.5,
+        "0,2": 3.5,
+        "1,2": 3.5,
+        "3,2": 3.5
+      }
+    },
+    "si-w05-tree-cloud-sakura": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-tree-cloud-sakura/f1.png",
+        "animations/si-w05-tree-cloud-sakura/f2.png",
+        "animations/si-w05-tree-cloud-sakura/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "3,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1,
+        "3,1": 3.1,
+        "0,2": 3.1,
+        "3,2": 3.1
+      }
+    },
+    "si-w05-tree-azure-aether-pine": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-tree-azure-aether-pine/f1.png",
+        "animations/si-w05-tree-azure-aether-pine/f2.png",
+        "animations/si-w05-tree-azure-aether-pine/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "3,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1,
+        "3,1": 3.1,
+        "0,2": 3.1,
+        "1,2": 3.1,
+        "2,2": 3.1,
+        "3,2": 3.1
+      }
+    },
+    "si-w05-tree-silver-wing-birch": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-tree-silver-wing-birch/f1.png",
+        "animations/si-w05-tree-silver-wing-birch/f2.png",
+        "animations/si-w05-tree-silver-wing-birch/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "1,2": 3.9
+      }
+    },
+    "si-w05-tree-weeping-starlight": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-tree-weeping-starlight/f1.png",
+        "animations/si-w05-tree-weeping-starlight/f2.png",
+        "animations/si-w05-tree-weeping-starlight/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "3,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7,
+        "3,1": 2.7,
+        "0,2": 2.7,
+        "1,2": 2.7,
+        "2,2": 2.7,
+        "3,2": 2.7,
+        "0,3": 2.7,
+        "1,3": 2.7,
+        "2,3": 2.7,
+        "3,3": 2.7
+      }
+    },
+    "si-w05-tree-sunburst-maple": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-tree-sunburst-maple/f1.png",
+        "animations/si-w05-tree-sunburst-maple/f2.png",
+        "animations/si-w05-tree-sunburst-maple/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "2,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1,
+        "2,1": 2.1,
+        "0,2": 2.1,
+        "1,2": 2.1,
+        "2,2": 2.1
+      }
+    },
+    "si-w05-tree-wind-column-cypress": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-tree-wind-column-cypress/f1.png",
+        "animations/si-w05-tree-wind-column-cypress/f2.png",
+        "animations/si-w05-tree-wind-column-cypress/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "0,2": 2.4,
+        "1,2": 2.4
+      }
+    },
+    "si-w05-tree-floating-root-sapling": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-tree-floating-root-sapling/f1.png",
+        "animations/si-w05-tree-floating-root-sapling/f2.png",
+        "animations/si-w05-tree-floating-root-sapling/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "0,2": 3.9
+      }
+    },
+    "si-w05-bush-cloud-puff-shrub": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-bush-cloud-puff-shrub/f1.png",
+        "animations/si-w05-bush-cloud-puff-shrub/f2.png",
+        "animations/si-w05-bush-cloud-puff-shrub/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1
+      }
+    },
+    "si-w05-bush-golden-nectar-berry": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-bush-golden-nectar-berry/f1.png",
+        "animations/si-w05-bush-golden-nectar-berry/f2.png",
+        "animations/si-w05-bush-golden-nectar-berry/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1
+      }
+    },
+    "si-w05-bush-sky-hydrangea": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-bush-sky-hydrangea/f1.png",
+        "animations/si-w05-bush-sky-hydrangea/f2.png",
+        "animations/si-w05-bush-sky-hydrangea/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1
+      }
+    },
+    "si-w05-fern-feather-plume": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-fern-feather-plume/f1.png",
+        "animations/si-w05-fern-feather-plume/f2.png",
+        "animations/si-w05-fern-feather-plume/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7
+      }
+    },
+    "si-w05-water-celestial-basin": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-water-celestial-basin/f1.png",
+        "animations/si-w05-water-celestial-basin/f2.png",
+        "animations/si-w05-water-celestial-basin/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.5,
+        "1,0": 6.5,
+        "2,0": 6.5,
+        "3,0": 6.5,
+        "0,1": 6.5,
+        "1,1": 6.5,
+        "2,1": 6.5,
+        "3,1": 6.5
+      }
+    },
+    "si-w05-water-aether-fountain": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-water-aether-fountain/f1.png",
+        "animations/si-w05-water-aether-fountain/f2.png",
+        "animations/si-w05-water-aether-fountain/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "1,0": 6.0,
+        "1,1": 6.0,
+        "2,1": 6.0
+      }
+    },
+    "si-w05-craft-sacred-flame-brazier": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 6.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-craft-sacred-flame-brazier/f1.png",
+        "animations/si-w05-craft-sacred-flame-brazier/f2.png",
+        "animations/si-w05-craft-sacred-flame-brazier/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.8,
+        "1,0": 6.8,
+        "0,1": 6.8,
+        "1,1": 6.8,
+        "0,2": 6.8
+      }
+    },
+    "si-w05-craft-ambrosia-beehive": {
+      "modes": [
+        "micro_life"
+      ],
+      "fps": 4.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-craft-ambrosia-beehive/f1.png",
+        "animations/si-w05-craft-ambrosia-beehive/f2.png",
+        "animations/si-w05-craft-ambrosia-beehive/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 4.8,
+        "1,0": 4.8,
+        "0,1": 4.8
+      }
+    },
+    "si-w05-fauna-starwisp-reeds": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-fauna-starwisp-reeds/f1.png",
+        "animations/si-w05-fauna-starwisp-reeds/f2.png",
+        "animations/si-w05-fauna-starwisp-reeds/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "0,1": 3.2,
+        "1,1": 3.2
+      }
+    },
+    "si-w05-water-sky-mirror-puddle": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-water-sky-mirror-puddle/f1.png",
+        "animations/si-w05-water-sky-mirror-puddle/f2.png",
+        "animations/si-w05-water-sky-mirror-puddle/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.0,
+        "1,0": 6.0,
+        "0,1": 6.0,
+        "1,1": 6.0
+      }
+    },
+    "si-w05-tree-golden-sky-oak-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-tree-golden-sky-oak-v2/f1.png",
+        "animations/si-w05-tree-golden-sky-oak-v2/f2.png",
+        "animations/si-w05-tree-golden-sky-oak-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "3,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7,
+        "3,1": 2.7,
+        "1,2": 2.7,
+        "2,2": 2.7,
+        "3,2": 2.7
+      }
+    },
+    "si-w05-tree-golden-sky-oak-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-tree-golden-sky-oak-v3/f1.png",
+        "animations/si-w05-tree-golden-sky-oak-v3/f2.png",
+        "animations/si-w05-tree-golden-sky-oak-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "3,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7,
+        "3,1": 2.7,
+        "0,2": 2.7,
+        "1,2": 2.7
+      }
+    },
+    "si-w05-tree-cloud-sakura-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-tree-cloud-sakura-v2/f1.png",
+        "animations/si-w05-tree-cloud-sakura-v2/f2.png",
+        "animations/si-w05-tree-cloud-sakura-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "3,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "3,1": 3.5,
+        "0,2": 3.5,
+        "1,2": 3.5,
+        "2,2": 3.5,
+        "3,2": 3.5
+      }
+    },
+    "si-w05-tree-cloud-sakura-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-tree-cloud-sakura-v3/f1.png",
+        "animations/si-w05-tree-cloud-sakura-v3/f2.png",
+        "animations/si-w05-tree-cloud-sakura-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "3,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "3,1": 3.5,
+        "0,2": 3.5,
+        "3,2": 3.5
+      }
+    },
+    "si-w05-tree-azure-aether-pine-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-tree-azure-aether-pine-v2/f1.png",
+        "animations/si-w05-tree-azure-aether-pine-v2/f2.png",
+        "animations/si-w05-tree-azure-aether-pine-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "3,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7,
+        "3,1": 2.7,
+        "0,2": 2.7,
+        "1,2": 2.7,
+        "2,2": 2.7,
+        "3,2": 2.7
+      }
+    },
+    "si-w05-tree-azure-aether-pine-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-tree-azure-aether-pine-v3/f1.png",
+        "animations/si-w05-tree-azure-aether-pine-v3/f2.png",
+        "animations/si-w05-tree-azure-aether-pine-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "2,0": 2.1,
+        "3,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1,
+        "2,1": 2.1,
+        "3,1": 2.1,
+        "0,2": 2.1,
+        "1,2": 2.1,
+        "2,2": 2.1,
+        "3,2": 2.1
+      }
+    },
+    "si-w05-tree-silver-wing-birch-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-tree-silver-wing-birch-v2/f1.png",
+        "animations/si-w05-tree-silver-wing-birch-v2/f2.png",
+        "animations/si-w05-tree-silver-wing-birch-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7,
+        "0,2": 2.7,
+        "1,2": 2.7,
+        "2,2": 2.7
+      }
+    },
+    "si-w05-tree-silver-wing-birch-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-tree-silver-wing-birch-v3/f1.png",
+        "animations/si-w05-tree-silver-wing-birch-v3/f2.png",
+        "animations/si-w05-tree-silver-wing-birch-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "0,2": 3.9,
+        "1,2": 3.9
+      }
+    },
+    "si-w05-tree-weeping-starlight-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-tree-weeping-starlight-v2/f1.png",
+        "animations/si-w05-tree-weeping-starlight-v2/f2.png",
+        "animations/si-w05-tree-weeping-starlight-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "3,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "3,1": 3.9,
+        "0,2": 3.9,
+        "1,2": 3.9,
+        "2,2": 3.9,
+        "3,2": 3.9,
+        "1,3": 3.9,
+        "2,3": 3.9,
+        "3,3": 3.9
+      }
+    },
+    "si-w05-tree-weeping-starlight-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-tree-weeping-starlight-v3/f1.png",
+        "animations/si-w05-tree-weeping-starlight-v3/f2.png",
+        "animations/si-w05-tree-weeping-starlight-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "3,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "3,1": 3.9,
+        "0,2": 3.9,
+        "1,2": 3.9,
+        "2,2": 3.9,
+        "3,2": 3.9,
+        "0,3": 3.9,
+        "1,3": 3.9,
+        "3,3": 3.9
+      }
+    },
+    "si-w05-bush-cloud-puff-shrub-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-bush-cloud-puff-shrub-v2/f1.png",
+        "animations/si-w05-bush-cloud-puff-shrub-v2/f2.png",
+        "animations/si-w05-bush-cloud-puff-shrub-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5
+      }
+    },
+    "si-w05-bush-cloud-puff-shrub-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/si-w05-bush-cloud-puff-shrub-v3/f1.png",
+        "animations/si-w05-bush-cloud-puff-shrub-v3/f2.png",
+        "animations/si-w05-bush-cloud-puff-shrub-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4
+      }
+    }
+  }
+}

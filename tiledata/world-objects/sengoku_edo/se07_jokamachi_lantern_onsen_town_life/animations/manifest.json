@@ -1,0 +1,684 @@
+{
+  "schema": "oprn-world-forest-animations/1",
+  "world": "sengoku_edo",
+  "category": "se07_jokamachi_lantern_onsen_town_life",
+  "animatedKits": 18,
+  "changingCells": 76,
+  "tailTilesNeeded": 228,
+  "countsByArchetype": {
+    "breeze": 8,
+    "fire": 5,
+    "water": 4,
+    "glow": 1
+  },
+  "entries": {
+    "se-se07-clan-nobori-banner": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-se07-clan-nobori-banner/f1.png",
+        "animations/se-se07-clan-nobori-banner/f2.png",
+        "animations/se-se07-clan-nobori-banner/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "0,2": 2.4,
+        "1,2": 2.4
+      }
+    },
+    "se-se07-chochin-lantern-post": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 7.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-se07-chochin-lantern-post/f1.png",
+        "animations/se-se07-chochin-lantern-post/f2.png",
+        "animations/se-se07-chochin-lantern-post/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "1,0": 7.4,
+        "1,1": 7.4
+      }
+    },
+    "se-se07-machiya-camellia-planter": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-se07-machiya-camellia-planter/f1.png",
+        "animations/se-se07-machiya-camellia-planter/f2.png",
+        "animations/se-se07-machiya-camellia-planter/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7
+      }
+    },
+    "se-se07-outdoor-onsen-bath": {
+      "modes": [
+        "water"
+      ],
+      "fps": 5.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-se07-outdoor-onsen-bath/f1.png",
+        "animations/se-se07-outdoor-onsen-bath/f2.png",
+        "animations/se-se07-outdoor-onsen-bath/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "cellFps": {
+        "1,0": 5.5,
+        "2,0": 5.5,
+        "0,1": 5.5,
+        "1,1": 5.5,
+        "2,1": 5.5,
+        "3,1": 5.5
+      }
+    },
+    "se-se07-shishiodoshi-tsukubai": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-se07-shishiodoshi-tsukubai/f1.png",
+        "animations/se-se07-shishiodoshi-tsukubai/f2.png",
+        "animations/se-se07-shishiodoshi-tsukubai/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "cellFps": {
+        "1,0": 6.0,
+        "2,0": 6.0
+      }
+    },
+    "se-se07-katana-tatara-hearth": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 7.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-se07-katana-tatara-hearth/f1.png",
+        "animations/se-se07-katana-tatara-hearth/f2.png",
+        "animations/se-se07-katana-tatara-hearth/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "1,0": 7.4,
+        "2,0": 7.4,
+        "1,1": 7.4,
+        "2,1": 7.4
+      }
+    },
+    "se-se07-yatai-ramen-glow-stall": {
+      "modes": [
+        "glow"
+      ],
+      "fps": 2.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-se07-yatai-ramen-glow-stall/f1.png",
+        "animations/se-se07-yatai-ramen-glow-stall/f2.png",
+        "animations/se-se07-yatai-ramen-glow-stall/f3.png"
+      ],
+      "changingCells": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "2,0": 2.8,
+        "0,1": 2.8,
+        "1,1": 2.8,
+        "2,1": 2.8
+      }
+    },
+    "se-se07-shop-noren-rack": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-se07-shop-noren-rack/f1.png",
+        "animations/se-se07-shop-noren-rack/f2.png",
+        "animations/se-se07-shop-noren-rack/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9
+      }
+    },
+    "se-se07-temple-incense-koro": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 7.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-se07-temple-incense-koro/f1.png",
+        "animations/se-se07-temple-incense-koro/f2.png",
+        "animations/se-se07-temple-incense-koro/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 7.4,
+        "1,0": 7.4
+      }
+    },
+    "se-se07-river-pleasure-skiff": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-se07-river-pleasure-skiff/f1.png",
+        "animations/se-se07-river-pleasure-skiff/f2.png",
+        "animations/se-se07-river-pleasure-skiff/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,1": 6.5,
+        "1,1": 6.5,
+        "2,1": 6.5,
+        "3,1": 6.5
+      }
+    },
+    "se-se07-drying-persimmon-rack": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-se07-drying-persimmon-rack/f1.png",
+        "animations/se-se07-drying-persimmon-rack/f2.png",
+        "animations/se-se07-drying-persimmon-rack/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9
+      }
+    },
+    "se-se07-decal-moss-puddle": {
+      "modes": [
+        "water"
+      ],
+      "fps": 5.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-se07-decal-moss-puddle/f1.png",
+        "animations/se-se07-decal-moss-puddle/f2.png",
+        "animations/se-se07-decal-moss-puddle/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 5.5,
+        "1,0": 5.5,
+        "0,1": 5.5,
+        "1,1": 5.5
+      }
+    },
+    "se-se07-clan-nobori-banner-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-se07-clan-nobori-banner-v2/f1.png",
+        "animations/se-se07-clan-nobori-banner-v2/f2.png",
+        "animations/se-se07-clan-nobori-banner-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "0,2": 2.7,
+        "1,2": 2.7
+      }
+    },
+    "se-se07-clan-nobori-banner-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-se07-clan-nobori-banner-v3/f1.png",
+        "animations/se-se07-clan-nobori-banner-v3/f2.png",
+        "animations/se-se07-clan-nobori-banner-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "0,2": 2.4,
+        "1,2": 2.4,
+        "0,3": 2.4
+      }
+    },
+    "se-se07-chochin-lantern-post-v2": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 6.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-se07-chochin-lantern-post-v2/f1.png",
+        "animations/se-se07-chochin-lantern-post-v2/f2.png",
+        "animations/se-se07-chochin-lantern-post-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "1,0": 6.8,
+        "1,1": 6.8,
+        "1,2": 6.8
+      }
+    },
+    "se-se07-chochin-lantern-post-v3": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 7.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-se07-chochin-lantern-post-v3/f1.png",
+        "animations/se-se07-chochin-lantern-post-v3/f2.png",
+        "animations/se-se07-chochin-lantern-post-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "1,0": 7.4,
+        "1,1": 7.4
+      }
+    },
+    "se-se07-machiya-camellia-planter-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-se07-machiya-camellia-planter-v2/f1.png",
+        "animations/se-se07-machiya-camellia-planter-v2/f2.png",
+        "animations/se-se07-machiya-camellia-planter-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4
+      }
+    },
+    "se-se07-machiya-camellia-planter-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/se-se07-machiya-camellia-planter-v3/f1.png",
+        "animations/se-se07-machiya-camellia-planter-v3/f2.png",
+        "animations/se-se07-machiya-camellia-planter-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5
+      }
+    }
+  }
+}

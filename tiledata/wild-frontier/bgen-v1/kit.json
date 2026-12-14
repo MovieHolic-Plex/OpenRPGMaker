@@ -1,0 +1,1706 @@
+{
+  "kitId": "wild-frontier-bgen-v1",
+  "title": "야생 대륙(wild_frontier) 조립형 중·대형(M·L·XL) 건축 키트 v1",
+  "summary": "하테노 이끼 초가·청슬레이트·목골 회벽·아칼라 성석·시카 천체돔 모듈 46종 + 8대 야생 변경 복합 건축물",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/building-gen/palettes/fable-city.json",
+  "partsDir": "parts",
+  "assembledDir": "assembled",
+  "tags": [
+    "wild-frontier",
+    "hateno",
+    "akkala",
+    "sheikah",
+    "buildings",
+    "modular",
+    "3/4",
+    "building-gen"
+  ],
+  "parts": [
+    {
+      "id": "wf_roof_thatch_l",
+      "name": "하테노 이끼 황금초가 3/4 우진각지붕 좌측",
+      "role": "roof_left",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 22,
+      "file": "wf_roof_thatch_l.png"
+    },
+    {
+      "id": "wf_roof_thatch_mA",
+      "name": "하테노 이끼 황금초가 지붕 중앙 A",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "wf_roof_thatch_mA.png"
+    },
+    {
+      "id": "wf_roof_thatch_mB",
+      "name": "하테노 다락 환기창 초가지붕 중앙 B",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "wf_roof_thatch_mB.png"
+    },
+    {
+      "id": "wf_roof_thatch_r",
+      "name": "하테노 이끼 황금초가 3/4 우진각지붕 우측",
+      "role": "roof_right",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 22,
+      "file": "wf_roof_thatch_r.png"
+    },
+    {
+      "id": "wf_roof_slate_l",
+      "name": "변경 청슬레이트 3/4 우진각지붕 좌측",
+      "role": "roof_left",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 22,
+      "file": "wf_roof_slate_l.png"
+    },
+    {
+      "id": "wf_roof_slate_mA",
+      "name": "변경 청슬레이트 지붕 중앙 A",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "wf_roof_slate_mA.png"
+    },
+    {
+      "id": "wf_roof_slate_mB",
+      "name": "시카 청록 채광창 청슬레이트 지붕 중앙 B",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "wf_roof_slate_mB.png"
+    },
+    {
+      "id": "wf_roof_slate_r",
+      "name": "변경 청슬레이트 3/4 우진각지붕 우측",
+      "role": "roof_right",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 22,
+      "file": "wf_roof_slate_r.png"
+    },
+    {
+      "id": "wf_gable_valley_4w",
+      "name": "하테노 4칸 초가 박공 골지붕 연결",
+      "role": "gable_valley",
+      "w": 4,
+      "h": 2,
+      "file": "wf_gable_valley_4w.png"
+    },
+    {
+      "id": "wf_gable_valley_1h_4w",
+      "name": "하테노 4칸 단층 박공 골지붕 연결",
+      "role": "gable_valley",
+      "w": 4,
+      "h": 1,
+      "file": "wf_gable_valley_1h_4w.png"
+    },
+    {
+      "id": "wf_gable_slope_4w",
+      "name": "하테노 4칸 초가 박공 사면",
+      "role": "gable_slope",
+      "w": 4,
+      "h": 1,
+      "file": "wf_gable_slope_4w.png"
+    },
+    {
+      "id": "wf_gable_front_4w",
+      "name": "하테노 반목조 박공 정면 페디먼트",
+      "role": "gable_front",
+      "w": 4,
+      "h": 2,
+      "file": "wf_gable_front_4w.png"
+    },
+    {
+      "id": "wf_gable_valley_slate_4w",
+      "name": "아칼라 4칸 청슬레이트 박공 골지붕",
+      "role": "gable_valley",
+      "w": 4,
+      "h": 2,
+      "file": "wf_gable_valley_slate_4w.png"
+    },
+    {
+      "id": "wf_gable_valley_slate_1h_4w",
+      "name": "아칼라 4칸 단층 청슬레이트 박공 골지붕",
+      "role": "gable_valley",
+      "w": 4,
+      "h": 1,
+      "file": "wf_gable_valley_slate_1h_4w.png"
+    },
+    {
+      "id": "wf_gable_front_slate_4w",
+      "name": "시카·아칼라 석조 청슬레이트 박공 정면",
+      "role": "gable_front",
+      "w": 4,
+      "h": 2,
+      "file": "wf_gable_front_slate_4w.png"
+    },
+    {
+      "id": "wf_wall_timber_l",
+      "name": "하테노 회벽·참나무 목골 외벽 좌측",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "wf_wall_timber_l.png"
+    },
+    {
+      "id": "wf_wall_timber_mA",
+      "name": "하테노 회벽·참나무 목골 외벽 중앙 A",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "wf_wall_timber_mA.png"
+    },
+    {
+      "id": "wf_wall_timber_mB",
+      "name": "하테노 사선 버팀목·등불 외벽 중앙 B",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "wf_wall_timber_mB.png"
+    },
+    {
+      "id": "wf_wall_timber_r",
+      "name": "하테노 회벽·참나무 목골 외벽 우측",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "wf_wall_timber_r.png"
+    },
+    {
+      "id": "wf_wall_stone_l",
+      "name": "아칼라 다듬돌 성채 석벽 좌측",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "wf_wall_stone_l.png"
+    },
+    {
+      "id": "wf_wall_stone_mA",
+      "name": "아칼라 다듬돌 성채 석벽 중앙 A",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "wf_wall_stone_mA.png"
+    },
+    {
+      "id": "wf_wall_stone_mB",
+      "name": "아칼라 붉은 단풍 문장 석벽 중앙 B",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "wf_wall_stone_mB.png"
+    },
+    {
+      "id": "wf_wall_stone_r",
+      "name": "아칼라 다듬돌 성채 석벽 우측",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "wf_wall_stone_r.png"
+    },
+    {
+      "id": "wf_win_sheikah_lattice",
+      "name": "시카 고대 청록 격자 아치창",
+      "role": "window",
+      "w": 1,
+      "h": 2,
+      "file": "wf_win_sheikah_lattice.png"
+    },
+    {
+      "id": "wf_win_wood_shutter",
+      "name": "하테노 원목 덧창·화분 창문",
+      "role": "window",
+      "w": 1,
+      "h": 2,
+      "file": "wf_win_wood_shutter.png"
+    },
+    {
+      "id": "wf_portal_oak_grand_4w",
+      "name": "하테노 참나무 아치 대문",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "wf_portal_oak_grand_4w.png"
+    },
+    {
+      "id": "wf_portal_citadel_4w",
+      "name": "아칼라·시카 성채 아치 대문",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "wf_portal_citadel_4w.png"
+    },
+    {
+      "id": "wf_canopy_stable_4w",
+      "name": "야생 초원 마구간·여관 차양 대문",
+      "role": "canopy_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "wf_canopy_stable_4w.png"
+    },
+    {
+      "id": "wf_portal_canyon_3w",
+      "name": "개척지 3칸 목조 상점·교역소 정문",
+      "role": "portal",
+      "w": 3,
+      "h": 2,
+      "grounded": true,
+      "file": "wf_portal_canyon_3w.png"
+    },
+    {
+      "id": "wf_arcade_dyeshop_3w",
+      "name": "하테노 염색천·물감통 개방 아케이드",
+      "role": "arcade_bay",
+      "w": 3,
+      "h": 2,
+      "grounded": true,
+      "file": "wf_arcade_dyeshop_3w.png"
+    },
+    {
+      "id": "wf_arcade_armory_3w",
+      "name": "개척지 무구·마구간 공방 개방 아케이드",
+      "role": "arcade_bay",
+      "w": 3,
+      "h": 2,
+      "grounded": true,
+      "file": "wf_arcade_armory_3w.png"
+    },
+    {
+      "id": "wf_piloti_cloister_3w",
+      "name": "여신의 샘 석조 쌍아치 열주 회랑",
+      "role": "piloti_bay",
+      "w": 3,
+      "h": 2,
+      "grounded": true,
+      "file": "wf_piloti_cloister_3w.png"
+    },
+    {
+      "id": "wf_tower_windmill_top_4w",
+      "name": "하테노 4익 목제 풍차 망루 상부",
+      "role": "tower_top",
+      "w": 4,
+      "h": 4,
+      "projection": "pavilion_34",
+      "minSideEavePx": 12,
+      "file": "wf_tower_windmill_top_4w.png"
+    },
+    {
+      "id": "wf_tower_watchkeep_top_4w",
+      "name": "아칼라 성채 청슬레이트 감시 보루 상부",
+      "role": "tower_top",
+      "w": 4,
+      "h": 4,
+      "projection": "pavilion_34",
+      "minSideEavePx": 12,
+      "file": "wf_tower_watchkeep_top_4w.png"
+    },
+    {
+      "id": "wf_tower_sheikah_top_4w",
+      "name": "시카 고대 청록 천체관측 돔 상부",
+      "role": "tower_top",
+      "w": 4,
+      "h": 4,
+      "projection": "radial_34",
+      "file": "wf_tower_sheikah_top_4w.png"
+    },
+    {
+      "id": "wf_tower_shaft_4w",
+      "name": "변경 원통형 석조·목골 탑신",
+      "role": "tower_shaft",
+      "w": 4,
+      "h": 2,
+      "file": "wf_tower_shaft_4w.png"
+    },
+    {
+      "id": "wf_tower_base_4w",
+      "name": "변경 원통형 이끼 성석 탑 기단",
+      "role": "tower_base",
+      "w": 4,
+      "h": 2,
+      "projection": "radial_34",
+      "minEllipseSagPx": 8,
+      "minEllipseRatio": 0.28,
+      "grounded": true,
+      "file": "wf_tower_base_4w.png"
+    },
+    {
+      "id": "wf_terrace_stair_4w",
+      "name": "변경 다듬돌 4칸 전면 계단",
+      "role": "terrace_stair",
+      "w": 4,
+      "h": 1,
+      "grounded": true,
+      "file": "wf_terrace_stair_4w.png"
+    },
+    {
+      "id": "wf_terrace_stair_6w",
+      "name": "아칼라 성채 붉은단풍 석축 중앙 대계단",
+      "role": "terrace_stair",
+      "w": 6,
+      "h": 2,
+      "grounded": true,
+      "file": "wf_terrace_stair_6w.png"
+    },
+    {
+      "id": "wf_terrace_wall_2w",
+      "name": "아칼라 단풍 성벽 축대 옹벽",
+      "role": "wall_fence",
+      "w": 2,
+      "h": 2,
+      "grounded": true,
+      "file": "wf_terrace_wall_2w.png"
+    },
+    {
+      "id": "wf_skybridge_timber_4w",
+      "name": "개척지 목조 트러스 구름다리",
+      "role": "skybridge",
+      "w": 4,
+      "h": 3,
+      "file": "wf_skybridge_timber_4w.png"
+    },
+    {
+      "id": "wf_porch_col_oak_3h",
+      "name": "하테노 전고 참나무 통기둥",
+      "role": "porch_column",
+      "w": 1,
+      "h": 3,
+      "minShaftPx": 48,
+      "file": "wf_porch_col_oak_3h.png"
+    },
+    {
+      "id": "wf_chimney_stone",
+      "name": "하테노 다듬돌 굴뚝",
+      "role": "chimney_topdown",
+      "w": 1,
+      "h": 2,
+      "file": "wf_chimney_stone.png"
+    },
+    {
+      "id": "wf_crown_frontier_banner_3w",
+      "name": "개척지 종루·진홍 깃발 지붕 크라운",
+      "role": "crown",
+      "w": 3,
+      "h": 2,
+      "file": "wf_crown_frontier_banner_3w.png"
+    },
+    {
+      "id": "wf_addon_goddess_spring_3w",
+      "name": "여신의 샘 3칸 석상·청록 성수 중정 제단",
+      "role": "prop_addon",
+      "w": 3,
+      "h": 2,
+      "grounded": true,
+      "file": "wf_addon_goddess_spring_3w.png"
+    },
+    {
+      "id": "wf_gable_front_timber_slate_4w",
+      "name": "변경 청슬레이트·반목조 박공 정면",
+      "role": "gable_front",
+      "w": 4,
+      "h": 2,
+      "file": "wf_gable_front_timber_slate_4w.png"
+    }
+  ],
+  "compounds": [
+    {
+      "id": "wf-bgen-hateno-windmill-farmhouse",
+      "name": "하테노 풍차 목조 농가 본채",
+      "topology": "asymmetric_tower_l",
+      "tier": "large",
+      "w": 11,
+      "h": 9,
+      "door": {
+        "dx": 3,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "하테노 풍차농가",
+        "en": "HATENO WINDMILL FARM",
+        "ja": "ハテノ風車農家",
+        "zh": "哈特诺风车农舍"
+      },
+      "passableCells": [
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "tags": [
+        "wild-frontier",
+        "hateno",
+        "windmill",
+        "farmhouse",
+        "timber"
+      ],
+      "description": "이끼 낀 황금 초가지붕과 크림색 목골 회벽 본채 우측으로 4익 목제 풍차 망루가 비대칭 ㄱ자로 솟아오른 하테노 풍차 농가 본채",
+      "stamps": [
+        {
+          "part": "wf_chimney_stone",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "wf_roof_thatch_l",
+          "mids": [
+            "wf_roof_thatch_mA",
+            "wf_roof_thatch_mB"
+          ],
+          "right": "wf_roof_thatch_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "wf_wall_timber_l",
+          "mids": [
+            "wf_wall_timber_mA",
+            "wf_wall_timber_mB"
+          ],
+          "right": "wf_wall_timber_r"
+        },
+        {
+          "part": "wf_win_wood_shutter",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "wf_win_wood_shutter",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "wf_wall_timber_l",
+          "mids": [
+            "wf_wall_timber_mB",
+            "wf_wall_timber_mA"
+          ],
+          "right": "wf_wall_timber_r"
+        },
+        {
+          "part": "wf_win_wood_shutter",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "macro": "gable_wing",
+          "x": 2,
+          "y": 1,
+          "valley": "wf_gable_valley_4w",
+          "slope": "wf_gable_slope_4w",
+          "slopeRows": 0,
+          "front": "wf_gable_front_4w"
+        },
+        {
+          "part": "wf_portal_oak_grand_4w",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "wf_terrace_stair_4w",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "wf_porch_col_oak_3h",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "wf_porch_col_oak_3h",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "wf_tower_base_4w",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "wf_tower_shaft_4w",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "wf_tower_shaft_4w",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "wf_tower_windmill_top_4w",
+          "x": 7,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "wf-bgen-frontier-horse-stable-inn",
+      "name": "야생 초원 마구간·여행자 여관",
+      "topology": "canopy_annex",
+      "tier": "large",
+      "w": 12,
+      "h": 9,
+      "door": {
+        "dx": 3,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "초원 마구간여관",
+        "en": "FRONTIER STABLE INN",
+        "ja": "草原馬宿",
+        "zh": "旷野驿站马宿"
+      },
+      "passableCells": [
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "tags": [
+        "wild-frontier",
+        "stable",
+        "inn",
+        "horses",
+        "canopy"
+      ],
+      "description": "줄무늬 천막 캐노피 현관을 갖춘 2층 목조 여행자 여관 본관 옆으로 개방형 마구간·장구류 별채가 이어진 야생 초원 마구간 여관",
+      "stamps": [
+        {
+          "part": "wf_chimney_stone",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "wf_crown_frontier_banner_3w",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "wf_roof_thatch_l",
+          "mids": [
+            "wf_roof_thatch_mA",
+            "wf_roof_thatch_mB"
+          ],
+          "right": "wf_roof_thatch_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "wf_wall_timber_l",
+          "mids": [
+            "wf_wall_timber_mA",
+            "wf_wall_timber_mB"
+          ],
+          "right": "wf_wall_timber_r"
+        },
+        {
+          "part": "wf_win_wood_shutter",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "wf_win_wood_shutter",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "wf_wall_timber_l",
+          "mids": [
+            "wf_wall_timber_mB",
+            "wf_wall_timber_mA"
+          ],
+          "right": "wf_wall_timber_r"
+        },
+        {
+          "part": "wf_win_wood_shutter",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "macro": "ridge_span",
+          "x": 7,
+          "y": 2,
+          "w": 5,
+          "left": "wf_roof_thatch_l",
+          "mids": [
+            "wf_roof_thatch_mA"
+          ],
+          "right": "wf_roof_thatch_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 5,
+          "left": "wf_wall_timber_l",
+          "mids": [
+            "wf_wall_timber_mB",
+            "wf_wall_timber_mA"
+          ],
+          "right": "wf_wall_timber_r"
+        },
+        {
+          "part": "wf_wall_timber_l",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "wf_arcade_armory_3w",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "wf_wall_timber_r",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "wf_canopy_stable_4w",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "wf_terrace_stair_4w",
+          "x": 2,
+          "y": 8
+        }
+      ]
+    },
+    {
+      "id": "wf-bgen-sheikah-research-observatory",
+      "name": "고대 청록 천체 연구소 탑",
+      "topology": "asymmetric_tower_l",
+      "tier": "large",
+      "w": 11,
+      "h": 9,
+      "door": {
+        "dx": 6,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 6,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "고대 천체연구소",
+        "en": "ANCIENT TECH LAB",
+        "ja": "古代天体研究所",
+        "zh": "古代天体研究所"
+      },
+      "passableCells": [
+        [
+          4,
+          8
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "tags": [
+        "wild-frontier",
+        "sheikah",
+        "observatory",
+        "laboratory",
+        "tower"
+      ],
+      "description": "푸른 불꽃이 타오르는 청슬레이트 원통형 천체 관측 돔 탑과 청록 격자창 석조 연구 본관이 결합된 고대 기술 천체 연구소",
+      "stamps": [
+        {
+          "part": "wf_chimney_stone",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 1,
+          "w": 8,
+          "left": "wf_roof_slate_l",
+          "mids": [
+            "wf_roof_slate_mB",
+            "wf_roof_slate_mA"
+          ],
+          "right": "wf_roof_slate_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 8,
+          "left": "wf_wall_stone_l",
+          "mids": [
+            "wf_wall_stone_mA",
+            "wf_wall_stone_mB"
+          ],
+          "right": "wf_wall_stone_r"
+        },
+        {
+          "part": "wf_win_sheikah_lattice",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "wf_win_sheikah_lattice",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "left": "wf_wall_stone_l",
+          "mids": [
+            "wf_wall_stone_mB",
+            "wf_wall_stone_mA"
+          ],
+          "right": "wf_wall_stone_r"
+        },
+        {
+          "part": "wf_win_sheikah_lattice",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "macro": "gable_wing",
+          "x": 5,
+          "y": 1,
+          "valley": "wf_gable_valley_slate_4w",
+          "slopeRows": 0,
+          "front": "wf_gable_front_slate_4w"
+        },
+        {
+          "part": "wf_portal_citadel_4w",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "wf_terrace_stair_4w",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "wf_tower_base_4w",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "wf_tower_shaft_4w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "wf_tower_shaft_4w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "wf_tower_sheikah_top_4w",
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "wf-bgen-akkala-citadel-watchkeep",
+      "name": "붉은 단풍 석축 변경 성채 보루",
+      "topology": "terrace_acropolis",
+      "tier": "xlarge",
+      "w": 15,
+      "h": 10,
+      "door": {
+        "dx": 5,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "아칼라 변경성채",
+        "en": "AKKALA WATCHKEEP",
+        "ja": "アッカレ辺境城塞",
+        "zh": "阿卡莱边塞堡垒"
+      },
+      "passableCells": [
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "tags": [
+        "wild-frontier",
+        "akkala",
+        "citadel",
+        "fortress",
+        "terrace"
+      ],
+      "description": "붉은 단풍빛 성석 옹벽 테라스와 중앙 대계단 위에 아치 성문 본채와 동측 감시 원통 보루가 우뚝 선 아칼라 변경 성채",
+      "stamps": [
+        {
+          "part": "wf_chimney_stone",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "wf_crown_frontier_banner_3w",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "left": "wf_roof_slate_l",
+          "mids": [
+            "wf_roof_slate_mA",
+            "wf_roof_slate_mB"
+          ],
+          "right": "wf_roof_slate_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "wf_wall_stone_l",
+          "mids": [
+            "wf_wall_stone_mA",
+            "wf_wall_stone_mB"
+          ],
+          "right": "wf_wall_stone_r"
+        },
+        {
+          "part": "wf_win_sheikah_lattice",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "wf_win_sheikah_lattice",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "wf_win_sheikah_lattice",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "wf_wall_stone_l",
+          "mids": [
+            "wf_wall_stone_mB",
+            "wf_wall_stone_mA"
+          ],
+          "right": "wf_wall_stone_r"
+        },
+        {
+          "part": "wf_win_sheikah_lattice",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "wf_win_sheikah_lattice",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "macro": "gable_wing",
+          "x": 4,
+          "y": 1,
+          "valley": "wf_gable_valley_slate_4w",
+          "slopeRows": 0,
+          "front": "wf_gable_front_slate_4w"
+        },
+        {
+          "part": "wf_portal_citadel_4w",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "wf_terrace_wall_2w",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "wf_terrace_wall_2w",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "wf_terrace_stair_6w",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "wf_terrace_wall_2w",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "wf_tower_base_4w",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "wf_tower_shaft_4w",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "wf_tower_shaft_4w",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "wf_tower_watchkeep_top_4w",
+          "x": 11,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "wf-bgen-woodland-hunter-guildhall",
+      "name": "대삼림 개척자 길드 회관",
+      "topology": "courtyard_u",
+      "tier": "large",
+      "w": 12,
+      "h": 9,
+      "door": {
+        "dx": 5,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 4,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "개척자 길드회관",
+        "en": "HUNTER GUILDHALL",
+        "ja": "大森林開拓ギルド",
+        "zh": "大森林开拓者公会"
+      },
+      "passableCells": [
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "tags": [
+        "wild-frontier",
+        "woodland",
+        "guildhall",
+        "hunter",
+        "courtyard"
+      ],
+      "description": "진홍 깃발 종루를 인 대삼림 목조 본관과 좌우로 돌출된 ㄷ자 사냥꾼 숙소 익랑이 앞마당 집결 중정을 감싸는 개척자 길드 회관",
+      "stamps": [
+        {
+          "part": "wf_chimney_stone",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "wf_chimney_stone",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "wf_crown_frontier_banner_3w",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "left": "wf_roof_thatch_l",
+          "mids": [
+            "wf_roof_thatch_mA",
+            "wf_roof_thatch_mB"
+          ],
+          "right": "wf_roof_thatch_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "wf_wall_timber_l",
+          "mids": [
+            "wf_wall_timber_mA",
+            "wf_wall_timber_mB"
+          ],
+          "right": "wf_wall_timber_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "wf_wall_timber_l",
+          "mids": [
+            "wf_wall_timber_mB",
+            "wf_wall_timber_mA"
+          ],
+          "right": "wf_wall_timber_r"
+        },
+        {
+          "part": "wf_portal_oak_grand_4w",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "wf_terrace_stair_4w",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "macro": "gable_wing",
+          "x": 0,
+          "y": 2,
+          "valley": "wf_gable_valley_4w",
+          "slope": "wf_gable_slope_4w",
+          "slopeRows": 1,
+          "front": "wf_gable_front_4w"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "wf_wall_timber_l",
+          "mids": [
+            "wf_wall_timber_mA",
+            "wf_wall_timber_mB"
+          ],
+          "right": "wf_wall_timber_r"
+        },
+        {
+          "part": "wf_win_wood_shutter",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "wf_win_wood_shutter",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "macro": "gable_wing",
+          "x": 8,
+          "y": 2,
+          "valley": "wf_gable_valley_4w",
+          "slope": "wf_gable_slope_4w",
+          "slopeRows": 1,
+          "front": "wf_gable_front_4w"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 4,
+          "left": "wf_wall_timber_l",
+          "mids": [
+            "wf_wall_timber_mB",
+            "wf_wall_timber_mA"
+          ],
+          "right": "wf_wall_timber_r"
+        },
+        {
+          "part": "wf_win_wood_shutter",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "wf_win_wood_shutter",
+          "x": 10,
+          "y": 7
+        }
+      ]
+    },
+    {
+      "id": "wf-bgen-village-dye-armory-shop",
+      "name": "염색·무구 장인 개방 상점",
+      "topology": "arcade_hall",
+      "tier": "medium",
+      "w": 9,
+      "h": 7,
+      "door": {
+        "dx": 3,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "염색·무구상점",
+        "en": "DYE & ARMORY SHOP",
+        "ja": "染物・武具商店",
+        "zh": "染坊武具商店"
+      },
+      "passableCells": [
+        [
+          1,
+          6
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "tags": [
+        "wild-frontier",
+        "hateno",
+        "dye-shop",
+        "armory",
+        "arcade"
+      ],
+      "description": "오색 염색천과 물감통이 걸린 좌측 염색 공방 아케이드와 방패·화덕이 보이는 우측 무구 아케이드가 열린 장인 상점",
+      "stamps": [
+        {
+          "part": "wf_chimney_stone",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "wf_crown_frontier_banner_3w",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "left": "wf_roof_thatch_l",
+          "mids": [
+            "wf_roof_thatch_mB",
+            "wf_roof_thatch_mA",
+            "wf_roof_thatch_mB"
+          ],
+          "right": "wf_roof_thatch_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "wf_wall_timber_l",
+          "mids": [
+            "wf_wall_timber_mA",
+            "wf_wall_timber_mB"
+          ],
+          "right": "wf_wall_timber_r"
+        },
+        {
+          "part": "wf_win_wood_shutter",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "wf_win_wood_shutter",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "wf_arcade_dyeshop_3w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "wf_portal_canyon_3w",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "wf_arcade_armory_3w",
+          "x": 6,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "wf-bgen-goddess-spring-cloister",
+      "name": "여신의 샘 석조 회랑 성소",
+      "topology": "cloister_quad",
+      "tier": "large",
+      "w": 11,
+      "h": 9,
+      "door": {
+        "dx": 4,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "여신의 샘 성소",
+        "en": "GODDESS CLOISTER",
+        "ja": "女神の泉回廊聖所",
+        "zh": "女神之泉回廊圣所"
+      },
+      "passableCells": [
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          8
+        ]
+      ],
+      "tags": [
+        "wild-frontier",
+        "goddess",
+        "spring",
+        "cloister",
+        "sanctuary"
+      ],
+      "description": "이끼 낀 석조 쌍아치 열주 회랑과 청슬레이트 지붕이 여신 석상과 청록 성수가 솟는 중정을 ㅁ자로 감싸는 성소",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 0,
+          "w": 9,
+          "left": "wf_roof_slate_l",
+          "mids": [
+            "wf_roof_slate_mA",
+            "wf_roof_slate_mB",
+            "wf_roof_slate_mA"
+          ],
+          "right": "wf_roof_slate_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 9,
+          "left": "wf_wall_stone_l",
+          "mids": [
+            "wf_wall_stone_mA",
+            "wf_wall_stone_mB"
+          ],
+          "right": "wf_wall_stone_r"
+        },
+        {
+          "part": "wf_win_sheikah_lattice",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "wf_win_sheikah_lattice",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "wf_roof_slate_l",
+          "mids": [],
+          "right": "wf_roof_slate_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "wf_wall_stone_l",
+          "mids": [
+            "wf_wall_stone_mA",
+            "wf_wall_stone_mB"
+          ],
+          "right": "wf_wall_stone_mA"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 7,
+          "y": 2,
+          "w": 4,
+          "left": "wf_roof_slate_l",
+          "mids": [],
+          "right": "wf_roof_slate_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 4,
+          "left": "wf_wall_stone_mA",
+          "mids": [
+            "wf_wall_stone_mB",
+            "wf_wall_stone_mA"
+          ],
+          "right": "wf_wall_stone_r"
+        },
+        {
+          "part": "wf_addon_goddess_spring_3w",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "wf_piloti_cloister_3w",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "wf_wall_stone_mB",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "wf_piloti_cloister_3w",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "wf_portal_citadel_4w",
+          "x": 3,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "wf-bgen-canyon-trading-post",
+      "name": "협곡 개척민 물자 교역소",
+      "topology": "cruciform_portico",
+      "tier": "medium",
+      "w": 9,
+      "h": 7,
+      "door": {
+        "dx": 3,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 3,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "협곡 물자교역소",
+        "en": "CANYON TRADING POST",
+        "ja": "峡谷開拓交易場",
+        "zh": "峡谷开拓贸易站"
+      },
+      "passableCells": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "tags": [
+        "wild-frontier",
+        "canyon",
+        "trading-post",
+        "merchant",
+        "portico"
+      ],
+      "description": "청슬레이트 지붕과 튼튼한 다듬돌·목조 본채 정면으로 참나무 기둥 박공 포티코와 천막 차양 대문이 십자형으로 돌출된 협곡 교역소",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "left": "wf_roof_slate_l",
+          "mids": [
+            "wf_roof_slate_mA",
+            "wf_roof_slate_mB",
+            "wf_roof_slate_mA"
+          ],
+          "right": "wf_roof_slate_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "wf_wall_stone_l",
+          "mids": [
+            "wf_wall_stone_mA",
+            "wf_wall_stone_mB"
+          ],
+          "right": "wf_wall_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "wf_wall_timber_l",
+          "mids": [
+            "wf_wall_timber_mA",
+            "wf_wall_timber_mB"
+          ],
+          "right": "wf_wall_timber_r"
+        },
+        {
+          "part": "wf_win_wood_shutter",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "wf_win_wood_shutter",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "macro": "gable_wing",
+          "x": 2,
+          "y": 0,
+          "valley": "wf_gable_valley_slate_1h_4w",
+          "valleyH": 1,
+          "slopeRows": 0,
+          "front": "wf_gable_front_timber_slate_4w"
+        },
+        {
+          "part": "wf_canopy_stable_4w",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "wf_terrace_stair_4w",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "wf_porch_col_oak_3h",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "wf_porch_col_oak_3h",
+          "x": 5,
+          "y": 3
+        }
+      ]
+    }
+  ]
+}

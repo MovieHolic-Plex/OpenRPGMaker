@@ -1,0 +1,478 @@
+{
+  "code": "PI04",
+  "slug": "pi04_tropical_mangrove_palm_forest_ecosystem",
+  "nameKo": "해적 군도 열대 코코넛야자·맹그로브·석호 폭포·난파선 정글 수림생태계",
+  "count": 48,
+  "palette": "harness/object-gen-v2/palettes/pirate-isles.json",
+  "batches": {
+    "pi04_b01": {
+      "title": "PI04 pi04_b01 (8 items)",
+      "items": [
+        {
+          "id": "pi-w04-elder-lagoon-waterfall-banyan",
+          "nameKo": "비취 석호폭포 정글 반얀거목",
+          "w": 5,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Towering 3/4 tropical jungle banyan gripping volcanic basalt cliff with a cascading azure lagoon waterfall."
+        },
+        {
+          "id": "pi-w04-elder-shipwreck-palm",
+          "nameKo": "난파선 선수상 품은 대야자거목",
+          "w": 5,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Massive 3/4 twin coconut palms & strangler roots enveloping a 3/4 weathered wooden ship bow timber & brass lantern."
+        },
+        {
+          "id": "pi-w04-grove-coconut-jungle",
+          "nameKo": "열대 코코넛야자 밀림 군상",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Lush 3/4 overlapping stand of 4 leaning tropical coconut palms and broad jungle leaves."
+        },
+        {
+          "id": "pi-w04-arch-mangrove-hibiscus",
+          "nameKo": "맹그로브·히비스커스 정글 아치",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Walkable 3/4 tropical archway of intertwined mangrove roots, vines, and red hibiscus blooms with clear 2-tile center."
+        },
+        {
+          "id": "pi-w04-tree-coconut-lean",
+          "nameKo": "산호해변 기운 코코넛야자",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Iconic 3/4 trade-wind curved coconut palm with brown coconuts under bright emerald fronds."
+        },
+        {
+          "id": "pi-w04-tree-mangrove-stilts",
+          "nameKo": "수중뿌리 열대 맹그로브",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "3/4 coastal mangrove tree perched on arching tangled stilt roots over shallow blue lagoon water."
+        },
+        {
+          "id": "pi-w04-tree-jungle-banana",
+          "nameKo": "열대 바나나 송이 나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "3/4 broad-bladed tropical banana palm bearing a bright yellow banana bunch."
+        },
+        {
+          "id": "pi-w04-tree-island-banyan",
+          "nameKo": "군도 덩굴 반얀나무",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Broad 3/4 multi-tiered emerald jungle banyan with hanging aerial roots."
+        }
+      ]
+    },
+    "pi04_b02": {
+      "title": "PI04 pi04_b02 (8 items)",
+      "items": [
+        {
+          "id": "pi-w04-tree-plumeria-bloom",
+          "nameKo": "향기 플루메리아 꽃나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "3/4 island blossom tree crowned with cream-and-yellow plumeria flower clusters."
+        },
+        {
+          "id": "pi-w04-tree-crimson-flamboyant",
+          "nameKo": "열대 불꽃나무(봉황목)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Vibrant 3/4 umbrella canopy of scarlet-orange tropical blossoms over smooth grey-brown bark."
+        },
+        {
+          "id": "pi-w04-tree-coastal-pandanus",
+          "nameKo": "해안 타코나무(판다누스)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "3/4 prop-rooted tropical pandanus tree with spiky spiraled green leaf rosettes and orange fruit."
+        },
+        {
+          "id": "pi-w04-tree-driftwood-snag",
+          "nameKo": "폭풍 맞은 해변 표류고사목",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Salt-bleached 3/4 twisted driftwood snag perched with red-and-blue parrot plumage accent / rope."
+        },
+        {
+          "id": "pi-w04-bush-red-hibiscus",
+          "nameKo": "열대 붉은 히비스커스 관목",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 glossy green island bush studded with big crimson hibiscus flowers."
+        },
+        {
+          "id": "pi-w04-bush-bird-paradise",
+          "nameKo": "극락조화·몬스테라 수풀",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 broad split monstera leaves accented with orange-and-blue bird-of-paradise blooms."
+        },
+        {
+          "id": "pi-w04-fern-giant-jungle",
+          "nameKo": "열대 거대 정글양치",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 lush radiating emerald jungle fern fronds."
+        },
+        {
+          "id": "pi-w04-bush-lagoon-reeds",
+          "nameKo": "석호 물가 열대 수초수풀",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 tropical reed and taro-leaf clump beside damp stones."
+        }
+      ]
+    },
+    "pi04_b03": {
+      "title": "PI04 pi04_b03 (8 items)",
+      "items": [
+        {
+          "id": "pi-w04-rock-basalt-moss",
+          "nameKo": "이끼 화산현무암 바위",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 dark volcanic island boulder draped in emerald jungle moss and orchids."
+        },
+        {
+          "id": "pi-w04-rock-skull-moss-crag",
+          "nameKo": "해골 형상 이끼 해적바위",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 weathered limestone crag subtly eroded like a mossy pirate skull with gold coin glint."
+        },
+        {
+          "id": "pi-w04-log-wreck-spar-moss",
+          "nameKo": "이끼 낀 난파선 돛대·통나무",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Fallen 3/4 hollow jungle log beside a rope-wrapped wooden spar."
+        },
+        {
+          "id": "pi-w04-stump-cutlass-compass",
+          "nameKo": "커틀러스 박힌 야자 그루터기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 wide palm stump with a pirate steel cutlass wedged into the top grain."
+        },
+        {
+          "id": "pi-w04-water-lagoon-cascade",
+          "nameKo": "열대 석호 작은폭포 웅덩이",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 basalt-rimmed jungle pool with sparkling cyan-blue cascading water and pink flowers."
+        },
+        {
+          "id": "pi-w04-water-coral-tidepool",
+          "nameKo": "산호초 맑은 조수웅덩이",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 coastal rock tidepool filled with rippling turquoise water and pink/orange coral."
+        },
+        {
+          "id": "pi-w04-craft-smuggler-campfire",
+          "nameKo": "밀수꾼 해변 야영 모닥불",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 driftwood campfire ringed by coral stones with flickering orange-gold flames."
+        },
+        {
+          "id": "pi-w04-ruin-ship-lantern-post",
+          "nameKo": "난파선 황동 선박등 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 weathered timber post hanging a glowing amber brass ship's lantern."
+        }
+      ]
+    },
+    "pi04_b04": {
+      "title": "PI04 pi04_b04 (8 items)",
+      "items": [
+        {
+          "id": "pi-w04-fungi-biolum-coral",
+          "nameKo": "야광 심해산호 버섯군락",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 glowing cyan-and-teal tropical bioluminescent fungi on mossy volcanic rock."
+        },
+        {
+          "id": "pi-w04-fauna-firefly-taro",
+          "nameKo": "반딧불 열대 토란잎 수풀",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 broad tropical taro leaves twinkling with hovering golden jungle fireflies."
+        },
+        {
+          "id": "pi-w04-craft-wild-honey-hollow",
+          "nameKo": "정글 야생꿀 통나무 벌집",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 mossy hollow stump brimming with golden honeycomb and orbiting bees."
+        },
+        {
+          "id": "pi-w04-flora-hibiscus-petal-mat",
+          "nameKo": "열대 히비스커스 꽃잎 카펫",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 ground decal of red, pink, and yellow tropical petals.",
+          "decal": true
+        },
+        {
+          "id": "pi-w04-flora-palm-coconut-mat",
+          "nameKo": "야자잎·코코넛 낙엽 매트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 fallen green palm fronds and split coconut shells ground decal.",
+          "decal": true
+        },
+        {
+          "id": "pi-w04-water-lagoon-puddle",
+          "nameKo": "비취빛 산호 빗물웅덩이",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 turquoise puddle decal edged with white coral shells.",
+          "decal": true
+        },
+        {
+          "id": "pi-w04-flora-basalt-stepstones",
+          "nameKo": "현무암 정글 디딤돌",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 flat dark basalt stepping stones rimmed with lush moss.",
+          "decal": true
+        },
+        {
+          "id": "pi-w04-flora-jungle-clover-mat",
+          "nameKo": "열대 이끼·양치 바닥매트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 vibrant emerald moss and mini-fern carpet decal.",
+          "decal": true
+        }
+      ]
+    },
+    "pi04_v01": {
+      "title": "PI04 Variants A (12 items)",
+      "items": [
+        {
+          "id": "pi-w04-tree-coconut-lean-v2",
+          "nameKo": "산호해변 기운 코코넛야자 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "pi-w04-tree-coconut-lean",
+          "variantScope": "site",
+          "basePng": "pi04_b01/pieces/pi-w04-tree-coconut-lean.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of pi-w04-tree-coconut-lean (Iconic 3/4 trade-wind curved coconut palm with brown coconuts under bright emerald fronds.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "pi-w04-tree-coconut-lean-v3",
+          "nameKo": "산호해변 기운 코코넛야자 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "pi-w04-tree-coconut-lean",
+          "variantScope": "site",
+          "basePng": "pi04_b01/pieces/pi-w04-tree-coconut-lean.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of pi-w04-tree-coconut-lean (Iconic 3/4 trade-wind curved coconut palm with brown coconuts under bright emerald fronds.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "pi-w04-tree-mangrove-stilts-v2",
+          "nameKo": "수중뿌리 열대 맹그로브 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "pi-w04-tree-mangrove-stilts",
+          "variantScope": "site",
+          "basePng": "pi04_b01/pieces/pi-w04-tree-mangrove-stilts.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of pi-w04-tree-mangrove-stilts (3/4 coastal mangrove tree perched on arching tangled stilt roots over shallow blue lagoon water.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "pi-w04-tree-mangrove-stilts-v3",
+          "nameKo": "수중뿌리 열대 맹그로브 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "pi-w04-tree-mangrove-stilts",
+          "variantScope": "site",
+          "basePng": "pi04_b01/pieces/pi-w04-tree-mangrove-stilts.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of pi-w04-tree-mangrove-stilts (3/4 coastal mangrove tree perched on arching tangled stilt roots over shallow blue lagoon water.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "pi-w04-tree-jungle-banana-v2",
+          "nameKo": "열대 바나나 송이 나무 (개체변형 B)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "pi-w04-tree-jungle-banana",
+          "variantScope": "site",
+          "basePng": "pi04_b01/pieces/pi-w04-tree-jungle-banana.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of pi-w04-tree-jungle-banana (3/4 broad-bladed tropical banana palm bearing a bright yellow banana bunch.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "pi-w04-tree-jungle-banana-v3",
+          "nameKo": "열대 바나나 송이 나무 (개체변형 C)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "pi-w04-tree-jungle-banana",
+          "variantScope": "site",
+          "basePng": "pi04_b01/pieces/pi-w04-tree-jungle-banana.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of pi-w04-tree-jungle-banana (3/4 broad-bladed tropical banana palm bearing a bright yellow banana bunch.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "pi-w04-tree-island-banyan-v2",
+          "nameKo": "군도 덩굴 반얀나무 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "pi-w04-tree-island-banyan",
+          "variantScope": "site",
+          "basePng": "pi04_b01/pieces/pi-w04-tree-island-banyan.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of pi-w04-tree-island-banyan (Broad 3/4 multi-tiered emerald jungle banyan with hanging aerial roots.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "pi-w04-tree-island-banyan-v3",
+          "nameKo": "군도 덩굴 반얀나무 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "pi-w04-tree-island-banyan",
+          "variantScope": "site",
+          "basePng": "pi04_b01/pieces/pi-w04-tree-island-banyan.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of pi-w04-tree-island-banyan (Broad 3/4 multi-tiered emerald jungle banyan with hanging aerial roots.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "pi-w04-bush-red-hibiscus-v2",
+          "nameKo": "열대 붉은 히비스커스 관목 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "pi-w04-bush-red-hibiscus",
+          "variantScope": "site",
+          "basePng": "pi04_b02/pieces/pi-w04-bush-red-hibiscus.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of pi-w04-bush-red-hibiscus (3/4 glossy green island bush studded with big crimson hibiscus flowers.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "pi-w04-bush-red-hibiscus-v3",
+          "nameKo": "열대 붉은 히비스커스 관목 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "pi-w04-bush-red-hibiscus",
+          "variantScope": "site",
+          "basePng": "pi04_b02/pieces/pi-w04-bush-red-hibiscus.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of pi-w04-bush-red-hibiscus (3/4 glossy green island bush studded with big crimson hibiscus flowers.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "pi-w04-fern-giant-jungle-v2",
+          "nameKo": "열대 거대 정글양치 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "pi-w04-fern-giant-jungle",
+          "variantScope": "site",
+          "basePng": "pi04_b02/pieces/pi-w04-fern-giant-jungle.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of pi-w04-fern-giant-jungle (3/4 lush radiating emerald jungle fern fronds.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "pi-w04-fern-giant-jungle-v3",
+          "nameKo": "열대 거대 정글양치 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "pi-w04-fern-giant-jungle",
+          "variantScope": "site",
+          "basePng": "pi04_b02/pieces/pi-w04-fern-giant-jungle.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of pi-w04-fern-giant-jungle (3/4 lush radiating emerald jungle fern fronds.) matching occupied 16x16 cell mask."
+        }
+      ]
+    },
+    "pi04_v02": {
+      "title": "PI04 Variants B (4 items)",
+      "items": [
+        {
+          "id": "pi-w04-rock-basalt-moss-v2",
+          "nameKo": "이끼 화산현무암 바위 (개체변형 B)",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "variantOf": "pi-w04-rock-basalt-moss",
+          "variantScope": "site",
+          "basePng": "pi04_b03/pieces/pi-w04-rock-basalt-moss.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of pi-w04-rock-basalt-moss (3/4 dark volcanic island boulder draped in emerald jungle moss and orchids.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "pi-w04-rock-basalt-moss-v3",
+          "nameKo": "이끼 화산현무암 바위 (개체변형 C)",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "variantOf": "pi-w04-rock-basalt-moss",
+          "variantScope": "site",
+          "basePng": "pi04_b03/pieces/pi-w04-rock-basalt-moss.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of pi-w04-rock-basalt-moss (3/4 dark volcanic island boulder draped in emerald jungle moss and orchids.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "pi-w04-water-lagoon-puddle-v2",
+          "nameKo": "비취빛 산호 빗물웅덩이 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "variantOf": "pi-w04-water-lagoon-puddle",
+          "variantScope": "site",
+          "basePng": "pi04_b04/pieces/pi-w04-water-lagoon-puddle.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of pi-w04-water-lagoon-puddle (Walkable 3/4 turquoise puddle decal edged with white coral shells.) matching occupied 16x16 cell mask.",
+          "decal": true
+        },
+        {
+          "id": "pi-w04-water-lagoon-puddle-v3",
+          "nameKo": "비취빛 산호 빗물웅덩이 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "variantOf": "pi-w04-water-lagoon-puddle",
+          "variantScope": "site",
+          "basePng": "pi04_b04/pieces/pi-w04-water-lagoon-puddle.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of pi-w04-water-lagoon-puddle (Walkable 3/4 turquoise puddle decal edged with white coral shells.) matching occupied 16x16 cell mask.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

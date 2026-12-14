@@ -966,6 +966,281 @@ def generate_parts(parts_dir: Path) -> list[dict[str, Any]]:
     cv.hline(44, 61, 29, cv.c("midori", 2))
     cv.save(parts_dir, "oz_crown_helipad_hvac")
 
+    # ==========================================================================
+    # 33..41. NEIGHBORHOOD QUARANTINE & K-OCCULT TOWN PARTS (M 8x7..9x7, L 10x8)
+    # ==========================================================================
+    # 33. oz_wall_talisman_m (1x2 = 16x32px, wall_mid — red brick window sealed with yellow paper talismans!)
+    cv = reg("oz_wall_talisman_m", "부적봉인 적벽돌·한지창 외벽", "wall_mid", 1, 2)
+    for y in range(32):
+        for x in range(16):
+            if y <= 2:
+                cv.set(x, y, cv.c("cream", 5 if y == 0 else (4 if y == 1 else 2)))
+            elif y >= 29:
+                cv.set(x, y, cv.c("cream", 5 if y == 29 else (4 if y == 30 else 3)))
+            elif x == 0:
+                cv.set(x, y, cv.c("cream", 4))
+            else:
+                cv.set(x, y, korean_brick_px(cv, x, y, seed=83))
+    # Dark cedar lattice window frame (x=3..13, y=6..23) + eerie dim hanji glow
+    cv.rect(3, 6, 13, 23, cv.c("darkwood", 3))
+    for y in range(7, 23):
+        for x in range(4, 13):
+            if x == 8 or y == 14:
+                cv.set(x, y, cv.c("wood", 3))
+            else:
+                cv.set(x, y, cv.c("kinari", 2 if (x + y) % 3 != 0 else 3))
+    # Sacred straw geumjul rope across lintel (y=7..8) + twin yellow paper talismans with cinnabar red seals!
+    for x in range(2, 15):
+        cv.set(x, 6, cv.c("straw", 4 if x % 2 == 0 else 3))
+    for tx, ty in ((5, 10), (10, 12)):
+        cv.rect(tx, ty, tx + 1, ty + 5, cv.c("yellow", 5))
+        cv.set(tx, ty + 1, cv.c("red", 3))
+        cv.set(tx + 1, ty + 3, cv.c("maple", 4))
+    cv.hline(2, 14, 24, cv.c("cream", 5))
+    cv.save(parts_dir, "oz_wall_talisman_m")
+
+    # 34. oz_portal_shaman_3w (3x2 = 48x32px, portal, grounded=True — shaman shrine / fortune house entrance)
+    cv = reg("oz_portal_shaman_3w", "부적 봉인 당산 신당·점집 현관문 3칸", "portal", 3, 2, grounded=True)
+    for y in range(25):
+        for x in range(48):
+            if y <= 2:
+                cv.set(x, y, cv.c("darkwood", 4 if y == 0 else 2))
+            elif x < 6 or x >= 42:
+                cv.set(x, y, korean_brick_px(cv, x, y, seed=91))
+            else:
+                cv.set(x, y, cv.c("wood", 3 if y % 4 != 0 else 2))
+    # Carved darkwood lintel beam (x=4..43, y=3..6) + sacred straw rope & 5-color obangsaek cloth strips!
+    cv.rect(4, 3, 43, 6, cv.c("darkwood", 2))
+    cv.hline(4, 43, 3, cv.c("cedar", 5))
+    for x in range(6, 42):
+        cv.set(x, 6, cv.c("straw", 5 if x % 2 == 0 else 3))
+    for sx_c, rmp, idx_c in ((9, "blue", 4), (15, "white", 5), (23, "red", 4), (31, "yellow", 5), (37, "teal", 4)):
+        cv.rect(sx_c, 7, sx_c + 2, 13, cv.c(rmp, idx_c))
+        cv.set(sx_c + 1, 14, cv.c(rmp, max(1, idx_c - 1)))
+    # Traditional Korean lattice double sliding doors (x=10..37, y=8..25) sealed with crossed talismans
+    cv.rect(10, 8, 37, 25, cv.c("darkwood", 2))
+    for y in range(9, 25):
+        for x in range(12, 36):
+            if x in (23, 24) or y in (14, 20):
+                cv.set(x, y, cv.c("wood", 4))
+            elif x % 4 == 0:
+                cv.set(x, y, cv.c("wood", 3))
+            else:
+                cv.set(x, y, cv.c("yellow", 3 if y < 18 else 2))
+    # Central yellow talismans sealing the door seam
+    for ty in (11, 17):
+        cv.rect(21, ty, 26, ty + 2, cv.c("yellow", 5))
+        cv.set(23, ty + 1, cv.c("red", 3))
+        cv.set(24, ty + 1, cv.c("maple", 4))
+    paint_plinth_base(cv, 0, 47, y_top=25, east_return=False)
+    cv.rect(12, 26, 35, 29, cv.c("stone", 4))
+    cv.rect(12, 30, 35, 31, cv.c("pavement", 1))
+    cv.save(parts_dir, "oz_portal_shaman_3w")
+
+    # 35. oz_canopy_pharmacy_4w (4x3 = 64x48px, canopy_portal, grounded=True — wire-mesh barricaded pharmacy/clinic)
+    cv = reg("oz_canopy_pharmacy_4w", "철망 바리케이드 봉쇄 약국·의원 포털 4칸", "canopy_portal", 4, 3, grounded=True)
+    for y in range(44):
+        for x in range(64):
+            cv.set(x, y, cv.c("concrete", 4 if y < 10 else 3))
+    # Projecting emerald-teal pharmacy/clinic fascia header (y=0..8) — Geneva-safe emerald cross + mortar emblem!
+    cv.rect(0, 0, 63, 8, cv.c("midori", 2))
+    cv.hline(0, 63, 0, cv.c("concrete", 6))
+    cv.hline(0, 63, 1, cv.c("midori", 5))
+    cv.hline(0, 63, 7, cv.c("teal", 4))
+    cv.hline(0, 63, 8, cv.c("steel", 1))
+    # Emerald pharmacy cross badge at center (x=28..35, y=2..6 — NEVER red on white!)
+    cv.rect(28, 2, 35, 6, cv.c("green", 1))
+    cv.rect(31, 2, 32, 6, cv.c("green", 5))
+    cv.rect(29, 3, 34, 5, cv.c("teal", 5))
+    # Flanking wire-mesh & timber barricaded pharmacy display windows (x=4..17 and x=46..59, y=12..39)
+    for wx0, wx1 in ((4, 17), (46, 59)):
+        paint_cyan_window(cv, wx0, 12, wx1, 39, quarantine_lit=True)
+        for y in range(13, 39):
+            for x in range(wx0 + 1, wx1):
+                if (x + y) % 4 == 0 or (x - y) % 4 == 0:
+                    cv.set(x, y, cv.c("steel", 4))
+        cv.hline(wx0, wx1, 24, cv.c("cedar", 4))
+        cv.hline(wx0, wx1, 25, cv.c("wood", 3))
+    # Central reinforced glass clinic doors (x=20..43, y=12..41)
+    cv.rect(19, 11, 44, 41, cv.c("steel", 2))
+    cv.hline(19, 44, 11, cv.c("coolwhite", 5))
+    for y in range(13, 41):
+        for x in range(21, 43):
+            if x in (31, 32) or y == 25:
+                cv.set(x, y, cv.c("coolwhite", 4))
+            else:
+                cv.set(x, y, cv.c("glass", 4 if (x + y) % 6 == 0 else (3 if y < 32 else 2)))
+    # Full-width grounded granite + yellow tactile sidewalk deck (`y=41..47`, 100% opaque under columns at y=44..47!)
+    cv.rect(0, 41, 63, 44, cv.c("stone", 4))
+    cv.hline(0, 63, 41, cv.c("concrete", 6))
+    for x in range(64):
+        cv.set(x, 44, cv.c("yellow", 4 if x % 2 == 0 else 3))
+        cv.set(x, 45, cv.c("stone", 3))
+        cv.set(x, 46, cv.c("stone", 2))
+        cv.set(x, 47, cv.c("pavement", 1))
+    cv.save(parts_dir, "oz_canopy_pharmacy_4w")
+
+    # 36. oz_canopy_bookshop_4w (4x3 = 64x48px, canopy_portal, grounded=True — occult antique bookshop awning)
+    cv = reg("oz_canopy_bookshop_4w", "괴담 고서적·골동품 상점 차양 포털 4칸", "canopy_portal", 4, 3, grounded=True)
+    for y in range(44):
+        for x in range(64):
+            cv.set(x, y, korean_brick_px(cv, x, y, seed=107))
+    # Sloped 3/4 striped dark-moss & cedar vintage cloth awning (y=0..10)
+    for y in range(0, 10):
+        for x in range(64):
+            stripe = (x // 4) % 2 == 0
+            if y == 0:
+                cv.set(x, y, cv.c("darkwood", 3))
+            elif y >= 8:
+                cv.set(x, y, cv.c("midori", 2) if stripe else cv.c("cha", 3))
+            else:
+                cv.set(x, y, cv.c("midori", 4 if y < 5 else 3) if stripe else cv.c("cedar", 5 if y < 5 else 4))
+    cv.hline(0, 63, 10, cv.c("darkwood", 1))
+    # Flanking antique book & brass curio bay windows (x=4..17 and x=46..59, y=13..39)
+    for wx0, wx1 in ((4, 17), (46, 59)):
+        cv.rect(wx0, 13, wx1, 39, cv.c("darkwood", 2))
+        cv.rect(wx0 + 1, 14, wx1 - 1, 38, cv.c("wood", 2))
+        # Stacked old grimoire spines & brass occult globe on shelves
+        for sy_s in (21, 29, 37):
+            cv.hline(wx0 + 1, wx1 - 1, sy_s, cv.c("cedar", 4))
+            for bx in range(wx0 + 2, wx1 - 1, 2):
+                rmp = ("brick", "midori", "yellow", "navy")[(bx + sy_s) % 4]
+                cv.rect(bx, sy_s - 5, bx + 1, sy_s - 1, cv.c(rmp, 4))
+    # Recessed dark-cedar double shop doors (x=20..43, y=12..41) with warm amber lantern glow
+    cv.rect(20, 12, 43, 41, cv.c("darkwood", 2))
+    cv.hline(20, 43, 12, cv.c("cedar", 5))
+    for y in range(14, 41):
+        for x in range(22, 42):
+            if x in (31, 32) or y in (24, 34):
+                cv.set(x, y, cv.c("cedar", 4))
+            elif y < 34:
+                cv.set(x, y, cv.c("yellow", 4 if (x + y) % 5 == 0 else 3))
+            else:
+                cv.set(x, y, cv.c("wood", 3))
+    # Full-width grounded flagstone apron (`y=41..47`, opaque under columns at y=44..47!)
+    cv.rect(0, 41, 63, 44, cv.c("flagstone", 4))
+    cv.hline(0, 63, 41, cv.c("stone", 5))
+    for x in range(64):
+        cv.set(x, 44, cv.c("flagstone", 3))
+        cv.set(x, 45, cv.c("stone", 2))
+        cv.set(x, 46, cv.c("pavement", 1))
+        cv.set(x, 47, cv.c("asphalt", 1))
+    cv.save(parts_dir, "oz_canopy_bookshop_4w")
+
+    # 37. oz_col_steel_3h (1x3 = 16x48px, porch_column, minShaftPx=40 — compact 3-tile unbroken shopfront column!)
+    cv = reg("oz_col_steel_3h", "동네 상가 무절단 강철·화강암 통기둥 3칸", "porch_column", 1, 3, minShaftPx=40)
+    for y in range(0, 44):
+        if y <= 3:
+            cv.hline(3, 12, y, cv.c("steel", 4 if y <= 1 else 2))
+        elif y >= 39:
+            cv.hline(3, 12, y, cv.c("stone", 5 if y == 39 else (3 if y < 42 else 2)))
+        else:
+            cv.set(5, y, cv.c("steel", 2))
+            cv.set(6, y, cv.c("steel", 6))
+            cv.set(7, y, cv.c("steel", 4))
+            cv.set(8, y, cv.c("steel", 2))
+            cv.set(9, y, cv.c("steel", 3))
+            cv.set(10, y, cv.c("pavement", 1))
+    cv.save(parts_dir, "oz_col_steel_3h")
+
+    # 38. oz_arcade_mart_3w (3x2 = 48x32px, arcade_bay, grounded=True — half-lowered shutter neighborhood mart stall)
+    cv = reg("oz_arcade_mart_3w", "반쯤 내려진 셔터 동네 마트 쇼윈도 3칸", "arcade_bay", 3, 2, grounded=True)
+    cv.rect(0, 0, 47, 4, cv.c("midori", 3))
+    cv.hline(0, 47, 0, cv.c("concrete", 5))
+    cv.hline(0, 47, 4, cv.c("yellow", 4))
+    # Half-lowered corrugated galvanized roller shutter (x=5..42, y=5..15)
+    for y in range(5, 16):
+        cv.hline(5, 42, y, cv.c("steel", 4 if y % 2 == 0 else 2))
+    # Diagonal yellow quarantine caution tape across shutter bottom (y=14..15)
+    for x in range(5, 43):
+        cv.set(x, 15, cv.c("yellow", 5) if (x // 3) % 2 == 0 else cv.c("asphalt", 1))
+    # Dimly lit mart interior & 3/4 produce/water crates visible under half-open shutter (y=16..25)
+    cv.rect(5, 16, 42, 25, cv.c("pavement", 2))
+    # Left 3/4 produce crate (`윗면` visible at y=19..20!) + Right bottled-water box stack (`윗면` visible!)
+    cv.rect(9, 19, 21, 24, cv.c("cedar", 4))
+    cv.hline(9, 21, 19, cv.c("yellow", 5))
+    cv.rect(11, 17, 19, 18, cv.c("green", 4))
+    cv.rect(26, 18, 38, 24, cv.c("blue", 3))
+    cv.hline(26, 38, 18, cv.c("coolwhite", 5))
+    for px0 in (0, 43):
+        cv.rect(px0, 5, px0 + 4, 25, cv.c("concrete", 4))
+        cv.vline(px0, 5, 25, cv.c("concrete", 5))
+    paint_plinth_base(cv, 0, 47, y_top=25, east_return=False)
+    cv.save(parts_dir, "oz_arcade_mart_3w")
+
+    # 39. oz_portal_mart_3w (3x2 = 48x32px, portal, grounded=True — neighborhood corner mart main entrance)
+    cv = reg("oz_portal_mart_3w", "동네 할인마트 반셔터 출입구 3칸", "portal", 3, 2, grounded=True)
+    for y in range(25):
+        for x in range(48):
+            cv.set(x, y, cv.c("concrete", 4))
+    # Korean neighborhood mart emerald-green & yellow signboard header (y=0..7)
+    cv.rect(2, 1, 45, 7, cv.c("green", 2))
+    cv.hline(2, 45, 1, cv.c("yellow", 5))
+    cv.hline(2, 45, 7, cv.c("yellow", 4))
+    cv.rect(18, 3, 29, 5, cv.c("yellow", 5))
+    # Partially lowered shutter top (y=8..12) over sliding glass mart doors (x=8..39, y=13..25)
+    for y in range(8, 13):
+        cv.hline(8, 39, y, cv.c("steel", 4 if y % 2 == 0 else 2))
+    cv.rect(8, 13, 39, 25, cv.c("glass", 1))
+    for y in range(13, 25):
+        for x in range(9, 39):
+            if x in (23, 24):
+                cv.set(x, y, cv.c("steel", 5))
+            else:
+                cv.set(x, y, cv.c("glass", 3 if (x + y) % 5 != 0 else 5))
+    paint_plinth_base(cv, 0, 7, y_top=25, east_return=False)
+    paint_plinth_base(cv, 40, 47, y_top=25, east_return=False)
+    cv.rect(8, 26, 39, 29, cv.c("stone", 4))
+    cv.rect(8, 30, 39, 31, cv.c("pavement", 1))
+    cv.save(parts_dir, "oz_portal_mart_3w")
+
+    # 40. oz_portal_police_4w (4x3 = 64x48px, grand_portal, grounded=True — Korean quarantine police substation post)
+    cv = reg("oz_portal_police_4w", "격리 구역 파출소·치안센터 포털 4칸", "grand_portal", 4, 3, grounded=True)
+    for y in range(42):
+        for x in range(64):
+            cv.set(x, y, cv.c("concrete", 4 if y < 12 else 3))
+    # Official Korean Police navy-blue & yellow-gold band fascia (`y=2..10`) + patrol strobe beacons
+    cv.rect(3, 2, 60, 10, cv.c("navy", 2))
+    cv.hline(3, 60, 2, cv.c("coolwhite", 5))
+    cv.hline(3, 60, 9, cv.c("yellow", 5))
+    # Central gold-star police emblem shield (x=29..34, y=4..8) + twin blue/red patrol lightbars
+    cv.rect(29, 4, 34, 8, cv.c("yellow", 5))
+    cv.rect(30, 5, 33, 7, cv.c("blue", 4))
+    cv.rect(8, 5, 13, 7, cv.c("blue", 5))
+    cv.rect(50, 5, 55, 7, cv.c("red", 4))
+    # Recessed armored glass substation entrance (`x=14..49, y=13..44`) flanked by sandbag/hazard bollards
+    cv.rect(13, 12, 50, 44, cv.c("steel", 2))
+    cv.hline(13, 50, 12, cv.c("coolwhite", 5))
+    for y in range(14, 44):
+        for x in range(15, 49):
+            if x in (31, 32) or y == 26:
+                cv.set(x, y, cv.c("coolwhite", 4))
+            else:
+                cv.set(x, y, cv.c("glass", 3 if (x + y) % 6 != 0 else 5))
+    # Stacked quarantine sandbags on flanking piers (`x=3..12` and `x=51..60, y=34..41`)
+    for sx0 in (3, 51):
+        for sy_b in (35, 38):
+            cv.rect(sx0, sy_b, sx0 + 8, sy_b + 2, cv.c("straw", 4))
+            cv.hline(sx0, sx0 + 8, sy_b + 2, cv.c("straw", 2))
+    paint_plinth_base(cv, 0, 14, y_top=41, east_return=False)
+    paint_plinth_base(cv, 49, 63, y_top=41, east_return=False)
+    cv.rect(15, 44, 48, 45, cv.c("stone", 4))
+    cv.rect(15, 46, 48, 47, cv.c("pavement", 1))
+    cv.save(parts_dir, "oz_portal_police_4w")
+
+    # 41. oz_sign_talisman_2w (2x1 = 32x16px, prop_addon — ritual lantern & talisman plaque signboard)
+    cv = reg("oz_sign_talisman_2w", "청사초롱·부적 신당 현판 2칸", "prop_addon", 2, 1)
+    cv.rect(2, 2, 29, 13, cv.c("darkwood", 2))
+    cv.hline(2, 29, 2, cv.c("cedar", 5))
+    cv.hline(2, 29, 13, cv.c("cedar", 3))
+    # Left & right Korean cheongsachorong ritual lanterns (red top, blue bottom) + central gold talisman emblem
+    for lx in (5, 24):
+        cv.rect(lx, 4, lx + 2, 7, cv.c("red", 4))
+        cv.rect(lx, 8, lx + 2, 11, cv.c("blue", 4))
+    cv.rect(13, 4, 18, 11, cv.c("yellow", 5))
+    cv.rect(15, 5, 16, 10, cv.c("red", 3))
+    cv.save(parts_dir, "oz_sign_talisman_2w")
+
     return defs
 
 
@@ -1368,12 +1643,296 @@ def build_kit_spec(parts: list[dict[str, Any]]) -> dict[str, Any]:
                 },
             ],
         },
+        # 7. oz-bgen-shaman-talisman-shrine (asymmetric_tower_l, M 8x7 = 56 cells)
+        {
+            "id": "oz-bgen-shaman-talisman-shrine",
+            "name": "부적 봉인 당산 신당 점집",
+            "topology": "asymmetric_tower_l",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 1, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 1, "dy": 4, "w": 2, "h": 1},
+            "labels": {
+                "ko": "당산신당",
+                "en": "SHAMAN HOUSE",
+                "ja": "堂山神堂",
+                "zh": "堂山神堂",
+            },
+            "passableCells": [[4, 6], [5, 6], [6, 6], [7, 6]],
+            "tags": ["occult-zombie", "shaman", "shrine", "talisman", "fortune"],
+            "description": "좌측 3/4 사모 방울탑과 오색천·부적으로 봉인된 현관, 우측 한지창 적벽돌 별채가 ㄱ자 비대칭을 이루는 당산 신당 점집",
+            "stamps": [
+                # Receding Right Shrine Annex (x=4..7, y=1..5)
+                {"part": "oz_roof_slate_l", "x": 4, "y": 1},
+                {"part": "oz_roof_slate_r", "x": 6, "y": 1},
+                {
+                    "macro": "wall_span", "x": 4, "y": 4, "w": 4,
+                    "left": "oz_wall_1f_mB",
+                    "mids": ["oz_wall_1f_mB", "oz_wall_1f_mA"],
+                    "right": "oz_wall_1f_r",
+                },
+                {"part": "oz_wall_talisman_m", "x": 5, "y": 3},
+                {"part": "oz_wall_talisman_m", "x": 6, "y": 3},
+                # Forward-Projecting Left Belfry & Talisman Shrine Tower (x=0..3, y=0..6)
+                {"macro": "deck_9slice", "x": 0, "y": 1, "w": 4, "h": 2, **deck},
+                {"part": "oz_gable_front_4w", "x": 0, "y": 1},
+                {"part": "oz_crown_clock_belfry", "x": 0, "y": 0},
+                {
+                    "macro": "wall_span", "x": 0, "y": 3, "w": 4,
+                    "left": "oz_wall_talisman_m",
+                    "mids": ["oz_wall_brick_mB", "oz_wall_talisman_m"],
+                    "right": "oz_wall_upper_r",
+                },
+                {
+                    "macro": "wall_span", "x": 0, "y": 5, "w": 4,
+                    "left": "oz_wall_1f_mB",
+                    "mids": ["oz_wall_1f_mB"],
+                    "right": "oz_wall_1f_r",
+                },
+                {"part": "oz_portal_shaman_3w", "x": 0, "y": 5},
+                {"part": "oz_sign_talisman_2w", "x": 1, "y": 4},
+            ],
+        },
+        # 8. oz-bgen-barricaded-pharmacy-clinic (canopy_annex, M 8x7 = 56 cells)
+        {
+            "id": "oz-bgen-barricaded-pharmacy-clinic",
+            "name": "철망 바리케이드 봉쇄 약국·의원",
+            "topology": "canopy_annex",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 3, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 4, "w": 2, "h": 1},
+            "labels": {
+                "ko": "격리약국의원",
+                "en": "PHARMACY",
+                "ja": "隔離薬局医院",
+                "zh": "隔离药房诊所",
+            },
+            "passableCells": [[0, 6], [1, 6], [6, 6], [7, 6]],
+            "tags": ["occult-zombie", "pharmacy", "clinic", "barricade", "canopy"],
+            "description": "녹색 우레탄 평옥상 동네 의원 본관 앞으로 철망 바리케이드 쇼윈도와 무절단 강철 기둥 캐노피가 돌출된 봉쇄 약국·의원",
+            "stamps": [
+                # Main 2-storey clinic block (x=0..7, y=0..5) + stepped rooftop penthouse
+                {"macro": "deck_9slice", "x": 0, "y": 1, "w": 8, "h": 2, **deck},
+                {"macro": "deck_9slice", "x": 2, "y": 0, "w": 4, "h": 2, **deck},
+                {
+                    "macro": "wall_span", "x": 0, "y": 3, "w": 8,
+                    "left": "oz_wall_curtain_mA",
+                    "mids": ["oz_wall_curtain_mB", "oz_wall_curtain_mA"],
+                    "right": "oz_wall_upper_r",
+                },
+                {
+                    "macro": "wall_span", "x": 0, "y": 4, "w": 8,
+                    "left": "oz_wall_1f_mA",
+                    "mids": ["oz_wall_1f_mA", "oz_wall_1f_mB"],
+                    "right": "oz_wall_1f_r",
+                },
+                # Projecting 4w South Pharmacy Canopy Annex (x=2..5, y=2..6) + unbroken 3h steel columns
+                {"macro": "deck_9slice", "x": 2, "y": 2, "w": 4, "h": 2, **deck},
+                {"part": "oz_canopy_pharmacy_4w", "x": 2, "y": 4},
+                {"part": "oz_col_steel_3h", "x": 2, "y": 4},
+                {"part": "oz_col_steel_3h", "x": 5, "y": 4},
+            ],
+        },
+        # 9. oz-bgen-sealed-redbrick-villa (courtyard_u, L 10x8 = 80 cells)
+        {
+            "id": "oz-bgen-sealed-redbrick-villa",
+            "name": "부적 봉인 적벽돌 다세대 빌라",
+            "topology": "courtyard_u",
+            "tier": "large",
+            "w": 10,
+            "h": 8,
+            "door": {"dx": 4, "dy": 4, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 2, "w": 4, "h": 1},
+            "labels": {
+                "ko": "적벽돌빌라",
+                "en": "SEALED VILLA",
+                "ja": "封印赤煉瓦荘",
+                "zh": "符封红砖公寓",
+            },
+            "passableCells": [
+                [3, 5], [4, 5], [5, 5], [6, 5],
+                [3, 6], [4, 6], [5, 6], [6, 6],
+                [3, 7], [4, 7], [5, 7], [6, 7],
+            ],
+            "tags": ["occult-zombie", "villa", "apartment", "courtyard", "talisman"],
+            "description": "부적과 판자로 창문을 봉인한 ㄷ자 한국형 적벽돌 다세대 빌라 동이 남향 공동 현관 중정을 감싸는 격리 주거지",
+            "stamps": [
+                # Rear North Main Red-Brick Villa Wing (x=0..9, y=0..4)
+                {"macro": "deck_9slice", "x": 0, "y": 0, "w": 10, "h": 2, **deck},
+                {
+                    "macro": "wall_span", "x": 0, "y": 2, "w": 10,
+                    "left": "oz_wall_brick_mA",
+                    "mids": ["oz_wall_talisman_m", "oz_wall_brick_mB"],
+                    "right": "oz_wall_upper_r",
+                },
+                {
+                    "macro": "wall_span", "x": 0, "y": 3, "w": 10,
+                    "left": "oz_wall_1f_mB",
+                    "mids": ["oz_wall_1f_mB", "oz_wall_1f_mA"],
+                    "right": "oz_wall_1f_r",
+                },
+                {"part": "oz_portal_bunker_gate", "x": 3, "y": 2},
+                # Forward West Villa Wing (x=0..2, y=2..7)
+                {"macro": "deck_9slice", "x": 0, "y": 2, "w": 3, "h": 2, **deck},
+                {
+                    "macro": "wall_span", "x": 0, "y": 4, "w": 3,
+                    "left": "oz_wall_talisman_m",
+                    "mids": ["oz_wall_brick_mB"],
+                    "right": "oz_wall_upper_r",
+                },
+                {
+                    "macro": "wall_span", "x": 0, "y": 6, "w": 3,
+                    "left": "oz_wall_1f_mB",
+                    "mids": ["oz_wall_1f_mB"],
+                    "right": "oz_wall_1f_r",
+                },
+                # Forward East Villa Wing (x=7..9, y=2..7)
+                {"macro": "deck_9slice", "x": 7, "y": 2, "w": 3, "h": 2, **deck},
+                {
+                    "macro": "wall_span", "x": 7, "y": 4, "w": 3,
+                    "left": "oz_wall_brick_mB",
+                    "mids": ["oz_wall_talisman_m"],
+                    "right": "oz_wall_upper_r",
+                },
+                {
+                    "macro": "wall_span", "x": 7, "y": 6, "w": 3,
+                    "left": "oz_wall_1f_mB",
+                    "mids": ["oz_wall_1f_mA"],
+                    "right": "oz_wall_1f_r",
+                },
+            ],
+        },
+        # 10. oz-bgen-shuttered-corner-mart (arcade_hall, M 9x7 = 63 cells)
+        {
+            "id": "oz-bgen-shuttered-corner-mart",
+            "name": "반쯤 내려진 셔터 동네 마트",
+            "topology": "arcade_hall",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 4, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 5, "w": 3, "h": 1},
+            "labels": {
+                "ko": "우리동네마트",
+                "en": "CORNER MART",
+                "ja": "町内マート",
+                "zh": "街角超市",
+            },
+            "passableCells": [[1, 6], [7, 6]],
+            "tags": ["occult-zombie", "mart", "supermarket", "arcade", "shutter"],
+            "description": "1층 반쯤 내려진 철제 셔터와 생수·청과 박스 진열 아케이드 위로 2층 창고와 우레탄 옥탑이 얹힌 격리 구역 동네 할인마트",
+            "stamps": [
+                # Stepped 2F Storage Penthouse (x=2..6, y=0..1) over Main Mart Roof (x=0..8, y=1..2)
+                {"macro": "deck_9slice", "x": 0, "y": 1, "w": 9, "h": 2, **deck},
+                {"macro": "deck_9slice", "x": 2, "y": 0, "w": 5, "h": 2, **deck},
+                {
+                    "macro": "wall_span", "x": 0, "y": 3, "w": 9,
+                    "left": "oz_wall_curtain_mB",
+                    "mids": ["oz_wall_brick_mB", "oz_wall_curtain_mA"],
+                    "right": "oz_wall_upper_r",
+                },
+                # 1F Half-Shuttered Mart Stalls + Central Mart Portal (y=5..6)
+                {"part": "oz_arcade_mart_3w", "x": 0, "y": 5},
+                {"part": "oz_portal_mart_3w", "x": 3, "y": 5},
+                {"part": "oz_arcade_mart_3w", "x": 6, "y": 5},
+            ],
+        },
+        # 11. oz-bgen-police-substation-post (cruciform_portico, M 8x7 = 56 cells)
+        {
+            "id": "oz-bgen-police-substation-post",
+            "name": "격리 구역 파출소 치안센터",
+            "topology": "cruciform_portico",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 3, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 2, "dy": 4, "w": 4, "h": 1},
+            "labels": {
+                "ko": "격리파출소",
+                "en": "POLICE POST",
+                "ja": "隔離交番",
+                "zh": "隔离派出所",
+            },
+            "passableCells": [[0, 6], [1, 6], [6, 6], [7, 6]],
+            "tags": ["occult-zombie", "police", "substation", "portico", "quarantine"],
+            "description": "경광등과 모래주머니 진지가 설치된 남향 돌출 보안 포티코와 중앙 박공 지휘부를 갖춘 격리 구역 파출소 치안센터",
+            "stamps": [
+                # Flanking Substation Wings (x=0..7, y=1..5)
+                {"macro": "deck_9slice", "x": 0, "y": 1, "w": 8, "h": 2, **deck},
+                {
+                    "macro": "wall_span", "x": 0, "y": 3, "w": 8,
+                    "left": "oz_wall_curtain_mA",
+                    "mids": ["oz_wall_curtain_mB", "oz_wall_curtain_mA"],
+                    "right": "oz_wall_upper_r",
+                },
+                {
+                    "macro": "wall_span", "x": 0, "y": 4, "w": 8,
+                    "left": "oz_wall_1f_mA",
+                    "mids": ["oz_wall_1f_mA"],
+                    "right": "oz_wall_1f_r",
+                },
+                # Central Cruciform Gable Crown & Projecting South Substation Portico (x=2..5, y=0..6)
+                {"macro": "deck_9slice", "x": 2, "y": 0, "w": 4, "h": 2, **deck},
+                {"part": "oz_gable_front_4w", "x": 2, "y": 2},
+                {"part": "oz_portal_police_4w", "x": 2, "y": 4},
+            ],
+        },
+        # 12. oz-bgen-occult-antique-bookshop (canopy_annex, M 8x7 = 56 cells)
+        {
+            "id": "oz-bgen-occult-antique-bookshop",
+            "name": "괴담 고서적·골동품 상점",
+            "topology": "canopy_annex",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 3, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 3, "w": 2, "h": 1},
+            "labels": {
+                "ko": "괴담고서점",
+                "en": "OCCULT BOOKS",
+                "ja": "怪談古書店",
+                "zh": "怪谈古书店",
+            },
+            "passableCells": [[0, 6], [1, 6], [6, 6], [7, 6]],
+            "tags": ["occult-zombie", "bookshop", "antique", "curio", "canopy"],
+            "description": "슬레이트 우진각 지붕과 부적 적벽돌 2층 서고 아래 줄무늬 차양 캐노피와 고서 진열창이 돌출된 괴담 고서적·골동품 상점",
+            "stamps": [
+                # Main 8w 3/4 Slate-Hip & Red-Brick 2-storey Bookhouse (x=0..7, y=0..5)
+                {
+                    "macro": "ridge_span", "x": 0, "y": 0, "w": 8,
+                    "left": "oz_roof_slate_l",
+                    "mids": ["oz_roof_slate_mA", "oz_roof_slate_mB"],
+                    "right": "oz_roof_slate_r",
+                },
+                {
+                    "macro": "wall_span", "x": 0, "y": 3, "w": 8,
+                    "left": "oz_wall_brick_mA",
+                    "mids": ["oz_wall_talisman_m", "oz_wall_brick_mB"],
+                    "right": "oz_wall_upper_r",
+                },
+                {
+                    "macro": "wall_span", "x": 0, "y": 4, "w": 8,
+                    "left": "oz_wall_1f_mB",
+                    "mids": ["oz_wall_1f_mB"],
+                    "right": "oz_wall_1f_r",
+                },
+                # Projecting South Striped-Awning Canopy Annex (x=2..5, y=2..6) + Unbroken 3h Steel Columns
+                {"macro": "deck_9slice", "x": 2, "y": 2, "w": 4, "h": 2, **deck},
+                {"part": "oz_canopy_bookshop_4w", "x": 2, "y": 4},
+                {"part": "oz_col_steel_3h", "x": 2, "y": 4},
+                {"part": "oz_col_steel_3h", "x": 5, "y": 4},
+                {"part": "oz_sign_talisman_2w", "x": 3, "y": 3},
+            ],
+        },
     ]
 
     return {
         "kitId": "occult-zombie-bgen-v1",
-        "title": "K-오컬트·격리 한국 도시 조립형 중·대형(L·XL) 건축 키트 v1",
-        "summary": "Modular 3/4 Korean quarantine & K-occult building kit (32 parts, 6 multi-topology L/XL landmarks)",
+        "title": "K-오컬트·격리 한국 도시 조립형 중·대형(M·L·XL) 건축 키트 v1",
+        "summary": "Modular 3/4 Korean quarantine & K-occult building kit (41 parts, 12 multi-topology M/L/XL landmarks & shops)",
         "model": "gemini-4-carbon (thought_level: medium)",
         "license": "CC0",
         "palette": "../../../harness/building-gen/palettes/occult-zombie.json",

@@ -62,8 +62,8 @@
     "curatedSpecs": 64,
     "groups": 8,
     "defaultCombinatorTarget": 240,
-    "multiWorldKits": 20,
-    "multiWorldCompounds": 120
+    "multiWorldKits": 21,
+    "multiWorldCompounds": 234
   },
   "skill": "assistant-skills/building-gen/SKILL.md",
   "doc": "openwiki/harnesses/building-gen.md",
@@ -226,7 +226,15 @@
       "kitSpec": "tiledata/prehistoric/bgen-v1/kit.json",
       "palette": "harness/building-gen/palettes/prehistoric.json",
       "generatorScript": "scripts/content/bgen-100-w6/w6_prehistoric_bgen.py",
-      "summary": "선사 원시 세계 28종 조립 부품(매머드 상아 용마루·억새 이엉·밧줄 구름다리·현무암 거석) + 대족장 연회장·화산 제단·절벽 움집·공방·신전 5동"
+      "summary": "선사 원시 세계 34종 조립 부품(매머드 상아 용마루·억새 이엉·밧줄 구름다리·현무암 거석) + 대족장 연회장·화산 제단·절벽 움집·공방·신전 등 11동"
+    },
+    {
+      "id": "wild-frontier-bgen-v1",
+      "tilesetId": "wild_frontier",
+      "kitSpec": "tiledata/wild-frontier/bgen-v1/kit.json",
+      "palette": "harness/building-gen/palettes/fable-city.json",
+      "generatorScript": "scripts/content/bgen-100-w7/w7_wild_frontier_bgen.py",
+      "summary": "야생의 대지·개척 변경 46종 조립 부품(이엉·청슬레이트 교차박공·시카 청록 격자·아칼라 석축·풍차탑) + 하테노 풍차 농가·마구간 여관·천체 연구소·아칼라 성채·길드 회관·여신의 샘 회랑 등 8동"
     }
   ]
 }

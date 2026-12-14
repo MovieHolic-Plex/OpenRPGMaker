@@ -566,6 +566,45 @@ def make_openings_portals_arcades(pal: LoadedPalette) -> list[tuple[dict[str, An
         "grounded": True,
     }, cv_pl.to_image()))
 
+    # 23b. de_arcade_forge_loom (4x2 = 64x32, arcade_bay, grounded: True): Carpet-weaver loom & brass-lamp smithy bay
+    cv_fl = Canvas(4, 2, pal)
+    cv_fl.rect(2, 0, 61, 26, dw[1])
+    for y in range(19, 27):
+        for x in range(2, 62):
+            cv_fl.px(x, y, cd[4] if (x + y) % 4 else sl[3])
+    # Left arch (`x=9..26`): 3/4 Upright Cedar Carpet Loom Frame weaving crimson-gold-turquoise Persian rug!
+    cv_fl.rect(10, 9, 11, 24, wd[4])
+    cv_fl.rect(23, 9, 24, 24, wd[4])
+    cv_fl.hline(10, 24, 9, wd[5])
+    cv_fl.rect(12, 11, 22, 22, rd[3])
+    cv_fl.rect(14, 13, 20, 20, yl[4])
+    cv_fl.rect(16, 15, 18, 18, tl[4])
+    # Right arch (`x=36..54`): 3/4 Glowing Charcoal Brazier Forge & Hammered Golden Genie-Lamps on anvil bench
+    cv_fl.rect(37, 17, 44, 24, fs[2])
+    cv_fl.disc(40.5, 17, 3.2, 1.8, og[5])
+    cv_fl.px(40, 16, yl[5])
+    cv_fl.rect(46, 18, 53, 24, wd[3])
+    cv_fl.disc(48.5, 16.5, 2.2, 1.5, yl[5])
+    cv_fl.disc(51.5, 16.5, 2.0, 1.4, og[4])
+    # Turquoise-and-lapis mosaic arch header + sandstone columns
+    for y in range(3, 8):
+        for x in range(4, 60):
+            cv_fl.px(x, y, mosaic_frieze_px(cv_fl, x, y))
+    cv_fl.rect(2, 0, 61, 3, cr[4])
+    for px0, px1 in ((2, 7), (29, 34), (56, 61)):
+        cv_fl.rect(px0, 3, px1, 25, cr[4])
+        cv_fl.vline(px0 + 1, 3, 25, cr[5])
+        cv_fl.hline(px0, px1, 8, yl[4])
+    paint_dark_sandstone_plinth(cv_fl, 2, 61, 32)
+    out.append(({
+        "id": "de_arcade_forge_loom",
+        "name": "실크로드 양탄자 직조기·황동램프 세공 아케이드",
+        "role": "arcade_bay",
+        "w": 4,
+        "h": 2,
+        "grounded": True,
+    }, cv_fl.to_image()))
+
     return out
 
 
@@ -805,6 +844,63 @@ def make_domes_minaret_badgir_stairs(pal: LoadedPalette) -> list[tuple[dict[str,
         "grounded": True,
     }, cv_st.to_image()))
 
+    # 31. de_crown_turquoise_dome (4x3 = 64x48, crown, projection="radial_34" — Glazed Turquoise Hammam/Apothecary Dome)
+    cv_td = Canvas(4, 3, pal)
+    cv_td.vline(31, 1, 8, yl[5])
+    cv_td.disc(31.5, 4.5, 2.5, 2.5, yl[4])
+    cv_td.disc(31.5, 4.5, 1.2, 1.2, tl[5])
+    for x in range(6, 58):
+        nx = (x - 31.5) / 26.0
+        ell = math.sqrt(max(0.0, 1.0 - nx * nx))
+        y_top = int(round(24 - 16.0 * ell))
+        y_belly = int(round(23 + 7.0 * ell))
+        y_bot = int(round(30 + 15.0 * ell))
+        is_rib = abs((nx * 6.0) - round(nx * 6.0)) < 0.14
+        for y in range(y_top, y_bot + 1):
+            if y <= y_belly:
+                if is_rib:
+                    col = yl[5] if nx < 0.1 else og[3]
+                elif nx < -0.25:
+                    col = tl[5] if y < y_top + 7 else tl[4]
+                elif nx < 0.25:
+                    col = tl[4] if y < y_top + 6 else tl[3]
+                else:
+                    col = bl[3] if y < y_belly - 3 else bl[2]
+            else:
+                if y <= y_belly + 2:
+                    col = yl[5] if nx < 0.2 else og[3]
+                elif y >= y_bot - 1:
+                    col = sl[2]
+                else:
+                    col = sandstone_ashlar_px(cv_td, x, y, seed=91)
+            cv_td.px(x, y, col)
+    out.append(({
+        "id": "de_crown_turquoise_dome",
+        "name": "사마르칸트 청록 타일 늑골 돔 크라운",
+        "role": "crown",
+        "w": 4,
+        "h": 3,
+        "projection": "radial_34",
+    }, cv_td.to_image()))
+
+    # 32. de_addon_oasis_fountain (2x2 = 32x32, prop_addon, grounded: True — 3/4 Turquoise Courtyard Fountain)
+    cv_fn = Canvas(2, 2, pal)
+    cv_fn.disc(15.5, 19, 12.5, 8.5, cr[5])
+    cv_fn.disc(15.5, 18.5, 10.2, 6.8, tl[4])
+    cv_fn.disc(15.5, 18.5, 7.5, 4.8, tl[5])
+    cv_fn.rect(14, 10, 17, 19, cr[6])
+    cv_fn.disc(15.5, 10, 4.0, 2.2, yl[4])
+    cv_fn.disc(15.5, 9.5, 2.5, 1.2, tl[5])
+    paint_dark_sandstone_plinth(cv_fn, 4, 27, 32)
+    out.append(({
+        "id": "de_addon_oasis_fountain",
+        "name": "오아시스 청록 타일 팔각 분수대",
+        "role": "prop_addon",
+        "w": 2,
+        "h": 2,
+        "grounded": True,
+    }, cv_fn.to_image()))
+
     return out
 
 
@@ -958,6 +1054,113 @@ def build_compounds() -> list[dict[str, Any]]:
         {"part": "de_arcade_souk_carpet", "x": 8, "y": 6},
     ]
 
+    # 6. de-bgen-carpet-weaver-atelier (arcade_hall, medium, 9x7 = 63)
+    c6_stamps: list[dict[str, Any]] = [
+        {"part": "de_chimney_badgir_wind", "x": 6, "y": 0},
+        deck_macro(0, 1, 9, 2),
+        {"macro": "wall_span", "x": 0, "y": 3, "w": 9, "left": "de_wall_sand2f_l", "mids": sand_mids, "right": "de_wall_sand2f_r"},
+        {"macro": "wall_span", "x": 0, "y": 4, "w": 9, "left": "de_wall_plinth1f_l", "mids": ["de_wall_plinth1f_mA"], "right": "de_wall_plinth1f_r"},
+        # Right 1F Open Persian Carpet-Loom & Silk Bazaar Arcade (`x=5..8, y=4..5`)
+        {"part": "de_arcade_forge_loom", "x": 5, "y": 4},
+        # Left Forward-Stepping Pishtaq Atelier Entrance (`x=1..4`, stepping +1 tile south to y=6)
+        deck_macro(1, 2, 4, 2),
+        {"part": "de_portal_iwan_pishtaq", "x": 1, "y": 4},
+    ]
+
+    # 7. de-bgen-spice-perfume-apothecary (canopy_annex, medium, 8x7 = 56)
+    c7_stamps: list[dict[str, Any]] = [
+        # Left 6w 2-Storey Turquoise-Domed Apothecary Main Block (`x=0..5, y=0..5`)
+        deck_macro(0, 0, 6, 3),
+        {"part": "de_crown_turquoise_dome", "x": 1, "y": 0},
+        {"macro": "wall_span", "x": 0, "y": 3, "w": 6, "left": "de_wall_sand2f_l", "mids": sand_mids, "right": "de_wall_sand2f_mA"},
+        {"macro": "wall_span", "x": 0, "y": 4, "w": 6, "left": "de_wall_plinth1f_l", "mids": ["de_wall_plinth1f_mA"], "right": "de_wall_plinth1f_mA"},
+        # South-Projecting Silk Awning Canopy + Sandstone Columns (P10+C5) + Overbite Stair (C6)
+        {"part": "de_canopy_silk_awning", "x": 1, "y": 3},
+        {"part": "de_col_sandstone_3h", "x": 1, "y": 3},
+        {"part": "de_col_sandstone_3h", "x": 4, "y": 3},
+        {"part": "de_stair_sandstone_2w", "x": 2, "y": 5},
+        # Stepped-down Right Mashrabiya Spice-Vault Annex (`x=5..7, y=1..5`)
+        deck_macro(5, 1, 3, 2),
+        {"macro": "wall_span", "x": 5, "y": 3, "w": 3, "left": "de_wall_sand2f_mA", "mids": ["de_wall_sand2f_mB"], "right": "de_wall_sand2f_r"},
+        {"macro": "wall_span", "x": 5, "y": 4, "w": 3, "left": "de_wall_plinth1f_mA", "mids": ["de_wall_plinth1f_mA"], "right": "de_wall_plinth1f_r"},
+        {"part": "de_win_mashrabiya", "x": 6, "y": 4},
+    ]
+
+    # 8. de-bgen-brass-lamp-smithy (arcade_hall, medium, 8x7 = 56)
+    c8_stamps: list[dict[str, Any]] = [
+        {"part": "de_chimney_badgir_wind", "x": 5, "y": 0},
+        deck_macro(0, 1, 8, 2),
+        {"macro": "wall_span", "x": 0, "y": 3, "w": 8, "left": "de_wall_sand2f_l", "mids": sand_mids, "right": "de_wall_sand2f_r"},
+        {"macro": "wall_span", "x": 0, "y": 4, "w": 8, "left": "de_wall_plinth1f_l", "mids": ["de_wall_plinth1f_mA"], "right": "de_wall_plinth1f_r"},
+        # Right 1F Open Charcoal Brazier & Golden Genie-Lamp Smithy Arcade (`x=4..7, y=4..5`)
+        {"part": "de_arcade_forge_loom", "x": 4, "y": 4},
+        # Left Forward-Stepping Golden Sun-Emblem Smithy Gate (`x=0..3`, stepping +1 tile south to y=6)
+        deck_macro(0, 2, 4, 2),
+        {"part": "de_portal_sun_sanctuary", "x": 0, "y": 4},
+    ]
+
+    # 9. de-bgen-oasis-bathhouse-hammam (cloister_quad, large, 10x8 = 80)
+    c9_stamps: list[dict[str, Any]] = [
+        # North Steam-Dome Hammam Caldarium Hall (`x=0..9, y=0..4`)
+        {"part": "de_chimney_badgir_wind", "x": 0, "y": 0},
+        {"part": "de_chimney_badgir_wind", "x": 8, "y": 0},
+        deck_macro(0, 1, 10, 2),
+        {"part": "de_crown_turquoise_dome", "x": 3, "y": 0},
+        {"macro": "wall_span", "x": 0, "y": 3, "w": 10, "left": "de_wall_plinth1f_l", "mids": ["de_wall_plinth1f_mA"], "right": "de_wall_plinth1f_r"},
+        {"part": "de_portal_iwan_pishtaq", "x": 3, "y": 2},
+        # West 3w Bathing & Massage Wing (`x=0..2, y=2..7`)
+        deck_macro(0, 2, 3, 2),
+        {"macro": "wall_span", "x": 0, "y": 4, "w": 3, "left": "de_wall_sand2f_l", "mids": ["de_wall_sand2f_mB"], "right": "de_wall_sand2f_r"},
+        {"macro": "wall_span", "x": 0, "y": 6, "w": 3, "left": "de_wall_plinth1f_l", "mids": ["de_wall_plinth1f_mA"], "right": "de_wall_plinth1f_r"},
+        {"part": "de_win_mashrabiya", "x": 0, "y": 6},
+        # East 3w Bathing & Dressing Wing (`x=7..9, y=2..7`)
+        deck_macro(7, 2, 3, 2),
+        {"macro": "wall_span", "x": 7, "y": 4, "w": 3, "left": "de_wall_sand2f_l", "mids": ["de_wall_sand2f_mB"], "right": "de_wall_sand2f_r"},
+        {"macro": "wall_span", "x": 7, "y": 6, "w": 3, "left": "de_wall_plinth1f_l", "mids": ["de_wall_plinth1f_mA"], "right": "de_wall_plinth1f_r"},
+        {"part": "de_win_mashrabiya", "x": 7, "y": 6},
+        # South Glazed-Tile Open Horseshoe-Arch Cloister Screen (`x=3..6, y=6..7`) + Inner Fountain (`x=4..5, y=4..5`)
+        {"part": "de_addon_oasis_fountain", "x": 4, "y": 4},
+        {"part": "de_piloti_cloister_2w", "x": 3, "y": 6},
+        {"part": "de_piloti_cloister_2w", "x": 5, "y": 6},
+    ]
+
+    # 10. de-bgen-astrologer-windtower-house (asymmetric_tower_l, medium, 9x7 = 63)
+    c10_stamps: list[dict[str, Any]] = [
+        # Left 6w Badgir Windtower Astrologer Residence (`x=0..5, y=0..5`)
+        {"part": "de_chimney_badgir_wind", "x": 1, "y": 0},
+        deck_macro(0, 1, 6, 2),
+        {"macro": "wall_span", "x": 0, "y": 3, "w": 6, "left": "de_wall_sand2f_l", "mids": sand_mids, "right": "de_wall_sand2f_mA"},
+        {"macro": "wall_span", "x": 0, "y": 4, "w": 6, "left": "de_wall_plinth1f_l", "mids": ["de_wall_plinth1f_mA"], "right": "de_wall_plinth1f_mA"},
+        {"part": "de_portal_iwan_pishtaq", "x": 1, "y": 3},
+        {"part": "de_stair_sandstone_2w", "x": 2, "y": 5},
+        # Right 4w Star-Minaret Observatory Tower stepping +1 tile south (`x=5..8, y=0..6`)
+        deck_macro(5, 3, 4, 2),
+        {"part": "de_tower_minaret_top", "x": 5, "y": 0},
+        {"macro": "wall_span", "x": 5, "y": 5, "w": 4, "left": "de_wall_plinth1f_l", "mids": ["de_wall_plinth1f_mA"], "right": "de_wall_plinth1f_r"},
+        {"part": "de_win_mashrabiya", "x": 6, "y": 5},
+    ]
+
+    # 11. de-bgen-camel-merchant-guild (courtyard_u, large, 10x8 = 80)
+    c11_stamps: list[dict[str, Any]] = [
+        # North Golden-Domed Merchant Guild Counting-House (`x=0..9, y=0..5`)
+        deck_macro(0, 0, 10, 3),
+        {"part": "de_crown_golden_dome", "x": 3, "y": 0},
+        {"macro": "wall_span", "x": 0, "y": 3, "w": 10, "left": "de_wall_sand2f_l", "mids": sand_mids, "right": "de_wall_sand2f_r"},
+        {"macro": "wall_span", "x": 0, "y": 4, "w": 10, "left": "de_wall_plinth1f_l", "mids": ["de_wall_plinth1f_mA"], "right": "de_wall_plinth1f_r"},
+        {"part": "de_portal_iwan_pishtaq", "x": 3, "y": 3},
+        {"part": "de_stair_sandstone_2w", "x": 4, "y": 5},
+        # West 3w Moneychanger & Caravan Ledger Wing projecting to y=7 (`x=0..2, y=2..7`)
+        deck_macro(0, 2, 3, 2),
+        {"macro": "wall_span", "x": 0, "y": 4, "w": 3, "left": "de_wall_sand2f_l", "mids": ["de_wall_sand2f_mB"], "right": "de_wall_sand2f_r"},
+        {"macro": "wall_span", "x": 0, "y": 6, "w": 3, "left": "de_wall_plinth1f_l", "mids": ["de_wall_plinth1f_mA"], "right": "de_wall_plinth1f_r"},
+        {"part": "de_win_mashrabiya", "x": 0, "y": 6},
+        # East 3w Silk & Bullion Vault Wing projecting to y=7 (`x=7..9, y=2..7`)
+        deck_macro(7, 2, 3, 2),
+        {"macro": "wall_span", "x": 7, "y": 4, "w": 3, "left": "de_wall_sand2f_l", "mids": ["de_wall_sand2f_mB"], "right": "de_wall_sand2f_r"},
+        {"macro": "wall_span", "x": 7, "y": 6, "w": 3, "left": "de_wall_plinth1f_l", "mids": ["de_wall_plinth1f_mA"], "right": "de_wall_plinth1f_r"},
+        {"part": "de_win_mashrabiya", "x": 7, "y": 6},
+    ]
+
     return [
         {
             "id": "de-bgen-sultan-golden-dome-palace",
@@ -1065,6 +1268,128 @@ def build_compounds() -> list[dict[str, Any]]:
             "description": "사암 풍탑 본관 남향으로 붉은·황금 비단 차양 캐노피와 연꽃주두 사암 통기둥, 오버바이트 석계단이 돌출되고 우측에 낙타·양탄자 행랑을 둔 대상 여관.",
             "stamps": c5_stamps,
         },
+        {
+            "id": "de-bgen-carpet-weaver-atelier",
+            "name": "페르시아 양탄자·비단 직조방",
+            "topology": "arcade_hall",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 2, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 4, "dy": 4, "w": 1, "h": 1},
+            "labels": {
+                "ko": "양탄자 직조방",
+                "en": "CARPET LOOM",
+                "ja": "絨毯織物工房",
+                "zh": "波斯地毯织坊",
+            },
+            "tags": ["desert-east", "carpet", "weaver", "silk", "atelier"],
+            "description": "바드기르 풍탑 아래 우측 1층 개방 열주 아케이드에 수직 목조 양탄자 직조기가 놓이고 좌측 청유리 타일 이완 대문이 돌출된 직조 공방.",
+            "stamps": c6_stamps,
+        },
+        {
+            "id": "de-bgen-spice-perfume-apothecary",
+            "name": "사막 향신료·향유 약재상",
+            "topology": "canopy_annex",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 2, "dy": 5, "w": 2, "h": 1},
+            "signSlot": {"dx": 4, "dy": 3, "w": 1, "h": 1},
+            "labels": {
+                "ko": "향신료 약재상",
+                "en": "SPICE SHOP",
+                "ja": "香辛料香油店",
+                "zh": "香料香油药铺",
+            },
+            "tags": ["desert-east", "spice", "perfume", "apothecary", "shop"],
+            "description": "청록 늑골 타일 돔과 비단 줄무늬 차양 캐노피, 연꽃주두 사암 통기둥 본채 우측에 마슈라비야 향유·약재 보관 별관을 덧붙인 약재상.",
+            "stamps": c7_stamps,
+        },
+        {
+            "id": "de-bgen-brass-lamp-smithy",
+            "name": "황동 램프·세공 대장간",
+            "topology": "arcade_hall",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 1, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 4, "w": 1, "h": 1},
+            "labels": {
+                "ko": "황동램프 공방",
+                "en": "LAMP SMITHY",
+                "ja": "真鍮ランプ鍛冶",
+                "zh": "黄铜神灯匠坊",
+            },
+            "tags": ["desert-east", "brass-lamp", "smithy", "metalsmith", "artisan"],
+            "description": "사암 풍탑 환기구 아래 숯불 화로와 황금 램프 세공대가 드러나는 우측 개방 아케이드와 좌측 태양문장 황금 대문이 결합된 황동 세공 대장간.",
+            "stamps": c8_stamps,
+        },
+        {
+            "id": "de-bgen-oasis-bathhouse-hammam",
+            "name": "청록 타일 돔 오아시스 하맘 목욕탕",
+            "topology": "cloister_quad",
+            "tier": "large",
+            "w": 10,
+            "h": 8,
+            "door": {"dx": 4, "dy": 7, "w": 2, "h": 1},
+            "signSlot": {"dx": 6, "dy": 2, "w": 1, "h": 1},
+            "labels": {
+                "ko": "오아시스 하맘",
+                "en": "OASIS HAMMAM",
+                "ja": "青釉ハマム浴場",
+                "zh": "绿洲青釉浴场",
+            },
+            "passableCells": [
+                [3, 5], [6, 5],
+                [3, 7], [6, 7],
+            ],
+            "tags": ["desert-east", "hammam", "bathhouse", "oasis", "cloister"],
+            "description": "청록 늑골 온수 돔과 쌍둥이 환기 풍탑이 솟은 북측 온탕실, 동·서 마슈라비야 탈의동, 팔각 분수 안뜰과 남측 말발굽아치 회랑이 ㅁ자로 둘러싼 하맘 목욕탕.",
+            "stamps": c9_stamps,
+        },
+        {
+            "id": "de-bgen-astrologer-windtower-house",
+            "name": "바드기르 풍탑 점성술사 저택",
+            "topology": "asymmetric_tower_l",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 2, "dy": 5, "w": 2, "h": 1},
+            "signSlot": {"dx": 4, "dy": 3, "w": 1, "h": 1},
+            "labels": {
+                "ko": "점성술사 저택",
+                "en": "ASTROLOGER",
+                "ja": "風塔占星術館",
+                "zh": "风塔占星师宅",
+            },
+            "tags": ["desert-east", "astrologer", "windtower", "badgir", "observatory"],
+            "description": "바드기르 사암 풍탑과 청유리 이완 대문을 갖춘 본채 우측에 무카르나스 발코니 청록 천문 관측 첨탑이 남향 돌출된 점성술사 저택.",
+            "stamps": c10_stamps,
+        },
+        {
+            "id": "de-bgen-camel-merchant-guild",
+            "name": "실크로드 대상 환전·교역소",
+            "topology": "courtyard_u",
+            "tier": "large",
+            "w": 10,
+            "h": 8,
+            "door": {"dx": 4, "dy": 5, "w": 2, "h": 1},
+            "signSlot": {"dx": 6, "dy": 3, "w": 1, "h": 1},
+            "labels": {
+                "ko": "대상 교역소",
+                "en": "CAMEL GUILD",
+                "ja": "隊商両替商館",
+                "zh": "丝路商队钱庄",
+            },
+            "passableCells": [
+                [3, 6], [6, 6],
+                [3, 7], [4, 7], [5, 7], [6, 7],
+            ],
+            "tags": ["desert-east", "merchant-guild", "caravan", "exchange", "courtyard"],
+            "description": "황금 양파돔이 얹힌 북측 금고·환전 본관과 좌·우 3칸 마슈라비야 사암 행랑이 대상 거래 중정을 ㄷ자로 감싸는 실크로드 대상 교역소.",
+            "stamps": c11_stamps,
+        },
     ]
 
 
@@ -1078,7 +1403,7 @@ def main() -> int:
     authored.extend(make_openings_portals_arcades(pal))
     authored.extend(make_domes_minaret_badgir_stairs(pal))
 
-    assert 24 <= len(authored) <= 30, f"Expected 24..30 parts, got {len(authored)}"
+    assert 24 <= len(authored) <= 36, f"Expected 24..36 parts, got {len(authored)}"
 
     parts_manifest: list[dict[str, Any]] = []
     for pdef, im in authored:
@@ -1089,8 +1414,8 @@ def main() -> int:
 
     kit_doc = {
         "kitId": "desert-east-bgen-v1",
-        "title": "사막·동양 실크로드(desert_east) 조립형 중·대형(L·XL) 5종 시공 건축 키트 v1",
-        "summary": "사암 9-Slice 파라펫·황금 양파돔·이완 대문·바드기르 풍탑·지구라트 조립 부품 30종 및 랜드마크 5종",
+        "title": "사막·동양 실크로드(desert_east) 조립형 중·대형(M·L·XL) 11종 시공 건축 키트 v1",
+        "summary": "사암 9-Slice 파라펫·황금/청록 돔·이완 대문·바드기르 풍탑·지구라트 조립 부품 33종 및 랜드마크·오아시스 상점 11종",
         "model": "gemini-4-carbon (thought_level: medium)",
         "license": "CC0",
         "palette": PALETTE_REL,

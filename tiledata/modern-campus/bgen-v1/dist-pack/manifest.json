@@ -22,7 +22,7 @@
         "id": "tex_modern-campus-bgen-v1",
         "name": "modern-campus-bgen-v1.png",
         "kind": "tileset",
-        "blob": "ec259b4f4f0f025a97796d129d0882f6c5a083f41904f321b84d9bb16a8e4240",
+        "blob": "2bf74a70612e322601943d8966ce6445b560c7d3321d49a7c41c9c589bb5ec9d",
         "mime": "image/png",
         "meta": {
           "width": 256,
@@ -10360,18 +10360,18 @@
     }
   },
   "previews": [
-    "063cbec50d4ecccb58efdf521e54c3dc59407eb903aa0c89733675ae2bd564b6"
+    "1d227ac2937e0ad962eba2f79132c60a44ef3c0c203bbbe2abbd9fa970f742df"
   ],
   "blobs": [
     {
-      "sha256": "ec259b4f4f0f025a97796d129d0882f6c5a083f41904f321b84d9bb16a8e4240",
+      "sha256": "2bf74a70612e322601943d8966ce6445b560c7d3321d49a7c41c9c589bb5ec9d",
       "mime": "image/png",
-      "bytes": 17025
+      "bytes": 16910
     },
     {
-      "sha256": "063cbec50d4ecccb58efdf521e54c3dc59407eb903aa0c89733675ae2bd564b6",
+      "sha256": "1d227ac2937e0ad962eba2f79132c60a44ef3c0c203bbbe2abbd9fa970f742df",
       "mime": "image/png",
-      "bytes": 22257
+      "bytes": 22100
     }
   ]
 }

@@ -1031,6 +1031,243 @@ def build_parts(pal: LoadedPalette) -> list[tuple[dict[str, Any], Image.Image]]:
         cv.to_image(),
     ))
 
+    # 29. wl_gable_valley_1h_4w (4x1 = 64x16, gable_valley: Compact 1-Row Steel Gable Valley)
+    cv = Canvas(4, 1, pal)
+    for y in range(16):
+        half_span = int(round(4 + (y / 15.0) * 29.0))
+        xl, xr = max(0, 31 - half_span), min(63, 32 + half_span)
+        for x in range(xl, xr + 1):
+            if x in (xl, xl + 1) and y < 14:
+                cv.px(x, y, ch[5] if x == xl + 1 else sl[2])
+            elif x in (xr - 1, xr) and y < 14:
+                cv.px(x, y, ch[3] if x == xr - 1 else sl[1])
+            else:
+                cv.px(x, y, _gable_diag_scrap_px(cv, x, y))
+    out.append(({"id": "wl_gable_valley_1h_4w", "name": "황무지 4칸 단층 철골 박공 골지붕", "role": "gable_valley", "w": 4, "h": 1}, cv.to_image()))
+
+    # 30. wl_ramp_tread_4w (4x1 = 64x16, terrace_stair, grounded=True: Compact 4w Diamond-Tread Ramp + Sandbags)
+    cv = Canvas(4, 1, pal)
+    for bx0, bx1 in ((0, 15), (48, 63)):
+        for sy_b in (0, 4):
+            stag = 3 if sy_b == 4 else 0
+            for sx_b in range(bx0, bx1 + 1):
+                j = ((sx_b + stag) % 7) == 0
+                cv.rect(sx_b, sy_b, sx_b, sy_b + 2, sw[2] if j else yl[4])
+            cv.hline(bx0, bx1, sy_b + 3, yl[1])
+        for y in range(8, 16):
+            for x in range(bx0, bx1 + 1):
+                col = asph[1] if y == 15 else (pv[0] if y == 14 else (ch[6] if (y == 8 and (x // 3) % 2 == 0) else cn[2]))
+                cv.px(x, y, col)
+    for y in range(16):
+        sy = y % 4
+        for x in range(16, 48):
+            if x in (16, 47):
+                col = ch[6] if ((y // 3) % 2 == 0) else sl[2]
+            elif y >= 14:
+                col = pv[1] if y == 14 else asph[1]
+            elif sy == 0:
+                col = sl[5]
+            elif sy in (1, 2):
+                col = sl[4] if ((x + y) % 3 != 0) else sl[3]
+            else:
+                col = sl[2]
+            cv.px(x, y, col)
+    out.append(({"id": "wl_ramp_tread_4w", "name": "황무지 4칸 철판 경사로·모래주머니 계단", "role": "terrace_stair", "w": 4, "h": 1, "grounded": True}, cv.to_image()))
+
+    # 31. wl_canopy_medclinic_4w (4x3 = 64x48, canopy_portal, grounded=True: White Container Field Med-Clinic Canopy)
+    rd = pal.ramps["red"]
+    wh = pal.ramps["white"]
+    pk = pal.ramps["pink"]
+    fl = pal.ramps["foliage"]
+    cv = Canvas(4, 3, pal)
+    # White-painted weathered medical container facade
+    for y in range(0, 43):
+        for x in range(64):
+            rib = x % 4
+            if y in (0, 1):
+                col = sl[2] if y == 0 else sl[5]
+            elif y in (22, 23):
+                col = rd[3] if y == 22 else rd[2]
+            else:
+                col = wh[5] if rib == 1 else (wh[4] if rib == 2 else (cn[4] if rib == 3 else cn[3]))
+            cv.px(x, y, col)
+    # Medical clinic signboard + Red Cross emblem (x=16..47, y=2..10)
+    cv.rect(16, 2, 47, 10, sl[2])
+    cv.rect(17, 3, 46, 9, wh[6])
+    cv.rect(30, 4, 33, 8, rd[3])
+    cv.rect(28, 5, 35, 7, rd[4])
+    # Projecting bleached triage canvas canopy with red-cross valence (x=4..59, y=11..20)
+    for y in range(11, 21):
+        for x in range(4, 60):
+            stripe = ((x - 4) // 7) % 2 == 0
+            if y >= 19:
+                col = rd[3] if stripe else wh[5]
+            else:
+                col = wh[6] if stripe else yl[4]
+            cv.px(x, y, col)
+    # Twin glowing cyan triage bio-lanterns (x=7..11, x=52..56) + Clean Double Med-Bay Doors (x=18..45, y=21..44)
+    for lx0 in (7, 52):
+        cv.rect(lx0, 25, lx0 + 4, 33, sl[2])
+        cv.rect(lx0 + 1, 26, lx0 + 3, 31, te[5])
+    cv.rect(18, 21, 45, 44, sl[2])
+    cv.rect(20, 23, 43, 44, wh[4])
+    cv.vline(31, 23, 44, sl[1])
+    cv.vline(32, 23, 44, sl[4])
+    for wx0 in (23, 35):
+        cv.rect(wx0, 26, wx0 + 5, 34, gl[3])
+        cv.vline(wx0 + 1, 27, 33, te[5])
+    for x in range(0, 18):
+        cv.px(x, 43, ch[6] if (x // 3) % 2 == 0 else sl[1])
+        cv.px(x, 44, cn[2])
+        cv.px(x, 45, pv[1])
+        cv.px(x, 46, pv[0])
+        cv.px(x, 47, asph[1])
+    for x in range(46, 64):
+        cv.px(x, 43, ch[6] if (x // 3) % 2 == 0 else sl[1])
+        cv.px(x, 44, cn[2])
+        cv.px(x, 45, pv[1])
+        cv.px(x, 46, pv[0])
+        cv.px(x, 47, asph[1])
+    for x in range(18, 46):
+        cv.px(x, 44, wh[5])
+        cv.px(x, 45, sl[4])
+        cv.px(x, 46, sl[3])
+        cv.px(x, 47, sl[2])
+    out.append(({"id": "wl_canopy_medclinic_4w", "name": "황무지 적십자 구호 컨테이너 의무소 캐노피 문", "role": "canopy_portal", "w": 4, "h": 3, "grounded": True}, cv.to_image()))
+
+    # 32. wl_arcade_noodle_3w (3x2 = 48x32, arcade_bay, grounded=True: Neon Drum Rad-Noodle Diner Open Stall)
+    cv = Canvas(3, 2, pal)
+    paint_container_bunker_wall(cv, 0, 0, 47, 8, seed=181, grounded_plinth=False, girder_bottom=True, style="rust_container")
+    # Patchwork striped noren/tarp awning (y=8..14)
+    for y in range(8, 15):
+        for x in range(2, 46):
+            st_i = (x // 6) % 2 == 0
+            cv.px(x, y, rd[4] if st_i else (yl[4] if y < 13 else ch[2]))
+    # Dark smoky diner interior + glowing neon pink/teal noodle-bowl sign & broth cauldron (y=15..29)
+    cv.rect(4, 15, 43, 29, asph[1])
+    for px0 in (1, 44):
+        cv.rect(px0, 14, px0 + 2, 30, sl[3])
+        cv.vline(px0 + 1, 14, 29, sl[5])
+    # Neon pink/cyan noodle sign on back wall (x=10..23, y=16..20) + Copper broth cauldron (x=28..37, y=16..22)
+    cv.rect(10, 16, 23, 20, pk[2])
+    cv.hline(11, 22, 17, pk[5])
+    cv.hline(13, 20, 19, te[5])
+    cv.rect(28, 17, 37, 22, ch[5])
+    cv.hline(29, 36, 16, wh[6])
+    # 3/4 Steel & wood noodle bar counter (`y=22..25`) + 3 salvaged blue/red oil-drum stools (`y=25..29`)
+    cv.rect(6, 22, 41, 24, ch[6])
+    cv.hline(6, 41, 22, yl[5])
+    for sx0, dcol in ((10, rd[3]), (22, pal.ramps["tile"][4]), (34, ch[4])):
+        cv.rect(sx0, 25, sx0 + 4, 29, dcol)
+        cv.hline(sx0, sx0 + 4, 25, wh[5])
+    cv.rect(0, 30, 47, 30, pv[1])
+    cv.rect(0, 31, 47, 31, asph[1])
+    out.append(({"id": "wl_arcade_noodle_3w", "name": "황무지 네온 드럼통 국수식당 개방 포장마차", "role": "arcade_bay", "w": 3, "h": 2, "grounded": True}, cv.to_image()))
+
+    # 33. wl_portal_diner_3w (3x3 = 48x48, portal, grounded=True: 3w Rad-Noodle Diner Neon Portal)
+    cv = Canvas(3, 3, pal)
+    paint_container_bunker_wall(cv, 0, 0, 47, 47, seed=187, corner_left=True, corner_right=True, grounded_plinth=True, style="blue_container")
+    # Neon diner signboard header (x=8..39, y=3..11)
+    cv.rect(8, 3, 39, 11, sl[1])
+    cv.hline(8, 39, 3, pk[4])
+    cv.hline(8, 39, 11, te[4])
+    cv.hline(14, 33, 7, pk[5])
+    # Warm-lit corrugated kitchen entry doorway with hanging red noren curtains (x=11..36, y=15..44)
+    cv.rect(11, 15, 36, 44, sl[2])
+    for nx0 in (13, 21, 29):
+        cv.rect(nx0, 17, nx0 + 5, 27, rd[4])
+        cv.hline(nx0 + 1, nx0 + 4, 21, wh[6])
+    cv.rect(13, 28, 34, 44, ak[4])
+    cv.rect(18, 28, 29, 43, ch[6])
+    cv.vline(23, 28, 44, sl[1])
+    for x in range(0, 12):
+        cv.px(x, 46, pv[0])
+        cv.px(x, 47, asph[1])
+    for x in range(36, 48):
+        cv.px(x, 46, pv[0])
+        cv.px(x, 47, asph[1])
+    for x in range(12, 36):
+        cv.px(x, 45, ch[6])
+        cv.px(x, 46, sl[3])
+        cv.px(x, 47, sl[2])
+    out.append(({"id": "wl_portal_diner_3w", "name": "황무지 네온 국수식당 주방 현관문", "role": "portal", "w": 3, "h": 3, "grounded": True}, cv.to_image()))
+
+    # 34. wl_roof_hydroglass_mC (1x3 = 16x48, roof_mid: Recycled Glass Hydroponic Greenhouse Roof Bay)
+    cv = Canvas(1, 3, pal)
+    paint_corrugated_roof_field(cv, 0, 8, 15, 42, seed=191)
+    paint_scrap_ridge_and_eaves(cv, 0, 15, ridge_y=5, eave_y=43)
+    for y in range(10, 41):
+        for x in range(2, 14):
+            if x in (2, 13) or y in (10, 20, 30, 40):
+                col = sl[5] if (x == 2 or y == 10) else sl[2]
+            elif x == 7:
+                col = ch[4]
+            else:
+                sprout = (y in (16, 17, 26, 27, 36, 37)) and (x % 3 != 0)
+                col = fl[5] if sprout else (gl[5] if (x + y) % 5 == 0 else gl[3])
+            cv.px(x, y, col)
+    out.append(({"id": "wl_roof_hydroglass_mC", "name": "황무지 재활용 유리 수경재배 온실 지붕 C", "role": "roof_mid", "w": 1, "h": 3}, cv.to_image()))
+
+    # 35. wl_tower_radiomast_4w (4x4 = 64x64, tower_top, projection="pavilion_34", minSideEavePx=14)
+    #     62px (`x=1..62`) 3/4 Salvage Radio Watch-Cabin Roof + Parabolic Radar Dish overhanging 48px (`x=8..55`) Bunker Shaft!
+    cv = Canvas(4, 4, pal)
+    paint_container_bunker_wall(cv, 8, 45, 55, 63, seed=197, corner_left=True, corner_right=True, grounded_plinth=False, style="bunker_concrete")
+    # Glowing teal oscilloscope / radio Room window band on shaft
+    cv.rect(18, 49, 45, 57, sl[1])
+    cv.rect(20, 50, 43, 56, te[4])
+    cv.hline(21, 42, 52, te[5])
+    # Steel catwalk railing (`x=5..58, y=35..44`)
+    cv.rect(6, 35, 57, 44, asph[1])
+    for px_r in range(6, 58, 8):
+        cv.rect(px_r, 35, px_r + 1, 44, sl[4])
+    cv.hline(5, 58, 35, ch[6])
+    cv.hline(5, 58, 43, sl[4])
+    cv.hline(5, 58, 44, sl[2])
+    # 3/4 4-Slope Corrugated Tin Radio Lookout Roof (`x=1..62`, `y=8..34`, side eaves y=17..33 = 17px >= 14px!)
+    for y in range(8, 35):
+        hw = 4.0 + ((y - 8) / 9.0) * 26.5 if y < 17 else 30.5
+        xa, xb = max(1, int(round(31.5 - hw))), min(62, int(round(31.5 + hw)))
+        f_lx = 31.5 - (3.0 + ((y - 8) / 26.0) * 27.5)
+        f_rx = 31.5 + (3.0 + ((y - 8) / 26.0) * 27.5)
+        rib = x_dummy = 0
+        for x in range(xa, xb + 1):
+            rib = x % 4
+            if y >= 33:
+                col = ch[6] if ((x // 3) % 2 == 0) else sl[2]
+            elif abs(x - f_lx) <= 1.0:
+                col = sl[6]
+            elif abs(x - f_rx) <= 1.0:
+                col = sl[2]
+            elif x < f_lx:
+                col = sl[5] if rib in (1, 2) else ch[5]
+            elif x > f_rx:
+                col = sl[2] if rib in (1, 2) else sl[1]
+            else:
+                col = (sl[4] if rib == 1 else ch[4]) if (y % 6 != 0) else sl[2]
+            cv.px(x, y, col)
+    # Shortwave antenna lattice mast + Parabolic radar dish + Red warning beacon (`y=0..9`)
+    cv.vline(31, 0, 9, sl[5])
+    cv.vline(32, 1, 9, sl[2])
+    cv.hline(27, 36, 4, sl[4])
+    cv.hline(25, 38, 7, ch[5])
+    cv.rect(31, 0, 32, 1, rd[4])
+    # Parabolic salvage dish on West roof facet (x=18..25, y=2..8)
+    for dy_d in range(-3, 4):
+        cv.vline(21 + abs(dy_d) // 2, 5 + dy_d, 5 + dy_d, wh[5])
+    cv.px(24, 5, rd[4])
+    out.append((
+        {
+            "id": "wl_tower_radiomast_4w",
+            "name": "황무지 단파 안테나·레이더 접시 통신초소 탑 상부",
+            "role": "tower_top",
+            "w": 4,
+            "h": 4,
+            "projection": "pavilion_34",
+            "minSideEavePx": 14,
+        },
+        cv.to_image(),
+    ))
+
     return out
 
 
@@ -1261,6 +1498,210 @@ def build_compounds() -> list[dict[str, Any]]:
                 {"part": "wl_porch_col_hbeam_3h", "x": 8, "y": 5},
             ],
         },
+        # 6. wl-bgen-scrap-med-clinic (canopy_annex, M 8x7 = 56 cells)
+        {
+            "id": "wl-bgen-scrap-med-clinic",
+            "name": "생존자 컨테이너 구호 의무소",
+            "topology": "canopy_annex",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 4, "dy": 5, "w": 2, "h": 1},
+            "signSlot": {"dx": 4, "dy": 3, "w": 2, "h": 1},
+            "labels": {
+                "ko": "생존자 구호의무소",
+                "en": "SCRAP MED CLINIC",
+                "ja": "救護コンテナ診療所",
+                "zh": "幸存者集装箱诊所",
+            },
+            "passableCells": [
+                [0, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+                [0, 6], [1, 6], [2, 6], [7, 6], [4, 6], [5, 6],
+            ],
+            "tags": ["wasteland-ruins", "clinic", "hospital", "medical", "canopy"],
+            "description": "백색 도색 컨테이너에 붉은 십자 표식과 응급 천막 캐노피, 철판 들것 경사로가 돌출된 생존자 구호 의무소",
+            "stamps": [
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 8, "left": "wl_roof_iron_l", "mids": ["wl_roof_iron_mB", "wl_roof_iron_mA"], "right": "wl_roof_iron_r"},
+                {"part": "wl_chimney_exhaust_2w", "x": 1, "y": 0},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 8, "left": "wl_wall_scrap1f_l", "mids": ["wl_wall_scrap1f_mB", "wl_wall_scrap1f_mA"], "right": "wl_wall_scrap1f_r"},
+                {"part": "wl_win_slit_grille", "x": 1, "y": 4},
+                {"part": "wl_win_slit_grille", "x": 2, "y": 4},
+                {"part": "wl_canopy_medclinic_4w", "x": 3, "y": 3},
+                {"part": "wl_ramp_tread_4w", "x": 3, "y": 6},
+            ],
+        },
+        # 7. wl-bgen-rad-noodle-diner (arcade_hall, M 9x7 = 63 cells)
+        {
+            "id": "wl-bgen-rad-noodle-diner",
+            "name": "네온 드럼통 황무지 국수 식당",
+            "topology": "arcade_hall",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 4, "dy": 6, "w": 1, "h": 1},
+            "signSlot": {"dx": 4, "dy": 4, "w": 1, "h": 1},
+            "labels": {
+                "ko": "황무지 국수식당",
+                "en": "RAD NOODLE DINER",
+                "ja": "荒野ネオン麺食堂",
+                "zh": "废土霓虹面馆",
+            },
+            "passableCells": [
+                [0, 0], [3, 0], [4, 0], [5, 0], [8, 0],
+                [1, 6], [7, 6],
+            ],
+            "tags": ["wasteland-ruins", "diner", "noodle", "tavern", "arcade"],
+            "description": "분홍·청록 네온 사인과 김이 피어오르는 육수 솥, 폐드럼통 의자가 늘어선 개방 카운터 아케이드형 황무지 국수 식당",
+            "stamps": [
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 9, "left": "wl_roof_iron_l", "mids": ["wl_roof_iron_mA", "wl_roof_iron_mB", "wl_roof_iron_mA"], "right": "wl_roof_iron_r"},
+                {"part": "wl_chimney_exhaust_2w", "x": 1, "y": 0},
+                {"part": "wl_chimney_exhaust_2w", "x": 6, "y": 0},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 9, "left": "wl_wall_bunker2f_l", "mids": ["wl_wall_bunker2f_mA"], "right": "wl_wall_bunker2f_r"},
+                {"part": "wl_win_slit_grille", "x": 1, "y": 4},
+                {"part": "wl_win_slit_grille", "x": 7, "y": 4},
+                {"part": "wl_arcade_noodle_3w", "x": 0, "y": 5},
+                {"part": "wl_portal_diner_3w", "x": 3, "y": 4},
+                {"part": "wl_arcade_noodle_3w", "x": 6, "y": 5},
+            ],
+        },
+        # 8. wl-bgen-ammo-gunsmith-bunker (cruciform_portico, M 8x7 = 56 cells)
+        {
+            "id": "wl-bgen-ammo-gunsmith-bunker",
+            "name": "방폭문 탄약·총기 개조 공방",
+            "topology": "cruciform_portico",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 3, "dy": 5, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 3, "w": 2, "h": 1},
+            "labels": {
+                "ko": "탄약·총기공방",
+                "en": "AMMO & GUNSMITH",
+                "ja": "防爆弾薬銃器工房",
+                "zh": "防爆弹药枪械坊",
+            },
+            "passableCells": [
+                [0, 6], [1, 6], [6, 6], [7, 6],
+                [3, 6], [4, 6],
+            ],
+            "tags": ["wasteland-ruins", "gunsmith", "ammo", "armory", "bunker", "portico"],
+            "description": "철골 트러스 호이스트 포티코와 전고 H빔 기둥 아래 철조망 방폭문과 장갑 총안구가 버티는 탄약·총기 개조 벙커 공방",
+            "stamps": [
+                {"macro": "ridge_span", "x": 0, "y": 0, "w": 8, "left": "wl_roof_iron_l", "mids": ["wl_roof_iron_mA", "wl_roof_iron_mB"], "right": "wl_roof_iron_r"},
+                {"macro": "wall_span", "x": 0, "y": 3, "w": 8, "left": "wl_wall_bunker2f_l", "mids": ["wl_wall_bunker2f_mA"], "right": "wl_wall_bunker2f_r"},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 8, "left": "wl_wall_scrap1f_l", "mids": ["wl_wall_scrap1f_mB", "wl_wall_scrap1f_mA"], "right": "wl_wall_scrap1f_r"},
+                {"part": "wl_win_slit_grille", "x": 1, "y": 4},
+                {"part": "wl_win_slit_grille", "x": 6, "y": 4},
+                {"macro": "gable_wing", "x": 2, "y": 0, "valley": "wl_gable_valley_1h_4w", "valleyH": 1, "slopeRows": 0, "front": "wl_gable_front_4w"},
+                {"part": "wl_portal_blast_gate_4w", "x": 2, "y": 3},
+                {"part": "wl_ramp_tread_4w", "x": 2, "y": 6},
+                {"part": "wl_porch_col_hbeam_3h", "x": 2, "y": 3},
+                {"part": "wl_porch_col_hbeam_3h", "x": 5, "y": 3},
+            ],
+        },
+        # 9. wl-bgen-hydroponic-dome-shed (canopy_annex, M 9x7 = 63 cells)
+        {
+            "id": "wl-bgen-hydroponic-dome-shed",
+            "name": "재활용 유리 수경재배 온실동",
+            "topology": "canopy_annex",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 5, "dy": 5, "w": 2, "h": 1},
+            "signSlot": {"dx": 5, "dy": 3, "w": 2, "h": 1},
+            "labels": {
+                "ko": "수경재배 온실동",
+                "en": "HYDROPONIC DOME",
+                "ja": "水耕栽培ドーム棟",
+                "zh": "再生玻璃水培温室",
+            },
+            "passableCells": [
+                [6, 0], [7, 0], [8, 0],
+                [0, 6], [1, 6], [2, 6], [3, 6], [8, 6], [5, 6], [6, 6],
+            ],
+            "tags": ["wasteland-ruins", "hydroponic", "greenhouse", "dome", "farm", "canopy"],
+            "description": "녹슨 지오데식 채광 돔과 재활용 유리 온실 지붕 아래 초록 작물이 자라고 우측 출하 캐노피 셔터가 돌출된 수경재배 온실동",
+            "stamps": [
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 9, "left": "wl_roof_iron_l", "mids": ["wl_roof_hydroglass_mC", "wl_roof_iron_mB", "wl_roof_hydroglass_mC"], "right": "wl_roof_iron_r"},
+                {"part": "wl_crown_rustdome_6w", "x": 0, "y": 0},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 9, "left": "wl_wall_scrap1f_l", "mids": ["wl_wall_scrap1f_mB", "wl_wall_scrap1f_mA"], "right": "wl_wall_scrap1f_r"},
+                {"part": "wl_win_slit_grille", "x": 1, "y": 4},
+                {"part": "wl_win_slit_grille", "x": 2, "y": 4},
+                {"part": "wl_portal_garage_canopy_4w", "x": 4, "y": 3},
+                {"part": "wl_ramp_tread_4w", "x": 4, "y": 6},
+            ],
+        },
+        # 10. wl-bgen-salvage-radio-tower (asymmetric_tower_l, L 10x8 = 80 cells)
+        {
+            "id": "wl-bgen-salvage-radio-tower",
+            "name": "고철 안테나 단파 통신 초소",
+            "topology": "asymmetric_tower_l",
+            "tier": "large",
+            "w": 10,
+            "h": 8,
+            "door": {"dx": 2, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 2, "dy": 4, "w": 2, "h": 1},
+            "labels": {
+                "ko": "단파 통신초소",
+                "en": "SALVAGE RADIO POST",
+                "ja": "短波通信アンテナ哨",
+                "zh": "废铁短波通讯哨",
+            },
+            "passableCells": [
+                [0, 0], [3, 0], [4, 0], [5, 0],
+                [0, 7], [5, 7], [2, 7], [3, 7],
+            ],
+            "tags": ["wasteland-ruins", "radio", "antenna", "outpost", "watchtower"],
+            "description": "파라볼라 레이더 접시와 적색 항공 경광등이 달린 단파 통신 감시탑이 우측에 솟고 좌측 송신기 방폭 벙커가 결합된 통신 초소",
+            "stamps": [
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 7, "left": "wl_roof_iron_l", "mids": ["wl_roof_iron_mB", "wl_roof_iron_mA", "wl_roof_iron_mB"], "right": "wl_roof_iron_r"},
+                {"part": "wl_chimney_exhaust_2w", "x": 1, "y": 0},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 7, "left": "wl_wall_bunker2f_l", "mids": ["wl_wall_bunker2f_mA"], "right": "wl_wall_bunker2f_mA"},
+                {"macro": "wall_span", "x": 0, "y": 5, "w": 7, "left": "wl_wall_scrap1f_l", "mids": ["wl_wall_scrap1f_mB", "wl_wall_scrap1f_mA"], "right": "wl_wall_scrap1f_mB"},
+                {"part": "wl_portal_blast_gate_4w", "x": 1, "y": 4},
+                {"part": "wl_ramp_tread_4w", "x": 1, "y": 7},
+                # Forward-projecting Shortwave Radio Mast Tower (x=6..9, y=0..7)
+                {"part": "wl_tower_base_4w", "x": 6, "y": 6},
+                {"part": "wl_tower_shaft_4w", "x": 6, "y": 4},
+                {"part": "wl_tower_radiomast_4w", "x": 6, "y": 0},
+            ],
+        },
+        # 11. wl-bgen-caravan-brahmin-post (courtyard_u, L 10x8 = 80 cells)
+        {
+            "id": "wl-bgen-caravan-brahmin-post",
+            "name": "황무지 카라반 물자 교역소",
+            "topology": "courtyard_u",
+            "tier": "large",
+            "w": 10,
+            "h": 8,
+            "door": {"dx": 4, "dy": 5, "w": 2, "h": 1},
+            "signSlot": {"dx": 4, "dy": 3, "w": 2, "h": 1},
+            "labels": {
+                "ko": "카라반 물자교역소",
+                "en": "CARAVAN TRADE POST",
+                "ja": "荒野キャラバン交易処",
+                "zh": "废土商队物资驿站",
+            },
+            "passableCells": [
+                [0, 0], [1, 0], [2, 0], [3, 0], [6, 0], [7, 0], [8, 0], [9, 0],
+                [4, 6], [5, 6], [4, 7], [5, 7],
+            ],
+            "tags": ["wasteland-ruins", "caravan", "trading-post", "depot", "courtyard"],
+            "description": "양측 고철 컨테이너 짐칸 날개동이 카라반 짐수레 하역 중정을 ㄷ자로 호위하고 중앙 정비 셔터 캐노피가 열린 물자 교역소",
+            "stamps": [
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 10, "left": "wl_roof_iron_l", "mids": ["wl_roof_iron_mA", "wl_roof_iron_mB"], "right": "wl_roof_iron_r"},
+                {"part": "wl_chimney_exhaust_2w", "x": 4, "y": 0},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 10, "left": "wl_wall_scrap1f_l", "mids": ["wl_wall_scrap1f_mA", "wl_wall_scrap1f_mB"], "right": "wl_wall_scrap1f_r"},
+                {"part": "wl_portal_garage_canopy_4w", "x": 3, "y": 3},
+                # West & East Caravan Cargo Wings (x=0..3 and x=6..9, y=3..7 -> open ㄷ courtyard at x=4..5, y=6..7)
+                {"macro": "ridge_span", "x": 0, "y": 3, "w": 4, "left": "wl_roof_iron_l", "mids": [], "right": "wl_roof_iron_r"},
+                {"macro": "wall_span", "x": 0, "y": 6, "w": 4, "left": "wl_wall_scrap1f_l", "mids": ["wl_wall_scrap1f_mB", "wl_wall_scrap1f_mA"], "right": "wl_wall_scrap1f_r"},
+                {"part": "wl_win_slit_grille", "x": 1, "y": 6},
+                {"macro": "ridge_span", "x": 6, "y": 3, "w": 4, "left": "wl_roof_iron_l", "mids": [], "right": "wl_roof_iron_r"},
+                {"macro": "wall_span", "x": 6, "y": 6, "w": 4, "left": "wl_wall_scrap1f_l", "mids": ["wl_wall_scrap1f_mA", "wl_wall_scrap1f_mB"], "right": "wl_wall_scrap1f_r"},
+                {"part": "wl_win_slit_grille", "x": 8, "y": 6},
+            ],
+        },
     ]
 
 
@@ -1282,8 +1723,8 @@ def main() -> None:
 
     kit_doc = {
         "kitId": "wasteland-ruins-bgen-v1",
-        "title": "황무지 폐허(wasteland_ruins) 조립형 중·대형(L·XL) 건축 키트 v1",
-        "summary": "폐컨테이너·골함석·철골 트러스·리벳 급수탑 모듈 28종 + 5대 황무지 생존 요새 랜드마크",
+        "title": "황무지 폐허(wasteland_ruins) 조립형 중·대형(M·L·XL) 건축 키트 v1",
+        "summary": "폐컨테이너·골함석·철골 트러스·리벳 급수탑 모듈 35종 + 11대 황무지 생존 정착지 복합 건축물",
         "model": "gemini-4-carbon (thought_level: medium)",
         "license": "CC0",
         "palette": PALETTE_REL,

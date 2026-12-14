@@ -106,6 +106,10 @@ def discover_categories(world_id: str, filter_codes: list[str] | None = None) ->
             for it in bmeta["items"]:
                 png = cat_dir / bname / "pieces" / f"{it['id']}.png"
                 items.append({**it, "batch": bname, "batchTitle": bmeta["title"], "png": png})
+        anim_mf_path = cat_dir / "animations" / "manifest.json"
+        anim_entries = {}
+        if anim_mf_path.is_file():
+            anim_entries = json.loads(anim_mf_path.read_text(encoding="utf-8")).get("entries") or {}
         cats.append({
             "dir": cat_dir,
             "slug": meta["slug"],
@@ -113,6 +117,7 @@ def discover_categories(world_id: str, filter_codes: list[str] | None = None) ->
             "nameKo": meta["nameKo"],
             "palette": ROOT / meta.get("palette", WORLDS[world_id][3]),
             "items": items,
+            "animations": anim_entries,
         })
     return cats
 
@@ -125,10 +130,27 @@ def is_wall_hang(it: dict) -> bool:
     return bool(it.get("hang"))
 
 
+def role_for(it: dict) -> str:
+    iid = it["id"]
+    if any(tok in iid for tok in ("-tree-", "-grove-", "-elder-", "-arch-")):
+        return "tree"
+    return "prop"
+
+
 def solid_cells_for(it: dict) -> list[list[int]]:
     w, h = int(it["w"]), int(it["h"])
     if is_decal(it) or is_wall_hang(it):
         return []
+    iid = it["id"]
+    # Walkable living canopy / bone / crystal arches: left & right pillars solid on bottom 2 rows, center open
+    if "-arch-" in iid and w >= 4 and h >= 4:
+        return [[x, y] for y in range(h - 2, h) for x in (0, 1, w - 2, w - 1) if 0 <= x < w]
+    # Single trees & multi-tree groves: upper canopy overhang passable, lower trunk/root zone solid
+    if any(tok in iid for tok in ("-tree-", "-grove-", "-elder-")) and h >= 3:
+        solid_rows = 2 if h >= 5 else 1
+        x0 = 1 if w >= 4 else 0
+        x1 = (w - 1) if w >= 4 else w
+        return [[x, y] for y in range(h - solid_rows, h) for x in range(x0, x1)]
     if h == 1:
         return [[x, 0] for x in range(w)]
     return [[x, y] for y in range(1, h) for x in range(w)]
@@ -256,6 +278,7 @@ def cmd_manifest(world_id: str, filter_codes: list[str], batch_id: str) -> None:
     assert cats, f"No categories found for {world_id}"
     items = []
     for cat in cats:
+        anim_entries = cat.get("animations") or {}
         for it in cat["items"]:
             items.append({
                 "png": str(it["png"].relative_to(ROOT)),
@@ -263,9 +286,19 @@ def cmd_manifest(world_id: str, filter_codes: list[str], batch_id: str) -> None:
                 "chipset": world_id,
                 "label": f"{world_id}/world_objects/{cat['slug']}/{it['id']}",
             })
+        for iid, aent in sorted(anim_entries.items()):
+            for fi, rel_f in enumerate(aent.get("tailFrames") or [], start=1):
+                fp = cat["dir"] / rel_f
+                if fp.is_file():
+                    items.append({
+                        "png": str(fp.relative_to(ROOT)),
+                        "kind": "other",
+                        "chipset": world_id,
+                        "label": f"{world_id}/world_objects/{cat['slug']}/{iid}#f{fi}",
+                    })
     mpath = WORLD_OBJ_ROOT / world_id / "waiver-manifest.json"
     mpath.write_text(json.dumps({
-        "note": f"object-gate owner-waive manifest for {batch_id} ({len(items)} Carbon Medium 1-pass {world_id} sprites).",
+        "note": f"object-gate owner-waive manifest for {batch_id} ({len(items)} Carbon Medium 1-pass {world_id} sprites & animation frames).",
         "items": items,
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote waiver manifest ({len(items)} items) -> {mpath}")
@@ -289,16 +322,21 @@ def _load_waiver_index() -> dict[str, dict]:
 
 
 def _check_gate(cats: list[dict]) -> tuple[int, list[tuple[str, str]]]:
-    opened, blocked = 0, []
+    pairs = []
     for cat in cats:
+        anim_entries = cat.get("animations") or {}
         for it in cat["items"]:
-            im = Image.open(it["png"]).convert("RGBA")
-            why = OG.refusal(im, kind="other", context="bundle")
-            if why is None:
-                opened += 1
-            else:
-                blocked.append((f"{cat['slug']}/{it['id']}", why))
-    return opened, blocked
+            pairs.append((Image.open(it["png"]).convert("RGBA"), "other", f"{cat['slug']}/{it['id']}"))
+        for iid, aent in sorted(anim_entries.items()):
+            for fi, rel_f in enumerate(aent.get("tailFrames") or [], start=1):
+                fp = cat["dir"] / rel_f
+                if fp.is_file():
+                    pairs.append((Image.open(fp).convert("RGBA"), "other", f"{cat['slug']}/{iid}#f{fi}"))
+    try:
+        got = OG.require_all(pairs, context="bundle")
+        return len(got), []
+    except Exception as exc:
+        return 0, [("batch", str(exc))]
 
 
 def cmd_gate(world_id: str, filter_codes: list[str]) -> None:
@@ -337,30 +375,54 @@ def cmd_bake(world_id: str, filter_codes: list[str], batch_id: str, dry: bool = 
     mine: dict[int, tuple[Image.Image, dict, str, dict]] = {}
     new_kits: list[dict] = []
     new_groups: list[dict] = []
+    my_base_tids: set[int] = set()
+    new_anim_strips: list[dict] = []
+    base_filled_by_id: dict[str, set[tuple[int, int]]] = {}
 
     for cat in cats:
         slug = cat["slug"]
         code = cat["code"]
         cat_tags = [t for t in re.split(r"[·/\s]+", cat["nameKo"]) if t]
         cat_tids: list[int] = []
+        anim_entries = cat.get("animations") or {}
 
-        for it in cat["items"]:
+        sorted_items = sorted(cat["items"], key=lambda x: (1 if x.get("variantOf") else 0, x["batch"], x["id"]))
+
+        for it in sorted_items:
             kit_id = it["id"]
             w, h = int(it["w"]), int(it["h"])
             decal = is_decal(it)
             hang = is_wall_hang(it)
+            solids = {tuple(rc) for rc in solid_cells_for(it)}
+            role = role_for(it)
             im = Image.open(it["png"]).convert("RGBA")
             assert im.size == (w * T, h * T), f"{kit_id}: {im.size}"
+            arr = np.asarray(im).copy()
+            variant_of = it.get("variantOf")
+            if variant_of and variant_of in base_filled_by_id:
+                base_occ = base_filled_by_id[variant_of]
+                mutated_mask = False
+                for ry in range(h):
+                    for rx in range(w):
+                        if (rx, ry) not in base_occ and int(arr[ry * T : (ry + 1) * T, rx * T : (rx + 1) * T, 3].max()) > 0:
+                            arr[ry * T : (ry + 1) * T, rx * T : (rx + 1) * T, :] = 0
+                            mutated_mask = True
+                if mutated_mask and not dry:
+                    Image.fromarray(arr, "RGBA").save(it["png"])
 
             krows = []
+            filled_here: set[tuple[int, int]] = set()
+            cell_tid_map: dict[tuple[int, int], int] = {}
+            base_tags = sanitize_tags([world_id, theme_ko, slug, *cat_tags, *(["decal"] if decal else [])])
             for ry in range(h):
                 ups = []
                 for rx in range(w):
-                    cell = im.crop((rx * T, ry * T, rx * T + T, ry * T + T))
-                    if not cell.getbbox():
+                    cell_arr = arr[ry * T : (ry + 1) * T, rx * T : (rx + 1) * T]
+                    if int(cell_arr[:, :, 3].max()) == 0:
                         ups.append(-1)
                         continue
-                    solid = (not decal) and (not hang) and (h == 1 or ry > 0)
+                    filled_here.add((rx, ry))
+                    solid = (rx, ry) in solids
                     pkey = f"{kit_id}:{rx},{ry}"
                     if pkey in own:
                         tid = own[pkey]
@@ -368,18 +430,21 @@ def cmd_bake(world_id: str, filter_codes: list[str], batch_id: str, dry: bool = 
                         tid = count
                         count += 1
                         own[pkey] = tid
+                    count = max(count, tid + 1)
+                    cell_tid_map[(rx, ry)] = tid
+                    my_base_tids.add(tid)
                     cat_tids.append(tid)
                     mine[tid] = (
-                        cell,
+                        Image.fromarray(cell_arr, "RGBA"),
                         SOLID if solid else PASS,
-                        "upper",
+                        "lower" if decal else "upper",
                         {
                             "label": f"{it['nameKo']} ({rx},{ry})",
                             "description": f"{it['brief']} ({waiver_note})",
-                            "role": "prop",
+                            "role": role,
                             "passage": "solid" if solid else "passable",
                             "defaultLayer": "upper",
-                            "tags": sanitize_tags([world_id, theme_ko, slug, *cat_tags]),
+                            "tags": base_tags,
                             "source": "bundled-default",
                             "confidence": "high",
                             "repeatability": "fixed",
@@ -388,6 +453,75 @@ def cmd_bake(world_id: str, filter_codes: list[str], batch_id: str, dry: bool = 
                     )
                     ups.append(tid)
                 krows.append({"tiles": [-1] * w, "upperTiles": ups})
+
+            if not variant_of:
+                base_filled_by_id[kit_id] = filled_here
+            elif variant_of in base_filled_by_id:
+                assert filled_here.issubset(base_filled_by_id[variant_of]), f"{kit_id}: violates fitsWhereBaseFits vs {variant_of}"
+
+            aent = anim_entries.get(kit_id)
+            if aent and len(aent.get("tailFrames") or []) == 3:
+                tail_arrs = [np.asarray(Image.open(cat["dir"] / rf).convert("RGBA")) for rf in aent["tailFrames"]]
+                cell_fps_lookup = aent.get("cellFps") or {}
+                default_fps = float(aent.get("fps") or 3.0)
+                for rx, ry in aent.get("changingCells") or []:
+                    base_tid = cell_tid_map.get((int(rx), int(ry)))
+                    if base_tid is None:
+                        continue
+                    tkey = f"{kit_id}:{rx},{ry}:tail3"
+                    if tkey in own:
+                        tail_tid = own[tkey]
+                    else:
+                        tail_tid = count
+                        own[tkey] = tail_tid
+                        count += 3
+                    count = max(count, tail_tid + 3)
+                    solid = (int(rx), int(ry)) in solids
+                    for fi_idx, t_arr in enumerate(tail_arrs):
+                        ftid = tail_tid + fi_idx
+                        f_cell = t_arr[int(ry) * T : (int(ry) + 1) * T, int(rx) * T : (int(rx) + 1) * T]
+                        mine[ftid] = (
+                            Image.fromarray(f_cell, "RGBA"),
+                            SOLID if solid else PASS,
+                            "lower" if decal else "upper",
+                            {
+                                "label": f"{it['nameKo']} ({rx},{ry}) #f{fi_idx + 1}",
+                                "description": f"{it['nameKo']} 애니메이션 프레임 {fi_idx + 1} ({waiver_note})",
+                                "role": role,
+                                "passage": "solid" if solid else "passable",
+                                "defaultLayer": "upper",
+                                "tags": [*base_tags, "anim-tail"],
+                                "source": "bundled-default",
+                                "confidence": "high",
+                                "repeatability": "fixed",
+                                "layerBacking": "none",
+                            },
+                        )
+                        cat_tids.append(ftid)
+                    cfps = float(cell_fps_lookup.get(f"{rx},{ry}", default_fps))
+                    new_anim_strips.append({
+                        "baseTile": base_tid,
+                        "tailTile": tail_tid,
+                        "frames": 4,
+                        "fps": cfps,
+                    })
+
+            kit_ai: dict = {
+                "description": f"{it['nameKo']} — {it['brief']} {waiver_note}",
+                "placementRules": "바닥 위층에 밟는 데칼로 배치한다." if decal else ("벽면 위층에 걸어 배치한다." if hang else "바닥 위층에 키트째 배치한다(상단 수관 통과, 하단 뿌리/몸통 막힘)."),
+                "tags": sanitize_tags([world_id, theme_ko, "object-gen-v2", slug, *cat_tags, it["nameKo"], *(["decal"] if decal else []), *(["animated"] if aent else [])]),
+                "role": role,
+                "repeatability": "fixed",
+                "layerHome": "upper",
+                "themes": [theme_ko],
+                "origin": "ai",
+                "confidence": "high",
+                "snap": "floor",
+                "anchor": {"dx": 0, "dy": 0 if (decal or hang) else h - 1},
+            }
+            if variant_of:
+                kit_ai["variantOf"] = str(variant_of)
+                kit_ai["variantScope"] = str(it.get("variantScope") or "site")
 
             new_kits.append({
                 "id": kit_id,
@@ -398,19 +532,7 @@ def cmd_bake(world_id: str, filter_codes: list[str], batch_id: str, dry: bool = 
                 "tileSize": 16,
                 "rows": krows,
                 "learnedFrom": "db-authored",
-                "ai": {
-                    "description": f"{it['nameKo']} — {it['brief']} {waiver_note}",
-                    "placementRules": "바닥 위층에 밟는 데칼로 배치한다." if decal else ("벽면 위층에 걸어 배치한다." if hang else "바닥 위층에 키트째 배치한다(맨 윗줄 통과, 아래 막힘)."),
-                    "tags": sanitize_tags([world_id, theme_ko, "object-gen-v2", slug, *cat_tags, it["nameKo"]]),
-                    "role": "prop",
-                    "repeatability": "fixed",
-                    "layerHome": "upper",
-                    "themes": [theme_ko],
-                    "origin": "ai",
-                    "confidence": "high",
-                    "snap": "floor",
-                    "anchor": {"dx": 0, "dy": 0 if (decal or hang) else h - 1},
-                },
+                "ai": kit_ai,
             })
 
         new_groups.append({
@@ -427,6 +549,20 @@ def cmd_bake(world_id: str, filter_codes: list[str], batch_id: str, dry: bool = 
         })
 
     existing_kits = ts.get("structureKits", [])
+    retired_json_path = ROOT / "src" / "assets" / "retiredObjects.json"
+    retired_for_world: dict = {}
+    if retired_json_path.is_file():
+        retired_for_world = (json.loads(retired_json_path.read_text(encoding="utf-8")).get("objects") or {}).get(world_id) or {}
+    prev_sup_by_id = {
+        str(ek.get("id")): (ek.get("ai") or {}).get("supersededBy")
+        for ek in existing_kits
+        if (ek.get("ai") or {}).get("supersededBy")
+    }
+    for nk in new_kits:
+        nk_id = nk["id"]
+        sup = prev_sup_by_id.get(nk_id) or (retired_for_world.get(nk_id) or {}).get("replacedBy")
+        if sup and not nk["ai"].get("supersededBy"):
+            nk["ai"]["supersededBy"] = str(sup)
     by_new = {k["id"]: k for k in new_kits}
     updated_kits = [by_new[k["id"]] if k.get("id") in by_new else k for k in existing_kits]
     existing_ids = {k.get("id") for k in existing_kits}
@@ -472,6 +608,12 @@ def cmd_bake(world_id: str, filter_codes: list[str], batch_id: str, dry: bool = 
         ts["terrain"][tid] = 0
         ts["tileMeta"][tid] = m_obj
 
+    kept_strips = [s for s in (ts.get("animationStrips") or []) if int(s.get("baseTile", -1)) not in my_base_tids]
+    for s in new_anim_strips:
+        assert int(s["tailTile"]) + int(s["frames"]) - 2 < count, f"Out-of-bounds strip: {s} vs {count}"
+    if kept_strips or new_anim_strips:
+        ts["animationStrips"] = kept_strips + new_anim_strips
+
     ts["count"] = count
     if ts.get("libraryEnd") is not None:
         ts["libraryEnd"] = count
@@ -494,6 +636,8 @@ def cmd_bake(world_id: str, filter_codes: list[str], batch_id: str, dry: bool = 
         "kits_before": len(existing_kits),
         "kits_after": len(updated_kits),
         "kits_added": len(new_kits),
+        "variants_added": sum(1 for k in new_kits if k["ai"].get("variantOf")),
+        "animation_strips_added": len(new_anim_strips),
         "tileGroups_added": len(new_groups),
         "tiles_before": count0,
         "tiles_after": count,

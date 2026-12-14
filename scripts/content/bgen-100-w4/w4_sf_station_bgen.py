@@ -733,6 +733,230 @@ def generate_parts(parts_dir: Path) -> list[dict[str, Any]]:
     cv.hline(36, 43, 4, cv.c("orange", 5))
     cv.save(parts_dir, "sf_crown_plasmacore_5w")
 
+    # ==========================================================================
+    # 31..38. ORBITAL & PLANETARY COLONY EVERYDAY PARTS (M 8x7..9x7 & L 10x8)
+    # ==========================================================================
+    # 31. sf_canopy_medbay_4w (4x3 = 64x48px, canopy_portal, grounded=True — cryo & regen medbay canopy)
+    cv = reg("sf_canopy_medbay_4w", "동면·재생 의료 메드베이 에어록 캐노피 4w", "canopy_portal", 4, 3, grounded=True)
+    for y in range(44):
+        for x in range(64):
+            cv.set(x, y, titanium_hull_px(cv, x, y, 151))
+    # Ceramic-white & emerald-cyan Medbay Canopy Fascia (`y=0..8`, Geneva-safe emerald/teal cross!)
+    cv.rect(0, 0, 63, 8, cv.c("steel", 2))
+    cv.hline(0, 63, 0, cv.c("white", 6))
+    cv.hline(0, 63, 1, cv.c("white", 5))
+    cv.hline(2, 61, 4, cv.c("teal", 5))
+    cv.hline(2, 61, 5, cv.c("green", 4))
+    cv.hline(0, 63, 7, cv.c("coolwhite", 4))
+    cv.hline(0, 63, 8, cv.c("steel", 1))
+    # Flanking glowing cyan cryo-stasis pods visible through pressurized viewports (`x=5..17` and `x=46..58`)
+    for wx0, wx1 in ((5, 17), (46, 58)):
+        cv.rect(wx0, 13, wx1, 39, cv.c("steel", 2))
+        cv.rect(wx0 + 2, 15, wx1 - 2, 37, cv.c("teal", 3))
+        cv.rect(wx0 + 4, 17, wx1 - 4, 35, cv.c("teal", 5))
+        cv.hline(wx0 + 2, wx1 - 2, 26, cv.c("white", 5))
+    # Central sterile airlock sliding doors (`x=20..43, y=12..41`)
+    cv.rect(20, 12, 43, 41, cv.c("teal", 1))
+    for y in range(13, 41):
+        for x in range(21, 43):
+            if x in (21, 31, 32, 42) or y == 25:
+                cv.set(x, y, cv.c("white", 6))
+            else:
+                cv.set(x, y, bio_glass_px(cv, x - 21, y - 13))
+    # Full-width grounded lunar apron (`y=41..47`, opaque under hydraulic columns at y=44..47!)
+    cv.rect(0, 41, 63, 44, cv.c("coolwhite", 4))
+    cv.hline(0, 63, 41, cv.c("white", 6))
+    for x in range(64):
+        cv.set(x, 45, cv.c("teal", 4) if (x // 4) % 2 == 0 else cv.c("steel", 2))
+        cv.set(x, 46, cv.c("pavement", 1))
+        cv.set(x, 47, cv.c("kuro", 1))
+    cv.save(parts_dir, "sf_canopy_medbay_4w")
+
+    # 32. sf_arcade_rover_3w (3x2 = 48x32px, arcade_bay, grounded=True — planetary rover maintenance bay)
+    cv = reg("sf_arcade_rover_3w", "행성 탐사 로버 정비·충전 회랑 3w", "arcade_bay", 3, 2, grounded=True)
+    cv.rect(0, 0, 47, 4, cv.c("steel", 2))
+    cv.hline(0, 47, 0, cv.c("white", 6))
+    for x in range(2, 46):
+        cv.set(x, 3, cv.c("orange", 4) if (x // 4) % 2 == 0 else cv.c("steel", 1))
+    cv.rect(5, 5, 42, 25, cv.c("kuro", 2))
+    # 3/4 rover hydraulic lift deck (`윗면` visible at y=19..20!) + orange planetary rover unit & solar array
+    cv.rect(9, 19, 38, 24, cv.c("steel", 3))
+    cv.hline(9, 38, 19, cv.c("white", 5))
+    cv.rect(14, 13, 31, 18, cv.c("orange", 4))
+    cv.hline(15, 30, 13, cv.c("orange", 5))
+    cv.rect(17, 10, 28, 12, cv.c("blue", 4))
+    for wx_r in (15, 22, 29):
+        cv.rect(wx_r, 18, wx_r + 2, 20, cv.c("kuro", 1))
+    for px0 in (0, 43):
+        cv.rect(px0, 5, px0 + 4, 25, cv.c("coolwhite", 4))
+        cv.vline(px0 + 1, 5, 25, cv.c("white", 6))
+    paint_lunar_plinth(cv, 0, 47, 31, seed=163)
+    cv.save(parts_dir, "sf_arcade_rover_3w")
+
+    # 33. sf_portal_rover_3w (3x2 = 48x32px, portal, grounded=True — rover engineering bay blast portal)
+    cv = reg("sf_portal_rover_3w", "탐사 로버 정비동 에어록 출입구 3w", "portal", 3, 2, grounded=True)
+    for y in range(26):
+        for x in range(48):
+            cv.set(x, y, titanium_hull_px(cv, x, y, 173))
+    paint_lunar_plinth(cv, 0, 47, 31, seed=173)
+    cv.rect(3, 1, 44, 7, cv.c("white", 5))
+    cv.frame(3, 1, 44, 7, cv.c("steel", 2))
+    cv.hline(8, 39, 4, cv.c("orange", 4))
+    cv.rect(8, 8, 39, 28, cv.c("steel", 2))
+    for y in range(9, 29):
+        for x in range(10, 38):
+            if x in (23, 24):
+                cv.set(x, y, cv.c("orange", 4))
+            elif 16 <= x <= 31 and 13 <= y <= 20:
+                cv.set(x, y, cv.c("teal", 4 if (x + y) % 4 == 0 else 2))
+            elif y % 4 == 0:
+                cv.set(x, y, cv.c("coolwhite", 4))
+            else:
+                cv.set(x, y, cv.c("steel", 3 if x < 24 else 2))
+    cv.hline(9, 38, 29, cv.c("white", 5))
+    cv.hline(9, 38, 30, cv.c("steel", 3))
+    cv.hline(9, 38, 31, cv.c("steel", 2))
+    cv.save(parts_dir, "sf_portal_rover_3w")
+
+    # 34. sf_portal_commissary_4w (4x3 = 64x48px, grand_portal, grounded=True — crew mess & commissary observation portal)
+    cv = reg("sf_portal_commissary_4w", "승무원 배식·보급 라운지 파노라마 에어록 4w", "grand_portal", 4, 3, grounded=True)
+    for y in range(42):
+        for x in range(64):
+            cv.set(x, y, titanium_hull_px(cv, x, y, 181))
+    paint_lunar_plinth(cv, 0, 63, 47, seed=181)
+    cv.rect(4, 1, 59, 9, cv.c("white", 5))
+    cv.frame(4, 1, 59, 9, cv.c("steel", 2))
+    cv.hline(8, 55, 4, cv.c("orange", 4))
+    cv.hline(14, 49, 6, cv.c("teal", 4))
+    # Warm-lit panoramic mess-hall atrium (`x=10..53, y=10..44`)
+    cv.rect(10, 10, 53, 44, cv.c("steel", 2))
+    for y in range(12, 44):
+        for x in range(12, 52):
+            if x in (12, 24, 39, 51) or y == 25:
+                cv.set(x, y, cv.c("white", 5))
+            elif x < 24 or x > 39:
+                cv.set(x, y, cv.c("yellow", 4 if (x + y) % 5 == 0 else 3) if y > 26 else cv.c("orange", 4))
+            else:
+                cv.set(x, y, cv.c("glass", 5 if (x + y) % 6 == 0 else 3))
+    cv.hline(12, 51, 45, cv.c("white", 5))
+    cv.hline(12, 51, 46, cv.c("steel", 3))
+    cv.hline(12, 51, 47, cv.c("steel", 2))
+    cv.save(parts_dir, "sf_portal_commissary_4w")
+
+    # 35. sf_crown_comms_dish_4w (4x3 = 64x48px, tower_top, pavilion_34, minSideEavePx=12 — deep-space quantum comms crown)
+    cv = reg("sf_crown_comms_dish_4w", "심우주 양자 통신 안테나 관측탑 크라운", "tower_top", 4, 3, projection="pavilion_34", minSideEavePx=12)
+    # Quantum laser-relay spire & dish array at apex (`y=0..11`)
+    cv.vline(31, 0, 11, cv.c("white", 6)); cv.vline(32, 1, 11, cv.c("steel", 3))
+    cv.rect(25, 3, 38, 6, cv.c("coolwhite", 4))
+    cv.hline(26, 37, 4, cv.c("teal", 5))
+    cv.rect(30, 0, 33, 2, cv.c("orange", 5))
+    # Overhanging 3/4 octagonal orbital observatory deck (`x=3..60, y=9..29`, vertical side eaves y=13..29 = 17px >= 12px!)
+    for y in range(9, 30):
+        u = min(1.0, max(0.0, (y - 9) / 4.0))
+        xl = int(round(11 - u * 8))   # -> 3
+        xr = int(round(52 + u * 8))   # -> 60 (w_roof = 58)
+        for x in range(xl, xr + 1):
+            if x in (xl, xr) or y == 29:
+                cv.set(x, y, cv.c("steel", 1))
+            elif y <= 13:
+                cv.set(x, y, cv.c("white", 6 if x < 34 else 4))
+            elif y in (15, 27):
+                cv.set(x, y, cv.c("orange", 4))
+            elif 12 <= x <= 51 and 17 <= y <= 25:
+                cv.set(x, y, cv.c("white", 5) if x % 8 == 0 else cv.c("blue", 4 if y == 19 else 2))
+            else:
+                cv.set(x, y, cv.c("coolwhite", 4 if x < 32 else 2))
+    # Stepped collar (`y=30..33`) + narrower pressurized titanium shaft (`x=11..52, y=34..47`, w_shaft=42, overhang=16px >= 8px!)
+    cv.rect(7, 30, 56, 33, cv.c("steel", 2))
+    for y in range(34, 48):
+        for x in range(11, 53):
+            if x in (11, 52):
+                cv.set(x, y, cv.c("steel", 1))
+            elif y in (45, 46):
+                cv.set(x, y, cv.c("orange", 4) if y == 45 else cv.c("steel", 3))
+            else:
+                cv.set(x, y, titanium_hull_px(cv, x, y, 193))
+    cv.save(parts_dir, "sf_crown_comms_dish_4w")
+
+    # 36. sf_canopy_xenolab_5w (5x3 = 80x48px, canopy_portal, grounded=True — xeno mineral/sample assay lab canopy)
+    cv = reg("sf_canopy_xenolab_5w", "외계 광물·샘플 분석 연구동 방역 캐노피 5w", "canopy_portal", 5, 3, grounded=True)
+    for y in range(44):
+        for x in range(80):
+            cv.set(x, y, titanium_hull_px(cv, x, y, 211))
+    # Bio-hazard yellow/teal & ceramic-white containment canopy fascia (`y=0..8`)
+    cv.rect(0, 0, 79, 8, cv.c("steel", 2))
+    cv.hline(0, 79, 0, cv.c("white", 6))
+    cv.hline(0, 79, 1, cv.c("white", 4))
+    for x in range(3, 77):
+        hz = (x // 4) % 2 == 0
+        cv.set(x, 4, cv.c("teal", 5) if hz else cv.c("yellow", 5))
+        cv.set(x, 5, cv.c("teal", 3) if hz else cv.c("orange", 4))
+    cv.hline(0, 79, 7, cv.c("coolwhite", 4))
+    cv.hline(0, 79, 8, cv.c("steel", 1))
+    # Flanking xeno-crystal isolation chambers (`x=7..21` and `x=58..72, y=13..39`)
+    for wx0, wx1, rmp in ((7, 21, "pink"), (58, 72, "teal")):
+        cv.rect(wx0, 13, wx1, 39, cv.c("steel", 2))
+        cv.rect(wx0 + 2, 15, wx1 - 2, 37, cv.c("navy", 2))
+        cv.rect(wx0 + 5, 20, wx1 - 5, 32, cv.c(rmp, 5))
+        cv.hline(wx0 + 3, wx1 - 3, 33, cv.c("white", 5))
+    # Central cleanroom airlock entrance (`x=25..54, y=12..41`)
+    cv.rect(25, 12, 54, 41, cv.c("teal", 1))
+    for y in range(13, 41):
+        for x in range(27, 53):
+            if x in (27, 39, 40, 52) or y == 25:
+                cv.set(x, y, cv.c("white", 6))
+            else:
+                cv.set(x, y, bio_glass_px(cv, x - 27, y - 13))
+    # Grounded lunar decontamination apron (`y=41..47`, opaque under hydraulic columns at y=44..47!)
+    cv.rect(0, 41, 79, 44, cv.c("coolwhite", 3))
+    cv.hline(0, 79, 41, cv.c("white", 6))
+    for x in range(80):
+        cv.set(x, 45, cv.c("yellow", 4) if (x // 4) % 2 == 0 else cv.c("steel", 2))
+        cv.set(x, 46, cv.c("pavement", 1))
+        cv.set(x, 47, cv.c("kuro", 1))
+    cv.save(parts_dir, "sf_canopy_xenolab_5w")
+
+    # 37. sf_portal_cargo_4w (4x3 = 64x48px, grand_portal, grounded=True — pressurized cargo airlock depot gate)
+    cv = reg("sf_portal_cargo_4w", "가압 화물 에어록 물류 도킹 게이트 4w", "grand_portal", 4, 3, grounded=True)
+    for y in range(42):
+        for x in range(64):
+            cv.set(x, y, titanium_hull_px(cv, x, y, 227))
+    paint_lunar_plinth(cv, 0, 63, 47, seed=227)
+    # Heavy industrial cargo airlock header (`y=1..10`) with built-in orange/teal cargo emblem plaque
+    cv.rect(3, 1, 60, 10, cv.c("steel", 2))
+    cv.hline(3, 60, 1, cv.c("white", 6))
+    for x in range(5, 59):
+        cv.set(x, 8, cv.c("orange", 4) if (x // 4) % 2 == 0 else cv.c("steel", 1))
+    cv.rect(18, 3, 45, 7, cv.c("navy", 1))
+    cv.frame(18, 3, 45, 7, cv.c("orange", 4))
+    cv.hline(24, 39, 5, cv.c("teal", 5))
+    # Wide ribbed cargo blast doors (`x=10..53, y=11..44`)
+    cv.rect(10, 11, 53, 44, cv.c("steel", 1))
+    for y in range(13, 44):
+        for x in range(12, 52):
+            if x in (31, 32):
+                cv.set(x, y, cv.c("teal", 5) if 22 <= y <= 32 else cv.c("orange", 4))
+            elif y % 5 == 0:
+                cv.set(x, y, cv.c("white", 4))
+            else:
+                cv.set(x, y, cv.c("steel", 3 if x < 32 else 2))
+    cv.hline(12, 51, 45, cv.c("white", 5))
+    cv.hline(12, 51, 46, cv.c("steel", 3))
+    cv.hline(12, 51, 47, cv.c("steel", 2))
+    cv.save(parts_dir, "sf_portal_cargo_4w")
+
+    # 38. sf_sign_medbay_2w (2x1 = 32x16px, prop_addon — cryo-medbay emerald cross & pulse signboard, Geneva-safe!)
+    cv = reg("sf_sign_medbay_2w", "동면 메드베이 청록 십자 픽토그램 현판 2w", "prop_addon", 2, 1)
+    cv.rect(1, 2, 30, 13, cv.c("steel", 1))
+    cv.frame(2, 3, 29, 12, cv.c("white", 5))
+    cv.rect(3, 4, 28, 11, cv.c("navy", 1))
+    # Emerald-cyan medbay cross (x=7..13, y=5..10 — NEVER red on white!) + cyan orbital telemetry bars
+    cv.rect(9, 5, 11, 10, cv.c("green", 5))
+    cv.rect(7, 7, 13, 8, cv.c("teal", 5))
+    cv.hline(16, 25, 6, cv.c("teal", 5))
+    cv.hline(16, 22, 9, cv.c("orange", 4))
+    cv.save(parts_dir, "sf_sign_medbay_2w")
+
     return defs
 
 
@@ -999,6 +1223,208 @@ def build_compounds() -> list[dict[str, Any]]:
                 {"part": "sf_wall_truss_2w", "x": 11, "y": 8},
             ],
         },
+        # 6. Cryo & Regeneration Medbay Clinic (`canopy_annex`, M 8x7 = 56)
+        {
+            "id": "sf-bgen-cryo-medbay-clinic",
+            "name": "동면·재생 의료 메드베이 동",
+            "topology": "canopy_annex",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 3, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 3, "w": 2, "h": 1},
+            "labels": {
+                "ko": "동면 메드베이",
+                "en": "CRYO MEDBAY",
+                "ja": "冷凍医療棟",
+                "zh": "冬眠医疗舱",
+            },
+            "description": "청록 극저온 동면 캡슐실과 무균 가압 에어록 캐노피, 유압 도킹 기둥을 갖춘 우주 식민지 응급 메드베이 동.",
+            "tags": ["sf-station", "medbay", "cryo", "clinic", "canopy"],
+            "passableCells": [[0, 6], [1, 6], [6, 6], [7, 6]],
+            "stamps": [
+                # Main Pressurized Medbay Hull (x=0..7, y=0..5)
+                deck_macro(0, 1, 8, 2),
+                deck_macro(2, 0, 4, 2),
+                hull_wall(0, 3, 8),
+                base_wall(0, 4, 8),
+                # Projecting South 4w Cryo-Medbay Canopy (x=2..5, y=2..6) + Unbroken Hydraulic Columns (`C5` PASS!)
+                deck_macro(2, 2, 4, 2),
+                {"part": "sf_canopy_medbay_4w", "x": 2, "y": 4},
+                {"part": "sf_col_hydraulic_3h", "x": 2, "y": 4},
+                {"part": "sf_col_hydraulic_3h", "x": 5, "y": 4},
+                {"part": "sf_sign_medbay_2w", "x": 3, "y": 3},
+            ],
+        },
+        # 7. Planetary Rover Engineering Bay (`arcade_hall`, M 9x7 = 63)
+        {
+            "id": "sf-bgen-rover-engineering-bay",
+            "name": "행성 탐사 로버 정비 베이",
+            "topology": "arcade_hall",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 4, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 4, "w": 3, "h": 1},
+            "labels": {
+                "ko": "로버 정비베이",
+                "en": "ROVER BAY",
+                "ja": "探査車整備棟",
+                "zh": "探测车整备舱",
+            },
+            "description": "1층 개방형 유압 리프트 로버 정비·충전 베이와 중앙 에어록 도어 위로 로봇 관제 데크를 적층한 탐사 엔지니어링 동.",
+            "tags": ["sf-station", "rover", "engineering", "garage", "arcade"],
+            "passableCells": [[1, 6], [7, 6]],
+            "stamps": [
+                # Stepped 2F Robotics Control Deck (x=2..6, y=0..1) over Engineering Hull (x=0..8, y=1..4)
+                deck_macro(0, 1, 9, 2),
+                deck_macro(2, 0, 5, 2),
+                hull_wall(0, 3, 9),
+                # 1F Open Planetary Rover Service Bays + Central Blast Portal (y=5..6)
+                {"part": "sf_arcade_rover_3w", "x": 0, "y": 5},
+                {"part": "sf_portal_rover_3w", "x": 3, "y": 5},
+                {"part": "sf_arcade_rover_3w", "x": 6, "y": 5},
+                {"part": "sf_sign_orbital_3w", "x": 3, "y": 4},
+            ],
+        },
+        # 8. Crew Mess & Commissary Lounge (`cruciform_portico`, M 8x7 = 56)
+        {
+            "id": "sf-bgen-crew-mess-commissary",
+            "name": "승무원 배식·보급 라운지",
+            "topology": "cruciform_portico",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 3, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 3, "w": 2, "h": 1},
+            "labels": {
+                "ko": "승무원 배식소",
+                "en": "CREW MESS",
+                "ja": "乗員食堂棟",
+                "zh": "乘员配给餐厅",
+            },
+            "description": "수경 채소 배양 갤러리와 따뜻한 조명의 남향 파노라마 식당 에어록 포티코를 결합한 승무원 배식·휴게 라운지.",
+            "tags": ["sf-station", "mess-hall", "commissary", "lounge", "portico"],
+            "passableCells": [[0, 6], [1, 6], [6, 6], [7, 6]],
+            "stamps": [
+                # Flanking Hydroponic Galley & Crew Quarters Wings (x=0..7, y=1..5)
+                deck_macro(0, 1, 8, 2),
+                bio_wall(0, 3, 8),
+                base_wall(0, 4, 8),
+                # Central Observation Deck & Projecting South Commissary Portico (x=2..5, y=0..6)
+                deck_macro(2, 0, 4, 2),
+                deck_macro(2, 2, 4, 2),
+                {"part": "sf_portal_commissary_4w", "x": 2, "y": 4},
+                {"part": "sf_sign_bio_2w", "x": 3, "y": 3},
+            ],
+        },
+        # 9. Deep-Space Quantum Comms Relay Observatory (`asymmetric_tower_l`, L 10x8 = 80)
+        {
+            "id": "sf-bgen-comms-relay-observatory",
+            "name": "심우주 양자 통신 관측소",
+            "topology": "asymmetric_tower_l",
+            "tier": "large",
+            "w": 10,
+            "h": 8,
+            "door": {"dx": 2, "dy": 7, "w": 2, "h": 1},
+            "signSlot": {"dx": 1, "dy": 4, "w": 3, "h": 1},
+            "labels": {
+                "ko": "양자 통신관측소",
+                "en": "COMMS RELAY",
+                "ja": "量子通信観測所",
+                "zh": "深空量子观测站",
+            },
+            "description": "좌측 양자 레이저 안테나 관측탑과 대형 팔각 에어록, 우측 태양광 방열 연산 모듈이 ㄱ자 비대칭을 이루는 심우주 통신소.",
+            "tags": ["sf-station", "comms", "observatory", "relay", "antenna"],
+            "passableCells": [[5, 7], [6, 7], [7, 7], [8, 7], [9, 7]],
+            "stamps": [
+                # Receding East Solar-Radiator Telemetry Wing (x=4..9, y=2..6)
+                deck_macro(4, 2, 6, 2),
+                hull_wall(4, 4, 6, left="sf_wall_hull_mB"),
+                base_wall(4, 5, 6, left="sf_wall_base_mB"),
+                # Forward-Projecting West Quantum Comms Tower (x=0..4, y=0..7)
+                deck_macro(0, 2, 5, 2),
+                {"part": "sf_crown_comms_dish_4w", "x": 0, "y": 0},
+                hull_wall(0, 4, 5),
+                {"part": "sf_portal_airlock_5w", "x": 0, "y": 5},
+                {"part": "sf_sign_orbital_3w", "x": 1, "y": 4},
+            ],
+        },
+        # 10. Xeno-Mineral & Sample Assay Lab (`canopy_annex`, M 9x7 = 63)
+        {
+            "id": "sf-bgen-xeno-assay-lab",
+            "name": "외계 광물·샘플 분석 연구동",
+            "topology": "canopy_annex",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 3, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 3, "w": 3, "h": 1},
+            "labels": {
+                "ko": "외계샘플 연구동",
+                "en": "XENO ASSAY LAB",
+                "ja": "異星鉱物分析棟",
+                "zh": "异星样本分析室",
+            },
+            "description": "채취된 외계 광물과 유기 샘플을 무균 방역 캐노피 에어록을 통해 반입·분광 분석하는 행성 탐사 연구 모듈.",
+            "tags": ["sf-station", "laboratory", "xeno", "assay", "canopy"],
+            "passableCells": [[0, 6], [1, 6], [7, 6], [8, 6]],
+            "stamps": [
+                # Main Cleanroom Assay Module (x=0..8, y=0..5)
+                deck_macro(0, 1, 9, 2),
+                deck_macro(2, 0, 5, 2),
+                bio_wall(0, 3, 9),
+                base_wall(0, 4, 9),
+                # Projecting South 5w Xeno-Containment Canopy (x=2..6, y=2..6) + Unbroken Hydraulic Columns (`C5` PASS!)
+                deck_macro(2, 2, 5, 2),
+                {"part": "sf_canopy_xenolab_5w", "x": 2, "y": 4},
+                {"part": "sf_col_hydraulic_3h", "x": 2, "y": 4},
+                {"part": "sf_col_hydraulic_3h", "x": 6, "y": 4},
+                {"part": "sf_sign_orbital_3w", "x": 3, "y": 3},
+            ],
+        },
+        # 11. Pressurized Cargo Airlock Depot (`courtyard_u`, L 10x8 = 80)
+        {
+            "id": "sf-bgen-cargo-airlock-depot",
+            "name": "가압 화물 에어록 물류창고",
+            "topology": "courtyard_u",
+            "tier": "large",
+            "w": 10,
+            "h": 8,
+            "door": {"dx": 4, "dy": 4, "w": 2, "h": 1},
+            "signSlot": {"dx": 4, "dy": 2, "w": 2, "h": 1},
+            "labels": {
+                "ko": "화물 에어록창고",
+                "en": "CARGO DEPOT",
+                "ja": "加圧貨物倉庫",
+                "zh": "加压货运气闸仓",
+            },
+            "description": "행성 보급 컨테이너를 하역하는 남향 도킹 중정을 ㄷ자 가압 티타늄 보관 모듈과 대형 화물 에어록이 감싸는 물류창고.",
+            "tags": ["sf-station", "cargo", "depot", "airlock", "courtyard"],
+            "passableCells": [
+                [3, 5], [4, 5], [5, 5], [6, 5],
+                [3, 6], [4, 6], [5, 6], [6, 6],
+                [3, 7], [4, 7], [5, 7], [6, 7],
+            ],
+            "stamps": [
+                # Continuous U-shaped Titanium Hull Roof Deck (North x=0..9 y=0..1 + West x=0..2 y=0..3 + East x=7..9 y=0..3)
+                deck_macro(0, 0, 10, 2),
+                deck_macro(0, 0, 3, 4),
+                deck_macro(7, 0, 3, 4),
+                {"part": "sf_deck_n", "x": 2, "y": 0},
+                {"part": "sf_deck_n", "x": 7, "y": 0},
+                {"part": "sf_deck_c", "x": 2, "y": 1},
+                {"part": "sf_deck_c", "x": 7, "y": 1},
+                # North Cargo Bay Blast Airlock (x=3..6, y=2..4)
+                base_wall(3, 3, 4, left="sf_wall_base_mA", right="sf_wall_base_mA"),
+                {"part": "sf_portal_cargo_4w", "x": 3, "y": 2},
+                # West & East Pressurized Storage Wings (x=0..2 and x=7..9, y=4..7)
+                hull_wall(0, 4, 3),
+                base_wall(0, 6, 3),
+                hull_wall(7, 4, 3),
+                base_wall(7, 6, 3),
+            ],
+        },
     ]
 
 
@@ -1008,8 +1434,8 @@ def main() -> None:
     compounds = build_compounds()
     doc = {
         "kitId": "sf-station-bgen-v1",
-        "title": "SF 우주정거장(sf_station) 조립형 중·대형(L·XL) 건축 키트 v1",
-        "summary": "궤도 사령부·감압 거주모듈·수경 바이오돔·셔틀 격납고·핵융합 코어 플랫폼 5종 조립 키트",
+        "title": "SF 우주정거장(sf_station) 조립형 중·대형(M·L·XL) 건축 키트 v1",
+        "summary": "궤도 사령부·감압 거주모듈·수경 바이오돔·셔틀 격납고·핵융합 코어 플랫폼 및 식민지 생활·연구·물류 시설 11종 조립 키트",
         "model": "gemini-4-carbon (thought_level: medium)",
         "license": "CC0",
         "palette": "../../../harness/building-gen/palettes/fable-city.json",

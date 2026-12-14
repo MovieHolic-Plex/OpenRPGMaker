@@ -1,0 +1,3496 @@
+{
+ "schema": "oprn-object-gate-owner-waiver/1",
+ "id": "owner-murim-wuxia-mu06-anim-2026-12-14",
+ "owner": "구워도 되고 앞으로는 전부 오너 면제다 (2026-11-12 상시 면제 · 남은거 다 해 2026-12-14)",
+ "decidedAt": "2026-12-14",
+ "recordedBy": "Antigravity (owner standing waiver 2026-11-12; murim_wuxia/mu06 mechanical & VQA PASS + 4-frame tailTile animations)",
+ "contexts": [
+  "bundle",
+  "shared"
+ ],
+ "items": [
+  {
+   "pixelSha256": "0026c8f406f03660863ab126660681b62cb1b1e358591e019a2230ef98e6d5fd",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-inn-lantern-post",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "238091944050520e",
+     "3462d95e9fade874",
+     "6661f360144b55d4",
+     "a8613e10f61c0fc1",
+     "d8d9a14a33f2fd00",
+     "e3bc0dfdbce6c7aa"
+    ],
+    "24": [
+     "0e9f968f809c80ea",
+     "1c5907ce001629a8",
+     "354a901592def837",
+     "50bd9c1cc30407e5",
+     "602d9272905ad6a9",
+     "7023c25775d58029",
+     "915b0a1d8732b1c2",
+     "a58f6d854d9199e3",
+     "cde906475e84ff4a",
+     "efd56870858d4336",
+     "fb179074a4892549"
+    ],
+    "32": [
+     "1726b25484f6b087",
+     "2fbce6e428649ae8",
+     "9560fa0389d7d3db",
+     "f2303c773a96822d"
+    ],
+    "48": [
+     "dd9a8f5a1cb20992",
+     "e58a1808247c3351",
+     "e96ee9f9626224a7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7b19477238c418b2fd1ee159a780356a067105f5a71b7daa8c934b94a1c71208",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-sect-banner-pole",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "11a807b708082616",
+     "267a8ffbbdc5085c",
+     "285c2a8960a4281c",
+     "518d7418642c2d2d",
+     "59d86c9e81a41899",
+     "b0f65522f44d1100",
+     "c5011947a0821bdc",
+     "fc9954df941a08f3"
+    ],
+    "24": [
+     "20d6bec6c98f784e",
+     "22904e313ccadd79",
+     "35fbcd8423a2be9e",
+     "4502a2457e62752d",
+     "469780fce21d86cf",
+     "49c67ff8bb3612ae",
+     "5142c1e38df82268",
+     "5472eaf640f2c268",
+     "574b7ffbf43d2749",
+     "649c440d88a4a063",
+     "7559001a972b9d13",
+     "7d3ca104813fcd0b",
+     "83a5bf18f2cf562f",
+     "86ae456234878eeb",
+     "8ac0d921142acdfe",
+     "930f5cf5f2cfc784",
+     "94be96b0901f0db1",
+     "94fd58218f3c0828",
+     "9693d710eed777c9",
+     "9d90a8348fb67075",
+     "b5976727cf726934",
+     "c386e6caa1783ffa",
+     "d3e6212e3c402b85",
+     "d7bbeb5d42ad9a42",
+     "dbd0a1f958dfc75c",
+     "ee57d5b77947dcc4",
+     "fc466ab58c49bb80",
+     "fd1a9cf186e2c2e3",
+     "fdef3164e4c3775c",
+     "ff2122f1ab2107dc",
+     "ff4062835ec729df"
+    ],
+    "32": [
+     "2c902e99e468d980",
+     "965a43ece62942c9"
+    ],
+    "48": [
+     "0eba26c2afaab858",
+     "366916a27c874653",
+     "878ade4284cd1d8a",
+     "8ec2db0180f2dc42",
+     "a7645a6bd14330da",
+     "a900c648a0bea466",
+     "b5cb43a72ae11630",
+     "b90b7e4f88a09ac9",
+     "c851c862d62a16d2",
+     "d17a311b25d216bd",
+     "d4a5de4fb852af5c",
+     "fa8fe82e1f3b90b5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "959f2dcc94cb6bc09d48cdcd6362d675547a0044d883009cd679d3adcbf11ec0",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-winejar-crate-stack",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0a363c4d438301c4",
+     "5d3a0bb8b1508051",
+     "8246953c85bb4dfd",
+     "ce6959ff995127b5"
+    ],
+    "24": [
+     "08fdddf34ec47169",
+     "3c50366211816b02",
+     "504cbf8490343ca3",
+     "5239e172b94c3626",
+     "629ec68fa6dff940",
+     "6a6ad74716c8850d",
+     "70c3c11adb516ebd",
+     "73e510776646b441",
+     "7603a868a24c41ad",
+     "7d5589c11ccea620",
+     "7fca55ca71f313c1",
+     "a73818a8245ed144",
+     "aa2cc5340846aab8",
+     "acd7edb73caed678",
+     "b55ee2b31c1ffd39",
+     "b6285979e5252cc9",
+     "b96bd9c8b1489972",
+     "b9702917e5084780",
+     "bab6052c3c0c2ea9",
+     "bbbe6916b1395eaf",
+     "c99dc3e4b555be2e",
+     "cca712204d5f1e87",
+     "de47698e9ae98f1f",
+     "f1642dfe5bfc407e"
+    ],
+    "32": [
+     "5fd8c7ed03b43616"
+    ],
+    "48": [
+     "08abf72de25fbf51",
+     "229df07ab38cd2c3",
+     "27183ca82e14648b",
+     "4b08723d4323db06",
+     "7fa53d23d100dca6",
+     "e7753dbce54d702f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3f94d6f38634b915b566dfe2ef8ad6053879addf5cda8109c2a4e5062c6819a7",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-teahouse-plum-planter",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "072a7cfdde5257ed",
+     "8e28e100157f4de3",
+     "9e517f2c7ef7a38f",
+     "ee1f958f4faf9b55"
+    ],
+    "24": [
+     "1cd04be5f830ada4",
+     "20fe1b39b103c838",
+     "25828fe7efaa7ac5",
+     "2deb3e87af5586f6",
+     "37dd513530de6bd5",
+     "3c1bcdcd679299e8",
+     "447df31de956df1b",
+     "545d9629f92c1245",
+     "5c5ace281c76cf14",
+     "6e3864704fec748b",
+     "95d3db61b5f56029",
+     "a69d7fa10dc293f9",
+     "b4169c8fd510c0ca",
+     "b8c35b0bdc3e392a",
+     "bbb3b73a4247c519",
+     "c2c4e5ad5d6c9990",
+     "c54f523f8cef491f",
+     "ca4a47a4eca9421c",
+     "d67eb1df56846f89",
+     "dabb073255c61f42",
+     "dc0c3c3742b2bd8e",
+     "f64a69f551a304af",
+     "f64dd42398eb8ac2",
+     "f8ea28d42cf3dbaf"
+    ],
+    "32": [
+     "7f2797aebe3c1ba9"
+    ],
+    "48": [
+     "08bc778b1e2dec88",
+     "77538a1ebe49e166",
+     "79788d1c27762af1",
+     "955aee1c0d7d7aab",
+     "d918e784a3f4c82c",
+     "ebfe61c216bc0d6e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d15df3e8463c396b1b91644c1bf2f17ae0413f132b81c73f41ff9719ebb777b7",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-sword-forge-hearth",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "10399085dd7a3023",
+     "1ba7c8ede1018a2e",
+     "214ecb152867a406",
+     "44737787ddcc1702",
+     "78a5e2bf1f190273",
+     "8f2e15824fe73bcc",
+     "e9cff7b08206ae6e",
+     "f80d36562e12180c"
+    ],
+    "24": [
+     "2c43712397ff30e0",
+     "70181c21aaea57aa",
+     "73e880b69d6412f4",
+     "e6900a6ea0d30b3e"
+    ],
+    "32": [
+     "017a3abda71cdcce",
+     "0263003d1068a8b8",
+     "31adc312322cdbf1",
+     "3f3144b074cf6458",
+     "43fc7c682782e54d",
+     "45fd0c9947ed3fbc",
+     "478a3b7a942b2250",
+     "495456089bcdbf11",
+     "49df384c74ad4564",
+     "5c935af15ad355e2",
+     "697e8ab2dc0da035",
+     "854b89f097efe36f",
+     "864011bb8fbde24e",
+     "8f00ed66a46208bb",
+     "95bdf8358c9c0f0e",
+     "9e5ff8c153dced91",
+     "a949df3750d42692",
+     "b37965c13f04f04e",
+     "bcf53805a5a04c0d",
+     "be678217ca4655df",
+     "df9c81bca74bee3d",
+     "ecad617555fbce70",
+     "efd0fbf09b11ae3c"
+    ],
+    "48": [
+     "f6ad5c72fab98872"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c308e687ea324ce59842f7bda9d092510a0f4f5176c65607dabdf8c458b7ca33",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-bamboo-dimsum-fire-cart",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "17e4152bce946356",
+     "45632df3db42d4d1",
+     "5de42cd8289fe280",
+     "5fe06010334e5abc",
+     "9aac048838f70f60",
+     "b2f73f24cc54ba77"
+    ],
+    "24": [
+     "3c7544df4756f64f",
+     "655e7d57a2d59dbc",
+     "93711ff6809cec0c",
+     "9b50e04a67330c1d",
+     "a6a669da617101f9",
+     "b304480b4aa79372",
+     "bceea4d35d3b2992",
+     "bcf3749aa5d3ddae"
+    ],
+    "32": [
+     "8079eac1dd7299f7",
+     "906c0595ac61d091",
+     "d29783e9c00a8b44",
+     "f22c6721edda1ea5",
+     "f2a34f37bdc50019",
+     "f493eb3d19639cb5"
+    ],
+    "48": [
+     "6398ca0513fbdc05",
+     "d56ed76fa8eca950"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "11084425f5d66da43a55041b11b652c0e8ce57d5e0bd492796503dbc05c6e051",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-canal-sampan-boat",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "147174349d0ea9dc",
+     "242ebd9e34e4b3b4",
+     "3b7e42ac42f58d97",
+     "71cfe1a7f89b2aba",
+     "749d91397e69a5d9",
+     "753b1ed47cfba808",
+     "be6b020601e95c8e",
+     "bf469390260e8902"
+    ],
+    "24": [
+     "0d331a9acc321787",
+     "141d0768e0db3b91",
+     "1fb42de147949694",
+     "2f89e42540e199a9",
+     "33bfe1d8a5bb71b0",
+     "3f9c576babed9c7b",
+     "463b342ac50f0240",
+     "4a8cf00d3e4b8d4f",
+     "4cbb24caa2fd5fb3",
+     "52683b9812ba1f36",
+     "5a98cf2637e37f63",
+     "5b62497940824b9c",
+     "5bb9e5ce6ae47a3e",
+     "69c8f535fb09d106",
+     "6a5e3e2b0a5ccf1b",
+     "7d2c0f72dcacb452",
+     "7f5c3b7c93265694",
+     "801c6ee931c8bc70",
+     "93ab0ef352d2e5d5",
+     "a0172d199f6336e6",
+     "a01f2fcfd3e338b7",
+     "a8836cd7f6773c57",
+     "b27ce444d9299d8f",
+     "b67a99dea348251d",
+     "e551593d701e99a3",
+     "e5977c21941dd36b",
+     "e692dd202c5dfc7d",
+     "e82bf0bc45db35a8",
+     "eeac3791e46c1b74",
+     "fb9e7c6eff7860f1",
+     "fd8bf3bb19ee7842",
+     "fe81e5bce2b8c116"
+    ],
+    "32": [
+     "04272dfc0e5ed4f5",
+     "53cdd5601c381f0a"
+    ],
+    "48": [
+     "0fc160ba86c8ea0e",
+     "30376b797688ca84",
+     "38f4af912306d7b3",
+     "393679fa52cad011",
+     "4daa998498c63118",
+     "686350826b5b1bc0",
+     "78ecf48bb2847708",
+     "8e7436f8a38eefc8",
+     "a0270256a2c5762c",
+     "ac12b2f41213b907",
+     "d8db65946366385b",
+     "db5554868d2b7385"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2840289a0148f6c80aaf033947738ffff925fc721b6dbfd5201a682362619b69",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-dragon-water-basin",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "6bd3115df6a3e130",
+     "8da37b2e3cd5ea59",
+     "93ad6647a31a7281",
+     "b99f785f6681c479",
+     "e120f7d50d8d8a3e",
+     "f8029c173a50de1b"
+    ],
+    "24": [
+     "07591bed7f8d244d",
+     "367d1f4536a837ba",
+     "36efffff7faf0caf",
+     "4a43b7807c1d959b",
+     "730f38717db00851",
+     "8840642b79afaf6d",
+     "98f2fb839fb6197b"
+    ],
+    "32": [
+     "377fdfd58b4f662e",
+     "41bca016a68a9e80",
+     "be0db5163189aed5",
+     "cba83d2e9b8327d0",
+     "dad049e33a5ac267",
+     "f5b69666cb429682"
+    ],
+    "48": [
+     "61d0977ee96bb50d",
+     "777f0d96c8a78f7e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "908f5f092d41dc1f91cb67181fa6e964b969c714b15e153abf508c3c506727f2",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-inn-calligraphy-banner",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "244684615dd6799e",
+     "2c5e36f5c9300c4d",
+     "3aa1a0b8a550bd4f",
+     "f48cb78ce2d961b1",
+     "fad23f374308767d",
+     "fe3aacdd9767b68f"
+    ],
+    "24": [
+     "2dc64efc991921e0",
+     "30bc986defa327ed",
+     "5f10cb06fc604e52",
+     "6bfc19aaecf124a6",
+     "c30948766e91b6d1",
+     "d5cec22f3e90d728",
+     "e723836137453638",
+     "f30277e5805cad93",
+     "f541739cf2912f65",
+     "f5f04ac23e389e54",
+     "fb1fdf210709acef",
+     "fe605a8c2aa0a184"
+    ],
+    "32": [
+     "0e8ea27a04f9eb7f",
+     "5c64efe60ca87c7c",
+     "5e385f7436737488",
+     "93117e6e49f35f2d"
+    ],
+    "48": [
+     "70de5e6980f13bbc",
+     "7524686c807a9609",
+     "bb74d26b6066cdc4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "df2d08d848ed8a56328725d91188ce74265394533f61cbc7f7457fdcd52ea070",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-martial-gong-rack",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1c28c6252cf92f41",
+     "3958e7f10e1c07f5",
+     "5dcf4de927dd4e30",
+     "5e70572423a097fd",
+     "7f3012f48eb98efa",
+     "b5d643e02a6eb4b4",
+     "bbdfd9c90a6ce0e4",
+     "c85b6dcb865b1379",
+     "ebfc349f6b7e593d"
+    ],
+    "24": [
+     "38ec96ea9848a2a5",
+     "770838ccd01483d2",
+     "c8761f2fed79b868",
+     "e6c31870bdbd77e1"
+    ],
+    "32": [
+     "0497689a5e18e52a",
+     "282013ab4ac89db4",
+     "2b9173d7b9f589e3",
+     "2ccb9a69660e8113",
+     "5dee0ea71fd83ed7",
+     "6823fe2fee07c83d",
+     "6d44f7f38e411081",
+     "72d13890ac979778",
+     "88c50a42ee9c4a20",
+     "8f82c2f026361235",
+     "91c2e4eb2787490b",
+     "a17292400a83e878",
+     "a30c464e82d9d86d",
+     "a8e606618a12a564",
+     "ac173791eb9f1a1e",
+     "b0752b2c6e441fa1",
+     "b672f120101cf9c9",
+     "c05a6c680e6ee6d5",
+     "c136609ec99b2f7c",
+     "e9dc7c793e47ef03",
+     "eef9fcd1fdb472c1",
+     "ef9448a81ef92725",
+     "f511989346f5ed82",
+     "fd068fdeb8d0319e"
+    ],
+    "48": [
+     "73f97e5419eacca4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f75f01da4c382e40c467276d44877421a13f3a1dd0e1dd000db90515b2ee7b76",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-herbalist-drying-cabinet",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0f79a0af4af496bc",
+     "2cb933a9965e3d88",
+     "517a06e4d57ffd05",
+     "a5d6c8c7f3d0c938",
+     "b3d2f7a0658d71ab",
+     "b6abf945482e06fa",
+     "d7bb9af8522cac69",
+     "f0dc1c559774b8b4"
+    ],
+    "24": [
+     "000f50701864b62d",
+     "758a8a84e8cc76ee",
+     "b1a49a85c2f50780",
+     "c84e6aba7db6374d"
+    ],
+    "32": [
+     "07839da2f4f8f388",
+     "0a0e84e5cfee0b24",
+     "1e7fb88210d78bce",
+     "2566b767363eba82",
+     "2a8ac8b3c1dec794",
+     "2f2e0441a06517d9",
+     "422e042c89b1c1c0",
+     "42305ca04311da99",
+     "444f349d241dfb7d",
+     "51c8cf6770161b7d",
+     "5fc41185657369f2",
+     "76a5a8dd7aa5eeb6",
+     "7c406ca531739966",
+     "934f805c05a9cd30",
+     "953840653eac08f8",
+     "9b65210d5079fadb",
+     "bd8d1942a6cb2885",
+     "c3da9d369872ebe7",
+     "d0329b5de1db8d0c",
+     "e50d6d8c04f99917",
+     "eae0870df7b50d22",
+     "eecfadffdb2911c1",
+     "fb3d66970b1cff99"
+    ],
+    "48": [
+     "bb4a6fc2ae66c802"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "aea506576cc7075b5243f9478179f8b1598ed8f94ed7aff3d9f0229fccecf38e",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-courtyard-lotus-rainjar",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1b9023434d631065",
+     "d969b909bdf70cc5",
+     "e2735901c4ba28a3",
+     "f2dbd4d1bc870353"
+    ],
+    "24": [
+     "0e1b038c42f3d904",
+     "16898f256480c58e",
+     "207c2c980a796435",
+     "2d660bf0348189c3",
+     "2e5a611eb30d82e0",
+     "44ec62f0605e7c56",
+     "4a7e5021c06cc3ec",
+     "824ab3cceab3bd8d",
+     "831303f725f52d87",
+     "888bc949e5961fdd",
+     "88b60a4c2e068de3",
+     "9e4f9f515981dcbc",
+     "9e87fd899a28b2ef",
+     "acd3dc2c5c6a172c",
+     "dd202370a30fadf8",
+     "eabf22a0372e3f89",
+     "ff4870ab9123ff68",
+     "ff90da61048c8679"
+    ],
+    "32": [
+     "01d36d50295adbff"
+    ],
+    "48": [
+     "02070a423f58f3f0",
+     "19b11c5932d25e65",
+     "2a94ced77f0867bd",
+     "4dd8edc72c3b1fce",
+     "7c4f9fbe237d9166",
+     "7ca48797ad5272e9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "12305fecd842362f89d4e5e7d219c4e13fcb42d704a9cb6b97c983f846a4b8bd",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-bronze-incense-censer",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1aeb328e939a5d6b",
+     "4758164251a3b748",
+     "c2461a432bf7ffa8",
+     "f0d838fb3fc87957"
+    ],
+    "24": [
+     "082a551dc9039995",
+     "08549b0516fe4d75",
+     "21a95c389e13462d",
+     "296495ed9b8d96f1",
+     "2cd5c7db34265ba2",
+     "2f6a89681a22760f",
+     "326f6c035e624df6",
+     "334d929bc3f37e76",
+     "5166f658d65e4b32",
+     "547029bfcb37cfa7",
+     "57b9a42c79920550",
+     "6783b6a20786d64d",
+     "690391430eaaf3b4",
+     "820348be4ecc5077",
+     "8b86b1b19b4b141d",
+     "98d2a76979dbdbb8",
+     "98dafa8e0e2a5391",
+     "c097a6435cffca9b",
+     "d8c17be2beffbd91",
+     "f41be72b7e7827b8",
+     "fa015022f4212924",
+     "fd304b7bb0a1dc18"
+    ],
+    "32": [
+     "78aa0e49d707d3a8"
+    ],
+    "48": [
+     "89d4141976be794e",
+     "96b9381e94a31c86",
+     "cdafdd0000fd2c2a",
+     "ce6aa7532b4fcab5",
+     "efbd1b1041522756",
+     "f8daf7777e0ab73f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "cfb45b11ac335166e5e02055f77c40e354afa957fe2ea1ec0d99df0ef64e9056",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-decal-plum-puddle",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "07377df1930c01dc",
+     "2d3914973d41352e",
+     "99cfba999d2d6ea9",
+     "ef7d8c7245ffd07a"
+    ],
+    "24": [
+     "121b63d20d4d5833",
+     "1b4406b345cc611e",
+     "1c51c1b97271e1a8",
+     "267627862cad217b",
+     "4260c76c090fde85",
+     "60f5a4cb1486f08d",
+     "68081b5920cd60d5",
+     "86cfcb88c3672d41",
+     "8c590d18015cee05",
+     "97af00c092fcb362",
+     "98a946fecd9c3ea7",
+     "bd5b4c203e2e38c8",
+     "c05d4fce1c85a879",
+     "c09dc2fdb0e60812",
+     "c4e65f54c6a49916",
+     "d0db6f99165a1288",
+     "d5eb30ff9928bf4e",
+     "df8475e850a22f64",
+     "e1825ca493617c5e",
+     "f2c7888e12826b01",
+     "f7191682ee17f11d",
+     "f87b610da5de5e6b"
+    ],
+    "32": [
+     "c699d171c3dde537"
+    ],
+    "48": [
+     "19f2f0cdd10acfef",
+     "40f62aa534bf2ff0",
+     "52ef32cd9e4d8693",
+     "759f190e3fa640d8",
+     "c90e14e93318c06f",
+     "ff437ac4d04308a8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2eb29cf1a39356d2d4d1307462ccfbbb3779ae49cb984b81ececd538663c3470",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-decal-festive-cracker-mat",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "9b19562a258059fe",
+     "c14823c7f75a19bc",
+     "d83aeb4d5648b356",
+     "dd65a729c6b1be6f"
+    ],
+    "24": [
+     "248d563cf86c6101",
+     "2d08cfbc9ed6caff",
+     "3cda00146f2cafc7",
+     "4779155d8328a902",
+     "47f9780422dd919c",
+     "48b9b51a3bc3083a",
+     "622849d044ac4763",
+     "625e9dfec20a57cd",
+     "8112d85a7e6b29fe",
+     "8ee28675eccc085c",
+     "beef26ec9258bf27",
+     "c2a1f9b5ee5c1c7f",
+     "cfe4f03631018ce9",
+     "dd4f06ee0053b08b",
+     "e23473446ec9df61",
+     "ecb5e9b344ca1d8c"
+    ],
+    "32": [
+     "dca93db24f952605"
+    ],
+    "48": [
+     "a44db74051723e03",
+     "ae30ac0da9f21651",
+     "b5072cacb43b42a4",
+     "d0cedde58c7a9d71",
+     "d4ecc839d8b79d79",
+     "f195ab966968b49b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8c760b6888303b9118b01dd07e5a6908c439bb71e1707cca754088a3446837b9",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-fence-lantern-segment",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0691d428e44d6992",
+     "0977b14e71d6dbd8",
+     "192c874789311af1",
+     "5dbb49c05fe3ae0e",
+     "dd1533c394cfe01f",
+     "ea353888922d3eab"
+    ],
+    "24": [
+     "521ac756a471c90b",
+     "651783287d405fca",
+     "72d1ab4744fecd75",
+     "9be16a0d7b9bb4d7",
+     "a504f78e06f0d3ba",
+     "d4fe774ee5046d3b",
+     "da0e979a6d9f0b3b"
+    ],
+    "32": [
+     "2850300f425eb1b9",
+     "396f074d3d6caf14",
+     "3bec91931933d850",
+     "b253df2fc07c57a4",
+     "c0c8d7709b85323f",
+     "cd29e72fe783ef93"
+    ],
+    "48": [
+     "4fff2c77bbc4fc9e",
+     "995c852016776c8c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f77f5c7b451ab9050ee068414e4d8f733c6132e24ebc9373727c0324aaf453bf",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-inn-lantern-post-v2",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "370c8048ae43be52",
+     "3ec1dd57758d8a07",
+     "5478d8da66d8927e",
+     "5f4de1df59ef05ee",
+     "cc808e569f93de5c",
+     "dd856db441c73804"
+    ],
+    "24": [
+     "07ed3152547fcb58",
+     "1065a35a34918450",
+     "11b8228e89dd6967",
+     "1c28b015b3a1ae81",
+     "547d8d343654da7b",
+     "548eeaece9bd34c4",
+     "99e78a6839e68d4c",
+     "bab84608e6cad23c",
+     "bebd42c337b015e6",
+     "f56b81ffe40871f7",
+     "fb5181fb93d2983e"
+    ],
+    "32": [
+     "1a762edf13c5b007",
+     "612dc1a14895de2a",
+     "770bda8699521406",
+     "fa510dcb7ef3aeec"
+    ],
+    "48": [
+     "6637197b56997569",
+     "763a13fbaafd0962",
+     "88f0442801b254df"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e8300b1d90abb1ddca3e80f88c012d4917782d2dd551a346c08367e11d137508",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-inn-lantern-post-v3",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "29b149c025b90de0",
+     "2a98705fd080f658",
+     "943ae9db1b9a5383",
+     "99fc9e18213beb54",
+     "9d789c7b929d5397",
+     "c4409422497640eb"
+    ],
+    "24": [
+     "004f5fc13d3fb037",
+     "2ea59384ef9c2aa3",
+     "3202df61167d33e1",
+     "347100565f9161bb",
+     "3d195c3a2b02e8a2",
+     "53fba72ac735ecd7",
+     "6b5db7e14af21ce0",
+     "80b7a2e83155dd86",
+     "81e158a6387e03ac",
+     "b467d15901ef7ca9",
+     "bf5987aa5bdf6f2f",
+     "f77071a031b89c49"
+    ],
+    "32": [
+     "55be4eae5ef090de",
+     "8bb15087bc410c4e",
+     "c066e6e981771fb3",
+     "e3d21946cbb6b073"
+    ],
+    "48": [
+     "2f03f63b8d0bd10c",
+     "42112c9201a698e6",
+     "ad6d4175741bd893"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c8e6057f1d2bd31feed4bf5783c91c95dc8b6eef152b824721054d8b77174e12",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-sect-banner-pole-v2",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "043a0f9b56e0d9b5",
+     "3c4664eec7978d14",
+     "7d70180f85d0f08f",
+     "7e888f8243b4e120",
+     "8050a6f0d3517ca4",
+     "ac4ffc4cf6ad577d",
+     "e69fdd010d9e17ac",
+     "e9a68e8fae8aa8a1"
+    ],
+    "24": [
+     "0225aed811a61eaa",
+     "1110c1442b3032c1",
+     "1116a830f593c1ea",
+     "154739669da10f1c",
+     "1fefff5a46ebe2f2",
+     "206783900654bee9",
+     "2afe9771904df5fd",
+     "4884514676728360",
+     "49753f19d51b15d8",
+     "4ce39a0605463654",
+     "54f83a51b41240da",
+     "61a849b7ce934e84",
+     "6b6389d818fd62f9",
+     "7da0c6f140d34d53",
+     "7f0dcecec5b4d72a",
+     "8442b37f1fdf2daa",
+     "87b3e89b8b480046",
+     "a527f9984d62b49f",
+     "a799e8666a2caed2",
+     "a7c4b7b06059a48a",
+     "adf7568fabfb38b2",
+     "af279b2e364e61b8",
+     "afb62080a5ab0f28",
+     "b9fe23c1e66a9b9b",
+     "bf47ab0aec4cd6aa",
+     "daa9a30045f0c3a1",
+     "db02bf5886635f13",
+     "e2e764ee04986467",
+     "ef6118f35239bf91",
+     "f5233b41df72e9a0",
+     "f56df4f3f9553209"
+    ],
+    "32": [
+     "1fcbef30ef23f5fa",
+     "5a55d7787365b73c"
+    ],
+    "48": [
+     "09f1a20927c57633",
+     "17063020f5ba7aef",
+     "44248548d6751423",
+     "548056f8a1859a9e",
+     "5d7a3ba8d455b3c2",
+     "69d540e1488e2cc7",
+     "7296a20e8738e0ba",
+     "7e9b258673057f08",
+     "ca5774c7ff16e170",
+     "cf9885868fa491a2",
+     "da5e5b12a88df43b",
+     "ee01014dd5841214"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8448db1a36e896aebb98555f353e7c4c20f567571bd8465685e2dab424e15683",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-sect-banner-pole-v3",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "11e3962085216fba",
+     "8cbc6f9e3960b78f",
+     "8d64b39ef7d5bedd",
+     "969b6f2a1f31b5ba",
+     "aa02d913da5a1d42",
+     "d3ec460f14bf2bd3",
+     "d8f85cead044f94f",
+     "feaf448b2668a591"
+    ],
+    "24": [
+     "0121ab5795dfe047",
+     "03454c6a71b1326d",
+     "0d4872e046d62def",
+     "17927e550fb684b7",
+     "2895e805526840d5",
+     "28c489848bdb1ff4",
+     "337acb5a3625c8b8",
+     "35cf1a4e8d3ef489",
+     "41a2e686fc5c1fe8",
+     "536c7c3c073d5f13",
+     "6251796b91b8e1e9",
+     "7454264147929baa",
+     "7edf663cf8962081",
+     "7f84832142c78d22",
+     "870b908989588030",
+     "8efc1aa1d062892c",
+     "9101949e649a85d2",
+     "97108aa2e0e65cbe",
+     "9a5452fe8645abfb",
+     "a27c85e73028f909",
+     "a41543c1a73d177d",
+     "aa1e7f781212b615",
+     "c9fa4e7f5f3ab5fa",
+     "ca5f726da611b591",
+     "d3e3f230bb855620",
+     "dfaa66f215e22e5a",
+     "e64582c677ec780b",
+     "f17bd0436ca86d23",
+     "f51baf0b79db26d6",
+     "fe7da7463b545d17",
+     "ffe60e4b9eea5b7c"
+    ],
+    "32": [
+     "754d47c48737d22c",
+     "ae24f4d90a372e1c"
+    ],
+    "48": [
+     "0c6ba5bcd172edc9",
+     "17963cce018d0bf0",
+     "1f10ab55e16afd4d",
+     "266695644ee136a6",
+     "591d56c8b2e580cf",
+     "5f2cd8f5c1888cc4",
+     "7174bf9fc3c6cc38",
+     "79490c1cd6c08249",
+     "829854011ee9447b",
+     "9743effbed807293",
+     "b85bd249045f04bb",
+     "d3977c0a5bf84a82"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1957374986859eba0b41b0c7a7f2088fbfee220241ff8b734e87207e5aec776d",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-winejar-crate-stack-v2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1244f1faf86724ff",
+     "a29f4c447fd7350b",
+     "dc7b7f021ab73996",
+     "f1a951a5296893a7"
+    ],
+    "24": [
+     "03515f0a9c32fbc7",
+     "0b7a1da1f150007a",
+     "118da39b5b970deb",
+     "170ade43c63875b4",
+     "17780e4b84477a71",
+     "21d0428b76211600",
+     "4401db89fb39a258",
+     "63aa589b4b528f28",
+     "67a5a48bf31f2fa6",
+     "68dfa9bc73729d80",
+     "6ab0656de1eb1e8a",
+     "748ecc88ccef8964",
+     "85d2e2f509bc289c",
+     "88eca213e0c3f1ea",
+     "8a5e519714a2bd0d",
+     "977f59af39878b3e",
+     "9ab1ea2aadd15eaa",
+     "b1b362686020180a",
+     "bac270ed1a9f091a",
+     "e8742ba50142e3ae",
+     "ee6c1e42d1e06830",
+     "f7530761b72edf36",
+     "f90cb4509bf02bce",
+     "faeae454fc1464e6"
+    ],
+    "32": [
+     "13fe7034a3beb7f9"
+    ],
+    "48": [
+     "1f07aa7bfe9b2b41",
+     "307fdbac110e2c98",
+     "4f52695b7400f551",
+     "5567be31758d4f19",
+     "7230d6dce0d0762e",
+     "ec1516dfdfe82254"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e07418501d027d61469833c844a32781a58ab211e5c67b1bb2aadad8e3bc2bc1",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-winejar-crate-stack-v3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4f3b499038b453be",
+     "a4acd8fb5139d633",
+     "c067105d9f303b69",
+     "dc7bedfa28050e06"
+    ],
+    "24": [
+     "1bc63dbe91b62728",
+     "236a77da74835288",
+     "7416faef54d9d50c",
+     "83f418ab5f7824af",
+     "855ce1cc15d037d8",
+     "8983c9e9e4b45f92",
+     "8c7d2e81ff6add55",
+     "8f9fc5d6bfc4331b",
+     "9512c1372b1fcf76",
+     "9b621d8854b367b6",
+     "9c86b689ab48a8ed",
+     "a4263ba1b9808ea2",
+     "b6c390ed7f1c76d1",
+     "ba134cde79c78c6b",
+     "bd9e960491ae78dd",
+     "c21418d3aad04b0c",
+     "cf685e0fdac26e0d",
+     "d0c7a2fdecd5de8c",
+     "d831d2c4c91185c1",
+     "e3d3932807eea002",
+     "ea9ceef4c9fa1be0",
+     "ed011e3b34783def",
+     "f2f525df7e5f7bae",
+     "fa20329ea72556ec"
+    ],
+    "32": [
+     "335292c31c58680f"
+    ],
+    "48": [
+     "149b099171a61848",
+     "2ae072d04319b15a",
+     "50c6e6c6c61c0422",
+     "9ee1c1fea650599e",
+     "ef0df53d204c85c2",
+     "f8bbfb72a66dd37f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "73c3acc7c1acd56ff3c66b5efe7717a894a55709ff9886af09b7fab2d07a9c1d",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-teahouse-plum-planter-v2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "658090aff8c07376",
+     "b4f599b552951535",
+     "deec43d22ff4eb44",
+     "fcbeae030e149e01"
+    ],
+    "24": [
+     "0d409cc6a485916d",
+     "13ce07ad97123f38",
+     "207de2f361b18d62",
+     "273f5161ce585f61",
+     "2e4064fa75ee9f9a",
+     "2ff61e93c77ad6c2",
+     "35a63d4b040ef839",
+     "47b74e18b167d0d8",
+     "52118ceaf16f038d",
+     "535cf2c460e1a412",
+     "53f8adc65d809850",
+     "5d2635c37b35b3d1",
+     "6323d6a7f9556a7f",
+     "6418c009d05932a6",
+     "698452f38159c5e9",
+     "718671f12ff2b364",
+     "7bfe7e0a78b6bbd8",
+     "81563f1c8a3d87db",
+     "92471faabe1cfbc9",
+     "9eafefb7ee9f45b4",
+     "afc941920f08f080",
+     "b482a30542e5fcaf",
+     "f45f680d4010d66c"
+    ],
+    "32": [
+     "60a9f9503816451c"
+    ],
+    "48": [
+     "1d0d22d7071bdfe5",
+     "3fe267544ba9ccd2",
+     "4a48303d51d91fe7",
+     "5f6fad494a5ee479",
+     "626a9549a26908fc",
+     "789a6051b028079d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "427f695b358f0cf1fcfe9f55cc3526dd433d7b307f3b9c186b5a222d583351d4",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-teahouse-plum-planter-v3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0de186f737d20495",
+     "1bba788057c4e66c",
+     "47d72a7886670aed",
+     "81d444c79e7f2b2a"
+    ],
+    "24": [
+     "0acd9a09490a39c2",
+     "11f42ea31ec5222e",
+     "1743db28a9747a95",
+     "32d9d98361f535d1",
+     "364942a713d383e2",
+     "42b0b9a74bfc68ab",
+     "481b09bc29bc4cc2",
+     "72b3513e30f475db",
+     "88fa20d06e3fa152",
+     "92259ecaed0246ae",
+     "9d70b3fda741477a",
+     "9eed388194a3c69f",
+     "a10d2cdc6958ddcc",
+     "a2437833fe16bdf3",
+     "aae9f011abde4cfd",
+     "b260930ded77804d",
+     "b79a6bbe64f54289",
+     "d2c44abcaa2f568d",
+     "d66b4889ce8f3a08",
+     "ddedc5d6e448ae66",
+     "de584183a276a217",
+     "e8b0edd9d37b240f",
+     "ed34160b166ece55",
+     "f58c73eaf3550289"
+    ],
+    "32": [
+     "75fe736492421d5c"
+    ],
+    "48": [
+     "15246d50d4c0f219",
+     "a1d077dae92d74df",
+     "aebe1fc6592bc51a",
+     "b4fcd95fe2f6c528",
+     "c1bfe4d0b2448763",
+     "fa407d520964adaf"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "558b189b6c804b1faf5fc5d96de96113d55a8753d6bebe6095f61405e434d5aa",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-bamboo-dimsum-fire-cart#f1",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4e5cc29d8b3d669e",
+     "5fdf6b8fde53cb7a",
+     "5fe06010334e5abc",
+     "9aac048838f70f60",
+     "b2f73f24cc54ba77",
+     "e256af92f4ad5751"
+    ],
+    "24": [
+     "3c7544df4756f64f",
+     "4c20551e88ef8303",
+     "5c7a976284f383a6",
+     "8c252afb9e389e58",
+     "8d1b56ea9acf0a26",
+     "a6a669da617101f9",
+     "bceea4d35d3b2992",
+     "ed221905a49059f6"
+    ],
+    "32": [
+     "88b7af8cdd4f3b6a",
+     "9348b43423842ebf",
+     "b9a037088bfd4521",
+     "c491f094bc8f89ba",
+     "e604de1130b43e85",
+     "e86c30844cd9e5ce"
+    ],
+    "48": [
+     "d4b97a88f372b2e2",
+     "e635d2c70899a789"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8bf920e904204c63ddf826ebd7c25ad26cdf13de9cf42570c89829c4a32e0e98",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-bamboo-dimsum-fire-cart#f2",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "41c78af2fc0e7107",
+     "4e5cc29d8b3d669e",
+     "577e2f1c8564bffc",
+     "7199cc890f0c5bfe",
+     "9aac048838f70f60",
+     "e256af92f4ad5751"
+    ],
+    "24": [
+     "087120f2524bce27",
+     "3c7544df4756f64f",
+     "439080700c687cb4",
+     "4f5fbb4800f6793b",
+     "79f700adc64591e4",
+     "94dd55c07f54aea6",
+     "a6a669da617101f9",
+     "cf48ed739325a27e"
+    ],
+    "32": [
+     "0c66919306ffa63f",
+     "19faf16c3440293a",
+     "46b0a47f6ece2be0",
+     "488cf772594535ad",
+     "bf836dc2140b36ed",
+     "c17448cc783ce07d"
+    ],
+    "48": [
+     "2dc44b19ae3dcacf",
+     "b2a73885dcb7b4b4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "482bdde17d5e0aaaefcef6c547be4bf5f221a31c1ebb75906a80e9dec86dd4d7",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-bamboo-dimsum-fire-cart#f3",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4e5cc29d8b3d669e",
+     "51355978f4b262c9",
+     "5f535f4124f6474f",
+     "9aac048838f70f60",
+     "e256af92f4ad5751",
+     "f2924b3bf07f927d"
+    ],
+    "24": [
+     "3c7544df4756f64f",
+     "5827f6733f41416b",
+     "8621ec93f6dba193",
+     "a6a669da617101f9",
+     "bceea4d35d3b2992",
+     "c68db62e4c6c1561",
+     "ed221905a49059f6",
+     "fdfbba52f1ed5690"
+    ],
+    "32": [
+     "1be49ed8a8c8393b",
+     "4dbd17742cc37d47",
+     "52a17ac2c1ad592b",
+     "d8adc659b6875907",
+     "e87d2784f29def02",
+     "ee404caa815795ed"
+    ],
+    "48": [
+     "55125bd33411ed04",
+     "8af62fb6f9eebe17"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0ee54dae61686d6f51b4d9c629009b73f37fed294ccbe080f6c5a13474463ee5",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-bronze-incense-censer#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "17acd558190f5a8e",
+     "1aeb328e939a5d6b",
+     "ada1f3b83287c959",
+     "c2461a432bf7ffa8"
+    ],
+    "24": [
+     "07c3d287cab1731f",
+     "082a551dc9039995",
+     "1cbe97f577fe4f07",
+     "21a95c389e13462d",
+     "2f6a89681a22760f",
+     "326f6c035e624df6",
+     "36806db0d454efcc",
+     "37566a40018f79d2",
+     "5166f658d65e4b32",
+     "547029bfcb37cfa7",
+     "57b9a42c79920550",
+     "62509c0cfa981127",
+     "690391430eaaf3b4",
+     "6b59043b2b40847d",
+     "7b2e03d151207f67",
+     "820348be4ecc5077",
+     "8b86b1b19b4b141d",
+     "b0c45b21d959d7f5",
+     "c097a6435cffca9b",
+     "f41be72b7e7827b8",
+     "fa015022f4212924",
+     "fd304b7bb0a1dc18"
+    ],
+    "32": [
+     "413f48294b78a3ca"
+    ],
+    "48": [
+     "5cea53f34f0f6c8d",
+     "ab0c002c06ecf990",
+     "af404962da83647c",
+     "c530212ba50bb933",
+     "d68973355754e238",
+     "df9a34c039ed0078"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "bcfb863c3b0522859e4595e53c9d8f5715cf2dca7e3d25da2ef881176b0f66c4",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-canal-sampan-boat#f1",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "147174349d0ea9dc",
+     "242ebd9e34e4b3b4",
+     "5fbd4e4056facd83",
+     "678a38629b6d24f9",
+     "749d91397e69a5d9",
+     "a2dca59c5e89c4c9",
+     "be6b020601e95c8e",
+     "d8f952f42953301a"
+    ],
+    "24": [
+     "0d331a9acc321787",
+     "26504d296f145df5",
+     "384186b17b7755c9",
+     "3b1ff10fce168b20",
+     "414ad735f04cab94",
+     "42602c514bfff9ef",
+     "46a50821f94b155b",
+     "4c3f2e4a6b341be5",
+     "500f818aa8fa4d50",
+     "5915ee24179cd85a",
+     "5a98cf2637e37f63",
+     "5aaf233b865f46ac",
+     "5b62497940824b9c",
+     "62391428e7492a4c",
+     "69c8f535fb09d106",
+     "76c03d2f1029a2aa",
+     "856c35213104b21c",
+     "8f56ffa5d3e629f2",
+     "997d6f30f2da4f3b",
+     "a01f2fcfd3e338b7",
+     "a18cdadc2006cd37",
+     "b27ce444d9299d8f",
+     "b2ff13e639b1fe24",
+     "b67a99dea348251d",
+     "c511f7ee409183a1",
+     "c7b678ffae47dc48",
+     "da7a4f85f123a6df",
+     "dbc0d76a00370fff",
+     "e281dccb4a41774b",
+     "fafd6b18a4519ee3",
+     "fd8bf3bb19ee7842",
+     "ff2f6b439f74fa60"
+    ],
+    "32": [
+     "1036fac09c8e6d18",
+     "616cddf281278117"
+    ],
+    "48": [
+     "220bc87c58eb164a",
+     "3c13b031ef2fa973",
+     "573387abaa789fbd",
+     "676536e4219073a3",
+     "71f20e7eaa657542",
+     "7355aec1b1a97689",
+     "9140b3bbcf0bdfc2",
+     "a44d8633c715d5e5",
+     "c2f7770ed1c14d98",
+     "da5015ba51d1662d",
+     "da8ebed22fefc8e6",
+     "dc256e26531c2e37"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3e0e46a0ccd2acb14834092ff6d82d56dce4c914e0fd74ef5a6409183d3d36ed",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-canal-sampan-boat#f2",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "147174349d0ea9dc",
+     "242ebd9e34e4b3b4",
+     "749d91397e69a5d9",
+     "9dbf0c74f60c6617",
+     "b86abc11672055a2",
+     "be6b020601e95c8e",
+     "cc9aaef04cbde2d2",
+     "e90b365851313e46"
+    ],
+    "24": [
+     "0d331a9acc321787",
+     "0d781461617e1364",
+     "18dcb0c8b0bb2ebd",
+     "1c29fe0a7d1c46ee",
+     "26bd8bd7410a267c",
+     "399e69538c15eb7d",
+     "4e2f426fff630586",
+     "539445c4f61f1e7d",
+     "551392e17383d3c7",
+     "598ee24e12a1847a",
+     "5a98cf2637e37f63",
+     "5b62497940824b9c",
+     "5ccc82e7eb77c634",
+     "69c8f535fb09d106",
+     "7a891f8d66b14a3c",
+     "89eee39e0c3627cf",
+     "8d75124513f3e8dc",
+     "961fa2c7c1565562",
+     "9d65f382ce6a42c5",
+     "a01f2fcfd3e338b7",
+     "a49c0641ff5b99e4",
+     "ac3eb93bb46d29cd",
+     "b27ce444d9299d8f",
+     "b66488fe2701ab16",
+     "b67a99dea348251d",
+     "e14d40495a254dc9",
+     "e374d3253098e07a",
+     "ed5dea4676a044f5",
+     "efc0ef674a9863a4",
+     "f1c73050b0129ab6",
+     "fd8bf3bb19ee7842",
+     "ff5e9fdff6792bfb"
+    ],
+    "32": [
+     "81db10b2c3dec4ee",
+     "92c2f577c3f8a4c1"
+    ],
+    "48": [
+     "1279e5df121f4606",
+     "1db78a638fa4c0db",
+     "20b8c6fceeba7d81",
+     "2aa0d3b78965aa79",
+     "354c0b8279bd93b0",
+     "5c571bf5b4a6cab2",
+     "5e6dd013fa283f87",
+     "60c696aa56586d92",
+     "c1313032ccb3de43",
+     "c654ce60a3e936ec",
+     "df62b11cd55f2e47",
+     "f0220c6a05f5fa68"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "530db731225ea54c512c7e135177290c2c60c354c77cf4159e28672f027ae552",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-canal-sampan-boat#f3",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "147174349d0ea9dc",
+     "242ebd9e34e4b3b4",
+     "5bac18f0141f806e",
+     "749d91397e69a5d9",
+     "7f0b7ceed5eab85f",
+     "91a77236cb1f78e9",
+     "92038a07df10c137",
+     "be6b020601e95c8e"
+    ],
+    "24": [
+     "039467dd7aae2e74",
+     "066edc39ae5c1280",
+     "0907126d91600817",
+     "0b7fa8210a104eee",
+     "0d331a9acc321787",
+     "2254009ce48186b7",
+     "422a7ed6040d235d",
+     "42f77d1e71005bbf",
+     "5a98cf2637e37f63",
+     "5b62497940824b9c",
+     "69c8f535fb09d106",
+     "6ccb9f07c3f545b0",
+     "750e50358552d444",
+     "7bc02ffa0eb99861",
+     "83ca3c710f3d38e0",
+     "867411bec6469815",
+     "86e7ad9b650b7bea",
+     "8edbf136531eb672",
+     "9de6d71f4685b650",
+     "9faca16ebf8b0288",
+     "a01f2fcfd3e338b7",
+     "a16a9cb89138ab72",
+     "ac867f3fa311e805",
+     "b1c54b6aad76c4f2",
+     "b27ce444d9299d8f",
+     "b65970b3d1019621",
+     "b67a99dea348251d",
+     "cd60928c8dae6801",
+     "cd72582cfe688420",
+     "e2e901ee7ee11991",
+     "f1edd9dfd682526b",
+     "fd8bf3bb19ee7842"
+    ],
+    "32": [
+     "606d2f07ec8a8189",
+     "c245ec778abec4de"
+    ],
+    "48": [
+     "1dfd7d0b45d31cc4",
+     "27684dd678b9511e",
+     "2bb1093827a535f5",
+     "307263f2103ea9b0",
+     "71eeda4050a70463",
+     "96c283bafc52c86e",
+     "9d5e61d6943a785e",
+     "a82493529030aefa",
+     "ce1ab48424c2e6bf",
+     "ce43173e7cd53b10",
+     "d3ddee2ebeed76de",
+     "d99a328edf0e38f2"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "af6801d93f916345b2d41dc323ed180ba9b18c264df3f623999f4e186eaa66fb",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-courtyard-lotus-rainjar#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "6c969468c96db491",
+     "9af9c4295d0ca319",
+     "cab0f61dce2ba398",
+     "dab9630c2306b517"
+    ],
+    "24": [
+     "1c84ea58b112c050",
+     "21010fad532d8422",
+     "21bd6d7ff35eae52",
+     "28c300f374494c62",
+     "72f37553f93e2ff9",
+     "7e68c64c5c5df740",
+     "8b7e9e94d71480fb",
+     "92b695c2f1eafac1",
+     "9c80148bc20a0230",
+     "a509a20b77beb4d4",
+     "a67267eeda683289",
+     "b213b3ff473acb29",
+     "b59b930961005e51",
+     "b7e4295ea903cc2b",
+     "c08e60a2c687bf60",
+     "c3896f306e3d28ed",
+     "eaba392c35c4e65b",
+     "ec1849e0a8f132df"
+    ],
+    "32": [
+     "bd2de8f3f35bf335"
+    ],
+    "48": [
+     "0a5117e32078d51e",
+     "5a58810b50393fee",
+     "5efd7952a2399958",
+     "7ca33a42a12d00bf",
+     "8e25cd6d245ed5c5",
+     "cb1548163cae9f01"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "245329fa001baf58a094c42bffe6ec5cf351ac27b6eea70107f79c54e1bd2e58",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-courtyard-lotus-rainjar#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "28797904df7fa5d1",
+     "74523923cc2876cf",
+     "99aff5ff211b7d45",
+     "cb37e259a84ae3b6"
+    ],
+    "24": [
+     "01c70ad1581d5621",
+     "18db02e97c67b1f4",
+     "29cd1239222d468c",
+     "38ce1657adcd678f",
+     "3d2b15765e5c7d21",
+     "4d671664d262629a",
+     "76bec8230da555b2",
+     "7dd4518b21fa741c",
+     "8d35348dec22c8be",
+     "8f3d45b9e760c7f2",
+     "b6a7863b4a12706d",
+     "b7e8c3212849f5e3",
+     "bacc55429fa544af",
+     "cbe1c401af8c5ae3",
+     "cccc7c0e45fbf3e6",
+     "d96adb49943d2fd7",
+     "dfb618e656856016",
+     "f29dd882bcad7716"
+    ],
+    "32": [
+     "c636a11fb2d88299"
+    ],
+    "48": [
+     "20c38a9f43aee3ed",
+     "48dc9ee9993a928f",
+     "5606384cca71ccd4",
+     "5c5bd9d2b09851d1",
+     "b9d3efbf396b3253",
+     "dc3d3d66d4654913"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b1f058cc824a0526335c60ae2973d85a640dbfc74751970f5e528ddd2ca34177",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-courtyard-lotus-rainjar#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "10ba3b3e698a08e9",
+     "2f79e1f3f3932a75",
+     "59f1f0ba8cfd75e1",
+     "7440f4ac63bfa1e9"
+    ],
+    "24": [
+     "07f4f71264db8c49",
+     "1bae3e8ab6993c43",
+     "2049e6f4344da72a",
+     "2c0e4cfa8f4170c7",
+     "30d5966227b6c7d8",
+     "38ac45238b88c391",
+     "405a3039483548a0",
+     "481aec693518d331",
+     "5f1326bbb840c773",
+     "7cea18bad7ab9f64",
+     "882dfa7e2e1c5958",
+     "8e6264bb77295548",
+     "a2c8742407ff8fe2",
+     "b53c87144b67d4ed",
+     "ba74aee5281df189",
+     "d99c51e330ca5833",
+     "e75d7da41be1d0c4",
+     "eb82519278f126c1"
+    ],
+    "32": [
+     "5cfe35b7c4c28246"
+    ],
+    "48": [
+     "0c2b26f8f7573241",
+     "24f4e81d10a82e5d",
+     "9c474512cbaf5106",
+     "c84727b25e3874a2",
+     "dae4a487f185f0e0",
+     "f96af08ef75525c9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4bfcdd3e8d326dfc1067257aa5fba639676037652dcb3dbe25637198b262a650",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-decal-plum-puddle#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1d2c451346bd9139",
+     "76aadc2bed42aca9",
+     "81f528330f140112",
+     "873a90727a276ef8"
+    ],
+    "24": [
+     "1b4406b345cc611e",
+     "1c51c1b97271e1a8",
+     "267627862cad217b",
+     "391677aada4a6c70",
+     "3ff93f4eb947eb59",
+     "4260c76c090fde85",
+     "637356e7910ece9e",
+     "86cfcb88c3672d41",
+     "97af00c092fcb362",
+     "98a946fecd9c3ea7",
+     "b21abc11839e0b80",
+     "bd5b4c203e2e38c8",
+     "c05d4fce1c85a879",
+     "c4e65f54c6a49916",
+     "cb49ddb927dcb5cc",
+     "d2399f0bf1a59c7d",
+     "d5eb30ff9928bf4e",
+     "d7361b6b6e402ffb",
+     "d866ab7134ce345d",
+     "df8475e850a22f64",
+     "f7191682ee17f11d",
+     "f87b610da5de5e6b"
+    ],
+    "32": [
+     "8c02ac3a775738ac"
+    ],
+    "48": [
+     "01658283d716cfe5",
+     "52d487c39d17d79d",
+     "a78d857df96b8fb8",
+     "b8a559d5df6c2b34",
+     "d7862b8a654fb866",
+     "f793262e534d97cf"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "13ddf0db3a24ca69e946f85e294125ee3756893dc048c16e95a9af6e67cfdfeb",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-decal-plum-puddle#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2b6ce8faa3a05b74",
+     "8000621a49e8f288",
+     "acbd3218dfb087a3",
+     "e9cc606902f2be1b"
+    ],
+    "24": [
+     "0bd7466b86907a4a",
+     "0f5cf3432585bcdd",
+     "1b4406b345cc611e",
+     "267627862cad217b",
+     "4260c76c090fde85",
+     "44369a0ee3afb7ac",
+     "4478ebf8b51a0b02",
+     "496ca1f94b4cb946",
+     "4e42b044d2a756f7",
+     "51d1ab6af4d8f240",
+     "86cfcb88c3672d41",
+     "98a946fecd9c3ea7",
+     "ae2fff04278ff214",
+     "b9f10d08ae6984e6",
+     "bd5b4c203e2e38c8",
+     "c05d4fce1c85a879",
+     "d5eb30ff9928bf4e",
+     "d90448ae45dacc9a",
+     "dbd05731f9fc9bf9",
+     "df8475e850a22f64",
+     "e7f577b387dfd44c",
+     "f7191682ee17f11d"
+    ],
+    "32": [
+     "ce5e7a1ff6f99490"
+    ],
+    "48": [
+     "2b753966d48d672a",
+     "664565d4baa63269",
+     "944899ad55a3b70d",
+     "a21caaa25248d931",
+     "c4887eef45c95f59",
+     "e84ae190969081f1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c31542e3a323a44e3817b9fb8c8b3ba6998e62e5d1ce462879b206f8c538e00f",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-decal-plum-puddle#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0a267322da770133",
+     "2104a28490a6106d",
+     "b50d058d2ea455c1",
+     "d4637f9efe74301d"
+    ],
+    "24": [
+     "01df354c31826e82",
+     "1b4406b345cc611e",
+     "1c51c1b97271e1a8",
+     "267627862cad217b",
+     "4260c76c090fde85",
+     "4c0fe8e975ae9f82",
+     "528102a3a03b0721",
+     "55a72aacad7e76fe",
+     "70aac6d6c01aa570",
+     "86cfcb88c3672d41",
+     "97af00c092fcb362",
+     "98a946fecd9c3ea7",
+     "a02292faefe96de5",
+     "bd5b4c203e2e38c8",
+     "c05d4fce1c85a879",
+     "c4e65f54c6a49916",
+     "c9933299df30a738",
+     "ca42ba53069979be",
+     "d5eb30ff9928bf4e",
+     "df8475e850a22f64",
+     "f7191682ee17f11d",
+     "f87b610da5de5e6b"
+    ],
+    "32": [
+     "b215d7260f8063a3"
+    ],
+    "48": [
+     "3bb722499fecf40d",
+     "4eaed5f4b6895773",
+     "65b14e4373932879",
+     "9b6d9712214c0963",
+     "f7f1c897a3000e2e",
+     "fcf600b5b9bff6d0"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6714d2521b65e9f0e79f4c144dbd1342029eae55b51600de5de8cf64c22ce8d9",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-dragon-water-basin#f1",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "10e138097d1fda4d",
+     "22f8883bad96d878",
+     "83cbae6087352e9e",
+     "a9634d69590632a7",
+     "b99f785f6681c479",
+     "d0e0b22bda96859f"
+    ],
+    "24": [
+     "367d1f4536a837ba",
+     "3ab00653595b1d04",
+     "4a43b7807c1d959b",
+     "6d7e66fb734aa84c",
+     "730f38717db00851",
+     "d708fb2233d49ab5",
+     "dd598e022acfd64e"
+    ],
+    "32": [
+     "0de70d940628d816",
+     "4e177fa685d13e74",
+     "54ed0b8d4fc60af7",
+     "83c908bfaffc07bf",
+     "8b75451c18d33820",
+     "cf4cae39b995f7b2"
+    ],
+    "48": [
+     "47fa778b67dc1b2c",
+     "6d4a721b64d452a0"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "44691e385aa018de64a573492b6b46bb9ba5928d332dc004432aa76a0ed40506",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-dragon-water-basin#f2",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "063bc6fc19a50af4",
+     "1e5fd65e1fe0ede7",
+     "6bd3115df6a3e130",
+     "998797b243d7316e",
+     "a17826931d73cc90",
+     "e320c771b5019197"
+    ],
+    "24": [
+     "367d1f4536a837ba",
+     "4a43b7807c1d959b",
+     "65a743e42e443eea",
+     "730f38717db00851",
+     "8b42274ce0b19694",
+     "9df714d8d0f94845",
+     "bb7e0a45dd9994ef"
+    ],
+    "32": [
+     "1e83c62a5184bf16",
+     "3b5e300aa0a38b23",
+     "4cfb4055a077a4c6",
+     "5e708b08684097eb",
+     "95e75588bba570e1",
+     "b1abbbe28d0d1ddc"
+    ],
+    "48": [
+     "0f935af2de44dcdb",
+     "5e96d6d42925e733"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "50af4260a6e45d56329b077f14f3f0106c86d8eaa38c2d81cf100b6d1110dea9",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-dragon-water-basin#f3",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "29d67df2d05345a5",
+     "62ea959b28a6129b",
+     "80ce4904c8abea21",
+     "9de7bdb12c992e91",
+     "b47cf96f638c6299",
+     "b99f785f6681c479"
+    ],
+    "24": [
+     "367d1f4536a837ba",
+     "4a43b7807c1d959b",
+     "5055698678aad4d3",
+     "5d3d7c0498c61025",
+     "730f38717db00851",
+     "8faeeefe6caaa688",
+     "e3bc657efb356400"
+    ],
+    "32": [
+     "0d434741b237b368",
+     "516b8c6ade4098ac",
+     "638263ffae5e502e",
+     "7ddf49a7c3e9197b",
+     "b9b2514b44f7a5b8",
+     "e134eb17e91e78e4"
+    ],
+    "48": [
+     "bf2ea2294d7a9e57",
+     "ef8e97d4e764612c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b675cd1bcdda05efb79426fc73dc030914d6202f8474a992f1a5c9293099d886",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-fence-lantern-segment#f1",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0691d428e44d6992",
+     "0977b14e71d6dbd8",
+     "5dbb49c05fe3ae0e",
+     "898372344bf53ffe",
+     "dd1533c394cfe01f",
+     "ea353888922d3eab"
+    ],
+    "24": [
+     "26d9365317656380",
+     "581b53e3a4e36065",
+     "651783287d405fca",
+     "9be16a0d7b9bb4d7",
+     "bcfc69229f5ec67d",
+     "d4fe774ee5046d3b",
+     "da0e979a6d9f0b3b"
+    ],
+    "32": [
+     "396f074d3d6caf14",
+     "487e6d56bc71fb21",
+     "7dcc1e86977e1c26",
+     "b253df2fc07c57a4",
+     "cd29e72fe783ef93",
+     "d72ac77903274d65"
+    ],
+    "48": [
+     "3b6f19dab8644b53",
+     "81993581f3c8db21"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "93164ffe5d32f4435518b827dade006aaea11c6bf4f92a0e4a2de5119de87826",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-inn-calligraphy-banner#f1",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "244684615dd6799e",
+     "830700b7ca5b87fa",
+     "8bd328050f43dc95",
+     "9a5517629b156bce",
+     "d3a5e647364d1cce",
+     "f48cb78ce2d961b1"
+    ],
+    "24": [
+     "30bc986defa327ed",
+     "4ed66d775ad4b975",
+     "5b21954c8dafa099",
+     "786a1ae16d70b2d2",
+     "92b13fc40fd0861e",
+     "92ef6ab16d5c7dfe",
+     "bf54a7f48de4ddcc",
+     "d303c3fde11647dd",
+     "e4fd69f46ff47077",
+     "e846f3d7cf0e3732",
+     "f30277e5805cad93",
+     "fdfc4ffdf2aa86d0"
+    ],
+    "32": [
+     "8c3e7d8dec526a46",
+     "bc52de50197aca2f",
+     "e8f752a009f1cd66",
+     "f67477524286f7b0"
+    ],
+    "48": [
+     "582c0a2f53d091e7",
+     "6f78da68869685e2",
+     "b30b12490545c241"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "43c4f23f331d01bd4360e13adb364936be3bef3d985df7c31a575087e4fa45f1",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-inn-calligraphy-banner#f2",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "244684615dd6799e",
+     "5c5321a65df998db",
+     "6655ab80d5d4613b",
+     "8efb33284cb4ca97",
+     "91e9dceb9f3d07ad",
+     "f699ff9cdb658a83"
+    ],
+    "24": [
+     "04513ac9d851f7d1",
+     "0aed8c25d968f053",
+     "2d9abb7a103cba0a",
+     "30bc986defa327ed",
+     "502ac761bbd7c3f6",
+     "6850e926b1df2eda",
+     "70910d1f26c341dc",
+     "bacc022a54bf4854",
+     "bf7056909391aa54",
+     "c561e3a555f94ce5",
+     "ecbe4209bb928d78",
+     "f30277e5805cad93"
+    ],
+    "32": [
+     "672cfca8e1951f13",
+     "6aa3e80cfcc6722c",
+     "bb1da5d24f2f5821",
+     "d8182505cc91ac4d"
+    ],
+    "48": [
+     "074058e9a05dd59b",
+     "41e4427cf5e404f7",
+     "e7d287c46de7350f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "49e71be482a65c6816f113b33cc570cc440770126bdb9972e5241e3e0241598b",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-inn-calligraphy-banner#f3",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "244684615dd6799e",
+     "27d83fd8dc7f2cf8",
+     "5a34b95bd475ef38",
+     "d43ad4fa2291b37f",
+     "f48cb78ce2d961b1",
+     "fad23f374308767d"
+    ],
+    "24": [
+     "1bdecade99b70259",
+     "2a5f2787e37020de",
+     "30bc986defa327ed",
+     "4a8e71ec4d9f909a",
+     "4c17538545035df2",
+     "946631ad13226e34",
+     "a27da217a191eb9b",
+     "b927c49b35f5971d",
+     "bd09c1a61367c266",
+     "ce6b0facdf14835f",
+     "f30277e5805cad93",
+     "f9acd40609c4a2da"
+    ],
+    "32": [
+     "5e385f7436737488",
+     "bc2cc46f8fcc13c1",
+     "eb0163db9bb4cf67",
+     "fa80bff65466fa42"
+    ],
+    "48": [
+     "1445f2d1fb53f533",
+     "4eca38d8afbd9ee8",
+     "edc3025bae836ae8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2c8559020a414af2c9d7260fb03ff0866dfcaf4ba04c391a10119d0ad1b2c85e",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-inn-lantern-post#f1",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "238091944050520e",
+     "3462d95e9fade874",
+     "6661f360144b55d4",
+     "be5568aabf53b2e5",
+     "e3bc0dfdbce6c7aa",
+     "f78d99b9292a1f5f"
+    ],
+    "24": [
+     "0e9f968f809c80ea",
+     "1663d7bc0b825001",
+     "245e601593e9b2da",
+     "4f0903a711f820e1",
+     "602d9272905ad6a9",
+     "86b35bb3d7612d05",
+     "8c1117132cc31a1d",
+     "c581b04c1f1ac312",
+     "e05088af34b66d98",
+     "efd56870858d4336",
+     "fb179074a4892549"
+    ],
+    "32": [
+     "67bda7654848954f",
+     "80b2dc0035c4f7bd",
+     "86958ff4798103d7",
+     "f2303c773a96822d"
+    ],
+    "48": [
+     "2ae1fac326e54ba7",
+     "2b52d3ae791f105c",
+     "4430478899708db9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "19a8cfed72d7120bc7e38148ca812c4494d4897f4d8644f049c2b464d84b33ca",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-inn-lantern-post-v2#f1",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "3ec1dd57758d8a07",
+     "5f4de1df59ef05ee",
+     "76b7fc8341c0011c",
+     "b0bdd07061b67753",
+     "cd26382bf4522313",
+     "dd856db441c73804"
+    ],
+    "24": [
+     "07ed3152547fcb58",
+     "1065a35a34918450",
+     "1bbe460b2e3563c6",
+     "21899c9ff5e4d8e1",
+     "547d8d343654da7b",
+     "5d590c87c577d133",
+     "790e55abf0b90266",
+     "bc7e65b715890617",
+     "cc9c009778236c60",
+     "e2748e3790625d56",
+     "f918b41336c20549"
+    ],
+    "32": [
+     "400080fc135cba04",
+     "612dc1a14895de2a",
+     "877f51896a988950",
+     "e90a4046698d57e3"
+    ],
+    "48": [
+     "434e07f15aa67d35",
+     "994e580303a175f8",
+     "99db490897d436d2"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c04c939e6f0abc4e28dfc9678b0b9c9d09b2320f49f91678dae6fea0dcc2b2a9",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-inn-lantern-post-v2#f2",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "370c8048ae43be52",
+     "3ec1dd57758d8a07",
+     "4a2178113653b411",
+     "5f4de1df59ef05ee",
+     "cd26382bf4522313",
+     "dd856db441c73804"
+    ],
+    "24": [
+     "07ed3152547fcb58",
+     "1065a35a34918450",
+     "1bbe460b2e3563c6",
+     "21899c9ff5e4d8e1",
+     "28e76497ff06f0c0",
+     "547d8d343654da7b",
+     "5d590c87c577d133",
+     "645de3bd84be508f",
+     "99e78a6839e68d4c",
+     "aa50c1ad73dcf464",
+     "f918b41336c20549"
+    ],
+    "32": [
+     "0e7c8695189a3c70",
+     "400080fc135cba04",
+     "612dc1a14895de2a",
+     "6564636a1236c263"
+    ],
+    "48": [
+     "120ca04125a40d4c",
+     "15e2264ae1d60c6f",
+     "d23182c171179fd9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "17bcb7519715de3cf27ab0d10ec902338020a35d819c309454dd5c0956ae43fd",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-inn-lantern-post-v3#f1",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "29b149c025b90de0",
+     "2a98705fd080f658",
+     "943ae9db1b9a5383",
+     "9d789c7b929d5397",
+     "c4409422497640eb",
+     "c7669fb0009dbbbe"
+    ],
+    "24": [
+     "004f5fc13d3fb037",
+     "0de9455fe9a30522",
+     "3202df61167d33e1",
+     "3d195c3a2b02e8a2",
+     "68b47f2ba7669712",
+     "6b5db7e14af21ce0",
+     "80b7a2e83155dd86",
+     "832b9483dbd4cd62",
+     "9fa74bbf75889dd5",
+     "bd55fbffddf47774",
+     "c8eb7e384858291c",
+     "f9bb6f6851672b63"
+    ],
+    "32": [
+     "479eb12656be8e4f",
+     "55be4eae5ef090de",
+     "57b604fda240c660",
+     "e3d21946cbb6b073"
+    ],
+    "48": [
+     "1042bb29239806fc",
+     "84fc88450c32f002",
+     "fb2b8aee61c4e9ce"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "235a43c960f7804a565f4a740760162f63295a8356a5f10b65bea2768f2c3f7e",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-sect-banner-pole#f1",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "01ecb4a20f6f3f64",
+     "5625c01b6e44d9c5",
+     "59d86c9e81a41899",
+     "80d4c24d4d5368c0",
+     "a336d7f161a28423",
+     "b0f65522f44d1100",
+     "c5011947a0821bdc",
+     "d9d976d43ef079db"
+    ],
+    "24": [
+     "045e549082259d13",
+     "08f6ce0cc58dbdb1",
+     "0c507c0abb05ed21",
+     "0f1df4f82ca40767",
+     "20d6bec6c98f784e",
+     "2e6b087bd9a3656b",
+     "2ff2990107e68b91",
+     "37c68939d2d229bd",
+     "3ce018c649d3fb9e",
+     "3ec45b2a77dcdd6d",
+     "4502a2457e62752d",
+     "49c67ff8bb3612ae",
+     "4b39aa24fd1ef789",
+     "523eee04e9eb6517",
+     "5462f5374f4e56f4",
+     "61c8d73ee5ace06e",
+     "6a8065b8b92f23ad",
+     "6b54e0def591894c",
+     "7d3ca104813fcd0b",
+     "8d3caaae0af2d5ba",
+     "930f5cf5f2cfc784",
+     "9d90a8348fb67075",
+     "ac655765f61538d8",
+     "ae57264f33e9f59a",
+     "c386e6caa1783ffa",
+     "ce8435d2acf740fc",
+     "d3e6212e3c402b85",
+     "e34e67144bca7780",
+     "faf5202a0c54789c",
+     "fcd3473bf903b058",
+     "ff2122f1ab2107dc"
+    ],
+    "32": [
+     "7d1f53a5211c1ab9",
+     "9fc53ba9aa64d098"
+    ],
+    "48": [
+     "09ff4ada5620484f",
+     "0eba26c2afaab858",
+     "3e48394f9b8fee2b",
+     "4219e6c5d4b42a93",
+     "4daf957832f760d0",
+     "878ade4284cd1d8a",
+     "8df2ad213121992c",
+     "a4a9b45d9d04614f",
+     "b5cb43a72ae11630",
+     "bab2eba19ab496ef",
+     "c37f52fc34fb667b",
+     "fc9efaa1f9444eef"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "efb78323d3964c7531858701a11395c4252f14a1b13e16831ef76c732fab463c",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-sect-banner-pole#f2",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "0124c7c3e2376a08",
+     "555791b253537c96",
+     "8678f4d02dbbe326",
+     "92de1ca3c644ad63",
+     "b0f65522f44d1100",
+     "b61ace0ecfb942c1",
+     "c30aaabc771bf23a",
+     "c5011947a0821bdc"
+    ],
+    "24": [
+     "0237a189f2f34866",
+     "119871a1f311f436",
+     "16b3781d955e95df",
+     "20d6bec6c98f784e",
+     "26f5dff4164aee73",
+     "276b410c1a5c65c1",
+     "325cb83c1571a7cb",
+     "340da7d9d8341a65",
+     "4502a2457e62752d",
+     "4ff41297ecefe249",
+     "54137f4e32776244",
+     "5989209351bb7491",
+     "66456d548ceea1d8",
+     "67d64797a534ba13",
+     "7cb641dbaf8ea751",
+     "80b4224d82382604",
+     "8206439a634b8f6f",
+     "84d3f77d56b6998d",
+     "855497984f4b2b7e",
+     "930f5cf5f2cfc784",
+     "9d90a8348fb67075",
+     "a933ff679b378fe1",
+     "aa59f558f30bed8b",
+     "b47c23457fce36b8",
+     "c386e6caa1783ffa",
+     "c987cdbd35609735",
+     "ca17bdb786cbeb52",
+     "cb88b110fdc0ba28",
+     "ce1ba61c024a411b",
+     "d3e6212e3c402b85",
+     "dd8eca429d012503"
+    ],
+    "32": [
+     "8d5400705467caf9",
+     "afe37407ecd0f022"
+    ],
+    "48": [
+     "0b2ab9a7b55b95b1",
+     "0eba26c2afaab858",
+     "10702b4c9eff7c86",
+     "1a3617aae21cf03e",
+     "2c7090946bac38d5",
+     "305bda1bcf67f73a",
+     "3acf63e8411016aa",
+     "475c1c008abe7d10",
+     "6964daa667c1ed29",
+     "878ade4284cd1d8a",
+     "a06e2cb6dca7a150",
+     "b5cb43a72ae11630"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "db6f3707ddd26c338eb81d35ea8edab6b2a751c8a818aec7f544d3e16292d773",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-sect-banner-pole#f3",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "0b55d5c9c3f1f5ae",
+     "4269e6f4272a653f",
+     "4cb867f3d3a3d998",
+     "59d86c9e81a41899",
+     "b0f65522f44d1100",
+     "c5011947a0821bdc",
+     "caf23695df95bc08",
+     "fc9954df941a08f3"
+    ],
+    "24": [
+     "0d51033cc65b662f",
+     "18b20745038a7550",
+     "20d6bec6c98f784e",
+     "22904e313ccadd79",
+     "26f5dff4164aee73",
+     "4502a2457e62752d",
+     "469780fce21d86cf",
+     "4b9edc4d33bab286",
+     "4fb314bbec8b487e",
+     "4ff41297ecefe249",
+     "5142c1e38df82268",
+     "574b7ffbf43d2749",
+     "649c440d88a4a063",
+     "660227fd043dad11",
+     "66456d548ceea1d8",
+     "67d64797a534ba13",
+     "7d3ca104813fcd0b",
+     "83a5bf18f2cf562f",
+     "930f5cf5f2cfc784",
+     "9885e09bcee91fb5",
+     "9d90a8348fb67075",
+     "a448d0ea87b65bc1",
+     "a5b34ba8eb21908d",
+     "a60e49008ceac112",
+     "b5976727cf726934",
+     "c386e6caa1783ffa",
+     "d3e6212e3c402b85",
+     "dd8eca429d012503",
+     "f5054015cf9acb1f",
+     "fdef3164e4c3775c",
+     "ff4062835ec729df"
+    ],
+    "32": [
+     "5d4118d622def4e2",
+     "7bc4cd27fd2e5fad"
+    ],
+    "48": [
+     "0eba26c2afaab858",
+     "1ad03493d1e77de9",
+     "5482850e00f48f8f",
+     "599ac63d046935d6",
+     "878ade4284cd1d8a",
+     "a37433a5d0dca151",
+     "a900c648a0bea466",
+     "b5cb43a72ae11630",
+     "c851c862d62a16d2",
+     "d1bdfdce96fb2da4",
+     "d4a5de4fb852af5c",
+     "e39441c35b07df13"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "147b2795a6a89fb178121bfb5df6d43697ebd4d0d75e888a57289ba01f5174f4",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-sect-banner-pole-v2#f1",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "0db2c54ce7c65d47",
+     "1951882d7bc0d914",
+     "6f0dd8ac2385cbc2",
+     "7d70180f85d0f08f",
+     "7e888f8243b4e120",
+     "8050a6f0d3517ca4",
+     "81340758f17fce57",
+     "ac4ffc4cf6ad577d"
+    ],
+    "24": [
+     "01746ad56497b9b8",
+     "0e5cbc136fb75376",
+     "1110c1442b3032c1",
+     "1116a830f593c1ea",
+     "14799481f8e3e261",
+     "1b5c13f07cb8a2cb",
+     "1fefff5a46ebe2f2",
+     "206783900654bee9",
+     "3731d3e0b13be12b",
+     "4c1826b162163ccf",
+     "4f12e054eb6ca416",
+     "5545f04b7671b6f6",
+     "6a7c0d74d6a10721",
+     "82ea37e1fba912da",
+     "87b3e89b8b480046",
+     "8c9ecd5580b13466",
+     "a4691c84247c206f",
+     "af5ab51ff3260e6d",
+     "b6143429a73151ac",
+     "b9fe23c1e66a9b9b",
+     "bb8558e09f95a060",
+     "bf47ab0aec4cd6aa",
+     "db02bf5886635f13",
+     "de8207f1e8ad3e51",
+     "e2e764ee04986467",
+     "e34ccc1c23cf9757",
+     "e67b302ecccda5ad",
+     "f56df4f3f9553209",
+     "f90aa03d861ac940",
+     "fca10d77b4e6c7a7",
+     "ffe0e6b6cfa53bb3"
+    ],
+    "32": [
+     "1286e6cd455e8d66",
+     "2fb3f553a778fadc"
+    ],
+    "48": [
+     "07aa94adad712932",
+     "09f1a20927c57633",
+     "1e583d96f0294610",
+     "6b0bca7a86f5a6eb",
+     "749dece87d385119",
+     "7e54665049773aca",
+     "7e9b258673057f08",
+     "a5123cde8da072a4",
+     "a893d50dc960354a",
+     "d2fe53296a49bf06",
+     "d5e7506067e8f869",
+     "da5e5b12a88df43b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "42c82d0af005e105687bf3ffa54f19e1b7a43401770a1df64f33fefe52c83b1e",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-sect-banner-pole-v2#f2",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "078b336d251324d7",
+     "20b785eea4cd6ce2",
+     "30312b649b2edd74",
+     "5349329d2acd5052",
+     "767d9cf87c408b23",
+     "7e888f8243b4e120",
+     "8050a6f0d3517ca4",
+     "9943b0906ed7864b"
+    ],
+    "24": [
+     "0030107aff7a1014",
+     "02ed9068590b85ed",
+     "035a72a5433a9f4f",
+     "04806dc1fc95e3e4",
+     "0c35866189f4a356",
+     "1110c1442b3032c1",
+     "173e32f15ca5b81b",
+     "1dda306d085c7eba",
+     "1fefff5a46ebe2f2",
+     "206783900654bee9",
+     "226eda7d63ef04ae",
+     "27876b5bddef36a1",
+     "2b1b8cbcc911cdd4",
+     "2dca4a9aa40426e5",
+     "30bd06df07101420",
+     "3f810671ef6ff2db",
+     "597b147737d4c668",
+     "5e095e9c62dab936",
+     "6c52f6e8e8849109",
+     "73cf09f6880ecebf",
+     "84e318d0993d3660",
+     "92f0e63ad7053ef4",
+     "962088538bce2275",
+     "97e09865a9ae649b",
+     "b2bb055bb81b76e7",
+     "b9fe23c1e66a9b9b",
+     "cfc5bdd83ad1bfdf",
+     "d42f93fc0ed35ea2",
+     "e2e764ee04986467",
+     "e64ca3b38042e67e",
+     "f56df4f3f9553209"
+    ],
+    "32": [
+     "6e8b7b067a9b9270",
+     "95560a9d7faaed5b"
+    ],
+    "48": [
+     "0241861ce14e9e50",
+     "09f1a20927c57633",
+     "150577758d907435",
+     "1b405fd77a6a3eac",
+     "424af054313be933",
+     "7e9b258673057f08",
+     "910df4c33398494d",
+     "d792122612f924f5",
+     "da5e5b12a88df43b",
+     "edf4176b2d3b1612",
+     "ee88a4e599ea9e14",
+     "f3badb88512ac39d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8fcc94f7782e7a93d95f28e98a94a2e9bff1b513d20288224cc6de71d9d2112f",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-sect-banner-pole-v2#f3",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "3c4664eec7978d14",
+     "502d9f917089ccfa",
+     "545b09dc832bb423",
+     "7e888f8243b4e120",
+     "8050a6f0d3517ca4",
+     "9f0f0326447af93f",
+     "e421066b4866f557",
+     "e9a68e8fae8aa8a1"
+    ],
+    "24": [
+     "0030107aff7a1014",
+     "0225aed811a61eaa",
+     "1110c1442b3032c1",
+     "1fefff5a46ebe2f2",
+     "206783900654bee9",
+     "23db9a468491d6d9",
+     "2a38ef5f5c788421",
+     "2afe9771904df5fd",
+     "3314a1bec7967d7e",
+     "3365c5c9b6bb6883",
+     "37b702b698bd230a",
+     "4884514676728360",
+     "49753f19d51b15d8",
+     "54f83a51b41240da",
+     "5572ef664d56d9ee",
+     "69b30efafca88b54",
+     "73cf09f6880ecebf",
+     "8442b37f1fdf2daa",
+     "84e318d0993d3660",
+     "97e09865a9ae649b",
+     "a799e8666a2caed2",
+     "a8c86e562f96c1be",
+     "af279b2e364e61b8",
+     "b9fe23c1e66a9b9b",
+     "c4e09a405a8b2d06",
+     "cfc5bdd83ad1bfdf",
+     "daa9a30045f0c3a1",
+     "e2e764ee04986467",
+     "f5233b41df72e9a0",
+     "f56df4f3f9553209",
+     "f78f90ddd6ef05e8"
+    ],
+    "32": [
+     "6736857b7302b902",
+     "ce81e05f2ef6fc4d"
+    ],
+    "48": [
+     "055eb36f47cb8698",
+     "061509b5615228fe",
+     "09f1a20927c57633",
+     "17063020f5ba7aef",
+     "2f6c9933e60c1a0f",
+     "7296a20e8738e0ba",
+     "7e9b258673057f08",
+     "ab86ceb2469ed4a6",
+     "da5e5b12a88df43b",
+     "ee01014dd5841214",
+     "f1e5fe36ff44d97c",
+     "fb3997ea30a73d9f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e194da810dbcf02cc65cf5cc6fb95f8f18aeb80a5881028fefb3fc04475b6c97",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-sect-banner-pole-v3#f1",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "005f916cc1de2336",
+     "60435ffc7f13ddd1",
+     "b00570b5bda75a87",
+     "b03d71d89c34208b",
+     "bfacdfec59c7ff81",
+     "c70a9e7fcc2a81b1",
+     "d3ec460f14bf2bd3",
+     "d8f85cead044f94f"
+    ],
+    "24": [
+     "0121ab5795dfe047",
+     "03454c6a71b1326d",
+     "08d9243858e06f93",
+     "0d4872e046d62def",
+     "2f8ff17376643d76",
+     "337acb5a3625c8b8",
+     "406639d99b6c7984",
+     "41a2e686fc5c1fe8",
+     "422cf9cb9a9b5a23",
+     "46915d48462abff5",
+     "4d99562951bb5edd",
+     "5fbbee8b02ecbcad",
+     "6251796b91b8e1e9",
+     "6ecfb2397bd53022",
+     "7edf663cf8962081",
+     "80391b2464822f56",
+     "870b908989588030",
+     "93b5dd4f408bac61",
+     "97108aa2e0e65cbe",
+     "9a5452fe8645abfb",
+     "a32a085b453ff8a3",
+     "a41543c1a73d177d",
+     "a6d8e4ba0658a9c0",
+     "a70498ed05ffe89e",
+     "aa1e7f781212b615",
+     "acf9636c7788e2e0",
+     "bafd77731d44f65b",
+     "f17bd0436ca86d23",
+     "f51baf0b79db26d6",
+     "fe7da7463b545d17",
+     "fee549337e8b0da3"
+    ],
+    "32": [
+     "0a0b98e54210a5cb",
+     "37731104b278cb31"
+    ],
+    "48": [
+     "011537892c5260f4",
+     "17963cce018d0bf0",
+     "266695644ee136a6",
+     "2bd4c8670ec30ea1",
+     "4cf282f3dd5ec7f8",
+     "6eb43aebdc2dc9d9",
+     "79490c1cd6c08249",
+     "9336e84f166a7c9a",
+     "d1a1dd17195e172b",
+     "eaa6bfe52ceb8395",
+     "ead114a67c3bd10e",
+     "fd082c4be68f0581"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "03194ae5d7666823a1f62be35ce4fcc7b67eb82b04cf97fc3011cba63fc92216",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-sect-banner-pole-v3#f2",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "69fb3018b08e8ddb",
+     "9d959786a9e46058",
+     "c7b263a24c1504ae",
+     "ce4dd2b379709150",
+     "d3ec460f14bf2bd3",
+     "d8f85cead044f94f",
+     "dae9ce567359c20b",
+     "fdb538d3bb7784c8"
+    ],
+    "24": [
+     "02e49a1ff69d42aa",
+     "03454c6a71b1326d",
+     "05639d524d1b426b",
+     "0d4872e046d62def",
+     "0e101b3887b390f2",
+     "41a2e686fc5c1fe8",
+     "4279bc0ae08efaa7",
+     "448899109593f4b5",
+     "453c28df33e14a54",
+     "4aa2e19af5c78bad",
+     "5bac731d0d3365b7",
+     "659bbbc3dac6871f",
+     "6703a9da69a0d3c1",
+     "682a089d16d5cf28",
+     "7e3df544853e2f00",
+     "870b908989588030",
+     "8ec932cb8c4bac87",
+     "97108aa2e0e65cbe",
+     "9a5452fe8645abfb",
+     "a0e071f63326664a",
+     "a41543c1a73d177d",
+     "aa1e7f781212b615",
+     "b7540e5e8d684baa",
+     "bf0e012aa552e27d",
+     "de5d7919ace56db3",
+     "eb21704e25d2af7d",
+     "ee05d5d64cc3a094",
+     "f17bd0436ca86d23",
+     "f7fdf078ac5eb283",
+     "f9ed20534284e48c",
+     "fe7da7463b545d17"
+    ],
+    "32": [
+     "032c8e3237d79bfe",
+     "8242215c23644674"
+    ],
+    "48": [
+     "020fb96a97caa59e",
+     "17963cce018d0bf0",
+     "266695644ee136a6",
+     "26ce12c7e2d64604",
+     "3bec78f25ab878e3",
+     "609a6356d057457d",
+     "60d2eeda76472f23",
+     "79490c1cd6c08249",
+     "7ad90c79e1d4fbe3",
+     "9efbab97b50901f1",
+     "da901741a5f1d866",
+     "e7d9bb1c122ba89e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f16e1b473fad40501b7a2cd4a42745d722246b1a9eaeb1d50b8c7a9984b20e9b",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-sect-banner-pole-v3#f3",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "11e3962085216fba",
+     "6a35f04f321cb740",
+     "8621affc418f18bf",
+     "a85acc64f75b293d",
+     "c571f535ee171957",
+     "d3ec460f14bf2bd3",
+     "fc8e6df47e7faf9c",
+     "feaf448b2668a591"
+    ],
+    "24": [
+     "03454c6a71b1326d",
+     "0c2fbb27045f229d",
+     "17927e550fb684b7",
+     "1f585f2d7a592466",
+     "207b13037681ecc7",
+     "2895e805526840d5",
+     "2ad548f5726264e4",
+     "2d07dfb0875e3ca2",
+     "36ae7e62c97c9156",
+     "4386a04f3d07cac0",
+     "4cb3d652a4331169",
+     "4dcd757e7fc3ca0c",
+     "6547a67249bae55d",
+     "69bcc4581d5dcd25",
+     "7f84832142c78d22",
+     "870b908989588030",
+     "8efc1aa1d062892c",
+     "97108aa2e0e65cbe",
+     "a12510a6649d70fb",
+     "a27c85e73028f909",
+     "add77a716f0a7ff2",
+     "b1ff3b1fa686cdbd",
+     "c9fa4e7f5f3ab5fa",
+     "dfaa66f215e22e5a",
+     "e4ea8edf357869e8",
+     "e64582c677ec780b",
+     "e96df33402a0c52a",
+     "eb178db3e3d3d104",
+     "f17bd0436ca86d23",
+     "f7aac24ea4839b37",
+     "fe7da7463b545d17"
+    ],
+    "32": [
+     "e433e5664c905e8b",
+     "f209bfb5e72f97fb"
+    ],
+    "48": [
+     "0c6ba5bcd172edc9",
+     "14fc73e0a0663c98",
+     "4f24546a3201976b",
+     "591d56c8b2e580cf",
+     "6b121c110a32553b",
+     "7d03fabf279e91b1",
+     "9743effbed807293",
+     "a74f1d7b2c4f5ec1",
+     "b9fecf697f06bd81",
+     "bff206e56d1012dd",
+     "ca040384b55541d8",
+     "ddcec2405f4efbe7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e38f266a828936e6e10d69ca2c926817c7a18e7677267087e3954d7bd40a71fe",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-sword-forge-hearth#f1",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1455ef7f53e88e07",
+     "1ba7c8ede1018a2e",
+     "214ecb152867a406",
+     "568148f0d5726bc2",
+     "60384c32d3e61d69",
+     "667080a91a9825aa",
+     "78a5e2bf1f190273",
+     "8f2e15824fe73bcc"
+    ],
+    "24": [
+     "70181c21aaea57aa",
+     "73e880b69d6412f4",
+     "c522f9d2c004f13c",
+     "e6900a6ea0d30b3e"
+    ],
+    "32": [
+     "215cd9cf59863d17",
+     "31adc312322cdbf1",
+     "3f64fd03f549c1bb",
+     "43fc7c682782e54d",
+     "45fd0c9947ed3fbc",
+     "495456089bcdbf11",
+     "49df384c74ad4564",
+     "5c935af15ad355e2",
+     "5cc3edea2dce490f",
+     "6f3cd33d27f75585",
+     "7c14008b99809033",
+     "8475af9b065795d9",
+     "864011bb8fbde24e",
+     "8f00ed66a46208bb",
+     "adb9a7f4a88fa7bb",
+     "b37965c13f04f04e",
+     "bb062ed9e56bba02",
+     "bbff005d3da2c2aa",
+     "bcf53805a5a04c0d",
+     "beda33442e57081d",
+     "c300947f4fae5722",
+     "ecad617555fbce70",
+     "f5fff1b439f4bafa"
+    ],
+    "48": [
+     "5505f2fa5b643ef7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "07b884ff551f9c49e48d893391f86f9a24b3fc6a9f3e633111c83208b1f255d5",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-teahouse-plum-planter#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "6485216a23e99e18",
+     "c56b070ed1aebdb6",
+     "ee1f958f4faf9b55",
+     "fb1226db46adc881"
+    ],
+    "24": [
+     "048b1b38746f39bf",
+     "14e33d627323c3a2",
+     "20fe1b39b103c838",
+     "2cd1bba7a1e73058",
+     "3929cd0612675b5d",
+     "3c1bcdcd679299e8",
+     "3fc122de0eee6d87",
+     "447df31de956df1b",
+     "44988ca6ba93730f",
+     "51cde953038cf4e9",
+     "545d9629f92c1245",
+     "5c5ace281c76cf14",
+     "8a3c749773fbd36e",
+     "a10e070d1e8c1825",
+     "ae57c12c83b67821",
+     "aeb672c6922a1220",
+     "bbb3b73a4247c519",
+     "ca4a47a4eca9421c",
+     "d80a5ec93371d630",
+     "dabb073255c61f42",
+     "e21eabb34c8751d1",
+     "e4a1fd02e6cb86dd",
+     "f64dd42398eb8ac2",
+     "f8ea28d42cf3dbaf"
+    ],
+    "32": [
+     "2df4dea014fc6869"
+    ],
+    "48": [
+     "1d7d5c5ccf947f0d",
+     "2cefc0577f677787",
+     "611eca129f372a32",
+     "636f1e422705c032",
+     "a667a86d09e9574f",
+     "ff1469d6c358f917"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "79dc86b75cd5d6af60d9c93735e5498a5e7f1f802eb6170852086b36d0bed8b3",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-teahouse-plum-planter#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "378311f5dc5a18b1",
+     "8aee0da3866fd196",
+     "95ec002cc6529af4",
+     "e5bb70662f8bcc78"
+    ],
+    "24": [
+     "015c1051c2b1870f",
+     "05e67739f919c41b",
+     "0c08d050cddefd5e",
+     "20fe1b39b103c838",
+     "2baaf9f8bb0df2d5",
+     "3478fb4e7f7b9805",
+     "3c1bcdcd679299e8",
+     "44e015c845424550",
+     "545d9629f92c1245",
+     "5687f62dd946982b",
+     "85c674301a967a7e",
+     "8e5a5e5490dfeca8",
+     "90f74ecf0338dc02",
+     "93aa112437329411",
+     "95ef2051f9effb93",
+     "9ad91ffb84654a57",
+     "a235029c4d9aab44",
+     "b41b9e8331bec3e7",
+     "bbb3b73a4247c519",
+     "c2460ea7da84651a",
+     "ceda415fb2e54477",
+     "dabb073255c61f42",
+     "ecdcdb5372acc5a7",
+     "f64dd42398eb8ac2"
+    ],
+    "32": [
+     "edf7653ee41b854d"
+    ],
+    "48": [
+     "0581460764232e3a",
+     "359ce3aff16367b3",
+     "56b518730dff2105",
+     "7e21f9a495ef858c",
+     "94b2393dd652dd6b",
+     "aa065cb21f5eb4cb"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "34ec0216e3091f53d60d45998c47a1ee49ec4e668d7fbd30c9c611c09745aafe",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-teahouse-plum-planter#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "072a7cfdde5257ed",
+     "5be64e70e12c3a75",
+     "8adb7b3cb76e4de5",
+     "ee1f958f4faf9b55"
+    ],
+    "24": [
+     "05b54eba94fd4c9b",
+     "1cd04be5f830ada4",
+     "20fe1b39b103c838",
+     "25828fe7efaa7ac5",
+     "25c1ffd8b7269fb2",
+     "3c1bcdcd679299e8",
+     "447df31de956df1b",
+     "545d9629f92c1245",
+     "55cba526959dcfd4",
+     "5c5ace281c76cf14",
+     "6e3864704fec748b",
+     "80872895b617e006",
+     "8f4e792dc1ed128a",
+     "95d3db61b5f56029",
+     "aa0525889315e484",
+     "b4169c8fd510c0ca",
+     "bbb3b73a4247c519",
+     "c2c4e5ad5d6c9990",
+     "c8823827144fb46b",
+     "ca4a47a4eca9421c",
+     "dabb073255c61f42",
+     "f3832320401af45b",
+     "f64dd42398eb8ac2",
+     "f8ea28d42cf3dbaf"
+    ],
+    "32": [
+     "e784db3ea0ebc97d"
+    ],
+    "48": [
+     "103cac380d94a446",
+     "607e8c087f63827d",
+     "804dd72be7328078",
+     "99c50f3314b204ce",
+     "a0d30367964a31af",
+     "b5eea8f20efcf270"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "36dfa4cc7826e8b10b39695fd26fc6eb400f387bef6c5a95572f0060c942b483",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-teahouse-plum-planter-v2#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "012426c2b46dc2b3",
+     "02c72d58e94434f8",
+     "6a6317fb1ec43c29",
+     "eca45135611d4bd6"
+    ],
+    "24": [
+     "13ce07ad97123f38",
+     "1fbdf02f4c37595e",
+     "27a766ac7881fa9e",
+     "281efa2611f213d6",
+     "2a02a5ebd63607d8",
+     "2e4064fa75ee9f9a",
+     "35a63d4b040ef839",
+     "47b74e18b167d0d8",
+     "5d2635c37b35b3d1",
+     "6418c009d05932a6",
+     "681c15952c98c3f2",
+     "6f9919a9a27b148f",
+     "718671f12ff2b364",
+     "9a82c2cae79660b5",
+     "9eafefb7ee9f45b4",
+     "a2977c70dd0fa8be",
+     "a58bc13433707f91",
+     "a8f5b3f6e75e930d",
+     "b482a30542e5fcaf",
+     "bf8ea7454099ca3d",
+     "cacc0d014e6b0d52",
+     "d044fb79b36b18d2",
+     "fb4cf8dd850ebb90"
+    ],
+    "32": [
+     "64abdce57b67d46b"
+    ],
+    "48": [
+     "5d79de985294026b",
+     "934e868780536925",
+     "959ac162eb6f12d6",
+     "95c100492de7ce78",
+     "dd155d0a789b3270",
+     "df5fad8eab6be08c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b822241adeae4a4b87be73e02c6c6d445ab84e7b9817adf278ee8e7e39dd63ef",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-teahouse-plum-planter-v2#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "879d146e12e09c11",
+     "bf53d0a24697ee92",
+     "c006341d5bf5ffd8",
+     "c2a5283117e8b340"
+    ],
+    "24": [
+     "0ff34e4a3fe36b58",
+     "13cf6316407cdd94",
+     "16826dedb2f0fe52",
+     "16ec11801489c09e",
+     "258c9bcf707d9201",
+     "2bfe0c32b71a9fea",
+     "31d453b1d5217feb",
+     "47b74e18b167d0d8",
+     "5d2635c37b35b3d1",
+     "5e93e476d53b9a0d",
+     "6418c009d05932a6",
+     "6a23925d4247d679",
+     "6fa2bd9770cafcbe",
+     "718671f12ff2b364",
+     "89b5c1d6f42e5cd7",
+     "9eafefb7ee9f45b4",
+     "a6b97fef11997f14",
+     "a708a5609df54003",
+     "b32689ec5d24262a",
+     "b482a30542e5fcaf",
+     "d52ff4cefbea15ad",
+     "e6d8a537d72aa5d0",
+     "ef41ea2b513f19a4"
+    ],
+    "32": [
+     "e78935aaea3474e4"
+    ],
+    "48": [
+     "2e1e362f0bb72bb3",
+     "585feeef2621fd69",
+     "6816c2f4a6b8f0a8",
+     "7c0b5385db089fb6",
+     "e70616419a02b547",
+     "e848536c52982fcf"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e0a09b73f569bcf571489ef2393408379d549ff01d2e9094dd9eb025a85e8a88",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-teahouse-plum-planter-v2#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3a6b8820a4321131",
+     "deec43d22ff4eb44",
+     "f4f81ac6d29d6649",
+     "fcbeae030e149e01"
+    ],
+    "24": [
+     "0844c7cc9ef1e8e8",
+     "13ce07ad97123f38",
+     "1b2697c32f39eead",
+     "1e8b81cf9ea2343b",
+     "34c90a97c743892c",
+     "35a63d4b040ef839",
+     "3614bf5eb0739421",
+     "47b74e18b167d0d8",
+     "5d2635c37b35b3d1",
+     "63c74c6d8b06e631",
+     "6418c009d05932a6",
+     "6a605fbf2edc76f9",
+     "718671f12ff2b364",
+     "7a1ee0882535158e",
+     "7b660d1b5f6b6a4c",
+     "9838396f18db2ffa",
+     "9eafefb7ee9f45b4",
+     "b482a30542e5fcaf",
+     "b6fefe6af8999ca1",
+     "b9f20bb52f083053",
+     "d061441ffd054d3f",
+     "e2673db8830891ff",
+     "f06645f3816ee50e"
+    ],
+    "32": [
+     "678251b9603924bd"
+    ],
+    "48": [
+     "0ce6454f4692c4b7",
+     "4b1cbff5a65d53f3",
+     "8ecf8911dae43700",
+     "9353e14708859ac0",
+     "b3c9820c29375855",
+     "c31fd3268f8d4575"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8d991e3219da680131fee43b590878cc3ae3b37af0d03b46d89569403ac0735a",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-teahouse-plum-planter-v3#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "74db9393fa7568e1",
+     "86bd4cf4ba8d9a65",
+     "8a98a4f288ff5e21",
+     "bc5b5c2b9907d072"
+    ],
+    "24": [
+     "166991824848503d",
+     "29bd2d92437405c7",
+     "364942a713d383e2",
+     "42b0b9a74bfc68ab",
+     "4807abf25370abb9",
+     "4efc51fd32b02750",
+     "524b0387f63a1646",
+     "5d3af215f4e75ac9",
+     "630d3328fc29d478",
+     "630eab54919aa792",
+     "7b2cc62214741f9b",
+     "7e312cc2b7f97cd0",
+     "88fa20d06e3fa152",
+     "8e5b2e10e8b75f74",
+     "92633708d892badd",
+     "9eed388194a3c69f",
+     "a10d2cdc6958ddcc",
+     "aae9f011abde4cfd",
+     "b260930ded77804d",
+     "e1ee6458ab03c0f2",
+     "e8b0edd9d37b240f",
+     "f210a4dfecb6bc78",
+     "f2ea331bfa18484a",
+     "f776cf0566655a89"
+    ],
+    "32": [
+     "d737cb6d00380231"
+    ],
+    "48": [
+     "45b74ce8384cd18b",
+     "4af24e0acfbe3f6a",
+     "5d6bc40b568ff6bd",
+     "8d47b6abf7e4ee6b",
+     "d019d0ff74c23e2f",
+     "e61cba4e2e33f70f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "25bbfeb90d97cedf7ab0f447e3b9ecf0382dd2246404d81ce59ca2d5a8510ed3",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-teahouse-plum-planter-v3#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "18cf27eeea636366",
+     "aa8af933729a5f9d",
+     "c5c375295b202255",
+     "e2976ac66a3bad5c"
+    ],
+    "24": [
+     "1da7f97a5ae0fb5a",
+     "364942a713d383e2",
+     "3abdd88c499cc83d",
+     "3feaaed2ceea4a43",
+     "42b0b9a74bfc68ab",
+     "45ef5cff5eb9e4eb",
+     "6fd9fe935bde8ef7",
+     "76a9b095c19ced85",
+     "88fa20d06e3fa152",
+     "8e79449856f22338",
+     "90d98f52b02d6933",
+     "9bbf0a221721f008",
+     "a10d2cdc6958ddcc",
+     "a2e36be3289026da",
+     "aae9f011abde4cfd",
+     "b1451dd682737237",
+     "cc67f2653faea48c",
+     "d237b5f9020c50cf",
+     "d478ba598260d80f",
+     "d589474c3d60c5eb",
+     "e8b0edd9d37b240f",
+     "ea8375bf5c04b284",
+     "ebe3632689e92ebe",
+     "f88c7ccd981c12f5"
+    ],
+    "32": [
+     "bf2783125ef6491b"
+    ],
+    "48": [
+     "35f14415de4956d6",
+     "474a04c01dd98240",
+     "821939ce59d998e8",
+     "ac884f1ce2773acf",
+     "cdfa058870ee4d85",
+     "db776d8394377f31"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1b7669fe47aa6bb9248e4083df346305877fe6cca599a7b3ebe431937d42704f",
+   "kind": "other",
+   "label": "murim_wuxia/murim_wuxia/world_objects/mu06_jianghu_lantern_forge_town_life/mu-mu06-teahouse-plum-planter-v3#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "238ed695e496a1d2",
+     "27fa82efe03d53b6",
+     "47d72a7886670aed",
+     "81d444c79e7f2b2a"
+    ],
+    "24": [
+     "11f42ea31ec5222e",
+     "14b254e97e883e88",
+     "1743db28a9747a95",
+     "364942a713d383e2",
+     "42b0b9a74bfc68ab",
+     "6413b79383618796",
+     "7f8a73a09a6934b8",
+     "88fa20d06e3fa152",
+     "8ecbe8b9d3f5d41a",
+     "9d70b3fda741477a",
+     "9eed388194a3c69f",
+     "a10d2cdc6958ddcc",
+     "a2437833fe16bdf3",
+     "aad4c01ade64a0a8",
+     "aae9f011abde4cfd",
+     "b260930ded77804d",
+     "d2c44abcaa2f568d",
+     "d66b4889ce8f3a08",
+     "da854e6cfb2d3052",
+     "ddedc5d6e448ae66",
+     "e3951da429674f80",
+     "e871865d7eb018c5",
+     "e8b0edd9d37b240f",
+     "ed34160b166ece55"
+    ],
+    "32": [
+     "96e7c7bb7c9bd1a1"
+    ],
+    "48": [
+     "17518e1e69814d9d",
+     "334b81f0bc2e0f40",
+     "4dd888870016086f",
+     "52ee91cf8885ff15",
+     "b78679725c52d147",
+     "c47c0012aa9d9aca"
+    ]
+   }
+  }
+ ]
+}

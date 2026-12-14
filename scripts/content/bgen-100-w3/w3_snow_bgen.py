@@ -754,6 +754,228 @@ def generate_snow_parts(parts_dir: Path) -> list[dict[str, Any]]:
                 cv.set(x, y, col)
     cv.save(parts_dir, "sn_piloti_portico_4w")
 
+    # 29: `sn_portal_cabin_3x2` (`3x2` = 48x32, `portal`, grounded=True — Compact Nordic Cabin & Village Shop Portal)
+    cv = reg("sn_portal_cabin_3x2", "portal", 3, 2, grounded=True)
+    for y in range(4, 27):
+        for x in range(48):
+            cv.set(x, y, _spruce_log_px(cv, x, y, seed=107))
+    # Snow-laden carved timber lintel hood (`y=0..4`) + icicles
+    for x in range(48):
+        cv.set(x, 0, cv.c("white", 6))
+        cv.set(x, 1, cv.c("coolwhite", 4))
+        cv.set(x, 2, cv.c("cha", 6 if x % 4 != 0 else 4))
+        cv.set(x, 3, cv.c("glass", 6) if x % 5 == 2 else cv.c("cha", 4))
+    # Text-free carved oak rune-horn signboard (`x=13..34, y=4..9`)
+    cv.rect(13, 4, 34, 9, cv.c("cha", 6))
+    cv.rect(14, 5, 33, 8, cv.c("wood", 2))
+    cv.hline(19, 28, 6, cv.c("orange", 5))
+    # Iron-strapped arched spruce plank double door (`x=14..33, y=11..28`)
+    cv.rect(13, 10, 34, 28, cv.c("cha", 6))
+    for y in range(11, 29):
+        for x in range(14, 34):
+            if x in (23, 24):
+                cv.set(x, y, cv.c("wood", 1))
+            elif y in (15, 23):
+                cv.set(x, y, cv.c("steel", 5 if x % 3 == 0 else 3))
+            elif x in (20, 27) and 18 <= y <= 20:
+                cv.set(x, y, cv.c("orange", 5))
+            else:
+                cv.set(x, y, cv.c("cha", 5 if x % 3 != 0 else 3))
+    # Flanking warm brass cabin lanterns (`x=7..9`, `38..40`)
+    for lx in (7, 38):
+        cv.hline(lx, lx + 2, 13, cv.c("steel", 3))
+        cv.rect(lx, 14, lx + 2, 17, cv.c("orange", 5))
+        cv.set(lx + 1, 15, cv.c("white", 6))
+        cv.hline(lx, lx + 2, 18, cv.c("steel", 2))
+    _paint_basalt_plinth(cv, 0, 13, 26, 31)
+    _paint_basalt_plinth(cv, 34, 47, 26, 31)
+    cv.rect(14, 28, 33, 29, cv.c("coolwhite", 4))
+    cv.rect(14, 30, 33, 31, cv.c("stone", 1))
+    cv.save(parts_dir, "sn_portal_cabin_3x2")
+
+    # 30: `sn_arcade_runeforge_4w` (`4x2` = 64x32, `arcade_bay`, grounded=True — Runestone, Roaring Basalt Forge & Anvil)
+    cv = reg("sn_arcade_runeforge_4w", "arcade_bay", 4, 2, grounded=True)
+    for y in range(5):
+        for x in range(64):
+            cv.set(x, y, cv.c("white", 6) if y == 0 else cv.c("cha", 6 if y < 3 else 4))
+    cv.rect(0, 5, 63, 27, cv.c("stone", 1))
+    for px0 in (0, 59):
+        cv.rect(px0, 5, px0 + 4, 27, cv.c("cha", 5))
+    # Standing Carved Nordic Runestone (`x=7..16, y=8..26`) glowing with ice-blue rune glyphs!
+    for y in range(8, 27):
+        ins_r = 2 if y == 8 else (1 if y in (9, 10) else 0)
+        for x in range(7 + ins_r, 17 - ins_r):
+            is_rune = (x in (11, 12) and 11 <= y <= 23) or (y in (13, 17, 21) and 9 <= x <= 14)
+            cv.set(x, y, cv.c("glass", 6) if is_rune else cv.c("stone", 4 if x < 12 else 2))
+    cv.hline(8, 15, 8, cv.c("white", 6))
+    # Roaring Basalt Forge Hearth (`x=20..36, y=9..26`)
+    cv.rect(20, 9, 36, 26, cv.c("stone", 3))
+    cv.hline(20, 36, 9, cv.c("coolwhite", 4))
+    for y in range(14, 24):
+        for x in range(23, 34):
+            d_f = math.hypot(x - 28.0, y - 19.5)
+            if d_f <= 2.4:
+                cv.set(x, y, cv.c("white", 6))
+            elif d_f <= 4.4:
+                cv.set(x, y, cv.c("orange", 5 if (x + y) % 2 == 0 else 4))
+            elif d_f <= 5.5:
+                cv.set(x, y, cv.c("red", 3))
+    # Heavy Horned Steel Anvil (`x=39..48, y=18..26`) + Frost-Steel Battleaxe Rack (`x=51..57, y=10..26`)
+    cv.rect(41, 22, 46, 26, cv.c("cha", 4))
+    cv.rect(39, 18, 48, 20, cv.c("steel", 5))
+    cv.hline(38, 49, 18, cv.c("steel", 6))
+    cv.rect(40, 21, 47, 21, cv.c("steel", 3))
+    cv.rect(51, 22, 57, 26, cv.c("cha", 5))
+    for ax_x in (52, 56):
+        cv.vline(ax_x, 10, 24, cv.c("cha", 6))
+        cv.rect(ax_x - 1, 11, ax_x + 1, 14, cv.c("steel", 6))
+    _paint_basalt_plinth(cv, 0, 63, 28, 31)
+    cv.save(parts_dir, "sn_arcade_runeforge_4w")
+
+    # 31: `sn_arcade_bakery_3w` (`3x2` = 48x32, `arcade_bay`, grounded=True — Wood-Fired Brick Bread Oven & Hearth Loaves)
+    cv = reg("sn_arcade_bakery_3w", "arcade_bay", 3, 2, grounded=True)
+    for y in range(5):
+        for x in range(48):
+            cv.set(x, y, cv.c("white", 6) if y == 0 else cv.c("cha", 6 if y < 3 else 4))
+    cv.rect(0, 5, 47, 27, cv.c("wood", 2))
+    cv.rect(0, 5, 3, 27, cv.c("cha", 5))
+    cv.rect(44, 5, 47, 27, cv.c("cha", 5))
+    # Arched brick-and-stone wood-fired bread oven (`x=5..21, y=8..26`)
+    cv.rect(5, 8, 21, 26, cv.c("brick", 4))
+    cv.hline(5, 21, 8, cv.c("stone", 5))
+    for y in range(13, 23):
+        for x in range(8, 19):
+            d_o = math.hypot(x - 13.0, y - 18.5)
+            if d_o <= 4.5:
+                cv.set(x, y, cv.c("orange", 5) if y >= 18 else (cv.c("orange", 4) if d_o < 3.2 else cv.c("brick", 2)))
+    # Oak display counter heaped with golden braided Nordic rye & hearth bread loaves (`x=24..42, y=16..26`)
+    cv.rect(24, 19, 42, 21, cv.c("cha", 7))
+    cv.rect(24, 22, 42, 26, cv.c("cha", 4))
+    for lx_b in (25, 31, 37):
+        cv.rect(lx_b, 16, lx_b + 4, 18, cv.c("orange", 4))
+        cv.hline(lx_b + 1, lx_b + 3, 15, cv.c("orange", 5))
+    _paint_basalt_plinth(cv, 0, 47, 28, 31)
+    cv.save(parts_dir, "sn_arcade_bakery_3w")
+
+    # 32: `sn_arcade_smokehouse_4w` (`4x2` = 64x32, `arcade_bay`, grounded=True — Cured Salmon, Venison Racks & Alder Smoke Pit)
+    cv = reg("sn_arcade_smokehouse_4w", "arcade_bay", 4, 2, grounded=True)
+    for y in range(5):
+        for x in range(64):
+            cv.set(x, y, cv.c("white", 6) if y == 0 else cv.c("cha", 6 if y < 3 else 4))
+    cv.rect(0, 5, 63, 27, cv.c("wood", 1))
+    for px0 in (0, 59):
+        cv.rect(px0, 5, px0 + 4, 27, cv.c("cha", 5))
+    # Overhead curing beam (`y=8`) hung with smoked Nordic red salmon & cured venison haunches (`x=8..42`)
+    cv.hline(6, 44, 8, cv.c("cha", 6))
+    for idx_m, mx0 in enumerate((9, 16, 23, 30, 37)):
+        is_salmon = (idx_m % 2 == 0)
+        for my in range(9, 19):
+            mw = 2 if my in (9, 18) else 4
+            for mx in range(mx0, mx0 + mw):
+                col = cv.c("red", 4 if mx == mx0 else 3) if is_salmon else cv.c("brick", 5 if mx == mx0 else 3)
+                cv.set(mx, my, col)
+    # Low smoldering alder-wood stone smoke pit (`x=14..35, y=22..26`) + rising white smoke wisps
+    cv.rect(14, 22, 35, 26, cv.c("stone", 3))
+    for sx_e in range(17, 33, 3):
+        cv.set(sx_e, 23, cv.c("orange", 5))
+        cv.set(sx_e + 1, 20, cv.c("coolwhite", 4))
+        cv.set(sx_e, 18, cv.c("white", 6))
+    # Stacked split birch & spruce firewood cord (`x=45..57, y=16..26`)
+    for fy_w in range(16, 27, 3):
+        for fx_w in range(45, 57, 3):
+            cv.rect(fx_w, fy_w, fx_w + 1, fy_w + 1, cv.c("cha", 6 if (fx_w + fy_w) % 2 == 0 else 5))
+    _paint_basalt_plinth(cv, 0, 63, 28, 31)
+    cv.save(parts_dir, "sn_arcade_smokehouse_4w")
+
+    # 33: `sn_arcade_boathouse_4w` (`4x2` = 64x32, `arcade_bay`, grounded=True — Fjord Slipway & Clinker Viking Longship Prow!)
+    cv = reg("sn_arcade_boathouse_4w", "arcade_bay", 4, 2, grounded=True)
+    for y in range(5):
+        for x in range(64):
+            cv.set(x, y, cv.c("white", 6) if y == 0 else cv.c("cha", 6 if y < 3 else 4))
+    # Deep fjord slipway hall (`y=5..27`) + timber slipway rollers (`y=25..27`)
+    cv.rect(0, 5, 63, 24, cv.c("kuro", 1))
+    cv.rect(0, 24, 63, 27, cv.c("glass", 1))
+    for rx_s in range(10, 55, 6):
+        cv.hline(rx_s, rx_s + 3, 26, cv.c("cha", 5))
+    for px0 in (0, 58):
+        cv.rect(px0, 5, px0 + 5, 27, cv.c("cha", 6))
+    # 3/4 Clinker-Built Oak Viking Longship Hull & Dragon Stempost (`x=16..47, y=6..26`)!
+    for y in range(14, 26):
+        hw_b = max(2, int((26 - y) * 1.25))
+        for x in range(32 - hw_b, 32 + hw_b):
+            plank_row = (y - 14) % 3 == 0
+            cv.set(x, y, cv.c("cha", 7 if (plank_row and x < 32) else (5 if x < 32 else 3)))
+    # Soaring curved golden-oak Dragon Prow Stempost (`x=30..34, y=6..18`) + Gunwale Viking Shields!
+    cv.rect(30, 8, 33, 19, cv.c("cha", 7))
+    cv.rect(29, 6, 34, 8, cv.c("orange", 5))
+    _paint_viking_shield(cv, 21, 18, r=3)
+    _paint_viking_shield(cv, 42, 18, r=3)
+    # Leaning wooden oars & coiled mooring rope on side piers (`x=7..13` & `50..56`)
+    for ox_o in (8, 11, 52, 55):
+        cv.vline(ox_o, 9, 25, cv.c("cha", 6))
+    _paint_basalt_plinth(cv, 0, 17, 28, 31)
+    _paint_basalt_plinth(cv, 46, 63, 28, 31)
+    # Dark icy fjord water channel under slipway (`x=18..45, y=28..31`, L ~ 30 <= 95 for P8!)
+    for y in range(28, 32):
+        for x in range(18, 46):
+            cv.set(x, y, cv.c("glass", 3) if (y == 29 and x % 5 == 0) else cv.c("kuro", 1))
+    cv.save(parts_dir, "sn_arcade_boathouse_4w")
+
+    # 34: `sn_tower_stave_top` (`4x4` = 64x64, `tower_top`, `pavilion_34`, minSideEavePx=12 — Borgund Tiered Stave Belfry Spire!)
+    cv = reg("sn_tower_stave_top", "tower_top", 4, 4, projection="pavilion_34", minSideEavePx=12)
+    # Carved Golden Dragon-Cross Finial (`x=27..36, y=0..7`)
+    cv.vline(31, 0, 7, cv.c("orange", 5))
+    cv.vline(32, 0, 7, cv.c("cha", 7))
+    cv.hline(28, 35, 3, cv.c("orange", 5))
+    cv.set(27, 2, cv.c("cha", 7))
+    cv.set(36, 2, cv.c("cha", 7))
+    # Upper Tiered Snow-Mantled Stave Pavilion Roof (`x=2..61`, w_roof=60, vertical side eaves y=15..33 = 19px >= 12px!)
+    for y in range(7, 34):
+        hw_s = 4.0 + ((y - 7) / 8.0) * 25.5 if y < 15 else 29.5
+        xa_s, xb_s = max(2, int(round(31.5 - hw_s))), min(61, int(round(31.5 + hw_s)))
+        fh_s = 3.0 + ((y - 7) / 26.0) * 26.5
+        fl_s, fr_s = 31.5 - fh_s, 31.5 + fh_s
+        for x in range(xa_s, xb_s + 1):
+            if y == 33:
+                col = cv.c("glass", 6) if x % 4 == 1 else cv.c("cha", 5)
+            elif y in (31, 32) or y <= 11:
+                col = cv.c("white", 6 if x < 34 else 5)
+            elif abs(x - fl_s) <= 1.0:
+                col = cv.c("white", 6)
+            elif abs(x - fr_s) <= 1.0:
+                col = cv.c("coolwhite", 3)
+            elif x < fl_s:
+                col = _snow_stave_roof_px(cv, x, y, tone=1, seed=113)
+            elif x > fr_s:
+                col = _snow_stave_roof_px(cv, x, y, tone=-1, seed=113)
+            else:
+                col = _snow_stave_roof_px(cv, x, y, tone=0, seed=113)
+            cv.set(x, y, col)
+    # Narrower Carved Stave Belfry Lantern Shaft (`x=9..54`, w_shaft=46 at `y=34..57`, including `shaft_y=49` -> 60-46=14px >= 8px!)
+    for y in range(34, 58):
+        for x in range(9, 55):
+            if x in (9, 10, 22, 41, 53, 54):
+                cv.set(x, y, cv.c("cha", 6 if x < 32 else 4))
+            elif y in (34, 56, 57):
+                cv.set(x, y, cv.c("cha", 5))
+            else:
+                cv.set(x, y, _spruce_log_px(cv, x, y, seed=119))
+    _paint_hearth_window(cv, 26, 39, 12, 13)
+    _paint_viking_shield(cv, 16, 46, r=3)
+    _paint_viking_shield(cv, 47, 46, r=3)
+    # Flared snow-trimmed lower stave skirt collar (`y=58..63`, expanding seamlessly to `x=0..63` onto 4w tower walls below!)
+    for y in range(58, 64):
+        sp_s = int(round(((y - 58) / 5.0) * 9.0))
+        xl_c, xr_c = max(0, 9 - sp_s), min(63, 54 + sp_s)
+        for x in range(xl_c, xr_c + 1):
+            if y in (58, 59):
+                cv.set(x, y, cv.c("white", 6 if y == 58 else 5))
+            elif y == 63:
+                cv.set(x, y, cv.c("wood", 2))
+            else:
+                cv.set(x, y, cv.c("cha", 6 if y == 61 else 4))
+    cv.save(parts_dir, "sn_tower_stave_top")
+
     return defs
 
 
@@ -946,12 +1168,170 @@ def build_snow_kit_spec(parts: list[dict[str, Any]]) -> dict[str, Any]:
                 {"part": "sn_portal_meadhall_4w", "x": 5, "y": 6},
             ],
         },
+        # 6. Runestone Forge Smithy (`arcade_hall`, M 9x7 = 63 cells)
+        {
+            "id": "sn-bgen-runestone-forge-smithy",
+            "name": "룬석 화로 북방 대장간 공방",
+            "topology": "arcade_hall",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 3, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 5, "w": 2, "h": 1},
+            "labels": {"ko": "룬석 북방대장간", "en": "RUNE FORGE", "ja": "ルーン石鍛冶場", "zh": "符石北方铁匠铺"},
+            "description": "푸른 빙광이 흐르는 조각 룬석과 현무암 용광로·모루·전투도끼 진열대가 열린 본채 옆으로 광석 창고가 붙은 북방 대장간.",
+            "tags": ["snow", "forge", "smithy", "runestone", "nordic", "arcade"],
+            "stamps": [
+                {"part": "sn_chimney_hearth", "x": 1, "y": 0},
+                {"part": "sn_chimney_hearth", "x": 4, "y": 0},
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 6, "left": "sn_roof_nordic_l", "mids": ["sn_roof_nordic_mA", "sn_roof_nordic_mB"], "right": "sn_roof_nordic_r"},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 6, "left": "sn_wall_basalt_l", "mids": ["sn_wall_basalt_m"], "right": "sn_wall_basalt_r"},
+                {"part": "sn_arcade_runeforge_4w", "x": 0, "y": 4},
+                {"part": "sn_roof_nordic_mA", "x": 6, "y": 2},
+                {"part": "sn_roof_nordic_r", "x": 7, "y": 2},
+                {"macro": "wall_span", "x": 6, "y": 5, "w": 3, "left": "sn_wall_basalt_m", "mids": ["sn_wall_basalt_m"], "right": "sn_wall_basalt_r"},
+                {"part": "sn_plinth_basalt_m", "x": 6, "y": 6},
+                {"part": "sn_plinth_basalt_m", "x": 7, "y": 6},
+                {"part": "sn_plinth_basalt_m", "x": 8, "y": 6},
+                {"part": "sn_portal_cabin_3x2", "x": 3, "y": 5},
+            ],
+        },
+        # 7. Fur Trader Storehouse (`canopy_annex`, M 8x7 = 56 cells)
+        {
+            "id": "sn-bgen-fur-trader-storehouse",
+            "name": "설원 겨울 모피 교역 상점",
+            "topology": "canopy_annex",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 2, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 2, "dy": 5, "w": 2, "h": 1},
+            "labels": {"ko": "설원 모피교역소", "en": "FUR TRADER", "ja": "雪原毛皮交易所", "zh": "雪原毛皮商行"},
+            "description": "따뜻한 등불이 켜진 2층 가문비나무 통나무 상점 옆으로 늑대·곰 모피 건조대와 빙정석 교역품 가판이 이어진 북방 교역 상점.",
+            "tags": ["snow", "fur", "trader", "merchant", "shop", "canopy"],
+            "stamps": [
+                {"macro": "ridge_span", "x": 0, "y": 0, "w": 5, "left": "sn_roof_nordic_l", "mids": ["sn_roof_nordic_mB"], "right": "sn_roof_nordic_r"},
+                {"macro": "wall_span", "x": 0, "y": 3, "w": 5, "left": "sn_wall_spruce_l", "mids": ["sn_wall_hearth_mA", "sn_wall_shield_mB"], "right": "sn_wall_spruce_r"},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 5, "left": "sn_wall_spruce_l", "mids": ["sn_wall_hearth_mA"], "right": "sn_wall_spruce_r"},
+                {"part": "sn_plinth_basalt_m", "x": 0, "y": 5},
+                {"part": "sn_plinth_basalt_m", "x": 1, "y": 5},
+                {"part": "sn_roof_nordic_mA", "x": 5, "y": 1},
+                {"part": "sn_roof_nordic_r", "x": 6, "y": 1},
+                {"part": "sn_arcade_guild_4w", "x": 4, "y": 4},
+                {"part": "sn_portal_cabin_3x2", "x": 2, "y": 5},
+            ],
+        },
+        # 8. Hearth Baker Cabin (`cruciform_portico`, M 8x7 = 56 cells)
+        {
+            "id": "sn-bgen-hearth-baker-cabin",
+            "name": "통나무 벽돌화덕 빵집 산장",
+            "topology": "cruciform_portico",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 2, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 2, "dy": 5, "w": 2, "h": 1},
+            "labels": {"ko": "설원 화덕빵집", "en": "HEARTH BAKERY", "ja": "雪山の石窯パン屋", "zh": "雪岭石炉面包房"},
+            "description": "쌍둥이 화덕 굴뚝 아래 붉은 장작불 벽돌 오븐과 갓 구운 호밀빵 진열대가 놓이고 중앙 용머리 박공 현관이 돌출된 설원 빵집 산장.",
+            "tags": ["snow", "bakery", "hearth", "cabin", "bread", "shop"],
+            "stamps": [
+                {"part": "sn_chimney_hearth", "x": 1, "y": 0},
+                {"part": "sn_chimney_hearth", "x": 6, "y": 0},
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 8, "left": "sn_roof_nordic_l", "mids": ["sn_roof_nordic_mA", "sn_roof_nordic_mB"], "right": "sn_roof_nordic_r"},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 8, "left": "sn_wall_spruce_l", "mids": ["sn_wall_hearth_mA"], "right": "sn_wall_spruce_r"},
+                {"part": "sn_arcade_bakery_3w", "x": 0, "y": 4},
+                {"part": "sn_arcade_bakery_3w", "x": 5, "y": 4},
+                {"macro": "gable_wing", "x": 2, "y": 1, "valley": "sn_gable_valley_4w", "slope": "sn_gable_slope_4w", "slopeRows": 0, "front": "sn_gable_dragon_4w"},
+                {"macro": "wall_span", "x": 2, "y": 5, "w": 4, "left": "sn_wall_spruce_l", "mids": ["sn_wall_hearth_mA"], "right": "sn_wall_spruce_r"},
+                {"part": "sn_plinth_basalt_m", "x": 5, "y": 6},
+                {"part": "sn_portal_cabin_3x2", "x": 2, "y": 5},
+            ],
+        },
+        # 9. Nordic Stave Chapel (`asymmetric_tower_l`, L 10x8 = 80 cells)
+        {
+            "id": "sn-bgen-nordic-stave-chapel",
+            "name": "목조 용머리 스타브 성소 예배당",
+            "topology": "asymmetric_tower_l",
+            "tier": "large",
+            "w": 10,
+            "h": 8,
+            "door": {"dx": 2, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 2, "dy": 4, "w": 2, "h": 1},
+            "labels": {"ko": "북방 스타브성소", "en": "STAVE CHAPEL", "ja": "北方スターヴ聖堂", "zh": "北方木板圣堂"},
+            "description": "용머리 옥탑이 솟은 가문비나무 본당 옆으로 다층 눈 덮인 널지붕과 황금 십자 용마루 첨탑 종루가 비대칭으로 솟은 북방 스타브 예배당.",
+            "tags": ["snow", "chapel", "stave", "sanctuary", "nordic", "temple"],
+            "passableCells": [[0, 7], [1, 7], [2, 7], [3, 7], [4, 7], [5, 7]],
+            "stamps": [
+                {"part": "sn_crown_dragon_2w", "x": 2, "y": 0},
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 6, "left": "sn_roof_nordic_l", "mids": ["sn_roof_nordic_mA", "sn_roof_nordic_mB"], "right": "sn_roof_nordic_r"},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 6, "left": "sn_wall_spruce_l", "mids": ["sn_wall_hearth_mA", "sn_wall_shield_mB"], "right": "sn_wall_hearth_mA"},
+                {"macro": "band_span", "x": 0, "y": 6, "w": 6, "left": "sn_plinth_basalt_m", "mids": ["sn_plinth_basalt_m"], "right": "sn_plinth_basalt_m"},
+                {"part": "sn_portal_meadhall_4w", "x": 1, "y": 4},
+                # Right Tiered Borgund-Style Stave Belfry Tower (`x=6..9, y=0..7`)
+                {"macro": "wall_span", "x": 6, "y": 5, "w": 4, "left": "sn_wall_hearth_mA", "mids": ["sn_wall_shield_mB", "sn_wall_hearth_mA"], "right": "sn_wall_spruce_r"},
+                {"macro": "band_span", "x": 6, "y": 7, "w": 4, "left": "sn_plinth_basalt_m", "mids": ["sn_plinth_basalt_m"], "right": "sn_plinth_basalt_m"},
+                {"macro": "wall_span", "x": 6, "y": 3, "w": 4, "left": "sn_wall_hearth_mA", "mids": ["sn_wall_hearth_mA"], "right": "sn_wall_spruce_r"},
+                {"part": "sn_tower_stave_top", "x": 6, "y": 0},
+            ],
+        },
+        # 10. Hunter Smokehouse Lodge (`courtyard_u`, L 10x8 = 80 cells)
+        {
+            "id": "sn-bgen-hunter-smokehouse-lodge",
+            "name": "설원 사냥꾼 연어·사슴고기 훈제 오두막",
+            "topology": "courtyard_u",
+            "tier": "large",
+            "w": 10,
+            "h": 8,
+            "door": {"dx": 7, "dy": 7, "w": 2, "h": 1},
+            "signSlot": {"dx": 7, "dy": 6, "w": 2, "h": 1},
+            "labels": {"ko": "설원 훈제오두막", "en": "SMOKEHOUSE", "ja": "狩人の燻製小屋", "zh": "雪原猎人熏肉屋"},
+            "description": "연어와 사슴고기가 매달린 오리나무 훈제 화로 본채와 모피 건조대 서익·통나무 숙소 동익이 눈 쌓인 중정을 감싸는 사냥꾼 오두막.",
+            "tags": ["snow", "hunter", "smokehouse", "lodge", "courtyard", "cabin"],
+            "passableCells": [[4, 6], [5, 6], [4, 7], [5, 7]],
+            "stamps": [
+                {"part": "sn_chimney_hearth", "x": 3, "y": 0},
+                {"part": "sn_chimney_hearth", "x": 6, "y": 0},
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 10, "left": "sn_roof_nordic_l", "mids": ["sn_roof_nordic_mA", "sn_roof_nordic_mB"], "right": "sn_roof_nordic_r"},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 10, "left": "sn_wall_spruce_l", "mids": ["sn_wall_hearth_mA", "sn_wall_shield_mB"], "right": "sn_wall_spruce_r"},
+                {"part": "sn_arcade_smokehouse_4w", "x": 3, "y": 4},
+                {"macro": "gable_wing", "x": 0, "y": 2, "valley": "sn_gable_valley_4w", "slope": "sn_gable_slope_4w", "slopeRows": 0, "front": "sn_gable_dragon_4w"},
+                {"part": "sn_arcade_guild_4w", "x": 0, "y": 6},
+                {"macro": "gable_wing", "x": 6, "y": 2, "valley": "sn_gable_valley_4w", "slope": "sn_gable_slope_4w", "slopeRows": 0, "front": "sn_gable_dragon_4w"},
+                {"macro": "wall_span", "x": 6, "y": 6, "w": 4, "left": "sn_wall_spruce_l", "mids": ["sn_wall_hearth_mA"], "right": "sn_wall_spruce_r"},
+                {"part": "sn_plinth_basalt_m", "x": 9, "y": 7},
+                {"part": "sn_portal_cabin_3x2", "x": 6, "y": 6},
+            ],
+        },
+        # 11. Harbor Longship Boathouse (`arcade_hall`, L 10x8 = 80 cells)
+        {
+            "id": "sn-bgen-harbor-longship-boathouse",
+            "name": "빙하 피오르 항구 바이킹 롱십 선박고",
+            "topology": "arcade_hall",
+            "tier": "large",
+            "w": 10,
+            "h": 8,
+            "door": {"dx": 4, "dy": 7, "w": 2, "h": 1},
+            "signSlot": {"dx": 4, "dy": 5, "w": 2, "h": 1},
+            "labels": {"ko": "바이킹 롱십선박고", "en": "BOATHOUSE", "ja": "氷河港の竜船庫", "zh": "冰峡长船船坞"},
+            "description": "좌·우 피오르 진수대 아케이드 안에 용머리 클링커 롱십 선수와 원형 방패가 정박하고 중앙 박공 선장실 대문이 돌출된 바이킹 선박고.",
+            "tags": ["snow", "harbor", "longship", "boathouse", "viking", "arcade"],
+            "stamps": [
+                {"part": "sn_crown_dragon_2w", "x": 1, "y": 0},
+                {"part": "sn_crown_dragon_2w", "x": 7, "y": 0},
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 10, "left": "sn_roof_nordic_l", "mids": ["sn_roof_nordic_mA", "sn_roof_nordic_mB"], "right": "sn_roof_nordic_r"},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 10, "left": "sn_wall_spruce_l", "mids": ["sn_wall_shield_mB", "sn_wall_hearth_mA"], "right": "sn_wall_spruce_r"},
+                {"part": "sn_arcade_boathouse_4w", "x": 0, "y": 5},
+                {"part": "sn_arcade_boathouse_4w", "x": 6, "y": 5},
+                {"macro": "gable_wing", "x": 3, "y": 2, "valley": "sn_gable_valley_4w", "slope": "sn_gable_slope_4w", "slopeRows": 0, "front": "sn_gable_dragon_4w"},
+                {"part": "sn_portal_meadhall_4w", "x": 3, "y": 5},
+            ],
+        },
     ]
 
     return {
         "kitId": "snow-north-bgen-v1",
-        "title": "북방 설원·바이킹(snow-north) 조립형 중·대형(L·XL) 5종 건축 키트 v1",
-        "summary": "바이킹 용머리 미드홀·서리 봉화대 망루·설산 노천온천 산장·빙석 요새관·모피광산 길드 5종 북방 랜드마크",
+        "title": "북방 설원·바이킹(snow-north) 조립형 중·대형(M·L·XL) 11종 건축 키트 v1",
+        "summary": f"북방 설원 잠금 팔레트(pv=0·av=0·#000000=0) {len(parts)}종 소형 조립 부품 + M·L·XL 11종 바이킹 랜드마크·설원 마을 건축물",
         "model": "gemini-4-carbon (thought_level: medium)",
         "license": "CC0",
         "palette": "../../../harness/building-gen/palettes/snow-north.json",
@@ -964,6 +1344,13 @@ def build_snow_kit_spec(parts: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def main() -> None:
+    import sys
+
+    bgen_root = ROOT / "harness" / "building-gen"
+    if str(bgen_root) not in sys.path:
+        sys.path.insert(0, str(bgen_root))
+    from building_gen.assemble import load_and_assemble_kit
+
     if PARTS_DIR.exists():
         shutil.rmtree(PARTS_DIR)
     PARTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -971,6 +1358,15 @@ def main() -> None:
     spec = build_snow_kit_spec(parts)
     kit_path = OUT_DIR / "kit.json"
     kit_path.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    _spec, _pimgs, compounds, errors, warnings = load_and_assemble_kit(kit_path, write_assembled=True)
+    for w in warnings:
+        print(f"  [WARN] {w}")
+    assert not errors, f"snow-north gate errors: {errors}"
+    for c in compounds:
+        print(
+            f"  [PASS] {c.id:36s} {c.tier.upper():6s} {c.width:2d}x{c.height:<2d} "
+            f"topology={c.topology:18s} open={c.open_cell_ratio*100:4.1f}%"
+        )
     print(f"[w3_snow_bgen] generated {len(parts)} parts & {len(spec['compounds'])} compounds -> {kit_path}")
 
 

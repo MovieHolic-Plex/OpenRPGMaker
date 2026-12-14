@@ -2,33 +2,32 @@
   "world": "prehistoric",
   "dry": false,
   "categories": [
-    "ph01_tribal_village_craft",
-    "ph02_jurassic_flora_jungle",
-    "ph03_volcanic_fossil_tar",
-    "ph04_megalith_ice_age_camp"
+    "ph05_jurassic_cycad_fern_forest_ecosystem"
   ],
   "gate": {
-    "bundle_open": 340,
+    "bundle_open": 159,
     "owner_waiver": {
-      "batch": "owner-v5-remaster-16worlds-2026-12-14",
+      "batch": "owner-prehistoric-living-2026-12-14",
       "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
-      "count": 340
+      "count": 159
     }
   },
-  "kits_before": 612,
-  "kits_after": 612,
-  "kits_added": 340,
-  "tileGroups_added": 4,
-  "tiles_before": 5474,
-  "tiles_after": 5474,
-  "cells_baked": 2444,
+  "kits_before": 634,
+  "kits_after": 682,
+  "kits_added": 48,
+  "variants_added": 16,
+  "animation_strips_added": 330,
+  "tileGroups_added": 1,
+  "tiles_before": 5568,
+  "tiles_after": 7043,
+  "cells_baked": 1475,
   "sheet_size_before": [
     768,
-    1840
+    1856
   ],
   "sheet_size_after": [
     768,
-    1840
+    2352
   ],
   "prior_tiles_changed": 0
 }

@@ -1,0 +1,369 @@
+{
+  "code": "MC_UL",
+  "slug": "modern_urban_life",
+  "nameKo": "현대 도시 녹지·거리 활력 변형 & 4프레임 모션 팩 (36종 — 본체 20종 + 개체 변형 16종)",
+  "count": 36,
+  "baseCount": 20,
+  "variantCount": 16,
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "batches": {
+    "ul_b01": {
+      "title": "UL_B01 — 도심 가로수·화단 플랜터·공원 수경 본체 (7종)",
+      "items": [
+        {
+          "id": "mc-ul-tree-ginkgo-golden",
+          "nameKo": "도심 황금 은행나무 가로수",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Golden 3/4 autumn ginkgo sidewalk street tree in cast-iron tree grate with 4-frame canopy breeze.",
+          "urbanClass": "tree-sidewalk"
+        },
+        {
+          "id": "mc-ul-tree-sakura-avenue",
+          "nameKo": "도심 봄 벚꽃 가로수 화단",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Spring 3/4 blooming sakura avenue tree in stone curb flowerbed with 4-frame petal breeze.",
+          "urbanClass": "tree-sidewalk"
+        },
+        {
+          "id": "mc-ul-tree-zelkova-shade",
+          "nameKo": "도심 느티나무 녹음 공원수",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Lush 3/4 emerald zelkova shade tree in stone park collar with 4-frame canopy breeze.",
+          "urbanClass": "tree-sidewalk"
+        },
+        {
+          "id": "mc-ul-planter-azalea-bloom",
+          "nameKo": "철쭉·수국 도심 화단 플랜터",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Fluted 3/4 concrete urban planter overflowing with pink azalea blooms and 4-frame butterfly breeze."
+        },
+        {
+          "id": "mc-ul-planter-boxwood-hedge",
+          "nameKo": "정형 회양목 경계 화분",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Clipped 3/4 rectangular boxwood border hedge in concrete trough with subtle leaf-tip shimmer."
+        },
+        {
+          "id": "mc-ul-water-plaza-fountain",
+          "nameKo": "도심 광장 원형 분수대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sculpted 3/4 circular stone plaza fountain with 4-frame arcing water jets and basin ripples."
+        },
+        {
+          "id": "mc-ul-water-park-koi-pond",
+          "nameKo": "도시공원 비단잉어 수경 연못",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Naturalistic 3/4 park stone-rimmed koi water pond with bamboo spout, lotus pad, and 4-frame swimming koi."
+        }
+      ]
+    },
+    "ul_b02": {
+      "title": "UL_B02 — 노천카페·네온 자판기·거리 활력 기물 본체 (7종)",
+      "items": [
+        {
+          "id": "mc-ul-street-cafe-parasol",
+          "nameKo": "노천카페 파라솔 테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sidewalk 3/4 emerald-and-cream striped café parasol table with bistro chairs and 4-frame valance breeze."
+        },
+        {
+          "id": "mc-ul-street-led-vending",
+          "nameKo": "네온 음료 자판기",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Blue 3/4 urban cold-drink vending machine with 4-frame neon LED marquee chase and lit can display."
+        },
+        {
+          "id": "mc-ul-street-ac-fan-unit",
+          "nameKo": "상가 외벽 실외기 환풍 유닛",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stacked 3/4 shopfront outdoor HVAC condenser unit with 4-frame rotating fan impeller."
+        },
+        {
+          "id": "mc-ul-street-pojang-lantern",
+          "nameKo": "야시장 포장마차 스트링 전구대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Night-market 3/4 festoon lantern frame & menu chalkboard with 4-frame warm string-bulb twinkle."
+        },
+        {
+          "id": "mc-ul-street-banner-flag",
+          "nameKo": "거리 문화제 배너 깃발",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Teal-and-gold 3/4 street cultural festival cantilever flag banner with 4-frame cloth wave."
+        },
+        {
+          "id": "mc-ul-street-steam-grate",
+          "nameKo": "지하철 환기구 수증기 그레이트",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable 3/4 sidewalk subway ventilation grate decal with 4-frame rising steam wisps.",
+          "decal": true
+        },
+        {
+          "id": "mc-ul-street-bus-stop-led",
+          "nameKo": "스마트 버스정류장 도착안내기",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Modern 3/4 smart-city bus arrival LED kiosk totem with 4-frame scrolling BIS ticker."
+        }
+      ]
+    },
+    "ul_b03": {
+      "title": "UL_B03 — 보행 신호·공원 벤치·계절 낙엽/웅덩이 데칼 본체 (6종)",
+      "items": [
+        {
+          "id": "mc-ul-street-crosswalk-signal",
+          "nameKo": "보행자 횡단보도 LED 신호등",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Pedestrian 3/4 crosswalk signal post with tactile button box and 4-frame walking green-man LED."
+        },
+        {
+          "id": "mc-ul-park-drinking-fountain",
+          "nameKo": "도시공원 음수대 수전",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stainless 3/4 urban park drinking fountain pedestal with pet bowl and 4-frame sparkling water arc."
+        },
+        {
+          "id": "mc-ul-park-pigeon-bench",
+          "nameKo": "공원 목재 벤치와 비둘기",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Warm cedar-slat 3/4 park bench with two animated city pigeons pecking crumbs across 4 frames."
+        },
+        {
+          "id": "mc-ul-decal-ginkgo-carpet",
+          "nameKo": "노란 은행잎 낙엽 카펫",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 golden ginkgo fallen-leaf carpet decal with 4-frame breeze leaf rustle.",
+          "decal": true
+        },
+        {
+          "id": "mc-ul-decal-sakura-puddle",
+          "nameKo": "벚꽃잎 빗물 웅덩이",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 rain puddle decal reflecting sky glints and floating sakura petals across 4 frames.",
+          "decal": true
+        },
+        {
+          "id": "mc-ul-decal-clover-lawn",
+          "nameKo": "네잎클로버 공원 잔디 패치",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable 3/4 lush park clover lawn patch decal with white clover blooms swaying in 4 frames.",
+          "decal": true
+        }
+      ]
+    },
+    "ul_v01": {
+      "title": "UL_V01 — 도심 가로수 3수종·화단 플랜터 개체 변형 V2/V3 (8종)",
+      "items": [
+        {
+          "id": "mc-ul-tree-ginkgo-golden-v2",
+          "nameKo": "도심 황금 은행나무 가로수 V2",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Site variant V2 of golden ginkgo street tree in red-brick tree pit with wind-swept twin crown.",
+          "urbanClass": "tree-sidewalk",
+          "variantOf": "mc-ul-tree-ginkgo-golden",
+          "variantScope": "site"
+        },
+        {
+          "id": "mc-ul-tree-ginkgo-golden-v3",
+          "nameKo": "도심 황금 은행나무 가로수 V3",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Site variant V3 of golden ginkgo street tree in stone curb pit with deep amber lower foliage.",
+          "urbanClass": "tree-sidewalk",
+          "variantOf": "mc-ul-tree-ginkgo-golden",
+          "variantScope": "site"
+        },
+        {
+          "id": "mc-ul-tree-sakura-avenue-v2",
+          "nameKo": "도심 봄 벚꽃 가로수 화단 V2",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Site variant V2 of sakura avenue tree in warm brick planter bed with asymmetric blossom boughs.",
+          "urbanClass": "tree-sidewalk",
+          "variantOf": "mc-ul-tree-sakura-avenue",
+          "variantScope": "site"
+        },
+        {
+          "id": "mc-ul-tree-sakura-avenue-v3",
+          "nameKo": "도심 봄 벚꽃 가로수 화단 V3",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Site variant V3 of sakura avenue tree in cedar timber collar with late-spring leaf buds.",
+          "urbanClass": "tree-sidewalk",
+          "variantOf": "mc-ul-tree-sakura-avenue",
+          "variantScope": "site"
+        },
+        {
+          "id": "mc-ul-tree-zelkova-shade-v2",
+          "nameKo": "도심 느티나무 녹음 공원수 V2",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Site variant V2 of zelkova park shade tree over mossy root mound with wildflowers.",
+          "urbanClass": "tree-sidewalk",
+          "variantOf": "mc-ul-tree-zelkova-shade",
+          "variantScope": "site"
+        },
+        {
+          "id": "mc-ul-tree-zelkova-shade-v3",
+          "nameKo": "도심 느티나무 녹음 공원수 V3",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Site variant V3 of zelkova park shade tree in cedar bench collar with sunlit moss-green crown.",
+          "urbanClass": "tree-sidewalk",
+          "variantOf": "mc-ul-tree-zelkova-shade",
+          "variantScope": "site"
+        },
+        {
+          "id": "mc-ul-planter-azalea-bloom-v2",
+          "nameKo": "철쭉·수국 도심 화단 플랜터 V2",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Site variant V2 in red brick planter overflowing with blue and teal hydrangea flower globes.",
+          "variantOf": "mc-ul-planter-azalea-bloom",
+          "variantScope": "site"
+        },
+        {
+          "id": "mc-ul-planter-azalea-bloom-v3",
+          "nameKo": "철쭉·수국 도심 화단 플랜터 V3",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Site variant V3 in cedar-and-steel planter with mixed pink, yellow, and white spring blooms.",
+          "variantOf": "mc-ul-planter-azalea-bloom",
+          "variantScope": "site"
+        }
+      ]
+    },
+    "ul_v02": {
+      "title": "UL_V02 — 회양목·파라솔·자판기·배너 개체 변형 V2/V3 (8종)",
+      "items": [
+        {
+          "id": "mc-ul-planter-boxwood-hedge-v2",
+          "nameKo": "정형 회양목 경계 화분 V2",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Site variant V2 twin-dome sculpted boxwood topiary in dark steel planter trough.",
+          "variantOf": "mc-ul-planter-boxwood-hedge",
+          "variantScope": "site"
+        },
+        {
+          "id": "mc-ul-planter-boxwood-hedge-v3",
+          "nameKo": "정형 회양목 경계 화분 V3",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Site variant V3 clipped boxwood border hedge with tiny white blossom buds in stone trough.",
+          "variantOf": "mc-ul-planter-boxwood-hedge",
+          "variantScope": "site"
+        },
+        {
+          "id": "mc-ul-street-cafe-parasol-v2",
+          "nameKo": "노천카페 파라솔 테이블 V2",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Site variant V2 terracotta-red and cream striped café parasol table with 4-frame breeze.",
+          "variantOf": "mc-ul-street-cafe-parasol",
+          "variantScope": "site"
+        },
+        {
+          "id": "mc-ul-street-cafe-parasol-v3",
+          "nameKo": "노천카페 파라솔 테이블 V3",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Site variant V3 coastal blue-and-white striped café parasol table with cedar tabletop.",
+          "variantOf": "mc-ul-street-cafe-parasol",
+          "variantScope": "site"
+        },
+        {
+          "id": "mc-ul-street-led-vending-v2",
+          "nameKo": "네온 음료 자판기 V2",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Site variant V2 crimson hot-and-cold soda/coffee vending machine with warm gold LED chase.",
+          "variantOf": "mc-ul-street-led-vending",
+          "variantScope": "site"
+        },
+        {
+          "id": "mc-ul-street-led-vending-v3",
+          "nameKo": "네온 음료 자판기 V3",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Site variant V3 teal green-tea & sparkling beverage vending machine with emerald LED chase.",
+          "variantOf": "mc-ul-street-led-vending",
+          "variantScope": "site"
+        },
+        {
+          "id": "mc-ul-street-banner-flag-v2",
+          "nameKo": "거리 문화제 배너 깃발 V2",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Site variant V2 sakura-pink spring festival street banner flag with 4-frame cloth wave.",
+          "variantOf": "mc-ul-street-banner-flag",
+          "variantScope": "site"
+        },
+        {
+          "id": "mc-ul-street-banner-flag-v3",
+          "nameKo": "거리 문화제 배너 깃발 V3",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Site variant V3 navy-and-amber night festival street banner flag with 4-frame cloth wave.",
+          "variantOf": "mc-ul-street-banner-flag",
+          "variantScope": "site"
+        }
+      ]
+    }
+  }
+}

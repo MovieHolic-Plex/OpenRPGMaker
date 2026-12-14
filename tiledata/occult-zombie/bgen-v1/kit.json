@@ -1,7 +1,7 @@
 {
   "kitId": "occult-zombie-bgen-v1",
-  "title": "K-오컬트·격리 한국 도시 조립형 중·대형(L·XL) 건축 키트 v1",
-  "summary": "Modular 3/4 Korean quarantine & K-occult building kit (32 parts, 6 multi-topology L/XL landmarks)",
+  "title": "K-오컬트·격리 한국 도시 조립형 중·대형(M·L·XL) 건축 키트 v1",
+  "summary": "Modular 3/4 Korean quarantine & K-occult building kit (41 parts, 12 multi-topology M/L/XL landmarks & shops)",
   "model": "gemini-4-carbon (thought_level: medium)",
   "license": "CC0",
   "palette": "../../../harness/building-gen/palettes/occult-zombie.json",
@@ -287,6 +287,85 @@
       "role": "crown",
       "w": 4,
       "h": 2
+    },
+    {
+      "id": "oz_wall_talisman_m",
+      "name": "부적봉인 적벽돌·한지창 외벽",
+      "file": "oz_wall_talisman_m.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "oz_portal_shaman_3w",
+      "name": "부적 봉인 당산 신당·점집 현관문 3칸",
+      "file": "oz_portal_shaman_3w.png",
+      "role": "portal",
+      "w": 3,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "oz_canopy_pharmacy_4w",
+      "name": "철망 바리케이드 봉쇄 약국·의원 포털 4칸",
+      "file": "oz_canopy_pharmacy_4w.png",
+      "role": "canopy_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "oz_canopy_bookshop_4w",
+      "name": "괴담 고서적·골동품 상점 차양 포털 4칸",
+      "file": "oz_canopy_bookshop_4w.png",
+      "role": "canopy_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "oz_col_steel_3h",
+      "name": "동네 상가 무절단 강철·화강암 통기둥 3칸",
+      "file": "oz_col_steel_3h.png",
+      "role": "porch_column",
+      "w": 1,
+      "h": 3,
+      "minShaftPx": 40
+    },
+    {
+      "id": "oz_arcade_mart_3w",
+      "name": "반쯤 내려진 셔터 동네 마트 쇼윈도 3칸",
+      "file": "oz_arcade_mart_3w.png",
+      "role": "arcade_bay",
+      "w": 3,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "oz_portal_mart_3w",
+      "name": "동네 할인마트 반셔터 출입구 3칸",
+      "file": "oz_portal_mart_3w.png",
+      "role": "portal",
+      "w": 3,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "oz_portal_police_4w",
+      "name": "격리 구역 파출소·치안센터 포털 4칸",
+      "file": "oz_portal_police_4w.png",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "oz_sign_talisman_2w",
+      "name": "청사초롱·부적 신당 현판 2칸",
+      "file": "oz_sign_talisman_2w.png",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1
     }
   ],
   "compounds": [
@@ -1448,6 +1527,968 @@
             "oz_wall_1f_mB"
           ],
           "right": "oz_wall_1f_r"
+        }
+      ]
+    },
+    {
+      "id": "oz-bgen-shaman-talisman-shrine",
+      "name": "부적 봉인 당산 신당 점집",
+      "topology": "asymmetric_tower_l",
+      "tier": "medium",
+      "w": 8,
+      "h": 7,
+      "door": {
+        "dx": 1,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 1,
+        "dy": 4,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "당산신당",
+        "en": "SHAMAN HOUSE",
+        "ja": "堂山神堂",
+        "zh": "堂山神堂"
+      },
+      "passableCells": [
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "tags": [
+        "occult-zombie",
+        "shaman",
+        "shrine",
+        "talisman",
+        "fortune"
+      ],
+      "description": "좌측 3/4 사모 방울탑과 오색천·부적으로 봉인된 현관, 우측 한지창 적벽돌 별채가 ㄱ자 비대칭을 이루는 당산 신당 점집",
+      "stamps": [
+        {
+          "part": "oz_roof_slate_l",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "oz_roof_slate_r",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "left": "oz_wall_1f_mB",
+          "mids": [
+            "oz_wall_1f_mB",
+            "oz_wall_1f_mA"
+          ],
+          "right": "oz_wall_1f_r"
+        },
+        {
+          "part": "oz_wall_talisman_m",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "oz_wall_talisman_m",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "h": 2,
+          "nw": "oz_deck_nw",
+          "n": [
+            "oz_deck_n"
+          ],
+          "ne": "oz_deck_ne",
+          "w_edge": [
+            "oz_deck_w"
+          ],
+          "center": [
+            "oz_deck_c"
+          ],
+          "e_edge": [
+            "oz_deck_e"
+          ],
+          "sw": "oz_deck_sw",
+          "s": [
+            "oz_deck_s"
+          ],
+          "se": "oz_deck_se"
+        },
+        {
+          "part": "oz_gable_front_4w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "oz_crown_clock_belfry",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "oz_wall_talisman_m",
+          "mids": [
+            "oz_wall_brick_mB",
+            "oz_wall_talisman_m"
+          ],
+          "right": "oz_wall_upper_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "oz_wall_1f_mB",
+          "mids": [
+            "oz_wall_1f_mB"
+          ],
+          "right": "oz_wall_1f_r"
+        },
+        {
+          "part": "oz_portal_shaman_3w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "oz_sign_talisman_2w",
+          "x": 1,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "oz-bgen-barricaded-pharmacy-clinic",
+      "name": "철망 바리케이드 봉쇄 약국·의원",
+      "topology": "canopy_annex",
+      "tier": "medium",
+      "w": 8,
+      "h": 7,
+      "door": {
+        "dx": 3,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 4,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "격리약국의원",
+        "en": "PHARMACY",
+        "ja": "隔離薬局医院",
+        "zh": "隔离药房诊所"
+      },
+      "passableCells": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "tags": [
+        "occult-zombie",
+        "pharmacy",
+        "clinic",
+        "barricade",
+        "canopy"
+      ],
+      "description": "녹색 우레탄 평옥상 동네 의원 본관 앞으로 철망 바리케이드 쇼윈도와 무절단 강철 기둥 캐노피가 돌출된 봉쇄 약국·의원",
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "h": 2,
+          "nw": "oz_deck_nw",
+          "n": [
+            "oz_deck_n"
+          ],
+          "ne": "oz_deck_ne",
+          "w_edge": [
+            "oz_deck_w"
+          ],
+          "center": [
+            "oz_deck_c"
+          ],
+          "e_edge": [
+            "oz_deck_e"
+          ],
+          "sw": "oz_deck_sw",
+          "s": [
+            "oz_deck_s"
+          ],
+          "se": "oz_deck_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "oz_deck_nw",
+          "n": [
+            "oz_deck_n"
+          ],
+          "ne": "oz_deck_ne",
+          "w_edge": [
+            "oz_deck_w"
+          ],
+          "center": [
+            "oz_deck_c"
+          ],
+          "e_edge": [
+            "oz_deck_e"
+          ],
+          "sw": "oz_deck_sw",
+          "s": [
+            "oz_deck_s"
+          ],
+          "se": "oz_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "oz_wall_curtain_mA",
+          "mids": [
+            "oz_wall_curtain_mB",
+            "oz_wall_curtain_mA"
+          ],
+          "right": "oz_wall_upper_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "oz_wall_1f_mA",
+          "mids": [
+            "oz_wall_1f_mA",
+            "oz_wall_1f_mB"
+          ],
+          "right": "oz_wall_1f_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "oz_deck_nw",
+          "n": [
+            "oz_deck_n"
+          ],
+          "ne": "oz_deck_ne",
+          "w_edge": [
+            "oz_deck_w"
+          ],
+          "center": [
+            "oz_deck_c"
+          ],
+          "e_edge": [
+            "oz_deck_e"
+          ],
+          "sw": "oz_deck_sw",
+          "s": [
+            "oz_deck_s"
+          ],
+          "se": "oz_deck_se"
+        },
+        {
+          "part": "oz_canopy_pharmacy_4w",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "oz_col_steel_3h",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "oz_col_steel_3h",
+          "x": 5,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "oz-bgen-sealed-redbrick-villa",
+      "name": "부적 봉인 적벽돌 다세대 빌라",
+      "topology": "courtyard_u",
+      "tier": "large",
+      "w": 10,
+      "h": 8,
+      "door": {
+        "dx": 4,
+        "dy": 4,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 2,
+        "w": 4,
+        "h": 1
+      },
+      "labels": {
+        "ko": "적벽돌빌라",
+        "en": "SEALED VILLA",
+        "ja": "封印赤煉瓦荘",
+        "zh": "符封红砖公寓"
+      },
+      "passableCells": [
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "tags": [
+        "occult-zombie",
+        "villa",
+        "apartment",
+        "courtyard",
+        "talisman"
+      ],
+      "description": "부적과 판자로 창문을 봉인한 ㄷ자 한국형 적벽돌 다세대 빌라 동이 남향 공동 현관 중정을 감싸는 격리 주거지",
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 2,
+          "nw": "oz_deck_nw",
+          "n": [
+            "oz_deck_n"
+          ],
+          "ne": "oz_deck_ne",
+          "w_edge": [
+            "oz_deck_w"
+          ],
+          "center": [
+            "oz_deck_c"
+          ],
+          "e_edge": [
+            "oz_deck_e"
+          ],
+          "sw": "oz_deck_sw",
+          "s": [
+            "oz_deck_s"
+          ],
+          "se": "oz_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 10,
+          "left": "oz_wall_brick_mA",
+          "mids": [
+            "oz_wall_talisman_m",
+            "oz_wall_brick_mB"
+          ],
+          "right": "oz_wall_upper_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "oz_wall_1f_mB",
+          "mids": [
+            "oz_wall_1f_mB",
+            "oz_wall_1f_mA"
+          ],
+          "right": "oz_wall_1f_r"
+        },
+        {
+          "part": "oz_portal_bunker_gate",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "oz_deck_nw",
+          "n": [
+            "oz_deck_n"
+          ],
+          "ne": "oz_deck_ne",
+          "w_edge": [
+            "oz_deck_w"
+          ],
+          "center": [
+            "oz_deck_c"
+          ],
+          "e_edge": [
+            "oz_deck_e"
+          ],
+          "sw": "oz_deck_sw",
+          "s": [
+            "oz_deck_s"
+          ],
+          "se": "oz_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "oz_wall_talisman_m",
+          "mids": [
+            "oz_wall_brick_mB"
+          ],
+          "right": "oz_wall_upper_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "oz_wall_1f_mB",
+          "mids": [
+            "oz_wall_1f_mB"
+          ],
+          "right": "oz_wall_1f_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "nw": "oz_deck_nw",
+          "n": [
+            "oz_deck_n"
+          ],
+          "ne": "oz_deck_ne",
+          "w_edge": [
+            "oz_deck_w"
+          ],
+          "center": [
+            "oz_deck_c"
+          ],
+          "e_edge": [
+            "oz_deck_e"
+          ],
+          "sw": "oz_deck_sw",
+          "s": [
+            "oz_deck_s"
+          ],
+          "se": "oz_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 3,
+          "left": "oz_wall_brick_mB",
+          "mids": [
+            "oz_wall_talisman_m"
+          ],
+          "right": "oz_wall_upper_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 3,
+          "left": "oz_wall_1f_mB",
+          "mids": [
+            "oz_wall_1f_mA"
+          ],
+          "right": "oz_wall_1f_r"
+        }
+      ]
+    },
+    {
+      "id": "oz-bgen-shuttered-corner-mart",
+      "name": "반쯤 내려진 셔터 동네 마트",
+      "topology": "arcade_hall",
+      "tier": "medium",
+      "w": 9,
+      "h": 7,
+      "door": {
+        "dx": 4,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 5,
+        "w": 3,
+        "h": 1
+      },
+      "labels": {
+        "ko": "우리동네마트",
+        "en": "CORNER MART",
+        "ja": "町内マート",
+        "zh": "街角超市"
+      },
+      "passableCells": [
+        [
+          1,
+          6
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "tags": [
+        "occult-zombie",
+        "mart",
+        "supermarket",
+        "arcade",
+        "shutter"
+      ],
+      "description": "1층 반쯤 내려진 철제 셔터와 생수·청과 박스 진열 아케이드 위로 2층 창고와 우레탄 옥탑이 얹힌 격리 구역 동네 할인마트",
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "h": 2,
+          "nw": "oz_deck_nw",
+          "n": [
+            "oz_deck_n"
+          ],
+          "ne": "oz_deck_ne",
+          "w_edge": [
+            "oz_deck_w"
+          ],
+          "center": [
+            "oz_deck_c"
+          ],
+          "e_edge": [
+            "oz_deck_e"
+          ],
+          "sw": "oz_deck_sw",
+          "s": [
+            "oz_deck_s"
+          ],
+          "se": "oz_deck_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "oz_deck_nw",
+          "n": [
+            "oz_deck_n"
+          ],
+          "ne": "oz_deck_ne",
+          "w_edge": [
+            "oz_deck_w"
+          ],
+          "center": [
+            "oz_deck_c"
+          ],
+          "e_edge": [
+            "oz_deck_e"
+          ],
+          "sw": "oz_deck_sw",
+          "s": [
+            "oz_deck_s"
+          ],
+          "se": "oz_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "oz_wall_curtain_mB",
+          "mids": [
+            "oz_wall_brick_mB",
+            "oz_wall_curtain_mA"
+          ],
+          "right": "oz_wall_upper_r"
+        },
+        {
+          "part": "oz_arcade_mart_3w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "oz_portal_mart_3w",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "oz_arcade_mart_3w",
+          "x": 6,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "oz-bgen-police-substation-post",
+      "name": "격리 구역 파출소 치안센터",
+      "topology": "cruciform_portico",
+      "tier": "medium",
+      "w": 8,
+      "h": 7,
+      "door": {
+        "dx": 3,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 2,
+        "dy": 4,
+        "w": 4,
+        "h": 1
+      },
+      "labels": {
+        "ko": "격리파출소",
+        "en": "POLICE POST",
+        "ja": "隔離交番",
+        "zh": "隔离派出所"
+      },
+      "passableCells": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "tags": [
+        "occult-zombie",
+        "police",
+        "substation",
+        "portico",
+        "quarantine"
+      ],
+      "description": "경광등과 모래주머니 진지가 설치된 남향 돌출 보안 포티코와 중앙 박공 지휘부를 갖춘 격리 구역 파출소 치안센터",
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "h": 2,
+          "nw": "oz_deck_nw",
+          "n": [
+            "oz_deck_n"
+          ],
+          "ne": "oz_deck_ne",
+          "w_edge": [
+            "oz_deck_w"
+          ],
+          "center": [
+            "oz_deck_c"
+          ],
+          "e_edge": [
+            "oz_deck_e"
+          ],
+          "sw": "oz_deck_sw",
+          "s": [
+            "oz_deck_s"
+          ],
+          "se": "oz_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "oz_wall_curtain_mA",
+          "mids": [
+            "oz_wall_curtain_mB",
+            "oz_wall_curtain_mA"
+          ],
+          "right": "oz_wall_upper_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "oz_wall_1f_mA",
+          "mids": [
+            "oz_wall_1f_mA"
+          ],
+          "right": "oz_wall_1f_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "oz_deck_nw",
+          "n": [
+            "oz_deck_n"
+          ],
+          "ne": "oz_deck_ne",
+          "w_edge": [
+            "oz_deck_w"
+          ],
+          "center": [
+            "oz_deck_c"
+          ],
+          "e_edge": [
+            "oz_deck_e"
+          ],
+          "sw": "oz_deck_sw",
+          "s": [
+            "oz_deck_s"
+          ],
+          "se": "oz_deck_se"
+        },
+        {
+          "part": "oz_gable_front_4w",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "oz_portal_police_4w",
+          "x": 2,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "oz-bgen-occult-antique-bookshop",
+      "name": "괴담 고서적·골동품 상점",
+      "topology": "canopy_annex",
+      "tier": "medium",
+      "w": 8,
+      "h": 7,
+      "door": {
+        "dx": 3,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 3,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "괴담고서점",
+        "en": "OCCULT BOOKS",
+        "ja": "怪談古書店",
+        "zh": "怪谈古书店"
+      },
+      "passableCells": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "tags": [
+        "occult-zombie",
+        "bookshop",
+        "antique",
+        "curio",
+        "canopy"
+      ],
+      "description": "슬레이트 우진각 지붕과 부적 적벽돌 2층 서고 아래 줄무늬 차양 캐노피와 고서 진열창이 돌출된 괴담 고서적·골동품 상점",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "oz_roof_slate_l",
+          "mids": [
+            "oz_roof_slate_mA",
+            "oz_roof_slate_mB"
+          ],
+          "right": "oz_roof_slate_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "oz_wall_brick_mA",
+          "mids": [
+            "oz_wall_talisman_m",
+            "oz_wall_brick_mB"
+          ],
+          "right": "oz_wall_upper_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "oz_wall_1f_mB",
+          "mids": [
+            "oz_wall_1f_mB"
+          ],
+          "right": "oz_wall_1f_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "oz_deck_nw",
+          "n": [
+            "oz_deck_n"
+          ],
+          "ne": "oz_deck_ne",
+          "w_edge": [
+            "oz_deck_w"
+          ],
+          "center": [
+            "oz_deck_c"
+          ],
+          "e_edge": [
+            "oz_deck_e"
+          ],
+          "sw": "oz_deck_sw",
+          "s": [
+            "oz_deck_s"
+          ],
+          "se": "oz_deck_se"
+        },
+        {
+          "part": "oz_canopy_bookshop_4w",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "oz_col_steel_3h",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "oz_col_steel_3h",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "oz_sign_talisman_2w",
+          "x": 3,
+          "y": 3
         }
       ]
     }

@@ -865,6 +865,485 @@ def generate_farm_parts(parts_dir: Path) -> list[dict[str, Any]]:
     cv.vline(28, 15, 28, cv.c("cha", 3))
     cv.save(parts_dir, "fm_terrace_winery_2w")
 
+    # ==========================================================================
+    # 31-53: Pastoral Village Everyday Shop, Cafe, Forge, Creamery & Clinic Parts
+    # ==========================================================================
+
+    def _sage_shingle_px(cv: Canvas, x: int, y: int, *, tone: int = 0, seed: int = 131) -> RGBA:
+        course = (y - 2) // 4
+        cy = (y - 2) % 4
+        stag = (course % 2) * 2
+        sx = (x + stag) % 4
+        hv = _h2((x + stag) // 4, course, seed)
+        if tone > 0:
+            if cy == 3 or sx == 3:
+                return cv.c("midori", 3)
+            return cv.c("midori", 6 if (cy == 0 and hv % 5 == 0) else 5)
+        if tone < 0:
+            if cy == 3 or sx == 3:
+                return cv.c("midori", 1)
+            return cv.c("midori", 3 if cy == 0 else 2)
+        if cy == 3 or sx == 3:
+            return cv.c("midori", 2)
+        if cy == 0:
+            return cv.c("foliage", 5) if (hv % 11 == 0 and sx == 1) else cv.c("midori", 5 if sx in (0, 1) else 4)
+        return cv.c("midori", 4 if sx in (0, 1) else 3)
+
+    def _cream_clapboard_px(cv: Canvas, x: int, y: int, seed: int = 149) -> RGBA:
+        ry = y % 4
+        hv = _h2(x // 6, y // 4, seed)
+        if ry == 3:
+            return cv.c("cream", 3 if hv % 3 != 0 else 2)
+        if ry == 0:
+            return cv.c("white", 6)
+        return cv.c("white", 5 if hv % 4 != 0 else 4)
+
+    # 31-34: Sage-Green Cottage Shingle 3/4 Hip Roof (`2x2` ends `hip_34`, `1x2` mids mA/mB)
+    for side in ("l", "r"):
+        pid = f"fm_roof_sage_{side}"
+        cv = reg(pid, "roof_left" if side == "l" else "roof_right", 2, 2, projection="hip_34", minSideEavePx=20)
+        is_l = side == "l"
+        for y in range(2, 28):
+            outer = int(round((1.0 - (y - 2) / 8.0) * 18)) if y < 10 else 0
+            rib = int(round(20 * (1.0 - (y - 2) / 25.0) + 2))
+            if is_l:
+                for x in range(outer, 32):
+                    if y <= 4 and x >= rib:
+                        col = cv.c("white", 6 if y == 2 else 5)
+                    elif x in (rib - 1, rib):
+                        col = cv.c("white", 6 if x == rib - 1 else 4)
+                    elif x < rib - 1:
+                        col = cv.c("midori", 2) if x == outer else _sage_shingle_px(cv, x, y, tone=1, seed=131)
+                    else:
+                        col = _sage_shingle_px(cv, x, y, tone=0, seed=131)
+                    cv.set(x, y, col)
+            else:
+                x_end = 31 - outer
+                rib_r = 31 - rib
+                for x in range(0, x_end + 1):
+                    if y <= 4 and x <= rib_r:
+                        col = cv.c("white", 6 if y == 2 else 4)
+                    elif x in (rib_r, rib_r + 1):
+                        col = cv.c("white", 5 if x == rib_r else 3)
+                    elif x > rib_r + 1:
+                        col = cv.c("midori", 1) if x == x_end else _sage_shingle_px(cv, x, y, tone=-1, seed=131)
+                    else:
+                        col = _sage_shingle_px(cv, x, y, tone=0, seed=131)
+                    cv.set(x, y, col)
+        for x in range(32):
+            cv.set(x, 28, cv.c("white", 6))
+            cv.set(x, 29, cv.c("white", 4))
+            cv.set(x, 30, cv.c("cha", 5 if (x % 4 in (1, 2)) else 3))
+            cv.set(x, 31, cv.c("wood", 2))
+        cv.save(parts_dir, pid)
+
+    for var in ("A", "B"):
+        pid = f"fm_roof_sage_m{var}"
+        cv = reg(pid, "roof_mid", 1, 2)
+        seed = 131 if var == "A" else 157
+        for x in range(16):
+            cv.set(x, 2, cv.c("white", 6))
+            cv.set(x, 3, cv.c("white", 4 if x % 2 == 0 else 5))
+            cv.set(x, 4, cv.c("midori", 3))
+        for y in range(5, 28):
+            for x in range(16):
+                cv.set(x, y, _sage_shingle_px(cv, x, y, tone=0, seed=seed))
+        if var == "B":
+            for x in range(4, 12):
+                ty = 11 + int(abs(x - 7.5) * 0.9)
+                cv.set(x, ty, cv.c("white", 6 if x < 8 else 4))
+            cv.rect(5, 15, 10, 22, cv.c("white", 5))
+            cv.rect(6, 16, 9, 21, cv.c("yellow", 4))
+            cv.set(7, 17, cv.c("yellow", 5))
+            cv.hline(4, 11, 23, cv.c("white", 6))
+        for x in range(16):
+            cv.set(x, 28, cv.c("white", 6))
+            cv.set(x, 29, cv.c("white", 4))
+            cv.set(x, 30, cv.c("cha", 5 if (x % 4 in (1, 2)) else 3))
+            cv.set(x, 31, cv.c("wood", 2))
+        cv.save(parts_dir, pid)
+
+    # 35-38: Cream Village Clapboard Walls (`1x2`, `wall_left/mid/right`)
+    for pid, role, mode in [
+        ("fm_wall_cream_l", "wall_left", "l"),
+        ("fm_wall_cream_mA", "wall_mid", "mA"),
+        ("fm_wall_cream_mB", "wall_mid", "mB"),
+        ("fm_wall_cream_r", "wall_right", "r"),
+    ]:
+        cv = reg(pid, role, 1, 2)
+        for y in range(29):
+            for x in range(16):
+                if mode == "l" and x <= 2:
+                    cv.set(x, y, cv.c("wood", 2) if x == 0 else cv.c("cha", 6 if x == 1 else 4))
+                elif mode == "r" and x >= 13:
+                    cv.set(x, y, cv.c("wood", 1) if x == 15 else cv.c("cha", 5 if x == 13 else 3))
+                elif y >= 22:
+                    cv.set(x, y, cv.c("cha", 5 if (x % 3 != 0) else 4))
+                else:
+                    cv.set(x, y, _cream_clapboard_px(cv, x, y, seed=163 if mode != "mB" else 179))
+        if mode == "mA":
+            cv.rect(1, 5, 2, 17, cv.c("midori", 4))
+            cv.rect(13, 5, 14, 17, cv.c("midori", 3))
+            _paint_farm_window(cv, 3, 5, 10, 12, flowerbox=True)
+        elif mode == "mB":
+            # Herbal wreath & warm cedar trim panel
+            for wy in range(7, 15):
+                for wx in range(4, 12):
+                    d = math.hypot(wx - 7.5, wy - 10.5)
+                    if 2.1 <= d <= 3.7:
+                        cv.set(wx, wy, cv.c("foliage", 4 if (wx + wy) % 2 == 0 else 5))
+            cv.set(7, 7, cv.c("red", 4))
+            cv.set(8, 7, cv.c("red", 3))
+        cv.hline(0, 15, 21, cv.c("white", 6))
+        cv.hline(0, 15, 29, cv.c("cha", 6))
+        cv.hline(0, 15, 30, cv.c("cha", 4))
+        cv.hline(0, 15, 31, cv.c("wood", 2))
+        cv.save(parts_dir, pid)
+
+    # 39-40: Compact 3w Cottage Gable Wing (`fm_gable_cottage_3w_val`, `fm_gable_cottage_3w_front`)
+    def _diag_cottage_3w_px(cv: Canvas, x: int, y: int) -> RGBA:
+        cx = 23.5
+        dx = abs(x - cx)
+        if x in (23, 24):
+            return cv.c("white", 6 if x == 23 else 4)
+        diag = (y + (int(dx) if x < cx else -int(dx))) % 4
+        if x < 23:
+            if x <= 1:
+                return cv.c("white", 6)
+            return cv.c("cha", 4 if diag == 0 else (7 if diag == 1 else 6))
+        if x >= 46:
+            return cv.c("white", 3)
+        return cv.c("cha", 2 if diag == 0 else (4 if diag == 1 else 3))
+
+    cv = reg("fm_gable_cottage_3w_val", "gable_valley", 3, 2)
+    for y in range(32):
+        half_w = min(24, 4 + int(y * 0.72))
+        x0, x1 = 24 - half_w, 23 + half_w
+        for x in range(max(0, x0), min(48, x1 + 1)):
+            if x in (x0, x0 + 1) and y < 28:
+                cv.set(x, y, cv.c("cha", 3))
+            elif x in (x1 - 1, x1) and y < 28:
+                cv.set(x, y, cv.c("cha", 1))
+            else:
+                cv.set(x, y, _diag_cottage_3w_px(cv, x, y))
+    cv.save(parts_dir, "fm_gable_cottage_3w_val")
+
+    cv = reg("fm_gable_cottage_3w_front", "gable_front", 3, 2)
+    for y in range(32):
+        for x in range(48):
+            dx = abs(x - 23.5)
+            rake_y = int(dx * 0.78)
+            if y < rake_y:
+                cv.set(x, y, _diag_cottage_3w_px(cv, x, y))
+            elif rake_y <= y <= rake_y + 2:
+                cv.set(x, y, cv.c("white", 6 if x < 24 else 4))
+            else:
+                cv.set(x, y, _cream_clapboard_px(cv, x, y, seed=191))
+    _paint_farm_window(cv, 19, 14, 10, 12, flowerbox=True)
+    cv.hline(0, 47, 30, cv.c("cha", 6))
+    cv.hline(0, 47, 31, cv.c("wood", 2))
+    cv.save(parts_dir, "fm_gable_cottage_3w_front")
+
+    # 41: `fm_gable_bakery_4w` (`4x2`, `gable_front` — Warm Brick & Cream Bakery Cross-Gable with Wheat Emblem!)
+    cv = reg("fm_gable_bakery_4w", "gable_front", 4, 2)
+    for y in range(32):
+        for x in range(64):
+            dx = abs(x - 31.5)
+            rake_y = int(dx * 0.72)
+            if y < rake_y:
+                cv.set(x, y, cv.c("midori", 5 if (x + y) % 3 != 0 else 4) if x < 32 else cv.c("midori", 3 if (x + y) % 3 != 0 else 2))
+            elif rake_y <= y <= rake_y + 2:
+                cv.set(x, y, cv.c("white", 6 if x < 32 else 4))
+            else:
+                cv.set(x, y, _cream_clapboard_px(cv, x, y, seed=197))
+    # Golden pretzel / wheat-sheaf bakery roundel (`cx=31.5, cy=19.5, r=6.5`)
+    for y in range(12, 27):
+        for x in range(24, 40):
+            d = math.hypot(x - 31.5, y - 19.5)
+            if 5.2 <= d <= 6.6:
+                cv.set(x, y, cv.c("cha", 6 if x < 32 else 4))
+            elif d < 5.2:
+                cv.set(x, y, cv.c("yellow", 5) if (abs(x - 31.5) <= 1.8 or abs(y - 19.5) <= 1.5) else cv.c("orange", 3))
+    cv.hline(0, 63, 30, cv.c("white", 6))
+    cv.hline(0, 63, 31, cv.c("wood", 2))
+    cv.save(parts_dir, "fm_gable_bakery_4w")
+
+    # Helper for 4x2 Pastoral Village Shopfronts (`grounded=True`, double doors centered at `x=22..41`)
+    def _paint_village_shopfront_4w(
+        cv: Canvas,
+        *,
+        stripe_a: tuple[str, int],
+        stripe_b: tuple[str, int],
+        door_ramp: str,
+        plaque_ramp: str,
+        plaque_accent: str,
+        display_kind: str,
+        seed: int,
+    ) -> None:
+        for y in range(28):
+            for x in range(64):
+                cv.set(x, y, _cream_clapboard_px(cv, x, y, seed=seed))
+        # Striped canvas shop awning (`y=2..8`)
+        for y in range(2, 9):
+            for x in range(2, 62):
+                st = ((x // 4) % 2 == 0)
+                if y == 8 and not st:
+                    continue
+                cr, ci = stripe_a if st else stripe_b
+                cv.set(x, y, cv.c(cr, max(1, ci - (1 if y >= 6 else 0))))
+        # Central Sign Plaque (`x=22..41, y=0..4`)
+        cv.rect(22, 0, 41, 4, cv.c("wood", 2))
+        cv.rect(23, 1, 40, 3, cv.c(plaque_ramp, 3))
+        cv.rect(29, 1, 34, 3, cv.c(plaque_accent, 5))
+        # Left & Right Display Windows (`x=4..19` & `x=44..59, y=10..23`)
+        for wx0 in (4, 44):
+            cv.rect(wx0, 10, wx0 + 15, 23, cv.c("white", 6))
+            cv.rect(wx0 + 1, 11, wx0 + 14, 22, cv.c("glass", 3))
+            cv.vline(wx0 + 7, 11, 22, cv.c("white", 5))
+            if display_kind == "seed":
+                cv.rect(wx0 + 2, 17, wx0 + 5, 21, cv.c("green", 4))
+                cv.rect(wx0 + 9, 16, wx0 + 12, 21, cv.c("yellow", 5))
+                cv.set(wx0 + 3, 18, cv.c("red", 4))
+            elif display_kind == "bakery":
+                cv.rect(wx0 + 2, 18, wx0 + 6, 21, cv.c("cha", 6))
+                cv.rect(wx0 + 9, 17, wx0 + 13, 21, cv.c("orange", 4))
+                cv.set(wx0 + 4, 17, cv.c("yellow", 5))
+            elif display_kind == "creamery":
+                cv.rect(wx0 + 2, 17, wx0 + 6, 21, cv.c("yellow", 5))  # cheese wheel
+                cv.rect(wx0 + 9, 15, wx0 + 12, 21, cv.c("white", 6))  # milk bottle
+            elif display_kind == "vet":
+                cv.rect(wx0 + 2, 16, wx0 + 5, 21, cv.c("foliage", 5))
+                cv.rect(wx0 + 9, 16, wx0 + 12, 21, cv.c("teal", 4))
+        # Centered Double Shop Doors (`x=22..41, y=9..27`)
+        cv.rect(21, 9, 42, 27, cv.c("white", 6))
+        for y in range(10, 28):
+            for x in range(23, 41):
+                if x in (31, 32):
+                    cv.set(x, y, cv.c("wood", 2))
+                elif 11 <= y <= 17 and x not in (23, 30, 33, 40):
+                    cv.set(x, y, cv.c("yellow", 5 if (x + y) % 3 == 0 else 4))
+                else:
+                    cv.set(x, y, cv.c(door_ramp, 4 if x < 32 else 3))
+        _paint_river_cobble_plinth(cv, 0, 21, 26, 31, seed=seed + 3)
+        _paint_river_cobble_plinth(cv, 42, 63, 26, 31, seed=seed + 5)
+        cv.rect(22, 28, 41, 29, cv.c("stone", 4))
+        cv.hline(22, 41, 30, cv.c("stone", 1))
+        cv.hline(22, 41, 31, cv.c("ink", 1))
+
+    # 42: `fm_portal_seed_store_4w`
+    cv = reg("fm_portal_seed_store_4w", "portal", 4, 2, grounded=True)
+    _paint_village_shopfront_4w(
+        cv, stripe_a=("red", 4), stripe_b=("white", 6), door_ramp="midori",
+        plaque_ramp="midori", plaque_accent="yellow", display_kind="seed", seed=211,
+    )
+    # Burlap grain sacks & leaning spade at shopfront corners
+    cv.rect(1, 21, 5, 26, cv.c("cha", 6))
+    cv.rect(58, 21, 62, 26, cv.c("straw", 4))
+    cv.save(parts_dir, "fm_portal_seed_store_4w")
+
+    # 43: `fm_canopy_seed_annex_3w` (`3x3` = 48x48, `arcade_bay`, grounded=True)
+    cv = reg("fm_canopy_seed_annex_3w", "arcade_bay", 3, 3, grounded=True)
+    for y in range(4, 18):
+        for x in range(48):
+            st = ((x // 4) % 2 == 0)
+            cv.set(x, y, cv.c("midori", 5 if y < 11 else 4) if st else cv.c("white", 6 if y < 11 else 4))
+    cv.hline(0, 47, 18, cv.c("cha", 6))
+    cv.rect(0, 19, 47, 43, cv.c("wood", 2))
+    for px0 in (1, 22, 43):
+        cv.rect(px0, 19, px0 + 3, 43, cv.c("cha", 6))
+    # Seed barrels, potting soil sacks & watering cans under canopy
+    for bx0, cr, ci in [(6, "cha", 5), (14, "straw", 4), (27, "red", 4), (35, "foliage", 5)]:
+        cv.rect(bx0, 32, bx0 + 6, 42, cv.c(cr, ci))
+        cv.hline(bx0, bx0 + 6, 35, cv.c("steel", 4))
+    _paint_river_cobble_plinth(cv, 0, 47, 44, 47, seed=223)
+    cv.save(parts_dir, "fm_canopy_seed_annex_3w")
+
+    # 44: `fm_portal_bakery_cafe_4w`
+    cv = reg("fm_portal_bakery_cafe_4w", "portal", 4, 2, grounded=True)
+    _paint_village_shopfront_4w(
+        cv, stripe_a=("aka", 5), stripe_b=("white", 6), door_ramp="cha",
+        plaque_ramp="aka", plaque_accent="yellow", display_kind="bakery", seed=229,
+    )
+    cv.save(parts_dir, "fm_portal_bakery_cafe_4w")
+
+    # 45: `fm_chimney_forge_2w` (`2x2`, `chimney_topdown` — Wide River-Stone Forge Chimney, P9 compliant!)
+    cv = reg("fm_chimney_forge_2w", "chimney_topdown", 2, 2)
+    for y in range(1, 9):
+        for x in range(6, 26):
+            if 10 <= x <= 21 and 3 <= y <= 6:
+                cv.set(x, y, cv.c("kuro", 1))
+            elif y in (1, 2) or x in (6, 7):
+                cv.set(x, y, cv.c("white", 6))
+            else:
+                cv.set(x, y, cv.c("stone", 4 if x < 18 else 2))
+    cv.set(14, 4, cv.c("orange", 5))  # tiny forge spark deep inside soot flue
+    for y in range(9, 31):
+        for x in range(7, 25):
+            rc = (y - 9) // 4
+            joint = ((y - 9) % 4 == 3) or ((x + (rc % 2) * 3) % 6 == 0)
+            cv.set(x, y, cv.c("stone", 2) if joint else cv.c("stone", 5 if x < 14 else (4 if x < 20 else 3)))
+    cv.hline(6, 25, 31, cv.c("stone", 2))
+    cv.save(parts_dir, "fm_chimney_forge_2w")
+
+    # 46: `fm_portal_farrier_4w` (`4x2`, `portal`, grounded=True — Blacksmith & Farrier Portal)
+    cv = reg("fm_portal_farrier_4w", "portal", 4, 2, grounded=True)
+    for y in range(28):
+        for x in range(64):
+            cv.set(x, y, _log_course_px(cv, x, y, seed=233))
+    # Wrought-iron horseshoe sign plaque (`x=23..40, y=1..8`)
+    cv.rect(23, 1, 40, 8, cv.c("steel", 2))
+    cv.rect(28, 2, 35, 7, cv.c("steel", 5))
+    cv.rect(30, 2, 33, 5, cv.c("wood", 2))
+    # Heavy iron-strapped double oak forge doors (`x=18..45, y=9..27`) + wagon wheel leaning at left
+    cv.rect(17, 9, 46, 27, cv.c("stone", 5))
+    for y in range(10, 28):
+        for x in range(19, 45):
+            if x in (31, 32):
+                cv.set(x, y, cv.c("ink", 1))
+            elif y in (14, 22):
+                cv.set(x, y, cv.c("steel", 4 if x % 4 != 0 else 5))
+            else:
+                cv.set(x, y, cv.c("cha", 5 if x < 32 else 4))
+    for wy in range(15, 27):
+        for wx in range(3, 15):
+            d = math.hypot(wx - 9, wy - 21)
+            if 4.2 <= d <= 5.5 or d <= 1.3:
+                cv.set(wx, wy, cv.c("cha", 6))
+    _paint_river_cobble_plinth(cv, 0, 17, 26, 31, seed=239)
+    _paint_river_cobble_plinth(cv, 46, 63, 26, 31, seed=241)
+    cv.rect(18, 28, 45, 29, cv.c("stone", 4))
+    cv.hline(18, 45, 30, cv.c("stone", 1))
+    cv.hline(18, 45, 31, cv.c("ink", 1))
+    cv.save(parts_dir, "fm_portal_farrier_4w")
+
+    # 47: `fm_arcade_forge_4w` (`4x2`, `arcade_bay`, grounded=True — Open glowing coal forge & steel anvil!)
+    cv = reg("fm_arcade_forge_4w", "arcade_bay", 4, 2, grounded=True)
+    cv.rect(0, 0, 63, 4, cv.c("cha", 5))
+    cv.hline(0, 63, 0, cv.c("cha", 7))
+    cv.rect(0, 5, 63, 27, cv.c("wood", 1))
+    for px0 in (0, 29, 59):
+        cv.rect(px0, 5, min(63, px0 + 4), 27, cv.c("cha", 6))
+    # Stone hearth & glowing orange/yellow forge fire (`x=8..23, y=10..26`)
+    cv.rect(8, 10, 23, 26, cv.c("stone", 3))
+    cv.rect(11, 16, 20, 23, cv.c("red", 3))
+    cv.rect(13, 18, 18, 22, cv.c("orange", 5))
+    cv.rect(14, 19, 17, 21, cv.c("yellow", 5))
+    # Steel anvil on oak block (`x=38..48, y=19..26`) + water quench barrel (`x=51..57, y=18..26`)
+    cv.rect(40, 22, 46, 26, cv.c("cha", 4))
+    cv.rect(37, 19, 49, 21, cv.c("steel", 5))
+    cv.rect(51, 18, 57, 26, cv.c("cha", 5))
+    cv.hline(51, 57, 19, cv.c("glass", 5))
+    _paint_river_cobble_plinth(cv, 0, 63, 28, 31, seed=251)
+    cv.save(parts_dir, "fm_arcade_forge_4w")
+
+    # 48: `fm_portal_creamery_4w` (`4x2`, `portal`, grounded=True)
+    cv = reg("fm_portal_creamery_4w", "portal", 4, 2, grounded=True)
+    _paint_village_shopfront_4w(
+        cv, stripe_a=("blue", 4), stripe_b=("white", 6), door_ramp="blue",
+        plaque_ramp="blue", plaque_accent="yellow", display_kind="creamery", seed=257,
+    )
+    cv.save(parts_dir, "fm_portal_creamery_4w")
+
+    # 49: `fm_canopy_dairy_3w` (`3x3` = 48x48, `arcade_bay`, grounded=True — Milk-churn & cheese-wheel loading dock)
+    cv = reg("fm_canopy_dairy_3w", "arcade_bay", 3, 3, grounded=True)
+    for y in range(4, 18):
+        for x in range(48):
+            st = ((x // 4) % 2 == 0)
+            cv.set(x, y, cv.c("blue", 4 if y < 11 else 3) if st else cv.c("white", 6 if y < 11 else 5))
+    cv.hline(0, 47, 18, cv.c("white", 6))
+    cv.rect(0, 19, 47, 43, cv.c("wood", 2))
+    for px0 in (1, 22, 43):
+        cv.rect(px0, 19, px0 + 3, 43, cv.c("white", 6))
+    # Gleaming stainless milk churns & stacked golden cheese wheels
+    for mx0 in (7, 14):
+        cv.rect(mx0, 31, mx0 + 4, 42, cv.c("steel", 5))
+        cv.hline(mx0 + 1, mx0 + 3, 30, cv.c("white", 6))
+    for cx0 in (28, 35):
+        cv.rect(cx0, 34, cx0 + 5, 37, cv.c("yellow", 5))
+        cv.rect(cx0, 38, cx0 + 5, 42, cv.c("cha", 5))
+    _paint_river_cobble_plinth(cv, 0, 47, 44, 47, seed=263)
+    cv.save(parts_dir, "fm_canopy_dairy_3w")
+
+    # 50: `fm_portal_cider_inn_4w` (`4x2`, `portal`, grounded=True — Apple Cider Tavern Entrance)
+    cv = reg("fm_portal_cider_inn_4w", "portal", 4, 2, grounded=True)
+    for y in range(28):
+        for x in range(64):
+            cv.set(x, y, _log_course_px(cv, x, y, seed=269))
+    # Oak cider-cask & red-apple sign plaque (`x=20..43, y=0..6`)
+    cv.rect(20, 0, 43, 6, cv.c("wood", 2))
+    cv.rect(22, 1, 41, 5, cv.c("cha", 6))
+    cv.rect(30, 2, 33, 4, cv.c("red", 4))
+    _paint_farm_window(cv, 4, 9, 12, 13, flowerbox=True)
+    _paint_farm_window(cv, 48, 9, 12, 13, flowerbox=True)
+    cv.rect(20, 8, 43, 27, cv.c("white", 6))
+    for y in range(9, 28):
+        for x in range(22, 42):
+            if x in (31, 32):
+                cv.set(x, y, cv.c("wood", 1))
+            elif 11 <= y <= 16 and x not in (22, 30, 33, 41):
+                cv.set(x, y, cv.c("orange", 5 if (x + y) % 2 == 0 else 4))
+            else:
+                cv.set(x, y, cv.c("aka", 4 if x < 32 else 3))
+    _paint_river_cobble_plinth(cv, 0, 20, 26, 31, seed=271)
+    _paint_river_cobble_plinth(cv, 43, 63, 26, 31, seed=277)
+    cv.rect(21, 28, 42, 29, cv.c("cha", 6))
+    cv.hline(21, 42, 30, cv.c("stone", 1))
+    cv.hline(21, 42, 31, cv.c("ink", 1))
+    cv.save(parts_dir, "fm_portal_cider_inn_4w")
+
+    # 51-53: Vet & Herb Clinic Dovecote Pavilion Tower (`3x3` `pavilion_34` + `3x2` base) & Clinic Portal (`4x2`)
+    cv = reg("fm_vet_dovecote_top_3w", "tower_top", 3, 3, projection="pavilion_34", minSideEavePx=10)
+    cv.vline(23, 0, 3, cv.c("steel", 5))
+    cv.hline(22, 25, 1, cv.c("yellow", 5))
+    for y in range(4, 27):
+        inset = max(0, (11 - y) * 2) if y < 11 else 0
+        xl, xr = 2 + inset, 45 - inset
+        for x in range(xl, xr + 1):
+            if y <= 6:
+                col = cv.c("white", 6 if x < 24 else 4)
+            elif y >= 25:
+                col = cv.c("white", 6 if y == 25 else 4)
+            elif x in (xl, xl + 1):
+                col = cv.c("midori", 6)
+            elif x in (xr - 1, xr):
+                col = cv.c("midori", 2)
+            else:
+                col = _sage_shingle_px(cv, x, y, tone=(1 if x < 15 else (-1 if x > 32 else 0)), seed=281)
+            cv.set(x, y, col)
+    # Cream timber dovecote & herb-drying lantern shaft (`x=7..40`, `w_shaft=34`, `44 - 34 = 10px >= 8px`!)
+    for y in range(27, 48):
+        for x in range(7, 41):
+            if x in (7, 8):
+                cv.set(x, y, cv.c("cha", 6))
+            elif x in (39, 40):
+                cv.set(x, y, cv.c("cha", 4))
+            else:
+                cv.set(x, y, _cream_clapboard_px(cv, x, y, seed=283))
+    for ax0 in (13, 27):
+        cv.rect(ax0, 32, ax0 + 7, 41, cv.c("wood", 2))
+        cv.rect(ax0 + 1, 34, ax0 + 6, 39, cv.c("foliage", 5))  # hanging herb bundles
+    cv.save(parts_dir, "fm_vet_dovecote_top_3w")
+
+    cv = reg("fm_vet_tower_base_3w", "tower_base", 3, 2, grounded=True)
+    for y in range(0, 26):
+        for x in range(7, 41):
+            if x in (7, 8):
+                cv.set(x, y, cv.c("cha", 6))
+            elif x in (39, 40):
+                cv.set(x, y, cv.c("cha", 4))
+            else:
+                cv.set(x, y, _cream_clapboard_px(cv, x, y, seed=293))
+    _paint_farm_window(cv, 18, 6, 12, 12, flowerbox=True)
+    _paint_river_cobble_plinth(cv, 5, 42, 26, 31, seed=307)
+    cv.save(parts_dir, "fm_vet_tower_base_3w")
+
+    cv = reg("fm_portal_vet_clinic_4w", "portal", 4, 2, grounded=True)
+    _paint_village_shopfront_4w(
+        cv, stripe_a=("foliage", 5), stripe_b=("white", 6), door_ramp="cha",
+        plaque_ramp="white", plaque_accent="foliage", display_kind="vet", seed=311,
+    )
+    cv.save(parts_dir, "fm_portal_vet_clinic_4w")
+
     return defs
 
 
@@ -1068,12 +1547,164 @@ def build_farm_kit_spec(parts: list[dict[str, Any]]) -> dict[str, Any]:
                 {"part": "fm_portal_ranch_4w", "x": 5, "y": 7},
             ],
         },
+        # 7. Seed & Farm General Store (`canopy_annex`, M 8x7 = 56 cells)
+        {
+            "id": "fm-bgen-seed-general-store",
+            "name": "종자·농기구 잡화점",
+            "topology": "canopy_annex",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 1, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 1, "dy": 5, "w": 2, "h": 1},
+            "labels": {"ko": "종자 잡화점", "en": "SEED STORE", "ja": "種苗雑貨店", "zh": "种子杂货店"},
+            "description": "세이지그린 기와 크림 하견판 본채 옆으로 씨앗 포대·물뿌리개·농기구 진열 캐노피 별채가 이어진 전원 마을 잡화점.",
+            "tags": ["farm", "seed", "general-store", "shop", "village"],
+            "stamps": [
+                {"part": "fm_chimney_brick", "x": 1, "y": 0},
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 5, "left": "fm_roof_sage_l", "mids": ["fm_roof_sage_mB"], "right": "fm_roof_sage_r"},
+                {"macro": "wall_span", "x": 0, "y": 3, "w": 5, "left": "fm_wall_cream_l", "mids": ["fm_wall_cream_mA", "fm_wall_cream_mB"], "right": "fm_wall_cream_r"},
+                {"part": "fm_wall_cream_r", "x": 4, "y": 4},
+                {"part": "fm_plinth_cobble_m", "x": 4, "y": 6},
+                {"part": "fm_portal_seed_store_4w", "x": 0, "y": 5},
+                {"part": "fm_canopy_seed_annex_3w", "x": 5, "y": 4},
+            ],
+        },
+        # 8. Wood-Fired Country Bakery & Cafe (`cruciform_portico`, M 8x7 = 56 cells)
+        {
+            "id": "fm-bgen-country-bakery-cafe",
+            "name": "화덕 시골 빵집·카페",
+            "topology": "cruciform_portico",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 3, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 5, "w": 2, "h": 1},
+            "labels": {"ko": "화덕 시골빵집", "en": "BAKERY CAFE", "ja": "石窯パンカフェ", "zh": "柴窑乡村面包房"},
+            "description": "쌍둥이 벽돌 화덕 굴뚝과 황금 밀이삭 문장 중앙 돌출 박공 포티코, 테라코타 줄무늬 차양 쇼윈도를 갖춘 시골 베이커리 카페.",
+            "tags": ["farm", "bakery", "cafe", "bread", "village"],
+            "passableCells": [[0, 6], [1, 6], [6, 6], [7, 6]],
+            "stamps": [
+                {"part": "fm_chimney_brick", "x": 1, "y": 0},
+                {"part": "fm_chimney_brick", "x": 6, "y": 0},
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 8, "left": "fm_roof_sage_l", "mids": ["fm_roof_sage_mA", "fm_roof_sage_mB"], "right": "fm_roof_sage_r"},
+                {"macro": "wall_span", "x": 0, "y": 3, "w": 8, "left": "fm_wall_cream_l", "mids": ["fm_wall_cream_mA", "fm_wall_cream_mB"], "right": "fm_wall_cream_r"},
+                {"macro": "band_span", "x": 0, "y": 5, "w": 8, "left": "fm_plinth_cobble_m", "mids": ["fm_plinth_cobble_m"], "right": "fm_plinth_cobble_m"},
+                {"macro": "gable_wing", "x": 2, "y": 1, "valley": "fm_gable_valley_4w", "slopeRows": 0, "front": "fm_gable_bakery_4w"},
+                {"part": "fm_portal_bakery_cafe_4w", "x": 2, "y": 5},
+            ],
+        },
+        # 9. Village Blacksmith & Farrier Shop (`arcade_hall`, M 9x7 = 63 cells)
+        {
+            "id": "fm-bgen-blacksmith-farrier-shop",
+            "name": "편자·농기구 대장간",
+            "topology": "arcade_hall",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 1, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 1, "dy": 5, "w": 2, "h": 1},
+            "labels": {"ko": "편자 대장간", "en": "FARRIER FORGE", "ja": "蹄鉄鍛冶屋", "zh": "蹄铁铁匠铺"},
+            "description": "강돌 대형 화로 굴뚝과 통나무 공방 옆으로 붉게 달궈진 석탄 화덕과 강철 모루가 보이는 개방형 단조 아케이드가 열린 시골 대장간.",
+            "tags": ["farm", "blacksmith", "farrier", "forge", "arcade"],
+            "stamps": [
+                {"part": "fm_chimney_forge_2w", "x": 6, "y": 0},
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 6, "left": "fm_roof_gambrel_l", "mids": ["fm_roof_gambrel_mA", "fm_roof_gambrel_mB"], "right": "fm_roof_gambrel_r"},
+                {"macro": "ridge_span", "x": 5, "y": 2, "w": 4, "left": "fm_roof_sage_l", "mids": [], "right": "fm_roof_sage_r"},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 9, "left": "fm_wall_log_post", "mids": ["fm_wall_log_mA", "fm_wall_barn_mB"], "right": "fm_wall_log_post"},
+                {"part": "fm_plinth_cobble_m", "x": 0, "y": 6},
+                {"part": "fm_plinth_cobble_m", "x": 4, "y": 6},
+                {"part": "fm_portal_farrier_4w", "x": 0, "y": 5},
+                {"part": "fm_arcade_forge_4w", "x": 5, "y": 5},
+            ],
+        },
+        # 10. Dairy & Cheese Creamery (`canopy_annex`, M 9x7 = 63 cells)
+        {
+            "id": "fm-bgen-dairy-cheese-creamery",
+            "name": "목장 우유·치즈 유가공방",
+            "topology": "canopy_annex",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 2, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 2, "dy": 5, "w": 2, "h": 1},
+            "labels": {"ko": "치즈 유가공방", "en": "CREAMERY", "ja": "チーズ乳業房", "zh": "牧场乳酪坊"},
+            "description": "청백 체크 차양과 숙성 치즈휠 쇼윈도를 갖춘 유가공 본관 우측에 스테인리스 우유통 적재 캐노피가 달린 목장 유가공방.",
+            "tags": ["farm", "dairy", "cheese", "creamery", "shop"],
+            "stamps": [
+                {"part": "fm_chimney_brick", "x": 1, "y": 0},
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 6, "left": "fm_roof_sage_l", "mids": ["fm_roof_sage_mA", "fm_roof_sage_mB"], "right": "fm_roof_sage_r"},
+                {"macro": "wall_span", "x": 0, "y": 3, "w": 6, "left": "fm_wall_cream_l", "mids": ["fm_wall_cream_mA", "fm_wall_cream_mB"], "right": "fm_wall_cream_r"},
+                {"part": "fm_wall_cream_l", "x": 0, "y": 4},
+                {"part": "fm_wall_cream_r", "x": 5, "y": 4},
+                {"part": "fm_plinth_cobble_m", "x": 0, "y": 6},
+                {"part": "fm_plinth_cobble_m", "x": 5, "y": 6},
+                {"part": "fm_portal_creamery_4w", "x": 1, "y": 5},
+                {"part": "fm_canopy_dairy_3w", "x": 6, "y": 4},
+            ],
+        },
+        # 11. Apple Cider Country Tavern & Inn (`courtyard_u`, L 10x8 = 80 cells)
+        {
+            "id": "fm-bgen-cider-tavern-inn",
+            "name": "사과주 시골 여관 주점",
+            "topology": "courtyard_u",
+            "tier": "large",
+            "w": 10,
+            "h": 8,
+            "door": {"dx": 4, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 4, "dy": 5, "w": 2, "h": 1},
+            "labels": {"ko": "사과주 여관", "en": "CIDER TAVERN", "ja": "林檎酒の宿屋", "zh": "苹果酒乡村旅馆"},
+            "description": "참나무 사과주 오크통 현판이 걸린 통나무 본관과 좌우 ㄷ자 객실 박공 익랑이 아늑한 앞마당 중정을 감싸는 시골 여관 주점.",
+            "tags": ["farm", "tavern", "inn", "cider", "courtyard"],
+            "passableCells": [[3, 7], [4, 7], [5, 7], [6, 7]],
+            "stamps": [
+                {"part": "fm_chimney_brick", "x": 2, "y": 0},
+                {"part": "fm_chimney_brick", "x": 7, "y": 0},
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 10, "left": "fm_roof_gambrel_l", "mids": ["fm_roof_gambrel_mA", "fm_roof_gambrel_mB"], "right": "fm_roof_gambrel_r"},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 10, "left": "fm_wall_log_post", "mids": ["fm_wall_log_mA", "fm_wall_barn_mA"], "right": "fm_wall_log_post"},
+                {"macro": "band_span", "x": 0, "y": 6, "w": 10, "left": "fm_plinth_cobble_m", "mids": ["fm_plinth_cobble_m"], "right": "fm_plinth_cobble_m"},
+                {"part": "fm_portal_cider_inn_4w", "x": 3, "y": 5},
+                # Left & Right Forward U-Courtyard Guest Wings (`x=0..2` & `x=7..9, y=2..7`)
+                {"part": "fm_gable_cottage_3w_val", "x": 0, "y": 2},
+                {"part": "fm_gable_cottage_3w_front", "x": 0, "y": 4},
+                {"macro": "wall_span", "x": 0, "y": 5, "w": 3, "left": "fm_wall_log_post", "mids": ["fm_wall_log_mA"], "right": "fm_wall_log_post"},
+                {"macro": "band_span", "x": 0, "y": 7, "w": 3, "left": "fm_plinth_cobble_m", "mids": ["fm_plinth_cobble_m"], "right": "fm_plinth_cobble_m"},
+                {"part": "fm_gable_cottage_3w_val", "x": 7, "y": 2},
+                {"part": "fm_gable_cottage_3w_front", "x": 7, "y": 4},
+                {"macro": "wall_span", "x": 7, "y": 5, "w": 3, "left": "fm_wall_log_post", "mids": ["fm_wall_log_mA"], "right": "fm_wall_log_post"},
+                {"macro": "band_span", "x": 7, "y": 7, "w": 3, "left": "fm_plinth_cobble_m", "mids": ["fm_plinth_cobble_m"], "right": "fm_plinth_cobble_m"},
+            ],
+        },
+        # 12. Country Vet & Herbal Clinic (`asymmetric_tower_l`, M 9x7 = 63 cells)
+        {
+            "id": "fm-bgen-vet-herb-clinic",
+            "name": "시골 가축·약초 진료소",
+            "topology": "asymmetric_tower_l",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 2, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 2, "dy": 5, "w": 2, "h": 1},
+            "labels": {"ko": "가축·약초진료소", "en": "VET CLINIC", "ja": "家畜薬草診療所", "zh": "乡村兽医药草诊所"},
+            "description": "약초 건조 다락과 비둘기장이 결합된 3층 팔각 정자탑이 우측에 솟고 초록 약초 십자 현판 진료 본채가 이어진 시골 가축·약초 진료소.",
+            "tags": ["farm", "clinic", "vet", "herbal", "village"],
+            "stamps": [
+                {"part": "fm_chimney_brick", "x": 1, "y": 1},
+                {"macro": "ridge_span", "x": 0, "y": 2, "w": 7, "left": "fm_roof_sage_l", "mids": ["fm_roof_sage_mA", "fm_roof_sage_mB"], "right": "fm_roof_sage_r"},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 7, "left": "fm_wall_cream_l", "mids": ["fm_wall_cream_mA", "fm_wall_cream_mB"], "right": "fm_wall_cream_mA"},
+                {"macro": "band_span", "x": 0, "y": 6, "w": 7, "left": "fm_plinth_cobble_m", "mids": ["fm_plinth_cobble_m"], "right": "fm_plinth_cobble_m"},
+                {"part": "fm_portal_vet_clinic_4w", "x": 1, "y": 5},
+                {"part": "fm_vet_tower_base_3w", "x": 6, "y": 3},
+                {"part": "fm_vet_tower_base_3w", "x": 6, "y": 5},
+                {"part": "fm_vet_dovecote_top_3w", "x": 6, "y": 0},
+            ],
+        },
     ]
 
     return {
         "kitId": "farm-valley-bgen-v1",
-        "title": "목장·농장(farm-valley) 조립형 중·대형(L) 6종 건축 키트 v1",
-        "summary": "갬브럴 외양간·원통 사일로·통나무 베란다·왕립 유리온실·추수 장터·풍차 양조장·승마 마구간 6종 다중 시공 랜드마크",
+        "title": "목장·농장(farm-valley) 조립형 중·대형(M·L) 12종 건축 키트 v1",
+        "summary": "갬브럴 외양간·통나무 베란다·유리온실·추수 장터·풍차 양조장·승마 마구간 + 전원 마을 상점·빵집·대장간·유가공방·사과주 여관·진료소 12종",
         "model": "gemini-4-carbon (thought_level: medium)",
         "license": "CC0",
         "palette": "../../../harness/building-gen/palettes/farm-valley.json",

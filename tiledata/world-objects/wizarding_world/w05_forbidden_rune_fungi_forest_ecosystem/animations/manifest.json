@@ -1,0 +1,2391 @@
+{
+  "schema": "oprn-world-forest-animations/1",
+  "world": "wizarding_world",
+  "category": "w05_forbidden_rune_fungi_forest_ecosystem",
+  "animatedKits": 40,
+  "changingCells": 344,
+  "tailTilesNeeded": 1032,
+  "countsByArchetype": {
+    "water": 4,
+    "glow": 15,
+    "breeze": 29,
+    "micro_life": 3,
+    "fire": 3
+  },
+  "entries": {
+    "wz-w05-elder-rune-waterfall-oak": {
+      "modes": [
+        "water",
+        "glow",
+        "breeze"
+      ],
+      "fps": 5.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-elder-rune-waterfall-oak/f1.png",
+        "animations/wz-w05-elder-rune-waterfall-oak/f2.png",
+        "animations/wz-w05-elder-rune-waterfall-oak/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "2,0": 5.5,
+        "3,0": 5.5,
+        "4,0": 5.5,
+        "0,1": 2.1,
+        "1,1": 5.5,
+        "2,1": 2.1,
+        "3,1": 5.5,
+        "4,1": 5.5,
+        "0,2": 5.5,
+        "1,2": 5.5,
+        "2,2": 5.5,
+        "3,2": 5.5,
+        "4,2": 5.5,
+        "0,3": 2.1,
+        "1,3": 5.5,
+        "2,3": 5.5,
+        "3,3": 5.5,
+        "4,3": 2.1,
+        "0,4": 5.5,
+        "1,4": 5.5,
+        "2,4": 5.5,
+        "3,4": 5.5,
+        "4,4": 5.5
+      }
+    },
+    "wz-w05-elder-owl-apiary-tree": {
+      "modes": [
+        "micro_life",
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-elder-owl-apiary-tree/f1.png",
+        "animations/wz-w05-elder-owl-apiary-tree/f2.png",
+        "animations/wz-w05-elder-owl-apiary-tree/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "2,0": 2.1,
+        "3,0": 2.1,
+        "4,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1,
+        "2,1": 2.1,
+        "3,1": 2.1,
+        "4,1": 2.1,
+        "0,2": 4.2,
+        "1,2": 4.2,
+        "2,2": 4.2,
+        "3,2": 4.2,
+        "4,2": 4.2,
+        "2,3": 4.2,
+        "3,3": 4.2,
+        "4,3": 4.2
+      }
+    },
+    "wz-w05-grove-forbidden-firs": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-grove-forbidden-firs/f1.png",
+        "animations/wz-w05-grove-forbidden-firs/f2.png",
+        "animations/wz-w05-grove-forbidden-firs/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "3,0": 3.1,
+        "4,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1,
+        "3,1": 3.1,
+        "4,1": 3.1,
+        "0,2": 3.1,
+        "1,2": 3.1,
+        "2,2": 3.1,
+        "3,2": 3.1,
+        "4,2": 3.1
+      }
+    },
+    "wz-w05-arch-rune-briar": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-arch-rune-briar/f1.png",
+        "animations/wz-w05-arch-rune-briar/f2.png",
+        "animations/wz-w05-arch-rune-briar/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "2,0": 2.1,
+        "3,0": 2.1,
+        "4,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1,
+        "2,1": 2.1,
+        "3,1": 2.1,
+        "4,1": 2.1,
+        "0,2": 2.4,
+        "1,2": 2.4,
+        "3,2": 2.4,
+        "4,2": 2.4,
+        "0,3": 2.4,
+        "1,3": 2.4,
+        "4,3": 2.4
+      }
+    },
+    "wz-w05-tree-ancient-rune-oak": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-tree-ancient-rune-oak/f1.png",
+        "animations/wz-w05-tree-ancient-rune-oak/f2.png",
+        "animations/wz-w05-tree-ancient-rune-oak/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "2,0": 2.1,
+        "3,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1,
+        "2,1": 2.1,
+        "3,1": 2.1,
+        "0,2": 2.4,
+        "1,2": 2.4,
+        "2,2": 2.4,
+        "3,2": 2.4,
+        "1,3": 2.4
+      }
+    },
+    "wz-w05-tree-silver-unicorn-birch": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-tree-silver-unicorn-birch/f1.png",
+        "animations/wz-w05-tree-silver-unicorn-birch/f2.png",
+        "animations/wz-w05-tree-silver-unicorn-birch/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "1,2": 3.9
+      }
+    },
+    "wz-w05-tree-whomping-willow": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-tree-whomping-willow/f1.png",
+        "animations/wz-w05-tree-whomping-willow/f2.png",
+        "animations/wz-w05-tree-whomping-willow/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "3,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7,
+        "3,1": 2.7,
+        "0,2": 2.7,
+        "1,2": 2.7,
+        "2,2": 2.7,
+        "3,2": 2.7,
+        "0,3": 2.7,
+        "3,3": 2.7
+      }
+    },
+    "wz-w05-tree-amethyst-maple": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-tree-amethyst-maple/f1.png",
+        "animations/wz-w05-tree-amethyst-maple/f2.png",
+        "animations/wz-w05-tree-amethyst-maple/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "3,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7,
+        "3,1": 2.7,
+        "0,2": 2.7,
+        "3,2": 2.7
+      }
+    },
+    "wz-w05-tree-starlight-spruce": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-tree-starlight-spruce/f1.png",
+        "animations/wz-w05-tree-starlight-spruce/f2.png",
+        "animations/wz-w05-tree-starlight-spruce/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "1,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "0,2": 3.9,
+        "1,2": 3.9,
+        "2,2": 3.9
+      }
+    },
+    "wz-w05-tree-golden-dirigible-plum": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-tree-golden-dirigible-plum/f1.png",
+        "animations/wz-w05-tree-golden-dirigible-plum/f2.png",
+        "animations/wz-w05-tree-golden-dirigible-plum/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7
+      }
+    },
+    "wz-w05-tree-twisted-wandwood": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-tree-twisted-wandwood/f1.png",
+        "animations/wz-w05-tree-twisted-wandwood/f2.png",
+        "animations/wz-w05-tree-twisted-wandwood/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "3,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1,
+        "3,1": 3.1,
+        "2,2": 3.1
+      }
+    },
+    "wz-w05-tree-spiderweb-snag": {
+      "modes": [
+        "micro_life",
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-tree-spiderweb-snag/f1.png",
+        "animations/wz-w05-tree-spiderweb-snag/f2.png",
+        "animations/wz-w05-tree-spiderweb-snag/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "2,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1,
+        "2,1": 2.1,
+        "0,2": 4.2,
+        "1,2": 4.2,
+        "2,2": 4.2
+      }
+    },
+    "wz-w05-bush-glow-toadstool-giant": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-bush-glow-toadstool-giant/f1.png",
+        "animations/wz-w05-bush-glow-toadstool-giant/f2.png",
+        "animations/wz-w05-bush-glow-toadstool-giant/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "0,1": 3.2,
+        "1,1": 3.2,
+        "2,1": 3.2
+      }
+    },
+    "wz-w05-bush-mandrake-trio": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-bush-mandrake-trio/f1.png",
+        "animations/wz-w05-bush-mandrake-trio/f2.png",
+        "animations/wz-w05-bush-mandrake-trio/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7
+      }
+    },
+    "wz-w05-bush-moonflower-shrub": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-bush-moonflower-shrub/f1.png",
+        "animations/wz-w05-bush-moonflower-shrub/f2.png",
+        "animations/wz-w05-bush-moonflower-shrub/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5
+      }
+    },
+    "wz-w05-fern-arcane-fiddlehead": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-fern-arcane-fiddlehead/f1.png",
+        "animations/wz-w05-fern-arcane-fiddlehead/f2.png",
+        "animations/wz-w05-fern-arcane-fiddlehead/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5
+      }
+    },
+    "wz-w05-rock-floating-rune-stone": {
+      "modes": [
+        "glow"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-rock-floating-rune-stone/f1.png",
+        "animations/wz-w05-rock-floating-rune-stone/f2.png",
+        "animations/wz-w05-rock-floating-rune-stone/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "1,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "1,2": 2.4
+      }
+    },
+    "wz-w05-water-unicorn-spring": {
+      "modes": [
+        "water"
+      ],
+      "fps": 5.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-water-unicorn-spring/f1.png",
+        "animations/wz-w05-water-unicorn-spring/f2.png",
+        "animations/wz-w05-water-unicorn-spring/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "1,0": 5.5,
+        "2,0": 5.5,
+        "0,1": 5.5,
+        "1,1": 5.5,
+        "2,1": 5.5,
+        "3,1": 5.5,
+        "0,2": 5.5,
+        "1,2": 5.5,
+        "2,2": 5.5,
+        "3,2": 5.5
+      }
+    },
+    "wz-w05-water-potion-brook": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-water-potion-brook/f1.png",
+        "animations/wz-w05-water-potion-brook/f2.png",
+        "animations/wz-w05-water-potion-brook/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.0,
+        "1,0": 6.0,
+        "2,0": 6.0,
+        "0,1": 6.0,
+        "1,1": 6.0,
+        "2,1": 6.0
+      }
+    },
+    "wz-w05-ruin-floating-lantern-post": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 7.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-ruin-floating-lantern-post/f1.png",
+        "animations/wz-w05-ruin-floating-lantern-post/f2.png",
+        "animations/wz-w05-ruin-floating-lantern-post/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 7.4,
+        "0,1": 7.4,
+        "1,1": 7.4,
+        "1,2": 7.4
+      }
+    },
+    "wz-w05-craft-wizard-campfire": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 6.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-craft-wizard-campfire/f1.png",
+        "animations/wz-w05-craft-wizard-campfire/f2.png",
+        "animations/wz-w05-craft-wizard-campfire/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.8,
+        "1,0": 6.8,
+        "0,1": 6.8,
+        "1,1": 6.8
+      }
+    },
+    "wz-w05-fungi-fairy-ring-glow": {
+      "modes": [
+        "glow"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-fungi-fairy-ring-glow/f1.png",
+        "animations/wz-w05-fungi-fairy-ring-glow/f2.png",
+        "animations/wz-w05-fungi-fairy-ring-glow/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4
+      }
+    },
+    "wz-w05-fauna-firefly-reeds": {
+      "modes": [
+        "fire",
+        "glow",
+        "breeze"
+      ],
+      "fps": 7.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-fauna-firefly-reeds/f1.png",
+        "animations/wz-w05-fauna-firefly-reeds/f2.png",
+        "animations/wz-w05-fauna-firefly-reeds/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 7.4,
+        "1,0": 7.4,
+        "0,1": 7.4,
+        "1,1": 7.4
+      }
+    },
+    "wz-w05-craft-enchanted-beehive": {
+      "modes": [
+        "micro_life"
+      ],
+      "fps": 4.2,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-craft-enchanted-beehive/f1.png",
+        "animations/wz-w05-craft-enchanted-beehive/f2.png",
+        "animations/wz-w05-craft-enchanted-beehive/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 4.2,
+        "1,0": 4.2,
+        "0,1": 4.2
+      }
+    },
+    "wz-w05-water-mana-puddle": {
+      "modes": [
+        "water",
+        "glow"
+      ],
+      "fps": 6.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-water-mana-puddle/f1.png",
+        "animations/wz-w05-water-mana-puddle/f2.png",
+        "animations/wz-w05-water-mana-puddle/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.5,
+        "1,0": 6.5,
+        "0,1": 6.5,
+        "1,1": 6.5
+      }
+    },
+    "wz-w05-flora-rune-stepstones": {
+      "modes": [
+        "glow"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-flora-rune-stepstones/f1.png",
+        "animations/wz-w05-flora-rune-stepstones/f2.png",
+        "animations/wz-w05-flora-rune-stepstones/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4
+      }
+    },
+    "wz-w05-tree-ancient-rune-oak-v2": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-tree-ancient-rune-oak-v2/f1.png",
+        "animations/wz-w05-tree-ancient-rune-oak-v2/f2.png",
+        "animations/wz-w05-tree-ancient-rune-oak-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "3,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "3,1": 3.9,
+        "0,2": 3.2,
+        "2,2": 3.2,
+        "3,2": 3.2,
+        "1,3": 3.2,
+        "2,3": 3.2
+      }
+    },
+    "wz-w05-tree-ancient-rune-oak-v3": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-tree-ancient-rune-oak-v3/f1.png",
+        "animations/wz-w05-tree-ancient-rune-oak-v3/f2.png",
+        "animations/wz-w05-tree-ancient-rune-oak-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "3,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1,
+        "3,1": 3.1,
+        "0,2": 2.4,
+        "1,2": 2.4,
+        "2,2": 2.4,
+        "3,2": 2.4,
+        "2,3": 2.4,
+        "3,3": 2.4
+      }
+    },
+    "wz-w05-tree-silver-unicorn-birch-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-tree-silver-unicorn-birch-v2/f1.png",
+        "animations/wz-w05-tree-silver-unicorn-birch-v2/f2.png",
+        "animations/wz-w05-tree-silver-unicorn-birch-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7,
+        "1,2": 2.7
+      }
+    },
+    "wz-w05-tree-silver-unicorn-birch-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-tree-silver-unicorn-birch-v3/f1.png",
+        "animations/wz-w05-tree-silver-unicorn-birch-v3/f2.png",
+        "animations/wz-w05-tree-silver-unicorn-birch-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "2,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "2,1": 2.4,
+        "1,2": 2.4
+      }
+    },
+    "wz-w05-tree-whomping-willow-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-tree-whomping-willow-v2/f1.png",
+        "animations/wz-w05-tree-whomping-willow-v2/f2.png",
+        "animations/wz-w05-tree-whomping-willow-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "3,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "3,1": 3.5,
+        "0,2": 3.5,
+        "1,2": 3.5,
+        "2,2": 3.5,
+        "3,2": 3.5,
+        "0,3": 3.5,
+        "3,3": 3.5
+      }
+    },
+    "wz-w05-tree-whomping-willow-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-tree-whomping-willow-v3/f1.png",
+        "animations/wz-w05-tree-whomping-willow-v3/f2.png",
+        "animations/wz-w05-tree-whomping-willow-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "3,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7,
+        "3,1": 2.7,
+        "0,2": 2.7,
+        "1,2": 2.7,
+        "2,2": 2.7,
+        "3,2": 2.7,
+        "0,3": 2.7,
+        "3,3": 2.7
+      }
+    },
+    "wz-w05-tree-amethyst-maple-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-tree-amethyst-maple-v2/f1.png",
+        "animations/wz-w05-tree-amethyst-maple-v2/f2.png",
+        "animations/wz-w05-tree-amethyst-maple-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "3,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "3,1": 3.5,
+        "0,2": 3.5,
+        "3,2": 3.5
+      }
+    },
+    "wz-w05-tree-amethyst-maple-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-tree-amethyst-maple-v3/f1.png",
+        "animations/wz-w05-tree-amethyst-maple-v3/f2.png",
+        "animations/wz-w05-tree-amethyst-maple-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "3,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "3,1": 3.9,
+        "3,2": 3.9
+      }
+    },
+    "wz-w05-tree-starlight-spruce-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-tree-starlight-spruce-v2/f1.png",
+        "animations/wz-w05-tree-starlight-spruce-v2/f2.png",
+        "animations/wz-w05-tree-starlight-spruce-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "1,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1,
+        "2,1": 2.1,
+        "0,2": 2.1,
+        "1,2": 2.1,
+        "2,2": 2.1
+      }
+    },
+    "wz-w05-tree-starlight-spruce-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-tree-starlight-spruce-v3/f1.png",
+        "animations/wz-w05-tree-starlight-spruce-v3/f2.png",
+        "animations/wz-w05-tree-starlight-spruce-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "1,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "0,2": 3.9,
+        "1,2": 3.9,
+        "2,2": 3.9
+      }
+    },
+    "wz-w05-bush-glow-toadstool-giant-v2": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-bush-glow-toadstool-giant-v2/f1.png",
+        "animations/wz-w05-bush-glow-toadstool-giant-v2/f2.png",
+        "animations/wz-w05-bush-glow-toadstool-giant-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "0,1": 2.8,
+        "1,1": 2.8,
+        "2,1": 2.8,
+        "0,2": 2.8
+      }
+    },
+    "wz-w05-bush-glow-toadstool-giant-v3": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-bush-glow-toadstool-giant-v3/f1.png",
+        "animations/wz-w05-bush-glow-toadstool-giant-v3/f2.png",
+        "animations/wz-w05-bush-glow-toadstool-giant-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "0,1": 2.8,
+        "1,1": 2.8,
+        "2,1": 2.8,
+        "0,2": 2.8,
+        "1,2": 2.8,
+        "2,2": 2.8
+      }
+    },
+    "wz-w05-rock-floating-rune-stone-v2": {
+      "modes": [
+        "glow"
+      ],
+      "fps": 2.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-rock-floating-rune-stone-v2/f1.png",
+        "animations/wz-w05-rock-floating-rune-stone-v2/f2.png",
+        "animations/wz-w05-rock-floating-rune-stone-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.8,
+        "1,0": 2.8,
+        "1,1": 2.8,
+        "2,1": 2.8,
+        "1,2": 2.8
+      }
+    },
+    "wz-w05-rock-floating-rune-stone-v3": {
+      "modes": [
+        "glow"
+      ],
+      "fps": 2.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wz-w05-rock-floating-rune-stone-v3/f1.png",
+        "animations/wz-w05-rock-floating-rune-stone-v3/f2.png",
+        "animations/wz-w05-rock-floating-rune-stone-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "1,0": 2.8,
+        "2,0": 2.8,
+        "1,1": 2.8,
+        "2,1": 2.8,
+        "1,2": 2.8,
+        "2,2": 2.8
+      }
+    }
+  }
+}

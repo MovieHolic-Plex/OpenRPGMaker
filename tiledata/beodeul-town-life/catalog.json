@@ -1,0 +1,604 @@
+{
+  "code": "BD_TOWN_LIFE",
+  "slug": "beodeul_town_life",
+  "nameKo": "버들항 중세 마을·항구 살아있는 생활소품 & 환경모션 팩 (60종 — 본체 36종 + 개체 변형 24종 + 4프레임 모션)",
+  "count": 60,
+  "palette": "harness/building-gen/palettes/beodeul-city.json",
+  "batches": {
+    "btl_b01": {
+      "title": "버들항 마을·항구 반복 생활소품 트리오 기준본 v1 (12종)",
+      "items": [
+        {
+          "id": "bd-life-forge-hearth-coal",
+          "nameKo": "버들 대장간 풀무 석조화로",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 ashlar blacksmith forge hearth with side leather-and-oak bellows, iron tongs, and glowing red-gold coal fire."
+        },
+        {
+          "id": "bd-life-laundry-breeze-line",
+          "nameKo": "버들 뒷골목 바람 빨랫줄",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 back-alley timber clothes-posts strung with fluttering linen sheets, tunics, and wash basket below."
+        },
+        {
+          "id": "bd-life-brazier-iron-fire",
+          "nameKo": "버들 성문 무쇠 화톳불화로",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 wrought-iron gate & plaza fire brazier on stone plinth cradling roaring golden flames and rising sparks."
+        },
+        {
+          "id": "bd-life-harbor-beacon-post",
+          "nameKo": "버들 부두 석조 등불기둥",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "3/4 harbor limestone & timber pier beacon pillar suspending a warm glowing brass lantern."
+        },
+        {
+          "id": "bd-life-harbor-mooring-buoy",
+          "nameKo": "버들 항구 물결 계류부표",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 harbor mooring buoy bobbing gently inside concentric teal-and-foam water ripples."
+        },
+        {
+          "id": "bd-life-guild-banner-pole",
+          "nameKo": "버들 왕도 길드 문장깃대",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "3/4 brass-finial guild banner pole on carved stone plinth flying an embroidered swallowtail pennant."
+        },
+        {
+          "id": "bd-life-planter-flowerbox",
+          "nameKo": "버들 석조 거리 꽃화단상자",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "3/4 street planter flowerbox bursting with layered blossoms and a fluttering golden-cream butterfly."
+        },
+        {
+          "id": "bd-life-cargo-crate-cluster",
+          "nameKo": "버들 상단 낙인 화물상자묶음",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 harbor merchant cargo cluster of iron-cornered wooden crates with wax guild brands, tied burlap sacks, and rope."
+        },
+        {
+          "id": "bd-life-oak-barrel-trio",
+          "nameKo": "버들 양조장 참나무 오크통묶음",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 tavern & brewery grouping of iron-hooped oak casks and wax-sealed glazed wine amphora."
+        },
+        {
+          "id": "bd-life-stall-market-produce",
+          "nameKo": "버들 줄무늬차양 청과장터좌판",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 open market produce & bakery counter under a striped sunshade with breezy scalloped valance fringe."
+        },
+        {
+          "id": "bd-life-stall-harbor-fish",
+          "nameKo": "버들 어시장 생선얼음좌판",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 harbor fishmonger counter with fresh catch on glinting crushed ice, salt barrel, and striped sunshade."
+        },
+        {
+          "id": "bd-life-fence-garden-post",
+          "nameKo": "버들 덩굴꽃 마을목책돌담",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "3/4 flowering ivy-draped village timber rail & carved limestone boundary post."
+        }
+      ]
+    },
+    "btl_b02": {
+      "title": "버들항 화덕·물레방아·나룻배·분수·간판 생활기물 1 (6종)",
+      "items": [
+        {
+          "id": "bd-life-bakery-brick-oven",
+          "nameKo": "버들 빵집 벽돌화덕굴뚝",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "3/4 domed terracotta-brick outdoor baker's oven with smoking chimney, glowing firebox, and wooden bread peel."
+        },
+        {
+          "id": "bd-life-mill-waterwheel",
+          "nameKo": "버들 방앗간 목조물레방아",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "3/4 turning oak mill waterwheel in a carved stone flume with upper aqueduct stream and churning splash foam."
+        },
+        {
+          "id": "bd-life-harbor-skiff-bob",
+          "nameKo": "버들 항구 계류나룻배",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 moored clinker-planked oak rowing skiff with stowed oars and bow lantern gently rocking in harbor ripples."
+        },
+        {
+          "id": "bd-life-plaza-lion-fountain",
+          "nameKo": "버들 광장 사자상석조분수",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "3/4 tiered limestone town plaza fountain with central lion-head spout, arcing water jets, and shimmering basin."
+        },
+        {
+          "id": "bd-life-town-wash-trough",
+          "nameKo": "버들 마을 석조샘물빨래터",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 carved limestone spring wash-trough fed by a bronze spout with rippling water and wooden washboard."
+        },
+        {
+          "id": "bd-life-sign-tavern-ale",
+          "nameKo": "버들 여관 맥주잔철제간판",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 wrought-iron & oak signpost suspending a swaying frothy golden ale-mug tavern plaque."
+        }
+      ]
+    },
+    "btl_b03": {
+      "title": "버들항 공방간판·약초·어망·가마·양봉 생활기물 2 (6종)",
+      "items": [
+        {
+          "id": "bd-life-sign-potion-alch",
+          "nameKo": "버들 연금술 물약병철제간판",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 wrought-iron signpost suspending a swaying, softly glowing cyan potion-flask apothecary emblem."
+        },
+        {
+          "id": "bd-life-sign-smithy-anvil",
+          "nameKo": "버들 대장간 모루검철제간판",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 iron-banded timber signpost suspending a swaying crossed-sword & horn-anvil smithy emblem."
+        },
+        {
+          "id": "bd-life-apothecary-herb-rack",
+          "nameKo": "버들 약초방 라벤더건조대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 oak drying frame hung with gently swaying bundles of lavender, sage, and golden chamomile."
+        },
+        {
+          "id": "bd-life-fisherman-net-rack",
+          "nameKo": "버들 어부 그물건조걸이",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 harbor timber drying rack draped with swaying knotted hemp fishing nets, cork floats, and rope coils."
+        },
+        {
+          "id": "bd-life-potter-kiln-smoke",
+          "nameKo": "버들 도공 테라코타가마",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 domed terracotta pottery kiln with glowing lower firebox vent, rising flue smoke wisps, and clay amphorae."
+        },
+        {
+          "id": "bd-life-apiary-bee-skep",
+          "nameKo": "버들 밀짚 양봉벌집선반",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 coiled golden-straw beehive skeps on an oak stand with orbiting honeybees."
+        }
+      ]
+    },
+    "btl_b04": {
+      "title": "버들항 광장데칼·행상모닥불·풍차·부두기중기 3 (6종)",
+      "items": [
+        {
+          "id": "bd-life-pigeon-crumb-flock",
+          "nameKo": "버들 광장 모이쪼는비둘기떼",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 plaza cobble decal with scattered bread crumbs and three plump town pigeons bobbing to peck.",
+          "decal": true
+        },
+        {
+          "id": "bd-life-cobble-rain-puddle",
+          "nameKo": "버들 포석길 빗물웅덩이",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 shallow rainwater puddle nestled among damp town cobbles with subtle sky-teal ripple shimmer.",
+          "decal": true
+        },
+        {
+          "id": "bd-life-petal-wind-drift",
+          "nameKo": "버들 돌길 바람꽃잎무더기",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 town flagstone decal of pink-and-cream blossom petals drifting in a gentle breeze.",
+          "decal": true
+        },
+        {
+          "id": "bd-life-campfire-traveler-pot",
+          "nameKo": "버들 행상인 모닥불스튜솥",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 iron tripod suspending a bubbling cast-iron stew cauldron over a crackling stone-ring campfire."
+        },
+        {
+          "id": "bd-life-windmill-sail-post",
+          "nameKo": "버들 농가 소형풍차기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "3/4 compact farmstead timber-and-stone grain wind-pump post with four rotating canvas lattice sails."
+        },
+        {
+          "id": "bd-life-harbor-crane-pulley",
+          "nameKo": "버들 부두 목조하역기중기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "3/4 dockside heavy oak cargo hoist crane on masonry pier plinth with winch drum and swaying iron hook."
+        }
+      ]
+    },
+    "btl_b05": {
+      "title": "버들항 종루·연금실험대·마구간·악사·꽃수레·통발 4 (6종)",
+      "items": [
+        {
+          "id": "bd-life-bell-chapel-frame",
+          "nameKo": "버들 마을 목조종루틀",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "3/4 pitched-hood oak village bell-frame on stepped limestone plinth with glinting cast-bronze bell and pull-rope."
+        },
+        {
+          "id": "bd-life-alchemist-alembic-table",
+          "nameKo": "버들 중정 구리증류실험대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 courtyard oak workbench topped with a copper gooseneck alembic retort bubbling cyan and gold."
+        },
+        {
+          "id": "bd-life-horse-water-hitch",
+          "nameKo": "버들 마구간 말매기물구유",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 mortised oak horse hitching rail with swaying lead rope paired with a rippling stone water trough."
+        },
+        {
+          "id": "bd-life-street-musician-stand",
+          "nameKo": "버들 거리악사 류트보면대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 wooden sheet-music stand with fluttering crimson ribbon, resting pear-bodied lute on stool, and coin hat."
+        },
+        {
+          "id": "bd-life-cart-flower-vendor",
+          "nameKo": "버들 꽃장수 목조손수레",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 two-wheeled spoked wooden handcart overflowing with colorful flower bouquets and swaying vendor ribbon."
+        },
+        {
+          "id": "bd-life-harbor-lobster-pots",
+          "nameKo": "버들 항구 가재통발밧줄더미",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 dockside stack of woven wicker crab & lobster traps with funnel mouths, painted cork float, and coiled hawser."
+        }
+      ]
+    },
+    "btl_v01": {
+      "title": "버들항 생활소품 트리오 개체 변형 v2·v3 묶음 1 (8종)",
+      "items": [
+        {
+          "id": "bd-life-forge-hearth-coal-v2",
+          "nameKo": "버들 대장간 풀무 석조화로 (변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sibling individual variant B of `bd-life-forge-hearth-coal` (버들 대장간 풀무 석조화로): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-forge-hearth-coal`. Base ref: 3/4 ashlar blacksmith forge hearth with side leather-and-oak bellows, iron tongs, and glowing red-gold coal fire.",
+          "variantOf": "bd-life-forge-hearth-coal",
+          "variantScope": "site",
+          "basePng": "btl_b01/pieces/bd-life-forge-hearth-coal.png"
+        },
+        {
+          "id": "bd-life-forge-hearth-coal-v3",
+          "nameKo": "버들 대장간 풀무 석조화로 (변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sibling individual variant C of `bd-life-forge-hearth-coal` (버들 대장간 풀무 석조화로): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-forge-hearth-coal`. Base ref: 3/4 ashlar blacksmith forge hearth with side leather-and-oak bellows, iron tongs, and glowing red-gold coal fire.",
+          "variantOf": "bd-life-forge-hearth-coal",
+          "variantScope": "site",
+          "basePng": "btl_b01/pieces/bd-life-forge-hearth-coal.png"
+        },
+        {
+          "id": "bd-life-laundry-breeze-line-v2",
+          "nameKo": "버들 뒷골목 바람 빨랫줄 (변형 B)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sibling individual variant B of `bd-life-laundry-breeze-line` (버들 뒷골목 바람 빨랫줄): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-laundry-breeze-line`. Base ref: 3/4 back-alley timber clothes-posts strung with fluttering linen sheets, tunics, and wash basket below.",
+          "variantOf": "bd-life-laundry-breeze-line",
+          "variantScope": "site",
+          "basePng": "btl_b01/pieces/bd-life-laundry-breeze-line.png"
+        },
+        {
+          "id": "bd-life-laundry-breeze-line-v3",
+          "nameKo": "버들 뒷골목 바람 빨랫줄 (변형 C)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sibling individual variant C of `bd-life-laundry-breeze-line` (버들 뒷골목 바람 빨랫줄): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-laundry-breeze-line`. Base ref: 3/4 back-alley timber clothes-posts strung with fluttering linen sheets, tunics, and wash basket below.",
+          "variantOf": "bd-life-laundry-breeze-line",
+          "variantScope": "site",
+          "basePng": "btl_b01/pieces/bd-life-laundry-breeze-line.png"
+        },
+        {
+          "id": "bd-life-brazier-iron-fire-v2",
+          "nameKo": "버들 성문 무쇠 화톳불화로 (변형 B)",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sibling individual variant B of `bd-life-brazier-iron-fire` (버들 성문 무쇠 화톳불화로): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-brazier-iron-fire`. Base ref: 3/4 wrought-iron gate & plaza fire brazier on stone plinth cradling roaring golden flames and rising sparks.",
+          "variantOf": "bd-life-brazier-iron-fire",
+          "variantScope": "site",
+          "basePng": "btl_b01/pieces/bd-life-brazier-iron-fire.png"
+        },
+        {
+          "id": "bd-life-brazier-iron-fire-v3",
+          "nameKo": "버들 성문 무쇠 화톳불화로 (변형 C)",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sibling individual variant C of `bd-life-brazier-iron-fire` (버들 성문 무쇠 화톳불화로): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-brazier-iron-fire`. Base ref: 3/4 wrought-iron gate & plaza fire brazier on stone plinth cradling roaring golden flames and rising sparks.",
+          "variantOf": "bd-life-brazier-iron-fire",
+          "variantScope": "site",
+          "basePng": "btl_b01/pieces/bd-life-brazier-iron-fire.png"
+        },
+        {
+          "id": "bd-life-harbor-beacon-post-v2",
+          "nameKo": "버들 부두 석조 등불기둥 (변형 B)",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sibling individual variant B of `bd-life-harbor-beacon-post` (버들 부두 석조 등불기둥): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-harbor-beacon-post`. Base ref: 3/4 harbor limestone & timber pier beacon pillar suspending a warm glowing brass lantern.",
+          "variantOf": "bd-life-harbor-beacon-post",
+          "variantScope": "site",
+          "basePng": "btl_b01/pieces/bd-life-harbor-beacon-post.png"
+        },
+        {
+          "id": "bd-life-harbor-beacon-post-v3",
+          "nameKo": "버들 부두 석조 등불기둥 (변형 C)",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sibling individual variant C of `bd-life-harbor-beacon-post` (버들 부두 석조 등불기둥): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-harbor-beacon-post`. Base ref: 3/4 harbor limestone & timber pier beacon pillar suspending a warm glowing brass lantern.",
+          "variantOf": "bd-life-harbor-beacon-post",
+          "variantScope": "site",
+          "basePng": "btl_b01/pieces/bd-life-harbor-beacon-post.png"
+        }
+      ]
+    },
+    "btl_v02": {
+      "title": "버들항 생활소품 트리오 개체 변형 v2·v3 묶음 2 (8종)",
+      "items": [
+        {
+          "id": "bd-life-harbor-mooring-buoy-v2",
+          "nameKo": "버들 항구 물결 계류부표 (변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sibling individual variant B of `bd-life-harbor-mooring-buoy` (버들 항구 물결 계류부표): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-harbor-mooring-buoy`. Base ref: 3/4 harbor mooring buoy bobbing gently inside concentric teal-and-foam water ripples.",
+          "variantOf": "bd-life-harbor-mooring-buoy",
+          "variantScope": "site",
+          "basePng": "btl_b01/pieces/bd-life-harbor-mooring-buoy.png"
+        },
+        {
+          "id": "bd-life-harbor-mooring-buoy-v3",
+          "nameKo": "버들 항구 물결 계류부표 (변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sibling individual variant C of `bd-life-harbor-mooring-buoy` (버들 항구 물결 계류부표): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-harbor-mooring-buoy`. Base ref: 3/4 harbor mooring buoy bobbing gently inside concentric teal-and-foam water ripples.",
+          "variantOf": "bd-life-harbor-mooring-buoy",
+          "variantScope": "site",
+          "basePng": "btl_b01/pieces/bd-life-harbor-mooring-buoy.png"
+        },
+        {
+          "id": "bd-life-guild-banner-pole-v2",
+          "nameKo": "버들 왕도 길드 문장깃대 (변형 B)",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sibling individual variant B of `bd-life-guild-banner-pole` (버들 왕도 길드 문장깃대): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-guild-banner-pole`. Base ref: 3/4 brass-finial guild banner pole on carved stone plinth flying an embroidered swallowtail pennant.",
+          "variantOf": "bd-life-guild-banner-pole",
+          "variantScope": "site",
+          "basePng": "btl_b01/pieces/bd-life-guild-banner-pole.png"
+        },
+        {
+          "id": "bd-life-guild-banner-pole-v3",
+          "nameKo": "버들 왕도 길드 문장깃대 (변형 C)",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sibling individual variant C of `bd-life-guild-banner-pole` (버들 왕도 길드 문장깃대): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-guild-banner-pole`. Base ref: 3/4 brass-finial guild banner pole on carved stone plinth flying an embroidered swallowtail pennant.",
+          "variantOf": "bd-life-guild-banner-pole",
+          "variantScope": "site",
+          "basePng": "btl_b01/pieces/bd-life-guild-banner-pole.png"
+        },
+        {
+          "id": "bd-life-planter-flowerbox-v2",
+          "nameKo": "버들 석조 거리 꽃화단상자 (변형 B)",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Sibling individual variant B of `bd-life-planter-flowerbox` (버들 석조 거리 꽃화단상자): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-planter-flowerbox`. Base ref: 3/4 street planter flowerbox bursting with layered blossoms and a fluttering golden-cream butterfly.",
+          "variantOf": "bd-life-planter-flowerbox",
+          "variantScope": "site",
+          "basePng": "btl_b01/pieces/bd-life-planter-flowerbox.png"
+        },
+        {
+          "id": "bd-life-planter-flowerbox-v3",
+          "nameKo": "버들 석조 거리 꽃화단상자 (변형 C)",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Sibling individual variant C of `bd-life-planter-flowerbox` (버들 석조 거리 꽃화단상자): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-planter-flowerbox`. Base ref: 3/4 street planter flowerbox bursting with layered blossoms and a fluttering golden-cream butterfly.",
+          "variantOf": "bd-life-planter-flowerbox",
+          "variantScope": "site",
+          "basePng": "btl_b01/pieces/bd-life-planter-flowerbox.png"
+        },
+        {
+          "id": "bd-life-cargo-crate-cluster-v2",
+          "nameKo": "버들 상단 낙인 화물상자묶음 (변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sibling individual variant B of `bd-life-cargo-crate-cluster` (버들 상단 낙인 화물상자묶음): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-cargo-crate-cluster`. Base ref: 3/4 harbor merchant cargo cluster of iron-cornered wooden crates with wax guild brands, tied burlap sacks, and rope.",
+          "variantOf": "bd-life-cargo-crate-cluster",
+          "variantScope": "site",
+          "basePng": "btl_b01/pieces/bd-life-cargo-crate-cluster.png"
+        },
+        {
+          "id": "bd-life-cargo-crate-cluster-v3",
+          "nameKo": "버들 상단 낙인 화물상자묶음 (변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sibling individual variant C of `bd-life-cargo-crate-cluster` (버들 상단 낙인 화물상자묶음): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-cargo-crate-cluster`. Base ref: 3/4 harbor merchant cargo cluster of iron-cornered wooden crates with wax guild brands, tied burlap sacks, and rope.",
+          "variantOf": "bd-life-cargo-crate-cluster",
+          "variantScope": "site",
+          "basePng": "btl_b01/pieces/bd-life-cargo-crate-cluster.png"
+        }
+      ]
+    },
+    "btl_v03": {
+      "title": "버들항 생활소품 트리오 개체 변형 v2·v3 묶음 3 (8종)",
+      "items": [
+        {
+          "id": "bd-life-oak-barrel-trio-v2",
+          "nameKo": "버들 양조장 참나무 오크통묶음 (변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sibling individual variant B of `bd-life-oak-barrel-trio` (버들 양조장 참나무 오크통묶음): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-oak-barrel-trio`. Base ref: 3/4 tavern & brewery grouping of iron-hooped oak casks and wax-sealed glazed wine amphora.",
+          "variantOf": "bd-life-oak-barrel-trio",
+          "variantScope": "site",
+          "basePng": "btl_b01/pieces/bd-life-oak-barrel-trio.png"
+        },
+        {
+          "id": "bd-life-oak-barrel-trio-v3",
+          "nameKo": "버들 양조장 참나무 오크통묶음 (변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sibling individual variant C of `bd-life-oak-barrel-trio` (버들 양조장 참나무 오크통묶음): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-oak-barrel-trio`. Base ref: 3/4 tavern & brewery grouping of iron-hooped oak casks and wax-sealed glazed wine amphora.",
+          "variantOf": "bd-life-oak-barrel-trio",
+          "variantScope": "site",
+          "basePng": "btl_b01/pieces/bd-life-oak-barrel-trio.png"
+        },
+        {
+          "id": "bd-life-stall-market-produce-v2",
+          "nameKo": "버들 줄무늬차양 청과장터좌판 (변형 B)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sibling individual variant B of `bd-life-stall-market-produce` (버들 줄무늬차양 청과장터좌판): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-stall-market-produce`. Base ref: 3/4 open market produce & bakery counter under a striped sunshade with breezy scalloped valance fringe.",
+          "variantOf": "bd-life-stall-market-produce",
+          "variantScope": "site",
+          "basePng": "btl_b01/pieces/bd-life-stall-market-produce.png"
+        },
+        {
+          "id": "bd-life-stall-market-produce-v3",
+          "nameKo": "버들 줄무늬차양 청과장터좌판 (변형 C)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sibling individual variant C of `bd-life-stall-market-produce` (버들 줄무늬차양 청과장터좌판): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-stall-market-produce`. Base ref: 3/4 open market produce & bakery counter under a striped sunshade with breezy scalloped valance fringe.",
+          "variantOf": "bd-life-stall-market-produce",
+          "variantScope": "site",
+          "basePng": "btl_b01/pieces/bd-life-stall-market-produce.png"
+        },
+        {
+          "id": "bd-life-stall-harbor-fish-v2",
+          "nameKo": "버들 어시장 생선얼음좌판 (변형 B)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sibling individual variant B of `bd-life-stall-harbor-fish` (버들 어시장 생선얼음좌판): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-stall-harbor-fish`. Base ref: 3/4 harbor fishmonger counter with fresh catch on glinting crushed ice, salt barrel, and striped sunshade.",
+          "variantOf": "bd-life-stall-harbor-fish",
+          "variantScope": "site",
+          "basePng": "btl_b01/pieces/bd-life-stall-harbor-fish.png"
+        },
+        {
+          "id": "bd-life-stall-harbor-fish-v3",
+          "nameKo": "버들 어시장 생선얼음좌판 (변형 C)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sibling individual variant C of `bd-life-stall-harbor-fish` (버들 어시장 생선얼음좌판): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-stall-harbor-fish`. Base ref: 3/4 harbor fishmonger counter with fresh catch on glinting crushed ice, salt barrel, and striped sunshade.",
+          "variantOf": "bd-life-stall-harbor-fish",
+          "variantScope": "site",
+          "basePng": "btl_b01/pieces/bd-life-stall-harbor-fish.png"
+        },
+        {
+          "id": "bd-life-fence-garden-post-v2",
+          "nameKo": "버들 덩굴꽃 마을목책돌담 (변형 B)",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Sibling individual variant B of `bd-life-fence-garden-post` (버들 덩굴꽃 마을목책돌담): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-fence-garden-post`. Base ref: 3/4 flowering ivy-draped village timber rail & carved limestone boundary post.",
+          "variantOf": "bd-life-fence-garden-post",
+          "variantScope": "site",
+          "basePng": "btl_b01/pieces/bd-life-fence-garden-post.png"
+        },
+        {
+          "id": "bd-life-fence-garden-post-v3",
+          "nameKo": "버들 덩굴꽃 마을목책돌담 (변형 C)",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Sibling individual variant C of `bd-life-fence-garden-post` (버들 덩굴꽃 마을목책돌담): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-fence-garden-post`. Base ref: 3/4 flowering ivy-draped village timber rail & carved limestone boundary post.",
+          "variantOf": "bd-life-fence-garden-post",
+          "variantScope": "site",
+          "basePng": "btl_b01/pieces/bd-life-fence-garden-post.png"
+        }
+      ]
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "kitId": "farm-valley-bgen-v1",
-  "title": "목장·농장(farm-valley) 조립형 중·대형(L) 6종 건축 키트 v1",
-  "summary": "갬브럴 외양간·원통 사일로·통나무 베란다·왕립 유리온실·추수 장터·풍차 양조장·승마 마구간 6종 다중 시공 랜드마크",
+  "title": "목장·농장(farm-valley) 조립형 중·대형(M·L) 12종 건축 키트 v1",
+  "summary": "갬브럴 외양간·통나무 베란다·유리온실·추수 장터·풍차 양조장·승마 마구간 + 전원 마을 상점·빵집·대장간·유가공방·사과주 여관·진료소 12종",
   "model": "gemini-4-carbon (thought_level: medium)",
   "license": "CC0",
   "palette": "../../../harness/building-gen/palettes/farm-valley.json",
@@ -277,6 +277,206 @@
       "file": "fm_terrace_winery_2w.png",
       "role": "wall_fence",
       "w": 2,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "fm_roof_sage_l",
+      "name": "fm_roof_sage_l",
+      "file": "fm_roof_sage_l.png",
+      "role": "roof_left",
+      "w": 2,
+      "h": 2,
+      "projection": "hip_34",
+      "minSideEavePx": 20
+    },
+    {
+      "id": "fm_roof_sage_r",
+      "name": "fm_roof_sage_r",
+      "file": "fm_roof_sage_r.png",
+      "role": "roof_right",
+      "w": 2,
+      "h": 2,
+      "projection": "hip_34",
+      "minSideEavePx": 20
+    },
+    {
+      "id": "fm_roof_sage_mA",
+      "name": "fm_roof_sage_mA",
+      "file": "fm_roof_sage_mA.png",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "fm_roof_sage_mB",
+      "name": "fm_roof_sage_mB",
+      "file": "fm_roof_sage_mB.png",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "fm_wall_cream_l",
+      "name": "fm_wall_cream_l",
+      "file": "fm_wall_cream_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "fm_wall_cream_mA",
+      "name": "fm_wall_cream_mA",
+      "file": "fm_wall_cream_mA.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "fm_wall_cream_mB",
+      "name": "fm_wall_cream_mB",
+      "file": "fm_wall_cream_mB.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "fm_wall_cream_r",
+      "name": "fm_wall_cream_r",
+      "file": "fm_wall_cream_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "fm_gable_cottage_3w_val",
+      "name": "fm_gable_cottage_3w_val",
+      "file": "fm_gable_cottage_3w_val.png",
+      "role": "gable_valley",
+      "w": 3,
+      "h": 2
+    },
+    {
+      "id": "fm_gable_cottage_3w_front",
+      "name": "fm_gable_cottage_3w_front",
+      "file": "fm_gable_cottage_3w_front.png",
+      "role": "gable_front",
+      "w": 3,
+      "h": 2
+    },
+    {
+      "id": "fm_gable_bakery_4w",
+      "name": "fm_gable_bakery_4w",
+      "file": "fm_gable_bakery_4w.png",
+      "role": "gable_front",
+      "w": 4,
+      "h": 2
+    },
+    {
+      "id": "fm_portal_seed_store_4w",
+      "name": "fm_portal_seed_store_4w",
+      "file": "fm_portal_seed_store_4w.png",
+      "role": "portal",
+      "w": 4,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "fm_canopy_seed_annex_3w",
+      "name": "fm_canopy_seed_annex_3w",
+      "file": "fm_canopy_seed_annex_3w.png",
+      "role": "arcade_bay",
+      "w": 3,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "fm_portal_bakery_cafe_4w",
+      "name": "fm_portal_bakery_cafe_4w",
+      "file": "fm_portal_bakery_cafe_4w.png",
+      "role": "portal",
+      "w": 4,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "fm_chimney_forge_2w",
+      "name": "fm_chimney_forge_2w",
+      "file": "fm_chimney_forge_2w.png",
+      "role": "chimney_topdown",
+      "w": 2,
+      "h": 2
+    },
+    {
+      "id": "fm_portal_farrier_4w",
+      "name": "fm_portal_farrier_4w",
+      "file": "fm_portal_farrier_4w.png",
+      "role": "portal",
+      "w": 4,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "fm_arcade_forge_4w",
+      "name": "fm_arcade_forge_4w",
+      "file": "fm_arcade_forge_4w.png",
+      "role": "arcade_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "fm_portal_creamery_4w",
+      "name": "fm_portal_creamery_4w",
+      "file": "fm_portal_creamery_4w.png",
+      "role": "portal",
+      "w": 4,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "fm_canopy_dairy_3w",
+      "name": "fm_canopy_dairy_3w",
+      "file": "fm_canopy_dairy_3w.png",
+      "role": "arcade_bay",
+      "w": 3,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "fm_portal_cider_inn_4w",
+      "name": "fm_portal_cider_inn_4w",
+      "file": "fm_portal_cider_inn_4w.png",
+      "role": "portal",
+      "w": 4,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "fm_vet_dovecote_top_3w",
+      "name": "fm_vet_dovecote_top_3w",
+      "file": "fm_vet_dovecote_top_3w.png",
+      "role": "tower_top",
+      "w": 3,
+      "h": 3,
+      "projection": "pavilion_34",
+      "minSideEavePx": 10
+    },
+    {
+      "id": "fm_vet_tower_base_3w",
+      "name": "fm_vet_tower_base_3w",
+      "file": "fm_vet_tower_base_3w.png",
+      "role": "tower_base",
+      "w": 3,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "fm_portal_vet_clinic_4w",
+      "name": "fm_portal_vet_clinic_4w",
+      "file": "fm_portal_vet_clinic_4w.png",
+      "role": "portal",
+      "w": 4,
       "h": 2,
       "grounded": true
     }
@@ -1217,6 +1417,655 @@
           "part": "fm_portal_ranch_4w",
           "x": 5,
           "y": 7
+        }
+      ]
+    },
+    {
+      "id": "fm-bgen-seed-general-store",
+      "name": "종자·농기구 잡화점",
+      "topology": "canopy_annex",
+      "tier": "medium",
+      "w": 8,
+      "h": 7,
+      "door": {
+        "dx": 1,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 1,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "종자 잡화점",
+        "en": "SEED STORE",
+        "ja": "種苗雑貨店",
+        "zh": "种子杂货店"
+      },
+      "description": "세이지그린 기와 크림 하견판 본채 옆으로 씨앗 포대·물뿌리개·농기구 진열 캐노피 별채가 이어진 전원 마을 잡화점.",
+      "tags": [
+        "farm",
+        "seed",
+        "general-store",
+        "shop",
+        "village"
+      ],
+      "stamps": [
+        {
+          "part": "fm_chimney_brick",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "fm_roof_sage_l",
+          "mids": [
+            "fm_roof_sage_mB"
+          ],
+          "right": "fm_roof_sage_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "fm_wall_cream_l",
+          "mids": [
+            "fm_wall_cream_mA",
+            "fm_wall_cream_mB"
+          ],
+          "right": "fm_wall_cream_r"
+        },
+        {
+          "part": "fm_wall_cream_r",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "fm_plinth_cobble_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "fm_portal_seed_store_4w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "fm_canopy_seed_annex_3w",
+          "x": 5,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "fm-bgen-country-bakery-cafe",
+      "name": "화덕 시골 빵집·카페",
+      "topology": "cruciform_portico",
+      "tier": "medium",
+      "w": 8,
+      "h": 7,
+      "door": {
+        "dx": 3,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "화덕 시골빵집",
+        "en": "BAKERY CAFE",
+        "ja": "石窯パンカフェ",
+        "zh": "柴窑乡村面包房"
+      },
+      "description": "쌍둥이 벽돌 화덕 굴뚝과 황금 밀이삭 문장 중앙 돌출 박공 포티코, 테라코타 줄무늬 차양 쇼윈도를 갖춘 시골 베이커리 카페.",
+      "tags": [
+        "farm",
+        "bakery",
+        "cafe",
+        "bread",
+        "village"
+      ],
+      "passableCells": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "stamps": [
+        {
+          "part": "fm_chimney_brick",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "fm_chimney_brick",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "fm_roof_sage_l",
+          "mids": [
+            "fm_roof_sage_mA",
+            "fm_roof_sage_mB"
+          ],
+          "right": "fm_roof_sage_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "fm_wall_cream_l",
+          "mids": [
+            "fm_wall_cream_mA",
+            "fm_wall_cream_mB"
+          ],
+          "right": "fm_wall_cream_r"
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "fm_plinth_cobble_m",
+          "mids": [
+            "fm_plinth_cobble_m"
+          ],
+          "right": "fm_plinth_cobble_m"
+        },
+        {
+          "macro": "gable_wing",
+          "x": 2,
+          "y": 1,
+          "valley": "fm_gable_valley_4w",
+          "slopeRows": 0,
+          "front": "fm_gable_bakery_4w"
+        },
+        {
+          "part": "fm_portal_bakery_cafe_4w",
+          "x": 2,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "fm-bgen-blacksmith-farrier-shop",
+      "name": "편자·농기구 대장간",
+      "topology": "arcade_hall",
+      "tier": "medium",
+      "w": 9,
+      "h": 7,
+      "door": {
+        "dx": 1,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 1,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "편자 대장간",
+        "en": "FARRIER FORGE",
+        "ja": "蹄鉄鍛冶屋",
+        "zh": "蹄铁铁匠铺"
+      },
+      "description": "강돌 대형 화로 굴뚝과 통나무 공방 옆으로 붉게 달궈진 석탄 화덕과 강철 모루가 보이는 개방형 단조 아케이드가 열린 시골 대장간.",
+      "tags": [
+        "farm",
+        "blacksmith",
+        "farrier",
+        "forge",
+        "arcade"
+      ],
+      "stamps": [
+        {
+          "part": "fm_chimney_forge_2w",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "fm_roof_gambrel_l",
+          "mids": [
+            "fm_roof_gambrel_mA",
+            "fm_roof_gambrel_mB"
+          ],
+          "right": "fm_roof_gambrel_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 2,
+          "w": 4,
+          "left": "fm_roof_sage_l",
+          "mids": [],
+          "right": "fm_roof_sage_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "fm_wall_log_post",
+          "mids": [
+            "fm_wall_log_mA",
+            "fm_wall_barn_mB"
+          ],
+          "right": "fm_wall_log_post"
+        },
+        {
+          "part": "fm_plinth_cobble_m",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "fm_plinth_cobble_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "fm_portal_farrier_4w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "fm_arcade_forge_4w",
+          "x": 5,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "fm-bgen-dairy-cheese-creamery",
+      "name": "목장 우유·치즈 유가공방",
+      "topology": "canopy_annex",
+      "tier": "medium",
+      "w": 9,
+      "h": 7,
+      "door": {
+        "dx": 2,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 2,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "치즈 유가공방",
+        "en": "CREAMERY",
+        "ja": "チーズ乳業房",
+        "zh": "牧场乳酪坊"
+      },
+      "description": "청백 체크 차양과 숙성 치즈휠 쇼윈도를 갖춘 유가공 본관 우측에 스테인리스 우유통 적재 캐노피가 달린 목장 유가공방.",
+      "tags": [
+        "farm",
+        "dairy",
+        "cheese",
+        "creamery",
+        "shop"
+      ],
+      "stamps": [
+        {
+          "part": "fm_chimney_brick",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "fm_roof_sage_l",
+          "mids": [
+            "fm_roof_sage_mA",
+            "fm_roof_sage_mB"
+          ],
+          "right": "fm_roof_sage_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "fm_wall_cream_l",
+          "mids": [
+            "fm_wall_cream_mA",
+            "fm_wall_cream_mB"
+          ],
+          "right": "fm_wall_cream_r"
+        },
+        {
+          "part": "fm_wall_cream_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "fm_wall_cream_r",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "fm_plinth_cobble_m",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "fm_plinth_cobble_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "fm_portal_creamery_4w",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "fm_canopy_dairy_3w",
+          "x": 6,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "fm-bgen-cider-tavern-inn",
+      "name": "사과주 시골 여관 주점",
+      "topology": "courtyard_u",
+      "tier": "large",
+      "w": 10,
+      "h": 8,
+      "door": {
+        "dx": 4,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "사과주 여관",
+        "en": "CIDER TAVERN",
+        "ja": "林檎酒の宿屋",
+        "zh": "苹果酒乡村旅馆"
+      },
+      "description": "참나무 사과주 오크통 현판이 걸린 통나무 본관과 좌우 ㄷ자 객실 박공 익랑이 아늑한 앞마당 중정을 감싸는 시골 여관 주점.",
+      "tags": [
+        "farm",
+        "tavern",
+        "inn",
+        "cider",
+        "courtyard"
+      ],
+      "passableCells": [
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "stamps": [
+        {
+          "part": "fm_chimney_brick",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "fm_chimney_brick",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "fm_roof_gambrel_l",
+          "mids": [
+            "fm_roof_gambrel_mA",
+            "fm_roof_gambrel_mB"
+          ],
+          "right": "fm_roof_gambrel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "fm_wall_log_post",
+          "mids": [
+            "fm_wall_log_mA",
+            "fm_wall_barn_mA"
+          ],
+          "right": "fm_wall_log_post"
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "fm_plinth_cobble_m",
+          "mids": [
+            "fm_plinth_cobble_m"
+          ],
+          "right": "fm_plinth_cobble_m"
+        },
+        {
+          "part": "fm_portal_cider_inn_4w",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "fm_gable_cottage_3w_val",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "fm_gable_cottage_3w_front",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "fm_wall_log_post",
+          "mids": [
+            "fm_wall_log_mA"
+          ],
+          "right": "fm_wall_log_post"
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "left": "fm_plinth_cobble_m",
+          "mids": [
+            "fm_plinth_cobble_m"
+          ],
+          "right": "fm_plinth_cobble_m"
+        },
+        {
+          "part": "fm_gable_cottage_3w_val",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "fm_gable_cottage_3w_front",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 3,
+          "left": "fm_wall_log_post",
+          "mids": [
+            "fm_wall_log_mA"
+          ],
+          "right": "fm_wall_log_post"
+        },
+        {
+          "macro": "band_span",
+          "x": 7,
+          "y": 7,
+          "w": 3,
+          "left": "fm_plinth_cobble_m",
+          "mids": [
+            "fm_plinth_cobble_m"
+          ],
+          "right": "fm_plinth_cobble_m"
+        }
+      ]
+    },
+    {
+      "id": "fm-bgen-vet-herb-clinic",
+      "name": "시골 가축·약초 진료소",
+      "topology": "asymmetric_tower_l",
+      "tier": "medium",
+      "w": 9,
+      "h": 7,
+      "door": {
+        "dx": 2,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 2,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "가축·약초진료소",
+        "en": "VET CLINIC",
+        "ja": "家畜薬草診療所",
+        "zh": "乡村兽医药草诊所"
+      },
+      "description": "약초 건조 다락과 비둘기장이 결합된 3층 팔각 정자탑이 우측에 솟고 초록 약초 십자 현판 진료 본채가 이어진 시골 가축·약초 진료소.",
+      "tags": [
+        "farm",
+        "clinic",
+        "vet",
+        "herbal",
+        "village"
+      ],
+      "stamps": [
+        {
+          "part": "fm_chimney_brick",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "fm_roof_sage_l",
+          "mids": [
+            "fm_roof_sage_mA",
+            "fm_roof_sage_mB"
+          ],
+          "right": "fm_roof_sage_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "fm_wall_cream_l",
+          "mids": [
+            "fm_wall_cream_mA",
+            "fm_wall_cream_mB"
+          ],
+          "right": "fm_wall_cream_mA"
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "fm_plinth_cobble_m",
+          "mids": [
+            "fm_plinth_cobble_m"
+          ],
+          "right": "fm_plinth_cobble_m"
+        },
+        {
+          "part": "fm_portal_vet_clinic_4w",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "fm_vet_tower_base_3w",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "fm_vet_tower_base_3w",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "fm_vet_dovecote_top_3w",
+          "x": 6,
+          "y": 0
         }
       ]
     }

@@ -1771,6 +1771,561 @@ def build_diagon_skybridge_terrace_parts(pal: LoadedPalette) -> list[tuple[dict[
 
 
 # ===========================================================================
+# 4b. Hogsmeade & Diagon Magical Village Everyday Parts (23 Parts)
+# ===========================================================================
+
+
+def build_hogsmeade_village_parts(pal: LoadedPalette) -> list[tuple[dict[str, Any], Image.Image]]:
+    out: list[tuple[dict[str, Any], Image.Image]] = []
+
+    def _mint_shingle_px(cv: Canvas, x: int, y: int, tone: int, seed: int) -> RGB:
+        row = y // 4
+        cy = y % 4
+        sx = (x + (row % 2) * 2) % 4
+        hv = _h2((x + (row % 2) * 2) // 4, row, seed)
+        if tone > 0:
+            return cv.c("teal", 2) if (cy == 3 or sx == 3) else cv.c("teal", 5 if cy == 0 else 4)
+        if tone < 0:
+            return cv.c("teal", 1) if (cy == 3 or sx == 3) else cv.c("teal", 2 if cy == 0 else 1)
+        if cy == 3 or sx == 3:
+            return cv.c("teal", 2)
+        return cv.c("green", 5) if (cy == 0 and hv % 7 == 0) else cv.c("teal", 4 if cy == 0 else 3)
+
+    def _thatch_shingle_px(cv: Canvas, x: int, y: int, tone: int, seed: int) -> RGB:
+        hv = _h2(x // 2, y // 3, seed)
+        reed = (x + y * 2) % 5 == 0
+        if tone > 0:
+            return cv.c("cedar", 4) if reed else cv.c("straw", 5 if hv % 3 != 0 else 4)
+        if tone < 0:
+            return cv.c("wood", 2) if reed else cv.c("straw", 2 if hv % 3 != 0 else 1)
+        if reed or y % 6 == 5:
+            return cv.c("cedar", 3)
+        return cv.c("straw", 4 if hv % 3 != 0 else 3)
+
+    # 1-4: Honeydukes Mint-Verdigris Cottage 3/4 Hip Roof (`2x2` ends `hip_34`, `1x2` mids)
+    for side in ("l", "r"):
+        cv = Canvas(2, 2, pal)
+        is_l = side == "l"
+        for y in range(2, 28):
+            outer = int(round((1.0 - (y - 2) / 8.0) * 18)) if y < 10 else 0
+            rib = int(round(20 * (1.0 - (y - 2) / 25.0) + 2))
+            if is_l:
+                for x in range(outer, 32):
+                    if y <= 4 and x >= rib:
+                        col = cv.c("cream", 6 if y == 2 else 5)
+                    elif x in (rib - 1, rib):
+                        col = cv.c("cream", 6 if x == rib - 1 else 4)
+                    elif x < rib - 1:
+                        col = cv.c("teal", 2) if x == outer else _mint_shingle_px(cv, x, y - 2, 1, 301)
+                    else:
+                        col = _mint_shingle_px(cv, x, y - 2, 0, 301)
+                    cv.px(x, y, col)
+            else:
+                x_end = 31 - outer
+                rib_r = 31 - rib
+                for x in range(0, x_end + 1):
+                    if y <= 4 and x <= rib_r:
+                        col = cv.c("cream", 6 if y == 2 else 4)
+                    elif x in (rib_r, rib_r + 1):
+                        col = cv.c("cream", 5 if x == rib_r else 3)
+                    elif x > rib_r + 1:
+                        col = cv.c("teal", 1) if x == x_end else _mint_shingle_px(cv, x, y - 2, -1, 301)
+                    else:
+                        col = _mint_shingle_px(cv, x, y - 2, 0, 301)
+                    cv.px(x, y, col)
+        cv.hline(0, 31, 28, cv.c("cream", 6))
+        cv.hline(0, 31, 29, cv.c("pink", 4))
+        cv.hline(0, 31, 30, cv.c("cream", 5))
+        cv.hline(0, 31, 31, cv.c("wood", 3))
+        out.append((
+            {
+                "id": f"wz_roof_mint_{side}",
+                "name": f"마법과자점 박하색 비늘지붕 {'좌' if is_l else '우'}측",
+                "role": "roof_left" if is_l else "roof_right",
+                "w": 2,
+                "h": 2,
+                "projection": "hip_34",
+                "minSideEavePx": 20,
+            },
+            cv.to_image(),
+        ))
+
+    for var in ("A", "B"):
+        cv = Canvas(1, 2, pal)
+        cv.hline(0, 15, 2, cv.c("cream", 6))
+        cv.hline(0, 15, 3, cv.c("pink", 4))
+        for y in range(4, 28):
+            for x in range(16):
+                cv.px(x, y, _mint_shingle_px(cv, x, y - 2, 0, 301 if var == "A" else 313))
+        if var == "B":
+            for x in range(4, 12):
+                ty = 10 + int(abs(x - 7.5) * 0.9)
+                cv.px(x, ty, cv.c("pink", 5 if x % 2 == 0 else 3))
+            cv.rect(5, 14, 10, 22, cv.c("cream", 6))
+            cv.rect(6, 15, 9, 20, cv.c("yellow", 5))
+        cv.hline(0, 15, 28, cv.c("cream", 6))
+        cv.hline(0, 15, 29, cv.c("pink", 4))
+        cv.hline(0, 15, 30, cv.c("cream", 5))
+        cv.hline(0, 15, 31, cv.c("wood", 3))
+        out.append((
+            {"id": f"wz_roof_mint_m{var}", "name": f"마법과자점 박하색 비늘지붕 중앙 {var}", "role": "roof_mid", "w": 1, "h": 2},
+            cv.to_image(),
+        ))
+
+    # 5-7: Peppermint Sweetshop Gable (`4x2` valley + front) & Storefront Portal (`4x2`)
+    def _mint_gable_px(cv: Canvas, x: int, y: int) -> RGB:
+        ym = y % 8
+        if x in (0, 63):
+            return cv.c("teal", 1)
+        if x in (31, 32):
+            return cv.c("cream", 6 if x == 31 else 4)
+        d = (ym - int(round(abs(x - 31.5) * 0.72))) % 4
+        if x < 31:
+            return cv.c("teal", 3 if d == 0 else (5 if d == 1 else 4))
+        return cv.c("teal", 1 if d == 0 else (3 if d == 1 else 2))
+
+    cv_mv = Canvas(4, 2, pal)
+    for x in range(64):
+        e = int(round((abs(x + 0.5 - 32.0) / 32.0) * 28))
+        for y in range(e, 32):
+            cv_mv.px(x, y, _mint_gable_px(cv_mv, x, y))
+    out.append((
+        {"id": "wz_gable_mint_valley_4w", "name": "마법과자점 박하지붕 박공 골(^) 4w", "role": "gable_valley", "w": 4, "h": 2},
+        cv_mv.to_image(),
+    ))
+
+    cv_mf = Canvas(4, 2, pal)
+    for x in range(64):
+        ef = 2 + int(round((abs(x + 0.5 - 32.0) / 32.0) * 22))
+        for y in range(0, min(32, ef)):
+            cv_mf.px(x, y, _mint_gable_px(cv_mf, x, y))
+        if ef < 32:
+            cv_mf.px(x, ef, cv_mf.c("pink", 5 if x % 4 < 2 else 3))
+        if ef + 1 < 32:
+            cv_mf.px(x, ef + 1, cv_mf.c("cream", 6))
+        for y in range(ef + 2, 32):
+            cv_mf.px(x, y, cv_mf.c("teal", 4) if y >= 29 else cv_mf.c("cream", 6 if (x + y) % 5 != 0 else 5))
+    # Swirled Peppermint Lollipop Roundel (`cx=31.5, cy=19.0, r=5.5`)
+    for y in range(13, 26):
+        for x in range(25, 39):
+            d = math.hypot(x - 31.5, y - 19.0)
+            if 4.3 <= d <= 5.6:
+                cv_mf.px(x, y, cv_mf.c("teal", 4))
+            elif d < 4.3:
+                cv_mf.px(x, y, cv_mf.c("pink", 4) if ((x - 31) * (y - 19) >= 0) else cv_mf.c("white", 6))
+    out.append((
+        {"id": "wz_gable_mint_front_4w", "name": "마법과자점 페퍼민트 롤리팝 박공 4w", "role": "gable_front", "w": 4, "h": 2},
+        cv_mf.to_image(),
+    ))
+
+    cv_swp = Canvas(4, 2, pal)
+    for y in range(28):
+        for x in range(64):
+            cv_swp.px(x, y, cv_swp.c("cream", 6 if (x + y) % 4 != 0 else 5))
+    for y in range(2, 9):
+        for x in range(2, 62):
+            st = ((x // 4) % 2 == 0)
+            cv_swp.px(x, y, cv_swp.c("pink", 4 if y < 6 else 3) if st else cv_swp.c("teal", 5 if y < 6 else 4))
+    cv_swp.rect(22, 0, 41, 4, cv_swp.c("teal", 3))
+    cv_swp.rect(24, 1, 39, 3, cv_swp.c("pink", 4))
+    for wx0 in (4, 44):
+        cv_swp.rect(wx0, 10, wx0 + 15, 23, cv_swp.c("teal", 4))
+        cv_swp.rect(wx0 + 1, 11, wx0 + 14, 22, cv_swp.c("glass", 4))
+        cv_swp.rect(wx0 + 2, 16, wx0 + 5, 21, cv_swp.c("pink", 4))
+        cv_swp.rect(wx0 + 7, 15, wx0 + 9, 21, cv_swp.c("yellow", 5))
+        cv_swp.rect(wx0 + 11, 17, wx0 + 13, 21, cv_swp.c("green", 5))
+    cv_swp.rect(21, 9, 42, 27, cv_swp.c("cream", 6))
+    for y in range(10, 28):
+        for x in range(23, 41):
+            if x in (31, 32):
+                cv_swp.px(x, y, cv_swp.c("wood", 3))
+            elif 11 <= y <= 17 and x not in (23, 30, 33, 40):
+                cv_swp.px(x, y, cv_swp.c("yellow", 5))
+            else:
+                cv_swp.px(x, y, cv_swp.c("teal", 4 if x < 32 else 3))
+    paint_dark_granite_plinth(cv_swp, 0, 63, 31, mossy=False)
+    out.append((
+        {"id": "wz_portal_sweetshop_4w", "name": "마법과자점 캔디 쇼윈도 출입문 4w", "role": "portal", "w": 4, "h": 2, "grounded": True},
+        cv_swp.to_image(),
+    ))
+
+    # 8-10: Wandmaker's Pavilion Turret (`3x3` top + `3x2` base) & Ollivander Atelier Portal (`4x2`)
+    cv_wt = Canvas(3, 3, pal)
+    cv_wt.vline(23, 0, 3, cv_wt.c("yellow", 5))
+    cv_wt.px(22, 1, cv_wt.c("yellow", 4))
+    cv_wt.px(25, 1, cv_wt.c("orange", 4))
+    for y in range(4, 27):
+        inset = max(0, (11 - y) * 2) if y < 11 else 0
+        xl, xr = 2 + inset, 45 - inset
+        for x in range(xl, xr + 1):
+            if y <= 6:
+                col = cv_wt.c("rooftile", 5 if x < 24 else 3)
+            elif y >= 25:
+                col = cv_wt.c("cedar", 5 if y == 25 else 3)
+            elif x in (xl, xl + 1):
+                col = cv_wt.c("rooftile", 5)
+            elif x in (xr - 1, xr):
+                col = cv_wt.c("rooftile", 1)
+            else:
+                col = cv_wt.c("rooftile", 4 if ((x + y) % 4 != 0 and x < 24) else (3 if x < 32 else 2))
+            cv_wt.px(x, y, col)
+    for y in range(27, 48):
+        for x in range(7, 41):
+            if x in (7, 8, 23, 24, 39, 40) or y in (27, 28, 46, 47):
+                cv_wt.px(x, y, cv_wt.c("wood", 4 if x < 24 else 3))
+            else:
+                cv_wt.px(x, y, cv_wt.c("cream", 5 if (x + y) % 4 != 0 else 4))
+    for wx0 in (12, 28):
+        cv_wt.rect(wx0, 32, wx0 + 7, 42, cv_wt.c("navy", 2))
+        cv_wt.rect(wx0 + 2, 37, wx0 + 5, 41, cv_wt.c("yellow", 4))
+    out.append((
+        {
+            "id": "wz_tower_wandmaker_top_3w",
+            "name": "지팡이공방 황금지팡이 풍향계 반목조 첨탑 3w",
+            "role": "tower_top",
+            "w": 3,
+            "h": 3,
+            "projection": "pavilion_34",
+            "minSideEavePx": 10,
+        },
+        cv_wt.to_image(),
+    ))
+
+    cv_wb = Canvas(3, 2, pal)
+    for y in range(0, 28):
+        for x in range(7, 41):
+            cv_wb.px(x, y, castle_ashlar_px(cv_wb, x, y, mossy=(y >= 18), seed=331))
+    cv_wb.rect(19, 6, 28, 19, cv_wb.c("darkwood", 2))
+    cv_wb.rect(20, 7, 27, 18, cv_wb.c("navy", 3))
+    cv_wb.rect(22, 13, 25, 17, cv_wb.c("yellow", 5))
+    paint_dark_granite_plinth(cv_wb, 5, 42, 31, mossy=True)
+    out.append((
+        {"id": "wz_tower_wandmaker_base_3w", "name": "지팡이공방 석조 첨탑 기단 3w", "role": "tower_base", "w": 3, "h": 2, "grounded": True},
+        cv_wb.to_image(),
+    ))
+
+    cv_wp = Canvas(4, 2, pal)
+    for y in range(28):
+        for x in range(64):
+            cv_wp.px(x, y, cv_wp.c("darkwood", 3 if (x + y) % 5 != 0 else 2))
+    cv_wp.hline(0, 63, 0, cv_wp.c("cedar", 5))
+    cv_wp.rect(20, 1, 43, 6, cv_wp.c("wood", 4))
+    cv_wp.rect(22, 2, 41, 5, cv_wp.c("navy", 2))
+    cv_wp.hline(25, 38, 3, cv_wp.c("yellow", 5))  # golden wand emblem
+    for wx0 in (3, 45):
+        cv_wp.rect(wx0, 8, wx0 + 15, 24, cv_wp.c("cedar", 4))
+        cv_wp.rect(wx0 + 1, 9, wx0 + 14, 23, cv_wp.c("navy", 2))
+        cv_wp.vline(wx0 + 7, 9, 23, cv_wp.c("cedar", 4))
+        cv_wp.hline(wx0 + 1, wx0 + 14, 16, cv_wp.c("cedar", 4))
+        cv_wp.rect(wx0 + 2, 18, wx0 + 6, 22, cv_wp.c("red", 3))
+        cv_wp.hline(wx0 + 8, wx0 + 13, 20, cv_wp.c("yellow", 5))
+    cv_wp.rect(21, 8, 42, 27, cv_wp.c("cedar", 5))
+    for y in range(9, 28):
+        for x in range(23, 41):
+            if x in (31, 32):
+                cv_wp.px(x, y, cv_wp.c("yellow", 4) if y == 19 else cv_wp.c("darkwood", 1))
+            elif 11 <= y <= 16 and x not in (23, 30, 33, 40):
+                cv_wp.px(x, y, cv_wp.c("yellow", 4))
+            else:
+                cv_wp.px(x, y, cv_wp.c("wood", 4 if x < 32 else 3))
+    paint_dark_granite_plinth(cv_wp, 0, 63, 31, mossy=False)
+    out.append((
+        {"id": "wz_portal_wandmaker_4w", "name": "지팡이 장인 보우윈도 목공 상점문 4w", "role": "portal", "w": 4, "h": 2, "grounded": True},
+        cv_wp.to_image(),
+    ))
+
+    # 11-12: Butterbeer Hearth Pub Portal (`4x2`) & Cask Canopy Annex (`3x3`)
+    cv_bbp = Canvas(4, 2, pal)
+    for y in range(28):
+        for x in range(64):
+            cv_bbp.px(x, y, castle_ashlar_px(cv_bbp, x, y, mossy=True, seed=347))
+    cv_bbp.rect(20, 1, 43, 6, cv_bbp.c("darkwood", 2))
+    cv_bbp.rect(22, 2, 41, 5, cv_bbp.c("cedar", 5))
+    cv_bbp.rect(30, 2, 33, 4, cv_bbp.c("yellow", 5))
+    cv_bbp.hline(30, 33, 2, cv_bbp.c("white", 6))  # foaming butterbeer mug crest
+    for wx0 in (4, 46):
+        cv_bbp.rect(wx0, 9, wx0 + 13, 22, cv_bbp.c("wood", 4))
+        cv_bbp.rect(wx0 + 1, 10, wx0 + 12, 21, cv_bbp.c("orange", 4))
+        cv_bbp.rect(wx0 + 3, 14, wx0 + 9, 20, cv_bbp.c("yellow", 5))
+    cv_bbp.rect(20, 8, 43, 27, cv_bbp.c("cedar", 5))
+    for y in range(9, 28):
+        for x in range(22, 42):
+            if x in (31, 32):
+                cv_bbp.px(x, y, cv_bbp.c("darkwood", 1))
+            elif 11 <= y <= 16 and x not in (22, 30, 33, 41):
+                cv_bbp.px(x, y, cv_bbp.c("yellow", 5))
+            else:
+                cv_bbp.px(x, y, cv_bbp.c("wood", 4 if x < 32 else 3))
+    paint_dark_granite_plinth(cv_bbp, 0, 63, 31, mossy=True)
+    out.append((
+        {"id": "wz_portal_butterbeer_4w", "name": "버터맥주 벽난로 주점 정문 4w", "role": "portal", "w": 4, "h": 2, "grounded": True},
+        cv_bbp.to_image(),
+    ))
+
+    cv_bbc = Canvas(3, 3, pal)
+    for y in range(4, 18):
+        for x in range(48):
+            cv_bbc.px(x, y, slate_shingle_px(cv_bbc, x, y - 4, tone=0, seed=353))
+    cv_bbc.hline(0, 47, 18, cv_bbc.c("cedar", 5))
+    cv_bbc.hline(0, 47, 19, cv_bbc.c("wood", 3))
+    cv_bbc.rect(0, 20, 47, 43, cv_bbc.c("darkwood", 1))
+    for px0 in (1, 22, 43):
+        cv_bbc.rect(px0, 20, px0 + 3, 43, cv_bbc.c("wood", 4))
+    # Hanging golden hearth lanterns & stacked oak butterbeer barrels
+    for lx0 in (11, 33):
+        cv_bbc.rect(lx0, 23, lx0 + 2, 26, cv_bbc.c("yellow", 5))
+    for bx0 in (6, 14, 27, 35):
+        cv_bbc.rect(bx0, 33, bx0 + 6, 42, cv_bbc.c("cedar", 4))
+        cv_bbc.hline(bx0, bx0 + 6, 36, cv_bbc.c("steel", 3))
+        cv_bbc.hline(bx0, bx0 + 6, 40, cv_bbc.c("steel", 3))
+    paint_dark_granite_plinth(cv_bbc, 0, 47, 47, mossy=True)
+    out.append((
+        {"id": "wz_canopy_butterbeer_3w", "name": "버터맥주 오크통 야외 캐노피 별채 3w", "role": "arcade_bay", "w": 3, "h": 3, "grounded": True},
+        cv_bbc.to_image(),
+    ))
+
+    # 13-14: Grimoire & Scroll Bookshop Arcade (`3x2`) & Portal (`3x2`)
+    cv_gsa = Canvas(3, 2, pal)
+    cv_gsa.hline(0, 47, 0, cv_gsa.c("cedar", 5))
+    cv_gsa.rect(0, 1, 47, 3, cv_gsa.c("wood", 4))
+    cv_gsa.rect(0, 4, 47, 27, cv_gsa.c("darkwood", 2))
+    for bx0 in (5, 26):
+        cv_gsa.rect(bx0, 6, bx0 + 16, 22, cv_gsa.c("cedar", 4))
+        cv_gsa.rect(bx0 + 1, 7, bx0 + 15, 21, cv_gsa.c("teal", 2))
+        cv_gsa.vline(bx0 + 8, 7, 21, cv_gsa.c("cedar", 4))
+        # Stacked spellbooks & golden parchment scroll rolls
+        cv_gsa.rect(bx0 + 2, 15, bx0 + 6, 20, cv_gsa.c("red", 3))
+        cv_gsa.rect(bx0 + 10, 14, bx0 + 14, 20, cv_gsa.c("cream", 5))
+        cv_gsa.px(bx0 + 12, 12, cv_gsa.c("yellow", 5))
+    for px0 in (0, 22, 44):
+        cv_gsa.rect(px0, 4, min(47, px0 + 3), 27, cv_gsa.c("wood", 4))
+    paint_dark_granite_plinth(cv_gsa, 0, 47, 31, mossy=False)
+    out.append((
+        {"id": "wz_arcade_scroll_3w", "name": "고서적·양피지 쇼윈도 기둥 아케이드 3w", "role": "arcade_bay", "w": 3, "h": 2, "grounded": True},
+        cv_gsa.to_image(),
+    ))
+
+    cv_gsp = Canvas(3, 2, pal)
+    for y in range(28):
+        for x in range(48):
+            cv_gsp.px(x, y, cv_gsp.c("darkwood", 2))
+    cv_gsp.hline(0, 47, 0, cv_gsp.c("cedar", 5))
+    cv_gsp.rect(13, 1, 34, 6, cv_gsp.c("cedar", 5))
+    cv_gsp.rect(15, 2, 32, 5, cv_gsp.c("teal", 3))
+    cv_gsp.rect(21, 2, 26, 4, cv_gsp.c("cream", 6))  # open grimoire sign
+    cv_gsp.rect(8, 8, 39, 27, cv_gsp.c("cedar", 5))
+    for y in range(9, 28):
+        for x in range(10, 38):
+            if x in (23, 24):
+                cv_gsp.px(x, y, cv_gsp.c("yellow", 4) if y == 19 else cv_gsp.c("darkwood", 1))
+            elif 11 <= y <= 16 and x not in (10, 22, 25, 37):
+                cv_gsp.px(x, y, cv_gsp.c("yellow", 5 if (x + y) % 3 == 0 else 4))
+            else:
+                cv_gsp.px(x, y, cv_gsp.c("wood", 4 if x < 24 else 3))
+    paint_dark_granite_plinth(cv_gsp, 0, 47, 31, mossy=False)
+    out.append((
+        {"id": "wz_portal_grimoire_3w", "name": "고서적 마법서점 중앙 참나무 정문 3w", "role": "portal", "w": 3, "h": 2, "grounded": True},
+        cv_gsp.to_image(),
+    ))
+
+    # 15-16: Potion Cauldron Apothecary Portal (`4x2`) & Cauldron Canopy Annex (`3x3`)
+    cv_pap = Canvas(4, 2, pal)
+    for y in range(28):
+        for x in range(64):
+            cv_pap.px(x, y, castle_ashlar_px(cv_pap, x, y, mossy=True, seed=367))
+    cv_pap.rect(20, 1, 43, 6, cv_pap.c("darkwood", 2))
+    cv_pap.rect(22, 2, 41, 5, cv_pap.c("teal", 2))
+    cv_pap.rect(29, 3, 34, 5, cv_pap.c("yellow", 4))
+    cv_pap.hline(30, 33, 2, cv_pap.c("green", 5))
+    for wx0 in (4, 45):
+        cv_pap.rect(wx0, 9, wx0 + 14, 23, cv_pap.c("darkwood", 2))
+        cv_pap.rect(wx0 + 1, 10, wx0 + 13, 22, cv_pap.c("navy", 1))
+        cv_pap.rect(wx0 + 2, 16, wx0 + 5, 21, cv_pap.c("green", 5))
+        cv_pap.rect(wx0 + 6, 15, wx0 + 8, 21, cv_pap.c("pink", 4))
+        cv_pap.rect(wx0 + 10, 17, wx0 + 12, 21, cv_pap.c("yellow", 5))
+    cv_pap.rect(21, 8, 42, 27, cv_pap.c("stone", 5))
+    for y in range(9, 28):
+        for x in range(23, 41):
+            if x in (31, 32):
+                cv_pap.px(x, y, cv_pap.c("darkwood", 1))
+            elif 11 <= y <= 16 and x not in (23, 30, 33, 40):
+                cv_pap.px(x, y, cv_pap.c("green", 5 if (x + y) % 2 == 0 else 4))
+            else:
+                cv_pap.px(x, y, cv_pap.c("darkwood", 4 if x < 32 else 3))
+    paint_dark_granite_plinth(cv_pap, 0, 63, 31, mossy=True)
+    out.append((
+        {"id": "wz_portal_apothecary_4w", "name": "가마솥 마법약재 상점 정문 4w", "role": "portal", "w": 4, "h": 2, "grounded": True},
+        cv_pap.to_image(),
+    ))
+
+    cv_pcc = Canvas(3, 3, pal)
+    for y in range(4, 18):
+        for x in range(48):
+            cv_pcc.px(x, y, slate_shingle_px(cv_pcc, x, y - 4, tone=0, seed=373))
+    cv_pcc.hline(0, 47, 18, cv_pcc.c("concrete", 5))
+    cv_pcc.rect(0, 19, 47, 43, cv_pcc.c("kuro", 1))
+    for px0 in (1, 22, 43):
+        cv_pcc.rect(px0, 19, px0 + 3, 43, cv_pcc.c("stone", 4))
+    # Stacked brass/iron cauldrons & bubbling emerald potion cauldron!
+    cv_pcc.rect(8, 35, 16, 42, cv_pcc.c("steel", 3))
+    cv_pcc.hline(9, 15, 34, cv_pcc.c("green", 5))
+    cv_pcc.px(12, 32, cv_pcc.c("green", 5))
+    cv_pcc.rect(28, 36, 34, 42, cv_pcc.c("yellow", 4))
+    cv_pcc.rect(35, 34, 40, 42, cv_pcc.c("cedar", 4))
+    paint_dark_granite_plinth(cv_pcc, 0, 47, 47, mossy=True)
+    out.append((
+        {"id": "wz_canopy_cauldron_3w", "name": "가마솥·약초 건조 야외 캐노피 별채 3w", "role": "arcade_bay", "w": 3, "h": 3, "grounded": True},
+        cv_pcc.to_image(),
+    ))
+
+    # 17-23: Gamekeeper's Thatch Roof (`2x2`/`1x2`), Smokehouse Stone Turret (`3x3` + `3x2`), & Giant Pumpkin Portal (`4x2`)
+    for side in ("l", "r"):
+        cv = Canvas(2, 2, pal)
+        is_l = side == "l"
+        for y in range(2, 28):
+            outer = int(round((1.0 - (y - 2) / 8.0) * 18)) if y < 10 else 0
+            rib = int(round(20 * (1.0 - (y - 2) / 25.0) + 2))
+            if is_l:
+                for x in range(outer, 32):
+                    if y <= 4 and x >= rib:
+                        col = cv.c("straw", 5 if y == 2 else 4)
+                    elif x in (rib - 1, rib):
+                        col = cv.c("straw", 5 if x == rib - 1 else 3)
+                    elif x < rib - 1:
+                        col = cv.c("wood", 3) if x == outer else _thatch_shingle_px(cv, x, y - 2, 1, 383)
+                    else:
+                        col = _thatch_shingle_px(cv, x, y - 2, 0, 383)
+                    cv.px(x, y, col)
+            else:
+                x_end = 31 - outer
+                rib_r = 31 - rib
+                for x in range(0, x_end + 1):
+                    if y <= 4 and x <= rib_r:
+                        col = cv.c("straw", 5 if y == 2 else 3)
+                    elif x in (rib_r, rib_r + 1):
+                        col = cv.c("straw", 4 if x == rib_r else 2)
+                    elif x > rib_r + 1:
+                        col = cv.c("wood", 2) if x == x_end else _thatch_shingle_px(cv, x, y - 2, -1, 383)
+                    else:
+                        col = _thatch_shingle_px(cv, x, y - 2, 0, 383)
+                    cv.px(x, y, col)
+        cv.hline(0, 31, 28, cv.c("straw", 5))
+        cv.hline(0, 31, 29, cv.c("cedar", 4))
+        cv.hline(0, 31, 30, cv.c("wood", 3))
+        cv.hline(0, 31, 31, cv.c("darkwood", 2))
+        out.append((
+            {
+                "id": f"wz_roof_thatch_{side}",
+                "name": f"숲지기 오두막 억새 초가지붕 {'좌' if is_l else '우'}측",
+                "role": "roof_left" if is_l else "roof_right",
+                "w": 2,
+                "h": 2,
+                "projection": "hip_34",
+                "minSideEavePx": 20,
+            },
+            cv.to_image(),
+        ))
+
+    for var in ("A", "B"):
+        cv = Canvas(1, 2, pal)
+        cv.hline(0, 15, 2, cv.c("straw", 5))
+        cv.hline(0, 15, 3, cv.c("cedar", 4))
+        for y in range(4, 28):
+            for x in range(16):
+                cv.px(x, y, _thatch_shingle_px(cv, x, y - 2, 0, 383 if var == "A" else 397))
+        if var == "B":
+            cv.rect(4, 15, 11, 22, cv.c("wood", 3))
+            cv.rect(6, 17, 9, 21, cv.c("orange", 5))
+        cv.hline(0, 15, 28, cv.c("straw", 5))
+        cv.hline(0, 15, 29, cv.c("cedar", 4))
+        cv.hline(0, 15, 30, cv.c("wood", 3))
+        cv.hline(0, 15, 31, cv.c("darkwood", 2))
+        out.append((
+            {"id": f"wz_roof_thatch_m{var}", "name": f"숲지기 오두막 억새 초가지붕 중앙 {var}", "role": "roof_mid", "w": 1, "h": 2},
+            cv.to_image(),
+        ))
+
+    cv_pht = Canvas(3, 3, pal)
+    cv_pht.rect(22, 0, 25, 3, cv_pht.c("stone", 5))
+    cv_pht.px(23, 0, cv_pht.c("kuro", 1))
+    for y in range(4, 27):
+        inset = max(0, (11 - y) * 2) if y < 11 else 0
+        xl, xr = 2 + inset, 45 - inset
+        for x in range(xl, xr + 1):
+            if y >= 25:
+                col = cv_pht.c("straw", 5 if y == 25 else 3)
+            else:
+                col = _thatch_shingle_px(cv_pht, x, y, 1 if x < 16 else (-1 if x > 32 else 0), 401)
+            cv_pht.px(x, y, col)
+    for y in range(27, 48):
+        for x in range(7, 41):
+            cv_pht.px(x, y, castle_ashlar_px(cv_pht, x, y, mossy=True, seed=409))
+    cv_pht.rect(20, 33, 27, 42, cv_pht.c("darkwood", 2))
+    cv_pht.rect(21, 34, 26, 41, cv_pht.c("orange", 5))
+    out.append((
+        {
+            "id": "wz_tower_pumpkin_hut_3w",
+            "name": "숲지기 석조 훈제실 초가 팔각탑 3w",
+            "role": "tower_top",
+            "w": 3,
+            "h": 3,
+            "projection": "pavilion_34",
+            "minSideEavePx": 10,
+        },
+        cv_pht.to_image(),
+    ))
+
+    cv_phb = Canvas(3, 2, pal)
+    for y in range(0, 28):
+        for x in range(7, 41):
+            cv_phb.px(x, y, castle_ashlar_px(cv_phb, x, y, mossy=True, seed=419))
+    # Giant orange magical pumpkin patch nestled at base of stone tower!
+    for px_c, py_c, pr in ((12, 23, 4.5), (35, 23, 4.8)):
+        for yy in range(18, 28):
+            for xx in range(6, 42):
+                if math.hypot(xx - px_c, yy - py_c) <= pr:
+                    cv_phb.px(xx, yy, cv_phb.c("orange", 5 if xx < px_c else 3))
+        cv_phb.px(px_c, 18, cv_phb.c("foliage", 5))
+    paint_dark_granite_plinth(cv_phb, 5, 42, 31, mossy=True)
+    out.append((
+        {"id": "wz_tower_pumpkin_base_3w", "name": "숲지기 석조 호박밭 탑기단 3w", "role": "tower_base", "w": 3, "h": 2, "grounded": True},
+        cv_phb.to_image(),
+    ))
+
+    cv_ppl = Canvas(4, 2, pal)
+    for y in range(28):
+        for x in range(64):
+            cv_ppl.px(x, y, castle_ashlar_px(cv_ppl, x, y, mossy=True, seed=421))
+    cv_ppl.rect(21, 1, 42, 6, cv_ppl.c("wood", 4))
+    cv_ppl.rect(23, 2, 40, 5, cv_ppl.c("darkwood", 2))
+    cv_ppl.rect(30, 2, 33, 4, cv_ppl.c("orange", 5))
+    # Giant Prize Magical Pumpkins flanking heavy oak lodge door!
+    for px_c in (10, 53):
+        for yy in range(17, 28):
+            for xx in range(px_c - 6, px_c + 7):
+                if math.hypot((xx - px_c) * 0.85, yy - 22.5) <= 5.2:
+                    rib_p = (xx - px_c) in (-3, 0, 3)
+                    cv_ppl.px(xx, yy, cv_ppl.c("orange", 3 if rib_p else (5 if xx < px_c else 4)))
+        cv_ppl.rect(px_c - 1, 15, px_c + 1, 17, cv_ppl.c("foliage", 5))
+    cv_ppl.rect(21, 8, 42, 27, cv_ppl.c("wood", 5))
+    for y in range(9, 28):
+        for x in range(23, 41):
+            if x in (31, 32):
+                cv_ppl.px(x, y, cv_ppl.c("darkwood", 1))
+            elif y in (14, 22):
+                cv_ppl.px(x, y, cv_ppl.c("steel", 3))
+            else:
+                cv_ppl.px(x, y, cv_ppl.c("cedar", 4 if x < 32 else 3))
+    paint_dark_granite_plinth(cv_ppl, 0, 63, 31, mossy=True)
+    out.append((
+        {"id": "wz_portal_pumpkin_lodge_4w", "name": "숲지기 대왕호박 오두막 참나무문 4w", "role": "portal", "w": 4, "h": 2, "grounded": True},
+        cv_ppl.to_image(),
+    ))
+
+    return out
+
+
+# ===========================================================================
 # 5. Assemble 5 Multi-Topology Wizarding Compounds
 # ===========================================================================
 
@@ -2026,6 +2581,178 @@ def build_wizarding_compounds() -> list[dict[str, Any]]:
             "tags": ["wizarding", "potions", "boathouse", "dungeon", "terrace"],
             "stamps": c5_stamps,
         },
+        # 6. Wandmaker Atelier & Woodcraft Shop (`asymmetric_tower_l`, M 9x7 = 63 cells)
+        {
+            "id": "wz-bgen-wandmaker-atelier-shop",
+            "name": "지팡이 장인 목공 상점",
+            "topology": "asymmetric_tower_l",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 2, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 2, "dy": 5, "w": 2, "h": 1},
+            "labels": {
+                "ko": "지팡이 목공방",
+                "en": "WAND ATELIER",
+                "ja": "杖職人の工房店",
+                "zh": "魔杖匠人木工坊",
+            },
+            "description": "수천 개의 지팡이 상자가 쌓인 황금 지팡이 풍향계 반목조 다락 첨탑이 우측에 솟고 벨벳 보우윈도 쇼윈도가 달린 마법 지팡이 공방 상점.",
+            "tags": ["wizarding", "wandmaker", "atelier", "shop", "village"],
+            "stamps": [
+                {"part": "wz_chimney_crooked_brick", "x": 1, "y": 1},
+                {"macro": "ridge_span", "x": 0, "y": 2, "w": 7, "left": "wz_roof_tudor_l", "mids": tu_r_mids, "right": "wz_roof_tudor_r"},
+                {"macro": "wall_span", "x": 0, "y": 5, "w": 7, "left": "wz_wall_castle1f_l", "mids": ["wz_wall_castle1f_m"], "right": "wz_wall_castle1f_m"},
+                {"part": "wz_portal_wandmaker_4w", "x": 1, "y": 5},
+                {"part": "wz_tower_wandmaker_base_3w", "x": 6, "y": 3},
+                {"part": "wz_tower_wandmaker_base_3w", "x": 6, "y": 5},
+                {"part": "wz_tower_wandmaker_top_3w", "x": 6, "y": 0},
+            ],
+        },
+        # 7. Butterbeer Hearth Pub & Inn (`canopy_annex`, L 10x8 = 80 cells)
+        {
+            "id": "wz-bgen-butterbeer-hearth-pub",
+            "name": "버터맥주 벽난로 주점 여관",
+            "topology": "canopy_annex",
+            "tier": "large",
+            "w": 10,
+            "h": 8,
+            "door": {"dx": 2, "dy": 7, "w": 2, "h": 1},
+            "signSlot": {"dx": 2, "dy": 6, "w": 2, "h": 1},
+            "labels": {
+                "ko": "버터맥주 주점",
+                "en": "BUTTERBEER PUB",
+                "ja": "バタービール酒場",
+                "zh": "黄油啤酒壁炉酒馆",
+            },
+            "description": "삐뚤빼뚤 적벽돌 굴뚝과 따스한 벽난로 불빛이 새어 나오는 튜더 반목조 본관 우측에 오크통 캐노피 별채가 붙은 마법 마을 버터맥주 여관 주점.",
+            "tags": ["wizarding", "butterbeer", "pub", "tavern", "inn"],
+            "stamps": [
+                {"part": "wz_chimney_crooked_brick", "x": 1, "y": 0},
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 7, "left": "wz_roof_tudor_l", "mids": tu_r_mids, "right": "wz_roof_tudor_r"},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 7, "left": "wz_wall_tudor2f_l", "mids": tu_w_mids, "right": "wz_wall_tudor2f_mB"},
+                {"part": "wz_win_tudor_oriel_2w", "x": 1, "y": 4},
+                {"part": "wz_win_tudor_oriel_2w", "x": 4, "y": 4},
+                {"macro": "wall_span", "x": 0, "y": 6, "w": 7, "left": "wz_wall_castle1f_l", "mids": ["wz_wall_castle1f_m"], "right": "wz_wall_castle1f_m"},
+                {"part": "wz_portal_butterbeer_4w", "x": 1, "y": 6},
+                {"part": "wz_canopy_butterbeer_3w", "x": 7, "y": 5},
+            ],
+        },
+        # 8. Mint-Gable Magical Sweetshop (`cruciform_portico`, M 8x7 = 56 cells)
+        {
+            "id": "wz-bgen-sweetshop-mint-gable",
+            "name": "박하지붕 마법 과자점",
+            "topology": "cruciform_portico",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 3, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 5, "w": 2, "h": 1},
+            "labels": {
+                "ko": "박하 마법과자점",
+                "en": "SWEETSHOP",
+                "ja": "薄荷屋根の魔法菓子店",
+                "zh": "薄荷魔法糖果店",
+            },
+            "passableCells": [[0, 6], [1, 6], [6, 6], [7, 6]],
+            "description": "박하색 비늘지붕과 분홍 사탕 장식 본채 정면으로 페퍼민트 롤리팝 둥근창 박공과 알록달록 마법 사탕 병 쇼윈도 포티코가 돌출한 마법 과자점.",
+            "tags": ["wizarding", "sweetshop", "candy", "mint", "shop"],
+            "stamps": [
+                {"part": "wz_chimney_crooked_brick", "x": 1, "y": 0},
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 8, "left": "wz_roof_mint_l", "mids": ["wz_roof_mint_mA", "wz_roof_mint_mB"], "right": "wz_roof_mint_r"},
+                {"macro": "wall_span", "x": 0, "y": 3, "w": 8, "left": "wz_wall_tudor2f_l", "mids": tu_w_mids, "right": "wz_wall_tudor2f_r"},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 8, "left": "wz_wall_castle1f_l", "mids": ["wz_wall_castle1f_m"], "right": "wz_wall_castle1f_r"},
+                {"macro": "gable_wing", "x": 2, "y": 1, "valley": "wz_gable_mint_valley_4w", "slopeRows": 0, "front": "wz_gable_mint_front_4w"},
+                {"part": "wz_portal_sweetshop_4w", "x": 2, "y": 5},
+            ],
+        },
+        # 9. Grimoire & Scroll Magical Bookshop (`arcade_hall`, M 9x7 = 63 cells)
+        {
+            "id": "wz-bgen-grimoire-scroll-bookshop",
+            "name": "고서적·양피지 마법 서점",
+            "topology": "arcade_hall",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 4, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 4, "dy": 5, "w": 2, "h": 1},
+            "labels": {
+                "ko": "마도서·양피지서점",
+                "en": "GRIMOIRE SHOP",
+                "ja": "古魔導書・羊皮紙書店",
+                "zh": "古魔导书羊皮纸书店",
+            },
+            "description": "튜더 돌출창 2층 서고 아래 가죽 장정 마도서와 황금 양피지 두루마리가 진열된 3연 참나무 기둥 아케이드가 펼쳐진 마법 서점.",
+            "tags": ["wizarding", "bookshop", "grimoire", "scroll", "arcade"],
+            "stamps": [
+                {"part": "wz_chimney_crooked_brick", "x": 1, "y": 0},
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 6, "left": "wz_roof_tudor_l", "mids": tu_r_mids, "right": "wz_roof_tudor_r"},
+                {"macro": "ridge_span", "x": 5, "y": 2, "w": 4, "left": "wz_roof_mint_l", "mids": [], "right": "wz_roof_mint_r"},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 9, "left": "wz_wall_tudor2f_l", "mids": tu_w_mids, "right": "wz_wall_tudor2f_r"},
+                {"part": "wz_win_tudor_oriel_2w", "x": 1, "y": 4},
+                {"part": "wz_win_tudor_oriel_2w", "x": 6, "y": 4},
+                {"part": "wz_arcade_scroll_3w", "x": 0, "y": 5},
+                {"part": "wz_portal_grimoire_3w", "x": 3, "y": 5},
+                {"part": "wz_arcade_scroll_3w", "x": 6, "y": 5},
+            ],
+        },
+        # 10. Potion & Cauldron Apothecary (`canopy_annex`, M 8x7 = 56 cells)
+        {
+            "id": "wz-bgen-potion-cauldron-apothecary",
+            "name": "가마솥 마법약재 상점",
+            "topology": "canopy_annex",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 1, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 1, "dy": 5, "w": 2, "h": 1},
+            "labels": {
+                "ko": "가마솥 약재상",
+                "en": "CAULDRON SHOP",
+                "ja": "大釜・魔法薬材店",
+                "zh": "坩埚魔药材店",
+            },
+            "description": "에메랄드 약병이 빛나는 청슬레이트 석조 약방 우측으로 황동·무쇠 가마솥이 끓어오르는 야외 캐노피 작업장이 연결된 마법약재 상점.",
+            "tags": ["wizarding", "potion", "cauldron", "apothecary", "shop"],
+            "stamps": [
+                {"part": "wz_chimney_castle_stone", "x": 1, "y": 0},
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 5, "left": "wz_roof_slate_l", "mids": ["wz_roof_slate_mB"], "right": "wz_roof_slate_r"},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 5, "left": "wz_wall_castle2f_l", "mids": ["wz_wall_castle2f_mA"], "right": "wz_wall_castle2f_mB"},
+                {"part": "wz_win_potions_emerald_2w", "x": 1, "y": 4},
+                {"macro": "wall_span", "x": 0, "y": 5, "w": 5, "left": "wz_wall_castle1f_l", "mids": ["wz_wall_castle1f_m"], "right": "wz_wall_castle1f_m"},
+                {"part": "wz_portal_apothecary_4w", "x": 0, "y": 5},
+                {"part": "wz_canopy_cauldron_3w", "x": 5, "y": 4},
+            ],
+        },
+        # 11. Gamekeeper Stone & Pumpkin Lodge (`asymmetric_tower_l`, M 9x7 = 63 cells)
+        {
+            "id": "wz-bgen-gamekeeper-pumpkin-lodge",
+            "name": "숲지기 석조 호박 오두막",
+            "topology": "asymmetric_tower_l",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 5, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 5, "dy": 5, "w": 2, "h": 1},
+            "labels": {
+                "ko": "숲지기 호박오두막",
+                "en": "PUMPKIN LODGE",
+                "ja": "森番の南瓜石小屋",
+                "zh": "守林人南瓜石屋",
+            },
+            "description": "이끼 낀 화강암 훈제실 초가 팔각탑이 좌측에 자리하고 대왕 마법 호박들이 현관 앞을 지키는 금지된 숲 어귀의 숲지기 오두막.",
+            "tags": ["wizarding", "gamekeeper", "pumpkin", "lodge", "cottage"],
+            "stamps": [
+                {"part": "wz_chimney_castle_stone", "x": 6, "y": 1},
+                {"macro": "ridge_span", "x": 2, "y": 2, "w": 7, "left": "wz_roof_thatch_l", "mids": ["wz_roof_thatch_mA", "wz_roof_thatch_mB"], "right": "wz_roof_thatch_r"},
+                {"macro": "wall_span", "x": 2, "y": 4, "w": 7, "left": "wz_wall_castle2f_mA", "mids": c2_mids, "right": "wz_wall_castle2f_r"},
+                {"macro": "wall_span", "x": 2, "y": 5, "w": 7, "left": "wz_wall_castle1f_m", "mids": ["wz_wall_castle1f_m"], "right": "wz_wall_castle1f_r"},
+                {"part": "wz_portal_pumpkin_lodge_4w", "x": 4, "y": 5},
+                {"part": "wz_tower_pumpkin_base_3w", "x": 0, "y": 3},
+                {"part": "wz_tower_pumpkin_base_3w", "x": 0, "y": 5},
+                {"part": "wz_tower_pumpkin_hut_3w", "x": 0, "y": 0},
+            ],
+        },
     ]
 
 
@@ -2039,6 +2766,7 @@ def main() -> int:
     authored.extend(build_cylindrical_tower_parts(pal))
     authored.extend(build_herbology_glass_parts(pal))
     authored.extend(build_diagon_skybridge_terrace_parts(pal))
+    authored.extend(build_hogsmeade_village_parts(pal))
 
     parts_meta: list[dict[str, Any]] = []
     part_defs: dict[str, dict[str, Any]] = {}
@@ -2071,7 +2799,7 @@ def main() -> int:
 
     kit_doc = {
         "kitId": "wizarding-world-bgen-v1",
-        "title": "마법학교·마법상점가(wizarding_world) 조립형 중·대형(L·XL) 5동 시공 건축 키트 v1",
+        "title": "마법학교·마법상점가(wizarding_world) 조립형 중·대형(M·L·XL) 11동 시공 건축 키트 v1",
         "model": "gemini-4-carbon (thought_level: medium)",
         "license": "CC0",
         "palette": "../../../harness/building-gen/palettes/fable-city.json",

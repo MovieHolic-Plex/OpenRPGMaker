@@ -1347,6 +1347,237 @@ def make_portal_arcade_and_special_parts(pal: LoadedPalette) -> list[tuple[dict[
         cv_ch.to_image(),
     ))
 
+    # 31. mu_portal_shop_3x2 (3x2 = 48x32, role="portal", grounded=True — Everyday Jianghu Town Shop & Clinic Portal)
+    cv_ps = Canvas(3, 2, pal)
+    for y in range(6, 28):
+        for x in range(0, 48):
+            if y < 16:
+                cv_ps.px(x, y, plaster_wall_px(cv_ps, x, y, shade=0, seed=191))
+            else:
+                cv_ps.px(x, y, bluestone_ashlar_px(cv_ps, x, y - 16, seed=193))
+    for y in range(0, 4):
+        for x in range(0, 48):
+            cv_ps.px(x, y, giwa_field_px(cv_ps, x, y, 0, 3, seed=195, celadon_glint=True))
+    for x in range(0, 48):
+        m4 = x % 4
+        cv_ps.px(x, 4, org[4] if m4 == 0 else (kaw[5] if m4 == 1 else rt[1]))
+        cv_ps.px(x, 5, aka[5] if m4 in (0, 1) else teal[3])
+    paint_textless_emblem_plaque(cv_ps, 12, 6, 35, 11)
+    cv_ps.rect(13, 12, 34, 28, cha[3])
+    for y in range(13, 28):
+        for x in range(14, 34):
+            if x in (23, 24):
+                col = brk[1]
+            elif y in (17, 22) or x in (18, 29):
+                col = cha[4]
+            else:
+                col = org[5] if (y < 21 and x in (16, 17, 26, 27)) else org[4]
+            cv_ps.px(x, y, col)
+    paint_crimson_post_v(cv_ps, 8, 6, 27, width=4)
+    paint_crimson_post_v(cv_ps, 36, 6, 27, width=4)
+    paint_palace_lantern(cv_ps, 4, 8)
+    paint_palace_lantern(cv_ps, 43, 8)
+    paint_dark_bluestone_plinth(cv_ps, 0, 13, 31)
+    paint_dark_bluestone_plinth(cv_ps, 34, 47, 31)
+    for x in range(14, 34):
+        cv_ps.px(x, 28, st[5])
+        cv_ps.px(x, 29, st[4])
+        cv_ps.px(x, 30, st[2])
+        cv_ps.px(x, 31, st[1])
+    out.append((
+        {"id": "mu_portal_shop_3x2", "name": "무림 저잣거리 상점·의관 청기와 현판 출입문 3x2", "role": "portal", "w": 3, "h": 2, "grounded": True},
+        cv_ps.to_image(),
+    ))
+
+    # 32. mu_portal_vault_3x2 (3x2 = 48x32, role="portal", grounded=True — Fortified Jianghu Money-House & Vault Gate)
+    cv_pv = Canvas(3, 2, pal)
+    for y in range(5, 28):
+        for x in range(0, 48):
+            cv_pv.px(x, y, bluestone_ashlar_px(cv_pv, x, y - 5, dark_basalt=(y >= 15), seed=197))
+    for y in range(0, 4):
+        for x in range(0, 48):
+            cv_pv.px(x, y, giwa_field_px(cv_pv, x, y, 0, 3, seed=199))
+    cv_pv.hline(0, 47, 4, org[4])
+    cv_pv.hline(0, 47, 5, teal[2])
+    # Gilded bronze coin-emblem plaque (round coin + square center hole, strictly non-text)
+    paint_textless_emblem_plaque(cv_pv, 12, 6, 35, 11)
+    cv_pv.rect(22, 7, 25, 10, org[5])
+    cv_pv.rect(23, 8, 24, 9, ku[1])
+    # Heavy iron-studded basalt vault double doors (`x=14..33, y=12..28`)
+    cv_pv.rect(13, 12, 34, 28, stl[2])
+    for y in range(13, 28):
+        for x in range(14, 34):
+            if x in (23, 24):
+                col = ku[1]
+            elif y in (16, 21, 25) and (x % 3 == 0):
+                col = org[5]
+            elif y in (15, 20, 24):
+                col = stl[4]
+            else:
+                col = stl[3] if ((x // 2) % 2 == 0 and x < 24) else stl[2]
+            cv_pv.px(x, y, col)
+    # Flanking carved stone Pixiu/guardian lion pedestals (`x=4..9`, `38..43`)
+    for lx0 in (4, 38):
+        cv_pv.rect(lx0, 18, lx0 + 4, 23, st[5])
+        cv_pv.rect(lx0 + 1, 15, lx0 + 3, 17, org[4])
+        cv_pv.rect(lx0 - 1, 24, lx0 + 5, 27, st[3])
+    paint_dark_bluestone_plinth(cv_pv, 0, 47, 31)
+    for x in range(16, 32):
+        cv_pv.px(x, 28, st[5])
+        cv_pv.px(x, 29, st[3])
+    out.append((
+        {"id": "mu_portal_vault_3x2", "name": "무림 강호 전장·표국 철갑 금고문 3x2", "role": "portal", "w": 3, "h": 2, "grounded": True},
+        cv_pv.to_image(),
+    ))
+
+    # 33. mu_arcade_apothecary_4w (4x2 = 64x32, role="arcade_bay", grounded=True — Apothecary Herb Cabinets & Pill Gourd Furnace)
+    cv_ap = Canvas(4, 2, pal)
+    for y in range(0, 28):
+        for x in range(2, 62):
+            cv_ap.px(x, y, flw[1] if y < 19 else (flw[3] if (x // 5 + y // 3) % 2 == 0 else flw[2]))
+    # Hundred-herb wooden drawer cabinet (`백미장 약장`, `x=8..27, y=6..25`) with brass pulls
+    cv_ap.rect(8, 6, 27, 25, cha[3])
+    cv_ap.hline(8, 27, 6, cha[5])
+    for gy_d in range(8, 24, 4):
+        for gx_d in range(9, 26, 4):
+            cv_ap.rect(gx_d, gy_d, gx_d + 2, gy_d + 2, cha[5])
+            cv_ap.px(gx_d + 1, gy_d + 1, org[5])
+    # Physician counter & celadon medicine gourds (`x=29..40, y=17..26`)
+    cv_ap.rect(29, 18, 40, 20, cha[6])
+    cv_ap.rect(29, 21, 40, 26, cha[3])
+    for gx_g in (31, 36):
+        cv_ap.rect(gx_g, 15, gx_g + 2, 17, teal[4])
+        cv_ap.px(gx_g + 1, 14, teal[5])
+        cv_ap.px(gx_g + 1, 13, red[3])
+    # Glowing bronze alchemical pill cauldron (`단약로`, `x=44..55, y=10..26`) + jade herb bundles
+    cv_ap.rect(45, 22, 54, 26, ib[2])
+    for py_f in range(12, 23):
+        hw_f = 4 if py_f in (12, 22) else (6 if 15 <= py_f <= 19 else 5)
+        for px_f in range(50 - hw_f, 50 + hw_f):
+            if 48 <= px_f <= 51 and 16 <= py_f <= 19:
+                cv_ap.px(px_f, py_f, org[5] if (px_f + py_f) % 2 == 0 else red[3])
+            else:
+                cv_ap.px(px_f, py_f, org[4] if px_f < 50 else cha[4])
+    cv_ap.rect(48, 9, 51, 11, org[5])
+    for hx_b in (13, 21, 34):
+        cv_ap.rect(hx_b, 5, hx_b + 2, 8, pal.ramps["midori"][5])
+    cv_ap.rect(2, 0, 61, 3, brk[3])
+    cv_ap.hline(2, 61, 0, aka[5])
+    cv_ap.hline(2, 61, 4, teal[3])
+    paint_crimson_post_v(cv_ap, 2, 0, 27, width=5)
+    paint_crimson_post_v(cv_ap, 57, 0, 27, width=5)
+    paint_dark_bluestone_plinth(cv_ap, 2, 61, 31)
+    out.append((
+        {"id": "mu_arcade_apothecary_4w", "name": "무림 약왕곡 백미장 약장·청동 단약로 의관 아케이드 4x2", "role": "arcade_bay", "w": 4, "h": 2, "grounded": True},
+        cv_ap.to_image(),
+    ))
+
+    # 34. mu_arcade_silk_3w (3x2 = 48x32, role="arcade_bay", grounded=True — Jiangnan Silk & Brocade Bolt Display Arcade)
+    cv_sk = Canvas(3, 2, pal)
+    for y in range(0, 28):
+        for x in range(2, 46):
+            cv_sk.px(x, y, flw[1] if y < 18 else (flw[3] if (x // 4 + y // 3) % 2 == 0 else flw[2]))
+    # Hanging silk canopy drapes (`y=4..8`) + tiered brocade fabric bolt racks (`x=8..39, y=9..26`)
+    silk_ramps = [pal.ramps["pink"], teal, pal.ramps["blue"], org]
+    for idx_s, sx0 in enumerate((8, 16, 24, 32)):
+        sr = silk_ramps[idx_s]
+        # Hanging banner swatch
+        for sy_b in range(5, 11):
+            for sx_b in range(sx0, sx0 + 6):
+                cv_sk.px(sx_b, sy_b, sr[5] if sx_b < sx0 + 3 else sr[3])
+        # Rolled 3/4 upright & stacked silk bolts on wooden table
+        cv_sk.rect(sx0 - 1, 21, sx0 + 6, 26, cha[4])
+        cv_sk.hline(sx0 - 1, sx0 + 6, 21, cha[6])
+        for sy_r in range(13, 21):
+            for sx_r in range(sx0, sx0 + 6):
+                cv_sk.px(sx_r, sy_r, org[5] if sy_r == 17 else (sr[5] if sx_r in (sx0 + 1, sx0 + 2) else sr[3]))
+    cv_sk.rect(2, 0, 45, 3, brk[3])
+    cv_sk.hline(2, 45, 0, aka[5])
+    cv_sk.hline(2, 45, 4, org[4])
+    paint_crimson_post_v(cv_sk, 2, 0, 27, width=4)
+    paint_crimson_post_v(cv_sk, 42, 0, 27, width=4)
+    paint_dark_bluestone_plinth(cv_sk, 2, 45, 31)
+    out.append((
+        {"id": "mu_arcade_silk_3w", "name": "무림 강남 비단·금수 포목 진열 아케이드 3x2", "role": "arcade_bay", "w": 3, "h": 2, "grounded": True},
+        cv_sk.to_image(),
+    ))
+
+    # 35. mu_arcade_scholar_2w (2x2 = 32x32, role="arcade_bay", grounded=True — Jiangnan Siheyuan Moon-Gate & Study Door)
+    cv_sc = Canvas(2, 2, pal)
+    for y in range(0, 28):
+        for x in range(0, 32):
+            cv_sc.px(x, y, plaster_wall_px(cv_sc, x, y, shade=0, seed=205))
+    cv_sc.hline(0, 31, 0, kaw[5])
+    cv_sc.hline(0, 31, 1, teal[3])
+    paint_textless_emblem_plaque(cv_sc, 6, 3, 25, 8)
+    # Circular Jiangnan Moon-Gate arch (`월문`, `cx=15.5, cy=19.5, r=10.5`) framing warm lit cedar lattice double doors
+    for y in range(9, 28):
+        for x in range(4, 28):
+            d_m = math.hypot(x - 15.5, y - 19.5)
+            if d_m <= 10.8:
+                if d_m >= 9.2:
+                    cv_sc.px(x, y, st[3] if x > 16 else st[5])
+                elif x in (15, 16):
+                    cv_sc.px(x, y, cha[2])
+                elif (x % 3 == 0) or (y % 4 == 0):
+                    cv_sc.px(x, y, cha[4])
+                else:
+                    cv_sc.px(x, y, org[5] if y < 19 else org[4])
+    paint_dark_bluestone_plinth(cv_sc, 0, 7, 31)
+    paint_dark_bluestone_plinth(cv_sc, 24, 31, 31)
+    for x in range(8, 24):
+        cv_sc.px(x, 28, st[5])
+        cv_sc.px(x, 29, st[4])
+        cv_sc.px(x, 30, st[2])
+        cv_sc.px(x, 31, st[1])
+    out.append((
+        {"id": "mu_arcade_scholar_2w", "name": "무림 강남 백벽 사합원 원형 월문·서재문 2x2", "role": "arcade_bay", "w": 2, "h": 2, "grounded": True},
+        cv_sc.to_image(),
+    ))
+
+    # 36. mu_crown_gourd_2w (2x2 = 32x32, role="crown", projection="pavilion_34", minSideEavePx=10)
+    #     3/4 Giwa Cupola (`x=2..29`, w_roof=28, side eaves y=8..19 = 12px >= 10px) + Golden Gourd Finial + 16px Neck (`x=8..23`)!
+    cv_cg = Canvas(2, 2, pal)
+    # Golden alchemical gourd finial (`y=0..5`)
+    cv_cg.rect(15, 0, 16, 1, org[5])
+    cv_cg.rect(14, 2, 17, 3, org[4])
+    cv_cg.rect(13, 4, 18, 5, org[5])
+    for y in range(6, 20):
+        inset_g = max(0, (8 - y) * 3) if y < 8 else 0
+        xl_g, xr_g = 2 + inset_g, 29 - inset_g
+        for x in range(xl_g, xr_g + 1):
+            if y == 19:
+                cv_cg.px(x, y, aka[5] if x % 2 == 0 else teal[3])
+            elif y == 18:
+                cv_cg.px(x, y, org[4] if x % 4 == 0 else kaw[5])
+            elif x <= xl_g + 1:
+                cv_cg.px(x, y, org[4] if y in (8, 18) else kaw[7])
+            elif x >= xr_g - 1:
+                cv_cg.px(x, y, rt[0])
+            else:
+                cv_cg.px(x, y, giwa_field_px(cv_cg, x, y, 6, 17, seed=209, celadon_glint=True))
+    # Narrower crimson lattice cupola lantern neck (`x=8..23`, w_shaft=16 -> 28-16=12px >= 8px overhang!)
+    for y in range(20, 31):
+        for x in range(8, 24):
+            if y >= 29:
+                cv_cg.px(x, y, kaw[5] if y == 29 else rt[1])
+            elif x in (8, 9, 22, 23):
+                cv_cg.px(x, y, aka[5] if x < 16 else brk[2])
+            else:
+                cv_cg.px(x, y, cha[4] if (x % 3 == 0 or y == 24) else org[5])
+    out.append((
+        {
+            "id": "mu_crown_gourd_2w",
+            "name": "무림 황금호리병 보주 청기와 소누각 옥탑 2x2",
+            "role": "crown",
+            "w": 2,
+            "h": 2,
+            "projection": "pavilion_34",
+            "minSideEavePx": 10,
+        },
+        cv_cg.to_image(),
+    ))
+
     return out
 
 
@@ -1582,6 +1813,99 @@ def build_compound_specs() -> list[dict[str, Any]]:
         {"part": "mu_portal_biaoju_canopy", "x": 4, "y": 6},
     ]
 
+    # 9. mu-bgen-elixir-apothecary-hall (canopy_annex, M 9x7 = 63)
+    c9: list[dict[str, Any]] = [
+        {"macro": "ridge_span", "x": 0, "y": 0, "w": 6, "left": "mu_roof_hip_l", "mids": r_mids, "right": "mu_roof_hip_r"},
+        *_wall_stamps(0, 3, 6, grounded=False, right_outer=False),
+        {"part": "mu_win_moon_lattice", "x": 1, "y": 3},
+        {"part": "mu_win_wooden_shutter", "x": 4, "y": 3},
+        *_wall_stamps(0, 4, 6, grounded=True, right_outer=False),
+        {"part": "mu_arcade_apothecary_4w", "x": 0, "y": 4},
+        # Projecting South Apothecary Canopy Entrance (`x=2..5, y=4..6`)
+        {"part": "mu_portal_biaoju_canopy", "x": 2, "y": 4},
+        # Stepped Right Alchemical Pill-Furnace Annex (`x=6..8, y=1..5`)
+        {"part": "mu_roof_hip_mB", "x": 6, "y": 1},
+        {"part": "mu_roof_hip_r", "x": 7, "y": 1},
+        *_wall_stamps(6, 4, 3, grounded=True, left_outer=False, right_outer=True),
+        {"part": "mu_win_wooden_shutter", "x": 7, "y": 4},
+    ]
+
+    # 10. mu-bgen-silk-brocade-shop (arcade_hall, M 8x7 = 56)
+    c10: list[dict[str, Any]] = [
+        {"macro": "ridge_span", "x": 0, "y": 0, "w": 6, "left": "mu_roof_hip_l", "mids": r_mids, "right": "mu_roof_hip_r"},
+        *_wall_stamps(0, 3, 6, grounded=False, right_outer=False),
+        {"part": "mu_win_moon_lattice", "x": 1, "y": 3},
+        {"part": "mu_win_wooden_shutter", "x": 4, "y": 3},
+        *_wall_stamps(0, 4, 6, grounded=True, right_outer=False),
+        {"part": "mu_arcade_silk_3w", "x": 0, "y": 4},
+        # Stepped Right Silk-Loom Wing (`x=6..7, y=2..6`) + Forward Shopfront (`x=2..7, y=5..6`)
+        {"part": "mu_roof_hip_r", "x": 6, "y": 2},
+        *_band_stamps(2, 4, 4, left_outer=True, right_outer=False),
+        *_wall_stamps(2, 5, 6, grounded=True, left_outer=True, right_outer=True),
+        {"part": "mu_arcade_silk_3w", "x": 5, "y": 5},
+        {"part": "mu_portal_shop_3x2", "x": 2, "y": 5},
+    ]
+
+    # 11. mu-bgen-jianghu-money-house (asymmetric_tower_l, M 9x7 = 63)
+    c11: list[dict[str, Any]] = [
+        # Left 2F Abacus Counting Hall (`x=0..5, y=1..5`) + Forward Iron Vault Gate (`x=2..5, y=5..6`)
+        {"macro": "ridge_span", "x": 0, "y": 1, "w": 6, "left": "mu_roof_hip_l", "mids": r_mids, "right": "mu_roof_hip_r"},
+        *_wall_stamps(0, 4, 6, grounded=True, right_outer=False),
+        {"part": "mu_win_wooden_shutter", "x": 1, "y": 4},
+        *_wall_stamps(2, 5, 4, grounded=True, left_outer=True, right_outer=False),
+        {"part": "mu_portal_vault_3x2", "x": 2, "y": 5},
+        # Right 3-Storey Bullion Watch-Pagoda (`x=5..8, y=0..6`)
+        *_wall_stamps(5, 5, 4, grounded=True, left_outer=False, right_outer=True),
+        {"part": "mu_win_wooden_shutter", "x": 6, "y": 5},
+        {"part": "mu_win_wooden_shutter", "x": 7, "y": 5},
+        *_band_stamps(5, 4, 4, left_outer=False, right_outer=True),
+        {"part": "mu_tower_pagoda_top", "x": 5, "y": 0},
+    ]
+
+    # 12. mu-bgen-scholar-courtyard-home (courtyard_u, L 10x8 = 80)
+    c12: list[dict[str, Any]] = [
+        {"part": "mu_crown_gourd_2w", "x": 4, "y": 0},
+        {"macro": "ridge_span", "x": 0, "y": 1, "w": 10, "left": "mu_roof_hip_l", "mids": r_mids, "right": "mu_roof_hip_r"},
+        *_wall_stamps(0, 4, 10, grounded=True),
+        {"part": "mu_arcade_scholar_2w", "x": 4, "y": 4},
+        # West & East Siheyuan Courtyard Wings (`x=0..3` & `x=6..9`, `y=2..7`, enclosing `2x2` open courtyard `x=4..5, y=6..7`)
+        {"macro": "gable_wing", "x": 0, "y": 2, "valley": "mu_gable_valley_4w", "slope": "mu_gable_slope_4w", "slopeRows": 0, "front": "mu_gable_front_4w"},
+        *_wall_stamps(0, 6, 4, grounded=True, left_outer=True, right_outer=True),
+        {"part": "mu_win_moon_lattice", "x": 1, "y": 6},
+        {"macro": "gable_wing", "x": 6, "y": 2, "valley": "mu_gable_valley_4w", "slope": "mu_gable_slope_4w", "slopeRows": 0, "front": "mu_gable_front_4w"},
+        *_wall_stamps(6, 6, 4, grounded=True, left_outer=True, right_outer=True),
+        {"part": "mu_win_moon_lattice", "x": 7, "y": 6},
+    ]
+
+    # 13. mu-bgen-river-wine-tavern (canopy_annex, M 9x7 = 63)
+    c13: list[dict[str, Any]] = [
+        {"macro": "ridge_span", "x": 0, "y": 0, "w": 6, "left": "mu_roof_hip_l", "mids": r_mids, "right": "mu_roof_hip_r"},
+        *_wall_stamps(0, 3, 6, grounded=False, right_outer=False),
+        {"part": "mu_win_moon_lattice", "x": 1, "y": 3},
+        {"part": "mu_win_moon_lattice", "x": 3, "y": 3},
+        *_band_stamps(0, 4, 6, right_outer=False),
+        *_wall_stamps(0, 5, 6, grounded=True, right_outer=False),
+        {"part": "mu_arcade_inn_bay", "x": 0, "y": 5},
+        {"part": "mu_portal_shop_3x2", "x": 3, "y": 5},
+        # Stepped Right Wine-Jar Kitchen Annex (`x=6..8, y=1..5`)
+        {"part": "mu_roof_hip_mA", "x": 6, "y": 1},
+        {"part": "mu_roof_hip_r", "x": 7, "y": 1},
+        *_wall_stamps(6, 4, 3, grounded=True, left_outer=False, right_outer=True),
+        {"part": "mu_win_wooden_shutter", "x": 7, "y": 4},
+    ]
+
+    # 14. mu-bgen-weapon-armory-shop (cruciform_portico, M 8x7 = 56)
+    c14: list[dict[str, Any]] = [
+        {"part": "mu_crown_gourd_2w", "x": 3, "y": 0},
+        {"macro": "ridge_span", "x": 0, "y": 1, "w": 8, "left": "mu_roof_hip_l", "mids": r_mids, "right": "mu_roof_hip_r"},
+        *_wall_stamps(0, 4, 8, grounded=True),
+        {"part": "mu_arcade_forge_bay", "x": 0, "y": 4},
+        {"part": "mu_win_wooden_shutter", "x": 6, "y": 4},
+        # Central Forward-Projecting 4w Cross-Gable Armory Portico (`x=2..5, y=1..6`)
+        {"macro": "gable_wing", "x": 2, "y": 1, "valley": "mu_gable_valley_4w", "slope": "mu_gable_slope_4w", "slopeRows": 0, "front": "mu_gable_front_4w"},
+        {"part": "mu_portal_biaoju_canopy", "x": 2, "y": 4},
+    ]
+
     return [
         {
             "id": "mu-bgen-orthodox-sect-palace",
@@ -1697,6 +2021,91 @@ def build_compound_specs() -> list[dict[str, Any]]:
             "description": "좌우 1층 개방 관람 열주 회랑 사이로 중앙 4칸 팔작 박공 대현관과 주칠 캐노피가 2칸 남향 돌출된 무림맹 비무대회 정전.",
             "stamps": c8,
         },
+        {
+            "id": "mu-bgen-elixir-apothecary-hall",
+            "name": "약왕곡 백미장·청동단로 단약방·의관",
+            "topology": "canopy_annex",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 3, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 4, "w": 2, "h": 1},
+            "labels": {"ko": "약왕곡 단약방", "en": "ELIXIR HALL", "ja": "薬王谷丹薬房", "zh": "药王谷丹药房"},
+            "tags": ["murim", "apothecary", "clinic", "elixir", "herb", "shop"],
+            "description": "백미장 한약재 서랍장과 타오르는 청동 단약로 아케이드 옆으로 청기와 돌출 캐노피 출입문과 제환 별채가 결합된 강호 단약방·의관.",
+            "stamps": c9,
+        },
+        {
+            "id": "mu-bgen-silk-brocade-shop",
+            "name": "강남 금수 비단·포목점 개방 아케이드",
+            "topology": "arcade_hall",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 3, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 5, "w": 2, "h": 1},
+            "labels": {"ko": "강남 비단포목점", "en": "SILK BROCADE", "ja": "江南錦織呉服", "zh": "江南锦缎绸庄"},
+            "tags": ["murim", "silk", "brocade", "merchant", "shop", "arcade"],
+            "description": "비취·연분홍·쪽빛·황금 비단 두루마리가 걸린 2단 진열 아케이드와 남향 돌출 저잣거리 현판 출입문을 갖춘 강남 비단·포목점.",
+            "stamps": c10,
+        },
+        {
+            "id": "mu-bgen-jianghu-money-house",
+            "name": "강호 전장·표국 철갑 금고 망루각",
+            "topology": "asymmetric_tower_l",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 3, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 5, "w": 2, "h": 1},
+            "labels": {"ko": "천하전장 금고", "en": "MONEY HOUSE", "ja": "江湖銭荘金庫", "zh": "江湖钱庄银号"},
+            "tags": ["murim", "bank", "vault", "money-house", "tower", "town"],
+            "description": "동전 문양 현판과 석수 좌대가 지키는 철갑 금고문 옆으로 3층 사모지붕 경비 누각이 비대칭으로 솟은 강호 전장·은호.",
+            "stamps": c11,
+        },
+        {
+            "id": "mu-bgen-scholar-courtyard-home",
+            "name": "강남 백벽 원형월문 사합원 서생 민가",
+            "topology": "courtyard_u",
+            "tier": "large",
+            "w": 10,
+            "h": 8,
+            "door": {"dx": 4, "dy": 5, "w": 2, "h": 1},
+            "signSlot": {"dx": 4, "dy": 4, "w": 2, "h": 1},
+            "labels": {"ko": "강남 백벽사합원", "en": "SCHOLAR HOME", "ja": "江南白壁四合院", "zh": "江南白壁四合院"},
+            "passableCells": [[4, 6], [5, 6], [4, 7], [5, 7]],
+            "tags": ["murim", "house", "scholar", "courtyard", "siheyuan", "residential"],
+            "description": "황금 호리병 소누각이 얹힌 북측 서재 본채의 원형 월문과 동·서 박공 사랑채 익랑이 아담한 백벽 중정을 ㄷ자로 감싸는 강남 민가.",
+            "stamps": c12,
+        },
+        {
+            "id": "mu-bgen-river-wine-tavern",
+            "name": "취선루 강변 주루·청자술독 다락 주막",
+            "topology": "canopy_annex",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 3, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 5, "w": 2, "h": 1},
+            "labels": {"ko": "취선루 강변주루", "en": "WINE TAVERN", "ja": "酔仙楼川辺酒楼", "zh": "醉仙楼江畔酒楼"},
+            "tags": ["murim", "tavern", "wine", "inn", "river", "town"],
+            "description": "주칠 난간 눈썹처마 아래 김 나는 만두 시루와 붉은 봉인 청자 술독이 놓인 개방 주막과 우측 주방 양조 별채가 이어진 강변 주루.",
+            "stamps": c13,
+        },
+        {
+            "id": "mu-bgen-weapon-armory-shop",
+            "name": "신병각 병기점·도검 진열 십자박공 무기고",
+            "topology": "cruciform_portico",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 3, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 4, "w": 2, "h": 1},
+            "labels": {"ko": "신병각 병기점", "en": "WEAPON ARMORY", "ja": "神兵閣武器店", "zh": "神兵阁兵器铺"},
+            "tags": ["murim", "weapon", "armory", "shop", "portico", "blades"],
+            "description": "1층 화로·명검 진열대 위로 황금 호리병 옥탑과 중앙 4칸 팔작 박공·청기와 캐노피 정문이 십자형으로 돌출된 강호 병기점.",
+            "stamps": c14,
+        },
     ]
 
 
@@ -1754,8 +2163,8 @@ def main() -> int:
 
     kit_doc = {
         "kitId": "murim-wuxia-bgen-v1",
-        "title": "무림·강호(murim_wuxia) 조립형 중·대형(L·XL) 8종 시공 건축 키트 v1",
-        "summary": f"무림 잠금 팔레트(pv=0·av=0·#000000=0) {len(parts_meta)}종 소형 조립 부품 + 8대 표준 토폴로지 전수 구현 L·XL 8동",
+        "title": "무림·강호(murim_wuxia) 조립형 중·대형(M·L·XL) 14종 시공 건축 키트 v1",
+        "summary": f"무림 잠금 팔레트(pv=0·av=0·#000000=0) {len(parts_meta)}종 소형 조립 부품 + 8대 표준 토폴로지 전수 구현 M·L·XL 14동",
         "model": "gemini-4-carbon (thought_level: medium)",
         "license": "CC0",
         "palette": "../../../harness/building-gen/palettes/murim-wuxia.json",

@@ -1,0 +1,262 @@
+{
+  "code": "PI05",
+  "slug": "pi05_tortuga_harbor_tavern_town_life",
+  "nameKo": "해적 군도 토르투가 항구 선술집·럼주통부표·해골횃불·포탄화덕 부두생활",
+  "count": 24,
+  "palette": "harness/object-gen-v2/palettes/pirate-isles.json",
+  "batches": {
+    "pi05_b01": {
+      "title": "PI05 pi05_b01 Repeatable Tortuga Harbor Props (4 items)",
+      "items": [
+        {
+          "id": "pi-pi05-harbor-rum-mooring-buoy",
+          "nameKo": "토르투가 항구 럼주통 계류부표",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 bobbing iron-hooped oak rum-barrel mooring buoy topped with a heavy wrought-iron mooring ring and barnacles on rippling turquoise harbor water."
+        },
+        {
+          "id": "pi-pi05-skull-torch-brazier",
+          "nameKo": "해골 연철 화로 횃불대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 heavy wrought-iron tripod harbor brazier adorned with a bleached pirate skull emblem and flickering amber-crimson pitch flames."
+        },
+        {
+          "id": "pi-pi05-buccaneer-pennant-pole",
+          "nameKo": "해적단 진홍 해골군기 돛대",
+          "w": 2,
+          "h": 4,
+          "formClass": "B",
+          "brief": "3/4 coral-stone quay plinth and rope-lashed ship-mast pole flying a fluttering crimson-and-black buccaneer skull-and-cutlass pennant."
+        },
+        {
+          "id": "pi-pi05-smuggler-rum-crate-stack",
+          "nameKo": "밀수단 낙인 럼주오크통·화물상자 더미",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 smugglers' dockside cargo stack of branded iron-hooped rum cask, brass-strapped treasure crate, and coiled hemp hawser rope."
+        }
+      ]
+    },
+    "pi05_b02": {
+      "title": "PI05 pi05_b02 Foundry Hearth, Harbor Dinghy, Tavern Sign & Net Rack (4 items)",
+      "items": [
+        {
+          "id": "pi-pi05-cannonball-forge-hearth",
+          "nameKo": "함포 포탄 주조 벽돌화덕",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 red-brick and cast-iron cannonball foundry forge hearth with roaring glowing coals, riveted iron hood, and pyramid of iron shot."
+        },
+        {
+          "id": "pi-pi05-moored-harbor-rowboat-dinghy",
+          "nameKo": "청록항구 계류 목조 보트딩기",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 moored clinker-built wooden harbor rowboat dinghy with cedar thwarts, stowed oars, and bow line floating on turquoise water ripples."
+        },
+        {
+          "id": "pi-pi05-tavern-wheel-lantern-sign",
+          "nameKo": "타륜·황동럼주등롱 선술집현수간판",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 salvaged ship-timber gallows signpost mounted with a spoked helm wheel and swaying warm-glowing brass rum-lantern."
+        },
+        {
+          "id": "pi-pi05-sharkjaw-fishing-net-rack",
+          "nameKo": "상어턱 트로피·유리부자 어망건조대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 timber dockside A-frame drying rack draped with knotted fishing net, turquoise sea-glass floats, and a bleached shark-jaw trophy."
+        }
+      ]
+    },
+    "pi05_b03": {
+      "title": "PI05 pi05_b03 Tiki Rum Bar, Tar Cauldron, Bell Spyglass Post & Parrot Fruit Stall (4 items)",
+      "items": [
+        {
+          "id": "pi-pi05-outdoor-rumpunch-tiki-bar",
+          "nameKo": "야외 대나무·선판 럼펀치 티키바",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 bamboo-front and ship-plank outdoor rum-punch tiki bar counter with tapped spiced-rum barrel, pewter mugs, and carved tiki mask."
+        },
+        {
+          "id": "pi-pi05-shipwright-tar-cauldron-fire",
+          "nameKo": "선박수리 역청가마솥 모닥불",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 boiling cast-iron shipwright pitch-and-tar cauldron with stirring paddle over a crackling driftwood fire."
+        },
+        {
+          "id": "pi-pi05-harbor-spyglass-bell-post",
+          "nameKo": "항구 황동망원경·경보종 망루기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 carved ship-timber harbor lookout post suspending a polished brass watch-bell beside a swivel-mounted brass spyglass."
+        },
+        {
+          "id": "pi-pi05-parrot-tropical-fruit-stall",
+          "nameKo": "금강앵무 횃대 열대과일 노점",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 striped-canvas harbor market stall displaying crates of pineapples, mangoes, and bananas beside a perched scarlet-and-blue macaw."
+        }
+      ]
+    },
+    "pi05_b04": {
+      "title": "PI05 pi05_b04 Anchor Bollard, Conch Tidepool & Walkable Harbor Decals (4 items)",
+      "items": [
+        {
+          "id": "pi-pi05-anchor-chain-bollard",
+          "nameKo": "따개비 닻·녹슨사슬 계류말뚝",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 heavy barnacled cast-iron ship anchor and rusted anchor chain wrapped around a weathered pier mooring bollard."
+        },
+        {
+          "id": "pi-pi05-bubbling-tidepool-conch-basin",
+          "nameKo": "분홍소라 거품 산호조수웅덩이 수반",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 coral-limestone bubbling tidepool basin brimming with turquoise seawater, white seafoam, and a giant pink queen conch shell."
+        },
+        {
+          "id": "pi-pi05-wet-dock-puddle-decal",
+          "nameKo": "젖은 부두판자 바닷물웅덩이 데칼",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "decal": true,
+          "tags": [
+            "decal",
+            "젖은부두판자",
+            "바닷물웅덩이데칼"
+          ],
+          "brief": "Walkable 3/4 wet weathered pier planks and shimmering turquoise seawater puddle ground decal."
+        },
+        {
+          "id": "pi-pi05-spilled-gold-rope-decal",
+          "nameKo": "쏟아진 금화·나침반·삼베밧줄 데칼",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "decal": true,
+          "tags": [
+            "decal",
+            "쏟아진금화데칼",
+            "나침반삼베밧줄"
+          ],
+          "brief": "Walkable 3/4 scattered gold doubloons, brass pocket compass, and coiled hemp hawser rope ground decal."
+        }
+      ]
+    },
+    "pi05_b05": {
+      "title": "PI05 pi05_b05 Sibling Variants (8 items)",
+      "items": [
+        {
+          "id": "pi-pi05-harbor-rum-mooring-buoy-v2",
+          "nameKo": "토르투가 항구 럼주통 계류부표 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "variantOf": "pi-pi05-harbor-rum-mooring-buoy",
+          "variantScope": "site",
+          "basePng": "pi05_b01/pieces/pi-pi05-harbor-rum-mooring-buoy.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of pi-pi05-harbor-rum-mooring-buoy (rope-netted sea-glass float & brass bell cask buoy on turquoise ripples) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "pi-pi05-harbor-rum-mooring-buoy-v3",
+          "nameKo": "토르투가 항구 럼주통 계류부표 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "variantOf": "pi-pi05-harbor-rum-mooring-buoy",
+          "variantScope": "site",
+          "basePng": "pi05_b01/pieces/pi-pi05-harbor-rum-mooring-buoy.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of pi-pi05-harbor-rum-mooring-buoy (twin lashed tarred kegs supporting an iron beacon lamp on turquoise ripples) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "pi-pi05-skull-torch-brazier-v2",
+          "nameKo": "해골 연철 화로 횃불대 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "variantOf": "pi-pi05-skull-torch-brazier",
+          "variantScope": "site",
+          "basePng": "pi05_b01/pieces/pi-pi05-skull-torch-brazier.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of pi-pi05-skull-torch-brazier (crossed-cutlass iron cauldron brazier with twin skull brackets and roaring pitch flame) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "pi-pi05-skull-torch-brazier-v3",
+          "nameKo": "해골 연철 화로 횃불대 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "variantOf": "pi-pi05-skull-torch-brazier",
+          "variantScope": "site",
+          "basePng": "pi05_b01/pieces/pi-pi05-skull-torch-brazier.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of pi-pi05-skull-torch-brazier (coral-stone harbour beacon pedestal crowned by a jawbone-caged iron fire-basket) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "pi-pi05-buccaneer-pennant-pole-v2",
+          "nameKo": "해적단 진홍 해골군기 돛대 (개체변형 B)",
+          "w": 2,
+          "h": 4,
+          "formClass": "B",
+          "variantOf": "pi-pi05-buccaneer-pennant-pole",
+          "variantScope": "site",
+          "basePng": "pi05_b01/pieces/pi-pi05-buccaneer-pennant-pole.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of pi-pi05-buccaneer-pennant-pole (black Jolly Roger swallowtail war-banner with skull-and-hourglass crest and gold fringe) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "pi-pi05-buccaneer-pennant-pole-v3",
+          "nameKo": "해적단 진홍 해골군기 돛대 (개체변형 C)",
+          "w": 2,
+          "h": 4,
+          "formClass": "B",
+          "variantOf": "pi-pi05-buccaneer-pennant-pole",
+          "variantScope": "site",
+          "basePng": "pi05_b01/pieces/pi-pi05-buccaneer-pennant-pole.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of pi-pi05-buccaneer-pennant-pole (gold-and-turquoise corsair privateer streamer pennant with crimson compass-rose seal) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "pi-pi05-smuggler-rum-crate-stack-v2",
+          "nameKo": "밀수단 낙인 럼주오크통·화물상자 더미 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "variantOf": "pi-pi05-smuggler-rum-crate-stack",
+          "variantScope": "site",
+          "basePng": "pi05_b01/pieces/pi-pi05-smuggler-rum-crate-stack.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of pi-pi05-smuggler-rum-crate-stack (rope-netted twin rum kegs beside a pried-open brass contraband chest glinting with gold doubloons) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "pi-pi05-smuggler-rum-crate-stack-v3",
+          "nameKo": "밀수단 낙인 럼주오크통·화물상자 더미 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "variantOf": "pi-pi05-smuggler-rum-crate-stack",
+          "variantScope": "site",
+          "basePng": "pi05_b01/pieces/pi-pi05-smuggler-rum-crate-stack.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of pi-pi05-smuggler-rum-crate-stack (stacked stenciled spice crates, wicker-wrapped green sea-glass rum carboy, and hawser coil) matching occupied 16x16 cell mask."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,478 @@
+{
+  "code": "W05",
+  "slug": "w05_forbidden_rune_fungi_forest_ecosystem",
+  "nameKo": "마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계",
+  "count": 48,
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "batches": {
+    "w05_b01": {
+      "title": "W05 w05_b01 (8 items)",
+      "items": [
+        {
+          "id": "wz-w05-elder-rune-waterfall-oak",
+          "nameKo": "은빛 마법폭포 룬 세계수",
+          "w": 5,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Monumental 3/4 ancient wizard oak carved with glowing cyan runes, overhanging a cascading silver-blue enchanted waterfall."
+        },
+        {
+          "id": "wz-w05-elder-owl-apiary-tree",
+          "nameKo": "마법 양봉·올빼미 대참나무",
+          "w": 5,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Massive 3/4 hollow ancient oak with warm candlelit wizard study nook, hanging golden beehive, and glowing mushrooms."
+        },
+        {
+          "id": "wz-w05-grove-forbidden-firs",
+          "nameKo": "금지된 숲 안개 전나무 군상",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Brooding 3/4 stand of 4 towering dark-teal enchanted firs with glowing blue spore moss at their roots."
+        },
+        {
+          "id": "wz-w05-arch-rune-briar",
+          "nameKo": "발광 룬·마법장미 생목아치",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Walkable 3/4 living archway of twisted oak boughs, glowing cyan rune stones, and pink-violet briar roses."
+        },
+        {
+          "id": "wz-w05-tree-ancient-rune-oak",
+          "nameKo": "룬 각인 금지된 숲 참나무",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Broad 3/4 emerald-and-teal canopy oak with glowing cyan arcane glyph etched into gnarled darkwood bark."
+        },
+        {
+          "id": "wz-w05-tree-silver-unicorn-birch",
+          "nameKo": "은빛 달빛 자작나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Luminous 3/4 white-barked enchanted birch with seafoam-and-mint shimmering leaf shelves."
+        },
+        {
+          "id": "wz-w05-tree-whomping-willow",
+          "nameKo": "요동치는 마법 수양버들",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Muscular 3/4 knotted trunk with sweeping emerald-and-olive drooping willow curtains and root hollow."
+        },
+        {
+          "id": "wz-w05-tree-amethyst-maple",
+          "nameKo": "마력 자홍 단풍나무",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "3/4 multi-lobed crimson-and-pink enchanted autumn tree shedding glowing petals."
+        }
+      ]
+    },
+    "w05_b02": {
+      "title": "W05 w05_b02 (8 items)",
+      "items": [
+        {
+          "id": "wz-w05-tree-starlight-spruce",
+          "nameKo": "별빛 수정 침엽수",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall 3/4 deep-teal spruce dusted with twinkling golden and cyan starlight motes."
+        },
+        {
+          "id": "wz-w05-tree-golden-dirigible-plum",
+          "nameKo": "황금 마법열매 과수",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "3/4 crooked wizard orchard tree bearing floating-stem golden-orange glowing fruits."
+        },
+        {
+          "id": "wz-w05-tree-twisted-wandwood",
+          "nameKo": "지팡이목 비틀린 회화나무",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Spiral-grained 3/4 ancient wand-maker tree with tiered lush green Keyaki foliage pads."
+        },
+        {
+          "id": "wz-w05-tree-spiderweb-snag",
+          "nameKo": "아크로맨툴라 거미줄 고사목",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "3/4 gnarled deadwood tree draped in thick white silk webs glinting with cyan magic dew."
+        },
+        {
+          "id": "wz-w05-bush-glow-toadstool-giant",
+          "nameKo": "거대 발광 마법버섯 군락",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "3/4 cluster of oversized cyan-and-blue glowing wizard mushrooms over mossy roots."
+        },
+        {
+          "id": "wz-w05-bush-mandrake-trio",
+          "nameKo": "맨드레이크 잎사귀 수풀",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 tufty purple-rimmed lush green magical herb rosettes in mossy forest soil."
+        },
+        {
+          "id": "wz-w05-bush-moonflower-shrub",
+          "nameKo": "달맞이 야광꽃 관목",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 dark-emerald bush studded with luminous pale-blue and cream blossoms."
+        },
+        {
+          "id": "wz-w05-fern-arcane-fiddlehead",
+          "nameKo": "마법 포자 양치수풀",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 curled teal-and-green fern fronds dusted with golden spore glints."
+        }
+      ]
+    },
+    "w05_b03": {
+      "title": "W05 w05_b03 (8 items)",
+      "items": [
+        {
+          "id": "wz-w05-rock-floating-rune-stone",
+          "nameKo": "룬 각인 마력 바위",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 mossy granite boulder split by a glowing cyan arcane crystal fissure."
+        },
+        {
+          "id": "wz-w05-log-potion-mushroom",
+          "nameKo": "마법약 버섯 이끼 통나무",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Fallen 3/4 hollow oak log sprouting red, gold, and cyan potion mushrooms."
+        },
+        {
+          "id": "wz-w05-stump-cauldron-nook",
+          "nameKo": "약초꾼 그루터기·유리병",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 wide mossy stump holding a glowing teal potion flask and open spellbook."
+        },
+        {
+          "id": "wz-w05-water-unicorn-spring",
+          "nameKo": "은빛 유니콘 성소 샘물",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 carved moonstone forest basin brimming with shimmering azure-and-cyan spring water."
+        },
+        {
+          "id": "wz-w05-water-potion-brook",
+          "nameKo": "약초 계곡 맑은 시냇물",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 mossy stone brook pool with rippling blue water and floating star-petals."
+        },
+        {
+          "id": "wz-w05-ruin-floating-lantern-post",
+          "nameKo": "마법 부유등롱 이정표",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 wrought-iron & stone forest post with a warm flickering golden candle lantern."
+        },
+        {
+          "id": "wz-w05-craft-wizard-campfire",
+          "nameKo": "금지된 숲 야영 마법모닥불",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 rune-stone campfire burning with warm flickering orange-and-gold flames."
+        },
+        {
+          "id": "wz-w05-fungi-fairy-ring-glow",
+          "nameKo": "요정 고리 발광버섯",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 ring of glowing cyan-teal mushrooms pulsing softly on dark moss."
+        }
+      ]
+    },
+    "w05_b04": {
+      "title": "W05 w05_b04 (8 items)",
+      "items": [
+        {
+          "id": "wz-w05-fauna-firefly-reeds",
+          "nameKo": "마법 반딧불 물가수초",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 forest reeds surrounded by hovering golden-yellow magic wisps."
+        },
+        {
+          "id": "wz-w05-craft-enchanted-beehive",
+          "nameKo": "황금 마법꿀 벌통",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 rustic wizard beehive dripping luminous golden honey with orbiting bees."
+        },
+        {
+          "id": "wz-w05-ruin-ancient-sundial",
+          "nameKo": "이끼 낀 고대 점성술 해시계",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 carved stone forest sundial pedestal overgrown with ivy."
+        },
+        {
+          "id": "wz-w05-flora-starflower-mat",
+          "nameKo": "별빛 들꽃·이끼 매트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 emerald moss carpet decal dotted with cyan and white starflowers.",
+          "decal": true
+        },
+        {
+          "id": "wz-w05-flora-amethyst-leaf-mat",
+          "nameKo": "마법 단풍 낙엽 카펫",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 scattered crimson, pink, and gold enchanted leaf drift decal.",
+          "decal": true
+        },
+        {
+          "id": "wz-w05-water-mana-puddle",
+          "nameKo": "은빛 이슬 고인 물웅덩이",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 shimmering blue forest puddle decal with floating petals.",
+          "decal": true
+        },
+        {
+          "id": "wz-w05-flora-rune-stepstones",
+          "nameKo": "룬 각인 이끼 디딤돌",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 flat grey stone stepping slabs with faint cyan moss trim.",
+          "decal": true
+        },
+        {
+          "id": "wz-w05-flora-clover-shroom-mat",
+          "nameKo": "토끼풀·꼬마버섯 바닥매트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 lush clover and tiny red/gold mushroom ground decal.",
+          "decal": true
+        }
+      ]
+    },
+    "w05_v01": {
+      "title": "W05 Variants A (12 items)",
+      "items": [
+        {
+          "id": "wz-w05-tree-ancient-rune-oak-v2",
+          "nameKo": "룬 각인 금지된 숲 참나무 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "wz-w05-tree-ancient-rune-oak",
+          "variantScope": "site",
+          "basePng": "w05_b01/pieces/wz-w05-tree-ancient-rune-oak.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of wz-w05-tree-ancient-rune-oak (Broad 3/4 emerald-and-teal canopy oak with glowing cyan arcane glyph etched into gnarled darkwood bark.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "wz-w05-tree-ancient-rune-oak-v3",
+          "nameKo": "룬 각인 금지된 숲 참나무 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "wz-w05-tree-ancient-rune-oak",
+          "variantScope": "site",
+          "basePng": "w05_b01/pieces/wz-w05-tree-ancient-rune-oak.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of wz-w05-tree-ancient-rune-oak (Broad 3/4 emerald-and-teal canopy oak with glowing cyan arcane glyph etched into gnarled darkwood bark.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "wz-w05-tree-silver-unicorn-birch-v2",
+          "nameKo": "은빛 달빛 자작나무 (개체변형 B)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "wz-w05-tree-silver-unicorn-birch",
+          "variantScope": "site",
+          "basePng": "w05_b01/pieces/wz-w05-tree-silver-unicorn-birch.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of wz-w05-tree-silver-unicorn-birch (Luminous 3/4 white-barked enchanted birch with seafoam-and-mint shimmering leaf shelves.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "wz-w05-tree-silver-unicorn-birch-v3",
+          "nameKo": "은빛 달빛 자작나무 (개체변형 C)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "wz-w05-tree-silver-unicorn-birch",
+          "variantScope": "site",
+          "basePng": "w05_b01/pieces/wz-w05-tree-silver-unicorn-birch.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of wz-w05-tree-silver-unicorn-birch (Luminous 3/4 white-barked enchanted birch with seafoam-and-mint shimmering leaf shelves.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "wz-w05-tree-whomping-willow-v2",
+          "nameKo": "요동치는 마법 수양버들 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "wz-w05-tree-whomping-willow",
+          "variantScope": "site",
+          "basePng": "w05_b01/pieces/wz-w05-tree-whomping-willow.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of wz-w05-tree-whomping-willow (Muscular 3/4 knotted trunk with sweeping emerald-and-olive drooping willow curtains and root hollow.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "wz-w05-tree-whomping-willow-v3",
+          "nameKo": "요동치는 마법 수양버들 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "wz-w05-tree-whomping-willow",
+          "variantScope": "site",
+          "basePng": "w05_b01/pieces/wz-w05-tree-whomping-willow.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of wz-w05-tree-whomping-willow (Muscular 3/4 knotted trunk with sweeping emerald-and-olive drooping willow curtains and root hollow.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "wz-w05-tree-amethyst-maple-v2",
+          "nameKo": "마력 자홍 단풍나무 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "wz-w05-tree-amethyst-maple",
+          "variantScope": "site",
+          "basePng": "w05_b01/pieces/wz-w05-tree-amethyst-maple.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of wz-w05-tree-amethyst-maple (3/4 multi-lobed crimson-and-pink enchanted autumn tree shedding glowing petals.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "wz-w05-tree-amethyst-maple-v3",
+          "nameKo": "마력 자홍 단풍나무 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "wz-w05-tree-amethyst-maple",
+          "variantScope": "site",
+          "basePng": "w05_b01/pieces/wz-w05-tree-amethyst-maple.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of wz-w05-tree-amethyst-maple (3/4 multi-lobed crimson-and-pink enchanted autumn tree shedding glowing petals.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "wz-w05-tree-starlight-spruce-v2",
+          "nameKo": "별빛 수정 침엽수 (개체변형 B)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "wz-w05-tree-starlight-spruce",
+          "variantScope": "site",
+          "basePng": "w05_b02/pieces/wz-w05-tree-starlight-spruce.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of wz-w05-tree-starlight-spruce (Tall 3/4 deep-teal spruce dusted with twinkling golden and cyan starlight motes.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "wz-w05-tree-starlight-spruce-v3",
+          "nameKo": "별빛 수정 침엽수 (개체변형 C)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "wz-w05-tree-starlight-spruce",
+          "variantScope": "site",
+          "basePng": "w05_b02/pieces/wz-w05-tree-starlight-spruce.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of wz-w05-tree-starlight-spruce (Tall 3/4 deep-teal spruce dusted with twinkling golden and cyan starlight motes.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "wz-w05-bush-glow-toadstool-giant-v2",
+          "nameKo": "거대 발광 마법버섯 군락 (개체변형 B)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "variantOf": "wz-w05-bush-glow-toadstool-giant",
+          "variantScope": "site",
+          "basePng": "w05_b02/pieces/wz-w05-bush-glow-toadstool-giant.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of wz-w05-bush-glow-toadstool-giant (3/4 cluster of oversized cyan-and-blue glowing wizard mushrooms over mossy roots.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "wz-w05-bush-glow-toadstool-giant-v3",
+          "nameKo": "거대 발광 마법버섯 군락 (개체변형 C)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "variantOf": "wz-w05-bush-glow-toadstool-giant",
+          "variantScope": "site",
+          "basePng": "w05_b02/pieces/wz-w05-bush-glow-toadstool-giant.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of wz-w05-bush-glow-toadstool-giant (3/4 cluster of oversized cyan-and-blue glowing wizard mushrooms over mossy roots.) matching occupied 16x16 cell mask."
+        }
+      ]
+    },
+    "w05_v02": {
+      "title": "W05 Variants B (4 items)",
+      "items": [
+        {
+          "id": "wz-w05-rock-floating-rune-stone-v2",
+          "nameKo": "룬 각인 마력 바위 (개체변형 B)",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "variantOf": "wz-w05-rock-floating-rune-stone",
+          "variantScope": "site",
+          "basePng": "w05_b03/pieces/wz-w05-rock-floating-rune-stone.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of wz-w05-rock-floating-rune-stone (3/4 mossy granite boulder split by a glowing cyan arcane crystal fissure.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "wz-w05-rock-floating-rune-stone-v3",
+          "nameKo": "룬 각인 마력 바위 (개체변형 C)",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "variantOf": "wz-w05-rock-floating-rune-stone",
+          "variantScope": "site",
+          "basePng": "w05_b03/pieces/wz-w05-rock-floating-rune-stone.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of wz-w05-rock-floating-rune-stone (3/4 mossy granite boulder split by a glowing cyan arcane crystal fissure.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "wz-w05-flora-starflower-mat-v2",
+          "nameKo": "별빛 들꽃·이끼 매트 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "variantOf": "wz-w05-flora-starflower-mat",
+          "variantScope": "site",
+          "basePng": "w05_b04/pieces/wz-w05-flora-starflower-mat.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of wz-w05-flora-starflower-mat (Walkable 3/4 emerald moss carpet decal dotted with cyan and white starflowers.) matching occupied 16x16 cell mask.",
+          "decal": true
+        },
+        {
+          "id": "wz-w05-flora-starflower-mat-v3",
+          "nameKo": "별빛 들꽃·이끼 매트 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "variantOf": "wz-w05-flora-starflower-mat",
+          "variantScope": "site",
+          "basePng": "w05_b04/pieces/wz-w05-flora-starflower-mat.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of wz-w05-flora-starflower-mat (Walkable 3/4 emerald moss carpet decal dotted with cyan and white starflowers.) matching occupied 16x16 cell mask.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

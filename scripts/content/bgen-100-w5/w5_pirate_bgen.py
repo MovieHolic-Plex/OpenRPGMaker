@@ -406,6 +406,61 @@ def make_roof_and_gable_parts(pal: LoadedPalette) -> list[tuple[dict[str, Any], 
         "h": 2,
     }, cv_f.to_image()))
 
+    # 7b. pi_gable_valley_3w (3x2 = 48x32): Compact 3-tile ship-teak '^' valley join
+    cv_v3 = Canvas(3, 2, pal)
+    for y in range(32):
+        half_span = min(22, 2 + int(y * 1.25))
+        xl = max(2, 24 - half_span)
+        xr = min(45, 23 + half_span)
+        for x in range(xl, xr + 1):
+            if x in (23, 24):
+                col = ch[6] if x == 23 else ch[4]
+            elif x in (xl, xr):
+                col = ch[5] if x == xl else ch[2]
+            elif x < 23:
+                col = ship_teak_px(cv_v3, x + y // 2, y, tone=1, seed=63)
+            else:
+                col = ship_teak_px(cv_v3, x - y // 2, y, tone=-1, seed=63)
+            cv_v3.px(x, y, col)
+    out.append(({
+        "id": "pi_gable_valley_3w",
+        "name": "해적 선체목재 3칸 박공 골(^) 결합",
+        "role": "gable_valley",
+        "w": 3,
+        "h": 2,
+    }, cv_v3.to_image()))
+
+    # 7c. pi_gable_prow_3w (3x2 = 48x32): Compact 3-tile inverted ship-prow timber & compass-star gable
+    cv_f3 = Canvas(3, 2, pal)
+    for y in range(32):
+        ridge_half = min(22, 3 + int(y * 0.9))
+        for x in range(2, 46):
+            dist = abs(x - 23.5)
+            if dist <= ridge_half - 4:
+                col = ship_teak_px(cv_f3, x, y, tone=0, seed=65)
+            elif dist <= ridge_half:
+                col = ch[6] if x < 24 else ch[3]
+            else:
+                col = colonial_terracotta_px(cv_f3, x, y, tone=1 if x < 24 else -1, seed=65)
+            if x in (2, 45):
+                col = wd[1]
+            cv_f3.px(x, y, col)
+    cv_f3.rect(2, 27, 45, 31, ch[3])
+    cv_f3.hline(3, 44, 27, ch[6])
+    cv_f3.hline(2, 45, 31, wd[1])
+    cv_f3.disc(23.5, 17, 5.5, 5.5, ch[5])
+    cv_f3.disc(23.5, 17, 3.6, 3.6, yl[4])
+    cv_f3.vline(23, 12, 22, ch[6])
+    cv_f3.hline(18, 29, 17, ch[6])
+    cv_f3.vline(23, 0, 4, yl[4])
+    out.append(({
+        "id": "pi_gable_prow_3w",
+        "name": "해적 선체목재·나침반 3칸 박공 정면",
+        "role": "gable_front",
+        "w": 3,
+        "h": 2,
+    }, cv_f3.to_image()))
+
     return out
 
 
@@ -741,6 +796,116 @@ def make_openings_bastion_skybridge(pal: LoadedPalette) -> list[tuple[dict[str, 
             "grounded": True,
         }, cv_st.to_image()))
 
+    # 24b. pi_canopy_rum_veranda (4x3 = 64x48, canopy_portal, grounded: True): Sailcloth & teak rum distillery canopy
+    cv_cp = Canvas(4, 3, pal)
+    for y in range(0, 15):
+        inset = max(0, (12 - y) // 3)
+        for x in range(inset, 64 - inset):
+            stripe = (x // 6) % 2
+            col = (rd[4] if y < 9 else rd[3]) if stripe == 0 else (cr[5] if y < 9 else straw[4])
+            if x in (inset, 63 - inset) or x % 12 == 0:
+                col = ch[5]
+            cv_cp.px(x, y, col)
+    cv_cp.hline(0, 63, 15, ch[5])
+    for x in range(0, 64):
+        if (x % 6) in (1, 2, 3, 4):
+            cv_cp.px(x, 16, rd[3] if (x // 6) % 2 == 0 else straw[4])
+            cv_cp.px(x, 17, yl[4])
+    for y in range(18, 42):
+        for x in range(2, 62):
+            cv_cp.px(x, y, coral_ashlar_px(cv_cp, x, y, seed=91))
+    # Copper rum alembic pot-still showcase on left (`x=7..16, y=24..39`) & heavy teak tavern door (`x=22..41, y=22..42`)
+    cv_cp.disc(11.5, 33, 4.2, 4.5, og[4])
+    cv_cp.rect(10, 25, 13, 30, og[5])
+    cv_cp.hline(12, 16, 26, yl[4])
+    cv_cp.rect(22, 22, 41, 42, ch[4])
+    cv_cp.vline(31, 22, 42, dw[0])
+    cv_cp.vline(32, 22, 42, ch[6])
+    cv_cp.rect(25, 25, 29, 32, og[4])
+    cv_cp.rect(34, 25, 38, 32, og[4])
+    # Non-text driftwood rum-jug emblem signboard at dx=3 (`x=47..60, y=19..26`)
+    cv_cp.rect(47, 19, 60, 26, ch[2])
+    cv_cp.rect(48, 20, 59, 25, yl[4])
+    cv_cp.disc(53.5, 23, 2.5, 2.0, rd[3])
+    # Walkable teak veranda deck (`y=41..44`) + C6-safe sunlit coral threshold (`x=20..43, y=45..47`)
+    for y in range(41, 45):
+        for x in range(2, 62):
+            cv_cp.px(x, y, fw[4] if x % 4 else fw[2])
+    paint_wet_tide_plinth(cv_cp, 2, 19, 48)
+    paint_wet_tide_plinth(cv_cp, 44, 61, 48)
+    cv_cp.rect(20, 45, 43, 45, yl[3])
+    cv_cp.rect(20, 46, 43, 47, yl[2])
+    out.append(({
+        "id": "pi_canopy_rum_veranda",
+        "name": "해적 범포 차양·구리 증류기 베란다 현관",
+        "role": "canopy_portal",
+        "w": 4,
+        "h": 3,
+        "grounded": True,
+    }, cv_cp.to_image()))
+
+    # 24c. pi_col_teak_3h (1x3 = 16x48, porch_column — P10 unbroken >=42px, C5 y=0..43!)
+    cv_col = Canvas(1, 3, pal)
+    cv_col.hline(3, 12, 0, ch[6])
+    cv_col.rect(4, 1, 11, 4, straw[4])
+    for y in range(5, 39):
+        cv_col.px(5, y, wd[1])
+        cv_col.px(6, y, ch[6])
+        cv_col.px(7, y, ch[5])
+        cv_col.px(8, y, ch[4])
+        cv_col.px(9, y, ch[3])
+        cv_col.px(10, y, wd[1])
+        if y in (14, 27):
+            cv_col.hline(5, 10, y, straw[4])
+    cv_col.rect(4, 39, 11, 40, yl[4])
+    cv_col.rect(3, 41, 12, 43, cr[4])
+    cv_col.hline(3, 12, 43, st[2])
+    out.append(({
+        "id": "pi_col_teak_3h",
+        "name": "밧줄결속 선박 마스트 티크 통기둥 3h",
+        "role": "porch_column",
+        "w": 1,
+        "h": 3,
+        "minShaftPx": 42,
+    }, cv_col.to_image()))
+
+    # 24d. pi_arcade_wharf_market (4x2 = 64x32, arcade_bay, grounded: True): Wharf fish-market & cannon-forge bay
+    cv_wm = Canvas(4, 2, pal)
+    cv_wm.rect(2, 0, 61, 26, dw[1])
+    for y in range(19, 27):
+        for x in range(2, 62):
+            cv_wm.px(x, y, fw[3] if (x + y) % 4 else fw[1])
+    # Left bay (`x=9..26`): 3/4 Wharf Fish/Cargo Display Table with turquoise catch & brass scales
+    cv_wm.rect(9, 15, 25, 18, cr[5])
+    cv_wm.rect(11, 16, 16, 17, tl[4])
+    cv_wm.rect(18, 16, 23, 17, tl[3])
+    cv_wm.rect(10, 19, 24, 23, ch[3])
+    # Right bay (`x=36..54`): 3/4 Gunsmith Iron Anvil, glowing forge coal & stacked iron cannonballs
+    cv_wm.rect(37, 16, 44, 22, steel[2])
+    cv_wm.hline(36, 45, 16, steel[5])
+    cv_wm.rect(47, 17, 53, 23, st[2])
+    cv_wm.rect(48, 15, 52, 17, og[5])
+    # Heavy teak beams & knee-braces
+    cv_wm.rect(2, 0, 61, 4, ch[4])
+    cv_wm.hline(2, 61, 0, ch[6])
+    for px0, px1 in ((2, 7), (29, 34), (56, 61)):
+        cv_wm.rect(px0, 4, px1, 25, ch[3])
+        cv_wm.vline(px0 + 1, 4, 25, ch[5])
+        for k in range(1, 5):
+            if px1 + k <= 61:
+                cv_wm.px(px1 + k, 4 + k, ch[4])
+            if px0 - k >= 2:
+                cv_wm.px(px0 - k, 4 + k, ch[4])
+    paint_wet_tide_plinth(cv_wm, 2, 61, 32)
+    out.append(({
+        "id": "pi_arcade_wharf_market",
+        "name": "해적 부두 어시장·대장간 개방 목조 아케이드",
+        "role": "arcade_bay",
+        "w": 4,
+        "h": 2,
+        "grounded": True,
+    }, cv_wm.to_image()))
+
     return out
 
 
@@ -1074,6 +1239,98 @@ def build_compounds() -> list[dict[str, Any]]:
         {"part": "pi_addon_palm_chest", "x": 4, "y": 8},
     ]
 
+    # 6. pi-bgen-cannon-gunsmith-foundry (arcade_hall, medium, 9x7 = 63)
+    c6_stamps: list[dict[str, Any]] = [
+        {"part": "pi_chimney_coral_pot", "x": 6, "y": 0},
+        {"macro": "ridge_span", "x": 0, "y": 1, "w": 9, "left": "pi_roof_terra_l", "mids": terra_mids, "right": "pi_roof_terra_r"},
+        {"macro": "wall_span", "x": 0, "y": 4, "w": 9, "left": "pi_wall_coral1f_l", "mids": ["pi_wall_coral1f_mA"], "right": "pi_wall_coral1f_r"},
+        # Right 1F Open Gunsmith Forge & Anvil Timber Arcade (x=5..8, y=4..5)
+        {"part": "pi_arcade_wharf_market", "x": 5, "y": 4},
+        # Left Forward-Stepping Ship-Hull Timber Gable + Anchor Portal (`凸` stepping +1 tile south to y=6)
+        {"part": "pi_gable_valley_4w", "x": 1, "y": 1},
+        {"part": "pi_gable_hull_4w", "x": 1, "y": 2},
+        {"part": "pi_portal_anchor_arch", "x": 1, "y": 4},
+    ]
+
+    # 7. pi-bgen-cartographer-compass-shop (asymmetric_tower_l, medium, 8x7 = 56)
+    c7_stamps: list[dict[str, Any]] = [
+        # Left 5w Coral-Stucco Chart & Sextant Shop (x=0..4, y=1..5 — extends behind rounded beacon left margin at x=4)
+        {"macro": "ridge_span", "x": 0, "y": 1, "w": 5, "left": "pi_roof_terra_l", "mids": ["pi_roof_terra_mB"], "right": "pi_roof_terra_r"},
+        {"macro": "wall_span", "x": 0, "y": 4, "w": 5, "left": "pi_wall_coral1f_l", "mids": ["pi_wall_coral1f_mA"], "right": "pi_wall_coral1f_mA"},
+        {"part": "pi_portal_anchor_arch", "x": 0, "y": 3},
+        {"part": "pi_stair_coral_2w", "x": 1, "y": 5},
+        # Right 4w Navigation Beacon & Compass Observatory Tower stepping +1 tile south (x=4..7, y=0..6)
+        {"part": "pi_base_lighthouse_4w", "x": 4, "y": 5},
+        {"part": "pi_shaft_lighthouse_4w", "x": 4, "y": 3},
+        {"part": "pi_tower_lighthouse_top", "x": 4, "y": 0},
+    ]
+
+    # 8. pi-bgen-rum-distillery-cellar (canopy_annex, medium, 9x7 = 63)
+    c8_stamps: list[dict[str, Any]] = [
+        # Left 6w 2-Storey Sugarcane Rum Distillery Main Block (x=0..5, y=0..5)
+        {"macro": "ridge_span", "x": 0, "y": 0, "w": 6, "left": "pi_roof_terra_l", "mids": terra_mids, "right": "pi_roof_terra_r"},
+        {"macro": "wall_span", "x": 0, "y": 3, "w": 6, "left": "pi_wall_stucco_l", "mids": stucco_mids, "right": "pi_wall_stucco_mA"},
+        {"macro": "wall_span", "x": 0, "y": 4, "w": 6, "left": "pi_wall_coral1f_l", "mids": ["pi_wall_coral1f_mA"], "right": "pi_wall_coral1f_mA"},
+        # Projecting Sailcloth Canopy + Full-Height Teak Mast Columns (P10+C5) + Coral Stair (C6)
+        {"part": "pi_canopy_rum_veranda", "x": 1, "y": 3},
+        {"part": "pi_col_teak_3h", "x": 1, "y": 3},
+        {"part": "pi_col_teak_3h", "x": 4, "y": 3},
+        {"part": "pi_stair_coral_2w", "x": 2, "y": 5},
+        # Stepped-down Right Oak-Barrel Aging Veranda Cellar Annex (x=6..8, y=1..5)
+        {"part": "pi_roof_terra_mB", "x": 6, "y": 1},
+        {"part": "pi_roof_terra_r", "x": 7, "y": 1},
+        {"macro": "wall_span", "x": 5, "y": 4, "w": 4, "left": "pi_wall_coral1f_mA", "mids": ["pi_wall_coral1f_mA"], "right": "pi_wall_coral1f_r"},
+        {"part": "pi_arcade_rum_hammock", "x": 5, "y": 4},
+    ]
+
+    # 9. pi-bgen-sailmaker-rigging-loft (cruciform_portico, medium, 8x7 = 56)
+    c9_stamps: list[dict[str, Any]] = [
+        {"part": "pi_chimney_coral_pot", "x": 3, "y": 0},
+        {"macro": "ridge_span", "x": 0, "y": 1, "w": 8, "left": "pi_roof_terra_l", "mids": terra_mids, "right": "pi_roof_terra_r"},
+        {"macro": "wall_span", "x": 0, "y": 4, "w": 8, "left": "pi_wall_coral1f_l", "mids": ["pi_wall_coral1f_mA"], "right": "pi_wall_coral1f_r"},
+        {"part": "pi_win_turquoise_shutter", "x": 0, "y": 4},
+        {"part": "pi_win_turquoise_shutter", "x": 6, "y": 4},
+        # Central South-Projecting Ship-Hull Rigging Loft Portico (`凸` stepping +1 tile south to y=6)
+        {"part": "pi_gable_valley_4w", "x": 2, "y": 1},
+        {"part": "pi_gable_hull_4w", "x": 2, "y": 2},
+        {"part": "pi_portal_anchor_arch", "x": 2, "y": 4},
+    ]
+
+    # 10. pi-bgen-harbor-fishmarket-wharf (arcade_hall, large, 10x8 = 80)
+    c10_stamps: list[dict[str, Any]] = [
+        {"macro": "ridge_span", "x": 0, "y": 1, "w": 10, "left": "pi_roof_terra_l", "mids": terra_mids, "right": "pi_roof_terra_r"},
+        {"part": "pi_crown_governor_belfry", "x": 1, "y": 0},
+        {"macro": "band_span", "x": 0, "y": 4, "w": 10, "left": "pi_band_teak_l", "mids": ["pi_band_teak_m"], "right": "pi_band_teak_r"},
+        {"macro": "wall_span", "x": 0, "y": 5, "w": 10, "left": "pi_wall_coral1f_l", "mids": ["pi_wall_coral1f_mA"], "right": "pi_wall_coral1f_r"},
+        # Left 1F Open Tropical Catch & Wharf Market Arcade (x=1..4, y=5..6)
+        {"part": "pi_arcade_wharf_market", "x": 1, "y": 5},
+        # Right Forward-Stepping Harbor Auction Hall Entrance (x=5..8, stepping +1 tile south to y=7)
+        {"macro": "gable_wing", "x": 5, "y": 1, "valley": "pi_gable_valley_4w", "slope": "pi_gable_slope_4w", "slopeRows": 0, "front": "pi_gable_hull_4w"},
+        {"part": "pi_portal_anchor_arch", "x": 5, "y": 5},
+    ]
+
+    # 11. pi-bgen-buccaneer-boarding-inn (courtyard_u, large, 10x8 = 80)
+    c11_stamps: list[dict[str, Any]] = [
+        # North Stucco Sailor Boarding-House Main Block (x=0..9, y=0..5)
+        {"macro": "ridge_span", "x": 0, "y": 0, "w": 10, "left": "pi_roof_terra_l", "mids": terra_mids, "right": "pi_roof_terra_r"},
+        {"macro": "wall_span", "x": 0, "y": 3, "w": 10, "left": "pi_wall_stucco_l", "mids": stucco_mids, "right": "pi_wall_stucco_r"},
+        {"macro": "wall_span", "x": 0, "y": 4, "w": 10, "left": "pi_wall_coral1f_l", "mids": ["pi_wall_coral1f_mA"], "right": "pi_wall_coral1f_r"},
+        {"part": "pi_portal_anchor_arch", "x": 3, "y": 3},
+        {"part": "pi_stair_coral_2w", "x": 4, "y": 5},
+        # West 3w Cabin Wing projecting to y=7 (x=0..2, y=1..7)
+        {"part": "pi_gable_valley_3w", "x": 0, "y": 1},
+        {"part": "pi_gable_prow_3w", "x": 0, "y": 3},
+        {"macro": "wall_span", "x": 0, "y": 5, "w": 3, "left": "pi_wall_stucco_l", "mids": ["pi_wall_stucco_mB"], "right": "pi_wall_stucco_r"},
+        {"macro": "wall_span", "x": 0, "y": 6, "w": 3, "left": "pi_wall_coral1f_l", "mids": ["pi_wall_coral1f_mA"], "right": "pi_wall_coral1f_r"},
+        {"part": "pi_win_turquoise_shutter", "x": 0, "y": 6},
+        # East 3w Cabin Wing projecting to y=7 (x=7..9, y=1..7)
+        {"part": "pi_gable_valley_3w", "x": 7, "y": 1},
+        {"part": "pi_gable_prow_3w", "x": 7, "y": 3},
+        {"macro": "wall_span", "x": 7, "y": 5, "w": 3, "left": "pi_wall_stucco_l", "mids": ["pi_wall_stucco_mB"], "right": "pi_wall_stucco_r"},
+        {"macro": "wall_span", "x": 7, "y": 6, "w": 3, "left": "pi_wall_coral1f_l", "mids": ["pi_wall_coral1f_mA"], "right": "pi_wall_coral1f_r"},
+        {"part": "pi_win_turquoise_shutter", "x": 7, "y": 6},
+    ]
+
     return [
         {
             "id": "pi-bgen-colonial-governor-bastion",
@@ -1181,6 +1438,124 @@ def build_compounds() -> list[dict[str, Any]]:
             "description": "회반죽 아치 북측 본관과 좌·우 선체목재 박공 회랑이 야자수와 황금 보물상자가 놓인 자유항 거래 중정을 ㄷ자로 감싸는 밀수상 상관.",
             "stamps": c5_stamps,
         },
+        {
+            "id": "pi-bgen-cannon-gunsmith-foundry",
+            "name": "해적 화포·머스킷 대장간",
+            "topology": "arcade_hall",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 2, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 4, "dy": 4, "w": 1, "h": 1},
+            "labels": {
+                "ko": "화포 대장간",
+                "en": "GUNSMITH",
+                "ja": "海賊砲鍛冶",
+                "zh": "火炮铁匠铺",
+            },
+            "tags": ["pirate-isles", "gunsmith", "cannon", "foundry", "blacksmith"],
+            "description": "산호석 쌍둥이 화덕 굴뚝과 1층 모루·포탄 개방 주조 아케이드 좌측으로 조타륜 선체목재 박공 현관이 남향 돌출된 해적 화포·머스킷 대장간.",
+            "stamps": c6_stamps,
+        },
+        {
+            "id": "pi-bgen-cartographer-compass-shop",
+            "name": "해도·나침반 항해술 상점",
+            "topology": "asymmetric_tower_l",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 1, "dy": 5, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 3, "w": 1, "h": 1},
+            "labels": {
+                "ko": "항해 해도상",
+                "en": "CHART SHOP",
+                "ja": "海図羅針盤店",
+                "zh": "海图罗盘铺",
+            },
+            "tags": ["pirate-isles", "cartographer", "compass", "shop", "navigation"],
+            "description": "산호석 해도 상점 본채 우측에 3/4 타원 암초 기단과 붉은·흰 줄무늬 원통 등대 관측탑이 남향 돌출 결합된 항해술·나침반 상점.",
+            "stamps": c7_stamps,
+        },
+        {
+            "id": "pi-bgen-rum-distillery-cellar",
+            "name": "사탕수수 럼주 증류 양조장",
+            "topology": "canopy_annex",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 2, "dy": 5, "w": 2, "h": 1},
+            "signSlot": {"dx": 4, "dy": 3, "w": 1, "h": 1},
+            "labels": {
+                "ko": "럼주 양조장",
+                "en": "RUM CELLAR",
+                "ja": "ラム蒸留所",
+                "zh": "朗姆酿酒坊",
+            },
+            "tags": ["pirate-isles", "rum", "distillery", "cellar", "brewery"],
+            "description": "붉은 줄무늬 범포 차양과 구리 증류기 현관, 밧줄 결속 선박 마스트 통기둥 본관 우측에 오크통 숙성 베란다 별관을 덧붙인 럼주 양조장.",
+            "stamps": c8_stamps,
+        },
+        {
+            "id": "pi-bgen-sailmaker-rigging-loft",
+            "name": "돛천·밧줄 선구 공방",
+            "topology": "cruciform_portico",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 3, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 5, "dy": 4, "w": 1, "h": 1},
+            "labels": {
+                "ko": "범포 선구점",
+                "en": "SAILMAKER",
+                "ja": "帆布船具工房",
+                "zh": "帆布船具坊",
+            },
+            "tags": ["pirate-isles", "sailmaker", "rigging", "chandlery", "workshop"],
+            "description": "청록 루버 덧창 테라코타 본채 중앙으로 조타륜 선체목재 박공과 닻 현판 석조 대문이 凸자로 돌출된 항구 돛천·밧줄 선구 공방.",
+            "stamps": c9_stamps,
+        },
+        {
+            "id": "pi-bgen-harbor-fishmarket-wharf",
+            "name": "열대 항구 어시장 경매장",
+            "topology": "arcade_hall",
+            "tier": "large",
+            "w": 10,
+            "h": 8,
+            "door": {"dx": 6, "dy": 7, "w": 2, "h": 1},
+            "signSlot": {"dx": 8, "dy": 5, "w": 1, "h": 1},
+            "labels": {
+                "ko": "항구 어시장",
+                "en": "FISH MARKET",
+                "ja": "港湾魚市場",
+                "zh": "海港鱼市场",
+            },
+            "tags": ["pirate-isles", "fishmarket", "wharf", "market", "harbor"],
+            "description": "경매 종루 큐폴라가 얹힌 좌측 개방 목조 어획물 매대 아케이드와 우측 남향 돌출 경매장 선체 박공 대문을 결합한 열대 항구 어시장.",
+            "stamps": c10_stamps,
+        },
+        {
+            "id": "pi-bgen-buccaneer-boarding-inn",
+            "name": "산호석 항해사 하숙 여관",
+            "topology": "courtyard_u",
+            "tier": "large",
+            "w": 10,
+            "h": 8,
+            "door": {"dx": 4, "dy": 5, "w": 2, "h": 1},
+            "signSlot": {"dx": 6, "dy": 3, "w": 1, "h": 1},
+            "labels": {
+                "ko": "항해사 여관",
+                "en": "SAILOR INN",
+                "ja": "航海士宿屋",
+                "zh": "航海士客栈",
+            },
+            "passableCells": [
+                [3, 6], [6, 6],
+                [3, 7], [4, 7], [5, 7], [6, 7],
+            ],
+            "tags": ["pirate-isles", "inn", "boarding-house", "sailor", "courtyard"],
+            "description": "산호 석회암·회반죽 본관과 좌·우 3칸 나침반 선체 박공 객실동이 청록 덧창과 현관 계단 앞 마당을 ㄷ자로 감싸는 항해사 하숙 여관.",
+            "stamps": c11_stamps,
+        },
     ]
 
 
@@ -1194,7 +1569,7 @@ def main() -> int:
     authored.extend(make_openings_bastion_skybridge(pal))
     authored.extend(make_lighthouse_belfry_props(pal))
 
-    assert 24 <= len(authored) <= 30, f"Expected 24..30 parts, got {len(authored)}"
+    assert 24 <= len(authored) <= 36, f"Expected 24..36 parts, got {len(authored)}"
 
     parts_manifest: list[dict[str, Any]] = []
     for pdef, im in authored:
@@ -1205,8 +1580,8 @@ def main() -> int:
 
     kit_doc = {
         "kitId": "pirate-isles-bgen-v1",
-        "title": "대항해 해적 군도(pirate_isles) 조립형 중·대형(L·XL) 5종 시공 건축 키트 v1",
-        "summary": "산호 석회암 요새·스페인풍 테라코타·선체 티크·붉은줄무늬 등대 조립 부품 30종 및 랜드마크 5종",
+        "title": "대항해 해적 군도(pirate_isles) 조립형 중·대형(M·L·XL) 11종 시공 건축 키트 v1",
+        "summary": "산호 석회암 요새·스페인풍 테라코타·선체 티크·붉은줄무늬 등대 조립 부품 35종 및 랜드마크·항구 상점 11종",
         "model": "gemini-4-carbon (thought_level: medium)",
         "license": "CC0",
         "palette": PALETTE_REL,

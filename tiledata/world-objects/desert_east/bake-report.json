@@ -2,33 +2,32 @@
   "world": "desert_east",
   "dry": false,
   "categories": [
-    "de01_grand_bazaar_caravanserai",
-    "de02_sultan_palace_courtyard",
-    "de03_sun_pyramid_ancient_ruins",
-    "de04_oasis_nomad_dunes"
+    "de05_oasis_palm_wadi_forest_ecosystem"
   ],
   "gate": {
-    "bundle_open": 340,
+    "bundle_open": 168,
     "owner_waiver": {
-      "batch": "owner-v5-remaster-desert-east-2026-12-14",
+      "batch": "owner-desert-east-living-2026-12-14",
       "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
-      "count": 340
+      "count": 168
     }
   },
-  "kits_before": 675,
-  "kits_after": 675,
-  "kits_added": 340,
-  "tileGroups_added": 4,
-  "tiles_before": 5617,
-  "tiles_after": 5617,
-  "cells_baked": 2564,
+  "kits_before": 681,
+  "kits_after": 729,
+  "kits_added": 48,
+  "variants_added": 16,
+  "animation_strips_added": 259,
+  "tileGroups_added": 1,
+  "tiles_before": 5697,
+  "tiles_after": 6896,
+  "cells_baked": 1199,
   "sheet_size_before": [
     768,
-    1888
+    1904
   ],
   "sheet_size_after": [
     768,
-    1888
+    2304
   ],
   "prior_tiles_changed": 0
 }

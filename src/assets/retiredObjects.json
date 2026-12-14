@@ -3954,6 +3954,34 @@
       "gm-w12-manor-main-wing": {
         "replacedBy": "gm-bgen-vampire-rose-manor",
         "reason": "Track 3: legacy gothic manor wing retired in favor of modular gm-bgen-vampire-rose-manor"
+      },
+      "gm-ogv2-bld-mausoleum-crypt": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "gm-ogv2-bld-gargoyle-chapel": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "gm-w12-crimson-chapel": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "gm-w12-clock-belltower": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "gm-w12-family-mausoleum": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "gm-w12-conservatory-glass": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "gm-w12-caretaker-lodge": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
       }
     },
     "joseon_baram": {
@@ -18240,6 +18268,10 @@
       "mc-ogv2-fest-snack-cart": {
         "reason": "Wave 2C+2D 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → ca-kiosk2-flowers-snacks-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2cd-stalls-2026-12-14, 2026-12-14)",
         "replacedBy": "ca-kiosk2-flowers-snacks-4x3"
+      },
+      "mc-roof-stairwell-penthouse": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
       }
     },
     "modern_city": {
@@ -22972,6 +23004,14 @@
       "mc-prop-cond-market-stall": {
         "reason": "Wave 2C+2D 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → mc-kiosk2-flowers-snacks-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2cd-stalls-2026-12-14, 2026-12-14)",
         "replacedBy": "mc-kiosk2-flowers-snacks-4x3"
+      },
+      "mc-bld-kr-laundry": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "mc-roof-stairwell-penthouse": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
       }
     },
     "monster_coast": {
@@ -26093,6 +26133,122 @@
       "sp-v2-house-40": {
         "replacedBy": "sp-bgen-town-rowhouse",
         "reason": "Track 3: legacy steampunk v2 house monolith retired in favor of modular sp-bgen building"
+      },
+      "sp-ogv2-v3-bld-royal-apothecary": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "sp-ogv2-v3-bld-crimson-tavern": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "sp-ogv2-v3-bld-cobalt-telegraph": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "sp-ogv2-v3-bld-bathstone-bakery": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "sp-ogv2-v3-bld-prussian-haberdasher": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "sp-ogv2-v3-bld-copper-foundry-hall": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "sp-v4-grand-copper-boiler": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "sp-v4-sub-boiler-shed": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "sp-v4-foreman-canteen": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "sp-v4-viaduct-station": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "sp-v4-rowhouse-terrace-a": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "sp-v4-rowhouse-terrace-b": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "sp-v4-steam-pumpworks": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "sp-v4-rowhouse-narrow-4w": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "sp-v4-brick-annex-5w": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "sp-v2-house-01": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "sp-v2-house-02": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "sp-v2-house-03": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "sp-v2-house-04": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "sp-v2-house-05": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "sp-v2-house-07": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "sp-v2-house-09": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "sp-v2-house-10": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "sp-v2-house-11": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "sp-v2-house-14": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "sp-ogv2-bgen-viaduct-station": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "sp-ogv2-bgen-ind-gatehouse": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "sp-ogv2-bgen-grand-boiler": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "sp-ogv2-bgen-sub-boiler-shed": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
       }
     },
     "wasteland_ruins": {
@@ -26592,6 +26748,42 @@
       "wl-w12-rusted-bus-shelter": {
         "replacedBy": "wl-bus2-shelter",
         "reason": "Track 3: legacy w12 bus shelter replaced by Carbon Medium orthographic 3/4 wl-bus2-shelter"
+      },
+      "wl-ogv2-bld-hydro-dome": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "wl-ogv2-bld-rust-gas-diner": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "wl-ogv2-bld-scrap-clinic": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "wl-ogv2-bld-watchtower-sniper": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "wl-ogv2-bld-water-purifier": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "wl-w12-vault-blast-gate": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "wl-w12-container-shanty-2f": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "wl-w12-scrap-saloon-bar": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "wl-w12-water-purifier-tower": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
       }
     },
     "wizarding_world": {
@@ -28541,6 +28733,50 @@
       "townhouse-twin-u": {
         "replacedBy": "wz-bgen-owlery-dorm-skybridge",
         "reason": "Track 3: legacy ref34 monolith retired in favor of modular wz-bgen-owlery-dorm-skybridge"
+      },
+      "wz-ogv2-bld-wand-shop": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "wz-ogv2-bld-apothecary-magic": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "wz-ogv2-bld-owl-post-tower": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "wz-v2-bld-greenhouse": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "wz-v2-bld-honeydukes": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "wz-v2-bld-three-broomsticks": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "wz-v2-bld-tome-scroll-shop": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "wz-v2-bld-joke-shop": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "wz-v2-bld-hagrid-hut": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "wz-v2-bld-boathouse": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "wz-v2-gate-boar-arch": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
       }
     },
     "farm_valley": {
@@ -28653,6 +28889,30 @@
       "fm-w02-trn-bus": {
         "replacedBy": "fm-bus2-shelter",
         "reason": "Track 3: legacy bus shelter replaced by Carbon Medium orthographic 3/4 fm-bus2-shelter"
+      },
+      "fm-bld-farmhouse-cottage": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "fm-bld-red-gambrel-barn": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "fm-bld-stone-grain-silo": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "fm-bld-glass-greenhouse": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "fm-bld-farmers-market-hall": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "fm-bld-winery-brewery": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
       }
     },
     "pirate_isles": {
@@ -29662,6 +29922,10 @@
       "pi-w03-fst-msk": {
         "reason": "Wave 2C+2D 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → pi-stall2-plaza-5x5 (3/4 관문 미통과 — 오너 면제 owner-wave2cd-stalls-2026-12-14, 2026-12-14)",
         "replacedBy": "pi-stall2-plaza-5x5"
+      },
+      "pi-ship-stern-cabin": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
       }
     },
     "sky_island": {
@@ -30352,6 +30616,22 @@
       "hg-w02-brk-bus": {
         "replacedBy": "hg-bus2-shelter",
         "reason": "Track 3: legacy bus stop replaced by Carbon Medium orthographic 3/4 hg-bus2-shelter"
+      },
+      "hg-bld-mana-crystal-exchange": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "hg-bld-artifact-armory-shop": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "hg-bld-awakening-clinic": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "hg-bld-raid-outpost-bunker": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
       }
     },
     "occult_zombie": {
@@ -30515,6 +30795,14 @@
       "oz-w03-rd-bus": {
         "replacedBy": "oz-bus2-shelter",
         "reason": "Track 3: legacy bus stop replaced by Carbon Medium orthographic 3/4 oz-bus2-shelter"
+      },
+      "oz-bld-shaman-shrine": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "oz-bld-old-redbrick-villa": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
       }
     },
     "cyberpunk_city": {
@@ -31014,6 +31302,54 @@
       "cp-v1-bld-42": {
         "replacedBy": "cp-bgen-kowloon-skybridge-hab",
         "reason": "Track 3: legacy cyberpunk v1 monolith building retired in favor of modular cp-bgen building"
+      },
+      "cp-v1-bld-subway-neon-entrance": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "cp-v1-bld-01": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "cp-v1-bld-02": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "cp-v1-bld-03": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "cp-v1-bld-04": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "cp-v1-bld-05": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "cp-v1-bld-06": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "cp-v1-bld-07": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "cp-v1-bld-09": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "cp-v1-bld-10": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "cp-v1-bld-35": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "cp-v1-bld-38": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
       }
     },
     "snow_north": {
@@ -31787,6 +32123,110 @@
       "mu-w02-tea-nood": {
         "reason": "Wave 2C+2D 2-Layer 모듈러 노점 전환(기존 통짜 노점 퇴역) → mu-stall2-baozi-tea-4x3 (3/4 관문 미통과 — 오너 면제 owner-wave2cd-stalls-2026-12-14, 2026-12-14)",
         "replacedBy": "mu-stall2-baozi-tea-4x3"
+      },
+      "mu-bld-shanmen-pailou": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "mu-bld-inn-keshe": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "mu-bld-pavilion-sword": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "mu-bld-biaoju-gate": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "mu-bld-elixir-hall": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "mu-bld-martial-dojo": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "mu-bld-zhangmen-hall": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "mu-bld-sword-forge": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "mu-bld-medicine-hall": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "mu-bld-teahouse": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "mu-bld-weapon-shop": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "mu-bld-qianzhuang": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "mu-bld-silk-shop": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "mu-bld-scholar-home": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "mu-bld-beggar-hut": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "mu-bld-river-tavern": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "mu-ogv2-bld-inn-keshe": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "mu-ogv2-bld-pavilion-sword": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "mu-ogv2-bld-biaoju-gate": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "mu-ogv2-bld-elixir-hall": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "mu-w12-escort-bureau": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "mu-w12-grand-inn-2f": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "mu-w12-courtesan-pavilion": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "mu-w12-black-market-den": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "mu-w12-herb-drying-pavilion": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "mu-w12-alchemy-furnace-hall": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
       }
     },
     "beodeul_massing": {
@@ -31987,6 +32427,26 @@
       "wf-temple-of-time-cathedral": {
         "replacedBy": "wf-kakariko-impa-manor",
         "reason": "Track 3: legacy temple monolith retired in favor of clean wf-kakariko-impa-manor"
+      },
+      "wf-wooden-windmill-tower": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "wf-hyrule-stable-tent": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "wf-traveler-camp-tent": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "wf-traveler-tent-blue": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
+      },
+      "wf-farm-grain-silo": {
+        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+        "replacedBy": "building-gen"
       }
     },
     "beodeul_forms": {

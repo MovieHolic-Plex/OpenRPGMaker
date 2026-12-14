@@ -1,0 +1,1934 @@
+{
+  "packId": "world-obj-prehistoric-ph05",
+  "title": "선사 시대 PH05 — 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계 (48종)",
+  "summary": "Carbon Medium 1-pass 3/4 선사 시대 RPG objects (선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계, 48 sprites)",
+  "description": "선사 시대 PH05 (선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계), 48 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "prehistoric",
+    "선사 시대",
+    "ph05",
+    "3/4",
+    "object-gen-v2",
+    "선사",
+    "시대",
+    "쥬라기",
+    "나무고사리",
+    "거대",
+    "소철",
+    "호박수지"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/prehistoric.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "ph-w05-elder-geyser-sequoia",
+      "name": "온천폭포 품은 태고 세쿼이아거목",
+      "w": 5,
+      "h": 5,
+      "type": "prop",
+      "description": "온천폭포 품은 태고 세쿼이아거목 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — Colossal 3/4 primeval redwood trunk bridging a steaming turquoise hot-spring waterfall over volcanic rock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "온천폭포 품은 태고 세쿼이아거목"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-elder-amber-nest-tree",
+      "name": "호박수지·익룡둥지 태고대목",
+      "w": 5,
+      "h": 5,
+      "type": "prop",
+      "description": "호박수지·익룡둥지 태고대목 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — Massive 3/4 ancient canopy tree oozing glowing golden amber resin with a dinosaur egg nest in its lower fork.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "호박수지·익룡둥지 태고대목"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-grove-jurassic-treeferns",
+      "name": "쥬라기 나무고사리 밀림군상",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "쥬라기 나무고사리 밀림군상 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — Dense 3/4 primeval stand of 4 tall scaly-trunked tree ferns with radiating emerald frond crowns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "쥬라기 나무고사리 밀림군상"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-arch-dino-rib-vines",
+      "name": "거대 화석갈비뼈·덩굴 생목아치",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "거대 화석갈비뼈·덩굴 생목아치 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — Walkable 3/4 prehistoric archway of colossal bleached megafauna ribs overgrown by living jungle vines & ferns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "거대 화석갈비뼈·덩굴 생목아치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-tree-giant-treefern",
+      "name": "고생대 거대 나무고사리",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "고생대 거대 나무고사리 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — Iconic 3/4 Jurassic tree fern with fibrous brown trunk and wide arching emerald frond rosette.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "고생대 거대 나무고사리"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-tree-king-cycad",
+      "name": "태고 왕소철(Cycad) 나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "태고 왕소철(Cycad) 나무 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — Chunky 3/4 pineapple-textured cycad trunk crowned with stiff dark-green fronds and central golden cone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "태고 왕소철(Cycad) 나무"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-tree-araucaria-monkey",
+      "name": "원시 아라우카리아 침엽수",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "원시 아라우카리아 침엽수 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — Tall 3/4 Jurassic monkey-puzzle conifer with whorl-tiered spiky green boughs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "원시 아라우카리아 침엽수"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-tree-primeval-ginkgo",
+      "name": "고생대 원시 은행나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "고생대 원시 은행나무 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — 3/4 ancient golden-green ginkgo biloba tree with fissured dark bark.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "고생대 원시 은행나무"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-tree-swamp-cypress",
+      "name": "석탄기 늪지 부벽뿌리수",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "석탄기 늪지 부벽뿌리수 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — 3/4 buttress-rooted swamp tree standing in shallow blue marsh water with hanging moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "석탄기 늪지 부벽뿌리수"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-tree-volcanic-palm",
+      "name": "화산지대 원시 야자수",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "화산지대 원시 야자수 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — 3/4 robust prehistoric fan-palm gripping dark basalt rock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "화산지대 원시 야자수"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-tree-amber-resin-pine",
+      "name": "황금 호박수지 원시송",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "황금 호박수지 원시송 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — 3/4 thick-barked conifer dripping bright yellow-orange amber tears.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "황금 호박수지 원시송"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-tree-charred-lava-snag",
+      "name": "용암 그을린 원시 고사목",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "용암 그을린 원시 고사목 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — 3/4 blackened volcanic deadwood snag glowing with faint orange ember cracks at base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "용암 그을린 원시 고사목"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-bush-giant-horsetail",
+      "name": "석탄기 거대 속새(칼라미테스) 수풀",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "석탄기 거대 속새(칼라미테스) 수풀 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — 3/4 jointed emerald prehistoric horsetail stalks rising from damp moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "석탄기 거대 속새(칼라미테스) 수풀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-bush-rafflesia-giant",
+      "name": "거대 식충 라플레시아 꽃덤불",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 식충 라플레시아 꽃덤불 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — 3/4 massive spotted crimson-red 5-petal jungle flower nestled in broad green leaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "거대 식충 라플레시아 꽃덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-fern-jurassic-fronds",
+      "name": "쥬라기 대엽 양치수풀",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "쥬라기 대엽 양치수풀 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — 3/4 oversized lush green prehistoric fern thicket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "쥬라기 대엽 양치수풀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-bush-cycad-rosette",
+      "name": "어린 소철·가시덤불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "어린 소철·가시덤불 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — 3/4 low spiky green cycad rosette with orange seed core.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "어린 소철·가시덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-rock-ammonite-fossil",
+      "name": "암모나이트 화석 박힌 암반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "암모나이트 화석 박힌 암반 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — 3/4 mossy limestone boulder displaying a sculpted spiral cream ammonite shell fossil.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "암모나이트 화석 박힌 암반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-log-giant-millipede-hollow",
+      "name": "이끼·양치 덮인 태고 통나무",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼·양치 덮인 태고 통나무 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — Massive 3/4 fallen primeval tree trunk covered in ferns and amber bracket fungi.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "이끼·양치 덮인 태고 통나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-stump-petrified-crystal",
+      "name": "규화목(석화) 보석 그루터기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "규화목(석화) 보석 그루터기 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — 3/4 mineralized stone tree stump gleaming with agate-red and teal crystal rings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "규화목(석화) 보석 그루터기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-water-geyser-hotspring",
+      "name": "화산 비취 간헐천 온천웅덩이",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "화산 비취 간헐천 온천웅덩이 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — 3/4 basalt-rimmed bubbling turquoise mineral pool with warm mineral terraces.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "화산 비취 간헐천 온천웅덩이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-water-swamp-lily-pool",
+      "name": "원시 수련 늪지 웅덩이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "원시 수련 늪지 웅덩이 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — 3/4 mossy jungle waterhole with rippling blue water and giant lilypads.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "원시 수련 늪지 웅덩이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-craft-tribal-torch-totem",
+      "name": "원시 부족 뼈장식 횃불기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "원시 부족 뼈장식 횃불기둥 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — 3/4 timber-and-bone totem post burning with vivid flickering orange-yellow fire.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "원시 부족 뼈장식 횃불기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-craft-flint-campfire",
+      "name": "수렵 야영 돌화덕 모닥불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "수렵 야영 돌화덕 모닥불 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — 3/4 volcanic-stone ring campfire with dancing orange-gold flames.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "수렵 야영 돌화덕 모닥불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-fungi-spore-biolum",
+      "name": "태고 야광 포자버섯 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "태고 야광 포자버섯 군락 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — 3/4 glowing teal-and-green prehistoric umbrella mushrooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "태고 야광 포자버섯 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-craft-primeval-hive-rock",
+      "name": "바위틈 원시 야생꿀 벌집",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바위틈 원시 야생꿀 벌집 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — 3/4 golden wild honeycomb built under a rock overhang with orbiting giant bees.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "바위틈 원시 야생꿀 벌집"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-fauna-amber-firefly-reeds",
+      "name": "반딧불 원시 늪갈대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "반딧불 원시 늪갈대 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — 3/4 marsh reeds hovered by bright yellow prehistoric fireflies.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "반딧불 원시 늪갈대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-rock-obsidian-outcrop",
+      "name": "흑요석 날카로운 화산바위",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "흑요석 날카로운 화산바위 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — 3/4 glossy dark slate-and-blue obsidian shard outcrop with moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "흑요석 날카로운 화산바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-flora-dino-footprint-mud",
+      "name": "공룡 발자국·양치 바닥데칼",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "공룡 발자국·양치 바닥데칼 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — Walkable 3/4 three-toed dinosaur track depression decal filled with blue rainwater & moss.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "공룡 발자국·양치 바닥데칼"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w05-flora-fern-frond-mat",
+      "name": "거대 고사리잎 낙엽 매트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 고사리잎 낙엽 매트 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — Walkable 3/4 scattered green-and-ochre fallen fern fronds decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "거대 고사리잎 낙엽 매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w05-water-hotspring-puddle",
+      "name": "온천수 고인 청록 물웅덩이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "온천수 고인 청록 물웅덩이 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — Walkable 3/4 turquoise mineral puddle decal rimmed with pale travertine stone.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "온천수 고인 청록 물웅덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w05-flora-amber-pebble-mat",
+      "name": "호박원석·이끼 자갈 매트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "호박원석·이끼 자갈 매트 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — Walkable 3/4 mossy pebbles glinting with golden amber nuggets decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "호박원석·이끼 자갈 매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w05-flora-primeval-moss-mat",
+      "name": "태고 융단 이끼 매트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "태고 융단 이끼 매트 (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — Walkable 3/4 thick lush emerald moss cushion carpet decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "태고 융단 이끼 매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w05-tree-giant-treefern-v2",
+      "name": "고생대 거대 나무고사리 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "고생대 거대 나무고사리 (개체변형 B) (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — Distinct non-mirrored sibling variant -v2 of ph-w05-tree-giant-treefern (Iconic 3/4 Jurassic tree fern with fibrous brown trunk and wide arching emerald frond rosette.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "고생대 거대 나무고사리 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-tree-giant-treefern-v3",
+      "name": "고생대 거대 나무고사리 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "고생대 거대 나무고사리 (개체변형 C) (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — Distinct non-mirrored sibling variant -v3 of ph-w05-tree-giant-treefern (Iconic 3/4 Jurassic tree fern with fibrous brown trunk and wide arching emerald frond rosette.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "고생대 거대 나무고사리 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-tree-king-cycad-v2",
+      "name": "태고 왕소철(Cycad) 나무 (개체변형 B)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "태고 왕소철(Cycad) 나무 (개체변형 B) (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — Distinct non-mirrored sibling variant -v2 of ph-w05-tree-king-cycad (Chunky 3/4 pineapple-textured cycad trunk crowned with stiff dark-green fronds and central golden cone.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "태고 왕소철(Cycad) 나무 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-tree-king-cycad-v3",
+      "name": "태고 왕소철(Cycad) 나무 (개체변형 C)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "태고 왕소철(Cycad) 나무 (개체변형 C) (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — Distinct non-mirrored sibling variant -v3 of ph-w05-tree-king-cycad (Chunky 3/4 pineapple-textured cycad trunk crowned with stiff dark-green fronds and central golden cone.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "태고 왕소철(Cycad) 나무 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-tree-araucaria-monkey-v2",
+      "name": "원시 아라우카리아 침엽수 (개체변형 B)",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "원시 아라우카리아 침엽수 (개체변형 B) (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — Distinct non-mirrored sibling variant -v2 of ph-w05-tree-araucaria-monkey (Tall 3/4 Jurassic monkey-puzzle conifer with whorl-tiered spiky green boughs.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "원시 아라우카리아 침엽수 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-tree-araucaria-monkey-v3",
+      "name": "원시 아라우카리아 침엽수 (개체변형 C)",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "원시 아라우카리아 침엽수 (개체변형 C) (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — Distinct non-mirrored sibling variant -v3 of ph-w05-tree-araucaria-monkey (Tall 3/4 Jurassic monkey-puzzle conifer with whorl-tiered spiky green boughs.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "원시 아라우카리아 침엽수 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-tree-swamp-cypress-v2",
+      "name": "석탄기 늪지 부벽뿌리수 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "석탄기 늪지 부벽뿌리수 (개체변형 B) (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — Distinct non-mirrored sibling variant -v2 of ph-w05-tree-swamp-cypress (3/4 buttress-rooted swamp tree standing in shallow blue marsh water with hanging moss.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "석탄기 늪지 부벽뿌리수 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-tree-swamp-cypress-v3",
+      "name": "석탄기 늪지 부벽뿌리수 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "석탄기 늪지 부벽뿌리수 (개체변형 C) (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — Distinct non-mirrored sibling variant -v3 of ph-w05-tree-swamp-cypress (3/4 buttress-rooted swamp tree standing in shallow blue marsh water with hanging moss.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "석탄기 늪지 부벽뿌리수 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-bush-giant-horsetail-v2",
+      "name": "석탄기 거대 속새(칼라미테스) 수풀 (개체변형 B)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "석탄기 거대 속새(칼라미테스) 수풀 (개체변형 B) (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — Distinct non-mirrored sibling variant -v2 of ph-w05-bush-giant-horsetail (3/4 jointed emerald prehistoric horsetail stalks rising from damp moss.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "석탄기 거대 속새(칼라미테스) 수풀 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-bush-giant-horsetail-v3",
+      "name": "석탄기 거대 속새(칼라미테스) 수풀 (개체변형 C)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "석탄기 거대 속새(칼라미테스) 수풀 (개체변형 C) (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — Distinct non-mirrored sibling variant -v3 of ph-w05-bush-giant-horsetail (3/4 jointed emerald prehistoric horsetail stalks rising from damp moss.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "석탄기 거대 속새(칼라미테스) 수풀 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-fern-jurassic-fronds-v2",
+      "name": "쥬라기 대엽 양치수풀 (개체변형 B)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "쥬라기 대엽 양치수풀 (개체변형 B) (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — Distinct non-mirrored sibling variant -v2 of ph-w05-fern-jurassic-fronds (3/4 oversized lush green prehistoric fern thicket.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "쥬라기 대엽 양치수풀 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-fern-jurassic-fronds-v3",
+      "name": "쥬라기 대엽 양치수풀 (개체변형 C)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "쥬라기 대엽 양치수풀 (개체변형 C) (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — Distinct non-mirrored sibling variant -v3 of ph-w05-fern-jurassic-fronds (3/4 oversized lush green prehistoric fern thicket.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "쥬라기 대엽 양치수풀 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-rock-ammonite-fossil-v2",
+      "name": "암모나이트 화석 박힌 암반 (개체변형 B)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "암모나이트 화석 박힌 암반 (개체변형 B) (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — Distinct non-mirrored sibling variant -v2 of ph-w05-rock-ammonite-fossil (3/4 mossy limestone boulder displaying a sculpted spiral cream ammonite shell fossil.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "암모나이트 화석 박힌 암반 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-rock-ammonite-fossil-v3",
+      "name": "암모나이트 화석 박힌 암반 (개체변형 C)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "암모나이트 화석 박힌 암반 (개체변형 C) (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — Distinct non-mirrored sibling variant -v3 of ph-w05-rock-ammonite-fossil (3/4 mossy limestone boulder displaying a sculpted spiral cream ammonite shell fossil.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "암모나이트 화석 박힌 암반 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w05-flora-fern-frond-mat-v2",
+      "name": "거대 고사리잎 낙엽 매트 (개체변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 고사리잎 낙엽 매트 (개체변형 B) (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — Distinct non-mirrored sibling variant -v2 of ph-w05-flora-fern-frond-mat (Walkable 3/4 scattered green-and-ochre fallen fern fronds decal.) matching occupied 16x16 cell mask.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "거대 고사리잎 낙엽 매트 (개체변형 B)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w05-flora-fern-frond-mat-v3",
+      "name": "거대 고사리잎 낙엽 매트 (개체변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 고사리잎 낙엽 매트 (개체변형 C) (선사 시대 · 선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계) — Distinct non-mirrored sibling variant -v3 of ph-w05-flora-fern-frond-mat (Walkable 3/4 scattered green-and-ochre fallen fern fronds decal.) matching occupied 16x16 cell mask.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph05_jurassic_cycad_fern_forest_ecosystem",
+        "선사",
+        "시대",
+        "쥬라기",
+        "나무고사리",
+        "거대",
+        "소철",
+        "호박수지",
+        "세쿼이아",
+        "온천",
+        "원시림",
+        "생태계",
+        "거대 고사리잎 낙엽 매트 (개체변형 C)"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

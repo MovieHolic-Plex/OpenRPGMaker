@@ -2,32 +2,32 @@
   "world": "cyberpunk_city",
   "dry": false,
   "categories": [
-    "cp01_neon_street_market_bar",
-    "cp02_corp_clinic_netrunner",
-    "cp03_slum_transit_vehicles"
+    "neon-rooftop-hydro-bonsai-forest-ecosystem"
   ],
   "gate": {
-    "bundle_open": 300,
+    "bundle_open": 180,
     "owner_waiver": {
-      "batch": "owner-v5-remaster-cyberpunk-city-2026-12-14",
+      "batch": "owner-cyberpunk-city-living-2026-12-14",
       "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
-      "count": 300
+      "count": 180
     }
   },
-  "kits_before": 662,
-  "kits_after": 662,
-  "kits_added": 300,
-  "tileGroups_added": 3,
-  "tiles_before": 8114,
-  "tiles_after": 8114,
-  "cells_baked": 1990,
+  "kits_before": 668,
+  "kits_after": 716,
+  "kits_added": 48,
+  "variants_added": 16,
+  "animation_strips_added": 343,
+  "tileGroups_added": 1,
+  "tiles_before": 8198,
+  "tiles_after": 9666,
+  "cells_baked": 1468,
   "sheet_size_before": [
     768,
-    2720
+    2736
   ],
   "sheet_size_after": [
     768,
-    2720
+    3232
   ],
   "prior_tiles_changed": 0
 }

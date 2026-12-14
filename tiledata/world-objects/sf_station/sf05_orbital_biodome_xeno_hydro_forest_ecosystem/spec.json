@@ -1,0 +1,1722 @@
+{
+  "packId": "world-obj-sf-station-sf05",
+  "title": "SF 정거장 SF05 — SF 궤도 바이오돔 산소림·외계 수경식물 생태계 (48종)",
+  "summary": "Carbon Medium 1-pass 3/4 SF 정거장 RPG objects (SF 궤도 바이오돔 산소림·외계 수경식물 생태계, 48 sprites)",
+  "description": "SF 정거장 SF05 (SF 궤도 바이오돔 산소림·외계 수경식물 생태계), 48 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "sf_station",
+    "SF 정거장",
+    "sf05",
+    "3/4",
+    "object-gen-v2",
+    "SF",
+    "궤도",
+    "바이오돔",
+    "산소림",
+    "외계",
+    "수경식물",
+    "생태계"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "sf-sf05-elder-oxygen-mother-tree",
+      "name": "궤도 바이오돔 산소생성 모체거목",
+      "w": 5,
+      "h": 5,
+      "type": "prop",
+      "description": "궤도 바이오돔 산소생성 모체거목 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Colossal 3/4 orbital oxygen-generator mother bio-tree anchored in a white-titanium life-support ring with glowing cyan conduits and lush emerald canopy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "궤도 바이오돔 산소생성 모체거목"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-elder-xeno-crystal-tree",
+      "name": "외계 결정 산호 첨탑거목",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "외계 결정 산호 첨탑거목 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Monumental 3/4 crystalline xeno-coral spire tree uniting faceted sapphire-cyan crystal boughs, pink alien polyps, and glowing spore pods.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "외계 결정 산호 첨탑거목"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-arch-biodome-vine-ring",
+      "name": "생체발광 에어록 덩굴링 아치",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "생체발광 에어록 덩굴링 아치 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Walkable 3/4 orbital biodome airlock ring arch overgrown with emerald oxygen vines and glowing cyan-pink bioluminescent blooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "생체발광 에어록 덩굴링 아치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-grove-oxygen-birch-cluster",
+      "name": "바이오돔 은자작 산소림 군상",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "바이오돔 은자작 산소림 군상 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Overlapping 3/4 orbital park grove of silver-white oxygen birches with seafoam-emerald crowns and brushed-steel root sensor collar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "바이오돔 은자작 산소림 군상"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-tree-aeropod-silver-birch",
+      "name": "에어로포드 은자작 산소수목",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "에어로포드 은자작 산소수목 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Twin 3/4 pale silver birch trunks rooted in a circular white aero-pod basin with mint-emerald leaf clusters and cyan LED rim.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "에어로포드 은자작 산소수목"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-tree-glow-xeno-willow",
+      "name": "시안 생체발광 외계 수양버들",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "시안 생체발광 외계 수양버들 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Drooping 3/4 cyan-and-teal bioluminescent xeno-willow tendrils cascading around a dark alien trunk in an orbital deck collar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "시안 생체발광 외계 수양버들"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-tree-alien-spore-palm",
+      "name": "나선형 외계 포자 야자수",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "나선형 외계 포자 야자수 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Spiral-ribbed 3/4 alien spore-palm crowned with broad teal-emerald frond plates and glowing pink-orange spore bladders.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "나선형 외계 포자 야자수"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-tree-hydro-algae-column",
+      "name": "수경 시트러스·조류 배양기둥나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "수경 시트러스·조류 배양기둥나무 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Vertical 3/4 glass-and-titanium hydroponic algae column topped by a sculpted emerald citrus canopy studded with bright orange fruit.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "수경 시트러스·조류 배양기둥나무"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-tree-xeno-coral-bonsai",
+      "name": "외계 산호수 바이오 포드목",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "외계 산호수 바이오 포드목 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Sculpted 3/4 pink-and-cyan xeno-coral canopy tree mounted in a beveled white-titanium orbital bio-planter.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "외계 산호수 바이오 포드목"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-tree-cryo-pine-pod",
+      "name": "극저온 적응 청침엽 산소목",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "극저온 적응 청침엽 산소목 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Tiered 3/4 blue-teal and frost-white orbital conifer tree rooted in an insulated slate-steel cryo planter pod.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "극저온 적응 청침엽 산소목"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-tree-crimson-nebula-maple",
+      "name": "성운 적단풍 바이오돔 정원수",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "성운 적단풍 바이오돔 정원수 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Broad 3/4 crimson-and-rose nebula foliage tree set in a brushed-platinum deck ring with glowing cyan moisture sensors.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "성운 적단풍 바이오돔 정원수"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-grove-xeno-spore-thicket",
+      "name": "외계 발광포자·수정식물 군락",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "외계 발광포자·수정식물 군락 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Dense 3/4 xenobotany cluster combining spiral spore-fronds, sapphire crystal spires, and glowing seafoam xeno-ferns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "외계 발광포자·수정식물 군락"
+      ],
+      "block": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-bush-glow-plasma-kelp",
+      "name": "발광 플라즈마 켈프 수조관목",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "발광 플라즈마 켈프 수조관목 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Pressurized 3/4 cylindrical glass bio-tank housing swaying cyan-and-emerald glowing plasma-kelp blades.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "발광 플라즈마 켈프 수조관목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-bush-crystal-xeno-shroom",
+      "name": "결정질 외계 발광버섯 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "결정질 외계 발광버섯 군락 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Tiered 3/4 crystalline sapphire-and-cyan xeno-shroom cluster erupting from a mossy regolith containment tray.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "결정질 외계 발광버섯 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-fern-xeno-prism-rosette",
+      "name": "프리즘 외계 양치류 포드",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "프리즘 외계 양치류 포드 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Rosette of chunky 3/4 teal-emerald xeno-fern fronds tipped with pale cyan crystal buds inside a white hexagonal pod.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "프리즘 외계 양치류 포드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-bush-hydro-berry-rack",
+      "name": "궤도 수경 베리 재배트레이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "궤도 수경 베리 재배트레이 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Two-tier 3/4 white-steel orbital hydroponic grow rack lush with green leaves and glowing orange nutrient berry clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "궤도 수경 베리 재배트레이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-bush-nebula-orchid-dome",
+      "name": "무중력 유리돔 성운난초",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "무중력 유리돔 성운난초 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Hemispherical 3/4 glass micro-dome sheltering vivid pink-and-white xeno-orchid blooms on emerald moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "무중력 유리돔 성운난초"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-bush-oxygen-reed-filter",
+      "name": "공기정화 청갈대 바이오필터",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "공기정화 청갈대 바이오필터 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Chunky 3/4 vertical teal bio-scrubber reeds anchored in a vented brushed-steel air-filtration trough.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "공기정화 청갈대 바이오필터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-water-zerog-sphere-basin",
+      "name": "무중력 자기장 수구 분수대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "무중력 자기장 수구 분수대 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — 3/4 zero-G magnetic fountain ring suspending a luminous 3D cyan-blue water sphere and orbiting droplets over a sleek basin.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "무중력 자기장 수구 분수대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-water-nutrient-bio-pool",
+      "name": "영양안개 수경 양식 수조연못",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "영양안개 수경 양식 수조연못 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — 3/4 beveled white-titanium aquaculture pool filled with glowing azure-teal nutrient water, floating bio-pads, and mist nozzles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "영양안개 수경 양식 수조연못"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-water-hydro-cascade-wall",
+      "name": "바이오돔 산소 폭포 수벽",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "바이오돔 산소 폭포 수벽 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Stepped 3/4 titanium-and-moss waterfall wall streaming sparkling cyan-blue oxygenated water into a deck basin.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "바이오돔 산소 폭포 수벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-rock-asteroid-moss-core",
+      "name": "테라포밍 이끼 소행성 표본석",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "테라포밍 이끼 소행성 표본석 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Faceted 3/4 dark asteroid regolith boulder colonized by emerald moss pads and a glowing cyan crystal core seam.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "테라포밍 이끼 소행성 표본석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-fungi-spore-incubator-pod",
+      "name": "외계 포자낭 배양 캡슐",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "외계 포자낭 배양 캡슐 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Open 3/4 titanium bio-incubator dish sprouting bulbous pink-and-cyan glowing alien spore pods.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "외계 포자낭 배양 캡슐"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-stump-petrified-xeno-trunk",
+      "name": "규화 외계고목 단면 표본대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "규화 외계고목 단면 표본대 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Mounted 3/4 petrified alien tree stump revealing concentric glowing cyan crystal heartwood rings inside dark bark.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "규화 외계고목 단면 표본대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-ruin-terraform-beacon",
+      "name": "테라포밍 생태 관측 모놀리스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "테라포밍 생태 관측 모놀리스 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Sleek 3/4 white-and-slate terraforming sensor monolith wrapped in living green vines with a glowing cyan holo-rune lens.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "테라포밍 생태 관측 모놀리스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-craft-pollinator-drone-pod",
+      "name": "바이오돔 수분드론 벌집포드",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바이오돔 수분드론 벌집포드 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Domed 3/4 white-titanium pollinator drone pod with glowing orange-amber docking ports and cyan telemetry strip.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "바이오돔 수분드론 벌집포드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-craft-biodome-bee-hive",
+      "name": "궤도 생태계 인공 양봉 하이브",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "궤도 생태계 인공 양봉 하이브 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Orbital 3/4 brushed-platinum bio-apiary hive unit with glowing ports and orbiting silver-winged pollinator drones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "궤도 생태계 인공 양봉 하이브"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-craft-plasma-grow-lantern",
+      "name": "태양광 모사 플라즈마 생장등주",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "태양광 모사 플라즈마 생장등주 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Brushed-steel 3/4 biodome pathway solar-spectrum lantern column glowing with warm orange-amber plasma light over moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "태양광 모사 플라즈마 생장등주"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-flora-glow-spore-grate",
+      "name": "발광 포자이끼 데크 그레이트 데칼",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "발광 포자이끼 데크 그레이트 데칼 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Walkable 3/4 orbital steel deck-grate decal overgrown with emerald moss clusters and glowing cyan-teal xeno-spores.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "발광 포자이끼 데크 그레이트 데칼"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sf-sf05-water-condensation-ripple",
+      "name": "바이오돔 결로 물결 바닥 데칼",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바이오돔 결로 물결 바닥 데칼 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Walkable 3/4 concentric cyan-blue condensation water ripple decal on brushed orbital deck plating.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "바이오돔 결로 물결 바닥 데칼"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sf-sf05-flora-xeno-petal-drift",
+      "name": "외계 발광꽃잎 산책로 데칼",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "외계 발광꽃잎 산책로 데칼 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Walkable 3/4 drift of bioluminescent pink-and-cyan xeno blossom petals across dark-moss biodome turf.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "외계 발광꽃잎 산책로 데칼"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sf-sf05-flora-hex-turf-stepping",
+      "name": "육각 바이오잔디 디딤패널 데칼",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "육각 바이오잔디 디딤패널 데칼 (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Walkable 3/4 interlocking white-titanium hexagonal stepping plates set into emerald biodome oxygen turf.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "육각 바이오잔디 디딤패널 데칼"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sf-sf05-tree-aeropod-silver-birch-v2",
+      "name": "에어로포드 은자작 산소수목 (개체변형 B)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "에어로포드 은자작 산소수목 (개체변형 B) (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Distinct non-mirrored sibling variant -v2 of sf-sf05-tree-aeropod-silver-birch (Twin 3/4 pale silver birch trunks rooted in a circular white aero-pod basin with mint-emerald leaf clusters and cyan LED rim.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "에어로포드 은자작 산소수목 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-tree-aeropod-silver-birch-v3",
+      "name": "에어로포드 은자작 산소수목 (개체변형 C)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "에어로포드 은자작 산소수목 (개체변형 C) (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Distinct non-mirrored sibling variant -v3 of sf-sf05-tree-aeropod-silver-birch (Twin 3/4 pale silver birch trunks rooted in a circular white aero-pod basin with mint-emerald leaf clusters and cyan LED rim.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "에어로포드 은자작 산소수목 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-tree-glow-xeno-willow-v2",
+      "name": "시안 생체발광 외계 수양버들 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "시안 생체발광 외계 수양버들 (개체변형 B) (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Distinct non-mirrored sibling variant -v2 of sf-sf05-tree-glow-xeno-willow (Drooping 3/4 cyan-and-teal bioluminescent xeno-willow tendrils cascading around a dark alien trunk in an orbital deck collar.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "시안 생체발광 외계 수양버들 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-tree-glow-xeno-willow-v3",
+      "name": "시안 생체발광 외계 수양버들 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "시안 생체발광 외계 수양버들 (개체변형 C) (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Distinct non-mirrored sibling variant -v3 of sf-sf05-tree-glow-xeno-willow (Drooping 3/4 cyan-and-teal bioluminescent xeno-willow tendrils cascading around a dark alien trunk in an orbital deck collar.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "시안 생체발광 외계 수양버들 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-tree-alien-spore-palm-v2",
+      "name": "나선형 외계 포자 야자수 (개체변형 B)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "나선형 외계 포자 야자수 (개체변형 B) (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Distinct non-mirrored sibling variant -v2 of sf-sf05-tree-alien-spore-palm (Spiral-ribbed 3/4 alien spore-palm crowned with broad teal-emerald frond plates and glowing pink-orange spore bladders.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "나선형 외계 포자 야자수 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-tree-alien-spore-palm-v3",
+      "name": "나선형 외계 포자 야자수 (개체변형 C)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "나선형 외계 포자 야자수 (개체변형 C) (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Distinct non-mirrored sibling variant -v3 of sf-sf05-tree-alien-spore-palm (Spiral-ribbed 3/4 alien spore-palm crowned with broad teal-emerald frond plates and glowing pink-orange spore bladders.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "나선형 외계 포자 야자수 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-tree-hydro-algae-column-v2",
+      "name": "수경 시트러스·조류 배양기둥나무 (개체변형 B)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "수경 시트러스·조류 배양기둥나무 (개체변형 B) (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Distinct non-mirrored sibling variant -v2 of sf-sf05-tree-hydro-algae-column (Vertical 3/4 glass-and-titanium hydroponic algae column topped by a sculpted emerald citrus canopy studded with bright orange fruit.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "수경 시트러스·조류 배양기둥나무 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-tree-hydro-algae-column-v3",
+      "name": "수경 시트러스·조류 배양기둥나무 (개체변형 C)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "수경 시트러스·조류 배양기둥나무 (개체변형 C) (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Distinct non-mirrored sibling variant -v3 of sf-sf05-tree-hydro-algae-column (Vertical 3/4 glass-and-titanium hydroponic algae column topped by a sculpted emerald citrus canopy studded with bright orange fruit.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "수경 시트러스·조류 배양기둥나무 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-tree-xeno-coral-bonsai-v2",
+      "name": "외계 산호수 바이오 포드목 (개체변형 B)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "외계 산호수 바이오 포드목 (개체변형 B) (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Distinct non-mirrored sibling variant -v2 of sf-sf05-tree-xeno-coral-bonsai (Sculpted 3/4 pink-and-cyan xeno-coral canopy tree mounted in a beveled white-titanium orbital bio-planter.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "외계 산호수 바이오 포드목 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-tree-xeno-coral-bonsai-v3",
+      "name": "외계 산호수 바이오 포드목 (개체변형 C)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "외계 산호수 바이오 포드목 (개체변형 C) (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Distinct non-mirrored sibling variant -v3 of sf-sf05-tree-xeno-coral-bonsai (Sculpted 3/4 pink-and-cyan xeno-coral canopy tree mounted in a beveled white-titanium orbital bio-planter.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "외계 산호수 바이오 포드목 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-bush-glow-plasma-kelp-v2",
+      "name": "발광 플라즈마 켈프 수조관목 (개체변형 B)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "발광 플라즈마 켈프 수조관목 (개체변형 B) (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Distinct non-mirrored sibling variant -v2 of sf-sf05-bush-glow-plasma-kelp (Pressurized 3/4 cylindrical glass bio-tank housing swaying cyan-and-emerald glowing plasma-kelp blades.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "발광 플라즈마 켈프 수조관목 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-bush-glow-plasma-kelp-v3",
+      "name": "발광 플라즈마 켈프 수조관목 (개체변형 C)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "발광 플라즈마 켈프 수조관목 (개체변형 C) (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Distinct non-mirrored sibling variant -v3 of sf-sf05-bush-glow-plasma-kelp (Pressurized 3/4 cylindrical glass bio-tank housing swaying cyan-and-emerald glowing plasma-kelp blades.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "발광 플라즈마 켈프 수조관목 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-bush-crystal-xeno-shroom-v2",
+      "name": "결정질 외계 발광버섯 군락 (개체변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "결정질 외계 발광버섯 군락 (개체변형 B) (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Distinct non-mirrored sibling variant -v2 of sf-sf05-bush-crystal-xeno-shroom (Tiered 3/4 crystalline sapphire-and-cyan xeno-shroom cluster erupting from a mossy regolith containment tray.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "결정질 외계 발광버섯 군락 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-bush-crystal-xeno-shroom-v3",
+      "name": "결정질 외계 발광버섯 군락 (개체변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "결정질 외계 발광버섯 군락 (개체변형 C) (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Distinct non-mirrored sibling variant -v3 of sf-sf05-bush-crystal-xeno-shroom (Tiered 3/4 crystalline sapphire-and-cyan xeno-shroom cluster erupting from a mossy regolith containment tray.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "결정질 외계 발광버섯 군락 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-sf05-flora-glow-spore-grate-v2",
+      "name": "발광 포자이끼 데크 그레이트 데칼 (개체변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "발광 포자이끼 데크 그레이트 데칼 (개체변형 B) (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Distinct non-mirrored sibling variant -v2 of sf-sf05-flora-glow-spore-grate (Walkable 3/4 orbital steel deck-grate decal overgrown with emerald moss clusters and glowing cyan-teal xeno-spores.) preserving exact occupied 16x16 cell mask.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "발광 포자이끼 데크 그레이트 데칼 (개체변형 B)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sf-sf05-flora-glow-spore-grate-v3",
+      "name": "발광 포자이끼 데크 그레이트 데칼 (개체변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "발광 포자이끼 데크 그레이트 데칼 (개체변형 C) (SF 정거장 · SF 궤도 바이오돔 산소림·외계 수경식물 생태계) — Distinct non-mirrored sibling variant -v3 of sf-sf05-flora-glow-spore-grate (Walkable 3/4 orbital steel deck-grate decal overgrown with emerald moss clusters and glowing cyan-teal xeno-spores.) preserving exact occupied 16x16 cell mask.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "orbital-biodome-xeno-hydro-forest-ecosystem",
+        "SF",
+        "궤도",
+        "바이오돔",
+        "산소림",
+        "외계",
+        "수경식물",
+        "생태계",
+        "발광 포자이끼 데크 그레이트 데칼 (개체변형 C)"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

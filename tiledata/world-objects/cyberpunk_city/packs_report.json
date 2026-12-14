@@ -1,9 +1,9 @@
 {
   "schema": "oprn-store-pack/1",
   "world": "cyberpunk_city",
-  "totalPacks": 3,
-  "totalSprites": 300,
-  "totalTiles": 1990,
+  "totalPacks": 4,
+  "totalSprites": 348,
+  "totalTiles": 2429,
   "packs": [
     {
       "category": "cp01_neon_street_market_bar",
@@ -40,6 +40,18 @@
         480
       ],
       "distDir": "tiledata/world-objects/cyberpunk_city/cp03_slum_transit_vehicles/dist-pack"
+    },
+    {
+      "category": "neon-rooftop-hydro-bonsai-forest-ecosystem",
+      "packId": "world-obj-cyberpunk-city-cp04",
+      "nameKo": "사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계",
+      "sprites": 48,
+      "tiles": 439,
+      "sheetSize": [
+        384,
+        304
+      ],
+      "distDir": "tiledata/world-objects/cyberpunk_city/cp04_neon_rooftop_hydro_bonsai_forest_ecosystem/dist-pack"
     }
   ]
 }

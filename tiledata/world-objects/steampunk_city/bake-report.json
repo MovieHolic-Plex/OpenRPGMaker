@@ -2,30 +2,32 @@
   "world": "steampunk_city",
   "dry": false,
   "categories": [
-    "sp01_clockwork_airship_brassworks"
+    "clockwork-conservatory-steam-park-forest-ecosystem"
   ],
   "gate": {
-    "bundle_open": 30,
+    "bundle_open": 165,
     "owner_waiver": {
-      "batch": "owner-v5-remaster-16worlds-2026-12-14",
+      "batch": "owner-steampunk-city-living-2026-12-14",
       "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
-      "count": 30
+      "count": 165
     }
   },
-  "kits_before": 625,
-  "kits_after": 625,
-  "kits_added": 30,
+  "kits_before": 647,
+  "kits_after": 695,
+  "kits_added": 48,
+  "variants_added": 16,
+  "animation_strips_added": 295,
   "tileGroups_added": 1,
-  "tiles_before": 12187,
-  "tiles_after": 12187,
-  "cells_baked": 222,
+  "tiles_before": 12314,
+  "tiles_after": 13646,
+  "cells_baked": 1332,
   "sheet_size_before": [
     768,
-    4064
+    4112
   ],
   "sheet_size_after": [
     768,
-    4064
+    4560
   ],
   "prior_tiles_changed": 0
 }

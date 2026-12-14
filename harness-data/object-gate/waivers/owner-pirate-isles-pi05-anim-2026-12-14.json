@@ -1,0 +1,3420 @@
+{
+ "schema": "oprn-object-gate-owner-waiver/1",
+ "id": "owner-pirate-isles-pi05-anim-2026-12-14",
+ "owner": "구워도 되고 앞으로는 전부 오너 면제다 (2026-11-12 상시 면제 · 남은거 다 해 2026-12-14)",
+ "decidedAt": "2026-12-14",
+ "recordedBy": "Antigravity (owner standing waiver 2026-11-12; pirate_isles/pi05 mechanical & VQA PASS + 4-frame tailTile animations)",
+ "contexts": [
+  "bundle",
+  "shared"
+ ],
+ "items": [
+  {
+   "pixelSha256": "eecf00ecd3e386395586a700f550e8488d330f41a5c1a0aa39e863544e70794f",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-harbor-rum-mooring-buoy",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4de5cdbbdf14dd0f",
+     "608a200f021650a3",
+     "67dccbbb99b8e20b",
+     "b9929e2da8d3c8e6"
+    ],
+    "24": [
+     "29955fbedf081c40",
+     "353bcfc34665ef8b",
+     "3ad102b1b0c2b498",
+     "3c91c70d05b9147d",
+     "44cc9bb9213d3101",
+     "487eb76c6c671008",
+     "6389b608091738eb",
+     "6b1c25ecc07f1848",
+     "776dfdfac867ee0b",
+     "82047ee0a7629a70",
+     "8d5fea70cd355a19",
+     "8e38fa91d47969df",
+     "9302e0164f08fb31",
+     "9a0f18eb2121a518",
+     "a84895256cd392c5",
+     "abe4fa593cbd9d8e",
+     "cc54af10ffdd16ab",
+     "d17b1ccf81e55ec9",
+     "da42ac525a12e5ed",
+     "ed46632d9283be3e",
+     "f10eb8054a9b7119",
+     "fa6ff6c4d61e1e0d"
+    ],
+    "32": [
+     "b1f83719c9188846"
+    ],
+    "48": [
+     "0a6cd64f1c4f3fb0",
+     "7e1cb4285186c566",
+     "96f085c45e007c40",
+     "9d3064ab7bdfae92",
+     "bba661b668e1947a",
+     "d7c1b0db58793071"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "07799432ad4ff81e4a59032c8d8f655677c9facf67f339103ddf0c9d447e643b",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-skull-torch-brazier",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "13afa55819e1f8a2",
+     "a0708fb52b7a8ac5",
+     "b665bbeb7774cfc6",
+     "f0d77e43797c9f62"
+    ],
+    "24": [
+     "0bec9d8aa27341d0",
+     "0efcfc1cf94ccc60",
+     "224af1279fb45dcd",
+     "277e3592acc145b9",
+     "538b2e92ba03227c",
+     "5cc7a8706388af32",
+     "605b7fc9a6f46807",
+     "7f3710ce9881afaf",
+     "8fd2ff0dc9243da3",
+     "93f4a5fd579df61f",
+     "9e0e7af3ab3625eb",
+     "a3de3aef175fd6de",
+     "a865e795c0ce6a26",
+     "af7eb05ec884fd57",
+     "b6f658104d504d1a",
+     "c62bd483bf941e37",
+     "c98995190d6872c2",
+     "d6bae9cb72d7aaa8",
+     "e872a4b58a02e12d",
+     "eecb1d27b17fa582",
+     "efe3943a4ec93c15",
+     "f891b9ea289da23d"
+    ],
+    "32": [
+     "c5a7ab78e0c597c9"
+    ],
+    "48": [
+     "1f88bc93b1ebd551",
+     "2beb45cacf62af97",
+     "7e31cd66716f9429",
+     "a27531f91314857f",
+     "b629e909d62f0b1f",
+     "e4c8a8064d8f27ba"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "550fdb990898bfbdfbc6b21e89d3485d3347b97fd743d16269ed08e578738338",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-buccaneer-pennant-pole",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "06c45ffa328e3633",
+     "0e13916b78ca8d0e",
+     "1c534331876efa6e",
+     "78bcdbf543a44aaf",
+     "b0996ee15a8172a4",
+     "deeae2aa6dcdfde2",
+     "e6e75e5014a8a95b",
+     "fa732388165b52c2"
+    ],
+    "24": [
+     "05635f5c70cbb363",
+     "072cf745a1992bf3",
+     "081ca77ac23715cf",
+     "0c10a012596f9cac",
+     "0cf63e5da5e4ddda",
+     "12ca6ede0251a577",
+     "12d5b2c6e96c39ca",
+     "1bcb35b0a4e085d8",
+     "22c11f99ba3bbe73",
+     "2df90f487af29a22",
+     "3630af402b0455fa",
+     "37344bff122d1400",
+     "37442c7513754630",
+     "3a951a5f618d2df9",
+     "50db375a6fe7b4b4",
+     "588e6c17e7c96efe",
+     "5c3c185eece2f5ef",
+     "88f4da129b93bd6a",
+     "972b63388493a001",
+     "9735c93e61d31cf0",
+     "9b2228939de81209",
+     "9b734d43497d2dd1",
+     "9f3a17447d2a3296",
+     "a9b362ef63836ddb",
+     "c214eb467c4a83b2",
+     "c3a0d9eb351993eb",
+     "d85344710780f53b",
+     "d98133afcbf42113",
+     "dc25d8dad9d77db8",
+     "e382d11469bf50a5",
+     "e40ef95ac6a260b6",
+     "e95ee2bd81fa0758",
+     "ed5ac1149be4dbc1",
+     "f7aaf0aed96caef4"
+    ],
+    "32": [
+     "285340de19c6b29a",
+     "b6b4badad3ecdaa8"
+    ],
+    "48": [
+     "029ee9d060d4cbee",
+     "0fe063692722545e",
+     "399066a7b2b25d71",
+     "43603c75b5d0ca11",
+     "536f59da262e6f27",
+     "5ec1632006209527",
+     "96f3b3ab982ebb1d",
+     "9905f717d9bf0c78",
+     "d37c3fe37dda61c7",
+     "e9a309bb567debd3",
+     "efbc40a7602b483c",
+     "f95172652c4c5916"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4755f84e1cbb8c7099cf3628d4935c3b26ebeaf5b0f1bb3f6a886f8fd859d7b8",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-smuggler-rum-crate-stack",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3d731bad2ef3906f",
+     "4644a972f506c75b",
+     "b2a5ba858c86ccf1",
+     "b5649d949983b616"
+    ],
+    "24": [
+     "025cfbfc549ef245",
+     "2c12c0d43d2997a3",
+     "57196e0baa20a617",
+     "618701b9afd96463",
+     "677eea3ce7b022d8",
+     "7ae9a9e74e0665dc",
+     "894c07a30fa9f18a",
+     "9b7978441d3a3e1e",
+     "a06675106946d90f",
+     "b4761d243e4066a8",
+     "b6775d5ab5be1022",
+     "bbe9c995aba54c26",
+     "c0614c3548ab3049",
+     "c6819a2781047de8",
+     "c846e232e2d9ff35",
+     "ca3029523e514bb1",
+     "cabd4788118bd120",
+     "cd739538f7eb5955",
+     "de21f6636ded1a84",
+     "e8852863e3339a45",
+     "ef678c394b5113f8",
+     "f33d84ac2f756005",
+     "f9c8d56d588797e9"
+    ],
+    "32": [
+     "3c5429abdd6452f7"
+    ],
+    "48": [
+     "399cb281fccfa6db",
+     "3bb291d3ca7d8692",
+     "76c3eb7b1c609c5f",
+     "b33d6535efe3f310",
+     "c9587d5a2e15b908",
+     "e54c122e554e2a89"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "60244a8b08748d7e0dc9d14524ef881047de3f8c6a6525fd4f8f79261063cac7",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-cannonball-forge-hearth",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "04f36050cbd8895e",
+     "3cdb6ae93e3ccf7b",
+     "6261054f4d9be37d",
+     "6924ba6faa8efa79",
+     "6cf6014267577de8",
+     "8cb57d5c947825b1",
+     "94fec744aa2ac55e",
+     "c6653aed6a2db30a",
+     "d5c2599160975f04"
+    ],
+    "24": [
+     "1af6a34c7b133cbc",
+     "3b053b0ce0baebbf",
+     "8f28bd0aec92afcc",
+     "dd86822c38c2632a"
+    ],
+    "32": [
+     "03133fb8e85d101f",
+     "057070abaffd63ba",
+     "073c9e5b01581ee5",
+     "095bbc1a72ed2df7",
+     "1b57a60fd46156de",
+     "2505c3739df8c4cc",
+     "2cbe91285316ca4a",
+     "2d135d4b54f7a093",
+     "3822db776b17947c",
+     "509e6b6ccafeeff8",
+     "6c91c7429df49e96",
+     "aa8b097944e750ee",
+     "b12c97ade0fe9dcf",
+     "bce4d2b9596a1988",
+     "c43d7dc4729a2419",
+     "cd18bdd826081c73",
+     "ce4db80289b4fdbb",
+     "d082723c06376950",
+     "de4fd33611cd0817",
+     "de56f98447b72231",
+     "eb8defec283011a7",
+     "fb32c286dadc3d2a",
+     "fdce02e2c4078989",
+     "ff6bf4025fa5302b"
+    ],
+    "48": [
+     "65fd18c49b16fe42"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2d6071f0a2b6e6c1c736d181f8a7cc75ac35633c505363016e829aa160fba4eb",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-moored-harbor-rowboat-dinghy",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "05c4995e53d9bef4",
+     "192a85aadc40dd46",
+     "5c7af1d08b660c55",
+     "64aa7867629dd175",
+     "6fcf6337c486a9af",
+     "7f0cb95c3ec73dd1"
+    ],
+    "24": [
+     "01125cb555d2629a",
+     "170d04a223ef2e24",
+     "6252d5ca157de9e3",
+     "66bf24fdaf34a5ea",
+     "69003069942feb4f",
+     "69faae33783cf68a",
+     "bdd094bb8319298e",
+     "f8e011d108e07875"
+    ],
+    "32": [
+     "40171383b56c9dfb",
+     "5d7741bd2c840e6e",
+     "8a024c42a499eae9",
+     "a617fadd11c70794",
+     "d09fc62c86cde1cd",
+     "e3dbebf9fea99b2d"
+    ],
+    "48": [
+     "3af0940cd754cd8c",
+     "4223568c227a30e7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9f8e21caab263b76f39b3dc702b546554cd4a6eb23c8c0c0a29914bc243ccb9c",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-tavern-wheel-lantern-sign",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1c47b3690886a34d",
+     "58c8a339898bf64a",
+     "897ec734de2fcfc6",
+     "92e97af6fa7b0cbd",
+     "ade4ac61c457867c",
+     "d872e60a41ec3983"
+    ],
+    "24": [
+     "0ab86cc025e5a118",
+     "0f85053cd2d28bbe",
+     "11562571e126d8ff",
+     "4254d7713f3596a4",
+     "56bff8c82dfbb8e0",
+     "60377d1087f6c10a",
+     "6909a43eeb402b27",
+     "7b2f688ca0f237c6",
+     "80d3e27f99606931",
+     "c8dfc0da2b67c030",
+     "f88a459e9063531b",
+     "fd688756d14aa34f"
+    ],
+    "32": [
+     "205ba0626e2cdd4e",
+     "28b619f3e286078e",
+     "808ecaddc8d44fb7",
+     "a3df6ad5cdd92ce3"
+    ],
+    "48": [
+     "14922cedab0e05cb",
+     "730c0870ac76a5c9",
+     "a98df48f4be0c70f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c98f06d5fcf56dbb2a568cd3f1c2cf486bec3398cd0908b14a0fafe65d7c3346",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-sharkjaw-fishing-net-rack",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2b24d4775d83b8a1",
+     "6284f76fffd38964",
+     "82523ac7030d1a0c",
+     "bb552b610179f816",
+     "bdb78eaadf40666a",
+     "e8167de5533caf35"
+    ],
+    "24": [
+     "146711713830549a",
+     "29d018e1030eea09",
+     "46a71acccd009217",
+     "5550190e5535215e",
+     "56ad67d756b3925b",
+     "83a1af3c66e5c155",
+     "c8a2f3ad3182f9f5",
+     "d6e3769d635eabfe"
+    ],
+    "32": [
+     "18c29571de525fa8",
+     "5297c2f2506a38dc",
+     "ad1d0f3937a58ce4",
+     "da313be5948339cc",
+     "f3a02f5a1cdb2b0d",
+     "f67a1d24a7950779"
+    ],
+    "48": [
+     "a91134b07ee2737c",
+     "b822c5367d61cc11"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2e3faebc2ec0dc5fa768467cb03ab977adddb858330b48a1dc7a9aecb8fe002d",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-outdoor-rumpunch-tiki-bar",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "06c757d6312e36ba",
+     "54ca6609096f5c4b",
+     "b85f765c4a59eea4",
+     "c4cc6a8198ea7824",
+     "c716d374fff4e8f9",
+     "f32ecf35c08e7485"
+    ],
+    "24": [
+     "16e62ce599cd3d28",
+     "1ce2fcb5a5844294",
+     "232fa98945659408",
+     "2b2fb44ffdcb9309",
+     "371d43e2c6318bee",
+     "6aa3457ba15c8e71",
+     "792ca0d6b925b6b0",
+     "d5d0aa36d31662a0"
+    ],
+    "32": [
+     "10b9ac78e08691f0",
+     "212d411076585fc4",
+     "5c33fd8badc87fb2",
+     "83dc78f23538f8d4",
+     "967c2ad0dc8888d7",
+     "d22bc27344c27f6b"
+    ],
+    "48": [
+     "33e8f9017d15d8ff",
+     "483d1280d799a6fa"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8eb44ad6013edca11be4cf5e97fb75b8d64aa4ddf54a32ed7c297593d64fa3dd",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-shipwright-tar-cauldron-fire",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "32efe16367aa662b",
+     "58db53cddfedc631",
+     "aa6dd2beba8dadb5",
+     "cf0a9250564e61c7"
+    ],
+    "24": [
+     "2fde89310cf1d995",
+     "384a2a59d4492182",
+     "424a2914872e44e2",
+     "455648b23585b95c",
+     "485d1f07547fe027",
+     "5cd203afb1161816",
+     "5f7e3079a3beeb4e",
+     "74704ad11d442bce",
+     "770a5a6a5d381206",
+     "85a4e35027974680",
+     "87dc3ff9cbed856d",
+     "8ed548a174666610",
+     "a3dcd33fba23b62f",
+     "a566a488b163e4f6",
+     "a64d443fb05ee905",
+     "aa25ba20e79181cc",
+     "ad40249b0e762c95",
+     "c751928cd5568e33",
+     "c980aae06df8add1",
+     "ce868886fa9b7898",
+     "d913e8fdbd16cfb6",
+     "eb3b7eb525c3057d",
+     "f024c9a0a2ea1cbe"
+    ],
+    "32": [
+     "be2a357f2303290e"
+    ],
+    "48": [
+     "00ac34142da8c87b",
+     "4ed50d275d192a68",
+     "609a646a2df7ffe9",
+     "b84996f9748d4ecd",
+     "e3de3d5d94494946",
+     "f439f417528a4c4f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e13a4c422d44c9d86905a13a698965411b41b81acc3c66c7261270d276dbc7ce",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-harbor-spyglass-bell-post",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0bc1ffea8815e671",
+     "0f617027141e6bd0",
+     "3eb1cde0d3b9859a",
+     "59ae08e71ab2c9c8",
+     "99aeed2f7388e970",
+     "ab7adca34f80819b"
+    ],
+    "24": [
+     "054cd03b80f188f8",
+     "37a31ee0145f163c",
+     "42937d56e42d5e58",
+     "4df46db31489352d",
+     "643b0b6af04cf806",
+     "74cdab155913ae28",
+     "8440d824051900ec",
+     "880878f0795017ef",
+     "bed92f01d1aac432",
+     "c8530ae7930b1e37",
+     "da7d9495f5952965",
+     "ef51fb07c78557d6"
+    ],
+    "32": [
+     "0fe39acaa4d5cc77",
+     "46d556382af2223b",
+     "5df57d7af03321ab",
+     "b6a4c785f96aadb5"
+    ],
+    "48": [
+     "6bd32ca72cfee4f3",
+     "8c030a709ae9eb8c",
+     "f17cb365af144f48"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3add06c5b236cf783fa4e72107d242c5a2ce493e189742b47773d4217e6af8cd",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-parrot-tropical-fruit-stall",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "252fbeacfe8d5e55",
+     "2b63fde6a0664ac6",
+     "367579f0dcdacb91",
+     "48bed2654d0e9ef9",
+     "6ed670eda086eaa7",
+     "f812884b4d43ac97"
+    ],
+    "24": [
+     "48689aafcb04bf81",
+     "5e5c2492aef9b1dd",
+     "5fad0a5e6ef9f95e",
+     "856066a9d351e825",
+     "9434948f5e5a2439",
+     "986d39b145408cfd",
+     "d50dc9183af8e910",
+     "deefefaee4951f86"
+    ],
+    "32": [
+     "48bfd6adaa301e1d",
+     "613d3693421be5d3",
+     "7dc6c71b4f2cbf75",
+     "995dc72d3744657a",
+     "d8dc39165c45aefe",
+     "e2223f3408236ac3"
+    ],
+    "48": [
+     "76c58b2b2000c3ea",
+     "cb984f243d0008b9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "22e26650d1a61c845380e9df64a6d002ee6080b1adbf8f25f1825718484b184b",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-anchor-chain-bollard",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1e59069250888c34",
+     "1e7e0006c121f0a3",
+     "3d356f8e291db4d0",
+     "e22cdb6f57fa375a"
+    ],
+    "24": [
+     "0fe0ca7890e03503",
+     "4792b8083746f67e",
+     "4bd2b2126dac03ef",
+     "5663c9a43b9b91e3",
+     "6ad2aa2d1c3be967",
+     "774d1dd1f301da23",
+     "8bf09cfc069c6e0e",
+     "8e9c19779f08aed8",
+     "9aa63e843a0d225d",
+     "9ac518cf5ea2dd5a",
+     "a695fe1b23e76724",
+     "aa66f49ece83ff29",
+     "ac3fc30452a6180b",
+     "af917025b441954d",
+     "b3cc7bc27ba2b9f0",
+     "beb5e7f5cd81f95d",
+     "c6326c5ab9142915",
+     "c848a5f788160338",
+     "e382d93b6ca705a3",
+     "eb02624a339f4d9e",
+     "f11d46df20340844"
+    ],
+    "32": [
+     "23c06586a86e7ae8"
+    ],
+    "48": [
+     "16a4c043de80905d",
+     "28160a8d24b4530e",
+     "53914fcf4af4d2a9",
+     "5b33c8963ecb088a",
+     "c902a49780b64371",
+     "f13ee06a60f07cbd"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "84da53e45bd7a27e9987fbfd29b20cdee1cc594cf541dc1cf52b7712e9fc7f8c",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-bubbling-tidepool-conch-basin",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0bb1518c5610d3ad",
+     "3af20bb16ab6801d",
+     "7abc0479faf1c1d0",
+     "98487ec18f846964"
+    ],
+    "24": [
+     "053a2fcf56a69a69",
+     "15815b8df26f9e4f",
+     "2d00d983476b4eb6",
+     "36dc898c9d64637e",
+     "5234e52b810574b6",
+     "53c9f51eaa489c8d",
+     "6582f1a81c9e95ee",
+     "70287c3af82299cc",
+     "77a87dfd79e2283c",
+     "aa6c4f11c9349203",
+     "ab3c049df9cc6c7d",
+     "aed0145f1ec87be5",
+     "b872a48dd14db0d4",
+     "bce1ac09a0b07949",
+     "c8c8058b2f0367c7",
+     "dfbb2c8baf7cf98d",
+     "e167b6dc583309e1",
+     "eb1c2aab9ebc56cf"
+    ],
+    "32": [
+     "1bd644a28bc1d0ca"
+    ],
+    "48": [
+     "099dffd4f9d3515c",
+     "1179e4e897ed75c2",
+     "65d57202bc9cb86b",
+     "9b840fc2e63d579f",
+     "bdabe70e824eeea2",
+     "d72300fc8816015d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1d5304470c42de337ab32630f614afbd3335c8129e79796c5819ee1536d8412e",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-wet-dock-puddle-decal",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "9107dc05f998120a",
+     "b31804a9b09b57f6",
+     "f1db77397b2ce081",
+     "f475e25b781351ce"
+    ],
+    "24": [
+     "03495ff6ca976810",
+     "2601ad8edf49ab71",
+     "48063eb3f0f559b9",
+     "5104787007ec2e0d",
+     "56d451652d7168c9",
+     "61dc5a05a4ad569d",
+     "622f19ab64d0f8af",
+     "6c1800c5d0b5d998",
+     "84a7e017da615630",
+     "887276387ef2e95b",
+     "9b358f1862278a5e",
+     "a63827eb493b906d",
+     "adafd513bae9efec",
+     "b0b789c9ac9a8929",
+     "b21a303961e1e0ab",
+     "c1af84c83d3dd3a3",
+     "ce1c8f6f5540ccf0",
+     "cf0a606b405c1422",
+     "d70a54eda90d3e18",
+     "e3ec689020944be8",
+     "f0702a54cbc5c125",
+     "f0931d87f89872f8",
+     "fc0513456991969b",
+     "fd4461294d101aca"
+    ],
+    "32": [
+     "1adad4bd1ff4fd91"
+    ],
+    "48": [
+     "3a969349fcb7454c",
+     "5e0bbf8bb0fb6fcf",
+     "8584fe4fcbc72d93",
+     "91e6bb99caa1db10",
+     "998644cb47f5030e",
+     "dbfe95fd99caf4d6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "22f28c88a991b6302ed23a24dfbceeb7aa3386fdd438a386dbe1ed27322ee8fc",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-spilled-gold-rope-decal",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "7cfce414bcd546f5",
+     "a03c9625d13a09cf",
+     "a5e50d456905f169",
+     "cca2fb1612339dcf"
+    ],
+    "24": [
+     "047f0110ebcf5b5a",
+     "0488e267d56d850b",
+     "108306f88a918fab",
+     "15e4696399d723a0",
+     "25e07f9143dba420",
+     "2a0a47ca5b62fff0",
+     "2abcbcdd02683bdb",
+     "2cb7e1e81155f3ad",
+     "32c88480a8f4d64e",
+     "4696f6384addd18a",
+     "6400477acf16316f",
+     "77295a3b95e78b98",
+     "7cd80028cd04a3f7",
+     "7f85535fa3778518",
+     "8efc4acd5095ed14",
+     "9966a521d4e042a1",
+     "a4e832f46ad82198",
+     "e3aae4cb0cde3f10",
+     "e3b7b3c4b86fa20a",
+     "e42d1724f5c59f88"
+    ],
+    "32": [
+     "b4f24d9546159d3e"
+    ],
+    "48": [
+     "283b2aee48e225a9",
+     "56f76f5c70c613f2",
+     "8c593f77eb123739",
+     "e6fa0310b67c3285",
+     "f75c575a26d1347a",
+     "fa9bf7a2bda43932"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "081cae008a76494ebf90fcfb2e14c95ade3e2101226c32ef78a16fef8bdac73f",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-harbor-rum-mooring-buoy-v2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0f89775d02925565",
+     "b102360c3c3563e3",
+     "b8aa9cc59b37414a",
+     "f63c841cfcea22fa"
+    ],
+    "24": [
+     "00ec2cd6ade61043",
+     "06f0f976a7c3945e",
+     "0eba9f16acc0ccc2",
+     "2c833fe313dfb98b",
+     "4761cd80289c11eb",
+     "4d474f42042ff408",
+     "5885a869046f170d",
+     "6b42779ace80c6c8",
+     "6de3b04a6036367b",
+     "7710237a11938afd",
+     "7b33f609242caddd",
+     "80c6c437cfb4fef8",
+     "8facf33dd67de7e8",
+     "9bba19028b549a7f",
+     "a6a7401ffc0068ba",
+     "b0321654ade5ee9d",
+     "bafb86dd6914b324",
+     "c63e18e8e6e7c3c2",
+     "cb09f33f23754adb",
+     "de4a7c11098d2ed9",
+     "e94038785a11fcc3",
+     "ed71f28819297db7"
+    ],
+    "32": [
+     "43032f1e4f5eb3b7"
+    ],
+    "48": [
+     "1cf1dde27c78c680",
+     "23d8472919adf97d",
+     "353b893676bca100",
+     "49c13b56510e4098",
+     "b848e6e443a525b0",
+     "c72a90e8a2836b52"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "cdc3ed22ce09dd501793deb85b935682a06f6bfbfc2ee5bc77defc629770d6a6",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-harbor-rum-mooring-buoy-v3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "99e4e8d92fbdfe64",
+     "b7949178d2afc02b",
+     "c4296533072b51f2",
+     "d6ee9ddac6cd2dec"
+    ],
+    "24": [
+     "02eeb7ed0ad990f1",
+     "08f7f12d91a8ffb8",
+     "0a77b916aae45386",
+     "12d99585913105f6",
+     "16d38f83fd016120",
+     "22b29b46ba380acf",
+     "28ed7b6178b89b06",
+     "2b1ea1fe5512bb6d",
+     "49dbccf43983bc5c",
+     "6ba0717069ed8ff7",
+     "764c9c58838e8769",
+     "78de9fe0c1d6f2b4",
+     "897e753d010be7e7",
+     "94b5723093521964",
+     "9edb966ad439461b",
+     "ac30fe5aef50b890",
+     "aca753f859dfa98e",
+     "aeba70afc3ee64dc",
+     "c60150a14b17dd2e",
+     "cc4323f508437736",
+     "d97c1c0307da7484",
+     "e53e83c6766e918e"
+    ],
+    "32": [
+     "3fa5662fcc9f14b0"
+    ],
+    "48": [
+     "0385ca51ad183794",
+     "4fde5a18e9809760",
+     "74f5f5481b2e824b",
+     "b1a3b7bc3b983c39",
+     "c502b7318514e8db",
+     "d06a809e1712aefa"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7e3f763ae70175554a1ed0199d787b64db0ac9856cb02dac102dc43719cc4693",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-skull-torch-brazier-v2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "642078f1a7c23c55",
+     "901c85f40e79c635",
+     "d88988fc145d3d25",
+     "fbadc0a88b6be0d5"
+    ],
+    "24": [
+     "0b206bc5f02348cd",
+     "2388028d95e70814",
+     "3583ff52309106f3",
+     "4b1e9a415dcfb7e4",
+     "57a1b94ab735f7b8",
+     "8517c81b51e461c6",
+     "8b9e5621afd06112",
+     "98d82c05d92ac17f",
+     "9b1fe93eeae9b490",
+     "9cbf1739c57f5a31",
+     "a157c53b3e86746d",
+     "a4d7b29d9e179b63",
+     "ae8d35053df9e759",
+     "b3bb5be18025303b",
+     "b528a248f63d0e8c",
+     "bed07dc8456bc7f9",
+     "ceea93c2ee60b1a1",
+     "d1728e3576d1a80d",
+     "d4613c2f19fce06e",
+     "d7f87e8475eb2b2b",
+     "dd70c6bf056321e8",
+     "f1231fbaedfe5dc1"
+    ],
+    "32": [
+     "941007793962ca6f"
+    ],
+    "48": [
+     "04d179baab761f81",
+     "23a256c610bb3002",
+     "4e5db0aa52d42f73",
+     "563f76c90e8154d9",
+     "d5b408562a2d683b",
+     "da5cf8105101d595"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e6a5b50b69c80440c5fc02c246c67246b1bda3efd23fe60e66618fbb0119cc1a",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-skull-torch-brazier-v3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2dd93aef47b4b07d",
+     "e539e3cb9c205da4",
+     "e55ecf578fa0b3be",
+     "f45b26c409e80a7b"
+    ],
+    "24": [
+     "02e1cdd0431665e3",
+     "1150040cb1f7c1ae",
+     "2a862ccb9031073d",
+     "2c1ac304027d4225",
+     "449b6e1ffd1bf1b3",
+     "46676e17eea32757",
+     "4d1e9d9f0494fddf",
+     "5299463b402e5d25",
+     "65076cdbadf61d9f",
+     "658cf461bb6646f4",
+     "6afbf561657b603f",
+     "725cedf93b6c2322",
+     "72c7b0f0bc924928",
+     "757e419d4e86881a",
+     "78f1f3d9e90fbc82",
+     "82af34d9a884230c",
+     "8acb259202cd01d5",
+     "963ad1b626acf2e2",
+     "9a7794b61a2630c4",
+     "b83db67d51019152",
+     "b89e49854166c24e",
+     "ce8d3e23b657063d"
+    ],
+    "32": [
+     "15472ef3891739f8"
+    ],
+    "48": [
+     "66f1415dbf56ecc1",
+     "8eee34b262b789c2",
+     "92d722120d2d88cc",
+     "b9bc8699f20a52b3",
+     "c04977b513294998",
+     "c20c185e6d9b114f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4df3ae63ad1a3d74e92b6216f97a8d329197ee395cfe1957a43cca9edcfa116f",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-buccaneer-pennant-pole-v2",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "3609c60c8c014ecf",
+     "3f7db939d7f83e3a",
+     "44f02ae5ae31accb",
+     "5a6f5e7b2ab74df4",
+     "7bb7408ed22a5498",
+     "8ae4c52a6d0742ea",
+     "8c74fb2c7570e7d1",
+     "8f712b2edaafe59b"
+    ],
+    "24": [
+     "01ce2b4c1d8cd693",
+     "01f5c60d74608a95",
+     "1289e6f15e30d514",
+     "2d357a0b29d5f9f8",
+     "318a6d39d6099d6b",
+     "35d06ccd39e78a27",
+     "46fdfe88137dfc19",
+     "5a7a177cbea014cd",
+     "614c98c366b44599",
+     "65706924960f1d19",
+     "6b9339c9191c5c9d",
+     "6f218f8fc0c32190",
+     "70eabc2ac271aed3",
+     "723ca24c715e3ae5",
+     "73292e2e5588e566",
+     "7478a6ef42963588",
+     "7fb0892bbda774de",
+     "8132b1105804fb16",
+     "882549c7b283f732",
+     "8a94fb73c603562d",
+     "90b269c96640281e",
+     "91bbd19e202d191b",
+     "a448cf7512f653b0",
+     "aff5775d4c61a3b5",
+     "b97c8c4126dfc77c",
+     "c3afbc94b70792a2",
+     "c606b6f2399b8e71",
+     "c6606449bd6420ee",
+     "d231b2407002dac6",
+     "d6a8094a52922117",
+     "e21521b2479269b6",
+     "e666b2a80f229064",
+     "ea86fc8fc2ba2661",
+     "f0191a5eddab0165"
+    ],
+    "32": [
+     "62b47e6390ec936b",
+     "ee4f743a72d8e3bc"
+    ],
+    "48": [
+     "03053c7ea907caf9",
+     "07873d925f84139b",
+     "0a5bb7ee4f118903",
+     "4fbe36bfc0e9cd5c",
+     "698639f273347eaf",
+     "729d31e919256fca",
+     "7b3c6fa30dd46a38",
+     "7cc419045686f521",
+     "8d8e329840956738",
+     "8f2df8f0865c27c0",
+     "927746a8b93e9604",
+     "99dcff349cbb8f99"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "00fe419ce84c8bcfcb06c36165c474ba7d5431733e76d8e784e221a981a826e2",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-buccaneer-pennant-pole-v3",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "0eac8c40d3391b0d",
+     "2bc7425ebe7531fa",
+     "3275960c87680f94",
+     "5150d8ac2a48f48d",
+     "7f360d740b54ca98",
+     "832194cda668fef9",
+     "d17ff9dad6373a8e",
+     "d39f4e8baab7f120"
+    ],
+    "24": [
+     "081ca77ac23715cf",
+     "085479c43a3112ed",
+     "095a3dcd26fbea09",
+     "1252cc1c4c54759a",
+     "126b9e03c9b572dd",
+     "12f9633d221b9ed8",
+     "1b33b837b1e9ec68",
+     "21555d3d890173e9",
+     "2c0d4fb8384a7bbb",
+     "39ca192164b68baa",
+     "559ec30d8cf1dcff",
+     "6680997fa4c7f54c",
+     "7849b315f169986e",
+     "7bf2c0574968cfe4",
+     "7c2194da509250e8",
+     "7cd71dd16a4580cd",
+     "8634f028e21e4999",
+     "97b7fce065b98454",
+     "9da18d5d9f6a7e1a",
+     "abb681027b341ad8",
+     "b8cdf5fb046ad321",
+     "bcb65b1f47606555",
+     "c235c20ac80a5e6a",
+     "c49216795b5c3dd0",
+     "ca027ceb5583cec5",
+     "d0446ab854fdac90",
+     "d61046b41e532e3d",
+     "d85344710780f53b",
+     "d9ecc0bbe8bbbf0d",
+     "e57c502f5e17f53b",
+     "f6f8896af456a171",
+     "f9ec489711a93133",
+     "fb28e2e4391ce2c0",
+     "ff3880c6d646356b"
+    ],
+    "32": [
+     "386d4c6e1e1d7511",
+     "8ddd0c97bb5757cb"
+    ],
+    "48": [
+     "30d1e89cf843e33d",
+     "310ed9d7d4d5dbc1",
+     "3a19076c69cbc827",
+     "5c288d17d38fc2cd",
+     "7e54d3760581c139",
+     "82822d0e669f95f1",
+     "8424cd72aa9957e2",
+     "89126d9dc99b4c93",
+     "92d3ff92615573f8",
+     "b9d3a67dfd19fdae",
+     "d7621ac1f4cf9677",
+     "ec5358f84463b906"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8b532f526bd6c9ce2e1ccb114c54e6af1b9911b0c77fd7cf3002fbbf484d9f35",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-smuggler-rum-crate-stack-v2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "183a3e1c3ee73ea3",
+     "a441b94d47868dcc",
+     "ac89915615eb28f5",
+     "bce24f5c9ec61f0a"
+    ],
+    "24": [
+     "18b1daa50f82d304",
+     "2c7213f13b334451",
+     "36e43a8b6eda15b0",
+     "37fa288733da2e54",
+     "43ed268692bc3ea7",
+     "533b2258251ac4e6",
+     "577b494a85284521",
+     "5c6a2943bccc2eb5",
+     "5fc3cf76f6627cd2",
+     "638aa69d150a163b",
+     "6cf7ab2cbd9e3a27",
+     "829e491497a6892d",
+     "8cd9892012fdb3cb",
+     "900eb8776d92b6ab",
+     "923a42453df26219",
+     "b557a76f87e4395f",
+     "b62ad6b2520585c4",
+     "c17284974f1d7d89",
+     "c661cf3ff7e7bc09",
+     "cf87300e27e38a81",
+     "d13d6d5c672651f1",
+     "e6c15eeffd7325c2"
+    ],
+    "32": [
+     "2c51b85c6d04e4e4"
+    ],
+    "48": [
+     "0205761750d59187",
+     "20a415f72e509649",
+     "23b8c1145b79b7a5",
+     "5b557fc3346e6849",
+     "8b37296fe7f9a774",
+     "a0384eefdae0e0ef"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4c9716a7ec9ccb3452ffb5d4889f015cdcad5c277a564cae0c6300817ab165b4",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-smuggler-rum-crate-stack-v3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "41cef164410d68fa",
+     "659c034541dd616a",
+     "a979d8596f5b97a9",
+     "dddcff390afb855a"
+    ],
+    "24": [
+     "099d49681376ce01",
+     "0d324f29d01a62c5",
+     "15b65719b4da24a7",
+     "211858dcf82b55e4",
+     "21d72e3e4cec6219",
+     "28f56a44059d3a30",
+     "2b9ffc42b5588263",
+     "337e2b41dff9c9b6",
+     "3ed3cf9400b7b9d6",
+     "6507be2738e08039",
+     "738beee6d553e0db",
+     "7707367d4e89983c",
+     "9178f1bf921b48a2",
+     "a42637252b3bde1d",
+     "ac4a284e94e46daf",
+     "ae8b9f738c0c9058",
+     "afd537b1ff18bf95",
+     "c75f036cbb3db710",
+     "dab436f3b060c35c",
+     "de35f59292461555",
+     "e5cc94af3ef68436",
+     "e6c86be75227d508",
+     "f25f5bd1710b5d1a"
+    ],
+    "32": [
+     "b58e10d941234b95"
+    ],
+    "48": [
+     "28ba3904b2aa3689",
+     "3ee758ceaae9a44f",
+     "5f9ac67dfe693e5b",
+     "6ae7467d1fcf51e8",
+     "8067f1970aca77d8",
+     "d21e8f0f84cab44a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "046b80bd3b0cf9c5f2534eddb57325599f3545a5f57bd71702ccd4aac0c359bd",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-bubbling-tidepool-conch-basin#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0bb1518c5610d3ad",
+     "3f1697063a900de6",
+     "41ddc017f2942984",
+     "525dcea1fdc29d40"
+    ],
+    "24": [
+     "0f229f83867d92da",
+     "1bc2d84db85933f1",
+     "2d00d983476b4eb6",
+     "32f64d8337733232",
+     "36dc898c9d64637e",
+     "43541e6c9e2d8f70",
+     "462a3d823230d631",
+     "6582f1a81c9e95ee",
+     "681288909348304d",
+     "70287c3af82299cc",
+     "77a87dfd79e2283c",
+     "aa6c4f11c9349203",
+     "ab3c049df9cc6c7d",
+     "b659cf0d6943152c",
+     "c00b328fb40d19ee",
+     "dfbb2c8baf7cf98d",
+     "e167b6dc583309e1",
+     "eb1c2aab9ebc56cf"
+    ],
+    "32": [
+     "4ddd7b90b33ba59a"
+    ],
+    "48": [
+     "199d9e8b1e5cc033",
+     "1a6c161068ade194",
+     "1fe9e946588506f1",
+     "7f068f106d026fe0",
+     "e42e4154075d7184",
+     "f832bf65334f057c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "bccb63a74e108be04c6fa4c1a042f6c57c5df6b1ec91b9dcbd99239391f8a678",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-bubbling-tidepool-conch-basin#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0bb1518c5610d3ad",
+     "360364655af258cf",
+     "cf0c0913d35f7549",
+     "ed1ffaf3e7307f61"
+    ],
+    "24": [
+     "0595e95034f056b4",
+     "1e6d70694856f1e9",
+     "3849d450840cf24a",
+     "398b1a6e213dc9bf",
+     "60f1225f5eb74a10",
+     "70287c3af82299cc",
+     "77a87dfd79e2283c",
+     "7fe8b4b0cf103330",
+     "8b7fa51eaf50a0f1",
+     "8cb6c11def83bb9a",
+     "a8748029bb42aa58",
+     "aa6c4f11c9349203",
+     "ab3c049df9cc6c7d",
+     "ac9e4ef9f12315bb",
+     "b38368b241dbcd08",
+     "e167b6dc583309e1",
+     "eb1c2aab9ebc56cf",
+     "f603ba74d141900c"
+    ],
+    "32": [
+     "2792574f5202a0cb"
+    ],
+    "48": [
+     "024bda2500525684",
+     "3d07d7ff0191c382",
+     "84e067f39313186f",
+     "aa7b40e41b507003",
+     "dd948dfb9ae05b58",
+     "e7588ea12392dd15"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "34c7c552c0ab86a7ada1aa88556863ac9c120e6819c8a180c67c32ab46f79120",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-bubbling-tidepool-conch-basin#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0bb1518c5610d3ad",
+     "6777d2cd2b9911f3",
+     "96f212f742887cfc",
+     "e95d38457e980441"
+    ],
+    "24": [
+     "1acee3bc8f8baafc",
+     "2d00d983476b4eb6",
+     "36dc898c9d64637e",
+     "37bc9918526830ac",
+     "5ae13aa31581db1d",
+     "6582f1a81c9e95ee",
+     "70287c3af82299cc",
+     "77a87dfd79e2283c",
+     "77cff681d6c66076",
+     "846e09f1651ba771",
+     "97fe965fc3b3f85e",
+     "aa6c4f11c9349203",
+     "ab3c049df9cc6c7d",
+     "c233e06d79741792",
+     "dfbb2c8baf7cf98d",
+     "e167b6dc583309e1",
+     "eb1c2aab9ebc56cf",
+     "fe48991c0eaa0e4b"
+    ],
+    "32": [
+     "e53258a8e8dba2c7"
+    ],
+    "48": [
+     "0acdd7f6be78b52b",
+     "56a49ce3bde26056",
+     "7ffe91803fed0cf3",
+     "9fe13aaa2a136f2a",
+     "a604e6c0d98a6d20",
+     "b3d2b8c3ee906514"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "34f257f5d6bed2529f3f4fe0063b6d3531bc6fbe447534bbce696bc15f528d86",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-buccaneer-pennant-pole#f1",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "06c45ffa328e3633",
+     "0e13916b78ca8d0e",
+     "1c534331876efa6e",
+     "77118d93d88dff86",
+     "78bcdbf543a44aaf",
+     "e6e75e5014a8a95b",
+     "e7456960c264d6d9",
+     "f0ca9dd47dac3434"
+    ],
+    "24": [
+     "05635f5c70cbb363",
+     "072cf745a1992bf3",
+     "081ca77ac23715cf",
+     "0c10a012596f9cac",
+     "0cf63e5da5e4ddda",
+     "12ca6ede0251a577",
+     "12d5b2c6e96c39ca",
+     "1b2b6c002b12c8a3",
+     "1bcb35b0a4e085d8",
+     "22c11f99ba3bbe73",
+     "2a8903025a8455af",
+     "3630af402b0455fa",
+     "37344bff122d1400",
+     "37442c7513754630",
+     "52293bc987a3e54b",
+     "525d10382faf8743",
+     "5c3c185eece2f5ef",
+     "6e6b308a34812526",
+     "70936cf5e7a759ef",
+     "88f4da129b93bd6a",
+     "93e7fd3e079226bf",
+     "9b734d43497d2dd1",
+     "9f94fd7e1e915ac5",
+     "a9b362ef63836ddb",
+     "c214eb467c4a83b2",
+     "c3a0d9eb351993eb",
+     "c5388d4e58915fb2",
+     "d85344710780f53b",
+     "d98133afcbf42113",
+     "db49ceb0dcfc3976",
+     "dc25d8dad9d77db8",
+     "e382d11469bf50a5",
+     "ed5ac1149be4dbc1",
+     "f7aaf0aed96caef4"
+    ],
+    "32": [
+     "4b75f6e4b5fc3e99",
+     "b375f2f4a72d12d7"
+    ],
+    "48": [
+     "029ee9d060d4cbee",
+     "0fe063692722545e",
+     "36536fbc01e81a09",
+     "399066a7b2b25d71",
+     "43603c75b5d0ca11",
+     "536f59da262e6f27",
+     "7a0149ca6c42ed8e",
+     "8c070a7c4cea7113",
+     "9905f717d9bf0c78",
+     "9bbc55c1b9526c52",
+     "da6f00aefb8f6f44",
+     "f91cbba5c7c4a053"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5c54880c82b4f096c0d4c0477448ce441e07ac89365364e1640415a8e40050f5",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-buccaneer-pennant-pole#f2",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "06c45ffa328e3633",
+     "1c534331876efa6e",
+     "64c0d2b3c5753b3e",
+     "6bc5983e483337f8",
+     "78bcdbf543a44aaf",
+     "b34374dd7dc4f69c",
+     "ccc8e36c1f584055",
+     "e6e75e5014a8a95b"
+    ],
+    "24": [
+     "05635f5c70cbb363",
+     "072cf745a1992bf3",
+     "081ca77ac23715cf",
+     "0c10a012596f9cac",
+     "0cf63e5da5e4ddda",
+     "106c1a87210930d7",
+     "12ca6ede0251a577",
+     "12d5b2c6e96c39ca",
+     "13a2b09d71eb3ac6",
+     "22c11f99ba3bbe73",
+     "34a336321022b3b9",
+     "37344bff122d1400",
+     "37442c7513754630",
+     "3ecf570faa32dc7f",
+     "88f4da129b93bd6a",
+     "976a08fd91b4303f",
+     "9a1c9727523ebe00",
+     "9b734d43497d2dd1",
+     "9c7fc1e07393983c",
+     "9f7d53626fc36318",
+     "b4e6b635d45e268a",
+     "b78eb246b2edeebc",
+     "bcbeed38aeca09e1",
+     "be59dcaaf0d991c8",
+     "c214eb467c4a83b2",
+     "c3a0d9eb351993eb",
+     "cac0a40f85f67540",
+     "d106dd50c9d98a48",
+     "d85344710780f53b",
+     "d98133afcbf42113",
+     "dc25d8dad9d77db8",
+     "dddc1727bf140071",
+     "e4c6717ab3fc6482",
+     "f7aaf0aed96caef4"
+    ],
+    "32": [
+     "009990c07d4ab2d7",
+     "92f70258e6f527a8"
+    ],
+    "48": [
+     "00850164a456a58d",
+     "38099a0e5a0edd7d",
+     "399066a7b2b25d71",
+     "43603c75b5d0ca11",
+     "536f59da262e6f27",
+     "a59ddd6971989855",
+     "a8639d7f06a26dee",
+     "ad93f39fd188a658",
+     "ceb7d792d0d5ff28",
+     "d2b3a675375889ea",
+     "d7346e4f7501e23f",
+     "e0222e0c50e946d9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "71375422dc56b76e7c942bd67f3c95e5868f3cc3667154d75c487f162a61d2a0",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-buccaneer-pennant-pole#f3",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "06c45ffa328e3633",
+     "0e13916b78ca8d0e",
+     "1c534331876efa6e",
+     "78bcdbf543a44aaf",
+     "7ffef20c4d567d8b",
+     "c49c9daec7ce62aa",
+     "e6e75e5014a8a95b",
+     "f93b96fe0f82ed39"
+    ],
+    "24": [
+     "072cf745a1992bf3",
+     "081ca77ac23715cf",
+     "0c10a012596f9cac",
+     "0cf63e5da5e4ddda",
+     "12ca6ede0251a577",
+     "14547485089df9ba",
+     "1bcb35b0a4e085d8",
+     "229a30c8b7e25f72",
+     "22c11f99ba3bbe73",
+     "325ff48ab962599b",
+     "347804dd2a6ae80f",
+     "3630af402b0455fa",
+     "37344bff122d1400",
+     "37442c7513754630",
+     "41c1b6b2349346db",
+     "4f19aef8b717f8b4",
+     "5bcc02a694daefec",
+     "5c3c185eece2f5ef",
+     "88f4da129b93bd6a",
+     "9b9b1c898bf0275f",
+     "9f908e65703d6d0b",
+     "a9b362ef63836ddb",
+     "c214eb467c4a83b2",
+     "cf5c2d7199a4402c",
+     "d24072d11600ed41",
+     "d85344710780f53b",
+     "d98133afcbf42113",
+     "dc25d8dad9d77db8",
+     "e21721768fed7407",
+     "e382d11469bf50a5",
+     "ed5ac1149be4dbc1",
+     "f7aaf0aed96caef4",
+     "f853b417987850f8",
+     "fe7aea13a1f4ce55"
+    ],
+    "32": [
+     "166a5e2be5747bf9",
+     "bbcbd12373882745"
+    ],
+    "48": [
+     "029ee9d060d4cbee",
+     "06c56c66d527a7fb",
+     "0fe063692722545e",
+     "399066a7b2b25d71",
+     "43603c75b5d0ca11",
+     "536f59da262e6f27",
+     "766c35c23bd7467b",
+     "9905f717d9bf0c78",
+     "a493b3e706fa7aa3",
+     "aa273101e6834151",
+     "b548ef61cf37d4ea",
+     "e0109a401dbeafea"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "11de4a70bdf39403afaaaa771b425b8e46423bf485cc9b8d68d722a2ae71ec6b",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-buccaneer-pennant-pole-v2#f1",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "3609c60c8c014ecf",
+     "3f7db939d7f83e3a",
+     "44f02ae5ae31accb",
+     "5a6f5e7b2ab74df4",
+     "7a422814715c7648",
+     "7bb7408ed22a5498",
+     "8f712b2edaafe59b",
+     "e6cda88c7aa1dce1"
+    ],
+    "24": [
+     "01ce2b4c1d8cd693",
+     "01f5c60d74608a95",
+     "04f9618a43aca58f",
+     "1289e6f15e30d514",
+     "2d357a0b29d5f9f8",
+     "318a6d39d6099d6b",
+     "46d7a5cd3a6573d4",
+     "46fdfe88137dfc19",
+     "50f6e845b3eec4f9",
+     "5a7a177cbea014cd",
+     "5c5807c59b9b7e47",
+     "614c98c366b44599",
+     "65706924960f1d19",
+     "6b9339c9191c5c9d",
+     "6f218f8fc0c32190",
+     "70eabc2ac271aed3",
+     "723ca24c715e3ae5",
+     "73292e2e5588e566",
+     "7478a6ef42963588",
+     "7fb0892bbda774de",
+     "a58674c49c6d9b03",
+     "aff5775d4c61a3b5",
+     "b97c8c4126dfc77c",
+     "bf9297ba86557a83",
+     "c01a60297a735662",
+     "c3afbc94b70792a2",
+     "c6606449bd6420ee",
+     "d231b2407002dac6",
+     "d3fe1d662130387f",
+     "d6a8094a52922117",
+     "d7cc8b07dd122807",
+     "e666b2a80f229064",
+     "ea86fc8fc2ba2661",
+     "f0191a5eddab0165"
+    ],
+    "32": [
+     "62b47e6390ec936b",
+     "94f214693ca2c3a1"
+    ],
+    "48": [
+     "02644d81664b664e",
+     "33dd39fc139ac039",
+     "472377268391d575",
+     "698639f273347eaf",
+     "7b3c6fa30dd46a38",
+     "7cc419045686f521",
+     "80f24e903729d997",
+     "83d4f2b5ca1f3960",
+     "8901565f0e2a428f",
+     "94f58d5845a177b6",
+     "af461a222b62bd6f",
+     "be73a389e1ce3ca5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4a82136db1bcb29eea2035ca2f1831f2f3ae8a2970afa1c3ad1afa16f0d3fa32",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-buccaneer-pennant-pole-v2#f2",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "15f8cb5768faee97",
+     "3609c60c8c014ecf",
+     "3f7db939d7f83e3a",
+     "44f02ae5ae31accb",
+     "5a6f5e7b2ab74df4",
+     "7bb7408ed22a5498",
+     "8f712b2edaafe59b",
+     "bb13ec05508211fa"
+    ],
+    "24": [
+     "01ce2b4c1d8cd693",
+     "01f5c60d74608a95",
+     "1289e6f15e30d514",
+     "2d357a0b29d5f9f8",
+     "318a6d39d6099d6b",
+     "46fdfe88137dfc19",
+     "47bef8c328b93bc3",
+     "5a7a177cbea014cd",
+     "5b4fe2e717f7d9a2",
+     "5ba37cc796c1bc69",
+     "614c98c366b44599",
+     "621aa6d6d02b964a",
+     "65706924960f1d19",
+     "6b9339c9191c5c9d",
+     "6f218f8fc0c32190",
+     "70eabc2ac271aed3",
+     "723ca24c715e3ae5",
+     "73292e2e5588e566",
+     "73c96104493a08d6",
+     "7478a6ef42963588",
+     "7fb0892bbda774de",
+     "a7ecaf1f8c68484d",
+     "aff5775d4c61a3b5",
+     "b6b683dc41df07a4",
+     "b97c8c4126dfc77c",
+     "bdc6fa061df54377",
+     "c33b650980beebeb",
+     "c3afbc94b70792a2",
+     "c6606449bd6420ee",
+     "d231b2407002dac6",
+     "d6a8094a52922117",
+     "e666b2a80f229064",
+     "ea86fc8fc2ba2661",
+     "f0191a5eddab0165"
+    ],
+    "32": [
+     "62b47e6390ec936b",
+     "c99ec93406415f94"
+    ],
+    "48": [
+     "2de386e8a5ad6acf",
+     "519c636de34ca4cc",
+     "61234cddf9a29dc3",
+     "698639f273347eaf",
+     "6e6d6dee244a806b",
+     "7b3c6fa30dd46a38",
+     "7cc419045686f521",
+     "842a3b08d5e975b2",
+     "9b30df50da26227b",
+     "e3a7ad91d6eb501f",
+     "e709b797109c0041",
+     "f5eee83f3d64ba84"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "834aaa194bde54f27b4afe841720d9d9d8b5611128f0d3566097f50f19cf05c2",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-buccaneer-pennant-pole-v3#f1",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "21419fe348709e0a",
+     "43b8b464d9403c29",
+     "65e75f719a758b36",
+     "6932502f5bd4241e",
+     "bc0067db3257dbaf",
+     "c90936f4aedb8b73",
+     "d17ff9dad6373a8e",
+     "d39f4e8baab7f120"
+    ],
+    "24": [
+     "023445824a68530e",
+     "081ca77ac23715cf",
+     "085479c43a3112ed",
+     "095a3dcd26fbea09",
+     "0c49ba05233c47a8",
+     "10da2b48c485def1",
+     "1252cc1c4c54759a",
+     "127d409aaa894bdd",
+     "12e01f267f0afa95",
+     "12f9633d221b9ed8",
+     "3beec66f4d4354d2",
+     "516d57432da7f295",
+     "559ec30d8cf1dcff",
+     "5f7fcc656812d028",
+     "6033475a163b3de0",
+     "7c2194da509250e8",
+     "7d2bd9ae32483eeb",
+     "83e1fdd2319946c2",
+     "87bdda9e1cd11518",
+     "932e318773f58a7a",
+     "942200f8767aac2d",
+     "98a85cb927138b35",
+     "a23a47934e462153",
+     "abb681027b341ad8",
+     "adfdf77fb7f88160",
+     "bcb65b1f47606555",
+     "bd7f9bf2f66eba8d",
+     "c235c20ac80a5e6a",
+     "cfa4d99d6235e93d",
+     "d85344710780f53b",
+     "d992e98641e75ea4",
+     "ddd952f3e97c9a82",
+     "fb28e2e4391ce2c0",
+     "ff3880c6d646356b"
+    ],
+    "32": [
+     "0e984b0d47ee2ad4",
+     "19781b1584ae28eb"
+    ],
+    "48": [
+     "192abfc4f0ee7ace",
+     "309e7be21e4ac616",
+     "314b2028c709d962",
+     "4fbe7fa9afe82de1",
+     "5999b035de0d3dcb",
+     "7857283055ad200e",
+     "7e54d3760581c139",
+     "82822d0e669f95f1",
+     "a5169a1e49962659",
+     "a6e90e25a73fb3d4",
+     "d7621ac1f4cf9677",
+     "e5277ad2c821fe99"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d5e45628563ef2396055c13eb765015c501c990138e3bcf49245208173923c9e",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-buccaneer-pennant-pole-v3#f2",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "5150d8ac2a48f48d",
+     "7f360d740b54ca98",
+     "94e6220f351001e8",
+     "b185d939ae981a0e",
+     "cce6c79faab3d69a",
+     "d17ff9dad6373a8e",
+     "d39f4e8baab7f120",
+     "e1b8907fa9096fa9"
+    ],
+    "24": [
+     "0136e0b86d92aea5",
+     "081ca77ac23715cf",
+     "085479c43a3112ed",
+     "095a3dcd26fbea09",
+     "0fe0e2ee966d46f0",
+     "126b9e03c9b572dd",
+     "12f9633d221b9ed8",
+     "2e35768edc67baf8",
+     "30736f607412bddb",
+     "39e73ceb30d14056",
+     "559ec30d8cf1dcff",
+     "5a9ebc17450bac7c",
+     "65ed39805bf49b69",
+     "6bcdd62c42bb39e0",
+     "7a14f5cf0b91661b",
+     "7cd71dd16a4580cd",
+     "7f2804e2b4fea498",
+     "80fc1aa99ce011f4",
+     "852eb4871c33809c",
+     "868aecd41a77005d",
+     "896def50cf392740",
+     "8e69758964b56c89",
+     "94473e9eea36636b",
+     "978462b8423e38b7",
+     "aa9bfe8c6b466763",
+     "abb681027b341ad8",
+     "acde125bcaa310ac",
+     "b4d6b561f5cf3977",
+     "bcb65b1f47606555",
+     "c027454011ad5c83",
+     "c235c20ac80a5e6a",
+     "d85344710780f53b",
+     "fd78bdf50884aeb7",
+     "ff3880c6d646356b"
+    ],
+    "32": [
+     "1247638a3656b45b",
+     "73bbbfab5d419332"
+    ],
+    "48": [
+     "04cee38d9a3f5eac",
+     "0f6d6601fcc9eb56",
+     "3521881ca308ac2a",
+     "38d65dd7ba67038f",
+     "6f3b73b1c76df276",
+     "788f7857a390ca3a",
+     "7e54d3760581c139",
+     "7ff53d005e39852b",
+     "82822d0e669f95f1",
+     "8a5029df4f78d958",
+     "c6cac75065f3acd2",
+     "d7621ac1f4cf9677"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "39cfa8b6a941479aa4ccde550259c4cfdeffb7ebd12ef343486c100afc163df0",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-buccaneer-pennant-pole-v3#f3",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "2bc7425ebe7531fa",
+     "5150d8ac2a48f48d",
+     "7f360d740b54ca98",
+     "832194cda668fef9",
+     "a9301e7eabc6b95f",
+     "c0f6e8465a9eecf2",
+     "d39f4e8baab7f120",
+     "da893b8bb505590b"
+    ],
+    "24": [
+     "02e11043930c9698",
+     "081ca77ac23715cf",
+     "095a3dcd26fbea09",
+     "126b9e03c9b572dd",
+     "12f9633d221b9ed8",
+     "15fca34e8004a25e",
+     "1691b7763e7cc57d",
+     "18edf6e80095c518",
+     "1b33b837b1e9ec68",
+     "20438054be5a3037",
+     "20fd2f6efef25b87",
+     "21555d3d890173e9",
+     "224626e66056c2a1",
+     "2c0d4fb8384a7bbb",
+     "33ce70efc7e0aaa2",
+     "39ca192164b68baa",
+     "4261c745ebdee175",
+     "5932a2776abb1131",
+     "6364068ef35a88c0",
+     "6680997fa4c7f54c",
+     "7c2194da509250e8",
+     "7cd71dd16a4580cd",
+     "7fb715be2f707861",
+     "9da18d5d9f6a7e1a",
+     "ad7c615fb76aea21",
+     "b8cdf5fb046ad321",
+     "bcb65b1f47606555",
+     "c0c19f515d1144db",
+     "c49216795b5c3dd0",
+     "d85344710780f53b",
+     "e57c502f5e17f53b",
+     "ec52b9f16f2bccdd",
+     "f8d92b82a342a352",
+     "ff3880c6d646356b"
+    ],
+    "32": [
+     "8c443b723df39aca",
+     "9a032e473e70de2e"
+    ],
+    "48": [
+     "0f846868c6a7d053",
+     "30d1e89cf843e33d",
+     "30dac8d8ad18f3fa",
+     "310ed9d7d4d5dbc1",
+     "460d7d2910840894",
+     "4ca70442a7085cff",
+     "6faedfc8bf888ef3",
+     "87057b1713fdb674",
+     "8da67e574e819939",
+     "9e0e85eed898a542",
+     "da07472baaee9093",
+     "ec5358f84463b906"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "fb36f7cb6650f183658de41c1ca20b5b6942543c01e0019a5cfd5987617d6188",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-cannonball-forge-hearth#f1",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "04f36050cbd8895e",
+     "69caed0c66c2e87a",
+     "6cf6014267577de8",
+     "778728c112147711",
+     "94fec744aa2ac55e",
+     "bc6958bb2bb60e27",
+     "c6653aed6a2db30a",
+     "d5c2599160975f04",
+     "dfd98ebb0dedf5e3"
+    ],
+    "24": [
+     "24beebb3195cc890",
+     "3d8c74b29338ec31",
+     "8f28bd0aec92afcc",
+     "950870acd93a6894"
+    ],
+    "32": [
+     "03133fb8e85d101f",
+     "037a7ccb0ffa09bb",
+     "073c9e5b01581ee5",
+     "0be3f3a2331b51c4",
+     "12398ba5affae13f",
+     "1b57a60fd46156de",
+     "2cbe91285316ca4a",
+     "51dfb7ac9fd16b2a",
+     "6064409a3a4a3084",
+     "60942acda2a06ebd",
+     "6c91c7429df49e96",
+     "96d97ee2c9612e44",
+     "9fd77224b020d2a6",
+     "a0f09f117b83c8d6",
+     "b12c97ade0fe9dcf",
+     "bcb3f39ab9e9ad7a",
+     "bce4d2b9596a1988",
+     "cd18bdd826081c73",
+     "ce4db80289b4fdbb",
+     "d75bf73910f9067c",
+     "dd4d2ed34b2807a0",
+     "de4fd33611cd0817",
+     "e5d6311263842a4e",
+     "e714a60c10655e75"
+    ],
+    "48": [
+     "b243df1756a50e28"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b24c7d3790e9a4e804d05f263ec63cb844792114fdea01a06de1438f7886910b",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-harbor-rum-mooring-buoy#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1f46724b091dc775",
+     "67dccbbb99b8e20b",
+     "8ddaaebae5d474a9",
+     "d7daa32dfb8f499b"
+    ],
+    "24": [
+     "007e5450060f6d8f",
+     "20e871f2500f3f25",
+     "29955fbedf081c40",
+     "3aa50bea2fafda20",
+     "3ad102b1b0c2b498",
+     "3ee6df9a83dffa8a",
+     "40f14aebb82247fb",
+     "444353141d3dfd29",
+     "44cc9bb9213d3101",
+     "48ff8ef339bff126",
+     "554c2708b39cd8d4",
+     "5fa0ca2316684af2",
+     "801f07813b7f0eaf",
+     "82047ee0a7629a70",
+     "883abce8d7fabab1",
+     "92f50079d99bad6d",
+     "a7add81e299abe63",
+     "a84f35dcd4a4eede",
+     "acccc8d9fbc96261",
+     "ba51e4fd26646a0a",
+     "bef5e61421c71ab0",
+     "e3146da60d33ad51"
+    ],
+    "32": [
+     "ecd3a1eec4209b6d"
+    ],
+    "48": [
+     "1d80e360cdb677d4",
+     "838f5f5434e28cad",
+     "8d501062fa911f8b",
+     "8f287798f347cc20",
+     "a183c84200118a60",
+     "d3776f01f2244b89"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "196096eb7fe47d354dd2324b55f2b2cc960ece84f5972d0cbb9d82e39432e3ac",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-harbor-rum-mooring-buoy#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1508cdc7d7caa444",
+     "67dccbbb99b8e20b",
+     "7b955cdcb64bc1f5",
+     "9cdfee5ff77acbe0"
+    ],
+    "24": [
+     "01eccfd4c069514d",
+     "112d3f6536853ae1",
+     "1446e6d39dbc080e",
+     "188677f754df23d2",
+     "18e08ce06727d668",
+     "29955fbedf081c40",
+     "3862e42439a74336",
+     "3ad102b1b0c2b498",
+     "3fcf89c15a437d48",
+     "44cc9bb9213d3101",
+     "4e92bb359ad0c1cb",
+     "82047ee0a7629a70",
+     "85ef95e7c4f45ef5",
+     "9448f2e62331ecc0",
+     "9b9856fe03f6db58",
+     "a50b8368be23acb3",
+     "a62b7ac4eb4a31f1",
+     "a9761c81afd540da",
+     "af2ec66dfe864a9f",
+     "d0acc57621522617",
+     "ec7e5d3b9379fd94",
+     "fca8a8b0619db827"
+    ],
+    "32": [
+     "e868b25d423aa809"
+    ],
+    "48": [
+     "188318715ee95e05",
+     "39287eaa444858ff",
+     "4dfe3d73fed2b118",
+     "5238e6b00f70bb9f",
+     "55b4b19c693c7bdf",
+     "a0531109749ed226"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "df72b6a47606a0c1bd62c0db10e0db398d07cdf01bb02cf56de47808d6e79a1d",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-harbor-rum-mooring-buoy#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4d3f731fbeae1a16",
+     "67dccbbb99b8e20b",
+     "8a6f74a5efca2d5d",
+     "8ddaaebae5d474a9"
+    ],
+    "24": [
+     "02728dafc6c739ca",
+     "0490098fb0b53dd7",
+     "0bab89d90c325fed",
+     "1b0bf2e5127be727",
+     "1bbe1f5308012f94",
+     "2949735e246bbb9a",
+     "29955fbedf081c40",
+     "3ad102b1b0c2b498",
+     "44cc9bb9213d3101",
+     "44dab784597d516c",
+     "543d3d3d895423f9",
+     "5b1e8aa880236032",
+     "6f7547ef162fa58a",
+     "75cc764453ea9f8b",
+     "82047ee0a7629a70",
+     "b5ccf5cf46eca0eb",
+     "bf8ca84dc6f73441",
+     "d08942d253ffaf79",
+     "dc9287bf51ff1b22",
+     "e0c7fdef179d492f",
+     "e214a962cd3ac728",
+     "fbd175c12345e53b"
+    ],
+    "32": [
+     "30d58d1eef6b010d"
+    ],
+    "48": [
+     "3a48322f9ae03540",
+     "3fa122f521c0adf0",
+     "663ebbf2d4ac48b1",
+     "8169ca8f00345a81",
+     "c161a0c5118cba24",
+     "c77e9fedd136b45c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ce5c37f315ed05a8f2a78932a2f37dbd8b8a9bff026e2da3ee1434b6bb2a4664",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-harbor-rum-mooring-buoy-v2#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "30d9c99aa283acfa",
+     "45b64fb7db17098a",
+     "b2e701b16aefc85d",
+     "b53f396f69118369"
+    ],
+    "24": [
+     "00ec2cd6ade61043",
+     "1ff1b78b429ae331",
+     "2e54f4f0ab34b64d",
+     "2fcc655f3a5ce2fa",
+     "3052739856bd788b",
+     "315b646daf17ded0",
+     "31aa5f92e29a9f63",
+     "4761cd80289c11eb",
+     "4caf5022a04ec91d",
+     "4f2aa5673223920b",
+     "5885a869046f170d",
+     "5af5b3bf77d5d995",
+     "6e857cea2a34d15d",
+     "781a4720ae9ca9dc",
+     "85ab1754106113c6",
+     "9bba19028b549a7f",
+     "a4fb6fc62890f0ae",
+     "a66caaac090ed80e",
+     "cde43f08a92147aa",
+     "e04f475bd7cbc9c1",
+     "f38a00236f6329b2",
+     "f4d033915f1e6ddd"
+    ],
+    "32": [
+     "cd4096578b1c4bd6"
+    ],
+    "48": [
+     "17e17032830b14df",
+     "4e037aac96f6f5e6",
+     "538333b136c3b887",
+     "5c8a398e571d9b7a",
+     "717224fff8abad04",
+     "d22eaca04a84b9e9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f6967db305289939205a3cfa5166857d19b41f67f1b584df58f65b64f2262cea",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-harbor-rum-mooring-buoy-v2#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3f91ebcd304ea0a4",
+     "60b6ab469108a285",
+     "76ccc75500249703",
+     "f52db8f6521f2ca1"
+    ],
+    "24": [
+     "00ec2cd6ade61043",
+     "07ba65527cc6c6c9",
+     "31bb922597225a55",
+     "37e78d904004555e",
+     "40a53249c5b84f9e",
+     "4761cd80289c11eb",
+     "5885a869046f170d",
+     "7864867f591a4032",
+     "7b2a886aa322933b",
+     "7eb40679dda7567b",
+     "7edf25f1cc4dafa0",
+     "8f1c83902400506b",
+     "9bba19028b549a7f",
+     "9f61fcea4261000f",
+     "ac218d8e4280c797",
+     "afbe3faf318cdad1",
+     "c49ea1d5b1995636",
+     "cdd8c84babb7c430",
+     "d76f36475f8efa3f",
+     "dc36f12857f10bda",
+     "e16723deae32ba7b",
+     "e56bc3093eea0591"
+    ],
+    "32": [
+     "b8c47c27195bbc9d"
+    ],
+    "48": [
+     "1899c83a42dd0e53",
+     "78ff3dc6871a6553",
+     "c119c6f149e60ffc",
+     "d21d0d27abaf2805",
+     "f29808a14778b56b",
+     "f5ee18faf36c2fcc"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "490a17cc4c6fc74eb22bf0e85bc401d0f7455bf2dc23aee6d62fc915af8efe4d",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-harbor-rum-mooring-buoy-v2#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "30d9c99aa283acfa",
+     "3c682ffad1a930cf",
+     "bcbae1aa6023f966",
+     "e14b19b579ea5815"
+    ],
+    "24": [
+     "00ec2cd6ade61043",
+     "29e6b9a60c5eb391",
+     "34b1a7a341801c4d",
+     "376aaa5d9c12b18c",
+     "405a0bcce413c87d",
+     "44ee6a6fd8b85f9a",
+     "4761cd80289c11eb",
+     "48bd3fd8d959dbb1",
+     "56b91d9df61f265d",
+     "5885a869046f170d",
+     "632ee3cfa803e779",
+     "69e3f3cdd7f727cc",
+     "715b1e39418abedd",
+     "71e1749122f58738",
+     "76470806029a1c30",
+     "7deb1b1fa37a12ad",
+     "7f503a88be046cd5",
+     "814d428d1e7c422a",
+     "9bba19028b549a7f",
+     "9d62b1f26642f379",
+     "bb4ab1063798dfb2",
+     "e2b4ce3ac4cab090"
+    ],
+    "32": [
+     "ca0e6ddb7999e308"
+    ],
+    "48": [
+     "0343355fd56c0986",
+     "defca1bb6ad488a8",
+     "df33e134e763b3d5",
+     "eb4685e3407e7cd4",
+     "f91767edc32c4f40",
+     "fe977a1bc90f4e8b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "72aed17e9d026ab12445319356f8c013f261f0ca4805632fac9403d744eac4ed",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-harbor-rum-mooring-buoy-v3#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "8edce62ae3a2cb31",
+     "94612ae41b349f6e",
+     "99e4e8d92fbdfe64",
+     "b7949178d2afc02b"
+    ],
+    "24": [
+     "0a21085869907a6e",
+     "11678825d493bd50",
+     "24502e0c40cd1b92",
+     "28ed7b6178b89b06",
+     "30cd9a394f8ca9dd",
+     "340038ab615d133c",
+     "36244bd9ceb84e73",
+     "480f694b4100350a",
+     "623a5367a59fc4b9",
+     "6be2b4abb106f1b0",
+     "764c9c58838e8769",
+     "8f4c2c6bb395c0a6",
+     "991f71e7e316157c",
+     "a2192d5b3559d8eb",
+     "a5c0b938c7754025",
+     "ac30fe5aef50b890",
+     "aeba70afc3ee64dc",
+     "c3c5c666e81cef79",
+     "c4ffb306045565f4",
+     "d2e785314f840f44",
+     "e20332704965f166",
+     "f833ed13e0f088e1"
+    ],
+    "32": [
+     "3a7dce8458d501e2"
+    ],
+    "48": [
+     "0325ea64bf403a31",
+     "3b173d506a7bf70b",
+     "7ac2e1020bcd6d7f",
+     "867872e71b2d65fa",
+     "92e2ea3c36e1ff56",
+     "de85bba530761829"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "bbcdacb582b46693e34714524a2aee5ab8f76b91954299645ed7346abc6e5b64",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-harbor-rum-mooring-buoy-v3#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "7db837370ba6dd36",
+     "99e4e8d92fbdfe64",
+     "a765f083baa0c5c7",
+     "b7949178d2afc02b"
+    ],
+    "24": [
+     "0015c6a0395c1db2",
+     "1c44508279a5aee9",
+     "1d829d66ecdbeaf7",
+     "2582a52e4013b31a",
+     "28ed7b6178b89b06",
+     "35adf4ba4f68d906",
+     "423918a875e47a46",
+     "4cf1524fb2df1f0b",
+     "4f4e8786d931ef6b",
+     "56b12b38c6b82277",
+     "764c9c58838e8769",
+     "81eb8d5c5c89f6a4",
+     "854ca03bd11c066d",
+     "8679e54ead3ecd7d",
+     "9d86b08724079406",
+     "ac30fe5aef50b890",
+     "ace53d2b808fef47",
+     "aeba70afc3ee64dc",
+     "b25b11f94a424226",
+     "b65831fb2b7d2f98",
+     "c4ac5e575ca47da9",
+     "f586c1591c6f4126"
+    ],
+    "32": [
+     "0e3575bdce22040d"
+    ],
+    "48": [
+     "4ac2ac57eee084bf",
+     "8fae6583f45c293c",
+     "9c0179d1478d2ab5",
+     "d50682767dcc226b",
+     "daf4537fd8e48856",
+     "e1af34117e190c35"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c38d734658a719b2a92bb26f7ef32f8103f87d28ae61a5b05c550a562795fc29",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-harbor-rum-mooring-buoy-v3#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "55b1dac69e979ef3",
+     "99e4e8d92fbdfe64",
+     "b7949178d2afc02b",
+     "c95e4897235486f3"
+    ],
+    "24": [
+     "0257e24aede38133",
+     "183f27410d259d84",
+     "28ed7b6178b89b06",
+     "33a8aeef92cc5736",
+     "4414e0703683adac",
+     "4b7f93a4b1baa578",
+     "54472e28b8caa9e6",
+     "5633f79dc9833ea5",
+     "6c6f94830d9e95ab",
+     "74e96b460fbf55c4",
+     "764c9c58838e8769",
+     "9e05bf00b9372432",
+     "a391578524c45199",
+     "ac30fe5aef50b890",
+     "aeba70afc3ee64dc",
+     "c173b463b6013a4f",
+     "d5ee3f7c44e95dd8",
+     "d64de6dac8d06348",
+     "dc99457a7244f3b3",
+     "efe7d494bad29be3",
+     "f18eff03d42d44e9",
+     "f85fd6102bb5df10"
+    ],
+    "32": [
+     "10138c459e450690"
+    ],
+    "48": [
+     "4c3a606d32fdc9c1",
+     "720cc8c9bbbb78a4",
+     "74373e003bb40baa",
+     "901a4b7c447a28ec",
+     "ab4d7d274cd52ca3",
+     "e0a19ab8c01f2b00"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ca7ec3103a44d8cc25f58c1fc934f5f4052c7ee346ef7c9853d754662f73dd0c",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-moored-harbor-rowboat-dinghy#f1",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "05c4995e53d9bef4",
+     "64aa7867629dd175",
+     "6fcf6337c486a9af",
+     "b6a6e4cfa124cf84",
+     "da98e71d60f824d0",
+     "dd851938b3a26f0d"
+    ],
+    "24": [
+     "1e72e4b6a0a15a76",
+     "295c938c4272ab26",
+     "687de69de3614846",
+     "6b1a9a44c91eb0a3",
+     "af3eb2d8ba203d4d",
+     "bdd094bb8319298e",
+     "f80e7e570fb25c22",
+     "f8e011d108e07875"
+    ],
+    "32": [
+     "31b7135560ee0c51",
+     "4d6b445f42b4a6be",
+     "5d05d87a66212fcb",
+     "5e0259878a40ccd9",
+     "71cb9afc40ea1ed4",
+     "a490413f21352e83"
+    ],
+    "48": [
+     "0d6a8d9a66002a60",
+     "f8fc23dd510da35d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "91d99185a7f34fc25144ef4c1f7b21f5b12d7fbd7db27eac936c860fed2f0df9",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-moored-harbor-rowboat-dinghy#f2",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "05c4995e53d9bef4",
+     "19dd2e82bf6a8e7a",
+     "64aa7867629dd175",
+     "6fcf6337c486a9af",
+     "df8573fcf3f454f1",
+     "e224db57d3f8096e"
+    ],
+    "24": [
+     "3f253916d7a69a9f",
+     "6230b2cb5cc6b930",
+     "675c6960c08341e1",
+     "bdd094bb8319298e",
+     "cad45e439487d172",
+     "ed816a9b8dcdd956",
+     "f22bf71e60530f39",
+     "f8e011d108e07875"
+    ],
+    "32": [
+     "0c24f96071a59b7d",
+     "0f984a55f2b2afb1",
+     "2c6d32486d2e7dfd",
+     "9d0c9428da4d9a0c",
+     "b25976e0e6095b1c",
+     "c4504e89a3228ccd"
+    ],
+    "48": [
+     "26c3112510bb8d0b",
+     "9f9e327be2e2844f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b4a98446dce3cf9e971d368daa8182240874e577f5b44755fbb0b928f8cd5455",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-moored-harbor-rowboat-dinghy#f3",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "05c4995e53d9bef4",
+     "36f241ce8fa83313",
+     "64aa7867629dd175",
+     "6fcf6337c486a9af",
+     "e20e3419664ba439",
+     "fe5c3c003bf2fc53"
+    ],
+    "24": [
+     "21659eca0b0e0ac2",
+     "3696fb84c8ce1e7b",
+     "3b13fa1d82d0e806",
+     "5aa5da1188ee794a",
+     "7ce1e166e8bc353c",
+     "bdd094bb8319298e",
+     "d6c232b073b6486d",
+     "f8e011d108e07875"
+    ],
+    "32": [
+     "04ac64610e9e7d33",
+     "0b268263eb475ae4",
+     "29a02f6fc9d318bf",
+     "72097a1ae2505022",
+     "7d3982fe7e8ba81b",
+     "a94104b61824881b"
+    ],
+    "48": [
+     "8856bb612ba22b28",
+     "8d11b52bf284e1bc"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "469ba717fd69b713d12c9e94562494595f111bbae74f4cb04352eeca30515ac8",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-sharkjaw-fishing-net-rack#f1",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "181f2a6dd54ff292",
+     "2b24d4775d83b8a1",
+     "82523ac7030d1a0c",
+     "bb552b610179f816",
+     "bdb78eaadf40666a",
+     "d8bd9c2f57a45046"
+    ],
+    "24": [
+     "0decc89fb129b56a",
+     "146711713830549a",
+     "29d018e1030eea09",
+     "4b9c5e63afaae27a",
+     "55a2814559c51962",
+     "763e3c6cd6da1246",
+     "83a1af3c66e5c155",
+     "d6e3769d635eabfe"
+    ],
+    "32": [
+     "2365c3cf373e3641",
+     "6c77d42b712df878",
+     "8a67199074c0a6ed",
+     "a1bcf61131bdeebe",
+     "da313be5948339cc",
+     "e1de3b646e130ee6"
+    ],
+    "48": [
+     "02d622421c36a11e",
+     "feea8dead0a99d34"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4f1eb377a97ec0fff282c22ad830f5cd2a133165ba46ac76b91ad6b64b6e8e25",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-sharkjaw-fishing-net-rack#f2",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0904fcd254c5ebf2",
+     "245d1bbed2e78e7c",
+     "487fe030a15d9bb9",
+     "82523ac7030d1a0c",
+     "c7a17692680cf48e",
+     "e8167de5533caf35"
+    ],
+    "24": [
+     "146711713830549a",
+     "29d018e1030eea09",
+     "3ec10e037a89373b",
+     "693bf00abf860e29",
+     "7381b90b40154929",
+     "83a1af3c66e5c155",
+     "a144080f7bf3d6b3",
+     "d6e3769d635eabfe"
+    ],
+    "32": [
+     "4233fca4d4b2044d",
+     "94504a8973ee0c9e",
+     "ca32a95f1ac4e785",
+     "d63b42f2f3c15c12",
+     "dca90078531b5f98",
+     "ff7fae3682fbbe46"
+    ],
+    "48": [
+     "6acfc77b029174af",
+     "a07d1acacfda9bdb"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "699ff6147e06a96b05cc7591a7482988ad431de80895e99aabd05e7baf900fad",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-sharkjaw-fishing-net-rack#f3",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "29f1435e834518bb",
+     "6a899ef9c4d24d68",
+     "82523ac7030d1a0c",
+     "e8167de5533caf35",
+     "f81db30433af14c5",
+     "fb1fcbe8f57e219a"
+    ],
+    "24": [
+     "146711713830549a",
+     "29d018e1030eea09",
+     "3af69431eb844ac1",
+     "5013da1c151db30b",
+     "83a1af3c66e5c155",
+     "877ceba78f3c54ff",
+     "d6e3769d635eabfe",
+     "edd5bec9a51b0264"
+    ],
+    "32": [
+     "2ccde726f593178a",
+     "354a09f7172f6a13",
+     "6336227a1d40aef7",
+     "8cdd6e818aeb3c4b",
+     "ec72cc2d55d562be",
+     "f95e72cbfcc0d103"
+    ],
+    "48": [
+     "6f66654d0cd46920",
+     "9a8850bb5b2f0d9d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "187aab0561e3dc05c644ff608974a00fcc19ae0f94d27fbd235d8bbab3ac8942",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-shipwright-tar-cauldron-fire#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2d6938ff2618cc2b",
+     "56291fa80a050254",
+     "aa6dd2beba8dadb5",
+     "f0a0499cb426525a"
+    ],
+    "24": [
+     "083924db28bf223e",
+     "2fde89310cf1d995",
+     "384a2a59d4492182",
+     "424a2914872e44e2",
+     "5f7e3079a3beeb4e",
+     "62cb099211565d62",
+     "714e999a435b42bb",
+     "74704ad11d442bce",
+     "7bd770b2ee6981c2",
+     "8ed548a174666610",
+     "979132a0d367c88f",
+     "a64d443fb05ee905",
+     "a7bf029f71e4a7f7",
+     "aa25ba20e79181cc",
+     "abeda6549e6d5480",
+     "cbeb77b391b8afdd",
+     "ce868886fa9b7898",
+     "cf13933cb2579185",
+     "da81ab85ef27dc88",
+     "f8d0d5fade3ef418",
+     "fbd1c31e2d047f20",
+     "fd4e66394ef15194",
+     "fe8fce42d1eba4da"
+    ],
+    "32": [
+     "aa71e0398ef1718f"
+    ],
+    "48": [
+     "1b24d4107e57e7b4",
+     "5b1451d003fa2719",
+     "8002716709182154",
+     "83b1a9ce605d4b66",
+     "a4b786336aa62d0b",
+     "f3e0a69d2cc11ad4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "550ff88d62afccfa6056d41fa8ac53281464fcb2c6b541c1ff4ab47cdfd39a4f",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-shipwright-tar-cauldron-fire#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2d6938ff2618cc2b",
+     "3291a6788f73a8a1",
+     "aa6dd2beba8dadb5",
+     "f0a0499cb426525a"
+    ],
+    "24": [
+     "083924db28bf223e",
+     "2d27d45943faa706",
+     "2fde89310cf1d995",
+     "384a2a59d4492182",
+     "424a2914872e44e2",
+     "5e087afd156071ee",
+     "5f7e3079a3beeb4e",
+     "74704ad11d442bce",
+     "7bd770b2ee6981c2",
+     "833312dc9190bfbe",
+     "8ed548a174666610",
+     "979132a0d367c88f",
+     "a64d443fb05ee905",
+     "a7bf029f71e4a7f7",
+     "aa25ba20e79181cc",
+     "abeda6549e6d5480",
+     "b0e24377aa5cb53e",
+     "b2e4742388543000",
+     "cbeb77b391b8afdd",
+     "ce868886fa9b7898",
+     "da81ab85ef27dc88",
+     "ddbe56bc697b1e77",
+     "f8d0d5fade3ef418"
+    ],
+    "32": [
+     "ee8359f90f8dbb5c"
+    ],
+    "48": [
+     "08dbbcc2dc8887fe",
+     "285ef49ff1e4b7cc",
+     "3a75ac0808e1565b",
+     "4a0cfeccb3beba5a",
+     "ae8094ab0b5ecbf8",
+     "be5c9a156e1d5cd7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "779e64ba0bb274304cea02eaca636c748e842051e1bef512d214b27f325edbe9",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-skull-torch-brazier#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "517c711f2f8334cd",
+     "885391770008f38b",
+     "c42fe10f893f3980",
+     "d35f775e54e5e604"
+    ],
+    "24": [
+     "224af1279fb45dcd",
+     "277e3592acc145b9",
+     "2bcce1689408bdf2",
+     "5cc7a8706388af32",
+     "5def68bc326973e7",
+     "5f0ead5c644ff355",
+     "5ff20a6e2218ec6f",
+     "605b7fc9a6f46807",
+     "751cf50041a2232b",
+     "75ab51d3c928ee28",
+     "7fe7321ed39a85d8",
+     "8fd2ff0dc9243da3",
+     "9e0e7af3ab3625eb",
+     "9f5b0e60f7ae2a53",
+     "a865e795c0ce6a26",
+     "ac9d388178f9fe75",
+     "c89887e98c24365f",
+     "e872a4b58a02e12d",
+     "ec3dafb82fc9da18",
+     "ef2eee0db62ef3d7",
+     "efe3943a4ec93c15",
+     "f891b9ea289da23d"
+    ],
+    "32": [
+     "ef6d726b91d3de5a"
+    ],
+    "48": [
+     "1a23c2f5eacc2583",
+     "273b5d245f5e084f",
+     "3d39abc8b9492c79",
+     "5185e2a1b2e6f89f",
+     "86160d02455bb2d6",
+     "aa5b7f63b8d459f6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "757dda6ffe1d9a5356878152a94f476ff521bbc3750f6764e1f5815b007a1662",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-skull-torch-brazier#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "517c711f2f8334cd",
+     "a5bdee5598aed0ba",
+     "c42fe10f893f3980",
+     "caa2ff7d9121266c"
+    ],
+    "24": [
+     "07597f46274dd45a",
+     "0f2b64db684085f0",
+     "1f7ef813f520cd67",
+     "224af1279fb45dcd",
+     "277e3592acc145b9",
+     "309ea3d2c9cb2f0b",
+     "44852d9ed0a08678",
+     "5cc7a8706388af32",
+     "5ff20a6e2218ec6f",
+     "605b7fc9a6f46807",
+     "751cf50041a2232b",
+     "7da7cf04304970c2",
+     "7fe7321ed39a85d8",
+     "8fd2ff0dc9243da3",
+     "9d333896f1a9da2f",
+     "9e0e7af3ab3625eb",
+     "9f788ea28e929982",
+     "a865e795c0ce6a26",
+     "e872a4b58a02e12d",
+     "ec3dafb82fc9da18",
+     "efe3943a4ec93c15",
+     "f891b9ea289da23d"
+    ],
+    "32": [
+     "248e232d48a8f5e8"
+    ],
+    "48": [
+     "1af0efe2b274ea15",
+     "3fe5d1809b36de55",
+     "52345325b860ef61",
+     "8de82deffd70f6b1",
+     "9e7098486e8fe737",
+     "9f5538a254bee4b8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e090f3f4b636307ff23007626328864e895c7a5d7e52e5072496cfea0641599d",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-skull-torch-brazier#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0c0331fe3ba8b10b",
+     "517c711f2f8334cd",
+     "5f176c1fdcf4d9a7",
+     "c42fe10f893f3980"
+    ],
+    "24": [
+     "07c2383299b3f256",
+     "224af1279fb45dcd",
+     "22b860a2fb32288e",
+     "277e3592acc145b9",
+     "3b82d57dfeafa6ac",
+     "419fba28cefb9d17",
+     "5cc7a8706388af32",
+     "5ff20a6e2218ec6f",
+     "605b7fc9a6f46807",
+     "751cf50041a2232b",
+     "7fe7321ed39a85d8",
+     "8fd2ff0dc9243da3",
+     "9e0e7af3ab3625eb",
+     "a865e795c0ce6a26",
+     "ba4734f6ab8e17fe",
+     "bd2e41e806781724",
+     "c918bdba3f5664c4",
+     "d6e224dfece55d27",
+     "e872a4b58a02e12d",
+     "ec3dafb82fc9da18",
+     "efe3943a4ec93c15",
+     "f891b9ea289da23d"
+    ],
+    "32": [
+     "b018df32938b165a"
+    ],
+    "48": [
+     "099b503698e07f1e",
+     "191a48eafd13df76",
+     "5ef8481f11241eaf",
+     "76e2c2ffacc4fa16",
+     "9602663cc09347b9",
+     "b0a7f26d071d5595"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9eca2af00f574915e4c3e061c0dd90ac84587bc0d4f131ae8757f3edccf0587f",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-skull-torch-brazier-v2#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "6f685308ba3248c2",
+     "920870a67f63c286",
+     "f0dd491f07e6156c",
+     "fe30f9cd0b5c3b03"
+    ],
+    "24": [
+     "0c0c77f22f14678b",
+     "2388028d95e70814",
+     "2d13213595725540",
+     "8b9e5621afd06112",
+     "929848e87c71d9c4",
+     "9b1fe93eeae9b490",
+     "9cbf1739c57f5a31",
+     "a157c53b3e86746d",
+     "a3949961e9127639",
+     "a4d7b29d9e179b63",
+     "a5962e00973456ea",
+     "a8ece6ed837a2257",
+     "baf8a933364a3dce",
+     "bb563d7e4137c4e9",
+     "bed07dc8456bc7f9",
+     "cb99d718b4d8c3d1",
+     "ceea93c2ee60b1a1",
+     "dd70c6bf056321e8",
+     "e661528786e6f348",
+     "f1231fbaedfe5dc1",
+     "fa14ca3fe1038069",
+     "ff193314726cffd9"
+    ],
+    "32": [
+     "110088d2e0d86dc4"
+    ],
+    "48": [
+     "0df3810f6b52d689",
+     "522e06f197ffec04",
+     "9452947c53683a8b",
+     "a0ff69f815d06589",
+     "bd4f121e17bebd34",
+     "ecf34fe560c82ee3"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7a4def9747b1a2af9dc501ab7dd709110a1cd180151ae8aaeda9f50bd31ea3b5",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-skull-torch-brazier-v2#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "6f685308ba3248c2",
+     "936885a42ff2ba5f",
+     "f0dd491f07e6156c",
+     "fe30f9cd0b5c3b03"
+    ],
+    "24": [
+     "0c0c77f22f14678b",
+     "2388028d95e70814",
+     "346a8a4a3ec29de0",
+     "5e24c9de5724c7b3",
+     "7fe79af21021f60f",
+     "8b9e5621afd06112",
+     "9adcc4088fa58291",
+     "9b1fe93eeae9b490",
+     "9cbf1739c57f5a31",
+     "a157c53b3e86746d",
+     "a4d7b29d9e179b63",
+     "a5962e00973456ea",
+     "baf8a933364a3dce",
+     "bb563d7e4137c4e9",
+     "bed07dc8456bc7f9",
+     "ca95f98cb92bbf49",
+     "cd6b9fd42638a21a",
+     "ceea93c2ee60b1a1",
+     "dd70c6bf056321e8",
+     "e661528786e6f348",
+     "f1231fbaedfe5dc1",
+     "fa14ca3fe1038069"
+    ],
+    "32": [
+     "047dd80dedac0090"
+    ],
+    "48": [
+     "4142e7794f76b49f",
+     "620d75b92a352059",
+     "768c8b266f9a04fd",
+     "7950143a7edeb4fb",
+     "7c34a09f26196ac4",
+     "87d8891834184e1b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a032a28a45cac36ce843bc5918c23aedebfb4e4a4c06c7f5668e3bbbab2e6ddd",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-skull-torch-brazier-v3#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0cb170f4782684eb",
+     "b9c86ade2a227f02",
+     "e539e3cb9c205da4",
+     "f45b26c409e80a7b"
+    ],
+    "24": [
+     "2a862ccb9031073d",
+     "435b3c213950aa48",
+     "478210fa887cc9ce",
+     "4aaad1230c2f2053",
+     "4f69b462840482bc",
+     "65076cdbadf61d9f",
+     "658cf461bb6646f4",
+     "72c7b0f0bc924928",
+     "78f1f3d9e90fbc82",
+     "8acb259202cd01d5",
+     "963ad1b626acf2e2",
+     "9824c1b00639e00a",
+     "98ec7ac5b21cbb13",
+     "9a7794b61a2630c4",
+     "b1521222f0044c44",
+     "b89e49854166c24e",
+     "c3b881ec05525150",
+     "c69c28792c8a3af8",
+     "cb9cf6674588a043",
+     "ce8d3e23b657063d",
+     "df8547b550736482",
+     "fc5e367f6829f8e0"
+    ],
+    "32": [
+     "07a885ff05c8edae"
+    ],
+    "48": [
+     "066a11526607dc35",
+     "188420235e962bf7",
+     "7a639d881cf74254",
+     "992ac44915441a87",
+     "db8cc66cb4009a70",
+     "ec07dc967e45039a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "daf736c4c4bb3f41747cd01231bd4d9230d8dc4724fe17eb9dd3f04c7a7e8f54",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-skull-torch-brazier-v3#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1a33ec464b1beafe",
+     "b9c86ade2a227f02",
+     "e539e3cb9c205da4",
+     "f45b26c409e80a7b"
+    ],
+    "24": [
+     "23bafe8de90ea627",
+     "2a862ccb9031073d",
+     "4aaad1230c2f2053",
+     "4f69b462840482bc",
+     "5463ebf424cd311a",
+     "65076cdbadf61d9f",
+     "658cf461bb6646f4",
+     "6cd2f52d6a7c7257",
+     "72c7b0f0bc924928",
+     "78f1f3d9e90fbc82",
+     "8acb259202cd01d5",
+     "963ad1b626acf2e2",
+     "9824c1b00639e00a",
+     "98ec7ac5b21cbb13",
+     "9a7794b61a2630c4",
+     "a7d4d908a3210f1b",
+     "b89e49854166c24e",
+     "c3b881ec05525150",
+     "c66dfe4ebd71fda5",
+     "ce8d3e23b657063d",
+     "d4a58a6faf29204f",
+     "fc5e367f6829f8e0"
+    ],
+    "32": [
+     "fe84a881517ee7dd"
+    ],
+    "48": [
+     "234b847bf0017240",
+     "2bdb0c93263c0734",
+     "2f7c236cdcb0620f",
+     "62b449f4cce45477",
+     "80472e1a07a1198b",
+     "94e1b8b943a987b1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "bf07d29907cba88e4f2e5ef143517c767a5dfe4f988cbbf99fb97500cee66d56",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-tavern-wheel-lantern-sign#f1",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "2fafdfbf878b09f8",
+     "58c8a339898bf64a",
+     "7da252174675f145",
+     "92e97af6fa7b0cbd",
+     "d872e60a41ec3983",
+     "ea55ff240a611714"
+    ],
+    "24": [
+     "0bb54241ea6f08f3",
+     "11562571e126d8ff",
+     "2261d5053ea150c5",
+     "353db2dd38064770",
+     "3ad80b51793a16ef",
+     "4254d7713f3596a4",
+     "500520d2995389d2",
+     "60377d1087f6c10a",
+     "a9c2f156a619b78c",
+     "aea4ff03c207b9e9",
+     "e2d53f92a3cee7e9",
+     "fd688756d14aa34f"
+    ],
+    "32": [
+     "28b619f3e286078e",
+     "b626670a44db2b9f",
+     "dfe8a10bc8f5e69f",
+     "e3f060bcd7002e10"
+    ],
+    "48": [
+     "080bed173eeb3f0b",
+     "9302ba0bb8bff168",
+     "ace319611a5564ea"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "003ff083d9722b4bff3a09add2e8ca446fdba210046daf918a3d8a61ecfc12c2",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-tavern-wheel-lantern-sign#f2",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "2fafdfbf878b09f8",
+     "350eba3ca2d326d8",
+     "58c8a339898bf64a",
+     "92e97af6fa7b0cbd",
+     "d872e60a41ec3983",
+     "ea55ff240a611714"
+    ],
+    "24": [
+     "0bb54241ea6f08f3",
+     "11562571e126d8ff",
+     "2261d5053ea150c5",
+     "353db2dd38064770",
+     "3ad80b51793a16ef",
+     "4254d7713f3596a4",
+     "60377d1087f6c10a",
+     "79e93ec10d19fb23",
+     "8dc723ae64f31cec",
+     "9ae8c23335f5761c",
+     "a9c2f156a619b78c",
+     "fd688756d14aa34f"
+    ],
+    "32": [
+     "28b619f3e286078e",
+     "42cd841b7a867912",
+     "e3f060bcd7002e10",
+     "fcfea980ec9d43d8"
+    ],
+    "48": [
+     "64833e22c80dd5da",
+     "80688c571fb4fb98",
+     "f6eb96b63ddb7599"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e5be0027db095c25e5f8d717369dc23374bbdbf4cb88e058122b8b5e6cae0716",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-tavern-wheel-lantern-sign#f3",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "2fafdfbf878b09f8",
+     "58c8a339898bf64a",
+     "92e97af6fa7b0cbd",
+     "c0ff06c02fad5b2f",
+     "d872e60a41ec3983",
+     "ea55ff240a611714"
+    ],
+    "24": [
+     "0bb54241ea6f08f3",
+     "11562571e126d8ff",
+     "2261d5053ea150c5",
+     "27d41b3dda4db058",
+     "353db2dd38064770",
+     "3ad80b51793a16ef",
+     "4254d7713f3596a4",
+     "545c604e1684dc62",
+     "60377d1087f6c10a",
+     "a9c2f156a619b78c",
+     "dcb7d9bb52db3e2b",
+     "fd688756d14aa34f"
+    ],
+    "32": [
+     "04a4d8457b40ca19",
+     "28b619f3e286078e",
+     "bc64cba832a30979",
+     "e3f060bcd7002e10"
+    ],
+    "48": [
+     "91825a178c1356b1",
+     "d8d4abb53341399c",
+     "f61bd858765e38b4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "869c65aa908830483958a7980a65d65f2db81a002f6c06297982157079319d9c",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-wet-dock-puddle-decal#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "01a6cea10163994d",
+     "1ffae708173c4ff0",
+     "554e3195f28d70c8",
+     "d8514c63702685e4"
+    ],
+    "24": [
+     "03495ff6ca976810",
+     "0458eb5f524f5355",
+     "180a1ede1d1ff02c",
+     "2601ad8edf49ab71",
+     "2fb5ff5dd6314315",
+     "3d0aeaf8cc59a835",
+     "46d4d45b6584d56f",
+     "48063eb3f0f559b9",
+     "5104787007ec2e0d",
+     "51ca4119ce7996a6",
+     "6c1800c5d0b5d998",
+     "7b778cdb8c56128e",
+     "887276387ef2e95b",
+     "9a8e1343c09ecc6b",
+     "a4ceed5fc3fe0176",
+     "a63827eb493b906d",
+     "ad85c1c031e12ca4",
+     "adafd513bae9efec",
+     "c1af84c83d3dd3a3",
+     "d70a54eda90d3e18",
+     "d9ac2927606c98ad",
+     "e38909ed352cdafc",
+     "e3ec689020944be8",
+     "fc0513456991969b"
+    ],
+    "32": [
+     "31ce1c437661dfec"
+    ],
+    "48": [
+     "123428642a5318a7",
+     "1dd601d7a6e0e8ba",
+     "274b58ca1ad0f6ce",
+     "6531166150ebb798",
+     "75d68f5157b08548",
+     "85c27d4f0752878c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a88cf7f566061b2d5a0532385eade94efaf689ec7fdee6975f09fbc14a6c8654",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-wet-dock-puddle-decal#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4094c9adc040e015",
+     "cd4425f89150fadf",
+     "dad4b2f95bdfeeb9",
+     "e32bbc2cc56b930c"
+    ],
+    "24": [
+     "03495ff6ca976810",
+     "10cececfa541c7da",
+     "2601ad8edf49ab71",
+     "3d92a94c96793d0d",
+     "48063eb3f0f559b9",
+     "5104787007ec2e0d",
+     "56d451652d7168c9",
+     "6c1800c5d0b5d998",
+     "85feed37a10caa57",
+     "887276387ef2e95b",
+     "a63827eb493b906d",
+     "adafd513bae9efec",
+     "b21a303961e1e0ab",
+     "ba4f4191b5ca38be",
+     "c143ec0fbd97ff86",
+     "c1af84c83d3dd3a3",
+     "ce1c8f6f5540ccf0",
+     "d70a54eda90d3e18",
+     "e3ec689020944be8",
+     "eec6f56bfa31aa16",
+     "f01163afad24b8cb",
+     "f0931d87f89872f8",
+     "fc0513456991969b",
+     "fd6540d02baad065"
+    ],
+    "32": [
+     "3c4aec6774ad2d71"
+    ],
+    "48": [
+     "57581eca1124fc62",
+     "6a164c8666785399",
+     "84d3ff9d37be21b6",
+     "cc60a0b8b87a3848",
+     "ce5b61b9eeda142e",
+     "d6ad8e90008b7ef8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "caf5553fb5318cb6d2896914245a7604505691d35500f180f587f1fdf74e0592",
+   "kind": "other",
+   "label": "pirate_isles/pirate_isles/world_objects/pi05_tortuga_harbor_tavern_town_life/pi-pi05-wet-dock-puddle-decal#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "24c95d936c1b9742",
+     "36d9c72efff0a4db",
+     "74896b20f87d94d6",
+     "c2357f6cba85aaa7"
+    ],
+    "24": [
+     "03495ff6ca976810",
+     "2493b71fcceeec48",
+     "2601ad8edf49ab71",
+     "48063eb3f0f559b9",
+     "5104787007ec2e0d",
+     "6c1800c5d0b5d998",
+     "75cdd1f78dc2b891",
+     "79030192f4acc5ad",
+     "849e701a0b13ae82",
+     "887276387ef2e95b",
+     "9a97d9d82492776f",
+     "9b029d75b9892798",
+     "a63827eb493b906d",
+     "adafd513bae9efec",
+     "b72990644414c12c",
+     "b87cba9ac9bb9dc3",
+     "c1af84c83d3dd3a3",
+     "cde76ff44d88eae6",
+     "d70a54eda90d3e18",
+     "df127b82f4bee039",
+     "e3ec689020944be8",
+     "f90eec03f24b2e14",
+     "f91fd4883d6b411e",
+     "fc0513456991969b"
+    ],
+    "32": [
+     "7b9f720445564294"
+    ],
+    "48": [
+     "1e5dec42fa423f3e",
+     "252f8995573eaf28",
+     "2f1ae4f6f5af4d63",
+     "7b4c9b7d05037fe2",
+     "7dcf4d58c229195b",
+     "ac04efaed35519cd"
+    ]
+   }
+  }
+ ]
+}

@@ -2,32 +2,33 @@
   "world": "pirate_isles",
   "dry": false,
   "categories": [
-    "pi01_port_royale_tavern_dock",
-    "pi02_tropical_lagoon_wreck_jungle",
-    "pi03_sea_fortress_undersea_fest"
+    "pi04_tropical_mangrove_palm_forest_ecosystem",
+    "pi05_tortuga_harbor_tavern_town_life"
   ],
   "gate": {
-    "bundle_open": 270,
+    "bundle_open": 231,
     "owner_waiver": {
-      "batch": "owner-v5-remaster-16worlds-2026-12-14",
+      "batch": "owner-pirate-isles-living-2026-12-14",
       "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
-      "count": 270
+      "count": 231
     }
   },
-  "kits_before": 682,
-  "kits_after": 682,
-  "kits_added": 270,
-  "tileGroups_added": 3,
-  "tiles_before": 5361,
-  "tiles_after": 5361,
-  "cells_baked": 1740,
+  "kits_before": 704,
+  "kits_after": 776,
+  "kits_added": 72,
+  "variants_added": 24,
+  "animation_strips_added": 342,
+  "tileGroups_added": 2,
+  "tiles_before": 5481,
+  "tiles_after": 7095,
+  "cells_baked": 1614,
   "sheet_size_before": [
     768,
-    1792
+    1840
   ],
   "sheet_size_after": [
     768,
-    1792
+    2368
   ],
   "prior_tiles_changed": 0
 }

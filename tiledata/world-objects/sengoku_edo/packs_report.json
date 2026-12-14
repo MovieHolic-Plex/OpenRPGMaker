@@ -1,9 +1,9 @@
 {
   "schema": "oprn-store-pack/1",
   "world": "sengoku_edo",
-  "totalPacks": 5,
-  "totalSprites": 360,
-  "totalTiles": 2685,
+  "totalPacks": 7,
+  "totalSprites": 444,
+  "totalTiles": 3387,
   "packs": [
     {
       "category": "se01_castle_dojo_warfare",
@@ -64,6 +64,30 @@
         112
       ],
       "distDir": "tiledata/world-objects/sengoku_edo/se05_kabuki_onsen_samurai_craft/dist-pack"
+    },
+    {
+      "category": "se06_cedar_momiji_shrine_forest_ecosystem",
+      "packId": "world-obj-sengoku-edo-se06",
+      "nameKo": "전국·에도 천년 삼나무(스기)·단풍(모미지)·청죽·산간 신사림 생태계",
+      "sprites": 60,
+      "tiles": 555,
+      "sheetSize": [
+        384,
+        384
+      ],
+      "distDir": "tiledata/world-objects/sengoku_edo/se06_cedar_momiji_shrine_forest_ecosystem/dist-pack"
+    },
+    {
+      "category": "se07_jokamachi_lantern_onsen_town_life",
+      "packId": "world-obj-sengoku-edo-se07",
+      "nameKo": "전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활",
+      "sprites": 24,
+      "tiles": 147,
+      "sheetSize": [
+        384,
+        112
+      ],
+      "distDir": "tiledata/world-objects/sengoku_edo/se07_jokamachi_lantern_onsen_town_life/dist-pack"
     }
   ]
 }

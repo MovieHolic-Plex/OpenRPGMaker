@@ -1092,6 +1092,177 @@ def build_parts(pal: LoadedPalette) -> list[tuple[dict[str, Any], Image.Image]]:
         cv.px(cx_w, 13 + (cx_w % 3), te[5])
     out.append(({"id": "si_addon_skyspring_2w", "name": "천공 하늘샘 분수·황금 바람종 성소", "role": "prop_addon", "w": 2, "h": 2, "grounded": True}, cv.to_image()))
 
+    # 29. si_gable_valley_1h_4w (4x1 = 64x16, gable_valley: Compact 1-Row Cross-Gable Valley for M/L Wings)
+    cv = Canvas(4, 1, pal)
+    for y in range(16):
+        half_span = int(round(4 + (y / 15.0) * 29.0))
+        xl = max(0, 31 - half_span)
+        xr = min(63, 32 + half_span)
+        for x in range(xl, xr + 1):
+            if x in (xl, xl + 1) and y < 14:
+                cv.px(x, y, yl[4] if x == xl + 1 else og[3])
+            elif x in (xr - 1, xr) and y < 14:
+                cv.px(x, y, og[2] if x == xr - 1 else tl[1])
+            else:
+                cv.px(x, y, _gable_diag_azure_px(cv, x, y))
+    out.append(({"id": "si_gable_valley_1h_4w", "name": "천공 4칸 단층 박공 골지붕 연결", "role": "gable_valley", "w": 4, "h": 1}, cv.to_image()))
+
+    # 30. si_stair_marble_4w (4x1 = 64x16, terrace_stair, grounded=True: Compact 4w Marble Steps + Cheek Bollards)
+    cv = Canvas(4, 1, pal)
+    for bx0, bx1 in ((0, 15), (48, 63)):
+        cv.rect(bx0, 0, bx1, 2, wh[6])
+        cv.hline(bx0, bx1, 3, og[4])
+        for y in range(4, 16):
+            for x in range(bx0, bx1 + 1):
+                if y >= 13:
+                    col = st[0] if y == 15 else (pv[1] if y == 14 else st[2])
+                else:
+                    col = cw[3] if (x + y) % 5 == 0 else wh[4]
+                cv.px(x, y, col)
+        cv.rect(bx0 + 5, 0, bx0 + 10, 3, yl[5])
+    for y in range(16):
+        sy = y % 4
+        for x in range(16, 48):
+            in_runner = 27 <= x <= 36
+            if x in (16, 47):
+                col = wh[6] if x == 16 else cw[3]
+            elif y >= 14:
+                col = st[2] if y == 14 else pv[1]
+            elif in_runner:
+                col = yl[5] if x in (27, 36) else (bl[4] if sy < 2 else bl[3])
+            else:
+                col = wh[6] if sy == 0 else (wh[5] if sy in (1, 2) else cw[3])
+            cv.px(x, y, col)
+    out.append(({"id": "si_stair_marble_4w", "name": "천공 백대리석 4칸 전면 계단", "role": "terrace_stair", "w": 4, "h": 1, "grounded": True}, cv.to_image()))
+
+    # 31. si_roof_glass_mC (1x3 = 16x48, roof_mid: Conservatory Cyan-Glass Ribbed Skylight Roof Bay)
+    cv = Canvas(1, 3, pal)
+    paint_azure_slate_field(cv, 0, 8, 15, 42, seed=91)
+    paint_gold_ridge_and_eaves(cv, 0, 15, ridge_y=5, eave_y=43)
+    for y in range(10, 41):
+        for x in range(2, 14):
+            if x in (2, 13) or y in (10, 20, 30, 40):
+                col = yl[5] if (x == 2 or y == 10) else og[4]
+            elif x in (7, 8):
+                col = og[3]
+            else:
+                col = gl[6] if ((x + y) % 7 == 0) else (te[5] if y < 24 else gl[4])
+            cv.px(x, y, col)
+    out.append(({"id": "si_roof_glass_mC", "name": "천공 약초원 청록유리 온실 지붕 중앙 C", "role": "roof_mid", "w": 1, "h": 3}, cv.to_image()))
+
+    # 32. si_canopy_atelier_4w (4x3 = 64x48, canopy_portal, grounded=True: Aether Crystal Atelier Faceted Canopy)
+    cv = Canvas(4, 3, pal)
+    paint_marble_ashlar(cv, 0, 0, 63, 47, seed=93, pilaster_left=True, pilaster_right=True, grounded_plinth=True)
+    # Signboard plaque (x=18..45, y=2..9)
+    cv.rect(18, 2, 45, 9, og[4])
+    cv.rect(19, 3, 44, 8, bl[1])
+    cv.hline(25, 38, 5, te[5])
+    # Projecting 3/4 Prismatic Cyan-Crystal & Gold Atelier Awning (x=3..60, y=11..21)
+    for y in range(11, 22):
+        for x in range(3, 61):
+            stripe = ((x - 3) // 6) % 2 == 0
+            if y == 11:
+                col = yl[5]
+            elif y >= 19:
+                col = yl[5] if (x % 4 in (1, 2)) else og[3]
+            elif (x - 3) % 6 == 0:
+                col = og[4]
+            else:
+                col = te[5] if (stripe and y < 16) else (gl[5] if stripe else gl[3])
+            cv.px(x, y, col)
+    # Left display bay window with floating aether prism (x=6..15, y=24..38) + Right prism vitrine (x=48..57, y=24..38)
+    for wx0 in (6, 48):
+        cv.rect(wx0, 24, wx0 + 9, 38, og[3])
+        cv.rect(wx0 + 1, 25, wx0 + 8, 36, gl[2])
+        cv.rect(wx0 + 3, 28, wx0 + 6, 33, te[5])
+        cv.px(wx0 + 4, 29, wh[6])
+        cv.hline(wx0 - 1, wx0 + 10, 38, wh[6])
+    # Central arched crystal-carver double doors (x=18..45, y=22..44)
+    cv.rect(18, 22, 45, 44, og[3])
+    cv.rect(20, 24, 43, 44, bl[2])
+    cv.vline(31, 24, 44, yl[5])
+    cv.vline(32, 24, 44, og[3])
+    for px0 in (23, 35):
+        cv.rect(px0, 27, px0 + 5, 36, te[4])
+        cv.vline(px0 + 1, 28, 35, gl[6])
+    for x in range(0, 18):
+        cv.px(x, 46, pv[0])
+        cv.px(x, 47, st[0])
+    for x in range(46, 64):
+        cv.px(x, 46, pv[0])
+        cv.px(x, 47, st[0])
+    for x in range(18, 46):
+        cv.px(x, 44, yl[5])
+        cv.px(x, 45, wh[6])
+        cv.px(x, 46, cw[3])
+        cv.px(x, 47, st[2])
+    out.append(({"id": "si_canopy_atelier_4w", "name": "천공 에테르 보석공방 프리즘 캐노피 문", "role": "canopy_portal", "w": 4, "h": 3, "grounded": True}, cv.to_image()))
+
+    # 33. si_arcade_sunforge_3w (3x2 = 48x32, arcade_bay, grounded=True: Open Golden Sunstone Forge Arcade)
+    cv = Canvas(3, 2, pal)
+    paint_marble_ashlar(cv, 0, 0, 47, 8, seed=97, grounded_plinth=False, top_shadow=True)
+    cv.hline(0, 47, 7, yl[5])
+    cv.hline(0, 47, 8, og[3])
+    # Recessed forge alcove with blazing sunstone furnace & 3/4 golden anvil counter
+    cv.rect(5, 9, 42, 28, tl[0])
+    # Blazing sunstone forge hearth in back wall (x=14..33, y=11..22)
+    cv.rect(13, 10, 34, 22, st[2])
+    cv.rect(16, 12, 31, 21, og[4])
+    cv.rect(19, 14, 28, 21, yl[5])
+    cv.rect(22, 16, 25, 20, wh[6])
+    # 3/4 Marble & brass smithing counter + glowing ingot (x=8..39, y=21..27)
+    cv.rect(8, 21, 39, 23, wh[5])
+    cv.hline(8, 39, 21, yl[5])
+    cv.rect(8, 24, 39, 27, cw[2])
+    cv.rect(12, 19, 17, 21, og[5])
+    # Flanking fluted marble arcade piers (x=0..5 and x=42..47) + arch spandrels
+    for px0 in (0, 42):
+        for y in range(9, 29):
+            cv.hline(px0, px0 + 5, y, wh[6] if (y % 4 != 0) else cw[3])
+            cv.px(px0 + 2, y, yl[4])
+    cv.rect(0, 28, 47, 29, st[2])
+    cv.rect(0, 30, 47, 30, pv[1])
+    cv.rect(0, 31, 47, 31, st[0])
+    out.append(({"id": "si_arcade_sunforge_3w", "name": "천공 태양석 황금 대장간 개방 아케이드", "role": "arcade_bay", "w": 3, "h": 2, "grounded": True}, cv.to_image()))
+
+    # 34. si_portal_sunforge_3w (3x3 = 48x48, portal, grounded=True: 3w Golden Sunstone Forge Pavilion Portal)
+    cv = Canvas(3, 3, pal)
+    paint_marble_ashlar(cv, 0, 0, 47, 47, seed=99, pilaster_left=True, pilaster_right=True, grounded_plinth=True)
+    # Sunstone emblem signboard plaque (x=10..37, y=3..10)
+    cv.rect(10, 3, 37, 10, og[4])
+    cv.rect(11, 4, 36, 9, tl[0])
+    cv.rect(21, 5, 26, 8, yl[5])
+    # Golden horseshoe/sun arch portal (x=10..37, y=13..44)
+    for y in range(13, 45):
+        for x in range(10, 38):
+            if y < 24:
+                r = math.hypot(x - 23.5, 24 - y)
+                if r > 14.0:
+                    continue
+                if r >= 11.5:
+                    cv.px(x, y, yl[5] if x < 24 else og[3])
+                else:
+                    cv.px(x, y, og[5] if r <= 4.5 else (og[4] if (x + y) % 3 != 0 else yl[4]))
+            else:
+                if x in (10, 11, 36, 37):
+                    cv.px(x, y, yl[4] if x < 24 else og[2])
+                elif x in (23, 24):
+                    cv.px(x, y, yl[5] if x == 23 else og[3])
+                else:
+                    cv.px(x, y, ch[4] if (y % 6 != 0) else og[4])
+    for x in range(0, 12):
+        cv.px(x, 46, pv[0])
+        cv.px(x, 47, st[0])
+    for x in range(36, 48):
+        cv.px(x, 46, pv[0])
+        cv.px(x, 47, st[0])
+    for x in range(12, 36):
+        cv.px(x, 44, yl[5])
+        cv.px(x, 45, wh[5])
+        cv.px(x, 46, st[2])
+        cv.px(x, 47, st[1])
+    out.append(({"id": "si_portal_sunforge_3w", "name": "천공 태양석 황금 아치 공방 정문", "role": "portal", "w": 3, "h": 3, "grounded": True}, cv.to_image()))
+
     return out
 
 
@@ -1321,6 +1492,218 @@ def build_compounds() -> list[dict[str, Any]]:
                 {"part": "si_tower_obs_dome_4w", "x": 8, "y": 0},
             ],
         },
+        # 6. si-bgen-wind-chime-sanctuary (cruciform_portico, M 8x7 = 56 cells)
+        {
+            "id": "si-bgen-wind-chime-sanctuary",
+            "name": "풍경 소리 바람의 소신전",
+            "topology": "cruciform_portico",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 3, "dy": 5, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 3, "w": 2, "h": 1},
+            "labels": {
+                "ko": "바람의 소신전",
+                "en": "WIND CHIME SHRINE",
+                "ja": "風鈴の小神殿",
+                "zh": "风铃小神殿",
+            },
+            "passableCells": [
+                [0, 6], [1, 6], [6, 6], [7, 6],
+                [3, 6], [4, 6],
+            ],
+            "tags": ["sky-island", "sanctuary", "shrine", "wind-chime", "portico"],
+            "description": "황금 바람종과 백대리석 코린트 열주 포티코가 십자형으로 돌출하고 맑은 청슬레이트 박공 아래 대리석 전면 계단이 놓인 바람의 소신전",
+            "stamps": [
+                {"macro": "ridge_span", "x": 0, "y": 0, "w": 8, "left": "si_roof_hip_l", "mids": ["si_roof_hip_mA", "si_roof_hip_mB"], "right": "si_roof_hip_r"},
+                {"macro": "wall_span", "x": 0, "y": 3, "w": 8, "left": "si_wall_marble2f_l", "mids": ["si_wall_marble2f_mA", "si_wall_marble2f_mB"], "right": "si_wall_marble2f_r"},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 8, "left": "si_wall_marble1f_l", "mids": ["si_wall_marble1f_mB", "si_wall_marble1f_mA"], "right": "si_wall_marble1f_r"},
+                {"part": "si_win_aether_lancet", "x": 1, "y": 4},
+                {"part": "si_win_aether_lancet", "x": 6, "y": 4},
+                {"macro": "gable_wing", "x": 2, "y": 0, "valley": "si_gable_valley_1h_4w", "valleyH": 1, "slopeRows": 0, "front": "si_gable_front_4w"},
+                {"part": "si_portal_sanctuary_4w", "x": 2, "y": 3},
+                {"part": "si_stair_marble_4w", "x": 2, "y": 6},
+                {"part": "si_porch_col_fluted_3h", "x": 2, "y": 3},
+                {"part": "si_porch_col_fluted_3h", "x": 5, "y": 3},
+            ],
+        },
+        # 7. si-bgen-aether-crystal-atelier (canopy_annex, M 8x7 = 56 cells)
+        {
+            "id": "si-bgen-aether-crystal-atelier",
+            "name": "부유석 에테르 세공 공방",
+            "topology": "canopy_annex",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 4, "dy": 5, "w": 2, "h": 1},
+            "signSlot": {"dx": 4, "dy": 3, "w": 2, "h": 1},
+            "labels": {
+                "ko": "에테르 세공공방",
+                "en": "AETHER ATELIER",
+                "ja": "エーテル細工工房",
+                "zh": "以太晶石工坊",
+            },
+            "passableCells": [
+                [0, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+                [2, 6], [7, 6], [4, 6], [5, 6],
+            ],
+            "tags": ["sky-island", "atelier", "crystal", "craft", "workshop", "canopy"],
+            "description": "에테르 프리즘 유리 캐노피와 세공 진열창이 전면으로 돌출하고 좌측 하늘샘 연마 수조와 혼천의 크라운이 빛나는 부유석 에테르 세공 공방",
+            "stamps": [
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 8, "left": "si_roof_hip_l", "mids": ["si_roof_hip_mB", "si_roof_glass_mC"], "right": "si_roof_hip_r"},
+                {"part": "si_crown_astrolabe_3w", "x": 1, "y": 0},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 8, "left": "si_wall_marble1f_l", "mids": ["si_wall_marble1f_mA", "si_wall_marble1f_mB"], "right": "si_wall_marble1f_r"},
+                {"part": "si_win_aether_lancet", "x": 1, "y": 4},
+                {"part": "si_win_aether_lancet", "x": 2, "y": 4},
+                {"part": "si_addon_skyspring_2w", "x": 0, "y": 5},
+                {"part": "si_canopy_atelier_4w", "x": 3, "y": 3},
+                {"part": "si_stair_marble_4w", "x": 3, "y": 6},
+            ],
+        },
+        # 8. si-bgen-skyfarer-feather-inn (courtyard_u, L 10x8 = 80 cells)
+        {
+            "id": "si-bgen-skyfarer-feather-inn",
+            "name": "천공 항해사 날개 여관",
+            "topology": "courtyard_u",
+            "tier": "large",
+            "w": 10,
+            "h": 8,
+            "door": {"dx": 4, "dy": 5, "w": 2, "h": 1},
+            "signSlot": {"dx": 4, "dy": 3, "w": 2, "h": 1},
+            "labels": {
+                "ko": "항해사 날개여관",
+                "en": "SKYFARER INN",
+                "ja": "空航士の翼宿",
+                "zh": "天航者羽翼旅馆",
+            },
+            "passableCells": [
+                [0, 0], [1, 0], [2, 0], [6, 0], [7, 0], [8, 0], [9, 0],
+                [4, 6], [5, 6],
+                [4, 7], [5, 7],
+            ],
+            "tags": ["sky-island", "inn", "tavern", "skyfarer", "courtyard"],
+            "description": "동·서 쌍둥이 날개 객실동이 아늑한 ㄷ자 구름 중정을 감싸고 중앙 황동 비공정 승강 캐노피 현관이 여행자를 맞이하는 천공 항해사 여관",
+            "stamps": [
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 10, "left": "si_roof_hip_l", "mids": ["si_roof_hip_mA", "si_roof_hip_mB"], "right": "si_roof_hip_r"},
+                {"part": "si_crown_astrolabe_3w", "x": 3, "y": 0},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 10, "left": "si_wall_marble1f_l", "mids": ["si_wall_marble1f_mA", "si_wall_marble1f_mB"], "right": "si_wall_marble1f_r"},
+                {"part": "si_portal_mooring_4w", "x": 3, "y": 3},
+                # West & East Feather Guest Wings (x=0..3 and x=6..9, y=3..7 -> open ㄷ courtyard at x=4..5, y=6..7)
+                {"macro": "ridge_span", "x": 0, "y": 3, "w": 4, "left": "si_roof_hip_l", "mids": [], "right": "si_roof_hip_r"},
+                {"macro": "wall_span", "x": 0, "y": 6, "w": 4, "left": "si_wall_marble1f_l", "mids": ["si_wall_marble1f_mA", "si_wall_marble1f_mB"], "right": "si_wall_marble1f_r"},
+                {"part": "si_win_aether_lancet", "x": 1, "y": 6},
+                {"part": "si_win_aether_lancet", "x": 2, "y": 6},
+                {"macro": "ridge_span", "x": 6, "y": 3, "w": 4, "left": "si_roof_hip_l", "mids": [], "right": "si_roof_hip_r"},
+                {"macro": "wall_span", "x": 6, "y": 6, "w": 4, "left": "si_wall_marble1f_l", "mids": ["si_wall_marble1f_mB", "si_wall_marble1f_mA"], "right": "si_wall_marble1f_r"},
+                {"part": "si_win_aether_lancet", "x": 7, "y": 6},
+                {"part": "si_win_aether_lancet", "x": 8, "y": 6},
+            ],
+        },
+        # 9. si-bgen-sunstone-forge-pavilion (arcade_hall, M 9x7 = 63 cells)
+        {
+            "id": "si-bgen-sunstone-forge-pavilion",
+            "name": "태양석 황금 대장간",
+            "topology": "arcade_hall",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 4, "dy": 6, "w": 1, "h": 1},
+            "signSlot": {"dx": 4, "dy": 4, "w": 1, "h": 1},
+            "labels": {
+                "ko": "태양석 대장간",
+                "en": "SUNSTONE FORGE",
+                "ja": "太陽石黄金鍛冶",
+                "zh": "太阳石黄金锻坊",
+            },
+            "passableCells": [
+                [0, 0], [1, 0], [2, 0], [6, 0], [7, 0], [8, 0],
+                [1, 6], [7, 6],
+            ],
+            "tags": ["sky-island", "forge", "smith", "sunstone", "arcade"],
+            "description": "1층 좌·우 개방 대리석 아케이드 안에서 태양석 황금 화로와 모루가 타오르고 지붕 위 혼천의 크라운이 태양광을 모으는 천공 대장간",
+            "stamps": [
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 9, "left": "si_roof_hip_l", "mids": ["si_roof_hip_mB", "si_roof_hip_mA", "si_roof_hip_mB"], "right": "si_roof_hip_r"},
+                {"part": "si_crown_astrolabe_3w", "x": 3, "y": 0},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 9, "left": "si_wall_marble2f_l", "mids": ["si_wall_marble2f_mB", "si_wall_marble2f_mA"], "right": "si_wall_marble2f_r"},
+                {"part": "si_win_aether_lancet", "x": 1, "y": 4},
+                {"part": "si_win_aether_lancet", "x": 7, "y": 4},
+                {"part": "si_arcade_sunforge_3w", "x": 0, "y": 5},
+                {"part": "si_arcade_sunforge_3w", "x": 6, "y": 5},
+                {"part": "si_portal_sunforge_3w", "x": 3, "y": 4},
+            ],
+        },
+        # 10. si-bgen-cloud-herb-conservatory (cloister_quad, L 10x8 = 80 cells)
+        {
+            "id": "si-bgen-cloud-herb-conservatory",
+            "name": "구름 이슬 약초 유리정원",
+            "topology": "cloister_quad",
+            "tier": "large",
+            "w": 10,
+            "h": 8,
+            "door": {"dx": 4, "dy": 7, "w": 2, "h": 1},
+            "signSlot": {"dx": 4, "dy": 5, "w": 2, "h": 1},
+            "labels": {
+                "ko": "구름약초 유리원",
+                "en": "CLOUD CONSERVATORY",
+                "ja": "雲露薬草温室苑",
+                "zh": "云露草药玻璃苑",
+            },
+            "passableCells": [
+                [4, 4], [5, 4],
+                [1, 7], [8, 7],
+            ],
+            "tags": ["sky-island", "conservatory", "herb", "greenhouse", "cloister"],
+            "description": "청록 에테르 유리 채광 지붕의 온실 본관과 좌·우 회랑, 남측 백색 열주 아치문이 중앙 하늘샘 이슬 분수 정원을 ㅁ자로 감싸는 약초 유리정원",
+            "stamps": [
+                {"macro": "ridge_span", "x": 0, "y": 0, "w": 10, "left": "si_roof_hip_l", "mids": ["si_roof_glass_mC", "si_roof_hip_mB", "si_roof_glass_mC"], "right": "si_roof_hip_r"},
+                {"macro": "wall_span", "x": 0, "y": 3, "w": 10, "left": "si_wall_marble1f_l", "mids": ["si_wall_marble1f_mA", "si_wall_marble1f_mB"], "right": "si_wall_marble1f_r"},
+                {"part": "si_win_aether_lancet", "x": 4, "y": 3},
+                {"part": "si_win_aether_lancet", "x": 5, "y": 3},
+                # West & East Conservatory Wings (leaving x=4..5, y=4..5 open cloister fountain garden)
+                {"macro": "ridge_span", "x": 0, "y": 2, "w": 4, "left": "si_roof_hip_l", "mids": [], "right": "si_roof_hip_r"},
+                {"macro": "wall_span", "x": 0, "y": 5, "w": 4, "left": "si_wall_marble1f_l", "mids": ["si_wall_marble1f_mB", "si_wall_marble1f_mA"], "right": "si_wall_marble1f_mA"},
+                {"macro": "ridge_span", "x": 6, "y": 2, "w": 4, "left": "si_roof_hip_l", "mids": [], "right": "si_roof_hip_r"},
+                {"macro": "wall_span", "x": 6, "y": 5, "w": 4, "left": "si_wall_marble1f_mA", "mids": ["si_wall_marble1f_mA", "si_wall_marble1f_mB"], "right": "si_wall_marble1f_r"},
+                {"part": "si_addon_skyspring_2w", "x": 4, "y": 4},
+                {"part": "si_piloti_colonnade_3w", "x": 0, "y": 6},
+                {"part": "si_piloti_colonnade_3w", "x": 7, "y": 6},
+                {"part": "si_portal_sanctuary_4w", "x": 3, "y": 5},
+            ],
+        },
+        # 11. si-bgen-star-cartography-hall (asymmetric_tower_l, M 9x7 = 63 cells)
+        {
+            "id": "si-bgen-star-cartography-hall",
+            "name": "성좌 천구 지도 제작소",
+            "topology": "asymmetric_tower_l",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 2, "dy": 5, "w": 2, "h": 1},
+            "signSlot": {"dx": 2, "dy": 3, "w": 2, "h": 1},
+            "labels": {
+                "ko": "성좌 지도제작소",
+                "en": "STAR CARTOGRAPHY",
+                "ja": "星座天球製図館",
+                "zh": "星象天球制图馆",
+            },
+            "passableCells": [
+                [0, 0], [1, 0], [2, 0], [3, 0], [4, 0],
+                [0, 6], [2, 6], [3, 6],
+            ],
+            "tags": ["sky-island", "cartography", "observatory", "scholar", "tower"],
+            "description": "우측 원통형 황금 리브 천구 관측탑과 좌측 유리 채광 해도 제도실 본채가 비대칭 ㄱ자로 결합된 성좌 천구 지도 제작소",
+            "stamps": [
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 6, "left": "si_roof_hip_l", "mids": ["si_roof_glass_mC", "si_roof_hip_mB"], "right": "si_roof_hip_r"},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 6, "left": "si_wall_marble1f_l", "mids": ["si_wall_marble1f_mA", "si_wall_marble1f_mB"], "right": "si_wall_marble1f_r"},
+                {"part": "si_win_aether_lancet", "x": 0, "y": 4},
+                {"part": "si_canopy_atelier_4w", "x": 1, "y": 3},
+                {"part": "si_stair_marble_4w", "x": 1, "y": 6},
+                # Forward-projecting Star-Cartography Cylindrical Dome Tower (x=5..8, y=0..6)
+                {"part": "si_tower_base_4w", "x": 5, "y": 5},
+                {"part": "si_tower_shaft_4w", "x": 5, "y": 3},
+                {"part": "si_tower_obs_dome_4w", "x": 5, "y": 0},
+            ],
+        },
     ]
 
 
@@ -1342,8 +1725,8 @@ def main() -> None:
 
     kit_doc = {
         "kitId": "sky-island-bgen-v1",
-        "title": "천공 부유섬(sky_island) 조립형 중·대형(L·XL) 건축 키트 v1",
-        "summary": "백대리석·황금 코니스·청슬레이트/마력석 지붕 모듈 28종 + 5대 천공 부유섬 복합 랜드마크",
+        "title": "천공 부유섬(sky_island) 조립형 중·대형(M·L·XL) 건축 키트 v1",
+        "summary": "백대리석·황금 코니스·청슬레이트/마력석 지붕 모듈 34종 + 11대 천공 부유섬 복합 건축물",
         "model": "gemini-4-carbon (thought_level: medium)",
         "license": "CC0",
         "palette": PALETTE_REL,

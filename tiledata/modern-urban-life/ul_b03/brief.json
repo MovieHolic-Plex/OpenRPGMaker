@@ -1,0 +1,60 @@
+{
+  "schema": "oprn-object-gen-v5-batch/1",
+  "chipset": "modern_city",
+  "batch": "ul_b03",
+  "title": "UL_B03 — 보행 신호·공원 벤치·계절 낙엽/웅덩이 데칼 본체 (6종)",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "items": [
+    {
+      "id": "mc-ul-street-crosswalk-signal",
+      "nameKo": "보행자 횡단보도 LED 신호등",
+      "w": 1,
+      "h": 2,
+      "formClass": "A",
+      "brief": "Pedestrian 3/4 crosswalk signal post with tactile button box and 4-frame walking green-man LED."
+    },
+    {
+      "id": "mc-ul-park-drinking-fountain",
+      "nameKo": "도시공원 음수대 수전",
+      "w": 1,
+      "h": 2,
+      "formClass": "A",
+      "brief": "Stainless 3/4 urban park drinking fountain pedestal with pet bowl and 4-frame sparkling water arc."
+    },
+    {
+      "id": "mc-ul-park-pigeon-bench",
+      "nameKo": "공원 목재 벤치와 비둘기",
+      "w": 2,
+      "h": 1,
+      "formClass": "A",
+      "brief": "Warm cedar-slat 3/4 park bench with two animated city pigeons pecking crumbs across 4 frames."
+    },
+    {
+      "id": "mc-ul-decal-ginkgo-carpet",
+      "nameKo": "노란 은행잎 낙엽 카펫",
+      "w": 2,
+      "h": 2,
+      "formClass": "C",
+      "brief": "Walkable 3/4 golden ginkgo fallen-leaf carpet decal with 4-frame breeze leaf rustle.",
+      "decal": true
+    },
+    {
+      "id": "mc-ul-decal-sakura-puddle",
+      "nameKo": "벚꽃잎 빗물 웅덩이",
+      "w": 2,
+      "h": 2,
+      "formClass": "C",
+      "brief": "Walkable 3/4 rain puddle decal reflecting sky glints and floating sakura petals across 4 frames.",
+      "decal": true
+    },
+    {
+      "id": "mc-ul-decal-clover-lawn",
+      "nameKo": "네잎클로버 공원 잔디 패치",
+      "w": 2,
+      "h": 1,
+      "formClass": "C",
+      "brief": "Walkable 3/4 lush park clover lawn patch decal with white clover blooms swaying in 4 frames.",
+      "decal": true
+    }
+  ]
+}

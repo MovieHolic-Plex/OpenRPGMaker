@@ -1,7 +1,7 @@
 {
   "schema": "oprn-store-pack/1",
-  "title": "사막·동양 실크로드(desert_east) 조립형 중·대형(L·XL) 5종 시공 건축 키트 v1",
-  "summary": "사암 9-Slice 파라펫·황금 양파돔·이완 대문·바드기르 풍탑·지구라트 조립 부품 30종 및 랜드마크 5종",
+  "title": "사막·동양 실크로드(desert_east) 조립형 중·대형(M·L·XL) 11종 시공 건축 키트 v1",
+  "summary": "사암 9-Slice 파라펫·황금/청록 돔·이완 대문·바드기르 풍탑·지구라트 조립 부품 33종 및 랜드마크·오아시스 상점 11종",
   "description": "Generated with building-gen 0.1.0 (gemini-4-carbon (thought_level: medium)).",
   "tags": [
     "desert-east",
@@ -21,14 +21,14 @@
         "id": "tex_desert-east-bgen-v1",
         "name": "desert-east-bgen-v1.png",
         "kind": "tileset",
-        "blob": "ba9cd8538251779d27e81089a65586859ff27a007582ab3daf1c99020188fb68",
+        "blob": "2042fb211a7fe898c21cf7c95171f81708c073598b28d8fea136b1cb3a98160e",
         "mime": "image/png",
         "meta": {
           "width": 256,
-          "height": 240,
+          "height": 320,
           "tileSize": 16,
           "tilesPerRow": 16,
-          "frameCount": 232
+          "frameCount": 312
         },
         "generation": {
           "method": "generative-model",
@@ -40,7 +40,7 @@
     "tilesets": {
       "ts_desert-east-bgen-v1": {
         "id": "ts_desert-east-bgen-v1",
-        "name": "사막·동양 실크로드(desert_east) 조립형 중·대형(L·XL) 5종 시공 건축 키트 v1",
+        "name": "사막·동양 실크로드(desert_east) 조립형 중·대형(M·L·XL) 11종 시공 건축 키트 v1",
         "image": {
           "type": "uploaded",
           "id": "tex_desert-east-bgen-v1"
@@ -48,7 +48,7 @@
         "kind": "custom",
         "tileSize": 16,
         "tilesPerRow": 16,
-        "count": 232,
+        "count": 312,
         "passability": [
           {
             "up": false,
@@ -1077,6 +1077,486 @@
             "right": false
           },
           {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
             "up": false,
             "down": false,
             "left": false,
@@ -1617,6 +2097,72 @@
           "lower",
           "upper",
           "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "upper",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "upper",
+          "lower",
+          "upper",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
           "upper",
           "upper",
           "upper",
@@ -1672,12 +2218,106 @@
           "upper",
           "lower",
           "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
           "upper",
           "upper",
           "upper",
           "upper"
         ],
         "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -5846,6 +6486,1570 @@
             "confidence": "high"
           },
           {
+            "label": "페르시아 양탄자·비단 직조방 (2,4)",
+            "description": "바드기르 풍탑 아래 우측 1층 개방 열주 아케이드에 수직 목조 양탄자 직조기가 놓이고 좌측 청유리 타일 이완 대문이 돌출된 직조 공방.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "carpet",
+              "weaver",
+              "silk",
+              "atelier"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "페르시아 양탄자·비단 직조방 (5,4)",
+            "description": "바드기르 풍탑 아래 우측 1층 개방 열주 아케이드에 수직 목조 양탄자 직조기가 놓이고 좌측 청유리 타일 이완 대문이 돌출된 직조 공방.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "carpet",
+              "weaver",
+              "silk",
+              "atelier"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "페르시아 양탄자·비단 직조방 (6,5)",
+            "description": "바드기르 풍탑 아래 우측 1층 개방 열주 아케이드에 수직 목조 양탄자 직조기가 놓이고 좌측 청유리 타일 이완 대문이 돌출된 직조 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "carpet",
+              "weaver",
+              "silk",
+              "atelier"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "페르시아 양탄자·비단 직조방 (7,5)",
+            "description": "바드기르 풍탑 아래 우측 1층 개방 열주 아케이드에 수직 목조 양탄자 직조기가 놓이고 좌측 청유리 타일 이완 대문이 돌출된 직조 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "carpet",
+              "weaver",
+              "silk",
+              "atelier"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "페르시아 양탄자·비단 직조방 (8,5)",
+            "description": "바드기르 풍탑 아래 우측 1층 개방 열주 아케이드에 수직 목조 양탄자 직조기가 놓이고 좌측 청유리 타일 이완 대문이 돌출된 직조 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "carpet",
+              "weaver",
+              "silk",
+              "atelier"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "페르시아 양탄자·비단 직조방 (9,5)",
+            "description": "바드기르 풍탑 아래 우측 1층 개방 열주 아케이드에 수직 목조 양탄자 직조기가 놓이고 좌측 청유리 타일 이완 대문이 돌출된 직조 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "carpet",
+              "weaver",
+              "silk",
+              "atelier"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "페르시아 양탄자·비단 직조방 (6,6)",
+            "description": "바드기르 풍탑 아래 우측 1층 개방 열주 아케이드에 수직 목조 양탄자 직조기가 놓이고 좌측 청유리 타일 이완 대문이 돌출된 직조 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "carpet",
+              "weaver",
+              "silk",
+              "atelier"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "페르시아 양탄자·비단 직조방 (7,6)",
+            "description": "바드기르 풍탑 아래 우측 1층 개방 열주 아케이드에 수직 목조 양탄자 직조기가 놓이고 좌측 청유리 타일 이완 대문이 돌출된 직조 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "carpet",
+              "weaver",
+              "silk",
+              "atelier"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "페르시아 양탄자·비단 직조방 (8,6)",
+            "description": "바드기르 풍탑 아래 우측 1층 개방 열주 아케이드에 수직 목조 양탄자 직조기가 놓이고 좌측 청유리 타일 이완 대문이 돌출된 직조 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "carpet",
+              "weaver",
+              "silk",
+              "atelier"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "페르시아 양탄자·비단 직조방 (9,6)",
+            "description": "바드기르 풍탑 아래 우측 1층 개방 열주 아케이드에 수직 목조 양탄자 직조기가 놓이고 좌측 청유리 타일 이완 대문이 돌출된 직조 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "carpet",
+              "weaver",
+              "silk",
+              "atelier"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사막 향신료·향유 약재상 (2,1)",
+            "description": "청록 늑골 타일 돔과 비단 줄무늬 차양 캐노피, 연꽃주두 사암 통기둥 본채 우측에 마슈라비야 향유·약재 보관 별관을 덧붙인 약재상.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "spice",
+              "perfume",
+              "apothecary",
+              "shop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사막 향신료·향유 약재상 (3,1)",
+            "description": "청록 늑골 타일 돔과 비단 줄무늬 차양 캐노피, 연꽃주두 사암 통기둥 본채 우측에 마슈라비야 향유·약재 보관 별관을 덧붙인 약재상.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "spice",
+              "perfume",
+              "apothecary",
+              "shop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사막 향신료·향유 약재상 (4,1)",
+            "description": "청록 늑골 타일 돔과 비단 줄무늬 차양 캐노피, 연꽃주두 사암 통기둥 본채 우측에 마슈라비야 향유·약재 보관 별관을 덧붙인 약재상.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "spice",
+              "perfume",
+              "apothecary",
+              "shop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사막 향신료·향유 약재상 (5,1)",
+            "description": "청록 늑골 타일 돔과 비단 줄무늬 차양 캐노피, 연꽃주두 사암 통기둥 본채 우측에 마슈라비야 향유·약재 보관 별관을 덧붙인 약재상.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "spice",
+              "perfume",
+              "apothecary",
+              "shop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사막 향신료·향유 약재상 (2,2)",
+            "description": "청록 늑골 타일 돔과 비단 줄무늬 차양 캐노피, 연꽃주두 사암 통기둥 본채 우측에 마슈라비야 향유·약재 보관 별관을 덧붙인 약재상.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "spice",
+              "perfume",
+              "apothecary",
+              "shop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사막 향신료·향유 약재상 (3,2)",
+            "description": "청록 늑골 타일 돔과 비단 줄무늬 차양 캐노피, 연꽃주두 사암 통기둥 본채 우측에 마슈라비야 향유·약재 보관 별관을 덧붙인 약재상.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "spice",
+              "perfume",
+              "apothecary",
+              "shop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사막 향신료·향유 약재상 (4,2)",
+            "description": "청록 늑골 타일 돔과 비단 줄무늬 차양 캐노피, 연꽃주두 사암 통기둥 본채 우측에 마슈라비야 향유·약재 보관 별관을 덧붙인 약재상.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "spice",
+              "perfume",
+              "apothecary",
+              "shop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사막 향신료·향유 약재상 (5,2)",
+            "description": "청록 늑골 타일 돔과 비단 줄무늬 차양 캐노피, 연꽃주두 사암 통기둥 본채 우측에 마슈라비야 향유·약재 보관 별관을 덧붙인 약재상.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "spice",
+              "perfume",
+              "apothecary",
+              "shop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사막 향신료·향유 약재상 (6,2)",
+            "description": "청록 늑골 타일 돔과 비단 줄무늬 차양 캐노피, 연꽃주두 사암 통기둥 본채 우측에 마슈라비야 향유·약재 보관 별관을 덧붙인 약재상.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "spice",
+              "perfume",
+              "apothecary",
+              "shop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사막 향신료·향유 약재상 (2,3)",
+            "description": "청록 늑골 타일 돔과 비단 줄무늬 차양 캐노피, 연꽃주두 사암 통기둥 본채 우측에 마슈라비야 향유·약재 보관 별관을 덧붙인 약재상.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "spice",
+              "perfume",
+              "apothecary",
+              "shop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사막 향신료·향유 약재상 (3,3)",
+            "description": "청록 늑골 타일 돔과 비단 줄무늬 차양 캐노피, 연꽃주두 사암 통기둥 본채 우측에 마슈라비야 향유·약재 보관 별관을 덧붙인 약재상.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "spice",
+              "perfume",
+              "apothecary",
+              "shop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사막 향신료·향유 약재상 (4,3)",
+            "description": "청록 늑골 타일 돔과 비단 줄무늬 차양 캐노피, 연꽃주두 사암 통기둥 본채 우측에 마슈라비야 향유·약재 보관 별관을 덧붙인 약재상.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "spice",
+              "perfume",
+              "apothecary",
+              "shop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사막 향신료·향유 약재상 (5,3)",
+            "description": "청록 늑골 타일 돔과 비단 줄무늬 차양 캐노피, 연꽃주두 사암 통기둥 본채 우측에 마슈라비야 향유·약재 보관 별관을 덧붙인 약재상.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "spice",
+              "perfume",
+              "apothecary",
+              "shop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사막 향신료·향유 약재상 (6,3)",
+            "description": "청록 늑골 타일 돔과 비단 줄무늬 차양 캐노피, 연꽃주두 사암 통기둥 본채 우측에 마슈라비야 향유·약재 보관 별관을 덧붙인 약재상.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "spice",
+              "perfume",
+              "apothecary",
+              "shop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사막 향신료·향유 약재상 (5,4)",
+            "description": "청록 늑골 타일 돔과 비단 줄무늬 차양 캐노피, 연꽃주두 사암 통기둥 본채 우측에 마슈라비야 향유·약재 보관 별관을 덧붙인 약재상.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "spice",
+              "perfume",
+              "apothecary",
+              "shop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사막 향신료·향유 약재상 (8,5)",
+            "description": "청록 늑골 타일 돔과 비단 줄무늬 차양 캐노피, 연꽃주두 사암 통기둥 본채 우측에 마슈라비야 향유·약재 보관 별관을 덧붙인 약재상.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "spice",
+              "perfume",
+              "apothecary",
+              "shop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사막 향신료·향유 약재상 (8,6)",
+            "description": "청록 늑골 타일 돔과 비단 줄무늬 차양 캐노피, 연꽃주두 사암 통기둥 본채 우측에 마슈라비야 향유·약재 보관 별관을 덧붙인 약재상.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "spice",
+              "perfume",
+              "apothecary",
+              "shop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 램프·세공 대장간 (1,3)",
+            "description": "사암 풍탑 환기구 아래 숯불 화로와 황금 램프 세공대가 드러나는 우측 개방 아케이드와 좌측 태양문장 황금 대문이 결합된 황동 세공 대장간.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "brass-lamp",
+              "smithy",
+              "metalsmith",
+              "artisan"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 램프·세공 대장간 (1,5)",
+            "description": "사암 풍탑 환기구 아래 숯불 화로와 황금 램프 세공대가 드러나는 우측 개방 아케이드와 좌측 태양문장 황금 대문이 결합된 황동 세공 대장간.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "brass-lamp",
+              "smithy",
+              "metalsmith",
+              "artisan"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 램프·세공 대장간 (4,5)",
+            "description": "사암 풍탑 환기구 아래 숯불 화로와 황금 램프 세공대가 드러나는 우측 개방 아케이드와 좌측 태양문장 황금 대문이 결합된 황동 세공 대장간.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "brass-lamp",
+              "smithy",
+              "metalsmith",
+              "artisan"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 램프·세공 대장간 (1,6)",
+            "description": "사암 풍탑 환기구 아래 숯불 화로와 황금 램프 세공대가 드러나는 우측 개방 아케이드와 좌측 태양문장 황금 대문이 결합된 황동 세공 대장간.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "brass-lamp",
+              "smithy",
+              "metalsmith",
+              "artisan"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 램프·세공 대장간 (4,6)",
+            "description": "사암 풍탑 환기구 아래 숯불 화로와 황금 램프 세공대가 드러나는 우측 개방 아케이드와 좌측 태양문장 황금 대문이 결합된 황동 세공 대장간.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "brass-lamp",
+              "smithy",
+              "metalsmith",
+              "artisan"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 램프·세공 대장간 (1,7)",
+            "description": "사암 풍탑 환기구 아래 숯불 화로와 황금 램프 세공대가 드러나는 우측 개방 아케이드와 좌측 태양문장 황금 대문이 결합된 황동 세공 대장간.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "brass-lamp",
+              "smithy",
+              "metalsmith",
+              "artisan"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 램프·세공 대장간 (4,7)",
+            "description": "사암 풍탑 환기구 아래 숯불 화로와 황금 램프 세공대가 드러나는 우측 개방 아케이드와 좌측 태양문장 황금 대문이 결합된 황동 세공 대장간.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "brass-lamp",
+              "smithy",
+              "metalsmith",
+              "artisan"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 타일 돔 오아시스 하맘 목욕탕 (4,1)",
+            "description": "청록 늑골 온수 돔과 쌍둥이 환기 풍탑이 솟은 북측 온탕실, 동·서 마슈라비야 탈의동, 팔각 분수 안뜰과 남측 말발굽아치 회랑이 ㅁ자로 둘러싼 하맘 목욕탕.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "desert-east",
+              "hammam",
+              "bathhouse",
+              "oasis",
+              "cloister"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 타일 돔 오아시스 하맘 목욕탕 (5,1)",
+            "description": "청록 늑골 온수 돔과 쌍둥이 환기 풍탑이 솟은 북측 온탕실, 동·서 마슈라비야 탈의동, 팔각 분수 안뜰과 남측 말발굽아치 회랑이 ㅁ자로 둘러싼 하맘 목욕탕.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "desert-east",
+              "hammam",
+              "bathhouse",
+              "oasis",
+              "cloister"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 타일 돔 오아시스 하맘 목욕탕 (6,1)",
+            "description": "청록 늑골 온수 돔과 쌍둥이 환기 풍탑이 솟은 북측 온탕실, 동·서 마슈라비야 탈의동, 팔각 분수 안뜰과 남측 말발굽아치 회랑이 ㅁ자로 둘러싼 하맘 목욕탕.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "desert-east",
+              "hammam",
+              "bathhouse",
+              "oasis",
+              "cloister"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 타일 돔 오아시스 하맘 목욕탕 (7,1)",
+            "description": "청록 늑골 온수 돔과 쌍둥이 환기 풍탑이 솟은 북측 온탕실, 동·서 마슈라비야 탈의동, 팔각 분수 안뜰과 남측 말발굽아치 회랑이 ㅁ자로 둘러싼 하맘 목욕탕.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "desert-east",
+              "hammam",
+              "bathhouse",
+              "oasis",
+              "cloister"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 타일 돔 오아시스 하맘 목욕탕 (1,2)",
+            "description": "청록 늑골 온수 돔과 쌍둥이 환기 풍탑이 솟은 북측 온탕실, 동·서 마슈라비야 탈의동, 팔각 분수 안뜰과 남측 말발굽아치 회랑이 ㅁ자로 둘러싼 하맘 목욕탕.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "desert-east",
+              "hammam",
+              "bathhouse",
+              "oasis",
+              "cloister"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 타일 돔 오아시스 하맘 목욕탕 (4,2)",
+            "description": "청록 늑골 온수 돔과 쌍둥이 환기 풍탑이 솟은 북측 온탕실, 동·서 마슈라비야 탈의동, 팔각 분수 안뜰과 남측 말발굽아치 회랑이 ㅁ자로 둘러싼 하맘 목욕탕.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "desert-east",
+              "hammam",
+              "bathhouse",
+              "oasis",
+              "cloister"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 타일 돔 오아시스 하맘 목욕탕 (7,2)",
+            "description": "청록 늑골 온수 돔과 쌍둥이 환기 풍탑이 솟은 북측 온탕실, 동·서 마슈라비야 탈의동, 팔각 분수 안뜰과 남측 말발굽아치 회랑이 ㅁ자로 둘러싼 하맘 목욕탕.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "desert-east",
+              "hammam",
+              "bathhouse",
+              "oasis",
+              "cloister"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 타일 돔 오아시스 하맘 목욕탕 (10,2)",
+            "description": "청록 늑골 온수 돔과 쌍둥이 환기 풍탑이 솟은 북측 온탕실, 동·서 마슈라비야 탈의동, 팔각 분수 안뜰과 남측 말발굽아치 회랑이 ㅁ자로 둘러싼 하맘 목욕탕.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "desert-east",
+              "hammam",
+              "bathhouse",
+              "oasis",
+              "cloister"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 타일 돔 오아시스 하맘 목욕탕 (4,3)",
+            "description": "청록 늑골 온수 돔과 쌍둥이 환기 풍탑이 솟은 북측 온탕실, 동·서 마슈라비야 탈의동, 팔각 분수 안뜰과 남측 말발굽아치 회랑이 ㅁ자로 둘러싼 하맘 목욕탕.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "desert-east",
+              "hammam",
+              "bathhouse",
+              "oasis",
+              "cloister"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 타일 돔 오아시스 하맘 목욕탕 (7,3)",
+            "description": "청록 늑골 온수 돔과 쌍둥이 환기 풍탑이 솟은 북측 온탕실, 동·서 마슈라비야 탈의동, 팔각 분수 안뜰과 남측 말발굽아치 회랑이 ㅁ자로 둘러싼 하맘 목욕탕.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "desert-east",
+              "hammam",
+              "bathhouse",
+              "oasis",
+              "cloister"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 타일 돔 오아시스 하맘 목욕탕 (10,3)",
+            "description": "청록 늑골 온수 돔과 쌍둥이 환기 풍탑이 솟은 북측 온탕실, 동·서 마슈라비야 탈의동, 팔각 분수 안뜰과 남측 말발굽아치 회랑이 ㅁ자로 둘러싼 하맘 목욕탕.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "desert-east",
+              "hammam",
+              "bathhouse",
+              "oasis",
+              "cloister"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 타일 돔 오아시스 하맘 목욕탕 (5,5)",
+            "description": "청록 늑골 온수 돔과 쌍둥이 환기 풍탑이 솟은 북측 온탕실, 동·서 마슈라비야 탈의동, 팔각 분수 안뜰과 남측 말발굽아치 회랑이 ㅁ자로 둘러싼 하맘 목욕탕.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "desert-east",
+              "hammam",
+              "bathhouse",
+              "oasis",
+              "cloister"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 타일 돔 오아시스 하맘 목욕탕 (6,5)",
+            "description": "청록 늑골 온수 돔과 쌍둥이 환기 풍탑이 솟은 북측 온탕실, 동·서 마슈라비야 탈의동, 팔각 분수 안뜰과 남측 말발굽아치 회랑이 ㅁ자로 둘러싼 하맘 목욕탕.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "desert-east",
+              "hammam",
+              "bathhouse",
+              "oasis",
+              "cloister"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 타일 돔 오아시스 하맘 목욕탕 (5,6)",
+            "description": "청록 늑골 온수 돔과 쌍둥이 환기 풍탑이 솟은 북측 온탕실, 동·서 마슈라비야 탈의동, 팔각 분수 안뜰과 남측 말발굽아치 회랑이 ㅁ자로 둘러싼 하맘 목욕탕.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "desert-east",
+              "hammam",
+              "bathhouse",
+              "oasis",
+              "cloister"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 타일 돔 오아시스 하맘 목욕탕 (6,6)",
+            "description": "청록 늑골 온수 돔과 쌍둥이 환기 풍탑이 솟은 북측 온탕실, 동·서 마슈라비야 탈의동, 팔각 분수 안뜰과 남측 말발굽아치 회랑이 ㅁ자로 둘러싼 하맘 목욕탕.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "desert-east",
+              "hammam",
+              "bathhouse",
+              "oasis",
+              "cloister"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 타일 돔 오아시스 하맘 목욕탕 (1,7)",
+            "description": "청록 늑골 온수 돔과 쌍둥이 환기 풍탑이 솟은 북측 온탕실, 동·서 마슈라비야 탈의동, 팔각 분수 안뜰과 남측 말발굽아치 회랑이 ㅁ자로 둘러싼 하맘 목욕탕.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "desert-east",
+              "hammam",
+              "bathhouse",
+              "oasis",
+              "cloister"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 타일 돔 오아시스 하맘 목욕탕 (1,8)",
+            "description": "청록 늑골 온수 돔과 쌍둥이 환기 풍탑이 솟은 북측 온탕실, 동·서 마슈라비야 탈의동, 팔각 분수 안뜰과 남측 말발굽아치 회랑이 ㅁ자로 둘러싼 하맘 목욕탕.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "desert-east",
+              "hammam",
+              "bathhouse",
+              "oasis",
+              "cloister"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "바드기르 풍탑 점성술사 저택 (6,2)",
+            "description": "바드기르 사암 풍탑과 청유리 이완 대문을 갖춘 본채 우측에 무카르나스 발코니 청록 천문 관측 첨탑이 남향 돌출된 점성술사 저택.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "astrologer",
+              "windtower",
+              "badgir",
+              "observatory"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "바드기르 풍탑 점성술사 저택 (9,2)",
+            "description": "바드기르 사암 풍탑과 청유리 이완 대문을 갖춘 본채 우측에 무카르나스 발코니 청록 천문 관측 첨탑이 남향 돌출된 점성술사 저택.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "astrologer",
+              "windtower",
+              "badgir",
+              "observatory"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "바드기르 풍탑 점성술사 저택 (6,3)",
+            "description": "바드기르 사암 풍탑과 청유리 이완 대문을 갖춘 본채 우측에 무카르나스 발코니 청록 천문 관측 첨탑이 남향 돌출된 점성술사 저택.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "astrologer",
+              "windtower",
+              "badgir",
+              "observatory"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "바드기르 풍탑 점성술사 저택 (9,3)",
+            "description": "바드기르 사암 풍탑과 청유리 이완 대문을 갖춘 본채 우측에 무카르나스 발코니 청록 천문 관측 첨탑이 남향 돌출된 점성술사 저택.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "astrologer",
+              "windtower",
+              "badgir",
+              "observatory"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "바드기르 풍탑 점성술사 저택 (6,4)",
+            "description": "바드기르 사암 풍탑과 청유리 이완 대문을 갖춘 본채 우측에 무카르나스 발코니 청록 천문 관측 첨탑이 남향 돌출된 점성술사 저택.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "astrologer",
+              "windtower",
+              "badgir",
+              "observatory"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "바드기르 풍탑 점성술사 저택 (9,4)",
+            "description": "바드기르 사암 풍탑과 청유리 이완 대문을 갖춘 본채 우측에 무카르나스 발코니 청록 천문 관측 첨탑이 남향 돌출된 점성술사 저택.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "astrologer",
+              "windtower",
+              "badgir",
+              "observatory"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "바드기르 풍탑 점성술사 저택 (6,6)",
+            "description": "바드기르 사암 풍탑과 청유리 이완 대문을 갖춘 본채 우측에 무카르나스 발코니 청록 천문 관측 첨탑이 남향 돌출된 점성술사 저택.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "desert-east",
+              "astrologer",
+              "windtower",
+              "badgir",
+              "observatory"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "실크로드 대상 환전·교역소 (4,1)",
+            "description": "황금 양파돔이 얹힌 북측 금고·환전 본관과 좌·우 3칸 마슈라비야 사암 행랑이 대상 거래 중정을 ㄷ자로 감싸는 실크로드 대상 교역소.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "desert-east",
+              "merchant-guild",
+              "caravan",
+              "exchange",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "실크로드 대상 환전·교역소 (5,1)",
+            "description": "황금 양파돔이 얹힌 북측 금고·환전 본관과 좌·우 3칸 마슈라비야 사암 행랑이 대상 거래 중정을 ㄷ자로 감싸는 실크로드 대상 교역소.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "desert-east",
+              "merchant-guild",
+              "caravan",
+              "exchange",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "실크로드 대상 환전·교역소 (6,1)",
+            "description": "황금 양파돔이 얹힌 북측 금고·환전 본관과 좌·우 3칸 마슈라비야 사암 행랑이 대상 거래 중정을 ㄷ자로 감싸는 실크로드 대상 교역소.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "desert-east",
+              "merchant-guild",
+              "caravan",
+              "exchange",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "실크로드 대상 환전·교역소 (7,1)",
+            "description": "황금 양파돔이 얹힌 북측 금고·환전 본관과 좌·우 3칸 마슈라비야 사암 행랑이 대상 거래 중정을 ㄷ자로 감싸는 실크로드 대상 교역소.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "desert-east",
+              "merchant-guild",
+              "caravan",
+              "exchange",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "실크로드 대상 환전·교역소 (4,2)",
+            "description": "황금 양파돔이 얹힌 북측 금고·환전 본관과 좌·우 3칸 마슈라비야 사암 행랑이 대상 거래 중정을 ㄷ자로 감싸는 실크로드 대상 교역소.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "desert-east",
+              "merchant-guild",
+              "caravan",
+              "exchange",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "실크로드 대상 환전·교역소 (7,2)",
+            "description": "황금 양파돔이 얹힌 북측 금고·환전 본관과 좌·우 3칸 마슈라비야 사암 행랑이 대상 거래 중정을 ㄷ자로 감싸는 실크로드 대상 교역소.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "desert-east",
+              "merchant-guild",
+              "caravan",
+              "exchange",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "실크로드 대상 환전·교역소 (3,5)",
+            "description": "황금 양파돔이 얹힌 북측 금고·환전 본관과 좌·우 3칸 마슈라비야 사암 행랑이 대상 거래 중정을 ㄷ자로 감싸는 실크로드 대상 교역소.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "desert-east",
+              "merchant-guild",
+              "caravan",
+              "exchange",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "실크로드 대상 환전·교역소 (8,5)",
+            "description": "황금 양파돔이 얹힌 북측 금고·환전 본관과 좌·우 3칸 마슈라비야 사암 행랑이 대상 거래 중정을 ㄷ자로 감싸는 실크로드 대상 교역소.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "desert-east",
+              "merchant-guild",
+              "caravan",
+              "exchange",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "실크로드 대상 환전·교역소 (3,6)",
+            "description": "황금 양파돔이 얹힌 북측 금고·환전 본관과 좌·우 3칸 마슈라비야 사암 행랑이 대상 거래 중정을 ㄷ자로 감싸는 실크로드 대상 교역소.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "desert-east",
+              "merchant-guild",
+              "caravan",
+              "exchange",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "실크로드 대상 환전·교역소 (8,6)",
+            "description": "황금 양파돔이 얹힌 북측 금고·환전 본관과 좌·우 3칸 마슈라비야 사암 행랑이 대상 거래 중정을 ㄷ자로 감싸는 실크로드 대상 교역소.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "desert-east",
+              "merchant-guild",
+              "caravan",
+              "exchange",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
             "label": "사암 평지붕 파라펫 좌상귀 (1,1)",
             "description": "Modular part de_deck_nw (deck_corner)",
             "role": "building",
@@ -6126,34 +8330,6 @@
             "confidence": "high"
           },
           {
-            "label": "고대 지구라트 태양신 황금 성소 대문 (1,3)",
-            "description": "Modular part de_portal_sun_sanctuary (grand_portal)",
-            "role": "building",
-            "passage": "blocked",
-            "defaultLayer": "upper",
-            "tags": [
-              "building-gen",
-              "modular-part",
-              "part-role:grand_portal"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "고대 지구라트 태양신 황금 성소 대문 (4,3)",
-            "description": "Modular part de_portal_sun_sanctuary (grand_portal)",
-            "role": "building",
-            "passage": "blocked",
-            "defaultLayer": "upper",
-            "tags": [
-              "building-gen",
-              "modular-part",
-              "part-role:grand_portal"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
             "label": "카라반사라이 비단 차양 캐노피 현관 (1,1)",
             "description": "Modular part de_canopy_silk_awning (canopy_portal)",
             "role": "building",
@@ -6289,6 +8465,34 @@
               "building-gen",
               "modular-part",
               "part-role:canopy_portal"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "실크로드 양탄자 직조기·황동램프 세공 아케이드 (1,1)",
+            "description": "Modular part de_arcade_forge_loom (arcade_bay)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:arcade_bay"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "실크로드 양탄자 직조기·황동램프 세공 아케이드 (1,2)",
+            "description": "Modular part de_arcade_forge_loom (arcade_bay)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:arcade_bay"
             ],
             "source": "authored",
             "confidence": "high"
@@ -6449,34 +8653,6 @@
           },
           {
             "label": "청유리 무카르나스 첨탑 미나레트 (3,1)",
-            "description": "Modular part de_tower_minaret_top (tower_top)",
-            "role": "building",
-            "passage": "blocked",
-            "defaultLayer": "upper",
-            "tags": [
-              "building-gen",
-              "modular-part",
-              "part-role:tower_top"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "청유리 무카르나스 첨탑 미나레트 (4,2)",
-            "description": "Modular part de_tower_minaret_top (tower_top)",
-            "role": "building",
-            "passage": "blocked",
-            "defaultLayer": "upper",
-            "tags": [
-              "building-gen",
-              "modular-part",
-              "part-role:tower_top"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "청유리 무카르나스 첨탑 미나레트 (4,3)",
             "description": "Modular part de_tower_minaret_top (tower_top)",
             "role": "building",
             "passage": "blocked",
@@ -6695,6 +8871,202 @@
               "building-gen",
               "modular-part",
               "part-role:terrace_stair"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사마르칸트 청록 타일 늑골 돔 크라운 (1,1)",
+            "description": "Modular part de_crown_turquoise_dome (crown)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:crown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사마르칸트 청록 타일 늑골 돔 크라운 (2,1)",
+            "description": "Modular part de_crown_turquoise_dome (crown)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:crown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사마르칸트 청록 타일 늑골 돔 크라운 (3,1)",
+            "description": "Modular part de_crown_turquoise_dome (crown)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:crown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사마르칸트 청록 타일 늑골 돔 크라운 (4,1)",
+            "description": "Modular part de_crown_turquoise_dome (crown)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:crown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사마르칸트 청록 타일 늑골 돔 크라운 (1,2)",
+            "description": "Modular part de_crown_turquoise_dome (crown)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:crown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사마르칸트 청록 타일 늑골 돔 크라운 (2,2)",
+            "description": "Modular part de_crown_turquoise_dome (crown)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:crown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사마르칸트 청록 타일 늑골 돔 크라운 (3,2)",
+            "description": "Modular part de_crown_turquoise_dome (crown)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:crown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사마르칸트 청록 타일 늑골 돔 크라운 (4,2)",
+            "description": "Modular part de_crown_turquoise_dome (crown)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:crown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사마르칸트 청록 타일 늑골 돔 크라운 (1,3)",
+            "description": "Modular part de_crown_turquoise_dome (crown)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:crown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사마르칸트 청록 타일 늑골 돔 크라운 (2,3)",
+            "description": "Modular part de_crown_turquoise_dome (crown)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:crown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사마르칸트 청록 타일 늑골 돔 크라운 (3,3)",
+            "description": "Modular part de_crown_turquoise_dome (crown)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:crown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사마르칸트 청록 타일 늑골 돔 크라운 (4,3)",
+            "description": "Modular part de_crown_turquoise_dome (crown)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:crown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "오아시스 청록 타일 팔각 분수대 (1,1)",
+            "description": "Modular part de_addon_oasis_fountain (prop_addon)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:prop_addon"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "오아시스 청록 타일 팔각 분수대 (2,1)",
+            "description": "Modular part de_addon_oasis_fountain (prop_addon)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:prop_addon"
             ],
             "source": "authored",
             "confidence": "high"
@@ -8801,6 +11173,1480 @@
             }
           },
           {
+            "id": "de-bgen-carpet-weaver-atelier",
+            "kind": "section",
+            "name": "페르시아 양탄자·비단 직조방",
+            "width": 9,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  0,
+                  1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  6,
+                  7,
+                  7,
+                  7,
+                  7,
+                  7,
+                  8,
+                  9,
+                  14
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  16,
+                  16,
+                  16,
+                  -1
+                ],
+                "upperTiles": [
+                  15,
+                  77,
+                  78,
+                  78,
+                  79,
+                  -1,
+                  -1,
+                  -1,
+                  21
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  16,
+                  16,
+                  -1,
+                  28,
+                  27,
+                  28,
+                  -1
+                ],
+                "upperTiles": [
+                  49,
+                  171,
+                  -1,
+                  -1,
+                  172,
+                  -1,
+                  -1,
+                  -1,
+                  58
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  88,
+                  37,
+                  38,
+                  89,
+                  173,
+                  174,
+                  175,
+                  -1
+                ],
+                "upperTiles": [
+                  63,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  176
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  92,
+                  45,
+                  46,
+                  93,
+                  177,
+                  178,
+                  179,
+                  -1
+                ],
+                "upperTiles": [
+                  123,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  180
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  96,
+                  97,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  95,
+                  -1,
+                  -1,
+                  98,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 2,
+                "dy": 6,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 4,
+                "dy": 4,
+                "w": 1,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "바드기르 풍탑 아래 우측 1층 개방 열주 아케이드에 수직 목조 양탄자 직조기가 놓이고 좌측 청유리 타일 이완 대문이 돌출된 직조 공방.",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:arcade_hall",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "desert-east",
+                "carpet",
+                "weaver",
+                "silk",
+                "atelier"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 2,
+                  "dy": 7
+                },
+                {
+                  "dx": 3,
+                  "dy": 7
+                }
+              ]
+            }
+          },
+          {
+            "id": "de-bgen-spice-perfume-apothecary",
+            "kind": "section",
+            "name": "사막 향신료·향유 약재상",
+            "width": 8,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  6,
+                  181,
+                  182,
+                  183,
+                  184,
+                  14,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  185,
+                  186,
+                  187,
+                  188,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  31,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  189,
+                  7,
+                  14
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  190,
+                  191,
+                  192,
+                  193,
+                  -1,
+                  16,
+                  -1
+                ],
+                "upperTiles": [
+                  15,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  194,
+                  -1,
+                  21
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  159,
+                  160,
+                  161,
+                  195,
+                  28,
+                  27,
+                  -1
+                ],
+                "upperTiles": [
+                  49,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  58
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  163,
+                  164,
+                  165,
+                  166,
+                  43,
+                  119,
+                  -1
+                ],
+                "upperTiles": [
+                  63,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  196
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  167,
+                  168,
+                  169,
+                  170,
+                  52,
+                  124,
+                  -1
+                ],
+                "upperTiles": [
+                  123,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  197
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  61,
+                  62,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 2,
+                "dy": 5,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 4,
+                "dy": 3,
+                "w": 1,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "청록 늑골 타일 돔과 비단 줄무늬 차양 캐노피, 연꽃주두 사암 통기둥 본채 우측에 마슈라비야 향유·약재 보관 별관을 덧붙인 약재상.",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:canopy_annex",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "desert-east",
+                "spice",
+                "perfume",
+                "apothecary",
+                "shop"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 2,
+                  "dy": 6
+                },
+                {
+                  "dx": 3,
+                  "dy": 6
+                }
+              ]
+            }
+          },
+          {
+            "id": "de-bgen-brass-lamp-smithy",
+            "kind": "section",
+            "name": "황동 램프·세공 대장간",
+            "width": 8,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  0,
+                  1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  6,
+                  7,
+                  7,
+                  7,
+                  7,
+                  8,
+                  9,
+                  14
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  16,
+                  16,
+                  16,
+                  -1
+                ],
+                "upperTiles": [
+                  198,
+                  78,
+                  78,
+                  79,
+                  -1,
+                  -1,
+                  -1,
+                  21
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  16,
+                  16,
+                  -1,
+                  27,
+                  28,
+                  27,
+                  -1
+                ],
+                "upperTiles": [
+                  15,
+                  -1,
+                  -1,
+                  172,
+                  -1,
+                  -1,
+                  -1,
+                  58
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  138,
+                  139,
+                  200,
+                  173,
+                  174,
+                  175,
+                  -1
+                ],
+                "upperTiles": [
+                  199,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  176
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  144,
+                  145,
+                  202,
+                  177,
+                  178,
+                  179,
+                  -1
+                ],
+                "upperTiles": [
+                  201,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  180
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  150,
+                  151,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  203,
+                  -1,
+                  -1,
+                  204,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 1,
+                "dy": 6,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 3,
+                "dy": 4,
+                "w": 1,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "사암 풍탑 환기구 아래 숯불 화로와 황금 램프 세공대가 드러나는 우측 개방 아케이드와 좌측 태양문장 황금 대문이 결합된 황동 세공 대장간.",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:arcade_hall",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "desert-east",
+                "brass-lamp",
+                "smithy",
+                "metalsmith",
+                "artisan"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 1,
+                  "dy": 7
+                },
+                {
+                  "dx": 2,
+                  "dy": 7
+                }
+              ]
+            }
+          },
+          {
+            "id": "de-bgen-oasis-bathhouse-hammam",
+            "kind": "section",
+            "name": "청록 타일 돔 오아시스 하맘 목욕탕",
+            "width": 10,
+            "height": 8,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  0,
+                  1,
+                  -1,
+                  205,
+                  206,
+                  207,
+                  208,
+                  -1,
+                  0,
+                  1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  186,
+                  187,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  209,
+                  9,
+                  7,
+                  210,
+                  -1,
+                  -1,
+                  211,
+                  7,
+                  8,
+                  212
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  213,
+                  37,
+                  38,
+                  214,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  198,
+                  78,
+                  79,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  77,
+                  78,
+                  215
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  16,
+                  -1,
+                  44,
+                  45,
+                  46,
+                  47,
+                  -1,
+                  16,
+                  -1
+                ],
+                "upperTiles": [
+                  15,
+                  -1,
+                  42,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  48,
+                  -1,
+                  21
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  27,
+                  51,
+                  53,
+                  216,
+                  217,
+                  56,
+                  57,
+                  27,
+                  -1
+                ],
+                "upperTiles": [
+                  49,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  58
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  84,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  84,
+                  -1
+                ],
+                "upperTiles": [
+                  59,
+                  -1,
+                  60,
+                  -1,
+                  218,
+                  219,
+                  -1,
+                  59,
+                  -1,
+                  60
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  120,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  120,
+                  -1
+                ],
+                "upperTiles": [
+                  220,
+                  -1,
+                  64,
+                  121,
+                  122,
+                  121,
+                  122,
+                  220,
+                  -1,
+                  64
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  125,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  125,
+                  -1
+                ],
+                "upperTiles": [
+                  221,
+                  -1,
+                  126,
+                  127,
+                  130,
+                  129,
+                  128,
+                  221,
+                  -1,
+                  126
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 4,
+                "dy": 7,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 6,
+                "dy": 2,
+                "w": 1,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "청록 늑골 온수 돔과 쌍둥이 환기 풍탑이 솟은 북측 온탕실, 동·서 마슈라비야 탈의동, 팔각 분수 안뜰과 남측 말발굽아치 회랑이 ㅁ자로 둘러싼 하맘 목욕탕.",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:cloister_quad",
+                "tier:large",
+                "large",
+                "building",
+                "landmark",
+                "desert-east",
+                "hammam",
+                "bathhouse",
+                "oasis",
+                "cloister"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 4,
+                "dy": 7
+              },
+              "access": [
+                {
+                  "dx": 4,
+                  "dy": 8
+                },
+                {
+                  "dx": 5,
+                  "dy": 8
+                }
+              ]
+            }
+          },
+          {
+            "id": "de-bgen-astrologer-windtower-house",
+            "kind": "section",
+            "name": "바드기르 풍탑 점성술사 저택",
+            "width": 9,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  0,
+                  1,
+                  -1,
+                  -1,
+                  -1,
+                  99,
+                  100,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  6,
+                  8,
+                  9,
+                  7,
+                  7,
+                  222,
+                  102,
+                  103,
+                  223
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  16,
+                  16,
+                  16,
+                  16,
+                  224,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  15,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  106,
+                  107,
+                  225
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  113,
+                  37,
+                  38,
+                  114,
+                  226,
+                  110,
+                  111,
+                  -1
+                ],
+                "upperTiles": [
+                  49,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  227
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  44,
+                  45,
+                  46,
+                  47,
+                  -1,
+                  16,
+                  16,
+                  -1
+                ],
+                "upperTiles": [
+                  63,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  48,
+                  -1,
+                  -1,
+                  21
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  53,
+                  54,
+                  55,
+                  56,
+                  228,
+                  119,
+                  120,
+                  -1
+                ],
+                "upperTiles": [
+                  123,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  64
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  124,
+                  125,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  61,
+                  62,
+                  -1,
+                  123,
+                  -1,
+                  -1,
+                  126
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 2,
+                "dy": 5,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 4,
+                "dy": 3,
+                "w": 1,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "바드기르 사암 풍탑과 청유리 이완 대문을 갖춘 본채 우측에 무카르나스 발코니 청록 천문 관측 첨탑이 남향 돌출된 점성술사 저택.",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:asymmetric_tower_l",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "desert-east",
+                "astrologer",
+                "windtower",
+                "badgir",
+                "observatory"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 2,
+                  "dy": 6
+                },
+                {
+                  "dx": 3,
+                  "dy": 6
+                }
+              ]
+            }
+          },
+          {
+            "id": "de-bgen-camel-merchant-guild",
+            "kind": "section",
+            "name": "실크로드 대상 환전·교역소",
+            "width": 10,
+            "height": 8,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  6,
+                  7,
+                  7,
+                  229,
+                  230,
+                  231,
+                  232,
+                  7,
+                  7,
+                  14
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  32,
+                  32,
+                  233,
+                  11,
+                  12,
+                  234,
+                  32,
+                  32,
+                  -1
+                ],
+                "upperTiles": [
+                  31,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  41
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  17,
+                  18,
+                  19,
+                  20,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  198,
+                  78,
+                  79,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  77,
+                  78,
+                  215
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  16,
+                  -1,
+                  113,
+                  37,
+                  38,
+                  114,
+                  -1,
+                  16,
+                  -1
+                ],
+                "upperTiles": [
+                  15,
+                  -1,
+                  172,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  171,
+                  -1,
+                  21
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  27,
+                  235,
+                  44,
+                  45,
+                  46,
+                  47,
+                  236,
+                  27,
+                  -1
+                ],
+                "upperTiles": [
+                  49,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  58
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  84,
+                  237,
+                  53,
+                  54,
+                  55,
+                  56,
+                  238,
+                  84,
+                  -1
+                ],
+                "upperTiles": [
+                  59,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  60
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  120,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  120,
+                  -1
+                ],
+                "upperTiles": [
+                  220,
+                  -1,
+                  64,
+                  -1,
+                  61,
+                  62,
+                  -1,
+                  220,
+                  -1,
+                  64
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  125,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  125,
+                  -1
+                ],
+                "upperTiles": [
+                  221,
+                  -1,
+                  126,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  221,
+                  -1,
+                  126
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 4,
+                "dy": 5,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 6,
+                "dy": 3,
+                "w": 1,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "황금 양파돔이 얹힌 북측 금고·환전 본관과 좌·우 3칸 마슈라비야 사암 행랑이 대상 거래 중정을 ㄷ자로 감싸는 실크로드 대상 교역소.",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:courtyard_u",
+                "tier:large",
+                "large",
+                "building",
+                "landmark",
+                "desert-east",
+                "merchant-guild",
+                "caravan",
+                "exchange",
+                "courtyard"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 4,
+                "dy": 7
+              },
+              "access": [
+                {
+                  "dx": 4,
+                  "dy": 6
+                },
+                {
+                  "dx": 5,
+                  "dy": 6
+                }
+              ]
+            }
+          },
+          {
             "id": "mod-de_deck_nw",
             "kind": "section",
             "name": "[부품] 사암 평지붕 파라펫 좌상귀",
@@ -8813,7 +12659,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  171
+                  239
                 ]
               }
             ],
@@ -8851,7 +12697,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  172
+                  240
                 ]
               }
             ],
@@ -8889,7 +12735,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  173
+                  241
                 ]
               }
             ],
@@ -8927,7 +12773,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  174
+                  242
                 ]
               }
             ],
@@ -9003,7 +12849,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  175
+                  243
                 ]
               }
             ],
@@ -9041,7 +12887,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  176
+                  244
                 ]
               }
             ],
@@ -9117,7 +12963,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  177
+                  245
                 ]
               }
             ],
@@ -9477,7 +13323,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  178
+                  246
                 ]
               }
             ],
@@ -9516,8 +13362,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  179,
-                  180
+                  247,
+                  248
                 ]
               },
               {
@@ -9526,8 +13372,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  181,
-                  182
+                  249,
+                  250
                 ]
               }
             ],
@@ -9568,10 +13414,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  183,
+                  251,
                   -1,
                   -1,
-                  184
+                  252
                 ]
               },
               {
@@ -9582,10 +13428,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  185,
+                  253,
                   -1,
                   -1,
-                  186
+                  254
                 ]
               },
               {
@@ -9640,10 +13486,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  187,
+                  255,
                   -1,
                   -1,
-                  188
+                  256
                 ]
               },
               {
@@ -9654,10 +13500,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  189,
+                  257,
                   -1,
                   -1,
-                  190
+                  258
                 ]
               },
               {
@@ -9668,10 +13514,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  191,
+                  203,
                   -1,
                   -1,
-                  192
+                  204
                 ]
               }
             ],
@@ -9712,10 +13558,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  193,
+                  259,
                   -1,
                   -1,
-                  194
+                  260
                 ]
               },
               {
@@ -9726,24 +13572,24 @@
                   -1
                 ],
                 "upperTiles": [
-                  195,
-                  196,
-                  197,
-                  198
+                  261,
+                  262,
+                  263,
+                  264
                 ]
               },
               {
                 "tiles": [
                   -1,
-                  200,
-                  201,
+                  266,
+                  267,
                   -1
                 ],
                 "upperTiles": [
-                  199,
+                  265,
                   -1,
                   -1,
-                  202
+                  268
                 ]
               }
             ],
@@ -9877,6 +13723,64 @@
             }
           },
           {
+            "id": "mod-de_arcade_forge_loom",
+            "kind": "section",
+            "name": "[부품] 실크로드 양탄자 직조기·황동램프 세공 아케이드",
+            "width": 4,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  174,
+                  175,
+                  -1
+                ],
+                "upperTiles": [
+                  269,
+                  -1,
+                  -1,
+                  176
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  178,
+                  179,
+                  -1
+                ],
+                "upperTiles": [
+                  270,
+                  -1,
+                  -1,
+                  180
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "실크로드 양탄자 직조기·황동램프 세공 아케이드 — building-gen 조립 부품 (arcade_bay).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:arcade_bay"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
             "id": "mod-de_crown_golden_dome",
             "kind": "section",
             "name": "[부품] 술탄 황금·청록 양파돔 크라운",
@@ -9892,10 +13796,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  203,
-                  204,
-                  205,
-                  206
+                  271,
+                  272,
+                  273,
+                  274
                 ]
               },
               {
@@ -9907,8 +13811,8 @@
                 ],
                 "upperTiles": [
                   131,
-                  207,
-                  208,
+                  275,
+                  276,
                   132
                 ]
               },
@@ -9920,10 +13824,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  209,
-                  210,
-                  211,
-                  212
+                  277,
+                  278,
+                  279,
+                  280
                 ]
               }
             ],
@@ -9965,8 +13869,8 @@
                 ],
                 "upperTiles": [
                   -1,
-                  213,
-                  214,
+                  281,
+                  282,
                   -1
                 ]
               },
@@ -9981,7 +13885,7 @@
                   101,
                   102,
                   103,
-                  215
+                  223
                 ]
               },
               {
@@ -9995,7 +13899,7 @@
                   105,
                   106,
                   107,
-                  216
+                  225
                 ]
               },
               {
@@ -10006,10 +13910,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  217,
-                  218,
-                  219,
-                  220
+                  283,
+                  284,
+                  285,
+                  286
                 ]
               }
             ],
@@ -10058,8 +13962,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  221,
-                  222
+                  287,
+                  288
                 ]
               }
             ],
@@ -10097,7 +14001,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  223
+                  289
                 ]
               },
               {
@@ -10105,7 +14009,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  224
+                  290
                 ]
               },
               {
@@ -10113,7 +14017,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  225
+                  291
                 ]
               }
             ],
@@ -10199,8 +14103,8 @@
               {
                 "tiles": [
                   -1,
-                  226,
-                  226,
+                  292,
+                  292,
                   -1
                 ],
                 "upperTiles": [
@@ -10213,8 +14117,8 @@
               {
                 "tiles": [
                   -1,
-                  227,
-                  227,
+                  293,
+                  293,
                   -1
                 ],
                 "upperTiles": [
@@ -10260,8 +14164,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  228,
-                  229
+                  294,
+                  295
                 ]
               },
               {
@@ -10270,8 +14174,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  230,
-                  231
+                  296,
+                  297
                 ]
               }
             ],
@@ -10295,24 +14199,146 @@
                 "dy": 1
               }
             }
+          },
+          {
+            "id": "mod-de_crown_turquoise_dome",
+            "kind": "section",
+            "name": "[부품] 사마르칸트 청록 타일 늑골 돔 크라운",
+            "width": 4,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  298,
+                  299,
+                  300,
+                  301
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  302,
+                  303,
+                  304,
+                  305
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  306,
+                  307,
+                  308,
+                  309
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "사마르칸트 청록 타일 늑골 돔 크라운 — building-gen 조립 부품 (crown).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:crown"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mod-de_addon_oasis_fountain",
+            "kind": "section",
+            "name": "[부품] 오아시스 청록 타일 팔각 분수대",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  310,
+                  311
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  218,
+                  219
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "오아시스 청록 타일 팔각 분수대 — building-gen 조립 부품 (prop_addon).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:prop_addon"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
           }
         ]
       }
     }
   },
   "previews": [
-    "aafabc46c15d94c8aa3a8222c392207ea23f67607c3fcf427a7cfdbf63dfdf08"
+    "7a6a9a7cc8a2b6b500bbb12e967743c885152d0be48c7c43914b14cd295d7b19"
   ],
   "blobs": [
     {
-      "sha256": "ba9cd8538251779d27e81089a65586859ff27a007582ab3daf1c99020188fb68",
+      "sha256": "2042fb211a7fe898c21cf7c95171f81708c073598b28d8fea136b1cb3a98160e",
       "mime": "image/png",
-      "bytes": 18408
+      "bytes": 25840
     },
     {
-      "sha256": "aafabc46c15d94c8aa3a8222c392207ea23f67607c3fcf427a7cfdbf63dfdf08",
+      "sha256": "7a6a9a7cc8a2b6b500bbb12e967743c885152d0be48c7c43914b14cd295d7b19",
       "mime": "image/png",
-      "bytes": 24810
+      "bytes": 34766
     }
   ]
 }

@@ -1,0 +1,478 @@
+{
+  "code": "GM05",
+  "slug": "gm05_bloodmoon_weeping_crypt_forest_ecosystem",
+  "nameKo": "고딕 저택 핏빛 단풍·안개 사이프러스·흑장미 묘지림 수림생태계",
+  "count": 48,
+  "palette": "harness/object-gen-v2/palettes/gothic-manor.json",
+  "batches": {
+    "gm05_b01": {
+      "title": "GM05 gm05_b01 (8 items)",
+      "items": [
+        {
+          "id": "gm-w05-elder-crypt-waterfall-yew",
+          "nameKo": "고딕 성당폭포 천년주목",
+          "w": 5,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Monumental 3/4 gnarled darkwood Gothic yew gripping carved stone ruins with a cascading moonlight-blue waterfall."
+        },
+        {
+          "id": "gm-w05-elder-bloodmoon-oak",
+          "nameKo": "블러드문 촛불성소 대고목",
+          "w": 5,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Massive 3/4 crimson-leafed Gothic oak cradling a stone shrine hollow lit by flickering orange-gold candles."
+        },
+        {
+          "id": "gm-w05-grove-mist-cypress",
+          "nameKo": "안개 묘지 사이프러스 군상",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Somber 3/4 stand of 4 tall spire-shaped dark-teal cemetery cypresses over mossy iron-railed stones."
+        },
+        {
+          "id": "gm-w05-arch-crimson-rose-thorns",
+          "nameKo": "핏빛 장미·가시나무 생목아치",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Walkable 3/4 Gothic archway of twisted black-barked briars and crimson roses with clear 2-tile center path."
+        },
+        {
+          "id": "gm-w05-tree-cemetery-cypress",
+          "nameKo": "고딕 묘지 첨탑 사이프러스",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Slender columnar 3/4 dark-emerald and slate-teal cypress spire with mossy base stone."
+        },
+        {
+          "id": "gm-w05-tree-crimson-blood-maple",
+          "nameKo": "블러드문 진홍 단풍고목",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Dramatic 3/4 darkwood trunk crowned with deep crimson-and-scarlet stepped leaf shelves."
+        },
+        {
+          "id": "gm-w05-tree-mourning-willow",
+          "nameKo": "애도의 안개 수양버들",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Brooding 3/4 drooping muted-teal and moss-green willow curtains over gnarled roots."
+        },
+        {
+          "id": "gm-w05-tree-twisted-manor-oak",
+          "nameKo": "저택 정원 비틀린 흑참나무",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Heavy 3/4 asymmetric dark-foliage Gothic oak with exposed roots gripping a weathered stone."
+        }
+      ]
+    },
+    "gm05_b02": {
+      "title": "GM05 gm05_b02 (8 items)",
+      "items": [
+        {
+          "id": "gm-w05-tree-phantom-birch",
+          "nameKo": "창백 달빛 유령자작나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "3/4 bone-pale birch trunk with dark eye scars and cool blue-green moonlight canopy."
+        },
+        {
+          "id": "gm-w05-tree-ancient-grave-yew",
+          "nameKo": "묘역 천년 주목(Yew)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Dense 3/4 dark evergreen yew tree dotted with tiny crimson aril berries."
+        },
+        {
+          "id": "gm-w05-tree-raven-deadwood",
+          "nameKo": "까마귀 성배 백골 고사목",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Stark 3/4 twisted deadwood snag with chunky bare branches and red rose vine creeping at base."
+        },
+        {
+          "id": "gm-w05-tree-spider-silk-pine",
+          "nameKo": "은빛 거미줄 흑송",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "3/4 crooked dark pine draped in pale moonlit cobweb strands."
+        },
+        {
+          "id": "gm-w05-bush-crimson-briar-rose",
+          "nameKo": "핏빛 고딕 장미덤불",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 thorny dark-green shrub blooming with vivid crimson roses."
+        },
+        {
+          "id": "gm-w05-bush-nightshade-belladonna",
+          "nameKo": "벨라돈나 독초 관목",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 shadowy foliage clump with pink-violet bell flowers and dark berries."
+        },
+        {
+          "id": "gm-w05-bush-clipped-boxwood",
+          "nameKo": "버려진 정원 회양목 수풀",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 overgrown manor topiary bush with mossy stone border."
+        },
+        {
+          "id": "gm-w05-fern-crypt-hartstongue",
+          "nameKo": "지하묘지 그늘 양치수풀",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 cool dark-teal fern fronds thriving on damp slate."
+        }
+      ]
+    },
+    "gm05_b03": {
+      "title": "GM05 gm05_b03 (8 items)",
+      "items": [
+        {
+          "id": "gm-w05-rock-gargoyle-moss",
+          "nameKo": "이끼 잠식 석상·바위",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 weathered Gothic carved stone fragment & boulder draped in thick moss and red roses."
+        },
+        {
+          "id": "gm-w05-log-coffin-moss-oak",
+          "nameKo": "덩굴 감긴 고목 통나무",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Fallen 3/4 rotting darkwood trunk sprouted with crimson and pale shelf mushrooms."
+        },
+        {
+          "id": "gm-w05-stump-candle-offering",
+          "nameKo": "촛농 흐른 고목 그루터기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 mossy tree stump topped with two burning wax candles (orange-yellow flames)."
+        },
+        {
+          "id": "gm-w05-water-gothic-fountain-pool",
+          "nameKo": "무너진 고딕 분수 샘웅덩이",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 carved stone basin overflowing with rippling moonlight-blue water and floating red rose petals."
+        },
+        {
+          "id": "gm-w05-water-weeping-brook",
+          "nameKo": "안개 계곡 검은 시냇물",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 slate-banked forest stream pool with deep blue shimmering water."
+        },
+        {
+          "id": "gm-w05-ruin-wrought-gaslamp",
+          "nameKo": "저택 숲길 철제 가스등",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 ornate dark-iron Gothic lamp post glowing with warm flickering amber flame."
+        },
+        {
+          "id": "gm-w05-craft-candelabra-brazier",
+          "nameKo": "묘역 청동 화로·불길",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 Gothic stone-pedestal brazier burning with bright orange-gold embers."
+        },
+        {
+          "id": "gm-w05-fungi-phantom-glow",
+          "nameKo": "창백 유령광 발광버섯",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 eerie cyan-blue glowing mushrooms clustered around a mossy skull-shaped stone."
+        }
+      ]
+    },
+    "gm05_b04": {
+      "title": "GM05 gm05_b04 (8 items)",
+      "items": [
+        {
+          "id": "gm-w05-fauna-dew-cobweb-branch",
+          "nameKo": "달빛 이슬 거미줄 나뭇가지",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 gnarled branch spanning a crisp coolwhite spiderweb glinting with dew."
+        },
+        {
+          "id": "gm-w05-fauna-wisp-reeds",
+          "nameKo": "도깨비불 물가 갈대수풀",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 dark marsh reeds hovered by glowing golden-and-cyan spirit wisps."
+        },
+        {
+          "id": "gm-w05-ruin-rose-headstone",
+          "nameKo": "장미 감긴 고딕 비석",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 tilted mossy stone cross monument wrapped in blooming crimson roses."
+        },
+        {
+          "id": "gm-w05-flora-blood-rose-petal-mat",
+          "nameKo": "핏빛 장미꽃잎 카펫",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 scattered crimson rose petals on dark moss decal.",
+          "decal": true
+        },
+        {
+          "id": "gm-w05-flora-autumn-crypt-leaves",
+          "nameKo": "고딕 정원 마른 낙엽매트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 drift of scarlet, russet, and ash-grey fallen leaves decal.",
+          "decal": true
+        },
+        {
+          "id": "gm-w05-water-moonlight-puddle",
+          "nameKo": "달빛 비치는 빗물웅덩이",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 blue rain puddle decal on cobblestones with floating rose petal.",
+          "decal": true
+        },
+        {
+          "id": "gm-w05-flora-cracked-flagstones",
+          "nameKo": "이끼 낀 고딕 석판 디딤돌",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 cracked grey stone paving slabs rimmed with moss.",
+          "decal": true
+        },
+        {
+          "id": "gm-w05-flora-lichen-moss-mat",
+          "nameKo": "음지 청이끼 쿠션 매트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 dark-teal and olive moss cushion ground decal.",
+          "decal": true
+        }
+      ]
+    },
+    "gm05_v01": {
+      "title": "GM05 Variants A (12 items)",
+      "items": [
+        {
+          "id": "gm-w05-tree-cemetery-cypress-v2",
+          "nameKo": "고딕 묘지 첨탑 사이프러스 (개체변형 B)",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "gm-w05-tree-cemetery-cypress",
+          "variantScope": "site",
+          "basePng": "gm05_b01/pieces/gm-w05-tree-cemetery-cypress.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of gm-w05-tree-cemetery-cypress (Slender columnar 3/4 dark-emerald and slate-teal cypress spire with mossy base stone.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "gm-w05-tree-cemetery-cypress-v3",
+          "nameKo": "고딕 묘지 첨탑 사이프러스 (개체변형 C)",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "gm-w05-tree-cemetery-cypress",
+          "variantScope": "site",
+          "basePng": "gm05_b01/pieces/gm-w05-tree-cemetery-cypress.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of gm-w05-tree-cemetery-cypress (Slender columnar 3/4 dark-emerald and slate-teal cypress spire with mossy base stone.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "gm-w05-tree-crimson-blood-maple-v2",
+          "nameKo": "블러드문 진홍 단풍고목 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "gm-w05-tree-crimson-blood-maple",
+          "variantScope": "site",
+          "basePng": "gm05_b01/pieces/gm-w05-tree-crimson-blood-maple.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of gm-w05-tree-crimson-blood-maple (Dramatic 3/4 darkwood trunk crowned with deep crimson-and-scarlet stepped leaf shelves.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "gm-w05-tree-crimson-blood-maple-v3",
+          "nameKo": "블러드문 진홍 단풍고목 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "gm-w05-tree-crimson-blood-maple",
+          "variantScope": "site",
+          "basePng": "gm05_b01/pieces/gm-w05-tree-crimson-blood-maple.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of gm-w05-tree-crimson-blood-maple (Dramatic 3/4 darkwood trunk crowned with deep crimson-and-scarlet stepped leaf shelves.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "gm-w05-tree-mourning-willow-v2",
+          "nameKo": "애도의 안개 수양버들 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "gm-w05-tree-mourning-willow",
+          "variantScope": "site",
+          "basePng": "gm05_b01/pieces/gm-w05-tree-mourning-willow.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of gm-w05-tree-mourning-willow (Brooding 3/4 drooping muted-teal and moss-green willow curtains over gnarled roots.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "gm-w05-tree-mourning-willow-v3",
+          "nameKo": "애도의 안개 수양버들 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "gm-w05-tree-mourning-willow",
+          "variantScope": "site",
+          "basePng": "gm05_b01/pieces/gm-w05-tree-mourning-willow.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of gm-w05-tree-mourning-willow (Brooding 3/4 drooping muted-teal and moss-green willow curtains over gnarled roots.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "gm-w05-tree-twisted-manor-oak-v2",
+          "nameKo": "저택 정원 비틀린 흑참나무 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "gm-w05-tree-twisted-manor-oak",
+          "variantScope": "site",
+          "basePng": "gm05_b01/pieces/gm-w05-tree-twisted-manor-oak.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of gm-w05-tree-twisted-manor-oak (Heavy 3/4 asymmetric dark-foliage Gothic oak with exposed roots gripping a weathered stone.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "gm-w05-tree-twisted-manor-oak-v3",
+          "nameKo": "저택 정원 비틀린 흑참나무 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "gm-w05-tree-twisted-manor-oak",
+          "variantScope": "site",
+          "basePng": "gm05_b01/pieces/gm-w05-tree-twisted-manor-oak.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of gm-w05-tree-twisted-manor-oak (Heavy 3/4 asymmetric dark-foliage Gothic oak with exposed roots gripping a weathered stone.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "gm-w05-tree-phantom-birch-v2",
+          "nameKo": "창백 달빛 유령자작나무 (개체변형 B)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "gm-w05-tree-phantom-birch",
+          "variantScope": "site",
+          "basePng": "gm05_b02/pieces/gm-w05-tree-phantom-birch.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of gm-w05-tree-phantom-birch (3/4 bone-pale birch trunk with dark eye scars and cool blue-green moonlight canopy.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "gm-w05-tree-phantom-birch-v3",
+          "nameKo": "창백 달빛 유령자작나무 (개체변형 C)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "gm-w05-tree-phantom-birch",
+          "variantScope": "site",
+          "basePng": "gm05_b02/pieces/gm-w05-tree-phantom-birch.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of gm-w05-tree-phantom-birch (3/4 bone-pale birch trunk with dark eye scars and cool blue-green moonlight canopy.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "gm-w05-bush-crimson-briar-rose-v2",
+          "nameKo": "핏빛 고딕 장미덤불 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "gm-w05-bush-crimson-briar-rose",
+          "variantScope": "site",
+          "basePng": "gm05_b02/pieces/gm-w05-bush-crimson-briar-rose.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of gm-w05-bush-crimson-briar-rose (3/4 thorny dark-green shrub blooming with vivid crimson roses.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "gm-w05-bush-crimson-briar-rose-v3",
+          "nameKo": "핏빛 고딕 장미덤불 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "gm-w05-bush-crimson-briar-rose",
+          "variantScope": "site",
+          "basePng": "gm05_b02/pieces/gm-w05-bush-crimson-briar-rose.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of gm-w05-bush-crimson-briar-rose (3/4 thorny dark-green shrub blooming with vivid crimson roses.) matching occupied 16x16 cell mask."
+        }
+      ]
+    },
+    "gm05_v02": {
+      "title": "GM05 Variants B (4 items)",
+      "items": [
+        {
+          "id": "gm-w05-rock-gargoyle-moss-v2",
+          "nameKo": "이끼 잠식 석상·바위 (개체변형 B)",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "variantOf": "gm-w05-rock-gargoyle-moss",
+          "variantScope": "site",
+          "basePng": "gm05_b03/pieces/gm-w05-rock-gargoyle-moss.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of gm-w05-rock-gargoyle-moss (3/4 weathered Gothic carved stone fragment & boulder draped in thick moss and red roses.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "gm-w05-rock-gargoyle-moss-v3",
+          "nameKo": "이끼 잠식 석상·바위 (개체변형 C)",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "variantOf": "gm-w05-rock-gargoyle-moss",
+          "variantScope": "site",
+          "basePng": "gm05_b03/pieces/gm-w05-rock-gargoyle-moss.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of gm-w05-rock-gargoyle-moss (3/4 weathered Gothic carved stone fragment & boulder draped in thick moss and red roses.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "gm-w05-flora-blood-rose-petal-mat-v2",
+          "nameKo": "핏빛 장미꽃잎 카펫 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "variantOf": "gm-w05-flora-blood-rose-petal-mat",
+          "variantScope": "site",
+          "basePng": "gm05_b04/pieces/gm-w05-flora-blood-rose-petal-mat.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of gm-w05-flora-blood-rose-petal-mat (Walkable 3/4 scattered crimson rose petals on dark moss decal.) matching occupied 16x16 cell mask.",
+          "decal": true
+        },
+        {
+          "id": "gm-w05-flora-blood-rose-petal-mat-v3",
+          "nameKo": "핏빛 장미꽃잎 카펫 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "variantOf": "gm-w05-flora-blood-rose-petal-mat",
+          "variantScope": "site",
+          "basePng": "gm05_b04/pieces/gm-w05-flora-blood-rose-petal-mat.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of gm-w05-flora-blood-rose-petal-mat (Walkable 3/4 scattered crimson rose petals on dark moss decal.) matching occupied 16x16 cell mask.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}
