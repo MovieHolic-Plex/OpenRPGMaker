@@ -6,6 +6,28 @@
 
 <!-- releases -->
 
+## 0.648.1 — 2026-12-14
+
+<details>
+<summary>개발</summary>
+
+### 테스트
+
+- **ai** — assistantMergedReadDelivery 가 공유 타일셋까지 structuredClone 하던 것을 공유 복제로 (#5984) (#5985) (`7566821`)
+- **ai** — aiAssistantSession(22분 한 파일)을 세 파일로 나눔 — 케이스 48개 그대로, 샤드 균형용 (#5981) (`3289a0e`)
+
+### CI
+
+- **baseline** — ci-full 기준선을 main 실측(9fb8c4fea3)으로 갱신 + 갱신 스크립트 (#5988) (`aaf10b4`)
+- **ci-full** — 시간 기록 실측 갱신 + 메모리 큰 파일은 워커 1개 샤드 (샤드 20 러너 소실 해소) (#5980) (`9fb8c4f`)
+- **related-tests** — 초안 해제·ci-wide 라벨 때만 돈다 (푸시마다 돌지 않음) (#5982) (`2f7081d`)
+
+### 기타
+
+- **world-objects** — remaster 89 cyberpunk_city & desert_east FAIL props with object-gen v5 (#5983) (`5dc6acf`)
+
+</details>
+
 ## 0.648.0 — 2026-12-14
 
 ### 주요 변경
