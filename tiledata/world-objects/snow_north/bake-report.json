@@ -10,21 +10,21 @@
   "gate": {
     "bundle_open": 350,
     "owner_waiver": {
-      "batch": "owner-world-obj-snow-north-sn01-sn04-2026-12-11",
+      "batch": "owner-v5-remaster-16worlds-2026-12-14",
       "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
       "count": 350
     }
   },
-  "kits_before": 269,
-  "kits_after": 619,
+  "kits_before": 623,
+  "kits_after": 623,
   "kits_added": 350,
   "tileGroups_added": 4,
-  "tiles_before": 3279,
-  "tiles_after": 5813,
-  "cells_baked": 2534,
+  "tiles_before": 5849,
+  "tiles_after": 5850,
+  "cells_baked": 2535,
   "sheet_size_before": [
     768,
-    1104
+    1952
   ],
   "sheet_size_after": [
     768,

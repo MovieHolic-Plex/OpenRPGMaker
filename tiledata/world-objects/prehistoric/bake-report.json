@@ -10,25 +10,25 @@
   "gate": {
     "bundle_open": 340,
     "owner_waiver": {
-      "batch": "owner-world-obj-prehistoric-ph01-ph04-2026-12-11",
+      "batch": "owner-v5-remaster-16worlds-2026-12-14",
       "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
       "count": 340
     }
   },
-  "kits_before": 270,
-  "kits_after": 610,
+  "kits_before": 612,
+  "kits_after": 612,
   "kits_added": 340,
   "tileGroups_added": 4,
-  "tiles_before": 3014,
-  "tiles_after": 5458,
+  "tiles_before": 5474,
+  "tiles_after": 5474,
   "cells_baked": 2444,
   "sheet_size_before": [
     768,
-    1008
+    1840
   ],
   "sheet_size_after": [
     768,
-    1824
+    1840
   ],
   "prior_tiles_changed": 0
 }

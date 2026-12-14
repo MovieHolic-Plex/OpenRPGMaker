@@ -25,7 +25,7 @@
         "id": "tex_world-obj-sengoku-edo-se01",
         "name": "world-obj-sengoku-edo-se01.png",
         "kind": "tileset",
-        "blob": "ea66b6a8d606985397617413ca1470b0d1d7210389b7f4032bac2aca4e495f31",
+        "blob": "4954b686270df88f37571b280563138551c6f10c198d395817da7ee6cb150991",
         "mime": "image/png",
         "meta": {
           "width": 384,
@@ -26399,18 +26399,18 @@
     }
   },
   "previews": [
-    "292329d72f17898124e6afc8f74ee053801ee0a21f44f14e46432fc1502558a0"
+    "06fdb07326d6889cde8d633176bd64eafcb210181e3e83831f621a93823dc5b7"
   ],
   "blobs": [
     {
-      "sha256": "ea66b6a8d606985397617413ca1470b0d1d7210389b7f4032bac2aca4e495f31",
+      "sha256": "4954b686270df88f37571b280563138551c6f10c198d395817da7ee6cb150991",
       "mime": "image/png",
-      "bytes": 105265
+      "bytes": 108131
     },
     {
-      "sha256": "292329d72f17898124e6afc8f74ee053801ee0a21f44f14e46432fc1502558a0",
+      "sha256": "06fdb07326d6889cde8d633176bd64eafcb210181e3e83831f621a93823dc5b7",
       "mime": "image/png",
-      "bytes": 128189
+      "bytes": 131399
     }
   ]
 }

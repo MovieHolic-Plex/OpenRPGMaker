@@ -10,25 +10,25 @@
   "gate": {
     "bundle_open": 330,
     "owner_waiver": {
-      "batch": "owner-world-obj-hunter-gate-hg01-hg04-2026-12-11",
+      "batch": "owner-v5-remaster-16worlds-2026-12-14",
       "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
       "count": 330
     }
   },
-  "kits_before": 190,
-  "kits_after": 520,
+  "kits_before": 524,
+  "kits_after": 524,
   "kits_added": 330,
   "tileGroups_added": 4,
-  "tiles_before": 3701,
-  "tiles_after": 6258,
+  "tiles_before": 6314,
+  "tiles_after": 6314,
   "cells_baked": 2557,
   "sheet_size_before": [
     768,
-    1248
+    2112
   ],
   "sheet_size_after": [
     768,
-    2096
+    2112
   ],
   "prior_tiles_changed": 0
 }

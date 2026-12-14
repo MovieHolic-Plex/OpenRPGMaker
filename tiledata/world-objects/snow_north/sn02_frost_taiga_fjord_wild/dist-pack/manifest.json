@@ -27,7 +27,7 @@
         "id": "tex_world-obj-snow-north-sn02",
         "name": "world-obj-snow-north-sn02.png",
         "kind": "tileset",
-        "blob": "adfeb416bec2d87b440ece57d34c566d026510e00ee0639c40fd120e7711adc5",
+        "blob": "cb428a98b051990bb263621b81458c4a870b4d287ee9642aeac648305411661d",
         "mime": "image/png",
         "meta": {
           "width": 384,
@@ -33052,18 +33052,18 @@
     }
   },
   "previews": [
-    "32ed81cd967df5ea67bd0ee4128e76b78d9ceb475386d94e00747f722e7d42b5"
+    "7f1f75122df7b9bad79f8eff64f34e346c40ac471909242ff290c5c68c624a74"
   ],
   "blobs": [
     {
-      "sha256": "adfeb416bec2d87b440ece57d34c566d026510e00ee0639c40fd120e7711adc5",
+      "sha256": "cb428a98b051990bb263621b81458c4a870b4d287ee9642aeac648305411661d",
       "mime": "image/png",
-      "bytes": 111957
+      "bytes": 112499
     },
     {
-      "sha256": "32ed81cd967df5ea67bd0ee4128e76b78d9ceb475386d94e00747f722e7d42b5",
+      "sha256": "7f1f75122df7b9bad79f8eff64f34e346c40ac471909242ff290c5c68c624a74",
       "mime": "image/png",
-      "bytes": 133147
+      "bytes": 133713
     }
   ]
 }

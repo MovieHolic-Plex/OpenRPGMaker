@@ -27,7 +27,7 @@
         "id": "tex_world-obj-modern-campus-mc02",
         "name": "world-obj-modern-campus-mc02.png",
         "kind": "tileset",
-        "blob": "6b2dc156cae54907e2cdb880bf89ee514faa2a6c1a28f871a7cb8dda1a878f0b",
+        "blob": "9506ca90e39d7c8f900083891492aa59ea935cc03c543fd0dc314894fac9f335",
         "mime": "image/png",
         "meta": {
           "width": 384,
@@ -24510,18 +24510,18 @@
     }
   },
   "previews": [
-    "1dcc35a4721451347f044e77cc01d58831656b56b5654caeefae9802ac0e1d1e"
+    "f5792d8c00f975c2dc5b5961f98eae6c43956d1b5df595c095c600586541fcdc"
   ],
   "blobs": [
     {
-      "sha256": "6b2dc156cae54907e2cdb880bf89ee514faa2a6c1a28f871a7cb8dda1a878f0b",
+      "sha256": "9506ca90e39d7c8f900083891492aa59ea935cc03c543fd0dc314894fac9f335",
       "mime": "image/png",
-      "bytes": 57741
+      "bytes": 58083
     },
     {
-      "sha256": "1dcc35a4721451347f044e77cc01d58831656b56b5654caeefae9802ac0e1d1e",
+      "sha256": "f5792d8c00f975c2dc5b5961f98eae6c43956d1b5df595c095c600586541fcdc",
       "mime": "image/png",
-      "bytes": 71390
+      "bytes": 71798
     }
   ]
 }

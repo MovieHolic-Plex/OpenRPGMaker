@@ -26,7 +26,7 @@
         "id": "tex_world-obj-hunter-gate-hg04",
         "name": "world-obj-hunter-gate-hg04.png",
         "kind": "tileset",
-        "blob": "2af22f6be9e541af5d2790ee757a8995d7d8ff2a31cea197ce33e635f5aea82a",
+        "blob": "1a9f64d60804ad12251e2745165284d4bf8ead24dbfcdfdc06790c96961871b9",
         "mime": "image/png",
         "meta": {
           "width": 384,
@@ -8883,18 +8883,18 @@
     }
   },
   "previews": [
-    "3390e37f05e502ef42880dd0f596d51412aa19784b0e4bbc90d18066751c71e3"
+    "a2ae52e03a0d7c8314e37bf9dc72bf676ac6c7d785a95c0322a648ec00efe3be"
   ],
   "blobs": [
     {
-      "sha256": "2af22f6be9e541af5d2790ee757a8995d7d8ff2a31cea197ce33e635f5aea82a",
+      "sha256": "1a9f64d60804ad12251e2745165284d4bf8ead24dbfcdfdc06790c96961871b9",
       "mime": "image/png",
-      "bytes": 18585
+      "bytes": 20311
     },
     {
-      "sha256": "3390e37f05e502ef42880dd0f596d51412aa19784b0e4bbc90d18066751c71e3",
+      "sha256": "a2ae52e03a0d7c8314e37bf9dc72bf676ac6c7d785a95c0322a648ec00efe3be",
       "mime": "image/png",
-      "bytes": 23070
+      "bytes": 24905
     }
   ]
 }

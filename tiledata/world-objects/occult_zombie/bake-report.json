@@ -2,30 +2,33 @@
   "world": "occult_zombie",
   "dry": false,
   "categories": [
+    "oz01_shaman_alley_market_subway",
+    "oz02_hospital_school_quarantine",
+    "oz03_barricade_shelter_vehicles",
     "oz04_exorcism_bunker_nightmarket"
   ],
   "gate": {
-    "bundle_open": 30,
+    "bundle_open": 330,
     "owner_waiver": {
-      "batch": "owner-world-obj-occult-zombie-topoff-oz04-2026-12-11",
+      "batch": "owner-v5-remaster-16worlds-2026-12-14",
       "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
-      "count": 30
+      "count": 330
     }
   },
-  "kits_before": 489,
-  "kits_after": 519,
-  "kits_added": 30,
-  "tileGroups_added": 1,
-  "tiles_before": 5618,
-  "tiles_after": 5800,
-  "cells_baked": 182,
+  "kits_before": 523,
+  "kits_after": 523,
+  "kits_added": 330,
+  "tileGroups_added": 4,
+  "tiles_before": 5856,
+  "tiles_after": 5857,
+  "cells_baked": 2188,
   "sheet_size_before": [
     768,
-    1888
+    1952
   ],
   "sheet_size_after": [
     768,
-    1936
+    1968
   ],
   "prior_tiles_changed": 0
 }

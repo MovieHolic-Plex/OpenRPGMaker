@@ -2776,5 +2776,9 @@
   "wl-w05-bnk-rug:2,0": 8098,
   "wl-w05-bnk-rug:0,1": 8099,
   "wl-w05-bnk-rug:1,1": 8100,
-  "wl-w05-bnk-rug:2,1": 8101
+  "wl-w05-bnk-rug:2,1": 8101,
+  "wl-w01-hwy-car:3,0": 8161,
+  "wl-w02-ofc-cub:3,0": 8162,
+  "wl-w02-brg-trk:0,0": 8163,
+  "wl-w03-veh-rig:0,0": 8164
 }

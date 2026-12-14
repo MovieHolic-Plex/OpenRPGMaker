@@ -27,7 +27,7 @@
         "id": "tex_world-obj-steampunk-city-sp01",
         "name": "world-obj-steampunk-city-sp01.png",
         "kind": "tileset",
-        "blob": "6facff57e6c8fdd056d7bbfebb6e85f3dfe76e8242ae65c1eea8a925b9d9f503",
+        "blob": "7f2b51d469cf6520d58e57988ff0bb06d17b40dc44c155364f0b8ac05d327bbd",
         "mime": "image/png",
         "meta": {
           "width": 384,
@@ -9063,18 +9063,18 @@
     }
   },
   "previews": [
-    "b7f1f572a69769d537d0e206e3daf430263b9296dbc4af9d0a7aa198558a2eec"
+    "fa3b5c90899b6204bb508129a95ccf1bbdc976a9578da04634cd5e98689e0b1b"
   ],
   "blobs": [
     {
-      "sha256": "6facff57e6c8fdd056d7bbfebb6e85f3dfe76e8242ae65c1eea8a925b9d9f503",
+      "sha256": "7f2b51d469cf6520d58e57988ff0bb06d17b40dc44c155364f0b8ac05d327bbd",
       "mime": "image/png",
-      "bytes": 26745
+      "bytes": 28407
     },
     {
-      "sha256": "b7f1f572a69769d537d0e206e3daf430263b9296dbc4af9d0a7aa198558a2eec",
+      "sha256": "fa3b5c90899b6204bb508129a95ccf1bbdc976a9578da04634cd5e98689e0b1b",
       "mime": "image/png",
-      "bytes": 32737
+      "bytes": 34668
     }
   ]
 }

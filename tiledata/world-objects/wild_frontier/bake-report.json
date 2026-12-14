@@ -8,21 +8,21 @@
   "gate": {
     "bundle_open": 150,
     "owner_waiver": {
-      "batch": "owner-world-obj-wild-frontier-wf01-wf02-2026-12-11",
+      "batch": "owner-v5-remaster-16worlds-2026-12-14",
       "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
       "count": 150
     }
   },
-  "kits_before": 359,
+  "kits_before": 509,
   "kits_after": 509,
   "kits_added": 150,
   "tileGroups_added": 2,
-  "tiles_before": 8323,
-  "tiles_after": 9361,
-  "cells_baked": 1038,
+  "tiles_before": 9361,
+  "tiles_after": 9362,
+  "cells_baked": 1039,
   "sheet_size_before": [
     768,
-    2784
+    3136
   ],
   "sheet_size_after": [
     768,

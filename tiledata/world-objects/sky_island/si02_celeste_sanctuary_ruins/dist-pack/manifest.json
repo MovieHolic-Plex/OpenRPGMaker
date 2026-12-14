@@ -27,7 +27,7 @@
         "id": "tex_world-obj-sky-island-si02",
         "name": "world-obj-sky-island-si02.png",
         "kind": "tileset",
-        "blob": "c48240aea3b933f8196c5aef8c6590429c6a83b8dedd09ce662416d04ddcf473",
+        "blob": "ae16d2c0426c5bca423f2b7f0e0c1aa156dbf9264752c48e7946d0183398c910",
         "mime": "image/png",
         "meta": {
           "width": 384,
@@ -36385,18 +36385,18 @@
     }
   },
   "previews": [
-    "0e4800b161d6c579a6be2474ab33a481b9eedf6e0afe3cc068a92ba6a4b91798"
+    "b8d390d5a86c146e66da73954ded1a90667ed2914fd519a96794d6e6ed107054"
   ],
   "blobs": [
     {
-      "sha256": "c48240aea3b933f8196c5aef8c6590429c6a83b8dedd09ce662416d04ddcf473",
+      "sha256": "ae16d2c0426c5bca423f2b7f0e0c1aa156dbf9264752c48e7946d0183398c910",
       "mime": "image/png",
-      "bytes": 80918
+      "bytes": 84062
     },
     {
-      "sha256": "0e4800b161d6c579a6be2474ab33a481b9eedf6e0afe3cc068a92ba6a4b91798",
+      "sha256": "b8d390d5a86c146e66da73954ded1a90667ed2914fd519a96794d6e6ed107054",
       "mime": "image/png",
-      "bytes": 102723
+      "bytes": 106226
     }
   ]
 }

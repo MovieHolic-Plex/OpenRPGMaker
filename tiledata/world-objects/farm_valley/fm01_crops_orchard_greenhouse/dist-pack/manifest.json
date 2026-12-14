@@ -24,7 +24,7 @@
         "id": "tex_world-obj-farm-valley-fm01",
         "name": "world-obj-farm-valley-fm01.png",
         "kind": "tileset",
-        "blob": "e63134a39f6db3e335f558ec10d6ea002a917e3c7058e70c041819ec56371ec1",
+        "blob": "119faa96310109f437796489f2f20357d494b4f481c6617e8c7b96508071b9f9",
         "mime": "image/png",
         "meta": {
           "width": 384,
@@ -23223,18 +23223,18 @@
     }
   },
   "previews": [
-    "07a4eeb92031e5859d4078af1d81bd8c2e6dc0c53e355e2f26775de123a2de78"
+    "8ee792e7668a8785d21631fe4effb066e150b6aa91ab57ced98401e6a8d7bf9a"
   ],
   "blobs": [
     {
-      "sha256": "e63134a39f6db3e335f558ec10d6ea002a917e3c7058e70c041819ec56371ec1",
+      "sha256": "119faa96310109f437796489f2f20357d494b4f481c6617e8c7b96508071b9f9",
       "mime": "image/png",
-      "bytes": 119748
+      "bytes": 119231
     },
     {
-      "sha256": "07a4eeb92031e5859d4078af1d81bd8c2e6dc0c53e355e2f26775de123a2de78",
+      "sha256": "8ee792e7668a8785d21631fe4effb066e150b6aa91ab57ced98401e6a8d7bf9a",
       "mime": "image/png",
-      "bytes": 142420
+      "bytes": 142458
     }
   ]
 }

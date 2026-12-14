@@ -24,7 +24,7 @@
         "id": "tex_world-obj-sf-station-sf02",
         "name": "world-obj-sf-station-sf02.png",
         "kind": "tileset",
-        "blob": "094758e03adf3a366684f74488fdb4825913f2475b16e677f6ea9f10399a2927",
+        "blob": "5aded573703f79452cc9d80fb731d6cca484b426dbb225604bb02fa3c9e5aa73",
         "mime": "image/png",
         "meta": {
           "width": 384,
@@ -24338,18 +24338,18 @@
     }
   },
   "previews": [
-    "bb52d1724d74cfd9647b3d231b480c5e3ed3c56dbd974326bf5f2d9a7459a254"
+    "fe8d23927a5f8709554ebec68366175ba85a7bdfacba24013fde9da3f9b88212"
   ],
   "blobs": [
     {
-      "sha256": "094758e03adf3a366684f74488fdb4825913f2475b16e677f6ea9f10399a2927",
+      "sha256": "5aded573703f79452cc9d80fb731d6cca484b426dbb225604bb02fa3c9e5aa73",
       "mime": "image/png",
-      "bytes": 87888
+      "bytes": 90615
     },
     {
-      "sha256": "bb52d1724d74cfd9647b3d231b480c5e3ed3c56dbd974326bf5f2d9a7459a254",
+      "sha256": "fe8d23927a5f8709554ebec68366175ba85a7bdfacba24013fde9da3f9b88212",
       "mime": "image/png",
-      "bytes": 106292
+      "bytes": 109279
     }
   ]
 }

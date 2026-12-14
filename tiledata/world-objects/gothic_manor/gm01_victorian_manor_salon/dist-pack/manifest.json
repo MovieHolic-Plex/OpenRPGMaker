@@ -27,7 +27,7 @@
         "id": "tex_world-obj-gothic-manor-gm01",
         "name": "world-obj-gothic-manor-gm01.png",
         "kind": "tileset",
-        "blob": "3dd3c0c38301ab66149fca54d3c55594ac0af3f83e324b745ddd1390f3cc043c",
+        "blob": "741e5a84928fca4beeaa6b5bc534cd8c53cdaef0cc048833603fa33ee3f49c86",
         "mime": "image/png",
         "meta": {
           "width": 384,
@@ -28184,18 +28184,18 @@
     }
   },
   "previews": [
-    "a8ee61d4929ecb3ccaabb48f593d1175b170866af14a2a218e4cc71f6f336d60"
+    "c3fffeab5561ce6f399c7547e1ffd97bb67345c7f02fa4fd22f14b9aa65970a4"
   ],
   "blobs": [
     {
-      "sha256": "3dd3c0c38301ab66149fca54d3c55594ac0af3f83e324b745ddd1390f3cc043c",
+      "sha256": "741e5a84928fca4beeaa6b5bc534cd8c53cdaef0cc048833603fa33ee3f49c86",
       "mime": "image/png",
-      "bytes": 76665
+      "bytes": 77235
     },
     {
-      "sha256": "a8ee61d4929ecb3ccaabb48f593d1175b170866af14a2a218e4cc71f6f336d60",
+      "sha256": "c3fffeab5561ce6f399c7547e1ffd97bb67345c7f02fa4fd22f14b9aa65970a4",
       "mime": "image/png",
-      "bytes": 94815
+      "bytes": 95398
     }
   ]
 }
