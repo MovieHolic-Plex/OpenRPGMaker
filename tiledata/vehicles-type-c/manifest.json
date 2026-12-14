@@ -1,0 +1,690 @@
+[
+  {
+    "world": "jp_city",
+    "id": "jp-veh-keitora-a",
+    "w": 4,
+    "h": 2,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/jp_city/jp-veh-keitora-a.png"
+  },
+  {
+    "world": "jp_city",
+    "id": "jp-veh-keitora-b",
+    "w": 4,
+    "h": 2,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/jp_city/jp-veh-keitora-b.png"
+  },
+  {
+    "world": "jp_city",
+    "id": "jp-veh-keitora-c",
+    "w": 4,
+    "h": 2,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/jp_city/jp-veh-keitora-c.png"
+  },
+  {
+    "world": "jp_city",
+    "id": "jp-veh-taxi-jp-a",
+    "w": 5,
+    "h": 2,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/jp_city/jp-veh-taxi-jp-a.png"
+  },
+  {
+    "world": "jp_city",
+    "id": "jp-veh-taxi-jp-b",
+    "w": 5,
+    "h": 2,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/jp_city/jp-veh-taxi-jp-b.png"
+  },
+  {
+    "world": "jp_city",
+    "id": "jp-veh-taxi-jp-c",
+    "w": 5,
+    "h": 2,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/jp_city/jp-veh-taxi-jp-c.png"
+  },
+  {
+    "world": "jp_city",
+    "id": "jp-veh-police-jp-a",
+    "w": 5,
+    "h": 2,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/jp_city/jp-veh-police-jp-a.png"
+  },
+  {
+    "world": "jp_city",
+    "id": "jp-veh-police-jp-b",
+    "w": 5,
+    "h": 2,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/jp_city/jp-veh-police-jp-b.png"
+  },
+  {
+    "world": "jp_city",
+    "id": "jp-veh-bus-jp-a",
+    "w": 8,
+    "h": 3,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/jp_city/jp-veh-bus-jp-a.png"
+  },
+  {
+    "world": "jp_city",
+    "id": "jp-veh-bus-jp-b",
+    "w": 8,
+    "h": 3,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/jp_city/jp-veh-bus-jp-b.png"
+  },
+  {
+    "world": "jp_city",
+    "id": "jp-veh-bus-jp-c",
+    "w": 8,
+    "h": 3,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/jp_city/jp-veh-bus-jp-c.png"
+  },
+  {
+    "world": "jp_city",
+    "id": "jp-veh-train-jp-g",
+    "w": 8,
+    "h": 3,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/jp_city/jp-veh-train-jp-g.png"
+  },
+  {
+    "world": "jp_city",
+    "id": "jp-veh-train-jp-y",
+    "w": 8,
+    "h": 3,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/jp_city/jp-veh-train-jp-y.png"
+  },
+  {
+    "world": "jp_city",
+    "id": "jp-veh-train-jp-b",
+    "w": 8,
+    "h": 3,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/jp_city/jp-veh-train-jp-b.png"
+  },
+  {
+    "world": "jp_city",
+    "id": "jp-veh-mamachari-jp-sora",
+    "w": 2,
+    "h": 2,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/jp_city/jp-veh-mamachari-jp-sora.png"
+  },
+  {
+    "world": "jp_city",
+    "id": "jp-veh-mamachari-jp-midori",
+    "w": 2,
+    "h": 2,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/jp_city/jp-veh-mamachari-jp-midori.png"
+  },
+  {
+    "world": "jp_city",
+    "id": "jp-veh-mamachari-jp-aka",
+    "w": 2,
+    "h": 2,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/jp_city/jp-veh-mamachari-jp-aka.png"
+  },
+  {
+    "world": "cyberpunk_city",
+    "id": "cp-veh-cyber-taxi-a",
+    "w": 5,
+    "h": 2,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/cyberpunk_city/cp-veh-cyber-taxi-a.png"
+  },
+  {
+    "world": "cyberpunk_city",
+    "id": "cp-veh-cyber-taxi-b",
+    "w": 5,
+    "h": 2,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/cyberpunk_city/cp-veh-cyber-taxi-b.png"
+  },
+  {
+    "world": "cyberpunk_city",
+    "id": "cp-veh-cyber-taxi-c",
+    "w": 5,
+    "h": 2,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/cyberpunk_city/cp-veh-cyber-taxi-c.png"
+  },
+  {
+    "world": "cyberpunk_city",
+    "id": "cp-veh-corp-apc-a",
+    "w": 6,
+    "h": 3,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/cyberpunk_city/cp-veh-corp-apc-a.png"
+  },
+  {
+    "world": "cyberpunk_city",
+    "id": "cp-veh-corp-apc-b",
+    "w": 6,
+    "h": 3,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/cyberpunk_city/cp-veh-corp-apc-b.png"
+  },
+  {
+    "world": "wasteland_ruins",
+    "id": "wl-veh-armored-buggy-a",
+    "w": 5,
+    "h": 2,
+    "palette": "wasteland-ruins.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/wasteland_ruins/wl-veh-armored-buggy-a.png"
+  },
+  {
+    "world": "wasteland_ruins",
+    "id": "wl-veh-armored-buggy-b",
+    "w": 5,
+    "h": 2,
+    "palette": "wasteland-ruins.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/wasteland_ruins/wl-veh-armored-buggy-b.png"
+  },
+  {
+    "world": "wasteland_ruins",
+    "id": "wl-veh-fuel-tanker-a",
+    "w": 7,
+    "h": 3,
+    "palette": "wasteland-ruins.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/wasteland_ruins/wl-veh-fuel-tanker-a.png"
+  },
+  {
+    "world": "wasteland_ruins",
+    "id": "wl-veh-fuel-tanker-b",
+    "w": 7,
+    "h": 3,
+    "palette": "wasteland-ruins.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/wasteland_ruins/wl-veh-fuel-tanker-b.png"
+  },
+  {
+    "world": "occult_zombie",
+    "id": "oz-veh-burned-taxi-a",
+    "w": 5,
+    "h": 2,
+    "palette": "occult-zombie.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/occult_zombie/oz-veh-burned-taxi-a.png"
+  },
+  {
+    "world": "occult_zombie",
+    "id": "oz-veh-burned-taxi-b",
+    "w": 5,
+    "h": 2,
+    "palette": "occult-zombie.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/occult_zombie/oz-veh-burned-taxi-b.png"
+  },
+  {
+    "world": "occult_zombie",
+    "id": "oz-veh-decon-truck-a",
+    "w": 6,
+    "h": 3,
+    "palette": "occult-zombie.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/occult_zombie/oz-veh-decon-truck-a.png"
+  },
+  {
+    "world": "occult_zombie",
+    "id": "oz-veh-decon-truck-b",
+    "w": 6,
+    "h": 3,
+    "palette": "occult-zombie.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/occult_zombie/oz-veh-decon-truck-b.png"
+  },
+  {
+    "world": "hunter_gate",
+    "id": "hg-veh-guild-supercar-a",
+    "w": 5,
+    "h": 2,
+    "palette": "hunter-gate.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/hunter_gate/hg-veh-guild-supercar-a.png"
+  },
+  {
+    "world": "hunter_gate",
+    "id": "hg-veh-guild-supercar-b",
+    "w": 5,
+    "h": 2,
+    "palette": "hunter-gate.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/hunter_gate/hg-veh-guild-supercar-b.png"
+  },
+  {
+    "world": "hunter_gate",
+    "id": "hg-veh-raid-truck-a",
+    "w": 6,
+    "h": 3,
+    "palette": "hunter-gate.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/hunter_gate/hg-veh-raid-truck-a.png"
+  },
+  {
+    "world": "hunter_gate",
+    "id": "hg-veh-raid-truck-b",
+    "w": 6,
+    "h": 3,
+    "palette": "hunter-gate.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/hunter_gate/hg-veh-raid-truck-b.png"
+  },
+  {
+    "world": "steampunk_city",
+    "id": "sp-veh-steam-carriage-a",
+    "w": 5,
+    "h": 2,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/steampunk_city/sp-veh-steam-carriage-a.png"
+  },
+  {
+    "world": "steampunk_city",
+    "id": "sp-veh-steam-carriage-b",
+    "w": 5,
+    "h": 2,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/steampunk_city/sp-veh-steam-carriage-b.png"
+  },
+  {
+    "world": "steampunk_city",
+    "id": "sp-veh-steam-tram-a",
+    "w": 7,
+    "h": 3,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/steampunk_city/sp-veh-steam-tram-a.png"
+  },
+  {
+    "world": "steampunk_city",
+    "id": "sp-veh-steam-tram-b",
+    "w": 7,
+    "h": 3,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/steampunk_city/sp-veh-steam-tram-b.png"
+  },
+  {
+    "world": "sf_station",
+    "id": "sf-veh-shuttle-pod-a",
+    "w": 5,
+    "h": 2,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/sf_station/sf-veh-shuttle-pod-a.png"
+  },
+  {
+    "world": "sf_station",
+    "id": "sf-veh-shuttle-pod-b",
+    "w": 5,
+    "h": 2,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/sf_station/sf-veh-shuttle-pod-b.png"
+  },
+  {
+    "world": "sf_station",
+    "id": "sf-veh-cargo-rover-a",
+    "w": 6,
+    "h": 3,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/sf_station/sf-veh-cargo-rover-a.png"
+  },
+  {
+    "world": "sf_station",
+    "id": "sf-veh-cargo-rover-b",
+    "w": 6,
+    "h": 3,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/sf_station/sf-veh-cargo-rover-b.png"
+  },
+  {
+    "world": "farm_valley",
+    "id": "fm-veh-tractor-a",
+    "w": 4,
+    "h": 2,
+    "palette": "farm-valley.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/farm_valley/fm-veh-tractor-a.png"
+  },
+  {
+    "world": "farm_valley",
+    "id": "fm-veh-tractor-b",
+    "w": 4,
+    "h": 2,
+    "palette": "farm-valley.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/farm_valley/fm-veh-tractor-b.png"
+  },
+  {
+    "world": "farm_valley",
+    "id": "fm-veh-hay-wagon-a",
+    "w": 5,
+    "h": 2,
+    "palette": "farm-valley.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/farm_valley/fm-veh-hay-wagon-a.png"
+  },
+  {
+    "world": "farm_valley",
+    "id": "fm-veh-hay-wagon-b",
+    "w": 5,
+    "h": 2,
+    "palette": "farm-valley.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/farm_valley/fm-veh-hay-wagon-b.png"
+  },
+  {
+    "world": "farm_valley",
+    "id": "fm-veh-hay-wagon-c",
+    "w": 5,
+    "h": 2,
+    "palette": "farm-valley.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/farm_valley/fm-veh-hay-wagon-c.png"
+  },
+  {
+    "world": "beodeul_city",
+    "id": "bd-veh-market-wagon-a",
+    "w": 5,
+    "h": 2,
+    "palette": "farm-valley.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/beodeul_city/bd-veh-market-wagon-a.png"
+  },
+  {
+    "world": "beodeul_city",
+    "id": "bd-veh-market-wagon-b",
+    "w": 5,
+    "h": 2,
+    "palette": "farm-valley.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/beodeul_city/bd-veh-market-wagon-b.png"
+  },
+  {
+    "world": "beodeul_city",
+    "id": "bd-veh-market-wagon-c",
+    "w": 5,
+    "h": 2,
+    "palette": "farm-valley.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/beodeul_city/bd-veh-market-wagon-c.png"
+  },
+  {
+    "world": "snow_north",
+    "id": "sn-veh-dog-sled-a",
+    "w": 4,
+    "h": 2,
+    "palette": "snow-north.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/snow_north/sn-veh-dog-sled-a.png"
+  },
+  {
+    "world": "snow_north",
+    "id": "sn-veh-dog-sled-b",
+    "w": 4,
+    "h": 2,
+    "palette": "snow-north.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/snow_north/sn-veh-dog-sled-b.png"
+  },
+  {
+    "world": "snow_north",
+    "id": "sn-veh-reindeer-sleigh-a",
+    "w": 5,
+    "h": 2,
+    "palette": "snow-north.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/snow_north/sn-veh-reindeer-sleigh-a.png"
+  },
+  {
+    "world": "snow_north",
+    "id": "sn-veh-reindeer-sleigh-b",
+    "w": 5,
+    "h": 2,
+    "palette": "snow-north.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/snow_north/sn-veh-reindeer-sleigh-b.png"
+  },
+  {
+    "world": "gothic_manor",
+    "id": "gm-veh-black-hearse-a",
+    "w": 5,
+    "h": 2,
+    "palette": "gothic-manor.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/gothic_manor/gm-veh-black-hearse-a.png"
+  },
+  {
+    "world": "gothic_manor",
+    "id": "gm-veh-black-hearse-b",
+    "w": 5,
+    "h": 2,
+    "palette": "gothic-manor.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/gothic_manor/gm-veh-black-hearse-b.png"
+  },
+  {
+    "world": "gothic_manor",
+    "id": "gm-veh-noble-coach-a",
+    "w": 5,
+    "h": 2,
+    "palette": "gothic-manor.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/gothic_manor/gm-veh-noble-coach-a.png"
+  },
+  {
+    "world": "gothic_manor",
+    "id": "gm-veh-noble-coach-b",
+    "w": 5,
+    "h": 2,
+    "palette": "gothic-manor.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/gothic_manor/gm-veh-noble-coach-b.png"
+  },
+  {
+    "world": "modern_campus",
+    "id": "mc-veh-campus-bus-a",
+    "w": 7,
+    "h": 3,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/modern_campus/mc-veh-campus-bus-a.png"
+  },
+  {
+    "world": "modern_campus",
+    "id": "mc-veh-campus-bus-b",
+    "w": 7,
+    "h": 3,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/modern_campus/mc-veh-campus-bus-b.png"
+  },
+  {
+    "world": "modern_campus",
+    "id": "mc-veh-patrol-cart-a",
+    "w": 4,
+    "h": 2,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/modern_campus/mc-veh-patrol-cart-a.png"
+  },
+  {
+    "world": "modern_campus",
+    "id": "mc-veh-patrol-cart-b",
+    "w": 4,
+    "h": 2,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/modern_campus/mc-veh-patrol-cart-b.png"
+  },
+  {
+    "world": "desert_east",
+    "id": "de-veh-caravan-wagon-a",
+    "w": 5,
+    "h": 2,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/desert_east/de-veh-caravan-wagon-a.png"
+  },
+  {
+    "world": "desert_east",
+    "id": "de-veh-caravan-wagon-b",
+    "w": 5,
+    "h": 2,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/desert_east/de-veh-caravan-wagon-b.png"
+  },
+  {
+    "world": "desert_east",
+    "id": "de-veh-spice-cart-a",
+    "w": 4,
+    "h": 2,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/desert_east/de-veh-spice-cart-a.png"
+  },
+  {
+    "world": "desert_east",
+    "id": "de-veh-spice-cart-b",
+    "w": 4,
+    "h": 2,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/desert_east/de-veh-spice-cart-b.png"
+  },
+  {
+    "world": "murim_wuxia",
+    "id": "mu-veh-escort-wagon-a",
+    "w": 5,
+    "h": 2,
+    "palette": "murim-wuxia.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/murim_wuxia/mu-veh-escort-wagon-a.png"
+  },
+  {
+    "world": "murim_wuxia",
+    "id": "mu-veh-escort-wagon-b",
+    "w": 5,
+    "h": 2,
+    "palette": "murim-wuxia.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/murim_wuxia/mu-veh-escort-wagon-b.png"
+  },
+  {
+    "world": "murim_wuxia",
+    "id": "mu-veh-sect-carriage-a",
+    "w": 5,
+    "h": 2,
+    "palette": "murim-wuxia.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/murim_wuxia/mu-veh-sect-carriage-a.png"
+  },
+  {
+    "world": "murim_wuxia",
+    "id": "mu-veh-sect-carriage-b",
+    "w": 5,
+    "h": 2,
+    "palette": "murim-wuxia.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/murim_wuxia/mu-veh-sect-carriage-b.png"
+  },
+  {
+    "world": "sengoku_edo",
+    "id": "se-veh-daihachi-cart-a",
+    "w": 4,
+    "h": 2,
+    "palette": "sengoku-edo.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/sengoku_edo/se-veh-daihachi-cart-a.png"
+  },
+  {
+    "world": "sengoku_edo",
+    "id": "se-veh-daihachi-cart-b",
+    "w": 4,
+    "h": 2,
+    "palette": "sengoku-edo.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/sengoku_edo/se-veh-daihachi-cart-b.png"
+  },
+  {
+    "world": "sengoku_edo",
+    "id": "se-veh-daimyo-coach-a",
+    "w": 5,
+    "h": 2,
+    "palette": "sengoku-edo.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/sengoku_edo/se-veh-daimyo-coach-a.png"
+  },
+  {
+    "world": "sengoku_edo",
+    "id": "se-veh-daimyo-coach-b",
+    "w": 5,
+    "h": 2,
+    "palette": "sengoku-edo.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/sengoku_edo/se-veh-daimyo-coach-b.png"
+  },
+  {
+    "world": "sky_island",
+    "id": "si-veh-cloud-skiff-a",
+    "w": 5,
+    "h": 2,
+    "palette": "sky-island.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/sky_island/si-veh-cloud-skiff-a.png"
+  },
+  {
+    "world": "sky_island",
+    "id": "si-veh-cloud-skiff-b",
+    "w": 5,
+    "h": 2,
+    "palette": "sky-island.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/sky_island/si-veh-cloud-skiff-b.png"
+  },
+  {
+    "world": "sky_island",
+    "id": "si-veh-sky-dirigible-a",
+    "w": 6,
+    "h": 3,
+    "palette": "sky-island.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/sky_island/si-veh-sky-dirigible-a.png"
+  },
+  {
+    "world": "sky_island",
+    "id": "si-veh-sky-dirigible-b",
+    "w": 6,
+    "h": 3,
+    "palette": "sky-island.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/sky_island/si-veh-sky-dirigible-b.png"
+  },
+  {
+    "world": "pirate_isles",
+    "id": "pi-veh-corsair-boat-a",
+    "w": 5,
+    "h": 2,
+    "palette": "pirate-isles.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/pirate_isles/pi-veh-corsair-boat-a.png"
+  },
+  {
+    "world": "pirate_isles",
+    "id": "pi-veh-corsair-boat-b",
+    "w": 5,
+    "h": 2,
+    "palette": "pirate-isles.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/pirate_isles/pi-veh-corsair-boat-b.png"
+  },
+  {
+    "world": "pirate_isles",
+    "id": "pi-veh-rum-dray-a",
+    "w": 4,
+    "h": 2,
+    "palette": "pirate-isles.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/pirate_isles/pi-veh-rum-dray-a.png"
+  },
+  {
+    "world": "pirate_isles",
+    "id": "pi-veh-rum-dray-b",
+    "w": 4,
+    "h": 2,
+    "palette": "pirate-isles.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/pirate_isles/pi-veh-rum-dray-b.png"
+  },
+  {
+    "world": "prehistoric",
+    "id": "ph-veh-bone-travois-a",
+    "w": 4,
+    "h": 2,
+    "palette": "prehistoric.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/prehistoric/ph-veh-bone-travois-a.png"
+  },
+  {
+    "world": "prehistoric",
+    "id": "ph-veh-bone-travois-b",
+    "w": 4,
+    "h": 2,
+    "palette": "prehistoric.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/prehistoric/ph-veh-bone-travois-b.png"
+  },
+  {
+    "world": "wizarding_world",
+    "id": "wz-veh-magic-coach-a",
+    "w": 5,
+    "h": 2,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/wizarding_world/wz-veh-magic-coach-a.png"
+  },
+  {
+    "world": "wizarding_world",
+    "id": "wz-veh-magic-coach-b",
+    "w": 5,
+    "h": 2,
+    "palette": "fable-city.json",
+    "png": "/home/main/.t3/userdata/providers/antigravity/c2f81f53ebc571a1548f5de3c4176babc8991bdc76a0c9cb8ddf2b88dc91684f/antigravity-acp/brain/2045a1d0-069e-4da2-a5f4-5f88af2eb9f0/scratch/all_vehicles_staged/wizarding_world/wz-veh-magic-coach-b.png"
+  }
+]

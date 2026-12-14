@@ -639,7 +639,7 @@ function buildManorEstate(b: ManorBoard, rng: () => number): GothicManorCell {
 
   // 4. Centerpiece Fountain, Parked Victorian Hearse Carriage, Cursed Well & Symmetrical Props
   b.placeProp("gm-w12-gargoyle-fountain", cx - 2, plazaTop + 3, { ignoreRoadReserve: true });
-  b.placeProp("gm-w12-hearse-carriage", flip ? cx - 11 : cx + 5, driveY + 2, { ignoreRoadReserve: true });
+  b.placeProp("gm-veh-black-hearse-a", flip ? cx - 11 : cx + 5, driveY + 2, { ignoreRoadReserve: true });
   b.placeProp("gm-w12-courtyard-well-cursed", flip ? eastX - 10 : westX + 9, 29, { ignoreRoadReserve: true });
 
   // Gargoyle sentinel plinths flanking the south entrance avenue & upper forecourt

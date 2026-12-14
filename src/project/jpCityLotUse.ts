@@ -251,7 +251,7 @@ export function fillLotUses(opts: {
   // ── 쓰임들 ──
   const counts: Record<string, number> = {};
   const caps: Record<string, number> = { parking: 2, park: 2, construction: 1, plaza: 2, veg: 4, garbage: 2, yard: 5, nook: 99, strip: 99 };
-  const cars = ["jp-c-car-white", "jp-c-car-silver", "jp-c-car-black", "jp-c-car-blue", "jp-c-car-red"];
+  const cars = ["jp-veh-keitora-a", "jp-veh-keitora-b", "jp-veh-keitora-c", "jp-c-car-blue", "jp-c-car-red"];
   const front = (r: Rect): boolean => { let n = 0; for (let x = r.x; x < r.x + r.w; x++) if (r.y + r.h < H && infraCell[(r.y + r.h) * W + x]) n++; return n >= Math.ceil(r.w / 2); };
   /** 위(북쪽)가 보도인 띠 — 아래 줄 건물의 뒤가 큰길을 보는 자리. */
   const backOnStreet = (r: Rect): boolean => { let n = 0; for (let x = r.x; x < r.x + r.w; x++) if (r.y > 0 && infraCell[(r.y - 1) * W + x]) n++; return n >= Math.ceil(r.w / 2); };
