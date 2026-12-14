@@ -1,0 +1,958 @@
+{
+  "code": "WF03",
+  "slug": "wf03_hyrule_living_forest_ecosystem",
+  "nameKo": "대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계",
+  "count": 92,
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "batches": {
+    "wf03_b01": {
+      "title": "WF03 Micro-Batch 01 (2 items: wf-w03-tree-faron-kapok, wf-w03-tree-zonai-banyan)",
+      "items": [
+        {
+          "id": "wf-w03-tree-faron-kapok",
+          "nameKo": "필로네 열대 이끼 카폭나무",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Towering 3/4 Faron jungle tree with flared buttress roots, hanging moss vines, and lush tiered emerald canopy."
+        },
+        {
+          "id": "wf-w03-tree-zonai-banyan",
+          "nameKo": "고대 유적 휘감은 반얀수",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Broad 3/4 banyan canopy whose chunky aerial roots grip a carved mossy stone block."
+        }
+      ]
+    },
+    "wf03_b02": {
+      "title": "WF03 Micro-Batch 02 (2 items: wf-w03-tree-korok-willow, wf-w03-tree-cherry-satori)",
+      "items": [
+        {
+          "id": "wf-w03-tree-korok-willow",
+          "nameKo": "미지의 숲 안개 수양버들",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Mystical 3/4 drooping sage-and-emerald willow with a warm lantern-lit hollow knot in its trunk."
+        },
+        {
+          "id": "wf-w03-tree-cherry-satori",
+          "nameKo": "사토리 산 만개 벚나무",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Luminous 3/4 pink-and-cream blossom canopy over warm cedar bark with petal drifts at the roots."
+        }
+      ]
+    },
+    "wf03_b03": {
+      "title": "WF03 Micro-Batch 03 (1 items: wf-w03-tree-akkala-crimson)",
+      "items": [
+        {
+          "id": "wf-w03-tree-akkala-crimson",
+          "nameKo": "추낙 진홍 단풍거목",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Rich 3/4 crimson-and-scarlet multi-lobed autumn maple crown over sturdy darkwood trunk."
+        }
+      ]
+    },
+    "wf03_b04": {
+      "title": "WF03 Micro-Batch 04 (1 items: wf-w03-tree-akkala-amber)",
+      "items": [
+        {
+          "id": "wf-w03-tree-akkala-amber",
+          "nameKo": "추낙 황금 은행나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Bright 3/4 golden-amber and yellow canopy clusters with fallen gold leaf carpet around root flare."
+        }
+      ]
+    },
+    "wf03_b05": {
+      "title": "WF03 Micro-Batch 05 (1 items: wf-w03-tree-hebra-cedar)",
+      "items": [
+        {
+          "id": "wf-w03-tree-hebra-cedar",
+          "nameKo": "헤브라 설원 대삼나무",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Grand 3/4 alpine cedar loaded with chunky coolwhite snow cushions over deep pine-teal boughs."
+        }
+      ]
+    },
+    "wf03_b06": {
+      "title": "WF03 Micro-Batch 06 (3 items: wf-w03-tree-tabantha-fir, wf-w03-tree-hyrule-beech, wf-w03-tree-twin-birch)",
+      "items": [
+        {
+          "id": "wf-w03-tree-tabantha-fir",
+          "nameKo": "타반타 고원 청전나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Crisp 3/4 conical highland fir with blue-green needle tiers and mossy rock base."
+        },
+        {
+          "id": "wf-w03-tree-hyrule-beech",
+          "nameKo": "하이랄 평원 너도밤나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Classic 3/4 sunlit meadow beech with 6 sculpted green leaf lobes and smooth pale-wood trunk."
+        },
+        {
+          "id": "wf-w03-tree-twin-birch",
+          "nameKo": "쌍둥이 흰자작나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Two leaning 3/4 cream-white birch trunks with dark bark notches and fresh spring-green crown."
+        }
+      ]
+    },
+    "wf03_b07": {
+      "title": "WF03 Micro-Batch 07 (1 items: wf-w03-tree-lurelin-palm)",
+      "items": [
+        {
+          "id": "wf-w03-tree-lurelin-palm",
+          "nameKo": "나크시 해변 쌍야자수",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Curving twin 3/4 coastal coconut palms with arching green frond stars and brown coconuts."
+        }
+      ]
+    },
+    "wf03_b08": {
+      "title": "WF03 Micro-Batch 08 (4 items: wf-w03-tree-banana-palm, wf-w03-tree-gerudo-date, wf-w03-tree-malice-snag, wf-w03-tree-lightning-oak)",
+      "items": [
+        {
+          "id": "wf-w03-tree-banana-palm",
+          "nameKo": "열대 칼날바나나 나무",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Broad 3/4 paddle-leaved tropical banana tree with a hanging golden fruit bunch."
+        },
+        {
+          "id": "wf-w03-tree-gerudo-date",
+          "nameKo": "오아시스 대추야자수",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Sturdy 3/4 diamond-patterned palm trunk topped by rich green feather fronds and amber dates."
+        },
+        {
+          "id": "wf-w03-tree-malice-snag",
+          "nameKo": "원념 침식 비틀린 고사목",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Twisted 3/4 blackened snag streaked with magenta-crimson malice veins at the base."
+        },
+        {
+          "id": "wf-w03-tree-lightning-oak",
+          "nameKo": "벼락 맞은 반생 참나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Split 3/4 veteran oak—one half jagged pale deadwood, one half lush living green foliage."
+        }
+      ]
+    },
+    "wf03_b09": {
+      "title": "WF03 Micro-Batch 09 (3 items: wf-w03-tree-wind-cypress, wf-w03-tree-hearty-durian, wf-w03-tree-meadow-sapling)",
+      "items": [
+        {
+          "id": "wf-w03-tree-wind-cypress",
+          "nameKo": "해안 언덕 바람 편백",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Slender 3/4 columnar cypress sculpted in overlapping deep-green vertical tufts."
+        },
+        {
+          "id": "wf-w03-tree-hearty-durian",
+          "nameKo": "맥스두리안 열매나무",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": " Lush 3/4 round jungle crown bearing chunky spiky yellow-green durian fruits under the boughs."
+        },
+        {
+          "id": "wf-w03-tree-meadow-sapling",
+          "nameKo": "초원 참나무 어린나무",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cheerful 3/4 young two-lobe green sapling with exposed root flare."
+        }
+      ]
+    },
+    "wf03_b10": {
+      "title": "WF03 Micro-Batch 10 (1 items: wf-w03-grove-oak-triad)",
+      "items": [
+        {
+          "id": "wf-w03-grove-oak-triad",
+          "nameKo": "하이랄 참나무 3주 군상",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Three overlapping 3/4 broadleaf oaks of varied heights forming a cohesive sunlit forest clump."
+        }
+      ]
+    },
+    "wf03_b11": {
+      "title": "WF03 Micro-Batch 11 (1 items: wf-w03-grove-deep-woodland)",
+      "items": [
+        {
+          "id": "wf-w03-grove-deep-woodland",
+          "nameKo": "대삼림 중첩 활엽 군락",
+          "w": 6,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Dense 3/4 five-tree temperate forest grove with deep canopy crevices, ferns, and mossy boulders."
+        }
+      ]
+    },
+    "wf03_b12": {
+      "title": "WF03 Micro-Batch 12 (1 items: wf-w03-arch-korok-tunnel)",
+      "items": [
+        {
+          "id": "wf-w03-arch-korok-tunnel",
+          "nameKo": "코로그 생목 아치 숲문",
+          "w": 6,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Two ancient 3/4 mossy oaks arching overhead into a living green tunnel hung with tiny yellow forest blooms."
+        }
+      ]
+    },
+    "wf03_b13": {
+      "title": "WF03 Micro-Batch 13 (2 items: wf-w03-grove-akkala-autumn, wf-w03-grove-hebra-snowpine)",
+      "items": [
+        {
+          "id": "wf-w03-grove-akkala-autumn",
+          "nameKo": "추낙 홍황 단풍림 군상",
+          "w": 6,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Vibrant 3/4 multi-tree autumn stand blending crimson maples, golden ginkgos, and white birch trunks."
+        },
+        {
+          "id": "wf-w03-grove-hebra-snowpine",
+          "nameKo": "설원 침엽수 방풍 군락",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Cluster of four 3/4 snow-laden alpine pines and frosted rocks."
+        }
+      ]
+    },
+    "wf03_b14": {
+      "title": "WF03 Micro-Batch 14 (1 items: wf-w03-grove-faron-jungle)",
+      "items": [
+        {
+          "id": "wf-w03-grove-faron-jungle",
+          "nameKo": "필로네 열대 우림 밀림군상",
+          "w": 6,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Layered 3/4 jungle copse combining moss-draped kapok crowns, palm fronds, and giant broad ferns."
+        }
+      ]
+    },
+    "wf03_b15": {
+      "title": "WF03 Micro-Batch 15 (2 items: wf-w03-grove-birch-copse, wf-w03-grove-pine-ridge)",
+      "items": [
+        {
+          "id": "wf-w03-grove-birch-copse",
+          "nameKo": "고원 자작나무 오솔길 군상",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Four slender 3/4 white-barked birches with bright olive-green crowns and wildflower base."
+        },
+        {
+          "id": "wf-w03-grove-pine-ridge",
+          "nameKo": "산마루 소나무 수림대",
+          "w": 6,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Horizontal 3/4 windbreak of rugged dark-green highland pines gripping a rocky ledge."
+        }
+      ]
+    },
+    "wf03_b16": {
+      "title": "WF03 Micro-Batch 16 (1 items: wf-w03-elder-korok-hollow)",
+      "items": [
+        {
+          "id": "wf-w03-elder-korok-hollow",
+          "nameKo": "숲의 정령 안식처 공동 대거목",
+          "w": 6,
+          "h": 6,
+          "formClass": "A",
+          "brief": "Monumental 3/4 ancient hollow forest patriarch with mossy root stairs, warm glowing interior alcove, and sprawling crown."
+        }
+      ]
+    },
+    "wf03_b17": {
+      "title": "WF03 Micro-Batch 17 (1 items: wf-w03-elder-twin-fused)",
+      "items": [
+        {
+          "id": "wf-w03-elder-twin-fused",
+          "nameKo": "천년 연리지 쌍둥치 거목",
+          "w": 5,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Two thick 3/4 trunks fused into one vast layered emerald canopy wrapped with a sacred rope."
+        }
+      ]
+    },
+    "wf03_b18": {
+      "title": "WF03 Micro-Batch 18 (2 items: wf-w03-grove-palm-oasis, wf-w03-grove-apple-orchard)",
+      "items": [
+        {
+          "id": "wf-w03-grove-palm-oasis",
+          "nameKo": "야자수 해변 오아시스 군락",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Three 3/4 leaning palms with lush underbrush and mossy sand rocks."
+        },
+        {
+          "id": "wf-w03-grove-apple-orchard",
+          "nameKo": "야생 사과나무 과수 군상",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Pair of 3/4 round fruit trees dotted with bright red apples and a fallen fruit basket bush."
+        }
+      ]
+    },
+    "wf03_b19": {
+      "title": "WF03 Micro-Batch 19 (1 items: wf-w03-grove-bamboo-stand)",
+      "items": [
+        {
+          "id": "wf-w03-grove-bamboo-stand",
+          "nameKo": "카카리코 대나무 숲군락",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Dense 3/4 stand of chunky 3px green bamboo culms, layered leaf plumes, and mossy stone."
+        }
+      ]
+    },
+    "wf03_b20": {
+      "title": "WF03 Micro-Batch 20 (1 items: wf-w03-grove-sapling-thicket)",
+      "items": [
+        {
+          "id": "wf-w03-grove-sapling-thicket",
+          "nameKo": "어린나무·관목 가장자리 수풀",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Feathered 3/4 forest-edge cluster of saplings, berry bushes, and ferns."
+        }
+      ]
+    },
+    "wf03_b21": {
+      "title": "WF03 Micro-Batch 21 (2 items: wf-w03-log-moss-bridge-ew, wf-w03-log-moss-bridge-ns)",
+      "items": [
+        {
+          "id": "wf-w03-log-moss-bridge-ew",
+          "nameKo": "이끼 고목 통나무 다리(가로)",
+          "w": 5,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Massive 3/4 fallen trunk bridge spanning east-west with flattened bark top walk, moss pads, and shelf fungi."
+        },
+        {
+          "id": "wf-w03-log-moss-bridge-ns",
+          "nameKo": "이끼 고목 통나무 다리(세로)",
+          "w": 2,
+          "h": 5,
+          "formClass": "B",
+          "brief": "Massive 3/4 fallen trunk bridge spanning north-south with visible hollow end and mossy bark walkways."
+        }
+      ]
+    },
+    "wf03_b22": {
+      "title": "WF03 Micro-Batch 22 (4 items: wf-w03-log-crawl-tunnel, wf-w03-log-uprooted-rootball, wf-w03-log-shroom-nurse, wf-w03-stump-giant-ring)",
+      "items": [
+        {
+          "id": "wf-w03-log-crawl-tunnel",
+          "nameKo": "속빈 거목 통나무 굴",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Huge 3/4 hollow fallen tree trunk wide enough to frame a dark mossy tunnel opening draped in ferns."
+        },
+        {
+          "id": "wf-w03-log-uprooted-rootball",
+          "nameKo": "폭풍 도복 뿌리패 거목",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Toppled 3/4 oak trunk with tall vertical earth-and-root disk and sprouting moss."
+        },
+        {
+          "id": "wf-w03-log-shroom-nurse",
+          "nameKo": "버섯 군생 숙주 통나무",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Moss-blanketed 3/4 nurse log sprouting amber chanterelles and pale bracket mushrooms."
+        },
+        {
+          "id": "wf-w03-stump-giant-ring",
+          "nameKo": "나이테 넓은 고목 그루터기",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Broad 3/4 ancient cut stump showing concentric wood-ring top plane, root buttresses, and clover."
+        }
+      ]
+    },
+    "wf03_b23": {
+      "title": "WF03 Micro-Batch 23 (4 items: wf-w03-stump-korok-leaf, wf-w03-log-birch-fallen, wf-w03-stump-hollow-pool, wf-w03-stump-axe-wood)",
+      "items": [
+        {
+          "id": "wf-w03-stump-korok-leaf",
+          "nameKo": "나뭇잎 표식 숨은 그루터기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 flat-topped woodland stump carved with a bright leaf emblem on its warm wood top plane."
+        },
+        {
+          "id": "wf-w03-log-birch-fallen",
+          "nameKo": "쓰러진 흰자작 통나무",
+          "w": 3,
+          "h": 1,
+          "formClass": "B",
+          "brief": "3/4 fallen white-bark birch log nestled in green grass tufts."
+        },
+        {
+          "id": "wf-w03-stump-hollow-pool",
+          "nameKo": "빗물 고인 속빈 그루터기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 rotted hollow stump holding a tiny clear blue rainwater mirror inside."
+        },
+        {
+          "id": "wf-w03-stump-axe-wood",
+          "nameKo": "나무꾼 옛 그루터기",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Compact 3/4 mossy oak stump."
+        }
+      ]
+    },
+    "wf03_b24": {
+      "title": "WF03 Micro-Batch 24 (4 items: wf-w03-fern-faron-giant, wf-w03-fern-woodland-clump, wf-w03-bramble-raspberry, wf-w03-bush-hazel-thick)",
+      "items": [
+        {
+          "id": "wf-w03-fern-faron-giant",
+          "nameKo": "필로네 대왕 고사리 수풀",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Lush 3/4 tropical fern cluster with broad 4px arching emerald fronds."
+        },
+        {
+          "id": "wf-w03-fern-woodland-clump",
+          "nameKo": "온대 숲 양치류 포기",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sculpted 3/4 forest fern rosette with sunlit top-left fronds and deep green core."
+        },
+        {
+          "id": "wf-w03-bramble-raspberry",
+          "nameKo": "야생 산딸기 가시덤불",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Chunky 3/4 arching green bramble hedge dotted with ruby berries."
+        },
+        {
+          "id": "wf-w03-bush-hazel-thick",
+          "nameKo": "개암나무 짙은 덤불",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Multi-lobed 3/4 woodland shrub with distinct sunlit top clusters and grounded shadow."
+        }
+      ]
+    },
+    "wf03_b25": {
+      "title": "WF03 Micro-Batch 25 (4 items: wf-w03-bush-autumn-gold, wf-w03-bush-snow-berry, wf-w03-flora-silent-princess, wf-w03-flora-blue-nightshade)",
+      "items": [
+        {
+          "id": "wf-w03-bush-autumn-gold",
+          "nameKo": "추낙 황금 덤불 관목",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 autumn golden-orange leaf shrub."
+        },
+        {
+          "id": "wf-w03-bush-snow-berry",
+          "nameKo": "설원 눈덮인 열매관목",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 dark evergreen bush capped with chunky white snow and red winter berries."
+        },
+        {
+          "id": "wf-w03-flora-silent-princess",
+          "nameKo": "고요한 공주 야생화 군락",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "decal": true,
+          "brief": "Walkable 3/4 sacred pale-blue and white five-petal forest lilies glowing gently on lush moss."
+        },
+        {
+          "id": "wf-w03-flora-blue-nightshade",
+          "nameKo": "푸른 달맞이 숲꽃 포기",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "decal": true,
+          "brief": "Walkable 3/4 cluster of azure woodland bell-flowers in dark fern leaves."
+        }
+      ]
+    },
+    "wf03_b26": {
+      "title": "WF03 Micro-Batch 26 (4 items: wf-w03-reeds-cattail-bank, wf-w03-flora-clover-carpet, wf-w03-flora-lilypad-bloom, wf-w03-sprout-oak-seedling)",
+      "items": [
+        {
+          "id": "wf-w03-reeds-cattail-bank",
+          "nameKo": "호숫가 부들·창포 수초대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Chunky 3/4 green iris blades and brown cattail spikes anchored in wet pebbles."
+        },
+        {
+          "id": "wf-w03-flora-clover-carpet",
+          "nameKo": "토끼풀·들꽃 숲바닥",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "decal": true,
+          "brief": "Walkable 3/4 low clover pad dotted with tiny cream and yellow meadow blooms."
+        },
+        {
+          "id": "wf-w03-flora-lilypad-bloom",
+          "nameKo": "수련 연잎·연꽃 군락",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "decal": true,
+          "brief": "Walkable/water-surface 3/4 notched green lilypads with a pink-cream lotus flower."
+        },
+        {
+          "id": "wf-w03-sprout-oak-seedling",
+          "nameKo": "도토리 떡잎 새싹",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "decal": true,
+          "brief": "Walkable 3/4 cute chunky oak seedling sprouting beside an acorn."
+        }
+      ]
+    },
+    "wf03_b27": {
+      "title": "WF03 Micro-Batch 27 (4 items: wf-w03-fungi-fairy-ring, wf-w03-fungi-stamella-clump, wf-w03-fungi-hearty-truffle, wf-w03-fungi-glow-shroom)",
+      "items": [
+        {
+          "id": "wf-w03-fungi-fairy-ring",
+          "nameKo": "숲속 요정고리 버섯원",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "decal": true,
+          "brief": "Walkable 3/4 ring of warm cream-and-red woodland toadstools around a mossy center."
+        },
+        {
+          "id": "wf-w03-fungi-stamella-clump",
+          "nameKo": "활력버섯 초록 군락",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluster of chunky 3/4 bright-green domed forest mushrooms on mossy soil."
+        },
+        {
+          "id": "wf-w03-fungi-hearty-truffle",
+          "nameKo": "고목 밑 맥스트러플 버섯",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dark earthy 3/4 lobed truffle mushrooms nestled among mossy roots."
+        },
+        {
+          "id": "wf-w03-fungi-glow-shroom",
+          "nameKo": "밤숲 은광 발광버섯",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Three 3/4 cyan-teal glowing forest mushrooms casting soft light onto dark moss."
+        }
+      ]
+    },
+    "wf03_b28": {
+      "title": "WF03 Micro-Batch 28 (4 items: wf-w03-fungi-sunshroom-red, wf-w03-fungi-zapshroom-gold, wf-w03-fungi-rushroom-ledge, wf-w03-fungi-hylian-pair)",
+      "items": [
+        {
+          "id": "wf-w03-fungi-sunshroom-red",
+          "nameKo": "따끈버섯 주홍 군집",
+          "w": 2,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Warm 3/4 scarlet-and-orange flat-capped forest mushrooms."
+        },
+        {
+          "id": "wf-w03-fungi-zapshroom-gold",
+          "nameKo": "찌릿버섯 노란 우산군락",
+          "w": 2,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Crisp 3/4 golden-yellow zig-zag rimmed mushrooms."
+        },
+        {
+          "id": "wf-w03-fungi-rushroom-ledge",
+          "nameKo": "절벽 바위 고고버섯",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Mossy stone block sprouting purple-and-pink tiered cliff mushrooms."
+        },
+        {
+          "id": "wf-w03-fungi-hylian-pair",
+          "nameKo": "하이랄 버섯 쌍포기",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Pair of 3/4 classic orange-tan woodland mushrooms."
+        }
+      ]
+    },
+    "wf03_b29": {
+      "title": "WF03 Micro-Batch 29 (4 items: wf-w03-rock-root-giant, wf-w03-water-fairy-spring, wf-w03-rock-moss-arch, wf-w03-rock-stepped-outcrop)",
+      "items": [
+        {
+          "id": "wf-w03-rock-root-giant",
+          "nameKo": "뿌리 휘감긴 숲 대암석",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Monumental 3/4 mossy limestone boulder gripped tightly by thick brown tree roots and ferns."
+        },
+        {
+          "id": "wf-w03-water-fairy-spring",
+          "nameKo": "작은 요정 옹달샘 연못",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 natural mossy rock spring basin filled with crystal-blue water, floating petals, and bright rim highlights."
+        },
+        {
+          "id": "wf-w03-rock-moss-arch",
+          "nameKo": "이끼 자연석 작은 바위문",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sculpted 3/4 mossy boulder arch overgrown with trailing vines."
+        },
+        {
+          "id": "wf-w03-rock-stepped-outcrop",
+          "nameKo": "층진 숲이끼 바위턱",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Two-level 3/4 limestone ledge blanketed in velvet green moss."
+        }
+      ]
+    },
+    "wf03_b30": {
+      "title": "WF03 Micro-Batch 30 (4 items: wf-w03-rock-hollow-den, wf-w03-water-brook-stones, wf-w03-rock-snow-boulder, wf-w03-rock-pebble-moss)",
+      "items": [
+        {
+          "id": "wf-w03-rock-hollow-den",
+          "nameKo": "여우 은신처 바위굴",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 mossy boulder shelf framing a cozy dark animal burrow hollow at base."
+        },
+        {
+          "id": "wf-w03-water-brook-stones",
+          "nameKo": "시냇물 이끼 징검돌",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "decal": true,
+          "brief": "Walkable 3/4 rounded mossy river stones with white-blue water ripples."
+        },
+        {
+          "id": "wf-w03-rock-snow-boulder",
+          "nameKo": "설원 숲 눈덮인 바위",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 dark alpine boulder topped with a thick coolwhite snow cap."
+        },
+        {
+          "id": "wf-w03-rock-pebble-moss",
+          "nameKo": "숲길 이끼 조약돌 무리",
+          "w": 2,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Cluster of 3/4 smooth mossy grey stones."
+        }
+      ]
+    },
+    "wf03_b31": {
+      "title": "WF03 Micro-Batch 31 (4 items: wf-w03-ruin-zonai-owl, wf-w03-ruin-goddess-wayside, wf-w03-ruin-moss-pillar, wf-w03-ruin-wood-signpost)",
+      "items": [
+        {
+          "id": "wf-w03-ruin-zonai-owl",
+          "nameKo": "이끼 낀 고대 부엉이 석상",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved 3/4 mossy stone owl totem statue half-hidden in forest ferns."
+        },
+        {
+          "id": "wf-w03-ruin-goddess-wayside",
+          "nameKo": "숲속 작은 여신상 성소",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Miniature 3/4 mossy winged goddess stone statue with offering apples at base."
+        },
+        {
+          "id": "wf-w03-ruin-moss-pillar",
+          "nameKo": "덩굴 감긴 무너진 신전 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Broken 3/4 fluted limestone column with clear top ellipse draped in green ivy."
+        },
+        {
+          "id": "wf-w03-ruin-wood-signpost",
+          "nameKo": "숲갈림길 이끼 목재 이정표",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rustic 3/4 timber directional signpost with mossy cap and wildflower base."
+        }
+      ]
+    },
+    "wf03_b32": {
+      "title": "WF03 Micro-Batch 32 (4 items: wf-w03-ruin-traveler-cairn, wf-w03-fauna-honey-tree, wf-w03-fauna-bird-nest-stump, wf-w03-fauna-boar-wallow)",
+      "items": [
+        {
+          "id": "wf-w03-ruin-traveler-cairn",
+          "nameKo": "나그네 숲길 돌탑 케언",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Balanced stack of 5 3/4 mossy stones marking a deep forest trail."
+        },
+        {
+          "id": "wf-w03-fauna-honey-tree",
+          "nameKo": "원기벌꿀 매달린 참나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "3/4 leafy forest oak with a plump golden ribbed beehive hanging from its lower bough."
+        },
+        {
+          "id": "wf-w03-fauna-bird-nest-stump",
+          "nameKo": "새알 품은 둥지 그루터기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 mossy fork stump cradling a woven twig nest with three speckled blue bird eggs."
+        },
+        {
+          "id": "wf-w03-fauna-boar-wallow",
+          "nameKo": "산짐승 도토리 먹이통나무",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 mossy hollowed trough log heaped with acorns and chestnuts."
+        }
+      ]
+    },
+    "wf03_b33": {
+      "title": "WF03 Micro-Batch 33 (2 items: wf-w03-fauna-antler-rub, wf-w03-fauna-acorn-cache)",
+      "items": [
+        {
+          "id": "wf-w03-fauna-antler-rub",
+          "nameKo": "사슴 뿔자국 영역 나무",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "3/4 young pine with pale rubbed bark patch and a shed deer antler lying in moss at base."
+        },
+        {
+          "id": "wf-w03-fauna-acorn-cache",
+          "nameKo": "다람쥐 도토리 저장 바위",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Small 3/4 mossy stone hollow piled with plump brown acorns."
+        }
+      ]
+    },
+    "wf03_v01": {
+      "title": "WF03 Sibling Variants (12 items)",
+      "items": [
+        {
+          "id": "wf-w03-tree-faron-kapok-v2",
+          "nameKo": "필로네 열대 이끼 카폭나무 (개체변형 B)",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "variantOf": "wf-w03-tree-faron-kapok",
+          "variantScope": "site",
+          "basePng": "wf03_b01/pieces/wf-w03-tree-faron-kapok.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of wf-w03-tree-faron-kapok (Towering 3/4 Faron jungle tree with flared buttress roots, hanging moss vines, and lush tiered emerald canopy.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "wf-w03-tree-faron-kapok-v3",
+          "nameKo": "필로네 열대 이끼 카폭나무 (개체변형 C)",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "variantOf": "wf-w03-tree-faron-kapok",
+          "variantScope": "site",
+          "basePng": "wf03_b01/pieces/wf-w03-tree-faron-kapok.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of wf-w03-tree-faron-kapok (Towering 3/4 Faron jungle tree with flared buttress roots, hanging moss vines, and lush tiered emerald canopy.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "wf-w03-tree-korok-willow-v2",
+          "nameKo": "미지의 숲 안개 수양버들 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "wf-w03-tree-korok-willow",
+          "variantScope": "site",
+          "basePng": "wf03_b02/pieces/wf-w03-tree-korok-willow.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of wf-w03-tree-korok-willow (Mystical 3/4 drooping sage-and-emerald willow with a warm lantern-lit hollow knot in its trunk.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "wf-w03-tree-korok-willow-v3",
+          "nameKo": "미지의 숲 안개 수양버들 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "wf-w03-tree-korok-willow",
+          "variantScope": "site",
+          "basePng": "wf03_b02/pieces/wf-w03-tree-korok-willow.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of wf-w03-tree-korok-willow (Mystical 3/4 drooping sage-and-emerald willow with a warm lantern-lit hollow knot in its trunk.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "wf-w03-tree-cherry-satori-v2",
+          "nameKo": "사토리 산 만개 벚나무 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "wf-w03-tree-cherry-satori",
+          "variantScope": "site",
+          "basePng": "wf03_b02/pieces/wf-w03-tree-cherry-satori.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of wf-w03-tree-cherry-satori (Luminous 3/4 pink-and-cream blossom canopy over warm cedar bark with petal drifts at the roots.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "wf-w03-tree-cherry-satori-v3",
+          "nameKo": "사토리 산 만개 벚나무 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "wf-w03-tree-cherry-satori",
+          "variantScope": "site",
+          "basePng": "wf03_b02/pieces/wf-w03-tree-cherry-satori.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of wf-w03-tree-cherry-satori (Luminous 3/4 pink-and-cream blossom canopy over warm cedar bark with petal drifts at the roots.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "wf-w03-tree-akkala-crimson-v2",
+          "nameKo": "추낙 진홍 단풍거목 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "wf-w03-tree-akkala-crimson",
+          "variantScope": "site",
+          "basePng": "wf03_b03/pieces/wf-w03-tree-akkala-crimson.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of wf-w03-tree-akkala-crimson (Rich 3/4 crimson-and-scarlet multi-lobed autumn maple crown over sturdy darkwood trunk.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "wf-w03-tree-akkala-crimson-v3",
+          "nameKo": "추낙 진홍 단풍거목 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "wf-w03-tree-akkala-crimson",
+          "variantScope": "site",
+          "basePng": "wf03_b03/pieces/wf-w03-tree-akkala-crimson.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of wf-w03-tree-akkala-crimson (Rich 3/4 crimson-and-scarlet multi-lobed autumn maple crown over sturdy darkwood trunk.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "wf-w03-tree-hyrule-beech-v2",
+          "nameKo": "하이랄 평원 너도밤나무 (개체변형 B)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "wf-w03-tree-hyrule-beech",
+          "variantScope": "site",
+          "basePng": "wf03_b06/pieces/wf-w03-tree-hyrule-beech.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of wf-w03-tree-hyrule-beech (Classic 3/4 sunlit meadow beech with 6 sculpted green leaf lobes and smooth pale-wood trunk.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "wf-w03-tree-hyrule-beech-v3",
+          "nameKo": "하이랄 평원 너도밤나무 (개체변형 C)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "wf-w03-tree-hyrule-beech",
+          "variantScope": "site",
+          "basePng": "wf03_b06/pieces/wf-w03-tree-hyrule-beech.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of wf-w03-tree-hyrule-beech (Classic 3/4 sunlit meadow beech with 6 sculpted green leaf lobes and smooth pale-wood trunk.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "wf-w03-tree-twin-birch-v2",
+          "nameKo": "쌍둥이 흰자작나무 (개체변형 B)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "wf-w03-tree-twin-birch",
+          "variantScope": "site",
+          "basePng": "wf03_b06/pieces/wf-w03-tree-twin-birch.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of wf-w03-tree-twin-birch (Two leaning 3/4 cream-white birch trunks with dark bark notches and fresh spring-green crown.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "wf-w03-tree-twin-birch-v3",
+          "nameKo": "쌍둥이 흰자작나무 (개체변형 C)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "wf-w03-tree-twin-birch",
+          "variantScope": "site",
+          "basePng": "wf03_b06/pieces/wf-w03-tree-twin-birch.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of wf-w03-tree-twin-birch (Two leaning 3/4 cream-white birch trunks with dark bark notches and fresh spring-green crown.) preserving occupied 16x16 cell mask."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,6218 @@
+{
+ "schema": "oprn-object-gate-owner-waiver/1",
+ "id": "owner-modern-urban-life-2026-12-14",
+ "owner": "구워도 되고 앞으로는 전부 오너 면제다 (2026-11-12 상시 면제 · 남은거 다 해 2026-12-14)",
+ "decidedAt": "2026-12-14",
+ "recordedBy": "Antigravity (owner standing waiver 2026-11-12; 36/36 modern_city urban-life mechanical & VQA PASS + 108 4-frame tailTile PNGs)",
+ "contexts": [
+  "bundle",
+  "shared"
+ ],
+ "items": [
+  {
+   "pixelSha256": "b3eac3f73708db93e6575d171a963b25f7e76297f00a2c06b4eb048fb41201ec",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-ginkgo-golden",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "39e4019e6fc2e6ab",
+     "4dc754a0f4408c78",
+     "683694243f7b8f33",
+     "9b090b0d04980e10",
+     "ea8b518d48fbf774",
+     "fb13d59f6519c9bb"
+    ],
+    "24": [
+     "0511de8bf47c1365",
+     "0d3b7d843ef187c5",
+     "1296bc9bf63429b4",
+     "340e2b116617bce8",
+     "439ed94c13effaa7",
+     "9954d85b16dd0ae0",
+     "9cb61d3f6fd65f58",
+     "b2c8c944bb95ac95",
+     "b92164974098d816",
+     "bf798e29637cb661",
+     "d1a1b621e3915bb3",
+     "d78d671bf518851a"
+    ],
+    "32": [
+     "2ecb5a1a9feaa5c3",
+     "95085c1cad9c7f6e",
+     "c1ce7d93e58f2f6b",
+     "d663c2064a5f1910"
+    ],
+    "48": [
+     "6ed10990a7ffc576",
+     "ac5b987a5f67f4da",
+     "fc09a6329aaa26c1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6cfb818be6b0ce8bba31956a7e7f66b4b6c299b63b7945cd8fd1230b268e13a4",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-sakura-avenue",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0760eb8e244d8c9a",
+     "0b7d45d16871b27c",
+     "169ed4c98681a934",
+     "5287035139df4fcf",
+     "6210d0effa7a9275",
+     "e069e52f2d72d513"
+    ],
+    "24": [
+     "6d815f1de8b71552",
+     "6f180c42a5a49ea1",
+     "750ec302d8816c28",
+     "88baa3161a94e94f",
+     "9753a2e39ece89b6",
+     "a97cd8b3ff533238",
+     "c0c335616720f2c6",
+     "d19f655878db733e",
+     "f566a0d10eec5c73",
+     "fa244e6fa2a1b472",
+     "fc12f1102d4f9f7f",
+     "fdf0325a161f74f5"
+    ],
+    "32": [
+     "1786438613366739",
+     "6176a318f7815360",
+     "6edbcbbcc16a90e2",
+     "86133fb4cd6225e0"
+    ],
+    "48": [
+     "6394999615c0ab32",
+     "89ef30735e48f4d7",
+     "ef1356ba292ec50b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "71f720454133d335662262706610d428b67697d0693079bed414ee8365c424e0",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-zelkova-shade",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "10443fb04f1c8a88",
+     "27983076b2b2a646",
+     "7825846f15050d9f",
+     "9f2a087b6003c60d",
+     "d15eb1de908e0bca",
+     "dc4545e6bb53a89c"
+    ],
+    "24": [
+     "33893cf8bbc0b766",
+     "3b2176b9cf782895",
+     "41b5a7684f3c2065",
+     "44aa36d7a31dcc79",
+     "49a1661a764de567",
+     "9b9bba073506d6a4",
+     "a134e0e9b18cba1c",
+     "b9b5afce0a037e5e",
+     "e3b719a4a07dec46",
+     "ef7dcdbfe4dc6be5",
+     "f35d971b65a1dbd9",
+     "fab634a5cb8623e5"
+    ],
+    "32": [
+     "2b448ec47c970cb9",
+     "4f613134a0c5db0b",
+     "d3a5d4e752599b29",
+     "f1dc3e568a7b7c91"
+    ],
+    "48": [
+     "1daacbe5c21a92bb",
+     "41ec07be11c900d4",
+     "bc2c525cce87ce8a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6f0265dff67a9b3038179879edc24ca58801f37848db829436822c3799cd1aa9",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-planter-azalea-bloom",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "044857b877d7d7ee",
+     "92ae08d8ac488c93",
+     "d447d599c3746eec",
+     "da8f9e825712652c"
+    ],
+    "24": [
+     "049e63668b155cb0",
+     "1ce064e5fdf43571",
+     "341271c295bceda3",
+     "381e2526f012b5c4",
+     "39f8aea85a68ad21",
+     "3eedc6198f339eea",
+     "3fe512f6c9e088ab",
+     "46353147fd6960a6",
+     "5c2d1405ad96a7cf",
+     "5ec9fbaff1486017",
+     "60cf3104c343fa33",
+     "6893e1659a81d8e7",
+     "6c1457bdc35b7648",
+     "6fb7d4028532d770",
+     "7230601bbd81d743",
+     "882983de2c59b0da",
+     "a8dd1ec355b74749",
+     "a97f959601d97066",
+     "c1e28513eedcd3dd",
+     "c418acfacfabea0b",
+     "c5f74ef13f90936d",
+     "cb97b0ee23e9b484",
+     "d7ce460a6aa57039",
+     "ffbce99038192792"
+    ],
+    "32": [
+     "add03efb81660cb9"
+    ],
+    "48": [
+     "0bee8416f8756a11",
+     "3ad751b4fcd4e5d2",
+     "803c8f6918227cf5",
+     "a26d8590852ed7e5",
+     "ac61f05f1d13035c",
+     "b612de7dfa2ed67e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b70b33bf312e41dbee12c19434d46fdba33514d043e95dda7127ddd93d64663d",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-planter-boxwood-hedge",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "2ec71d795caaa749",
+     "4db123208a01fd35"
+    ],
+    "24": [
+     "2d5b80f4339618b2",
+     "39429c2bb85d4271",
+     "4711ba3ec84ad380",
+     "4ee0da032c478daa",
+     "64ef9225052219fb",
+     "7271eb0959bfd40c",
+     "75a39566dc81344b",
+     "89ce4dae91555962",
+     "ac2a5fc2c12840a4",
+     "eac4d9a377a4a522",
+     "efbf8c39f1d5b7b6",
+     "f068e033cb833a51"
+    ],
+    "32": [
+     "4b16f6cc7990edaf",
+     "70fe4c7974072dc8"
+    ],
+    "48": [
+     "24eeac1eb0cba160",
+     "458098759db1dba5",
+     "657f182f240e5bb5",
+     "80166b0881fa6587",
+     "9c1e6b4070ec07ef",
+     "9d1b0412df01e7d6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0d3ecb1c7753387d130e37141cf953bcba4912ff1f84f7777e89b3d200cc40c1",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-water-plaza-fountain",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0105e3986d4eaa13",
+     "2f94ca3c2f5a7c54",
+     "671e9db5adccdb3f",
+     "87479ffdb05741f4",
+     "ad3f8e301c2d1a7a",
+     "c58378cb0bbe3e84"
+    ],
+    "24": [
+     "0a75c738579d77d6",
+     "0db08e688b0eec1c",
+     "221dd798a40e3b8d",
+     "293b3658c0c6c079",
+     "567eea5f9a50b0f4",
+     "631ac70bcccf41f1",
+     "8dc5b0a7bf1c2500",
+     "e443747d4a21c833"
+    ],
+    "32": [
+     "723678383260aaf0",
+     "8a7d4df75f8afaf5",
+     "9c925cbe57260bef",
+     "aac4caf00b5fce2a",
+     "e9b58dabfd3b3b2f",
+     "f99c6502cbd77b61"
+    ],
+    "48": [
+     "04e55bfaf64877db",
+     "0d7df8ac63bb5b49"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5a365ffdc0d536b4e00572c921706656fcee8f504565be8a7fbc600113381582",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-water-park-koi-pond",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0ecf6258236a94aa",
+     "0fad5123a6d0710f",
+     "1f38e63c1914a6d0",
+     "44edbb3bec4f6510",
+     "add75769affa11cf",
+     "f4e3701820752fc7"
+    ],
+    "24": [
+     "1dfd4daf961c1a14",
+     "266fc80ed5ef6c1c",
+     "55f205068d286645",
+     "97469989277dfcd8",
+     "9a7f98f1c3cef837",
+     "9ed1606f7d259459",
+     "c8a03a12481b7211",
+     "f5d6221d86b92289"
+    ],
+    "32": [
+     "041946ddcb4bbbdf",
+     "1b8f96762b3b0de7",
+     "936f429f58e7695b",
+     "b5b30b8f143db6f9",
+     "bd854ed21d12f483",
+     "ca921824d886abc7"
+    ],
+    "48": [
+     "0107079ab2e90388",
+     "6a7bbf9cd711205e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0a265f265fe31e42f95351a8aa95f6e6b1523b8af945136b9e6ea25bb61158ed",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-cafe-parasol",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "721f909902c033d1",
+     "8c703179277822b5",
+     "a209ddf6258e7acf",
+     "df683994c0d614e8"
+    ],
+    "24": [
+     "00b8e6ecbd2a4c0e",
+     "07f960c0978fb862",
+     "0d602ea7a60b2403",
+     "261b3fc30190d0a2",
+     "33e3766ac3f96e0e",
+     "39211e6dc5bd3495",
+     "3c2d294cfdd14fe4",
+     "5d7a9080a26a21aa",
+     "7d7913f8b3e5d387",
+     "811f1ca24fb29ca6",
+     "8ea5eee5dcf41103",
+     "9ad6142f8e97e533",
+     "a2b2c44480aeaaaa",
+     "bec87e0a09ccb234",
+     "c7a722ed69099fb3",
+     "c8a5fc48840ba6d6",
+     "c95fb512f5aa5a61",
+     "ce10bd66938272ec",
+     "d747f635fb90fd02",
+     "d8f36409d29a214e",
+     "da816755a1c1f0cc",
+     "dac6d5ea641cf94e",
+     "e3a5c85dfbbe8394",
+     "f2edd0cc1427e67d"
+    ],
+    "32": [
+     "72340e232716b3ef"
+    ],
+    "48": [
+     "61c820f9bfc4fa62",
+     "6817bc74ea4a7e19",
+     "746f6fb87dd450fd",
+     "813472fa9fbac8e1",
+     "a198061d4301884d",
+     "cd2a3649d383a0d2"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4d2e0f5bbe3247742f8824777c3963d5815f5c64c19e23ed081fc83ab66eb52a",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-led-vending",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "e6e800af29fee60d",
+     "e7d01172c2dad0a7"
+    ],
+    "24": [
+     "1538035c9712cbeb",
+     "305612318f0205a4",
+     "5cc096eb3e03ab69",
+     "7e4797c875c4fa9a",
+     "8156acaa24ca56d1",
+     "8cafc65b87810dd8",
+     "95d0d05b83a5f74b",
+     "b281043554c9c8a6",
+     "d1ec649684a45a28",
+     "d57b1959c2a6418e",
+     "e182c6ed98912b98",
+     "ec03340f9393dc2c"
+    ],
+    "32": [
+     "120e1e5e587fa3b4",
+     "152b5953ba09c310",
+     "e02ddc0043221516"
+    ],
+    "48": [
+     "1463bc3621d56188",
+     "55a62706c590858d",
+     "5d90303f082f4918",
+     "7e3759febd95f187",
+     "ba47ee31e8a422a0",
+     "bb673b4b83258672"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2f22e23d851e4f582af4b2e0cda67d1ff7296359d6e9deff9966a2c99b7f3cd1",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-ac-fan-unit",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "573987021768a13e",
+     "a77efb81d8ed8283"
+    ],
+    "24": [
+     "12ab2298248aba59",
+     "1cfd1b3194cd67de",
+     "387c3f20c6a283cb",
+     "41a214f7daa09310",
+     "6343339a3d5cf600",
+     "a2e1546a9e08d006",
+     "ce611275cd42994f",
+     "ceb9afa4496e12e4",
+     "dbeb4db69337173d",
+     "e778be40a28b33b5",
+     "eefcdb00b8524775",
+     "ef49b5fd87415295"
+    ],
+    "32": [
+     "2763ac095e80f824",
+     "863d89bf724a315e",
+     "acf4df1aaa6f54f7"
+    ],
+    "48": [
+     "21ae820ddd7edcbf",
+     "4ba31b88dc8ea209",
+     "584f8a83657ca7aa",
+     "96f85ad0c04da397",
+     "e59c03153749d389",
+     "f8c0ded94ef486cc"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0c888fa3ec253977e6e4f68f9a4e6c6495913515afe1294d787dfda301b8ac02",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-pojang-lantern",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "80a7ef5af349be6a",
+     "9c5a0580c29785ab",
+     "f3f9223bbd67a5e8",
+     "fd9e1d11d7dd962b"
+    ],
+    "24": [
+     "0bba87e1fcf490ee",
+     "0bd8bd927aa308e6",
+     "0c433f06d9c26e73",
+     "1e81af856aaf5387",
+     "30d6d255255ed900",
+     "3564d44625a7e7fc",
+     "4bd15fb157cce6f3",
+     "50f623c55201bdcd",
+     "676be80ccbebcc19",
+     "6ebb101ae6a14b74",
+     "7d968994233f46ad",
+     "8bbf7ba49161e63b",
+     "8d0870675f8300c4",
+     "9402646bc5756241",
+     "9d100a406c6bc516",
+     "a3dcf7b9f91a4ac1",
+     "b1d4dfadb1dcff96",
+     "b6bcad2e021c670e",
+     "d60f6afea74eb55d",
+     "dbc47c9c54b079c3",
+     "de7f308851e83188",
+     "dfcf4ac7ffd7a7e7",
+     "e2015b1a1e7a337f",
+     "f512b8be2125d62a"
+    ],
+    "32": [
+     "44c712c2d4452479"
+    ],
+    "48": [
+     "392ea7e676d11df0",
+     "44eb48043c6cb6f5",
+     "9979aac1cfcf18f7",
+     "c5c4df2bacc87da7",
+     "dbcc6bf5541c4590",
+     "fad92474c6115083"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ac7a2a1e74abf4e4d9a8ed9c3212546a45ed511dca28272165718688fe5c3e48",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-banner-flag",
+   "width": 16,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1e49922be8ba4a04",
+     "e7ba1588d7fe5896",
+     "f625441efc526183"
+    ],
+    "24": [
+     "081f80e8635c3dc6",
+     "0d03a861ac443944",
+     "65c8e3cbfd76b772",
+     "71695bad93f427e3",
+     "7c59765556333f4b",
+     "a263832ac3b6b600"
+    ],
+    "32": [
+     "0cd21de8c33ef55a",
+     "3084e5f1f988415d",
+     "4f04eb7e6f7e893a",
+     "548ef19f4612fadb",
+     "9c901edb8ed9ad9b",
+     "a6122b7ae9bd3f3f",
+     "c7f98d50c0ae47bf",
+     "ce4c1cd80586dcbc",
+     "dbfd50eab2e1a6a2",
+     "eee8bebce226c73b",
+     "f029de6b01076ea3",
+     "ffbbcdd5f601d64a"
+    ],
+    "48": [
+     "48ed8215fe5c3579",
+     "70455fa0bb76928d",
+     "f2e76de0aa67a8fd"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "19cb6a253def39aefa6057d20f63bec0401eb81989b4a6a4db74b6deabd4dc43",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-steam-grate",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "6d45f49e5a8c873b",
+     "8f178e3f6080df65"
+    ],
+    "24": [
+     "0c28d68d5687d867",
+     "12f7aee9f4b743d0",
+     "25c32d197c3d50a5",
+     "3dd4e5e07ee4b803",
+     "6b2cbe9247caf9d5",
+     "8ea2bfe8812e6301",
+     "c5bd3edd0538811f",
+     "cf3a23c0beeff792",
+     "dcab6f0ca0107ecc",
+     "e62dc944a797e77a",
+     "eac24265570b1129",
+     "fc4add679d4d7da9"
+    ],
+    "32": [
+     "5dbe50ba45b83595",
+     "afadab5865e00c4a"
+    ],
+    "48": [
+     "0ba15936b855a300",
+     "615c70e8e21849df",
+     "8ddb675781999bae",
+     "c9a00bab5341257b",
+     "d42eac9ba485e047",
+     "dd7f864b0d81d91f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f9983c33a072b5e080100b16720fd9c20c59af33465660cdacb9b53b1e524c85",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-bus-stop-led",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "003f03b96c985598",
+     "378c3e3b6e19de42"
+    ],
+    "24": [
+     "16b5a9f0069dcb94",
+     "23189b1071136081",
+     "54f2e638e39b8c0d",
+     "67d40ed6820361f8",
+     "6c39c77a8c54ba34",
+     "6f9772454e5ca82c",
+     "8fcd394e3ca2d840",
+     "bbcad838d5632554",
+     "d2ca345ceaca44a3",
+     "d6693fcd8d3c2b15",
+     "ecb23c15fa5d9df6",
+     "f9a1f0a1a30115a0"
+    ],
+    "32": [
+     "401292c8c080385b",
+     "74970be3d11fe0d0",
+     "e0a75ce3a507fd0b"
+    ],
+    "48": [
+     "2676a547a06c4ec8",
+     "3c55c30e3399afa7",
+     "4075992a58eabcae",
+     "4139b40895c2bb15",
+     "4b376b8d4983f95e",
+     "c44f4e935b584833"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "06cc3110c482d9ae9660fccd164b6d63da7d81c44714bd4d36d1e408c89b0892",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-crosswalk-signal",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "054135feb0953a3a",
+     "f8b057bda1939ed6"
+    ],
+    "24": [
+     "1074d43f7c682013",
+     "1a607d8608cd6d21",
+     "1cefc747c17a997e",
+     "295e8e75f1f8bf8a",
+     "333448edb33211b3",
+     "6f519969f4888038",
+     "b1192bff7910bd8f",
+     "b654de64c290fcb7",
+     "bdf6a78d34fcfca0",
+     "da6bb6acbbfeb53b",
+     "f9d476f86d6d3420",
+     "fc2f89ec0e484922"
+    ],
+    "32": [
+     "3cf7e801e74be52c",
+     "b99a624358e4bfb5",
+     "edd3c3dc985f54f2"
+    ],
+    "48": [
+     "1f04db0eb6a813d2",
+     "740104a4f7251b5f",
+     "8de66d63b6454fc6",
+     "a2124bdbc0a305f7",
+     "b1228cad5b57a72f",
+     "e2898c366fefba9d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5daabb8d7c4cd928da3bbcbb4a50b83c43f907f39f346db112708d8943819f70",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-park-drinking-fountain",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "8f7c3884ebeb2720",
+     "90190000811f1472"
+    ],
+    "24": [
+     "2edb547b1689e602",
+     "384dd02b8899795d",
+     "5a6fd4fa9e951258",
+     "7366f32b2f8de3bd",
+     "8c51d7ff05235bea",
+     "9bc5aa2d4d4f7414",
+     "a29501458b778a48",
+     "adcc78bbca1fb419",
+     "be68f72678ebac2c",
+     "cf62aea180080928",
+     "d384ec5d12c370d0",
+     "f79bbfca691bb59a"
+    ],
+    "32": [
+     "952bf8a0e827c8c7",
+     "ac46b5b6baa4ca20",
+     "b76db6c0785f3de7"
+    ],
+    "48": [
+     "1dcd57cbf888364b",
+     "24d5d17a48b5e714",
+     "32c0d8e41e84ee4e",
+     "621d5b591a1bb853",
+     "9543e067099d048d",
+     "f653f1f19369396e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f6f5380c513c5df329384d67a40ff18eb0bb6af68b85b34160c6adf49029f8b9",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-park-pigeon-bench",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "cf15872fdca31eb4",
+     "fb45c51522e3a610"
+    ],
+    "24": [
+     "0e95dda7dd6be43b",
+     "2fc9e1e2fd715672",
+     "338243b7aa6cf3d3",
+     "3921cba835861590",
+     "39b6a2beb711e3f5",
+     "4b0aa47d241fbfcb",
+     "53475781240985f2",
+     "76e454d8c37a15c7",
+     "9bdbc5a05fd531b1",
+     "b006a271216f4e6d",
+     "ccf16005207934ac",
+     "d0428a86e08866b9"
+    ],
+    "32": [
+     "a32e2c59fbeda1d0",
+     "b26b4a042f8cf4b5"
+    ],
+    "48": [
+     "59862cac4ed17231",
+     "59e13a203796e1d5",
+     "aa1c0a7de32a7c84",
+     "cf57b54960660d2f",
+     "e3a0bb3371b970a1",
+     "fa9a8cf5ff7c58eb"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9a8bff2520fa1d5f7f562b8a6fe880250422973564112c6c1069a8bfcd9a29ff",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-decal-ginkgo-carpet",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3296993c9da533fe",
+     "661d92163fbc9c33",
+     "6ead3706944a92ea",
+     "ac09e9cb1b835217"
+    ],
+    "24": [
+     "0d8e64c4129fb515",
+     "133eec1cc55d6f7c",
+     "1987d6fac871ebf2",
+     "285277a93f6554f4",
+     "3353c17599018ff0",
+     "3ec39191dc3f6220",
+     "5f96dd93fd63d9ed",
+     "63b99aa79ffdae31",
+     "66dd6af4d7f36e76",
+     "6f599f0380ced7d5",
+     "85ca44c5c2777eeb",
+     "91d7c45781e6a6f6",
+     "96db88d0cb1c38f5",
+     "ad8c5ecfb91da1b9",
+     "af12a19225bf073c",
+     "af96c8c8413c5981",
+     "b52391b9ac844f83",
+     "b6f22bb8587d52e2",
+     "dabce7b61f686d3b",
+     "dff903e409e20ecd",
+     "e7a6a9d55ec5e67f",
+     "ee1a7102c631215c",
+     "ef8ad8493fb34bf4",
+     "f9bd3b1333ece466"
+    ],
+    "32": [
+     "770c2bb2a7839fa1"
+    ],
+    "48": [
+     "13e7131800dc731c",
+     "2621d2309ef7888b",
+     "7b8f4a2f59207df2",
+     "916483add1367d81",
+     "b7b5158f87196547",
+     "c3f3735454ccabf7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "66100483db6d431ea85e56ff62e2a368922b71a0761b624db0a1f6c2087a3e63",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-decal-sakura-puddle",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "257109b19380d983",
+     "59b066fa95bc5d66",
+     "90019c5bf4140907",
+     "c3b513b9afc85dc8"
+    ],
+    "24": [
+     "1517fcdc76e9adb9",
+     "16748f180624d307",
+     "26baa21d51e4d2bd",
+     "29060a566bbe3365",
+     "33c4125939b77067",
+     "47d4f01443eea9b9",
+     "5292697634fe0dd9",
+     "735746f5ff1c1938",
+     "8050960c215c2e37",
+     "838a717ca58e0f3a",
+     "95af2a745854d23a",
+     "98b37098cd76b2ec",
+     "a184d583f3fa9eb3",
+     "a235624da4d39115",
+     "a8dc1ecc51e393ee",
+     "b724cb98e08920d7",
+     "bf2270f1d358435b",
+     "c72d7c298b2295ae",
+     "e51154f1ee0b71a8",
+     "e686db6d1d1cd1f6",
+     "e6adc5c102c4d841",
+     "e903cc2f6d05fbd8",
+     "effde5f9552d61bf",
+     "f6bdc052a2212059"
+    ],
+    "32": [
+     "0665634e7c91b464"
+    ],
+    "48": [
+     "13be179228564cf4",
+     "2101bea8405d686e",
+     "4e83f608a2bd74f9",
+     "6ed25dd4c41af426",
+     "8436c418fce35339",
+     "a8749f08d2afc2a7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2b872e369e5d80078ce9fcda19eb0186252b0c8828e96c4d04c582cddf6c2104",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-decal-clover-lawn",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "273e60beac2557b6",
+     "c1cc3ccfcc9ef36e"
+    ],
+    "24": [
+     "3846323c3026fe9c",
+     "5424d3d2d34351d0",
+     "5d9dae56a3217068",
+     "60b05c0ceca6bf77",
+     "6b3c4ec555f04807",
+     "72c871107ce1ed64",
+     "7bb735523576ebb3",
+     "999d1b924290abf2",
+     "9a7971f5ecb1b395",
+     "ae61c847855bfd82",
+     "ceee12e05ad40d53",
+     "d3151b5e28467c8f"
+    ],
+    "32": [
+     "355fe02d2d1fa48f",
+     "d1499c468cc7578f"
+    ],
+    "48": [
+     "31d1ebc13ae62103",
+     "90ebf60d70b01099",
+     "91e1575c0a80063e",
+     "c90f6dbfeb47bdd2",
+     "d224427ab685b2e1",
+     "e935c9c0e7ece856"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "66695f606e47ba4eebef05daf61072011fe486d204a5585abbab701fb59e6176",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-ginkgo-golden-v2",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "9fcad3e72fe2549c",
+     "a42b80b32cfbbbc1",
+     "b1bfbcfed97f68ca",
+     "b9c144ec9f1c0818",
+     "c01e9ea05d5793db",
+     "e8ba5d38b68bc862"
+    ],
+    "24": [
+     "160d8bd3c19e6acf",
+     "63823e50756e2c14",
+     "7d92535a00be8747",
+     "89eba414e083dfb8",
+     "9154d63e2ac77d57",
+     "99b72d37484af661",
+     "ae7b25847caac83a",
+     "b5b695ba87e904f9",
+     "b9a64fd0ac93f6db",
+     "e0930e14ab087954",
+     "f7af3d4b77b26cd3",
+     "fb8d861e332ee005"
+    ],
+    "32": [
+     "2d23d68f8b613787",
+     "481415725d5f68b5",
+     "849daf842ad92c83",
+     "cfaf857b38c86bf1"
+    ],
+    "48": [
+     "59dd5258f4a2fe99",
+     "79e98948f8dc2f8f",
+     "a31bb0fc18777368"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f47c25e749b6e76950c96455fbfb4c3622e390253b681090ab0f3918abc94dc7",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-ginkgo-golden-v3",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "14de2e6303a56505",
+     "30e821e0daaf067a",
+     "4493f30d14447a74",
+     "7d24d9f557198444",
+     "901383e2525c086e",
+     "e1d5e29c8123804b"
+    ],
+    "24": [
+     "0a641ab87d578004",
+     "0d1bac406c341cc5",
+     "23d3531bfd9955e8",
+     "299bad908f7f4887",
+     "3da59fadbdeb9430",
+     "5c1044e2a25d39bc",
+     "781af68774381c72",
+     "831c0360a9c9361b",
+     "afea54ff7c8eff5f",
+     "bf27e3d273721e66",
+     "d0ce37712e22aaba",
+     "fe59900637488600"
+    ],
+    "32": [
+     "4413de4e931c0ae4",
+     "51ee167fff0b8351",
+     "f475f59adf225d91",
+     "fcca6a3c2e92a39a"
+    ],
+    "48": [
+     "53cd1065f438413d",
+     "b0ba6912a9bc62fa",
+     "ec3da220975a4bdb"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "aa2250bac6b4e5e782feeb2ad785f5f84701038d93c81e4ed339b3abf4d82ee8",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-sakura-avenue-v2",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "01dae2f4e3578a06",
+     "2cce0f8a7eaf9298",
+     "61c52248bb48d3bf",
+     "710599f5c894cf8c",
+     "91cb1dba04609821",
+     "f772f2a8edc8060b"
+    ],
+    "24": [
+     "19bbb6175b59c7f8",
+     "1ef3f695ce6b73a0",
+     "398aee966ba00212",
+     "49f2a02299b18e6f",
+     "643260c3bfdb0607",
+     "64586047a309a983",
+     "8a7280b85ac1dd33",
+     "94d599971eb6baa0",
+     "9a9bea8ec8ac58bd",
+     "d62488a22dd9d4fb",
+     "d8384dbd6751407d",
+     "ffb2dbd76fd86925"
+    ],
+    "32": [
+     "3ec9693c895eac89",
+     "5289648dc93f340e",
+     "9f056aef0ba8a6a5",
+     "b3f8fbdde4afb341"
+    ],
+    "48": [
+     "00179a70b9ea6242",
+     "1ad8e1f50b7125ee",
+     "ffb9bb2c4feccbd2"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "dc78abcbb98f0f5439473ff0f933250653f106e13f44e990aecbd2058da9ac13",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-sakura-avenue-v3",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1b644167d0462b72",
+     "5c0a5e5a493feb27",
+     "5dfa4e8bfb638414",
+     "7af15907d6af763d",
+     "8ccbedd4656bac69",
+     "f7279d6ae651fc8d"
+    ],
+    "24": [
+     "3d03e1411270419b",
+     "3eab69fd3760fbee",
+     "428ccd11c2174893",
+     "51f393dcf31cec7e",
+     "78b8b2764557fe31",
+     "8092a7aeafb6d6d4",
+     "8fa7d5506acdd2cc",
+     "c4ecf9c574fcf086",
+     "ccccf0f177b02a18",
+     "f0836e068eace417",
+     "f65ee197c49beea9",
+     "f78a9336a4eafdab"
+    ],
+    "32": [
+     "5d472e25077df631",
+     "7f028b70425fd3fd",
+     "81a2df3e1fa012f6",
+     "f1ec3c0f6a2c9b98"
+    ],
+    "48": [
+     "2f669381d1ed5b8f",
+     "39d2c772352edf00",
+     "58d7087e596ad2ff"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5f8aab6ad9aad8d37e2c416ee3186418c1c000cb8c40908bc2a0a9ef32278c90",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-zelkova-shade-v2",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "08e01d5c7260e485",
+     "246f07f526ba32f2",
+     "2fbb270ba557a2e4",
+     "6ee073a76c4d294c",
+     "a0236abf0ccf5c16",
+     "a388be424a526b34"
+    ],
+    "24": [
+     "012ea2ba1df83f69",
+     "0f9539eaf9e1a9aa",
+     "1918850a14b6713d",
+     "20aff0e8157b8f05",
+     "6eec99f47879985d",
+     "804c94352d815756",
+     "88378c6e5df58ef8",
+     "9480361430a0646c",
+     "a557307923ae3d40",
+     "a5d8b8376e88b890",
+     "b29ba62414bd7b34",
+     "b4987cb0f2c301be"
+    ],
+    "32": [
+     "02607422f78319c6",
+     "3db8ff412d14d0e0",
+     "66e07025dc132960",
+     "7ef4ea19ad61dba2"
+    ],
+    "48": [
+     "503343e1050501fd",
+     "69ebee78e96b08a7",
+     "be97500135c7b1cb"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9f711f050e68c026b96189bc239b74efd755ba8d13278f0ef037332d5f0ce19c",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-zelkova-shade-v3",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "277d4296ad0f8b20",
+     "401efb762e257f14",
+     "a9839ccf5082dc50",
+     "b0b69e4e5719571e",
+     "d9ad5cca7ade9ef3",
+     "e43b3e808283aa35"
+    ],
+    "24": [
+     "18e43caa39e5ee00",
+     "207da3f62e3a6058",
+     "3b53e51879f11339",
+     "53b5f85a4ebbf831",
+     "8675ebbfcd9e3b77",
+     "a9518751d2c18b02",
+     "b09b5b52d457f738",
+     "b2a6ec874baf8187",
+     "c29c6e42f502b0cf",
+     "d3736cf4ab164c3c",
+     "de866db7ffbf80de",
+     "f1ec50686c00e279"
+    ],
+    "32": [
+     "248d66f446ce365a",
+     "262fe3356cdf5924",
+     "7bc351c9575d80b1",
+     "ad178ee92190e80c"
+    ],
+    "48": [
+     "27d3479db462af8e",
+     "4c8ab63d1533fa23",
+     "f0d3572e71026465"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a2e420db40cef1a9e7cb8cfd7ce9a0beff3e65218db597d3710658cd2bfa1dbc",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-planter-azalea-bloom-v2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3615a5cda581af4d",
+     "3e0b1e06d1b375cd",
+     "8c64e962dce09fdb",
+     "eb2c0c733dcec8a2"
+    ],
+    "24": [
+     "12302604ca192c5e",
+     "2cad2f36bf82e883",
+     "34b3e3619b349093",
+     "381e2526f012b5c4",
+     "461c98688b763744",
+     "56ecdb683a6d7e79",
+     "58ec8929ed6bb2d6",
+     "5f273af87de48eb4",
+     "7ff06a44e8b56597",
+     "80fd69a4d918d540",
+     "8e0941f32699f482",
+     "93b0ae21591c2d50",
+     "995c0fd5d15db7a6",
+     "9ea120e1f096f01f",
+     "a8583ea0feb40ec7",
+     "aa2bcbf90883d8f8",
+     "ad9b7b11486c7678",
+     "b2f756f5d3d35db7",
+     "be02690ab9844fd8",
+     "c418acfacfabea0b",
+     "c9fa5eca9dec4a2b",
+     "dfb09acc397c4316",
+     "e1cc8914ac1e010b",
+     "eb8ceca1cfa0c5a9"
+    ],
+    "32": [
+     "4d771747b2bbf2f4"
+    ],
+    "48": [
+     "15a1cbcfbcb7b94a",
+     "311c44128e6e6ad7",
+     "50bbb1b218c39b94",
+     "9436bfabbefb1450",
+     "a626af740962bd9c",
+     "bcb628414d1b0d45"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6be71d79d116ae0ecc3b30662e5bcf484566ab3d578b9a7388e2d84f107465eb",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-planter-azalea-bloom-v3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "a13828481e453531",
+     "b8e9576a012a7362",
+     "bb55c1ec90808a29",
+     "ea473719f27e85ea"
+    ],
+    "24": [
+     "20ab56ff64c91e66",
+     "2bc6ca154b882e22",
+     "2cc23caa36e19e37",
+     "35972cc39e081dd9",
+     "399410099582c180",
+     "47ff250db07517ae",
+     "56cd7c437270f98f",
+     "5c630261326a2dd7",
+     "7c1b374d731ed6bf",
+     "7fddd513f445e086",
+     "85e2abaeeb658789",
+     "8c96cd80742e497d",
+     "8fad5fa05e0332f2",
+     "91f0be4a37e04567",
+     "991841704fea3729",
+     "b7e18443479a2b6c",
+     "bcfe73f5a086e3dc",
+     "bd25834cbc9d28e8",
+     "c3612fc440c21da4",
+     "d0488c8280e0a722",
+     "d4d9191ca31c9294",
+     "d9596ecb4a6b176b",
+     "eddaf7d7fa0e2aee",
+     "f4434f0c9323fc9e"
+    ],
+    "32": [
+     "beb789f88bf68907"
+    ],
+    "48": [
+     "1b00638c6c197eeb",
+     "691da8a0b3a11836",
+     "a5d616610f5dc7bd",
+     "d5e1333bff0a184b",
+     "dd317614abd14206",
+     "e5f04242aaaf9744"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a86f5546a81f5145b34a28375a2974563def2ead1222ba031ad114560830f2fa",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-planter-boxwood-hedge-v2",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "867478a4e6495728",
+     "fc61a9cad1c22e2f"
+    ],
+    "24": [
+     "15a3f3696790f7ae",
+     "1c905ac6b6f2dc06",
+     "25eb607bf0193f1b",
+     "6e48cc0161f37532",
+     "74146991dfadd512",
+     "abb2b441ce437ec7",
+     "b8c81b215215dffc",
+     "c328e8e5ded38157",
+     "de4d6c8b2ce47ce5",
+     "e9104c4edadedca7",
+     "e9ba9e63066dcea1",
+     "f15c384bb7d29b34"
+    ],
+    "32": [
+     "677be46344fc6044",
+     "e988ddbf69a5cb5f"
+    ],
+    "48": [
+     "32d9c22553d2afc3",
+     "3c38c829f9af8ffa",
+     "43caebf7b1a14429",
+     "882251c037636a8e",
+     "9241dd489472614c",
+     "e8f70106fa5f110b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e0c094c1296ebdc72c23523c2d50040803968dada93de90f29b5ca4192bc78d1",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-planter-boxwood-hedge-v3",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "9390f0a55ade3673",
+     "f088528ffb427042"
+    ],
+    "24": [
+     "0409af9f248a21a9",
+     "0a72eada0be45f10",
+     "10d914e5f7a18b9c",
+     "12acd03cbe8dd5c3",
+     "2a25240fbd4f94ef",
+     "2c39c11e5721ae3d",
+     "82b5339c2ab55d4a",
+     "ba2864a3efa9269e",
+     "dd70da1ffc69f7a7",
+     "e9c8aac03d83a344",
+     "ee45b92a9e469f22",
+     "f3cc2b28fb8d396e"
+    ],
+    "32": [
+     "08236ac108465b8a",
+     "e908ab04a7504c94"
+    ],
+    "48": [
+     "0ee895793152cf63",
+     "0fdfc5e13a796c51",
+     "56c017d4d7b7e2a1",
+     "932f0e2871c99a24",
+     "b22c1efec919843f",
+     "cadab27e064f2293"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2285c22bcda573ef8759dfee5641b6377d6e4bf77ee7d624f2f6e3f55949f70a",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-cafe-parasol-v2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3b6e7bb4cbfa6022",
+     "721f909902c033d1",
+     "a209ddf6258e7acf",
+     "ed5fb8c507c8c45e"
+    ],
+    "24": [
+     "047573ece1ed99bf",
+     "0d602ea7a60b2403",
+     "2d2074b5e1161bde",
+     "33e3766ac3f96e0e",
+     "3c2d294cfdd14fe4",
+     "430fc3de8a380b11",
+     "5c2167e7660df9fe",
+     "5d243aa4e769c315",
+     "63076359916fe40d",
+     "678b513f318a7ec0",
+     "7d7913f8b3e5d387",
+     "7eac0cac22ed3f0d",
+     "9ad6142f8e97e533",
+     "a2b2c44480aeaaaa",
+     "a525bea47b57b674",
+     "a620b241c1b3b49c",
+     "bc7d8464d74e8f78",
+     "c0106ce885ef28bf",
+     "c4b89fc72014cfea",
+     "c77825a2e5e5e4f1",
+     "d55c735f8cba500e",
+     "da75bb5f5bb492aa",
+     "da816755a1c1f0cc",
+     "e3f9c2f9d60ec759"
+    ],
+    "32": [
+     "05e60638c0449fb4"
+    ],
+    "48": [
+     "02285ae4c2ba8a0b",
+     "3caacc6415927a2c",
+     "3e66cbccf34d0fc9",
+     "4c5a1800f3ca48c7",
+     "c7ea7cf0f2a981ea",
+     "fdfc44967e45433c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c69cf9294f1e9aa1ab1d3c13adfab3f3b3c69465fcbd241a34c034bc40ea70c1",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-cafe-parasol-v3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3b3f8313adfde291",
+     "424103c4f056dfc0",
+     "79ef96a2100671d6",
+     "e29c4b27c8cfaaa1"
+    ],
+    "24": [
+     "01411ff7c6c90f84",
+     "05ae272603805ce5",
+     "07649cdc2d221eff",
+     "286a01d4de007315",
+     "32fbd0afb9d3552a",
+     "33e3766ac3f96e0e",
+     "34959582a028e978",
+     "352abf6c5bcdca51",
+     "3c2d294cfdd14fe4",
+     "44cc8c40229f5393",
+     "4e12e4d7b204e3ac",
+     "52a8f5f2bd477723",
+     "54c6e94f6feffffd",
+     "7d7913f8b3e5d387",
+     "83701a2501ad1e51",
+     "9ad6142f8e97e533",
+     "a2578418cf1271a7",
+     "a2b2c44480aeaaaa",
+     "b34f9ad881d158f6",
+     "bf2f3cc70297574a",
+     "cb3860a5ada9ee2b",
+     "da816755a1c1f0cc",
+     "ee0edab7917b50b7",
+     "ef43e83bb7b46248"
+    ],
+    "32": [
+     "dc1e81eadc8ea766"
+    ],
+    "48": [
+     "1c0d9ae2d3f6c8cf",
+     "5694a6d65ec9539c",
+     "7e06f2fc782972c4",
+     "a5b41d4735fe3f0e",
+     "a964b37870186559",
+     "bc93a63276b460ef"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b192d6912e537f2c6a3f62d28c06073a0af6de06d054c84abcf401b5463d68d2",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-led-vending-v2",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "31e6d908f5f25984",
+     "edf6df17af397216"
+    ],
+    "24": [
+     "1287f34d23512d8c",
+     "18c7d7cbaecf57f4",
+     "3574fe6ca7c56c9f",
+     "3852a0433a9561cf",
+     "43b9ee56486331ac",
+     "6e1f63b249aa45a9",
+     "93888e94e79dcb5f",
+     "aa440e36c0497da6",
+     "b4f3c4c55f9f443c",
+     "bde157d77933b9e9",
+     "f1f5b4d3fd9d8236",
+     "fa8cb285c2814e40"
+    ],
+    "32": [
+     "10cfaedb164655c6",
+     "29a01e7ace457f47",
+     "7248534029e73704"
+    ],
+    "48": [
+     "164fd08150f6e83c",
+     "243256d4643345a3",
+     "634c71c718319fc3",
+     "7defdc4fe60456c9",
+     "def49401191840be",
+     "e62ee07a207ae7f9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7229e32611dadd572542b03073b79abcbc6c26ef4c60d2f350023e6be2e4fc57",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-led-vending-v3",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "094af85c18b13db9",
+     "e1ca4b573da6df04"
+    ],
+    "24": [
+     "0ee00da08ddb4d72",
+     "1b614390bbb2a822",
+     "2c29bc898707aa17",
+     "5ef0360081a23e2f",
+     "81e19eb322495733",
+     "902b643bdea9bd3a",
+     "a7aa97c0be44a5d7",
+     "bc3645fc134c37e1",
+     "db41ebc910293332",
+     "e6d55bc9ebf0a44a",
+     "eb9701457e99aa7e",
+     "f49ec4773edb29b9"
+    ],
+    "32": [
+     "4219e2c6b3425a8d",
+     "ae9802b8f3346ab2",
+     "bd47f76145e8964c"
+    ],
+    "48": [
+     "10992b0962374145",
+     "14286119d09c5f04",
+     "250b0454daec74a5",
+     "5637a20310c93323",
+     "983d3fffeb261275",
+     "d2671e9a6be8d9a9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "fbb50f7d0ff9dd9fdf1fcf552a72841020b52872403eb3c9b45702ad26b89363",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-banner-flag-v2",
+   "width": 16,
+   "height": 48,
+   "cells": {
+    "16": [
+     "36cf751ecd357870",
+     "64dff41d67ca94d3",
+     "ae738dd021682ed5"
+    ],
+    "24": [
+     "25f6575554f714a4",
+     "3c999e2fbcb99891",
+     "5df9cc6826cb6f9a",
+     "c1dfb2b6a7037d08",
+     "cc1c98b9c6c0e2ad",
+     "e1a93f83f411a943"
+    ],
+    "32": [
+     "063d3f0d5dd02809",
+     "270ef1db3ba3c558",
+     "359dfb3e6c8d09e5",
+     "36e25148aa515c5b",
+     "4f0a53584cc71f49",
+     "6afe792c2128620b",
+     "89484e848cf86a34",
+     "aa81bb45b36de8e7",
+     "ae500a032ee73e4a",
+     "af1333e63fa733ea",
+     "db0291dde9bda085",
+     "dee0de061b58c5dc"
+    ],
+    "48": [
+     "165720e8b5896a0f",
+     "5a4007a216d31074",
+     "9453126e97d9109c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "50a93beb4e5d3c6d703615eab119df771b75c78fa7bca2bf4ae56b1d589c0934",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-banner-flag-v3",
+   "width": 16,
+   "height": 48,
+   "cells": {
+    "16": [
+     "2cee86a7294f0c60",
+     "5860bef86112ae6d",
+     "b40064b198fc1f49"
+    ],
+    "24": [
+     "0c5a575fe180b308",
+     "2cc2809153b9a02c",
+     "379c8e4f7fae1b85",
+     "39eace21b2653fd7",
+     "7a0e6d202ef0c29b",
+     "f97b40ac309e3fe3"
+    ],
+    "32": [
+     "031e7bbf507a2682",
+     "0ae373c9b22b0f36",
+     "11b17b0d81587cd9",
+     "45d75d240cc4163a",
+     "4acf4b7b8319a8be",
+     "4b89fcf32a013d96",
+     "74d7ef6c194a3e4a",
+     "8a6f8775b8a0d674",
+     "9c2704b324259d84",
+     "a80d12ee5fb43772",
+     "f2df03f02e34414a",
+     "fb872e77e7bb9cdf"
+    ],
+    "48": [
+     "8a7ddd2fd0b85140",
+     "c013335b7086f396",
+     "e64ebb2b49bc9cfa"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "86011281aac1b9d749a8a037730c4e316f96ff3faee2f30f9295ea625997813c",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-decal-clover-lawn#f1",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "3257f6a0173c47bb",
+     "c1cc3ccfcc9ef36e"
+    ],
+    "24": [
+     "1cf4ae6e84084984",
+     "3846323c3026fe9c",
+     "444dfad1136b236f",
+     "5d9dae56a3217068",
+     "62904285eb5d6498",
+     "6af84e05ffde5a5c",
+     "6b3c4ec555f04807",
+     "8de7d8da435eece1",
+     "98a24827f23c0eb7",
+     "ceee12e05ad40d53",
+     "f8d3a21c3ee6f35c",
+     "fa2a71d3a59e5ec3"
+    ],
+    "32": [
+     "009c10423ae16138",
+     "a507f7f55c44d6d8"
+    ],
+    "48": [
+     "21b782f146fe5379",
+     "59a8a061cb15eb68",
+     "9557ad80d8d01f7f",
+     "d06c1afa24deaaa5",
+     "ea3cff250691d866",
+     "ee9d6e6cae1e5c40"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "eb702338ea0852893d28a0ecf01bd8ab9a9bff0acf95c9e1c95a7bd89f0b5919",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-decal-clover-lawn#f2",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "ab2ac1ffb8c7ae47",
+     "c1cc3ccfcc9ef36e"
+    ],
+    "24": [
+     "3846323c3026fe9c",
+     "5d09793a9f181ab2",
+     "5d9dae56a3217068",
+     "666e36b335e46edc",
+     "6b3c4ec555f04807",
+     "818b48a4f6901f19",
+     "8de7d8da435eece1",
+     "98a24827f23c0eb7",
+     "adde34281ba49fe6",
+     "c426dc04207a0705",
+     "ca70198f2f546bd1",
+     "ceee12e05ad40d53"
+    ],
+    "32": [
+     "0a8e4827058f2c8e",
+     "d22c08addec76cfd"
+    ],
+    "48": [
+     "23de442b6b4fa38d",
+     "25547dcf5dce2b7b",
+     "3af1db1358f276de",
+     "4fb245f808a68351",
+     "c39ff1cfcd0fd8e9",
+     "f7f439e9b0c2ce06"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c7bd8197c4c8c90c80a74dcb21c88edba0de0521427f942ea510453e01f8b779",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-decal-ginkgo-carpet#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3296993c9da533fe",
+     "6ead3706944a92ea",
+     "a3cba1f4eb95fb53",
+     "fce04f5fa9e1638f"
+    ],
+    "24": [
+     "0d8e64c4129fb515",
+     "0ee5a8583d3e733e",
+     "133eec1cc55d6f7c",
+     "285277a93f6554f4",
+     "325e5d580a806754",
+     "3353c17599018ff0",
+     "3ec39191dc3f6220",
+     "5c48bcde342f814c",
+     "5f96dd93fd63d9ed",
+     "63b99aa79ffdae31",
+     "66dd6af4d7f36e76",
+     "6f599f0380ced7d5",
+     "72f5a5024b996684",
+     "85ca44c5c2777eeb",
+     "91d7c45781e6a6f6",
+     "ad8c5ecfb91da1b9",
+     "af3611591551911b",
+     "dfcee505575c05d8",
+     "dff903e409e20ecd",
+     "e7a6a9d55ec5e67f",
+     "e89a934a76e12426",
+     "ec5b06c063de4b3a",
+     "ee1a7102c631215c",
+     "ef8ad8493fb34bf4"
+    ],
+    "32": [
+     "e9c69a4c891a3140"
+    ],
+    "48": [
+     "385da0e1008ee9e3",
+     "3be2006e75bc7da4",
+     "592e2f48766fa783",
+     "7679faa3c74c56c1",
+     "c8b7f23f9f13b569",
+     "fd8282cf7ed6b8d9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b557f1137fcc7ae29abb6f28d71d08761bd02d4a1c07ee23ea410cdcf61c8ca8",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-decal-ginkgo-carpet#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0af5fe5df72e3699",
+     "3296993c9da533fe",
+     "6ead3706944a92ea",
+     "f6d7760460e363f2"
+    ],
+    "24": [
+     "0d8e64c4129fb515",
+     "133eec1cc55d6f7c",
+     "213af1add4eaad91",
+     "285277a93f6554f4",
+     "3353c17599018ff0",
+     "3ec39191dc3f6220",
+     "5f3b498376bc5eb2",
+     "5f96dd93fd63d9ed",
+     "63b99aa79ffdae31",
+     "66dd6af4d7f36e76",
+     "6f599f0380ced7d5",
+     "85ca44c5c2777eeb",
+     "91d7c45781e6a6f6",
+     "96525df0daaa8fb4",
+     "975ff3130943221e",
+     "ad8c5ecfb91da1b9",
+     "b357f4a9671fd6c5",
+     "ce21893e558b6316",
+     "d1d8a9fc3196f861",
+     "dff903e409e20ecd",
+     "e7a6a9d55ec5e67f",
+     "ee1a7102c631215c",
+     "ef8ad8493fb34bf4",
+     "fabc870b71b15bfc"
+    ],
+    "32": [
+     "686a924baaa4d657"
+    ],
+    "48": [
+     "38e5f6684ac0805b",
+     "52adb377bd91e48f",
+     "778405f02559d004",
+     "84a4008c59a55571",
+     "913c3286ddf427ac",
+     "b51c4b347fb85721"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b13c30e2856de31ecf8b76d9cf430ec426a0abfdb083c39d229b2db850914dd5",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-decal-ginkgo-carpet#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3296993c9da533fe",
+     "6ead3706944a92ea",
+     "aeed407ed02ea558",
+     "bb0c7cd2fb901664"
+    ],
+    "24": [
+     "0d8e64c4129fb515",
+     "133eec1cc55d6f7c",
+     "285277a93f6554f4",
+     "2c83b94107387eea",
+     "3353c17599018ff0",
+     "3ec39191dc3f6220",
+     "51fdab7271671f50",
+     "5f96dd93fd63d9ed",
+     "63b99aa79ffdae31",
+     "66dd6af4d7f36e76",
+     "6f599f0380ced7d5",
+     "6f8a816febb19084",
+     "7eed62a629e2e431",
+     "85ca44c5c2777eeb",
+     "91d7c45781e6a6f6",
+     "aa2acec5b701c4e6",
+     "ad8c5ecfb91da1b9",
+     "b71bfd861de41ca1",
+     "c9e488604a3a3897",
+     "dff903e409e20ecd",
+     "e7a6a9d55ec5e67f",
+     "ee1a7102c631215c",
+     "ef8ad8493fb34bf4",
+     "ef976ca3fc4e2527"
+    ],
+    "32": [
+     "b0c7609ee68b16ff"
+    ],
+    "48": [
+     "06a23aef6511686b",
+     "301efe5744c30e03",
+     "31cee5276e38f811",
+     "86e81bfb28e38d76",
+     "f88fde660f9124a3",
+     "fc4c1164c3c62e08"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ad33f8dd9d079b7c9c3b8c7283fe2aa9798192029224a085768551ee183a0c63",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-decal-sakura-puddle#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0570d8355003e0aa",
+     "1f2799900521b8e5",
+     "2555697d2d47bf53",
+     "775079f6788207d6"
+    ],
+    "24": [
+     "12944ea29ed164c5",
+     "16748f180624d307",
+     "26b7e3a62718b951",
+     "29060a566bbe3365",
+     "4fab631a00d1da54",
+     "5292697634fe0dd9",
+     "60c646ef98d4a1c6",
+     "698f4daa3c960d6c",
+     "6a2ac336db642a7c",
+     "6ceaba4542f06de7",
+     "6fd5683606daff63",
+     "8050960c215c2e37",
+     "88f845f010bafab7",
+     "8b26e0c74c9458cf",
+     "98b37098cd76b2ec",
+     "a184d583f3fa9eb3",
+     "a8dc1ecc51e393ee",
+     "b724cb98e08920d7",
+     "bebec56000eb7d5f",
+     "bf51bef5132d36da",
+     "c72d7c298b2295ae",
+     "dd85a7222d486ff0",
+     "dd8f12197555f020",
+     "f6bdc052a2212059"
+    ],
+    "32": [
+     "7b9eb97c7b31afd7"
+    ],
+    "48": [
+     "01ae61de8170e10b",
+     "68b4d3dfedd4c4d1",
+     "8ead68a41db70f18",
+     "a05b12fbc249873a",
+     "acc8356341fd6122",
+     "f22c92d519233aee"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6cade538e41214f2240259d357dcbcc0ed9ec36f7dac367109e80a4672b0ee09",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-decal-sakura-puddle#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "572e2dd7fe593f6f",
+     "b51556c238e28b50",
+     "cb8ff301c548c595",
+     "e9ac1d674f97beda"
+    ],
+    "24": [
+     "0a0bd08b6c0787e7",
+     "16748f180624d307",
+     "24117a61c688fbd8",
+     "2df35d187cce0133",
+     "3516baaa3f3a39cc",
+     "3b0c6fd9f475f660",
+     "44f867e7e6300347",
+     "5292697634fe0dd9",
+     "706bf14ded0056c1",
+     "862a5c52bf5ec740",
+     "98b37098cd76b2ec",
+     "9dbbe203a762ad58",
+     "a1b5756822eff3bc",
+     "a8951cf6bf906b60",
+     "b002636739e2a434",
+     "b724cb98e08920d7",
+     "baa7712aa6ad1272",
+     "c3f3da90c4d8b63f",
+     "c72d7c298b2295ae",
+     "ce973bef912193a6",
+     "d32a9beb63f7f379",
+     "d92872599e28a20b",
+     "e51154f1ee0b71a8",
+     "f85576542d9f7741"
+    ],
+    "32": [
+     "6bd61763d7cab66d"
+    ],
+    "48": [
+     "26e4b71ccae594ba",
+     "52ac78965f1bb2df",
+     "90ff23463f7674b5",
+     "916baeb7c1f2129e",
+     "95f92d31f99379ca",
+     "ec79e6244cfc3856"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "40d1761df1d4dbbd29cd227ab86cc5ff3f59c0a5114904f7b363e5ea69095a4a",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-decal-sakura-puddle#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2c0c7d461c68bbb8",
+     "76a3f6bc339c611d",
+     "7e5fcecdf7274118",
+     "860d1ace36980759"
+    ],
+    "24": [
+     "0cd54bf2e6bb76eb",
+     "16748f180624d307",
+     "1710278208b5cedb",
+     "24117a61c688fbd8",
+     "2720a626abfa4cc6",
+     "2f3930aa21fd454d",
+     "49c36825a1f5c124",
+     "5292697634fe0dd9",
+     "5da03ae4d738848c",
+     "629ad4a96a6d6383",
+     "637ff567a3f776fc",
+     "8f4278368dca4d69",
+     "9063df42464b7c40",
+     "a411492a9510906c",
+     "acf4422576dd8e02",
+     "afaa987d2f935cf8",
+     "b724cb98e08920d7",
+     "baa7712aa6ad1272",
+     "bbba2734daa22171",
+     "c72d7c298b2295ae",
+     "c7e73f43f97c84cc",
+     "ce973bef912193a6",
+     "e51154f1ee0b71a8",
+     "f4e4bd487d646a58"
+    ],
+    "32": [
+     "7ff6788e8a759ddd"
+    ],
+    "48": [
+     "2ebec0237f8e163b",
+     "314909b010ec7757",
+     "6220fbf2a6113b29",
+     "8ffe4addf17a18a3",
+     "cd6765e7dee53dc9",
+     "f13f87df27cc366b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "981be2e73edf71387dceeaff01cca38951642041a1b3405657c1268cdc38fa97",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-park-drinking-fountain#f1",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "90190000811f1472",
+     "be4041fd85dc32a3"
+    ],
+    "24": [
+     "1d7d4ac77eaa643b",
+     "448bae499fb11433",
+     "50707d2acaff43d7",
+     "5a6fd4fa9e951258",
+     "60e3afaa0dc40dce",
+     "6964e1c7e6eeb0e1",
+     "6cc98b65e47a20a7",
+     "89da25dac2e45692",
+     "8c51d7ff05235bea",
+     "a5909809f05d7479",
+     "b5f26f8dc06d29b8",
+     "be68f72678ebac2c"
+    ],
+    "32": [
+     "2e08a2d978fa24a1",
+     "34df53092f9ba9b8",
+     "fcc272aaf5960806"
+    ],
+    "48": [
+     "1e5142e4a5fcc135",
+     "2919afb04e1d7fd9",
+     "d4b834f84440e133",
+     "de16c1eb70f8aab9",
+     "de56c38f7a46f5f5",
+     "fa162b3aefb1073d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ab5731ba40fc0b73b0145c05ae91f6ba7dda3adc040bfc06c4372f9d68f57577",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-park-drinking-fountain#f2",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "5ada51e44d68d48b",
+     "90190000811f1472"
+    ],
+    "24": [
+     "0bfacb0edd7efaa5",
+     "0e60ebd0b6ea4a13",
+     "1406718b1df9f721",
+     "1ec5149d11e961d2",
+     "5382be81a9dc14ae",
+     "5a6fd4fa9e951258",
+     "6119b0a1f542153a",
+     "66cbe2d77322bdf2",
+     "8c51d7ff05235bea",
+     "be68f72678ebac2c",
+     "e3a6fe7d7c34abb1",
+     "e65599471c2c0979"
+    ],
+    "32": [
+     "0112805d25277ecf",
+     "188cf3b14d7dc3f6",
+     "c054ddfddaafe8ec"
+    ],
+    "48": [
+     "55023d828c6bd90b",
+     "7ac5ef9ad7b54e99",
+     "83f7402a678c6fe5",
+     "d91b0675200f1640",
+     "e5d9029edb8291c7",
+     "f5267d86d4811a5f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "629bc0c33cd8b325093b9371d23ecb106bd30743c6b0dbd0903258d7b9b16884",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-park-drinking-fountain#f3",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "69fcb34a3f990281",
+     "90190000811f1472"
+    ],
+    "24": [
+     "37f8d03c89865645",
+     "41684dead5e1e55d",
+     "5a6fd4fa9e951258",
+     "74a8d10beb105756",
+     "7ee40c14da6caffe",
+     "8c51d7ff05235bea",
+     "a3b6c8ca441389af",
+     "ae1fbca258c018c3",
+     "be68f72678ebac2c",
+     "e1b66a586b546e4c",
+     "f64bbbb22856b6c3",
+     "fe8914d268cf6a8b"
+    ],
+    "32": [
+     "0e6143d0bcdc9076",
+     "2a3dd8deff9ff058",
+     "488a363c737a9c70"
+    ],
+    "48": [
+     "2dcb162d49bb8cc7",
+     "536fc46b036259ea",
+     "585ebc6792fd591e",
+     "7471ccc0125c16ba",
+     "7962bec74b7366e9",
+     "88b9354fbc3009e0"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "cf82294bc3c848f1669ce056014c398a2da25c9dff3c2a497e7249ebdf707b2a",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-park-pigeon-bench#f1",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "7e7a7b76462e2a9f",
+     "fb45c51522e3a610"
+    ],
+    "24": [
+     "0e95dda7dd6be43b",
+     "1f3c754146fb8f40",
+     "2fc9e1e2fd715672",
+     "331dc85ebb71015d",
+     "3921cba835861590",
+     "53475781240985f2",
+     "66b05e94cdc939aa",
+     "715215b6d42ae8b0",
+     "9bdbc5a05fd531b1",
+     "9ec3fdae8e7b1fe1",
+     "b006a271216f4e6d",
+     "d85048b3ec41d703"
+    ],
+    "32": [
+     "15ecc5b4a9a5b473",
+     "b365719d13ddcede"
+    ],
+    "48": [
+     "03d0a78624cdd670",
+     "625e27bcd8f638c3",
+     "66b6c3b315d6f217",
+     "6bf8df62e652f0a0",
+     "ddc28cd3fe477e9e",
+     "ec5fba04081884d6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "164a77ea322d080a5f60e8ab44f5a90473607a0d0c12b44639e031dc657d3e49",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-park-pigeon-bench#f2",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "b675ed3931da45ed",
+     "cf15872fdca31eb4"
+    ],
+    "24": [
+     "142c2aeec514c328",
+     "2956c83668bd8b2d",
+     "2fc9e1e2fd715672",
+     "338243b7aa6cf3d3",
+     "403f88b95e854897",
+     "53475781240985f2",
+     "66cf50b63ac0c266",
+     "817a15eac059ceaa",
+     "c69bccec949a6715",
+     "ccf16005207934ac",
+     "dfab82433ed2381c",
+     "f633bb9dc7dec8e6"
+    ],
+    "32": [
+     "1f538a18c8cc9fa7",
+     "687cbd51dae1e9d7"
+    ],
+    "48": [
+     "0ea41362798f163d",
+     "349e9ba0add18108",
+     "3f4d31997f178d07",
+     "893764d071209789",
+     "c9eb3796f7418d8a",
+     "ce69cd79e7ac7d60"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "be035229e7d097dd7562ef77d659b4e01678f201795a2bb97ef7227648ba7294",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-park-pigeon-bench#f3",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "7e7a7b76462e2a9f",
+     "b675ed3931da45ed"
+    ],
+    "24": [
+     "1f3c754146fb8f40",
+     "2956c83668bd8b2d",
+     "2fc9e1e2fd715672",
+     "39708eac197e83b1",
+     "53475781240985f2",
+     "66b05e94cdc939aa",
+     "66cf50b63ac0c266",
+     "95cbbf26bb80a4af",
+     "a8b39c7e764662e5",
+     "c69bccec949a6715",
+     "dfab82433ed2381c",
+     "f21aee1d4d1ea832"
+    ],
+    "32": [
+     "16f90bd903e825ba",
+     "8e44234803c85730"
+    ],
+    "48": [
+     "633132f88413621f",
+     "6f1e69a80db3e4c1",
+     "a9f3c98f00dcccc9",
+     "c1f182d338b73a03",
+     "e72181f6573767a9",
+     "f8e235df18d81fee"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "10e6b409e677c938caa00ee6d77cda46b2870a6ed27acee88f4fc638706cd08d",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-planter-azalea-bloom#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "044857b877d7d7ee",
+     "9755fa890500623f",
+     "cdeab6d05b5487d7",
+     "da8f9e825712652c"
+    ],
+    "24": [
+     "05a840fc673860e2",
+     "07ff8f07a37c9080",
+     "0eed30890fba0f45",
+     "13e6d11055599028",
+     "27e3841501fa6746",
+     "39f8aea85a68ad21",
+     "3fe512f6c9e088ab",
+     "4854c99abd345434",
+     "5b794fb44171db6d",
+     "68121f32d4546f70",
+     "6893e1659a81d8e7",
+     "7a64db37a2db68cc",
+     "83ca09287c4be5c6",
+     "85bc5d8dd3cbea3d",
+     "9677f161767be9fb",
+     "a97f959601d97066",
+     "aa55aa958dd35260",
+     "b17044819e6260b1",
+     "b35624bf679ef01a",
+     "c418acfacfabea0b",
+     "c5f74ef13f90936d",
+     "d7ce460a6aa57039",
+     "e2e3325fdbe75e55",
+     "faa1eaa0901c98b9"
+    ],
+    "32": [
+     "f0ed64eb5b116311"
+    ],
+    "48": [
+     "070781dc07ba611d",
+     "0f95aad3c3a0afed",
+     "3765e328bdde7c3d",
+     "7de1537022746296",
+     "84503cb7f98e6795",
+     "f33b5d4a9bfaa2ec"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "fc9ee8cda1d68b707835f12199543dff0dbf08434453ae69340d1f0156f80365",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-planter-azalea-bloom#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "044857b877d7d7ee",
+     "10fa3c604e1a77ef",
+     "544ac65be1d36d33",
+     "da8f9e825712652c"
+    ],
+    "24": [
+     "07ff8f07a37c9080",
+     "0eed30890fba0f45",
+     "3937775400d301a9",
+     "39f8aea85a68ad21",
+     "3fe512f6c9e088ab",
+     "486a0acd9e96ca34",
+     "4c8f2988f5b08e39",
+     "5b02c429be112a03",
+     "68121f32d4546f70",
+     "6893e1659a81d8e7",
+     "68c60a146df56bef",
+     "696466e2c7a953f2",
+     "85bc5d8dd3cbea3d",
+     "9677f161767be9fb",
+     "a190c7333e017dcb",
+     "a97f959601d97066",
+     "a99119f8a6ff7af4",
+     "b060881d3aaabc53",
+     "b17044819e6260b1",
+     "c418acfacfabea0b",
+     "c5f74ef13f90936d",
+     "d040c1940de9dd9b",
+     "d7ce460a6aa57039",
+     "e2e3325fdbe75e55"
+    ],
+    "32": [
+     "a947a5e62041817f"
+    ],
+    "48": [
+     "54bbf32b8b8da1c5",
+     "7394f9d67d33885f",
+     "8b7b766db2301cb0",
+     "99bf8c03b2504da1",
+     "ce66e6b227c73e88",
+     "fbdffee93c4674a0"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1589847b4ec64f222b4c18bf36ec783d3714be05be87ebfd94e7bcd572bb34a2",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-planter-azalea-bloom#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "044857b877d7d7ee",
+     "0a2c8611c2865e86",
+     "a1a4094b64d3a166",
+     "da8f9e825712652c"
+    ],
+    "24": [
+     "049e63668b155cb0",
+     "39f8aea85a68ad21",
+     "3fe512f6c9e088ab",
+     "46353147fd6960a6",
+     "5c2d1405ad96a7cf",
+     "5ec9fbaff1486017",
+     "5ee32483558e3ef9",
+     "6893e1659a81d8e7",
+     "6fb7d4028532d770",
+     "7d23a68bc4b7721a",
+     "7f9322fe06f769b0",
+     "8a59dc3e8bb1cbab",
+     "935bc75644744c9e",
+     "a8dd1ec355b74749",
+     "a97f959601d97066",
+     "b91a36459a3c7d7c",
+     "c418acfacfabea0b",
+     "c5f74ef13f90936d",
+     "cdf3164256b06557",
+     "d34a0e2f00a982bd",
+     "d7ce460a6aa57039",
+     "f92838a593bfd9d5",
+     "ffbce99038192792",
+     "fff3ae933628e81b"
+    ],
+    "32": [
+     "02699f3d8a15f68a"
+    ],
+    "48": [
+     "13a8946b324a0a8e",
+     "1e9289c3b9c53eef",
+     "7eece276015ff7e7",
+     "ae47f9fca3c1fb16",
+     "efeb1807e6b207b2",
+     "fc957f5f85a6a0e6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "63a8f740b8caa28dc74789d54b79ee352d20b687416fcccb5691f495ba1acc62",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-planter-azalea-bloom-v2#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "8af2ecfe6cc6c759",
+     "8c64e962dce09fdb",
+     "d3a19a1835d9c34b",
+     "eb2c0c733dcec8a2"
+    ],
+    "24": [
+     "1a39650640bc04f2",
+     "2cad2f36bf82e883",
+     "30efeab6b22e8036",
+     "35e97f9c2d3182c8",
+     "3c630e68bd2bb218",
+     "3ffdf528c075a121",
+     "41756689303102ed",
+     "461c98688b763744",
+     "488a40a04bdc8256",
+     "56ecdb683a6d7e79",
+     "5834ac063fc98beb",
+     "5cec4cf5d647da13",
+     "622ad569851cd511",
+     "638036f1d60fc66f",
+     "80ab1d5575534550",
+     "80fd69a4d918d540",
+     "8b81127a3096ab78",
+     "909d6c5d7d37cbb6",
+     "b2f756f5d3d35db7",
+     "be02690ab9844fd8",
+     "c418acfacfabea0b",
+     "d4292e7f4e41e15a",
+     "e3bb569d210b3cd3",
+     "ea8273f11a73ed8d"
+    ],
+    "32": [
+     "309a12eb32e222d8"
+    ],
+    "48": [
+     "033b5d970ce23f6d",
+     "11634ad50121cad9",
+     "b6c60e79cbbd7969",
+     "bd4d4c1f9b745fde",
+     "d2bc7459034b0700",
+     "f0857532bfc30822"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2eaa7dbc7da5d6e318f062824ebe1b00ead395cf64c519dfdecdb1722d601e7c",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-planter-azalea-bloom-v2#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "369abfa98e0972d8",
+     "8c64e962dce09fdb",
+     "e5ce9ee9364b7625",
+     "eb2c0c733dcec8a2"
+    ],
+    "24": [
+     "00eb05f4c72cde4c",
+     "2cad2f36bf82e883",
+     "41756689303102ed",
+     "461c98688b763744",
+     "488a40a04bdc8256",
+     "4d21647dddfa6287",
+     "56ecdb683a6d7e79",
+     "638036f1d60fc66f",
+     "6dea583bf36b655a",
+     "74a90eab2a4065cd",
+     "80ab1d5575534550",
+     "80fd69a4d918d540",
+     "8c650dca31ebfc70",
+     "8d96b40d989faa7f",
+     "909d6c5d7d37cbb6",
+     "ae153e5d6ffa7b6e",
+     "b2f756f5d3d35db7",
+     "be02690ab9844fd8",
+     "c273c310c1350dfb",
+     "c418acfacfabea0b",
+     "ca042f350f8aacbb",
+     "d4292e7f4e41e15a",
+     "e3bb569d210b3cd3",
+     "f2b641a5800f286c"
+    ],
+    "32": [
+     "06d911fb129687da"
+    ],
+    "48": [
+     "092edc81fc7bfed9",
+     "259028eba7d45e2f",
+     "3910928a2a4ea3ef",
+     "5e82926c31dad50b",
+     "dbcf485700af9f9a",
+     "f4803fc70d2c13d2"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9fc56b2895794dc8a190a27dfc02d9fac19e6ab06bdeebb20735885102a8fa67",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-planter-azalea-bloom-v2#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "5267cb7ffd175b0a",
+     "8c64e962dce09fdb",
+     "b46a9549de594794",
+     "eb2c0c733dcec8a2"
+    ],
+    "24": [
+     "12302604ca192c5e",
+     "2028f23847fbcdec",
+     "2a4ef1e3fe3af75c",
+     "2cad2f36bf82e883",
+     "34b3e3619b349093",
+     "44e421307829efaf",
+     "461c98688b763744",
+     "56ecdb683a6d7e79",
+     "58ec8929ed6bb2d6",
+     "74446113d159b3f6",
+     "78be374483e36b1f",
+     "80fd69a4d918d540",
+     "9ea120e1f096f01f",
+     "ad9b7b11486c7678",
+     "b2f756f5d3d35db7",
+     "b7fc7410f19b4349",
+     "be02690ab9844fd8",
+     "c418acfacfabea0b",
+     "c9fa5eca9dec4a2b",
+     "d2ae0efaf6ea2e57",
+     "dfb09acc397c4316",
+     "e960acbf55083920",
+     "f3fd134030974d76",
+     "f9dfcc8bff37a4bb"
+    ],
+    "32": [
+     "9e35591462133eeb"
+    ],
+    "48": [
+     "2233f4b7dc485e84",
+     "2ed4b3fe61dd28ca",
+     "5cb950976118b9d3",
+     "9d4c771db6192cbd",
+     "9e83c1a8a0603122",
+     "b68640e7a9b1eeb4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "355123e1f92ced2c561af6e1d782545f541b945e365006c59917053f7ad647a8",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-planter-azalea-bloom-v3#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "35ea6e5e0b2b0cb0",
+     "732799be26e3c1aa",
+     "b8e9576a012a7362",
+     "ea473719f27e85ea"
+    ],
+    "24": [
+     "0a25037e4bec74e4",
+     "0bd772161e64582f",
+     "1e46311bd9825eea",
+     "2bc6ca154b882e22",
+     "2dba00f7cd868c5b",
+     "3056077ac65fdfa4",
+     "35972cc39e081dd9",
+     "6540a09998acf98a",
+     "6ce96ec881577ca9",
+     "730d8e4c6c8fb716",
+     "7c1b374d731ed6bf",
+     "7fddd513f445e086",
+     "8068c64cdf21c466",
+     "8098e277806b7564",
+     "91f0be4a37e04567",
+     "9b3a6077b5ddb139",
+     "a07c079a8ed6bdfc",
+     "a3c5d1ce83b1c0ee",
+     "b0cd66eab1cb7ec3",
+     "b2cc74c8f2d9807e",
+     "d4d9191ca31c9294",
+     "d9596ecb4a6b176b",
+     "dc1afff53fd4d323",
+     "f61b5a1b6eded11c"
+    ],
+    "32": [
+     "ddc3df31217595e0"
+    ],
+    "48": [
+     "05f71c17cf040443",
+     "1446677a18c51a5c",
+     "1959e0bbcfa245eb",
+     "29c7fe2ffe8abdd0",
+     "51e512037c1fedc9",
+     "9a08db8603cc86c8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e2a16a2404aaffd8e0d1d79e665610d963efb68d7b9fbb59e702cfc244fe2328",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-planter-azalea-bloom-v3#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "34789c0ba8e13903",
+     "660cd36035a4ae11",
+     "b8e9576a012a7362",
+     "ea473719f27e85ea"
+    ],
+    "24": [
+     "0a25037e4bec74e4",
+     "2bc6ca154b882e22",
+     "3056077ac65fdfa4",
+     "35972cc39e081dd9",
+     "620bb297b69c3058",
+     "6540a09998acf98a",
+     "66d68c257d2a6b56",
+     "6b9e1cbe6d7cd8d4",
+     "730d8e4c6c8fb716",
+     "7c1b374d731ed6bf",
+     "7fddd513f445e086",
+     "91f0be4a37e04567",
+     "9b3a6077b5ddb139",
+     "9fc421762f9a6c93",
+     "a07c079a8ed6bdfc",
+     "b4e83385eb7b8b5b",
+     "bc53bfbf760fe501",
+     "c38a2c3a294a0100",
+     "d4d9191ca31c9294",
+     "d9596ecb4a6b176b",
+     "e5cacf00cf98fb46",
+     "edb7351bf18937c8",
+     "f61b5a1b6eded11c",
+     "f8c6a6e8880aac7f"
+    ],
+    "32": [
+     "11b8a7868224b134"
+    ],
+    "48": [
+     "067ac11c62250ae0",
+     "1b30fcc910e4f168",
+     "9fcf0d7f1fce4633",
+     "c9a1e2752a642e99",
+     "d32bbd87858d15a5",
+     "e7fceb4936c9221b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7920185ad159a01cb45d6aa2aeb166fa6a1921872a4143a46e8accad62851c77",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-planter-azalea-bloom-v3#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4f7a5bc67837bc96",
+     "937da1694d6209b2",
+     "b8e9576a012a7362",
+     "ea473719f27e85ea"
+    ],
+    "24": [
+     "15c83fa89167e077",
+     "1cc6d24f4651a153",
+     "1fa324a1baa481a4",
+     "2bc6ca154b882e22",
+     "2cc23caa36e19e37",
+     "35972cc39e081dd9",
+     "373877050d2cc162",
+     "39c82600864435c7",
+     "41a2070edcf7fe84",
+     "47ff250db07517ae",
+     "56cd7c437270f98f",
+     "5c630261326a2dd7",
+     "7c1b374d731ed6bf",
+     "7fddd513f445e086",
+     "8997e3dc511bcf9c",
+     "8c96cd80742e497d",
+     "91f0be4a37e04567",
+     "b7e18443479a2b6c",
+     "c196bbbe14a9f880",
+     "d4d9191ca31c9294",
+     "d9596ecb4a6b176b",
+     "dc5b9575d754b921",
+     "e968f7e18d0d19cd",
+     "f4434f0c9323fc9e"
+    ],
+    "32": [
+     "22011b77cfcd92d9"
+    ],
+    "48": [
+     "17044107d3d8534f",
+     "2cf568f1d52183b0",
+     "61c9c5f62f091a1b",
+     "973b1483a9eb8922",
+     "c4e2c04708aef920",
+     "c8c7ca144c686773"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3a05bbbb24229836b78b8e9d2a723fd09a8e8397f10865233bbcbd96ea578461",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-planter-boxwood-hedge#f1",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "817560aa4ab67ba6",
+     "d0ecb554ca4062ad"
+    ],
+    "24": [
+     "39429c2bb85d4271",
+     "51dda4c101269fb0",
+     "5d8ec14c65d76067",
+     "6240ab610575ba7e",
+     "70089dc8d646a559",
+     "8435b1057ae045a7",
+     "84969f22566bfa27",
+     "89ce4dae91555962",
+     "96e845e4977b1d0f",
+     "d91af6b5cf3a3f4f",
+     "e3b37a8838434a94",
+     "e75edeebeebb34b2"
+    ],
+    "32": [
+     "13b1fae41a526621",
+     "198475e066a55e56"
+    ],
+    "48": [
+     "411567646b6c0f6e",
+     "5c3c05ec94eaa206",
+     "6f6f2a10874f353a",
+     "c5b9779680856396",
+     "d6c727fb60597624",
+     "effb8df200231c71"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9b93eca1505a0626c9c5e787163c0f34d7a304013d1dbaac1c62fc26d64407d7",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-planter-boxwood-hedge#f2",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "1024e1b98dba9790",
+     "b1bc69c15df5e42b"
+    ],
+    "24": [
+     "11e3af5d94ddacea",
+     "124e972c08db4f35",
+     "39429c2bb85d4271",
+     "413f8f95d21a6340",
+     "4d436271fd46942e",
+     "4ee0da032c478daa",
+     "89ce4dae91555962",
+     "c139873d1900be53",
+     "d45ba570dc39a603",
+     "e7e644d9b8659a63",
+     "eac4d9a377a4a522",
+     "ed0360db6df94dfc"
+    ],
+    "32": [
+     "12875baca0d3ba76",
+     "7093548f16fd451c"
+    ],
+    "48": [
+     "0dcdf6a78d9f4cbf",
+     "31b0b48313072267",
+     "461fe538da186ce8",
+     "75a249b555aa1069",
+     "cbb995987da7bd61",
+     "e18e353208bdfb77"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e187f92f9539164b18361ebe43fae29d921089233c6ee20c949c8ae08f4b99b5",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-planter-boxwood-hedge#f3",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "18afa6f41b62c398",
+     "4d520129b7359971"
+    ],
+    "24": [
+     "226580051243eb9e",
+     "380afe08fe484290",
+     "4ee0da032c478daa",
+     "54a5ed73355618c3",
+     "55b7d56309167d14",
+     "63ce31220047527a",
+     "8b0b2d2ca163b525",
+     "c4ac8ef376060283",
+     "e663ed54addcb2ab",
+     "eac4d9a377a4a522",
+     "feb18d477106a436",
+     "ff207f88a779d951"
+    ],
+    "32": [
+     "1c562b3588503ee3",
+     "f1cf52c56249c24f"
+    ],
+    "48": [
+     "042c8baa46719b5b",
+     "87f6eb635ec743b2",
+     "aa1a36f72329023a",
+     "c1e41b7e3024ca43",
+     "d20fc992268aa18d",
+     "e306c85c0bfb2f3c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9b32c833fddf491ae64706f9b2e1d375fec3703d31d013ba1ab3b55025532f2a",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-planter-boxwood-hedge-v2#f1",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "21bbe87a57b655d4",
+     "fc61a9cad1c22e2f"
+    ],
+    "24": [
+     "0cc9ca4955ac9ec2",
+     "15a3f3696790f7ae",
+     "2bca54006f4eec17",
+     "2c926aecd74fa097",
+     "35cb9388c437cb2a",
+     "6480f828e7cf3bb1",
+     "6e48cc0161f37532",
+     "7b2809f6ec8a961e",
+     "b8c81b215215dffc",
+     "c49e658c2125b13c",
+     "e9104c4edadedca7",
+     "f3f572f2a7e52756"
+    ],
+    "32": [
+     "992895f16417f7f7",
+     "eeeae834a3cac014"
+    ],
+    "48": [
+     "66aa9a4adcd11299",
+     "6784eff33fa8b667",
+     "b0d4c0d326c28dca",
+     "dc2487d5d5d13538",
+     "e73707490eb31e47",
+     "f06e59cdd60c79c1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9619bee4fc905b78cc067d14a98285e9d1944cc3f7824e2d9feef2a308127740",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-planter-boxwood-hedge-v2#f2",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "2ee423422fc8b63d",
+     "fc61a9cad1c22e2f"
+    ],
+    "24": [
+     "15a3f3696790f7ae",
+     "1b3badc06205bf39",
+     "1b607fc5290fb150",
+     "2194b709d55acc95",
+     "25eb607bf0193f1b",
+     "26e361b35dbbb811",
+     "6a4bfa4c255c2ec2",
+     "6e48cc0161f37532",
+     "b8c81b215215dffc",
+     "c328e8e5ded38157",
+     "e9104c4edadedca7",
+     "fba0ee411a088ebf"
+    ],
+    "32": [
+     "46bfad3c2e611d5d",
+     "e416579c013322d8"
+    ],
+    "48": [
+     "03cb0b0a815c3e1a",
+     "128f183fcfde7a70",
+     "3b41a93a5b5f9c60",
+     "49779bd67218f507",
+     "5978ff0c117fe105",
+     "ffa7b0ab2eef3613"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "81ca3e5b02802806bec531a7e672ed72a5fc951a86b14cd32ada0842a40b3239",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-planter-boxwood-hedge-v2#f3",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "34fd674db9ecea3a",
+     "fc61a9cad1c22e2f"
+    ],
+    "24": [
+     "15a3f3696790f7ae",
+     "166dee7e5ead13de",
+     "25eb607bf0193f1b",
+     "6e48cc0161f37532",
+     "74c0a51ab1d6c97b",
+     "b328eae9af2de18f",
+     "b8c81b215215dffc",
+     "c328e8e5ded38157",
+     "d438b80d480b4982",
+     "e9104c4edadedca7",
+     "f930656231ebdc2e",
+     "fd2c3b0dc1bed3e0"
+    ],
+    "32": [
+     "536f16eeee5b609f",
+     "692971d809713a0a"
+    ],
+    "48": [
+     "0740eafd68ff3d39",
+     "198b40fd28bfdef8",
+     "4dc65aaa7b841e5c",
+     "5ba72169a8c06673",
+     "5e9ad9e5ab3f3bb1",
+     "a3e3b79f01c9b9f6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e6c61973373b941761f55bc3a2910c15d9c6b91b35f57b9fe6254f71569f4faf",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-planter-boxwood-hedge-v3#f1",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "780374f188e5b44b",
+     "9390f0a55ade3673"
+    ],
+    "24": [
+     "10d914e5f7a18b9c",
+     "402a18a80b29ac35",
+     "59268be348b05680",
+     "82b5339c2ab55d4a",
+     "88a6bca097532380",
+     "96a2526f874990b3",
+     "aa84ffaa37115f59",
+     "ba2864a3efa9269e",
+     "c3c8cdc16a401844",
+     "dd70da1ffc69f7a7",
+     "e9c8aac03d83a344",
+     "ee45b92a9e469f22"
+    ],
+    "32": [
+     "c2b8fdbceeccd60b",
+     "fbf8a5d519f945cc"
+    ],
+    "48": [
+     "0b881f674ab9bbd6",
+     "0be91577d35640d6",
+     "216cf30fb3bd9d3c",
+     "6788dded91d9be15",
+     "adeeb268a71c019d",
+     "e31521b4550eb50a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "fad4f7f0b954124f3491d9e0df6a33f3e7e9f0e3f954e265df26de591bd67970",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-planter-boxwood-hedge-v3#f2",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "1f7381988e272630",
+     "9390f0a55ade3673"
+    ],
+    "24": [
+     "10d914e5f7a18b9c",
+     "41cfa9462ec2fe4a",
+     "6687724757efa86a",
+     "82b5339c2ab55d4a",
+     "ba2864a3efa9269e",
+     "bf8b55a025f1a183",
+     "d7815705e897a2a6",
+     "dd70da1ffc69f7a7",
+     "e9c8aac03d83a344",
+     "ee45b92a9e469f22",
+     "faefcebf29df01a8",
+     "fc591174ade3cdc5"
+    ],
+    "32": [
+     "06cf37e239d8559e",
+     "6326901b7530720f"
+    ],
+    "48": [
+     "02b654c024b58f16",
+     "3f49b556c24b0beb",
+     "4bd3174b228042ad",
+     "748c68fab5281b78",
+     "7fd8f2d10f74b2eb",
+     "d96055d2095a8fe8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "eb7ae12c5a2d480a88ee3560687553585a654cb1b0a86724c4a9edfa346fde4d",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-planter-boxwood-hedge-v3#f3",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "90f176cf4339a4b2",
+     "9390f0a55ade3673"
+    ],
+    "24": [
+     "1206933fe4312bfb",
+     "13764e8e68cac542",
+     "2b0e78b9ffb36ccd",
+     "2c39c11e5721ae3d",
+     "33f6e376258d87e8",
+     "6550afae60d4c449",
+     "82b5339c2ab55d4a",
+     "dd70da1ffc69f7a7",
+     "e9c8aac03d83a344",
+     "ee45b92a9e469f22",
+     "f0d77f629207d0e5",
+     "f3cc2b28fb8d396e"
+    ],
+    "32": [
+     "010b0bd7cd51e88a",
+     "5741e8b0e0ec7095"
+    ],
+    "48": [
+     "0b8424045d4ae7e9",
+     "506b6199c8920b6d",
+     "61b262bff085c4a1",
+     "62b58cff172da590",
+     "64a8962c0918436c",
+     "6b36e4f63c2dbb05"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5963157072c46e2d4ffbf7cc8153a94e5b5a1bf96f51310fd0f242aa98febdb7",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-ac-fan-unit#f1",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "a77efb81d8ed8283",
+     "f8917032cd850ae6"
+    ],
+    "24": [
+     "00bd51283e052cc7",
+     "387c3f20c6a283cb",
+     "719df3fd4b3ed539",
+     "9cb2108b19528a4c",
+     "a2e1546a9e08d006",
+     "c16ae7463720cca6",
+     "ce611275cd42994f",
+     "ceb9afa4496e12e4",
+     "dbeb4db69337173d",
+     "e25fef95a800d8ef",
+     "eefcdb00b8524775",
+     "fbfdbfb58cb7325a"
+    ],
+    "32": [
+     "2fb6d228b5ed9fbf",
+     "6341f817e59393a4",
+     "9835e46b572db10c"
+    ],
+    "48": [
+     "00b3e8b057cd0a39",
+     "01157b5c58d210ef",
+     "09fc6af8dc74e2be",
+     "807625f60b7fb011",
+     "a6d217dc928b8eb9",
+     "ef12ec706c2bc6d0"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d16447c9c3dc141d676cef1173a45f160d90dfaaaee536c6ebb40c3bdc6d1ca0",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-ac-fan-unit#f2",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "a5c3eda573d3c2a6",
+     "a77efb81d8ed8283"
+    ],
+    "24": [
+     "09d4c11345368ecd",
+     "387c3f20c6a283cb",
+     "676e39b1054a750a",
+     "98ee87d481a54224",
+     "a114b516fc90f83d",
+     "a2e1546a9e08d006",
+     "c70a8c37d564e0c8",
+     "ce611275cd42994f",
+     "ceb9afa4496e12e4",
+     "dbeb4db69337173d",
+     "eefcdb00b8524775",
+     "f210387015ea4a1c"
+    ],
+    "32": [
+     "7ae84afcfee1e8bd",
+     "8605db812bff5ebd",
+     "a6a4a9abb7265e72"
+    ],
+    "48": [
+     "11cce14db3331d70",
+     "1c96ecd69f3bb4e0",
+     "89a7138c162de067",
+     "94000caa3d232177",
+     "9619ac1534dd9b9b",
+     "de1c7509a8bb1129"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d4ed3b748639fca881d17490d8c01d11cbb0b57c3508075f40087fe99756552a",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-ac-fan-unit#f3",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "a77efb81d8ed8283",
+     "c24956f7d6f34ed7"
+    ],
+    "24": [
+     "387c3f20c6a283cb",
+     "41178c874d065f85",
+     "54561f79327dc129",
+     "59045d99097707c2",
+     "a2e1546a9e08d006",
+     "adfdb232e36ec46e",
+     "ce611275cd42994f",
+     "ceb9afa4496e12e4",
+     "dbeb4db69337173d",
+     "e7ee23dc77ae1c22",
+     "eefcdb00b8524775",
+     "f55e4bbe1f0d2050"
+    ],
+    "32": [
+     "6e8ef95b16c4b5db",
+     "7d5d3d47faf0b942",
+     "ee35fa417f31e3ee"
+    ],
+    "48": [
+     "407814f7684222f1",
+     "416d0b4cceddbff1",
+     "a654138ec81c5cc8",
+     "b9a148fd4263b5cf",
+     "dbb60615588df829",
+     "e6ae3fc3cf65760a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "08ae8f26be67253fc61fde26f5c744a7403fac43a65e876de964b68df6b8e32f",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-banner-flag#f1",
+   "width": 16,
+   "height": 48,
+   "cells": {
+    "16": [
+     "3d0fae7672c54875",
+     "6582cdd984dd4502",
+     "f625441efc526183"
+    ],
+    "24": [
+     "08ab9a419bbe4980",
+     "21b409131218af2e",
+     "2faa3c9242e63aed",
+     "4fb72553b40c7ab1",
+     "aa5824b38dbd0a1a",
+     "b77cdefd9adefa88"
+    ],
+    "32": [
+     "04065d20056f98e3",
+     "2e1690be4fe82750",
+     "3084e5f1f988415d",
+     "45fab08d3528de99",
+     "56053e30a4254469",
+     "6af2d5b2b81fb32f",
+     "6f570d5f69ecf339",
+     "79371c09a61395cc",
+     "c580229e23488a23",
+     "c9794e0882caa840",
+     "ce4c1cd80586dcbc",
+     "dbfd50eab2e1a6a2"
+    ],
+    "48": [
+     "1106887a42486dea",
+     "94ee33e1a868712b",
+     "edddcb9b7f5c0b9d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "907cbffe2066c6be9933808eb190775b01a294b6107305a589898f64d72d492c",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-banner-flag#f2",
+   "width": 16,
+   "height": 48,
+   "cells": {
+    "16": [
+     "9c319849a1d3bf3e",
+     "b1ac7df8ed28aa4a",
+     "f625441efc526183"
+    ],
+    "24": [
+     "1a650222e8f13c77",
+     "3ded3e8e472271ed",
+     "43a5e0e2cc12b37a",
+     "9ea91c3bfd9a7e7d",
+     "d35ba5e14e4649d1",
+     "dd5314a0ccee328c"
+    ],
+    "32": [
+     "25940fecefa6fc9e",
+     "273b81f7a1088528",
+     "3084e5f1f988415d",
+     "578501bffe00357f",
+     "57afa582b5678f90",
+     "9e1b5e6c117020bd",
+     "a7260b1d0b0eeddf",
+     "b7b52fbe4b35006b",
+     "ce4c1cd80586dcbc",
+     "d2f305eb9f024baa",
+     "dbfd50eab2e1a6a2",
+     "e79c441a43491636"
+    ],
+    "48": [
+     "3aad5f1ea82d0623",
+     "62e4386dec369164",
+     "9348ce55e25fe32b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3bca81139e66d1dd1c0f64ede6d8bdd7f0f1716b3aa59a9fa8a0095a1ffb67ed",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-banner-flag#f3",
+   "width": 16,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0f74b1588ec4ce4f",
+     "9868c27addd39963",
+     "f625441efc526183"
+    ],
+    "24": [
+     "00ce2630eb57b77e",
+     "0e906aa5e9828d98",
+     "25b33d1f74a4c864",
+     "2a894c81e0380893",
+     "84cc0ea2c222522e",
+     "bf61f3414d8bf019"
+    ],
+    "32": [
+     "0237fb11ab607afa",
+     "0651019840c3a33b",
+     "0c7c9a58ce370d41",
+     "1c45514186ec1876",
+     "1cb5b9fa00269df0",
+     "3084e5f1f988415d",
+     "639779f3b321228a",
+     "73aec8227654fadc",
+     "ce4c1cd80586dcbc",
+     "dbfd50eab2e1a6a2",
+     "e5609d09a2a72690",
+     "f25932dd0489ddae"
+    ],
+    "48": [
+     "26c1175e9d0a074c",
+     "696896254759b278",
+     "dd0da236042fc60a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "66b5705d7ed5334639adac83bff0a98e0fc033819f650316a4ac7120104269ba",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-banner-flag-v2#f1",
+   "width": 16,
+   "height": 48,
+   "cells": {
+    "16": [
+     "361d86182d474b3b",
+     "ae738dd021682ed5",
+     "fb2af8bec7ab6fdb"
+    ],
+    "24": [
+     "0869b8f231336b2c",
+     "3e4e3d6feb59707b",
+     "736537f8472692a2",
+     "969965e1a6052523",
+     "af63c8b15d6534d7",
+     "d5584b193092628d"
+    ],
+    "32": [
+     "1786f992c5a994cc",
+     "2aac4562fc4a9a8c",
+     "57d29f05e9330017",
+     "65b229f4ddc68a8a",
+     "6afe792c2128620b",
+     "72a460b916aee164",
+     "74fda7a01d60548c",
+     "a88fefcac9755ba6",
+     "ad10b766edf3f230",
+     "af1333e63fa733ea",
+     "dee0de061b58c5dc",
+     "e9e600f7bc253d50"
+    ],
+    "48": [
+     "72f1d72be665a2c6",
+     "d6099e359507ef43",
+     "f568bad63f823ec7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a2e90c3271d4529a7997f2bbe5143a8c2dcea286706d1be4b678840772f836c0",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-banner-flag-v2#f2",
+   "width": 16,
+   "height": 48,
+   "cells": {
+    "16": [
+     "52e62238bf3d23e0",
+     "ae738dd021682ed5",
+     "aff3a2822c4a4f00"
+    ],
+    "24": [
+     "4027aa6a2ed33742",
+     "402cfe1a2112d1fd",
+     "4fa493e095eadb08",
+     "a91fa5fc6c236255",
+     "b09b2cc331c35284",
+     "e77eb511e7597968"
+    ],
+    "32": [
+     "053e1ae484853ce5",
+     "126d46e61bd78f6f",
+     "253e64f70ae3d502",
+     "2e9ca01a7caa8c4f",
+     "3f49a88e80b1e3ac",
+     "6afe792c2128620b",
+     "8dd8908b0a711689",
+     "af1333e63fa733ea",
+     "b74bfe18f661e03a",
+     "d911b8882f02cd6a",
+     "dee0de061b58c5dc",
+     "e3a197ffe9b02714"
+    ],
+    "48": [
+     "da27080b991edeca",
+     "eeca981cd969d28b",
+     "fee32a8e9f403121"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a385cfe2aa63455b8ac4387aa0bb7894eadd757ffd61b609bcba1f7e174d74b1",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-banner-flag-v2#f3",
+   "width": 16,
+   "height": 48,
+   "cells": {
+    "16": [
+     "41bf3d05eeec8124",
+     "ae738dd021682ed5",
+     "b35d39dcc883f4cd"
+    ],
+    "24": [
+     "0d521d4a9b674158",
+     "22eb76ff4e322a48",
+     "5f0660b95da240ba",
+     "c0d413872a9aebc5",
+     "d08bdc9246f2ca93",
+     "fd57e20aebc08d19"
+    ],
+    "32": [
+     "104927cb950f2eb6",
+     "22406561dc8dc2ff",
+     "3d385373c0d8b488",
+     "5650f9ce5ca719c2",
+     "6afe792c2128620b",
+     "8221f7410414733b",
+     "8525926f1199ef5c",
+     "aa34197ca6b120e4",
+     "af1333e63fa733ea",
+     "dee0de061b58c5dc",
+     "e0cdfbaf4b4d8d9b",
+     "eceefd654b7862da"
+    ],
+    "48": [
+     "14ba0e1f9d2eacb0",
+     "2a0429198cf4d2d7",
+     "59debdf6cdc921e9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9ddd9f17a57303a53c8fc839e5bb4da2e870a3415b6120abb12728d7eda5e497",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-banner-flag-v3#f1",
+   "width": 16,
+   "height": 48,
+   "cells": {
+    "16": [
+     "b40064b198fc1f49",
+     "e8916ecb410fe87f",
+     "ef231038e3177c2f"
+    ],
+    "24": [
+     "51ebbf389fbae552",
+     "a09b50774697e1c6",
+     "a6554b8ba87d9af0",
+     "c1e2b7bc5640d6d9",
+     "ca29f74b397537d0",
+     "fedb8261cc166d0a"
+    ],
+    "32": [
+     "0ae373c9b22b0f36",
+     "11b17b0d81587cd9",
+     "19ecbf16c9fdc5fd",
+     "283acb3a972ba4e6",
+     "5f6c60c7c6f44c3c",
+     "6956c3004435b62d",
+     "6f1741d3f53dd492",
+     "949c8067515c92f9",
+     "cfbdf29b8fcaa0d7",
+     "e2eea4f075969296",
+     "ebdf913995203079",
+     "f2df03f02e34414a"
+    ],
+    "48": [
+     "23e716f5d6a969f4",
+     "97d38d020e73c7b2",
+     "f4a86b43e7efb399"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "90443812c3fbb287dd6ac9ea8f058a92ebad3ad5beac179a71393d72b1ca0eb7",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-banner-flag-v3#f2",
+   "width": 16,
+   "height": 48,
+   "cells": {
+    "16": [
+     "b0e2201b53fed850",
+     "b40064b198fc1f49",
+     "e67651086987f606"
+    ],
+    "24": [
+     "42a47c3768368601",
+     "65c780f7163bcf0c",
+     "77f174614e84e8a5",
+     "aa2024931074b448",
+     "e922f251ae7ca330",
+     "fd880350a6e1cbd5"
+    ],
+    "32": [
+     "0ae373c9b22b0f36",
+     "11b17b0d81587cd9",
+     "4051c23db947a64b",
+     "729d7e248e34edef",
+     "9559d7384c9d7d19",
+     "c41bba2438492483",
+     "caee4f00fea1094f",
+     "cafc9eb811b41335",
+     "e6d96374fa912bf2",
+     "f1bfd3e0d2a94067",
+     "f2bda81cd4fbde9f",
+     "f2df03f02e34414a"
+    ],
+    "48": [
+     "18fc6b2c93c05974",
+     "65f5d5193efeb4b0",
+     "67312290b1f57158"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e95de7798d57f712e4995a1dbb78ade2726fa0c7f957ef598302f7b2b20a6be5",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-banner-flag-v3#f3",
+   "width": 16,
+   "height": 48,
+   "cells": {
+    "16": [
+     "641f2708ee83e398",
+     "b40064b198fc1f49",
+     "eb0618b6a250b8e2"
+    ],
+    "24": [
+     "03b954b7de3ddc25",
+     "085f062b236de0b3",
+     "cdefde108114bfd3",
+     "ce49a3dafaa0df49",
+     "db3c031293f93773",
+     "f07060bf26fb7407"
+    ],
+    "32": [
+     "0ae373c9b22b0f36",
+     "0c9c4d787819f366",
+     "11b17b0d81587cd9",
+     "3373dd6f42d26168",
+     "4f1239716b6f9ea1",
+     "595ada3e9a0b8fff",
+     "67b3b5825b51c62c",
+     "7987bc1e2911c988",
+     "ad9d90a366179c58",
+     "b48a05e00c2dd549",
+     "d54913bd933fc923",
+     "f2df03f02e34414a"
+    ],
+    "48": [
+     "496c3167cbcdcc2a",
+     "975cfa6402b9f1e8",
+     "ec0145e68f7ad4b1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8610dcf14c14a01f99044769e44b0f72145a31434eaa0ee388e85d276026978a",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-bus-stop-led#f1",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "378c3e3b6e19de42",
+     "471d741eccb241fb"
+    ],
+    "24": [
+     "047efa6ddb35677f",
+     "049da046e80a1c65",
+     "3ea0f13e237928c2",
+     "50bb1f10ed0bdc49",
+     "54f2e638e39b8c0d",
+     "6c39c77a8c54ba34",
+     "8fcd394e3ca2d840",
+     "a56ee1405b546c0c",
+     "ccf8728721117e8f",
+     "ce6bc934c8435a74",
+     "e15d23fa3e3d8825",
+     "f00d4dc8f1ec2b32"
+    ],
+    "32": [
+     "31b83794ebd4d10a",
+     "7c01ec478cfae14b",
+     "a2adc913e3b5091d"
+    ],
+    "48": [
+     "68e14395769cfda7",
+     "90cff549b391fd71",
+     "afa029b8c3eeb74e",
+     "b7309f3dd324ac06",
+     "c58a41d94d504715",
+     "f393db98892c809d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3fd0d3afbfbf376f5ff7e2d0336c4b68ca72db91dd33406c08a685dacd16edb5",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-bus-stop-led#f2",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1a2127c5cffcd8a7",
+     "378c3e3b6e19de42"
+    ],
+    "24": [
+     "0101500d82c96ac1",
+     "0cd82c751a3ca7e9",
+     "16b5a9f0069dcb94",
+     "18a3fc13f86d15e6",
+     "3e2baa6fd33a4551",
+     "3f4f8a0934e8a741",
+     "54f2e638e39b8c0d",
+     "6c39c77a8c54ba34",
+     "8b4ee946161b313d",
+     "8fcd394e3ca2d840",
+     "bbcad838d5632554",
+     "d2ca345ceaca44a3"
+    ],
+    "32": [
+     "795c2fec2505e7da",
+     "8b65e7e37a939c68",
+     "b1ae5e614ce7aa67"
+    ],
+    "48": [
+     "1a1712e71abbfad7",
+     "4ba92a066485bd8b",
+     "72916b418c0c679a",
+     "852539b1c2a79c17",
+     "a3b727560a7023a2",
+     "b57f84dd5898bee7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c6235e55015045d08ef7840db83d854c82fbcaadbf095114516c31033ec4a7c2",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-bus-stop-led#f3",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "378c3e3b6e19de42",
+     "83a67ed8be9f01e9"
+    ],
+    "24": [
+     "047efa6ddb35677f",
+     "0e2c6606dbcef0ff",
+     "2d5547713b916e2c",
+     "3040b1266e2c3c4a",
+     "50bb1f10ed0bdc49",
+     "54f2e638e39b8c0d",
+     "6c39c77a8c54ba34",
+     "8d2defe24fd97a06",
+     "8fcd394e3ca2d840",
+     "9598a447e3809052",
+     "a56ee1405b546c0c",
+     "b50d86103e9e3552"
+    ],
+    "32": [
+     "504bf30397c5517b",
+     "a60fea9e85e50a6e",
+     "e85e046f4762f741"
+    ],
+    "48": [
+     "562153f5135891e8",
+     "5d00c0130422432d",
+     "62b2e4d45869f76e",
+     "92a0dfd01237e5e0",
+     "c24e67485ea8c94e",
+     "e0264280c1c5b4fc"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b0f01006d76534b4acaad56b0fc320cb790c26a79e855588c7a1701f068049f7",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-cafe-parasol#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "06528e6b297edb29",
+     "17f25d69a01827d7",
+     "721f909902c033d1",
+     "a209ddf6258e7acf"
+    ],
+    "24": [
+     "0c420306afa72c9a",
+     "120b59705799e479",
+     "33e3766ac3f96e0e",
+     "34d1ca1ebcb14c62",
+     "368e7b3622950526",
+     "3c2d294cfdd14fe4",
+     "5a431b5878ba525b",
+     "5bdb7003e1655110",
+     "5d7a9080a26a21aa",
+     "67fbda2e03dc6689",
+     "7d7913f8b3e5d387",
+     "884f5cdc0b890272",
+     "8e9f0c4b0f416978",
+     "917990ec0a14cc0a",
+     "9ad6142f8e97e533",
+     "a17f47f1f3172080",
+     "a1bd3886bb9b9757",
+     "a2b2c44480aeaaaa",
+     "aa06a9bb8847e9fd",
+     "b92b9670af4f3dcd",
+     "da816755a1c1f0cc",
+     "dc7c2c8e7640d55f",
+     "e51b69b1aa9c1df7",
+     "fede210aea275c31"
+    ],
+    "32": [
+     "9ea94d804f67541d"
+    ],
+    "48": [
+     "0af104789fa1a05d",
+     "1a87be098008e1f8",
+     "1e9f909c13a8ca1a",
+     "53bc86fd8cbb4175",
+     "778a21cfd01a717b",
+     "ff69a190750a4677"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2acb5ab028da97cab0614422ff52d9af8a2745e02a64ca3d1921183ff9e187ca",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-cafe-parasol#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "31be71d941bcb5e7",
+     "721f909902c033d1",
+     "9fd96926b2888d8e",
+     "a209ddf6258e7acf"
+    ],
+    "24": [
+     "0a57aebfeaaf4a34",
+     "0c420306afa72c9a",
+     "2f9e0ef5cd24a67a",
+     "33e3766ac3f96e0e",
+     "3c2d294cfdd14fe4",
+     "41b8a572f776d572",
+     "51b5c9979879f537",
+     "5a431b5878ba525b",
+     "5c346116a11ffbf0",
+     "5d7a9080a26a21aa",
+     "7b4be9d4ce6d859f",
+     "7d7913f8b3e5d387",
+     "884f5cdc0b890272",
+     "8e52e83f5cb97ec8",
+     "8fd99261d0be5a6a",
+     "917990ec0a14cc0a",
+     "9ad6142f8e97e533",
+     "a2b2c44480aeaaaa",
+     "aa06a9bb8847e9fd",
+     "bf4cb30a6df9e37f",
+     "c7f94ac008edd371",
+     "d48f585c1a10f5f5",
+     "da816755a1c1f0cc",
+     "e32ea2e57364bb82"
+    ],
+    "32": [
+     "1160005118e11c7c"
+    ],
+    "48": [
+     "3a2d7c996f8a0294",
+     "44d0645a864d17a7",
+     "45f05237a82c94bb",
+     "68f486057646fd68",
+     "b43352454f514454",
+     "db0fa3bfd75dfa41"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c76faeaf52768073721697b046d9623caca62da7ae88b6cac1e7b6ed2a3fbdbb",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-cafe-parasol#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4151b7fc357be935",
+     "721f909902c033d1",
+     "a209ddf6258e7acf",
+     "edd3ed2c3f3a9997"
+    ],
+    "24": [
+     "072d741a3ae1d532",
+     "07f960c0978fb862",
+     "099b3ff5ea1b34fc",
+     "0d602ea7a60b2403",
+     "15c57e845f74fa2a",
+     "2747f9f9265a5988",
+     "30d4224d6cf4395b",
+     "33e3766ac3f96e0e",
+     "361196cddbf1af66",
+     "373a8e1268f1c628",
+     "3c2d294cfdd14fe4",
+     "5d7a9080a26a21aa",
+     "7d7913f8b3e5d387",
+     "802d268ca8ffb665",
+     "9ad6142f8e97e533",
+     "a00dee68cf170b3f",
+     "a2b2c44480aeaaaa",
+     "a39d0b0b61d12890",
+     "bec87e0a09ccb234",
+     "c95fb512f5aa5a61",
+     "ce10bd66938272ec",
+     "cf90bf2a3c7bf8c0",
+     "da816755a1c1f0cc",
+     "eef8064312f9fa37"
+    ],
+    "32": [
+     "95ff23d1590737f5"
+    ],
+    "48": [
+     "6bd61cb69c49d71d",
+     "71da53d14e06055c",
+     "84327c299d9bf921",
+     "93e3ce09dd463a3a",
+     "c7f7c27c0d9871fe",
+     "f5283b991a1a8b1b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b10e06d3443c7e86964a8d17308c2dd5770bb9f8ddab4e7353de4125aaddda1c",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-cafe-parasol-v2#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "721f909902c033d1",
+     "a209ddf6258e7acf",
+     "a42789939fa1ce4d",
+     "ee65af2c5625c25d"
+    ],
+    "24": [
+     "0cf3c7ac4bcf0fd1",
+     "30cc037ca1cd23dc",
+     "33e3766ac3f96e0e",
+     "3724a7e8ae2fe275",
+     "380651899512c32c",
+     "38c51022a451384c",
+     "3c2d294cfdd14fe4",
+     "48e5bb7c9cfde5ff",
+     "4958611ad76e41a9",
+     "4c742f960cb33ca2",
+     "4ed71674fe1474d1",
+     "5085021f77d4f348",
+     "7d7913f8b3e5d387",
+     "897824b603c6cc7e",
+     "96f79bc63e80d772",
+     "9ad6142f8e97e533",
+     "9c8b2f5b55fc8360",
+     "9da0e88d21a7a9f7",
+     "a0aecad252f201df",
+     "a2b2c44480aeaaaa",
+     "b01ad45c9b4bacf9",
+     "c77825a2e5e5e4f1",
+     "da816755a1c1f0cc",
+     "feffb3314e792b10"
+    ],
+    "32": [
+     "15ea9beece855465"
+    ],
+    "48": [
+     "2d65b6c25de9ccef",
+     "85855215e2d75a55",
+     "8f5465e8cd4516c0",
+     "8f89a08a7ae85197",
+     "bb17699679a016df",
+     "d2db8835c957b3ed"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6501311c49f1f4c5080d7944cb2bf4a91d0754289cf0e0f34830a788d3d599a0",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-cafe-parasol-v2#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "297d5836b38187e8",
+     "51ddf1561c774b86",
+     "721f909902c033d1",
+     "a209ddf6258e7acf"
+    ],
+    "24": [
+     "06cf6870a1373202",
+     "075d74371328d5ef",
+     "0cf3c7ac4bcf0fd1",
+     "33e3766ac3f96e0e",
+     "3a7bccbf781ec943",
+     "3c2d294cfdd14fe4",
+     "46ac5f5784cfa6fc",
+     "4958611ad76e41a9",
+     "6619c73d13b70858",
+     "66bd34563cf6e0bd",
+     "7d0a3b3a83d4469e",
+     "7d7913f8b3e5d387",
+     "7f341e7f59cb67be",
+     "96f79bc63e80d772",
+     "9ad6142f8e97e533",
+     "9c8b2f5b55fc8360",
+     "9c96e88f2e72734a",
+     "9f236851b5cee336",
+     "a2b2c44480aeaaaa",
+     "c77825a2e5e5e4f1",
+     "d226032d2a028ad4",
+     "da816755a1c1f0cc",
+     "ddc502b74dd028f8",
+     "feffb3314e792b10"
+    ],
+    "32": [
+     "dd84a5b9395e9f4e"
+    ],
+    "48": [
+     "0353db1c58477312",
+     "04bc976060072ee3",
+     "4cefd3069e88604c",
+     "c37f4ead46a558ed",
+     "cc6995fba0cf37e0",
+     "e41a066231ff2151"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c80a9258f00c05591f8f0db272eb56c93a708e510c1db1063934ff4b7d413f53",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-cafe-parasol-v2#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "21b332e8ab178e13",
+     "721f909902c033d1",
+     "a209ddf6258e7acf",
+     "e2d20513b054f9cb"
+    ],
+    "24": [
+     "047573ece1ed99bf",
+     "0d602ea7a60b2403",
+     "10015a6da8d1f333",
+     "15a9c6989dd41af6",
+     "33e3766ac3f96e0e",
+     "3c2d294cfdd14fe4",
+     "430fc3de8a380b11",
+     "5bf8a7e093ff7a68",
+     "60624856cc5f9355",
+     "62e377c935eaf657",
+     "7d7913f8b3e5d387",
+     "9ad6142f8e97e533",
+     "9d13f62efeaf886a",
+     "9ee81dbcda585964",
+     "9f716f47c418bbf4",
+     "a2b2c44480aeaaaa",
+     "a620b241c1b3b49c",
+     "c77825a2e5e5e4f1",
+     "c964b4dc566ae788",
+     "cd0332e3041afa89",
+     "d10e7a36593abee5",
+     "d55c735f8cba500e",
+     "da816755a1c1f0cc",
+     "ee16e5a924bbe40a"
+    ],
+    "32": [
+     "3ac53001868b3010"
+    ],
+    "48": [
+     "51cd13b0b1a8762c",
+     "6e34f03badaa6e7d",
+     "b9d933cd7bdf2d1a",
+     "be3a012d745051a3",
+     "ca638a7ae68dcae2",
+     "d52c53fd57babb1b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f7dbff970db0152f2b608767e0ac0f349176b23e8b2dfc23006fcaf146cc7f0a",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-cafe-parasol-v3#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3b3f8313adfde291",
+     "520e62946780ecb6",
+     "5f905404333d31ed",
+     "e29c4b27c8cfaaa1"
+    ],
+    "24": [
+     "09b6f96b295386cc",
+     "1f43d0b580a81eea",
+     "2154584969669628",
+     "33e3766ac3f96e0e",
+     "39f59c098effacb1",
+     "3c2d294cfdd14fe4",
+     "442ae04d99ce73bd",
+     "54d985ebebc81666",
+     "5af0469415d3ce32",
+     "624cd58970cd91c3",
+     "6cbcc25355945b3e",
+     "6eec6a4dc24230bc",
+     "762a36535df6ea70",
+     "766e2d29fd75b4bc",
+     "7d7913f8b3e5d387",
+     "90ddc0d0b63c5102",
+     "9ad6142f8e97e533",
+     "a2b2c44480aeaaaa",
+     "a4645e38737358c8",
+     "cb3860a5ada9ee2b",
+     "da816755a1c1f0cc",
+     "ea70d07a736a7049",
+     "ed205dc2265a9841",
+     "f39b17f9dd105b93"
+    ],
+    "32": [
+     "75dea4eaf675a51b"
+    ],
+    "48": [
+     "08fc14a2b0930e73",
+     "0d2a0d3498accfde",
+     "2dec531877f9b8d1",
+     "8df019b388ffa211",
+     "cd1c0ebef6c9c2c2",
+     "fefa66d0bd8afb57"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "730f54ec7025b1c54bccc622490eea46bc41aa918852712fed36e4c38b2d55f9",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-cafe-parasol-v3#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "36154925cca2a05d",
+     "3b3f8313adfde291",
+     "707aa9e8139e59b8",
+     "e29c4b27c8cfaaa1"
+    ],
+    "24": [
+     "2154584969669628",
+     "2c15e1d5ac5339dc",
+     "310fb3a197b69941",
+     "33e3766ac3f96e0e",
+     "340cd01cb61655cb",
+     "3c2d294cfdd14fe4",
+     "4326b01f0fff86eb",
+     "52e93c6c640ed6aa",
+     "54d985ebebc81666",
+     "6cbcc25355945b3e",
+     "6eec6a4dc24230bc",
+     "7d7913f8b3e5d387",
+     "8805e482e74f71d5",
+     "8c86be82ac3b8b53",
+     "9ad6142f8e97e533",
+     "a2b2c44480aeaaaa",
+     "a4645e38737358c8",
+     "acdb07628ecc1f96",
+     "cb3860a5ada9ee2b",
+     "cef1b5abc1056b7a",
+     "d8a45dfb6f64f788",
+     "da816755a1c1f0cc",
+     "dc607604b89b5c20",
+     "ecd38d05c0719bf8"
+    ],
+    "32": [
+     "33811eeaa1302468"
+    ],
+    "48": [
+     "5bc5719d3afe90fd",
+     "6ef9dcf473066137",
+     "b43b7475bc677a26",
+     "b749f0f141115d30",
+     "cb434e52597cc5df",
+     "ecb1dd6bb2eaea63"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "133c5b367f19c5989e225e3102e8a073de0bd334e96377cc020049e93d8319dd",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-cafe-parasol-v3#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3b3f8313adfde291",
+     "86bee78fde1cb09d",
+     "b0465527a9b12925",
+     "e29c4b27c8cfaaa1"
+    ],
+    "24": [
+     "059ff63ae5900e45",
+     "05ae272603805ce5",
+     "1e75a7334ef8629c",
+     "255f5af82bf1442c",
+     "32fbd0afb9d3552a",
+     "3384f5a2728fadac",
+     "33e3766ac3f96e0e",
+     "34959582a028e978",
+     "3c2d294cfdd14fe4",
+     "3dd79f14850c14ee",
+     "44cc8c40229f5393",
+     "4e12e4d7b204e3ac",
+     "63b09ce7e6fc47ec",
+     "7331bed160cfa2d9",
+     "7d7913f8b3e5d387",
+     "86fba6a027b864f5",
+     "9ad6142f8e97e533",
+     "9c1e4c2cb9994156",
+     "a13096baae4fc5e8",
+     "a2b2c44480aeaaaa",
+     "bf0f1d29ec892eab",
+     "cb3860a5ada9ee2b",
+     "da816755a1c1f0cc",
+     "e40ea285be75a47e"
+    ],
+    "32": [
+     "c3e82c13fd3ca704"
+    ],
+    "48": [
+     "13ef4fa596c39d35",
+     "19ac6e7a1f0ebad5",
+     "415254c7674564d8",
+     "6082a6ab79ecfde3",
+     "8aa0377ea4310bf5",
+     "daab1b6294a9a0e9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "02139507b465e511b1ff536625625e7ea2033df1110d394cd9d292b739599101",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-crosswalk-signal#f1",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "b60539fdfb38880e",
+     "f8b057bda1939ed6"
+    ],
+    "24": [
+     "1a607d8608cd6d21",
+     "295e8e75f1f8bf8a",
+     "333448edb33211b3",
+     "3a04eed0d91b9eeb",
+     "3debd88d2fea5cba",
+     "6d03e36da0b7adf5",
+     "b036e295b437e705",
+     "b1192bff7910bd8f",
+     "c8f27fe78ea71ba1",
+     "da6bb6acbbfeb53b",
+     "ec6168bb228d7560",
+     "f9d476f86d6d3420"
+    ],
+    "32": [
+     "5271ce7f2f057178",
+     "625604934828ae5a",
+     "bc572a311485b641"
+    ],
+    "48": [
+     "0046547f0ae870ec",
+     "43db0db35e30deff",
+     "5edc018508f0b47f",
+     "644e9a5bd66792d5",
+     "a347068c638dff38",
+     "bda3d7f0826416d2"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e47d28ad402cde5b856d5aab6b07b725f6e5156fdbe54d68ee86b0907acb0e34",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-crosswalk-signal#f2",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "8796fa173de43563",
+     "f8b057bda1939ed6"
+    ],
+    "24": [
+     "0512ad1bf31720bc",
+     "1a607d8608cd6d21",
+     "295e8e75f1f8bf8a",
+     "333448edb33211b3",
+     "38a4a2739d6962fb",
+     "5084ba6ce28240a0",
+     "71d017ce4b3c7395",
+     "b1192bff7910bd8f",
+     "d49f8eacc6e2a7f1",
+     "da6bb6acbbfeb53b",
+     "f630bff1084bc542",
+     "f9d476f86d6d3420"
+    ],
+    "32": [
+     "05fa4329b7686232",
+     "62cccd6b0401d2f1",
+     "fee4cc3bbf40ceb1"
+    ],
+    "48": [
+     "08c780f6bbe12657",
+     "35deb4df97acfb5f",
+     "3b553edf240fd4b9",
+     "6ddc65ed4dc5ea06",
+     "742080d5b23c2ada",
+     "d88e9afde613069c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b9581fd965cedc47af53c8da35608225db54d50ff1675430d4855ed68c639df9",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-crosswalk-signal#f3",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "50d0024eb2140e6a",
+     "f8b057bda1939ed6"
+    ],
+    "24": [
+     "1a607d8608cd6d21",
+     "295e8e75f1f8bf8a",
+     "333448edb33211b3",
+     "513299640f473e25",
+     "515392c75534de4f",
+     "b1192bff7910bd8f",
+     "da6bb6acbbfeb53b",
+     "de1d78e3f19a41e2",
+     "e11e06df9bddf2fa",
+     "f69dda23f1f5d4de",
+     "f9d476f86d6d3420",
+     "fea58b7c82f3c9da"
+    ],
+    "32": [
+     "07ff5c05db11dd25",
+     "1a9b50d2e6c15dc2",
+     "f832d8a919d73171"
+    ],
+    "48": [
+     "18a66e8cb693ee8d",
+     "3e1b6dbd1fda8b4b",
+     "46fad5a0ec16d65f",
+     "500f0756072985eb",
+     "654964e44ac967d4",
+     "d5c394e17b3464d6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d73e7b3a0b1409717374be13b3a57ab2fdc149a627c49d094ae449e934563c18",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-led-vending#f1",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "5f5acbddee08ee22",
+     "e7d01172c2dad0a7"
+    ],
+    "24": [
+     "25166323af555f94",
+     "2bd13de9b0bb9b7a",
+     "305612318f0205a4",
+     "3a7822f85c1f2f01",
+     "463b905919fa0b58",
+     "68b612ef7447819e",
+     "8cafc65b87810dd8",
+     "b18c614f3a90d893",
+     "c925650e57d4bd8f",
+     "d1ec649684a45a28",
+     "ec23bcd7afafb77a",
+     "fa56ed609d059ebb"
+    ],
+    "32": [
+     "9961637c3fef4e44",
+     "a1011f1b34a24483",
+     "b9006f8eaf501d36"
+    ],
+    "48": [
+     "4700cbf44ffcf85e",
+     "85808ffa30311fe6",
+     "87beb25746447d14",
+     "cc933639484a0f40",
+     "ce3a1cab674115ec",
+     "d42cdea8b97c565d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d7305d1cd24d87189375b8db8f802ae84e0965d090c2ac507327ffb25483e120",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-led-vending#f2",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2b328512bba0ad32",
+     "e7d01172c2dad0a7"
+    ],
+    "24": [
+     "29eae7348f9eac37",
+     "305612318f0205a4",
+     "69d16c23e4694a2e",
+     "6c2cee0d484d87c6",
+     "7052ec4073bac876",
+     "7c0c6261b90a2e1a",
+     "8cafc65b87810dd8",
+     "9829628e3ce7eae6",
+     "aa0e03a63c8ddb8f",
+     "bbf1efdf3abe7158",
+     "d02e46212bc47239",
+     "d1ec649684a45a28"
+    ],
+    "32": [
+     "32766dbeacdfe3a7",
+     "d2c6f4d024fb2bb2",
+     "dc47d67d516c49d5"
+    ],
+    "48": [
+     "14b82cfb76d93d40",
+     "38ae26fcf5833fbc",
+     "796fbf0484413968",
+     "9527f9f8ae2a7540",
+     "95f33de72d718825",
+     "9ed09d8687847c3e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c1a3afd4124eaf3887a5e26c1e953aea5d4b4c5c55ad1d96834e54dfe1be5ef8",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-led-vending#f3",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2d6c54b8c555731f",
+     "e7d01172c2dad0a7"
+    ],
+    "24": [
+     "102f91deb1e9d95e",
+     "1538035c9712cbeb",
+     "1853fb5b496f8198",
+     "305612318f0205a4",
+     "4247490aa3babfdf",
+     "445670013561ba25",
+     "5cc096eb3e03ab69",
+     "8cafc65b87810dd8",
+     "d1ec649684a45a28",
+     "d288abea89c3af31",
+     "e182c6ed98912b98",
+     "f87a266f0a8733b0"
+    ],
+    "32": [
+     "1f7a56329f6aaf80",
+     "36c59fc8328310d0",
+     "66baac8f08755efd"
+    ],
+    "48": [
+     "0ce1d044619ee55a",
+     "22ed8760d2be48dd",
+     "3eb91b27a228fe22",
+     "9ff26c9e2d22685e",
+     "b043c50ac7b4df78",
+     "b0917902b037c675"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f59e3da7528d8d7cb7e35b602338b1915a0a9d1bde8fe3e4159908d3d8a044d8",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-led-vending-v2#f1",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "31e6d908f5f25984",
+     "7915900999e599e7"
+    ],
+    "24": [
+     "0ec9540ef22cb359",
+     "1287f34d23512d8c",
+     "1446ed4759250d07",
+     "3852a0433a9561cf",
+     "462e5b76e475d006",
+     "4899cffeebcbb2d9",
+     "4f1f412880d0b381",
+     "6e1f63b249aa45a9",
+     "8de3a70e38ab248b",
+     "c9329e61a1081079",
+     "dba752cdd8121a72",
+     "f81df26fe9086b93"
+    ],
+    "32": [
+     "313fb7175f54818b",
+     "dcba31ad72cc8a03",
+     "ebd40070d69de92c"
+    ],
+    "48": [
+     "4d817026562b7067",
+     "5679cae36edce3d5",
+     "6dbbbfbd3b3e58e9",
+     "7b7651c4387be046",
+     "8d28d04ff0991bc7",
+     "e8e421ddf91edaff"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "fe78f25cfb5fea3604f4e2fdaef0786d65f346af153c88375f15f4fb48c65e52",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-led-vending-v2#f2",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "31e6d908f5f25984",
+     "e530a76e019cd681"
+    ],
+    "24": [
+     "1287f34d23512d8c",
+     "3852a0433a9561cf",
+     "4831b5be83641472",
+     "64742f8279e4173d",
+     "6e1f63b249aa45a9",
+     "7686c7a1c98b4814",
+     "7b02056a71c3046b",
+     "9ba6ba4d6a391469",
+     "aaa9f2d4b9399f0e",
+     "add96727e9186b88",
+     "c03b40e32f9581a0",
+     "dbf376ae6c7a6182"
+    ],
+    "32": [
+     "931fdd8aa68a7138",
+     "97c8534962668355",
+     "cb2d8aa6a905942f"
+    ],
+    "48": [
+     "22be0689d1c466f0",
+     "35422fb5a312ca18",
+     "38d69d13e897cec4",
+     "73cbc7eb7dcf7433",
+     "8ee69b7c2217e2f0",
+     "eb962e77826f7859"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "bc3aa0f9ebc148bdfe82902bcebe2a9753c3d517a6543d10c9e71bfc2c3be67e",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-led-vending-v2#f3",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "31e6d908f5f25984",
+     "f285ab4f44846060"
+    ],
+    "24": [
+     "04a5ccee08bb939d",
+     "1287f34d23512d8c",
+     "3852a0433a9561cf",
+     "43b9ee56486331ac",
+     "5e425c8c1394f22b",
+     "61d04b740dc00eae",
+     "6e1f63b249aa45a9",
+     "7bf60898f65f8711",
+     "846a3c547c1e06ac",
+     "aa440e36c0497da6",
+     "edc2d2c27c705d6e",
+     "f1f5b4d3fd9d8236"
+    ],
+    "32": [
+     "afee84626e0ecc46",
+     "e18f2729d626ece0",
+     "f7928b9441a99f40"
+    ],
+    "48": [
+     "5627f7994e83e7d3",
+     "8219e7aab75e4834",
+     "94490772d4bd4f4d",
+     "add234328e621f62",
+     "d28937fc260ec4fe",
+     "d8ecf97dc3032a71"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "56521dd64b92a98c60285c33181b7219a29312d7df96f40b1da1f3ca33a11b6e",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-led-vending-v3#f1",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3c4244df6cd6ef7a",
+     "e1ca4b573da6df04"
+    ],
+    "24": [
+     "2ea98e9f11b04feb",
+     "43b33842ac9b95f9",
+     "56fb3784491ba885",
+     "58ffc802dc8fae9f",
+     "5ef0360081a23e2f",
+     "78c06ca186b2cfa2",
+     "b70b45f1e9073bb5",
+     "bc3645fc134c37e1",
+     "bce460d14e51b699",
+     "f49ec4773edb29b9",
+     "fcf420d36fd0b103",
+     "fe6403d73d4484ac"
+    ],
+    "32": [
+     "6a4316ed0af13edb",
+     "da71a516130e2c1e",
+     "e2175d7b0b932080"
+    ],
+    "48": [
+     "1ae7c206a752631e",
+     "21cfd561a9aa1733",
+     "23c57d3ca4e8d033",
+     "2a346b61bbcfd71f",
+     "6efa6bfc23f2062c",
+     "a144ffb136090ebc"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6010f726ef5be3afe18dda1c59a284ac8d4d6121c3ae19da84febf7001e997d3",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-led-vending-v3#f2",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "639903a8e20fb120",
+     "e1ca4b573da6df04"
+    ],
+    "24": [
+     "2882a976b842210f",
+     "577292dd2af8d69a",
+     "5e18f7c2525d416e",
+     "5ef0360081a23e2f",
+     "70b237b2cbf278a5",
+     "8fd33872476b7668",
+     "96377dec98f44d13",
+     "a0086ff684b54482",
+     "bc3645fc134c37e1",
+     "e106a590c26f1cbf",
+     "f4903aa201e0af8d",
+     "f49ec4773edb29b9"
+    ],
+    "32": [
+     "a711c518ad66b7f7",
+     "aa1eba8834fa9b96",
+     "d60158d55437f2e1"
+    ],
+    "48": [
+     "114f12535d6d1317",
+     "78b5c592d0fbb3c1",
+     "ace6db94322ee221",
+     "cf649874dd1832bd",
+     "d3b30507dcae45a8",
+     "ed72755160d56884"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "be6e2d7d324bc3ee5d628e5977c0e9eebfffa420786341202e0f7d61101c70a1",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-led-vending-v3#f3",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "8ab3c66ddba5b980",
+     "e1ca4b573da6df04"
+    ],
+    "24": [
+     "1b614390bbb2a822",
+     "1d4d004c2c858aa3",
+     "3abb45f4c05ac39d",
+     "5ef0360081a23e2f",
+     "663df9537f68c17c",
+     "902b643bdea9bd3a",
+     "bc3645fc134c37e1",
+     "c91e85426d71c7ec",
+     "cbf5729abbef1afe",
+     "e6d55bc9ebf0a44a",
+     "f49ec4773edb29b9",
+     "f5397749663259ea"
+    ],
+    "32": [
+     "07df236ee093814f",
+     "36d7b70ca3fd451f",
+     "ab2c67bac0c2628c"
+    ],
+    "48": [
+     "1dc8d8a50f8e0200",
+     "82d0d782d9e66c12",
+     "8dbf65cde23bcffc",
+     "a8b128bb5adc1fd1",
+     "c12276f645f17212",
+     "d3bf8403b318af45"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "909b45e29f0a24e636afe77267f122e7deb6520a4b0c8218725a1e14d4e892a9",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-pojang-lantern#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0a975ae65b68b6fb",
+     "a17df48582bf9fe6",
+     "f3f9223bbd67a5e8",
+     "fd9e1d11d7dd962b"
+    ],
+    "24": [
+     "02037d8cfd42a74d",
+     "0bd8bd927aa308e6",
+     "28b63461fcc196a8",
+     "2f01739bd31f3f4e",
+     "30a2c14aa6c4e23a",
+     "30d6d255255ed900",
+     "46dd5aa628f56af2",
+     "53974b260eafd24d",
+     "5e4d9339386c28c7",
+     "676be80ccbebcc19",
+     "7b8694db6db82850",
+     "8d0870675f8300c4",
+     "8d140658d456ce1c",
+     "ab7e0fcae3dbc8b1",
+     "c20f37278c75017a",
+     "c65ec7a2f8370a09",
+     "c6e0889c455e7124",
+     "d1e49fb69bf8c97f",
+     "d3c5ccdc05d84754",
+     "de7f308851e83188",
+     "e2015b1a1e7a337f",
+     "e77d1e9aa70af528",
+     "f2aa71ca4fd63cfa",
+     "f68ed686eccdfdbb"
+    ],
+    "32": [
+     "26631b59edd954a3"
+    ],
+    "48": [
+     "2a7d0a0aa78cf89c",
+     "3c0b14c575fae2d0",
+     "7376133f9385b6e1",
+     "91760a4e6eea608f",
+     "cfdf12d0f91d6285",
+     "d15b170316a30ad3"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "99b77e44f01884645b49ca480bab286f445af6f34aea56e18014995f0a9aca0b",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-pojang-lantern#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "060a366e535fec91",
+     "550ebf6266155eb8",
+     "f3f9223bbd67a5e8",
+     "fd9e1d11d7dd962b"
+    ],
+    "24": [
+     "0bd8bd927aa308e6",
+     "183f09d63d5df289",
+     "1e81af856aaf5387",
+     "30d6d255255ed900",
+     "4bd15fb157cce6f3",
+     "50f623c55201bdcd",
+     "676be80ccbebcc19",
+     "6b766d5bc07a70fd",
+     "6ebb101ae6a14b74",
+     "7d968994233f46ad",
+     "83e0ad2e9e3031ef",
+     "8d0870675f8300c4",
+     "975da09c2c0cd45c",
+     "9c00379f99e9b675",
+     "9d100a406c6bc516",
+     "a52c3e35ae996aa9",
+     "b6bcad2e021c670e",
+     "cd22a98e38e55771",
+     "dbc47c9c54b079c3",
+     "de7f308851e83188",
+     "dfcf4ac7ffd7a7e7",
+     "e0c03e74ad83f9c3",
+     "e2015b1a1e7a337f",
+     "f512b8be2125d62a"
+    ],
+    "32": [
+     "083b80c7bfd89203"
+    ],
+    "48": [
+     "10df7740dc8b4a34",
+     "489294dfe92440bf",
+     "73c59116ed5f17f5",
+     "9aec891cbb271064",
+     "9c3e5a4d1b1d7e7a",
+     "afd9cff51e8f010e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e431f747aaab25a22c81f4f9458b231cf82e06f353fda40498288f369146f52d",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-pojang-lantern#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "c7f9a287cc151af2",
+     "ee3f10a1d81b74c1",
+     "f3f9223bbd67a5e8",
+     "fd9e1d11d7dd962b"
+    ],
+    "24": [
+     "020c1d46fb46c730",
+     "065c2f70d959f527",
+     "07a736baaf4061a0",
+     "0bd8bd927aa308e6",
+     "21d571bc72fa9b77",
+     "2eaf600918a603e8",
+     "2ffdb57ff16b6804",
+     "30d6d255255ed900",
+     "3792a6639885b04b",
+     "50f623c55201bdcd",
+     "61f51a0f7e22a37d",
+     "676be80ccbebcc19",
+     "772c175dcc9d98de",
+     "7d968994233f46ad",
+     "8d0870675f8300c4",
+     "a6e7417bd65b09b2",
+     "ad514b84b03484b4",
+     "b8a8d4b3a9a5db1f",
+     "d0f0a65d805555dd",
+     "de7f308851e83188",
+     "e2015b1a1e7a337f",
+     "e4537fb88fc95eb0",
+     "e742ea0b217ed2a2",
+     "f512b8be2125d62a"
+    ],
+    "32": [
+     "195db189c4dcd5e4"
+    ],
+    "48": [
+     "1e2e4c892ec32e9c",
+     "23e5266468cfc307",
+     "48a8b16140bd8382",
+     "518835387bb6e99f",
+     "6918c70bd304f712",
+     "e4abfd282875fa1e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6d7d34bb745a49ffb6d33a197e839b1bf95cff2998121da80495b74930944c0e",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-steam-grate#f1",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "38d3fa64d86e7ed8",
+     "5e8ee01ec7e4a59a"
+    ],
+    "24": [
+     "135c38e22d2eef2b",
+     "44190836d840de26",
+     "59837e4065124845",
+     "69cf8453a0b993b5",
+     "7b3c298ef8cf55e2",
+     "820607f2de95a5e4",
+     "929571f22688c02f",
+     "bbb009c0dfc0fc6c",
+     "c280e99a387541fd",
+     "e58b3c2f2ccd6c00",
+     "ef4f4f1b6e0ebaad",
+     "fac7f4a0d9f79aaa"
+    ],
+    "32": [
+     "647e5a0fc41e7d93",
+     "be357383dde3fda6"
+    ],
+    "48": [
+     "3f5f9eda41529a39",
+     "610aa1275145a220",
+     "7bc5fa6346a43ba3",
+     "8cb7779949c55c2b",
+     "c20bde2d59660cea",
+     "f24112b0ca49f9a8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "fba9359767021a08e6334701bbe19c963f3ad6121d39ccf62261527ae9210257",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-steam-grate#f2",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "1b8ca2ff78324343",
+     "ae5d0a7c937603e3"
+    ],
+    "24": [
+     "10765d13f37c6697",
+     "1d6fa6946ac12d2a",
+     "2d6856ca02f4ec43",
+     "41d10067bc17d373",
+     "472a2e620825f0ea",
+     "69e0f647ec9aa545",
+     "7b4a06954e2f17b3",
+     "7eca9116d8e167f5",
+     "9c2509ba0f4bd33e",
+     "a53cf83cbbb8e40e",
+     "c0e73dafbb68e09c",
+     "cc966884b2b03576"
+    ],
+    "32": [
+     "7f4c209a27c98e06",
+     "80df16840459322c"
+    ],
+    "48": [
+     "025775efa2659b0a",
+     "21b5b0266a390adb",
+     "24eef5729eb029e5",
+     "89c1e49264a84926",
+     "ee7f3d353c910975",
+     "f74086b512552f2f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f388394ce9ec97d2c0f040c56e0b95e2fa532de42182d2b52344092ae5e5b78f",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-street-steam-grate#f3",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "05871019aa4fea96",
+     "dd0d2f240112626c"
+    ],
+    "24": [
+     "56147d36acc1e6c0",
+     "5dfc9db8155128b4",
+     "7abbc9d2c6ee4c24",
+     "7f218b9ce2cac0b8",
+     "8ce5ee37a639fcf4",
+     "c10029e046afc284",
+     "d05f37c11e1c693f",
+     "d60f31ae8b255c3d",
+     "d8a8fa455f9e8e7b",
+     "da94e3fb792ff5d4",
+     "f8864f6e3d1e5506",
+     "fcdad39417cd922b"
+    ],
+    "32": [
+     "57307f60a632bcd8",
+     "eae56e2f7d06c621"
+    ],
+    "48": [
+     "177530d8c8007a25",
+     "4d7e498367c46237",
+     "5f53a52fd2154d2c",
+     "6de5393207e8e77a",
+     "9b11485f008352a4",
+     "ce1b8509a62d2ceb"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "cf6cda00beee780314aeed32b6cd94138e71eccb956656f6704feff17ad9d7b3",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-ginkgo-golden#f1",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "4dc754a0f4408c78",
+     "5fec8b5e4c533772",
+     "683694243f7b8f33",
+     "abd7da69bec5d6bf",
+     "d6f8d3043ccfac08",
+     "fb13d59f6519c9bb"
+    ],
+    "24": [
+     "0d3b7d843ef187c5",
+     "207a8bd32d9957a0",
+     "35cc1de0daf165c0",
+     "5796664fe78db756",
+     "58c8eea6d1fb48a1",
+     "5bffb3195b1a902d",
+     "9349aa6215c196da",
+     "93ecdce713ec082f",
+     "9cb61d3f6fd65f58",
+     "a6e3801aa0e40915",
+     "bbb483b9bc64a416",
+     "f300a6478b101883"
+    ],
+    "32": [
+     "1c86faec7eb49896",
+     "6b84021b5b60fd12",
+     "ad747457487d7b1f",
+     "d663c2064a5f1910"
+    ],
+    "48": [
+     "17e47b8dcfd62404",
+     "4f849a31265d355e",
+     "8b1b89018bf51684"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "23f4a124cfbb36cea0b6bb463e3c960127da0720071c1489c31be0357c50bbb7",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-ginkgo-golden#f2",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0b92b20e2d4c7e05",
+     "35bd2aed73247abd",
+     "4dc754a0f4408c78",
+     "4eca6435086c8c9b",
+     "683694243f7b8f33",
+     "fb13d59f6519c9bb"
+    ],
+    "24": [
+     "093a72fb59c804b5",
+     "0d3b7d843ef187c5",
+     "475b5d64f314be11",
+     "4add74affe6216cf",
+     "5059431ebecb868c",
+     "6d51e9c419846506",
+     "7b80f50efc5e1f33",
+     "8de6b97c376d34a5",
+     "9cb61d3f6fd65f58",
+     "b00a6311a96cde2f",
+     "d1bed44e148e3c48",
+     "f37d2008d0c2df63"
+    ],
+    "32": [
+     "858569ea124c9e5c",
+     "896b0a0741af6dc2",
+     "d663c2064a5f1910",
+     "ddf8f826105d55d0"
+    ],
+    "48": [
+     "165c7ec0f34be182",
+     "167e971ac2b27064",
+     "396e1e412df4c0f6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "02097053f5b9ba7194ce612a793c165218c289ae655d47911adf60fb7b6a5a19",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-ginkgo-golden#f3",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "4dc754a0f4408c78",
+     "683694243f7b8f33",
+     "9072bcd53e915d6d",
+     "9ca0cbac4bf08888",
+     "9cdff84a55228ac7",
+     "fb13d59f6519c9bb"
+    ],
+    "24": [
+     "0d3b7d843ef187c5",
+     "1296bc9bf63429b4",
+     "3118e31bbd130c42",
+     "340e2b116617bce8",
+     "439ed94c13effaa7",
+     "4a4a91d2003f80b0",
+     "54b7948162eb654e",
+     "9cb61d3f6fd65f58",
+     "b92164974098d816",
+     "bf798e29637cb661",
+     "d78d671bf518851a",
+     "fb74c7b62bf463ef"
+    ],
+    "32": [
+     "64c1a332ad617aad",
+     "95a6963f24b78fd8",
+     "d663c2064a5f1910",
+     "f25207942121399e"
+    ],
+    "48": [
+     "28a24ee1d1c80a27",
+     "b8f4863c675f24c2",
+     "c77c08179e7d0691"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7629e663a3f93d478450a6466a1c9c8a84cf745f078766450939ec872426af75",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-ginkgo-golden-v2#f1",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "4dd92f7362a1c30f",
+     "96ec9774deab3af0",
+     "9fcad3e72fe2549c",
+     "a42b80b32cfbbbc1",
+     "ad8c5f1047850b1c",
+     "b1bfbcfed97f68ca"
+    ],
+    "24": [
+     "15ac13019a7e6dc3",
+     "215e55aa358e60f8",
+     "2e3221b16a1a7490",
+     "3edb8cc52edacd90",
+     "42edae6e88cd0e94",
+     "5f241852d0078ccf",
+     "6c31233c205d51f4",
+     "7d92535a00be8747",
+     "a383731130660f32",
+     "f2a3e56e1b296257",
+     "fb8d861e332ee005",
+     "ff30f207ab6cfdb1"
+    ],
+    "32": [
+     "2d23d68f8b613787",
+     "33b284bc8b73828d",
+     "8b373890fa833e07",
+     "e48542e69dca7c17"
+    ],
+    "48": [
+     "1cfa714a86d3977b",
+     "74ba4b1ebbbff170",
+     "e84861d7fe54c123"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "60ef8275d55ca4234642fe6ac9fa95e872bec1058630007864b488c9e5dc2781",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-ginkgo-golden-v2#f2",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "4cb4a804be0704d7",
+     "67e855f9fd62ff02",
+     "9fcad3e72fe2549c",
+     "a42b80b32cfbbbc1",
+     "b1bfbcfed97f68ca",
+     "dc80ecb5000669c1"
+    ],
+    "24": [
+     "29c675520edaf872",
+     "42f78005e6763517",
+     "5fd1d19b81b5b873",
+     "7bf9cef027d7aec6",
+     "7c73abb59e548e21",
+     "7d92535a00be8747",
+     "7e840709127f9e3f",
+     "93ad5e44ee6d1374",
+     "98b4117382787245",
+     "bc3532c40a7c436f",
+     "cf037ec2c22a5f7c",
+     "fb8d861e332ee005"
+    ],
+    "32": [
+     "0e2c13120c1e2fc2",
+     "2d23d68f8b613787",
+     "8ea7749daca531d7",
+     "c9f277f38023788b"
+    ],
+    "48": [
+     "39dc1f200133b159",
+     "3a39219eb5d2c8a1",
+     "7472b98012528cdf"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "148d048b519b41c8865f6a964daa0e29496cbe074ae03eaa8140a3dce9809026",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-ginkgo-golden-v2#f3",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "37eb24a7c9e23c29",
+     "939baf234d17b947",
+     "94fddf336ed125ee",
+     "9fcad3e72fe2549c",
+     "a42b80b32cfbbbc1",
+     "b1bfbcfed97f68ca"
+    ],
+    "24": [
+     "160d8bd3c19e6acf",
+     "32677ef7e6c02612",
+     "3f6d31823b0ab302",
+     "563042f354442d5b",
+     "7d92535a00be8747",
+     "89eba414e083dfb8",
+     "98ac41bb2713c0b4",
+     "99b72d37484af661",
+     "ae7b25847caac83a",
+     "b5b695ba87e904f9",
+     "e0930e14ab087954",
+     "fb8d861e332ee005"
+    ],
+    "32": [
+     "2d23d68f8b613787",
+     "3c7d153840c38a23",
+     "49b8790ec0cc1389",
+     "bf85e6717b05da90"
+    ],
+    "48": [
+     "301fcc029ed50266",
+     "dbdaf2f749b570e1",
+     "f88c9aa8e1b957b0"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "05e7a4fa41f76ed428d3363bdef3759cace5a9e8237c22e088dd0bae63d37e87",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-ginkgo-golden-v3#f1",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "7d24d9f557198444",
+     "901383e2525c086e",
+     "dcd4e7847565a953",
+     "dee966653b9ca4c2",
+     "e1d5e29c8123804b",
+     "f2280fde7af2d336"
+    ],
+    "24": [
+     "02b7ab89aef3707d",
+     "0d1bac406c341cc5",
+     "12dda7a533855198",
+     "12e2d108c589919c",
+     "146df569bac69103",
+     "2bce195260aee23e",
+     "781af68774381c72",
+     "97bef57a99cd680d",
+     "9cde0429bcc27272",
+     "c493cd027b49f6a6",
+     "da5b97f97daeb70e",
+     "f55095284ba98fb6"
+    ],
+    "32": [
+     "1121a12a245c0629",
+     "292d2d78349a5dfb",
+     "4413de4e931c0ae4",
+     "7af941c73fbce769"
+    ],
+    "48": [
+     "5c22258549732a03",
+     "69b0b21ff7bc5aeb",
+     "bb38234ded8f78d7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c4c9ef35fc1efe3bad1b83ee8c9a4cbacf45bbd2e2fcdb631477f769a1e62cd7",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-ginkgo-golden-v3#f2",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "6d011564c118bb45",
+     "7d24d9f557198444",
+     "901383e2525c086e",
+     "98a1419b63895c05",
+     "e1d5e29c8123804b",
+     "fefc8078fa8726d6"
+    ],
+    "24": [
+     "0d1bac406c341cc5",
+     "26e6fc10f3538719",
+     "329a99d0e6747c8c",
+     "43d1ed6b556d0215",
+     "7519bd58305077a2",
+     "781af68774381c72",
+     "c19b7c60af99b842",
+     "c947830a81a2cf72",
+     "d9b1950f90570017",
+     "de08169b7f1876a9",
+     "e740655f40421085",
+     "fa7fa9a61fb5ca9c"
+    ],
+    "32": [
+     "12c2c71907189434",
+     "4143dd076d8db9ff",
+     "4413de4e931c0ae4",
+     "926109eba405d878"
+    ],
+    "48": [
+     "1d9838f5479434e1",
+     "a6cb86ec6551826c",
+     "cd843237d14df7c0"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f2a8790acdc79b02f34882c6747aa62d994ec5dd2d3854883cadbb0f6428682d",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-ginkgo-golden-v3#f3",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "2ba38dbd7e708fe9",
+     "50753a23542f018a",
+     "7d24d9f557198444",
+     "901383e2525c086e",
+     "e1d5e29c8123804b",
+     "e653588bb344ec31"
+    ],
+    "24": [
+     "0d1bac406c341cc5",
+     "299bad908f7f4887",
+     "3da59fadbdeb9430",
+     "4dd645be452b5a77",
+     "5c1044e2a25d39bc",
+     "781af68774381c72",
+     "7be7b82d2cd82577",
+     "831c0360a9c9361b",
+     "ad80d81b30fbccf5",
+     "bd80663a578b6ab4",
+     "bf27e3d273721e66",
+     "fe59900637488600"
+    ],
+    "32": [
+     "4413de4e931c0ae4",
+     "71fc683a524d7d8d",
+     "7cf72277254788b7",
+     "a316e5e73d1f10ae"
+    ],
+    "48": [
+     "146d6e65e0f7133d",
+     "33576148169da1cb",
+     "3608fcb57dc06324"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "87fa675599633f0f0b946f7e6190d89e8043a63f787a776326dfe9b7242f1adf",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-sakura-avenue#f1",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0760eb8e244d8c9a",
+     "0b7d45d16871b27c",
+     "16d849b993d067b2",
+     "2f88a81d4508435c",
+     "6210d0effa7a9275",
+     "c3b79501e9ac3072"
+    ],
+    "24": [
+     "01af05b7a6a54f2a",
+     "13915f29a127d2fd",
+     "1c3eb5d431cb481f",
+     "6f76438532039549",
+     "750ec302d8816c28",
+     "80c929bec90cbded",
+     "a9e32cfa349cc039",
+     "aad1bccc6da78b6f",
+     "ad27400dabee210a",
+     "c7fde07562142029",
+     "d19f655878db733e",
+     "d8dd38f7eff0351b"
+    ],
+    "32": [
+     "346070e5c19aac91",
+     "3717979e8966541e",
+     "78533e4dddcf1410",
+     "86133fb4cd6225e0"
+    ],
+    "48": [
+     "1ddc5c06e0aa7179",
+     "47cfcba83602bdd4",
+     "48f2d972f302aa1b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e0179440287d316667197b6491be57748c652d81df6b9371d2898a4068de8e9f",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-sakura-avenue#f2",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0760eb8e244d8c9a",
+     "0b7d45d16871b27c",
+     "493e248ffe65d1ea",
+     "6210d0effa7a9275",
+     "749dea1300542f17",
+     "cd194886f468dcd0"
+    ],
+    "24": [
+     "165dd0f9fd8cfd7c",
+     "22275452022a9367",
+     "38669b62e6c2464c",
+     "4efb53ac083a21cf",
+     "750ec302d8816c28",
+     "85853f92ca53c334",
+     "865e2037e274d19e",
+     "969258ad512f70bd",
+     "a0d709863eb580f4",
+     "bd702316a6791f86",
+     "d19f655878db733e",
+     "f3b6cc3430d6fea5"
+    ],
+    "32": [
+     "83735fdf489e2a31",
+     "86133fb4cd6225e0",
+     "cc861b8cb987d7ac",
+     "cd6bd84007468d27"
+    ],
+    "48": [
+     "79c500fca4950d74",
+     "af7a97f1897cd888",
+     "b4de41ab7c7f3c97"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1b7d5ae68b155eb1c6c46bdff6eb109cc1136ce830e2419541d8294b436ff947",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-sakura-avenue#f3",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0760eb8e244d8c9a",
+     "0b7d45d16871b27c",
+     "25ac63684b57771d",
+     "3950882cef84acbf",
+     "6210d0effa7a9275",
+     "f50c62075478bbdd"
+    ],
+    "24": [
+     "40af7fa1aeab24fc",
+     "6d815f1de8b71552",
+     "6f180c42a5a49ea1",
+     "750ec302d8816c28",
+     "88baa3161a94e94f",
+     "9753a2e39ece89b6",
+     "abea6400c88be8af",
+     "b858d934e54ba4e8",
+     "d19f655878db733e",
+     "f566a0d10eec5c73",
+     "f95892434dcd3167",
+     "fa244e6fa2a1b472"
+    ],
+    "32": [
+     "23cdffc658ac4e75",
+     "2432368edfb670df",
+     "86133fb4cd6225e0",
+     "a89634b8badf852b"
+    ],
+    "48": [
+     "0ea8738fee7f4038",
+     "3ffec5d007f337d3",
+     "9d355188393febdd"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8876320a2e1dd1f301ece2dcbb3402613a2720f4fffd4c478e3a571eb44fc1f2",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-sakura-avenue-v2#f1",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "3e71a6c517fa895c",
+     "4b3885ecae9614a3",
+     "61c52248bb48d3bf",
+     "710599f5c894cf8c",
+     "d431da1dbcaaea6b",
+     "f772f2a8edc8060b"
+    ],
+    "24": [
+     "16a3b588c6654f61",
+     "291750fb5a6e1e52",
+     "30adb6812fe45045",
+     "432f371f8a6e6817",
+     "64586047a309a983",
+     "7073bfe2aba5c169",
+     "8862727c1f2c670f",
+     "8dbb7b759a47ee9f",
+     "94d599971eb6baa0",
+     "a4e0d5a3f701b275",
+     "afb2d359631c538a",
+     "e8b221d50403b89b"
+    ],
+    "32": [
+     "b3f8fbdde4afb341",
+     "e41b888ba8f66807",
+     "f1c1db2b04c21c26",
+     "fd5ef31b42db22ce"
+    ],
+    "48": [
+     "06b54dc834591521",
+     "8b253c2223a531f8",
+     "efdb54ac371ec60b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "53216d20d86c3bb4c76faab34288295fbaa953d9866a2818dc0537a31f44a5f2",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-sakura-avenue-v2#f2",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "510b2d705a0f6cdb",
+     "61c52248bb48d3bf",
+     "6b811556fce2fd7a",
+     "710599f5c894cf8c",
+     "f75632d6473bafeb",
+     "f772f2a8edc8060b"
+    ],
+    "24": [
+     "3f9fd99ab4bf2937",
+     "4c9921abb0c85315",
+     "62d274181cf3e483",
+     "64586047a309a983",
+     "94215d2558c45ca4",
+     "94d599971eb6baa0",
+     "98cc55eb003ba22b",
+     "a4e0d5a3f701b275",
+     "b886697bf63b32c3",
+     "ebbbaad5a3ba0aaf",
+     "f7199ae56f611360",
+     "fd543af13ccdf7f7"
+    ],
+    "32": [
+     "18ba7377d349d665",
+     "31f18afdf0064a7c",
+     "7aa7918929cc75a5",
+     "b3f8fbdde4afb341"
+    ],
+    "48": [
+     "b897502043207946",
+     "f0637c76a2a057f3",
+     "fa5095bf1a1801fd"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7835b4595e53e1d5df918f29f8618cdd981a9c23b40f69ee90752a0e1710b8f7",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-sakura-avenue-v2#f3",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1a1c98e52952f865",
+     "61c52248bb48d3bf",
+     "710599f5c894cf8c",
+     "a352ffe2d5e8ac6d",
+     "b954c1b3df24d614",
+     "f772f2a8edc8060b"
+    ],
+    "24": [
+     "19bbb6175b59c7f8",
+     "338d09fb599f8b74",
+     "63b05af64e86cd44",
+     "643260c3bfdb0607",
+     "64586047a309a983",
+     "66342a029111268c",
+     "7f893e7ebb30e101",
+     "94d599971eb6baa0",
+     "9a9bea8ec8ac58bd",
+     "d62488a22dd9d4fb",
+     "d8384dbd6751407d",
+     "ffb2dbd76fd86925"
+    ],
+    "32": [
+     "3752eba9cdc15d2e",
+     "702b29f807630f97",
+     "b3f8fbdde4afb341",
+     "c6828cdb1b99090d"
+    ],
+    "48": [
+     "3bb276c3e20f0ed0",
+     "5471915fcd820870",
+     "5d557df1ecf7522d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9313a6a1aa70736118c1ac040ba50b123484b6c2660a46eb38562f9eeaf8e801",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-sakura-avenue-v3#f1",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "5c0a5e5a493feb27",
+     "6d3722e89f4ca9dd",
+     "7af15907d6af763d",
+     "8ccbedd4656bac69",
+     "b671a8499f8b94e6",
+     "c70e062d51f83ad9"
+    ],
+    "24": [
+     "0ab0463e93d47ec0",
+     "4ef8778d5ec57018",
+     "51f393dcf31cec7e",
+     "59c18e4208d7dad6",
+     "7400561810fe2963",
+     "78b8b2764557fe31",
+     "a1e1bbd0251ed6e8",
+     "b6ad0399df3efe6f",
+     "e813a9b4b024ca60",
+     "e9972c85ff1d469b",
+     "f2162c897f2cc984",
+     "f58d86f56dfd999e"
+    ],
+    "32": [
+     "12f6d0e57f53b40f",
+     "3d3b33692f9e174c",
+     "5ac9ebc9c5efd993",
+     "81a2df3e1fa012f6"
+    ],
+    "48": [
+     "c2c1df6f0b2fb377",
+     "d09732491ff8a8aa",
+     "d922af798b1f2ab5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "bdc5bc459a73a7e76e952e6151093b54fa154c88eb4c0f5ee1d75078feb1aee8",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-sakura-avenue-v3#f2",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "13a7a03e511bdd10",
+     "5c0a5e5a493feb27",
+     "7af15907d6af763d",
+     "868fa8c31a46348b",
+     "8ccbedd4656bac69",
+     "9a21c854ffdbf21e"
+    ],
+    "24": [
+     "0f79310c75fd6ce5",
+     "2d3fc7e2cd92436c",
+     "355990e4f2b6805c",
+     "363acd4a55fcba55",
+     "51f393dcf31cec7e",
+     "76fb680fe19cbcb0",
+     "78b8b2764557fe31",
+     "ad4db8e3abfe02b2",
+     "b475d9abd6fffe62",
+     "bfd85cb3576357a9",
+     "d31959268bdb309c",
+     "e127a5b112d9f1ee"
+    ],
+    "32": [
+     "81a2df3e1fa012f6",
+     "b9353d9866b35074",
+     "c452b90f05129171",
+     "ff7fd2af9c2e5206"
+    ],
+    "48": [
+     "2e087faf4746ce57",
+     "6dea3d948e4cb300",
+     "d1058e82ff4f47ef"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0629b92fe42c9ffa29a31bb5e4d7d7b891c82d0237a775f1d5ca8abf82d5ffdd",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-sakura-avenue-v3#f3",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "311b636e2f5acf4f",
+     "348b21cd404d0b69",
+     "5c0a5e5a493feb27",
+     "7af15907d6af763d",
+     "8ccbedd4656bac69",
+     "ae9dc84853f6a107"
+    ],
+    "24": [
+     "18647c9238f8cf27",
+     "3d03e1411270419b",
+     "51f393dcf31cec7e",
+     "66bd42dc74db56ec",
+     "78b8b2764557fe31",
+     "8092a7aeafb6d6d4",
+     "8fa7d5506acdd2cc",
+     "b5583fdfca2fb8aa",
+     "c4ecf9c574fcf086",
+     "ccccf0f177b02a18",
+     "d48556b5de6965b5",
+     "f78a9336a4eafdab"
+    ],
+    "32": [
+     "4c6463a3c730b204",
+     "6d48b715fed43d12",
+     "81a2df3e1fa012f6",
+     "fbcdfccdaa38544e"
+    ],
+    "48": [
+     "1469ea2d76451d9e",
+     "585d49d41d77941d",
+     "cdb2230c7f8c17ae"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "04cbc5ca5888143963256da999256702add0400cfa3aa320ae7ba5b36c928bf8",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-zelkova-shade#f1",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "7825846f15050d9f",
+     "90cab31a6e36aaac",
+     "9e83174123999cd7",
+     "d15eb1de908e0bca",
+     "dc4545e6bb53a89c",
+     "e11cc61b01c5a665"
+    ],
+    "24": [
+     "49a1661a764de567",
+     "615d36e9a698bce3",
+     "65e89f68563a0c0b",
+     "91305e4217a22437",
+     "9b9bba073506d6a4",
+     "a6c7451348277e39",
+     "a8e939e25f7b409e",
+     "ab679a43d6ced7c2",
+     "b56bd2c774ef1a2a",
+     "d589d28446bd15d7",
+     "e7aa0ab73406794d",
+     "fefa9509e72aacd9"
+    ],
+    "32": [
+     "345dc5a9dc9f435c",
+     "4d911f17f8dfa201",
+     "4f613134a0c5db0b",
+     "e9438322bcda4ef6"
+    ],
+    "48": [
+     "97c3fccc057ce617",
+     "d8a748b75aa4a041",
+     "ed5ccad580c01f2d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8f7134e14cc9d8ef4cff744bc3ddd1b83cd4860e4b4eaed8b6edba062001b76e",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-zelkova-shade#f2",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "7825846f15050d9f",
+     "abf3e5ab3671bb8d",
+     "c3f743731b49147d",
+     "d15eb1de908e0bca",
+     "dc4545e6bb53a89c",
+     "fe15d767f07ae23b"
+    ],
+    "24": [
+     "1c1487d36c25aed7",
+     "1fbbdb512dd3a785",
+     "3c6b58a73f18c470",
+     "41ec08cc5166e851",
+     "49a1661a764de567",
+     "59b9bd123375ace6",
+     "763e6f85c8865096",
+     "9b9bba073506d6a4",
+     "baf804365bef8e64",
+     "c52a5e0423478b94",
+     "db15d80697b9e44e",
+     "f510a0b02f68c790"
+    ],
+    "32": [
+     "15a47d5ee5e9599b",
+     "4f613134a0c5db0b",
+     "5686e63aa029440b",
+     "701be39e6904e42d"
+    ],
+    "48": [
+     "33a2fd10490dda49",
+     "a52a947af1628887",
+     "e9a50e8203a36d0a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "994bf62a0c3794b510f99fe38de740340f219ce911082d54a862c6d86daecb98",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-zelkova-shade#f3",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "043e382c1c597977",
+     "10d478a2c1bee54a",
+     "51954fa0af762675",
+     "7825846f15050d9f",
+     "d15eb1de908e0bca",
+     "dc4545e6bb53a89c"
+    ],
+    "24": [
+     "33893cf8bbc0b766",
+     "41b5a7684f3c2065",
+     "447ca5119aee045b",
+     "44aa36d7a31dcc79",
+     "44c279d6479af75a",
+     "49a1661a764de567",
+     "700acdcc022f69a8",
+     "9b9bba073506d6a4",
+     "a134e0e9b18cba1c",
+     "e03838a2f9962f03",
+     "f35d971b65a1dbd9",
+     "fab634a5cb8623e5"
+    ],
+    "32": [
+     "1f89f5cc2ee034dd",
+     "4f613134a0c5db0b",
+     "8204b5ba8d8e7ede",
+     "bebe9f17b692d99d"
+    ],
+    "48": [
+     "5ef9b56c8e3afb2d",
+     "cbd81399d05d3662",
+     "fbcd38ff22cdc5de"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1ae89a6f78f6115b84c96a97b23ad1d9717e7154e0d55d1c8be44890ef8d9f09",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-zelkova-shade-v2#f1",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "08e01d5c7260e485",
+     "170270237f5a75af",
+     "246f07f526ba32f2",
+     "28d59ac163ec53ce",
+     "66ddedd7a856ecd8",
+     "6ee073a76c4d294c"
+    ],
+    "24": [
+     "049cbd439ae6fec2",
+     "64b385da0de62780",
+     "777aca7945543568",
+     "8d0492d49634b60c",
+     "a5d8b8376e88b890",
+     "a935e1c6bc528b82",
+     "b15bbefd7dad16f1",
+     "b4987cb0f2c301be",
+     "b4ac1800b874b407",
+     "d5933e619615cb5d",
+     "e12aa41358edd09d",
+     "f9fb2248af324b90"
+    ],
+    "32": [
+     "26a9dac177f6d3a9",
+     "3db8ff412d14d0e0",
+     "463efc656c9f282d",
+     "fcaaa331f90b903f"
+    ],
+    "48": [
+     "3c0aeb25c558821a",
+     "88a7573f5cbf16d4",
+     "a3c8ff9258528ff6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "bb4e784d1c4ddb54fe79721296141d2c3cf2ff515b941972a93ad7f80d369b68",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-zelkova-shade-v2#f2",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "08e01d5c7260e485",
+     "246f07f526ba32f2",
+     "4c40535c80d7458f",
+     "58abf0897e643349",
+     "6ee073a76c4d294c",
+     "fbe19e785cc8c0d3"
+    ],
+    "24": [
+     "03be94ce42a62a0c",
+     "0ba5137f8e078657",
+     "15d0caa20cd640a3",
+     "2d269130b86084c0",
+     "5c397e822c034f73",
+     "68a1bf16dcf7202f",
+     "a1621aee8cca055c",
+     "a5d8b8376e88b890",
+     "b4987cb0f2c301be",
+     "c1f02bcec5e430fc",
+     "c4589f078a6276c4",
+     "ff46f51f49726d6e"
+    ],
+    "32": [
+     "13cef3b093e74c84",
+     "1ca8063725ab9984",
+     "3db8ff412d14d0e0",
+     "fafcb55396372a50"
+    ],
+    "48": [
+     "073f0d20de81a659",
+     "464367d0ed8fbec4",
+     "d93e5de71770e67c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "26547969c66c3fbc94f1bea7370904356c89e9a00ceb85c416c94870376dd3ef",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-zelkova-shade-v2#f3",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "08e01d5c7260e485",
+     "246f07f526ba32f2",
+     "24bf1e5356edc268",
+     "4923454a35208cda",
+     "6ee073a76c4d294c",
+     "ce8a04bcbb63773a"
+    ],
+    "24": [
+     "012ea2ba1df83f69",
+     "0f9539eaf9e1a9aa",
+     "1918850a14b6713d",
+     "543de03e5135b4e9",
+     "562f2d37d6d209e5",
+     "6b81f2bde9d1003b",
+     "6eec99f47879985d",
+     "804c94352d815756",
+     "a5d8b8376e88b890",
+     "b29ba62414bd7b34",
+     "b4987cb0f2c301be",
+     "bb8411d1197cd9da"
+    ],
+    "32": [
+     "3db8ff412d14d0e0",
+     "57bc871f6e0bd04e",
+     "58e16cc0b7c18e75",
+     "f9b3ba1349af5426"
+    ],
+    "48": [
+     "0554cafce9da194a",
+     "ea911180be61d6f0",
+     "fd35a6164ded12e6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "449e45427d9dcc89419ecb71d14890afeac3d0e6cfe6e394946a5d91f0235e2b",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-zelkova-shade-v3#f1",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "401efb762e257f14",
+     "41a67bde4d70d25e",
+     "58f45f753c5d6b7f",
+     "5db5ffb88289070a",
+     "a9839ccf5082dc50",
+     "d9ad5cca7ade9ef3"
+    ],
+    "24": [
+     "18285944b562dd95",
+     "1fb3a2bfdbdf20c0",
+     "207da3f62e3a6058",
+     "36db1b4c5bfd79e1",
+     "49f2b35c36230842",
+     "67b49a863b54b13c",
+     "83b857952097247d",
+     "880b241e16da1193",
+     "b431844c431c7036",
+     "d3736cf4ab164c3c",
+     "e18e725eac362a80",
+     "fef48343d8d71fd7"
+    ],
+    "32": [
+     "1e3f57fd2035d075",
+     "248d66f446ce365a",
+     "b3fd1b496e8a69ee",
+     "eaff4119d208554e"
+    ],
+    "48": [
+     "4e324c97864d1d68",
+     "a9164f95bc334898",
+     "d6abf43533f0d832"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "90e38893e38723f34d92696d9350a3b5bc0ba80e5114374311c3521340ffdb91",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-zelkova-shade-v3#f2",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "3018f1e71afc5e9c",
+     "401efb762e257f14",
+     "7000300ab344ac3e",
+     "a9839ccf5082dc50",
+     "ac865e44b343b4c3",
+     "d9ad5cca7ade9ef3"
+    ],
+    "24": [
+     "207da3f62e3a6058",
+     "3056292dc3e0d2cf",
+     "439bf7abce06ef03",
+     "54a6b84fbd2d41e1",
+     "76066257b2769860",
+     "7781c9ac06cac827",
+     "ae35e1eb7319eb24",
+     "b655c2a41cdb296c",
+     "c9b024efe17e5d2a",
+     "d3736cf4ab164c3c",
+     "ddf60fecf6d45041",
+     "fd8f197a7d13cef9"
+    ],
+    "32": [
+     "248d66f446ce365a",
+     "52d04d51d1c67fee",
+     "a09119053fce61b1",
+     "ee935986046ce5b3"
+    ],
+    "48": [
+     "1a154b1a6039de4c",
+     "7e8511a5e4fba6dc",
+     "b46fd4564b12341c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3d9e9d2b4a5ea57d4322aa823e8a3e5c0ecb25fbf77027a6e5a7be9a6881f632",
+   "kind": "organic",
+   "label": "modern_city/modern_city/urban_life/mc-ul-tree-zelkova-shade-v3#f3",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1c13061d5cf068ff",
+     "401efb762e257f14",
+     "89e76109274d07e3",
+     "a9839ccf5082dc50",
+     "d9ad5cca7ade9ef3",
+     "e661eca54b7df259"
+    ],
+    "24": [
+     "207da3f62e3a6058",
+     "46511df7cd7ace47",
+     "4d7961ba483dbd88",
+     "53b5f85a4ebbf831",
+     "753d94ade2a2c2be",
+     "a9518751d2c18b02",
+     "b09b5b52d457f738",
+     "b2a6ec874baf8187",
+     "c29c6e42f502b0cf",
+     "c2e1187dc1058c62",
+     "d3736cf4ab164c3c",
+     "de866db7ffbf80de"
+    ],
+    "32": [
+     "248d66f446ce365a",
+     "428579aa3b9c7f43",
+     "7d206c76e52d78e9",
+     "d8cc63f18dbacb04"
+    ],
+    "48": [
+     "1e9cbdc653f7e2fa",
+     "417b6197e49c1841",
+     "89ed4cff46d0decc"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b380f9d5dac014619ab733f270a535d899cd5068a496c22cab5b19c8e80332ac",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-water-park-koi-pond#f1",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2f74560496661e9c",
+     "5b0e7abff17d3f77",
+     "715247428eb0631c",
+     "8d68499e6fddd77d",
+     "bed6798a2a120b72",
+     "f44d7c74c9bf7fff"
+    ],
+    "24": [
+     "01ca5ba56f5e58a1",
+     "02cc0997b5d822f2",
+     "24ee80e0a7e92de9",
+     "266fc80ed5ef6c1c",
+     "5022416df1e24d0f",
+     "55f205068d286645",
+     "a5e6f781caf4a9f0",
+     "b60d545822412dbe"
+    ],
+    "32": [
+     "03a556b41be60c2e",
+     "0fce6574c87c3d47",
+     "2bfb9fcc33e055fe",
+     "86307c58f995b8e0",
+     "fd63e84797556669",
+     "fff1a3f0794106bc"
+    ],
+    "48": [
+     "519bc977fe1e210c",
+     "c2067d743abca727"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ddc46d4949b6faf788f5679fc0df5804c076af1e532f29928971731cbe523a9e",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-water-park-koi-pond#f2",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "184e658691da1a7d",
+     "2868794c596a574b",
+     "5e296c1427f9527a",
+     "9c925e80d1c3cfc3",
+     "a75d23ddd1c6a9e2",
+     "fb115ac8d3d0021a"
+    ],
+    "24": [
+     "1f3f0467e6e56347",
+     "266fc80ed5ef6c1c",
+     "3e8ef6a11060a5b3",
+     "55f205068d286645",
+     "6831b1e3853bbe8c",
+     "72374d32a6db6c95",
+     "7985fce66a7bb968",
+     "7e710cec62c2167a"
+    ],
+    "32": [
+     "611b08908d7d36bb",
+     "8129e864962a2d62",
+     "a58019595c8df798",
+     "a9a08fd48f6971df",
+     "d08dc10a5c60c53b",
+     "d39bef2307bb1ce6"
+    ],
+    "48": [
+     "7e89d1fdadc81dd0",
+     "a381783f39ef148b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e9313b72d747ed920cecfb834b4d62f4fc042cfdac123a8bd2e186e1f1ec52df",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-water-park-koi-pond#f3",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0b49b6156b881113",
+     "95aa6e1148d33830",
+     "b0058ab307733993",
+     "b96f08623ad13183",
+     "ed3c5c2c93467b4f",
+     "f8a2aa5cece0aea6"
+    ],
+    "24": [
+     "266fc80ed5ef6c1c",
+     "340f01ad9e5d76c1",
+     "55f205068d286645",
+     "a732d8e048da68c5",
+     "c7f38c921f443a84",
+     "da34acb6cca040d7",
+     "f3fe3254e37bc3d9",
+     "f446ff51b0b8bba2"
+    ],
+    "32": [
+     "1af191c80349c147",
+     "2442480da6822ac5",
+     "451fde6698f650e1",
+     "904d97bce1f4a5bd",
+     "d5e136f2c0941caa",
+     "f6e4713226a20ef9"
+    ],
+    "48": [
+     "349e066848e9d233",
+     "c54d1e55b28c6467"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "93577c96af24fd72a7dce82798a75bcb11afbf4590ed710f7f9296b03a150f4f",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-water-plaza-fountain#f1",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0df3ee1e09dc5d6f",
+     "3ae88ec671c1fbcb",
+     "42e8e14ed18909b4",
+     "55f668d37a482b67",
+     "5bfa0c0420aafd1c",
+     "6abe061b0f17ab8d"
+    ],
+    "24": [
+     "1819f63f1a9e6983",
+     "7d39f5d51a04fdbf",
+     "8084f8ed8afc7ff8",
+     "918bf3767a229aac",
+     "a895a32bce02a5a5",
+     "b6783aef8c4330f5",
+     "bda239c5b594cad9",
+     "c625143db182470c"
+    ],
+    "32": [
+     "982db3e5ea3170ad",
+     "cc7c0b96f230e68b",
+     "d2071e8c38ae54d8",
+     "e39b14913784a1a6",
+     "f7a68e066d51a44a",
+     "fe384eacc31fce90"
+    ],
+    "48": [
+     "921671c0229f29ea",
+     "c7e7662c867d892c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "60578ec76117cf72c763922151b27ca1de70a04fe067eb377872db47b265742b",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-water-plaza-fountain#f2",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "39e7643bb84be1d2",
+     "416f9d6d843f8bb6",
+     "54d91b41244427c1",
+     "5fd6d1826e9e11fc",
+     "750456c0d573cbbf",
+     "d0a948e0ec60bdde"
+    ],
+    "24": [
+     "1214c019ced84a3d",
+     "52185e6c52348d54",
+     "554c689461af4585",
+     "8d4326b0011f6e3d",
+     "900d6bb61572414c",
+     "b23d1315a492d78f",
+     "bf72cb1a591b8597",
+     "e218f6343a7c5d6e"
+    ],
+    "32": [
+     "4f6f349587e74e61",
+     "53559c4551dd60ba",
+     "7e080813fcf4ae9f",
+     "c36a8d537882965d",
+     "ca1823fc1a86008c",
+     "cc72c92dd3285aee"
+    ],
+    "48": [
+     "6eef2de7b768dc3c",
+     "d95f2ea0037141c9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "970562621121cdc6128bf021f314d0bde57694379b2a07930a1f47c342a79cf5",
+   "kind": "other",
+   "label": "modern_city/modern_city/urban_life/mc-ul-water-plaza-fountain#f3",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1eeed0784bd11b54",
+     "1fedbb017b2851a9",
+     "59a3b2c7f27c9803",
+     "8db83ce307f470d6",
+     "bd5cc4eb19518b50",
+     "df8741c30ee3bcf8"
+    ],
+    "24": [
+     "14abb5d7ea4a5fe3",
+     "59a3e45146c00f4c",
+     "6271d15e6c668607",
+     "a895a32bce02a5a5",
+     "b86ccbf7d4e7bdef",
+     "bda239c5b594cad9",
+     "c358d6b42513d35e",
+     "d78cdb982c0b3764"
+    ],
+    "32": [
+     "0405b1545ff4143b",
+     "0f290487412ef873",
+     "35805c4cf711deb5",
+     "5a155e86d0074014",
+     "867cba0a739bdac0",
+     "f42519a92ce39d1b"
+    ],
+    "48": [
+     "054d0f8c39961788",
+     "ae2cad167f396616"
+    ]
+   }
+  }
+ ]
+}

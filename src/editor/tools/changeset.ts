@@ -419,7 +419,9 @@ export function finishDraftTilesets(draft: Project): void {
  * 계약(`projectClone.cloneProjectForMutation`) 위에서 공유해도 안전하다.
  */
 export function shareUnchangedTilesets(before: Project, draft: Project): void {
-  for (const [id, tileset] of Object.entries(draft.tilesets)) {
+  for (const id of Object.keys(draft.tilesets)) {
+    if (pendingDefaultTilesetBuilder(draft.tilesets, id) && pendingDefaultTilesetBuilder(before.tilesets, id)) continue;
+    const tileset = draft.tilesets[id]!;
     const original = readTileset(before.tilesets, id);
     if (original !== undefined && original !== tileset && jsonEqual(tileset, original)) draft.tilesets[id] = original;
   }
@@ -653,7 +655,9 @@ function diffWorld(before: Project, after: Project, summary: ChangeSummary): voi
 }
 
 function diffPalettePresets(before: Project, after: Project, summary: ChangeSummary): void {
-  for (const [tilesetId, afterTileset] of Object.entries(after.tilesets)) {
+  for (const tilesetId of Object.keys(after.tilesets)) {
+    if (pendingDefaultTilesetBuilder(before.tilesets, tilesetId) && pendingDefaultTilesetBuilder(after.tilesets, tilesetId)) continue;
+    const afterTileset = after.tilesets[tilesetId]!;
     const beforeTileset = before.tilesets[tilesetId];
     if (beforeTileset === afterTileset) continue;
     const beforePresets = beforeTileset?.palettePresets ?? [];
@@ -694,8 +698,10 @@ export function summarizeChanges(before: Project, after: Project): ChangeSummary
   }
   diffDatabase(before, after, summary);
   if (JSON.stringify(before.spatialAuthoring) !== JSON.stringify(after.spatialAuthoring)) summary.dbRecordsChanged += 1;
-  for (const [id, afterTileset] of Object.entries(after.tilesets)) {
+  for (const id of Object.keys(after.tilesets)) {
+    if (pendingDefaultTilesetBuilder(before.tilesets, id) && pendingDefaultTilesetBuilder(after.tilesets, id)) continue;
     // 타일셋은 참고 이미지까지 수 MB 다 — 같은 객체면 직렬화하지 않는다(체크포인트는 타일셋을 객체째 되붙인다).
+    const afterTileset = after.tilesets[id]!;
     const beforeTileset = before.tilesets[id];
     if (beforeTileset !== afterTileset && !jsonEqual(beforeTileset, afterTileset)) summary.tilesetsChanged += 1;
   }

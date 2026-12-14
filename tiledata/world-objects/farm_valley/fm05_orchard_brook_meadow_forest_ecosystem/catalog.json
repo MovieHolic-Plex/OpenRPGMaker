@@ -1,0 +1,608 @@
+{
+  "code": "FM05",
+  "slug": "fm05_orchard_brook_meadow_forest_ecosystem",
+  "nameKo": "농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계",
+  "count": 60,
+  "palette": "harness/object-gen-v2/palettes/farm-valley.json",
+  "batches": {
+    "fm05_b01": {
+      "title": "FM05 fm05_b01 (5 items)",
+      "items": [
+        {
+          "id": "fm-w05-elder-brook-oak",
+          "nameKo": "시냇물 품은 목장 당산참나무",
+          "w": 5,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Grand 3/4 sunny meadow oak overarching a bubbling blue farm brook with mossy stones and wildflowers."
+        },
+        {
+          "id": "fm-w05-elder-honey-apple",
+          "nameKo": "황금 벌통 대사과나무",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Massive 3/4 heirloom orchard apple tree loaded with ripe red apples and a hanging golden beehive with orbiting bees."
+        },
+        {
+          "id": "fm-w05-grove-orchard-trio",
+          "nameKo": "계절 과수원 3주 군상",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Lush 3/4 overlapping trio of fruiting apple, golden pear, and blossom peach trees."
+        },
+        {
+          "id": "fm-w05-arch-blossom-trellis",
+          "nameKo": "사과꽃·덩굴 과수원 아치",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Walkable 3/4 rustic timber-and-living-bough orchard archway covered in pink-white apple blossoms."
+        },
+        {
+          "id": "fm-w05-tree-red-apple",
+          "nameKo": "탐스러운 빨간 사과나무",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Rounded 3/4 emerald canopy dotted with chunky 2-3px glossy red apples over warm wood trunk."
+        }
+      ]
+    },
+    "fm05_b02": {
+      "title": "FM05 fm05_b02 (5 items)",
+      "items": [
+        {
+          "id": "fm-w05-tree-peach-bloom",
+          "nameKo": "분홍 만개 복숭아나무",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Sunny 3/4 pink-and-cream blossom canopy over warm cedar trunk with fallen petals around roots."
+        },
+        {
+          "id": "fm-w05-tree-golden-orange",
+          "nameKo": "황금 감귤·오렌지 과수",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Crisp 3/4 rich dark-green citrus crown studded with bright orange fruits."
+        },
+        {
+          "id": "fm-w05-tree-honey-pear",
+          "nameKo": "꿀배 과수원 나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "3/4 tiered spring-green pear tree bearing golden-yellow fruit clusters."
+        },
+        {
+          "id": "fm-w05-tree-meadow-oak",
+          "nameKo": "목장 초원 둥근 참나무",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Broad 3/4 Keyaki-tufted sunlit green farm oak casting cool shade."
+        },
+        {
+          "id": "fm-w05-tree-brook-willow",
+          "nameKo": "시냇가 초록 수양버들",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Graceful 3/4 trailing lime-and-emerald willow curtains beside waterside roots."
+        }
+      ]
+    },
+    "fm05_b03": {
+      "title": "FM05 fm05_b03 (5 items)",
+      "items": [
+        {
+          "id": "fm-w05-tree-harvest-maple",
+          "nameKo": "추수철 주홍 단풍나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Warm 3/4 autumn scarlet-and-amber maple tree with leaf drift at base."
+        },
+        {
+          "id": "fm-w05-tree-butter-ginkgo",
+          "nameKo": "농장길 황금 은행나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Bright 3/4 yellow ginkgo crown over sturdy pale-brown trunk."
+        },
+        {
+          "id": "fm-w05-tree-white-birch",
+          "nameKo": "목초지 흰자작나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Clean 3/4 cream-barked birch tree with fresh green leaf shelves."
+        },
+        {
+          "id": "fm-w05-tree-orchard-sapling",
+          "nameKo": "과수원 어린 묘목",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Young 3/4 staked fruit sapling with fresh green leaves and wooden support stick."
+        },
+        {
+          "id": "fm-w05-bush-raspberry-ripe",
+          "nameKo": "산딸기 열매 덤불",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 plump green berry bush covered in ripe red raspberries."
+        }
+      ]
+    },
+    "fm05_b04": {
+      "title": "FM05 fm05_b04 (5 items)",
+      "items": [
+        {
+          "id": "fm-w05-bush-blueberry-clump",
+          "nameKo": "블루베리 과수 관목",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 rounded foliage bush dotted with clusters of blue berries."
+        },
+        {
+          "id": "fm-w05-bush-sunflower-patch",
+          "nameKo": "해바라기 들꽃 수풀",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tall 3/4 cheerful golden-yellow sunflower heads with dark brown centers over broad green leaves."
+        },
+        {
+          "id": "fm-w05-bush-hydrangea-farm",
+          "nameKo": "농장 담장 푸른 수국",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 lush shrub bursting with sky-blue and cream hydrangea flower balls."
+        },
+        {
+          "id": "fm-w05-bush-forsythia-hedge",
+          "nameKo": "봄 개나리 꽃덤불",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 arching bright-yellow spring forsythia shrub."
+        },
+        {
+          "id": "fm-w05-fern-pasture-bracken",
+          "nameKo": "목장 어귀 고사리 수풀",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 crisp green pasture fern fronds."
+        }
+      ]
+    },
+    "fm05_b05": {
+      "title": "FM05 fm05_b05 (5 items)",
+      "items": [
+        {
+          "id": "fm-w05-bush-wild-rose",
+          "nameKo": "들장미 가시 꽃덤불",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 arching green briar bush with pink-red wild roses."
+        },
+        {
+          "id": "fm-w05-rock-pasture-boulder",
+          "nameKo": "목초지 이끼 밭담바위",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 warm grey-brown fieldstone boulder topped with green moss and daisies."
+        },
+        {
+          "id": "fm-w05-rock-brook-ledge",
+          "nameKo": "시냇가 물이끼 바위",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 smooth rounded river stones nestled with ferns."
+        },
+        {
+          "id": "fm-w05-log-oyster-mushroom",
+          "nameKo": "느타리버섯 참나무 골목",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 mossy fallen oak log cultivating cream-and-tan mushroom clusters."
+        },
+        {
+          "id": "fm-w05-stump-woodcutter",
+          "nameKo": "장작 패는 도끼 그루터기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 wide farm chopping stump with steel axe wedged in bright heartwood."
+        }
+      ]
+    },
+    "fm05_b06": {
+      "title": "FM05 fm05_b06 (5 items)",
+      "items": [
+        {
+          "id": "fm-w05-stump-sprout-hollow",
+          "nameKo": "새싹 돋은 옛 그루터기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 hollow mossy stump sprouting young green shoots and tiny red mushrooms."
+        },
+        {
+          "id": "fm-w05-water-stepping-brook",
+          "nameKo": "징검돌 맑은 시냇물",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 sparkling blue meadow brook pool with 3 flat stepping stones and grassy banks."
+        },
+        {
+          "id": "fm-w05-water-spring-trough",
+          "nameKo": "통나무 옹달샘 물구유",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 carved hollow log spring trough overflowing with rippling clear water."
+        },
+        {
+          "id": "fm-w05-craft-log-apiary",
+          "nameKo": "과수원 통나무 양봉 벌통",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 pair of rustic straw-roofed wooden beehives dripping golden honey with orbiting bees."
+        },
+        {
+          "id": "fm-w05-craft-kettle-campfire",
+          "nameKo": "들판 새참 모닥불·주전자",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 cheerful stone-ring campfire with flickering orange flame under an iron tea kettle."
+        }
+      ]
+    },
+    "fm05_b07": {
+      "title": "FM05 fm05_b07 (5 items)",
+      "items": [
+        {
+          "id": "fm-w05-craft-apple-basket-stump",
+          "nameKo": "수확 사과 바구니·그루터기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 woven wicker basket overflowing with glossy red and gold apples beside a stump."
+        },
+        {
+          "id": "fm-w05-fungi-redcap-ring",
+          "nameKo": "초원 빨간 광대버섯 가족",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 trio of charming red-capped white-spotted toadstools in green grass."
+        },
+        {
+          "id": "fm-w05-fauna-firefly-cattails",
+          "nameKo": "반딧불 물가 부들수풀",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 evening creekside cattail reeds twinkling with warm golden fireflies."
+        },
+        {
+          "id": "fm-w05-ruin-waystone-lantern",
+          "nameKo": "과수원 오솔길 나무등롱",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 rustic timber post hanging a warm glowing amber farm lantern."
+        },
+        {
+          "id": "fm-w05-rock-cairn-milestone",
+          "nameKo": "목장 돌탑 이정표",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 stacked fieldstone cairn wrapped with wildflowers."
+        }
+      ]
+    },
+    "fm05_b08": {
+      "title": "FM05 fm05_b08 (5 items)",
+      "items": [
+        {
+          "id": "fm-w05-flora-clover-daisy-mat",
+          "nameKo": "네잎클로버·데이지 꽃매트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 lush green clover patch decal dotted with white-and-yellow daisies.",
+          "decal": true
+        },
+        {
+          "id": "fm-w05-flora-blossom-petal-mat",
+          "nameKo": "과수원 분홍 꽃잎 카펫",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 drift of pink-and-white orchard petals on meadow grass.",
+          "decal": true
+        },
+        {
+          "id": "fm-w05-flora-dandelion-mat",
+          "nameKo": "노란 민들레 들꽃밭",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 sunny yellow dandelion cluster ground decal.",
+          "decal": true
+        },
+        {
+          "id": "fm-w05-flora-autumn-leaf-mat",
+          "nameKo": "추수철 단풍·은행 낙엽매트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 warm orange, red, and gold fallen leaves decal.",
+          "decal": true
+        },
+        {
+          "id": "fm-w05-water-brook-puddle",
+          "nameKo": "꽃잎 뜬 시냇가 물웅덩이",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 clear blue puddle decal with floating white apple petals.",
+          "decal": true
+        }
+      ]
+    },
+    "fm05_b09": {
+      "title": "FM05 fm05_b09 Sibling Variants (12 items)",
+      "items": [
+        {
+          "id": "fm-w05-tree-red-apple-v2",
+          "nameKo": "탐스러운 빨간 사과나무 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "fm-w05-tree-red-apple",
+          "variantScope": "site",
+          "basePng": "fm05_b01/pieces/fm-w05-tree-red-apple.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of fm-w05-tree-red-apple (Rounded 3/4 emerald canopy dotted with chunky 2-3px glossy red apples over warm wood trunk.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "fm-w05-tree-red-apple-v3",
+          "nameKo": "탐스러운 빨간 사과나무 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "fm-w05-tree-red-apple",
+          "variantScope": "site",
+          "basePng": "fm05_b01/pieces/fm-w05-tree-red-apple.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of fm-w05-tree-red-apple (Rounded 3/4 emerald canopy dotted with chunky 2-3px glossy red apples over warm wood trunk.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "fm-w05-tree-peach-bloom-v2",
+          "nameKo": "분홍 만개 복숭아나무 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "fm-w05-tree-peach-bloom",
+          "variantScope": "site",
+          "basePng": "fm05_b02/pieces/fm-w05-tree-peach-bloom.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of fm-w05-tree-peach-bloom (Sunny 3/4 pink-and-cream blossom canopy over warm cedar trunk with fallen petals around roots.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "fm-w05-tree-peach-bloom-v3",
+          "nameKo": "분홍 만개 복숭아나무 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "fm-w05-tree-peach-bloom",
+          "variantScope": "site",
+          "basePng": "fm05_b02/pieces/fm-w05-tree-peach-bloom.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of fm-w05-tree-peach-bloom (Sunny 3/4 pink-and-cream blossom canopy over warm cedar trunk with fallen petals around roots.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "fm-w05-tree-golden-orange-v2",
+          "nameKo": "황금 감귤·오렌지 과수 (개체변형 B)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "fm-w05-tree-golden-orange",
+          "variantScope": "site",
+          "basePng": "fm05_b02/pieces/fm-w05-tree-golden-orange.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of fm-w05-tree-golden-orange (Crisp 3/4 rich dark-green citrus crown studded with bright orange fruits.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "fm-w05-tree-golden-orange-v3",
+          "nameKo": "황금 감귤·오렌지 과수 (개체변형 C)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "fm-w05-tree-golden-orange",
+          "variantScope": "site",
+          "basePng": "fm05_b02/pieces/fm-w05-tree-golden-orange.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of fm-w05-tree-golden-orange (Crisp 3/4 rich dark-green citrus crown studded with bright orange fruits.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "fm-w05-tree-meadow-oak-v2",
+          "nameKo": "목장 초원 둥근 참나무 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "fm-w05-tree-meadow-oak",
+          "variantScope": "site",
+          "basePng": "fm05_b02/pieces/fm-w05-tree-meadow-oak.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of fm-w05-tree-meadow-oak (Broad 3/4 Keyaki-tufted sunlit green farm oak casting cool shade.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "fm-w05-tree-meadow-oak-v3",
+          "nameKo": "목장 초원 둥근 참나무 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "fm-w05-tree-meadow-oak",
+          "variantScope": "site",
+          "basePng": "fm05_b02/pieces/fm-w05-tree-meadow-oak.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of fm-w05-tree-meadow-oak (Broad 3/4 Keyaki-tufted sunlit green farm oak casting cool shade.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "fm-w05-tree-brook-willow-v2",
+          "nameKo": "시냇가 초록 수양버들 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "fm-w05-tree-brook-willow",
+          "variantScope": "site",
+          "basePng": "fm05_b02/pieces/fm-w05-tree-brook-willow.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of fm-w05-tree-brook-willow (Graceful 3/4 trailing lime-and-emerald willow curtains beside waterside roots.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "fm-w05-tree-brook-willow-v3",
+          "nameKo": "시냇가 초록 수양버들 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "fm-w05-tree-brook-willow",
+          "variantScope": "site",
+          "basePng": "fm05_b02/pieces/fm-w05-tree-brook-willow.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of fm-w05-tree-brook-willow (Graceful 3/4 trailing lime-and-emerald willow curtains beside waterside roots.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "fm-w05-bush-sunflower-patch-v2",
+          "nameKo": "해바라기 들꽃 수풀 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "fm-w05-bush-sunflower-patch",
+          "variantScope": "site",
+          "basePng": "fm05_b04/pieces/fm-w05-bush-sunflower-patch.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of fm-w05-bush-sunflower-patch (Tall 3/4 cheerful golden-yellow sunflower heads with dark brown centers over broad green leaves.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "fm-w05-bush-sunflower-patch-v3",
+          "nameKo": "해바라기 들꽃 수풀 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "fm-w05-bush-sunflower-patch",
+          "variantScope": "site",
+          "basePng": "fm05_b04/pieces/fm-w05-bush-sunflower-patch.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of fm-w05-bush-sunflower-patch (Tall 3/4 cheerful golden-yellow sunflower heads with dark brown centers over broad green leaves.) matching occupied 16x16 cell mask."
+        }
+      ]
+    },
+    "fm05_b10": {
+      "title": "FM05 fm05_b10 Sibling Variants (8 items)",
+      "items": [
+        {
+          "id": "fm-w05-rock-pasture-boulder-v2",
+          "nameKo": "목초지 이끼 밭담바위 (개체변형 B)",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "variantOf": "fm-w05-rock-pasture-boulder",
+          "variantScope": "site",
+          "basePng": "fm05_b05/pieces/fm-w05-rock-pasture-boulder.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of fm-w05-rock-pasture-boulder (3/4 warm grey-brown fieldstone boulder topped with green moss and daisies.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "fm-w05-rock-pasture-boulder-v3",
+          "nameKo": "목초지 이끼 밭담바위 (개체변형 C)",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "variantOf": "fm-w05-rock-pasture-boulder",
+          "variantScope": "site",
+          "basePng": "fm05_b05/pieces/fm-w05-rock-pasture-boulder.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of fm-w05-rock-pasture-boulder (3/4 warm grey-brown fieldstone boulder topped with green moss and daisies.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "fm-w05-log-oyster-mushroom-v2",
+          "nameKo": "느타리버섯 참나무 골목 (개체변형 B)",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "variantOf": "fm-w05-log-oyster-mushroom",
+          "variantScope": "site",
+          "basePng": "fm05_b05/pieces/fm-w05-log-oyster-mushroom.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of fm-w05-log-oyster-mushroom (3/4 mossy fallen oak log cultivating cream-and-tan mushroom clusters.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "fm-w05-log-oyster-mushroom-v3",
+          "nameKo": "느타리버섯 참나무 골목 (개체변형 C)",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "variantOf": "fm-w05-log-oyster-mushroom",
+          "variantScope": "site",
+          "basePng": "fm05_b05/pieces/fm-w05-log-oyster-mushroom.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of fm-w05-log-oyster-mushroom (3/4 mossy fallen oak log cultivating cream-and-tan mushroom clusters.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "fm-w05-flora-clover-daisy-mat-v2",
+          "nameKo": "네잎클로버·데이지 꽃매트 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "variantOf": "fm-w05-flora-clover-daisy-mat",
+          "variantScope": "site",
+          "basePng": "fm05_b08/pieces/fm-w05-flora-clover-daisy-mat.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of fm-w05-flora-clover-daisy-mat (Walkable 3/4 lush green clover patch decal dotted with white-and-yellow daisies.) matching occupied 16x16 cell mask.",
+          "decal": true
+        },
+        {
+          "id": "fm-w05-flora-clover-daisy-mat-v3",
+          "nameKo": "네잎클로버·데이지 꽃매트 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "variantOf": "fm-w05-flora-clover-daisy-mat",
+          "variantScope": "site",
+          "basePng": "fm05_b08/pieces/fm-w05-flora-clover-daisy-mat.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of fm-w05-flora-clover-daisy-mat (Walkable 3/4 lush green clover patch decal dotted with white-and-yellow daisies.) matching occupied 16x16 cell mask.",
+          "decal": true
+        },
+        {
+          "id": "fm-w05-flora-blossom-petal-mat-v2",
+          "nameKo": "과수원 분홍 꽃잎 카펫 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "variantOf": "fm-w05-flora-blossom-petal-mat",
+          "variantScope": "site",
+          "basePng": "fm05_b08/pieces/fm-w05-flora-blossom-petal-mat.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of fm-w05-flora-blossom-petal-mat (Walkable 3/4 drift of pink-and-white orchard petals on meadow grass.) matching occupied 16x16 cell mask.",
+          "decal": true
+        },
+        {
+          "id": "fm-w05-flora-blossom-petal-mat-v3",
+          "nameKo": "과수원 분홍 꽃잎 카펫 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "variantOf": "fm-w05-flora-blossom-petal-mat",
+          "variantScope": "site",
+          "basePng": "fm05_b08/pieces/fm-w05-flora-blossom-petal-mat.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of fm-w05-flora-blossom-petal-mat (Walkable 3/4 drift of pink-and-white orchard petals on meadow grass.) matching occupied 16x16 cell mask.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

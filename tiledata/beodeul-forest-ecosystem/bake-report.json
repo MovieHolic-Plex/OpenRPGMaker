@@ -1,0 +1,26 @@
+{
+  "world": "beodeul_city",
+  "dry": false,
+  "gate": {
+    "bundle_open": 1212,
+    "owner_waiver": {
+      "batch": "owner-beodeul-forest-ecosystem-420-anim-2026-12-14",
+      "note": "3/4 관문 미통과 — 오너 면제 (owner-beodeul-forest-ecosystem-420-anim-2026-12-14)"
+    }
+  },
+  "kits_added": 420,
+  "variants_added": 120,
+  "animation_strips_added": 2379,
+  "tiles_before": 82270,
+  "tiles_after": 93315,
+  "cells_baked": 11045,
+  "sheet_size_before": [
+    2048,
+    10288
+  ],
+  "sheet_size_after": [
+    2048,
+    11680
+  ],
+  "prior_tiles_changed": 0
+}

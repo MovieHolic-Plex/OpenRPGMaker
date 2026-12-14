@@ -4461,6 +4461,14 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
   beginConstructionTiles(draft.maps[mapId]!);
   const paintStep = (label: string, realizes: number[]) => logConstructionTiles(draft.maps[mapId]!, "paint", label, { realizes });
   // 바탕
+  map.lowerTiles = new Array<number>(W * H).fill(737);
+  map.upperTiles = new Array<number>(W * H).fill(-1);
+  delete map.lowerOverlayTiles;
+  delete map.upperOverlayTiles;
+  delete map.lowerTileStacks;
+  delete map.upperTileStacks;
+  delete map.shadowBits;
+  delete map.relief;
   if ("mat" in spec.base) fill({ x: 0, y: 0, w: W, h: H }, spec.base.mat, true);
   else { const all: number[] = []; for (let c = 0; c < W * H; c += 1) all.push(c); paintCells(all, spec.base); }
   paintStep("바탕 깔기", [FREE]);

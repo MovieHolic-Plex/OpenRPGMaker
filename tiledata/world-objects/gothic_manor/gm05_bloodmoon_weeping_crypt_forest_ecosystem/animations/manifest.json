@@ -1,0 +1,1955 @@
+{
+  "schema": "oprn-world-forest-animations/1",
+  "world": "gothic_manor",
+  "category": "gm05_bloodmoon_weeping_crypt_forest_ecosystem",
+  "animatedKits": 35,
+  "changingCells": 275,
+  "tailTilesNeeded": 825,
+  "countsByArchetype": {
+    "water": 4,
+    "breeze": 28,
+    "fire": 2,
+    "glow": 3,
+    "micro_life": 1
+  },
+  "entries": {
+    "gm-w05-elder-crypt-waterfall-yew": {
+      "modes": [
+        "water",
+        "breeze"
+      ],
+      "fps": 5.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-elder-crypt-waterfall-yew/f1.png",
+        "animations/gm-w05-elder-crypt-waterfall-yew/f2.png",
+        "animations/gm-w05-elder-crypt-waterfall-yew/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "cellFps": {
+        "0,0": 5.5,
+        "1,0": 5.5,
+        "2,0": 5.5,
+        "3,0": 5.5,
+        "4,0": 2.1,
+        "0,1": 5.5,
+        "1,1": 5.5,
+        "2,1": 5.5,
+        "3,1": 5.5,
+        "4,1": 5.5,
+        "0,2": 5.5,
+        "1,2": 5.5,
+        "2,2": 5.5,
+        "3,2": 5.5,
+        "4,2": 2.1,
+        "2,3": 5.5,
+        "1,4": 5.5,
+        "2,4": 5.5,
+        "3,4": 5.5
+      }
+    },
+    "gm-w05-elder-bloodmoon-oak": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-elder-bloodmoon-oak/f1.png",
+        "animations/gm-w05-elder-bloodmoon-oak/f2.png",
+        "animations/gm-w05-elder-bloodmoon-oak/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "2,0": 2.1,
+        "3,0": 2.1,
+        "4,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1,
+        "2,1": 2.1,
+        "3,1": 2.1,
+        "4,1": 2.1,
+        "0,2": 2.1,
+        "1,2": 2.1,
+        "2,2": 2.1,
+        "3,2": 2.1,
+        "4,2": 2.1
+      }
+    },
+    "gm-w05-grove-mist-cypress": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-grove-mist-cypress/f1.png",
+        "animations/gm-w05-grove-mist-cypress/f2.png",
+        "animations/gm-w05-grove-mist-cypress/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "3,0": 2.7,
+        "4,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7,
+        "3,1": 2.7,
+        "4,1": 2.7,
+        "0,2": 2.7,
+        "1,2": 2.7,
+        "2,2": 2.7,
+        "3,2": 2.7,
+        "4,2": 2.7
+      }
+    },
+    "gm-w05-arch-crimson-rose-thorns": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-arch-crimson-rose-thorns/f1.png",
+        "animations/gm-w05-arch-crimson-rose-thorns/f2.png",
+        "animations/gm-w05-arch-crimson-rose-thorns/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "2,0": 2.1,
+        "3,0": 2.1,
+        "4,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1,
+        "2,1": 2.1,
+        "3,1": 2.1,
+        "4,1": 2.1,
+        "0,2": 2.1,
+        "1,2": 2.1,
+        "3,2": 2.1,
+        "4,2": 2.1
+      }
+    },
+    "gm-w05-tree-cemetery-cypress": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-tree-cemetery-cypress/f1.png",
+        "animations/gm-w05-tree-cemetery-cypress/f2.png",
+        "animations/gm-w05-tree-cemetery-cypress/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "0,2": 3.1,
+        "1,2": 3.1
+      }
+    },
+    "gm-w05-tree-crimson-blood-maple": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-tree-crimson-blood-maple/f1.png",
+        "animations/gm-w05-tree-crimson-blood-maple/f2.png",
+        "animations/gm-w05-tree-crimson-blood-maple/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "3,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "3,1": 3.5,
+        "0,2": 3.5,
+        "1,2": 3.5,
+        "2,2": 3.5,
+        "3,2": 3.5
+      }
+    },
+    "gm-w05-tree-mourning-willow": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-tree-mourning-willow/f1.png",
+        "animations/gm-w05-tree-mourning-willow/f2.png",
+        "animations/gm-w05-tree-mourning-willow/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "3,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "3,1": 3.9,
+        "0,2": 3.9,
+        "1,2": 3.9,
+        "2,2": 3.9,
+        "3,2": 3.9
+      }
+    },
+    "gm-w05-tree-twisted-manor-oak": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-tree-twisted-manor-oak/f1.png",
+        "animations/gm-w05-tree-twisted-manor-oak/f2.png",
+        "animations/gm-w05-tree-twisted-manor-oak/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "3,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "3,1": 3.9
+      }
+    },
+    "gm-w05-tree-phantom-birch": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-tree-phantom-birch/f1.png",
+        "animations/gm-w05-tree-phantom-birch/f2.png",
+        "animations/gm-w05-tree-phantom-birch/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "1,2": 3.9
+      }
+    },
+    "gm-w05-tree-ancient-grave-yew": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-tree-ancient-grave-yew/f1.png",
+        "animations/gm-w05-tree-ancient-grave-yew/f2.png",
+        "animations/gm-w05-tree-ancient-grave-yew/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9
+      }
+    },
+    "gm-w05-tree-spider-silk-pine": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-tree-spider-silk-pine/f1.png",
+        "animations/gm-w05-tree-spider-silk-pine/f2.png",
+        "animations/gm-w05-tree-spider-silk-pine/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7,
+        "0,2": 2.7,
+        "1,2": 2.7,
+        "2,2": 2.7
+      }
+    },
+    "gm-w05-bush-crimson-briar-rose": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-bush-crimson-briar-rose/f1.png",
+        "animations/gm-w05-bush-crimson-briar-rose/f2.png",
+        "animations/gm-w05-bush-crimson-briar-rose/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1
+      }
+    },
+    "gm-w05-bush-nightshade-belladonna": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-bush-nightshade-belladonna/f1.png",
+        "animations/gm-w05-bush-nightshade-belladonna/f2.png",
+        "animations/gm-w05-bush-nightshade-belladonna/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4
+      }
+    },
+    "gm-w05-bush-clipped-boxwood": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-bush-clipped-boxwood/f1.png",
+        "animations/gm-w05-bush-clipped-boxwood/f2.png",
+        "animations/gm-w05-bush-clipped-boxwood/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1
+      }
+    },
+    "gm-w05-fern-crypt-hartstongue": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-fern-crypt-hartstongue/f1.png",
+        "animations/gm-w05-fern-crypt-hartstongue/f2.png",
+        "animations/gm-w05-fern-crypt-hartstongue/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7
+      }
+    },
+    "gm-w05-stump-candle-offering": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 6.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-stump-candle-offering/f1.png",
+        "animations/gm-w05-stump-candle-offering/f2.png",
+        "animations/gm-w05-stump-candle-offering/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.8,
+        "1,0": 6.8,
+        "0,1": 6.8
+      }
+    },
+    "gm-w05-water-gothic-fountain-pool": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-water-gothic-fountain-pool/f1.png",
+        "animations/gm-w05-water-gothic-fountain-pool/f2.png",
+        "animations/gm-w05-water-gothic-fountain-pool/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "1,0": 6.5,
+        "2,0": 6.5,
+        "0,1": 6.5,
+        "1,1": 6.5,
+        "2,1": 6.5,
+        "3,1": 6.5,
+        "0,2": 6.5,
+        "1,2": 6.5
+      }
+    },
+    "gm-w05-water-weeping-brook": {
+      "modes": [
+        "water"
+      ],
+      "fps": 5.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-water-weeping-brook/f1.png",
+        "animations/gm-w05-water-weeping-brook/f2.png",
+        "animations/gm-w05-water-weeping-brook/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 5.5,
+        "1,0": 5.5,
+        "2,0": 5.5,
+        "0,1": 5.5,
+        "1,1": 5.5,
+        "2,1": 5.5
+      }
+    },
+    "gm-w05-craft-candelabra-brazier": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 6.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-craft-candelabra-brazier/f1.png",
+        "animations/gm-w05-craft-candelabra-brazier/f2.png",
+        "animations/gm-w05-craft-candelabra-brazier/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.8,
+        "1,0": 6.8
+      }
+    },
+    "gm-w05-fungi-phantom-glow": {
+      "modes": [
+        "glow"
+      ],
+      "fps": 3.2,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-fungi-phantom-glow/f1.png",
+        "animations/gm-w05-fungi-phantom-glow/f2.png",
+        "animations/gm-w05-fungi-phantom-glow/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.2,
+        "1,0": 3.2,
+        "0,1": 3.2,
+        "1,1": 3.2
+      }
+    },
+    "gm-w05-fauna-dew-cobweb-branch": {
+      "modes": [
+        "micro_life"
+      ],
+      "fps": 4.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-fauna-dew-cobweb-branch/f1.png",
+        "animations/gm-w05-fauna-dew-cobweb-branch/f2.png",
+        "animations/gm-w05-fauna-dew-cobweb-branch/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 4.8,
+        "1,0": 4.8,
+        "0,1": 4.8
+      }
+    },
+    "gm-w05-fauna-wisp-reeds": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-fauna-wisp-reeds/f1.png",
+        "animations/gm-w05-fauna-wisp-reeds/f2.png",
+        "animations/gm-w05-fauna-wisp-reeds/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "0,1": 2.4,
+        "1,1": 2.4
+      }
+    },
+    "gm-w05-water-moonlight-puddle": {
+      "modes": [
+        "water",
+        "glow"
+      ],
+      "fps": 6.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-water-moonlight-puddle/f1.png",
+        "animations/gm-w05-water-moonlight-puddle/f2.png",
+        "animations/gm-w05-water-moonlight-puddle/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.0,
+        "1,0": 6.0,
+        "0,1": 6.0,
+        "1,1": 6.0
+      }
+    },
+    "gm-w05-tree-cemetery-cypress-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-tree-cemetery-cypress-v2/f1.png",
+        "animations/gm-w05-tree-cemetery-cypress-v2/f2.png",
+        "animations/gm-w05-tree-cemetery-cypress-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "0,2": 2.4,
+        "1,2": 2.4
+      }
+    },
+    "gm-w05-tree-cemetery-cypress-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-tree-cemetery-cypress-v3/f1.png",
+        "animations/gm-w05-tree-cemetery-cypress-v3/f2.png",
+        "animations/gm-w05-tree-cemetery-cypress-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "0,2": 3.9,
+        "1,2": 3.9
+      }
+    },
+    "gm-w05-tree-crimson-blood-maple-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-tree-crimson-blood-maple-v2/f1.png",
+        "animations/gm-w05-tree-crimson-blood-maple-v2/f2.png",
+        "animations/gm-w05-tree-crimson-blood-maple-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "3,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "3,1": 3.9
+      }
+    },
+    "gm-w05-tree-crimson-blood-maple-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-tree-crimson-blood-maple-v3/f1.png",
+        "animations/gm-w05-tree-crimson-blood-maple-v3/f2.png",
+        "animations/gm-w05-tree-crimson-blood-maple-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "2,0": 2.1,
+        "3,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1,
+        "2,1": 2.1,
+        "3,1": 2.1,
+        "0,2": 2.1,
+        "1,2": 2.1,
+        "2,2": 2.1,
+        "3,2": 2.1
+      }
+    },
+    "gm-w05-tree-mourning-willow-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-tree-mourning-willow-v2/f1.png",
+        "animations/gm-w05-tree-mourning-willow-v2/f2.png",
+        "animations/gm-w05-tree-mourning-willow-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "2,0": 2.4,
+        "3,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "2,1": 2.4,
+        "3,1": 2.4,
+        "0,2": 2.4,
+        "1,2": 2.4,
+        "2,2": 2.4,
+        "3,2": 2.4
+      }
+    },
+    "gm-w05-tree-mourning-willow-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-tree-mourning-willow-v3/f1.png",
+        "animations/gm-w05-tree-mourning-willow-v3/f2.png",
+        "animations/gm-w05-tree-mourning-willow-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "2,0": 2.1,
+        "3,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1,
+        "2,1": 2.1,
+        "3,1": 2.1,
+        "0,2": 2.1,
+        "1,2": 2.1,
+        "2,2": 2.1,
+        "3,2": 2.1
+      }
+    },
+    "gm-w05-tree-twisted-manor-oak-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-tree-twisted-manor-oak-v2/f1.png",
+        "animations/gm-w05-tree-twisted-manor-oak-v2/f2.png",
+        "animations/gm-w05-tree-twisted-manor-oak-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "3,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "3,1": 3.5,
+        "0,2": 3.5,
+        "1,2": 3.5,
+        "3,2": 3.5
+      }
+    },
+    "gm-w05-tree-twisted-manor-oak-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-tree-twisted-manor-oak-v3/f1.png",
+        "animations/gm-w05-tree-twisted-manor-oak-v3/f2.png",
+        "animations/gm-w05-tree-twisted-manor-oak-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "3,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "3,1": 3.5,
+        "0,2": 3.5,
+        "2,2": 3.5,
+        "3,2": 3.5
+      }
+    },
+    "gm-w05-tree-phantom-birch-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-tree-phantom-birch-v2/f1.png",
+        "animations/gm-w05-tree-phantom-birch-v2/f2.png",
+        "animations/gm-w05-tree-phantom-birch-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1,
+        "1,2": 3.1,
+        "2,2": 3.1
+      }
+    },
+    "gm-w05-tree-phantom-birch-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-tree-phantom-birch-v3/f1.png",
+        "animations/gm-w05-tree-phantom-birch-v3/f2.png",
+        "animations/gm-w05-tree-phantom-birch-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7,
+        "0,2": 2.7,
+        "1,2": 2.7,
+        "2,2": 2.7
+      }
+    },
+    "gm-w05-bush-crimson-briar-rose-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-bush-crimson-briar-rose-v2/f1.png",
+        "animations/gm-w05-bush-crimson-briar-rose-v2/f2.png",
+        "animations/gm-w05-bush-crimson-briar-rose-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5
+      }
+    },
+    "gm-w05-bush-crimson-briar-rose-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/gm-w05-bush-crimson-briar-rose-v3/f1.png",
+        "animations/gm-w05-bush-crimson-briar-rose-v3/f2.png",
+        "animations/gm-w05-bush-crimson-briar-rose-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5
+      }
+    }
+  }
+}

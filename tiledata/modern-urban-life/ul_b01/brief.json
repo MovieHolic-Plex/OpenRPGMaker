@@ -1,0 +1,68 @@
+{
+  "schema": "oprn-object-gen-v5-batch/1",
+  "chipset": "modern_city",
+  "batch": "ul_b01",
+  "title": "UL_B01 — 도심 가로수·화단 플랜터·공원 수경 본체 (7종)",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "items": [
+    {
+      "id": "mc-ul-tree-ginkgo-golden",
+      "nameKo": "도심 황금 은행나무 가로수",
+      "w": 2,
+      "h": 3,
+      "formClass": "A",
+      "brief": "Golden 3/4 autumn ginkgo sidewalk street tree in cast-iron tree grate with 4-frame canopy breeze.",
+      "urbanClass": "tree-sidewalk"
+    },
+    {
+      "id": "mc-ul-tree-sakura-avenue",
+      "nameKo": "도심 봄 벚꽃 가로수 화단",
+      "w": 2,
+      "h": 3,
+      "formClass": "A",
+      "brief": "Spring 3/4 blooming sakura avenue tree in stone curb flowerbed with 4-frame petal breeze.",
+      "urbanClass": "tree-sidewalk"
+    },
+    {
+      "id": "mc-ul-tree-zelkova-shade",
+      "nameKo": "도심 느티나무 녹음 공원수",
+      "w": 2,
+      "h": 3,
+      "formClass": "A",
+      "brief": "Lush 3/4 emerald zelkova shade tree in stone park collar with 4-frame canopy breeze.",
+      "urbanClass": "tree-sidewalk"
+    },
+    {
+      "id": "mc-ul-planter-azalea-bloom",
+      "nameKo": "철쭉·수국 도심 화단 플랜터",
+      "w": 2,
+      "h": 2,
+      "formClass": "A",
+      "brief": "Fluted 3/4 concrete urban planter overflowing with pink azalea blooms and 4-frame butterfly breeze."
+    },
+    {
+      "id": "mc-ul-planter-boxwood-hedge",
+      "nameKo": "정형 회양목 경계 화분",
+      "w": 2,
+      "h": 1,
+      "formClass": "A",
+      "brief": "Clipped 3/4 rectangular boxwood border hedge in concrete trough with subtle leaf-tip shimmer."
+    },
+    {
+      "id": "mc-ul-water-plaza-fountain",
+      "nameKo": "도심 광장 원형 분수대",
+      "w": 3,
+      "h": 2,
+      "formClass": "A",
+      "brief": "Sculpted 3/4 circular stone plaza fountain with 4-frame arcing water jets and basin ripples."
+    },
+    {
+      "id": "mc-ul-water-park-koi-pond",
+      "nameKo": "도시공원 비단잉어 수경 연못",
+      "w": 3,
+      "h": 2,
+      "formClass": "A",
+      "brief": "Naturalistic 3/4 park stone-rimmed koi water pond with bamboo spout, lotus pad, and 4-frame swimming koi."
+    }
+  ]
+}

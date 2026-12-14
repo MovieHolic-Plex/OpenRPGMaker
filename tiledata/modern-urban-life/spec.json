@@ -1,0 +1,1114 @@
+{
+  "packId": "modern-urban-life-36",
+  "title": "현대 도시 녹지·거리 활력 & 4프레임 모션 팩 (36종)",
+  "summary": "Carbon Medium 3/4 modern_city Urban Greenery & Street-Life Pack (36 sprites, fable-city locked)",
+  "description": "현대 도시 녹지·거리 활력 변형 & 4프레임 모션 팩 (36종 — 본체 20종 + 개체 변형 16종)",
+  "tags": [
+    "modern-city",
+    "urban-life",
+    "가로수",
+    "거리",
+    "공원",
+    "3/4",
+    "object-gen-v2"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "ul_bXX|ul_vXX/pieces (batched)",
+  "items": [
+    {
+      "id": "mc-ul-tree-ginkgo-golden",
+      "name": "도심 황금 은행나무 가로수",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "도심 황금 은행나무 가로수 (현대 도시 녹지·거리 활력) — Golden 3/4 autumn ginkgo sidewalk street tree in cast-iron tree grate with 4-frame canopy breeze.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "tree",
+        "가로수",
+        "animated",
+        "urban:tree-sidewalk",
+        "도심 황금 은행나무 가로수"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "urbanClass": "tree-sidewalk"
+    },
+    {
+      "id": "mc-ul-tree-sakura-avenue",
+      "name": "도심 봄 벚꽃 가로수 화단",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "도심 봄 벚꽃 가로수 화단 (현대 도시 녹지·거리 활력) — Spring 3/4 blooming sakura avenue tree in stone curb flowerbed with 4-frame petal breeze.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "tree",
+        "가로수",
+        "animated",
+        "urban:tree-sidewalk",
+        "도심 봄 벚꽃 가로수 화단"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "urbanClass": "tree-sidewalk"
+    },
+    {
+      "id": "mc-ul-tree-zelkova-shade",
+      "name": "도심 느티나무 녹음 공원수",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "도심 느티나무 녹음 공원수 (현대 도시 녹지·거리 활력) — Lush 3/4 emerald zelkova shade tree in stone park collar with 4-frame canopy breeze.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "tree",
+        "가로수",
+        "animated",
+        "urban:tree-sidewalk",
+        "도심 느티나무 녹음 공원수"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "urbanClass": "tree-sidewalk"
+    },
+    {
+      "id": "mc-ul-planter-azalea-bloom",
+      "name": "철쭉·수국 도심 화단 플랜터",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "철쭉·수국 도심 화단 플랜터 (현대 도시 녹지·거리 활력) — Fluted 3/4 concrete urban planter overflowing with pink azalea blooms and 4-frame butterfly breeze.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "planter",
+        "화단",
+        "animated",
+        "철쭉·수국 도심 화단 플랜터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-ul-planter-boxwood-hedge",
+      "name": "정형 회양목 경계 화분",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "정형 회양목 경계 화분 (현대 도시 녹지·거리 활력) — Clipped 3/4 rectangular boxwood border hedge in concrete trough with subtle leaf-tip shimmer.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "planter",
+        "화단",
+        "animated",
+        "정형 회양목 경계 화분"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mc-ul-water-plaza-fountain",
+      "name": "도심 광장 원형 분수대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "도심 광장 원형 분수대 (현대 도시 녹지·거리 활력) — Sculpted 3/4 circular stone plaza fountain with 4-frame arcing water jets and basin ripples.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "water",
+        "수경",
+        "animated",
+        "도심 광장 원형 분수대"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-ul-water-park-koi-pond",
+      "name": "도시공원 비단잉어 수경 연못",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "도시공원 비단잉어 수경 연못 (현대 도시 녹지·거리 활력) — Naturalistic 3/4 park stone-rimmed koi water pond with bamboo spout, lotus pad, and 4-frame swimming koi.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "water",
+        "수경",
+        "park",
+        "공원",
+        "animated",
+        "도시공원 비단잉어 수경 연못"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-ul-street-cafe-parasol",
+      "name": "노천카페 파라솔 테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "노천카페 파라솔 테이블 (현대 도시 녹지·거리 활력) — Sidewalk 3/4 emerald-and-cream striped café parasol table with bistro chairs and 4-frame valance breeze.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "street",
+        "거리",
+        "animated",
+        "노천카페 파라솔 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-ul-street-led-vending",
+      "name": "네온 음료 자판기",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "네온 음료 자판기 (현대 도시 녹지·거리 활력) — Blue 3/4 urban cold-drink vending machine with 4-frame neon LED marquee chase and lit can display.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "street",
+        "거리",
+        "animated",
+        "네온 음료 자판기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-ul-street-ac-fan-unit",
+      "name": "상가 외벽 실외기 환풍 유닛",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "상가 외벽 실외기 환풍 유닛 (현대 도시 녹지·거리 활력) — Stacked 3/4 shopfront outdoor HVAC condenser unit with 4-frame rotating fan impeller.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "street",
+        "거리",
+        "animated",
+        "상가 외벽 실외기 환풍 유닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-ul-street-pojang-lantern",
+      "name": "야시장 포장마차 스트링 전구대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "야시장 포장마차 스트링 전구대 (현대 도시 녹지·거리 활력) — Night-market 3/4 festoon lantern frame & menu chalkboard with 4-frame warm string-bulb twinkle.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "street",
+        "거리",
+        "animated",
+        "야시장 포장마차 스트링 전구대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-ul-street-banner-flag",
+      "name": "거리 문화제 배너 깃발",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "거리 문화제 배너 깃발 (현대 도시 녹지·거리 활력) — Teal-and-gold 3/4 street cultural festival cantilever flag banner with 4-frame cloth wave.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "street",
+        "거리",
+        "animated",
+        "거리 문화제 배너 깃발"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-ul-street-steam-grate",
+      "name": "지하철 환기구 수증기 그레이트",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "지하철 환기구 수증기 그레이트 (현대 도시 녹지·거리 활력) — Walkable 3/4 sidewalk subway ventilation grate decal with 4-frame rising steam wisps.",
+      "rule": "바닥 위층에 밟고 지나가는 데칼로 배치한다.",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "street",
+        "거리",
+        "decal",
+        "animated",
+        "지하철 환기구 수증기 그레이트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-ul-street-bus-stop-led",
+      "name": "스마트 버스정류장 도착안내기",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "스마트 버스정류장 도착안내기 (현대 도시 녹지·거리 활력) — Modern 3/4 smart-city bus arrival LED kiosk totem with 4-frame scrolling BIS ticker.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "street",
+        "거리",
+        "animated",
+        "스마트 버스정류장 도착안내기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-ul-street-crosswalk-signal",
+      "name": "보행자 횡단보도 LED 신호등",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "보행자 횡단보도 LED 신호등 (현대 도시 녹지·거리 활력) — Pedestrian 3/4 crosswalk signal post with tactile button box and 4-frame walking green-man LED.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "street",
+        "거리",
+        "animated",
+        "보행자 횡단보도 LED 신호등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-ul-park-drinking-fountain",
+      "name": "도시공원 음수대 수전",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "도시공원 음수대 수전 (현대 도시 녹지·거리 활력) — Stainless 3/4 urban park drinking fountain pedestal with pet bowl and 4-frame sparkling water arc.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "park",
+        "공원",
+        "animated",
+        "도시공원 음수대 수전"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-ul-park-pigeon-bench",
+      "name": "공원 목재 벤치와 비둘기",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "공원 목재 벤치와 비둘기 (현대 도시 녹지·거리 활력) — Warm cedar-slat 3/4 park bench with two animated city pigeons pecking crumbs across 4 frames.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "park",
+        "공원",
+        "animated",
+        "공원 목재 벤치와 비둘기"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mc-ul-decal-ginkgo-carpet",
+      "name": "노란 은행잎 낙엽 카펫",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "노란 은행잎 낙엽 카펫 (현대 도시 녹지·거리 활력) — Walkable 3/4 golden ginkgo fallen-leaf carpet decal with 4-frame breeze leaf rustle.",
+      "rule": "바닥 위층에 밟고 지나가는 데칼로 배치한다.",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "decal",
+        "데칼",
+        "animated",
+        "노란 은행잎 낙엽 카펫"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-ul-decal-sakura-puddle",
+      "name": "벚꽃잎 빗물 웅덩이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "벚꽃잎 빗물 웅덩이 (현대 도시 녹지·거리 활력) — Walkable 3/4 rain puddle decal reflecting sky glints and floating sakura petals across 4 frames.",
+      "rule": "바닥 위층에 밟고 지나가는 데칼로 배치한다.",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "decal",
+        "데칼",
+        "animated",
+        "벚꽃잎 빗물 웅덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-ul-decal-clover-lawn",
+      "name": "네잎클로버 공원 잔디 패치",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "네잎클로버 공원 잔디 패치 (현대 도시 녹지·거리 활력) — Walkable 3/4 lush park clover lawn patch decal with white clover blooms swaying in 4 frames.",
+      "rule": "바닥 위층에 밟고 지나가는 데칼로 배치한다.",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "decal",
+        "데칼",
+        "animated",
+        "네잎클로버 공원 잔디 패치"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-ul-tree-ginkgo-golden-v2",
+      "name": "도심 황금 은행나무 가로수 V2",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "도심 황금 은행나무 가로수 V2 (현대 도시 녹지·거리 활력) — Site variant V2 of golden ginkgo street tree in red-brick tree pit with wind-swept twin crown.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "tree",
+        "가로수",
+        "animated",
+        "urban:tree-sidewalk",
+        "도심 황금 은행나무 가로수 V2"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "urbanClass": "tree-sidewalk",
+      "variantOf": "mc-ul-tree-ginkgo-golden",
+      "variantScope": "site"
+    },
+    {
+      "id": "mc-ul-tree-ginkgo-golden-v3",
+      "name": "도심 황금 은행나무 가로수 V3",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "도심 황금 은행나무 가로수 V3 (현대 도시 녹지·거리 활력) — Site variant V3 of golden ginkgo street tree in stone curb pit with deep amber lower foliage.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "tree",
+        "가로수",
+        "animated",
+        "urban:tree-sidewalk",
+        "도심 황금 은행나무 가로수 V3"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "urbanClass": "tree-sidewalk",
+      "variantOf": "mc-ul-tree-ginkgo-golden",
+      "variantScope": "site"
+    },
+    {
+      "id": "mc-ul-tree-sakura-avenue-v2",
+      "name": "도심 봄 벚꽃 가로수 화단 V2",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "도심 봄 벚꽃 가로수 화단 V2 (현대 도시 녹지·거리 활력) — Site variant V2 of sakura avenue tree in warm brick planter bed with asymmetric blossom boughs.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "tree",
+        "가로수",
+        "animated",
+        "urban:tree-sidewalk",
+        "도심 봄 벚꽃 가로수 화단 V2"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "urbanClass": "tree-sidewalk",
+      "variantOf": "mc-ul-tree-sakura-avenue",
+      "variantScope": "site"
+    },
+    {
+      "id": "mc-ul-tree-sakura-avenue-v3",
+      "name": "도심 봄 벚꽃 가로수 화단 V3",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "도심 봄 벚꽃 가로수 화단 V3 (현대 도시 녹지·거리 활력) — Site variant V3 of sakura avenue tree in cedar timber collar with late-spring leaf buds.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "tree",
+        "가로수",
+        "animated",
+        "urban:tree-sidewalk",
+        "도심 봄 벚꽃 가로수 화단 V3"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "urbanClass": "tree-sidewalk",
+      "variantOf": "mc-ul-tree-sakura-avenue",
+      "variantScope": "site"
+    },
+    {
+      "id": "mc-ul-tree-zelkova-shade-v2",
+      "name": "도심 느티나무 녹음 공원수 V2",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "도심 느티나무 녹음 공원수 V2 (현대 도시 녹지·거리 활력) — Site variant V2 of zelkova park shade tree over mossy root mound with wildflowers.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "tree",
+        "가로수",
+        "animated",
+        "urban:tree-sidewalk",
+        "도심 느티나무 녹음 공원수 V2"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "urbanClass": "tree-sidewalk",
+      "variantOf": "mc-ul-tree-zelkova-shade",
+      "variantScope": "site"
+    },
+    {
+      "id": "mc-ul-tree-zelkova-shade-v3",
+      "name": "도심 느티나무 녹음 공원수 V3",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "도심 느티나무 녹음 공원수 V3 (현대 도시 녹지·거리 활력) — Site variant V3 of zelkova park shade tree in cedar bench collar with sunlit moss-green crown.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "tree",
+        "가로수",
+        "animated",
+        "urban:tree-sidewalk",
+        "도심 느티나무 녹음 공원수 V3"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "urbanClass": "tree-sidewalk",
+      "variantOf": "mc-ul-tree-zelkova-shade",
+      "variantScope": "site"
+    },
+    {
+      "id": "mc-ul-planter-azalea-bloom-v2",
+      "name": "철쭉·수국 도심 화단 플랜터 V2",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "철쭉·수국 도심 화단 플랜터 V2 (현대 도시 녹지·거리 활력) — Site variant V2 in red brick planter overflowing with blue and teal hydrangea flower globes.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "planter",
+        "화단",
+        "animated",
+        "철쭉·수국 도심 화단 플랜터 V2"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "variantOf": "mc-ul-planter-azalea-bloom",
+      "variantScope": "site"
+    },
+    {
+      "id": "mc-ul-planter-azalea-bloom-v3",
+      "name": "철쭉·수국 도심 화단 플랜터 V3",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "철쭉·수국 도심 화단 플랜터 V3 (현대 도시 녹지·거리 활력) — Site variant V3 in cedar-and-steel planter with mixed pink, yellow, and white spring blooms.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "planter",
+        "화단",
+        "animated",
+        "철쭉·수국 도심 화단 플랜터 V3"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "variantOf": "mc-ul-planter-azalea-bloom",
+      "variantScope": "site"
+    },
+    {
+      "id": "mc-ul-planter-boxwood-hedge-v2",
+      "name": "정형 회양목 경계 화분 V2",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "정형 회양목 경계 화분 V2 (현대 도시 녹지·거리 활력) — Site variant V2 twin-dome sculpted boxwood topiary in dark steel planter trough.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "planter",
+        "화단",
+        "animated",
+        "정형 회양목 경계 화분 V2"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "variantOf": "mc-ul-planter-boxwood-hedge",
+      "variantScope": "site"
+    },
+    {
+      "id": "mc-ul-planter-boxwood-hedge-v3",
+      "name": "정형 회양목 경계 화분 V3",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "정형 회양목 경계 화분 V3 (현대 도시 녹지·거리 활력) — Site variant V3 clipped boxwood border hedge with tiny white blossom buds in stone trough.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "planter",
+        "화단",
+        "animated",
+        "정형 회양목 경계 화분 V3"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "variantOf": "mc-ul-planter-boxwood-hedge",
+      "variantScope": "site"
+    },
+    {
+      "id": "mc-ul-street-cafe-parasol-v2",
+      "name": "노천카페 파라솔 테이블 V2",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "노천카페 파라솔 테이블 V2 (현대 도시 녹지·거리 활력) — Site variant V2 terracotta-red and cream striped café parasol table with 4-frame breeze.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "street",
+        "거리",
+        "animated",
+        "노천카페 파라솔 테이블 V2"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "variantOf": "mc-ul-street-cafe-parasol",
+      "variantScope": "site"
+    },
+    {
+      "id": "mc-ul-street-cafe-parasol-v3",
+      "name": "노천카페 파라솔 테이블 V3",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "노천카페 파라솔 테이블 V3 (현대 도시 녹지·거리 활력) — Site variant V3 coastal blue-and-white striped café parasol table with cedar tabletop.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "street",
+        "거리",
+        "animated",
+        "노천카페 파라솔 테이블 V3"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "variantOf": "mc-ul-street-cafe-parasol",
+      "variantScope": "site"
+    },
+    {
+      "id": "mc-ul-street-led-vending-v2",
+      "name": "네온 음료 자판기 V2",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "네온 음료 자판기 V2 (현대 도시 녹지·거리 활력) — Site variant V2 crimson hot-and-cold soda/coffee vending machine with warm gold LED chase.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "street",
+        "거리",
+        "animated",
+        "네온 음료 자판기 V2"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "variantOf": "mc-ul-street-led-vending",
+      "variantScope": "site"
+    },
+    {
+      "id": "mc-ul-street-led-vending-v3",
+      "name": "네온 음료 자판기 V3",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "네온 음료 자판기 V3 (현대 도시 녹지·거리 활력) — Site variant V3 teal green-tea & sparkling beverage vending machine with emerald LED chase.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "street",
+        "거리",
+        "animated",
+        "네온 음료 자판기 V3"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "variantOf": "mc-ul-street-led-vending",
+      "variantScope": "site"
+    },
+    {
+      "id": "mc-ul-street-banner-flag-v2",
+      "name": "거리 문화제 배너 깃발 V2",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "거리 문화제 배너 깃발 V2 (현대 도시 녹지·거리 활력) — Site variant V2 sakura-pink spring festival street banner flag with 4-frame cloth wave.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "street",
+        "거리",
+        "animated",
+        "거리 문화제 배너 깃발 V2"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "variantOf": "mc-ul-street-banner-flag",
+      "variantScope": "site"
+    },
+    {
+      "id": "mc-ul-street-banner-flag-v3",
+      "name": "거리 문화제 배너 깃발 V3",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "거리 문화제 배너 깃발 V3 (현대 도시 녹지·거리 활력) — Site variant V3 navy-and-amber night festival street banner flag with 4-frame cloth wave.",
+      "rule": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+      "tags": [
+        "modern-city",
+        "modern_city",
+        "현대 도시",
+        "urban-life",
+        "object-gen-v2",
+        "street",
+        "거리",
+        "animated",
+        "거리 문화제 배너 깃발 V3"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "variantOf": "mc-ul-street-banner-flag",
+      "variantScope": "site"
+    }
+  ]
+}

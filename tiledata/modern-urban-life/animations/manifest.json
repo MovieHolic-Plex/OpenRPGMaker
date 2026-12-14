@@ -1,0 +1,999 @@
+{
+  "schema": "oprn-modern-urban-life-animations/1",
+  "animatedKits": 36,
+  "baseCells": 137,
+  "changingCells": 81,
+  "tailTilesNeeded": 243,
+  "totalNewTileSlots": 380,
+  "countsByArchetype": {
+    "breeze": 23,
+    "water": 4,
+    "glow": 6,
+    "spin": 1,
+    "steam": 1,
+    "micro_life": 1
+  },
+  "entries": {
+    "mc-ul-tree-ginkgo-golden": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-tree-ginkgo-golden/f1.png",
+        "animations/mc-ul-tree-ginkgo-golden/f2.png",
+        "animations/mc-ul-tree-ginkgo-golden/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.0,
+        "1,0": 3.0,
+        "1,1": 3.0
+      }
+    },
+    "mc-ul-tree-sakura-avenue": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.2,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-tree-sakura-avenue/f1.png",
+        "animations/mc-ul-tree-sakura-avenue/f2.png",
+        "animations/mc-ul-tree-sakura-avenue/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.2,
+        "1,0": 3.2,
+        "1,1": 3.2
+      }
+    },
+    "mc-ul-tree-zelkova-shade": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-tree-zelkova-shade/f1.png",
+        "animations/mc-ul-tree-zelkova-shade/f2.png",
+        "animations/mc-ul-tree-zelkova-shade/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.8,
+        "1,0": 2.8,
+        "1,1": 2.8
+      }
+    },
+    "mc-ul-planter-azalea-bloom": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-planter-azalea-bloom/f1.png",
+        "animations/mc-ul-planter-azalea-bloom/f2.png",
+        "animations/mc-ul-planter-azalea-bloom/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.4,
+        "1,0": 3.4
+      }
+    },
+    "mc-ul-planter-boxwood-hedge": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.6,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-planter-boxwood-hedge/f1.png",
+        "animations/mc-ul-planter-boxwood-hedge/f2.png",
+        "animations/mc-ul-planter-boxwood-hedge/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.6,
+        "1,0": 2.6
+      }
+    },
+    "mc-ul-water-plaza-fountain": {
+      "modes": [
+        "water"
+      ],
+      "fps": 5.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-water-plaza-fountain/f1.png",
+        "animations/mc-ul-water-plaza-fountain/f2.png",
+        "animations/mc-ul-water-plaza-fountain/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 5.0,
+        "1,0": 5.0,
+        "2,0": 5.0,
+        "0,1": 5.0,
+        "1,1": 5.0,
+        "2,1": 5.0
+      }
+    },
+    "mc-ul-water-park-koi-pond": {
+      "modes": [
+        "water"
+      ],
+      "fps": 3.6,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-water-park-koi-pond/f1.png",
+        "animations/mc-ul-water-park-koi-pond/f2.png",
+        "animations/mc-ul-water-park-koi-pond/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.6,
+        "1,0": 3.6,
+        "2,0": 3.6,
+        "0,1": 3.6,
+        "1,1": 3.6,
+        "2,1": 3.6
+      }
+    },
+    "mc-ul-street-cafe-parasol": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-street-cafe-parasol/f1.png",
+        "animations/mc-ul-street-cafe-parasol/f2.png",
+        "animations/mc-ul-street-cafe-parasol/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.0,
+        "1,0": 3.0
+      }
+    },
+    "mc-ul-street-led-vending": {
+      "modes": [
+        "glow"
+      ],
+      "fps": 4.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-street-led-vending/f1.png",
+        "animations/mc-ul-street-led-vending/f2.png",
+        "animations/mc-ul-street-led-vending/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 4.0
+      }
+    },
+    "mc-ul-street-ac-fan-unit": {
+      "modes": [
+        "spin"
+      ],
+      "fps": 6.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-street-ac-fan-unit/f1.png",
+        "animations/mc-ul-street-ac-fan-unit/f2.png",
+        "animations/mc-ul-street-ac-fan-unit/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.0
+      }
+    },
+    "mc-ul-street-pojang-lantern": {
+      "modes": [
+        "glow"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-street-pojang-lantern/f1.png",
+        "animations/mc-ul-street-pojang-lantern/f2.png",
+        "animations/mc-ul-street-pojang-lantern/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5
+      }
+    },
+    "mc-ul-street-banner-flag": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 4.2,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-street-banner-flag/f1.png",
+        "animations/mc-ul-street-banner-flag/f2.png",
+        "animations/mc-ul-street-banner-flag/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 4.2,
+        "0,1": 4.2
+      }
+    },
+    "mc-ul-street-steam-grate": {
+      "modes": [
+        "steam"
+      ],
+      "fps": 3.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-street-steam-grate/f1.png",
+        "animations/mc-ul-street-steam-grate/f2.png",
+        "animations/mc-ul-street-steam-grate/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.8,
+        "1,0": 3.8
+      }
+    },
+    "mc-ul-street-bus-stop-led": {
+      "modes": [
+        "glow"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-street-bus-stop-led/f1.png",
+        "animations/mc-ul-street-bus-stop-led/f2.png",
+        "animations/mc-ul-street-bus-stop-led/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5
+      }
+    },
+    "mc-ul-street-crosswalk-signal": {
+      "modes": [
+        "glow"
+      ],
+      "fps": 3.2,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-street-crosswalk-signal/f1.png",
+        "animations/mc-ul-street-crosswalk-signal/f2.png",
+        "animations/mc-ul-street-crosswalk-signal/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.2
+      }
+    },
+    "mc-ul-park-drinking-fountain": {
+      "modes": [
+        "water"
+      ],
+      "fps": 4.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-park-drinking-fountain/f1.png",
+        "animations/mc-ul-park-drinking-fountain/f2.png",
+        "animations/mc-ul-park-drinking-fountain/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 4.5
+      }
+    },
+    "mc-ul-park-pigeon-bench": {
+      "modes": [
+        "micro_life"
+      ],
+      "fps": 3.2,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-park-pigeon-bench/f1.png",
+        "animations/mc-ul-park-pigeon-bench/f2.png",
+        "animations/mc-ul-park-pigeon-bench/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.2,
+        "1,0": 3.2
+      }
+    },
+    "mc-ul-decal-ginkgo-carpet": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-decal-ginkgo-carpet/f1.png",
+        "animations/mc-ul-decal-ginkgo-carpet/f2.png",
+        "animations/mc-ul-decal-ginkgo-carpet/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.8,
+        "1,1": 2.8
+      }
+    },
+    "mc-ul-decal-sakura-puddle": {
+      "modes": [
+        "water"
+      ],
+      "fps": 3.6,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-decal-sakura-puddle/f1.png",
+        "animations/mc-ul-decal-sakura-puddle/f2.png",
+        "animations/mc-ul-decal-sakura-puddle/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.6,
+        "1,0": 3.6,
+        "0,1": 3.6,
+        "1,1": 3.6
+      }
+    },
+    "mc-ul-decal-clover-lawn": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-decal-clover-lawn/f1.png",
+        "animations/mc-ul-decal-clover-lawn/f2.png",
+        "animations/mc-ul-decal-clover-lawn/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ]
+      ],
+      "cellFps": {
+        "1,0": 2.8
+      }
+    },
+    "mc-ul-tree-ginkgo-golden-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.3,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-tree-ginkgo-golden-v2/f1.png",
+        "animations/mc-ul-tree-ginkgo-golden-v2/f2.png",
+        "animations/mc-ul-tree-ginkgo-golden-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.3,
+        "1,0": 3.3,
+        "1,1": 3.3
+      }
+    },
+    "mc-ul-tree-ginkgo-golden-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-tree-ginkgo-golden-v3/f1.png",
+        "animations/mc-ul-tree-ginkgo-golden-v3/f2.png",
+        "animations/mc-ul-tree-ginkgo-golden-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "1,1": 2.7
+      }
+    },
+    "mc-ul-tree-sakura-avenue-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-tree-sakura-avenue-v2/f1.png",
+        "animations/mc-ul-tree-sakura-avenue-v2/f2.png",
+        "animations/mc-ul-tree-sakura-avenue-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "1,1": 3.5
+      }
+    },
+    "mc-ul-tree-sakura-avenue-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-tree-sakura-avenue-v3/f1.png",
+        "animations/mc-ul-tree-sakura-avenue-v3/f2.png",
+        "animations/mc-ul-tree-sakura-avenue-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.9,
+        "1,0": 2.9,
+        "1,1": 2.9
+      }
+    },
+    "mc-ul-tree-zelkova-shade-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-tree-zelkova-shade-v2/f1.png",
+        "animations/mc-ul-tree-zelkova-shade-v2/f2.png",
+        "animations/mc-ul-tree-zelkova-shade-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "1,1": 3.1
+      }
+    },
+    "mc-ul-tree-zelkova-shade-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.6,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-tree-zelkova-shade-v3/f1.png",
+        "animations/mc-ul-tree-zelkova-shade-v3/f2.png",
+        "animations/mc-ul-tree-zelkova-shade-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.6,
+        "1,0": 2.6,
+        "1,1": 2.6
+      }
+    },
+    "mc-ul-planter-azalea-bloom-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-planter-azalea-bloom-v2/f1.png",
+        "animations/mc-ul-planter-azalea-bloom-v2/f2.png",
+        "animations/mc-ul-planter-azalea-bloom-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1
+      }
+    },
+    "mc-ul-planter-azalea-bloom-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.6,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-planter-azalea-bloom-v3/f1.png",
+        "animations/mc-ul-planter-azalea-bloom-v3/f2.png",
+        "animations/mc-ul-planter-azalea-bloom-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.6,
+        "1,0": 3.6
+      }
+    },
+    "mc-ul-planter-boxwood-hedge-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-planter-boxwood-hedge-v2/f1.png",
+        "animations/mc-ul-planter-boxwood-hedge-v2/f2.png",
+        "animations/mc-ul-planter-boxwood-hedge-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.8
+      }
+    },
+    "mc-ul-planter-boxwood-hedge-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-planter-boxwood-hedge-v3/f1.png",
+        "animations/mc-ul-planter-boxwood-hedge-v3/f2.png",
+        "animations/mc-ul-planter-boxwood-hedge-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ]
+      ],
+      "cellFps": {
+        "1,0": 2.9
+      }
+    },
+    "mc-ul-street-cafe-parasol-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.3,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-street-cafe-parasol-v2/f1.png",
+        "animations/mc-ul-street-cafe-parasol-v2/f2.png",
+        "animations/mc-ul-street-cafe-parasol-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.3,
+        "1,0": 3.3
+      }
+    },
+    "mc-ul-street-cafe-parasol-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-street-cafe-parasol-v3/f1.png",
+        "animations/mc-ul-street-cafe-parasol-v3/f2.png",
+        "animations/mc-ul-street-cafe-parasol-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.8,
+        "1,0": 2.8
+      }
+    },
+    "mc-ul-street-led-vending-v2": {
+      "modes": [
+        "glow"
+      ],
+      "fps": 4.2,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-street-led-vending-v2/f1.png",
+        "animations/mc-ul-street-led-vending-v2/f2.png",
+        "animations/mc-ul-street-led-vending-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 4.2
+      }
+    },
+    "mc-ul-street-led-vending-v3": {
+      "modes": [
+        "glow"
+      ],
+      "fps": 3.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-street-led-vending-v3/f1.png",
+        "animations/mc-ul-street-led-vending-v3/f2.png",
+        "animations/mc-ul-street-led-vending-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.8
+      }
+    },
+    "mc-ul-street-banner-flag-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 4.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-street-banner-flag-v2/f1.png",
+        "animations/mc-ul-street-banner-flag-v2/f2.png",
+        "animations/mc-ul-street-banner-flag-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 4.0,
+        "0,1": 4.0
+      }
+    },
+    "mc-ul-street-banner-flag-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 4.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mc-ul-street-banner-flag-v3/f1.png",
+        "animations/mc-ul-street-banner-flag-v3/f2.png",
+        "animations/mc-ul-street-banner-flag-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 4.4,
+        "0,1": 4.4
+      }
+    }
+  }
+}

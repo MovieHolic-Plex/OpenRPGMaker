@@ -674,6 +674,386 @@ def generate_gothic_parts(parts_dir: Path) -> list[dict[str, Any]]:
     cv.set(16, 24, cv.c("foliage", 3))
     cv.save(parts_dir, "gm_terrace_obsidian_2w")
 
+    # ==========================================================================
+    # 31-49: Gothic Estate & Village Everyday Modular Parts
+    # ==========================================================================
+
+    # 31: `gm_clock_belfry_top_4w` (`4x4`, `tower_top`, `radial_34` — Midnight Clocktower Spire!)
+    cv = reg("gm_clock_belfry_top_4w", "tower_top", 4, 4, projection="radial_34")
+    cv.vline(31, 0, 5, cv.c("white", 6))
+    cv.hline(28, 35, 2, cv.c("steel", 5))
+    cv.set(28, 1, cv.c("white", 6))
+    cv.set(35, 1, cv.c("white", 6))
+    for y in range(5, 28):
+        t_cone = ((y - 5) / 22.0) ** 1.12
+        hw = 1.5 + t_cone * 28.0
+        xl, xr = int(round(cx_b - hw)), int(round(cx_b + hw))
+        for x in range(max(2, xl), min(61, xr) + 1):
+            nx = (x - cx_b) / max(1.0, hw)
+            cv.set(x, y, _slate_fishscale_px(cv, x, y, tone=(1 if nx < -0.2 else (-1 if nx > 0.25 else 0)), seed=113))
+    for x in range(2, 62):
+        nx = (x - cx_b) / 29.5
+        y_lip = int(round(27 + math.sqrt(max(0.0, 1.0 - nx * nx)) * 12.0))
+        for y in range(27, y_lip + 1):
+            cv.set(x, y, cv.c("stone", 5 if nx < 0 else 3) if y == y_lip else _slate_fishscale_px(cv, x, y, tone=(1 if nx < -0.2 else (-1 if nx > 0.25 else 0)), seed=113))
+    for x in range(8, 56):
+        nx = (x - cx_b) / 24.0
+        y_st = int(round(28 + math.sqrt(max(0.0, 1.0 - nx * nx)) * 11.0))
+        for y in range(y_st, 64):
+            if y == y_st:
+                col = cv.c("kuro", 1)
+            else:
+                col = _ashlar_gothic_px(cv, x, y, seed=119)
+                if nx > 0.35:
+                    col = cv.c("stone", 2)
+                elif nx < -0.35:
+                    col = cv.c("stone", 5)
+            cv.set(x, y, col)
+    # Glowing Moonlit Midnight Clock Dial (`cx=31.5, cy=51.0, r=7.5`)
+    for y in range(43, 60):
+        for x in range(23, 41):
+            d = math.hypot(x - 31.5, y - 51.0)
+            if 6.2 <= d <= 7.8:
+                cv.set(x, y, cv.c("orange", 4 if x < 32 else 3))
+            elif d < 6.2:
+                cv.set(x, y, cv.c("white", 6 if d < 4.5 else 5))
+    cv.vline(31, 45, 51, cv.c("kuro", 1))
+    cv.hline(31, 35, 51, cv.c("red", 3))
+    cv.save(parts_dir, "gm_clock_belfry_top_4w")
+
+    # 32-35: Compact 2h Prussian-Slate Cottage Hip Roof (`2x2` ends `hip_34`, `1x2` mids)
+    for side in ("l", "r"):
+        pid = f"gm_roof_cottage_{side}"
+        cv = reg(pid, "roof_left" if side == "l" else "roof_right", 2, 2, projection="hip_34", minSideEavePx=20)
+        is_l = side == "l"
+        for y in range(2, 27):
+            outer = int(round((1.0 - (y - 2) / 8.0) * 18)) if y < 10 else 0
+            rib = int(round(20 * (1.0 - (y - 2) / 24.0) + 2))
+            if is_l:
+                for x in range(outer, 32):
+                    if y <= 4 and x >= rib:
+                        col = cv.c("stone", 5 if y == 2 else 4)
+                    elif x in (rib - 1, rib):
+                        col = cv.c("stone", 6 if x == rib - 1 else 4)
+                    elif x < rib - 1:
+                        col = cv.c("kawara", 1) if x == outer else _slate_fishscale_px(cv, x, y, tone=1, seed=127)
+                    else:
+                        col = _slate_fishscale_px(cv, x, y, tone=0, seed=127)
+                    cv.set(x, y, col)
+            else:
+                x_end = 31 - outer
+                rib_r = 31 - rib
+                for x in range(0, x_end + 1):
+                    if y <= 4 and x <= rib_r:
+                        col = cv.c("stone", 5 if y == 2 else 3)
+                    elif x in (rib_r, rib_r + 1):
+                        col = cv.c("stone", 5 if x == rib_r else 3)
+                    elif x > rib_r + 1:
+                        col = cv.c("kawara", 1) if x == x_end else _slate_fishscale_px(cv, x, y, tone=-1, seed=127)
+                    else:
+                        col = _slate_fishscale_px(cv, x, y, tone=0, seed=127)
+                    cv.set(x, y, col)
+        _paint_silver_cornice(cv, 0, 31, 27)
+        cv.save(parts_dir, pid)
+
+    for var in ("A", "B"):
+        pid = f"gm_roof_cottage_m{var}"
+        cv = reg(pid, "roof_mid", 1, 2)
+        for x in range(16):
+            cv.set(x, 2, cv.c("white", 6) if x % 4 == 1 else cv.c("stone", 5))
+            cv.set(x, 3, cv.c("stone", 4))
+        for y in range(4, 27):
+            for x in range(16):
+                cv.set(x, y, _slate_fishscale_px(cv, x, y, tone=0, seed=127 if var == "A" else 139))
+        if var == "B":
+            for x in range(4, 12):
+                ty = 10 + int(abs(x - 7.5) * 1.0)
+                cv.set(x, ty, cv.c("white", 6 if x < 8 else 4))
+            cv.rect(5, 14, 10, 23, cv.c("stone", 4))
+            _paint_pointed_lancet(cv, 6, 15, 4, 8, blood_glass=True)
+        _paint_silver_cornice(cv, 0, 15, 27)
+        cv.save(parts_dir, pid)
+
+    # 36-40: Poison-Flora Wrought-Iron Glass Conservatory Roof (`2x2`/`1x2`), Cupola (`3x3`), Arcade & Portal (`3x2`)
+    def _poison_glass_px(cv: Canvas, x: int, y: int, tone: int = 0) -> RGBA:
+        if x % 8 == 0 or y in (11, 20):
+            return cv.c("steel", 4 if tone >= 0 else 2)
+        if ((x + y) % 9 in (0, 1)) and y < 17 and tone >= 0:
+            return cv.c("glass", 6)
+        if y >= 16 and ((x * 3 + y) % 6 in (0, 1)):
+            return cv.c("pink", 3) if (x + y) % 4 == 0 else cv.c("foliage", 3 if tone >= 0 else 2)
+        return cv.c("glass", 4 if tone > 0 else (3 if tone == 0 else 1))
+
+    for side in ("l", "r"):
+        pid = f"gm_roof_glass_{side}"
+        cv = reg(pid, "roof_left" if side == "l" else "roof_right", 2, 2, projection="hip_34", minSideEavePx=20)
+        is_l = side == "l"
+        for y in range(2, 27):
+            outer = int(round((1.0 - (y - 2) / 8.0) * 18)) if y < 10 else 0
+            rib = int(round(20 * (1.0 - (y - 2) / 24.0) + 2))
+            if is_l:
+                for x in range(outer, 32):
+                    if y <= 4 and x >= rib:
+                        col = cv.c("steel", 5 if y == 2 else 3)
+                    elif x in (rib - 1, rib):
+                        col = cv.c("white", 6 if x == rib - 1 else 4)
+                    elif x < rib - 1:
+                        col = cv.c("steel", 2) if x == outer else _poison_glass_px(cv, x, y, tone=1)
+                    else:
+                        col = _poison_glass_px(cv, x, y, tone=0)
+                    cv.set(x, y, col)
+            else:
+                x_end = 31 - outer
+                rib_r = 31 - rib
+                for x in range(0, x_end + 1):
+                    if y <= 4 and x <= rib_r:
+                        col = cv.c("steel", 5 if y == 2 else 3)
+                    elif x in (rib_r, rib_r + 1):
+                        col = cv.c("steel", 4 if x == rib_r else 2)
+                    elif x > rib_r + 1:
+                        col = cv.c("steel", 1) if x == x_end else _poison_glass_px(cv, x, y, tone=-1)
+                    else:
+                        col = _poison_glass_px(cv, x, y, tone=0)
+                    cv.set(x, y, col)
+        _paint_silver_cornice(cv, 0, 31, 27)
+        cv.save(parts_dir, pid)
+
+    for var in ("A", "B"):
+        pid = f"gm_roof_glass_m{var}"
+        cv = reg(pid, "roof_mid", 1, 2)
+        for x in range(16):
+            cv.set(x, 2, cv.c("white", 6) if x % 4 == 1 else cv.c("steel", 4))
+            cv.set(x, 3, cv.c("steel", 2))
+        for y in range(4, 27):
+            for x in range(16):
+                col = _poison_glass_px(cv, x + (3 if var == "B" else 0), y, tone=0)
+                if var == "B" and 5 <= x <= 10 and 11 <= y <= 17:
+                    col = cv.c("steel", 5) if (x in (5, 10) or y in (11, 17)) else cv.c("pink", 4)
+                cv.set(x, y, col)
+        _paint_silver_cornice(cv, 0, 15, 27)
+        cv.save(parts_dir, pid)
+
+    cv = reg("gm_conservatory_cupola_3w", "crown", 3, 3, projection="pavilion_34", minSideEavePx=10)
+    cv.vline(23, 0, 3, cv.c("white", 6))
+    cv.hline(21, 26, 2, cv.c("steel", 4))
+    for y in range(4, 27):
+        inset = max(0, (11 - y) * 2) if y < 11 else 0
+        xl, xr = 2 + inset, 45 - inset
+        for x in range(xl, xr + 1):
+            if y in (4, 26) or x in (xl, xr):
+                cv.set(x, y, cv.c("steel", 5 if x < 24 else 2))
+            else:
+                cv.set(x, y, _poison_glass_px(cv, x, y, tone=(1 if x < 16 else (-1 if x > 32 else 0))))
+    for y in range(27, 48):
+        for x in range(7, 41):
+            if y >= 45:
+                cv.set(x, y, cv.c("stone", 5 if y == 45 else 3))
+            elif x in (7, 8, 23, 24, 39, 40):
+                cv.set(x, y, cv.c("steel", 4 if x < 25 else 2))
+            else:
+                cv.set(x, y, cv.c("pink", 4) if (y >= 39 and (x + y) % 3 == 0) else cv.c("glass", 4 if x < 24 else 2))
+    cv.save(parts_dir, "gm_conservatory_cupola_3w")
+
+    cv = reg("gm_arcade_conservatory_3w", "arcade_bay", 3, 2, grounded=True)
+    _paint_silver_cornice(cv, 0, 47, 0)
+    for y in range(5, 27):
+        for x in range(48):
+            if x in (0, 1, 2, 22, 23, 24, 45, 46, 47):
+                cv.set(x, y, cv.c("stone", 5 if x % 22 == 0 else 3))
+            elif x % 8 == 0 or y == 14:
+                cv.set(x, y, cv.c("steel", 3))
+            elif y >= 18 and ((x + y) % 3 == 0):
+                cv.set(x, y, cv.c("red", 4) if x % 5 == 0 else cv.c("foliage", 3))
+            else:
+                cv.set(x, y, cv.c("glass", 4 if (x + y) % 7 == 0 else 2))
+    _paint_obsidian_plinth(cv, 0, 47, 27, 31)
+    cv.save(parts_dir, "gm_arcade_conservatory_3w")
+
+    cv = reg("gm_portal_conservatory_3w", "portal", 3, 2, grounded=True)
+    _paint_silver_cornice(cv, 0, 47, 0)
+    for y in range(5, 28):
+        for x in range(48):
+            if x <= 6 or x >= 41:
+                cv.set(x, y, _ashlar_gothic_px(cv, x, y, seed=151))
+            elif x in (7, 8, 39, 40) or y in (5, 6):
+                cv.set(x, y, cv.c("stone", 6 if x < 24 else 3))
+            elif x in (23, 24) or y == 16:
+                cv.set(x, y, cv.c("steel", 4))
+            else:
+                cv.set(x, y, cv.c("pink", 4) if (y >= 20 and (x + y) % 4 == 0) else cv.c("glass", 4 if x < 24 else 2))
+    # Iron nightshade crest plaque (`x=16..31, y=1..5`)
+    cv.rect(16, 1, 31, 5, cv.c("steel", 2))
+    cv.rect(22, 2, 25, 4, cv.c("pink", 4))
+    _paint_obsidian_plinth(cv, 0, 8, 27, 31)
+    _paint_obsidian_plinth(cv, 39, 47, 27, 31)
+    cv.rect(9, 28, 38, 29, cv.c("stone", 5))
+    cv.hline(9, 38, 30, cv.c("stone", 1))
+    cv.hline(9, 38, 31, cv.c("kuro", 1))
+    cv.save(parts_dir, "gm_portal_conservatory_3w")
+
+    # 41-42: Caretaker Gate-Lodge Portal (`4x2`) & Wrought-Iron Canopy Annex (`3x3`)
+    cv = reg("gm_portal_lodge_4w", "portal", 4, 2, grounded=True)
+    for y in range(28):
+        for x in range(64):
+            cv.set(x, y, _ashlar_gothic_px(cv, x, y, seed=163))
+    cv.rect(22, 1, 41, 6, cv.c("stone", 5))
+    cv.rect(24, 2, 39, 5, cv.c("steel", 2))
+    cv.rect(30, 3, 33, 4, cv.c("orange", 5))
+    _paint_pointed_lancet(cv, 5, 8, 10, 15, blood_glass=False)
+    _paint_pointed_lancet(cv, 49, 8, 10, 15, blood_glass=False)
+    cv.rect(21, 8, 42, 27, cv.c("stone", 6))
+    for y in range(10, 28):
+        for x in range(23, 41):
+            if x in (31, 32):
+                cv.set(x, y, cv.c("kuro", 1))
+            elif y in (14, 22):
+                cv.set(x, y, cv.c("steel", 4))
+            else:
+                cv.set(x, y, cv.c("wood", 3 if x < 32 else 2))
+    _paint_obsidian_plinth(cv, 0, 21, 27, 31)
+    _paint_obsidian_plinth(cv, 42, 63, 27, 31)
+    cv.rect(22, 28, 41, 29, cv.c("stone", 4))
+    cv.hline(22, 41, 30, cv.c("stone", 0))
+    cv.hline(22, 41, 31, cv.c("kuro", 1))
+    cv.save(parts_dir, "gm_portal_lodge_4w")
+
+    cv = reg("gm_canopy_lodge_3w", "arcade_bay", 3, 3, grounded=True)
+    for y in range(4, 17):
+        for x in range(48):
+            cv.set(x, y, cv.c("stone", 5) if y == 4 else _slate_fishscale_px(cv, x, y, seed=173))
+    _paint_silver_cornice(cv, 0, 47, 17)
+    cv.rect(0, 22, 47, 42, cv.c("kuro", 2))
+    for px0 in (0, 22, 44):
+        cv.rect(px0, 22, min(47, px0 + 3), 42, cv.c("stone", 5))
+    # Wrought-iron graveyard spear grilles + glowing amber watchman's lantern (`x=10..13, y=25..31`)
+    for gx in range(5, 44, 4):
+        cv.vline(gx, 28, 42, cv.c("steel", 3))
+        cv.set(gx, 27, cv.c("white", 6))
+    cv.rect(10, 26, 13, 30, cv.c("orange", 5))
+    cv.hline(9, 14, 25, cv.c("steel", 4))
+    _paint_obsidian_plinth(cv, 0, 47, 43, 47)
+    cv.save(parts_dir, "gm_canopy_lodge_3w")
+
+    # 43-44: Bloodmoon Alchemist Apothecary Gable (`4x2`) & Shopfront Portal (`4x2`)
+    cv = reg("gm_gable_apothecary_4w", "gable_front", 4, 2)
+    for y in range(32):
+        for x in range(64):
+            dx = abs(x - 31.5)
+            rake_y = int(dx * 0.78)
+            if y < rake_y:
+                cv.set(x, y, cv.c("kawara", 4 if (x + y) % 3 != 0 else 3) if x < 32 else cv.c("kawara", 2 if (x + y) % 3 != 0 else 1))
+            elif rake_y <= y <= rake_y + 2:
+                cv.set(x, y, cv.c("stone", 6 if x < 32 else 4))
+            else:
+                cv.set(x, y, _ashlar_gothic_px(cv, x, y, crimson=True, seed=181))
+    # Glowing Crimson Bloodmoon & Alembic Roundel (`cx=31.5, cy=19.5, r=6.5`)
+    for y in range(12, 27):
+        for x in range(24, 40):
+            d = math.hypot(x - 31.5, y - 19.5)
+            if 5.2 <= d <= 6.6:
+                cv.set(x, y, cv.c("stone", 6 if x < 32 else 3))
+            elif d < 5.2:
+                cv.set(x, y, cv.c("orange", 5) if (x < 31 and d > 2.2) else cv.c("red", 4))
+    cv.hline(0, 63, 30, cv.c("stone", 5))
+    cv.hline(0, 63, 31, cv.c("stone", 2))
+    cv.save(parts_dir, "gm_gable_apothecary_4w")
+
+    cv = reg("gm_portal_apothecary_4w", "portal", 4, 2, grounded=True)
+    for y in range(28):
+        for x in range(64):
+            cv.set(x, y, _ashlar_gothic_px(cv, x, y, crimson=True, seed=191))
+    cv.rect(21, 1, 42, 6, cv.c("stone", 6))
+    cv.rect(23, 2, 40, 5, cv.c("red", 2))
+    cv.rect(30, 3, 33, 4, cv.c("teal", 4))
+    # Glowing potion-vial leaded display windows (`x=4..18` & `x=45..59, y=9..23`)
+    for wx0 in (4, 45):
+        cv.rect(wx0, 9, wx0 + 14, 23, cv.c("stone", 5))
+        cv.rect(wx0 + 1, 10, wx0 + 13, 22, cv.c("kuro", 2))
+        cv.rect(wx0 + 2, 16, wx0 + 5, 21, cv.c("red", 4))
+        cv.rect(wx0 + 6, 15, wx0 + 8, 21, cv.c("teal", 4))
+        cv.rect(wx0 + 9, 17, wx0 + 12, 21, cv.c("orange", 5))
+    cv.rect(21, 8, 42, 27, cv.c("stone", 6))
+    for y in range(10, 28):
+        for x in range(23, 41):
+            if x in (31, 32):
+                cv.set(x, y, cv.c("kuro", 1))
+            elif 11 <= y <= 16 and x not in (23, 30, 33, 40):
+                cv.set(x, y, cv.c("red", 4 if (x + y) % 2 == 0 else 3))
+            else:
+                cv.set(x, y, cv.c("wood", 3 if x < 32 else 2))
+    _paint_obsidian_plinth(cv, 0, 21, 27, 31)
+    _paint_obsidian_plinth(cv, 42, 63, 27, 31)
+    cv.rect(22, 28, 41, 29, cv.c("stone", 4))
+    cv.hline(22, 41, 30, cv.c("stone", 0))
+    cv.hline(22, 41, 31, cv.c("kuro", 1))
+    cv.save(parts_dir, "gm_portal_apothecary_4w")
+
+    # 45-47: Compact 3w Gothic Gable Wing (`gm_gable_wing_3w_val`, `gm_gable_wing_3w_front`) & Raven Coaching Tavern Portal (`4x2`)
+    def _diag_gothic_3w_px(cv: Canvas, x: int, y: int) -> RGBA:
+        cx = 23.5
+        dx = abs(x - cx)
+        if x in (23, 24):
+            return cv.c("white", 6 if x == 23 else 4)
+        diag = (y + (int(dx) if x < cx else -int(dx))) % 4
+        if x < 23:
+            return cv.c("stone", 6) if x <= 1 else cv.c("kawara", 3 if diag == 0 else (6 if diag == 1 else 5))
+        return cv.c("stone", 3) if x >= 46 else cv.c("kawara", 1 if diag == 0 else (3 if diag == 1 else 2))
+
+    cv = reg("gm_gable_wing_3w_val", "gable_valley", 3, 2)
+    for y in range(32):
+        half_w = min(24, 4 + int(y * 0.72))
+        x0, x1 = 24 - half_w, 23 + half_w
+        for x in range(max(0, x0), min(48, x1 + 1)):
+            if x in (x0, x0 + 1) and y < 28:
+                cv.set(x, y, cv.c("kawara", 2))
+            elif x in (x1 - 1, x1) and y < 28:
+                cv.set(x, y, cv.c("kawara", 1))
+            else:
+                cv.set(x, y, _diag_gothic_3w_px(cv, x, y))
+    cv.save(parts_dir, "gm_gable_wing_3w_val")
+
+    cv = reg("gm_gable_wing_3w_front", "gable_front", 3, 2)
+    for y in range(32):
+        for x in range(48):
+            dx = abs(x - 23.5)
+            rake_y = int(dx * 0.80)
+            if y < rake_y:
+                cv.set(x, y, _diag_gothic_3w_px(cv, x, y))
+            elif rake_y <= y <= rake_y + 2:
+                cv.set(x, y, cv.c("stone", 6 if x < 24 else 4))
+            else:
+                cv.set(x, y, _ashlar_gothic_px(cv, x, y, seed=199))
+    _paint_pointed_lancet(cv, 20, 13, 8, 15, blood_glass=False)
+    cv.hline(0, 47, 30, cv.c("stone", 5))
+    cv.hline(0, 47, 31, cv.c("stone", 2))
+    cv.save(parts_dir, "gm_gable_wing_3w_front")
+
+    cv = reg("gm_portal_raven_inn_4w", "portal", 4, 2, grounded=True)
+    for y in range(28):
+        for x in range(64):
+            cv.set(x, y, _ashlar_gothic_px(cv, x, y, seed=211))
+    # Wrought-iron Black Raven crest signboard (`x=20..43, y=1..6`)
+    cv.rect(20, 1, 43, 6, cv.c("stone", 6))
+    cv.rect(22, 2, 41, 5, cv.c("orange", 4))
+    cv.rect(29, 2, 34, 4, cv.c("kuro", 1))
+    _paint_pointed_lancet(cv, 4, 8, 12, 16, blood_glass=False)
+    _paint_pointed_lancet(cv, 48, 8, 12, 16, blood_glass=False)
+    cv.rect(20, 8, 43, 27, cv.c("stone", 6))
+    for y in range(10, 28):
+        for x in range(22, 42):
+            if x in (31, 32):
+                cv.set(x, y, cv.c("kuro", 1))
+            elif 11 <= y <= 16 and x not in (22, 30, 33, 41):
+                cv.set(x, y, cv.c("orange", 5 if (x + y) % 2 == 0 else 4))
+            else:
+                cv.set(x, y, cv.c("wood", 3 if x < 32 else 2))
+    _paint_obsidian_plinth(cv, 0, 20, 27, 31)
+    _paint_obsidian_plinth(cv, 43, 63, 27, 31)
+    cv.rect(21, 28, 42, 29, cv.c("stone", 4))
+    cv.hline(21, 42, 30, cv.c("stone", 0))
+    cv.hline(21, 42, 31, cv.c("kuro", 1))
+    cv.save(parts_dir, "gm_portal_raven_inn_4w")
+
     return defs
 
 
@@ -875,12 +1255,161 @@ def build_gothic_kit_spec(parts: list[dict[str, Any]]) -> dict[str, Any]:
                 {"part": "gm_stair_grand_4w", "x": 4, "y": 8},
             ],
         },
+        # 6. Midnight Clocktower Belfry Wing (`asymmetric_tower_l`, L 10x8 = 80 cells)
+        {
+            "id": "gm-bgen-clocktower-belfry-wing",
+            "name": "자정 괘종 종탑 별관",
+            "topology": "asymmetric_tower_l",
+            "tier": "large",
+            "w": 10,
+            "h": 8,
+            "door": {"dx": 2, "dy": 7, "w": 2, "h": 1},
+            "signSlot": {"dx": 2, "dy": 6, "w": 2, "h": 1},
+            "labels": {"ko": "자정 괘종별관", "en": "CLOCK BELFRY", "ja": "真夜中の時計塔", "zh": "午夜钟楼别馆"},
+            "description": "자정을 가리키는 월광 괘종시계 원추 첨탑이 우측에 솟고 프러시안 슬레이트 석조 별관이 결합된 고딕 종탑 별관.",
+            "tags": ["gothic", "clocktower", "belfry", "annex", "estate"],
+            "stamps": [
+                {"part": "gm_chimney_tudor", "x": 1, "y": 1},
+                {"macro": "ridge_span", "x": 0, "y": 2, "w": 7, "left": "gm_roof_gothic_l", "mids": ["gm_roof_gothic_mA", "gm_roof_gothic_mB"], "right": "gm_roof_gothic_r"},
+                {"macro": "wall_span", "x": 0, "y": 5, "w": 7, "left": "gm_wall_ashlar_l", "mids": ["gm_wall_lancet_mA", "gm_wall_crimson_mB"], "right": "gm_wall_lancet_mA"},
+                {"macro": "band_span", "x": 0, "y": 7, "w": 7, "left": "gm_plinth_obsidian_m", "mids": ["gm_plinth_obsidian_m"], "right": "gm_plinth_obsidian_m"},
+                {"part": "gm_portal_lodge_4w", "x": 1, "y": 6},
+                {"part": "gm_belfry_drum_base", "x": 6, "y": 3},
+                {"part": "gm_belfry_drum_base", "x": 6, "y": 5},
+                {"part": "gm_clock_belfry_top_4w", "x": 6, "y": 0},
+            ],
+        },
+        # 7. Poison-Flora Wrought-Iron Glass Conservatory (`arcade_hall`, M 9x7 = 63 cells)
+        {
+            "id": "gm-bgen-poison-glass-conservatory",
+            "name": "독초 연철 유리 온실동",
+            "topology": "arcade_hall",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 4, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 4, "dy": 5, "w": 2, "h": 1},
+            "labels": {"ko": "독초 유리온실", "en": "NIGHTSHADE", "ja": "毒草鉄硝子温室", "zh": "毒草铁艺温室"},
+            "description": "팔각 연철 유리 채광 돔 아래 벨라도나와 핏빛 야생화가 비치는 3연 아치 유리 회랑을 갖춘 고딕 독초 온실동.",
+            "tags": ["gothic", "conservatory", "greenhouse", "poison", "arcade"],
+            "stamps": [
+                {"macro": "ridge_span", "x": 0, "y": 2, "w": 9, "left": "gm_roof_glass_l", "mids": ["gm_roof_glass_mA", "gm_roof_glass_mB"], "right": "gm_roof_glass_r"},
+                {"part": "gm_conservatory_cupola_3w", "x": 3, "y": 0},
+                {"macro": "wall_span", "x": 0, "y": 3, "w": 9, "left": "gm_wall_ashlar_l", "mids": ["gm_wall_lancet_mA", "gm_wall_crimson_mB"], "right": "gm_wall_ashlar_r"},
+                {"part": "gm_arcade_conservatory_3w", "x": 0, "y": 5},
+                {"part": "gm_portal_conservatory_3w", "x": 3, "y": 5},
+                {"part": "gm_arcade_conservatory_3w", "x": 6, "y": 5},
+            ],
+        },
+        # 8. Caretaker Stone Gate-Lodge (`canopy_annex`, M 8x7 = 56 cells)
+        {
+            "id": "gm-bgen-caretaker-gate-lodge",
+            "name": "묘지기 석조 수위실 오두막",
+            "topology": "canopy_annex",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 1, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 1, "dy": 5, "w": 2, "h": 1},
+            "labels": {"ko": "묘지기 수위실", "en": "GATE LODGE", "ja": "墓守の門番小屋", "zh": "守墓人门房"},
+            "description": "등불이 켜진 석조 수위실 오두막 우측으로 흑철 창살 울타리와 순찰 랜턴이 달린 지붕 캐노피가 이어진 묘지기 초소.",
+            "tags": ["gothic", "caretaker", "lodge", "gatehouse", "village"],
+            "stamps": [
+                {"part": "gm_chimney_tudor", "x": 1, "y": 0},
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 5, "left": "gm_roof_cottage_l", "mids": ["gm_roof_cottage_mB"], "right": "gm_roof_cottage_r"},
+                {"macro": "wall_span", "x": 0, "y": 3, "w": 5, "left": "gm_wall_ashlar_l", "mids": ["gm_wall_lancet_mA", "gm_wall_crimson_mB"], "right": "gm_wall_ashlar_r"},
+                {"part": "gm_wall_ashlar_r", "x": 4, "y": 4},
+                {"part": "gm_plinth_obsidian_m", "x": 4, "y": 6},
+                {"part": "gm_portal_lodge_4w", "x": 0, "y": 5},
+                {"part": "gm_canopy_lodge_3w", "x": 5, "y": 4},
+            ],
+        },
+        # 9. Bloodmoon Alchemist & Apothecary House (`cruciform_portico`, M 8x7 = 56 cells)
+        {
+            "id": "gm-bgen-alchemist-apothecary-house",
+            "name": "혈월 연금술 약재상",
+            "topology": "cruciform_portico",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 3, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 5, "w": 2, "h": 1},
+            "labels": {"ko": "혈월 연금약방", "en": "APOTHECARY", "ja": "血月錬金薬舗", "zh": "血月炼金药铺"},
+            "description": "붉은 벽돌과 은회색 마름돌 본채 정면으로 초승달 증류기 둥근창 박공과 영약 진열 쇼윈도 포티코가 돌출한 고딕 연금술 약재상.",
+            "tags": ["gothic", "alchemist", "apothecary", "potions", "shop"],
+            "passableCells": [[0, 6], [1, 6], [6, 6], [7, 6]],
+            "stamps": [
+                {"part": "gm_chimney_tudor", "x": 1, "y": 0},
+                {"part": "gm_chimney_tudor", "x": 6, "y": 0},
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 8, "left": "gm_roof_cottage_l", "mids": ["gm_roof_cottage_mA", "gm_roof_cottage_mB"], "right": "gm_roof_cottage_r"},
+                {"macro": "wall_span", "x": 0, "y": 3, "w": 8, "left": "gm_wall_ashlar_l", "mids": ["gm_wall_crimson_mB", "gm_wall_lancet_mA"], "right": "gm_wall_ashlar_r"},
+                {"macro": "band_span", "x": 0, "y": 5, "w": 8, "left": "gm_plinth_obsidian_m", "mids": ["gm_plinth_obsidian_m"], "right": "gm_plinth_obsidian_m"},
+                {"macro": "gable_wing", "x": 2, "y": 1, "valley": "gm_gable_valley_4w", "slopeRows": 0, "front": "gm_gable_apothecary_4w"},
+                {"part": "gm_portal_apothecary_4w", "x": 2, "y": 5},
+            ],
+        },
+        # 10. Black Raven Coaching Tavern (`courtyard_u`, L 10x8 = 80 cells)
+        {
+            "id": "gm-bgen-raven-coaching-tavern",
+            "name": "검은까마귀 마차 여관",
+            "topology": "courtyard_u",
+            "tier": "large",
+            "w": 10,
+            "h": 8,
+            "door": {"dx": 4, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 4, "dy": 5, "w": 2, "h": 1},
+            "labels": {"ko": "검은까마귀여관", "en": "RAVEN TAVERN", "ja": "黒鴉の馬車宿", "zh": "黑鸦驿站酒馆"},
+            "description": "검은 까마귀 연철 문장 현판이 걸린 본관과 좌우 ㄷ자 석조 객실 박공 익랑이 마차 하차 중정을 에워싸는 고딕 마차 여관.",
+            "tags": ["gothic", "tavern", "inn", "raven", "courtyard"],
+            "passableCells": [[3, 7], [4, 7], [5, 7], [6, 7]],
+            "stamps": [
+                {"part": "gm_chimney_tudor", "x": 2, "y": 0},
+                {"part": "gm_chimney_tudor", "x": 7, "y": 0},
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 10, "left": "gm_roof_gothic_l", "mids": ["gm_roof_gothic_mA", "gm_roof_gothic_mB"], "right": "gm_roof_gothic_r"},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 10, "left": "gm_wall_ashlar_l", "mids": ["gm_wall_crimson_mB", "gm_wall_lancet_mA"], "right": "gm_wall_ashlar_r"},
+                {"macro": "band_span", "x": 0, "y": 6, "w": 10, "left": "gm_plinth_obsidian_m", "mids": ["gm_plinth_obsidian_m"], "right": "gm_plinth_obsidian_m"},
+                {"part": "gm_portal_raven_inn_4w", "x": 3, "y": 5},
+                {"part": "gm_gable_wing_3w_val", "x": 0, "y": 2},
+                {"part": "gm_gable_wing_3w_front", "x": 0, "y": 4},
+                {"macro": "wall_span", "x": 0, "y": 5, "w": 3, "left": "gm_wall_ashlar_l", "mids": ["gm_wall_crimson_mB"], "right": "gm_wall_ashlar_r"},
+                {"macro": "band_span", "x": 0, "y": 7, "w": 3, "left": "gm_plinth_obsidian_m", "mids": ["gm_plinth_obsidian_m"], "right": "gm_plinth_obsidian_m"},
+                {"part": "gm_gable_wing_3w_val", "x": 7, "y": 2},
+                {"part": "gm_gable_wing_3w_front", "x": 7, "y": 4},
+                {"macro": "wall_span", "x": 7, "y": 5, "w": 3, "left": "gm_wall_ashlar_l", "mids": ["gm_wall_lancet_mA"], "right": "gm_wall_ashlar_r"},
+                {"macro": "band_span", "x": 7, "y": 7, "w": 3, "left": "gm_plinth_obsidian_m", "mids": ["gm_plinth_obsidian_m"], "right": "gm_plinth_obsidian_m"},
+            ],
+        },
+        # 11. Crimson Rose Estate Chapel (`asymmetric_tower_l`, L 10x8 = 80 cells)
+        {
+            "id": "gm-bgen-crimson-rose-chapel",
+            "name": "핏빛 장미창 소예배당",
+            "topology": "asymmetric_tower_l",
+            "tier": "large",
+            "w": 10,
+            "h": 8,
+            "door": {"dx": 6, "dy": 7, "w": 2, "h": 1},
+            "signSlot": {"dx": 6, "dy": 5, "w": 2, "h": 1},
+            "labels": {"ko": "장미창 예배당", "en": "ROSE CHAPEL", "ja": "紅薔薇礼拝堂", "zh": "绯红玫瑰礼拜堂"},
+            "description": "좌측 가고일 원추 종루 옆으로 핏빛 스테인드글라스 장미창 박공과 삼중 흑철 성소 대문이 돌출한 영지 소예배당.",
+            "tags": ["gothic", "chapel", "rose-window", "belfry", "church"],
+            "passableCells": [[4, 7], [9, 7]],
+            "stamps": [
+                {"macro": "ridge_span", "x": 3, "y": 1, "w": 7, "left": "gm_roof_gothic_l", "mids": ["gm_roof_gothic_mB", "gm_roof_gothic_mA"], "right": "gm_roof_gothic_r"},
+                {"macro": "wall_span", "x": 3, "y": 4, "w": 7, "left": "gm_wall_crimson_mB", "mids": ["gm_wall_lancet_mA", "gm_wall_crimson_mB"], "right": "gm_wall_ashlar_r"},
+                {"macro": "band_span", "x": 3, "y": 6, "w": 7, "left": "gm_plinth_obsidian_m", "mids": ["gm_plinth_obsidian_m"], "right": "gm_plinth_obsidian_m"},
+                {"macro": "gable_wing", "x": 5, "y": 2, "valley": "gm_gable_valley_4w", "slopeRows": 0, "front": "gm_gable_rose_4w"},
+                {"part": "gm_portal_gothic_4w", "x": 5, "y": 5},
+                {"part": "gm_belfry_drum_base", "x": 0, "y": 3},
+                {"part": "gm_belfry_drum_base", "x": 0, "y": 5},
+                {"part": "gm_belfry_spire_top", "x": 0, "y": 0},
+            ],
+        },
     ]
 
     return {
         "kitId": "gothic-manor-bgen-v1",
-        "title": "고딕 저택·성소(gothic-manor) 조립형 중·대형(L·XL) 5종 건축 키트 v1",
-        "summary": "장미창 맨사드 대저택·가고일 종루 수도원·흑철 납골 회랑·탄식의 다리 요양원·혈월 대영묘 축대 5종 고딕 랜드마크",
+        "title": "고딕 저택·성소(gothic-manor) 조립형 중·대형(M·L·XL) 11종 건축 키트 v1",
+        "summary": "장미창 대저택·가고일 수도원·납골 회랑·탄식의 다리 요양원·혈월 대영묘 + 괘종별관·독초온실·수위실·연금약방·검은까마귀여관·소예배당 11종",
         "model": "gemini-4-carbon (thought_level: medium)",
         "license": "CC0",
         "palette": "../../../harness/building-gen/palettes/gothic-manor.json",

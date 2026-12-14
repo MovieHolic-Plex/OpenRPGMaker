@@ -1,0 +1,2116 @@
+{
+  "schema": "oprn-world-forest-animations/1",
+  "world": "steampunk_city",
+  "category": "clockwork-conservatory-steam-park-forest-ecosystem",
+  "animatedKits": 39,
+  "changingCells": 295,
+  "tailTilesNeeded": 885,
+  "countsByArchetype": {
+    "breeze": 32,
+    "water": 4,
+    "glow": 1,
+    "micro_life": 1,
+    "fire": 1
+  },
+  "entries": {
+    "sp-sp02-elder-brass-conservatory-tree": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-elder-brass-conservatory-tree/f1.png",
+        "animations/sp-sp02-elder-brass-conservatory-tree/f2.png",
+        "animations/sp-sp02-elder-brass-conservatory-tree/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "cellFps": {
+        "1,0": 2.4,
+        "2,0": 2.4,
+        "3,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "2,1": 2.4,
+        "3,1": 2.4,
+        "4,1": 2.4,
+        "0,2": 2.4,
+        "1,2": 2.4,
+        "2,2": 2.4,
+        "3,2": 2.4,
+        "4,2": 2.4,
+        "0,3": 2.4,
+        "4,3": 2.4
+      }
+    },
+    "sp-sp02-elder-clockwork-oak": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-elder-clockwork-oak/f1.png",
+        "animations/sp-sp02-elder-clockwork-oak/f2.png",
+        "animations/sp-sp02-elder-clockwork-oak/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "3,0": 3.9,
+        "4,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "3,1": 3.9,
+        "4,1": 3.9,
+        "1,2": 3.9,
+        "2,2": 3.9,
+        "3,2": 3.9
+      }
+    },
+    "sp-sp02-arch-iron-rose-arbor": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-arch-iron-rose-arbor/f1.png",
+        "animations/sp-sp02-arch-iron-rose-arbor/f2.png",
+        "animations/sp-sp02-arch-iron-rose-arbor/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "2,0": 2.4,
+        "3,0": 2.4,
+        "4,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "2,1": 2.4,
+        "3,1": 2.4,
+        "4,1": 2.4,
+        "0,2": 2.4,
+        "1,2": 2.4,
+        "3,2": 2.4,
+        "4,2": 2.4
+      }
+    },
+    "sp-sp02-grove-conservatory-palm-copse": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-grove-conservatory-palm-copse/f1.png",
+        "animations/sp-sp02-grove-conservatory-palm-copse/f2.png",
+        "animations/sp-sp02-grove-conservatory-palm-copse/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "3,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7,
+        "3,1": 2.7,
+        "4,1": 2.7,
+        "2,2": 2.7,
+        "3,2": 2.7,
+        "4,2": 2.7
+      }
+    },
+    "sp-sp02-tree-victorian-elm-grate": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-tree-victorian-elm-grate/f1.png",
+        "animations/sp-sp02-tree-victorian-elm-grate/f2.png",
+        "animations/sp-sp02-tree-victorian-elm-grate/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "3,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1,
+        "3,1": 3.1
+      }
+    },
+    "sp-sp02-tree-copper-spiral-topiary": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-tree-copper-spiral-topiary/f1.png",
+        "animations/sp-sp02-tree-copper-spiral-topiary/f2.png",
+        "animations/sp-sp02-tree-copper-spiral-topiary/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "0,2": 3.9,
+        "1,2": 3.9
+      }
+    },
+    "sp-sp02-tree-cloche-tropical-fern": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-tree-cloche-tropical-fern/f1.png",
+        "animations/sp-sp02-tree-cloche-tropical-fern/f2.png",
+        "animations/sp-sp02-tree-cloche-tropical-fern/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7,
+        "0,2": 2.7,
+        "1,2": 2.7,
+        "2,2": 2.7
+      }
+    },
+    "sp-sp02-tree-copper-beech-autumn": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-tree-copper-beech-autumn/f1.png",
+        "animations/sp-sp02-tree-copper-beech-autumn/f2.png",
+        "animations/sp-sp02-tree-copper-beech-autumn/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "3,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1,
+        "3,1": 3.1,
+        "1,2": 3.1
+      }
+    },
+    "sp-sp02-tree-brass-rose-standard": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-tree-brass-rose-standard/f1.png",
+        "animations/sp-sp02-tree-brass-rose-standard/f2.png",
+        "animations/sp-sp02-tree-brass-rose-standard/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1,
+        "0,2": 3.1,
+        "1,2": 3.1,
+        "2,2": 3.1
+      }
+    },
+    "sp-sp02-tree-weeping-steam-willow": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-tree-weeping-steam-willow/f1.png",
+        "animations/sp-sp02-tree-weeping-steam-willow/f2.png",
+        "animations/sp-sp02-tree-weeping-steam-willow/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "3,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1,
+        "3,1": 3.1,
+        "0,2": 3.1,
+        "1,2": 3.1,
+        "2,2": 3.1,
+        "3,2": 3.1,
+        "0,3": 3.1,
+        "2,3": 3.1,
+        "3,3": 3.1
+      }
+    },
+    "sp-sp02-tree-gilded-hawthorn": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-tree-gilded-hawthorn/f1.png",
+        "animations/sp-sp02-tree-gilded-hawthorn/f2.png",
+        "animations/sp-sp02-tree-gilded-hawthorn/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "2,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "2,1": 2.4,
+        "0,2": 2.4,
+        "1,2": 2.4,
+        "2,2": 2.4
+      }
+    },
+    "sp-sp02-tree-cycad-brass-tub": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-tree-cycad-brass-tub/f1.png",
+        "animations/sp-sp02-tree-cycad-brass-tub/f2.png",
+        "animations/sp-sp02-tree-cycad-brass-tub/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1
+      }
+    },
+    "sp-sp02-grove-topiary-gear-trio": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-grove-topiary-gear-trio/f1.png",
+        "animations/sp-sp02-grove-topiary-gear-trio/f2.png",
+        "animations/sp-sp02-grove-topiary-gear-trio/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "3,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "3,1": 3.5,
+        "0,2": 3.5,
+        "1,2": 3.5,
+        "2,2": 3.5,
+        "3,2": 3.5
+      }
+    },
+    "sp-sp02-bush-steam-orchid-planter": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-bush-steam-orchid-planter/f1.png",
+        "animations/sp-sp02-bush-steam-orchid-planter/f2.png",
+        "animations/sp-sp02-bush-steam-orchid-planter/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9
+      }
+    },
+    "sp-sp02-bush-victorian-boxwood-hedge": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-bush-victorian-boxwood-hedge/f1.png",
+        "animations/sp-sp02-bush-victorian-boxwood-hedge/f2.png",
+        "animations/sp-sp02-bush-victorian-boxwood-hedge/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9
+      }
+    },
+    "sp-sp02-bush-hydrangea-iron-urn": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-bush-hydrangea-iron-urn/f1.png",
+        "animations/sp-sp02-bush-hydrangea-iron-urn/f2.png",
+        "animations/sp-sp02-bush-hydrangea-iron-urn/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "1,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4
+      }
+    },
+    "sp-sp02-fern-conservatory-fronds": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-fern-conservatory-fronds/f1.png",
+        "animations/sp-sp02-fern-conservatory-fronds/f2.png",
+        "animations/sp-sp02-fern-conservatory-fronds/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1
+      }
+    },
+    "sp-sp02-bush-crimson-rose-trellis": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-bush-crimson-rose-trellis/f1.png",
+        "animations/sp-sp02-bush-crimson-rose-trellis/f2.png",
+        "animations/sp-sp02-bush-crimson-rose-trellis/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1
+      }
+    },
+    "sp-sp02-water-brass-steam-fountain": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-water-brass-steam-fountain/f1.png",
+        "animations/sp-sp02-water-brass-steam-fountain/f2.png",
+        "animations/sp-sp02-water-brass-steam-fountain/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "cellFps": {
+        "1,0": 6.5,
+        "2,0": 6.5,
+        "1,1": 6.5,
+        "2,1": 6.5,
+        "0,2": 6.5,
+        "1,2": 6.5,
+        "2,2": 6.5,
+        "3,2": 6.5,
+        "0,3": 6.5,
+        "1,3": 6.5,
+        "2,3": 6.5
+      }
+    },
+    "sp-sp02-water-condenser-lily-pond": {
+      "modes": [
+        "water"
+      ],
+      "fps": 5.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-water-condenser-lily-pond/f1.png",
+        "animations/sp-sp02-water-condenser-lily-pond/f2.png",
+        "animations/sp-sp02-water-condenser-lily-pond/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "1,0": 5.5,
+        "2,0": 5.5,
+        "0,1": 5.5,
+        "1,1": 5.5,
+        "2,1": 5.5,
+        "3,1": 5.5,
+        "1,2": 5.5,
+        "2,2": 5.5
+      }
+    },
+    "sp-sp02-water-copper-spout-trough": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-water-copper-spout-trough/f1.png",
+        "animations/sp-sp02-water-copper-spout-trough/f2.png",
+        "animations/sp-sp02-water-copper-spout-trough/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "1,0": 6.0,
+        "0,1": 6.0,
+        "1,1": 6.0,
+        "2,1": 6.0
+      }
+    },
+    "sp-sp02-fungi-glow-aether-belljar": {
+      "modes": [
+        "glow"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-fungi-glow-aether-belljar/f1.png",
+        "animations/sp-sp02-fungi-glow-aether-belljar/f2.png",
+        "animations/sp-sp02-fungi-glow-aether-belljar/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4
+      }
+    },
+    "sp-sp02-craft-brass-apiary-hive": {
+      "modes": [
+        "micro_life"
+      ],
+      "fps": 4.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-craft-brass-apiary-hive/f1.png",
+        "animations/sp-sp02-craft-brass-apiary-hive/f2.png",
+        "animations/sp-sp02-craft-brass-apiary-hive/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 4.8,
+        "1,0": 4.8
+      }
+    },
+    "sp-sp02-craft-steam-brazier-planter": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 7.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-craft-steam-brazier-planter/f1.png",
+        "animations/sp-sp02-craft-steam-brazier-planter/f2.png",
+        "animations/sp-sp02-craft-steam-brazier-planter/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 7.4,
+        "0,1": 7.4,
+        "1,1": 7.4
+      }
+    },
+    "sp-sp02-water-steam-condensate-puddle": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-water-steam-condensate-puddle/f1.png",
+        "animations/sp-sp02-water-steam-condensate-puddle/f2.png",
+        "animations/sp-sp02-water-steam-condensate-puddle/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.5,
+        "1,0": 6.5,
+        "0,1": 6.5,
+        "1,1": 6.5
+      }
+    },
+    "sp-sp02-tree-victorian-elm-grate-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-tree-victorian-elm-grate-v2/f1.png",
+        "animations/sp-sp02-tree-victorian-elm-grate-v2/f2.png",
+        "animations/sp-sp02-tree-victorian-elm-grate-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "3,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "3,1": 3.9
+      }
+    },
+    "sp-sp02-tree-victorian-elm-grate-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-tree-victorian-elm-grate-v3/f1.png",
+        "animations/sp-sp02-tree-victorian-elm-grate-v3/f2.png",
+        "animations/sp-sp02-tree-victorian-elm-grate-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "3,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1,
+        "3,1": 3.1,
+        "1,2": 3.1,
+        "2,2": 3.1
+      }
+    },
+    "sp-sp02-tree-copper-spiral-topiary-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-tree-copper-spiral-topiary-v2/f1.png",
+        "animations/sp-sp02-tree-copper-spiral-topiary-v2/f2.png",
+        "animations/sp-sp02-tree-copper-spiral-topiary-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "0,2": 3.9,
+        "1,2": 3.9
+      }
+    },
+    "sp-sp02-tree-copper-spiral-topiary-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-tree-copper-spiral-topiary-v3/f1.png",
+        "animations/sp-sp02-tree-copper-spiral-topiary-v3/f2.png",
+        "animations/sp-sp02-tree-copper-spiral-topiary-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "0,2": 3.5,
+        "1,2": 3.5
+      }
+    },
+    "sp-sp02-tree-cloche-tropical-fern-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-tree-cloche-tropical-fern-v2/f1.png",
+        "animations/sp-sp02-tree-cloche-tropical-fern-v2/f2.png",
+        "animations/sp-sp02-tree-cloche-tropical-fern-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "2,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "2,1": 2.4,
+        "0,2": 2.4,
+        "1,2": 2.4
+      }
+    },
+    "sp-sp02-tree-cloche-tropical-fern-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-tree-cloche-tropical-fern-v3/f1.png",
+        "animations/sp-sp02-tree-cloche-tropical-fern-v3/f2.png",
+        "animations/sp-sp02-tree-cloche-tropical-fern-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7,
+        "0,2": 2.7,
+        "1,2": 2.7,
+        "2,2": 2.7
+      }
+    },
+    "sp-sp02-tree-copper-beech-autumn-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-tree-copper-beech-autumn-v2/f1.png",
+        "animations/sp-sp02-tree-copper-beech-autumn-v2/f2.png",
+        "animations/sp-sp02-tree-copper-beech-autumn-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "2,0": 2.1,
+        "3,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1,
+        "2,1": 2.1,
+        "1,2": 2.1,
+        "2,2": 2.1
+      }
+    },
+    "sp-sp02-tree-copper-beech-autumn-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-tree-copper-beech-autumn-v3/f1.png",
+        "animations/sp-sp02-tree-copper-beech-autumn-v3/f2.png",
+        "animations/sp-sp02-tree-copper-beech-autumn-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "2,0": 2.4,
+        "3,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "2,1": 2.4,
+        "3,1": 2.4
+      }
+    },
+    "sp-sp02-tree-brass-rose-standard-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-tree-brass-rose-standard-v2/f1.png",
+        "animations/sp-sp02-tree-brass-rose-standard-v2/f2.png",
+        "animations/sp-sp02-tree-brass-rose-standard-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7,
+        "0,2": 2.7,
+        "1,2": 2.7,
+        "2,2": 2.7
+      }
+    },
+    "sp-sp02-tree-brass-rose-standard-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-tree-brass-rose-standard-v3/f1.png",
+        "animations/sp-sp02-tree-brass-rose-standard-v3/f2.png",
+        "animations/sp-sp02-tree-brass-rose-standard-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1
+      }
+    },
+    "sp-sp02-bush-steam-orchid-planter-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-bush-steam-orchid-planter-v2/f1.png",
+        "animations/sp-sp02-bush-steam-orchid-planter-v2/f2.png",
+        "animations/sp-sp02-bush-steam-orchid-planter-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7
+      }
+    },
+    "sp-sp02-bush-steam-orchid-planter-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-bush-steam-orchid-planter-v3/f1.png",
+        "animations/sp-sp02-bush-steam-orchid-planter-v3/f2.png",
+        "animations/sp-sp02-bush-steam-orchid-planter-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1
+      }
+    },
+    "sp-sp02-bush-victorian-boxwood-hedge-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-bush-victorian-boxwood-hedge-v2/f1.png",
+        "animations/sp-sp02-bush-victorian-boxwood-hedge-v2/f2.png",
+        "animations/sp-sp02-bush-victorian-boxwood-hedge-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "2,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "2,1": 2.4
+      }
+    },
+    "sp-sp02-bush-victorian-boxwood-hedge-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sp-sp02-bush-victorian-boxwood-hedge-v3/f1.png",
+        "animations/sp-sp02-bush-victorian-boxwood-hedge-v3/f2.png",
+        "animations/sp-sp02-bush-victorian-boxwood-hedge-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1
+      }
+    }
+  }
+}

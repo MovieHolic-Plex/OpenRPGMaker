@@ -1,0 +1,1774 @@
+{
+  "packId": "world-obj-sky-island-si05",
+  "title": "하늘섬 SI05 — 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계 (48종)",
+  "summary": "Carbon Medium 1-pass 3/4 하늘섬 RPG objects (하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계, 48 sprites)",
+  "description": "하늘섬 SI05 (하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계), 48 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "sky_island",
+    "하늘섬",
+    "si05",
+    "3/4",
+    "object-gen-v2",
+    "황금",
+    "천상수",
+    "에테르",
+    "수정목",
+    "구름",
+    "폭포",
+    "부유"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/sky-island.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "si-w05-elder-cloud-waterfall-tree",
+      "name": "구름폭포 품은 황금 천상세계수",
+      "w": 5,
+      "h": 5,
+      "type": "prop",
+      "description": "구름폭포 품은 황금 천상세계수 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Majestic 3/4 white-barked celestial giant tree crowned in golden-yellow foliage over floating marble ledge with cascading sky-blue waterfall.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "구름폭포 품은 황금 천상세계수"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-elder-aether-prism-banyan",
+      "name": "에테르 수정 성소 대거목",
+      "w": 5,
+      "h": 5,
+      "type": "prop",
+      "description": "에테르 수정 성소 대거목 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Grand 3/4 sky-island banyan cradling a glowing cyan-teal aether crystal core inside white marble roots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "에테르 수정 성소 대거목"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-grove-celestial-ginkgo",
+      "name": "천상 황금림 4주 군상",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "천상 황금림 4주 군상 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Radiant 3/4 overlapping grove of golden-amber and emerald sky trees over white stone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "천상 황금림 4주 군상"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-arch-marble-gold-bough",
+      "name": "백대리석·황금수 생목아치",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "백대리석·황금수 생목아치 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Walkable 3/4 celestial archway of fluted white marble pillars wrapped by living golden-leaf boughs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "백대리석·황금수 생목아치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-tree-golden-sky-oak",
+      "name": "하늘섬 황금 수관 참나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "하늘섬 황금 수관 참나무 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Luminous 3/4 tiered golden-yellow and amber Keyaki canopy over smooth cream-white bark.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "하늘섬 황금 수관 참나무"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-tree-cloud-sakura",
+      "name": "구름빛 천상 벚나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "구름빛 천상 벚나무 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Airy 3/4 soft-pink and coolwhite blossom crown floating over pale-wood trunk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "구름빛 천상 벚나무"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-tree-azure-aether-pine",
+      "name": "청옥 에테르 소나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "청옥 에테르 소나무 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Sculpted 3/4 turquoise-and-emerald cloud-pad pine anchored to a mossy sky boulder.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "청옥 에테르 소나무"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-tree-silver-wing-birch",
+      "name": "은날개 흰자작나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "은날개 흰자작나무 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Slender 3/4 gleaming white birch with fresh spring-green and gold leaf clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "은날개 흰자작나무"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-tree-weeping-starlight",
+      "name": "별빛 수양 빛버들",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "별빛 수양 빛버들 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Graceful 3/4 trailing seafoam-and-gold willow curtains with glowing cyan tips.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "별빛 수양 빛버들"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-tree-sunburst-maple",
+      "name": "태양빛 주홍 천상단풍",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "태양빛 주홍 천상단풍 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Warm 3/4 coral-orange and gold tiered canopy tree.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "태양빛 주홍 천상단풍"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-tree-wind-column-cypress",
+      "name": "하늘바람 원주 편백",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "하늘바람 원주 편백 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Tall 3/4 crisp emerald cypress spire swaying in high-altitude breeze.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "하늘바람 원주 편백"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-tree-floating-root-sapling",
+      "name": "부유석 감싼 어린 황금수",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "부유석 감싼 어린 황금수 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Young 3/4 golden-leafed sapling gripping a small pale sky-stone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "부유석 감싼 어린 황금수"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-bush-cloud-puff-shrub",
+      "name": "구름방울 꽃관목",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "구름방울 꽃관목 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — 3/4 rounded green shrub topped with fluffy coolwhite and pale-blue blossoms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "구름방울 꽃관목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-bush-golden-nectar-berry",
+      "name": "천상 황금열매 덤불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "천상 황금열매 덤불 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — 3/4 emerald bush studded with glowing yellow-orange nectar berries.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "천상 황금열매 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-bush-sky-hydrangea",
+      "name": "하늘빛 수국 꽃덤불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "하늘빛 수국 꽃덤불 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — 3/4 lush shrub covered in sky-blue and white hydrangea clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "하늘빛 수국 꽃덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-fern-feather-plume",
+      "name": "깃털 양치 수풀",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "깃털 양치 수풀 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — 3/4 graceful mint-and-emerald fern plumes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "깃털 양치 수풀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-rock-aether-marble-crag",
+      "name": "에테르 수정 백대리석 바위",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "에테르 수정 백대리석 바위 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — 3/4 white-and-grey sky stone boulder embedded with glowing cyan aether prisms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "에테르 수정 백대리석 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-log-golden-moss-column",
+      "name": "이끼 낀 부러진 신전 기둥·통나무",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼 낀 부러진 신전 기둥·통나무 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Fallen 3/4 fluted white marble column segment wrapped in golden moss and roots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "이끼 낀 부러진 신전 기둥·통나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-stump-sundial-root",
+      "name": "황금 나이테 천상 그루터기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황금 나이테 천상 그루터기 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — 3/4 pale-barked stump with golden heartwood and tiny cyan sprouts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "황금 나이테 천상 그루터기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-water-celestial-basin",
+      "name": "천상 구름샘 연못",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "천상 구름샘 연못 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — 3/4 white-stone rimmed sky pool filled with sparkling azure water and golden petals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "천상 구름샘 연못"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-water-aether-fountain",
+      "name": "에테르 물줄기 작은샘",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "에테르 물줄기 작은샘 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — 3/4 carved marble spout pouring rippling blue sky-water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "에테르 물줄기 작은샘"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-craft-sacred-flame-brazier",
+      "name": "하늘신전 성화 화로",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "하늘신전 성화 화로 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — 3/4 white-stone tripod brazier burning with vivid orange-gold sacred flame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "하늘신전 성화 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-fungi-aether-lumen",
+      "name": "에테르 발광 수정버섯",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "에테르 발광 수정버섯 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — 3/4 glowing cyan-and-blue translucent sky mushrooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "에테르 발광 수정버섯"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-craft-ambrosia-beehive",
+      "name": "황금 암브로시아 벌통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황금 암브로시아 벌통 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — 3/4 golden-domed celestial beehive with orbiting golden honeybees.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "황금 암브로시아 벌통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-fauna-starwisp-reeds",
+      "name": "별빛 반딧불 하늘갈대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "별빛 반딧불 하늘갈대 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — 3/4 pale-gold reeds twinkling with floating yellow-and-cyan light motes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "별빛 반딧불 하늘갈대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-ruin-wing-waystone",
+      "name": "날개 조각 이끼 이정표석",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "날개 조각 이끼 이정표석 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — 3/4 weathered white sky-stone stele carved with a relief wing.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "날개 조각 이끼 이정표석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-rock-cloud-moss-trio",
+      "name": "하늘이끼 조경석 3연",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "하늘이끼 조경석 3연 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — 3/4 cluster of pale sky pebbles capped with emerald and gold moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "하늘이끼 조경석 3연"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-flora-golden-leaf-carpet",
+      "name": "황금 천상수 낙엽 카펫",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황금 천상수 낙엽 카펫 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Walkable 3/4 bright yellow-and-amber fallen leaf drift ground decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "황금 천상수 낙엽 카펫"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w05-flora-cloud-petal-mat",
+      "name": "구름꽃 백색·분홍 꽃잎매트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "구름꽃 백색·분홍 꽃잎매트 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Walkable 3/4 soft pink and white blossom petals scattered on grass.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "구름꽃 백색·분홍 꽃잎매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w05-water-sky-mirror-puddle",
+      "name": "하늘 비치는 맑은 물웅덩이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "하늘 비치는 맑은 물웅덩이 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Walkable 3/4 sky-blue mirror puddle decal edged with white pebbles.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "하늘 비치는 맑은 물웅덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w05-flora-marble-mosaic-steps",
+      "name": "백대리석 황금 디딤돌",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "백대리석 황금 디딤돌 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Walkable 3/4 white marble stepping stones rimmed with green turf.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "백대리석 황금 디딤돌"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w05-flora-aether-clover-mat",
+      "name": "천상 클로버·별꽃 매트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "천상 클로버·별꽃 매트 (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Walkable 3/4 green clover patch dotted with cyan and gold blossoms.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "천상 클로버·별꽃 매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w05-tree-golden-sky-oak-v2",
+      "name": "하늘섬 황금 수관 참나무 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "하늘섬 황금 수관 참나무 (개체변형 B) (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Distinct non-mirrored sibling variant -v2 of si-w05-tree-golden-sky-oak (Luminous 3/4 tiered golden-yellow and amber Keyaki canopy over smooth cream-white bark.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "하늘섬 황금 수관 참나무 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-tree-golden-sky-oak-v3",
+      "name": "하늘섬 황금 수관 참나무 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "하늘섬 황금 수관 참나무 (개체변형 C) (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Distinct non-mirrored sibling variant -v3 of si-w05-tree-golden-sky-oak (Luminous 3/4 tiered golden-yellow and amber Keyaki canopy over smooth cream-white bark.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "하늘섬 황금 수관 참나무 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-tree-cloud-sakura-v2",
+      "name": "구름빛 천상 벚나무 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "구름빛 천상 벚나무 (개체변형 B) (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Distinct non-mirrored sibling variant -v2 of si-w05-tree-cloud-sakura (Airy 3/4 soft-pink and coolwhite blossom crown floating over pale-wood trunk.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "구름빛 천상 벚나무 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-tree-cloud-sakura-v3",
+      "name": "구름빛 천상 벚나무 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "구름빛 천상 벚나무 (개체변형 C) (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Distinct non-mirrored sibling variant -v3 of si-w05-tree-cloud-sakura (Airy 3/4 soft-pink and coolwhite blossom crown floating over pale-wood trunk.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "구름빛 천상 벚나무 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-tree-azure-aether-pine-v2",
+      "name": "청옥 에테르 소나무 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "청옥 에테르 소나무 (개체변형 B) (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Distinct non-mirrored sibling variant -v2 of si-w05-tree-azure-aether-pine (Sculpted 3/4 turquoise-and-emerald cloud-pad pine anchored to a mossy sky boulder.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "청옥 에테르 소나무 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-tree-azure-aether-pine-v3",
+      "name": "청옥 에테르 소나무 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "청옥 에테르 소나무 (개체변형 C) (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Distinct non-mirrored sibling variant -v3 of si-w05-tree-azure-aether-pine (Sculpted 3/4 turquoise-and-emerald cloud-pad pine anchored to a mossy sky boulder.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "청옥 에테르 소나무 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-tree-silver-wing-birch-v2",
+      "name": "은날개 흰자작나무 (개체변형 B)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "은날개 흰자작나무 (개체변형 B) (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Distinct non-mirrored sibling variant -v2 of si-w05-tree-silver-wing-birch (Slender 3/4 gleaming white birch with fresh spring-green and gold leaf clusters.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "은날개 흰자작나무 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-tree-silver-wing-birch-v3",
+      "name": "은날개 흰자작나무 (개체변형 C)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "은날개 흰자작나무 (개체변형 C) (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Distinct non-mirrored sibling variant -v3 of si-w05-tree-silver-wing-birch (Slender 3/4 gleaming white birch with fresh spring-green and gold leaf clusters.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "은날개 흰자작나무 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-tree-weeping-starlight-v2",
+      "name": "별빛 수양 빛버들 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "별빛 수양 빛버들 (개체변형 B) (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Distinct non-mirrored sibling variant -v2 of si-w05-tree-weeping-starlight (Graceful 3/4 trailing seafoam-and-gold willow curtains with glowing cyan tips.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "별빛 수양 빛버들 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-tree-weeping-starlight-v3",
+      "name": "별빛 수양 빛버들 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "별빛 수양 빛버들 (개체변형 C) (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Distinct non-mirrored sibling variant -v3 of si-w05-tree-weeping-starlight (Graceful 3/4 trailing seafoam-and-gold willow curtains with glowing cyan tips.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "별빛 수양 빛버들 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-bush-cloud-puff-shrub-v2",
+      "name": "구름방울 꽃관목 (개체변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "구름방울 꽃관목 (개체변형 B) (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Distinct non-mirrored sibling variant -v2 of si-w05-bush-cloud-puff-shrub (3/4 rounded green shrub topped with fluffy coolwhite and pale-blue blossoms.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "구름방울 꽃관목 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-bush-cloud-puff-shrub-v3",
+      "name": "구름방울 꽃관목 (개체변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "구름방울 꽃관목 (개체변형 C) (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Distinct non-mirrored sibling variant -v3 of si-w05-bush-cloud-puff-shrub (3/4 rounded green shrub topped with fluffy coolwhite and pale-blue blossoms.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "구름방울 꽃관목 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-rock-aether-marble-crag-v2",
+      "name": "에테르 수정 백대리석 바위 (개체변형 B)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "에테르 수정 백대리석 바위 (개체변형 B) (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Distinct non-mirrored sibling variant -v2 of si-w05-rock-aether-marble-crag (3/4 white-and-grey sky stone boulder embedded with glowing cyan aether prisms.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "에테르 수정 백대리석 바위 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-rock-aether-marble-crag-v3",
+      "name": "에테르 수정 백대리석 바위 (개체변형 C)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "에테르 수정 백대리석 바위 (개체변형 C) (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Distinct non-mirrored sibling variant -v3 of si-w05-rock-aether-marble-crag (3/4 white-and-grey sky stone boulder embedded with glowing cyan aether prisms.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "에테르 수정 백대리석 바위 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w05-flora-golden-leaf-carpet-v2",
+      "name": "황금 천상수 낙엽 카펫 (개체변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황금 천상수 낙엽 카펫 (개체변형 B) (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Distinct non-mirrored sibling variant -v2 of si-w05-flora-golden-leaf-carpet (Walkable 3/4 bright yellow-and-amber fallen leaf drift ground decal.) matching occupied 16x16 cell mask.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "황금 천상수 낙엽 카펫 (개체변형 B)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w05-flora-golden-leaf-carpet-v3",
+      "name": "황금 천상수 낙엽 카펫 (개체변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황금 천상수 낙엽 카펫 (개체변형 C) (하늘섬 · 하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계) — Distinct non-mirrored sibling variant -v3 of si-w05-flora-golden-leaf-carpet (Walkable 3/4 bright yellow-and-amber fallen leaf drift ground decal.) matching occupied 16x16 cell mask.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si05_golden_aether_cloud_forest_ecosystem",
+        "황금",
+        "천상수",
+        "에테르",
+        "수정목",
+        "구름",
+        "폭포",
+        "부유",
+        "성소림",
+        "수림생태계",
+        "황금 천상수 낙엽 카펫 (개체변형 C)"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

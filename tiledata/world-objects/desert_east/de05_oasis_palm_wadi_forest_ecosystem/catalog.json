@@ -1,0 +1,478 @@
+{
+  "code": "DE05",
+  "slug": "de05_oasis_palm_wadi_forest_ecosystem",
+  "nameKo": "사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계",
+  "count": 48,
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "batches": {
+    "de05_b01": {
+      "title": "DE05 de05_b01 (8 items)",
+      "items": [
+        {
+          "id": "de-w05-elder-wadi-waterfall-palm",
+          "nameKo": "와디 폭포 품은 천년 오아시스야자",
+          "w": 5,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Grand 3/4 desert sandstone cliff oasis crowned with lush date palms and a cascading turquoise waterfall into an emerald pool."
+        },
+        {
+          "id": "de-w05-elder-golden-frankincense",
+          "nameKo": "황금 유향(乳香) 신목 거목",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Ancient 3/4 gnarled desert frankincense tree with wide emerald-and-gold umbrella canopy, glowing amber resin tears, and carved sandstone shrine."
+        },
+        {
+          "id": "de-w05-grove-oasis-date-palms",
+          "nameKo": "오아시스 대추야자 수림 군상",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Cluster of 4 overlapping 3/4 curving date palm trunks with arching emerald fronds and golden date bunches."
+        },
+        {
+          "id": "de-w05-arch-palm-bougainvillea",
+          "nameKo": "야자·부겐빌레아 오아시스 생목아치",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Walkable 3/4 oasis archway of curving twin palms and vivid magenta-pink bougainvillea vines with open 2-tile center walkway."
+        },
+        {
+          "id": "de-w05-tree-royal-date-palm",
+          "nameKo": "황금 열매 대추야자수",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall curved 3/4 desert date palm with textured diamond-ring trunk, layered emerald frond crown, and hanging orange-gold dates."
+        },
+        {
+          "id": "de-w05-tree-twin-oasis-palm",
+          "nameKo": "쌍둥이 사막 야자수",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Two asymmetric diverging 3/4 oasis palms rising from a mossy sandstone root cluster."
+        },
+        {
+          "id": "de-w05-tree-desert-acacia",
+          "nameKo": "사막 우산 아카시아",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Broad flat-topped 3/4 golden-green savanna acacia with sunlit tiered leaf plates over forked darkwood trunk."
+        },
+        {
+          "id": "de-w05-tree-pomegranate-ripe",
+          "nameKo": "오아시스 붉은 석류나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "3/4 lush oasis fruit tree dotted with chunky glossy crimson pomegranates."
+        }
+      ]
+    },
+    "de05_b02": {
+      "title": "DE05 de05_b02 (8 items)",
+      "items": [
+        {
+          "id": "de-w05-tree-wadi-fig",
+          "nameKo": "와디 바위 무화과나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Gnarled 3/4 pale-barked desert fig gripping a sandstone boulder with broad green leaf tufts."
+        },
+        {
+          "id": "de-w05-tree-bloom-tamarisk",
+          "nameKo": "분홍 꽃 사막 위성류(타마리스크)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Feathery 3/4 desert tamarisk tree crowned with soft pink blossom plumes."
+        },
+        {
+          "id": "de-w05-tree-saguaro-giant",
+          "nameKo": "거대 기둥 선인장(사구아로)",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Sculpted 3/4 ribbed emerald columnar cactus with two upturned arms and bright yellow-pink crown flowers."
+        },
+        {
+          "id": "de-w05-tree-sun-bleached-snag",
+          "nameKo": "열사 태양 백골 고사목",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Sun-bleached 3/4 twisted cream-wood desert snag with sandstone base and hardy green succulent."
+        },
+        {
+          "id": "de-w05-bush-prickly-pear",
+          "nameKo": "부채 선인장·붉은열매 수풀",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 cluster of chunky green cactus pads topped with red prickly-pear fruits and yellow blooms."
+        },
+        {
+          "id": "de-w05-bush-bougainvillea-bloom",
+          "nameKo": "선홍 부겐빌레아 꽃덤불",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Vibrant 3/4 oasis shrub overflowing with crimson-pink blossoms over rich green foliage."
+        },
+        {
+          "id": "de-w05-bush-agave-rosette",
+          "nameKo": "사막 용설란(아가베) 수풀",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Radiating 3/4 thick blue-green spiky agave leaves on sandy stone."
+        },
+        {
+          "id": "de-w05-bush-papyrus-reeds",
+          "nameKo": "오아시스 파피루스 갈대수풀",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 waterside green papyrus stalks with feathery umbel heads."
+        }
+      ]
+    },
+    "de05_b03": {
+      "title": "DE05 de05_b03 (8 items)",
+      "items": [
+        {
+          "id": "de-w05-fern-oasis-fronds",
+          "nameKo": "그늘 샘물 양치수풀",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Lush 3/4 cool-green oasis fern cluster thriving beside damp sandstone."
+        },
+        {
+          "id": "de-w05-rock-sandstone-arch-sm",
+          "nameKo": "풍화 사암 기암바위",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Layered 3/4 warm ochre-and-tan eroded desert sandstone outcrop with shaded alcove."
+        },
+        {
+          "id": "de-w05-log-palm-moss",
+          "nameKo": "쓰러진 야자 통나무",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Fallen 3/4 ringed palm trunk colonized by oasis succulents and lizards' shade."
+        },
+        {
+          "id": "de-w05-stump-amber-resin",
+          "nameKo": "황금 유향 송진 그루터기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 weathered desert tree stump exuding glowing golden amber resin droplets."
+        },
+        {
+          "id": "de-w05-water-mirage-spring",
+          "nameKo": "오아시스 비취 샘물웅덩이",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 sandstone-rimmed desert spring filled with sparkling turquoise-blue water and floating lotus."
+        },
+        {
+          "id": "de-w05-water-wadi-trickle",
+          "nameKo": "와디 바위 계류 물줄기",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 stepped sandstone basin with rippling clear blue desert spring water."
+        },
+        {
+          "id": "de-w05-ruin-brass-lantern-pillar",
+          "nameKo": "사막 대상로 황동등불 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 carved sandstone obelisk hanging an ornate brass lantern with flickering orange flame."
+        },
+        {
+          "id": "de-w05-craft-nomad-campfire",
+          "nameKo": "유목민 오아시스 야영 모닥불",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 desert stone-ring campfire with warm dancing orange-yellow flames."
+        }
+      ]
+    },
+    "de05_b04": {
+      "title": "DE05 de05_b04 (8 items)",
+      "items": [
+        {
+          "id": "de-w05-fungi-mirage-crystal-glow",
+          "nameKo": "야광 신기루 수정·사막버섯",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 bioluminescent cyan-teal desert crystals and night-blooming caps beside sandstone."
+        },
+        {
+          "id": "de-w05-craft-honey-clay-hives",
+          "nameKo": "오아시스 토기 양봉 벌통",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 stacked sun-baked clay cylinder beehives dripping golden honey with orbiting bees."
+        },
+        {
+          "id": "de-w05-ruin-sunken-jar-mosaic",
+          "nameKo": "모래 묻힌 청자 항아리·유적석",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 half-buried glazed blue amphora jar beside carved desert ruin block."
+        },
+        {
+          "id": "de-w05-flora-palm-frond-mat",
+          "nameKo": "마른 야자잎·대추 낙엽매트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 ground decal of fallen green-tan palm fronds and golden dates.",
+          "decal": true
+        },
+        {
+          "id": "de-w05-flora-bougainvillea-mat",
+          "nameKo": "오아시스 선홍 꽃잎 카펫",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 scattered crimson-pink blossom petal drift ground decal.",
+          "decal": true
+        },
+        {
+          "id": "de-w05-water-oasis-puddle",
+          "nameKo": "비취 샘물 스민 물웅덩이",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 clear blue oasis seep puddle decal rimmed with green moss.",
+          "decal": true
+        },
+        {
+          "id": "de-w05-flora-sandstone-steps",
+          "nameKo": "사암 모자이크 디딤돌",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 warm carved sandstone stepping slabs edged with grass tufts.",
+          "decal": true
+        },
+        {
+          "id": "de-w05-flora-desert-succulent-mat",
+          "nameKo": "사막 다육·들꽃 매트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 cluster of small desert succulents and yellow sand-flowers.",
+          "decal": true
+        }
+      ]
+    },
+    "de05_v01": {
+      "title": "DE05 Variants A (12 items)",
+      "items": [
+        {
+          "id": "de-w05-tree-royal-date-palm-v2",
+          "nameKo": "황금 열매 대추야자수 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "de-w05-tree-royal-date-palm",
+          "variantScope": "site",
+          "basePng": "de05_b01/pieces/de-w05-tree-royal-date-palm.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of de-w05-tree-royal-date-palm (Tall curved 3/4 desert date palm with textured diamond-ring trunk, layered emerald frond crown, and hanging orange-gold dates.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "de-w05-tree-royal-date-palm-v3",
+          "nameKo": "황금 열매 대추야자수 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "de-w05-tree-royal-date-palm",
+          "variantScope": "site",
+          "basePng": "de05_b01/pieces/de-w05-tree-royal-date-palm.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of de-w05-tree-royal-date-palm (Tall curved 3/4 desert date palm with textured diamond-ring trunk, layered emerald frond crown, and hanging orange-gold dates.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "de-w05-tree-desert-acacia-v2",
+          "nameKo": "사막 우산 아카시아 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "de-w05-tree-desert-acacia",
+          "variantScope": "site",
+          "basePng": "de05_b01/pieces/de-w05-tree-desert-acacia.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of de-w05-tree-desert-acacia (Broad flat-topped 3/4 golden-green savanna acacia with sunlit tiered leaf plates over forked darkwood trunk.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "de-w05-tree-desert-acacia-v3",
+          "nameKo": "사막 우산 아카시아 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "de-w05-tree-desert-acacia",
+          "variantScope": "site",
+          "basePng": "de05_b01/pieces/de-w05-tree-desert-acacia.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of de-w05-tree-desert-acacia (Broad flat-topped 3/4 golden-green savanna acacia with sunlit tiered leaf plates over forked darkwood trunk.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "de-w05-tree-pomegranate-ripe-v2",
+          "nameKo": "오아시스 붉은 석류나무 (개체변형 B)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "de-w05-tree-pomegranate-ripe",
+          "variantScope": "site",
+          "basePng": "de05_b01/pieces/de-w05-tree-pomegranate-ripe.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of de-w05-tree-pomegranate-ripe (3/4 lush oasis fruit tree dotted with chunky glossy crimson pomegranates.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "de-w05-tree-pomegranate-ripe-v3",
+          "nameKo": "오아시스 붉은 석류나무 (개체변형 C)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "de-w05-tree-pomegranate-ripe",
+          "variantScope": "site",
+          "basePng": "de05_b01/pieces/de-w05-tree-pomegranate-ripe.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of de-w05-tree-pomegranate-ripe (3/4 lush oasis fruit tree dotted with chunky glossy crimson pomegranates.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "de-w05-tree-saguaro-giant-v2",
+          "nameKo": "거대 기둥 선인장(사구아로) (개체변형 B)",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "de-w05-tree-saguaro-giant",
+          "variantScope": "site",
+          "basePng": "de05_b02/pieces/de-w05-tree-saguaro-giant.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of de-w05-tree-saguaro-giant (Sculpted 3/4 ribbed emerald columnar cactus with two upturned arms and bright yellow-pink crown flowers.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "de-w05-tree-saguaro-giant-v3",
+          "nameKo": "거대 기둥 선인장(사구아로) (개체변형 C)",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "de-w05-tree-saguaro-giant",
+          "variantScope": "site",
+          "basePng": "de05_b02/pieces/de-w05-tree-saguaro-giant.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of de-w05-tree-saguaro-giant (Sculpted 3/4 ribbed emerald columnar cactus with two upturned arms and bright yellow-pink crown flowers.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "de-w05-bush-prickly-pear-v2",
+          "nameKo": "부채 선인장·붉은열매 수풀 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "de-w05-bush-prickly-pear",
+          "variantScope": "site",
+          "basePng": "de05_b02/pieces/de-w05-bush-prickly-pear.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of de-w05-bush-prickly-pear (3/4 cluster of chunky green cactus pads topped with red prickly-pear fruits and yellow blooms.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "de-w05-bush-prickly-pear-v3",
+          "nameKo": "부채 선인장·붉은열매 수풀 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "de-w05-bush-prickly-pear",
+          "variantScope": "site",
+          "basePng": "de05_b02/pieces/de-w05-bush-prickly-pear.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of de-w05-bush-prickly-pear (3/4 cluster of chunky green cactus pads topped with red prickly-pear fruits and yellow blooms.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "de-w05-bush-bougainvillea-bloom-v2",
+          "nameKo": "선홍 부겐빌레아 꽃덤불 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "de-w05-bush-bougainvillea-bloom",
+          "variantScope": "site",
+          "basePng": "de05_b02/pieces/de-w05-bush-bougainvillea-bloom.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of de-w05-bush-bougainvillea-bloom (Vibrant 3/4 oasis shrub overflowing with crimson-pink blossoms over rich green foliage.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "de-w05-bush-bougainvillea-bloom-v3",
+          "nameKo": "선홍 부겐빌레아 꽃덤불 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "de-w05-bush-bougainvillea-bloom",
+          "variantScope": "site",
+          "basePng": "de05_b02/pieces/de-w05-bush-bougainvillea-bloom.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of de-w05-bush-bougainvillea-bloom (Vibrant 3/4 oasis shrub overflowing with crimson-pink blossoms over rich green foliage.) matching occupied 16x16 cell mask."
+        }
+      ]
+    },
+    "de05_v02": {
+      "title": "DE05 Variants B (4 items)",
+      "items": [
+        {
+          "id": "de-w05-rock-sandstone-arch-sm-v2",
+          "nameKo": "풍화 사암 기암바위 (개체변형 B)",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "variantOf": "de-w05-rock-sandstone-arch-sm",
+          "variantScope": "site",
+          "basePng": "de05_b03/pieces/de-w05-rock-sandstone-arch-sm.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of de-w05-rock-sandstone-arch-sm (Layered 3/4 warm ochre-and-tan eroded desert sandstone outcrop with shaded alcove.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "de-w05-rock-sandstone-arch-sm-v3",
+          "nameKo": "풍화 사암 기암바위 (개체변형 C)",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "variantOf": "de-w05-rock-sandstone-arch-sm",
+          "variantScope": "site",
+          "basePng": "de05_b03/pieces/de-w05-rock-sandstone-arch-sm.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of de-w05-rock-sandstone-arch-sm (Layered 3/4 warm ochre-and-tan eroded desert sandstone outcrop with shaded alcove.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "de-w05-water-oasis-puddle-v2",
+          "nameKo": "비취 샘물 스민 물웅덩이 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "variantOf": "de-w05-water-oasis-puddle",
+          "variantScope": "site",
+          "basePng": "de05_b04/pieces/de-w05-water-oasis-puddle.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of de-w05-water-oasis-puddle (Walkable 3/4 clear blue oasis seep puddle decal rimmed with green moss.) matching occupied 16x16 cell mask.",
+          "decal": true
+        },
+        {
+          "id": "de-w05-water-oasis-puddle-v3",
+          "nameKo": "비취 샘물 스민 물웅덩이 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "variantOf": "de-w05-water-oasis-puddle",
+          "variantScope": "site",
+          "basePng": "de05_b04/pieces/de-w05-water-oasis-puddle.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of de-w05-water-oasis-puddle (Walkable 3/4 clear blue oasis seep puddle decal rimmed with green moss.) matching occupied 16x16 cell mask.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

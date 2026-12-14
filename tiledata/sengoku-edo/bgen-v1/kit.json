@@ -1,7 +1,7 @@
 {
   "kitId": "sengoku-edo-bgen-v1",
-  "title": "전국·에도(sengoku_edo) 조립형 중·대형(L·XL) 6종 시공 건축 키트 v1",
-  "summary": "전국·에도 잠금 팔레트(pv=0·av=0·#000000=0) 31종 소형 조립 부품 + 6종 다중 토폴로지 L·XL 6동",
+  "title": "전국·에도(sengoku_edo) 조립형 중·대형(M·L·XL) 12종 시공 건축 키트 v1",
+  "summary": "전국·에도 잠금 팔레트(pv=0·av=0·#000000=0) 36종 소형 조립 부품 + 8대 표준 토폴로지 전수 구현 M·L·XL 12동",
   "model": "gemini-4-carbon (thought_level: medium)",
   "license": "CC0",
   "palette": "../../../harness/building-gen/palettes/sengoku-edo.json",
@@ -285,6 +285,51 @@
       "w": 2,
       "h": 2,
       "file": "se_chimney_onsen_2x2.png"
+    },
+    {
+      "id": "se_portal_machiya_3x2",
+      "name": "전국·에도 성하마을 마치야·나가야 격자문 3x2",
+      "role": "portal",
+      "w": 3,
+      "h": 2,
+      "grounded": true,
+      "file": "se_portal_machiya_3x2.png"
+    },
+    {
+      "id": "se_arcade_kajiya_4w",
+      "name": "전국·에도 도검 대장간 카지야 화로·풀무·도검가 4x2",
+      "role": "arcade_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "se_arcade_kajiya_4w.png"
+    },
+    {
+      "id": "se_arcade_ochaya_3w",
+      "name": "전국·에도 오차야 주칠 모전 다석·말차 노렌 찻집 3x2",
+      "role": "arcade_bay",
+      "w": 3,
+      "h": 2,
+      "grounded": true,
+      "file": "se_arcade_ochaya_3w.png"
+    },
+    {
+      "id": "se_arcade_gofuku_3w",
+      "name": "전국·에도 포목점 고후쿠야 기모노 비단 진열 회랑 3x2",
+      "role": "arcade_bay",
+      "w": 3,
+      "h": 2,
+      "grounded": true,
+      "file": "se_arcade_gofuku_3w.png"
+    },
+    {
+      "id": "se_portal_kura_4x3",
+      "name": "전국·에도 백벽 토장 양조장 쿠라·스기다마·코모다루 대문 4x3",
+      "role": "canopy_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "se_portal_kura_4x3.png"
     }
   ],
   "compounds": [
@@ -1864,6 +1909,982 @@
           "part": "se_piloti_engawa_dojo",
           "x": 4,
           "y": 8
+        }
+      ]
+    },
+    {
+      "id": "se-bgen-katana-kajiya-smithy",
+      "name": "성하마을 도검 대장간 카지야·화로 공방",
+      "topology": "arcade_hall",
+      "tier": "medium",
+      "w": 9,
+      "h": 7,
+      "door": {
+        "dx": 3,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "명검 대장간 카지야",
+        "en": "KATANA SMITHY",
+        "ja": "刀鍛冶屋",
+        "zh": "名刀锻冶屋"
+      },
+      "tags": [
+        "sengoku",
+        "edo",
+        "smithy",
+        "katana",
+        "kajiya",
+        "arcade"
+      ],
+      "description": "시데 금줄 아래 후이고 상자풀무와 타오르는 숯 화로·담금질 수조·일본도 진열대가 열린 성하마을 도검 대장간 카지야.",
+      "stamps": [
+        {
+          "part": "se_chimney_onsen_2x2",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "se_roof_ibushi_l",
+          "mids": [
+            "se_roof_ibushi_mA",
+            "se_roof_ibushi_mB"
+          ],
+          "right": "se_roof_ibushi_r"
+        },
+        {
+          "part": "se_wall_ishigaki_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "se_arcade_kajiya_4w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "se_roof_ibushi_mA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "se_roof_ibushi_r",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "se_wall_ishigaki_l",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "se_wall_ishigaki_r",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "se_portal_machiya_3x2",
+          "x": 3,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "se-bgen-noren-tea-ochaya",
+      "name": "주칠 노렌·모전 다석 말차 찻집 오차야",
+      "topology": "canopy_annex",
+      "tier": "medium",
+      "w": 8,
+      "h": 7,
+      "door": {
+        "dx": 2,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 2,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "노렌 찻집 오차야",
+        "en": "TEA OCHAYA",
+        "ja": "暖簾茶屋",
+        "zh": "暖帘抹茶屋"
+      },
+      "tags": [
+        "edo",
+        "teahouse",
+        "ochaya",
+        "noren",
+        "matcha",
+        "shop"
+      ],
+      "description": "2층 렌지고시 다실 옆으로 붉은 노렌과 주칠 모전 야외 다석, 말차 다완과 무쇠 찻주전자가 놓인 캐노피 별채가 붙은 오차야.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "se_roof_ibushi_l",
+          "mids": [
+            "se_roof_ibushi_mB"
+          ],
+          "right": "se_roof_ibushi_r"
+        },
+        {
+          "part": "se_wall_shikkui_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "se_win_renji_koshi",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "se_band_hisashi_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "se_band_hisashi_m",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "se_band_hisashi_m",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "se_band_hisashi_m",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "se_band_hisashi_m",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "se_wall_ishigaki_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "se_portal_machiya_3x2",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "se_roof_ibushi_mA",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "se_roof_ibushi_r",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "se_wall_ishigaki_r",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "se_arcade_ochaya_3w",
+          "x": 5,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "se-bgen-gofuku-silk-merchant",
+      "name": "성하마을 기모노·비단 포목점 고후쿠야",
+      "topology": "cruciform_portico",
+      "tier": "medium",
+      "w": 8,
+      "h": 7,
+      "door": {
+        "dx": 3,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 4,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "비단 포목점 고후쿠",
+        "en": "SILK GOFUKUYA",
+        "ja": "呉服商越後屋",
+        "zh": "江户绸缎吴服店"
+      },
+      "tags": [
+        "edo",
+        "silk",
+        "kimono",
+        "gofukuya",
+        "merchant",
+        "portico"
+      ],
+      "description": "좌·우 다다미 단상에 벚꽃빛·주홍·쪽빛 기모노 비단 두루마리를 진열하고 중앙 치도리하후 박공과 남색 노렌 점포가 돌출된 포목점.",
+      "stamps": [
+        {
+          "part": "se_chimney_onsen_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "se_roof_ibushi_l",
+          "mids": [
+            "se_roof_ibushi_mA"
+          ],
+          "right": "se_roof_ibushi_r"
+        },
+        {
+          "part": "se_wall_ishigaki_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "se_wall_ishigaki_r",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "se_arcade_gofuku_3w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "se_arcade_gofuku_3w",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "macro": "gable_wing",
+          "x": 2,
+          "y": 1,
+          "valley": "se_gable_valley_4w",
+          "slope": "se_gable_slope_4w",
+          "slopeRows": 0,
+          "front": "se_gable_front_4w"
+        },
+        {
+          "part": "se_wall_ishigaki_l",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "se_wall_ishigaki_r",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "se_arcade_machiya_noren",
+          "x": 2,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "se-bgen-samurai-nagaya-quarters",
+      "name": "무가 번사 나마코벽 나가야 ㄷ자 관사",
+      "topology": "courtyard_u",
+      "tier": "large",
+      "w": 10,
+      "h": 8,
+      "door": {
+        "dx": 7,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 7,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "무가 나가야 관사",
+        "en": "SAMURAI NAGAYA",
+        "ja": "武家長屋屋敷",
+        "zh": "武家长屋官舍"
+      },
+      "passableCells": [
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "tags": [
+        "sengoku",
+        "edo",
+        "samurai",
+        "nagaya",
+        "quarters",
+        "courtyard"
+      ],
+      "description": "나마코 해삼벽과 백회 방화벽을 두른 북측 본채와 좌·우 박공 문번소 익랑이 정갈한 자갈 중정을 ㄷ자로 감싸는 무가 나가야 관사.",
+      "stamps": [
+        {
+          "part": "se_chimney_onsen_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "se_roof_ibushi_l",
+          "mids": [
+            "se_roof_ibushi_mA",
+            "se_roof_ibushi_mB"
+          ],
+          "right": "se_roof_ibushi_r"
+        },
+        {
+          "part": "se_wall_ishigaki_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "se_wall_ishigaki_r",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "se_win_renji_koshi",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "macro": "gable_wing",
+          "x": 0,
+          "y": 2,
+          "valley": "se_gable_valley_4w",
+          "slope": "se_gable_slope_4w",
+          "slopeRows": 0,
+          "front": "se_gable_front_4w"
+        },
+        {
+          "part": "se_wall_ishigaki_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "se_wall_ishigaki_r",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "se_win_renji_koshi",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "macro": "gable_wing",
+          "x": 6,
+          "y": 2,
+          "valley": "se_gable_valley_4w",
+          "slope": "se_gable_slope_4w",
+          "slopeRows": 0,
+          "front": "se_gable_front_4w"
+        },
+        {
+          "part": "se_wall_ishigaki_l",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "se_wall_ishigaki_r",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "se_portal_machiya_3x2",
+          "x": 6,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "se-bgen-watchtower-yagura-gate",
+      "name": "성문 타몬 카라하후·스미야구라 망루",
+      "topology": "asymmetric_tower_l",
+      "tier": "medium",
+      "w": 9,
+      "h": 7,
+      "door": {
+        "dx": 2,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 2,
+        "dy": 3,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "성문 망루 야구라",
+        "en": "YAGURA GATE",
+        "ja": "城門隅櫓",
+        "zh": "城门角橹"
+      },
+      "passableCells": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "tags": [
+        "sengoku",
+        "castle",
+        "yagura",
+        "watchtower",
+        "gate"
+      ],
+      "description": "이시가키 석축 위 황금 국화문 카라하후 성문채 우측 앞으로 총안구(사마)와 금샤치호코 3층 망루 야구라가 돌출된 성하마을 관문.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "se_roof_ibushi_l",
+          "mids": [
+            "se_roof_ibushi_mA"
+          ],
+          "right": "se_roof_ibushi_r"
+        },
+        {
+          "part": "se_wall_ishigaki_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "se_portal_karahafu_goten",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "se_wall_ishigaki_r",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_mB",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_r",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "se_win_renji_koshi",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "se_tower_tenshu_top",
+          "x": 5,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "se-bgen-sake-brewery-kura",
+      "name": "백벽 토장 스기다마·코모다루 양조장 쿠라",
+      "topology": "canopy_annex",
+      "tier": "large",
+      "w": 10,
+      "h": 8,
+      "door": {
+        "dx": 3,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "백벽 양조장 쿠라",
+        "en": "SAKE BREWERY",
+        "ja": "白壁酒蔵",
+        "zh": "白壁清酒藏"
+      },
+      "tags": [
+        "edo",
+        "sake",
+        "brewery",
+        "kura",
+        "storehouse",
+        "sugidama"
+      ],
+      "description": "푸른 삼나무 공 스기다마와 짚으로 감싼 코모다루 술통이 쌓인 두꺼운 방화 백회·나마코벽 토장 본채 옆에 시음 다실이 붙은 양조장 쿠라.",
+      "stamps": [
+        {
+          "part": "se_chimney_onsen_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "se_roof_ibushi_l",
+          "mids": [
+            "se_roof_ibushi_mA"
+          ],
+          "right": "se_roof_ibushi_r"
+        },
+        {
+          "part": "se_wall_shikkui_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "se_wall_shikkui_mB",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "se_wall_shikkui_mB",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "se_wall_shikkui_mB",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "se_band_hisashi_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "se_band_hisashi_m",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "se_band_hisashi_m",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "se_band_hisashi_m",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "se_band_hisashi_m",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "se_band_hisashi_m",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "se_band_hisashi_m",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "se_wall_ishigaki_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "se_portal_kura_4x3",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "se_roof_ibushi_mA",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "se_roof_ibushi_r",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "se_wall_ishigaki_r",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "se_arcade_ochaya_3w",
+          "x": 7,
+          "y": 5
         }
       ]
     }

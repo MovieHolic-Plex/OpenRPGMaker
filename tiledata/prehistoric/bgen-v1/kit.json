@@ -1,7 +1,7 @@
 {
   "kitId": "prehistoric-bgen-v1",
-  "title": "선사 원시부족(prehistoric) 조립형 중·대형(L·XL) 건축 키트 v1",
-  "summary": "매머드 상아·갈비뼈·억새이엉·흑요석 거석·적토 벽화 모듈 28종 + 5대 선사 부족 성소 랜드마크",
+  "title": "선사 원시부족(prehistoric) 조립형 중·대형(M·L·XL) 건축 키트 v1",
+  "summary": "매머드 상아·갈비뼈·억새이엉·흑요석 거석·적토 벽화 모듈 34종 + 11대 선사 부족 성소·공방 건축물",
   "model": "gemini-4-carbon (thought_level: medium)",
   "license": "CC0",
   "palette": "../../../harness/building-gen/palettes/prehistoric.json",
@@ -258,6 +258,59 @@
       "w": 4,
       "h": 2,
       "file": "pr_crown_mammoth_tusks_4w.png"
+    },
+    {
+      "id": "pr_gable_valley_1h_4w",
+      "name": "선사 4칸 단층 이엉 박공 골지붕",
+      "role": "gable_valley",
+      "w": 4,
+      "h": 1,
+      "file": "pr_gable_valley_1h_4w.png"
+    },
+    {
+      "id": "pr_stair_megalith_4w",
+      "name": "선사 4칸 거석 제단 돌계단",
+      "role": "terrace_stair",
+      "w": 4,
+      "h": 1,
+      "grounded": true,
+      "file": "pr_stair_megalith_4w.png"
+    },
+    {
+      "id": "pr_arcade_knapper_2w",
+      "name": "선사 흑요석 창촉 제작 개방 공방칸",
+      "role": "arcade_bay",
+      "w": 2,
+      "h": 2,
+      "grounded": true,
+      "file": "pr_arcade_knapper_2w.png"
+    },
+    {
+      "id": "pr_canopy_tannery_4w",
+      "name": "선사 매머드 가죽 건조틀 캐노피 공방문",
+      "role": "canopy_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "pr_canopy_tannery_4w.png"
+    },
+    {
+      "id": "pr_canopy_amber_4w",
+      "name": "선사 호박석·약초 덩굴 치유사 캐노피 문",
+      "role": "canopy_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "pr_canopy_amber_4w.png"
+    },
+    {
+      "id": "pr_addon_dino_rib_2w",
+      "name": "선사 뿔공룡 두개골 전리품 걸이대",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 2,
+      "grounded": true,
+      "file": "pr_addon_dino_rib_2w.png"
     }
   ],
   "compounds": [
@@ -1353,6 +1406,844 @@
           "part": "pr_tower_shaman_thatch_4w",
           "x": 8,
           "y": 0
+        }
+      ]
+    },
+    {
+      "id": "ph-bgen-obsidian-knapper-hut",
+      "name": "흑요석 석기·창촉 제작 움집",
+      "topology": "arcade_hall",
+      "tier": "medium",
+      "w": 8,
+      "h": 7,
+      "door": {
+        "dx": 3,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 4,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "흑요석 석기움집",
+        "en": "OBSIDIAN KNAPPER",
+        "ja": "黒曜石槍先工房",
+        "zh": "黑曜石矛头工坊"
+      },
+      "passableCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "tags": [
+        "prehistoric",
+        "obsidian",
+        "knapper",
+        "weapons",
+        "arcade"
+      ],
+      "description": "1층 좌·우 개방 작업칸에 흑요석 원석 모루와 창촉 거치대가 놓이고 중앙 삼석탑 화로문이 타오르는 석기 제작 움집",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "pr_roof_thatch_l",
+          "mids": [
+            "pr_roof_thatch_mA",
+            "pr_roof_thatch_mB"
+          ],
+          "right": "pr_roof_thatch_r"
+        },
+        {
+          "part": "pr_chimney_kiln_2w",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "pr_wall_ochre2f_l",
+          "mids": [
+            "pr_wall_ochre2f_mA",
+            "pr_wall_ochre2f_mB"
+          ],
+          "right": "pr_wall_ochre2f_r"
+        },
+        {
+          "part": "pr_win_bone_totem",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "pr_win_bone_totem",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "pr_arcade_knapper_2w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "pr_portal_obsidian_altar_4w",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "pr_arcade_knapper_2w",
+          "x": 6,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "ph-bgen-shaman-totem-sanctuary",
+      "name": "주술사 토템 성화 신당",
+      "topology": "asymmetric_tower_l",
+      "tier": "medium",
+      "w": 9,
+      "h": 7,
+      "door": {
+        "dx": 2,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 2,
+        "dy": 3,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "토템 성화신당",
+        "en": "SHAMAN FIRE SHRINE",
+        "ja": "呪術師聖火祠堂",
+        "zh": "萨满图腾圣火堂"
+      },
+      "passableCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "tags": [
+        "prehistoric",
+        "shaman",
+        "totem",
+        "sanctuary",
+        "fire"
+      ],
+      "description": "우측 3/4 이엉 주술 감시탑과 좌측 흑요석 성화 제단 본당이 비대칭 ㄱ자로 맞물린 부족 주술사 성화 신당",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "pr_roof_thatch_l",
+          "mids": [
+            "pr_roof_thatch_mB",
+            "pr_roof_thatch_mA"
+          ],
+          "right": "pr_roof_thatch_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "pr_wall_log1f_l",
+          "mids": [
+            "pr_wall_log1f_mB",
+            "pr_wall_log1f_mA"
+          ],
+          "right": "pr_wall_log1f_r"
+        },
+        {
+          "part": "pr_win_bone_totem",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "pr_portal_obsidian_altar_4w",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "pr_stair_megalith_4w",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "pr_tower_base_megalith_4w",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "pr_tower_shaft_ochre_4w",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "pr_tower_shaman_thatch_4w",
+          "x": 5,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "ph-bgen-mammoth-hide-tannery",
+      "name": "매머드 가죽 건조·무두질 공방",
+      "topology": "canopy_annex",
+      "tier": "medium",
+      "w": 9,
+      "h": 7,
+      "door": {
+        "dx": 5,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 3,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "매머드가죽 공방",
+        "en": "MAMMOTH TANNERY",
+        "ja": "マンモス革なめし処",
+        "zh": "猛犸皮革鞣制坊"
+      },
+      "passableCells": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "tags": [
+        "prehistoric",
+        "tannery",
+        "mammoth",
+        "leather",
+        "craft",
+        "canopy"
+      ],
+      "description": "팽팽하게 펼친 매머드 모피 건조틀 캐노피와 훈연 화덕 굴뚝, 뿔공룡 전리품 걸이대가 어우러진 무두질 공방",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "left": "pr_roof_thatch_l",
+          "mids": [
+            "pr_roof_thatch_mB",
+            "pr_roof_thatch_mA",
+            "pr_roof_thatch_mB"
+          ],
+          "right": "pr_roof_thatch_r"
+        },
+        {
+          "part": "pr_chimney_kiln_2w",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "pr_wall_log1f_l",
+          "mids": [
+            "pr_wall_log1f_mA",
+            "pr_wall_log1f_mB"
+          ],
+          "right": "pr_wall_log1f_r"
+        },
+        {
+          "part": "pr_win_bone_totem",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "pr_win_bone_totem",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "pr_addon_dino_rib_2w",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "pr_canopy_tannery_4w",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "pr_stair_megalith_4w",
+          "x": 4,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "ph-bgen-hearth-pit-cookhouse",
+      "name": "부족 화덕 바비큐 공동 취사장",
+      "topology": "cruciform_portico",
+      "tier": "medium",
+      "w": 8,
+      "h": 7,
+      "door": {
+        "dx": 3,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 3,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "부족 화덕취사장",
+        "en": "HEARTH COOKHOUSE",
+        "ja": "部族火床炊事場",
+        "zh": "部落火塘炊事屋"
+      },
+      "passableCells": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "tags": [
+        "prehistoric",
+        "cookhouse",
+        "hearth",
+        "feast",
+        "portico"
+      ],
+      "description": "매머드 두개골 박공과 전고 주술 토템 기둥 포티코 아래 장작 화덕 불빛이 새어 나오는 부족 공동 바비큐 취사장",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "pr_roof_thatch_l",
+          "mids": [
+            "pr_roof_thatch_mB",
+            "pr_roof_thatch_mA"
+          ],
+          "right": "pr_roof_thatch_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "pr_wall_ochre2f_l",
+          "mids": [
+            "pr_wall_ochre2f_mA",
+            "pr_wall_ochre2f_mB"
+          ],
+          "right": "pr_wall_ochre2f_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "pr_wall_log1f_l",
+          "mids": [
+            "pr_wall_log1f_mA",
+            "pr_wall_log1f_mB"
+          ],
+          "right": "pr_wall_log1f_r"
+        },
+        {
+          "part": "pr_win_bone_totem",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "pr_win_bone_totem",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "macro": "gable_wing",
+          "x": 2,
+          "y": 0,
+          "valley": "pr_gable_valley_1h_4w",
+          "valleyH": 1,
+          "slopeRows": 0,
+          "front": "pr_gable_front_4w"
+        },
+        {
+          "part": "pr_portal_mammoth_4w",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "pr_stair_megalith_4w",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "pr_porch_col_totem_3h",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "pr_porch_col_totem_3h",
+          "x": 5,
+          "y": 3
+        }
+      ]
+    },
+    {
+      "id": "ph-bgen-hunter-trophy-lodge",
+      "name": "공룡 뼈 장식 사냥꾼 합숙소",
+      "topology": "courtyard_u",
+      "tier": "large",
+      "w": 10,
+      "h": 8,
+      "door": {
+        "dx": 4,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 3,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "사냥꾼 합숙소",
+        "en": "HUNTER TROPHY LODGE",
+        "ja": "竜骨狩人の合宿所",
+        "zh": "龙骨猎人宿营寨"
+      },
+      "passableCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "tags": [
+        "prehistoric",
+        "hunter",
+        "trophy",
+        "dinosaur",
+        "lodge",
+        "courtyard"
+      ],
+      "description": "거대 교차 상아 태양토템이 솟은 본채와 양측 통나무 침상 날개동이 ㄷ자 사냥 출정 마당을 이루는 사냥꾼 합숙소",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "pr_roof_thatch_l",
+          "mids": [
+            "pr_roof_thatch_mB",
+            "pr_roof_thatch_mA"
+          ],
+          "right": "pr_roof_thatch_r"
+        },
+        {
+          "part": "pr_crown_mammoth_tusks_4w",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "pr_wall_log1f_l",
+          "mids": [
+            "pr_wall_log1f_mA",
+            "pr_wall_log1f_mB"
+          ],
+          "right": "pr_wall_log1f_r"
+        },
+        {
+          "part": "pr_portal_mammoth_4w",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "pr_roof_thatch_l",
+          "mids": [],
+          "right": "pr_roof_thatch_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "pr_wall_log1f_l",
+          "mids": [
+            "pr_wall_log1f_mA",
+            "pr_wall_log1f_mB"
+          ],
+          "right": "pr_wall_log1f_r"
+        },
+        {
+          "part": "pr_win_bone_totem",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "pr_win_bone_totem",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 3,
+          "w": 4,
+          "left": "pr_roof_thatch_l",
+          "mids": [],
+          "right": "pr_roof_thatch_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "left": "pr_wall_log1f_l",
+          "mids": [
+            "pr_wall_log1f_mB",
+            "pr_wall_log1f_mA"
+          ],
+          "right": "pr_wall_log1f_r"
+        },
+        {
+          "part": "pr_win_bone_totem",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "pr_win_bone_totem",
+          "x": 8,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "ph-bgen-amber-medicine-hut",
+      "name": "호박석 약초 치유사 움막",
+      "topology": "canopy_annex",
+      "tier": "medium",
+      "w": 8,
+      "h": 7,
+      "door": {
+        "dx": 4,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 3,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "호박석 치유움막",
+        "en": "AMBER MEDICINE HUT",
+        "ja": "琥珀薬草癒し小屋",
+        "zh": "琥珀草药医者庐"
+      },
+      "passableCells": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "tags": [
+        "prehistoric",
+        "amber",
+        "medicine",
+        "healer",
+        "herb",
+        "canopy"
+      ],
+      "description": "황금빛 화석 호박석 등불과 양치 약초 덩굴 캐노피, 약탕 연기 화덕 굴뚝이 어우러진 부족 치유사 움막",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "pr_roof_thatch_l",
+          "mids": [
+            "pr_roof_thatch_mA",
+            "pr_roof_thatch_mB"
+          ],
+          "right": "pr_roof_thatch_r"
+        },
+        {
+          "part": "pr_chimney_kiln_2w",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "pr_wall_log1f_l",
+          "mids": [
+            "pr_wall_log1f_mB",
+            "pr_wall_log1f_mA"
+          ],
+          "right": "pr_wall_log1f_r"
+        },
+        {
+          "part": "pr_win_bone_totem",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "pr_win_bone_totem",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "pr_canopy_amber_4w",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "pr_stair_megalith_4w",
+          "x": 3,
+          "y": 6
         }
       ]
     }

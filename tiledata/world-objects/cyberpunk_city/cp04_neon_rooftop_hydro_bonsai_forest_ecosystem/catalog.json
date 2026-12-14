@@ -1,0 +1,513 @@
+{
+  "code": "cp04",
+  "slug": "neon-rooftop-hydro-bonsai-forest-ecosystem",
+  "nameKo": "사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계",
+  "count": 48,
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "batches": {
+    "cp04_b01": {
+      "title": "CP04 cp04_b01 (8 items)",
+      "items": [
+        {
+          "id": "cp-cp04-elder-holo-sakura",
+          "nameKo": "홀로그램 뿌리 네온 왕벚 거목",
+          "w": 5,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Colossal 3/4 cyber-sakura hologram mother tree with glowing cyan-magenta neon root cables, terraced dark-steel plinth, and lush pink blossom shelves."
+        },
+        {
+          "id": "cp-cp04-elder-cyber-banyan",
+          "nameKo": "크롬배관 데이터 반얀 대목",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Monumental 3/4 chrome-pipe banyan data-tree with ribbed steel aerial root columns cradling a glowing cyan data core under sculpted teal-emerald foliage."
+        },
+        {
+          "id": "cp-cp04-arch-neon-bamboo-gate",
+          "nameKo": "네온 대나무 스카이 토리이 아치",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Walkable 3/4 rooftop neon bamboo torii sky-arch combining jointed emerald bamboo culm pillars, glowing pink-cyan crossbeam, and hanging fiber vines."
+        },
+        {
+          "id": "cp-cp04-grove-rooftop-sakura-bamboo",
+          "nameKo": "옥상 네온벚꽃·수경대나무 군상",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Overlapping 3/4 cyberpunk rooftop hydro-grove uniting a magenta sakura tree, tall teal bamboo culms, and an LED nutrient conduit planter."
+        },
+        {
+          "id": "cp-cp04-tree-neon-sakura-planter",
+          "nameKo": "네온 마젠타 벚꽃 플랜터 수목",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Sculpted 3/4 neon magenta-pink sakura tree in a beveled dark-steel LED rooftop planter box with fallen petal clusters."
+        },
+        {
+          "id": "cp-cp04-tree-fiber-optic-willow",
+          "nameKo": "시안 광섬유 수양버들",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Drooping 3/4 cyan-and-teal fiber-optic weeping willow boughs cascading around a chrome-ribbed dark trunk with glowing root ring."
+        },
+        {
+          "id": "cp-cp04-tree-hydro-bamboo-stand",
+          "nameKo": "옥상 수경 청죽 대나무군",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Clustered 3/4 rooftop hydroponic bamboo stand with segmented emerald-teal culms, layered leaf plumes, and cyan nutrient trough."
+        },
+        {
+          "id": "cp-cp04-tree-golden-ginkgo-grate",
+          "nameKo": "황금 은행나무 거리 그레이트 가로수",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Crisp 3/4 golden-yellow fan-leaf ginkgo tree anchored in a dark steel street-grate frame with glowing cyan corner LEDs."
+        }
+      ]
+    },
+    "cp04_b02": {
+      "title": "CP04 cp04_b02 (8 items)",
+      "items": [
+        {
+          "id": "cp-cp04-tree-holo-bonsai-pine",
+          "nameKo": "홀로그램 좌대 흑송 분재목",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sculpted 3/4 wind-swept cyber bonsai pine mounted on a hexagonal brushed-steel holo-pedestal with glowing cyan projection ring."
+        },
+        {
+          "id": "cp-cp04-tree-twin-neon-palm",
+          "nameKo": "네온 트윈 야자 플랜터",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Twin 3/4 leaning rooftop cyber-palms with teal-emerald frond crowns in a dark concrete planter edged with magenta neon trim."
+        },
+        {
+          "id": "cp-cp04-tree-chrome-maple-pod",
+          "nameKo": "크롬 수경 단풍나무 포드",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Vibrant 3/4 scarlet-and-orange cyber maple tree rooted in a circular chrome hydro-ring with amber status beacons."
+        },
+        {
+          "id": "cp-cp04-tree-cyber-juniper-cascade",
+          "nameKo": "옥상 현애 향나무 홀로분재",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cascading 3/4 emerald juniper bonsai spilling over a stepped dark-slate and cyan-lit cyber plinth."
+        },
+        {
+          "id": "cp-cp04-grove-hydro-bonsai-terrace",
+          "nameKo": "계단식 수경 분재 테라스군",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Stepped 3/4 rooftop bonsai display rack holding dwarf emerald pine, pink blossom bonsai, and glowing cyan nutrient tubes."
+        },
+        {
+          "id": "cp-cp04-tree-holo-plum-blossom",
+          "nameKo": "홀로그램 홍매화 옥상 정원수",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Gnarled 3/4 dark kuro plum tree blooming with vivid pink-and-cream blossom tufts over a cyan-ringed slate basin."
+        },
+        {
+          "id": "cp-cp04-bush-glow-hydro-herb-pod",
+          "nameKo": "LED 유리 수경 허브 재배포드",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Framed 3/4 glass-and-steel LED hydroponic herb pod filled with lush emerald-mint foliage and glowing cyan grow-bars."
+        },
+        {
+          "id": "cp-cp04-fern-glow-cyber-planter",
+          "nameKo": "생체발광 사이버 양치 플랜터",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rosette of chunky 3/4 bioluminescent teal-and-green cyber-fern fronds in an angled dark-metal rooftop planter."
+        }
+      ]
+    },
+    "cp04_b03": {
+      "title": "CP04 cp04_b03 (8 items)",
+      "items": [
+        {
+          "id": "cp-cp04-bush-neon-azalea-trough",
+          "nameKo": "네온 철쭉 옥상 경계수풀",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low 3/4 concrete-and-steel rooftop border planter mounded with magenta-pink cyber azalea clusters and cyan LED strip."
+        },
+        {
+          "id": "cp-cp04-bush-fiber-reed-planter",
+          "nameKo": "광섬유 갈대 수경 플랜터",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Chunky 3/4 vertical teal fiber-optic reed blades with glowing cyan-white tips in a ribbed dark-steel hydro box."
+        },
+        {
+          "id": "cp-cp04-bush-bonsai-moss-mound",
+          "nameKo": "이끼 분재 정원석 수풀",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sculpted 3/4 velvet emerald moss dome and dwarf bamboo sprigs hugging a dark basalt boulder with cyan cable trim."
+        },
+        {
+          "id": "cp-cp04-fungi-glow-synth-shroom",
+          "nameKo": "바이오 네온 합성버섯 배양기",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tiered 3/4 glowing pink-and-cyan synthetic bio-mushrooms sprouting from a vented dark-steel culture pod."
+        },
+        {
+          "id": "cp-cp04-water-neon-koi-pond",
+          "nameKo": "냉각탑 네온 비단잉어 수조연못",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 rooftop cooling-tower neon koi pond with beveled steel rim, rippling cyan-blue water, orange-gold cyber koi, and coolant pipe."
+        },
+        {
+          "id": "cp-cp04-water-cyber-lotus-basin",
+          "nameKo": "빗물 고인 사이버 연꽃 수반",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 rain-slicked octagonal slate-and-chrome lotus basin with glowing pink cyber-lotus blooms, teal pads, and azure water ripples."
+        },
+        {
+          "id": "cp-cp04-water-bamboo-coolant-spout",
+          "nameKo": "냉각수 대나무 시시오도시 수반",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 chrome-and-bamboo shishiodoshi spout pouring glowing cyan water into a mossy dark-stone rooftop basin."
+        },
+        {
+          "id": "cp-cp04-rock-neon-zen-monolith",
+          "nameKo": "네온 회로 이끼 수석 바위",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Faceted 3/4 dark-slate rooftop zen boulder draped with emerald moss pads and recessed glowing cyan circuit seams."
+        }
+      ]
+    },
+    "cp04_b04": {
+      "title": "CP04 cp04_b04 (8 items)",
+      "items": [
+        {
+          "id": "cp-cp04-ruin-mist-shrine-node",
+          "nameKo": "옥상 안개환기구 사이버 사당노드",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "3/4 rooftop mist ventilator shrine combining a dark-steel exhaust housing, miniature kawara roof, creeping moss, and cyan holo-core."
+        },
+        {
+          "id": "cp-cp04-craft-holo-garden-lantern",
+          "nameKo": "신스차 정원 홀로석등·좌석",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 synth-tea rooftop garden stone-and-chrome lantern post beside a compact cedar slat bench with warm amber-orange flame core."
+        },
+        {
+          "id": "cp-cp04-craft-hydro-nutrient-tower",
+          "nameKo": "수직 수경 배양액 유리타워",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Vertical 3/4 cylindrical glass-and-steel hydroponic tower glowing with emerald-teal bio-algae rings and top gauge cap."
+        },
+        {
+          "id": "cp-cp04-craft-pollinator-bee-hive",
+          "nameKo": "나노 수분드론 옥상 하이브독",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Hexagonal 3/4 dark-steel and gold cyber pollinator hive dock with glowing amber honeycomb ports and orbiting micro-bees."
+        },
+        {
+          "id": "cp-cp04-water-glow-sakura-puddle",
+          "nameKo": "네온 벚꽃잎 빗물 웅덩이 데칼",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 rain-slicked neon cyan-blue rooftop puddle decal reflecting floating magenta-pink sakura petal clusters.",
+          "decal": true,
+          "tags": [
+            "cyberpunk_city",
+            "cp04",
+            "neon-puddle",
+            "decal"
+          ]
+        },
+        {
+          "id": "cp-cp04-flora-grate-moss-cable",
+          "nameKo": "철제 그레이트 이끼·케이블 데칼",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 rooftop steel deck grate decal overgrown with velvet green moss tufts and routed cyan/amber cables.",
+          "decal": true,
+          "tags": [
+            "cyberpunk_city",
+            "cp04",
+            "grate-moss",
+            "decal"
+          ]
+        },
+        {
+          "id": "cp-cp04-flora-holo-zen-raked-sand",
+          "nameKo": "홀로그램 카레산스이 모래무늬 데칼",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 raked silver-grey rooftop dry-garden gravel decal accented with mossy zen stones and faint cyan grid lines.",
+          "decal": true,
+          "tags": [
+            "cyberpunk_city",
+            "cp04",
+            "zen-sand",
+            "decal"
+          ]
+        },
+        {
+          "id": "cp-cp04-flora-fallen-ginkgo-neon-mat",
+          "nameKo": "황금 은행잎·네온바닥 낙엽매트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 drift of golden-yellow ginkgo fan leaves over damp dark rooftop tarmac.",
+          "decal": true,
+          "tags": [
+            "cyberpunk_city",
+            "cp04",
+            "ginkgo-mat",
+            "decal"
+          ]
+        }
+      ]
+    },
+    "cp04_v01": {
+      "title": "CP04 Sibling Variants A (8 items)",
+      "items": [
+        {
+          "id": "cp-cp04-tree-neon-sakura-planter-v2",
+          "nameKo": "네온 마젠타 벚꽃 플랜터 수목 (개체변형 B)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "cp-cp04-tree-neon-sakura-planter",
+          "variantScope": "site",
+          "basePng": "cp04_b01/pieces/cp-cp04-tree-neon-sakura-planter.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of cp-cp04-tree-neon-sakura-planter (Sculpted 3/4 neon magenta-pink sakura tree in a beveled dark-steel LED rooftop planter box with fallen petal clusters.) preserving exact occupied 16x16 cell mask."
+        },
+        {
+          "id": "cp-cp04-tree-neon-sakura-planter-v3",
+          "nameKo": "네온 마젠타 벚꽃 플랜터 수목 (개체변형 C)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "cp-cp04-tree-neon-sakura-planter",
+          "variantScope": "site",
+          "basePng": "cp04_b01/pieces/cp-cp04-tree-neon-sakura-planter.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of cp-cp04-tree-neon-sakura-planter (Sculpted 3/4 neon magenta-pink sakura tree in a beveled dark-steel LED rooftop planter box with fallen petal clusters.) preserving exact occupied 16x16 cell mask."
+        },
+        {
+          "id": "cp-cp04-tree-fiber-optic-willow-v2",
+          "nameKo": "시안 광섬유 수양버들 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "cp-cp04-tree-fiber-optic-willow",
+          "variantScope": "site",
+          "basePng": "cp04_b01/pieces/cp-cp04-tree-fiber-optic-willow.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of cp-cp04-tree-fiber-optic-willow (Drooping 3/4 cyan-and-teal fiber-optic weeping willow boughs cascading around a chrome-ribbed dark trunk with glowing root ring.) preserving exact occupied 16x16 cell mask."
+        },
+        {
+          "id": "cp-cp04-tree-fiber-optic-willow-v3",
+          "nameKo": "시안 광섬유 수양버들 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "cp-cp04-tree-fiber-optic-willow",
+          "variantScope": "site",
+          "basePng": "cp04_b01/pieces/cp-cp04-tree-fiber-optic-willow.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of cp-cp04-tree-fiber-optic-willow (Drooping 3/4 cyan-and-teal fiber-optic weeping willow boughs cascading around a chrome-ribbed dark trunk with glowing root ring.) preserving exact occupied 16x16 cell mask."
+        },
+        {
+          "id": "cp-cp04-tree-hydro-bamboo-stand-v2",
+          "nameKo": "옥상 수경 청죽 대나무군 (개체변형 B)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "cp-cp04-tree-hydro-bamboo-stand",
+          "variantScope": "site",
+          "basePng": "cp04_b01/pieces/cp-cp04-tree-hydro-bamboo-stand.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of cp-cp04-tree-hydro-bamboo-stand (Clustered 3/4 rooftop hydroponic bamboo stand with segmented emerald-teal culms, layered leaf plumes, and cyan nutrient trough.) preserving exact occupied 16x16 cell mask."
+        },
+        {
+          "id": "cp-cp04-tree-hydro-bamboo-stand-v3",
+          "nameKo": "옥상 수경 청죽 대나무군 (개체변형 C)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "cp-cp04-tree-hydro-bamboo-stand",
+          "variantScope": "site",
+          "basePng": "cp04_b01/pieces/cp-cp04-tree-hydro-bamboo-stand.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of cp-cp04-tree-hydro-bamboo-stand (Clustered 3/4 rooftop hydroponic bamboo stand with segmented emerald-teal culms, layered leaf plumes, and cyan nutrient trough.) preserving exact occupied 16x16 cell mask."
+        },
+        {
+          "id": "cp-cp04-tree-golden-ginkgo-grate-v2",
+          "nameKo": "황금 은행나무 거리 그레이트 가로수 (개체변형 B)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "cp-cp04-tree-golden-ginkgo-grate",
+          "variantScope": "site",
+          "basePng": "cp04_b01/pieces/cp-cp04-tree-golden-ginkgo-grate.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of cp-cp04-tree-golden-ginkgo-grate (Crisp 3/4 golden-yellow fan-leaf ginkgo tree anchored in a dark steel street-grate frame with glowing cyan corner LEDs.) preserving exact occupied 16x16 cell mask."
+        },
+        {
+          "id": "cp-cp04-tree-golden-ginkgo-grate-v3",
+          "nameKo": "황금 은행나무 거리 그레이트 가로수 (개체변형 C)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "cp-cp04-tree-golden-ginkgo-grate",
+          "variantScope": "site",
+          "basePng": "cp04_b01/pieces/cp-cp04-tree-golden-ginkgo-grate.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of cp-cp04-tree-golden-ginkgo-grate (Crisp 3/4 golden-yellow fan-leaf ginkgo tree anchored in a dark steel street-grate frame with glowing cyan corner LEDs.) preserving exact occupied 16x16 cell mask."
+        }
+      ]
+    },
+    "cp04_v02": {
+      "title": "CP04 Sibling Variants B (8 items)",
+      "items": [
+        {
+          "id": "cp-cp04-tree-holo-bonsai-pine-v2",
+          "nameKo": "홀로그램 좌대 흑송 분재목 (개체변형 B)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "variantOf": "cp-cp04-tree-holo-bonsai-pine",
+          "variantScope": "site",
+          "basePng": "cp04_b02/pieces/cp-cp04-tree-holo-bonsai-pine.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of cp-cp04-tree-holo-bonsai-pine (Sculpted 3/4 wind-swept cyber bonsai pine mounted on a hexagonal brushed-steel holo-pedestal with glowing cyan projection ring.) preserving exact occupied 16x16 cell mask."
+        },
+        {
+          "id": "cp-cp04-tree-holo-bonsai-pine-v3",
+          "nameKo": "홀로그램 좌대 흑송 분재목 (개체변형 C)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "variantOf": "cp-cp04-tree-holo-bonsai-pine",
+          "variantScope": "site",
+          "basePng": "cp04_b02/pieces/cp-cp04-tree-holo-bonsai-pine.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of cp-cp04-tree-holo-bonsai-pine (Sculpted 3/4 wind-swept cyber bonsai pine mounted on a hexagonal brushed-steel holo-pedestal with glowing cyan projection ring.) preserving exact occupied 16x16 cell mask."
+        },
+        {
+          "id": "cp-cp04-bush-glow-hydro-herb-pod-v2",
+          "nameKo": "LED 유리 수경 허브 재배포드 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "cp-cp04-bush-glow-hydro-herb-pod",
+          "variantScope": "site",
+          "basePng": "cp04_b02/pieces/cp-cp04-bush-glow-hydro-herb-pod.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of cp-cp04-bush-glow-hydro-herb-pod (Framed 3/4 glass-and-steel LED hydroponic herb pod filled with lush emerald-mint foliage and glowing cyan grow-bars.) preserving exact occupied 16x16 cell mask."
+        },
+        {
+          "id": "cp-cp04-bush-glow-hydro-herb-pod-v3",
+          "nameKo": "LED 유리 수경 허브 재배포드 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "cp-cp04-bush-glow-hydro-herb-pod",
+          "variantScope": "site",
+          "basePng": "cp04_b02/pieces/cp-cp04-bush-glow-hydro-herb-pod.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of cp-cp04-bush-glow-hydro-herb-pod (Framed 3/4 glass-and-steel LED hydroponic herb pod filled with lush emerald-mint foliage and glowing cyan grow-bars.) preserving exact occupied 16x16 cell mask."
+        },
+        {
+          "id": "cp-cp04-fern-glow-cyber-planter-v2",
+          "nameKo": "생체발광 사이버 양치 플랜터 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "cp-cp04-fern-glow-cyber-planter",
+          "variantScope": "site",
+          "basePng": "cp04_b02/pieces/cp-cp04-fern-glow-cyber-planter.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of cp-cp04-fern-glow-cyber-planter (Rosette of chunky 3/4 bioluminescent teal-and-green cyber-fern fronds in an angled dark-metal rooftop planter.) preserving exact occupied 16x16 cell mask."
+        },
+        {
+          "id": "cp-cp04-fern-glow-cyber-planter-v3",
+          "nameKo": "생체발광 사이버 양치 플랜터 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "cp-cp04-fern-glow-cyber-planter",
+          "variantScope": "site",
+          "basePng": "cp04_b02/pieces/cp-cp04-fern-glow-cyber-planter.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of cp-cp04-fern-glow-cyber-planter (Rosette of chunky 3/4 bioluminescent teal-and-green cyber-fern fronds in an angled dark-metal rooftop planter.) preserving exact occupied 16x16 cell mask."
+        },
+        {
+          "id": "cp-cp04-water-glow-sakura-puddle-v2",
+          "nameKo": "네온 벚꽃잎 빗물 웅덩이 데칼 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "variantOf": "cp-cp04-water-glow-sakura-puddle",
+          "variantScope": "site",
+          "basePng": "cp04_b04/pieces/cp-cp04-water-glow-sakura-puddle.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of cp-cp04-water-glow-sakura-puddle (Walkable 3/4 rain-slicked neon cyan-blue rooftop puddle decal reflecting floating magenta-pink sakura petal clusters.) preserving exact occupied 16x16 cell mask.",
+          "decal": true,
+          "tags": [
+            "cyberpunk_city",
+            "cp04",
+            "neon-puddle",
+            "decal"
+          ]
+        },
+        {
+          "id": "cp-cp04-water-glow-sakura-puddle-v3",
+          "nameKo": "네온 벚꽃잎 빗물 웅덩이 데칼 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "variantOf": "cp-cp04-water-glow-sakura-puddle",
+          "variantScope": "site",
+          "basePng": "cp04_b04/pieces/cp-cp04-water-glow-sakura-puddle.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of cp-cp04-water-glow-sakura-puddle (Walkable 3/4 rain-slicked neon cyan-blue rooftop puddle decal reflecting floating magenta-pink sakura petal clusters.) preserving exact occupied 16x16 cell mask.",
+          "decal": true,
+          "tags": [
+            "cyberpunk_city",
+            "cp04",
+            "neon-puddle",
+            "decal"
+          ]
+        }
+      ]
+    }
+  }
+}

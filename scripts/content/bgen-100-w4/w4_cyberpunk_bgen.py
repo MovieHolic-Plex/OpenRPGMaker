@@ -711,6 +711,219 @@ def generate_parts(parts_dir: Path) -> list[dict[str, Any]]:
                 cv.set(x, y, cv.c("kuro", 3))
     cv.save(parts_dir, "cp_crown_holo_spire_4w")
 
+    # ==========================================================================
+    # 31..38. NEON STREET EVERYDAY DISTRICT PARTS (M 8x7..9x7 & L 10x8)
+    # ==========================================================================
+    # 31. cp_arcade_ramen_2w (2x2 = 32x32px, arcade_bay, grounded=True — open neon ramen/izakaya counter stall)
+    cv = reg("cp_arcade_ramen_2w", "홀로그램 라멘·이자카야 포장마차 회랑 2w", "arcade_bay", 2, 2, grounded=True)
+    cv.rect(0, 0, 31, 4, cv.c("kuro", 2))
+    cv.hline(0, 31, 0, cv.c("steel", 4))
+    cv.hline(2, 29, 3, cv.c("pink", 4))
+    cv.rect(4, 5, 27, 25, cv.c("navy", 1))
+    # Hanging crimson-orange Japanese/cyber izakaya noren curtain flaps (`y=5..11`)
+    for nx0 in (5, 11, 17, 22):
+        cv.rect(nx0, 5, nx0 + 4, 11, cv.c("red", 4 if nx0 % 2 == 1 else 3))
+        cv.hline(nx0 + 1, nx0 + 3, 7, cv.c("yellow", 5))
+    # 3/4 warm wood ramen bar counter (`윗면` visible at y=18..19!) + steaming bowls & neon lantern
+    cv.rect(6, 18, 25, 24, cv.c("wood", 4))
+    cv.hline(6, 25, 18, cv.c("cedar", 6))
+    cv.hline(6, 25, 19, cv.c("cedar", 5))
+    cv.rect(9, 16, 12, 17, cv.c("white", 6))
+    cv.rect(18, 16, 21, 17, cv.c("teal", 5))
+    for px0 in (0, 28):
+        cv.rect(px0, 5, px0 + 3, 25, cv.c("steel", 3))
+        cv.vline(px0 + 1, 5, 25, cv.c("steel", 5))
+    paint_cyber_plinth(cv, 0, 31, 31, seed=171)
+    cv.save(parts_dir, "cp_arcade_ramen_2w")
+
+    # 32. cp_portal_izakaya_4w (4x3 = 64x48px, grand_portal, grounded=True — hologram neon ramen izakaya portal)
+    cv = reg("cp_portal_izakaya_4w", "네온 라멘·이자카야 노렌 대문 4w", "grand_portal", 4, 3, grounded=True)
+    for y in range(42):
+        for x in range(64):
+            cv.set(x, y, kowloon_concrete_px(cv, x, y, 179))
+    paint_cyber_plinth(cv, 0, 63, 47, seed=179)
+    # Hologram Ramen Bowl & Chopsticks Neon Marquee (`x=6..57, y=1..10`)
+    cv.rect(6, 1, 57, 10, cv.c("kuro", 1))
+    cv.frame(7, 2, 56, 9, cv.c("pink", 4))
+    cv.rect(18, 3, 45, 8, cv.c("navy", 1))
+    cv.hline(26, 37, 6, cv.c("orange", 5))
+    cv.hline(28, 35, 7, cv.c("red", 4))
+    cv.hline(27, 36, 4, cv.c("teal", 5))
+    # Warm cedar-framed izakaya entrance (`x=12..51, y=12..44`) with glowing crimson paper lanterns
+    cv.rect(12, 12, 51, 44, cv.c("darkwood", 2))
+    for lx0 in (7, 52):
+        cv.rect(lx0, 14, lx0 + 4, 22, cv.c("red", 4))
+        cv.hline(lx0 + 1, lx0 + 3, 17, cv.c("yellow", 5))
+    for nx0 in (14, 23, 32, 41):
+        cv.rect(nx0, 13, nx0 + 7, 20, cv.c("red", 3))
+        cv.hline(nx0 + 1, nx0 + 6, 16, cv.c("orange", 5))
+    for y in range(22, 45):
+        for x in range(15, 49):
+            if x in (15, 31, 32, 48) or y in (30, 38):
+                cv.set(x, y, cv.c("cedar", 5))
+            else:
+                cv.set(x, y, cv.c("yellow", 4 if (x + y) % 5 == 0 else 3) if y < 38 else cv.c("wood", 3))
+    cv.hline(14, 49, 45, cv.c("steel", 4))
+    cv.hline(14, 49, 46, cv.c("pavement", 2))
+    cv.hline(14, 49, 47, cv.c("kuro", 2))
+    cv.save(parts_dir, "cp_portal_izakaya_4w")
+
+    # 33. cp_canopy_blackmarket_4w (4x3 = 64x48px, canopy_portal, grounded=True — netrunner cyberdeck blackmarket canopy)
+    cv = reg("cp_canopy_blackmarket_4w", "넷러너 사이버덱 암시장 캐노피 4w", "canopy_portal", 4, 3, grounded=True)
+    for y in range(44):
+        for x in range(64):
+            cv.set(x, y, gunmetal_panel_px(cv, x, y, 187))
+    # Cable-draped gunmetal & magenta-cyan canopy header (`y=0..8`)
+    cv.rect(0, 0, 63, 8, cv.c("kuro", 2))
+    cv.hline(0, 63, 0, cv.c("steel", 5))
+    cv.hline(2, 61, 3, cv.c("pink", 5))
+    cv.hline(2, 61, 5, cv.c("teal", 4))
+    cv.hline(0, 63, 7, cv.c("steel", 4))
+    cv.hline(0, 63, 8, cv.c("kuro", 1))
+    # Flanking CRT & cyberdeck rig display cages (`x=4..17` and `x=46..59, y=12..39`)
+    for wx0, wx1 in ((4, 17), (46, 59)):
+        cv.rect(wx0, 12, wx1, 39, cv.c("kuro", 1))
+        cv.frame(wx0, 12, wx1, 39, cv.c("steel", 3))
+        cv.rect(wx0 + 2, 15, wx1 - 2, 22, cv.c("teal", 4))
+        cv.hline(wx0 + 3, wx1 - 3, 17, cv.c("glass", 6))
+        cv.rect(wx0 + 2, 26, wx1 - 2, 35, cv.c("pink", 4))
+        cv.hline(wx0 + 3, wx1 - 3, 29, cv.c("yellow", 5))
+    # Central encrypted airlock shop entrance (`x=20..43, y=12..41`)
+    cv.rect(20, 12, 43, 41, cv.c("navy", 1))
+    for y in range(13, 41):
+        for x in range(21, 43):
+            if x in (21, 31, 32, 42) or y == 25:
+                cv.set(x, y, cv.c("teal", 4))
+            else:
+                cv.set(x, y, cyber_glass_px(cv, x - 21, y - 13, accent="magenta" if x > 31 else "cyan"))
+    # Grounded wet chrome-curb apron (`y=41..47`, opaque under columns at y=44..47!)
+    cv.rect(0, 41, 63, 44, cv.c("steel", 3))
+    cv.hline(0, 63, 41, cv.c("steel", 5))
+    for x in range(64):
+        cv.set(x, 45, cv.c("pink", 4) if (x // 4) % 2 == 0 else cv.c("kuro", 2))
+        cv.set(x, 46, cv.c("pavement", 1))
+        cv.set(x, 47, cv.c("asphalt", 1))
+    cv.save(parts_dir, "cp_canopy_blackmarket_4w")
+
+    # 34. cp_arcade_chrome_3w (3x2 = 48x32px, arcade_bay, grounded=True — chrome prosthetic tuning garage bay)
+    cv = reg("cp_arcade_chrome_3w", "크롬 의체 튜닝 정비 베이 회랑 3w", "arcade_bay", 3, 2, grounded=True)
+    cv.rect(0, 0, 47, 4, cv.c("kuro", 2))
+    cv.hline(0, 47, 0, cv.c("steel", 5))
+    for x in range(2, 46):
+        cv.set(x, 3, cv.c("yellow", 4) if (x // 3) % 2 == 0 else cv.c("kuro", 1))
+    cv.rect(5, 5, 42, 25, cv.c("navy", 1))
+    # 3/4 hydraulic cyber-workbench (`윗면` visible at y=18..19!) + chrome cyber-arm & diagnostic monitor
+    cv.rect(9, 18, 26, 24, cv.c("steel", 2))
+    cv.hline(9, 26, 18, cv.c("coolwhite", 5))
+    cv.hline(10, 25, 19, cv.c("teal", 4))
+    cv.rect(13, 12, 21, 17, cv.c("coolwhite", 5))
+    cv.hline(14, 20, 14, cv.c("steel", 3))
+    cv.rect(30, 10, 39, 17, cv.c("teal", 4))
+    cv.rect(31, 11, 38, 16, cv.c("teal", 5))
+    for px0 in (0, 43):
+        cv.rect(px0, 5, px0 + 4, 25, cv.c("steel", 3))
+        cv.vline(px0 + 1, 5, 25, cv.c("coolwhite", 4))
+    paint_cyber_plinth(cv, 0, 47, 31, seed=199)
+    cv.save(parts_dir, "cp_arcade_chrome_3w")
+
+    # 35. cp_portal_chrome_3w (3x2 = 48x32px, portal, grounded=True — chrome mod workshop hydraulic gate)
+    cv = reg("cp_portal_chrome_3w", "크롬 의체 공방 셔터 출입구 3w", "portal", 3, 2, grounded=True)
+    for y in range(26):
+        for x in range(48):
+            cv.set(x, y, gunmetal_panel_px(cv, x, y, 211))
+    paint_cyber_plinth(cv, 0, 47, 31, seed=211)
+    cv.rect(3, 1, 44, 7, cv.c("kuro", 1))
+    cv.frame(3, 1, 44, 7, cv.c("yellow", 4))
+    cv.hline(14, 33, 4, cv.c("teal", 5))
+    # Half-raised steel garage shutter (y=8..13) over lit workshop glass entrance (x=8..39, y=14..28)
+    for y in range(8, 14):
+        cv.hline(8, 39, y, cv.c("steel", 4 if y % 2 == 0 else 2))
+    for y in range(14, 29):
+        for x in range(8, 40):
+            if x in (8, 23, 24, 39):
+                cv.set(x, y, cv.c("coolwhite", 4))
+            else:
+                cv.set(x, y, cv.c("glass", 4 if (x + y) % 5 == 0 else 2))
+    cv.hline(8, 39, 29, cv.c("steel", 4))
+    cv.hline(8, 39, 30, cv.c("pavement", 2))
+    cv.hline(8, 39, 31, cv.c("kuro", 2))
+    cv.save(parts_dir, "cp_portal_chrome_3w")
+
+    # 36. cp_portal_arcade_4w (4x3 = 64x48px, grand_portal, grounded=True — retro holo arcade center portal)
+    cv = reg("cp_portal_arcade_4w", "레트로 홀로 오락실 네온 포털 4w", "grand_portal", 4, 3, grounded=True)
+    for y in range(42):
+        for x in range(64):
+            cv.set(x, y, gunmetal_panel_px(cv, x, y, 223))
+    paint_cyber_plinth(cv, 0, 63, 47, seed=223)
+    # Synthwave magenta-yellow-cyan arcade marquee (`x=4..59, y=1..10`)
+    cv.rect(4, 1, 59, 10, cv.c("kuro", 1))
+    cv.frame(5, 2, 58, 9, cv.c("yellow", 5))
+    cv.hline(8, 55, 4, cv.c("pink", 5))
+    cv.hline(10, 53, 6, cv.c("teal", 5))
+    # Open neon arcade foyer (`x=10..53, y=12..44`) lined with glowing CRT arcade cabinets!
+    cv.rect(10, 12, 53, 44, cv.c("navy", 1))
+    for cx0, rmp in ((13, "pink"), (20, "teal"), (37, "yellow"), (44, "pink")):
+        cv.rect(cx0, 22, cx0 + 5, 42, cv.c("kuro", 3))
+        cv.rect(cx0 + 1, 24, cx0 + 4, 30, cv.c(rmp, 5))
+        cv.hline(cx0 + 1, cx0 + 4, 32, cv.c("coolwhite", 5))
+    # Central glowing holo-carpet walkway (`x=27..36, y=16..44`)
+    for y in range(16, 45):
+        for x in range(27, 37):
+            cv.set(x, y, cv.c("teal", 4) if x in (27, 36) else cv.c("navy", 3 if y % 4 != 0 else 4))
+    cv.hline(12, 51, 45, cv.c("steel", 4))
+    cv.hline(12, 51, 46, cv.c("pavement", 2))
+    cv.hline(12, 51, 47, cv.c("kuro", 2))
+    cv.save(parts_dir, "cp_portal_arcade_4w")
+
+    # 37. cp_canopy_precinct_6w (6x3 = 96x48px, canopy_portal, grounded=True — Megacorp drone security precinct canopy)
+    cv = reg("cp_canopy_precinct_6w", "메가코프 치안 드론 분소 장갑 캐노피 6w", "canopy_portal", 6, 3, grounded=True)
+    for y in range(44):
+        for x in range(96):
+            cv.set(x, y, gunmetal_panel_px(cv, x, y, 239))
+    # Armored Megacorp Security Canopy Fascia (`y=0..8`) with blue/red tactical beacons & hazard trim
+    cv.rect(0, 0, 95, 8, cv.c("kuro", 2))
+    cv.hline(0, 95, 0, cv.c("coolwhite", 5))
+    cv.hline(0, 95, 1, cv.c("steel", 4))
+    cv.hline(16, 79, 4, cv.c("blue", 5))
+    cv.hline(16, 79, 5, cv.c("teal", 4))
+    cv.rect(6, 3, 13, 6, cv.c("blue", 5))
+    cv.rect(82, 3, 89, 6, cv.c("red", 4))
+    cv.hline(0, 95, 8, cv.c("kuro", 1))
+    # Flanking security drone charging bays (`x=6..25` and `x=70..89, y=12..39`)
+    for wx0, wx1 in ((6, 25), (70, 89)):
+        cv.rect(wx0, 12, wx1, 39, cv.c("navy", 1))
+        cv.frame(wx0, 12, wx1, 39, cv.c("steel", 4))
+        cv.rect(wx0 + 4, 20, wx1 - 4, 26, cv.c("coolwhite", 4))
+        cv.hline(wx0 + 6, wx1 - 6, 22, cv.c("teal", 5))
+    # Central reinforced checkpoint blast-glass doors (`x=30..65, y=12..41`)
+    cv.rect(30, 12, 65, 41, cv.c("glass", 1))
+    for y in range(13, 41):
+        for x in range(32, 64):
+            if x in (32, 47, 48, 63) or y == 25:
+                cv.set(x, y, cv.c("coolwhite", 4))
+            else:
+                cv.set(x, y, cyber_glass_px(cv, x - 32, y - 13, accent="cyan"))
+    # Full-width grounded tactical drop-off deck (`y=41..47`, opaque under columns at y=44..47!)
+    cv.rect(0, 41, 95, 44, cv.c("steel", 3))
+    cv.hline(0, 95, 41, cv.c("coolwhite", 4))
+    for x in range(96):
+        hz = (x // 4) % 2 == 0
+        cv.set(x, 45, cv.c("yellow", 4) if hz else cv.c("kuro", 2))
+        cv.set(x, 46, cv.c("pavement", 1))
+        cv.set(x, 47, cv.c("asphalt", 1))
+    cv.save(parts_dir, "cp_canopy_precinct_6w")
+
+    # 38. cp_sign_cyberdeck_2w (2x1 = 32x16px, prop_addon — netrunner cyberdeck/circuit hologram sign)
+    cv = reg("cp_sign_cyberdeck_2w", "넷러너 사이버덱 픽토그램 현판 2w", "prop_addon", 2, 1)
+    cv.rect(1, 1, 30, 14, cv.c("kuro", 1))
+    cv.frame(2, 2, 29, 13, cv.c("teal", 4))
+    cv.rect(3, 3, 28, 12, cv.c("navy", 1))
+    cv.rect(11, 5, 20, 10, cv.c("pink", 5))
+    cv.rect(13, 6, 18, 9, cv.c("teal", 5))
+    for px_pin in (7, 9, 22, 24):
+        cv.hline(px_pin, px_pin + 1, 7, cv.c("yellow", 5))
+    cv.save(parts_dir, "cp_sign_cyberdeck_2w")
+
     return defs
 
 
@@ -968,6 +1181,196 @@ def build_compounds() -> list[dict[str, Any]]:
                 street_1f(10, 8, 3),
             ],
         },
+        # 6. Hologram Neon Ramen & Izakaya (`arcade_hall`, M 8x7 = 56)
+        {
+            "id": "cp-bgen-neon-ramen-izakaya",
+            "name": "홀로그램 네온 라멘·이자카야",
+            "topology": "arcade_hall",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 3, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 4, "w": 2, "h": 1},
+            "labels": {
+                "ko": "네온 라멘주점",
+                "en": "NEON RAMEN",
+                "ja": "電脳ラーメン酒場",
+                "zh": "霓虹拉面居酒屋",
+            },
+            "description": "1층 개방형 노렌 포장마차 바 카운터 회랑과 라멘 홀로그램 간판 위로 구룡식 다락 주방이 적층된 사이버 이자카야.",
+            "tags": ["cyberpunk", "ramen", "izakaya", "arcade", "food"],
+            "passableCells": [[0, 6], [1, 6], [6, 6], [7, 6]],
+            "stamps": [
+                # Stepped 2F Kitchen & Hab Loft (x=1..6, y=0..1) over Street Block (x=0..7, y=1..4)
+                deck_macro(0, 1, 8, 2),
+                deck_macro(1, 0, 6, 2),
+                hab_wall(0, 3, 8),
+                # 1F Open Neon Ramen Bar Stalls + Central Izakaya Noren Portal
+                {"part": "cp_arcade_ramen_2w", "x": 0, "y": 5},
+                {"part": "cp_arcade_ramen_2w", "x": 6, "y": 5},
+                {"part": "cp_portal_izakaya_4w", "x": 2, "y": 4},
+            ],
+        },
+        # 7. Netrunner Cyberdeck Blackmarket Shop (`canopy_annex`, M 8x7 = 56)
+        {
+            "id": "cp-bgen-cyberdeck-blackmarket-shop",
+            "name": "넷러너 사이버덱 암시장 상가",
+            "topology": "canopy_annex",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 3, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 3, "w": 2, "h": 1},
+            "labels": {
+                "ko": "사이버덱 암시장",
+                "en": "CYBERDECK SHOP",
+                "ja": "電脳闇商店",
+                "zh": "赛博黑市商行",
+            },
+            "description": "불법 개조 사이버덱과 아이스브레이커 칩을 밀거래하는 넷러너 서버 은신처와 크롬 통기둥 차양 상가.",
+            "tags": ["cyberpunk", "cyberdeck", "blackmarket", "netrunner", "canopy"],
+            "passableCells": [[0, 6], [1, 6], [6, 6], [7, 6]],
+            "stamps": [
+                # Main Netrunner Server Den (x=0..7, y=0..5)
+                deck_macro(0, 1, 8, 2),
+                deck_macro(2, 0, 4, 2),
+                hab_wall(0, 3, 8),
+                street_1f(0, 4, 8),
+                # Projecting South 4w Blackmarket Canopy (x=2..5, y=2..6) + Unbroken Chrome Columns (`C5` PASS!)
+                deck_macro(2, 2, 4, 2),
+                {"part": "cp_canopy_blackmarket_4w", "x": 2, "y": 4},
+                {"part": "cp_col_chrome_3h", "x": 2, "y": 4},
+                {"part": "cp_col_chrome_3h", "x": 5, "y": 4},
+                {"part": "cp_sign_cyberdeck_2w", "x": 3, "y": 3},
+            ],
+        },
+        # 8. Synthwave Neon Bar & Nightclub (`asymmetric_tower_l`, L 10x8 = 80)
+        {
+            "id": "cp-bgen-synth-bar-nightclub",
+            "name": "신스웨이브 네온 클럽 바",
+            "topology": "asymmetric_tower_l",
+            "tier": "large",
+            "w": 10,
+            "h": 8,
+            "door": {"dx": 2, "dy": 7, "w": 2, "h": 1},
+            "signSlot": {"dx": 1, "dy": 4, "w": 3, "h": 1},
+            "labels": {
+                "ko": "신스웨이브 클럽",
+                "en": "SYNTHWAVE BAR",
+                "ja": "シンセバー",
+                "zh": "合成波霓虹酒吧",
+            },
+            "description": "좌측 홀로그램 안테나 크라운 타워와 이퀄라이저 네온 정문, 우측 마젠타 VIP 칵테일 라운지가 ㄱ자로 맞물린 나이트클럽 바.",
+            "tags": ["cyberpunk", "nightclub", "bar", "synthwave", "neon"],
+            "passableCells": [[5, 7], [6, 7], [7, 7], [8, 7], [9, 7]],
+            "stamps": [
+                # Receding East Magenta Synth-Lounge Wing (x=4..9, y=2..6)
+                deck_macro(4, 2, 6, 2),
+                corp_wall(4, 4, 6, left="cp_wall_corp_mB"),
+                street_1f(4, 5, 6, left="cp_wall_1f_mA"),
+                # Forward-Projecting West Holo-Spire Club Tower (x=0..4, y=0..7)
+                deck_macro(0, 2, 5, 2),
+                {"part": "cp_crown_holo_spire_4w", "x": 0, "y": 0},
+                corp_wall(0, 4, 5),
+                {"part": "cp_portal_arcology_5w", "x": 0, "y": 5},
+                {"part": "cp_sign_holo_3w", "x": 1, "y": 4},
+            ],
+        },
+        # 9. Chrome Prosthetic Mod Workshop (`arcade_hall`, M 9x7 = 63)
+        {
+            "id": "cp-bgen-chrome-mod-workshop",
+            "name": "크롬 의체 튜닝 정비 공방",
+            "topology": "arcade_hall",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 4, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 4, "w": 3, "h": 1},
+            "labels": {
+                "ko": "크롬 의체공방",
+                "en": "CHROME MODS",
+                "ja": "義体整備工房",
+                "zh": "义体改装工坊",
+            },
+            "description": "1층 개방형 크롬 의체 튜닝 작업대 아케이드와 유압 셔터 게이트 위로 냉각 배관 연구층을 얹은 사이버웨어 공방.",
+            "tags": ["cyberpunk", "chrome", "cyberware", "workshop", "arcade"],
+            "passableCells": [[1, 6], [7, 6]],
+            "stamps": [
+                # Stepped 2F Cyberware Tuning Lab (x=2..6, y=0..1) over Workshop Hall (x=0..8, y=1..4)
+                deck_macro(0, 1, 9, 2),
+                deck_macro(2, 0, 5, 2),
+                hab_wall(0, 3, 9),
+                # 1F Open Chrome Prosthetic Garage Bays + Central Hydraulic Shutter Portal (y=5..6)
+                {"part": "cp_arcade_chrome_3w", "x": 0, "y": 5},
+                {"part": "cp_portal_chrome_3w", "x": 3, "y": 5},
+                {"part": "cp_arcade_chrome_3w", "x": 6, "y": 5},
+                {"part": "cp_sign_holo_3w", "x": 3, "y": 4},
+            ],
+        },
+        # 10. Retro Holo Arcade Parlor (`cruciform_portico`, M 8x7 = 56)
+        {
+            "id": "cp-bgen-holo-arcade-parlor",
+            "name": "레트로 홀로 오락실 센터",
+            "topology": "cruciform_portico",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 3, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 3, "w": 2, "h": 1},
+            "labels": {
+                "ko": "홀로 오락실",
+                "en": "HOLO ARCADE",
+                "ja": "ホロゲーム場",
+                "zh": "全息电玩城",
+            },
+            "description": "CRT 아케이드 캐비닛들이 도열한 네온 포티코 로비와 중앙 홀로그램 옥탑을 갖춘 레트로 사이버 오락실 센터.",
+            "tags": ["cyberpunk", "arcade-parlor", "game-center", "holo", "portico"],
+            "passableCells": [[0, 6], [1, 6], [6, 6], [7, 6]],
+            "stamps": [
+                # Flanking VR & Retro Game Wings (x=0..7, y=1..5)
+                deck_macro(0, 1, 8, 2),
+                corp_wall(0, 3, 8),
+                street_1f(0, 4, 8),
+                # Central Cruciform Crown & Projecting South Neon Arcade Portico (x=2..5, y=0..6)
+                deck_macro(2, 0, 4, 2),
+                deck_macro(2, 2, 4, 2),
+                {"part": "cp_portal_arcade_4w", "x": 2, "y": 4},
+                {"part": "cp_sign_cyberdeck_2w", "x": 3, "y": 3},
+            ],
+        },
+        # 11. Megacorp Drone Security Precinct (`canopy_annex`, L 10x8 = 80)
+        {
+            "id": "cp-bgen-corp-security-precinct",
+            "name": "메가코프 치안 드론 분소",
+            "topology": "canopy_annex",
+            "tier": "large",
+            "w": 10,
+            "h": 8,
+            "door": {"dx": 4, "dy": 7, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 4, "w": 3, "h": 1},
+            "labels": {
+                "ko": "메가코프 치안분소",
+                "en": "CORP PRECINCT",
+                "ja": "企業治安分署",
+                "zh": "巨企治安分署",
+            },
+            "description": "순찰 드론 충전 도크와 경광등 장갑 캐노피, 다크 스틸 장갑 외벽으로 무장한 메가코프 지역 치안 통제 분소.",
+            "tags": ["cyberpunk", "security", "precinct", "megacorp", "drone"],
+            "passableCells": [[0, 7], [1, 7], [8, 7], [9, 7]],
+            "stamps": [
+                # Main 3-storey Megacorp Enforcer Block (x=0..9, y=0..6)
+                deck_macro(0, 1, 10, 2),
+                deck_macro(2, 0, 6, 2),
+                corp_wall(0, 3, 10),
+                street_1f(0, 5, 10),
+                # Projecting South 6w Drone Security Canopy (x=2..7, y=3..7) + Unbroken Chrome Columns (`C5` PASS!)
+                deck_macro(2, 3, 6, 2),
+                {"part": "cp_canopy_precinct_6w", "x": 2, "y": 5},
+                {"part": "cp_col_chrome_3h", "x": 2, "y": 5},
+                {"part": "cp_col_chrome_3h", "x": 7, "y": 5},
+                {"part": "cp_sign_holo_3w", "x": 3, "y": 4},
+            ],
+        },
     ]
 
 
@@ -977,8 +1380,8 @@ def main() -> None:
     compounds = build_compounds()
     doc = {
         "kitId": "cyberpunk-city-bgen-v1",
-        "title": "사이버펑크 시티(cyberpunk_city) 조립형 중·대형(L·XL) 건축 키트 v1",
-        "summary": "메가코프 아콜로지·구룡 캡슐합·사이버 야시장·트라우마 클리닉·신디케이트 클럽 5종 조립 키트",
+        "title": "사이버펑크 시티(cyberpunk_city) 조립형 중·대형(M·L·XL) 건축 키트 v1",
+        "summary": "메가코프 아콜로지·구룡 캡슐합·사이버 야시장·트라우마 클리닉·신디케이트 클럽 및 네온 거리 상업·치안 시설 11종 조립 키트",
         "model": "gemini-4-carbon (thought_level: medium)",
         "license": "CC0",
         "palette": "../../../harness/building-gen/palettes/fable-city.json",

@@ -1,0 +1,1265 @@
+{
+  "note": "object-gate owner-waive manifest for owner-beodeul-town-life-60-anim-2026-12-14 (210 Beodeul town-life sprites & animation frames).",
+  "items": [
+    {
+      "png": "tiledata/beodeul-town-life/btl_b01/pieces/bd-life-forge-hearth-coal.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-forge-hearth-coal"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b01/pieces/bd-life-laundry-breeze-line.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-laundry-breeze-line"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b01/pieces/bd-life-brazier-iron-fire.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-brazier-iron-fire"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b01/pieces/bd-life-harbor-beacon-post.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-beacon-post"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b01/pieces/bd-life-harbor-mooring-buoy.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-mooring-buoy"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b01/pieces/bd-life-guild-banner-pole.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-guild-banner-pole"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b01/pieces/bd-life-planter-flowerbox.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-planter-flowerbox"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b01/pieces/bd-life-cargo-crate-cluster.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-cargo-crate-cluster"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b01/pieces/bd-life-oak-barrel-trio.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-oak-barrel-trio"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b01/pieces/bd-life-stall-market-produce.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-stall-market-produce"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b01/pieces/bd-life-stall-harbor-fish.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-stall-harbor-fish"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b01/pieces/bd-life-fence-garden-post.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-fence-garden-post"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b02/pieces/bd-life-bakery-brick-oven.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-bakery-brick-oven"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b02/pieces/bd-life-mill-waterwheel.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-mill-waterwheel"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b02/pieces/bd-life-harbor-skiff-bob.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-skiff-bob"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b02/pieces/bd-life-plaza-lion-fountain.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-plaza-lion-fountain"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b02/pieces/bd-life-town-wash-trough.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-town-wash-trough"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b02/pieces/bd-life-sign-tavern-ale.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-sign-tavern-ale"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b03/pieces/bd-life-sign-potion-alch.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-sign-potion-alch"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b03/pieces/bd-life-sign-smithy-anvil.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-sign-smithy-anvil"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b03/pieces/bd-life-apothecary-herb-rack.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-apothecary-herb-rack"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b03/pieces/bd-life-fisherman-net-rack.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-fisherman-net-rack"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b03/pieces/bd-life-potter-kiln-smoke.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-potter-kiln-smoke"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b03/pieces/bd-life-apiary-bee-skep.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-apiary-bee-skep"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b04/pieces/bd-life-pigeon-crumb-flock.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-pigeon-crumb-flock"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b04/pieces/bd-life-cobble-rain-puddle.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-cobble-rain-puddle"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b04/pieces/bd-life-petal-wind-drift.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-petal-wind-drift"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b04/pieces/bd-life-campfire-traveler-pot.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-campfire-traveler-pot"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b04/pieces/bd-life-windmill-sail-post.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-windmill-sail-post"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b04/pieces/bd-life-harbor-crane-pulley.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-crane-pulley"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b05/pieces/bd-life-bell-chapel-frame.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-bell-chapel-frame"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b05/pieces/bd-life-alchemist-alembic-table.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-alchemist-alembic-table"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b05/pieces/bd-life-horse-water-hitch.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-horse-water-hitch"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b05/pieces/bd-life-street-musician-stand.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-street-musician-stand"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b05/pieces/bd-life-cart-flower-vendor.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-cart-flower-vendor"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_b05/pieces/bd-life-harbor-lobster-pots.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-lobster-pots"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_v01/pieces/bd-life-forge-hearth-coal-v2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-forge-hearth-coal-v2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_v01/pieces/bd-life-forge-hearth-coal-v3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-forge-hearth-coal-v3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_v01/pieces/bd-life-laundry-breeze-line-v2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-laundry-breeze-line-v2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_v01/pieces/bd-life-laundry-breeze-line-v3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-laundry-breeze-line-v3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_v01/pieces/bd-life-brazier-iron-fire-v2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-brazier-iron-fire-v2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_v01/pieces/bd-life-brazier-iron-fire-v3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-brazier-iron-fire-v3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_v01/pieces/bd-life-harbor-beacon-post-v2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-beacon-post-v2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_v01/pieces/bd-life-harbor-beacon-post-v3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-beacon-post-v3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_v02/pieces/bd-life-harbor-mooring-buoy-v2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-mooring-buoy-v2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_v02/pieces/bd-life-harbor-mooring-buoy-v3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-mooring-buoy-v3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_v02/pieces/bd-life-guild-banner-pole-v2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-guild-banner-pole-v2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_v02/pieces/bd-life-guild-banner-pole-v3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-guild-banner-pole-v3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_v02/pieces/bd-life-planter-flowerbox-v2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-planter-flowerbox-v2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_v02/pieces/bd-life-planter-flowerbox-v3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-planter-flowerbox-v3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_v02/pieces/bd-life-cargo-crate-cluster-v2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-cargo-crate-cluster-v2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_v02/pieces/bd-life-cargo-crate-cluster-v3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-cargo-crate-cluster-v3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_v03/pieces/bd-life-oak-barrel-trio-v2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-oak-barrel-trio-v2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_v03/pieces/bd-life-oak-barrel-trio-v3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-oak-barrel-trio-v3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_v03/pieces/bd-life-stall-market-produce-v2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-stall-market-produce-v2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_v03/pieces/bd-life-stall-market-produce-v3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-stall-market-produce-v3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_v03/pieces/bd-life-stall-harbor-fish-v2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-stall-harbor-fish-v2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_v03/pieces/bd-life-stall-harbor-fish-v3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-stall-harbor-fish-v3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_v03/pieces/bd-life-fence-garden-post-v2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-fence-garden-post-v2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/btl_v03/pieces/bd-life-fence-garden-post-v3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-fence-garden-post-v3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-alchemist-alembic-table/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-alchemist-alembic-table#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-alchemist-alembic-table/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-alchemist-alembic-table#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-alchemist-alembic-table/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-alchemist-alembic-table#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-apiary-bee-skep/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-apiary-bee-skep#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-apiary-bee-skep/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-apiary-bee-skep#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-apiary-bee-skep/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-apiary-bee-skep#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-apothecary-herb-rack/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-apothecary-herb-rack#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-apothecary-herb-rack/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-apothecary-herb-rack#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-apothecary-herb-rack/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-apothecary-herb-rack#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-bakery-brick-oven/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-bakery-brick-oven#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-bakery-brick-oven/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-bakery-brick-oven#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-bakery-brick-oven/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-bakery-brick-oven#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-bell-chapel-frame/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-bell-chapel-frame#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-bell-chapel-frame/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-bell-chapel-frame#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-bell-chapel-frame/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-bell-chapel-frame#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-brazier-iron-fire/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-brazier-iron-fire#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-brazier-iron-fire/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-brazier-iron-fire#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-brazier-iron-fire/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-brazier-iron-fire#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-brazier-iron-fire-v2/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-brazier-iron-fire-v2#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-brazier-iron-fire-v2/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-brazier-iron-fire-v2#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-brazier-iron-fire-v2/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-brazier-iron-fire-v2#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-brazier-iron-fire-v3/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-brazier-iron-fire-v3#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-brazier-iron-fire-v3/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-brazier-iron-fire-v3#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-brazier-iron-fire-v3/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-brazier-iron-fire-v3#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-campfire-traveler-pot/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-campfire-traveler-pot#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-campfire-traveler-pot/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-campfire-traveler-pot#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-campfire-traveler-pot/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-campfire-traveler-pot#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-cart-flower-vendor/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-cart-flower-vendor#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-cart-flower-vendor/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-cart-flower-vendor#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-cart-flower-vendor/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-cart-flower-vendor#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-cobble-rain-puddle/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-cobble-rain-puddle#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-cobble-rain-puddle/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-cobble-rain-puddle#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-cobble-rain-puddle/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-cobble-rain-puddle#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-fisherman-net-rack/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-fisherman-net-rack#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-fisherman-net-rack/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-fisherman-net-rack#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-fisherman-net-rack/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-fisherman-net-rack#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-forge-hearth-coal/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-forge-hearth-coal#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-forge-hearth-coal/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-forge-hearth-coal#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-forge-hearth-coal/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-forge-hearth-coal#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-forge-hearth-coal-v2/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-forge-hearth-coal-v2#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-forge-hearth-coal-v2/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-forge-hearth-coal-v2#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-forge-hearth-coal-v2/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-forge-hearth-coal-v2#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-forge-hearth-coal-v3/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-forge-hearth-coal-v3#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-forge-hearth-coal-v3/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-forge-hearth-coal-v3#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-forge-hearth-coal-v3/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-forge-hearth-coal-v3#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-guild-banner-pole/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-guild-banner-pole#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-guild-banner-pole/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-guild-banner-pole#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-guild-banner-pole/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-guild-banner-pole#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-guild-banner-pole-v2/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-guild-banner-pole-v2#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-guild-banner-pole-v2/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-guild-banner-pole-v2#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-guild-banner-pole-v2/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-guild-banner-pole-v2#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-guild-banner-pole-v3/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-guild-banner-pole-v3#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-guild-banner-pole-v3/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-guild-banner-pole-v3#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-guild-banner-pole-v3/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-guild-banner-pole-v3#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-harbor-beacon-post/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-beacon-post#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-harbor-beacon-post/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-beacon-post#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-harbor-beacon-post/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-beacon-post#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-harbor-beacon-post-v2/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-beacon-post-v2#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-harbor-beacon-post-v2/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-beacon-post-v2#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-harbor-beacon-post-v2/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-beacon-post-v2#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-harbor-beacon-post-v3/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-beacon-post-v3#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-harbor-beacon-post-v3/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-beacon-post-v3#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-harbor-beacon-post-v3/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-beacon-post-v3#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-harbor-crane-pulley/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-crane-pulley#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-harbor-crane-pulley/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-crane-pulley#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-harbor-crane-pulley/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-crane-pulley#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-harbor-mooring-buoy/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-mooring-buoy#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-harbor-mooring-buoy/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-mooring-buoy#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-harbor-mooring-buoy/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-mooring-buoy#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-harbor-mooring-buoy-v2/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-mooring-buoy-v2#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-harbor-mooring-buoy-v2/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-mooring-buoy-v2#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-harbor-mooring-buoy-v2/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-mooring-buoy-v2#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-harbor-mooring-buoy-v3/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-mooring-buoy-v3#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-harbor-mooring-buoy-v3/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-mooring-buoy-v3#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-harbor-mooring-buoy-v3/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-mooring-buoy-v3#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-harbor-skiff-bob/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-skiff-bob#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-harbor-skiff-bob/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-skiff-bob#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-harbor-skiff-bob/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-harbor-skiff-bob#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-horse-water-hitch/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-horse-water-hitch#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-horse-water-hitch/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-horse-water-hitch#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-horse-water-hitch/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-horse-water-hitch#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-laundry-breeze-line/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-laundry-breeze-line#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-laundry-breeze-line/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-laundry-breeze-line#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-laundry-breeze-line/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-laundry-breeze-line#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-laundry-breeze-line-v2/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-laundry-breeze-line-v2#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-laundry-breeze-line-v2/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-laundry-breeze-line-v2#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-laundry-breeze-line-v2/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-laundry-breeze-line-v2#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-laundry-breeze-line-v3/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-laundry-breeze-line-v3#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-laundry-breeze-line-v3/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-laundry-breeze-line-v3#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-laundry-breeze-line-v3/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-laundry-breeze-line-v3#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-mill-waterwheel/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-mill-waterwheel#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-mill-waterwheel/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-mill-waterwheel#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-mill-waterwheel/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-mill-waterwheel#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-petal-wind-drift/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-petal-wind-drift#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-petal-wind-drift/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-petal-wind-drift#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-petal-wind-drift/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-petal-wind-drift#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-pigeon-crumb-flock/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-pigeon-crumb-flock#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-pigeon-crumb-flock/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-pigeon-crumb-flock#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-pigeon-crumb-flock/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-pigeon-crumb-flock#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-planter-flowerbox/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-planter-flowerbox#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-planter-flowerbox/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-planter-flowerbox#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-planter-flowerbox/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-planter-flowerbox#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-planter-flowerbox-v2/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-planter-flowerbox-v2#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-planter-flowerbox-v2/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-planter-flowerbox-v2#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-planter-flowerbox-v2/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-planter-flowerbox-v2#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-planter-flowerbox-v3/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-planter-flowerbox-v3#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-planter-flowerbox-v3/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-planter-flowerbox-v3#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-planter-flowerbox-v3/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-planter-flowerbox-v3#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-plaza-lion-fountain/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-plaza-lion-fountain#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-plaza-lion-fountain/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-plaza-lion-fountain#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-plaza-lion-fountain/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-plaza-lion-fountain#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-potter-kiln-smoke/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-potter-kiln-smoke#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-potter-kiln-smoke/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-potter-kiln-smoke#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-potter-kiln-smoke/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-potter-kiln-smoke#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-sign-potion-alch/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-sign-potion-alch#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-sign-potion-alch/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-sign-potion-alch#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-sign-potion-alch/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-sign-potion-alch#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-sign-smithy-anvil/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-sign-smithy-anvil#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-sign-smithy-anvil/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-sign-smithy-anvil#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-sign-smithy-anvil/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-sign-smithy-anvil#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-sign-tavern-ale/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-sign-tavern-ale#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-sign-tavern-ale/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-sign-tavern-ale#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-sign-tavern-ale/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-sign-tavern-ale#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-stall-harbor-fish/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-stall-harbor-fish#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-stall-harbor-fish/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-stall-harbor-fish#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-stall-harbor-fish/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-stall-harbor-fish#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-stall-harbor-fish-v2/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-stall-harbor-fish-v2#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-stall-harbor-fish-v2/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-stall-harbor-fish-v2#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-stall-harbor-fish-v2/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-stall-harbor-fish-v2#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-stall-harbor-fish-v3/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-stall-harbor-fish-v3#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-stall-harbor-fish-v3/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-stall-harbor-fish-v3#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-stall-harbor-fish-v3/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-stall-harbor-fish-v3#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-stall-market-produce/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-stall-market-produce#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-stall-market-produce/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-stall-market-produce#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-stall-market-produce/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-stall-market-produce#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-stall-market-produce-v2/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-stall-market-produce-v2#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-stall-market-produce-v2/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-stall-market-produce-v2#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-stall-market-produce-v2/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-stall-market-produce-v2#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-stall-market-produce-v3/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-stall-market-produce-v3#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-stall-market-produce-v3/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-stall-market-produce-v3#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-stall-market-produce-v3/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-stall-market-produce-v3#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-street-musician-stand/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-street-musician-stand#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-street-musician-stand/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-street-musician-stand#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-street-musician-stand/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-street-musician-stand#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-town-wash-trough/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-town-wash-trough#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-town-wash-trough/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-town-wash-trough#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-town-wash-trough/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-town-wash-trough#f3"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-windmill-sail-post/f1.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-windmill-sail-post#f1"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-windmill-sail-post/f2.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-windmill-sail-post#f2"
+    },
+    {
+      "png": "tiledata/beodeul-town-life/animations/bd-life-windmill-sail-post/f3.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "label": "beodeul_city/town_life/bd-life-windmill-sail-post#f3"
+    }
+  ]
+}

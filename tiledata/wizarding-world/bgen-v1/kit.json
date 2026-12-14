@@ -1,6 +1,6 @@
 {
   "kitId": "wizarding-world-bgen-v1",
-  "title": "마법학교·마법상점가(wizarding_world) 조립형 중·대형(L·XL) 5동 시공 건축 키트 v1",
+  "title": "마법학교·마법상점가(wizarding_world) 조립형 중·대형(M·L·XL) 11동 시공 건축 키트 v1",
   "model": "gemini-4-carbon (thought_level: medium)",
   "license": "CC0",
   "palette": "../../../harness/building-gen/palettes/fable-city.json",
@@ -541,6 +541,213 @@
       "h": 2,
       "grounded": true,
       "file": "wz_terrace_potions_grand_stair_6w.png"
+    },
+    {
+      "id": "wz_roof_mint_l",
+      "name": "마법과자점 박하색 비늘지붕 좌측",
+      "role": "roof_left",
+      "w": 2,
+      "h": 2,
+      "projection": "hip_34",
+      "minSideEavePx": 20,
+      "file": "wz_roof_mint_l.png"
+    },
+    {
+      "id": "wz_roof_mint_r",
+      "name": "마법과자점 박하색 비늘지붕 우측",
+      "role": "roof_right",
+      "w": 2,
+      "h": 2,
+      "projection": "hip_34",
+      "minSideEavePx": 20,
+      "file": "wz_roof_mint_r.png"
+    },
+    {
+      "id": "wz_roof_mint_mA",
+      "name": "마법과자점 박하색 비늘지붕 중앙 A",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 2,
+      "file": "wz_roof_mint_mA.png"
+    },
+    {
+      "id": "wz_roof_mint_mB",
+      "name": "마법과자점 박하색 비늘지붕 중앙 B",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 2,
+      "file": "wz_roof_mint_mB.png"
+    },
+    {
+      "id": "wz_gable_mint_valley_4w",
+      "name": "마법과자점 박하지붕 박공 골(^) 4w",
+      "role": "gable_valley",
+      "w": 4,
+      "h": 2,
+      "file": "wz_gable_mint_valley_4w.png"
+    },
+    {
+      "id": "wz_gable_mint_front_4w",
+      "name": "마법과자점 페퍼민트 롤리팝 박공 4w",
+      "role": "gable_front",
+      "w": 4,
+      "h": 2,
+      "file": "wz_gable_mint_front_4w.png"
+    },
+    {
+      "id": "wz_portal_sweetshop_4w",
+      "name": "마법과자점 캔디 쇼윈도 출입문 4w",
+      "role": "portal",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "wz_portal_sweetshop_4w.png"
+    },
+    {
+      "id": "wz_tower_wandmaker_top_3w",
+      "name": "지팡이공방 황금지팡이 풍향계 반목조 첨탑 3w",
+      "role": "tower_top",
+      "w": 3,
+      "h": 3,
+      "projection": "pavilion_34",
+      "minSideEavePx": 10,
+      "file": "wz_tower_wandmaker_top_3w.png"
+    },
+    {
+      "id": "wz_tower_wandmaker_base_3w",
+      "name": "지팡이공방 석조 첨탑 기단 3w",
+      "role": "tower_base",
+      "w": 3,
+      "h": 2,
+      "grounded": true,
+      "file": "wz_tower_wandmaker_base_3w.png"
+    },
+    {
+      "id": "wz_portal_wandmaker_4w",
+      "name": "지팡이 장인 보우윈도 목공 상점문 4w",
+      "role": "portal",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "wz_portal_wandmaker_4w.png"
+    },
+    {
+      "id": "wz_portal_butterbeer_4w",
+      "name": "버터맥주 벽난로 주점 정문 4w",
+      "role": "portal",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "wz_portal_butterbeer_4w.png"
+    },
+    {
+      "id": "wz_canopy_butterbeer_3w",
+      "name": "버터맥주 오크통 야외 캐노피 별채 3w",
+      "role": "arcade_bay",
+      "w": 3,
+      "h": 3,
+      "grounded": true,
+      "file": "wz_canopy_butterbeer_3w.png"
+    },
+    {
+      "id": "wz_arcade_scroll_3w",
+      "name": "고서적·양피지 쇼윈도 기둥 아케이드 3w",
+      "role": "arcade_bay",
+      "w": 3,
+      "h": 2,
+      "grounded": true,
+      "file": "wz_arcade_scroll_3w.png"
+    },
+    {
+      "id": "wz_portal_grimoire_3w",
+      "name": "고서적 마법서점 중앙 참나무 정문 3w",
+      "role": "portal",
+      "w": 3,
+      "h": 2,
+      "grounded": true,
+      "file": "wz_portal_grimoire_3w.png"
+    },
+    {
+      "id": "wz_portal_apothecary_4w",
+      "name": "가마솥 마법약재 상점 정문 4w",
+      "role": "portal",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "wz_portal_apothecary_4w.png"
+    },
+    {
+      "id": "wz_canopy_cauldron_3w",
+      "name": "가마솥·약초 건조 야외 캐노피 별채 3w",
+      "role": "arcade_bay",
+      "w": 3,
+      "h": 3,
+      "grounded": true,
+      "file": "wz_canopy_cauldron_3w.png"
+    },
+    {
+      "id": "wz_roof_thatch_l",
+      "name": "숲지기 오두막 억새 초가지붕 좌측",
+      "role": "roof_left",
+      "w": 2,
+      "h": 2,
+      "projection": "hip_34",
+      "minSideEavePx": 20,
+      "file": "wz_roof_thatch_l.png"
+    },
+    {
+      "id": "wz_roof_thatch_r",
+      "name": "숲지기 오두막 억새 초가지붕 우측",
+      "role": "roof_right",
+      "w": 2,
+      "h": 2,
+      "projection": "hip_34",
+      "minSideEavePx": 20,
+      "file": "wz_roof_thatch_r.png"
+    },
+    {
+      "id": "wz_roof_thatch_mA",
+      "name": "숲지기 오두막 억새 초가지붕 중앙 A",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 2,
+      "file": "wz_roof_thatch_mA.png"
+    },
+    {
+      "id": "wz_roof_thatch_mB",
+      "name": "숲지기 오두막 억새 초가지붕 중앙 B",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 2,
+      "file": "wz_roof_thatch_mB.png"
+    },
+    {
+      "id": "wz_tower_pumpkin_hut_3w",
+      "name": "숲지기 석조 훈제실 초가 팔각탑 3w",
+      "role": "tower_top",
+      "w": 3,
+      "h": 3,
+      "projection": "pavilion_34",
+      "minSideEavePx": 10,
+      "file": "wz_tower_pumpkin_hut_3w.png"
+    },
+    {
+      "id": "wz_tower_pumpkin_base_3w",
+      "name": "숲지기 석조 호박밭 탑기단 3w",
+      "role": "tower_base",
+      "w": 3,
+      "h": 2,
+      "grounded": true,
+      "file": "wz_tower_pumpkin_base_3w.png"
+    },
+    {
+      "id": "wz_portal_pumpkin_lodge_4w",
+      "name": "숲지기 대왕호박 오두막 참나무문 4w",
+      "role": "portal",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "wz_portal_pumpkin_lodge_4w.png"
     }
   ],
   "compounds": [
@@ -1299,6 +1506,577 @@
           "part": "wz_buttress_gothic_4h",
           "x": 9,
           "y": 4
+        }
+      ]
+    },
+    {
+      "id": "wz-bgen-wandmaker-atelier-shop",
+      "name": "지팡이 장인 목공 상점",
+      "topology": "asymmetric_tower_l",
+      "tier": "medium",
+      "w": 9,
+      "h": 7,
+      "door": {
+        "dx": 2,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 2,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "지팡이 목공방",
+        "en": "WAND ATELIER",
+        "ja": "杖職人の工房店",
+        "zh": "魔杖匠人木工坊"
+      },
+      "description": "수천 개의 지팡이 상자가 쌓인 황금 지팡이 풍향계 반목조 다락 첨탑이 우측에 솟고 벨벳 보우윈도 쇼윈도가 달린 마법 지팡이 공방 상점.",
+      "tags": [
+        "wizarding",
+        "wandmaker",
+        "atelier",
+        "shop",
+        "village"
+      ],
+      "stamps": [
+        {
+          "part": "wz_chimney_crooked_brick",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "left": "wz_roof_tudor_l",
+          "mids": [
+            "wz_roof_tudor_mA",
+            "wz_roof_tudor_mB"
+          ],
+          "right": "wz_roof_tudor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "wz_wall_castle1f_l",
+          "mids": [
+            "wz_wall_castle1f_m"
+          ],
+          "right": "wz_wall_castle1f_m"
+        },
+        {
+          "part": "wz_portal_wandmaker_4w",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "wz_tower_wandmaker_base_3w",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "wz_tower_wandmaker_base_3w",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "wz_tower_wandmaker_top_3w",
+          "x": 6,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "wz-bgen-butterbeer-hearth-pub",
+      "name": "버터맥주 벽난로 주점 여관",
+      "topology": "canopy_annex",
+      "tier": "large",
+      "w": 10,
+      "h": 8,
+      "door": {
+        "dx": 2,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 2,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "버터맥주 주점",
+        "en": "BUTTERBEER PUB",
+        "ja": "バタービール酒場",
+        "zh": "黄油啤酒壁炉酒馆"
+      },
+      "description": "삐뚤빼뚤 적벽돌 굴뚝과 따스한 벽난로 불빛이 새어 나오는 튜더 반목조 본관 우측에 오크통 캐노피 별채가 붙은 마법 마을 버터맥주 여관 주점.",
+      "tags": [
+        "wizarding",
+        "butterbeer",
+        "pub",
+        "tavern",
+        "inn"
+      ],
+      "stamps": [
+        {
+          "part": "wz_chimney_crooked_brick",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "wz_roof_tudor_l",
+          "mids": [
+            "wz_roof_tudor_mA",
+            "wz_roof_tudor_mB"
+          ],
+          "right": "wz_roof_tudor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "wz_wall_tudor2f_l",
+          "mids": [
+            "wz_wall_tudor2f_mA",
+            "wz_wall_tudor2f_mB"
+          ],
+          "right": "wz_wall_tudor2f_mB"
+        },
+        {
+          "part": "wz_win_tudor_oriel_2w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "wz_win_tudor_oriel_2w",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "wz_wall_castle1f_l",
+          "mids": [
+            "wz_wall_castle1f_m"
+          ],
+          "right": "wz_wall_castle1f_m"
+        },
+        {
+          "part": "wz_portal_butterbeer_4w",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "wz_canopy_butterbeer_3w",
+          "x": 7,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "wz-bgen-sweetshop-mint-gable",
+      "name": "박하지붕 마법 과자점",
+      "topology": "cruciform_portico",
+      "tier": "medium",
+      "w": 8,
+      "h": 7,
+      "door": {
+        "dx": 3,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "박하 마법과자점",
+        "en": "SWEETSHOP",
+        "ja": "薄荷屋根の魔法菓子店",
+        "zh": "薄荷魔法糖果店"
+      },
+      "passableCells": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "description": "박하색 비늘지붕과 분홍 사탕 장식 본채 정면으로 페퍼민트 롤리팝 둥근창 박공과 알록달록 마법 사탕 병 쇼윈도 포티코가 돌출한 마법 과자점.",
+      "tags": [
+        "wizarding",
+        "sweetshop",
+        "candy",
+        "mint",
+        "shop"
+      ],
+      "stamps": [
+        {
+          "part": "wz_chimney_crooked_brick",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "wz_roof_mint_l",
+          "mids": [
+            "wz_roof_mint_mA",
+            "wz_roof_mint_mB"
+          ],
+          "right": "wz_roof_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "wz_wall_tudor2f_l",
+          "mids": [
+            "wz_wall_tudor2f_mA",
+            "wz_wall_tudor2f_mB"
+          ],
+          "right": "wz_wall_tudor2f_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "wz_wall_castle1f_l",
+          "mids": [
+            "wz_wall_castle1f_m"
+          ],
+          "right": "wz_wall_castle1f_r"
+        },
+        {
+          "macro": "gable_wing",
+          "x": 2,
+          "y": 1,
+          "valley": "wz_gable_mint_valley_4w",
+          "slopeRows": 0,
+          "front": "wz_gable_mint_front_4w"
+        },
+        {
+          "part": "wz_portal_sweetshop_4w",
+          "x": 2,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "wz-bgen-grimoire-scroll-bookshop",
+      "name": "고서적·양피지 마법 서점",
+      "topology": "arcade_hall",
+      "tier": "medium",
+      "w": 9,
+      "h": 7,
+      "door": {
+        "dx": 4,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "마도서·양피지서점",
+        "en": "GRIMOIRE SHOP",
+        "ja": "古魔導書・羊皮紙書店",
+        "zh": "古魔导书羊皮纸书店"
+      },
+      "description": "튜더 돌출창 2층 서고 아래 가죽 장정 마도서와 황금 양피지 두루마리가 진열된 3연 참나무 기둥 아케이드가 펼쳐진 마법 서점.",
+      "tags": [
+        "wizarding",
+        "bookshop",
+        "grimoire",
+        "scroll",
+        "arcade"
+      ],
+      "stamps": [
+        {
+          "part": "wz_chimney_crooked_brick",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "wz_roof_tudor_l",
+          "mids": [
+            "wz_roof_tudor_mA",
+            "wz_roof_tudor_mB"
+          ],
+          "right": "wz_roof_tudor_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 2,
+          "w": 4,
+          "left": "wz_roof_mint_l",
+          "mids": [],
+          "right": "wz_roof_mint_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "wz_wall_tudor2f_l",
+          "mids": [
+            "wz_wall_tudor2f_mA",
+            "wz_wall_tudor2f_mB"
+          ],
+          "right": "wz_wall_tudor2f_r"
+        },
+        {
+          "part": "wz_win_tudor_oriel_2w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "wz_win_tudor_oriel_2w",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "wz_arcade_scroll_3w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "wz_portal_grimoire_3w",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "wz_arcade_scroll_3w",
+          "x": 6,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "wz-bgen-potion-cauldron-apothecary",
+      "name": "가마솥 마법약재 상점",
+      "topology": "canopy_annex",
+      "tier": "medium",
+      "w": 8,
+      "h": 7,
+      "door": {
+        "dx": 1,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 1,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "가마솥 약재상",
+        "en": "CAULDRON SHOP",
+        "ja": "大釜・魔法薬材店",
+        "zh": "坩埚魔药材店"
+      },
+      "description": "에메랄드 약병이 빛나는 청슬레이트 석조 약방 우측으로 황동·무쇠 가마솥이 끓어오르는 야외 캐노피 작업장이 연결된 마법약재 상점.",
+      "tags": [
+        "wizarding",
+        "potion",
+        "cauldron",
+        "apothecary",
+        "shop"
+      ],
+      "stamps": [
+        {
+          "part": "wz_chimney_castle_stone",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "wz_roof_slate_l",
+          "mids": [
+            "wz_roof_slate_mB"
+          ],
+          "right": "wz_roof_slate_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "wz_wall_castle2f_l",
+          "mids": [
+            "wz_wall_castle2f_mA"
+          ],
+          "right": "wz_wall_castle2f_mB"
+        },
+        {
+          "part": "wz_win_potions_emerald_2w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "wz_wall_castle1f_l",
+          "mids": [
+            "wz_wall_castle1f_m"
+          ],
+          "right": "wz_wall_castle1f_m"
+        },
+        {
+          "part": "wz_portal_apothecary_4w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "wz_canopy_cauldron_3w",
+          "x": 5,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "wz-bgen-gamekeeper-pumpkin-lodge",
+      "name": "숲지기 석조 호박 오두막",
+      "topology": "asymmetric_tower_l",
+      "tier": "medium",
+      "w": 9,
+      "h": 7,
+      "door": {
+        "dx": 5,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "숲지기 호박오두막",
+        "en": "PUMPKIN LODGE",
+        "ja": "森番の南瓜石小屋",
+        "zh": "守林人南瓜石屋"
+      },
+      "description": "이끼 낀 화강암 훈제실 초가 팔각탑이 좌측에 자리하고 대왕 마법 호박들이 현관 앞을 지키는 금지된 숲 어귀의 숲지기 오두막.",
+      "tags": [
+        "wizarding",
+        "gamekeeper",
+        "pumpkin",
+        "lodge",
+        "cottage"
+      ],
+      "stamps": [
+        {
+          "part": "wz_chimney_castle_stone",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 2,
+          "w": 7,
+          "left": "wz_roof_thatch_l",
+          "mids": [
+            "wz_roof_thatch_mA",
+            "wz_roof_thatch_mB"
+          ],
+          "right": "wz_roof_thatch_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 7,
+          "left": "wz_wall_castle2f_mA",
+          "mids": [
+            "wz_wall_castle2f_mA",
+            "wz_wall_castle2f_mB"
+          ],
+          "right": "wz_wall_castle2f_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 7,
+          "left": "wz_wall_castle1f_m",
+          "mids": [
+            "wz_wall_castle1f_m"
+          ],
+          "right": "wz_wall_castle1f_r"
+        },
+        {
+          "part": "wz_portal_pumpkin_lodge_4w",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "wz_tower_pumpkin_base_3w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "wz_tower_pumpkin_base_3w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "wz_tower_pumpkin_hut_3w",
+          "x": 0,
+          "y": 0
         }
       ]
     }

@@ -1,9 +1,9 @@
 {
   "schema": "oprn-store-pack/1",
   "world": "desert_east",
-  "totalPacks": 4,
-  "totalSprites": 340,
-  "totalTiles": 2564,
+  "totalPacks": 5,
+  "totalSprites": 388,
+  "totalTiles": 2986,
   "packs": [
     {
       "category": "de01_grand_bazaar_caravanserai",
@@ -52,6 +52,18 @@
         256
       ],
       "distDir": "tiledata/world-objects/desert_east/de04_oasis_nomad_dunes/dist-pack"
+    },
+    {
+      "category": "de05_oasis_palm_wadi_forest_ecosystem",
+      "packId": "world-obj-desert-east-de05",
+      "nameKo": "사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계",
+      "sprites": 48,
+      "tiles": 422,
+      "sheetSize": [
+        384,
+        288
+      ],
+      "distDir": "tiledata/world-objects/desert_east/de05_oasis_palm_wadi_forest_ecosystem/dist-pack"
     }
   ]
 }

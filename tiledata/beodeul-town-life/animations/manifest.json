@@ -1,0 +1,1622 @@
+{
+  "schema": "oprn-beodeul-town-life-animations/1",
+  "animatedKits": 50,
+  "changingCells": 158,
+  "tailTilesNeeded": 474,
+  "countsByArchetype": {
+    "fire": 10,
+    "breeze_cloth": 3,
+    "lantern_glow": 3,
+    "water_bob": 4,
+    "banner_wave": 3,
+    "micro_life": 5,
+    "awning_breeze": 3,
+    "awning_ice": 3,
+    "smoke": 3,
+    "wheel_water": 1,
+    "water": 4,
+    "sign_sway": 3,
+    "glow": 2,
+    "breeze": 5,
+    "vane_spin": 1,
+    "hook_sway": 1,
+    "bell_glint": 1
+  },
+  "entries": {
+    "bd-life-forge-hearth-coal": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 5.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-forge-hearth-coal/f1.png",
+        "animations/bd-life-forge-hearth-coal/f2.png",
+        "animations/bd-life-forge-hearth-coal/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 5.0,
+        "1,0": 5.0,
+        "0,1": 5.0,
+        "1,1": 5.0
+      }
+    },
+    "bd-life-forge-hearth-coal-v2": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 5.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-forge-hearth-coal-v2/f1.png",
+        "animations/bd-life-forge-hearth-coal-v2/f2.png",
+        "animations/bd-life-forge-hearth-coal-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 5.0,
+        "1,0": 5.0,
+        "0,1": 5.0,
+        "1,1": 5.0
+      }
+    },
+    "bd-life-forge-hearth-coal-v3": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 5.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-forge-hearth-coal-v3/f1.png",
+        "animations/bd-life-forge-hearth-coal-v3/f2.png",
+        "animations/bd-life-forge-hearth-coal-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 5.0,
+        "1,0": 5.0,
+        "1,1": 5.0
+      }
+    },
+    "bd-life-laundry-breeze-line": {
+      "modes": [
+        "breeze_cloth"
+      ],
+      "fps": 3.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-laundry-breeze-line/f1.png",
+        "animations/bd-life-laundry-breeze-line/f2.png",
+        "animations/bd-life-laundry-breeze-line/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.0,
+        "1,0": 3.0,
+        "2,0": 3.0,
+        "0,1": 3.0,
+        "1,1": 3.0,
+        "2,1": 3.0
+      }
+    },
+    "bd-life-laundry-breeze-line-v2": {
+      "modes": [
+        "breeze_cloth"
+      ],
+      "fps": 3.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-laundry-breeze-line-v2/f1.png",
+        "animations/bd-life-laundry-breeze-line-v2/f2.png",
+        "animations/bd-life-laundry-breeze-line-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.0,
+        "1,0": 3.0,
+        "2,0": 3.0,
+        "0,1": 3.0,
+        "1,1": 3.0,
+        "2,1": 3.0
+      }
+    },
+    "bd-life-laundry-breeze-line-v3": {
+      "modes": [
+        "breeze_cloth"
+      ],
+      "fps": 3.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-laundry-breeze-line-v3/f1.png",
+        "animations/bd-life-laundry-breeze-line-v3/f2.png",
+        "animations/bd-life-laundry-breeze-line-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.0,
+        "1,0": 3.0,
+        "2,0": 3.0,
+        "0,1": 3.0,
+        "1,1": 3.0,
+        "2,1": 3.0
+      }
+    },
+    "bd-life-brazier-iron-fire": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 5.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-brazier-iron-fire/f1.png",
+        "animations/bd-life-brazier-iron-fire/f2.png",
+        "animations/bd-life-brazier-iron-fire/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 5.0
+      }
+    },
+    "bd-life-brazier-iron-fire-v2": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 5.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-brazier-iron-fire-v2/f1.png",
+        "animations/bd-life-brazier-iron-fire-v2/f2.png",
+        "animations/bd-life-brazier-iron-fire-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 5.0
+      }
+    },
+    "bd-life-brazier-iron-fire-v3": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 5.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-brazier-iron-fire-v3/f1.png",
+        "animations/bd-life-brazier-iron-fire-v3/f2.png",
+        "animations/bd-life-brazier-iron-fire-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 5.0
+      }
+    },
+    "bd-life-harbor-beacon-post": {
+      "modes": [
+        "lantern_glow"
+      ],
+      "fps": 3.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-harbor-beacon-post/f1.png",
+        "animations/bd-life-harbor-beacon-post/f2.png",
+        "animations/bd-life-harbor-beacon-post/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.0,
+        "0,1": 3.0
+      }
+    },
+    "bd-life-harbor-beacon-post-v2": {
+      "modes": [
+        "lantern_glow"
+      ],
+      "fps": 3.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-harbor-beacon-post-v2/f1.png",
+        "animations/bd-life-harbor-beacon-post-v2/f2.png",
+        "animations/bd-life-harbor-beacon-post-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.0
+      }
+    },
+    "bd-life-harbor-beacon-post-v3": {
+      "modes": [
+        "lantern_glow"
+      ],
+      "fps": 3.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-harbor-beacon-post-v3/f1.png",
+        "animations/bd-life-harbor-beacon-post-v3/f2.png",
+        "animations/bd-life-harbor-beacon-post-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.0,
+        "0,1": 3.0
+      }
+    },
+    "bd-life-harbor-mooring-buoy": {
+      "modes": [
+        "water_bob"
+      ],
+      "fps": 3.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-harbor-mooring-buoy/f1.png",
+        "animations/bd-life-harbor-mooring-buoy/f2.png",
+        "animations/bd-life-harbor-mooring-buoy/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.0,
+        "1,0": 3.0,
+        "0,1": 3.0,
+        "1,1": 3.0
+      }
+    },
+    "bd-life-harbor-mooring-buoy-v2": {
+      "modes": [
+        "water_bob"
+      ],
+      "fps": 3.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-harbor-mooring-buoy-v2/f1.png",
+        "animations/bd-life-harbor-mooring-buoy-v2/f2.png",
+        "animations/bd-life-harbor-mooring-buoy-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.0,
+        "1,0": 3.0,
+        "0,1": 3.0,
+        "1,1": 3.0
+      }
+    },
+    "bd-life-harbor-mooring-buoy-v3": {
+      "modes": [
+        "water_bob"
+      ],
+      "fps": 3.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-harbor-mooring-buoy-v3/f1.png",
+        "animations/bd-life-harbor-mooring-buoy-v3/f2.png",
+        "animations/bd-life-harbor-mooring-buoy-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.0,
+        "1,0": 3.0,
+        "0,1": 3.0,
+        "1,1": 3.0
+      }
+    },
+    "bd-life-guild-banner-pole": {
+      "modes": [
+        "banner_wave"
+      ],
+      "fps": 4.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-guild-banner-pole/f1.png",
+        "animations/bd-life-guild-banner-pole/f2.png",
+        "animations/bd-life-guild-banner-pole/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 4.0,
+        "0,1": 4.0
+      }
+    },
+    "bd-life-guild-banner-pole-v2": {
+      "modes": [
+        "banner_wave"
+      ],
+      "fps": 4.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-guild-banner-pole-v2/f1.png",
+        "animations/bd-life-guild-banner-pole-v2/f2.png",
+        "animations/bd-life-guild-banner-pole-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 4.0,
+        "0,1": 4.0
+      }
+    },
+    "bd-life-guild-banner-pole-v3": {
+      "modes": [
+        "banner_wave"
+      ],
+      "fps": 4.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-guild-banner-pole-v3/f1.png",
+        "animations/bd-life-guild-banner-pole-v3/f2.png",
+        "animations/bd-life-guild-banner-pole-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 4.0,
+        "0,1": 4.0
+      }
+    },
+    "bd-life-planter-flowerbox": {
+      "modes": [
+        "micro_life"
+      ],
+      "fps": 2.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-planter-flowerbox/f1.png",
+        "animations/bd-life-planter-flowerbox/f2.png",
+        "animations/bd-life-planter-flowerbox/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.0,
+        "1,0": 2.0
+      }
+    },
+    "bd-life-planter-flowerbox-v2": {
+      "modes": [
+        "micro_life"
+      ],
+      "fps": 2.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-planter-flowerbox-v2/f1.png",
+        "animations/bd-life-planter-flowerbox-v2/f2.png",
+        "animations/bd-life-planter-flowerbox-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.0,
+        "1,0": 2.0
+      }
+    },
+    "bd-life-planter-flowerbox-v3": {
+      "modes": [
+        "micro_life"
+      ],
+      "fps": 2.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-planter-flowerbox-v3/f1.png",
+        "animations/bd-life-planter-flowerbox-v3/f2.png",
+        "animations/bd-life-planter-flowerbox-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.0,
+        "1,0": 2.0
+      }
+    },
+    "bd-life-stall-market-produce": {
+      "modes": [
+        "awning_breeze"
+      ],
+      "fps": 3.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-stall-market-produce/f1.png",
+        "animations/bd-life-stall-market-produce/f2.png",
+        "animations/bd-life-stall-market-produce/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.0,
+        "1,0": 3.0,
+        "2,0": 3.0
+      }
+    },
+    "bd-life-stall-market-produce-v2": {
+      "modes": [
+        "awning_breeze"
+      ],
+      "fps": 3.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-stall-market-produce-v2/f1.png",
+        "animations/bd-life-stall-market-produce-v2/f2.png",
+        "animations/bd-life-stall-market-produce-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.0,
+        "1,0": 3.0,
+        "2,0": 3.0
+      }
+    },
+    "bd-life-stall-market-produce-v3": {
+      "modes": [
+        "awning_breeze"
+      ],
+      "fps": 3.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-stall-market-produce-v3/f1.png",
+        "animations/bd-life-stall-market-produce-v3/f2.png",
+        "animations/bd-life-stall-market-produce-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.0,
+        "1,0": 3.0,
+        "2,0": 3.0
+      }
+    },
+    "bd-life-stall-harbor-fish": {
+      "modes": [
+        "awning_ice"
+      ],
+      "fps": 3.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-stall-harbor-fish/f1.png",
+        "animations/bd-life-stall-harbor-fish/f2.png",
+        "animations/bd-life-stall-harbor-fish/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.0,
+        "1,0": 3.0,
+        "2,0": 3.0
+      }
+    },
+    "bd-life-stall-harbor-fish-v2": {
+      "modes": [
+        "awning_ice"
+      ],
+      "fps": 3.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-stall-harbor-fish-v2/f1.png",
+        "animations/bd-life-stall-harbor-fish-v2/f2.png",
+        "animations/bd-life-stall-harbor-fish-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.0,
+        "1,0": 3.0,
+        "2,0": 3.0
+      }
+    },
+    "bd-life-stall-harbor-fish-v3": {
+      "modes": [
+        "awning_ice"
+      ],
+      "fps": 3.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-stall-harbor-fish-v3/f1.png",
+        "animations/bd-life-stall-harbor-fish-v3/f2.png",
+        "animations/bd-life-stall-harbor-fish-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.0,
+        "1,0": 3.0,
+        "2,0": 3.0
+      }
+    },
+    "bd-life-bakery-brick-oven": {
+      "modes": [
+        "fire",
+        "smoke"
+      ],
+      "fps": 4.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-bakery-brick-oven/f1.png",
+        "animations/bd-life-bakery-brick-oven/f2.png",
+        "animations/bd-life-bakery-brick-oven/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 4.0,
+        "0,1": 4.0,
+        "1,1": 4.0
+      }
+    },
+    "bd-life-mill-waterwheel": {
+      "modes": [
+        "wheel_water"
+      ],
+      "fps": 4.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-mill-waterwheel/f1.png",
+        "animations/bd-life-mill-waterwheel/f2.png",
+        "animations/bd-life-mill-waterwheel/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 4.0,
+        "1,0": 4.0,
+        "2,0": 4.0,
+        "0,1": 4.0,
+        "1,1": 4.0,
+        "2,1": 4.0,
+        "0,2": 4.0,
+        "1,2": 4.0,
+        "2,2": 4.0
+      }
+    },
+    "bd-life-harbor-skiff-bob": {
+      "modes": [
+        "water_bob"
+      ],
+      "fps": 3.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-harbor-skiff-bob/f1.png",
+        "animations/bd-life-harbor-skiff-bob/f2.png",
+        "animations/bd-life-harbor-skiff-bob/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.0,
+        "1,0": 3.0,
+        "2,0": 3.0,
+        "0,1": 3.0,
+        "1,1": 3.0,
+        "2,1": 3.0
+      }
+    },
+    "bd-life-plaza-lion-fountain": {
+      "modes": [
+        "water"
+      ],
+      "fps": 4.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-plaza-lion-fountain/f1.png",
+        "animations/bd-life-plaza-lion-fountain/f2.png",
+        "animations/bd-life-plaza-lion-fountain/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "1,0": 4.0,
+        "2,0": 4.0,
+        "0,1": 4.0,
+        "1,1": 4.0,
+        "2,1": 4.0,
+        "1,2": 4.0
+      }
+    },
+    "bd-life-town-wash-trough": {
+      "modes": [
+        "water"
+      ],
+      "fps": 3.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-town-wash-trough/f1.png",
+        "animations/bd-life-town-wash-trough/f2.png",
+        "animations/bd-life-town-wash-trough/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.0,
+        "0,1": 3.0,
+        "1,1": 3.0
+      }
+    },
+    "bd-life-sign-tavern-ale": {
+      "modes": [
+        "sign_sway"
+      ],
+      "fps": 3.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-sign-tavern-ale/f1.png",
+        "animations/bd-life-sign-tavern-ale/f2.png",
+        "animations/bd-life-sign-tavern-ale/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.0,
+        "0,1": 3.0
+      }
+    },
+    "bd-life-sign-potion-alch": {
+      "modes": [
+        "sign_sway",
+        "glow"
+      ],
+      "fps": 3.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-sign-potion-alch/f1.png",
+        "animations/bd-life-sign-potion-alch/f2.png",
+        "animations/bd-life-sign-potion-alch/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.0,
+        "0,1": 3.0
+      }
+    },
+    "bd-life-sign-smithy-anvil": {
+      "modes": [
+        "sign_sway"
+      ],
+      "fps": 3.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-sign-smithy-anvil/f1.png",
+        "animations/bd-life-sign-smithy-anvil/f2.png",
+        "animations/bd-life-sign-smithy-anvil/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.0,
+        "0,1": 3.0
+      }
+    },
+    "bd-life-apothecary-herb-rack": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-apothecary-herb-rack/f1.png",
+        "animations/bd-life-apothecary-herb-rack/f2.png",
+        "animations/bd-life-apothecary-herb-rack/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.0,
+        "1,0": 2.0,
+        "0,1": 2.0,
+        "1,1": 2.0
+      }
+    },
+    "bd-life-fisherman-net-rack": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-fisherman-net-rack/f1.png",
+        "animations/bd-life-fisherman-net-rack/f2.png",
+        "animations/bd-life-fisherman-net-rack/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,1": 2.0,
+        "1,1": 2.0,
+        "2,1": 2.0
+      }
+    },
+    "bd-life-potter-kiln-smoke": {
+      "modes": [
+        "fire",
+        "smoke"
+      ],
+      "fps": 4.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-potter-kiln-smoke/f1.png",
+        "animations/bd-life-potter-kiln-smoke/f2.png",
+        "animations/bd-life-potter-kiln-smoke/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 4.0,
+        "0,1": 4.0
+      }
+    },
+    "bd-life-apiary-bee-skep": {
+      "modes": [
+        "micro_life"
+      ],
+      "fps": 4.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-apiary-bee-skep/f1.png",
+        "animations/bd-life-apiary-bee-skep/f2.png",
+        "animations/bd-life-apiary-bee-skep/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 4.0,
+        "1,0": 4.0
+      }
+    },
+    "bd-life-pigeon-crumb-flock": {
+      "modes": [
+        "micro_life"
+      ],
+      "fps": 3.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-pigeon-crumb-flock/f1.png",
+        "animations/bd-life-pigeon-crumb-flock/f2.png",
+        "animations/bd-life-pigeon-crumb-flock/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.0,
+        "1,0": 3.0,
+        "0,1": 3.0,
+        "1,1": 3.0
+      }
+    },
+    "bd-life-cobble-rain-puddle": {
+      "modes": [
+        "water"
+      ],
+      "fps": 2.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-cobble-rain-puddle/f1.png",
+        "animations/bd-life-cobble-rain-puddle/f2.png",
+        "animations/bd-life-cobble-rain-puddle/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.0,
+        "1,0": 2.0,
+        "0,1": 2.0,
+        "1,1": 2.0
+      }
+    },
+    "bd-life-petal-wind-drift": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-petal-wind-drift/f1.png",
+        "animations/bd-life-petal-wind-drift/f2.png",
+        "animations/bd-life-petal-wind-drift/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.0,
+        "1,0": 2.0,
+        "0,1": 2.0
+      }
+    },
+    "bd-life-campfire-traveler-pot": {
+      "modes": [
+        "fire",
+        "smoke"
+      ],
+      "fps": 5.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-campfire-traveler-pot/f1.png",
+        "animations/bd-life-campfire-traveler-pot/f2.png",
+        "animations/bd-life-campfire-traveler-pot/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 5.0,
+        "1,0": 5.0,
+        "0,1": 5.0,
+        "1,1": 5.0
+      }
+    },
+    "bd-life-windmill-sail-post": {
+      "modes": [
+        "vane_spin"
+      ],
+      "fps": 4.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-windmill-sail-post/f1.png",
+        "animations/bd-life-windmill-sail-post/f2.png",
+        "animations/bd-life-windmill-sail-post/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 4.0,
+        "1,0": 4.0,
+        "0,1": 4.0,
+        "1,1": 4.0
+      }
+    },
+    "bd-life-harbor-crane-pulley": {
+      "modes": [
+        "hook_sway"
+      ],
+      "fps": 2.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-harbor-crane-pulley/f1.png",
+        "animations/bd-life-harbor-crane-pulley/f2.png",
+        "animations/bd-life-harbor-crane-pulley/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "1,1": 2.0
+      }
+    },
+    "bd-life-bell-chapel-frame": {
+      "modes": [
+        "bell_glint"
+      ],
+      "fps": 2.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-bell-chapel-frame/f1.png",
+        "animations/bd-life-bell-chapel-frame/f2.png",
+        "animations/bd-life-bell-chapel-frame/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.0,
+        "1,0": 2.0,
+        "0,1": 2.0,
+        "1,1": 2.0,
+        "1,2": 2.0
+      }
+    },
+    "bd-life-alchemist-alembic-table": {
+      "modes": [
+        "glow",
+        "fire"
+      ],
+      "fps": 4.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-alchemist-alembic-table/f1.png",
+        "animations/bd-life-alchemist-alembic-table/f2.png",
+        "animations/bd-life-alchemist-alembic-table/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 4.0,
+        "1,0": 4.0
+      }
+    },
+    "bd-life-horse-water-hitch": {
+      "modes": [
+        "water"
+      ],
+      "fps": 3.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-horse-water-hitch/f1.png",
+        "animations/bd-life-horse-water-hitch/f2.png",
+        "animations/bd-life-horse-water-hitch/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,1": 3.0,
+        "1,1": 3.0,
+        "2,1": 3.0
+      }
+    },
+    "bd-life-street-musician-stand": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-street-musician-stand/f1.png",
+        "animations/bd-life-street-musician-stand/f2.png",
+        "animations/bd-life-street-musician-stand/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cellFps": {
+        "1,0": 3.0,
+        "0,1": 3.0
+      }
+    },
+    "bd-life-cart-flower-vendor": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/bd-life-cart-flower-vendor/f1.png",
+        "animations/bd-life-cart-flower-vendor/f2.png",
+        "animations/bd-life-cart-flower-vendor/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.0,
+        "1,0": 2.0,
+        "2,0": 2.0
+      }
+    }
+  }
+}

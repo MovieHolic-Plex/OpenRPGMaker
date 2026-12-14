@@ -1,0 +1,2722 @@
+{
+  "packId": "world-obj-hunter-gate-hg05",
+  "title": "헌터 게이트 HG05 — 마나 균열 수림·결정 거목·발광 포자·던전 생태계 (72종)",
+  "summary": "Carbon Medium 1-pass 3/4 헌터 게이트 RPG objects (마나 균열 수림·결정 거목·발광 포자·던전 생태계, 72 sprites)",
+  "description": "헌터 게이트 HG05 (마나 균열 수림·결정 거목·발광 포자·던전 생태계), 72 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "hunter_gate",
+    "헌터 게이트",
+    "hg05",
+    "3/4",
+    "object-gen-v2",
+    "마나",
+    "균열",
+    "수림",
+    "결정",
+    "거목",
+    "발광",
+    "포자"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "hg-w05-tree-rift-oak",
+      "name": "마나 균열 결정 참나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "마나 균열 결정 참나무 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Sculpted 3/4 teal-emerald canopy oak with glowing cyan mana-vein bark fissures, jutting blue crystal shards, and base spore caps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "마나 균열 결정 참나무"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-tree-prism-pine",
+      "name": "프리즘 마정석 침엽수",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "프리즘 마정석 침엽수 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Layered 3/4 tiered dark-teal pine needles dusted with glowing cyan crystal frost tips on dark cool-slate bark.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "프리즘 마정석 침엽수"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-tree-mana-birch",
+      "name": "은빛 각성 자작나무",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "은빛 각성 자작나무 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Twin pale silver-barked 3/4 birch trunks with dark navy bark eyes, seafoam-mint leaf clusters, and glowing blue root runes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "은빛 각성 자작나무"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-tree-azure-willow",
+      "name": "청마력 수양버들",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "청마력 수양버들 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Drooping 3/4 seafoam-and-cyan willow boughs cascading around a gnarled dark-violet rift trunk with glowing root tips.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "청마력 수양버들"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-tree-redgate-snag",
+      "name": "레드게이트 검붉은 고사목",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "레드게이트 검붉은 고사목 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Charred 3/4 twisted dungeon snag with thick 3px jagged branches and glowing crimson red-gate crystal cores bursting from bark.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "레드게이트 검붉은 고사목"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-tree-void-cedar",
+      "name": "심연 포털 삼나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "심연 포털 삼나무 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Tall 3/4 cool-indigo and deep-teal cedar crown over thick furrowed darkwood trunk wrapped by a faint glowing navy mana ring.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "심연 포털 삼나무"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-tree-crystal-maple",
+      "name": "마력 단풍 수목",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "마력 단풍 수목 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Broad 3/4 multi-lobed crimson-and-coral maple crown with cool slate trunk and small cyan mana crystals at root flare.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "마력 단풍 수목"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-tree-spore-palm",
+      "name": "차원 포자 우산수",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "차원 포자 우산수 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Alien dungeon 3/4 canopy tree with broad layered teal frond-caps, glowing cyan gill undersides, and ribbed dark trunk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "차원 포자 우산수"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-tree-frost-fir",
+      "name": "빙결 게이트 은침엽수",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "빙결 게이트 은침엽수 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Compact 3/4 ice-gate fir with coolwhite snow-crystal crown caps over blue-teal pine boughs and frost-crusted base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "빙결 게이트 은침엽수"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-tree-thorn-acacia",
+      "name": "마창 가시 아카시아",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "마창 가시 아카시아 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Wide flat-topped 3/4 dungeon acacia canopy with chunky 3px thorn limbs and turquoise mana-moss clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "마창 가시 아카시아"
+      ],
+      "block": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-tree-bloom-cherry",
+      "name": "창백 마력 벚나무",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "창백 마력 벚나무 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Sculpted 3/4 pale-pink and cool-lavender blossom clusters over dark kuro bark with fallen petal tufts around roots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "창백 마력 벚나무"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-tree-pillar-banyan",
+      "name": "마나 기둥 뿌리수",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "마나 기둥 뿌리수 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — 3/4 canopy tree elevated on three chunky 3-4px aerial root columns cradling a glowing cyan mana core stone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "마나 기둥 뿌리수"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-tree-sapling-duo",
+      "name": "마나 어린나무 쌍주",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마나 어린나무 쌍주 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Pair of young 3/4 teal-leaf saplings sprouting beside a small blue mana shard pebble.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "마나 어린나무 쌍주"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-tree-lean-pine",
+      "name": "균열 바람 기운 소나무",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "균열 바람 기운 소나무 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Wind-swept 3/4 leaning dungeon pine with sculpted asymmetric teal needle pads and exposed root grip on grey slate.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "균열 바람 기운 소나무"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-grove-mana-triad",
+      "name": "마나 수림 3주 군상",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "마나 수림 3주 군상 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Overlapping 3/4 three-tree mana oak and prism pine copse with deep occlusion crevices, cyan crystal base, and mossy floor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "마나 수림 3주 군상"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-grove-rift-windbreak",
+      "name": "차원 균열 방풍 수림대",
+      "w": 6,
+      "h": 4,
+      "type": "prop",
+      "description": "차원 균열 방풍 수림대 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Dense 3/4 horizontal stand of four staggered teal-and-emerald dungeon trees with protruding cyan mana shards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "차원 균열 방풍 수림대"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-arch-crystal-canopy",
+      "name": "마정석 생목 아치 터널",
+      "w": 6,
+      "h": 5,
+      "type": "prop",
+      "description": "마정석 생목 아치 터널 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Two massive 3/4 mana-veined trees arching together overhead to form a walkable glowing crystal-framed woodland portal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "마정석 생목 아치 터널"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-grove-spore-thicket",
+      "name": "발광 포자 밀림 군락",
+      "w": 6,
+      "h": 5,
+      "type": "prop",
+      "description": "발광 포자 밀림 군락 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Multi-layered 3/4 dense dungeon grove mixing tall teal canopy crowns, giant sapphire mushroom caps, and glowing ferns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "발광 포자 밀림 군락"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-grove-redgate-copse",
+      "name": "레드게이트 침식 수풀 군상",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "레드게이트 침식 수풀 군상 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — 3/4 cluster of charred darkwood trunks, crimson-tipped foliage lobes, and jagged red mana crystals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "레드게이트 침식 수풀 군상"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-grove-birch-glade",
+      "name": "은빛 자작 마력 숲군상",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "은빛 자작 마력 숲군상 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Four slender 3/4 silver-white trunks with layered mint-teal leaf canopies and a mossy stone slab at base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "은빛 자작 마력 숲군상"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-elder-hollow-gate",
+      "name": "게이트 품은 천년 공동 거목",
+      "w": 5,
+      "h": 5,
+      "type": "prop",
+      "description": "게이트 품은 천년 공동 거목 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Colossal 3/4 ancient hollow mana tree with a dark glowing blue dimensional rift opening inside its parted root arch.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "게이트 품은 천년 공동 거목"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-grove-nursery-copse",
+      "name": "마나 유목 군집 수풀",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "마나 유목 군집 수풀 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Tight 3/4 cluster of five varied young teal trees and bushes ringing a mossy mana stone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "마나 유목 군집 수풀"
+      ],
+      "block": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-log-crystal-bridge",
+      "name": "마정석 통나무 다리",
+      "w": 5,
+      "h": 2,
+      "type": "prop",
+      "description": "마정석 통나무 다리 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Fallen massive 3/4 hollow trunk bridge encrusted with cyan mana crystals and flat mossy top bark plane.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "마정석 통나무 다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-log-uprooted-giant",
+      "name": "폭주 뿌리패 도복 거목",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "폭주 뿌리패 도복 거목 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Toppled 3/4 dungeon tree trunk with flared earth-and-crystal rootball disk and mossy bark.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "폭주 뿌리패 도복 거목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-log-nurse-moss",
+      "name": "발광 이끼 숙주 통나무",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "발광 이끼 숙주 통나무 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Decaying 3/4 horizontal log with visible circular end-grain, teal moss blanket, and glowing blue shelf fungi.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "발광 이끼 숙주 통나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-stump-mana-core",
+      "name": "마나핵 그루터기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마나핵 그루터기 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Chunky 3/4 ancient tree stump whose top ring plane holds a fractured glowing cyan mana crystal core.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "마나핵 그루터기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-log-split-prism",
+      "name": "쪼개진 결정 고목 토막",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "쪼개진 결정 고목 토막 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Split 3/4 fallen darkwood trunk revealing crystalline cyan heartwood inside its top cleft.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "쪼개진 결정 고목 토막"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-stump-mossy-pair",
+      "name": "던전 이끼 쌍그루터기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "던전 이끼 쌍그루터기 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Two weathered 3/4 bark stumps of differing heights with pale wood rings and teal moss caps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "던전 이끼 쌍그루터기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-stump-sapwood-sm",
+      "name": "청빛 수액 작은 그루터기",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "청빛 수액 작은 그루터기 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Compact 3/4 cut stump with bright wood top ellipse and a droplet of cyan mana sap.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "청빛 수액 작은 그루터기"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-fern-glow-thicket",
+      "name": "발광 대왕 양치류 덤불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "발광 대왕 양치류 덤불 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Rosette of chunky 3/4 3px arching teal fern fronds with bright seafoam-cyan tips and deep navy core shadow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "발광 대왕 양치류 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-bramble-crystal-thorn",
+      "name": "마정 가시덩굴 수풀",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마정 가시덩굴 수풀 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Dense 3/4 thorny dark-teal bramble hedge studded with sharp pale-cyan crystal barbs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "마정 가시덩굴 수풀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-bush-mana-berry",
+      "name": "푸른 마력열매 관목",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "푸른 마력열매 관목 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Sculpted 3/4 multi-lobeemerald shrub bearing clusters of 2x2 glowing sapphire mana berries.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "푸른 마력열매 관목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-reeds-azure-clump",
+      "name": "청마나 물가 갈대포기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "청마나 물가 갈대포기 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Chunky 2-3px vertical teal reed blades and glowing pale-blue cattail plumes anchored in mossy pebbles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "청마나 물가 갈대포기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-bush-redgate-vine",
+      "name": "붉은 균열 덩굴 덤불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 균열 덩굴 덤불 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Twisted 3/4 dark vine shrub with coral-red leaf clusters and dark slate base stones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "붉은 균열 덩굴 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-flora-moss-carpet",
+      "name": "차원 이끼 바닥 군락",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "차원 이끼 바닥 군락 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Walkable 3/4 low velvet teal moss and tiny pale-blue mana clover patch.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "차원 이끼 바닥 군락"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w05-flora-lotus-stalk",
+      "name": "마나 연꽃 수초 포기",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "마나 연꽃 수초 포기 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Broad 3/4 teal leaves supporting a glowing cyan-white dungeon lotus bud.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "마나 연꽃 수초 포기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-flora-silver-herb",
+      "name": "은빛 각성 약초 수풀",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "은빛 각성 약초 수풀 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Low 3/4 cluster of broad coolwhite-and-mint medicinal leaves on dark loam.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "은빛 각성 약초 수풀"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-sprout-mana-bud",
+      "name": "마력 새싹 포기",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "마력 새싹 포기 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Walkable 3/4 chunky twin-leaf cyan-green forest sprout on dark moss.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "마력 새싹 포기"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w05-fungi-fairy-ring",
+      "name": "발광 버섯 요정고리",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "발광 버섯 요정고리 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Walkable 3/4 elliptical ring of chunky cyan-and-blue glowing mushroom caps around mossy turf.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "발광 버섯 요정고리"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w05-fungi-sapphire-cluster",
+      "name": "사파이어 대왕버섯 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "사파이어 대왕버섯 군락 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Three tiered 3/4 thick-stemmed dungeon mushrooms with broad domed blue-cyan caps and pale spots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "사파이어 대왕버섯 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-anom-floating-shards",
+      "name": "부유 마정석 수풀 이상체",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "부유 마정석 수풀 이상체 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Mossy stone cradle with three chunky 3/4 faceted cyan crystal prisms hovering above ground shadow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "부유 마정석 수풀 이상체"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-fungi-red-cluster",
+      "name": "블러드게이트 적결정 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "블러드게이트 적결정 군락 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Jagged 3/4 cluster of crimson-and-brick mana crystals erupting from mossy dark slate.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "블러드게이트 적결정 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-fungi-vent-mound",
+      "name": "마나 포자 분출 둔덕",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마나 포자 분출 둔덕 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — 3/4 organic mossy mound with dark crater rim and glowing teal spore pods.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "마나 포자 분출 둔덕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-fungi-shelf-bracket",
+      "name": "계단형 발광 말굽버섯 바위",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "계단형 발광 말굽버섯 바위 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Low mossy rock layered with broad 3/4 overlapping cyan-cream shelf fungus plates.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "계단형 발광 말굽버섯 바위"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-fungi-violet-pods",
+      "name": "심연 보라 포자낭 줄기",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "심연 보라 포자낭 줄기 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Two thick 3px stalks topped with bulbous navy-and-pink glowing spore bulbs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "심연 보라 포자낭 줄기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-fungi-puffball-trio",
+      "name": "청광 먼지버섯 삼총사",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "청광 먼지버섯 삼총사 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Three round 3/4 pale-cyan puffball mushrooms nestled in dark moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "청광 먼지버섯 삼총사"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-rock-root-crystal",
+      "name": "뿌리 휘감긴 마정 대암석",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "뿌리 휘감긴 마정 대암석 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Massive 3/4 faceted cool-granite boulder gripped by 3px tree roots with a glowing cyan crystal seam.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "뿌리 휘감긴 마정 대암석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-water-mana-spring",
+      "name": "숲속 마나 옹달샘 수반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "숲속 마나 옹달샘 수반 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — 3/4 mossy slate rock basin filled with luminous azure-cyan spring water and bright rim highlights.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "숲속 마나 옹달샘 수반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-rock-slate-ledge",
+      "name": "층진 던전 이끼 암반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "층진 던전 이끼 암반 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Two-tier 3/4 flat-topped cool stone outcrop draped with teal forest moss pads.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "층진 던전 이끼 암반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-rock-rune-outcrop",
+      "name": "고대 마력선 균열 바위",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "고대 마력선 균열 바위 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Angular 3/4 slate boulder with distinct bright top plane and recessed glowing cyan rune crack.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "고대 마력선 균열 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-water-step-stones",
+      "name": "마나 수로 이끼 징검돌",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마나 수로 이끼 징검돌 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Walkable 3/4 flat mossy slate stepping stones ringed by pale cyan water ripples.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "마나 수로 이끼 징검돌"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w05-rock-basalt-shards",
+      "name": "이끼 현무암 바위조각",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "이끼 현무암 바위조각 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Cluster of three 3/4 beveled dark basalt stones with teal moss caps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "이끼 현무암 바위조각"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-ruin-gate-monolith",
+      "name": "수풀 삼킨 고대 게이트 비석",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "수풀 삼킨 고대 게이트 비석 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Tilted 3/4 beveled dark-steel and stone monolith overgrown with roots, moss, and a glowing blue emblem.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "수풀 삼킨 고대 게이트 비석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-ruin-survey-beacon",
+      "name": "덩굴 감긴 협회 관측 파일런",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "덩굴 감긴 협회 관측 파일런 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Weathered 3/4 brushed-steel hunter tripod beacon wrapped in forest vines with a flickering cyan lens.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "덩굴 감긴 협회 관측 파일런"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-ruin-root-altar",
+      "name": "나무뿌리 고대 각성 제단",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "나무뿌리 고대 각성 제단 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — 3/4 cracked flagstone altar table embraced by gnarled tree roots with a small cyan mana bowl on top.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "나무뿌리 고대 각성 제단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-ruin-warn-post",
+      "name": "이끼 낀 게이트 통제 표지주",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼 낀 게이트 통제 표지주 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) —  Moss-draped 3/4 steel warning signpost and broken barrier bar swallowed by ferns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "이끼 낀 게이트 통제 표지주"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-fauna-silk-cocoon",
+      "name": "마수 거미줄 고치 수목",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "마수 거미줄 고치 수목 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — 3/4 dead dungeon trunk draped in thick coolwhite webbing cradles and a suspended pale-blue cocoon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "마수 거미줄 고치 수목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-fauna-hornet-tree",
+      "name": "마력 말벌 수정 벌집나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "마력 말벌 수정 벌집나무 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — 3/4 gnarled forest tree with a heavy tiered hexagonal teal-and-amber crystal hive hanging from a thick bough.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "마력 말벌 수정 벌집나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-fauna-boss-eggs",
+      "name": "보스 마수 발광 알둥지",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "보스 마수 발광 알둥지 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — 3/4 twig-and-moss ground nest cradling three chunky glowing cyan-veined monster eggs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "보스 마수 발광 알둥지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-fauna-claw-boulder",
+      "name": "S급 마수 발톱자국 영역석",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "S급 마수 발톱자국 영역석 (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — 3/4 mossy boulder scored across its top-front face by three deep glowing blue claw gouges.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "S급 마수 발톱자국 영역석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-tree-rift-oak-v2",
+      "name": "마나 균열 결정 참나무 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "마나 균열 결정 참나무 (개체변형 B) (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Distinct non-mirrored sibling variant -v2 of hg-w05-tree-rift-oak (Sculpted 3/4 teal-emerald canopy oak with glowing cyan mana-vein bark fissures, jutting blue crystal shards, and base spore caps.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "마나 균열 결정 참나무 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-tree-rift-oak-v3",
+      "name": "마나 균열 결정 참나무 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "마나 균열 결정 참나무 (개체변형 C) (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Distinct non-mirrored sibling variant -v3 of hg-w05-tree-rift-oak (Sculpted 3/4 teal-emerald canopy oak with glowing cyan mana-vein bark fissures, jutting blue crystal shards, and base spore caps.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "마나 균열 결정 참나무 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-tree-prism-pine-v2",
+      "name": "프리즘 마정석 침엽수 (개체변형 B)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "프리즘 마정석 침엽수 (개체변형 B) (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Distinct non-mirrored sibling variant -v2 of hg-w05-tree-prism-pine (Layered 3/4 tiered dark-teal pine needles dusted with glowing cyan crystal frost tips on dark cool-slate bark.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "프리즘 마정석 침엽수 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-tree-prism-pine-v3",
+      "name": "프리즘 마정석 침엽수 (개체변형 C)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "프리즘 마정석 침엽수 (개체변형 C) (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Distinct non-mirrored sibling variant -v3 of hg-w05-tree-prism-pine (Layered 3/4 tiered dark-teal pine needles dusted with glowing cyan crystal frost tips on dark cool-slate bark.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "프리즘 마정석 침엽수 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-tree-azure-willow-v2",
+      "name": "청마력 수양버들 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "청마력 수양버들 (개체변형 B) (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Distinct non-mirrored sibling variant -v2 of hg-w05-tree-azure-willow (Drooping 3/4 seafoam-and-cyan willow boughs cascading around a gnarled dark-violet rift trunk with glowing root tips.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "청마력 수양버들 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-tree-azure-willow-v3",
+      "name": "청마력 수양버들 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "청마력 수양버들 (개체변형 C) (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Distinct non-mirrored sibling variant -v3 of hg-w05-tree-azure-willow (Drooping 3/4 seafoam-and-cyan willow boughs cascading around a gnarled dark-violet rift trunk with glowing root tips.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "청마력 수양버들 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-tree-crystal-maple-v2",
+      "name": "마력 단풍 수목 (개체변형 B)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "마력 단풍 수목 (개체변형 B) (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Distinct non-mirrored sibling variant -v2 of hg-w05-tree-crystal-maple (Broad 3/4 multi-lobed crimson-and-coral maple crown with cool slate trunk and small cyan mana crystals at root flare.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "마력 단풍 수목 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-tree-crystal-maple-v3",
+      "name": "마력 단풍 수목 (개체변형 C)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "마력 단풍 수목 (개체변형 C) (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Distinct non-mirrored sibling variant -v3 of hg-w05-tree-crystal-maple (Broad 3/4 multi-lobed crimson-and-coral maple crown with cool slate trunk and small cyan mana crystals at root flare.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "마력 단풍 수목 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-tree-bloom-cherry-v2",
+      "name": "창백 마력 벚나무 (개체변형 B)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "창백 마력 벚나무 (개체변형 B) (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Distinct non-mirrored sibling variant -v2 of hg-w05-tree-bloom-cherry (Sculpted 3/4 pale-pink and cool-lavender blossom clusters over dark kuro bark with fallen petal tufts around roots.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "창백 마력 벚나무 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-tree-bloom-cherry-v3",
+      "name": "창백 마력 벚나무 (개체변형 C)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "창백 마력 벚나무 (개체변형 C) (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Distinct non-mirrored sibling variant -v3 of hg-w05-tree-bloom-cherry (Sculpted 3/4 pale-pink and cool-lavender blossom clusters over dark kuro bark with fallen petal tufts around roots.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "창백 마력 벚나무 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-tree-sapling-duo-v2",
+      "name": "마나 어린나무 쌍주 (개체변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마나 어린나무 쌍주 (개체변형 B) (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Distinct non-mirrored sibling variant -v2 of hg-w05-tree-sapling-duo (Pair of young 3/4 teal-leaf saplings sprouting beside a small blue mana shard pebble.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "마나 어린나무 쌍주 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w05-tree-sapling-duo-v3",
+      "name": "마나 어린나무 쌍주 (개체변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마나 어린나무 쌍주 (개체변형 C) (헌터 게이트 · 마나 균열 수림·결정 거목·발광 포자·던전 생태계) — Distinct non-mirrored sibling variant -v3 of hg-w05-tree-sapling-duo (Pair of young 3/4 teal-leaf saplings sprouting beside a small blue mana shard pebble.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg05_mana_rift_forest_ecosystem",
+        "마나",
+        "균열",
+        "수림",
+        "결정",
+        "거목",
+        "발광",
+        "포자",
+        "던전",
+        "생태계",
+        "마나 어린나무 쌍주 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ]
+}

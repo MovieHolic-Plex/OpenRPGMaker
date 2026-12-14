@@ -223,8 +223,9 @@ export function settleProjectLook(before: Project, draft: Project, key: string |
   if (!key) return;
   for (const tilesetId of Object.keys(before.tilesets)) {
     const table = tilesetLookTableFor(tilesetId);
-    if (!table || before.tilesets[tilesetId]!.look) continue;
+    if (!table) continue;
     if (hasAuthoredMap(before, tilesetId) || !hasAuthoredMap(draft, tilesetId)) continue;
+    if (before.tilesets[tilesetId]?.look) continue;
     const tileset = draft.tilesets[tilesetId];
     if (!tileset || tileset.look || tileset.image.type !== "bundled" || tileset.image.id !== table.image) continue;
     const look = chooseTilesetLook(table, key, taken);

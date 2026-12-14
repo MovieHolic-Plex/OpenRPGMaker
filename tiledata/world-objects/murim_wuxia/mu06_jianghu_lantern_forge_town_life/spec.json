@@ -1,0 +1,998 @@
+{
+  "packId": "world-obj-murim-wuxia-mu06",
+  "title": "무림 강호 MU06 — 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품 (24종)",
+  "summary": "Carbon Medium 1-pass 3/4 무림 강호 RPG objects (무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품, 24 sprites)",
+  "description": "무림 강호 MU06 (무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품), 24 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "murim_wuxia",
+    "무림 강호",
+    "mu06",
+    "3/4",
+    "object-gen-v2",
+    "무림",
+    "강호",
+    "객잔",
+    "주홍등롱",
+    "검로",
+    "화덕",
+    "운하"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/murim-wuxia.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "mu-mu06-inn-lantern-post",
+      "name": "강호 객잔 주홍 비단등롱 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "강호 객잔 주홍 비단등롱 기둥 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — 3/4 carved stone plinth and darkwood cross-arm post suspending a swaying vermilion silk Jianghu inn lantern with warm glowing amber flame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu06_jianghu_lantern_forge_town_life",
+        "무림",
+        "강호",
+        "객잔",
+        "주홍등롱",
+        "검로",
+        "화덕",
+        "운하",
+        "삼판선",
+        "약재상",
+        "생활소품",
+        "강호 객잔 주홍 비단등롱 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-mu06-sect-banner-pole",
+      "name": "정파 문파 자수 군기 깃대",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "정파 문파 자수 군기 깃대 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — 3/4 granite pedestal and tall lacquered timber pole flying an embroidered crimson-and-gold orthodox martial sect banner with jade tassels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu06_jianghu_lantern_forge_town_life",
+        "무림",
+        "강호",
+        "객잔",
+        "주홍등롱",
+        "검로",
+        "화덕",
+        "운하",
+        "삼판선",
+        "약재상",
+        "생활소품",
+        "정파 문파 자수 군기 깃대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-mu06-winejar-crate-stack",
+      "name": "소흥주 봉인 술독·죽제 화물상자 더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "소흥주 봉인 술독·죽제 화물상자 더미 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — 3/4 cluster of red-cloth sealed terracotta Shaoxing wine jars stacked beside strapped woven bamboo cargo crates.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu06_jianghu_lantern_forge_town_life",
+        "무림",
+        "강호",
+        "객잔",
+        "주홍등롱",
+        "검로",
+        "화덕",
+        "운하",
+        "삼판선",
+        "약재상",
+        "생활소품",
+        "소흥주 봉인 술독·죽제 화물상자 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-mu06-teahouse-plum-planter",
+      "name": "강남 다관 청화백자 매화 화분",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "강남 다관 청화백자 매화 화분 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — 3/4 blue-and-white Jiangnan porcelain courtyard planter brimming with blooming crimson plum and pink peony blossoms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu06_jianghu_lantern_forge_town_life",
+        "무림",
+        "강호",
+        "객잔",
+        "주홍등롱",
+        "검로",
+        "화덕",
+        "운하",
+        "삼판선",
+        "약재상",
+        "생활소품",
+        "강남 다관 청화백자 매화 화분"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-mu06-sword-forge-hearth",
+      "name": "명검 주조 청벽돌 대장간 화덕",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "명검 주조 청벽돌 대장간 화덕 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — 3/4 blue-brick and granite Wuxia swordsmith furnace hearth with roaring orange-amber coal fire, side bellows, and glowing blade.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu06_jianghu_lantern_forge_town_life",
+        "무림",
+        "강호",
+        "객잔",
+        "주홍등롱",
+        "검로",
+        "화덕",
+        "운하",
+        "삼판선",
+        "약재상",
+        "생활소품",
+        "명검 주조 청벽돌 대장간 화덕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-mu06-bamboo-dimsum-fire-cart",
+      "name": "김 오르는 죽제 딤섬·차 행상 수레",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "김 오르는 죽제 딤섬·차 행상 수레 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — 3/4 wheeled darkwood street-vendor cart with stacked bamboo dimsum steamers over a glowing charcoal fire-box and copper tea kettle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu06_jianghu_lantern_forge_town_life",
+        "무림",
+        "강호",
+        "객잔",
+        "주홍등롱",
+        "검로",
+        "화덕",
+        "운하",
+        "삼판선",
+        "약재상",
+        "생활소품",
+        "김 오르는 죽제 딤섬·차 행상 수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-mu06-canal-sampan-boat",
+      "name": "강남 운하 계류 목조 삼판선",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "강남 운하 계류 목조 삼판선 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — 3/4 moored wooden Jiangnan canal sampan boat with woven arched canopy, coiled mooring rope, and oar over rippling azure-teal water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu06_jianghu_lantern_forge_town_life",
+        "무림",
+        "강호",
+        "객잔",
+        "주홍등롱",
+        "검로",
+        "화덕",
+        "운하",
+        "삼판선",
+        "약재상",
+        "생활소품",
+        "강남 운하 계류 목조 삼판선"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-mu06-dragon-water-basin",
+      "name": "중정 용두 토수 석조 수반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "중정 용두 토수 석조 수반 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — 3/4 carved granite dragon-head water spout pouring sparkling azure water into an octagonal stone courtyard basin.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu06_jianghu_lantern_forge_town_life",
+        "무림",
+        "강호",
+        "객잔",
+        "주홍등롱",
+        "검로",
+        "화덕",
+        "운하",
+        "삼판선",
+        "약재상",
+        "생활소품",
+        "중정 용두 토수 석조 수반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-mu06-inn-calligraphy-banner",
+      "name": "객잔 묵서 주황(酒幌) 현수 간판대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "객잔 묵서 주황(酒幌) 현수 간판대 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — 3/4 darkwood gallows sign-frame suspending a cream-and-vermilion cloth inn calligraphy banner sign with crimson tassels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu06_jianghu_lantern_forge_town_life",
+        "무림",
+        "강호",
+        "객잔",
+        "주홍등롱",
+        "검로",
+        "화덕",
+        "운하",
+        "삼판선",
+        "약재상",
+        "생활소품",
+        "객잔 묵서 주황(酒幌) 현수 간판대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-mu06-martial-gong-rack",
+      "name": "연무장 청동 징·북 타악 거치대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "연무장 청동 징·북 타악 거치대 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — 3/4 lacquered vermilion-and-darkwood martial courtyard rack suspending a hammered bronze gong, side war-drum, and mallet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu06_jianghu_lantern_forge_town_life",
+        "무림",
+        "강호",
+        "객잔",
+        "주홍등롱",
+        "검로",
+        "화덕",
+        "운하",
+        "삼판선",
+        "약재상",
+        "생활소품",
+        "연무장 청동 징·북 타악 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-mu06-herbalist-drying-cabinet",
+      "name": "약재방 백초 건조 채반 약장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "약재방 백초 건조 채반 약장 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — 3/4 multi-drawer cedar apothecary herbalist cabinet with tilted woven drying trays of ginseng roots, red wolfberries, and medicinal leaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu06_jianghu_lantern_forge_town_life",
+        "무림",
+        "강호",
+        "객잔",
+        "주홍등롱",
+        "검로",
+        "화덕",
+        "운하",
+        "삼판선",
+        "약재상",
+        "생활소품",
+        "약재방 백초 건조 채반 약장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-mu06-courtyard-lotus-rainjar",
+      "name": "중정 청자 연꽃 빗물 수항아리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "중정 청자 연꽃 빗물 수항아리 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — 3/4 wide celadon-glazed courtyard rainwater jar holding clear azure water, floating jade lotus pads, and a blooming pink lotus.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu06_jianghu_lantern_forge_town_life",
+        "무림",
+        "강호",
+        "객잔",
+        "주홍등롱",
+        "검로",
+        "화덕",
+        "운하",
+        "삼판선",
+        "약재상",
+        "생활소품",
+        "중정 청자 연꽃 빗물 수항아리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-mu06-bronze-incense-censer",
+      "name": "산문 삼족 청동 향로 정(鼎)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "산문 삼족 청동 향로 정(鼎) (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — 3/4 ornate tripod bronze courtyard incense censer on carved stone plinth with glowing orange ember vents and pierced finial lid.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu06_jianghu_lantern_forge_town_life",
+        "무림",
+        "강호",
+        "객잔",
+        "주홍등롱",
+        "검로",
+        "화덕",
+        "운하",
+        "삼판선",
+        "약재상",
+        "생활소품",
+        "산문 삼족 청동 향로 정(鼎)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-mu06-decal-plum-puddle",
+      "name": "청석길 홍매화 낙화 고인 웅덩이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "청석길 홍매화 낙화 고인 웅덩이 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — Walkable 3/4 wet cobblestone courtyard puddle decal with rippling azure rainwater and floating crimson-pink plum petals.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu06_jianghu_lantern_forge_town_life",
+        "무림",
+        "강호",
+        "객잔",
+        "주홍등롱",
+        "검로",
+        "화덕",
+        "운하",
+        "삼판선",
+        "약재상",
+        "생활소품",
+        "청석길 홍매화 낙화 고인 웅덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-mu06-decal-festive-cracker-mat",
+      "name": "객잔 홍단 폭죽 종이꽃 카펫",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "객잔 홍단 폭죽 종이꽃 카펫 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — Walkable 3/4 festive vermilion carpet runner and scattered red-and-gold paper firecracker confetti on flagstone.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu06_jianghu_lantern_forge_town_life",
+        "무림",
+        "강호",
+        "객잔",
+        "주홍등롱",
+        "검로",
+        "화덕",
+        "운하",
+        "삼판선",
+        "약재상",
+        "생활소품",
+        "객잔 홍단 폭죽 종이꽃 카펫"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-mu06-fence-lantern-segment",
+      "name": "청죽 격자 울타리·석주 등롱",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "청죽 격자 울타리·석주 등롱 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — 3/4 woven green-bamboo lattice courtyard fence anchored by granite end-posts with a warm glowing amber post-lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu06_jianghu_lantern_forge_town_life",
+        "무림",
+        "강호",
+        "객잔",
+        "주홍등롱",
+        "검로",
+        "화덕",
+        "운하",
+        "삼판선",
+        "약재상",
+        "생활소품",
+        "청죽 격자 울타리·석주 등롱"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-mu06-inn-lantern-post-v2",
+      "name": "강호 객잔 주홍 비단등롱 기둥 (개체변형 B)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "강호 객잔 주홍 비단등롱 기둥 (개체변형 B) (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — Distinct non-mirrored sibling variant -v2 of mu-mu06-inn-lantern-post (twin tiered palace lanterns with gold lattice frame) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu06_jianghu_lantern_forge_town_life",
+        "무림",
+        "강호",
+        "객잔",
+        "주홍등롱",
+        "검로",
+        "화덕",
+        "운하",
+        "삼판선",
+        "약재상",
+        "생활소품",
+        "강호 객잔 주홍 비단등롱 기둥 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-mu06-inn-lantern-post-v3",
+      "name": "강호 객잔 주홍 비단등롱 기둥 (개체변형 C)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "강호 객잔 주홍 비단등롱 기둥 (개체변형 C) (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — Distinct non-mirrored sibling variant -v3 of mu-mu06-inn-lantern-post (hexagonal eave-roofed gourd lantern with jade tassel) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu06_jianghu_lantern_forge_town_life",
+        "무림",
+        "강호",
+        "객잔",
+        "주홍등롱",
+        "검로",
+        "화덕",
+        "운하",
+        "삼판선",
+        "약재상",
+        "생활소품",
+        "강호 객잔 주홍 비단등롱 기둥 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-mu06-sect-banner-pole-v2",
+      "name": "정파 문파 자수 군기 깃대 (개체변형 B)",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "정파 문파 자수 군기 깃대 (개체변형 B) (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — Distinct non-mirrored sibling variant -v2 of mu-mu06-sect-banner-pole (azure-and-cream righteous sword-sect swallowtail banner) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu06_jianghu_lantern_forge_town_life",
+        "무림",
+        "강호",
+        "객잔",
+        "주홍등롱",
+        "검로",
+        "화덕",
+        "운하",
+        "삼판선",
+        "약재상",
+        "생활소품",
+        "정파 문파 자수 군기 깃대 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-mu06-sect-banner-pole-v3",
+      "name": "정파 문파 자수 군기 깃대 (개체변형 C)",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "정파 문파 자수 군기 깃대 (개체변형 C) (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — Distinct non-mirrored sibling variant -v3 of mu-mu06-sect-banner-pole (jade-and-gold bamboo-clan tiered streamer banner) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu06_jianghu_lantern_forge_town_life",
+        "무림",
+        "강호",
+        "객잔",
+        "주홍등롱",
+        "검로",
+        "화덕",
+        "운하",
+        "삼판선",
+        "약재상",
+        "생활소품",
+        "정파 문파 자수 군기 깃대 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-mu06-winejar-crate-stack-v2",
+      "name": "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 B) (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — Distinct non-mirrored sibling variant -v2 of mu-mu06-winejar-crate-stack (tall rope-netted celadon wine jar beside double stacked tea crates) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu06_jianghu_lantern_forge_town_life",
+        "무림",
+        "강호",
+        "객잔",
+        "주홍등롱",
+        "검로",
+        "화덕",
+        "운하",
+        "삼판선",
+        "약재상",
+        "생활소품",
+        "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-mu06-winejar-crate-stack-v3",
+      "name": "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 C) (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — Distinct non-mirrored sibling variant -v3 of mu-mu06-winejar-crate-stack (trio of red-paper sealed clay jars on timber pallet with coiled rope) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu06_jianghu_lantern_forge_town_life",
+        "무림",
+        "강호",
+        "객잔",
+        "주홍등롱",
+        "검로",
+        "화덕",
+        "운하",
+        "삼판선",
+        "약재상",
+        "생활소품",
+        "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-mu06-teahouse-plum-planter-v2",
+      "name": "강남 다관 청화백자 매화 화분 (개체변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "강남 다관 청화백자 매화 화분 (개체변형 B) (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — Distinct non-mirrored sibling variant -v2 of mu-mu06-teahouse-plum-planter (octagonal celadon bowl with crooked bonsai plum and jade moss) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu06_jianghu_lantern_forge_town_life",
+        "무림",
+        "강호",
+        "객잔",
+        "주홍등롱",
+        "검로",
+        "화덕",
+        "운하",
+        "삼판선",
+        "약재상",
+        "생활소품",
+        "강남 다관 청화백자 매화 화분 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-mu06-teahouse-plum-planter-v3",
+      "name": "강남 다관 청화백자 매화 화분 (개체변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "강남 다관 청화백자 매화 화분 (개체변형 C) (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — Distinct non-mirrored sibling variant -v3 of mu-mu06-teahouse-plum-planter (carved darkwood stand holding rectangular porcelain trough of pink peach & white orchids) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu06_jianghu_lantern_forge_town_life",
+        "무림",
+        "강호",
+        "객잔",
+        "주홍등롱",
+        "검로",
+        "화덕",
+        "운하",
+        "삼판선",
+        "약재상",
+        "생활소품",
+        "강남 다관 청화백자 매화 화분 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ]
+}

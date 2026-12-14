@@ -1,0 +1,608 @@
+{
+  "code": "SN05",
+  "slug": "sn05_frostpine_aurora_taiga_forest_ecosystem",
+  "nameKo": "북방 설원 서리 타이가 침엽수림·빙폭·노천 온천·오로라 룬석 설원림 생태계",
+  "count": 60,
+  "palette": "harness/object-gen-v2/palettes/snow-north.json",
+  "batches": {
+    "sn05_b01": {
+      "title": "SN05 sn05_b01 (5 items)",
+      "items": [
+        {
+          "id": "sn-w05-elder-icefall-cedar",
+          "nameKo": "빙폭 품은 천년 설원삼나무",
+          "w": 5,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Towering 3/4 snow-laden Nordic ancient cedar over frozen granite crag with flowing icy-blue glacial waterfall."
+        },
+        {
+          "id": "sn-w05-elder-aurora-worldtree",
+          "nameKo": "오로라 룬 서리 신목",
+          "w": 5,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Grand 3/4 silver-barked northern sacred tree with frost-teal canopy cushions and glowing cyan aurora runes in hollow."
+        },
+        {
+          "id": "sn-w05-grove-taiga-spruce",
+          "nameKo": "북방 눈보라 전나무 밀림군상",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Dense 3/4 alpine taiga stand of 4 overlapping snow-hooded dark-teal spruce trees."
+        },
+        {
+          "id": "sn-w05-arch-frost-bough",
+          "nameKo": "얼음고드름 설원 생목 아치",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Walkable 3/4 snow-draped pine and ice-crystal archway with clear 2-tile center trail."
+        },
+        {
+          "id": "sn-w05-tree-heavy-snow-pine",
+          "nameKo": "설원 눈모자 대소나무",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Classic 3/4 boreal pine with thick sculpted coolwhite snow cushions atop deep pine-teal needle shelves."
+        }
+      ]
+    },
+    "sn05_b02": {
+      "title": "SN05 sn05_b02 (5 items)",
+      "items": [
+        {
+          "id": "sn-w05-tree-glacial-spruce",
+          "nameKo": "빙하 청가문비나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall conical 3/4 blue-teal spruce tree with crisp sunlit white snow ledges on upper-left tiers."
+        },
+        {
+          "id": "sn-w05-tree-frost-birch",
+          "nameKo": "서리 은자작나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "3/4 pale cream-white birch trunk with dark bark notches and frost-dusted pale-teal/white winter boughs."
+        },
+        {
+          "id": "sn-w05-tree-twin-snow-birch",
+          "nameKo": "쌍둥이 설원 자작나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Two asymmetric leaning 3/4 white birch trunks with snowy fork and pale winter leaf clusters."
+        },
+        {
+          "id": "sn-w05-tree-icicle-willow",
+          "nameKo": "고드름 서리 수양버들",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "3/4 drooping frost-blue and coolwhite willow curtains sparkling with chunky 2-3px hanging icicles."
+        },
+        {
+          "id": "sn-w05-tree-winter-rowan",
+          "nameKo": "설원 붉은열매 마가목",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "3/4 snow-dusted northern rowan tree accented with vivid red winter berry clusters against white snow."
+        }
+      ]
+    },
+    "sn05_b03": {
+      "title": "SN05 sn05_b03 (5 items)",
+      "items": [
+        {
+          "id": "sn-w05-tree-windswept-fir",
+          "nameKo": "칼바람 기운 설원 전나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Wind-bent 3/4 highland fir leaning leeward with heavy snow banked on windward trunk."
+        },
+        {
+          "id": "sn-w05-tree-frozen-deadwood",
+          "nameKo": "동결 백골 고사목",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Stark 3/4 ice-glazed darkwood snag with chunky bare branches and crystalline blue icicles."
+        },
+        {
+          "id": "sn-w05-tree-amber-larch",
+          "nameKo": "북방 황금 낙엽송",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "3/4 autumn-into-winter boreal larch with golden-amber needles capped by fresh white snow."
+        },
+        {
+          "id": "sn-w05-tree-snow-sapling",
+          "nameKo": "눈 덮인 어린 전나무",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact 3/4 baby taiga fir wearing a chunky white snow cap."
+        },
+        {
+          "id": "sn-w05-bush-frost-berry",
+          "nameKo": "설원 붉은 열매 눈덤불",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 evergreen shrub half-blanketed in coolwhite snow with bright red winter berries."
+        }
+      ]
+    },
+    "sn05_b04": {
+      "title": "SN05 sn05_b04 (5 items)",
+      "items": [
+        {
+          "id": "sn-w05-bush-snow-holly",
+          "nameKo": "서리 호랑가시 관목",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 dark-teal spiky holly bush with snow pillows and crimson berries."
+        },
+        {
+          "id": "sn-w05-bush-arctic-heather",
+          "nameKo": "북극 보라 헤더 수풀",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low 3/4 hardy tundra shrub with muted pink-violet blooms peeking through snow."
+        },
+        {
+          "id": "sn-w05-bush-silver-sage",
+          "nameKo": "은빛 설원 쑥덤불",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 frosted pale-mint and coolwhite bushy tundra scrub."
+        },
+        {
+          "id": "sn-w05-fern-frost-frond",
+          "nameKo": "서리 결정 양치수풀",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 teal fern fronds rimmed with crisp white frost highlights."
+        },
+        {
+          "id": "sn-w05-bush-frozen-reeds",
+          "nameKo": "얼어붙은 강가 갈대수풀",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 golden-straw winter reeds coated in blue-white rime ice."
+        }
+      ]
+    },
+    "sn05_b05": {
+      "title": "SN05 sn05_b05 (5 items)",
+      "items": [
+        {
+          "id": "sn-w05-bush-thorny-snow",
+          "nameKo": "눈 얹힌 가시덤불",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 darkwood thorny bramble coil topped with sculpted snow drifts."
+        },
+        {
+          "id": "sn-w05-rock-snow-boulder",
+          "nameKo": "설원 눈모자 화강바위",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Massive 3/4 faceted cold-slate boulder crowned with a thick sunlit snow drift."
+        },
+        {
+          "id": "sn-w05-rock-ice-crystal-cluster",
+          "nameKo": "푸른 빙정(氷晶) 바위",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 dark granite outcrop sprouting translucent cyan-blue glacial ice prisms."
+        },
+        {
+          "id": "sn-w05-rock-mossy-erratic",
+          "nameKo": "지의류 낀 빙하 표석",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 rounded glacial boulder with olive reindeer lichen and snow cap."
+        },
+        {
+          "id": "sn-w05-log-snow-hollow",
+          "nameKo": "눈 쌓인 속 빈 통나무",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Fallen 3/4 dark cedar log blanketed in snow with warm sheltered hollow end."
+        }
+      ]
+    },
+    "sn05_b06": {
+      "title": "SN05 sn05_b06 (5 items)",
+      "items": [
+        {
+          "id": "sn-w05-stump-snow-ring",
+          "nameKo": "눈 덮인 고목 그루터기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 wide timber stump half-covered in a soft white snow cushion with amber shelf fungi."
+        },
+        {
+          "id": "sn-w05-stump-icicle-root",
+          "nameKo": "고드름 뿌리 그루터기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 uprooted taiga stump dripping blue-white icicles."
+        },
+        {
+          "id": "sn-w05-water-hotspring-pool",
+          "nameKo": "김 피어오르는 설원 노천온천",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 snow-rimmed natural rock basin filled with steaming turquoise-blue mineral hot-spring water."
+        },
+        {
+          "id": "sn-w05-water-glacial-brook",
+          "nameKo": "얼음 녹는 타이가 시냇물",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 snow-banked rocky forest stream pool with rippling deep-azure water."
+        },
+        {
+          "id": "sn-w05-ruin-aurora-rune-stone",
+          "nameKo": "오로라 발광 룬 선돌",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 carved Nordic monolith with glowing cyan aurora rune glyphs and snow cap."
+        }
+      ]
+    },
+    "sn05_b07": {
+      "title": "SN05 sn05_b07 (5 items)",
+      "items": [
+        {
+          "id": "sn-w05-craft-nordic-campfire",
+          "nameKo": "설원 야영 장작 화톳불",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 stone-ringed taiga campfire with flickering orange-gold flames melting a ring in the snow."
+        },
+        {
+          "id": "sn-w05-ruin-frost-lantern",
+          "nameKo": "북방 돌등불 표식",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 stacked slate trail cairn housing a warm glowing amber oil lantern."
+        },
+        {
+          "id": "sn-w05-fungi-aurora-glow",
+          "nameKo": "빙하 발광 푸른버섯 군락",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 bioluminescent cyan-and-blue frost mushrooms glowing beneath a snow overhang."
+        },
+        {
+          "id": "sn-w05-fauna-icicle-web-snag",
+          "nameKo": "얼음 이슬 맺힌 나뭇가지",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 forked snowy branch strung with a frost-beaded spiderweb glinting in winter sun."
+        },
+        {
+          "id": "sn-w05-craft-sled-woodpile",
+          "nameKo": "설원 장작더미·도끼",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 stacked split birch firewood under a snow-covered tarpaulin beside chopping block."
+        }
+      ]
+    },
+    "sn05_b08": {
+      "title": "SN05 sn05_b08 (5 items)",
+      "items": [
+        {
+          "id": "sn-w05-flora-reindeer-moss-mat",
+          "nameKo": "북방 순록이끼 매트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 pale-sage and mint reindeer lichen ground cushion decal.",
+          "decal": true
+        },
+        {
+          "id": "sn-w05-flora-frost-flower-mat",
+          "nameKo": "설원 얼음꽃 카펫",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 ground decal of tiny crisp white-and-cyan snowdrop blossoms.",
+          "decal": true
+        },
+        {
+          "id": "sn-w05-flora-pinecone-snow-mat",
+          "nameKo": "솔방울·눈송이 낙엽 매트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 fallen brown pinecones and pine needles dusted with snow.",
+          "decal": true
+        },
+        {
+          "id": "sn-w05-water-ice-puddle",
+          "nameKo": "살얼음 녹은 물웅덩이",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 shallow blue meltwater puddle decal rimmed with white ice.",
+          "decal": true
+        },
+        {
+          "id": "sn-w05-flora-slate-snow-steps",
+          "nameKo": "눈 얹힌 점판암 디딤돌",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 flat grey stepping stones edged with snow.",
+          "decal": true
+        }
+      ]
+    },
+    "sn05_b09": {
+      "title": "SN05 sn05_b09 Sibling Variants (12 items)",
+      "items": [
+        {
+          "id": "sn-w05-tree-heavy-snow-pine-v2",
+          "nameKo": "설원 눈모자 대소나무 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "sn-w05-tree-heavy-snow-pine",
+          "variantScope": "site",
+          "basePng": "sn05_b01/pieces/sn-w05-tree-heavy-snow-pine.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of sn-w05-tree-heavy-snow-pine (Classic 3/4 boreal pine with thick sculpted coolwhite snow cushions atop deep pine-teal needle shelves.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "sn-w05-tree-heavy-snow-pine-v3",
+          "nameKo": "설원 눈모자 대소나무 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "sn-w05-tree-heavy-snow-pine",
+          "variantScope": "site",
+          "basePng": "sn05_b01/pieces/sn-w05-tree-heavy-snow-pine.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of sn-w05-tree-heavy-snow-pine (Classic 3/4 boreal pine with thick sculpted coolwhite snow cushions atop deep pine-teal needle shelves.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "sn-w05-tree-glacial-spruce-v2",
+          "nameKo": "빙하 청가문비나무 (개체변형 B)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "sn-w05-tree-glacial-spruce",
+          "variantScope": "site",
+          "basePng": "sn05_b02/pieces/sn-w05-tree-glacial-spruce.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of sn-w05-tree-glacial-spruce (Tall conical 3/4 blue-teal spruce tree with crisp sunlit white snow ledges on upper-left tiers.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "sn-w05-tree-glacial-spruce-v3",
+          "nameKo": "빙하 청가문비나무 (개체변형 C)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "sn-w05-tree-glacial-spruce",
+          "variantScope": "site",
+          "basePng": "sn05_b02/pieces/sn-w05-tree-glacial-spruce.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of sn-w05-tree-glacial-spruce (Tall conical 3/4 blue-teal spruce tree with crisp sunlit white snow ledges on upper-left tiers.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "sn-w05-tree-frost-birch-v2",
+          "nameKo": "서리 은자작나무 (개체변형 B)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "sn-w05-tree-frost-birch",
+          "variantScope": "site",
+          "basePng": "sn05_b02/pieces/sn-w05-tree-frost-birch.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of sn-w05-tree-frost-birch (3/4 pale cream-white birch trunk with dark bark notches and frost-dusted pale-teal/white winter boughs.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "sn-w05-tree-frost-birch-v3",
+          "nameKo": "서리 은자작나무 (개체변형 C)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "sn-w05-tree-frost-birch",
+          "variantScope": "site",
+          "basePng": "sn05_b02/pieces/sn-w05-tree-frost-birch.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of sn-w05-tree-frost-birch (3/4 pale cream-white birch trunk with dark bark notches and frost-dusted pale-teal/white winter boughs.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "sn-w05-tree-icicle-willow-v2",
+          "nameKo": "고드름 서리 수양버들 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "sn-w05-tree-icicle-willow",
+          "variantScope": "site",
+          "basePng": "sn05_b02/pieces/sn-w05-tree-icicle-willow.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of sn-w05-tree-icicle-willow (3/4 drooping frost-blue and coolwhite willow curtains sparkling with chunky 2-3px hanging icicles.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "sn-w05-tree-icicle-willow-v3",
+          "nameKo": "고드름 서리 수양버들 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "sn-w05-tree-icicle-willow",
+          "variantScope": "site",
+          "basePng": "sn05_b02/pieces/sn-w05-tree-icicle-willow.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of sn-w05-tree-icicle-willow (3/4 drooping frost-blue and coolwhite willow curtains sparkling with chunky 2-3px hanging icicles.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "sn-w05-tree-winter-rowan-v2",
+          "nameKo": "설원 붉은열매 마가목 (개체변형 B)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "sn-w05-tree-winter-rowan",
+          "variantScope": "site",
+          "basePng": "sn05_b02/pieces/sn-w05-tree-winter-rowan.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of sn-w05-tree-winter-rowan (3/4 snow-dusted northern rowan tree accented with vivid red winter berry clusters against white snow.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "sn-w05-tree-winter-rowan-v3",
+          "nameKo": "설원 붉은열매 마가목 (개체변형 C)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "sn-w05-tree-winter-rowan",
+          "variantScope": "site",
+          "basePng": "sn05_b02/pieces/sn-w05-tree-winter-rowan.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of sn-w05-tree-winter-rowan (3/4 snow-dusted northern rowan tree accented with vivid red winter berry clusters against white snow.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "sn-w05-bush-frost-berry-v2",
+          "nameKo": "설원 붉은 열매 눈덤불 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "sn-w05-bush-frost-berry",
+          "variantScope": "site",
+          "basePng": "sn05_b03/pieces/sn-w05-bush-frost-berry.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of sn-w05-bush-frost-berry (3/4 evergreen shrub half-blanketed in coolwhite snow with bright red winter berries.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "sn-w05-bush-frost-berry-v3",
+          "nameKo": "설원 붉은 열매 눈덤불 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "sn-w05-bush-frost-berry",
+          "variantScope": "site",
+          "basePng": "sn05_b03/pieces/sn-w05-bush-frost-berry.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of sn-w05-bush-frost-berry (3/4 evergreen shrub half-blanketed in coolwhite snow with bright red winter berries.) matching occupied 16x16 cell mask."
+        }
+      ]
+    },
+    "sn05_b10": {
+      "title": "SN05 sn05_b10 Sibling Variants (8 items)",
+      "items": [
+        {
+          "id": "sn-w05-rock-snow-boulder-v2",
+          "nameKo": "설원 눈모자 화강바위 (개체변형 B)",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "variantOf": "sn-w05-rock-snow-boulder",
+          "variantScope": "site",
+          "basePng": "sn05_b05/pieces/sn-w05-rock-snow-boulder.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of sn-w05-rock-snow-boulder (Massive 3/4 faceted cold-slate boulder crowned with a thick sunlit snow drift.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "sn-w05-rock-snow-boulder-v3",
+          "nameKo": "설원 눈모자 화강바위 (개체변형 C)",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "variantOf": "sn-w05-rock-snow-boulder",
+          "variantScope": "site",
+          "basePng": "sn05_b05/pieces/sn-w05-rock-snow-boulder.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of sn-w05-rock-snow-boulder (Massive 3/4 faceted cold-slate boulder crowned with a thick sunlit snow drift.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "sn-w05-log-snow-hollow-v2",
+          "nameKo": "눈 쌓인 속 빈 통나무 (개체변형 B)",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "variantOf": "sn-w05-log-snow-hollow",
+          "variantScope": "site",
+          "basePng": "sn05_b05/pieces/sn-w05-log-snow-hollow.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of sn-w05-log-snow-hollow (Fallen 3/4 dark cedar log blanketed in snow with warm sheltered hollow end.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "sn-w05-log-snow-hollow-v3",
+          "nameKo": "눈 쌓인 속 빈 통나무 (개체변형 C)",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "variantOf": "sn-w05-log-snow-hollow",
+          "variantScope": "site",
+          "basePng": "sn05_b05/pieces/sn-w05-log-snow-hollow.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of sn-w05-log-snow-hollow (Fallen 3/4 dark cedar log blanketed in snow with warm sheltered hollow end.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "sn-w05-flora-reindeer-moss-mat-v2",
+          "nameKo": "북방 순록이끼 매트 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "variantOf": "sn-w05-flora-reindeer-moss-mat",
+          "variantScope": "site",
+          "basePng": "sn05_b08/pieces/sn-w05-flora-reindeer-moss-mat.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of sn-w05-flora-reindeer-moss-mat (Walkable 3/4 pale-sage and mint reindeer lichen ground cushion decal.) matching occupied 16x16 cell mask.",
+          "decal": true
+        },
+        {
+          "id": "sn-w05-flora-reindeer-moss-mat-v3",
+          "nameKo": "북방 순록이끼 매트 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "variantOf": "sn-w05-flora-reindeer-moss-mat",
+          "variantScope": "site",
+          "basePng": "sn05_b08/pieces/sn-w05-flora-reindeer-moss-mat.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of sn-w05-flora-reindeer-moss-mat (Walkable 3/4 pale-sage and mint reindeer lichen ground cushion decal.) matching occupied 16x16 cell mask.",
+          "decal": true
+        },
+        {
+          "id": "sn-w05-water-ice-puddle-v2",
+          "nameKo": "살얼음 녹은 물웅덩이 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "variantOf": "sn-w05-water-ice-puddle",
+          "variantScope": "site",
+          "basePng": "sn05_b08/pieces/sn-w05-water-ice-puddle.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of sn-w05-water-ice-puddle (Walkable 3/4 shallow blue meltwater puddle decal rimmed with white ice.) matching occupied 16x16 cell mask.",
+          "decal": true
+        },
+        {
+          "id": "sn-w05-water-ice-puddle-v3",
+          "nameKo": "살얼음 녹은 물웅덩이 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "variantOf": "sn-w05-water-ice-puddle",
+          "variantScope": "site",
+          "basePng": "sn05_b08/pieces/sn-w05-water-ice-puddle.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of sn-w05-water-ice-puddle (Walkable 3/4 shallow blue meltwater puddle decal rimmed with white ice.) matching occupied 16x16 cell mask.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

@@ -53,7 +53,9 @@ import { isRetiredResourceId } from "@/assets/retiredAssets";
 import { openingMapViewResourceIds } from "@/project/openingMapView";
 import { openingStillBaseId, openingStillResourceIds } from "@/project/openingStill";
 import { interactivePropSpriteIds } from "@/project/interactiveProps";
-import { readTileset } from "@/project/lazyTilesetRead";
+import { isLazyOriginalTileset, readTileset } from "@/project/lazyTilesetRead";
+import { pendingDefaultTilesetBuilder } from "@/project/defaults/lazyDefaultTilesets";
+import { BUNDLED_REFERENCE_CHIPSET_ASSETS } from "@/assets/bundled";
 
 let cachedStaticBuiltinResourceIds: ReadonlySet<string> | null = null;
 
@@ -72,6 +74,7 @@ function staticBuiltinResourceIds(): ReadonlySet<string> {
     ids.add(asset.id);
     if ("textureKey" in asset) ids.add(asset.textureKey);
   }
+  for (const asset of BUNDLED_REFERENCE_CHIPSET_ASSETS) ids.add(asset.textureKey);
   for (const asset of CC0_ICON_ASSETS) ids.add(asset.id);
   // 얼굴 낱장 112장. 얼굴 그림은 이제 이 id 로만 지정된다 — 목록에서 빠지면 얼굴을 고른
   // 프로젝트가 그림만 비는 게 아니라 **역직렬화 자체에 실패**한다(validateOptionalResource 가 assert 로 던진다).
@@ -126,6 +129,7 @@ export function collectResourceIds(project: Project): Set<string> {
   for (const id of Object.keys(project.assets.uploaded)) ids.add(id);
   for (const profile of project.resourceProfiles) if (profile.assetId) ids.add(profile.assetId);
   for (const id of Object.keys(project.tilesets)) {
+    if (pendingDefaultTilesetBuilder(project.tilesets, id) || isLazyOriginalTileset(project.tilesets, id)) continue;
     const tileset = readTileset(project.tilesets, id);
     if (tileset) ids.add(tileset.image.id);
   }

@@ -2,6 +2,7 @@ import { lintHorrorAuthoring } from "./horrorAuthoringLint";
 import { OPENING_PICTURE_WALKERS_CODE, openingPictureWalkers } from "@/project/openingAuthoringReview";
 import { lintHazardEffects } from "./hazardEffectLint";
 import { lintBattleStateReach } from "./battleStateReachLint";
+import { pendingDefaultTilesetBuilder } from "@/project/defaults/lazyDefaultTilesets";
 // project/lint/projectLint.ts
 // 프로젝트 무결성 정적 검사기. 순수 함수(Node 헤드리스에서도 동작 — 브라우저 전역 접근 금지).
 // 예외를 던지지 않고 모든 문제를 LintIssue 배열로 수집한다(왕복/참조 검증이 throw하면 catch).
@@ -1095,10 +1096,12 @@ function checkPresentItemIntegrity(project: Project, issues: LintIssue[]): void 
 }
 
 function checkTileGrafts(project: Project, issues: LintIssue[]): void {
-  for (const [tilesetId, tileset] of Object.entries(project.tilesets)) {
+  for (const tilesetId of Object.keys(project.tilesets)) {
+    if (pendingDefaultTilesetBuilder(project.tilesets, tilesetId)) continue;
+    const tileset = project.tilesets[tilesetId]!;
     for (const graft of activeTileGrafts(tileset)) {
       const sourceExists = Boolean(
-        project.tilesets[graft.sourceChipset] ||
+        Object.prototype.hasOwnProperty.call(project.tilesets, graft.sourceChipset) ||
           project.assets.uploaded[graft.sourceChipset] ||
           project.assets.sprites[graft.sourceChipset]
       );

@@ -1,0 +1,1018 @@
+{
+  "packId": "world-obj-sengoku-edo-se07",
+  "title": "전국·에도 SE07 — 전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활 (24종)",
+  "summary": "Carbon Medium 1-pass 3/4 전국·에도 RPG objects (전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활, 24 sprites)",
+  "description": "전국·에도 SE07 (전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활), 24 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "sengoku_edo",
+    "전국·에도",
+    "se07",
+    "3/4",
+    "object-gen-v2",
+    "전국",
+    "에도",
+    "조카마치",
+    "초롱",
+    "노보리",
+    "군기",
+    "노천온천"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/sengoku-edo.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "se-se07-clan-nobori-banner",
+      "name": "가문 문장 노보리 군기 깃대",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "가문 문장 노보리 군기 깃대 (전국·에도 · 전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활) — 3/4 granite ishigaki pedestal and tall bamboo L-pole flying a fluttering crimson-and-white samurai clan kamon nobori war-banner.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se07_jokamachi_lantern_onsen_town_life",
+        "전국",
+        "에도",
+        "조카마치",
+        "초롱",
+        "노보리",
+        "군기",
+        "노천온천",
+        "야타이",
+        "포장마차",
+        "거리생활",
+        "가문 문장 노보리 군기 깃대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "se-se07-chochin-lantern-post",
+      "name": "조카마치 홍백 초롱(提灯) 가로등",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "조카마치 홍백 초롱(提灯) 가로등 (전국·에도 · 전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활) — 3/4 kawara-capped cedar street post suspending a swaying ribbed red-and-white paper Edo chochin lantern with warm amber flame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se07_jokamachi_lantern_onsen_town_life",
+        "전국",
+        "에도",
+        "조카마치",
+        "초롱",
+        "노보리",
+        "군기",
+        "노천온천",
+        "야타이",
+        "포장마차",
+        "거리생활",
+        "조카마치 홍백 초롱(提灯) 가로등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-se07-sake-barrel-stack",
+      "name": "짚단 묶음 코모다루 청주통 더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "짚단 묶음 코모다루 청주통 더미 (전국·에도 · 전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활) — 3/4 stacked straw-wrapped Edo ceremonial komodaru sake casks bound in braided dark rope with crisp white brewery crest seals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se07_jokamachi_lantern_onsen_town_life",
+        "전국",
+        "에도",
+        "조카마치",
+        "초롱",
+        "노보리",
+        "군기",
+        "노천온천",
+        "야타이",
+        "포장마차",
+        "거리생활",
+        "짚단 묶음 코모다루 청주통 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-se07-machiya-camellia-planter",
+      "name": "마치야 소나무 분재·동백 화분함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마치야 소나무 분재·동백 화분함 (전국·에도 · 전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활) — 3/4 charred-cedar machiya street planter box holding a sculpted green pine bonsai beside blooming red tsubaki camellia blossoms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se07_jokamachi_lantern_onsen_town_life",
+        "전국",
+        "에도",
+        "조카마치",
+        "초롱",
+        "노보리",
+        "군기",
+        "노천온천",
+        "야타이",
+        "포장마차",
+        "거리생활",
+        "마치야 소나무 분재·동백 화분함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-se07-outdoor-onsen-bath",
+      "name": "노천 히노키·자연석 온천탕",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "노천 히노키·자연석 온천탕 (전국·에도 · 전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활) — 3/4 steaming outdoor mossy-boulder and hinoki-cypress onsen hot-spring bath with turquoise-blue water and floating wooden sake tray.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se07_jokamachi_lantern_onsen_town_life",
+        "전국",
+        "에도",
+        "조카마치",
+        "초롱",
+        "노보리",
+        "군기",
+        "노천온천",
+        "야타이",
+        "포장마차",
+        "거리생활",
+        "노천 히노키·자연석 온천탕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-se07-shishiodoshi-tsukubai",
+      "name": "정원 대나무 시시오도시 석수반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "정원 대나무 시시오도시 석수반 (전국·에도 · 전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활) — 3/4 mossy granite tsukubai garden water basin fed by a green bamboo shishi-odoshi rocker spout spilling clear blue spring water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se07_jokamachi_lantern_onsen_town_life",
+        "전국",
+        "에도",
+        "조카마치",
+        "초롱",
+        "노보리",
+        "군기",
+        "노천온천",
+        "야타이",
+        "포장마차",
+        "거리생활",
+        "정원 대나무 시시오도시 석수반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-se07-katana-tatara-hearth",
+      "name": "일본도 제련 타타라 숯불 화덕",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "일본도 제련 타타라 숯불 화덕 (전국·에도 · 전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활) — 3/4 clay-and-stone Edo katana-smith tatara charcoal forge hearth with roaring amber coal fire, wooden fuigo box-bellows, and glowing blade.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se07_jokamachi_lantern_onsen_town_life",
+        "전국",
+        "에도",
+        "조카마치",
+        "초롱",
+        "노보리",
+        "군기",
+        "노천온천",
+        "야타이",
+        "포장마차",
+        "거리생활",
+        "일본도 제련 타타라 숯불 화덕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-se07-yatai-ramen-glow-stall",
+      "name": "야간 당고·라멘 야타이 포장마차",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "야간 당고·라멘 야타이 포장마차 (전국·에도 · 전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활) — 3/4 wheeled cedar yatai night-stall with shingled eave, indigo noren valance, steaming broth pot, dango skewers, and softly glowing paper lamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se07_jokamachi_lantern_onsen_town_life",
+        "전국",
+        "에도",
+        "조카마치",
+        "초롱",
+        "노보리",
+        "군기",
+        "노천온천",
+        "야타이",
+        "포장마차",
+        "거리생활",
+        "야간 당고·라멘 야타이 포장마차"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-se07-shop-noren-rack",
+      "name": "상점 남색 노렌(暖簾) 걸이대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "상점 남색 노렌(暖簾) 걸이대 (전국·에도 · 전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활) — 3/4 freestanding cedar shopfront frame hanging split indigo-navy machiya noren cloth panels dyed with white mon crests.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se07_jokamachi_lantern_onsen_town_life",
+        "전국",
+        "에도",
+        "조카마치",
+        "초롱",
+        "노보리",
+        "군기",
+        "노천온천",
+        "야타이",
+        "포장마차",
+        "거리생활",
+        "상점 남색 노렌(暖簾) 걸이대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-se07-temple-incense-koro",
+      "name": "사찰 주철 대형 향로(常香炉)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "사찰 주철 대형 향로(常香炉) (전국·에도 · 전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활) — 3/4 heavy cast-iron temple courtyard incense cauldron on granite plinth with glowing ember sticks and rising incense wisp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se07_jokamachi_lantern_onsen_town_life",
+        "전국",
+        "에도",
+        "조카마치",
+        "초롱",
+        "노보리",
+        "군기",
+        "노천온천",
+        "야타이",
+        "포장마차",
+        "거리생활",
+        "사찰 주철 대형 향로(常香炉)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-se07-river-pleasure-skiff",
+      "name": "에도 강변 계류 유람 나룻배",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "에도 강변 계류 유람 나룻배 (전국·에도 · 전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활) — 3/4 moored cedar Edo river pleasure-skiff with straw tatami deck mat, red lacquer tea tray, and oar on rippling blue canal water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se07_jokamachi_lantern_onsen_town_life",
+        "전국",
+        "에도",
+        "조카마치",
+        "초롱",
+        "노보리",
+        "군기",
+        "노천온천",
+        "야타이",
+        "포장마차",
+        "거리생활",
+        "에도 강변 계류 유람 나룻배"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-se07-watch-yagura-bell",
+      "name": "목조 화경 망루 반종(火の見櫓)",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "목조 화경 망루 반종(火の見櫓) (전국·에도 · 전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활) — 3/4 braced timber Edo town fire-watch ladder yagura tower topped with an ibushi-kawara rooflet and hanging bronze alarm bell.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se07_jokamachi_lantern_onsen_town_life",
+        "전국",
+        "에도",
+        "조카마치",
+        "초롱",
+        "노보리",
+        "군기",
+        "노천온천",
+        "야타이",
+        "포장마차",
+        "거리생활",
+        "목조 화경 망루 반종(火の見櫓)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "se-se07-samurai-weapon-stand",
+      "name": "무가 저택 일본도·창 병기 거치대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "무가 저택 일본도·창 병기 거치대 (전국·에도 · 전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활) — 3/4 black-lacquered dojo weapon stand displaying horizontal sheathed katanas beside upright steel-tipped yari spears.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se07_jokamachi_lantern_onsen_town_life",
+        "전국",
+        "에도",
+        "조카마치",
+        "초롱",
+        "노보리",
+        "군기",
+        "노천온천",
+        "야타이",
+        "포장마차",
+        "거리생활",
+        "무가 저택 일본도·창 병기 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-se07-drying-persimmon-rack",
+      "name": "처마 곶감(干し柿) 건조 걸이대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "처마 곶감(干し柿) 건조 걸이대 (전국·에도 · 전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활) — 3/4 rustic cedar and bamboo drying frame suspending rows of bright orange hoshigaki peeled persimmons swaying in autumn air.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se07_jokamachi_lantern_onsen_town_life",
+        "전국",
+        "에도",
+        "조카마치",
+        "초롱",
+        "노보리",
+        "군기",
+        "노천온천",
+        "야타이",
+        "포장마차",
+        "거리생활",
+        "처마 곶감(干し柿) 건조 걸이대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-se07-decal-moss-puddle",
+      "name": "젖은 이끼 토비이시 디딤돌 웅덩이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "젖은 이끼 토비이시 디딤돌 웅덩이 (전국·에도 · 전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활) — Walkable 3/4 wet garden stepping stones framed by emerald moss and rippling rainwater puddle decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se07_jokamachi_lantern_onsen_town_life",
+        "전국",
+        "에도",
+        "조카마치",
+        "초롱",
+        "노보리",
+        "군기",
+        "노천온천",
+        "야타이",
+        "포장마차",
+        "거리생활",
+        "젖은 이끼 토비이시 디딤돌 웅덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "se-se07-decal-sakura-street-mat",
+      "name": "성하마을 벚꽃잎 흩날린 돌길 데칼",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "성하마을 벚꽃잎 흩날린 돌길 데칼 (전국·에도 · 전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활) — Walkable 3/4 jokamachi cobblestone drift of pale-pink cherry petals and warm gold festival paper flecks.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se07_jokamachi_lantern_onsen_town_life",
+        "전국",
+        "에도",
+        "조카마치",
+        "초롱",
+        "노보리",
+        "군기",
+        "노천온천",
+        "야타이",
+        "포장마차",
+        "거리생활",
+        "성하마을 벚꽃잎 흩날린 돌길 데칼"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "se-se07-clan-nobori-banner-v2",
+      "name": "가문 문장 노보리 군기 깃대 (개체변형 B)",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "가문 문장 노보리 군기 깃대 (개체변형 B) (전국·에도 · 전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활) — Distinct non-mirrored sibling variant -v2 of se-se07-clan-nobori-banner (indigo-navy and gold Takeda-diamond clan war-banner) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se07_jokamachi_lantern_onsen_town_life",
+        "전국",
+        "에도",
+        "조카마치",
+        "초롱",
+        "노보리",
+        "군기",
+        "노천온천",
+        "야타이",
+        "포장마차",
+        "거리생활",
+        "가문 문장 노보리 군기 깃대 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "se-se07-clan-nobori-banner-v3",
+      "name": "가문 문장 노보리 군기 깃대 (개체변형 C)",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "가문 문장 노보리 군기 깃대 (개체변형 C) (전국·에도 · 전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활) — Distinct non-mirrored sibling variant -v3 of se-se07-clan-nobori-banner (crisp white and black-banded crescent-mon samurai banner) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se07_jokamachi_lantern_onsen_town_life",
+        "전국",
+        "에도",
+        "조카마치",
+        "초롱",
+        "노보리",
+        "군기",
+        "노천온천",
+        "야타이",
+        "포장마차",
+        "거리생활",
+        "가문 문장 노보리 군기 깃대 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "se-se07-chochin-lantern-post-v2",
+      "name": "조카마치 홍백 초롱(提灯) 가로등 (개체변형 B)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "조카마치 홍백 초롱(提灯) 가로등 (개체변형 B) (전국·에도 · 전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활) — Distinct non-mirrored sibling variant -v2 of se-se07-chochin-lantern-post (twin stacked festival chochin lanterns in cream and vermilion) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se07_jokamachi_lantern_onsen_town_life",
+        "전국",
+        "에도",
+        "조카마치",
+        "초롱",
+        "노보리",
+        "군기",
+        "노천온천",
+        "야타이",
+        "포장마차",
+        "거리생활",
+        "조카마치 홍백 초롱(提灯) 가로등 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-se07-chochin-lantern-post-v3",
+      "name": "조카마치 홍백 초롱(提灯) 가로등 (개체변형 C)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "조카마치 홍백 초롱(提灯) 가로등 (개체변형 C) (전국·에도 · 전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활) — Distinct non-mirrored sibling variant -v3 of se-se07-chochin-lantern-post (tall cylindrical takahari guard-post paper lantern under wood rooflet) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se07_jokamachi_lantern_onsen_town_life",
+        "전국",
+        "에도",
+        "조카마치",
+        "초롱",
+        "노보리",
+        "군기",
+        "노천온천",
+        "야타이",
+        "포장마차",
+        "거리생활",
+        "조카마치 홍백 초롱(提灯) 가로등 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-se07-sake-barrel-stack-v2",
+      "name": "짚단 묶음 코모다루 청주통 더미 (개체변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "짚단 묶음 코모다루 청주통 더미 (개체변형 B) (전국·에도 · 전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활) — Distinct non-mirrored sibling variant -v2 of se-se07-sake-barrel-stack (pyramid of 3 straw komodaru barrels with red-and-white celebratory rope) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se07_jokamachi_lantern_onsen_town_life",
+        "전국",
+        "에도",
+        "조카마치",
+        "초롱",
+        "노보리",
+        "군기",
+        "노천온천",
+        "야타이",
+        "포장마차",
+        "거리생활",
+        "짚단 묶음 코모다루 청주통 더미 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-se07-sake-barrel-stack-v3",
+      "name": "짚단 묶음 코모다루 청주통 더미 (개체변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "짚단 묶음 코모다루 청주통 더미 (개체변형 C) (전국·에도 · 전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활) — Distinct non-mirrored sibling variant -v3 of se-se07-sake-barrel-stack (large sake cask beside cedar masu measuring cups and ceramic tokuri flasks) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se07_jokamachi_lantern_onsen_town_life",
+        "전국",
+        "에도",
+        "조카마치",
+        "초롱",
+        "노보리",
+        "군기",
+        "노천온천",
+        "야타이",
+        "포장마차",
+        "거리생활",
+        "짚단 묶음 코모다루 청주통 더미 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-se07-machiya-camellia-planter-v2",
+      "name": "마치야 소나무 분재·동백 화분함 (개체변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마치야 소나무 분재·동백 화분함 (개체변형 B) (전국·에도 · 전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활) — Distinct non-mirrored sibling variant -v2 of se-se07-machiya-camellia-planter (glazed Oribe ceramic pot with crimson momiji maple and white camellia) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se07_jokamachi_lantern_onsen_town_life",
+        "전국",
+        "에도",
+        "조카마치",
+        "초롱",
+        "노보리",
+        "군기",
+        "노천온천",
+        "야타이",
+        "포장마차",
+        "거리생활",
+        "마치야 소나무 분재·동백 화분함 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-se07-machiya-camellia-planter-v3",
+      "name": "마치야 소나무 분재·동백 화분함 (개체변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마치야 소나무 분재·동백 화분함 (개체변형 C) (전국·에도 · 전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활) — Distinct non-mirrored sibling variant -v3 of se-se07-machiya-camellia-planter (stepped stone trough with dwarf bamboo and pink winter camellias) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se07_jokamachi_lantern_onsen_town_life",
+        "전국",
+        "에도",
+        "조카마치",
+        "초롱",
+        "노보리",
+        "군기",
+        "노천온천",
+        "야타이",
+        "포장마차",
+        "거리생활",
+        "마치야 소나무 분재·동백 화분함 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ]
+}

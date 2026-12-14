@@ -1,0 +1,595 @@
+{
+  "code": "WL06",
+  "slug": "wl06_mutant_overgrowth_forest",
+  "nameKo": "폐허 잠식 변이림·백골 고사목·방사능 포자·생태계",
+  "count": 57,
+  "palette": "harness/object-gen-v2/palettes/wasteland-ruins.json",
+  "batches": {
+    "wl06_b01": {
+      "title": "WL06 Micro-Batch 01 (1 items: wl-w06-tree-car-banyan)",
+      "items": [
+        {
+          "id": "wl-w06-tree-car-banyan",
+          "nameKo": "폐차 삼킨 변이 반얀거목",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Massive 3/4 mutant olive-sage banyan tree with thick aerial roots crushing a Type-C orthographic 3/4 rusted sedan wreck (clear horizontal roof & hood top planes) and amber shelf fungi."
+        }
+      ]
+    },
+    "wl06_b02": {
+      "title": "WL06 Micro-Batch 02 (1 items: wl-w06-tree-rad-deadwood)",
+      "items": [
+        {
+          "id": "wl-w06-tree-rad-deadwood",
+          "nameKo": "방사능 백골 고사목",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Bleached bone-pale 3/4 gnarled deadwood tree with chunky 3-4px twisted limbs, peeling dark bark base, and amber fungus brackets."
+        }
+      ]
+    },
+    "wl06_b03": {
+      "title": "WL06 Micro-Batch 03 (1 items: wl-w06-tree-mutant-willow)",
+      "items": [
+        {
+          "id": "wl-w06-tree-mutant-willow",
+          "nameKo": "변이 포자 수양버들",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "3/4 drooping olive-teal mutant willow canopy with thick swollen root buttresses and glowing yellow-green spore pods."
+        }
+      ]
+    },
+    "wl06_b04": {
+      "title": "WL06 Micro-Batch 04 (4 items: wl-w06-tree-rebar-oak, wl-w06-tree-scorched-pine, wl-w06-tree-spore-acacia, wl-w06-tree-barrel-fig)",
+      "items": [
+        {
+          "id": "wl-w06-tree-rebar-oak",
+          "nameKo": "철근 콘크리트 관통 참나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Resilient 3/4 wasteland oak bursting up through a cracked 3/4 concrete slab with bent rusted rebar rods."
+        },
+        {
+          "id": "wl-w06-tree-scorched-pine",
+          "nameKo": "잿빛 열선 그을린 소나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Asymmetric 3/4 blast-leaning pine with dusty sage-green needle pads on one side and charred darkwood ribs."
+        },
+        {
+          "id": "wl-w06-tree-spore-acacia",
+          "nameKo": "황무지 가시 우산수",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Flat-crowned 3/4 dryland mutant acacia with chunky thorny boughs and olive-moss canopy plates."
+        },
+        {
+          "id": "wl-w06-tree-barrel-fig",
+          "nameKo": "방사능 드럼통 기생 무화과",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "3/4 twisted fig tree whose roots wrap a tilted 3/4 rusted hazard drum leaking pale green sludge."
+        }
+      ]
+    },
+    "wl06_b05": {
+      "title": "WL06 Micro-Batch 05 (4 items: wl-w06-tree-ash-birch, wl-w06-tree-twisted-joshua, wl-w06-tree-scrub-olive, wl-w06-tree-sapling-tire)",
+      "items": [
+        {
+          "id": "wl-w06-tree-ash-birch",
+          "nameKo": "낙진 잿빛 자작나무",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Slender twin 3/4 pale-ash trunks with dark soot bands and sparse olive-mint foliage tufts."
+        },
+        {
+          "id": "wl-w06-tree-twisted-joshua",
+          "nameKo": "변이 사막 유카수",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Chunky 3/4 multi-armed wasteland Joshua tree with spiky olive-green crown rosettes and fibrous trunk."
+        },
+        {
+          "id": "wl-w06-tree-scrub-olive",
+          "nameKo": "폐허 야생 올리브나무",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Gnarled 3/4 silvery-olive leaf clusters over knotted grey-brown bark and cracked asphalt chunks."
+        },
+        {
+          "id": "wl-w06-tree-sapling-tire",
+          "nameKo": "폐타이어 관통 어린나무",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Young 3/4 green sapling growing straight out of a horizontal 3/4 rubber tire ring filled with soil."
+        }
+      ]
+    },
+    "wl06_b06": {
+      "title": "WL06 Micro-Batch 06 (2 items: wl-w06-grove-banyan-thicket, wl-w06-grove-deadwood-stand)",
+      "items": [
+        {
+          "id": "wl-w06-grove-banyan-thicket",
+          "nameKo": "폐허 잠식 변이림 군상",
+          "w": 6,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Dense 3/4 three-tree mutant banyan and scrub-oak copse swallowing broken concrete blocks in deep root cages."
+        },
+        {
+          "id": "wl-w06-grove-deadwood-stand",
+          "nameKo": "백골 고사목 군락",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Staggered 3/4 group of bleached deadwood snags, thorny scrub bushes, and glowing amber fungus shelves."
+        }
+      ]
+    },
+    "wl06_b07": {
+      "title": "WL06 Micro-Batch 07 (1 items: wl-w06-arch-overpass-roots)",
+      "items": [
+        {
+          "id": "wl-w06-arch-overpass-roots",
+          "nameKo": "고가도로 잔해 생목 아치",
+          "w": 6,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Two 3/4 mutant trees fused over a broken 3/4 concrete highway beam to form a walkable overgrown ruin archway."
+        }
+      ]
+    },
+    "wl06_b08": {
+      "title": "WL06 Micro-Batch 08 (1 items: wl-w06-grove-van-jungle)",
+      "items": [
+        {
+          "id": "wl-w06-grove-van-jungle",
+          "nameKo": "승합차 삼킨 밀림 수풀",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Type-C orthographic 3/4 rusted delivery van hull (flat horizontal roof top plane!) half-buried under mutant trees and vines."
+        }
+      ]
+    },
+    "wl06_b09": {
+      "title": "WL06 Micro-Batch 09 (2 items: wl-w06-elder-crater-tree, wl-w06-grove-thorn-windbreak)",
+      "items": [
+        {
+          "id": "wl-w06-elder-crater-tree",
+          "nameKo": "폭심지 변이 공동 대거목",
+          "w": 5,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Massive 3/4 hollow mutant elder tree with glowing green rad-sap pool inside its split root cavern."
+        },
+        {
+          "id": "wl-w06-grove-thorn-windbreak",
+          "nameKo": "철조망 엉킨 방풍 가시림",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Row of chunky 3/4 scrub trees and thorny bushes entangled with rusted steel fence posts."
+        }
+      ]
+    },
+    "wl06_b10": {
+      "title": "WL06 Micro-Batch 10 (2 items: wl-w06-grove-oasis-copse, wl-w06-log-pipe-bridge)",
+      "items": [
+        {
+          "id": "wl-w06-grove-oasis-copse",
+          "nameKo": "황무지 오아시스 수풀 군상",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Lush 3/4 cluster of hardy desert palms and olive shrubs around damp mossy rock."
+        },
+        {
+          "id": "wl-w06-log-pipe-bridge",
+          "nameKo": "고목·녹슨 배관 통나무 다리",
+          "w": 5,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Fallen 3/4 tree trunk lashed parallel to a rusted steel pipe with mossy plank walk top."
+        }
+      ]
+    },
+    "wl06_b11": {
+      "title": "WL06 Micro-Batch 11 (4 items: wl-w06-log-uprooted-slab, wl-w06-log-drum-nurse, wl-w06-stump-mutant-sprout, wl-w06-log-charred-hollow)",
+      "items": [
+        {
+          "id": "wl-w06-log-uprooted-slab",
+          "nameKo": "아스팔트 들춘 도복 고목",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Fallen 3/4 dead tree whose uplifted rootball still clutches tilted grey asphalt slabs."
+        },
+        {
+          "id": "wl-w06-log-drum-nurse",
+          "nameKo": "폐드럼통 버섯 숙주목",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rotting 3/4 log wedged against a rusted steel drum covered in moss and orange bracket fungi."
+        },
+        {
+          "id": "wl-w06-stump-mutant-sprout",
+          "nameKo": "변이 새순 고목 그루터기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wide 3/4 charred tree stump sprouting vigorous bright-green mutant shoots and shelf mushrooms."
+        },
+        {
+          "id": "wl-w06-log-charred-hollow",
+          "nameKo": "속빈 탄화 통나무",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Hollow 3/4 blackened trunk section carpeted inside and atop with hardy sage moss."
+        }
+      ]
+    },
+    "wl06_b12": {
+      "title": "WL06 Micro-Batch 12 (4 items: wl-w06-stump-bleached-sm, wl-w06-bramble-razor-wire, wl-w06-fern-mutant-giant, wl-w06-bush-rad-berry)",
+      "items": [
+        {
+          "id": "wl-w06-stump-bleached-sm",
+          "nameKo": "백화 작은 그루터기",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Sun-bleached 3/4 bone-grey wood stump with dark root crevices."
+        },
+        {
+          "id": "wl-w06-bramble-razor-wire",
+          "nameKo": "철조망 변이 가시덤불",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Chunky 3/4 olive-green thorn thicket woven through rusted coiled steel wire."
+        },
+        {
+          "id": "wl-w06-fern-mutant-giant",
+          "nameKo": "거대 방사능 양치수풀",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Broad 3/4 fleshy teal-and-lime mutant fern rosette with curled fiddlehead shoots."
+        },
+        {
+          "id": "wl-w06-bush-rad-berry",
+          "nameKo": "호박빛 변이열매 관목",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": " hardy 3/4 wasteland shrub dotted with bright orange-amber mutant berry clusters."
+        }
+      ]
+    },
+    "wl06_b13": {
+      "title": "WL06 Micro-Batch 13 (4 items: wl-w06-reeds-sludge-clump, wl-w06-flora-cracked-vines, wl-w06-bush-tumble-thorn, wl-w06-sprout-rad-weed)",
+      "items": [
+        {
+          "id": "wl-w06-reeds-sludge-clump",
+          "nameKo": "오염 습지 부들 갈대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tall 3/4 olive reed stalks and dark seed heads growing out of cracked mud pebbles."
+        },
+        {
+          "id": "wl-w06-flora-cracked-vines",
+          "nameKo": "균열 아스팔트 덩굴 군락",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "decal": true,
+          "brief": "Walkable 3/4 creeping green ivy and dandelion tufts bursting from broken tarmac cracks."
+        },
+        {
+          "id": "wl-w06-bush-tumble-thorn",
+          "nameKo": "메마른 회전초 가시관목",
+          "w": 2,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Dense 3/4 dry straw-and-olive thorny scrub clump."
+        },
+        {
+          "id": "wl-w06-sprout-rad-weed",
+          "nameKo": "폐허 억센 잡초 포기",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "decal": true,
+          "brief": "Walkable 3/4 hardy green wasteland weed tuft."
+        }
+      ]
+    },
+    "wl06_b14": {
+      "title": "WL06 Micro-Batch 14 (4 items: wl-w06-fungi-amber-giant, wl-w06-fungi-rad-ring, wl-w06-fungi-rust-coral, wl-w06-fungi-puff-cluster)",
+      "items": [
+        {
+          "id": "wl-w06-fungi-amber-giant",
+          "nameKo": "호박 포자 대왕버섯 군락",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Three chunky 3/4 bulbous amber-orange and cream mutant mushrooms on mossy rubble."
+        },
+        {
+          "id": "wl-w06-fungi-rad-ring",
+          "nameKo": "발광 녹포자 버섯 고리",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "decal": true,
+          "brief": "Walkable 3/4 ring of pale lime-green and cream mushrooms circling scorched earth."
+        },
+        {
+          "id": "wl-w06-fungi-rust-coral",
+          "nameKo": "산호형 변이 균사체 둔덕",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Chunky 3/4 branching coral-pink and orange fungal tubers emerging from cracked stone."
+        },
+        {
+          "id": "wl-w06-fungi-puff-cluster",
+          "nameKo": "독성 포자 주머니 군락",
+          "w": 2,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Pair of 3/4 swollen olive-yellow spore sacs on dark soil."
+        }
+      ]
+    },
+    "wl06_b15": {
+      "title": "WL06 Micro-Batch 15 (4 items: wl-w06-fungi-cap-single, wl-w06-rock-concrete-roots, wl-w06-water-rad-spring, wl-w06-rock-mossy-jersey)",
+      "items": [
+        {
+          "id": "wl-w06-fungi-cap-single",
+          "nameKo": "폐허 얼룩 독버섯",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Single chunky 3/4 red-orange spotted wasteland toadstool."
+        },
+        {
+          "id": "wl-w06-rock-concrete-roots",
+          "nameKo": "뿌리 얽힌 붕괴 콘크리트 암석",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Stacked 3/4 weathered concrete blocks and natural boulder bound together by thick banyan roots and moss."
+        },
+        {
+          "id": "wl-w06-water-rad-spring",
+          "nameKo": "이끼 정화 폐허 옹달샘",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 broken concrete-and-rock basin holding teal-green water filtered by lush moss rims."
+        },
+        {
+          "id": "wl-w06-rock-mossy-jersey",
+          "nameKo": "이끼 덮인 도로 방호벽 바위",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 cracked concrete highway divider half-swallowed by forest moss and roots."
+        }
+      ]
+    },
+    "wl06_b16": {
+      "title": "WL06 Micro-Batch 16 (4 items: wl-w06-rock-shale-outcrop, wl-w06-water-scrap-stones, wl-w06-ruin-highway-sign, wl-w06-ruin-hydrant-shrine)",
+      "items": [
+        {
+          "id": "wl-w06-rock-shale-outcrop",
+          "nameKo": "황무지 층암 바위턱",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Stepped 3/4 dusty slate rock outcrop with hardy scrub moss on top plane."
+        },
+        {
+          "id": "wl-w06-water-scrap-stones",
+          "nameKo": "폐콘크리트 습지 징검돌",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "decal": true,
+          "brief": "Walkable 3/4 flat concrete slabs and mossy stones set in shallow water."
+        },
+        {
+          "id": "wl-w06-ruin-highway-sign",
+          "nameKo": "덩굴 삼킨 옛 도로 표지판",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "3/4 rusted green highway gantry post heavily draped in climbing ivy and tree branches."
+        },
+        {
+          "id": "wl-w06-ruin-hydrant-shrine",
+          "nameKo": "이끼 낀 소화전·생존자 돌탑",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Stacked 3/4 stone cairn and rusted hydrant overgrown with ferns."
+        }
+      ]
+    },
+    "wl06_b17": {
+      "title": "WL06 Micro-Batch 17 (2 items: wl-w06-fauna-mutant-hive, wl-w06-fauna-bone-nest)",
+      "items": [
+        {
+          "id": "wl-w06-fauna-mutant-hive",
+          "nameKo": "변이 말벌 고철 벌집목",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "3/4 deadwood tree incorporating a rusted streetlamp arm and a huge ribbed paper-clay mutant wasp nest."
+        },
+        {
+          "id": "wl-w06-fauna-bone-nest",
+          "nameKo": "황무지 괴조 고철 둥지",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 circular nest woven from thick branches, scrap ribs, and spotted eggs."
+        }
+      ]
+    },
+    "wl06_v01": {
+      "title": "WL06 Sibling Variants (12 items)",
+      "items": [
+        {
+          "id": "wl-w06-tree-car-banyan-v2",
+          "nameKo": "폐차 삼킨 변이 반얀거목 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "wl-w06-tree-car-banyan",
+          "variantScope": "site",
+          "basePng": "wl06_b01/pieces/wl-w06-tree-car-banyan.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of wl-w06-tree-car-banyan (Massive 3/4 mutant olive-sage banyan tree with thick aerial roots crushing a Type-C orthographic 3/4 rusted sedan wreck (clear horizontal roof & hood top planes) and amber shelf fungi.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "wl-w06-tree-car-banyan-v3",
+          "nameKo": "폐차 삼킨 변이 반얀거목 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "wl-w06-tree-car-banyan",
+          "variantScope": "site",
+          "basePng": "wl06_b01/pieces/wl-w06-tree-car-banyan.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of wl-w06-tree-car-banyan (Massive 3/4 mutant olive-sage banyan tree with thick aerial roots crushing a Type-C orthographic 3/4 rusted sedan wreck (clear horizontal roof & hood top planes) and amber shelf fungi.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "wl-w06-tree-mutant-willow-v2",
+          "nameKo": "변이 포자 수양버들 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "wl-w06-tree-mutant-willow",
+          "variantScope": "site",
+          "basePng": "wl06_b03/pieces/wl-w06-tree-mutant-willow.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of wl-w06-tree-mutant-willow (3/4 drooping olive-teal mutant willow canopy with thick swollen root buttresses and glowing yellow-green spore pods.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "wl-w06-tree-mutant-willow-v3",
+          "nameKo": "변이 포자 수양버들 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "wl-w06-tree-mutant-willow",
+          "variantScope": "site",
+          "basePng": "wl06_b03/pieces/wl-w06-tree-mutant-willow.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of wl-w06-tree-mutant-willow (3/4 drooping olive-teal mutant willow canopy with thick swollen root buttresses and glowing yellow-green spore pods.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "wl-w06-tree-rebar-oak-v2",
+          "nameKo": "철근 콘크리트 관통 참나무 (개체변형 B)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "wl-w06-tree-rebar-oak",
+          "variantScope": "site",
+          "basePng": "wl06_b04/pieces/wl-w06-tree-rebar-oak.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of wl-w06-tree-rebar-oak (Resilient 3/4 wasteland oak bursting up through a cracked 3/4 concrete slab with bent rusted rebar rods.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "wl-w06-tree-rebar-oak-v3",
+          "nameKo": "철근 콘크리트 관통 참나무 (개체변형 C)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "wl-w06-tree-rebar-oak",
+          "variantScope": "site",
+          "basePng": "wl06_b04/pieces/wl-w06-tree-rebar-oak.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of wl-w06-tree-rebar-oak (Resilient 3/4 wasteland oak bursting up through a cracked 3/4 concrete slab with bent rusted rebar rods.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "wl-w06-tree-scorched-pine-v2",
+          "nameKo": "잿빛 열선 그을린 소나무 (개체변형 B)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "wl-w06-tree-scorched-pine",
+          "variantScope": "site",
+          "basePng": "wl06_b04/pieces/wl-w06-tree-scorched-pine.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of wl-w06-tree-scorched-pine (Asymmetric 3/4 blast-leaning pine with dusty sage-green needle pads on one side and charred darkwood ribs.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "wl-w06-tree-scorched-pine-v3",
+          "nameKo": "잿빛 열선 그을린 소나무 (개체변형 C)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "wl-w06-tree-scorched-pine",
+          "variantScope": "site",
+          "basePng": "wl06_b04/pieces/wl-w06-tree-scorched-pine.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of wl-w06-tree-scorched-pine (Asymmetric 3/4 blast-leaning pine with dusty sage-green needle pads on one side and charred darkwood ribs.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "wl-w06-tree-spore-acacia-v2",
+          "nameKo": "황무지 가시 우산수 (개체변형 B)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "variantOf": "wl-w06-tree-spore-acacia",
+          "variantScope": "site",
+          "basePng": "wl06_b04/pieces/wl-w06-tree-spore-acacia.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of wl-w06-tree-spore-acacia (Flat-crowned 3/4 dryland mutant acacia with chunky thorny boughs and olive-moss canopy plates.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "wl-w06-tree-spore-acacia-v3",
+          "nameKo": "황무지 가시 우산수 (개체변형 C)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "variantOf": "wl-w06-tree-spore-acacia",
+          "variantScope": "site",
+          "basePng": "wl06_b04/pieces/wl-w06-tree-spore-acacia.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of wl-w06-tree-spore-acacia (Flat-crowned 3/4 dryland mutant acacia with chunky thorny boughs and olive-moss canopy plates.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "wl-w06-tree-barrel-fig-v2",
+          "nameKo": "방사능 드럼통 기생 무화과 (개체변형 B)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "variantOf": "wl-w06-tree-barrel-fig",
+          "variantScope": "site",
+          "basePng": "wl06_b04/pieces/wl-w06-tree-barrel-fig.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of wl-w06-tree-barrel-fig (3/4 twisted fig tree whose roots wrap a tilted 3/4 rusted hazard drum leaking pale green sludge.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "wl-w06-tree-barrel-fig-v3",
+          "nameKo": "방사능 드럼통 기생 무화과 (개체변형 C)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "variantOf": "wl-w06-tree-barrel-fig",
+          "variantScope": "site",
+          "basePng": "wl06_b04/pieces/wl-w06-tree-barrel-fig.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of wl-w06-tree-barrel-fig (3/4 twisted fig tree whose roots wrap a tilted 3/4 rusted hazard drum leaking pale green sludge.) preserving occupied 16x16 cell mask."
+        }
+      ]
+    }
+  }
+}

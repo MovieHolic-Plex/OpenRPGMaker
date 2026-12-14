@@ -1,7 +1,7 @@
 {
   "kitId": "snow-north-bgen-v1",
-  "title": "북방 설원·바이킹(snow-north) 조립형 중·대형(L·XL) 5종 건축 키트 v1",
-  "summary": "바이킹 용머리 미드홀·서리 봉화대 망루·설산 노천온천 산장·빙석 요새관·모피광산 길드 5종 북방 랜드마크",
+  "title": "북방 설원·바이킹(snow-north) 조립형 중·대형(M·L·XL) 11종 건축 키트 v1",
+  "summary": "북방 설원 잠금 팔레트(pv=0·av=0·#000000=0) 34종 소형 조립 부품 + M·L·XL 11종 바이킹 랜드마크·설원 마을 건축물",
   "model": "gemini-4-carbon (thought_level: medium)",
   "license": "CC0",
   "palette": "../../../harness/building-gen/palettes/snow-north.json",
@@ -259,6 +259,61 @@
       "w": 4,
       "h": 2,
       "grounded": true
+    },
+    {
+      "id": "sn_portal_cabin_3x2",
+      "name": "sn_portal_cabin_3x2",
+      "file": "sn_portal_cabin_3x2.png",
+      "role": "portal",
+      "w": 3,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "sn_arcade_runeforge_4w",
+      "name": "sn_arcade_runeforge_4w",
+      "file": "sn_arcade_runeforge_4w.png",
+      "role": "arcade_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "sn_arcade_bakery_3w",
+      "name": "sn_arcade_bakery_3w",
+      "file": "sn_arcade_bakery_3w.png",
+      "role": "arcade_bay",
+      "w": 3,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "sn_arcade_smokehouse_4w",
+      "name": "sn_arcade_smokehouse_4w",
+      "file": "sn_arcade_smokehouse_4w.png",
+      "role": "arcade_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "sn_arcade_boathouse_4w",
+      "name": "sn_arcade_boathouse_4w",
+      "file": "sn_arcade_boathouse_4w.png",
+      "role": "arcade_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "sn_tower_stave_top",
+      "name": "sn_tower_stave_top",
+      "file": "sn_tower_stave_top.png",
+      "role": "tower_top",
+      "w": 4,
+      "h": 4,
+      "projection": "pavilion_34",
+      "minSideEavePx": 12
     }
   ],
   "compounds": [
@@ -1157,6 +1212,713 @@
           "part": "sn_portal_meadhall_4w",
           "x": 5,
           "y": 6
+        }
+      ]
+    },
+    {
+      "id": "sn-bgen-runestone-forge-smithy",
+      "name": "룬석 화로 북방 대장간 공방",
+      "topology": "arcade_hall",
+      "tier": "medium",
+      "w": 9,
+      "h": 7,
+      "door": {
+        "dx": 3,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "룬석 북방대장간",
+        "en": "RUNE FORGE",
+        "ja": "ルーン石鍛冶場",
+        "zh": "符石北方铁匠铺"
+      },
+      "description": "푸른 빙광이 흐르는 조각 룬석과 현무암 용광로·모루·전투도끼 진열대가 열린 본채 옆으로 광석 창고가 붙은 북방 대장간.",
+      "tags": [
+        "snow",
+        "forge",
+        "smithy",
+        "runestone",
+        "nordic",
+        "arcade"
+      ],
+      "stamps": [
+        {
+          "part": "sn_chimney_hearth",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "sn_chimney_hearth",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "sn_roof_nordic_l",
+          "mids": [
+            "sn_roof_nordic_mA",
+            "sn_roof_nordic_mB"
+          ],
+          "right": "sn_roof_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "sn_wall_basalt_l",
+          "mids": [
+            "sn_wall_basalt_m"
+          ],
+          "right": "sn_wall_basalt_r"
+        },
+        {
+          "part": "sn_arcade_runeforge_4w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "sn_roof_nordic_mA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "sn_roof_nordic_r",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 3,
+          "left": "sn_wall_basalt_m",
+          "mids": [
+            "sn_wall_basalt_m"
+          ],
+          "right": "sn_wall_basalt_r"
+        },
+        {
+          "part": "sn_plinth_basalt_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sn_plinth_basalt_m",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "sn_plinth_basalt_m",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "sn_portal_cabin_3x2",
+          "x": 3,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "sn-bgen-fur-trader-storehouse",
+      "name": "설원 겨울 모피 교역 상점",
+      "topology": "canopy_annex",
+      "tier": "medium",
+      "w": 8,
+      "h": 7,
+      "door": {
+        "dx": 2,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 2,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "설원 모피교역소",
+        "en": "FUR TRADER",
+        "ja": "雪原毛皮交易所",
+        "zh": "雪原毛皮商行"
+      },
+      "description": "따뜻한 등불이 켜진 2층 가문비나무 통나무 상점 옆으로 늑대·곰 모피 건조대와 빙정석 교역품 가판이 이어진 북방 교역 상점.",
+      "tags": [
+        "snow",
+        "fur",
+        "trader",
+        "merchant",
+        "shop",
+        "canopy"
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "sn_roof_nordic_l",
+          "mids": [
+            "sn_roof_nordic_mB"
+          ],
+          "right": "sn_roof_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "sn_wall_spruce_l",
+          "mids": [
+            "sn_wall_hearth_mA",
+            "sn_wall_shield_mB"
+          ],
+          "right": "sn_wall_spruce_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "sn_wall_spruce_l",
+          "mids": [
+            "sn_wall_hearth_mA"
+          ],
+          "right": "sn_wall_spruce_r"
+        },
+        {
+          "part": "sn_plinth_basalt_m",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "sn_plinth_basalt_m",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sn_roof_nordic_mA",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "sn_roof_nordic_r",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "sn_arcade_guild_4w",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sn_portal_cabin_3x2",
+          "x": 2,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "sn-bgen-hearth-baker-cabin",
+      "name": "통나무 벽돌화덕 빵집 산장",
+      "topology": "cruciform_portico",
+      "tier": "medium",
+      "w": 8,
+      "h": 7,
+      "door": {
+        "dx": 2,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 2,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "설원 화덕빵집",
+        "en": "HEARTH BAKERY",
+        "ja": "雪山の石窯パン屋",
+        "zh": "雪岭石炉面包房"
+      },
+      "description": "쌍둥이 화덕 굴뚝 아래 붉은 장작불 벽돌 오븐과 갓 구운 호밀빵 진열대가 놓이고 중앙 용머리 박공 현관이 돌출된 설원 빵집 산장.",
+      "tags": [
+        "snow",
+        "bakery",
+        "hearth",
+        "cabin",
+        "bread",
+        "shop"
+      ],
+      "stamps": [
+        {
+          "part": "sn_chimney_hearth",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "sn_chimney_hearth",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "sn_roof_nordic_l",
+          "mids": [
+            "sn_roof_nordic_mA",
+            "sn_roof_nordic_mB"
+          ],
+          "right": "sn_roof_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "sn_wall_spruce_l",
+          "mids": [
+            "sn_wall_hearth_mA"
+          ],
+          "right": "sn_wall_spruce_r"
+        },
+        {
+          "part": "sn_arcade_bakery_3w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "sn_arcade_bakery_3w",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "macro": "gable_wing",
+          "x": 2,
+          "y": 1,
+          "valley": "sn_gable_valley_4w",
+          "slope": "sn_gable_slope_4w",
+          "slopeRows": 0,
+          "front": "sn_gable_dragon_4w"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 4,
+          "left": "sn_wall_spruce_l",
+          "mids": [
+            "sn_wall_hearth_mA"
+          ],
+          "right": "sn_wall_spruce_r"
+        },
+        {
+          "part": "sn_plinth_basalt_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sn_portal_cabin_3x2",
+          "x": 2,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "sn-bgen-nordic-stave-chapel",
+      "name": "목조 용머리 스타브 성소 예배당",
+      "topology": "asymmetric_tower_l",
+      "tier": "large",
+      "w": 10,
+      "h": 8,
+      "door": {
+        "dx": 2,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 2,
+        "dy": 4,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "북방 스타브성소",
+        "en": "STAVE CHAPEL",
+        "ja": "北方スターヴ聖堂",
+        "zh": "北方木板圣堂"
+      },
+      "description": "용머리 옥탑이 솟은 가문비나무 본당 옆으로 다층 눈 덮인 널지붕과 황금 십자 용마루 첨탑 종루가 비대칭으로 솟은 북방 스타브 예배당.",
+      "tags": [
+        "snow",
+        "chapel",
+        "stave",
+        "sanctuary",
+        "nordic",
+        "temple"
+      ],
+      "passableCells": [
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "stamps": [
+        {
+          "part": "sn_crown_dragon_2w",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "sn_roof_nordic_l",
+          "mids": [
+            "sn_roof_nordic_mA",
+            "sn_roof_nordic_mB"
+          ],
+          "right": "sn_roof_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "sn_wall_spruce_l",
+          "mids": [
+            "sn_wall_hearth_mA",
+            "sn_wall_shield_mB"
+          ],
+          "right": "sn_wall_hearth_mA"
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "sn_plinth_basalt_m",
+          "mids": [
+            "sn_plinth_basalt_m"
+          ],
+          "right": "sn_plinth_basalt_m"
+        },
+        {
+          "part": "sn_portal_meadhall_4w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "left": "sn_wall_hearth_mA",
+          "mids": [
+            "sn_wall_shield_mB",
+            "sn_wall_hearth_mA"
+          ],
+          "right": "sn_wall_spruce_r"
+        },
+        {
+          "macro": "band_span",
+          "x": 6,
+          "y": 7,
+          "w": 4,
+          "left": "sn_plinth_basalt_m",
+          "mids": [
+            "sn_plinth_basalt_m"
+          ],
+          "right": "sn_plinth_basalt_m"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 4,
+          "left": "sn_wall_hearth_mA",
+          "mids": [
+            "sn_wall_hearth_mA"
+          ],
+          "right": "sn_wall_spruce_r"
+        },
+        {
+          "part": "sn_tower_stave_top",
+          "x": 6,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "sn-bgen-hunter-smokehouse-lodge",
+      "name": "설원 사냥꾼 연어·사슴고기 훈제 오두막",
+      "topology": "courtyard_u",
+      "tier": "large",
+      "w": 10,
+      "h": 8,
+      "door": {
+        "dx": 7,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 7,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "설원 훈제오두막",
+        "en": "SMOKEHOUSE",
+        "ja": "狩人の燻製小屋",
+        "zh": "雪原猎人熏肉屋"
+      },
+      "description": "연어와 사슴고기가 매달린 오리나무 훈제 화로 본채와 모피 건조대 서익·통나무 숙소 동익이 눈 쌓인 중정을 감싸는 사냥꾼 오두막.",
+      "tags": [
+        "snow",
+        "hunter",
+        "smokehouse",
+        "lodge",
+        "courtyard",
+        "cabin"
+      ],
+      "passableCells": [
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "stamps": [
+        {
+          "part": "sn_chimney_hearth",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "sn_chimney_hearth",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "sn_roof_nordic_l",
+          "mids": [
+            "sn_roof_nordic_mA",
+            "sn_roof_nordic_mB"
+          ],
+          "right": "sn_roof_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "sn_wall_spruce_l",
+          "mids": [
+            "sn_wall_hearth_mA",
+            "sn_wall_shield_mB"
+          ],
+          "right": "sn_wall_spruce_r"
+        },
+        {
+          "part": "sn_arcade_smokehouse_4w",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "macro": "gable_wing",
+          "x": 0,
+          "y": 2,
+          "valley": "sn_gable_valley_4w",
+          "slope": "sn_gable_slope_4w",
+          "slopeRows": 0,
+          "front": "sn_gable_dragon_4w"
+        },
+        {
+          "part": "sn_arcade_guild_4w",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "macro": "gable_wing",
+          "x": 6,
+          "y": 2,
+          "valley": "sn_gable_valley_4w",
+          "slope": "sn_gable_slope_4w",
+          "slopeRows": 0,
+          "front": "sn_gable_dragon_4w"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "left": "sn_wall_spruce_l",
+          "mids": [
+            "sn_wall_hearth_mA"
+          ],
+          "right": "sn_wall_spruce_r"
+        },
+        {
+          "part": "sn_plinth_basalt_m",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "sn_portal_cabin_3x2",
+          "x": 6,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "sn-bgen-harbor-longship-boathouse",
+      "name": "빙하 피오르 항구 바이킹 롱십 선박고",
+      "topology": "arcade_hall",
+      "tier": "large",
+      "w": 10,
+      "h": 8,
+      "door": {
+        "dx": 4,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "바이킹 롱십선박고",
+        "en": "BOATHOUSE",
+        "ja": "氷河港の竜船庫",
+        "zh": "冰峡长船船坞"
+      },
+      "description": "좌·우 피오르 진수대 아케이드 안에 용머리 클링커 롱십 선수와 원형 방패가 정박하고 중앙 박공 선장실 대문이 돌출된 바이킹 선박고.",
+      "tags": [
+        "snow",
+        "harbor",
+        "longship",
+        "boathouse",
+        "viking",
+        "arcade"
+      ],
+      "stamps": [
+        {
+          "part": "sn_crown_dragon_2w",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "sn_crown_dragon_2w",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "sn_roof_nordic_l",
+          "mids": [
+            "sn_roof_nordic_mA",
+            "sn_roof_nordic_mB"
+          ],
+          "right": "sn_roof_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "sn_wall_spruce_l",
+          "mids": [
+            "sn_wall_shield_mB",
+            "sn_wall_hearth_mA"
+          ],
+          "right": "sn_wall_spruce_r"
+        },
+        {
+          "part": "sn_arcade_boathouse_4w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "sn_arcade_boathouse_4w",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "macro": "gable_wing",
+          "x": 3,
+          "y": 2,
+          "valley": "sn_gable_valley_4w",
+          "slope": "sn_gable_slope_4w",
+          "slopeRows": 0,
+          "front": "sn_gable_dragon_4w"
+        },
+        {
+          "part": "sn_portal_meadhall_4w",
+          "x": 3,
+          "y": 5
         }
       ]
     }

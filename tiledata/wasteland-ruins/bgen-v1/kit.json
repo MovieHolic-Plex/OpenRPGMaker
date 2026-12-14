@@ -1,7 +1,7 @@
 {
   "kitId": "wasteland-ruins-bgen-v1",
-  "title": "황무지 폐허(wasteland_ruins) 조립형 중·대형(L·XL) 건축 키트 v1",
-  "summary": "폐컨테이너·골함석·철골 트러스·리벳 급수탑 모듈 28종 + 5대 황무지 생존 요새 랜드마크",
+  "title": "황무지 폐허(wasteland_ruins) 조립형 중·대형(M·L·XL) 건축 키트 v1",
+  "summary": "폐컨테이너·골함석·철골 트러스·리벳 급수탑 모듈 35종 + 11대 황무지 생존 정착지 복합 건축물",
   "model": "gemini-4-carbon (thought_level: medium)",
   "license": "CC0",
   "palette": "../../../harness/building-gen/palettes/wasteland-ruins.json",
@@ -262,6 +262,68 @@
       "minEllipseSagPx": 9,
       "minEllipseRatio": 0.28,
       "file": "wl_crown_rustdome_6w.png"
+    },
+    {
+      "id": "wl_gable_valley_1h_4w",
+      "name": "황무지 4칸 단층 철골 박공 골지붕",
+      "role": "gable_valley",
+      "w": 4,
+      "h": 1,
+      "file": "wl_gable_valley_1h_4w.png"
+    },
+    {
+      "id": "wl_ramp_tread_4w",
+      "name": "황무지 4칸 철판 경사로·모래주머니 계단",
+      "role": "terrace_stair",
+      "w": 4,
+      "h": 1,
+      "grounded": true,
+      "file": "wl_ramp_tread_4w.png"
+    },
+    {
+      "id": "wl_canopy_medclinic_4w",
+      "name": "황무지 적십자 구호 컨테이너 의무소 캐노피 문",
+      "role": "canopy_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "wl_canopy_medclinic_4w.png"
+    },
+    {
+      "id": "wl_arcade_noodle_3w",
+      "name": "황무지 네온 드럼통 국수식당 개방 포장마차",
+      "role": "arcade_bay",
+      "w": 3,
+      "h": 2,
+      "grounded": true,
+      "file": "wl_arcade_noodle_3w.png"
+    },
+    {
+      "id": "wl_portal_diner_3w",
+      "name": "황무지 네온 국수식당 주방 현관문",
+      "role": "portal",
+      "w": 3,
+      "h": 3,
+      "grounded": true,
+      "file": "wl_portal_diner_3w.png"
+    },
+    {
+      "id": "wl_roof_hydroglass_mC",
+      "name": "황무지 재활용 유리 수경재배 온실 지붕 C",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "wl_roof_hydroglass_mC.png"
+    },
+    {
+      "id": "wl_tower_radiomast_4w",
+      "name": "황무지 단파 안테나·레이더 접시 통신초소 탑 상부",
+      "role": "tower_top",
+      "w": 4,
+      "h": 4,
+      "projection": "pavilion_34",
+      "minSideEavePx": 14,
+      "file": "wl_tower_radiomast_4w.png"
     }
   ],
   "compounds": [
@@ -1211,6 +1273,840 @@
           "part": "wl_porch_col_hbeam_3h",
           "x": 8,
           "y": 5
+        }
+      ]
+    },
+    {
+      "id": "wl-bgen-scrap-med-clinic",
+      "name": "생존자 컨테이너 구호 의무소",
+      "topology": "canopy_annex",
+      "tier": "medium",
+      "w": 8,
+      "h": 7,
+      "door": {
+        "dx": 4,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 3,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "생존자 구호의무소",
+        "en": "SCRAP MED CLINIC",
+        "ja": "救護コンテナ診療所",
+        "zh": "幸存者集装箱诊所"
+      },
+      "passableCells": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "tags": [
+        "wasteland-ruins",
+        "clinic",
+        "hospital",
+        "medical",
+        "canopy"
+      ],
+      "description": "백색 도색 컨테이너에 붉은 십자 표식과 응급 천막 캐노피, 철판 들것 경사로가 돌출된 생존자 구호 의무소",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "wl_roof_iron_l",
+          "mids": [
+            "wl_roof_iron_mB",
+            "wl_roof_iron_mA"
+          ],
+          "right": "wl_roof_iron_r"
+        },
+        {
+          "part": "wl_chimney_exhaust_2w",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "wl_wall_scrap1f_l",
+          "mids": [
+            "wl_wall_scrap1f_mB",
+            "wl_wall_scrap1f_mA"
+          ],
+          "right": "wl_wall_scrap1f_r"
+        },
+        {
+          "part": "wl_win_slit_grille",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "wl_win_slit_grille",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "wl_canopy_medclinic_4w",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "wl_ramp_tread_4w",
+          "x": 3,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "wl-bgen-rad-noodle-diner",
+      "name": "네온 드럼통 황무지 국수 식당",
+      "topology": "arcade_hall",
+      "tier": "medium",
+      "w": 9,
+      "h": 7,
+      "door": {
+        "dx": 4,
+        "dy": 6,
+        "w": 1,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 4,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "황무지 국수식당",
+        "en": "RAD NOODLE DINER",
+        "ja": "荒野ネオン麺食堂",
+        "zh": "废土霓虹面馆"
+      },
+      "passableCells": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "tags": [
+        "wasteland-ruins",
+        "diner",
+        "noodle",
+        "tavern",
+        "arcade"
+      ],
+      "description": "분홍·청록 네온 사인과 김이 피어오르는 육수 솥, 폐드럼통 의자가 늘어선 개방 카운터 아케이드형 황무지 국수 식당",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "left": "wl_roof_iron_l",
+          "mids": [
+            "wl_roof_iron_mA",
+            "wl_roof_iron_mB",
+            "wl_roof_iron_mA"
+          ],
+          "right": "wl_roof_iron_r"
+        },
+        {
+          "part": "wl_chimney_exhaust_2w",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "wl_chimney_exhaust_2w",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "wl_wall_bunker2f_l",
+          "mids": [
+            "wl_wall_bunker2f_mA"
+          ],
+          "right": "wl_wall_bunker2f_r"
+        },
+        {
+          "part": "wl_win_slit_grille",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "wl_win_slit_grille",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "wl_arcade_noodle_3w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "wl_portal_diner_3w",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "wl_arcade_noodle_3w",
+          "x": 6,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "wl-bgen-ammo-gunsmith-bunker",
+      "name": "방폭문 탄약·총기 개조 공방",
+      "topology": "cruciform_portico",
+      "tier": "medium",
+      "w": 8,
+      "h": 7,
+      "door": {
+        "dx": 3,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 3,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "탄약·총기공방",
+        "en": "AMMO & GUNSMITH",
+        "ja": "防爆弾薬銃器工房",
+        "zh": "防爆弹药枪械坊"
+      },
+      "passableCells": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "tags": [
+        "wasteland-ruins",
+        "gunsmith",
+        "ammo",
+        "armory",
+        "bunker",
+        "portico"
+      ],
+      "description": "철골 트러스 호이스트 포티코와 전고 H빔 기둥 아래 철조망 방폭문과 장갑 총안구가 버티는 탄약·총기 개조 벙커 공방",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 8,
+          "left": "wl_roof_iron_l",
+          "mids": [
+            "wl_roof_iron_mA",
+            "wl_roof_iron_mB"
+          ],
+          "right": "wl_roof_iron_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "wl_wall_bunker2f_l",
+          "mids": [
+            "wl_wall_bunker2f_mA"
+          ],
+          "right": "wl_wall_bunker2f_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "wl_wall_scrap1f_l",
+          "mids": [
+            "wl_wall_scrap1f_mB",
+            "wl_wall_scrap1f_mA"
+          ],
+          "right": "wl_wall_scrap1f_r"
+        },
+        {
+          "part": "wl_win_slit_grille",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "wl_win_slit_grille",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "macro": "gable_wing",
+          "x": 2,
+          "y": 0,
+          "valley": "wl_gable_valley_1h_4w",
+          "valleyH": 1,
+          "slopeRows": 0,
+          "front": "wl_gable_front_4w"
+        },
+        {
+          "part": "wl_portal_blast_gate_4w",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "wl_ramp_tread_4w",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "wl_porch_col_hbeam_3h",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "wl_porch_col_hbeam_3h",
+          "x": 5,
+          "y": 3
+        }
+      ]
+    },
+    {
+      "id": "wl-bgen-hydroponic-dome-shed",
+      "name": "재활용 유리 수경재배 온실동",
+      "topology": "canopy_annex",
+      "tier": "medium",
+      "w": 9,
+      "h": 7,
+      "door": {
+        "dx": 5,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 3,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "수경재배 온실동",
+        "en": "HYDROPONIC DOME",
+        "ja": "水耕栽培ドーム棟",
+        "zh": "再生玻璃水培温室"
+      },
+      "passableCells": [
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "tags": [
+        "wasteland-ruins",
+        "hydroponic",
+        "greenhouse",
+        "dome",
+        "farm",
+        "canopy"
+      ],
+      "description": "녹슨 지오데식 채광 돔과 재활용 유리 온실 지붕 아래 초록 작물이 자라고 우측 출하 캐노피 셔터가 돌출된 수경재배 온실동",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "left": "wl_roof_iron_l",
+          "mids": [
+            "wl_roof_hydroglass_mC",
+            "wl_roof_iron_mB",
+            "wl_roof_hydroglass_mC"
+          ],
+          "right": "wl_roof_iron_r"
+        },
+        {
+          "part": "wl_crown_rustdome_6w",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "wl_wall_scrap1f_l",
+          "mids": [
+            "wl_wall_scrap1f_mB",
+            "wl_wall_scrap1f_mA"
+          ],
+          "right": "wl_wall_scrap1f_r"
+        },
+        {
+          "part": "wl_win_slit_grille",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "wl_win_slit_grille",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "wl_portal_garage_canopy_4w",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "wl_ramp_tread_4w",
+          "x": 4,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "wl-bgen-salvage-radio-tower",
+      "name": "고철 안테나 단파 통신 초소",
+      "topology": "asymmetric_tower_l",
+      "tier": "large",
+      "w": 10,
+      "h": 8,
+      "door": {
+        "dx": 2,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 2,
+        "dy": 4,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "단파 통신초소",
+        "en": "SALVAGE RADIO POST",
+        "ja": "短波通信アンテナ哨",
+        "zh": "废铁短波通讯哨"
+      },
+      "passableCells": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "tags": [
+        "wasteland-ruins",
+        "radio",
+        "antenna",
+        "outpost",
+        "watchtower"
+      ],
+      "description": "파라볼라 레이더 접시와 적색 항공 경광등이 달린 단파 통신 감시탑이 우측에 솟고 좌측 송신기 방폭 벙커가 결합된 통신 초소",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "wl_roof_iron_l",
+          "mids": [
+            "wl_roof_iron_mB",
+            "wl_roof_iron_mA",
+            "wl_roof_iron_mB"
+          ],
+          "right": "wl_roof_iron_r"
+        },
+        {
+          "part": "wl_chimney_exhaust_2w",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "wl_wall_bunker2f_l",
+          "mids": [
+            "wl_wall_bunker2f_mA"
+          ],
+          "right": "wl_wall_bunker2f_mA"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "wl_wall_scrap1f_l",
+          "mids": [
+            "wl_wall_scrap1f_mB",
+            "wl_wall_scrap1f_mA"
+          ],
+          "right": "wl_wall_scrap1f_mB"
+        },
+        {
+          "part": "wl_portal_blast_gate_4w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "wl_ramp_tread_4w",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "wl_tower_base_4w",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "wl_tower_shaft_4w",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "wl_tower_radiomast_4w",
+          "x": 6,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "wl-bgen-caravan-brahmin-post",
+      "name": "황무지 카라반 물자 교역소",
+      "topology": "courtyard_u",
+      "tier": "large",
+      "w": 10,
+      "h": 8,
+      "door": {
+        "dx": 4,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 3,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "카라반 물자교역소",
+        "en": "CARAVAN TRADE POST",
+        "ja": "荒野キャラバン交易処",
+        "zh": "废土商队物资驿站"
+      },
+      "passableCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "tags": [
+        "wasteland-ruins",
+        "caravan",
+        "trading-post",
+        "depot",
+        "courtyard"
+      ],
+      "description": "양측 고철 컨테이너 짐칸 날개동이 카라반 짐수레 하역 중정을 ㄷ자로 호위하고 중앙 정비 셔터 캐노피가 열린 물자 교역소",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "wl_roof_iron_l",
+          "mids": [
+            "wl_roof_iron_mA",
+            "wl_roof_iron_mB"
+          ],
+          "right": "wl_roof_iron_r"
+        },
+        {
+          "part": "wl_chimney_exhaust_2w",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "wl_wall_scrap1f_l",
+          "mids": [
+            "wl_wall_scrap1f_mA",
+            "wl_wall_scrap1f_mB"
+          ],
+          "right": "wl_wall_scrap1f_r"
+        },
+        {
+          "part": "wl_portal_garage_canopy_4w",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "wl_roof_iron_l",
+          "mids": [],
+          "right": "wl_roof_iron_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "wl_wall_scrap1f_l",
+          "mids": [
+            "wl_wall_scrap1f_mB",
+            "wl_wall_scrap1f_mA"
+          ],
+          "right": "wl_wall_scrap1f_r"
+        },
+        {
+          "part": "wl_win_slit_grille",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "macro": "ridge_span",
+          "x": 6,
+          "y": 3,
+          "w": 4,
+          "left": "wl_roof_iron_l",
+          "mids": [],
+          "right": "wl_roof_iron_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "left": "wl_wall_scrap1f_l",
+          "mids": [
+            "wl_wall_scrap1f_mA",
+            "wl_wall_scrap1f_mB"
+          ],
+          "right": "wl_wall_scrap1f_r"
+        },
+        {
+          "part": "wl_win_slit_grille",
+          "x": 8,
+          "y": 6
         }
       ]
     }

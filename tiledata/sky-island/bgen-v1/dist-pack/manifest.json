@@ -1,7 +1,7 @@
 {
   "schema": "oprn-store-pack/1",
-  "title": "천공 부유섬(sky_island) 조립형 중·대형(L·XL) 건축 키트 v1",
-  "summary": "백대리석·황금 코니스·청슬레이트/마력석 지붕 모듈 28종 + 5대 천공 부유섬 복합 랜드마크",
+  "title": "천공 부유섬(sky_island) 조립형 중·대형(M·L·XL) 건축 키트 v1",
+  "summary": "백대리석·황금 코니스·청슬레이트/마력석 지붕 모듈 34종 + 11대 천공 부유섬 복합 건축물",
   "description": "Generated with building-gen 0.1.0 (gemini-4-carbon (thought_level: medium)).",
   "tags": [
     "sky-island",
@@ -23,14 +23,14 @@
         "id": "tex_sky-island-bgen-v1",
         "name": "sky-island-bgen-v1.png",
         "kind": "tileset",
-        "blob": "cac105d4ecd3916ce079bbcaf21e6097df938cbf7e24d94f9cb3855e9d16c16b",
+        "blob": "434629787e5d825d74c831f355c65d7226d7e2107e0d97c79e524c4dee8b0c44",
         "mime": "image/png",
         "meta": {
           "width": 256,
-          "height": 240,
+          "height": 320,
           "tileSize": 16,
           "tilesPerRow": 16,
-          "frameCount": 232
+          "frameCount": 308
         },
         "generation": {
           "method": "generative-model",
@@ -42,7 +42,7 @@
     "tilesets": {
       "ts_sky-island-bgen-v1": {
         "id": "ts_sky-island-bgen-v1",
-        "name": "천공 부유섬(sky_island) 조립형 중·대형(L·XL) 건축 키트 v1",
+        "name": "천공 부유섬(sky_island) 조립형 중·대형(M·L·XL) 건축 키트 v1",
         "image": {
           "type": "uploaded",
           "id": "tex_sky-island-bgen-v1"
@@ -50,7 +50,7 @@
         "kind": "custom",
         "tileSize": 16,
         "tilesPerRow": 16,
-        "count": 232,
+        "count": 308,
         "passability": [
           {
             "up": true,
@@ -1217,6 +1217,462 @@
             "right": false
           },
           {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
             "up": false,
             "down": false,
             "left": false,
@@ -1639,6 +2095,75 @@
           "upper",
           "upper",
           "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
           "upper",
           "upper",
           "upper",
@@ -1677,9 +2202,92 @@
           "upper",
           "upper",
           "upper",
-          "upper"
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower"
         ],
         "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -6236,6 +6844,1610 @@
             "confidence": "high"
           },
           {
+            "label": "풍경 소리 바람의 소신전 (3,1)",
+            "description": "황금 바람종과 백대리석 코린트 열주 포티코가 십자형으로 돌출하고 맑은 청슬레이트 박공 아래 대리석 전면 계단이 놓인 바람의 소신전",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "sanctuary",
+              "shrine",
+              "wind-chime",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "풍경 소리 바람의 소신전 (4,1)",
+            "description": "황금 바람종과 백대리석 코린트 열주 포티코가 십자형으로 돌출하고 맑은 청슬레이트 박공 아래 대리석 전면 계단이 놓인 바람의 소신전",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "sanctuary",
+              "shrine",
+              "wind-chime",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "풍경 소리 바람의 소신전 (5,1)",
+            "description": "황금 바람종과 백대리석 코린트 열주 포티코가 십자형으로 돌출하고 맑은 청슬레이트 박공 아래 대리석 전면 계단이 놓인 바람의 소신전",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "sanctuary",
+              "shrine",
+              "wind-chime",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "풍경 소리 바람의 소신전 (6,1)",
+            "description": "황금 바람종과 백대리석 코린트 열주 포티코가 십자형으로 돌출하고 맑은 청슬레이트 박공 아래 대리석 전면 계단이 놓인 바람의 소신전",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "sanctuary",
+              "shrine",
+              "wind-chime",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "풍경 소리 바람의 소신전 (3,7)",
+            "description": "황금 바람종과 백대리석 코린트 열주 포티코가 십자형으로 돌출하고 맑은 청슬레이트 박공 아래 대리석 전면 계단이 놓인 바람의 소신전",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "sanctuary",
+              "shrine",
+              "wind-chime",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "풍경 소리 바람의 소신전 (4,7)",
+            "description": "황금 바람종과 백대리석 코린트 열주 포티코가 십자형으로 돌출하고 맑은 청슬레이트 박공 아래 대리석 전면 계단이 놓인 바람의 소신전",
+            "role": "building",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "sanctuary",
+              "shrine",
+              "wind-chime",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "풍경 소리 바람의 소신전 (5,7)",
+            "description": "황금 바람종과 백대리석 코린트 열주 포티코가 십자형으로 돌출하고 맑은 청슬레이트 박공 아래 대리석 전면 계단이 놓인 바람의 소신전",
+            "role": "building",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "sanctuary",
+              "shrine",
+              "wind-chime",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "풍경 소리 바람의 소신전 (6,7)",
+            "description": "황금 바람종과 백대리석 코린트 열주 포티코가 십자형으로 돌출하고 맑은 청슬레이트 박공 아래 대리석 전면 계단이 놓인 바람의 소신전",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "sanctuary",
+              "shrine",
+              "wind-chime",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부유석 에테르 세공 공방 (4,2)",
+            "description": "에테르 프리즘 유리 캐노피와 세공 진열창이 전면으로 돌출하고 좌측 하늘샘 연마 수조와 혼천의 크라운이 빛나는 부유석 에테르 세공 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "atelier",
+              "crystal",
+              "craft",
+              "workshop",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부유석 에테르 세공 공방 (6,2)",
+            "description": "에테르 프리즘 유리 캐노피와 세공 진열창이 전면으로 돌출하고 좌측 하늘샘 연마 수조와 혼천의 크라운이 빛나는 부유석 에테르 세공 공방",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "atelier",
+              "crystal",
+              "craft",
+              "workshop",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부유석 에테르 세공 공방 (4,3)",
+            "description": "에테르 프리즘 유리 캐노피와 세공 진열창이 전면으로 돌출하고 좌측 하늘샘 연마 수조와 혼천의 크라운이 빛나는 부유석 에테르 세공 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "atelier",
+              "crystal",
+              "craft",
+              "workshop",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부유석 에테르 세공 공방 (4,4)",
+            "description": "에테르 프리즘 유리 캐노피와 세공 진열창이 전면으로 돌출하고 좌측 하늘샘 연마 수조와 혼천의 크라운이 빛나는 부유석 에테르 세공 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "atelier",
+              "crystal",
+              "craft",
+              "workshop",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부유석 에테르 세공 공방 (5,4)",
+            "description": "에테르 프리즘 유리 캐노피와 세공 진열창이 전면으로 돌출하고 좌측 하늘샘 연마 수조와 혼천의 크라운이 빛나는 부유석 에테르 세공 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "atelier",
+              "crystal",
+              "craft",
+              "workshop",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부유석 에테르 세공 공방 (6,4)",
+            "description": "에테르 프리즘 유리 캐노피와 세공 진열창이 전면으로 돌출하고 좌측 하늘샘 연마 수조와 혼천의 크라운이 빛나는 부유석 에테르 세공 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "atelier",
+              "crystal",
+              "craft",
+              "workshop",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부유석 에테르 세공 공방 (7,4)",
+            "description": "에테르 프리즘 유리 캐노피와 세공 진열창이 전면으로 돌출하고 좌측 하늘샘 연마 수조와 혼천의 크라운이 빛나는 부유석 에테르 세공 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "atelier",
+              "crystal",
+              "craft",
+              "workshop",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부유석 에테르 세공 공방 (4,5)",
+            "description": "에테르 프리즘 유리 캐노피와 세공 진열창이 전면으로 돌출하고 좌측 하늘샘 연마 수조와 혼천의 크라운이 빛나는 부유석 에테르 세공 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "atelier",
+              "crystal",
+              "craft",
+              "workshop",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부유석 에테르 세공 공방 (5,5)",
+            "description": "에테르 프리즘 유리 캐노피와 세공 진열창이 전면으로 돌출하고 좌측 하늘샘 연마 수조와 혼천의 크라운이 빛나는 부유석 에테르 세공 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "atelier",
+              "crystal",
+              "craft",
+              "workshop",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부유석 에테르 세공 공방 (6,5)",
+            "description": "에테르 프리즘 유리 캐노피와 세공 진열창이 전면으로 돌출하고 좌측 하늘샘 연마 수조와 혼천의 크라운이 빛나는 부유석 에테르 세공 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "atelier",
+              "crystal",
+              "craft",
+              "workshop",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부유석 에테르 세공 공방 (7,5)",
+            "description": "에테르 프리즘 유리 캐노피와 세공 진열창이 전면으로 돌출하고 좌측 하늘샘 연마 수조와 혼천의 크라운이 빛나는 부유석 에테르 세공 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "atelier",
+              "crystal",
+              "craft",
+              "workshop",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부유석 에테르 세공 공방 (1,6)",
+            "description": "에테르 프리즘 유리 캐노피와 세공 진열창이 전면으로 돌출하고 좌측 하늘샘 연마 수조와 혼천의 크라운이 빛나는 부유석 에테르 세공 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "atelier",
+              "crystal",
+              "craft",
+              "workshop",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부유석 에테르 세공 공방 (2,6)",
+            "description": "에테르 프리즘 유리 캐노피와 세공 진열창이 전면으로 돌출하고 좌측 하늘샘 연마 수조와 혼천의 크라운이 빛나는 부유석 에테르 세공 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "atelier",
+              "crystal",
+              "craft",
+              "workshop",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부유석 에테르 세공 공방 (4,6)",
+            "description": "에테르 프리즘 유리 캐노피와 세공 진열창이 전면으로 돌출하고 좌측 하늘샘 연마 수조와 혼천의 크라운이 빛나는 부유석 에테르 세공 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "atelier",
+              "crystal",
+              "craft",
+              "workshop",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부유석 에테르 세공 공방 (5,6)",
+            "description": "에테르 프리즘 유리 캐노피와 세공 진열창이 전면으로 돌출하고 좌측 하늘샘 연마 수조와 혼천의 크라운이 빛나는 부유석 에테르 세공 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "atelier",
+              "crystal",
+              "craft",
+              "workshop",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부유석 에테르 세공 공방 (6,6)",
+            "description": "에테르 프리즘 유리 캐노피와 세공 진열창이 전면으로 돌출하고 좌측 하늘샘 연마 수조와 혼천의 크라운이 빛나는 부유석 에테르 세공 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "atelier",
+              "crystal",
+              "craft",
+              "workshop",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부유석 에테르 세공 공방 (7,6)",
+            "description": "에테르 프리즘 유리 캐노피와 세공 진열창이 전면으로 돌출하고 좌측 하늘샘 연마 수조와 혼천의 크라운이 빛나는 부유석 에테르 세공 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "atelier",
+              "crystal",
+              "craft",
+              "workshop",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천공 항해사 날개 여관 (6,2)",
+            "description": "동·서 쌍둥이 날개 객실동이 아늑한 ㄷ자 구름 중정을 감싸고 중앙 황동 비공정 승강 캐노피 현관이 여행자를 맞이하는 천공 항해사 여관",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "sky-island",
+              "inn",
+              "tavern",
+              "skyfarer",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천공 항해사 날개 여관 (1,4)",
+            "description": "동·서 쌍둥이 날개 객실동이 아늑한 ㄷ자 구름 중정을 감싸고 중앙 황동 비공정 승강 캐노피 현관이 여행자를 맞이하는 천공 항해사 여관",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "sky-island",
+              "inn",
+              "tavern",
+              "skyfarer",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천공 항해사 날개 여관 (2,4)",
+            "description": "동·서 쌍둥이 날개 객실동이 아늑한 ㄷ자 구름 중정을 감싸고 중앙 황동 비공정 승강 캐노피 현관이 여행자를 맞이하는 천공 항해사 여관",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "sky-island",
+              "inn",
+              "tavern",
+              "skyfarer",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천공 항해사 날개 여관 (3,4)",
+            "description": "동·서 쌍둥이 날개 객실동이 아늑한 ㄷ자 구름 중정을 감싸고 중앙 황동 비공정 승강 캐노피 현관이 여행자를 맞이하는 천공 항해사 여관",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "sky-island",
+              "inn",
+              "tavern",
+              "skyfarer",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천공 항해사 날개 여관 (4,4)",
+            "description": "동·서 쌍둥이 날개 객실동이 아늑한 ㄷ자 구름 중정을 감싸고 중앙 황동 비공정 승강 캐노피 현관이 여행자를 맞이하는 천공 항해사 여관",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "sky-island",
+              "inn",
+              "tavern",
+              "skyfarer",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천공 항해사 날개 여관 (7,4)",
+            "description": "동·서 쌍둥이 날개 객실동이 아늑한 ㄷ자 구름 중정을 감싸고 중앙 황동 비공정 승강 캐노피 현관이 여행자를 맞이하는 천공 항해사 여관",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "sky-island",
+              "inn",
+              "tavern",
+              "skyfarer",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천공 항해사 날개 여관 (8,4)",
+            "description": "동·서 쌍둥이 날개 객실동이 아늑한 ㄷ자 구름 중정을 감싸고 중앙 황동 비공정 승강 캐노피 현관이 여행자를 맞이하는 천공 항해사 여관",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "sky-island",
+              "inn",
+              "tavern",
+              "skyfarer",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천공 항해사 날개 여관 (9,4)",
+            "description": "동·서 쌍둥이 날개 객실동이 아늑한 ㄷ자 구름 중정을 감싸고 중앙 황동 비공정 승강 캐노피 현관이 여행자를 맞이하는 천공 항해사 여관",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "sky-island",
+              "inn",
+              "tavern",
+              "skyfarer",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천공 항해사 날개 여관 (10,4)",
+            "description": "동·서 쌍둥이 날개 객실동이 아늑한 ㄷ자 구름 중정을 감싸고 중앙 황동 비공정 승강 캐노피 현관이 여행자를 맞이하는 천공 항해사 여관",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "sky-island",
+              "inn",
+              "tavern",
+              "skyfarer",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천공 항해사 날개 여관 (1,5)",
+            "description": "동·서 쌍둥이 날개 객실동이 아늑한 ㄷ자 구름 중정을 감싸고 중앙 황동 비공정 승강 캐노피 현관이 여행자를 맞이하는 천공 항해사 여관",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "sky-island",
+              "inn",
+              "tavern",
+              "skyfarer",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천공 항해사 날개 여관 (4,5)",
+            "description": "동·서 쌍둥이 날개 객실동이 아늑한 ㄷ자 구름 중정을 감싸고 중앙 황동 비공정 승강 캐노피 현관이 여행자를 맞이하는 천공 항해사 여관",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "sky-island",
+              "inn",
+              "tavern",
+              "skyfarer",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천공 항해사 날개 여관 (7,5)",
+            "description": "동·서 쌍둥이 날개 객실동이 아늑한 ㄷ자 구름 중정을 감싸고 중앙 황동 비공정 승강 캐노피 현관이 여행자를 맞이하는 천공 항해사 여관",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "sky-island",
+              "inn",
+              "tavern",
+              "skyfarer",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천공 항해사 날개 여관 (10,5)",
+            "description": "동·서 쌍둥이 날개 객실동이 아늑한 ㄷ자 구름 중정을 감싸고 중앙 황동 비공정 승강 캐노피 현관이 여행자를 맞이하는 천공 항해사 여관",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "sky-island",
+              "inn",
+              "tavern",
+              "skyfarer",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "태양석 황금 대장간 (4,5)",
+            "description": "1층 좌·우 개방 대리석 아케이드 안에서 태양석 황금 화로와 모루가 타오르고 지붕 위 혼천의 크라운이 태양광을 모으는 천공 대장간",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "forge",
+              "smith",
+              "sunstone",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "태양석 황금 대장간 (5,5)",
+            "description": "1층 좌·우 개방 대리석 아케이드 안에서 태양석 황금 화로와 모루가 타오르고 지붕 위 혼천의 크라운이 태양광을 모으는 천공 대장간",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "forge",
+              "smith",
+              "sunstone",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "태양석 황금 대장간 (6,5)",
+            "description": "1층 좌·우 개방 대리석 아케이드 안에서 태양석 황금 화로와 모루가 타오르고 지붕 위 혼천의 크라운이 태양광을 모으는 천공 대장간",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "forge",
+              "smith",
+              "sunstone",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "태양석 황금 대장간 (1,6)",
+            "description": "1층 좌·우 개방 대리석 아케이드 안에서 태양석 황금 화로와 모루가 타오르고 지붕 위 혼천의 크라운이 태양광을 모으는 천공 대장간",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "forge",
+              "smith",
+              "sunstone",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "태양석 황금 대장간 (2,6)",
+            "description": "1층 좌·우 개방 대리석 아케이드 안에서 태양석 황금 화로와 모루가 타오르고 지붕 위 혼천의 크라운이 태양광을 모으는 천공 대장간",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "forge",
+              "smith",
+              "sunstone",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "태양석 황금 대장간 (3,6)",
+            "description": "1층 좌·우 개방 대리석 아케이드 안에서 태양석 황금 화로와 모루가 타오르고 지붕 위 혼천의 크라운이 태양광을 모으는 천공 대장간",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "forge",
+              "smith",
+              "sunstone",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "태양석 황금 대장간 (4,6)",
+            "description": "1층 좌·우 개방 대리석 아케이드 안에서 태양석 황금 화로와 모루가 타오르고 지붕 위 혼천의 크라운이 태양광을 모으는 천공 대장간",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "forge",
+              "smith",
+              "sunstone",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "태양석 황금 대장간 (5,6)",
+            "description": "1층 좌·우 개방 대리석 아케이드 안에서 태양석 황금 화로와 모루가 타오르고 지붕 위 혼천의 크라운이 태양광을 모으는 천공 대장간",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "forge",
+              "smith",
+              "sunstone",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "태양석 황금 대장간 (6,6)",
+            "description": "1층 좌·우 개방 대리석 아케이드 안에서 태양석 황금 화로와 모루가 타오르고 지붕 위 혼천의 크라운이 태양광을 모으는 천공 대장간",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "forge",
+              "smith",
+              "sunstone",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "태양석 황금 대장간 (1,7)",
+            "description": "1층 좌·우 개방 대리석 아케이드 안에서 태양석 황금 화로와 모루가 타오르고 지붕 위 혼천의 크라운이 태양광을 모으는 천공 대장간",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "forge",
+              "smith",
+              "sunstone",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "태양석 황금 대장간 (2,7)",
+            "description": "1층 좌·우 개방 대리석 아케이드 안에서 태양석 황금 화로와 모루가 타오르고 지붕 위 혼천의 크라운이 태양광을 모으는 천공 대장간",
+            "role": "building",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "forge",
+              "smith",
+              "sunstone",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "태양석 황금 대장간 (3,7)",
+            "description": "1층 좌·우 개방 대리석 아케이드 안에서 태양석 황금 화로와 모루가 타오르고 지붕 위 혼천의 크라운이 태양광을 모으는 천공 대장간",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "forge",
+              "smith",
+              "sunstone",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "태양석 황금 대장간 (4,7)",
+            "description": "1층 좌·우 개방 대리석 아케이드 안에서 태양석 황금 화로와 모루가 타오르고 지붕 위 혼천의 크라운이 태양광을 모으는 천공 대장간",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "forge",
+              "smith",
+              "sunstone",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "태양석 황금 대장간 (5,7)",
+            "description": "1층 좌·우 개방 대리석 아케이드 안에서 태양석 황금 화로와 모루가 타오르고 지붕 위 혼천의 크라운이 태양광을 모으는 천공 대장간",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "forge",
+              "smith",
+              "sunstone",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "태양석 황금 대장간 (6,7)",
+            "description": "1층 좌·우 개방 대리석 아케이드 안에서 태양석 황금 화로와 모루가 타오르고 지붕 위 혼천의 크라운이 태양광을 모으는 천공 대장간",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "forge",
+              "smith",
+              "sunstone",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "구름 이슬 약초 유리정원 (3,3)",
+            "description": "청록 에테르 유리 채광 지붕의 온실 본관과 좌·우 회랑, 남측 백색 열주 아치문이 중앙 하늘샘 이슬 분수 정원을 ㅁ자로 감싸는 약초 유리정원",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "sky-island",
+              "conservatory",
+              "herb",
+              "greenhouse",
+              "cloister"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "구름 이슬 약초 유리정원 (4,3)",
+            "description": "청록 에테르 유리 채광 지붕의 온실 본관과 좌·우 회랑, 남측 백색 열주 아치문이 중앙 하늘샘 이슬 분수 정원을 ㅁ자로 감싸는 약초 유리정원",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "sky-island",
+              "conservatory",
+              "herb",
+              "greenhouse",
+              "cloister"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "구름 이슬 약초 유리정원 (5,3)",
+            "description": "청록 에테르 유리 채광 지붕의 온실 본관과 좌·우 회랑, 남측 백색 열주 아치문이 중앙 하늘샘 이슬 분수 정원을 ㅁ자로 감싸는 약초 유리정원",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "sky-island",
+              "conservatory",
+              "herb",
+              "greenhouse",
+              "cloister"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "구름 이슬 약초 유리정원 (7,3)",
+            "description": "청록 에테르 유리 채광 지붕의 온실 본관과 좌·우 회랑, 남측 백색 열주 아치문이 중앙 하늘샘 이슬 분수 정원을 ㅁ자로 감싸는 약초 유리정원",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "sky-island",
+              "conservatory",
+              "herb",
+              "greenhouse",
+              "cloister"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "구름 이슬 약초 유리정원 (8,3)",
+            "description": "청록 에테르 유리 채광 지붕의 온실 본관과 좌·우 회랑, 남측 백색 열주 아치문이 중앙 하늘샘 이슬 분수 정원을 ㅁ자로 감싸는 약초 유리정원",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "sky-island",
+              "conservatory",
+              "herb",
+              "greenhouse",
+              "cloister"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "구름 이슬 약초 유리정원 (4,4)",
+            "description": "청록 에테르 유리 채광 지붕의 온실 본관과 좌·우 회랑, 남측 백색 열주 아치문이 중앙 하늘샘 이슬 분수 정원을 ㅁ자로 감싸는 약초 유리정원",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "sky-island",
+              "conservatory",
+              "herb",
+              "greenhouse",
+              "cloister"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "구름 이슬 약초 유리정원 (7,4)",
+            "description": "청록 에테르 유리 채광 지붕의 온실 본관과 좌·우 회랑, 남측 백색 열주 아치문이 중앙 하늘샘 이슬 분수 정원을 ㅁ자로 감싸는 약초 유리정원",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "sky-island",
+              "conservatory",
+              "herb",
+              "greenhouse",
+              "cloister"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "구름 이슬 약초 유리정원 (5,5)",
+            "description": "청록 에테르 유리 채광 지붕의 온실 본관과 좌·우 회랑, 남측 백색 열주 아치문이 중앙 하늘샘 이슬 분수 정원을 ㅁ자로 감싸는 약초 유리정원",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "sky-island",
+              "conservatory",
+              "herb",
+              "greenhouse",
+              "cloister"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "구름 이슬 약초 유리정원 (6,5)",
+            "description": "청록 에테르 유리 채광 지붕의 온실 본관과 좌·우 회랑, 남측 백색 열주 아치문이 중앙 하늘샘 이슬 분수 정원을 ㅁ자로 감싸는 약초 유리정원",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "sky-island",
+              "conservatory",
+              "herb",
+              "greenhouse",
+              "cloister"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "구름 이슬 약초 유리정원 (1,7)",
+            "description": "청록 에테르 유리 채광 지붕의 온실 본관과 좌·우 회랑, 남측 백색 열주 아치문이 중앙 하늘샘 이슬 분수 정원을 ㅁ자로 감싸는 약초 유리정원",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "sky-island",
+              "conservatory",
+              "herb",
+              "greenhouse",
+              "cloister"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "구름 이슬 약초 유리정원 (2,7)",
+            "description": "청록 에테르 유리 채광 지붕의 온실 본관과 좌·우 회랑, 남측 백색 열주 아치문이 중앙 하늘샘 이슬 분수 정원을 ㅁ자로 감싸는 약초 유리정원",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "sky-island",
+              "conservatory",
+              "herb",
+              "greenhouse",
+              "cloister"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "구름 이슬 약초 유리정원 (3,7)",
+            "description": "청록 에테르 유리 채광 지붕의 온실 본관과 좌·우 회랑, 남측 백색 열주 아치문이 중앙 하늘샘 이슬 분수 정원을 ㅁ자로 감싸는 약초 유리정원",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "sky-island",
+              "conservatory",
+              "herb",
+              "greenhouse",
+              "cloister"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성좌 천구 지도 제작소 (1,5)",
+            "description": "우측 원통형 황금 리브 천구 관측탑과 좌측 유리 채광 해도 제도실 본채가 비대칭 ㄱ자로 결합된 성좌 천구 지도 제작소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "cartography",
+              "observatory",
+              "scholar",
+              "tower"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성좌 천구 지도 제작소 (6,5)",
+            "description": "우측 원통형 황금 리브 천구 관측탑과 좌측 유리 채광 해도 제도실 본채가 비대칭 ㄱ자로 결합된 성좌 천구 지도 제작소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "cartography",
+              "observatory",
+              "scholar",
+              "tower"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성좌 천구 지도 제작소 (1,6)",
+            "description": "우측 원통형 황금 리브 천구 관측탑과 좌측 유리 채광 해도 제도실 본채가 비대칭 ㄱ자로 결합된 성좌 천구 지도 제작소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "cartography",
+              "observatory",
+              "scholar",
+              "tower"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성좌 천구 지도 제작소 (6,6)",
+            "description": "우측 원통형 황금 리브 천구 관측탑과 좌측 유리 채광 해도 제도실 본채가 비대칭 ㄱ자로 결합된 성좌 천구 지도 제작소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "sky-island",
+              "cartography",
+              "observatory",
+              "scholar",
+              "tower"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
             "label": "천공 4칸 박공 골지붕 연결 (1,1)",
             "description": "Modular part si_gable_valley_4w (gable_valley)",
             "role": "building",
@@ -6833,6 +9045,104 @@
               "building-gen",
               "modular-part",
               "part-role:crown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천공 4칸 단층 박공 골지붕 연결 (1,1)",
+            "description": "Modular part si_gable_valley_1h_4w (gable_valley)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:gable_valley"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천공 4칸 단층 박공 골지붕 연결 (2,1)",
+            "description": "Modular part si_gable_valley_1h_4w (gable_valley)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:gable_valley"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천공 4칸 단층 박공 골지붕 연결 (3,1)",
+            "description": "Modular part si_gable_valley_1h_4w (gable_valley)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:gable_valley"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천공 4칸 단층 박공 골지붕 연결 (4,1)",
+            "description": "Modular part si_gable_valley_1h_4w (gable_valley)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:gable_valley"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천공 백대리석 4칸 전면 계단 (2,1)",
+            "description": "Modular part si_stair_marble_4w (terrace_stair)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:terrace_stair"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천공 백대리석 4칸 전면 계단 (3,1)",
+            "description": "Modular part si_stair_marble_4w (terrace_stair)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:terrace_stair"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천공 태양석 황금 대장간 개방 아케이드 (2,2)",
+            "description": "Modular part si_arcade_sunforge_3w (arcade_bay)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:arcade_bay"
             ],
             "source": "authored",
             "confidence": "high"
@@ -8884,6 +11194,1477 @@
             }
           },
           {
+            "id": "si-bgen-wind-chime-sanctuary",
+            "kind": "section",
+            "name": "풍경 소리 바람의 소신전",
+            "width": 8,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  3,
+                  4,
+                  189,
+                  190,
+                  191,
+                  192,
+                  10,
+                  11
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  13,
+                  35,
+                  36,
+                  37,
+                  38,
+                  20,
+                  -1
+                ],
+                "upperTiles": [
+                  12,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  21
+                ]
+              },
+              {
+                "tiles": [
+                  22,
+                  23,
+                  45,
+                  46,
+                  47,
+                  48,
+                  30,
+                  31
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  32,
+                  33,
+                  57,
+                  58,
+                  59,
+                  60,
+                  39,
+                  41
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  102,
+                  137,
+                  66,
+                  67,
+                  68,
+                  69,
+                  103,
+                  104
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  107,
+                  142,
+                  70,
+                  71,
+                  72,
+                  73,
+                  108,
+                  109
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  193,
+                  194,
+                  195,
+                  196,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 3,
+                "dy": 5,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 3,
+                "dy": 3,
+                "w": 2,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "황금 바람종과 백대리석 코린트 열주 포티코가 십자형으로 돌출하고 맑은 청슬레이트 박공 아래 대리석 전면 계단이 놓인 바람의 소신전",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:cruciform_portico",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "sky-island",
+                "sanctuary",
+                "shrine",
+                "wind-chime",
+                "portico"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 3,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 3,
+                  "dy": 6
+                },
+                {
+                  "dx": 4,
+                  "dy": 6
+                }
+              ]
+            }
+          },
+          {
+            "id": "si-bgen-aether-crystal-atelier",
+            "kind": "section",
+            "name": "부유석 에테르 세공 공방",
+            "width": 8,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  0,
+                  1,
+                  2,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  3,
+                  86,
+                  8,
+                  197,
+                  6,
+                  198,
+                  10,
+                  11
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  13,
+                  15,
+                  199,
+                  15,
+                  199,
+                  20,
+                  -1
+                ],
+                "upperTiles": [
+                  12,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  21
+                ]
+              },
+              {
+                "tiles": [
+                  22,
+                  23,
+                  25,
+                  200,
+                  201,
+                  202,
+                  203,
+                  31
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  102,
+                  103,
+                  137,
+                  204,
+                  205,
+                  206,
+                  207,
+                  104
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  208,
+                  209,
+                  142,
+                  210,
+                  211,
+                  212,
+                  213,
+                  109
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  193,
+                  194,
+                  195,
+                  196,
+                  -1
+                ],
+                "upperTiles": [
+                  147,
+                  148,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 4,
+                "dy": 5,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 4,
+                "dy": 3,
+                "w": 2,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "에테르 프리즘 유리 캐노피와 세공 진열창이 전면으로 돌출하고 좌측 하늘샘 연마 수조와 혼천의 크라운이 빛나는 부유석 에테르 세공 공방",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:canopy_annex",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "sky-island",
+                "atelier",
+                "crystal",
+                "craft",
+                "workshop",
+                "canopy"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 4,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 4,
+                  "dy": 6
+                },
+                {
+                  "dx": 5,
+                  "dy": 6
+                }
+              ]
+            }
+          },
+          {
+            "id": "si-bgen-skyfarer-feather-inn",
+            "kind": "section",
+            "name": "천공 항해사 날개 여관",
+            "width": 10,
+            "height": 8,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  0,
+                  1,
+                  2,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  3,
+                  4,
+                  5,
+                  7,
+                  8,
+                  214,
+                  5,
+                  6,
+                  10,
+                  11
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  13,
+                  14,
+                  15,
+                  14,
+                  15,
+                  14,
+                  15,
+                  20,
+                  -1
+                ],
+                "upperTiles": [
+                  12,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  21
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  114,
+                  115,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  215,
+                  216,
+                  217,
+                  218,
+                  -1,
+                  -1,
+                  219,
+                  220,
+                  221,
+                  222
+                ]
+              },
+              {
+                "tiles": [
+                  223,
+                  13,
+                  20,
+                  224,
+                  118,
+                  119,
+                  225,
+                  13,
+                  20,
+                  226
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  22,
+                  23,
+                  30,
+                  31,
+                  122,
+                  123,
+                  22,
+                  23,
+                  30,
+                  31
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  102,
+                  103,
+                  137,
+                  104,
+                  -1,
+                  -1,
+                  102,
+                  137,
+                  103,
+                  104
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  107,
+                  108,
+                  142,
+                  109,
+                  -1,
+                  -1,
+                  107,
+                  142,
+                  108,
+                  109
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 4,
+                "dy": 5,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 4,
+                "dy": 3,
+                "w": 2,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "동·서 쌍둥이 날개 객실동이 아늑한 ㄷ자 구름 중정을 감싸고 중앙 황동 비공정 승강 캐노피 현관이 여행자를 맞이하는 천공 항해사 여관",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:courtyard_u",
+                "tier:large",
+                "large",
+                "building",
+                "landmark",
+                "sky-island",
+                "inn",
+                "tavern",
+                "skyfarer",
+                "courtyard"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 4,
+                "dy": 7
+              },
+              "access": [
+                {
+                  "dx": 4,
+                  "dy": 6
+                },
+                {
+                  "dx": 5,
+                  "dy": 6
+                }
+              ]
+            }
+          },
+          {
+            "id": "si-bgen-sunstone-forge-pavilion",
+            "kind": "section",
+            "name": "태양석 황금 대장간",
+            "width": 9,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  0,
+                  1,
+                  2,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  3,
+                  4,
+                  6,
+                  112,
+                  8,
+                  214,
+                  5,
+                  10,
+                  11
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  13,
+                  15,
+                  14,
+                  15,
+                  15,
+                  14,
+                  20,
+                  -1
+                ],
+                "upperTiles": [
+                  12,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  21
+                ]
+              },
+              {
+                "tiles": [
+                  22,
+                  23,
+                  25,
+                  24,
+                  25,
+                  25,
+                  24,
+                  30,
+                  31
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  32,
+                  34,
+                  33,
+                  227,
+                  228,
+                  229,
+                  33,
+                  34,
+                  41
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  230,
+                  231,
+                  232,
+                  233,
+                  234,
+                  235,
+                  230,
+                  231,
+                  232
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  236,
+                  237,
+                  238,
+                  239,
+                  240,
+                  241,
+                  236,
+                  237,
+                  238
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 4,
+                "dy": 6,
+                "w": 1,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 4,
+                "dy": 4,
+                "w": 1,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "1층 좌·우 개방 대리석 아케이드 안에서 태양석 황금 화로와 모루가 타오르고 지붕 위 혼천의 크라운이 태양광을 모으는 천공 대장간",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:arcade_hall",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "sky-island",
+                "forge",
+                "smith",
+                "sunstone",
+                "arcade"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 4,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 4,
+                  "dy": 7
+                }
+              ]
+            }
+          },
+          {
+            "id": "si-bgen-cloud-herb-conservatory",
+            "kind": "section",
+            "name": "구름 이슬 약초 유리정원",
+            "width": 10,
+            "height": 8,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  3,
+                  4,
+                  198,
+                  6,
+                  198,
+                  198,
+                  6,
+                  198,
+                  10,
+                  11
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  13,
+                  199,
+                  15,
+                  199,
+                  199,
+                  15,
+                  199,
+                  20,
+                  -1
+                ],
+                "upperTiles": [
+                  12,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  21
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  244,
+                  244,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  215,
+                  216,
+                  242,
+                  243,
+                  -1,
+                  -1,
+                  245,
+                  246,
+                  221,
+                  222
+                ]
+              },
+              {
+                "tiles": [
+                  223,
+                  13,
+                  20,
+                  247,
+                  137,
+                  103,
+                  248,
+                  13,
+                  20,
+                  226
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  22,
+                  23,
+                  30,
+                  31,
+                  -1,
+                  -1,
+                  22,
+                  23,
+                  30,
+                  31
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  249,
+                  250,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  102,
+                  56,
+                  55,
+                  100,
+                  58,
+                  59,
+                  101,
+                  55,
+                  56,
+                  104
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  251,
+                  252,
+                  253,
+                  105,
+                  67,
+                  68,
+                  106,
+                  251,
+                  252,
+                  253
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  110,
+                  71,
+                  72,
+                  111,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  61,
+                  62,
+                  63,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  61,
+                  62,
+                  63
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 4,
+                "dy": 7,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 4,
+                "dy": 5,
+                "w": 2,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "청록 에테르 유리 채광 지붕의 온실 본관과 좌·우 회랑, 남측 백색 열주 아치문이 중앙 하늘샘 이슬 분수 정원을 ㅁ자로 감싸는 약초 유리정원",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:cloister_quad",
+                "tier:large",
+                "large",
+                "building",
+                "landmark",
+                "sky-island",
+                "conservatory",
+                "herb",
+                "greenhouse",
+                "cloister"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 4,
+                "dy": 7
+              },
+              "access": [
+                {
+                  "dx": 4,
+                  "dy": 8
+                },
+                {
+                  "dx": 5,
+                  "dy": 8
+                }
+              ]
+            }
+          },
+          {
+            "id": "si-bgen-star-cartography-hall",
+            "kind": "section",
+            "name": "성좌 천구 지도 제작소",
+            "width": 9,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  149,
+                  150,
+                  151,
+                  152
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  158,
+                  159,
+                  -1
+                ],
+                "upperTiles": [
+                  3,
+                  4,
+                  198,
+                  6,
+                  10,
+                  157,
+                  -1,
+                  -1,
+                  160
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  13,
+                  199,
+                  15,
+                  20,
+                  163,
+                  164,
+                  165,
+                  -1
+                ],
+                "upperTiles": [
+                  12,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  166
+                ]
+              },
+              {
+                "tiles": [
+                  22,
+                  200,
+                  201,
+                  202,
+                  203,
+                  167,
+                  168,
+                  169,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  170
+                ]
+              },
+              {
+                "tiles": [
+                  254,
+                  204,
+                  205,
+                  206,
+                  207,
+                  255,
+                  176,
+                  177,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  178
+                ]
+              },
+              {
+                "tiles": [
+                  256,
+                  210,
+                  211,
+                  212,
+                  213,
+                  257,
+                  182,
+                  183,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  184
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  193,
+                  194,
+                  195,
+                  196,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  185,
+                  186,
+                  187,
+                  188
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 2,
+                "dy": 5,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 2,
+                "dy": 3,
+                "w": 2,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "우측 원통형 황금 리브 천구 관측탑과 좌측 유리 채광 해도 제도실 본채가 비대칭 ㄱ자로 결합된 성좌 천구 지도 제작소",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:asymmetric_tower_l",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "sky-island",
+                "cartography",
+                "observatory",
+                "scholar",
+                "tower"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 2,
+                  "dy": 6
+                },
+                {
+                  "dx": 3,
+                  "dy": 6
+                }
+              ]
+            }
+          },
+          {
             "id": "mod-si_roof_hip_l",
             "kind": "section",
             "name": "[부품] 천공 청슬레이트 3/4 우진각지붕 좌측",
@@ -9127,10 +12908,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  189,
-                  190,
-                  191,
-                  192
+                  258,
+                  259,
+                  260,
+                  261
                 ]
               },
               {
@@ -9141,10 +12922,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  193,
-                  194,
-                  195,
-                  196
+                  262,
+                  263,
+                  264,
+                  265
                 ]
               }
             ],
@@ -9179,10 +12960,10 @@
             "rows": [
               {
                 "tiles": [
-                  197,
+                  266,
                   27,
                   28,
-                  198
+                  267
                 ],
                 "upperTiles": [
                   -1,
@@ -9652,7 +13433,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  199
+                  268
                 ]
               },
               {
@@ -9660,7 +13441,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  200
+                  269
                 ]
               }
             ],
@@ -9874,8 +13655,8 @@
                 ],
                 "upperTiles": [
                   96,
-                  201,
-                  202,
+                  270,
+                  271,
                   99
                 ]
               }
@@ -9928,9 +13709,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  203,
-                  204,
-                  205
+                  272,
+                  273,
+                  274
                 ]
               }
             ],
@@ -9968,7 +13749,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  206
+                  275
                 ]
               },
               {
@@ -9976,7 +13757,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  207
+                  276
                 ]
               },
               {
@@ -9984,7 +13765,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  208
+                  277
                 ]
               }
             ],
@@ -10020,10 +13801,10 @@
               {
                 "tiles": [
                   74,
-                  209,
-                  210,
-                  211,
-                  212,
+                  278,
+                  279,
+                  280,
+                  281,
                   79
                 ],
                 "upperTiles": [
@@ -10038,10 +13819,10 @@
               {
                 "tiles": [
                   80,
-                  213,
-                  214,
-                  215,
-                  216,
+                  282,
+                  283,
+                  284,
+                  285,
                   85
                 ],
                 "upperTiles": [
@@ -10141,10 +13922,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  217,
-                  218,
-                  219,
-                  220
+                  286,
+                  287,
+                  288,
+                  289
                 ]
               },
               {
@@ -10155,7 +13936,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  221,
+                  290,
                   -1,
                   -1,
                   160
@@ -10169,7 +13950,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  222,
+                  291,
                   -1,
                   -1,
                   166
@@ -10183,7 +13964,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  223,
+                  292,
                   -1,
                   -1,
                   170
@@ -10227,7 +14008,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  224,
+                  293,
                   -1,
                   -1,
                   174
@@ -10241,7 +14022,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  225,
+                  294,
                   -1,
                   -1,
                   178
@@ -10342,9 +14123,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  226,
-                  227,
-                  228
+                  295,
+                  296,
+                  297
                 ]
               },
               {
@@ -10354,9 +14135,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  229,
-                  230,
-                  231
+                  298,
+                  299,
+                  300
                 ]
               }
             ],
@@ -10430,24 +14211,358 @@
                 "dy": 1
               }
             }
+          },
+          {
+            "id": "mod-si_gable_valley_1h_4w",
+            "kind": "section",
+            "name": "[부품] 천공 4칸 단층 박공 골지붕 연결",
+            "width": 4,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  301,
+                  302,
+                  303,
+                  304
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "천공 4칸 단층 박공 골지붕 연결 — building-gen 조립 부품 (gable_valley).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:gable_valley"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "mod-si_stair_marble_4w",
+            "kind": "section",
+            "name": "[부품] 천공 백대리석 4칸 전면 계단",
+            "width": 4,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  193,
+                  305,
+                  306,
+                  196
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "천공 백대리석 4칸 전면 계단 — building-gen 조립 부품 (terrace_stair).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:terrace_stair"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "mod-si_roof_glass_mC",
+            "kind": "section",
+            "name": "[부품] 천공 약초원 청록유리 온실 지붕 중앙 C",
+            "width": 1,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  198
+                ]
+              },
+              {
+                "tiles": [
+                  199
+                ],
+                "upperTiles": [
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  244
+                ],
+                "upperTiles": [
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "천공 약초원 청록유리 온실 지붕 중앙 C — building-gen 조립 부품 (roof_mid).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:roof_mid"
+              ],
+              "role": "building",
+              "repeatability": "repeat",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mod-si_canopy_atelier_4w",
+            "kind": "section",
+            "name": "[부품] 천공 에테르 보석공방 프리즘 캐노피 문",
+            "width": 4,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  200,
+                  201,
+                  202,
+                  203
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  204,
+                  205,
+                  206,
+                  207
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  210,
+                  211,
+                  212,
+                  213
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "천공 에테르 보석공방 프리즘 캐노피 문 — building-gen 조립 부품 (canopy_portal).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:canopy_portal"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mod-si_arcade_sunforge_3w",
+            "kind": "section",
+            "name": "[부품] 천공 태양석 황금 대장간 개방 아케이드",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  230,
+                  231,
+                  232
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  236,
+                  307,
+                  238
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "천공 태양석 황금 대장간 개방 아케이드 — building-gen 조립 부품 (arcade_bay).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:arcade_bay"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mod-si_portal_sunforge_3w",
+            "kind": "section",
+            "name": "[부품] 천공 태양석 황금 아치 공방 정문",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  227,
+                  228,
+                  229
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  233,
+                  234,
+                  235
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  239,
+                  240,
+                  241
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "천공 태양석 황금 아치 공방 정문 — building-gen 조립 부품 (portal).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:portal"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
           }
         ]
       }
     }
   },
   "previews": [
-    "734a8288825d5523c31a19bea9d3af617a7369c29fabee8e930f5b9bb0b04ce5"
+    "cd32cad5c18df353ebd72be6f713fe59f6486544600b77437cbd9f6f63f008e5"
   ],
   "blobs": [
     {
-      "sha256": "cac105d4ecd3916ce079bbcaf21e6097df938cbf7e24d94f9cb3855e9d16c16b",
+      "sha256": "434629787e5d825d74c831f355c65d7226d7e2107e0d97c79e524c4dee8b0c44",
       "mime": "image/png",
-      "bytes": 24715
+      "bytes": 35358
     },
     {
-      "sha256": "734a8288825d5523c31a19bea9d3af617a7369c29fabee8e930f5b9bb0b04ce5",
+      "sha256": "cd32cad5c18df353ebd72be6f713fe59f6486544600b77437cbd9f6f63f008e5",
       "mime": "image/png",
-      "bytes": 32943
+      "bytes": 47542
     }
   ]
 }

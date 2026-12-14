@@ -1,0 +1,745 @@
+{
+  "code": "HG05",
+  "slug": "hg05_mana_rift_forest_ecosystem",
+  "nameKo": "마나 균열 수림·결정 거목·발광 포자·던전 생태계",
+  "count": 72,
+  "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "batches": {
+    "hg05_b01": {
+      "title": "HG05 Micro-Batch 01 (1 items: hg-w05-tree-rift-oak)",
+      "items": [
+        {
+          "id": "hg-w05-tree-rift-oak",
+          "nameKo": "마나 균열 결정 참나무",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Sculpted 3/4 teal-emerald canopy oak with glowing cyan mana-vein bark fissures, jutting blue crystal shards, and base spore caps."
+        }
+      ]
+    },
+    "hg05_b02": {
+      "title": "HG05 Micro-Batch 02 (2 items: hg-w05-tree-prism-pine, hg-w05-tree-mana-birch)",
+      "items": [
+        {
+          "id": "hg-w05-tree-prism-pine",
+          "nameKo": "프리즘 마정석 침엽수",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Layered 3/4 tiered dark-teal pine needles dusted with glowing cyan crystal frost tips on dark cool-slate bark."
+        },
+        {
+          "id": "hg-w05-tree-mana-birch",
+          "nameKo": "은빛 각성 자작나무",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Twin pale silver-barked 3/4 birch trunks with dark navy bark eyes, seafoam-mint leaf clusters, and glowing blue root runes."
+        }
+      ]
+    },
+    "hg05_b03": {
+      "title": "HG05 Micro-Batch 03 (1 items: hg-w05-tree-azure-willow)",
+      "items": [
+        {
+          "id": "hg-w05-tree-azure-willow",
+          "nameKo": "청마력 수양버들",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Drooping 3/4 seafoam-and-cyan willow boughs cascading around a gnarled dark-violet rift trunk with glowing root tips."
+        }
+      ]
+    },
+    "hg05_b04": {
+      "title": "HG05 Micro-Batch 04 (4 items: hg-w05-tree-redgate-snag, hg-w05-tree-void-cedar, hg-w05-tree-crystal-maple, hg-w05-tree-spore-palm)",
+      "items": [
+        {
+          "id": "hg-w05-tree-redgate-snag",
+          "nameKo": "레드게이트 검붉은 고사목",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Charred 3/4 twisted dungeon snag with thick 3px jagged branches and glowing crimson red-gate crystal cores bursting from bark."
+        },
+        {
+          "id": "hg-w05-tree-void-cedar",
+          "nameKo": "심연 포털 삼나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall 3/4 cool-indigo and deep-teal cedar crown over thick furrowed darkwood trunk wrapped by a faint glowing navy mana ring."
+        },
+        {
+          "id": "hg-w05-tree-crystal-maple",
+          "nameKo": "마력 단풍 수목",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Broad 3/4 multi-lobed crimson-and-coral maple crown with cool slate trunk and small cyan mana crystals at root flare."
+        },
+        {
+          "id": "hg-w05-tree-spore-palm",
+          "nameKo": "차원 포자 우산수",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Alien dungeon 3/4 canopy tree with broad layered teal frond-caps, glowing cyan gill undersides, and ribbed dark trunk."
+        }
+      ]
+    },
+    "hg05_b05": {
+      "title": "HG05 Micro-Batch 05 (4 items: hg-w05-tree-frost-fir, hg-w05-tree-thorn-acacia, hg-w05-tree-bloom-cherry, hg-w05-tree-pillar-banyan)",
+      "items": [
+        {
+          "id": "hg-w05-tree-frost-fir",
+          "nameKo": "빙결 게이트 은침엽수",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact 3/4 ice-gate fir with coolwhite snow-crystal crown caps over blue-teal pine boughs and frost-crusted base."
+        },
+        {
+          "id": "hg-w05-tree-thorn-acacia",
+          "nameKo": "마창 가시 아카시아",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wide flat-topped 3/4 dungeon acacia canopy with chunky 3px thorn limbs and turquoise mana-moss clusters."
+        },
+        {
+          "id": "hg-w05-tree-bloom-cherry",
+          "nameKo": "창백 마력 벚나무",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sculpted 3/4 pale-pink and cool-lavender blossom clusters over dark kuro bark with fallen petal tufts around roots."
+        },
+        {
+          "id": "hg-w05-tree-pillar-banyan",
+          "nameKo": "마나 기둥 뿌리수",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "3/4 canopy tree elevated on three chunky 3-4px aerial root columns cradling a glowing cyan mana core stone."
+        }
+      ]
+    },
+    "hg05_b06": {
+      "title": "HG05 Micro-Batch 06 (2 items: hg-w05-tree-sapling-duo, hg-w05-tree-lean-pine)",
+      "items": [
+        {
+          "id": "hg-w05-tree-sapling-duo",
+          "nameKo": "마나 어린나무 쌍주",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Pair of young 3/4 teal-leaf saplings sprouting beside a small blue mana shard pebble."
+        },
+        {
+          "id": "hg-w05-tree-lean-pine",
+          "nameKo": "균열 바람 기운 소나무",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wind-swept 3/4 leaning dungeon pine with sculpted asymmetric teal needle pads and exposed root grip on grey slate."
+        }
+      ]
+    },
+    "hg05_b07": {
+      "title": "HG05 Micro-Batch 07 (2 items: hg-w05-grove-mana-triad, hg-w05-grove-rift-windbreak)",
+      "items": [
+        {
+          "id": "hg-w05-grove-mana-triad",
+          "nameKo": "마나 수림 3주 군상",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Overlapping 3/4 three-tree mana oak and prism pine copse with deep occlusion crevices, cyan crystal base, and mossy floor."
+        },
+        {
+          "id": "hg-w05-grove-rift-windbreak",
+          "nameKo": "차원 균열 방풍 수림대",
+          "w": 6,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Dense 3/4 horizontal stand of four staggered teal-and-emerald dungeon trees with protruding cyan mana shards."
+        }
+      ]
+    },
+    "hg05_b08": {
+      "title": "HG05 Micro-Batch 08 (1 items: hg-w05-arch-crystal-canopy)",
+      "items": [
+        {
+          "id": "hg-w05-arch-crystal-canopy",
+          "nameKo": "마정석 생목 아치 터널",
+          "w": 6,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Two massive 3/4 mana-veined trees arching together overhead to form a walkable glowing crystal-framed woodland portal."
+        }
+      ]
+    },
+    "hg05_b09": {
+      "title": "HG05 Micro-Batch 09 (1 items: hg-w05-grove-spore-thicket)",
+      "items": [
+        {
+          "id": "hg-w05-grove-spore-thicket",
+          "nameKo": "발광 포자 밀림 군락",
+          "w": 6,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Multi-layered 3/4 dense dungeon grove mixing tall teal canopy crowns, giant sapphire mushroom caps, and glowing ferns."
+        }
+      ]
+    },
+    "hg05_b10": {
+      "title": "HG05 Micro-Batch 10 (2 items: hg-w05-grove-redgate-copse, hg-w05-grove-birch-glade)",
+      "items": [
+        {
+          "id": "hg-w05-grove-redgate-copse",
+          "nameKo": "레드게이트 침식 수풀 군상",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "3/4 cluster of charred darkwood trunks, crimson-tipped foliage lobes, and jagged red mana crystals."
+        },
+        {
+          "id": "hg-w05-grove-birch-glade",
+          "nameKo": "은빛 자작 마력 숲군상",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Four slender 3/4 silver-white trunks with layered mint-teal leaf canopies and a mossy stone slab at base."
+        }
+      ]
+    },
+    "hg05_b11": {
+      "title": "HG05 Micro-Batch 11 (1 items: hg-w05-elder-hollow-gate)",
+      "items": [
+        {
+          "id": "hg-w05-elder-hollow-gate",
+          "nameKo": "게이트 품은 천년 공동 거목",
+          "w": 5,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Colossal 3/4 ancient hollow mana tree with a dark glowing blue dimensional rift opening inside its parted root arch."
+        }
+      ]
+    },
+    "hg05_b12": {
+      "title": "HG05 Micro-Batch 12 (1 items: hg-w05-grove-nursery-copse)",
+      "items": [
+        {
+          "id": "hg-w05-grove-nursery-copse",
+          "nameKo": "마나 유목 군집 수풀",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tight 3/4 cluster of five varied young teal trees and bushes ringing a mossy mana stone."
+        }
+      ]
+    },
+    "hg05_b13": {
+      "title": "HG05 Micro-Batch 13 (1 items: hg-w05-log-crystal-bridge)",
+      "items": [
+        {
+          "id": "hg-w05-log-crystal-bridge",
+          "nameKo": "마정석 통나무 다리",
+          "w": 5,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Fallen massive 3/4 hollow trunk bridge encrusted with cyan mana crystals and flat mossy top bark plane."
+        }
+      ]
+    },
+    "hg05_b14": {
+      "title": "HG05 Micro-Batch 14 (4 items: hg-w05-log-uprooted-giant, hg-w05-log-nurse-moss, hg-w05-stump-mana-core, hg-w05-log-split-prism)",
+      "items": [
+        {
+          "id": "hg-w05-log-uprooted-giant",
+          "nameKo": "폭주 뿌리패 도복 거목",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Toppled 3/4 dungeon tree trunk with flared earth-and-crystal rootball disk and mossy bark."
+        },
+        {
+          "id": "hg-w05-log-nurse-moss",
+          "nameKo": "발광 이끼 숙주 통나무",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Decaying 3/4 horizontal log with visible circular end-grain, teal moss blanket, and glowing blue shelf fungi."
+        },
+        {
+          "id": "hg-w05-stump-mana-core",
+          "nameKo": "마나핵 그루터기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Chunky 3/4 ancient tree stump whose top ring plane holds a fractured glowing cyan mana crystal core."
+        },
+        {
+          "id": "hg-w05-log-split-prism",
+          "nameKo": "쪼개진 결정 고목 토막",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Split 3/4 fallen darkwood trunk revealing crystalline cyan heartwood inside its top cleft."
+        }
+      ]
+    },
+    "hg05_b15": {
+      "title": "HG05 Micro-Batch 15 (4 items: hg-w05-stump-mossy-pair, hg-w05-stump-sapwood-sm, hg-w05-fern-glow-thicket, hg-w05-bramble-crystal-thorn)",
+      "items": [
+        {
+          "id": "hg-w05-stump-mossy-pair",
+          "nameKo": "던전 이끼 쌍그루터기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Two weathered 3/4 bark stumps of differing heights with pale wood rings and teal moss caps."
+        },
+        {
+          "id": "hg-w05-stump-sapwood-sm",
+          "nameKo": "청빛 수액 작은 그루터기",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Compact 3/4 cut stump with bright wood top ellipse and a droplet of cyan mana sap."
+        },
+        {
+          "id": "hg-w05-fern-glow-thicket",
+          "nameKo": "발광 대왕 양치류 덤불",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rosette of chunky 3/4 3px arching teal fern fronds with bright seafoam-cyan tips and deep navy core shadow."
+        },
+        {
+          "id": "hg-w05-bramble-crystal-thorn",
+          "nameKo": "마정 가시덩굴 수풀",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Dense 3/4 thorny dark-teal bramble hedge studded with sharp pale-cyan crystal barbs."
+        }
+      ]
+    },
+    "hg05_b16": {
+      "title": "HG05 Micro-Batch 16 (4 items: hg-w05-bush-mana-berry, hg-w05-reeds-azure-clump, hg-w05-bush-redgate-vine, hg-w05-flora-moss-carpet)",
+      "items": [
+        {
+          "id": "hg-w05-bush-mana-berry",
+          "nameKo": "푸른 마력열매 관목",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sculpted 3/4 multi-lobeemerald shrub bearing clusters of 2x2 glowing sapphire mana berries."
+        },
+        {
+          "id": "hg-w05-reeds-azure-clump",
+          "nameKo": "청마나 물가 갈대포기",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Chunky 2-3px vertical teal reed blades and glowing pale-blue cattail plumes anchored in mossy pebbles."
+        },
+        {
+          "id": "hg-w05-bush-redgate-vine",
+          "nameKo": "붉은 균열 덩굴 덤불",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Twisted 3/4 dark vine shrub with coral-red leaf clusters and dark slate base stones."
+        },
+        {
+          "id": "hg-w05-flora-moss-carpet",
+          "nameKo": "차원 이끼 바닥 군락",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "decal": true,
+          "brief": "Walkable 3/4 low velvet teal moss and tiny pale-blue mana clover patch."
+        }
+      ]
+    },
+    "hg05_b17": {
+      "title": "HG05 Micro-Batch 17 (4 items: hg-w05-flora-lotus-stalk, hg-w05-flora-silver-herb, hg-w05-sprout-mana-bud, hg-w05-fungi-fairy-ring)",
+      "items": [
+        {
+          "id": "hg-w05-flora-lotus-stalk",
+          "nameKo": "마나 연꽃 수초 포기",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Broad 3/4 teal leaves supporting a glowing cyan-white dungeon lotus bud."
+        },
+        {
+          "id": "hg-w05-flora-silver-herb",
+          "nameKo": "은빛 각성 약초 수풀",
+          "w": 2,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Low 3/4 cluster of broad coolwhite-and-mint medicinal leaves on dark loam."
+        },
+        {
+          "id": "hg-w05-sprout-mana-bud",
+          "nameKo": "마력 새싹 포기",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "decal": true,
+          "brief": "Walkable 3/4 chunky twin-leaf cyan-green forest sprout on dark moss."
+        },
+        {
+          "id": "hg-w05-fungi-fairy-ring",
+          "nameKo": "발광 버섯 요정고리",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "decal": true,
+          "brief": "Walkable 3/4 elliptical ring of chunky cyan-and-blue glowing mushroom caps around mossy turf."
+        }
+      ]
+    },
+    "hg05_b18": {
+      "title": "HG05 Micro-Batch 18 (4 items: hg-w05-fungi-sapphire-cluster, hg-w05-anom-floating-shards, hg-w05-fungi-red-cluster, hg-w05-fungi-vent-mound)",
+      "items": [
+        {
+          "id": "hg-w05-fungi-sapphire-cluster",
+          "nameKo": "사파이어 대왕버섯 군락",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Three tiered 3/4 thick-stemmed dungeon mushrooms with broad domed blue-cyan caps and pale spots."
+        },
+        {
+          "id": "hg-w05-anom-floating-shards",
+          "nameKo": "부유 마정석 수풀 이상체",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Mossy stone cradle with three chunky 3/4 faceted cyan crystal prisms hovering above ground shadow."
+        },
+        {
+          "id": "hg-w05-fungi-red-cluster",
+          "nameKo": "블러드게이트 적결정 군락",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Jagged 3/4 cluster of crimson-and-brick mana crystals erupting from mossy dark slate."
+        },
+        {
+          "id": "hg-w05-fungi-vent-mound",
+          "nameKo": "마나 포자 분출 둔덕",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 organic mossy mound with dark crater rim and glowing teal spore pods."
+        }
+      ]
+    },
+    "hg05_b19": {
+      "title": "HG05 Micro-Batch 19 (4 items: hg-w05-fungi-shelf-bracket, hg-w05-fungi-violet-pods, hg-w05-fungi-puffball-trio, hg-w05-rock-root-crystal)",
+      "items": [
+        {
+          "id": "hg-w05-fungi-shelf-bracket",
+          "nameKo": "계단형 발광 말굽버섯 바위",
+          "w": 2,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Low mossy rock layered with broad 3/4 overlapping cyan-cream shelf fungus plates."
+        },
+        {
+          "id": "hg-w05-fungi-violet-pods",
+          "nameKo": "심연 보라 포자낭 줄기",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Two thick 3px stalks topped with bulbous navy-and-pink glowing spore bulbs."
+        },
+        {
+          "id": "hg-w05-fungi-puffball-trio",
+          "nameKo": "청광 먼지버섯 삼총사",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Three round 3/4 pale-cyan puffball mushrooms nestled in dark moss."
+        },
+        {
+          "id": "hg-w05-rock-root-crystal",
+          "nameKo": "뿌리 휘감긴 마정 대암석",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Massive 3/4 faceted cool-granite boulder gripped by 3px tree roots with a glowing cyan crystal seam."
+        }
+      ]
+    },
+    "hg05_b20": {
+      "title": "HG05 Micro-Batch 20 (4 items: hg-w05-water-mana-spring, hg-w05-rock-slate-ledge, hg-w05-rock-rune-outcrop, hg-w05-water-step-stones)",
+      "items": [
+        {
+          "id": "hg-w05-water-mana-spring",
+          "nameKo": "숲속 마나 옹달샘 수반",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 mossy slate rock basin filled with luminous azure-cyan spring water and bright rim highlights."
+        },
+        {
+          "id": "hg-w05-rock-slate-ledge",
+          "nameKo": "층진 던전 이끼 암반",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Two-tier 3/4 flat-topped cool stone outcrop draped with teal forest moss pads."
+        },
+        {
+          "id": "hg-w05-rock-rune-outcrop",
+          "nameKo": "고대 마력선 균열 바위",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Angular 3/4 slate boulder with distinct bright top plane and recessed glowing cyan rune crack."
+        },
+        {
+          "id": "hg-w05-water-step-stones",
+          "nameKo": "마나 수로 이끼 징검돌",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "decal": true,
+          "brief": "Walkable 3/4 flat mossy slate stepping stones ringed by pale cyan water ripples."
+        }
+      ]
+    },
+    "hg05_b21": {
+      "title": "HG05 Micro-Batch 21 (4 items: hg-w05-rock-basalt-shards, hg-w05-ruin-gate-monolith, hg-w05-ruin-survey-beacon, hg-w05-ruin-root-altar)",
+      "items": [
+        {
+          "id": "hg-w05-rock-basalt-shards",
+          "nameKo": "이끼 현무암 바위조각",
+          "w": 2,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Cluster of three 3/4 beveled dark basalt stones with teal moss caps."
+        },
+        {
+          "id": "hg-w05-ruin-gate-monolith",
+          "nameKo": "수풀 삼킨 고대 게이트 비석",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tilted 3/4 beveled dark-steel and stone monolith overgrown with roots, moss, and a glowing blue emblem."
+        },
+        {
+          "id": "hg-w05-ruin-survey-beacon",
+          "nameKo": "덩굴 감긴 협회 관측 파일런",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered 3/4 brushed-steel hunter tripod beacon wrapped in forest vines with a flickering cyan lens."
+        },
+        {
+          "id": "hg-w05-ruin-root-altar",
+          "nameKo": "나무뿌리 고대 각성 제단",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 cracked flagstone altar table embraced by gnarled tree roots with a small cyan mana bowl on top."
+        }
+      ]
+    },
+    "hg05_b22": {
+      "title": "HG05 Micro-Batch 22 (4 items: hg-w05-ruin-warn-post, hg-w05-fauna-silk-cocoon, hg-w05-fauna-hornet-tree, hg-w05-fauna-boss-eggs)",
+      "items": [
+        {
+          "id": "hg-w05-ruin-warn-post",
+          "nameKo": "이끼 낀 게이트 통제 표지주",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": " Moss-draped 3/4 steel warning signpost and broken barrier bar swallowed by ferns."
+        },
+        {
+          "id": "hg-w05-fauna-silk-cocoon",
+          "nameKo": "마수 거미줄 고치 수목",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "3/4 dead dungeon trunk draped in thick coolwhite webbing cradles and a suspended pale-blue cocoon."
+        },
+        {
+          "id": "hg-w05-fauna-hornet-tree",
+          "nameKo": "마력 말벌 수정 벌집나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "3/4 gnarled forest tree with a heavy tiered hexagonal teal-and-amber crystal hive hanging from a thick bough."
+        },
+        {
+          "id": "hg-w05-fauna-boss-eggs",
+          "nameKo": "보스 마수 발광 알둥지",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 twig-and-moss ground nest cradling three chunky glowing cyan-veined monster eggs."
+        }
+      ]
+    },
+    "hg05_b23": {
+      "title": "HG05 Micro-Batch 23 (1 items: hg-w05-fauna-claw-boulder)",
+      "items": [
+        {
+          "id": "hg-w05-fauna-claw-boulder",
+          "nameKo": "S급 마수 발톱자국 영역석",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 mossy boulder scored across its top-front face by three deep glowing blue claw gouges."
+        }
+      ]
+    },
+    "hg05_v01": {
+      "title": "HG05 Sibling Variants (12 items)",
+      "items": [
+        {
+          "id": "hg-w05-tree-rift-oak-v2",
+          "nameKo": "마나 균열 결정 참나무 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "hg-w05-tree-rift-oak",
+          "variantScope": "site",
+          "basePng": "hg05_b01/pieces/hg-w05-tree-rift-oak.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of hg-w05-tree-rift-oak (Sculpted 3/4 teal-emerald canopy oak with glowing cyan mana-vein bark fissures, jutting blue crystal shards, and base spore caps.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "hg-w05-tree-rift-oak-v3",
+          "nameKo": "마나 균열 결정 참나무 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "hg-w05-tree-rift-oak",
+          "variantScope": "site",
+          "basePng": "hg05_b01/pieces/hg-w05-tree-rift-oak.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of hg-w05-tree-rift-oak (Sculpted 3/4 teal-emerald canopy oak with glowing cyan mana-vein bark fissures, jutting blue crystal shards, and base spore caps.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "hg-w05-tree-prism-pine-v2",
+          "nameKo": "프리즘 마정석 침엽수 (개체변형 B)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "hg-w05-tree-prism-pine",
+          "variantScope": "site",
+          "basePng": "hg05_b02/pieces/hg-w05-tree-prism-pine.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of hg-w05-tree-prism-pine (Layered 3/4 tiered dark-teal pine needles dusted with glowing cyan crystal frost tips on dark cool-slate bark.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "hg-w05-tree-prism-pine-v3",
+          "nameKo": "프리즘 마정석 침엽수 (개체변형 C)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "hg-w05-tree-prism-pine",
+          "variantScope": "site",
+          "basePng": "hg05_b02/pieces/hg-w05-tree-prism-pine.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of hg-w05-tree-prism-pine (Layered 3/4 tiered dark-teal pine needles dusted with glowing cyan crystal frost tips on dark cool-slate bark.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "hg-w05-tree-azure-willow-v2",
+          "nameKo": "청마력 수양버들 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "hg-w05-tree-azure-willow",
+          "variantScope": "site",
+          "basePng": "hg05_b03/pieces/hg-w05-tree-azure-willow.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of hg-w05-tree-azure-willow (Drooping 3/4 seafoam-and-cyan willow boughs cascading around a gnarled dark-violet rift trunk with glowing root tips.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "hg-w05-tree-azure-willow-v3",
+          "nameKo": "청마력 수양버들 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "hg-w05-tree-azure-willow",
+          "variantScope": "site",
+          "basePng": "hg05_b03/pieces/hg-w05-tree-azure-willow.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of hg-w05-tree-azure-willow (Drooping 3/4 seafoam-and-cyan willow boughs cascading around a gnarled dark-violet rift trunk with glowing root tips.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "hg-w05-tree-crystal-maple-v2",
+          "nameKo": "마력 단풍 수목 (개체변형 B)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "variantOf": "hg-w05-tree-crystal-maple",
+          "variantScope": "site",
+          "basePng": "hg05_b04/pieces/hg-w05-tree-crystal-maple.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of hg-w05-tree-crystal-maple (Broad 3/4 multi-lobed crimson-and-coral maple crown with cool slate trunk and small cyan mana crystals at root flare.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "hg-w05-tree-crystal-maple-v3",
+          "nameKo": "마력 단풍 수목 (개체변형 C)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "variantOf": "hg-w05-tree-crystal-maple",
+          "variantScope": "site",
+          "basePng": "hg05_b04/pieces/hg-w05-tree-crystal-maple.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of hg-w05-tree-crystal-maple (Broad 3/4 multi-lobed crimson-and-coral maple crown with cool slate trunk and small cyan mana crystals at root flare.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "hg-w05-tree-bloom-cherry-v2",
+          "nameKo": "창백 마력 벚나무 (개체변형 B)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "variantOf": "hg-w05-tree-bloom-cherry",
+          "variantScope": "site",
+          "basePng": "hg05_b05/pieces/hg-w05-tree-bloom-cherry.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of hg-w05-tree-bloom-cherry (Sculpted 3/4 pale-pink and cool-lavender blossom clusters over dark kuro bark with fallen petal tufts around roots.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "hg-w05-tree-bloom-cherry-v3",
+          "nameKo": "창백 마력 벚나무 (개체변형 C)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "variantOf": "hg-w05-tree-bloom-cherry",
+          "variantScope": "site",
+          "basePng": "hg05_b05/pieces/hg-w05-tree-bloom-cherry.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of hg-w05-tree-bloom-cherry (Sculpted 3/4 pale-pink and cool-lavender blossom clusters over dark kuro bark with fallen petal tufts around roots.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "hg-w05-tree-sapling-duo-v2",
+          "nameKo": "마나 어린나무 쌍주 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "hg-w05-tree-sapling-duo",
+          "variantScope": "site",
+          "basePng": "hg05_b06/pieces/hg-w05-tree-sapling-duo.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of hg-w05-tree-sapling-duo (Pair of young 3/4 teal-leaf saplings sprouting beside a small blue mana shard pebble.) preserving occupied 16x16 cell mask."
+        },
+        {
+          "id": "hg-w05-tree-sapling-duo-v3",
+          "nameKo": "마나 어린나무 쌍주 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "hg-w05-tree-sapling-duo",
+          "variantScope": "site",
+          "basePng": "hg05_b06/pieces/hg-w05-tree-sapling-duo.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of hg-w05-tree-sapling-duo (Pair of young 3/4 teal-leaf saplings sprouting beside a small blue mana shard pebble.) preserving occupied 16x16 cell mask."
+        }
+      ]
+    }
+  }
+}

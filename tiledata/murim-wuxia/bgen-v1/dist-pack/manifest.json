@@ -1,7 +1,7 @@
 {
   "schema": "oprn-store-pack/1",
-  "title": "무림·강호(murim_wuxia) 조립형 중·대형(L·XL) 8종 시공 건축 키트 v1",
-  "summary": "무림 잠금 팔레트(pv=0·av=0·#000000=0) 30종 소형 조립 부품 + 8대 표준 토폴로지 전수 구현 L·XL 8동",
+  "title": "무림·강호(murim_wuxia) 조립형 중·대형(M·L·XL) 14종 시공 건축 키트 v1",
+  "summary": "무림 잠금 팔레트(pv=0·av=0·#000000=0) 36종 소형 조립 부품 + 8대 표준 토폴로지 전수 구현 M·L·XL 14동",
   "description": "Generated with building-gen 0.1.0 (gemini-4-carbon (thought_level: medium)).",
   "tags": [
     "murim",
@@ -21,14 +21,14 @@
         "id": "tex_murim-wuxia-bgen-v1",
         "name": "murim-wuxia-bgen-v1.png",
         "kind": "tileset",
-        "blob": "7b7a72bf7e2135354ab43bbff36d8463873290e140c65c2ac5afd421a11c52f4",
+        "blob": "e0ba30c641c7da8bf5209f6f86ade8ddbe4f98f4d5c07ce97b86baf1d08d05ad",
         "mime": "image/png",
         "meta": {
           "width": 256,
-          "height": 272,
+          "height": 320,
           "tileSize": 16,
           "tilesPerRow": 16,
-          "frameCount": 258
+          "frameCount": 317
         },
         "generation": {
           "method": "generative-model",
@@ -40,7 +40,7 @@
     "tilesets": {
       "ts_murim-wuxia-bgen-v1": {
         "id": "ts_murim-wuxia-bgen-v1",
-        "name": "무림·강호(murim_wuxia) 조립형 중·대형(L·XL) 8종 시공 건축 키트 v1",
+        "name": "무림·강호(murim_wuxia) 조립형 중·대형(M·L·XL) 14종 시공 건축 키트 v1",
         "image": {
           "type": "uploaded",
           "id": "tex_murim-wuxia-bgen-v1"
@@ -48,7 +48,7 @@
         "kind": "custom",
         "tileSize": 16,
         "tilesPerRow": 16,
-        "count": 258,
+        "count": 317,
         "passability": [
           {
             "up": true,
@@ -1491,6 +1491,360 @@
             "right": false
           },
           {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
             "up": false,
             "down": false,
             "left": false,
@@ -1813,7 +2167,58 @@
           "upper",
           "upper",
           "upper",
+          "lower",
+          "lower",
+          "lower",
           "upper",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
           "upper",
           "upper",
           "upper",
@@ -1853,6 +2258,14 @@
           "upper",
           "upper",
           "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "upper",
+          "lower",
           "upper",
           "upper",
           "upper",
@@ -1860,6 +2273,65 @@
           "upper"
         ],
         "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -6997,6 +7469,1278 @@
             "confidence": "high"
           },
           {
+            "label": "약왕곡 백미장·청동단로 단약방·의관 (1,5)",
+            "description": "백미장 한약재 서랍장과 타오르는 청동 단약로 아케이드 옆으로 청기와 돌출 캐노피 출입문과 제환 별채가 결합된 강호 단약방·의관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "apothecary",
+              "clinic",
+              "elixir",
+              "herb",
+              "shop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약왕곡 백미장·청동단로 단약방·의관 (2,5)",
+            "description": "백미장 한약재 서랍장과 타오르는 청동 단약로 아케이드 옆으로 청기와 돌출 캐노피 출입문과 제환 별채가 결합된 강호 단약방·의관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "apothecary",
+              "clinic",
+              "elixir",
+              "herb",
+              "shop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약왕곡 백미장·청동단로 단약방·의관 (3,5)",
+            "description": "백미장 한약재 서랍장과 타오르는 청동 단약로 아케이드 옆으로 청기와 돌출 캐노피 출입문과 제환 별채가 결합된 강호 단약방·의관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "apothecary",
+              "clinic",
+              "elixir",
+              "herb",
+              "shop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약왕곡 백미장·청동단로 단약방·의관 (4,5)",
+            "description": "백미장 한약재 서랍장과 타오르는 청동 단약로 아케이드 옆으로 청기와 돌출 캐노피 출입문과 제환 별채가 결합된 강호 단약방·의관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "apothecary",
+              "clinic",
+              "elixir",
+              "herb",
+              "shop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약왕곡 백미장·청동단로 단약방·의관 (1,6)",
+            "description": "백미장 한약재 서랍장과 타오르는 청동 단약로 아케이드 옆으로 청기와 돌출 캐노피 출입문과 제환 별채가 결합된 강호 단약방·의관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "apothecary",
+              "clinic",
+              "elixir",
+              "herb",
+              "shop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약왕곡 백미장·청동단로 단약방·의관 (2,6)",
+            "description": "백미장 한약재 서랍장과 타오르는 청동 단약로 아케이드 옆으로 청기와 돌출 캐노피 출입문과 제환 별채가 결합된 강호 단약방·의관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "apothecary",
+              "clinic",
+              "elixir",
+              "herb",
+              "shop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약왕곡 백미장·청동단로 단약방·의관 (3,6)",
+            "description": "백미장 한약재 서랍장과 타오르는 청동 단약로 아케이드 옆으로 청기와 돌출 캐노피 출입문과 제환 별채가 결합된 강호 단약방·의관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "apothecary",
+              "clinic",
+              "elixir",
+              "herb",
+              "shop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 금수 비단·포목점 개방 아케이드 (1,5)",
+            "description": "비취·연분홍·쪽빛·황금 비단 두루마리가 걸린 2단 진열 아케이드와 남향 돌출 저잣거리 현판 출입문을 갖춘 강남 비단·포목점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "silk",
+              "brocade",
+              "merchant",
+              "shop",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 금수 비단·포목점 개방 아케이드 (2,5)",
+            "description": "비취·연분홍·쪽빛·황금 비단 두루마리가 걸린 2단 진열 아케이드와 남향 돌출 저잣거리 현판 출입문을 갖춘 강남 비단·포목점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "silk",
+              "brocade",
+              "merchant",
+              "shop",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 금수 비단·포목점 개방 아케이드 (3,5)",
+            "description": "비취·연분홍·쪽빛·황금 비단 두루마리가 걸린 2단 진열 아케이드와 남향 돌출 저잣거리 현판 출입문을 갖춘 강남 비단·포목점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "silk",
+              "brocade",
+              "merchant",
+              "shop",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 금수 비단·포목점 개방 아케이드 (1,6)",
+            "description": "비취·연분홍·쪽빛·황금 비단 두루마리가 걸린 2단 진열 아케이드와 남향 돌출 저잣거리 현판 출입문을 갖춘 강남 비단·포목점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "silk",
+              "brocade",
+              "merchant",
+              "shop",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 금수 비단·포목점 개방 아케이드 (2,6)",
+            "description": "비취·연분홍·쪽빛·황금 비단 두루마리가 걸린 2단 진열 아케이드와 남향 돌출 저잣거리 현판 출입문을 갖춘 강남 비단·포목점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "silk",
+              "brocade",
+              "merchant",
+              "shop",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 금수 비단·포목점 개방 아케이드 (3,6)",
+            "description": "비취·연분홍·쪽빛·황금 비단 두루마리가 걸린 2단 진열 아케이드와 남향 돌출 저잣거리 현판 출입문을 갖춘 강남 비단·포목점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "silk",
+              "brocade",
+              "merchant",
+              "shop",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 금수 비단·포목점 개방 아케이드 (4,6)",
+            "description": "비취·연분홍·쪽빛·황금 비단 두루마리가 걸린 2단 진열 아케이드와 남향 돌출 저잣거리 현판 출입문을 갖춘 강남 비단·포목점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "silk",
+              "brocade",
+              "merchant",
+              "shop",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 금수 비단·포목점 개방 아케이드 (5,6)",
+            "description": "비취·연분홍·쪽빛·황금 비단 두루마리가 걸린 2단 진열 아케이드와 남향 돌출 저잣거리 현판 출입문을 갖춘 강남 비단·포목점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "silk",
+              "brocade",
+              "merchant",
+              "shop",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 금수 비단·포목점 개방 아케이드 (6,6)",
+            "description": "비취·연분홍·쪽빛·황금 비단 두루마리가 걸린 2단 진열 아케이드와 남향 돌출 저잣거리 현판 출입문을 갖춘 강남 비단·포목점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "silk",
+              "brocade",
+              "merchant",
+              "shop",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 금수 비단·포목점 개방 아케이드 (8,6)",
+            "description": "비취·연분홍·쪽빛·황금 비단 두루마리가 걸린 2단 진열 아케이드와 남향 돌출 저잣거리 현판 출입문을 갖춘 강남 비단·포목점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "silk",
+              "brocade",
+              "merchant",
+              "shop",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 금수 비단·포목점 개방 아케이드 (3,7)",
+            "description": "비취·연분홍·쪽빛·황금 비단 두루마리가 걸린 2단 진열 아케이드와 남향 돌출 저잣거리 현판 출입문을 갖춘 강남 비단·포목점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "silk",
+              "brocade",
+              "merchant",
+              "shop",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 금수 비단·포목점 개방 아케이드 (4,7)",
+            "description": "비취·연분홍·쪽빛·황금 비단 두루마리가 걸린 2단 진열 아케이드와 남향 돌출 저잣거리 현판 출입문을 갖춘 강남 비단·포목점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "silk",
+              "brocade",
+              "merchant",
+              "shop",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 금수 비단·포목점 개방 아케이드 (5,7)",
+            "description": "비취·연분홍·쪽빛·황금 비단 두루마리가 걸린 2단 진열 아케이드와 남향 돌출 저잣거리 현판 출입문을 갖춘 강남 비단·포목점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "silk",
+              "brocade",
+              "merchant",
+              "shop",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 금수 비단·포목점 개방 아케이드 (6,7)",
+            "description": "비취·연분홍·쪽빛·황금 비단 두루마리가 걸린 2단 진열 아케이드와 남향 돌출 저잣거리 현판 출입문을 갖춘 강남 비단·포목점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "silk",
+              "brocade",
+              "merchant",
+              "shop",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 금수 비단·포목점 개방 아케이드 (8,7)",
+            "description": "비취·연분홍·쪽빛·황금 비단 두루마리가 걸린 2단 진열 아케이드와 남향 돌출 저잣거리 현판 출입문을 갖춘 강남 비단·포목점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "silk",
+              "brocade",
+              "merchant",
+              "shop",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강호 전장·표국 철갑 금고 망루각 (3,6)",
+            "description": "동전 문양 현판과 석수 좌대가 지키는 철갑 금고문 옆으로 3층 사모지붕 경비 누각이 비대칭으로 솟은 강호 전장·은호.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "bank",
+              "vault",
+              "money-house",
+              "tower",
+              "town"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강호 전장·표국 철갑 금고 망루각 (4,6)",
+            "description": "동전 문양 현판과 석수 좌대가 지키는 철갑 금고문 옆으로 3층 사모지붕 경비 누각이 비대칭으로 솟은 강호 전장·은호.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "bank",
+              "vault",
+              "money-house",
+              "tower",
+              "town"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강호 전장·표국 철갑 금고 망루각 (5,6)",
+            "description": "동전 문양 현판과 석수 좌대가 지키는 철갑 금고문 옆으로 3층 사모지붕 경비 누각이 비대칭으로 솟은 강호 전장·은호.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "bank",
+              "vault",
+              "money-house",
+              "tower",
+              "town"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강호 전장·표국 철갑 금고 망루각 (3,7)",
+            "description": "동전 문양 현판과 석수 좌대가 지키는 철갑 금고문 옆으로 3층 사모지붕 경비 누각이 비대칭으로 솟은 강호 전장·은호.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "bank",
+              "vault",
+              "money-house",
+              "tower",
+              "town"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강호 전장·표국 철갑 금고 망루각 (4,7)",
+            "description": "동전 문양 현판과 석수 좌대가 지키는 철갑 금고문 옆으로 3층 사모지붕 경비 누각이 비대칭으로 솟은 강호 전장·은호.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "bank",
+              "vault",
+              "money-house",
+              "tower",
+              "town"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강호 전장·표국 철갑 금고 망루각 (5,7)",
+            "description": "동전 문양 현판과 석수 좌대가 지키는 철갑 금고문 옆으로 3층 사모지붕 경비 누각이 비대칭으로 솟은 강호 전장·은호.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "bank",
+              "vault",
+              "money-house",
+              "tower",
+              "town"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 백벽 원형월문 사합원 서생 민가 (5,1)",
+            "description": "황금 호리병 소누각이 얹힌 북측 서재 본채의 원형 월문과 동·서 박공 사랑채 익랑이 아담한 백벽 중정을 ㄷ자로 감싸는 강남 민가.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "murim",
+              "house",
+              "scholar",
+              "courtyard",
+              "siheyuan",
+              "residential"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 백벽 원형월문 사합원 서생 민가 (6,1)",
+            "description": "황금 호리병 소누각이 얹힌 북측 서재 본채의 원형 월문과 동·서 박공 사랑채 익랑이 아담한 백벽 중정을 ㄷ자로 감싸는 강남 민가.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "murim",
+              "house",
+              "scholar",
+              "courtyard",
+              "siheyuan",
+              "residential"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 백벽 원형월문 사합원 서생 민가 (5,2)",
+            "description": "황금 호리병 소누각이 얹힌 북측 서재 본채의 원형 월문과 동·서 박공 사랑채 익랑이 아담한 백벽 중정을 ㄷ자로 감싸는 강남 민가.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "murim",
+              "house",
+              "scholar",
+              "courtyard",
+              "siheyuan",
+              "residential"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 백벽 원형월문 사합원 서생 민가 (6,2)",
+            "description": "황금 호리병 소누각이 얹힌 북측 서재 본채의 원형 월문과 동·서 박공 사랑채 익랑이 아담한 백벽 중정을 ㄷ자로 감싸는 강남 민가.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "murim",
+              "house",
+              "scholar",
+              "courtyard",
+              "siheyuan",
+              "residential"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 백벽 원형월문 사합원 서생 민가 (5,5)",
+            "description": "황금 호리병 소누각이 얹힌 북측 서재 본채의 원형 월문과 동·서 박공 사랑채 익랑이 아담한 백벽 중정을 ㄷ자로 감싸는 강남 민가.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "murim",
+              "house",
+              "scholar",
+              "courtyard",
+              "siheyuan",
+              "residential"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 백벽 원형월문 사합원 서생 민가 (6,5)",
+            "description": "황금 호리병 소누각이 얹힌 북측 서재 본채의 원형 월문과 동·서 박공 사랑채 익랑이 아담한 백벽 중정을 ㄷ자로 감싸는 강남 민가.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "murim",
+              "house",
+              "scholar",
+              "courtyard",
+              "siheyuan",
+              "residential"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 백벽 원형월문 사합원 서생 민가 (5,6)",
+            "description": "황금 호리병 소누각이 얹힌 북측 서재 본채의 원형 월문과 동·서 박공 사랑채 익랑이 아담한 백벽 중정을 ㄷ자로 감싸는 강남 민가.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "murim",
+              "house",
+              "scholar",
+              "courtyard",
+              "siheyuan",
+              "residential"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 백벽 원형월문 사합원 서생 민가 (6,6)",
+            "description": "황금 호리병 소누각이 얹힌 북측 서재 본채의 원형 월문과 동·서 박공 사랑채 익랑이 아담한 백벽 중정을 ㄷ자로 감싸는 강남 민가.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "murim",
+              "house",
+              "scholar",
+              "courtyard",
+              "siheyuan",
+              "residential"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 백벽 원형월문 사합원 서생 민가 (2,7)",
+            "description": "황금 호리병 소누각이 얹힌 북측 서재 본채의 원형 월문과 동·서 박공 사랑채 익랑이 아담한 백벽 중정을 ㄷ자로 감싸는 강남 민가.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "murim",
+              "house",
+              "scholar",
+              "courtyard",
+              "siheyuan",
+              "residential"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 백벽 원형월문 사합원 서생 민가 (3,7)",
+            "description": "황금 호리병 소누각이 얹힌 북측 서재 본채의 원형 월문과 동·서 박공 사랑채 익랑이 아담한 백벽 중정을 ㄷ자로 감싸는 강남 민가.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "murim",
+              "house",
+              "scholar",
+              "courtyard",
+              "siheyuan",
+              "residential"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 백벽 원형월문 사합원 서생 민가 (2,8)",
+            "description": "황금 호리병 소누각이 얹힌 북측 서재 본채의 원형 월문과 동·서 박공 사랑채 익랑이 아담한 백벽 중정을 ㄷ자로 감싸는 강남 민가.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "murim",
+              "house",
+              "scholar",
+              "courtyard",
+              "siheyuan",
+              "residential"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 백벽 원형월문 사합원 서생 민가 (3,8)",
+            "description": "황금 호리병 소누각이 얹힌 북측 서재 본채의 원형 월문과 동·서 박공 사랑채 익랑이 아담한 백벽 중정을 ㄷ자로 감싸는 강남 민가.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "murim",
+              "house",
+              "scholar",
+              "courtyard",
+              "siheyuan",
+              "residential"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "취선루 강변 주루·청자술독 다락 주막 (1,6)",
+            "description": "주칠 난간 눈썹처마 아래 김 나는 만두 시루와 붉은 봉인 청자 술독이 놓인 개방 주막과 우측 주방 양조 별채가 이어진 강변 주루.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "tavern",
+              "wine",
+              "inn",
+              "river",
+              "town"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "취선루 강변 주루·청자술독 다락 주막 (1,7)",
+            "description": "주칠 난간 눈썹처마 아래 김 나는 만두 시루와 붉은 봉인 청자 술독이 놓인 개방 주막과 우측 주방 양조 별채가 이어진 강변 주루.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "tavern",
+              "wine",
+              "inn",
+              "river",
+              "town"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "신병각 병기점·도검 진열 십자박공 무기고 (3,2)",
+            "description": "1층 화로·명검 진열대 위로 황금 호리병 옥탑과 중앙 4칸 팔작 박공·청기와 캐노피 정문이 십자형으로 돌출된 강호 병기점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "weapon",
+              "armory",
+              "shop",
+              "portico",
+              "blades"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "신병각 병기점·도검 진열 십자박공 무기고 (4,2)",
+            "description": "1층 화로·명검 진열대 위로 황금 호리병 옥탑과 중앙 4칸 팔작 박공·청기와 캐노피 정문이 십자형으로 돌출된 강호 병기점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "weapon",
+              "armory",
+              "shop",
+              "portico",
+              "blades"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "신병각 병기점·도검 진열 십자박공 무기고 (5,2)",
+            "description": "1층 화로·명검 진열대 위로 황금 호리병 옥탑과 중앙 4칸 팔작 박공·청기와 캐노피 정문이 십자형으로 돌출된 강호 병기점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "weapon",
+              "armory",
+              "shop",
+              "portico",
+              "blades"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "신병각 병기점·도검 진열 십자박공 무기고 (6,2)",
+            "description": "1층 화로·명검 진열대 위로 황금 호리병 옥탑과 중앙 4칸 팔작 박공·청기와 캐노피 정문이 십자형으로 돌출된 강호 병기점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "weapon",
+              "armory",
+              "shop",
+              "portico",
+              "blades"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "신병각 병기점·도검 진열 십자박공 무기고 (3,3)",
+            "description": "1층 화로·명검 진열대 위로 황금 호리병 옥탑과 중앙 4칸 팔작 박공·청기와 캐노피 정문이 십자형으로 돌출된 강호 병기점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "weapon",
+              "armory",
+              "shop",
+              "portico",
+              "blades"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "신병각 병기점·도검 진열 십자박공 무기고 (6,3)",
+            "description": "1층 화로·명검 진열대 위로 황금 호리병 옥탑과 중앙 4칸 팔작 박공·청기와 캐노피 정문이 십자형으로 돌출된 강호 병기점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "weapon",
+              "armory",
+              "shop",
+              "portico",
+              "blades"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "신병각 병기점·도검 진열 십자박공 무기고 (3,5)",
+            "description": "1층 화로·명검 진열대 위로 황금 호리병 옥탑과 중앙 4칸 팔작 박공·청기와 캐노피 정문이 십자형으로 돌출된 강호 병기점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "weapon",
+              "armory",
+              "shop",
+              "portico",
+              "blades"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "신병각 병기점·도검 진열 십자박공 무기고 (4,5)",
+            "description": "1층 화로·명검 진열대 위로 황금 호리병 옥탑과 중앙 4칸 팔작 박공·청기와 캐노피 정문이 십자형으로 돌출된 강호 병기점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "weapon",
+              "armory",
+              "shop",
+              "portico",
+              "blades"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "신병각 병기점·도검 진열 십자박공 무기고 (5,5)",
+            "description": "1층 화로·명검 진열대 위로 황금 호리병 옥탑과 중앙 4칸 팔작 박공·청기와 캐노피 정문이 십자형으로 돌출된 강호 병기점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "weapon",
+              "armory",
+              "shop",
+              "portico",
+              "blades"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "신병각 병기점·도검 진열 십자박공 무기고 (6,5)",
+            "description": "1층 화로·명검 진열대 위로 황금 호리병 옥탑과 중앙 4칸 팔작 박공·청기와 캐노피 정문이 십자형으로 돌출된 강호 병기점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "weapon",
+              "armory",
+              "shop",
+              "portico",
+              "blades"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "신병각 병기점·도검 진열 십자박공 무기고 (3,6)",
+            "description": "1층 화로·명검 진열대 위로 황금 호리병 옥탑과 중앙 4칸 팔작 박공·청기와 캐노피 정문이 십자형으로 돌출된 강호 병기점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "murim",
+              "weapon",
+              "armory",
+              "shop",
+              "portico",
+              "blades"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
             "label": "무림 4칸 박공 골(^) 결합 지붕 (1,1)",
             "description": "Modular part mu_gable_valley_4w (gable_valley)",
             "role": "building",
@@ -7291,35 +9035,7 @@
             "confidence": "high"
           },
           {
-            "label": "무림 1층 개방 주막·다원 시루·술독 아케이드 (1,1)",
-            "description": "Modular part mu_arcade_inn_bay (arcade_bay)",
-            "role": "building",
-            "passage": "blocked",
-            "defaultLayer": "upper",
-            "tags": [
-              "building-gen",
-              "modular-part",
-              "part-role:arcade_bay"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
             "label": "무림 1층 개방 주막·다원 시루·술독 아케이드 (4,1)",
-            "description": "Modular part mu_arcade_inn_bay (arcade_bay)",
-            "role": "building",
-            "passage": "blocked",
-            "defaultLayer": "upper",
-            "tags": [
-              "building-gen",
-              "modular-part",
-              "part-role:arcade_bay"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "무림 1층 개방 주막·다원 시루·술독 아케이드 (1,2)",
             "description": "Modular part mu_arcade_inn_bay (arcade_bay)",
             "role": "building",
             "passage": "blocked",
@@ -7636,6 +9352,118 @@
               "building-gen",
               "modular-part",
               "part-role:chimney_topdown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 약왕곡 백미장 약장·청동 단약로 의관 아케이드 4x2 (3,1)",
+            "description": "Modular part mu_arcade_apothecary_4w (arcade_bay)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:arcade_bay"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 약왕곡 백미장 약장·청동 단약로 의관 아케이드 4x2 (4,1)",
+            "description": "Modular part mu_arcade_apothecary_4w (arcade_bay)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:arcade_bay"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 약왕곡 백미장 약장·청동 단약로 의관 아케이드 4x2 (3,2)",
+            "description": "Modular part mu_arcade_apothecary_4w (arcade_bay)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:arcade_bay"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 약왕곡 백미장 약장·청동 단약로 의관 아케이드 4x2 (4,2)",
+            "description": "Modular part mu_arcade_apothecary_4w (arcade_bay)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:arcade_bay"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 황금호리병 보주 청기와 소누각 옥탑 2x2 (1,1)",
+            "description": "Modular part mu_crown_gourd_2w (crown)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:crown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 황금호리병 보주 청기와 소누각 옥탑 2x2 (2,1)",
+            "description": "Modular part mu_crown_gourd_2w (crown)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:crown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 황금호리병 보주 청기와 소누각 옥탑 2x2 (1,2)",
+            "description": "Modular part mu_crown_gourd_2w (crown)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:crown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 황금호리병 보주 청기와 소누각 옥탑 2x2 (2,2)",
+            "description": "Modular part mu_crown_gourd_2w (crown)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:crown"
             ],
             "source": "authored",
             "confidence": "high"
@@ -10859,6 +12687,1446 @@
             }
           },
           {
+            "id": "mu-bgen-elixir-apothecary-hall",
+            "kind": "section",
+            "name": "약왕곡 백미장·청동단로 단약방·의관",
+            "width": 9,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  7,
+                  8,
+                  9,
+                  10,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  6,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  11,
+                  3,
+                  4,
+                  5
+                ]
+              },
+              {
+                "tiles": [
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  9,
+                  10,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  11
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  25,
+                  26,
+                  27,
+                  28,
+                  24,
+                  15,
+                  16,
+                  17
+                ],
+                "upperTiles": [
+                  81,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  213,
+                  214,
+                  215,
+                  169,
+                  170,
+                  103,
+                  102,
+                  -1
+                ],
+                "upperTiles": [
+                  212,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  104
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  217,
+                  218,
+                  178,
+                  179,
+                  180,
+                  107,
+                  106,
+                  -1
+                ],
+                "upperTiles": [
+                  216,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  108
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  184,
+                  185,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  183,
+                  -1,
+                  -1,
+                  186,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 3,
+                "dy": 6,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 3,
+                "dy": 4,
+                "w": 2,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "백미장 한약재 서랍장과 타오르는 청동 단약로 아케이드 옆으로 청기와 돌출 캐노피 출입문과 제환 별채가 결합된 강호 단약방·의관.",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:canopy_annex",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "murim",
+                "apothecary",
+                "clinic",
+                "elixir",
+                "herb",
+                "shop"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 3,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 3,
+                  "dy": 7
+                },
+                {
+                  "dx": 4,
+                  "dy": 7
+                }
+              ]
+            }
+          },
+          {
+            "id": "mu-bgen-silk-brocade-shop",
+            "kind": "section",
+            "name": "강남 금수 비단·포목점 개방 아케이드",
+            "width": 8,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  7,
+                  8,
+                  9,
+                  10,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  6,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  11,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  4,
+                  5
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  25,
+                  26,
+                  27,
+                  28,
+                  24,
+                  10,
+                  -1
+                ],
+                "upperTiles": [
+                  81,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  11
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  220,
+                  221,
+                  124,
+                  124,
+                  124,
+                  16,
+                  17
+                ],
+                "upperTiles": [
+                  219,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  223,
+                  224,
+                  225,
+                  226,
+                  227,
+                  220,
+                  -1
+                ],
+                "upperTiles": [
+                  222,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  228
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  229,
+                  230,
+                  231,
+                  232,
+                  223,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  233
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 3,
+                "dy": 6,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 3,
+                "dy": 5,
+                "w": 2,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "비취·연분홍·쪽빛·황금 비단 두루마리가 걸린 2단 진열 아케이드와 남향 돌출 저잣거리 현판 출입문을 갖춘 강남 비단·포목점.",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:arcade_hall",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "murim",
+                "silk",
+                "brocade",
+                "merchant",
+                "shop",
+                "arcade"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 3,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 3,
+                  "dy": 7
+                },
+                {
+                  "dx": 4,
+                  "dy": 7
+                }
+              ]
+            }
+          },
+          {
+            "id": "mu-bgen-jianghu-money-house",
+            "kind": "section",
+            "name": "강호 전장·표국 철갑 금고 망루각",
+            "width": 9,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  142,
+                  143,
+                  144,
+                  145
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  147,
+                  148,
+                  -1
+                ],
+                "upperTiles": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  146,
+                  -1,
+                  -1,
+                  149
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  7,
+                  8,
+                  9,
+                  10,
+                  150,
+                  151,
+                  152,
+                  -1
+                ],
+                "upperTiles": [
+                  6,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  153
+                ]
+              },
+              {
+                "tiles": [
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  154,
+                  155,
+                  156,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  157
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  102,
+                  103,
+                  103,
+                  103,
+                  124,
+                  124,
+                  124,
+                  -1
+                ],
+                "upperTiles": [
+                  101,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  158
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  106,
+                  234,
+                  235,
+                  236,
+                  103,
+                  102,
+                  102,
+                  -1
+                ],
+                "upperTiles": [
+                  105,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  104
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  237,
+                  238,
+                  239,
+                  107,
+                  106,
+                  106,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  108
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 3,
+                "dy": 6,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 3,
+                "dy": 5,
+                "w": 2,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "동전 문양 현판과 석수 좌대가 지키는 철갑 금고문 옆으로 3층 사모지붕 경비 누각이 비대칭으로 솟은 강호 전장·은호.",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:asymmetric_tower_l",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "murim",
+                "bank",
+                "vault",
+                "money-house",
+                "tower",
+                "town"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 3,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 3,
+                  "dy": 7
+                },
+                {
+                  "dx": 4,
+                  "dy": 7
+                }
+              ]
+            }
+          },
+          {
+            "id": "mu-bgen-scholar-courtyard-home",
+            "kind": "section",
+            "name": "강남 백벽 원형월문 사합원 서생 민가",
+            "width": 10,
+            "height": 8,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  240,
+                  241,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  242,
+                  243,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  19,
+                  20,
+                  21,
+                  8,
+                  9,
+                  30,
+                  31,
+                  32,
+                  -1
+                ],
+                "upperTiles": [
+                  18,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  33
+                ]
+              },
+              {
+                "tiles": [
+                  34,
+                  35,
+                  36,
+                  37,
+                  14,
+                  15,
+                  46,
+                  35,
+                  36,
+                  47
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  57,
+                  58,
+                  59,
+                  60,
+                  244,
+                  245,
+                  57,
+                  58,
+                  59,
+                  60
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  69,
+                  70,
+                  71,
+                  246,
+                  247,
+                  79,
+                  69,
+                  70,
+                  -1
+                ],
+                "upperTiles": [
+                  68,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  80
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  248,
+                  249,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  248,
+                  249,
+                  -1
+                ],
+                "upperTiles": [
+                  101,
+                  -1,
+                  -1,
+                  104,
+                  -1,
+                  -1,
+                  101,
+                  -1,
+                  -1,
+                  104
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  250,
+                  251,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  250,
+                  251,
+                  -1
+                ],
+                "upperTiles": [
+                  105,
+                  -1,
+                  -1,
+                  108,
+                  -1,
+                  -1,
+                  105,
+                  -1,
+                  -1,
+                  108
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 4,
+                "dy": 5,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 4,
+                "dy": 4,
+                "w": 2,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "황금 호리병 소누각이 얹힌 북측 서재 본채의 원형 월문과 동·서 박공 사랑채 익랑이 아담한 백벽 중정을 ㄷ자로 감싸는 강남 민가.",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:courtyard_u",
+                "tier:large",
+                "large",
+                "building",
+                "landmark",
+                "murim",
+                "house",
+                "scholar",
+                "courtyard",
+                "siheyuan",
+                "residential"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 4,
+                "dy": 7
+              },
+              "access": [
+                {
+                  "dx": 4,
+                  "dy": 6
+                },
+                {
+                  "dx": 5,
+                  "dy": 6
+                }
+              ]
+            }
+          },
+          {
+            "id": "mu-bgen-river-wine-tavern",
+            "kind": "section",
+            "name": "취선루 강변 주루·청자술독 다락 주막",
+            "width": 9,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  7,
+                  8,
+                  9,
+                  10,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  6,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  11,
+                  2,
+                  4,
+                  5
+                ]
+              },
+              {
+                "tiles": [
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  8,
+                  10,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  11
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  25,
+                  26,
+                  25,
+                  26,
+                  24,
+                  14,
+                  16,
+                  17
+                ],
+                "upperTiles": [
+                  81,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  124,
+                  124,
+                  124,
+                  124,
+                  124,
+                  103,
+                  102,
+                  -1
+                ],
+                "upperTiles": [
+                  123,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  104
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  131,
+                  132,
+                  224,
+                  225,
+                  226,
+                  107,
+                  106,
+                  -1
+                ],
+                "upperTiles": [
+                  252,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  108
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  139,
+                  140,
+                  229,
+                  230,
+                  231,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  253,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 3,
+                "dy": 6,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 3,
+                "dy": 5,
+                "w": 2,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "주칠 난간 눈썹처마 아래 김 나는 만두 시루와 붉은 봉인 청자 술독이 놓인 개방 주막과 우측 주방 양조 별채가 이어진 강변 주루.",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:canopy_annex",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "murim",
+                "tavern",
+                "wine",
+                "inn",
+                "river",
+                "town"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 3,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 3,
+                  "dy": 7
+                },
+                {
+                  "dx": 4,
+                  "dy": 7
+                }
+              ]
+            }
+          },
+          {
+            "id": "mu-bgen-weapon-armory-shop",
+            "kind": "section",
+            "name": "신병각 병기점·도검 진열 십자박공 무기고",
+            "width": 8,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  240,
+                  241,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  0,
+                  1,
+                  254,
+                  255,
+                  256,
+                  257,
+                  4,
+                  5
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  7,
+                  258,
+                  35,
+                  36,
+                  259,
+                  10,
+                  -1
+                ],
+                "upperTiles": [
+                  6,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  11
+                ]
+              },
+              {
+                "tiles": [
+                  12,
+                  13,
+                  57,
+                  58,
+                  59,
+                  60,
+                  16,
+                  17
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  164,
+                  260,
+                  261,
+                  262,
+                  263,
+                  102,
+                  -1
+                ],
+                "upperTiles": [
+                  163,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  104
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  174,
+                  264,
+                  178,
+                  179,
+                  180,
+                  106,
+                  -1
+                ],
+                "upperTiles": [
+                  173,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  108
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  184,
+                  185,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  183,
+                  -1,
+                  -1,
+                  186,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 3,
+                "dy": 6,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 3,
+                "dy": 4,
+                "w": 2,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "1층 화로·명검 진열대 위로 황금 호리병 옥탑과 중앙 4칸 팔작 박공·청기와 캐노피 정문이 십자형으로 돌출된 강호 병기점.",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:cruciform_portico",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "murim",
+                "weapon",
+                "armory",
+                "shop",
+                "portico",
+                "blades"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 3,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 3,
+                  "dy": 7
+                },
+                {
+                  "dx": 4,
+                  "dy": 7
+                }
+              ]
+            }
+          },
+          {
             "id": "mod-mu_roof_hip_l",
             "kind": "section",
             "name": "[부품] 무림 청기와 팔작·우진각 지붕 좌측 (황금치미)",
@@ -11102,10 +14370,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  212,
-                  213,
-                  214,
-                  215
+                  265,
+                  266,
+                  267,
+                  268
                 ]
               },
               {
@@ -11116,10 +14384,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  216,
-                  217,
-                  218,
-                  219
+                  269,
+                  270,
+                  271,
+                  272
                 ]
               }
             ],
@@ -11695,7 +14963,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  220
+                  273
                 ]
               },
               {
@@ -11703,7 +14971,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  221
+                  274
                 ]
               },
               {
@@ -11711,7 +14979,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  222
+                  275
                 ]
               }
             ],
@@ -11750,8 +15018,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  223,
-                  224
+                  276,
+                  277
                 ]
               },
               {
@@ -11760,8 +15028,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  225,
-                  226
+                  278,
+                  279
                 ]
               }
             ],
@@ -11799,7 +15067,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  227
+                  280
                 ]
               },
               {
@@ -11807,7 +15075,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  228
+                  281
                 ]
               }
             ],
@@ -11932,10 +15200,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  229,
-                  230,
-                  231,
-                  232
+                  282,
+                  283,
+                  284,
+                  285
                 ]
               },
               {
@@ -12062,10 +15330,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  233,
+                  252,
                   -1,
                   -1,
-                  234
+                  286
                 ]
               },
               {
@@ -12076,10 +15344,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  235,
+                  253,
                   -1,
                   -1,
-                  236
+                  287
                 ]
               }
             ],
@@ -12134,10 +15402,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  237,
+                  288,
                   197,
                   198,
-                  238
+                  289
                 ]
               }
             ],
@@ -12207,8 +15475,8 @@
                 ],
                 "upperTiles": [
                   134,
-                  239,
-                  240,
+                  290,
+                  291,
                   137
                 ]
               }
@@ -12295,10 +15563,10 @@
               {
                 "tiles": [
                   83,
-                  241,
-                  242,
-                  243,
-                  244,
+                  292,
+                  293,
+                  294,
+                  295,
                   88
                 ],
                 "upperTiles": [
@@ -12313,10 +15581,10 @@
               {
                 "tiles": [
                   93,
-                  245,
-                  246,
-                  247,
-                  248,
+                  296,
+                  297,
+                  298,
+                  299,
                   98
                 ],
                 "upperTiles": [
@@ -12366,10 +15634,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  249,
-                  250,
-                  251,
-                  252
+                  300,
+                  301,
+                  302,
+                  303
                 ]
               },
               {
@@ -12380,7 +15648,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  253,
+                  304,
                   -1,
                   -1,
                   149
@@ -12394,7 +15662,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  254,
+                  305,
                   -1,
                   -1,
                   153
@@ -12408,7 +15676,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  255,
+                  306,
                   -1,
                   -1,
                   157
@@ -12460,8 +15728,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  256,
-                  257
+                  307,
+                  308
                 ]
               }
             ],
@@ -12485,24 +15753,344 @@
                 "dy": 1
               }
             }
+          },
+          {
+            "id": "mod-mu_portal_shop_3x2",
+            "kind": "section",
+            "name": "[부품] 무림 저잣거리 상점·의관 청기와 현판 출입문 3x2",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  224,
+                  225,
+                  226
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  229,
+                  230,
+                  231
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "무림 저잣거리 상점·의관 청기와 현판 출입문 3x2 — building-gen 조립 부품 (portal).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:portal"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mod-mu_portal_vault_3x2",
+            "kind": "section",
+            "name": "[부품] 무림 강호 전장·표국 철갑 금고문 3x2",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  234,
+                  235,
+                  236
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  237,
+                  238,
+                  239
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "무림 강호 전장·표국 철갑 금고문 3x2 — building-gen 조립 부품 (portal).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:portal"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mod-mu_arcade_apothecary_4w",
+            "kind": "section",
+            "name": "[부품] 무림 약왕곡 백미장 약장·청동 단약로 의관 아케이드 4x2",
+            "width": 4,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  213,
+                  309,
+                  -1
+                ],
+                "upperTiles": [
+                  212,
+                  -1,
+                  -1,
+                  310
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  217,
+                  311,
+                  -1
+                ],
+                "upperTiles": [
+                  216,
+                  -1,
+                  -1,
+                  312
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "무림 약왕곡 백미장 약장·청동 단약로 의관 아케이드 4x2 — building-gen 조립 부품 (arcade_bay).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:arcade_bay"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mod-mu_arcade_silk_3w",
+            "kind": "section",
+            "name": "[부품] 무림 강남 비단·금수 포목 진열 아케이드 3x2",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  220,
+                  -1
+                ],
+                "upperTiles": [
+                  219,
+                  -1,
+                  228
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  223,
+                  -1
+                ],
+                "upperTiles": [
+                  222,
+                  -1,
+                  233
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "무림 강남 비단·금수 포목 진열 아케이드 3x2 — building-gen 조립 부품 (arcade_bay).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:arcade_bay"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mod-mu_arcade_scholar_2w",
+            "kind": "section",
+            "name": "[부품] 무림 강남 백벽 사합원 원형 월문·서재문 2x2",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  244,
+                  245
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  246,
+                  247
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "무림 강남 백벽 사합원 원형 월문·서재문 2x2 — building-gen 조립 부품 (arcade_bay).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:arcade_bay"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mod-mu_crown_gourd_2w",
+            "kind": "section",
+            "name": "[부품] 무림 황금호리병 보주 청기와 소누각 옥탑 2x2",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  313,
+                  314
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  315,
+                  316
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "무림 황금호리병 보주 청기와 소누각 옥탑 2x2 — building-gen 조립 부품 (crown).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:crown"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
           }
         ]
       }
     }
   },
   "previews": [
-    "3cf4c8f93b9101a7cefd8d7ab118ce7b7544391d20477c7c0f3977b7c233d432"
+    "3f04b8255dd981d1a2790dce2c70d1079d532a6b3318d210a2a3a65a0a1584fe"
   ],
   "blobs": [
     {
-      "sha256": "7b7a72bf7e2135354ab43bbff36d8463873290e140c65c2ac5afd421a11c52f4",
+      "sha256": "e0ba30c641c7da8bf5209f6f86ade8ddbe4f98f4d5c07ce97b86baf1d08d05ad",
       "mime": "image/png",
-      "bytes": 28863
+      "bytes": 37149
     },
     {
-      "sha256": "3cf4c8f93b9101a7cefd8d7ab118ce7b7544391d20477c7c0f3977b7c233d432",
+      "sha256": "3f04b8255dd981d1a2790dce2c70d1079d532a6b3318d210a2a3a65a0a1584fe",
       "mime": "image/png",
-      "bytes": 38634
+      "bytes": 49573
     }
   ]
 }

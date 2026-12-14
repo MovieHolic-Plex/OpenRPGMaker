@@ -22,7 +22,7 @@
         "id": "tex_modern-city-bgen-v1",
         "name": "modern-city-bgen-v1.png",
         "kind": "tileset",
-        "blob": "3804532c12c9260b19590dea30273f893351659f917387e8bd22cec479737ce5",
+        "blob": "d802cc743131006be1fa8e1c7c3cdd2219abbb18f20144f01c4783547ad8550a",
         "mime": "image/png",
         "meta": {
           "width": 256,
@@ -9248,18 +9248,18 @@
     }
   },
   "previews": [
-    "0628374ee90572c5ded8ccc84e55a9d22b1cc81d08b8a6e39861a4a5e7306f77"
+    "eec1d05a17d60bb6898eddfa817b5d33ea1506366668d1f739fd7795bcfa438c"
   ],
   "blobs": [
     {
-      "sha256": "3804532c12c9260b19590dea30273f893351659f917387e8bd22cec479737ce5",
+      "sha256": "d802cc743131006be1fa8e1c7c3cdd2219abbb18f20144f01c4783547ad8550a",
       "mime": "image/png",
-      "bytes": 11440
+      "bytes": 11283
     },
     {
-      "sha256": "0628374ee90572c5ded8ccc84e55a9d22b1cc81d08b8a6e39861a4a5e7306f77",
+      "sha256": "eec1d05a17d60bb6898eddfa817b5d33ea1506366668d1f739fd7795bcfa438c",
       "mime": "image/png",
-      "bytes": 15174
+      "bytes": 14992
     }
   ]
 }

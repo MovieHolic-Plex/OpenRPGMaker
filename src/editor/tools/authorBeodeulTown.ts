@@ -699,7 +699,7 @@ function buildVillage(draft: Project, args: Record<string, unknown>, theme: Beod
     if (existing.width < VILLAGE_MIN_W || existing.height < VILLAGE_MIN_H) {
       throw new ToolError(`마을 문법은 ${VILLAGE_MIN_W}×${VILLAGE_MIN_H} 이상 맵에서 짓는다(지금 ${existing.width}×${existing.height}). mapId 없이 새 맵을 만들 것.`, { code: "town-too-small", mapId });
     }
-    existing.structurePlacements = [];
+    resetRebuiltVillageCanvas(existing);
   }
   const form = typeof args.form === "string" && args.form.trim() ? args.form.trim() : undefined;
   const terrain = typeof args.terrain === "string" && args.terrain.trim() ? args.terrain.trim() : undefined;
@@ -790,7 +790,7 @@ function buildVillage(draft: Project, args: Record<string, unknown>, theme: Beod
     if ((r.data as { villageKind?: unknown }).villageKind && cutOff(r) > 0) {
       const again = (sceneYards: boolean) => {
         const old = draft.maps[mapId]!;
-        if (rebuilt) old.structurePlacements = [];
+        if (rebuilt) resetRebuiltVillageCanvas(old);
         else { requireTool(MAP_TOOLS, "remove_map").run(draft, { mapId }); createMapTool.run(draft, { id: mapId, name: old.name, width: old.width, height: old.height, tilesetId: BEODEUL_TILESET_ID, border: "none" }); }
         sceneYardsOn = sceneYards;
         return build();
@@ -810,7 +810,7 @@ function buildVillage(draft: Project, args: Record<string, unknown>, theme: Beod
     const reach = doorRebuilds < 4 ? 0 : 8 << (doorRebuilds - 4);
     for (const c of r.doorPockets) { const x = c % width, y = (c - x) / width;
       for (let ny = Math.max(0, y - reach); ny <= Math.min(height - 1, y + reach); ny += 1) for (let nx = Math.max(0, x - reach); nx <= Math.min(width - 1, x + reach); nx += 1) noFront.add(ny * width + nx); }
-    if (rebuilt) draft.maps[mapId]!.structurePlacements = [];
+    if (rebuilt) resetRebuiltVillageCanvas(draft.maps[mapId]!);
     else { requireTool(MAP_TOOLS, "remove_map").run(draft, { mapId }); createMapTool.run(draft, { id: mapId, name, width, height, tilesetId: BEODEUL_TILESET_ID, border: "none" }); }
     r = build();
   }
@@ -829,6 +829,22 @@ function buildVillage(draft: Project, args: Record<string, unknown>, theme: Beod
   const wallNote = wallNotes.length ? ` ${wallNotes.join(" ")}` : "";
   const warnings = [...wallNotes, ...layoutNotes, ...r.warnings];
   return { summary: r.summary + note + wallNote, data: code ? { ...r.data, terrainSeed } : r.data, warnings: warnings.length ? warnings : undefined };
+}
+
+function resetRebuiltVillageCanvas(map: GameMap): void {
+  const n = map.width * map.height;
+  map.lowerTiles = new Array<number>(n).fill(737);
+  map.upperTiles = new Array<number>(n).fill(-1);
+  delete map.lowerOverlayTiles;
+  delete map.upperOverlayTiles;
+  delete map.lowerTileStacks;
+  delete map.upperTileStacks;
+  delete map.shadowBits;
+  delete map.relief;
+  map.structurePlacements = [];
+  if (map.locations?.length) {
+    map.locations = map.locations.filter((loc) => !(loc.tags ?? []).includes("beodeul-town-square"));
+  }
 }
 
 function uniqueId(draft: Project, prefix: string, body: string): string {

@@ -1,0 +1,2305 @@
+{
+  "schema": "oprn-world-forest-animations/1",
+  "world": "sf_station",
+  "category": "orbital-biodome-xeno-hydro-forest-ecosystem",
+  "animatedKits": 39,
+  "changingCells": 330,
+  "tailTilesNeeded": 990,
+  "countsByArchetype": {
+    "breeze": 32,
+    "glow": 17,
+    "water": 4,
+    "fire": 1
+  },
+  "entries": {
+    "sf-sf05-elder-oxygen-mother-tree": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-elder-oxygen-mother-tree/f1.png",
+        "animations/sf-sf05-elder-oxygen-mother-tree/f2.png",
+        "animations/sf-sf05-elder-oxygen-mother-tree/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "3,0": 2.7,
+        "4,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7,
+        "3,1": 2.7,
+        "4,1": 2.7,
+        "0,2": 2.7,
+        "1,2": 2.7,
+        "2,2": 2.7,
+        "3,2": 2.7,
+        "4,2": 2.7,
+        "2,3": 2.7,
+        "3,3": 2.7
+      }
+    },
+    "sf-sf05-elder-xeno-crystal-tree": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-elder-xeno-crystal-tree/f1.png",
+        "animations/sf-sf05-elder-xeno-crystal-tree/f2.png",
+        "animations/sf-sf05-elder-xeno-crystal-tree/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "2,0": 3.1,
+        "3,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1,
+        "3,1": 3.1,
+        "4,1": 3.1,
+        "0,2": 2.4,
+        "1,2": 2.4,
+        "2,2": 2.4,
+        "3,2": 2.4,
+        "4,2": 2.4,
+        "0,3": 2.4,
+        "1,3": 2.4,
+        "2,3": 2.4,
+        "3,3": 2.4,
+        "4,3": 2.4
+      }
+    },
+    "sf-sf05-arch-biodome-vine-ring": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-arch-biodome-vine-ring/f1.png",
+        "animations/sf-sf05-arch-biodome-vine-ring/f2.png",
+        "animations/sf-sf05-arch-biodome-vine-ring/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "3,0": 3.5,
+        "4,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "3,1": 3.5,
+        "4,1": 3.5,
+        "0,2": 3.5,
+        "1,2": 3.5,
+        "3,2": 3.5,
+        "4,2": 3.5,
+        "0,3": 3.5,
+        "1,3": 3.5,
+        "3,3": 3.5,
+        "4,3": 3.5
+      }
+    },
+    "sf-sf05-grove-oxygen-birch-cluster": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-grove-oxygen-birch-cluster/f1.png",
+        "animations/sf-sf05-grove-oxygen-birch-cluster/f2.png",
+        "animations/sf-sf05-grove-oxygen-birch-cluster/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "2,0": 2.4,
+        "3,0": 2.4,
+        "4,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "2,1": 2.4,
+        "3,1": 2.4,
+        "4,1": 2.4,
+        "0,2": 2.4,
+        "1,2": 2.4,
+        "2,2": 2.4,
+        "3,2": 2.4,
+        "4,2": 2.4
+      }
+    },
+    "sf-sf05-tree-aeropod-silver-birch": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-tree-aeropod-silver-birch/f1.png",
+        "animations/sf-sf05-tree-aeropod-silver-birch/f2.png",
+        "animations/sf-sf05-tree-aeropod-silver-birch/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "1,2": 3.9,
+        "2,2": 3.9
+      }
+    },
+    "sf-sf05-tree-glow-xeno-willow": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-tree-glow-xeno-willow/f1.png",
+        "animations/sf-sf05-tree-glow-xeno-willow/f2.png",
+        "animations/sf-sf05-tree-glow-xeno-willow/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "2,0": 2.4,
+        "3,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "2,1": 2.4,
+        "3,1": 2.4,
+        "0,2": 2.8,
+        "1,2": 2.8,
+        "2,2": 2.8,
+        "3,2": 2.8,
+        "1,3": 2.8,
+        "2,3": 2.8,
+        "3,3": 2.8
+      }
+    },
+    "sf-sf05-tree-alien-spore-palm": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-tree-alien-spore-palm/f1.png",
+        "animations/sf-sf05-tree-alien-spore-palm/f2.png",
+        "animations/sf-sf05-tree-alien-spore-palm/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "0,2": 3.5,
+        "2,2": 3.5,
+        "0,3": 2.8,
+        "1,3": 2.8,
+        "2,3": 2.8
+      }
+    },
+    "sf-sf05-tree-hydro-algae-column": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-tree-hydro-algae-column/f1.png",
+        "animations/sf-sf05-tree-hydro-algae-column/f2.png",
+        "animations/sf-sf05-tree-hydro-algae-column/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1,
+        "1,2": 3.1
+      }
+    },
+    "sf-sf05-tree-xeno-coral-bonsai": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-tree-xeno-coral-bonsai/f1.png",
+        "animations/sf-sf05-tree-xeno-coral-bonsai/f2.png",
+        "animations/sf-sf05-tree-xeno-coral-bonsai/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "2,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "2,1": 2.4
+      }
+    },
+    "sf-sf05-tree-cryo-pine-pod": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-tree-cryo-pine-pod/f1.png",
+        "animations/sf-sf05-tree-cryo-pine-pod/f2.png",
+        "animations/sf-sf05-tree-cryo-pine-pod/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "0,2": 3.5,
+        "1,2": 3.5,
+        "2,2": 3.5
+      }
+    },
+    "sf-sf05-tree-crimson-nebula-maple": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-tree-crimson-nebula-maple/f1.png",
+        "animations/sf-sf05-tree-crimson-nebula-maple/f2.png",
+        "animations/sf-sf05-tree-crimson-nebula-maple/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "2,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "2,1": 2.4
+      }
+    },
+    "sf-sf05-grove-xeno-spore-thicket": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-grove-xeno-spore-thicket/f1.png",
+        "animations/sf-sf05-grove-xeno-spore-thicket/f2.png",
+        "animations/sf-sf05-grove-xeno-spore-thicket/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "3,0": 2.7,
+        "0,1": 3.2,
+        "1,1": 3.2,
+        "2,1": 3.2,
+        "3,1": 3.2,
+        "0,2": 3.2,
+        "1,2": 3.2,
+        "2,2": 3.2,
+        "3,2": 3.2
+      }
+    },
+    "sf-sf05-bush-glow-plasma-kelp": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-bush-glow-plasma-kelp/f1.png",
+        "animations/sf-sf05-bush-glow-plasma-kelp/f2.png",
+        "animations/sf-sf05-bush-glow-plasma-kelp/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "0,1": 2.8,
+        "1,1": 2.8,
+        "0,2": 2.8,
+        "1,2": 2.8
+      }
+    },
+    "sf-sf05-bush-crystal-xeno-shroom": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-bush-crystal-xeno-shroom/f1.png",
+        "animations/sf-sf05-bush-crystal-xeno-shroom/f2.png",
+        "animations/sf-sf05-bush-crystal-xeno-shroom/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "0,1": 2.8,
+        "1,1": 2.8
+      }
+    },
+    "sf-sf05-fern-xeno-prism-rosette": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-fern-xeno-prism-rosette/f1.png",
+        "animations/sf-sf05-fern-xeno-prism-rosette/f2.png",
+        "animations/sf-sf05-fern-xeno-prism-rosette/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "0,1": 2.8,
+        "1,1": 2.8
+      }
+    },
+    "sf-sf05-bush-hydro-berry-rack": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-bush-hydro-berry-rack/f1.png",
+        "animations/sf-sf05-bush-hydro-berry-rack/f2.png",
+        "animations/sf-sf05-bush-hydro-berry-rack/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "2,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1,
+        "2,1": 2.1
+      }
+    },
+    "sf-sf05-bush-nebula-orchid-dome": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-bush-nebula-orchid-dome/f1.png",
+        "animations/sf-sf05-bush-nebula-orchid-dome/f2.png",
+        "animations/sf-sf05-bush-nebula-orchid-dome/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1
+      }
+    },
+    "sf-sf05-bush-oxygen-reed-filter": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-bush-oxygen-reed-filter/f1.png",
+        "animations/sf-sf05-bush-oxygen-reed-filter/f2.png",
+        "animations/sf-sf05-bush-oxygen-reed-filter/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9
+      }
+    },
+    "sf-sf05-water-zerog-sphere-basin": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-water-zerog-sphere-basin/f1.png",
+        "animations/sf-sf05-water-zerog-sphere-basin/f2.png",
+        "animations/sf-sf05-water-zerog-sphere-basin/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.5,
+        "1,0": 6.5,
+        "2,0": 6.5,
+        "0,1": 6.5,
+        "1,1": 6.5,
+        "2,1": 6.5,
+        "0,2": 6.5,
+        "1,2": 6.5,
+        "2,2": 6.5
+      }
+    },
+    "sf-sf05-water-nutrient-bio-pool": {
+      "modes": [
+        "water"
+      ],
+      "fps": 5.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-water-nutrient-bio-pool/f1.png",
+        "animations/sf-sf05-water-nutrient-bio-pool/f2.png",
+        "animations/sf-sf05-water-nutrient-bio-pool/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 5.5,
+        "1,0": 5.5,
+        "2,0": 5.5,
+        "3,0": 5.5,
+        "0,1": 5.5,
+        "1,1": 5.5,
+        "2,1": 5.5,
+        "3,1": 5.5,
+        "0,2": 5.5,
+        "1,2": 5.5,
+        "2,2": 5.5,
+        "3,2": 5.5
+      }
+    },
+    "sf-sf05-water-hydro-cascade-wall": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-water-hydro-cascade-wall/f1.png",
+        "animations/sf-sf05-water-hydro-cascade-wall/f2.png",
+        "animations/sf-sf05-water-hydro-cascade-wall/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "1,0": 6.0,
+        "2,0": 6.0,
+        "1,1": 6.0,
+        "2,1": 6.0,
+        "0,2": 6.0,
+        "1,2": 6.0,
+        "2,2": 6.0
+      }
+    },
+    "sf-sf05-fungi-spore-incubator-pod": {
+      "modes": [
+        "glow"
+      ],
+      "fps": 2.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-fungi-spore-incubator-pod/f1.png",
+        "animations/sf-sf05-fungi-spore-incubator-pod/f2.png",
+        "animations/sf-sf05-fungi-spore-incubator-pod/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.8,
+        "1,0": 2.8,
+        "0,1": 2.8,
+        "1,1": 2.8
+      }
+    },
+    "sf-sf05-craft-plasma-grow-lantern": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 7.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-craft-plasma-grow-lantern/f1.png",
+        "animations/sf-sf05-craft-plasma-grow-lantern/f2.png",
+        "animations/sf-sf05-craft-plasma-grow-lantern/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 7.4,
+        "1,0": 7.4,
+        "0,1": 7.4,
+        "1,1": 7.4
+      }
+    },
+    "sf-sf05-water-condensation-ripple": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-water-condensation-ripple/f1.png",
+        "animations/sf-sf05-water-condensation-ripple/f2.png",
+        "animations/sf-sf05-water-condensation-ripple/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.0,
+        "1,0": 6.0,
+        "0,1": 6.0,
+        "1,1": 6.0
+      }
+    },
+    "sf-sf05-flora-xeno-petal-drift": {
+      "modes": [
+        "glow"
+      ],
+      "fps": 2.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-flora-xeno-petal-drift/f1.png",
+        "animations/sf-sf05-flora-xeno-petal-drift/f2.png",
+        "animations/sf-sf05-flora-xeno-petal-drift/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.8
+      }
+    },
+    "sf-sf05-tree-aeropod-silver-birch-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-tree-aeropod-silver-birch-v2/f1.png",
+        "animations/sf-sf05-tree-aeropod-silver-birch-v2/f2.png",
+        "animations/sf-sf05-tree-aeropod-silver-birch-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "2,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "2,1": 2.4,
+        "0,2": 2.4,
+        "1,2": 2.4,
+        "2,2": 2.4
+      }
+    },
+    "sf-sf05-tree-aeropod-silver-birch-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-tree-aeropod-silver-birch-v3/f1.png",
+        "animations/sf-sf05-tree-aeropod-silver-birch-v3/f2.png",
+        "animations/sf-sf05-tree-aeropod-silver-birch-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "0,2": 3.5,
+        "1,2": 3.5
+      }
+    },
+    "sf-sf05-tree-glow-xeno-willow-v2": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-tree-glow-xeno-willow-v2/f1.png",
+        "animations/sf-sf05-tree-glow-xeno-willow-v2/f2.png",
+        "animations/sf-sf05-tree-glow-xeno-willow-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "2,0": 2.1,
+        "3,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1,
+        "2,1": 2.1,
+        "3,1": 2.1,
+        "0,2": 2.4,
+        "1,2": 2.4,
+        "2,2": 2.4,
+        "3,2": 2.4,
+        "0,3": 2.4,
+        "1,3": 2.4,
+        "2,3": 2.4,
+        "3,3": 2.4
+      }
+    },
+    "sf-sf05-tree-glow-xeno-willow-v3": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-tree-glow-xeno-willow-v3/f1.png",
+        "animations/sf-sf05-tree-glow-xeno-willow-v3/f2.png",
+        "animations/sf-sf05-tree-glow-xeno-willow-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "3,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1,
+        "3,1": 3.1,
+        "0,2": 2.4,
+        "1,2": 2.4,
+        "2,2": 2.4,
+        "3,2": 2.4,
+        "0,3": 2.4,
+        "1,3": 2.4,
+        "2,3": 2.4,
+        "3,3": 2.4
+      }
+    },
+    "sf-sf05-tree-alien-spore-palm-v2": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-tree-alien-spore-palm-v2/f1.png",
+        "animations/sf-sf05-tree-alien-spore-palm-v2/f2.png",
+        "animations/sf-sf05-tree-alien-spore-palm-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7,
+        "0,2": 3.2,
+        "2,2": 2.7,
+        "0,3": 3.2,
+        "1,3": 3.2,
+        "2,3": 3.2
+      }
+    },
+    "sf-sf05-tree-alien-spore-palm-v3": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-tree-alien-spore-palm-v3/f1.png",
+        "animations/sf-sf05-tree-alien-spore-palm-v3/f2.png",
+        "animations/sf-sf05-tree-alien-spore-palm-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1,
+        "0,2": 2.4,
+        "2,2": 2.4,
+        "0,3": 2.4,
+        "1,3": 2.4,
+        "2,3": 2.4
+      }
+    },
+    "sf-sf05-tree-hydro-algae-column-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-tree-hydro-algae-column-v2/f1.png",
+        "animations/sf-sf05-tree-hydro-algae-column-v2/f2.png",
+        "animations/sf-sf05-tree-hydro-algae-column-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "1,2": 3.5,
+        "2,2": 3.5
+      }
+    },
+    "sf-sf05-tree-hydro-algae-column-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-tree-hydro-algae-column-v3/f1.png",
+        "animations/sf-sf05-tree-hydro-algae-column-v3/f2.png",
+        "animations/sf-sf05-tree-hydro-algae-column-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7,
+        "0,2": 2.7,
+        "1,2": 2.7,
+        "2,2": 2.7
+      }
+    },
+    "sf-sf05-tree-xeno-coral-bonsai-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-tree-xeno-coral-bonsai-v2/f1.png",
+        "animations/sf-sf05-tree-xeno-coral-bonsai-v2/f2.png",
+        "animations/sf-sf05-tree-xeno-coral-bonsai-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "2,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "2,1": 2.4
+      }
+    },
+    "sf-sf05-tree-xeno-coral-bonsai-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-tree-xeno-coral-bonsai-v3/f1.png",
+        "animations/sf-sf05-tree-xeno-coral-bonsai-v3/f2.png",
+        "animations/sf-sf05-tree-xeno-coral-bonsai-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1
+      }
+    },
+    "sf-sf05-bush-glow-plasma-kelp-v2": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-bush-glow-plasma-kelp-v2/f1.png",
+        "animations/sf-sf05-bush-glow-plasma-kelp-v2/f2.png",
+        "animations/sf-sf05-bush-glow-plasma-kelp-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "0,1": 3.2,
+        "1,1": 3.2,
+        "0,2": 3.2,
+        "1,2": 3.2
+      }
+    },
+    "sf-sf05-bush-glow-plasma-kelp-v3": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-bush-glow-plasma-kelp-v3/f1.png",
+        "animations/sf-sf05-bush-glow-plasma-kelp-v3/f2.png",
+        "animations/sf-sf05-bush-glow-plasma-kelp-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "0,2": 2.4,
+        "1,2": 2.4
+      }
+    },
+    "sf-sf05-bush-crystal-xeno-shroom-v2": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-bush-crystal-xeno-shroom-v2/f1.png",
+        "animations/sf-sf05-bush-crystal-xeno-shroom-v2/f2.png",
+        "animations/sf-sf05-bush-crystal-xeno-shroom-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "0,1": 2.4,
+        "1,1": 2.4
+      }
+    },
+    "sf-sf05-bush-crystal-xeno-shroom-v3": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/sf-sf05-bush-crystal-xeno-shroom-v3/f1.png",
+        "animations/sf-sf05-bush-crystal-xeno-shroom-v3/f2.png",
+        "animations/sf-sf05-bush-crystal-xeno-shroom-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "0,1": 2.4,
+        "1,1": 2.4
+      }
+    }
+  }
+}

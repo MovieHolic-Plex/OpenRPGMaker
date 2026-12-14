@@ -1,7 +1,7 @@
 {
   "kitId": "hunter-gate-bgen-v1",
-  "title": "헌터·차원게이트(hunter_gate) 조립형 중·대형(L·XL) 건축 키트 v1",
-  "summary": "각성자협회·S급 방벽기지·마정석 연구동·레이드 길드·아티팩트 거래소·헌터 아카데미 6종 조립 키트",
+  "title": "헌터·차원게이트(hunter_gate) 조립형 중·대형(M·L·XL) 건축 키트 v1",
+  "summary": "각성자협회·S급 방벽기지·마정석 연구동·레이드 길드·아티팩트 거래소·헌터 아카데미 및 헌터 타운 상업·전술 시설 12종 조립 키트",
   "model": "gemini-4-carbon (thought_level: medium)",
   "license": "CC0",
   "palette": "../../../harness/building-gen/palettes/hunter-gate.json",
@@ -269,6 +269,77 @@
       "w": 5,
       "h": 3,
       "projection": "radial_34"
+    },
+    {
+      "id": "hg_portal_exchange_3w",
+      "name": "마정석 감정·환전 보안 금고문 3w",
+      "file": "hg_portal_exchange_3w.png",
+      "role": "portal",
+      "w": 3,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "hg_arcade_armory_3w",
+      "name": "아티팩트 무구 쇼윈도 회랑 3w",
+      "file": "hg_arcade_armory_3w.png",
+      "role": "arcade_bay",
+      "w": 3,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "hg_portal_armory_3w",
+      "name": "아티팩트 무구 상점 아치 정문 3w",
+      "file": "hg_portal_armory_3w.png",
+      "role": "portal",
+      "w": 3,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "hg_canopy_healer_5w",
+      "name": "마력 회복·힐러 메디컬 센터 캐노피 5w",
+      "file": "hg_canopy_healer_5w.png",
+      "role": "canopy_portal",
+      "w": 5,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "hg_canopy_cafe_4w",
+      "name": "헌터 포션·보급 라운지 카페 캐노피 4w",
+      "file": "hg_canopy_cafe_4w.png",
+      "role": "canopy_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "hg_wall_container_m",
+      "name": "게이트 전술 지휘 컨테이너 골강판 외벽",
+      "file": "hg_wall_container_m.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "hg_crown_radar_tower_4w",
+      "name": "게이트 마나파 감시 레이더 관제탑 크라운",
+      "file": "hg_crown_radar_tower_4w.png",
+      "role": "tower_top",
+      "w": 4,
+      "h": 3,
+      "projection": "pavilion_34",
+      "minSideEavePx": 12
+    },
+    {
+      "id": "hg_sign_potion_2w",
+      "name": "헌터 포션·보급 픽토그램 현판 2w",
+      "file": "hg_sign_potion_2w.png",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1
     }
   ],
   "compounds": [
@@ -1486,6 +1557,942 @@
           "macro": "wall_span",
           "x": 10,
           "y": 7,
+          "w": 3,
+          "left": "hg_wall_1f_l",
+          "mids": [
+            "hg_wall_1f_mA",
+            "hg_wall_1f_mB"
+          ],
+          "right": "hg_wall_1f_r"
+        }
+      ]
+    },
+    {
+      "id": "hg-bgen-mana-crystal-exchange",
+      "name": "마정석 감정·환전 거래소",
+      "topology": "cruciform_portico",
+      "tier": "medium",
+      "w": 9,
+      "h": 7,
+      "door": {
+        "dx": 3,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 4,
+        "w": 3,
+        "h": 1
+      },
+      "labels": {
+        "ko": "마정석 거래소",
+        "en": "MANA EXCHANGE",
+        "ja": "魔晶石取引所",
+        "zh": "魔晶石交易所"
+      },
+      "description": "던전 채굴 마정석의 순도를 정밀 감정하고 즉시 환전하는 플래티넘 금고형 포티코 거래소.",
+      "tags": [
+        "hunter",
+        "mana-crystal",
+        "exchange",
+        "bank",
+        "portico"
+      ],
+      "passableCells": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          6
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "h": 2,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "hg_wall_up_l",
+          "mids": [
+            "hg_wall_up_mA",
+            "hg_wall_up_mB"
+          ],
+          "right": "hg_wall_up_r"
+        },
+        {
+          "part": "hg_win_atrium_2w",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "hg_win_atrium_2w",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "hg_wall_1f_l",
+          "mids": [
+            "hg_wall_1f_mA",
+            "hg_wall_1f_mB"
+          ],
+          "right": "hg_wall_1f_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 3,
+          "w": 3,
+          "h": 2,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "part": "hg_portal_exchange_3w",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "hg_sign_led_3w",
+          "x": 3,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "hg-bgen-artifact-weapon-armory",
+      "name": "각성자 아티팩트 무구 상점",
+      "topology": "arcade_hall",
+      "tier": "medium",
+      "w": 9,
+      "h": 7,
+      "door": {
+        "dx": 4,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 4,
+        "w": 3,
+        "h": 1
+      },
+      "labels": {
+        "ko": "아티팩트 무구점",
+        "en": "HUNTER ARMORY",
+        "ja": "遺物武具店",
+        "zh": "觉醒者武具店"
+      },
+      "description": "1층 룬 대검·이지스 방패 쇼윈도 열주 회랑과 2층 마나 각인 대장간을 결합한 각성자 전용 무구 상점.",
+      "tags": [
+        "hunter",
+        "armory",
+        "weapon-shop",
+        "artifact",
+        "arcade"
+      ],
+      "passableCells": [
+        [
+          1,
+          6
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "h": 2,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "hg_wall_up_l",
+          "mids": [
+            "hg_wall_up_mA",
+            "hg_wall_up_mB"
+          ],
+          "right": "hg_wall_up_r"
+        },
+        {
+          "part": "hg_win_atrium_2w",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "hg_win_atrium_2w",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "hg_arcade_armory_3w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "hg_portal_armory_3w",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "hg_arcade_armory_3w",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "hg_sign_led_3w",
+          "x": 3,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "hg-bgen-awakening-healer-clinic",
+      "name": "마력 회복·힐러 메디컬 센터",
+      "topology": "canopy_annex",
+      "tier": "medium",
+      "w": 9,
+      "h": 7,
+      "door": {
+        "dx": 3,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 3,
+        "w": 3,
+        "h": 1
+      },
+      "labels": {
+        "ko": "힐러 메디컬센터",
+        "en": "HEALER CLINIC",
+        "ja": "ヒーラー医療院",
+        "zh": "治疗师医疗中心"
+      },
+      "description": "레이드 부상 헌터의 마력 역류와 외상을 치유하는 에메랄드 마나 회복 포드와 돌출 응급 캐노피를 갖춘 힐러 클리닉.",
+      "tags": [
+        "hunter",
+        "healer",
+        "clinic",
+        "medical",
+        "canopy"
+      ],
+      "passableCells": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          6
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "h": 2,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "hg_wall_up_l",
+          "mids": [
+            "hg_wall_up_mA",
+            "hg_wall_up_mB"
+          ],
+          "right": "hg_wall_up_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "hg_wall_1f_l",
+          "mids": [
+            "hg_wall_1f_mA",
+            "hg_wall_1f_mB"
+          ],
+          "right": "hg_wall_1f_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 2,
+          "w": 5,
+          "h": 2,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "part": "hg_canopy_healer_5w",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "hg_col_steel_3h",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "hg_col_steel_3h",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "hg_sign_led_3w",
+          "x": 3,
+          "y": 3
+        }
+      ]
+    },
+    {
+      "id": "hg-bgen-hunter-supply-cafe",
+      "name": "헌터 포션·보급 라운지 카페",
+      "topology": "canopy_annex",
+      "tier": "medium",
+      "w": 8,
+      "h": 7,
+      "door": {
+        "dx": 3,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 3,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "헌터 보급카페",
+        "en": "POTION LOUNGE",
+        "ja": "補給ラウンジ",
+        "zh": "猎人补给咖啡馆"
+      },
+      "description": "게이트 진입 전 고농축 마나 포션과 전투 식량을 보급받고 파티원을 모집하는 테라스 캐노피 라운지 카페.",
+      "tags": [
+        "hunter",
+        "cafe",
+        "potion",
+        "supply",
+        "canopy"
+      ],
+      "passableCells": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "h": 2,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "hg_wall_up_l",
+          "mids": [
+            "hg_wall_up_mA",
+            "hg_wall_up_mB"
+          ],
+          "right": "hg_wall_up_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "hg_wall_1f_l",
+          "mids": [
+            "hg_wall_1f_mA",
+            "hg_wall_1f_mB"
+          ],
+          "right": "hg_wall_1f_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "part": "hg_canopy_cafe_4w",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "hg_col_steel_3h",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "hg_col_steel_3h",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "hg_sign_potion_2w",
+          "x": 3,
+          "y": 3
+        }
+      ]
+    },
+    {
+      "id": "hg-bgen-raid-command-outpost",
+      "name": "게이트 전술 지휘 컨테이너 초소",
+      "topology": "asymmetric_tower_l",
+      "tier": "large",
+      "w": 10,
+      "h": 8,
+      "door": {
+        "dx": 2,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 1,
+        "dy": 4,
+        "w": 3,
+        "h": 1
+      },
+      "labels": {
+        "ko": "게이트 전술초소",
+        "en": "RAID OUTPOST",
+        "ja": "戦術指揮哨所",
+        "zh": "裂隙战术哨所"
+      },
+      "description": "좌측 마나파 감시 레이더 관제탑과 방폭 격벽문, 우측 적층형 전술 컨테이너 브리핑 동이 ㄱ자로 결합된 현장 지휘 초소.",
+      "tags": [
+        "hunter",
+        "outpost",
+        "command",
+        "container",
+        "radar"
+      ],
+      "passableCells": [
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          7
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 2,
+          "w": 6,
+          "h": 2,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 6,
+          "left": "hg_wall_container_m",
+          "mids": [
+            "hg_wall_container_m",
+            "hg_wall_up_mB"
+          ],
+          "right": "hg_wall_up_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 6,
+          "left": "hg_wall_1f_mB",
+          "mids": [
+            "hg_wall_1f_mA",
+            "hg_wall_1f_mB"
+          ],
+          "right": "hg_wall_1f_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "h": 2,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "part": "hg_crown_radar_tower_4w",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "hg_wall_up_l",
+          "mids": [
+            "hg_wall_container_m",
+            "hg_wall_up_mB"
+          ],
+          "right": "hg_wall_up_r"
+        },
+        {
+          "part": "hg_portal_bunker_5w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "hg_sign_led_3w",
+          "x": 1,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "hg-bgen-appraisal-auction-hall",
+      "name": "전리품 경매·길드 중개소",
+      "topology": "courtyard_u",
+      "tier": "large",
+      "w": 10,
+      "h": 8,
+      "door": {
+        "dx": 4,
+        "dy": 4,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 2,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "전리품 중개소",
+        "en": "LOOT AUCTION",
+        "ja": "戦利品仲介所",
+        "zh": "战利品拍卖行"
+      },
+      "description": "몬스터 코어와 마수 부산물을 계량·경매하는 남향 하역 중정을 ㄷ자 플래티넘 보관 금고동이 감싸는 길드 중개소.",
+      "tags": [
+        "hunter",
+        "auction",
+        "appraisal",
+        "brokerage",
+        "courtyard"
+      ],
+      "passableCells": [
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 2,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "h": 4,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 0,
+          "w": 3,
+          "h": 4,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "part": "hg_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "hg_deck_n",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "hg_deck_c",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "hg_deck_c",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 4,
+          "left": "hg_wall_1f_mA",
+          "mids": [
+            "hg_wall_1f_mA",
+            "hg_wall_1f_mB"
+          ],
+          "right": "hg_wall_1f_mA"
+        },
+        {
+          "part": "hg_portal_auction_4w",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "hg_wall_up_l",
+          "mids": [
+            "hg_wall_up_mA",
+            "hg_wall_up_mB"
+          ],
+          "right": "hg_wall_up_r"
+        },
+        {
+          "part": "hg_win_atrium_2w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "hg_wall_1f_l",
+          "mids": [
+            "hg_wall_1f_mA",
+            "hg_wall_1f_mB"
+          ],
+          "right": "hg_wall_1f_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 3,
+          "left": "hg_wall_up_l",
+          "mids": [
+            "hg_wall_up_mA",
+            "hg_wall_up_mB"
+          ],
+          "right": "hg_wall_up_r"
+        },
+        {
+          "part": "hg_win_atrium_2w",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
           "w": 3,
           "left": "hg_wall_1f_l",
           "mids": [

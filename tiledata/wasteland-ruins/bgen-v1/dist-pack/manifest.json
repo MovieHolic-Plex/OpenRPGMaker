@@ -1,7 +1,7 @@
 {
   "schema": "oprn-store-pack/1",
-  "title": "황무지 폐허(wasteland_ruins) 조립형 중·대형(L·XL) 건축 키트 v1",
-  "summary": "폐컨테이너·골함석·철골 트러스·리벳 급수탑 모듈 28종 + 5대 황무지 생존 요새 랜드마크",
+  "title": "황무지 폐허(wasteland_ruins) 조립형 중·대형(M·L·XL) 건축 키트 v1",
+  "summary": "폐컨테이너·골함석·철골 트러스·리벳 급수탑 모듈 35종 + 11대 황무지 생존 정착지 복합 건축물",
   "description": "Generated with building-gen 0.1.0 (gemini-4-carbon (thought_level: medium)).",
   "tags": [
     "wasteland-ruins",
@@ -23,14 +23,14 @@
         "id": "tex_wasteland-ruins-bgen-v1",
         "name": "wasteland-ruins-bgen-v1.png",
         "kind": "tileset",
-        "blob": "4c26a480137cf9e5b0f556eb1060b8c120ba2889107ed732f4d9bbdc0d52cbde",
+        "blob": "16429b4edc4178bbb7d52d090c2d632e2df97eb9d312a9ee857ccc87be4032d1",
         "mime": "image/png",
         "meta": {
           "width": 256,
-          "height": 256,
+          "height": 352,
           "tileSize": 16,
           "tilesPerRow": 16,
-          "frameCount": 243
+          "frameCount": 346
         },
         "generation": {
           "method": "generative-model",
@@ -42,7 +42,7 @@
     "tilesets": {
       "ts_wasteland-ruins-bgen-v1": {
         "id": "ts_wasteland-ruins-bgen-v1",
-        "name": "황무지 폐허(wasteland_ruins) 조립형 중·대형(L·XL) 건축 키트 v1",
+        "name": "황무지 폐허(wasteland_ruins) 조립형 중·대형(M·L·XL) 건축 키트 v1",
         "image": {
           "type": "uploaded",
           "id": "tex_wasteland-ruins-bgen-v1"
@@ -50,7 +50,7 @@
         "kind": "custom",
         "tileSize": 16,
         "tilesPerRow": 16,
-        "count": 243,
+        "count": 346,
         "passability": [
           {
             "up": false,
@@ -1277,6 +1277,570 @@
             "right": false
           },
           {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
             "up": false,
             "down": false,
             "left": false,
@@ -1461,6 +2025,60 @@
             "down": false,
             "left": false,
             "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": false,
@@ -1699,6 +2317,92 @@
           "lower",
           "lower",
           "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
           "upper",
           "upper",
           "upper",
@@ -1748,6 +2452,23 @@
           "upper",
           "upper",
           "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "upper",
+          "lower",
           "upper",
           "upper",
           "upper",
@@ -1757,6 +2478,109 @@
           "upper"
         ],
         "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -6304,6 +7128,2003 @@
             "confidence": "high"
           },
           {
+            "label": "생존자 컨테이너 구호 의무소 (4,4)",
+            "description": "백색 도색 컨테이너에 붉은 십자 표식과 응급 천막 캐노피, 철판 들것 경사로가 돌출된 생존자 구호 의무소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "clinic",
+              "hospital",
+              "medical",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "생존자 컨테이너 구호 의무소 (5,4)",
+            "description": "백색 도색 컨테이너에 붉은 십자 표식과 응급 천막 캐노피, 철판 들것 경사로가 돌출된 생존자 구호 의무소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "clinic",
+              "hospital",
+              "medical",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "생존자 컨테이너 구호 의무소 (6,4)",
+            "description": "백색 도색 컨테이너에 붉은 십자 표식과 응급 천막 캐노피, 철판 들것 경사로가 돌출된 생존자 구호 의무소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "clinic",
+              "hospital",
+              "medical",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "생존자 컨테이너 구호 의무소 (7,4)",
+            "description": "백색 도색 컨테이너에 붉은 십자 표식과 응급 천막 캐노피, 철판 들것 경사로가 돌출된 생존자 구호 의무소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "clinic",
+              "hospital",
+              "medical",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "생존자 컨테이너 구호 의무소 (2,5)",
+            "description": "백색 도색 컨테이너에 붉은 십자 표식과 응급 천막 캐노피, 철판 들것 경사로가 돌출된 생존자 구호 의무소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "clinic",
+              "hospital",
+              "medical",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "생존자 컨테이너 구호 의무소 (3,5)",
+            "description": "백색 도색 컨테이너에 붉은 십자 표식과 응급 천막 캐노피, 철판 들것 경사로가 돌출된 생존자 구호 의무소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "clinic",
+              "hospital",
+              "medical",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "생존자 컨테이너 구호 의무소 (4,5)",
+            "description": "백색 도색 컨테이너에 붉은 십자 표식과 응급 천막 캐노피, 철판 들것 경사로가 돌출된 생존자 구호 의무소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "clinic",
+              "hospital",
+              "medical",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "생존자 컨테이너 구호 의무소 (5,5)",
+            "description": "백색 도색 컨테이너에 붉은 십자 표식과 응급 천막 캐노피, 철판 들것 경사로가 돌출된 생존자 구호 의무소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "clinic",
+              "hospital",
+              "medical",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "생존자 컨테이너 구호 의무소 (6,5)",
+            "description": "백색 도색 컨테이너에 붉은 십자 표식과 응급 천막 캐노피, 철판 들것 경사로가 돌출된 생존자 구호 의무소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "clinic",
+              "hospital",
+              "medical",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "생존자 컨테이너 구호 의무소 (7,5)",
+            "description": "백색 도색 컨테이너에 붉은 십자 표식과 응급 천막 캐노피, 철판 들것 경사로가 돌출된 생존자 구호 의무소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "clinic",
+              "hospital",
+              "medical",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "생존자 컨테이너 구호 의무소 (2,6)",
+            "description": "백색 도색 컨테이너에 붉은 십자 표식과 응급 천막 캐노피, 철판 들것 경사로가 돌출된 생존자 구호 의무소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "clinic",
+              "hospital",
+              "medical",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "생존자 컨테이너 구호 의무소 (3,6)",
+            "description": "백색 도색 컨테이너에 붉은 십자 표식과 응급 천막 캐노피, 철판 들것 경사로가 돌출된 생존자 구호 의무소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "clinic",
+              "hospital",
+              "medical",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "생존자 컨테이너 구호 의무소 (4,6)",
+            "description": "백색 도색 컨테이너에 붉은 십자 표식과 응급 천막 캐노피, 철판 들것 경사로가 돌출된 생존자 구호 의무소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "clinic",
+              "hospital",
+              "medical",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "생존자 컨테이너 구호 의무소 (5,6)",
+            "description": "백색 도색 컨테이너에 붉은 십자 표식과 응급 천막 캐노피, 철판 들것 경사로가 돌출된 생존자 구호 의무소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "clinic",
+              "hospital",
+              "medical",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "생존자 컨테이너 구호 의무소 (6,6)",
+            "description": "백색 도색 컨테이너에 붉은 십자 표식과 응급 천막 캐노피, 철판 들것 경사로가 돌출된 생존자 구호 의무소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "clinic",
+              "hospital",
+              "medical",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "생존자 컨테이너 구호 의무소 (7,6)",
+            "description": "백색 도색 컨테이너에 붉은 십자 표식과 응급 천막 캐노피, 철판 들것 경사로가 돌출된 생존자 구호 의무소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "clinic",
+              "hospital",
+              "medical",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "생존자 컨테이너 구호 의무소 (4,7)",
+            "description": "백색 도색 컨테이너에 붉은 십자 표식과 응급 천막 캐노피, 철판 들것 경사로가 돌출된 생존자 구호 의무소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "clinic",
+              "hospital",
+              "medical",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "생존자 컨테이너 구호 의무소 (5,7)",
+            "description": "백색 도색 컨테이너에 붉은 십자 표식과 응급 천막 캐노피, 철판 들것 경사로가 돌출된 생존자 구호 의무소",
+            "role": "building",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "clinic",
+              "hospital",
+              "medical",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "생존자 컨테이너 구호 의무소 (6,7)",
+            "description": "백색 도색 컨테이너에 붉은 십자 표식과 응급 천막 캐노피, 철판 들것 경사로가 돌출된 생존자 구호 의무소",
+            "role": "building",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "clinic",
+              "hospital",
+              "medical",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "생존자 컨테이너 구호 의무소 (7,7)",
+            "description": "백색 도색 컨테이너에 붉은 십자 표식과 응급 천막 캐노피, 철판 들것 경사로가 돌출된 생존자 구호 의무소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "clinic",
+              "hospital",
+              "medical",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네온 드럼통 황무지 국수 식당 (8,2)",
+            "description": "분홍·청록 네온 사인과 김이 피어오르는 육수 솥, 폐드럼통 의자가 늘어선 개방 카운터 아케이드형 황무지 국수 식당",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "diner",
+              "noodle",
+              "tavern",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네온 드럼통 황무지 국수 식당 (4,5)",
+            "description": "분홍·청록 네온 사인과 김이 피어오르는 육수 솥, 폐드럼통 의자가 늘어선 개방 카운터 아케이드형 황무지 국수 식당",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "diner",
+              "noodle",
+              "tavern",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네온 드럼통 황무지 국수 식당 (5,5)",
+            "description": "분홍·청록 네온 사인과 김이 피어오르는 육수 솥, 폐드럼통 의자가 늘어선 개방 카운터 아케이드형 황무지 국수 식당",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "diner",
+              "noodle",
+              "tavern",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네온 드럼통 황무지 국수 식당 (6,5)",
+            "description": "분홍·청록 네온 사인과 김이 피어오르는 육수 솥, 폐드럼통 의자가 늘어선 개방 카운터 아케이드형 황무지 국수 식당",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "diner",
+              "noodle",
+              "tavern",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네온 드럼통 황무지 국수 식당 (1,6)",
+            "description": "분홍·청록 네온 사인과 김이 피어오르는 육수 솥, 폐드럼통 의자가 늘어선 개방 카운터 아케이드형 황무지 국수 식당",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "diner",
+              "noodle",
+              "tavern",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네온 드럼통 황무지 국수 식당 (2,6)",
+            "description": "분홍·청록 네온 사인과 김이 피어오르는 육수 솥, 폐드럼통 의자가 늘어선 개방 카운터 아케이드형 황무지 국수 식당",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "diner",
+              "noodle",
+              "tavern",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네온 드럼통 황무지 국수 식당 (3,6)",
+            "description": "분홍·청록 네온 사인과 김이 피어오르는 육수 솥, 폐드럼통 의자가 늘어선 개방 카운터 아케이드형 황무지 국수 식당",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "diner",
+              "noodle",
+              "tavern",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네온 드럼통 황무지 국수 식당 (4,6)",
+            "description": "분홍·청록 네온 사인과 김이 피어오르는 육수 솥, 폐드럼통 의자가 늘어선 개방 카운터 아케이드형 황무지 국수 식당",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "diner",
+              "noodle",
+              "tavern",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네온 드럼통 황무지 국수 식당 (5,6)",
+            "description": "분홍·청록 네온 사인과 김이 피어오르는 육수 솥, 폐드럼통 의자가 늘어선 개방 카운터 아케이드형 황무지 국수 식당",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "diner",
+              "noodle",
+              "tavern",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네온 드럼통 황무지 국수 식당 (6,6)",
+            "description": "분홍·청록 네온 사인과 김이 피어오르는 육수 솥, 폐드럼통 의자가 늘어선 개방 카운터 아케이드형 황무지 국수 식당",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "diner",
+              "noodle",
+              "tavern",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네온 드럼통 황무지 국수 식당 (7,6)",
+            "description": "분홍·청록 네온 사인과 김이 피어오르는 육수 솥, 폐드럼통 의자가 늘어선 개방 카운터 아케이드형 황무지 국수 식당",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "diner",
+              "noodle",
+              "tavern",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네온 드럼통 황무지 국수 식당 (9,6)",
+            "description": "분홍·청록 네온 사인과 김이 피어오르는 육수 솥, 폐드럼통 의자가 늘어선 개방 카운터 아케이드형 황무지 국수 식당",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "diner",
+              "noodle",
+              "tavern",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네온 드럼통 황무지 국수 식당 (1,7)",
+            "description": "분홍·청록 네온 사인과 김이 피어오르는 육수 솥, 폐드럼통 의자가 늘어선 개방 카운터 아케이드형 황무지 국수 식당",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "diner",
+              "noodle",
+              "tavern",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네온 드럼통 황무지 국수 식당 (2,7)",
+            "description": "분홍·청록 네온 사인과 김이 피어오르는 육수 솥, 폐드럼통 의자가 늘어선 개방 카운터 아케이드형 황무지 국수 식당",
+            "role": "building",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "diner",
+              "noodle",
+              "tavern",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네온 드럼통 황무지 국수 식당 (3,7)",
+            "description": "분홍·청록 네온 사인과 김이 피어오르는 육수 솥, 폐드럼통 의자가 늘어선 개방 카운터 아케이드형 황무지 국수 식당",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "diner",
+              "noodle",
+              "tavern",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네온 드럼통 황무지 국수 식당 (4,7)",
+            "description": "분홍·청록 네온 사인과 김이 피어오르는 육수 솥, 폐드럼통 의자가 늘어선 개방 카운터 아케이드형 황무지 국수 식당",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "diner",
+              "noodle",
+              "tavern",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네온 드럼통 황무지 국수 식당 (5,7)",
+            "description": "분홍·청록 네온 사인과 김이 피어오르는 육수 솥, 폐드럼통 의자가 늘어선 개방 카운터 아케이드형 황무지 국수 식당",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "diner",
+              "noodle",
+              "tavern",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네온 드럼통 황무지 국수 식당 (6,7)",
+            "description": "분홍·청록 네온 사인과 김이 피어오르는 육수 솥, 폐드럼통 의자가 늘어선 개방 카운터 아케이드형 황무지 국수 식당",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "diner",
+              "noodle",
+              "tavern",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "방폭문 탄약·총기 개조 공방 (3,1)",
+            "description": "철골 트러스 호이스트 포티코와 전고 H빔 기둥 아래 철조망 방폭문과 장갑 총안구가 버티는 탄약·총기 개조 벙커 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "gunsmith",
+              "ammo",
+              "armory",
+              "bunker",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "방폭문 탄약·총기 개조 공방 (4,1)",
+            "description": "철골 트러스 호이스트 포티코와 전고 H빔 기둥 아래 철조망 방폭문과 장갑 총안구가 버티는 탄약·총기 개조 벙커 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "gunsmith",
+              "ammo",
+              "armory",
+              "bunker",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "방폭문 탄약·총기 개조 공방 (5,1)",
+            "description": "철골 트러스 호이스트 포티코와 전고 H빔 기둥 아래 철조망 방폭문과 장갑 총안구가 버티는 탄약·총기 개조 벙커 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "gunsmith",
+              "ammo",
+              "armory",
+              "bunker",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "방폭문 탄약·총기 개조 공방 (6,1)",
+            "description": "철골 트러스 호이스트 포티코와 전고 H빔 기둥 아래 철조망 방폭문과 장갑 총안구가 버티는 탄약·총기 개조 벙커 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "gunsmith",
+              "ammo",
+              "armory",
+              "bunker",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "방폭문 탄약·총기 개조 공방 (3,4)",
+            "description": "철골 트러스 호이스트 포티코와 전고 H빔 기둥 아래 철조망 방폭문과 장갑 총안구가 버티는 탄약·총기 개조 벙커 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "gunsmith",
+              "ammo",
+              "armory",
+              "bunker",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "방폭문 탄약·총기 개조 공방 (6,4)",
+            "description": "철골 트러스 호이스트 포티코와 전고 H빔 기둥 아래 철조망 방폭문과 장갑 총안구가 버티는 탄약·총기 개조 벙커 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "gunsmith",
+              "ammo",
+              "armory",
+              "bunker",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "방폭문 탄약·총기 개조 공방 (3,5)",
+            "description": "철골 트러스 호이스트 포티코와 전고 H빔 기둥 아래 철조망 방폭문과 장갑 총안구가 버티는 탄약·총기 개조 벙커 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "gunsmith",
+              "ammo",
+              "armory",
+              "bunker",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "방폭문 탄약·총기 개조 공방 (6,5)",
+            "description": "철골 트러스 호이스트 포티코와 전고 H빔 기둥 아래 철조망 방폭문과 장갑 총안구가 버티는 탄약·총기 개조 벙커 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "gunsmith",
+              "ammo",
+              "armory",
+              "bunker",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "방폭문 탄약·총기 개조 공방 (3,6)",
+            "description": "철골 트러스 호이스트 포티코와 전고 H빔 기둥 아래 철조망 방폭문과 장갑 총안구가 버티는 탄약·총기 개조 벙커 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "gunsmith",
+              "ammo",
+              "armory",
+              "bunker",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "방폭문 탄약·총기 개조 공방 (6,6)",
+            "description": "철골 트러스 호이스트 포티코와 전고 H빔 기둥 아래 철조망 방폭문과 장갑 총안구가 버티는 탄약·총기 개조 벙커 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "gunsmith",
+              "ammo",
+              "armory",
+              "bunker",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "재활용 유리 수경재배 온실동 (1,2)",
+            "description": "녹슨 지오데식 채광 돔과 재활용 유리 온실 지붕 아래 초록 작물이 자라고 우측 출하 캐노피 셔터가 돌출된 수경재배 온실동",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "hydroponic",
+              "greenhouse",
+              "dome",
+              "farm",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "재활용 유리 수경재배 온실동 (6,2)",
+            "description": "녹슨 지오데식 채광 돔과 재활용 유리 온실 지붕 아래 초록 작물이 자라고 우측 출하 캐노피 셔터가 돌출된 수경재배 온실동",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "hydroponic",
+              "greenhouse",
+              "dome",
+              "farm",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "재활용 유리 수경재배 온실동 (1,3)",
+            "description": "녹슨 지오데식 채광 돔과 재활용 유리 온실 지붕 아래 초록 작물이 자라고 우측 출하 캐노피 셔터가 돌출된 수경재배 온실동",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "hydroponic",
+              "greenhouse",
+              "dome",
+              "farm",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "재활용 유리 수경재배 온실동 (2,3)",
+            "description": "녹슨 지오데식 채광 돔과 재활용 유리 온실 지붕 아래 초록 작물이 자라고 우측 출하 캐노피 셔터가 돌출된 수경재배 온실동",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "hydroponic",
+              "greenhouse",
+              "dome",
+              "farm",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "재활용 유리 수경재배 온실동 (3,3)",
+            "description": "녹슨 지오데식 채광 돔과 재활용 유리 온실 지붕 아래 초록 작물이 자라고 우측 출하 캐노피 셔터가 돌출된 수경재배 온실동",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "hydroponic",
+              "greenhouse",
+              "dome",
+              "farm",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "재활용 유리 수경재배 온실동 (4,3)",
+            "description": "녹슨 지오데식 채광 돔과 재활용 유리 온실 지붕 아래 초록 작물이 자라고 우측 출하 캐노피 셔터가 돌출된 수경재배 온실동",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "hydroponic",
+              "greenhouse",
+              "dome",
+              "farm",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "재활용 유리 수경재배 온실동 (5,3)",
+            "description": "녹슨 지오데식 채광 돔과 재활용 유리 온실 지붕 아래 초록 작물이 자라고 우측 출하 캐노피 셔터가 돌출된 수경재배 온실동",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "hydroponic",
+              "greenhouse",
+              "dome",
+              "farm",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "재활용 유리 수경재배 온실동 (6,3)",
+            "description": "녹슨 지오데식 채광 돔과 재활용 유리 온실 지붕 아래 초록 작물이 자라고 우측 출하 캐노피 셔터가 돌출된 수경재배 온실동",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "hydroponic",
+              "greenhouse",
+              "dome",
+              "farm",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "재활용 유리 수경재배 온실동 (3,4)",
+            "description": "녹슨 지오데식 채광 돔과 재활용 유리 온실 지붕 아래 초록 작물이 자라고 우측 출하 캐노피 셔터가 돌출된 수경재배 온실동",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "hydroponic",
+              "greenhouse",
+              "dome",
+              "farm",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고철 안테나 단파 통신 초소 (7,1)",
+            "description": "파라볼라 레이더 접시와 적색 항공 경광등이 달린 단파 통신 감시탑이 우측에 솟고 좌측 송신기 방폭 벙커가 결합된 통신 초소",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "radio",
+              "antenna",
+              "outpost",
+              "watchtower"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고철 안테나 단파 통신 초소 (8,1)",
+            "description": "파라볼라 레이더 접시와 적색 항공 경광등이 달린 단파 통신 감시탑이 우측에 솟고 좌측 송신기 방폭 벙커가 결합된 통신 초소",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "radio",
+              "antenna",
+              "outpost",
+              "watchtower"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고철 안테나 단파 통신 초소 (9,1)",
+            "description": "파라볼라 레이더 접시와 적색 항공 경광등이 달린 단파 통신 감시탑이 우측에 솟고 좌측 송신기 방폭 벙커가 결합된 통신 초소",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "radio",
+              "antenna",
+              "outpost",
+              "watchtower"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고철 안테나 단파 통신 초소 (10,1)",
+            "description": "파라볼라 레이더 접시와 적색 항공 경광등이 달린 단파 통신 감시탑이 우측에 솟고 좌측 송신기 방폭 벙커가 결합된 통신 초소",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "radio",
+              "antenna",
+              "outpost",
+              "watchtower"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고철 안테나 단파 통신 초소 (7,2)",
+            "description": "파라볼라 레이더 접시와 적색 항공 경광등이 달린 단파 통신 감시탑이 우측에 솟고 좌측 송신기 방폭 벙커가 결합된 통신 초소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "radio",
+              "antenna",
+              "outpost",
+              "watchtower"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고철 안테나 단파 통신 초소 (8,2)",
+            "description": "파라볼라 레이더 접시와 적색 항공 경광등이 달린 단파 통신 감시탑이 우측에 솟고 좌측 송신기 방폭 벙커가 결합된 통신 초소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "radio",
+              "antenna",
+              "outpost",
+              "watchtower"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고철 안테나 단파 통신 초소 (9,2)",
+            "description": "파라볼라 레이더 접시와 적색 항공 경광등이 달린 단파 통신 감시탑이 우측에 솟고 좌측 송신기 방폭 벙커가 결합된 통신 초소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "radio",
+              "antenna",
+              "outpost",
+              "watchtower"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고철 안테나 단파 통신 초소 (10,2)",
+            "description": "파라볼라 레이더 접시와 적색 항공 경광등이 달린 단파 통신 감시탑이 우측에 솟고 좌측 송신기 방폭 벙커가 결합된 통신 초소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "radio",
+              "antenna",
+              "outpost",
+              "watchtower"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고철 안테나 단파 통신 초소 (7,3)",
+            "description": "파라볼라 레이더 접시와 적색 항공 경광등이 달린 단파 통신 감시탑이 우측에 솟고 좌측 송신기 방폭 벙커가 결합된 통신 초소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "radio",
+              "antenna",
+              "outpost",
+              "watchtower"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고철 안테나 단파 통신 초소 (8,3)",
+            "description": "파라볼라 레이더 접시와 적색 항공 경광등이 달린 단파 통신 감시탑이 우측에 솟고 좌측 송신기 방폭 벙커가 결합된 통신 초소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "radio",
+              "antenna",
+              "outpost",
+              "watchtower"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고철 안테나 단파 통신 초소 (9,3)",
+            "description": "파라볼라 레이더 접시와 적색 항공 경광등이 달린 단파 통신 감시탑이 우측에 솟고 좌측 송신기 방폭 벙커가 결합된 통신 초소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "radio",
+              "antenna",
+              "outpost",
+              "watchtower"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고철 안테나 단파 통신 초소 (10,3)",
+            "description": "파라볼라 레이더 접시와 적색 항공 경광등이 달린 단파 통신 감시탑이 우측에 솟고 좌측 송신기 방폭 벙커가 결합된 통신 초소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "radio",
+              "antenna",
+              "outpost",
+              "watchtower"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고철 안테나 단파 통신 초소 (7,4)",
+            "description": "파라볼라 레이더 접시와 적색 항공 경광등이 달린 단파 통신 감시탑이 우측에 솟고 좌측 송신기 방폭 벙커가 결합된 통신 초소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "radio",
+              "antenna",
+              "outpost",
+              "watchtower"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고철 안테나 단파 통신 초소 (8,4)",
+            "description": "파라볼라 레이더 접시와 적색 항공 경광등이 달린 단파 통신 감시탑이 우측에 솟고 좌측 송신기 방폭 벙커가 결합된 통신 초소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "radio",
+              "antenna",
+              "outpost",
+              "watchtower"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고철 안테나 단파 통신 초소 (9,4)",
+            "description": "파라볼라 레이더 접시와 적색 항공 경광등이 달린 단파 통신 감시탑이 우측에 솟고 좌측 송신기 방폭 벙커가 결합된 통신 초소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "radio",
+              "antenna",
+              "outpost",
+              "watchtower"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고철 안테나 단파 통신 초소 (10,4)",
+            "description": "파라볼라 레이더 접시와 적색 항공 경광등이 달린 단파 통신 감시탑이 우측에 솟고 좌측 송신기 방폭 벙커가 결합된 통신 초소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "radio",
+              "antenna",
+              "outpost",
+              "watchtower"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고철 안테나 단파 통신 초소 (7,7)",
+            "description": "파라볼라 레이더 접시와 적색 항공 경광등이 달린 단파 통신 감시탑이 우측에 솟고 좌측 송신기 방폭 벙커가 결합된 통신 초소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "radio",
+              "antenna",
+              "outpost",
+              "watchtower"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 카라반 물자 교역소 (1,4)",
+            "description": "양측 고철 컨테이너 짐칸 날개동이 카라반 짐수레 하역 중정을 ㄷ자로 호위하고 중앙 정비 셔터 캐노피가 열린 물자 교역소",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "caravan",
+              "trading-post",
+              "depot",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 카라반 물자 교역소 (2,4)",
+            "description": "양측 고철 컨테이너 짐칸 날개동이 카라반 짐수레 하역 중정을 ㄷ자로 호위하고 중앙 정비 셔터 캐노피가 열린 물자 교역소",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "caravan",
+              "trading-post",
+              "depot",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 카라반 물자 교역소 (3,4)",
+            "description": "양측 고철 컨테이너 짐칸 날개동이 카라반 짐수레 하역 중정을 ㄷ자로 호위하고 중앙 정비 셔터 캐노피가 열린 물자 교역소",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "caravan",
+              "trading-post",
+              "depot",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 카라반 물자 교역소 (4,4)",
+            "description": "양측 고철 컨테이너 짐칸 날개동이 카라반 짐수레 하역 중정을 ㄷ자로 호위하고 중앙 정비 셔터 캐노피가 열린 물자 교역소",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "caravan",
+              "trading-post",
+              "depot",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 카라반 물자 교역소 (7,4)",
+            "description": "양측 고철 컨테이너 짐칸 날개동이 카라반 짐수레 하역 중정을 ㄷ자로 호위하고 중앙 정비 셔터 캐노피가 열린 물자 교역소",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "caravan",
+              "trading-post",
+              "depot",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 카라반 물자 교역소 (8,4)",
+            "description": "양측 고철 컨테이너 짐칸 날개동이 카라반 짐수레 하역 중정을 ㄷ자로 호위하고 중앙 정비 셔터 캐노피가 열린 물자 교역소",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "caravan",
+              "trading-post",
+              "depot",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 카라반 물자 교역소 (9,4)",
+            "description": "양측 고철 컨테이너 짐칸 날개동이 카라반 짐수레 하역 중정을 ㄷ자로 호위하고 중앙 정비 셔터 캐노피가 열린 물자 교역소",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "caravan",
+              "trading-post",
+              "depot",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 카라반 물자 교역소 (10,4)",
+            "description": "양측 고철 컨테이너 짐칸 날개동이 카라반 짐수레 하역 중정을 ㄷ자로 호위하고 중앙 정비 셔터 캐노피가 열린 물자 교역소",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "caravan",
+              "trading-post",
+              "depot",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 카라반 물자 교역소 (1,5)",
+            "description": "양측 고철 컨테이너 짐칸 날개동이 카라반 짐수레 하역 중정을 ㄷ자로 호위하고 중앙 정비 셔터 캐노피가 열린 물자 교역소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "caravan",
+              "trading-post",
+              "depot",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 카라반 물자 교역소 (4,5)",
+            "description": "양측 고철 컨테이너 짐칸 날개동이 카라반 짐수레 하역 중정을 ㄷ자로 호위하고 중앙 정비 셔터 캐노피가 열린 물자 교역소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "caravan",
+              "trading-post",
+              "depot",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 카라반 물자 교역소 (7,5)",
+            "description": "양측 고철 컨테이너 짐칸 날개동이 카라반 짐수레 하역 중정을 ㄷ자로 호위하고 중앙 정비 셔터 캐노피가 열린 물자 교역소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "caravan",
+              "trading-post",
+              "depot",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 카라반 물자 교역소 (10,5)",
+            "description": "양측 고철 컨테이너 짐칸 날개동이 카라반 짐수레 하역 중정을 ㄷ자로 호위하고 중앙 정비 셔터 캐노피가 열린 물자 교역소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "wasteland-ruins",
+              "caravan",
+              "trading-post",
+              "depot",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
             "label": "황무지 4칸 철골 박공 골지붕 연결 (1,1)",
             "description": "Modular part wl_gable_valley_4w (gable_valley)",
             "role": "building",
@@ -6920,20 +9741,6 @@
             "confidence": "high"
           },
           {
-            "label": "황무지 녹슨 지오데식 채광 돔·클레어스토리 크라운 6x3 (1,2)",
-            "description": "Modular part wl_crown_rustdome_6w (crown)",
-            "role": "building",
-            "passage": "blocked",
-            "defaultLayer": "upper",
-            "tags": [
-              "building-gen",
-              "modular-part",
-              "part-role:crown"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
             "label": "황무지 녹슨 지오데식 채광 돔·클레어스토리 크라운 6x3 (2,2)",
             "description": "Modular part wl_crown_rustdome_6w (crown)",
             "role": "building",
@@ -7083,6 +9890,258 @@
               "building-gen",
               "modular-part",
               "part-role:crown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 4칸 단층 철골 박공 골지붕 (1,1)",
+            "description": "Modular part wl_gable_valley_1h_4w (gable_valley)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:gable_valley"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 4칸 단층 철골 박공 골지붕 (2,1)",
+            "description": "Modular part wl_gable_valley_1h_4w (gable_valley)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:gable_valley"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 4칸 단층 철골 박공 골지붕 (3,1)",
+            "description": "Modular part wl_gable_valley_1h_4w (gable_valley)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:gable_valley"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 4칸 단층 철골 박공 골지붕 (4,1)",
+            "description": "Modular part wl_gable_valley_1h_4w (gable_valley)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:gable_valley"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 4칸 철판 경사로·모래주머니 계단 (2,1)",
+            "description": "Modular part wl_ramp_tread_4w (terrace_stair)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:terrace_stair"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 4칸 철판 경사로·모래주머니 계단 (3,1)",
+            "description": "Modular part wl_ramp_tread_4w (terrace_stair)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:terrace_stair"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 네온 드럼통 국수식당 개방 포장마차 (1,1)",
+            "description": "Modular part wl_arcade_noodle_3w (arcade_bay)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:arcade_bay"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 네온 드럼통 국수식당 개방 포장마차 (3,1)",
+            "description": "Modular part wl_arcade_noodle_3w (arcade_bay)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:arcade_bay"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 네온 드럼통 국수식당 개방 포장마차 (2,2)",
+            "description": "Modular part wl_arcade_noodle_3w (arcade_bay)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:arcade_bay"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 재활용 유리 수경재배 온실 지붕 C (1,1)",
+            "description": "Modular part wl_roof_hydroglass_mC (roof_mid)",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:roof_mid"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 재활용 유리 수경재배 온실 지붕 C (1,2)",
+            "description": "Modular part wl_roof_hydroglass_mC (roof_mid)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:roof_mid"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 단파 안테나·레이더 접시 통신초소 탑 상부 (1,1)",
+            "description": "Modular part wl_tower_radiomast_4w (tower_top)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:tower_top"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 단파 안테나·레이더 접시 통신초소 탑 상부 (2,1)",
+            "description": "Modular part wl_tower_radiomast_4w (tower_top)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:tower_top"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 단파 안테나·레이더 접시 통신초소 탑 상부 (3,1)",
+            "description": "Modular part wl_tower_radiomast_4w (tower_top)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:tower_top"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 단파 안테나·레이더 접시 통신초소 탑 상부 (4,1)",
+            "description": "Modular part wl_tower_radiomast_4w (tower_top)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:tower_top"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 단파 안테나·레이더 접시 통신초소 탑 상부 (1,2)",
+            "description": "Modular part wl_tower_radiomast_4w (tower_top)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:tower_top"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 단파 안테나·레이더 접시 통신초소 탑 상부 (1,3)",
+            "description": "Modular part wl_tower_radiomast_4w (tower_top)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:tower_top"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 단파 안테나·레이더 접시 통신초소 탑 상부 (1,4)",
+            "description": "Modular part wl_tower_radiomast_4w (tower_top)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:tower_top"
             ],
             "source": "authored",
             "confidence": "high"
@@ -9105,6 +12164,1478 @@
             }
           },
           {
+            "id": "wl-bgen-scrap-med-clinic",
+            "kind": "section",
+            "name": "생존자 컨테이너 구호 의무소",
+            "width": 8,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  0,
+                  1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  2,
+                  71,
+                  72,
+                  4,
+                  7,
+                  4,
+                  8,
+                  9
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  11,
+                  13,
+                  12,
+                  13,
+                  12,
+                  14,
+                  -1
+                ],
+                "upperTiles": [
+                  10,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  15
+                ]
+              },
+              {
+                "tiles": [
+                  16,
+                  17,
+                  19,
+                  187,
+                  188,
+                  189,
+                  190,
+                  21
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  62,
+                  191,
+                  192,
+                  193,
+                  194,
+                  195,
+                  196,
+                  63
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  69,
+                  197,
+                  198,
+                  199,
+                  200,
+                  201,
+                  202,
+                  70
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  203,
+                  204,
+                  205,
+                  206,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 4,
+                "dy": 5,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 4,
+                "dy": 3,
+                "w": 2,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "백색 도색 컨테이너에 붉은 십자 표식과 응급 천막 캐노피, 철판 들것 경사로가 돌출된 생존자 구호 의무소",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:canopy_annex",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "wasteland-ruins",
+                "clinic",
+                "hospital",
+                "medical",
+                "canopy"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 4,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 4,
+                  "dy": 6
+                },
+                {
+                  "dx": 5,
+                  "dy": 6
+                }
+              ]
+            }
+          },
+          {
+            "id": "wl-bgen-rad-noodle-diner",
+            "kind": "section",
+            "name": "네온 드럼통 황무지 국수 식당",
+            "width": 9,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  0,
+                  1,
+                  -1,
+                  -1,
+                  -1,
+                  0,
+                  1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  2,
+                  71,
+                  6,
+                  7,
+                  4,
+                  4,
+                  5,
+                  207,
+                  9
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  11,
+                  12,
+                  13,
+                  12,
+                  12,
+                  13,
+                  14,
+                  -1
+                ],
+                "upperTiles": [
+                  10,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  15
+                ]
+              },
+              {
+                "tiles": [
+                  16,
+                  17,
+                  18,
+                  19,
+                  18,
+                  18,
+                  19,
+                  20,
+                  21
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  46,
+                  26,
+                  27,
+                  208,
+                  209,
+                  210,
+                  27,
+                  26,
+                  53
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  211,
+                  212,
+                  213,
+                  214,
+                  215,
+                  216,
+                  217,
+                  212,
+                  218
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  220,
+                  -1,
+                  222,
+                  223,
+                  224,
+                  -1,
+                  220,
+                  -1
+                ],
+                "upperTiles": [
+                  219,
+                  -1,
+                  221,
+                  -1,
+                  -1,
+                  -1,
+                  219,
+                  -1,
+                  221
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 4,
+                "dy": 6,
+                "w": 1,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 4,
+                "dy": 4,
+                "w": 1,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "분홍·청록 네온 사인과 김이 피어오르는 육수 솥, 폐드럼통 의자가 늘어선 개방 카운터 아케이드형 황무지 국수 식당",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:arcade_hall",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "wasteland-ruins",
+                "diner",
+                "noodle",
+                "tavern",
+                "arcade"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 4,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 4,
+                  "dy": 7
+                }
+              ]
+            }
+          },
+          {
+            "id": "wl-bgen-ammo-gunsmith-bunker",
+            "kind": "section",
+            "name": "방폭문 탄약·총기 개조 공방",
+            "width": 8,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  2,
+                  3,
+                  225,
+                  226,
+                  227,
+                  228,
+                  8,
+                  9
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  11,
+                  173,
+                  174,
+                  175,
+                  176,
+                  14,
+                  -1
+                ],
+                "upperTiles": [
+                  10,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  15
+                ]
+              },
+              {
+                "tiles": [
+                  16,
+                  17,
+                  177,
+                  178,
+                  179,
+                  180,
+                  20,
+                  21
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  46,
+                  27,
+                  229,
+                  35,
+                  36,
+                  230,
+                  27,
+                  53
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  62,
+                  191,
+                  231,
+                  43,
+                  44,
+                  232,
+                  192,
+                  63
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  69,
+                  197,
+                  233,
+                  50,
+                  51,
+                  234,
+                  198,
+                  70
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  203,
+                  204,
+                  205,
+                  206,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 3,
+                "dy": 5,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 3,
+                "dy": 3,
+                "w": 2,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "철골 트러스 호이스트 포티코와 전고 H빔 기둥 아래 철조망 방폭문과 장갑 총안구가 버티는 탄약·총기 개조 벙커 공방",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:cruciform_portico",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "wasteland-ruins",
+                "gunsmith",
+                "ammo",
+                "armory",
+                "bunker",
+                "portico"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 3,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 3,
+                  "dy": 6
+                },
+                {
+                  "dx": 4,
+                  "dy": 6
+                }
+              ]
+            }
+          },
+          {
+            "id": "wl-bgen-hydroponic-dome-shed",
+            "kind": "section",
+            "name": "재활용 유리 수경재배 온실동",
+            "width": 9,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  85,
+                  86,
+                  87,
+                  88,
+                  89,
+                  90,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  92,
+                  93,
+                  94,
+                  95,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  235,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  236,
+                  7,
+                  8,
+                  9
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  238,
+                  239,
+                  240,
+                  241,
+                  242,
+                  13,
+                  14,
+                  -1
+                ],
+                "upperTiles": [
+                  237,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  15
+                ]
+              },
+              {
+                "tiles": [
+                  16,
+                  17,
+                  243,
+                  19,
+                  107,
+                  108,
+                  109,
+                  110,
+                  21
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  62,
+                  191,
+                  192,
+                  40,
+                  115,
+                  116,
+                  117,
+                  118,
+                  63
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  69,
+                  197,
+                  198,
+                  47,
+                  123,
+                  124,
+                  125,
+                  126,
+                  70
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  203,
+                  204,
+                  205,
+                  206,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 5,
+                "dy": 5,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 5,
+                "dy": 3,
+                "w": 2,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "녹슨 지오데식 채광 돔과 재활용 유리 온실 지붕 아래 초록 작물이 자라고 우측 출하 캐노피 셔터가 돌출된 수경재배 온실동",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:canopy_annex",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "wasteland-ruins",
+                "hydroponic",
+                "greenhouse",
+                "dome",
+                "farm",
+                "canopy"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 5,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 5,
+                  "dy": 6
+                },
+                {
+                  "dx": 6,
+                  "dy": 6
+                }
+              ]
+            }
+          },
+          {
+            "id": "wl-bgen-salvage-radio-tower",
+            "kind": "section",
+            "name": "고철 안테나 단파 통신 초소",
+            "width": 10,
+            "height": 8,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  0,
+                  1,
+                  -1,
+                  -1,
+                  -1,
+                  244,
+                  245,
+                  246,
+                  247
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  249,
+                  250,
+                  -1
+                ],
+                "upperTiles": [
+                  2,
+                  71,
+                  72,
+                  4,
+                  7,
+                  8,
+                  248,
+                  -1,
+                  -1,
+                  251
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  11,
+                  13,
+                  12,
+                  13,
+                  14,
+                  252,
+                  253,
+                  254,
+                  -1
+                ],
+                "upperTiles": [
+                  10,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  255
+                ]
+              },
+              {
+                "tiles": [
+                  16,
+                  17,
+                  19,
+                  18,
+                  19,
+                  20,
+                  256,
+                  257,
+                  258,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  259
+                ]
+              },
+              {
+                "tiles": [
+                  46,
+                  34,
+                  35,
+                  36,
+                  37,
+                  27,
+                  143,
+                  144,
+                  145,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  146
+                ]
+              },
+              {
+                "tiles": [
+                  62,
+                  42,
+                  43,
+                  44,
+                  45,
+                  40,
+                  150,
+                  148,
+                  149,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  146
+                ]
+              },
+              {
+                "tiles": [
+                  69,
+                  49,
+                  50,
+                  51,
+                  52,
+                  47,
+                  260,
+                  157,
+                  158,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  159
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  203,
+                  204,
+                  205,
+                  206,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  160,
+                  161,
+                  162,
+                  163
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 2,
+                "dy": 6,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 2,
+                "dy": 4,
+                "w": 2,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "파라볼라 레이더 접시와 적색 항공 경광등이 달린 단파 통신 감시탑이 우측에 솟고 좌측 송신기 방폭 벙커가 결합된 통신 초소",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:asymmetric_tower_l",
+                "tier:large",
+                "large",
+                "building",
+                "landmark",
+                "wasteland-ruins",
+                "radio",
+                "antenna",
+                "outpost",
+                "watchtower"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 7
+              },
+              "access": [
+                {
+                  "dx": 2,
+                  "dy": 7
+                },
+                {
+                  "dx": 3,
+                  "dy": 7
+                }
+              ]
+            }
+          },
+          {
+            "id": "wl-bgen-caravan-brahmin-post",
+            "kind": "section",
+            "name": "황무지 카라반 물자 교역소",
+            "width": 10,
+            "height": 8,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  0,
+                  1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  2,
+                  3,
+                  4,
+                  7,
+                  164,
+                  72,
+                  4,
+                  7,
+                  8,
+                  9
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  11,
+                  12,
+                  13,
+                  12,
+                  13,
+                  12,
+                  13,
+                  14,
+                  -1
+                ],
+                "upperTiles": [
+                  10,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  15
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  108,
+                  109,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  261,
+                  262,
+                  263,
+                  264,
+                  -1,
+                  -1,
+                  265,
+                  266,
+                  267,
+                  268
+                ]
+              },
+              {
+                "tiles": [
+                  269,
+                  11,
+                  14,
+                  270,
+                  116,
+                  117,
+                  271,
+                  11,
+                  14,
+                  272
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  16,
+                  17,
+                  20,
+                  21,
+                  124,
+                  125,
+                  16,
+                  17,
+                  20,
+                  21
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  62,
+                  191,
+                  41,
+                  63,
+                  -1,
+                  -1,
+                  62,
+                  41,
+                  191,
+                  63
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  69,
+                  197,
+                  48,
+                  70,
+                  -1,
+                  -1,
+                  69,
+                  48,
+                  197,
+                  70
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 4,
+                "dy": 5,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 4,
+                "dy": 3,
+                "w": 2,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "양측 고철 컨테이너 짐칸 날개동이 카라반 짐수레 하역 중정을 ㄷ자로 호위하고 중앙 정비 셔터 캐노피가 열린 물자 교역소",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:courtyard_u",
+                "tier:large",
+                "large",
+                "building",
+                "landmark",
+                "wasteland-ruins",
+                "caravan",
+                "trading-post",
+                "depot",
+                "courtyard"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 4,
+                "dy": 7
+              },
+              "access": [
+                {
+                  "dx": 4,
+                  "dy": 6
+                },
+                {
+                  "dx": 5,
+                  "dy": 6
+                }
+              ]
+            }
+          },
+          {
             "id": "mod-wl_roof_iron_l",
             "kind": "section",
             "name": "[부품] 황무지 골함석 3/4 우진각지붕 좌측",
@@ -9348,10 +13879,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  187,
-                  188,
-                  189,
-                  190
+                  273,
+                  274,
+                  275,
+                  276
                 ]
               },
               {
@@ -9362,10 +13893,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  191,
-                  192,
-                  193,
-                  194
+                  277,
+                  278,
+                  279,
+                  280
                 ]
               }
             ],
@@ -9783,7 +14314,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  195
+                  281
                 ]
               },
               {
@@ -9791,7 +14322,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  196
+                  282
                 ]
               }
             ],
@@ -9999,8 +14530,8 @@
               {
                 "tiles": [
                   -1,
-                  197,
-                  198,
+                  283,
+                  284,
                   -1
                 ],
                 "upperTiles": [
@@ -10077,8 +14608,8 @@
                 ],
                 "upperTiles": [
                   81,
-                  199,
-                  200,
+                  285,
+                  286,
                   84
                 ]
               }
@@ -10117,7 +14648,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  201
+                  287
                 ]
               },
               {
@@ -10125,7 +14656,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  202
+                  288
                 ]
               },
               {
@@ -10133,7 +14664,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  203
+                  289
                 ]
               }
             ],
@@ -10169,10 +14700,10 @@
               {
                 "tiles": [
                   55,
-                  204,
-                  205,
-                  206,
-                  207,
+                  290,
+                  291,
+                  292,
+                  293,
                   60
                 ],
                 "upperTiles": [
@@ -10187,10 +14718,10 @@
               {
                 "tiles": [
                   64,
-                  208,
-                  209,
-                  210,
-                  211,
+                  294,
+                  295,
+                  296,
+                  297,
                   64
                 ],
                 "upperTiles": [
@@ -10248,8 +14779,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  212,
-                  213
+                  298,
+                  299
                 ]
               }
             ],
@@ -10290,10 +14821,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  214,
-                  215,
-                  216,
-                  217
+                  300,
+                  301,
+                  302,
+                  303
                 ]
               },
               {
@@ -10304,7 +14835,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  218,
+                  304,
                   -1,
                   -1,
                   134
@@ -10318,7 +14849,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  219,
+                  305,
                   -1,
                   -1,
                   138
@@ -10332,7 +14863,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  220,
+                  306,
                   -1,
                   -1,
                   142
@@ -10376,7 +14907,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  221,
+                  307,
                   -1,
                   -1,
                   146
@@ -10390,7 +14921,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  221,
+                  307,
                   -1,
                   -1,
                   146
@@ -10486,7 +15017,7 @@
             "rows": [
               {
                 "tiles": [
-                  222
+                  308
                 ],
                 "upperTiles": [
                   -1
@@ -10524,7 +15055,7 @@
             "rows": [
               {
                 "tiles": [
-                  223
+                  309
                 ],
                 "upperTiles": [
                   -1
@@ -10562,7 +15093,7 @@
             "rows": [
               {
                 "tiles": [
-                  224
+                  310
                 ],
                 "upperTiles": [
                   -1
@@ -10608,12 +15139,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  225,
-                  226,
-                  227,
-                  228,
-                  229,
-                  230
+                  311,
+                  312,
+                  313,
+                  314,
+                  315,
+                  316
                 ]
               },
               {
@@ -10626,12 +15157,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  231,
-                  232,
-                  233,
-                  234,
                   235,
-                  236
+                  317,
+                  318,
+                  319,
+                  320,
+                  321
                 ]
               },
               {
@@ -10644,12 +15175,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  237,
-                  238,
-                  239,
-                  240,
-                  241,
-                  242
+                  322,
+                  323,
+                  324,
+                  325,
+                  326,
+                  327
                 ]
               }
             ],
@@ -10673,24 +15204,444 @@
                 "dy": 2
               }
             }
+          },
+          {
+            "id": "mod-wl_gable_valley_1h_4w",
+            "kind": "section",
+            "name": "[부품] 황무지 4칸 단층 철골 박공 골지붕",
+            "width": 4,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  328,
+                  329,
+                  330,
+                  331
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "황무지 4칸 단층 철골 박공 골지붕 — building-gen 조립 부품 (gable_valley).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:gable_valley"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "mod-wl_ramp_tread_4w",
+            "kind": "section",
+            "name": "[부품] 황무지 4칸 철판 경사로·모래주머니 계단",
+            "width": 4,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  203,
+                  332,
+                  333,
+                  206
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "황무지 4칸 철판 경사로·모래주머니 계단 — building-gen 조립 부품 (terrace_stair).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:terrace_stair"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "mod-wl_canopy_medclinic_4w",
+            "kind": "section",
+            "name": "[부품] 황무지 적십자 구호 컨테이너 의무소 캐노피 문",
+            "width": 4,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  187,
+                  188,
+                  189,
+                  190
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  193,
+                  194,
+                  195,
+                  196
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  199,
+                  200,
+                  201,
+                  202
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "황무지 적십자 구호 컨테이너 의무소 캐노피 문 — building-gen 조립 부품 (canopy_portal).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:canopy_portal"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mod-wl_arcade_noodle_3w",
+            "kind": "section",
+            "name": "[부품] 황무지 네온 드럼통 국수식당 개방 포장마차",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  212,
+                  -1
+                ],
+                "upperTiles": [
+                  334,
+                  -1,
+                  335
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  336,
+                  -1
+                ],
+                "upperTiles": [
+                  219,
+                  -1,
+                  221
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "황무지 네온 드럼통 국수식당 개방 포장마차 — building-gen 조립 부품 (arcade_bay).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:arcade_bay"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mod-wl_portal_diner_3w",
+            "kind": "section",
+            "name": "[부품] 황무지 네온 국수식당 주방 현관문",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  208,
+                  209,
+                  210
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  214,
+                  215,
+                  216
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  222,
+                  223,
+                  224
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "황무지 네온 국수식당 주방 현관문 — building-gen 조립 부품 (portal).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:portal"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mod-wl_roof_hydroglass_mC",
+            "kind": "section",
+            "name": "[부품] 황무지 재활용 유리 수경재배 온실 지붕 C",
+            "width": 1,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  337
+                ]
+              },
+              {
+                "tiles": [
+                  338
+                ],
+                "upperTiles": [
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  243
+                ],
+                "upperTiles": [
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "황무지 재활용 유리 수경재배 온실 지붕 C — building-gen 조립 부품 (roof_mid).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:roof_mid"
+              ],
+              "role": "building",
+              "repeatability": "repeat",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mod-wl_tower_radiomast_4w",
+            "kind": "section",
+            "name": "[부품] 황무지 단파 안테나·레이더 접시 통신초소 탑 상부",
+            "width": 4,
+            "height": 4,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  339,
+                  340,
+                  341,
+                  342
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  249,
+                  250,
+                  -1
+                ],
+                "upperTiles": [
+                  343,
+                  -1,
+                  -1,
+                  251
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  253,
+                  254,
+                  -1
+                ],
+                "upperTiles": [
+                  344,
+                  -1,
+                  -1,
+                  255
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  257,
+                  258,
+                  -1
+                ],
+                "upperTiles": [
+                  345,
+                  -1,
+                  -1,
+                  259
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "황무지 단파 안테나·레이더 접시 통신초소 탑 상부 — building-gen 조립 부품 (tower_top).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:tower_top"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 3
+              }
+            }
           }
         ]
       }
     }
   },
   "previews": [
-    "b6111018ecb74e8947e93816205bc41ec2de6319200add9c9dece88e455f46af"
+    "a1e0b2754dce364dff0e45539f5c49804b5f147d9e8109d28ef1f9067f9c749f"
   ],
   "blobs": [
     {
-      "sha256": "4c26a480137cf9e5b0f556eb1060b8c120ba2889107ed732f4d9bbdc0d52cbde",
+      "sha256": "16429b4edc4178bbb7d52d090c2d632e2df97eb9d312a9ee857ccc87be4032d1",
       "mime": "image/png",
-      "bytes": 20376
+      "bytes": 31691
     },
     {
-      "sha256": "b6111018ecb74e8947e93816205bc41ec2de6319200add9c9dece88e455f46af",
+      "sha256": "a1e0b2754dce364dff0e45539f5c49804b5f147d9e8109d28ef1f9067f9c749f",
       "mime": "image/png",
-      "bytes": 27535
+      "bytes": 41322
     }
   ]
 }

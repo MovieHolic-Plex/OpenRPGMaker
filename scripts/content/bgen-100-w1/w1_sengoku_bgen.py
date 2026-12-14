@@ -1461,6 +1461,222 @@ def make_portal_arcade_and_special_parts(pal: LoadedPalette) -> list[tuple[dict[
         cv_ch.to_image(),
     ))
 
+    # 31. se_portal_machiya_3x2 (3x2 = 48x32, role="portal", grounded=True — Edo Machiya & Nagaya Koshido Entrance)
+    cv_pm = Canvas(3, 2, pal)
+    for y in range(6, 28):
+        for x in range(0, 48):
+            if y < 14:
+                cv_pm.px(x, y, shikkui_plaster_px(cv_pm, x, y, seed=291))
+            else:
+                diag = ((x + (y - 14)) % 6 == 0) or (((x - (y - 14)) % 6) == 0)
+                cv_pm.px(x, y, wh[5] if diag else (ku[3] if (x + y) % 2 == 0 else ku[2]))
+    for y in range(0, 4):
+        for x in range(0, 48):
+            cv_pm.px(x, y, ibushi_kawara_px(cv_pm, x, y, 0, 3, seed=293))
+    for x in range(0, 48):
+        m4 = x % 4
+        cv_pm.px(x, 4, wh[5] if m4 == 0 else (ib[5] if m4 == 1 else rt[1]))
+        cv_pm.px(x, 5, cha[6] if m4 == 0 else ced[3])
+    paint_edo_wooden_plaque(cv_pm, 13, 6, 34, 11)
+    # Hinoki sliding lattice `코시도 (Koshido)` double door (`x=14..33, y=12..28`) + short indigo noren valance
+    cv_pm.rect(13, 12, 34, 28, ced[3])
+    for y in range(13, 28):
+        for x in range(14, 34):
+            if y <= 17 and x not in (20, 27):
+                cv_pm.px(x, y, wh[6] if (x in (17, 24, 30) and y in (15, 16)) else nv[4 if y < 15 else 3])
+            elif x in (23, 24):
+                cv_pm.px(x, y, ku[2])
+            elif (x % 2 == 0) or (y == 22):
+                cv_pm.px(x, y, cha[5])
+            else:
+                cv_pm.px(x, y, yl[5] if y < 23 else org[5])
+    paint_hinoki_post_v(cv_pm, 9, 6, 27, width=4)
+    paint_hinoki_post_v(cv_pm, 35, 6, 27, width=4)
+    paint_chochin_lantern(cv_pm, 4, 9)
+    paint_chochin_lantern(cv_pm, 43, 9)
+    paint_dark_ishigaki_plinth(cv_pm, 0, 13, 31)
+    paint_dark_ishigaki_plinth(cv_pm, 34, 47, 31)
+    for x in range(14, 34):
+        cv_pm.px(x, 28, st[6])
+        cv_pm.px(x, 29, st[4])
+        cv_pm.px(x, 30, st[2])
+        cv_pm.px(x, 31, st[1])
+    out.append((
+        {"id": "se_portal_machiya_3x2", "name": "전국·에도 성하마을 마치야·나가야 격자문 3x2", "role": "portal", "w": 3, "h": 2, "grounded": True},
+        cv_pm.to_image(),
+    ))
+
+    # 32. se_arcade_kajiya_4w (4x2 = 64x32, role="arcade_bay", grounded=True — Katana Swordsmith Forge & Blade Rack)
+    cv_kj = Canvas(4, 2, pal)
+    for y in range(0, 28):
+        for x in range(2, 62):
+            cv_kj.px(x, y, st[1] if y < 19 else (st[3] if (x // 6 + y // 3) % 2 == 0 else st[2]))
+    # Sacred white shide paper zig-zags under swordsmith lintel (`y=4..7`)
+    for sx_sd in (15, 27, 39, 50):
+        cv_kj.px(sx_sd, 5, wh[6])
+        cv_kj.px(sx_sd + 1, 6, wh[6])
+        cv_kj.px(sx_sd, 7, wh[5])
+    # Clay-walled Japanese charcoal forge hearth (`호도`, `x=8..23, y=10..25`) + wooden box bellows (`후이고`)
+    cv_kj.rect(8, 13, 12, 24, cha[5])
+    cv_kj.hline(8, 12, 13, cha[7])
+    cv_kj.rect(13, 10, 24, 25, ib[3])
+    cv_kj.hline(13, 24, 10, st[5])
+    for y in range(15, 23):
+        for x in range(15, 23):
+            d_f = math.hypot(x - 18.5, y - 19.0)
+            if d_f <= 2.2:
+                cv_kj.px(x, y, yl[5])
+            elif d_f <= 4.0:
+                cv_kj.px(x, y, org[5] if (x + y) % 2 == 0 else mp[4])
+    # Rectangular Japanese swordsmith anvil (`카나시키`) + water trough (`x=28..38, y=18..26`)
+    cv_kj.rect(28, 21, 32, 26, cha[3])
+    cv_kj.rect(28, 17, 32, 20, pal.ramps["steel"][5])
+    cv_kj.hline(28, 32, 17, wh[6])
+    cv_kj.rect(34, 20, 39, 26, ced[3])
+    cv_kj.hline(35, 38, 21, bl[4])
+    # Katana & Tachi sword rack (`카타나카케`, `x=42..55, y=10..25`) with gleaming curved blades
+    cv_kj.rect(42, 22, 55, 25, ku[2])
+    cv_kj.vline(44, 11, 24, cha[4])
+    cv_kj.vline(53, 11, 24, cha[4])
+    for ky_b in (13, 17, 21):
+        for kx_b in range(43, 55):
+            curve = 1 if (46 <= kx_b <= 51) else 0
+            cv_kj.px(kx_b, ky_b + curve, pal.ramps["steel"][6] if kx_b < 52 else org[5])
+    cv_kj.rect(2, 0, 61, 3, cha[5])
+    cv_kj.hline(2, 61, 0, cha[7])
+    paint_hinoki_post_v(cv_kj, 2, 0, 27, width=5)
+    paint_hinoki_post_v(cv_kj, 57, 0, 27, width=5)
+    paint_dark_ishigaki_plinth(cv_kj, 2, 61, 31)
+    out.append((
+        {"id": "se_arcade_kajiya_4w", "name": "전국·에도 도검 대장간 카지야 화로·풀무·도검가 4x2", "role": "arcade_bay", "w": 4, "h": 2, "grounded": True},
+        cv_kj.to_image(),
+    ))
+
+    # 33. se_arcade_ochaya_3w (3x2 = 48x32, role="arcade_bay", grounded=True — Red-Cloth Matcha Bench & Noren Tea Veranda)
+    cv_oc = Canvas(3, 2, pal)
+    for y in range(0, 28):
+        for x in range(2, 46):
+            cv_oc.px(x, y, flw[2] if y < 18 else (flw[4] if (x // 4 + y // 3) % 2 == 0 else flw[3]))
+    # Warm lit shoji screen backdrop (`x=10..37, y=9..21`)
+    cv_oc.rect(10, 9, 37, 21, cha[4])
+    for sy_s in range(10, 21):
+        for sx_s in range(11, 37):
+            cv_oc.px(sx_s, sy_s, cha[4] if (sx_s % 5 == 0 or sy_s == 15) else yl[5])
+    # Split crimson/vermilion Ochaya noren curtains (`x=8..39, y=4..12`)
+    for nx0 in (8, 19, 30):
+        for ny_n in range(4, 13):
+            for nx_n in range(nx0, nx0 + 9):
+                is_crest = (nx0 + 3 <= nx_n <= nx0 + 5) and (7 <= ny_n <= 9)
+                cv_oc.px(nx_n, ny_n, wh[6] if is_crest else mp[4 if ny_n < 9 else 3])
+    # Iconic Scarlet-Felt Outdoor Tea Bench (`쇼기`, `x=8..28, y=20..26`) + Green Uji Matcha Bowls & Dango Tray
+    cv_oc.rect(8, 20, 28, 22, mp[4])
+    cv_oc.hline(8, 28, 20, aka[5])
+    cv_oc.rect(9, 23, 27, 26, ku[2])
+    cv_oc.rect(13, 18, 15, 19, pal.ramps["foliage"][5])  # matcha chawan bowl 1
+    cv_oc.rect(18, 18, 20, 19, pal.ramps["foliage"][5])  # matcha chawan bowl 2
+    cv_oc.rect(23, 18, 26, 19, yl[5])  # dango sweet plate
+    # Cast-iron Chagama tea kettle on charcoal brazier (`x=33..39, y=18..26`)
+    cv_oc.rect(33, 22, 39, 26, cha[4])
+    cv_oc.rect(34, 18, 38, 21, ku[3])
+    cv_oc.px(36, 17, wh[6])
+    cv_oc.rect(2, 0, 45, 3, cha[5])
+    cv_oc.hline(2, 45, 0, cha[7])
+    paint_hinoki_post_v(cv_oc, 2, 0, 27, width=4)
+    paint_hinoki_post_v(cv_oc, 42, 0, 27, width=4)
+    paint_chochin_lantern(cv_oc, 38, 9)
+    paint_dark_ishigaki_plinth(cv_oc, 2, 45, 31)
+    out.append((
+        {"id": "se_arcade_ochaya_3w", "name": "전국·에도 오차야 주칠 모전 다석·말차 노렌 찻집 3x2", "role": "arcade_bay", "w": 3, "h": 2, "grounded": True},
+        cv_oc.to_image(),
+    ))
+
+    # 34. se_arcade_gofuku_3w (3x2 = 48x32, role="arcade_bay", grounded=True — Edo Gofukuya Kimono & Silk Drapery Bay)
+    cv_gf2 = Canvas(3, 2, pal)
+    for y in range(0, 28):
+        for x in range(2, 46):
+            cv_gf2.px(x, y, flw[1] if y < 18 else flw[3])
+    # Deep indigo Gofukuya noren curtain across top (`x=7..40, y=4..11`)
+    for nx0 in (7, 18, 29):
+        for ny_g in range(4, 12):
+            for nx_g in range(nx0, nx0 + 10):
+                mon = abs(nx_g - (nx0 + 4.5)) <= 1.5 and abs(ny_g - 7.5) <= 1.5
+                cv_gf2.px(nx_g, ny_g, wh[6] if mon else nv[4 if ny_g < 8 else 3])
+    # Raised tatami kimono fabric stage (`x=7..40, y=21..26`) + upright colorful silk kimono bolts!
+    cv_gf2.rect(7, 21, 40, 23, pal.ramps["midori"][5])
+    cv_gf2.rect(7, 24, 40, 26, cha[4])
+    bolt_ramps = [pal.ramps["pink"], mp, bl, org]
+    for idx_b, bx0 in enumerate((9, 17, 25, 33)):
+        br = bolt_ramps[idx_b]
+        for by_r in range(13, 21):
+            for bx_r in range(bx0, bx0 + 6):
+                cv_gf2.px(bx_r, by_r, wh[6] if by_r == 17 else (br[5] if bx_r < bx0 + 3 else br[3]))
+    cv_gf2.rect(2, 0, 45, 3, cha[5])
+    cv_gf2.hline(2, 45, 0, cha[7])
+    paint_hinoki_post_v(cv_gf2, 2, 0, 27, width=4)
+    paint_hinoki_post_v(cv_gf2, 42, 0, 27, width=4)
+    paint_dark_ishigaki_plinth(cv_gf2, 2, 45, 31)
+    out.append((
+        {"id": "se_arcade_gofuku_3w", "name": "전국·에도 포목점 고후쿠야 기모노 비단 진열 회랑 3x2", "role": "arcade_bay", "w": 3, "h": 2, "grounded": True},
+        cv_gf2.to_image(),
+    ))
+
+    # 35. se_portal_kura_4x3 (4x3 = 64x48, role="canopy_portal", grounded=True — White-Walled Sake Brewery Kura + Sugidama!)
+    cv_kr = Canvas(4, 3, pal)
+    for y in range(13, 45):
+        for x in range(2, 62):
+            if y < 27:
+                cv_kr.px(x, y, shikkui_plaster_px(cv_kr, x, y - 13, seed=297))
+            elif y == 27:
+                cv_kr.px(x, y, cha[5])
+            else:
+                diag = ((x + (y - 28)) % 6 == 0) or (((x - (y - 28)) % 6) == 0)
+                cv_kr.px(x, y, wh[5] if diag else (ku[3] if (x + y) % 2 == 0 else ku[2]))
+    # Overhanging 3/4 Ibushi-kawara Brewery Canopy Roof (`x=0..63, y=1..13`)
+    for y in range(1, 10):
+        ins_k = max(0, int(round((9 - y) * 0.5)))
+        for x in range(ins_k, 64 - ins_k):
+            cv_kr.px(x, y, wh[6] if y == 1 else ibushi_kawara_px(cv_kr, x, y, 2, 9, seed=299))
+    paint_ibushi_ridge_and_eave(cv_kr, 0, 63, ridge_y=1, eave_y=9)
+    paint_edo_wooden_plaque(cv_kr, 19, 13, 44, 18)
+    # Thick Fireproof Black-Plaster `도조 (Dozo)` Sake Storehouse Double Doors (`x=20..43, y=22..44`)
+    cv_kr.rect(18, 20, 45, 44, wh[6])
+    cv_kr.rect(19, 21, 44, 44, st[3])
+    for y in range(22, 45):
+        for x in range(20, 44):
+            if x in (31, 32):
+                col = ku[1]
+            elif abs(x - 27) <= 1 and 31 <= y <= 34:
+                col = org[5]
+            elif abs(x - 36) <= 1 and 31 <= y <= 34:
+                col = org[5]
+            else:
+                col = ku[3] if ((x < 31 and x < 26) or (x > 32 and x < 38)) else ku[2]
+            cv_kr.px(x, y, col)
+    # Iconic Green Cedar-Needle Ball (`스기다마 Sugidama`, hanging at `cx=31.5, cy=21.5, r=4.2`)!
+    fol = pal.ramps["foliage"]
+    for y in range(17, 27):
+        for x in range(27, 37):
+            d_sg = math.hypot(x - 31.5, y - 21.5)
+            if d_sg <= 4.3:
+                cv_kr.px(x, y, fol[5] if (x < 32 and y < 22) else (fol[4] if d_sg < 3.2 else fol[2]))
+    # Stacked Straw-Wrapped `코모다루 (Komodaru)` Sake Barrels flanking the brewery gate (`x=4..15` & `48..59`)
+    for side_x in (4, 48):
+        for bx0, by0 in [(side_x, 36), (side_x + 6, 36), (side_x + 3, 28)]:
+            cv_kr.rect(bx0, by0, bx0 + 5, by0 + 1, yl[5])
+            for by in range(by0 + 2, by0 + 8):
+                for bx in range(bx0, bx0 + 6):
+                    cv_kr.px(bx, by, ku[2] if ((bx + by) % 3 == 0) else (wh[6] if (by == by0 + 4 and bx in (bx0 + 2, bx0 + 3)) else yl[4]))
+    paint_dark_ishigaki_plinth(cv_kr, 2, 19, 47)
+    paint_dark_ishigaki_plinth(cv_kr, 44, 61, 47)
+    for x in range(20, 44):
+        cv_kr.px(x, 45, st[6])
+        cv_kr.px(x, 46, st[4])
+        cv_kr.px(x, 47, st[2])
+    out.append((
+        {"id": "se_portal_kura_4x3", "name": "전국·에도 백벽 토장 양조장 쿠라·스기다마·코모다루 대문 4x3", "role": "canopy_portal", "w": 4, "h": 3, "grounded": True},
+        cv_kr.to_image(),
+    ))
+
     return out
 
 
@@ -1637,6 +1853,91 @@ def build_compound_specs() -> list[dict[str, Any]]:
         {"part": "se_piloti_engawa_dojo", "x": 4, "y": 8},
     ]
 
+    # 7. se-bgen-katana-kajiya-smithy (arcade_hall, M 9x7 = 63)
+    c7: list[dict[str, Any]] = [
+        {"part": "se_chimney_onsen_2x2", "x": 0, "y": 0},
+        {"macro": "ridge_span", "x": 0, "y": 1, "w": 6, "left": "se_roof_ibushi_l", "mids": r_mids, "right": "se_roof_ibushi_r"},
+        *_wall_stamps(0, 4, 6, kind_1f="namako", right_outer=False),
+        {"part": "se_arcade_kajiya_4w", "x": 0, "y": 4},
+        # Forward-stepping Swordsmith Office & Entrance (`x=3..5, y=5..6`) + Stepped Right Steel-Vault Wing (`x=6..8, y=2..6`)
+        {"part": "se_roof_ibushi_mA", "x": 6, "y": 2},
+        {"part": "se_roof_ibushi_r", "x": 7, "y": 2},
+        *_wall_stamps(3, 5, 3, kind_1f="namako", left_outer=True, right_outer=False),
+        *_wall_stamps(6, 5, 3, kind_1f="ishigaki", left_outer=False, right_outer=True),
+        {"part": "se_portal_machiya_3x2", "x": 3, "y": 5},
+    ]
+
+    # 8. se-bgen-noren-tea-ochaya (canopy_annex, M 8x7 = 56)
+    c8: list[dict[str, Any]] = [
+        {"macro": "ridge_span", "x": 0, "y": 0, "w": 5, "left": "se_roof_ibushi_l", "mids": ["se_roof_ibushi_mB"], "right": "se_roof_ibushi_r"},
+        *_wall_stamps(0, 3, 5, right_outer=False),
+        {"part": "se_win_renji_koshi", "x": 1, "y": 3},
+        *_band_stamps(0, 4, 5, right_outer=False),
+        *_wall_stamps(0, 5, 5, kind_1f="namako", right_outer=False),
+        {"part": "se_portal_machiya_3x2", "x": 2, "y": 5},
+        # Stepped Right Outdoor Red-Felt Matcha Bench Canopy Annex (`x=5..7, y=1..5`)
+        {"part": "se_roof_ibushi_mA", "x": 5, "y": 1},
+        {"part": "se_roof_ibushi_r", "x": 6, "y": 1},
+        *_wall_stamps(5, 4, 3, kind_1f="namako", left_outer=False, right_outer=True),
+        {"part": "se_arcade_ochaya_3w", "x": 5, "y": 4},
+    ]
+
+    # 9. se-bgen-gofuku-silk-merchant (cruciform_portico, M 8x7 = 56)
+    c9: list[dict[str, Any]] = [
+        {"part": "se_chimney_onsen_2x2", "x": 1, "y": 0},
+        {"macro": "ridge_span", "x": 0, "y": 1, "w": 8, "left": "se_roof_ibushi_l", "mids": ["se_roof_ibushi_mA"], "right": "se_roof_ibushi_r"},
+        *_wall_stamps(0, 4, 8, kind_1f="namako"),
+        {"part": "se_arcade_gofuku_3w", "x": 0, "y": 4},
+        {"part": "se_arcade_gofuku_3w", "x": 5, "y": 4},
+        # Central Forward-Projecting 4w Chidori-Hafu Kimono Portico (`x=2..5, y=1..6`)
+        {"macro": "gable_wing", "x": 2, "y": 1, "valley": "se_gable_valley_4w", "slope": "se_gable_slope_4w", "slopeRows": 0, "front": "se_gable_front_4w"},
+        *_wall_stamps(2, 5, 4, kind_1f="namako"),
+        {"part": "se_arcade_machiya_noren", "x": 2, "y": 5},
+    ]
+
+    # 10. se-bgen-samurai-nagaya-quarters (courtyard_u, L 10x8 = 80)
+    c10: list[dict[str, Any]] = [
+        {"part": "se_chimney_onsen_2x2", "x": 4, "y": 0},
+        {"macro": "ridge_span", "x": 0, "y": 1, "w": 10, "left": "se_roof_ibushi_l", "mids": r_mids, "right": "se_roof_ibushi_r"},
+        *_wall_stamps(0, 4, 10, kind_1f="namako"),
+        {"part": "se_win_renji_koshi", "x": 4, "y": 4},
+        # West & East Samurai Nagaya Courtyard Wings (`x=0..3` & `x=6..9`, `y=2..7`, enclosing `2x2` courtyard `x=4..5, y=6..7`)
+        {"macro": "gable_wing", "x": 0, "y": 2, "valley": "se_gable_valley_4w", "slope": "se_gable_slope_4w", "slopeRows": 0, "front": "se_gable_front_4w"},
+        *_wall_stamps(0, 6, 4, kind_1f="namako"),
+        {"part": "se_win_renji_koshi", "x": 1, "y": 6},
+        {"macro": "gable_wing", "x": 6, "y": 2, "valley": "se_gable_valley_4w", "slope": "se_gable_slope_4w", "slopeRows": 0, "front": "se_gable_front_4w"},
+        *_wall_stamps(6, 6, 4, kind_1f="namako"),
+        {"part": "se_portal_machiya_3x2", "x": 6, "y": 6},
+    ]
+
+    # 11. se-bgen-watchtower-yagura-gate (asymmetric_tower_l, M 9x7 = 63)
+    c11: list[dict[str, Any]] = [
+        # Left 6w Tamon Karahafu Castle Gatehouse (`x=0..5, y=1..5`)
+        {"macro": "ridge_span", "x": 0, "y": 1, "w": 6, "left": "se_roof_ibushi_l", "mids": ["se_roof_ibushi_mA"], "right": "se_roof_ibushi_r"},
+        *_wall_stamps(0, 4, 6, kind_1f="ishigaki", right_outer=False),
+        {"part": "se_portal_karahafu_goten", "x": 0, "y": 3},
+        # Right Forward-Protruding 3-Storey Sumi-Yagura Corner Watchtower (`x=5..8, y=0..6`)
+        *_wall_stamps(5, 5, 4, kind_1f="ishigaki", left_outer=False, right_outer=True),
+        *_wall_stamps(5, 3, 4, left_outer=False, right_outer=True, castle_sama=True),
+        {"part": "se_win_renji_koshi", "x": 6, "y": 5},
+        {"part": "se_tower_tenshu_top", "x": 5, "y": 0},
+    ]
+
+    # 12. se-bgen-sake-brewery-kura (canopy_annex, L 10x8 = 80)
+    c12: list[dict[str, Any]] = [
+        {"part": "se_chimney_onsen_2x2", "x": 1, "y": 0},
+        {"macro": "ridge_span", "x": 0, "y": 1, "w": 7, "left": "se_roof_ibushi_l", "mids": ["se_roof_ibushi_mA"], "right": "se_roof_ibushi_r"},
+        *_wall_stamps(0, 4, 7, right_outer=False, castle_sama=True),
+        *_band_stamps(0, 5, 7, right_outer=False),
+        *_wall_stamps(0, 6, 7, kind_1f="namako", right_outer=False),
+        {"part": "se_portal_kura_4x3", "x": 2, "y": 5},
+        # Stepped Right Sake-Tasting & Cedar-Vat Annex (`x=7..9, y=2..6`)
+        {"part": "se_roof_ibushi_mA", "x": 7, "y": 2},
+        {"part": "se_roof_ibushi_r", "x": 8, "y": 2},
+        *_wall_stamps(7, 5, 3, kind_1f="namako", left_outer=False, right_outer=True),
+        {"part": "se_arcade_ochaya_3w", "x": 7, "y": 5},
+    ]
+
     return [
         {
             "id": "se-bgen-tenshukaku-castle-keep",
@@ -1722,6 +2023,92 @@ def build_compound_specs() -> list[dict[str, Any]]:
             "description": "북측 사범 연무 본전과 좌·우 무기고·기숙 익랑, 남측 개방 히노키 마루 회랑이 중앙 연무장을 ㅁ자로 감싸는 번교 검술 도장.",
             "stamps": c6,
         },
+        {
+            "id": "se-bgen-katana-kajiya-smithy",
+            "name": "성하마을 도검 대장간 카지야·화로 공방",
+            "topology": "arcade_hall",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 3, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 5, "w": 2, "h": 1},
+            "labels": {"ko": "명검 대장간 카지야", "en": "KATANA SMITHY", "ja": "刀鍛冶屋", "zh": "名刀锻冶屋"},
+            "tags": ["sengoku", "edo", "smithy", "katana", "kajiya", "arcade"],
+            "description": "시데 금줄 아래 후이고 상자풀무와 타오르는 숯 화로·담금질 수조·일본도 진열대가 열린 성하마을 도검 대장간 카지야.",
+            "stamps": c7,
+        },
+        {
+            "id": "se-bgen-noren-tea-ochaya",
+            "name": "주칠 노렌·모전 다석 말차 찻집 오차야",
+            "topology": "canopy_annex",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 2, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 2, "dy": 5, "w": 2, "h": 1},
+            "labels": {"ko": "노렌 찻집 오차야", "en": "TEA OCHAYA", "ja": "暖簾茶屋", "zh": "暖帘抹茶屋"},
+            "tags": ["edo", "teahouse", "ochaya", "noren", "matcha", "shop"],
+            "description": "2층 렌지고시 다실 옆으로 붉은 노렌과 주칠 모전 야외 다석, 말차 다완과 무쇠 찻주전자가 놓인 캐노피 별채가 붙은 오차야.",
+            "stamps": c8,
+        },
+        {
+            "id": "se-bgen-gofuku-silk-merchant",
+            "name": "성하마을 기모노·비단 포목점 고후쿠야",
+            "topology": "cruciform_portico",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 3, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 4, "w": 2, "h": 1},
+            "labels": {"ko": "비단 포목점 고후쿠", "en": "SILK GOFUKUYA", "ja": "呉服商越後屋", "zh": "江户绸缎吴服店"},
+            "tags": ["edo", "silk", "kimono", "gofukuya", "merchant", "portico"],
+            "description": "좌·우 다다미 단상에 벚꽃빛·주홍·쪽빛 기모노 비단 두루마리를 진열하고 중앙 치도리하후 박공과 남색 노렌 점포가 돌출된 포목점.",
+            "stamps": c9,
+        },
+        {
+            "id": "se-bgen-samurai-nagaya-quarters",
+            "name": "무가 번사 나마코벽 나가야 ㄷ자 관사",
+            "topology": "courtyard_u",
+            "tier": "large",
+            "w": 10,
+            "h": 8,
+            "door": {"dx": 7, "dy": 7, "w": 2, "h": 1},
+            "signSlot": {"dx": 7, "dy": 6, "w": 2, "h": 1},
+            "labels": {"ko": "무가 나가야 관사", "en": "SAMURAI NAGAYA", "ja": "武家長屋屋敷", "zh": "武家长屋官舍"},
+            "passableCells": [[4, 6], [5, 6], [4, 7], [5, 7]],
+            "tags": ["sengoku", "edo", "samurai", "nagaya", "quarters", "courtyard"],
+            "description": "나마코 해삼벽과 백회 방화벽을 두른 북측 본채와 좌·우 박공 문번소 익랑이 정갈한 자갈 중정을 ㄷ자로 감싸는 무가 나가야 관사.",
+            "stamps": c10,
+        },
+        {
+            "id": "se-bgen-watchtower-yagura-gate",
+            "name": "성문 타몬 카라하후·스미야구라 망루",
+            "topology": "asymmetric_tower_l",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 2, "dy": 5, "w": 2, "h": 1},
+            "signSlot": {"dx": 2, "dy": 3, "w": 2, "h": 1},
+            "labels": {"ko": "성문 망루 야구라", "en": "YAGURA GATE", "ja": "城門隅櫓", "zh": "城门角橹"},
+            "passableCells": [[0, 6], [1, 6], [2, 6], [3, 6], [4, 6]],
+            "tags": ["sengoku", "castle", "yagura", "watchtower", "gate"],
+            "description": "이시가키 석축 위 황금 국화문 카라하후 성문채 우측 앞으로 총안구(사마)와 금샤치호코 3층 망루 야구라가 돌출된 성하마을 관문.",
+            "stamps": c11,
+        },
+        {
+            "id": "se-bgen-sake-brewery-kura",
+            "name": "백벽 토장 스기다마·코모다루 양조장 쿠라",
+            "topology": "canopy_annex",
+            "tier": "large",
+            "w": 10,
+            "h": 8,
+            "door": {"dx": 3, "dy": 7, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 5, "w": 2, "h": 1},
+            "labels": {"ko": "백벽 양조장 쿠라", "en": "SAKE BREWERY", "ja": "白壁酒蔵", "zh": "白壁清酒藏"},
+            "tags": ["edo", "sake", "brewery", "kura", "storehouse", "sugidama"],
+            "description": "푸른 삼나무 공 스기다마와 짚으로 감싼 코모다루 술통이 쌓인 두꺼운 방화 백회·나마코벽 토장 본채 옆에 시음 다실이 붙은 양조장 쿠라.",
+            "stamps": c12,
+        },
     ]
 
 
@@ -1779,8 +2166,8 @@ def main() -> int:
 
     kit_doc = {
         "kitId": "sengoku-edo-bgen-v1",
-        "title": "전국·에도(sengoku_edo) 조립형 중·대형(L·XL) 6종 시공 건축 키트 v1",
-        "summary": f"전국·에도 잠금 팔레트(pv=0·av=0·#000000=0) {len(parts_meta)}종 소형 조립 부품 + 6종 다중 토폴로지 L·XL 6동",
+        "title": "전국·에도(sengoku_edo) 조립형 중·대형(M·L·XL) 12종 시공 건축 키트 v1",
+        "summary": f"전국·에도 잠금 팔레트(pv=0·av=0·#000000=0) {len(parts_meta)}종 소형 조립 부품 + 8대 표준 토폴로지 전수 구현 M·L·XL 12동",
         "model": "gemini-4-carbon (thought_level: medium)",
         "license": "CC0",
         "palette": "../../../harness/building-gen/palettes/sengoku-edo.json",

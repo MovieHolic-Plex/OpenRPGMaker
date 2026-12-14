@@ -1,0 +1,664 @@
+{
+  "schema": "oprn-world-forest-animations/1",
+  "world": "murim_wuxia",
+  "category": "mu06_jianghu_lantern_forge_town_life",
+  "animatedKits": 18,
+  "changingCells": 72,
+  "tailTilesNeeded": 216,
+  "countsByArchetype": {
+    "fire": 7,
+    "breeze": 8,
+    "water": 4
+  },
+  "entries": {
+    "mu-mu06-inn-lantern-post": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 6.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mu-mu06-inn-lantern-post/f1.png",
+        "animations/mu-mu06-inn-lantern-post/f2.png",
+        "animations/mu-mu06-inn-lantern-post/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "1,0": 6.8,
+        "1,1": 6.8
+      }
+    },
+    "mu-mu06-sect-banner-pole": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mu-mu06-sect-banner-pole/f1.png",
+        "animations/mu-mu06-sect-banner-pole/f2.png",
+        "animations/mu-mu06-sect-banner-pole/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1,
+        "0,2": 2.1,
+        "1,2": 2.1
+      }
+    },
+    "mu-mu06-teahouse-plum-planter": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mu-mu06-teahouse-plum-planter/f1.png",
+        "animations/mu-mu06-teahouse-plum-planter/f2.png",
+        "animations/mu-mu06-teahouse-plum-planter/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1
+      }
+    },
+    "mu-mu06-sword-forge-hearth": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 6.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mu-mu06-sword-forge-hearth/f1.png",
+        "animations/mu-mu06-sword-forge-hearth/f2.png",
+        "animations/mu-mu06-sword-forge-hearth/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,1": 6.8,
+        "1,1": 6.8,
+        "0,2": 6.8,
+        "1,2": 6.8
+      }
+    },
+    "mu-mu06-bamboo-dimsum-fire-cart": {
+      "modes": [
+        "fire",
+        "breeze"
+      ],
+      "fps": 6.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mu-mu06-bamboo-dimsum-fire-cart/f1.png",
+        "animations/mu-mu06-bamboo-dimsum-fire-cart/f2.png",
+        "animations/mu-mu06-bamboo-dimsum-fire-cart/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 6.8,
+        "0,1": 6.8,
+        "1,1": 6.8
+      }
+    },
+    "mu-mu06-canal-sampan-boat": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mu-mu06-canal-sampan-boat/f1.png",
+        "animations/mu-mu06-canal-sampan-boat/f2.png",
+        "animations/mu-mu06-canal-sampan-boat/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,1": 6.0,
+        "1,1": 6.0,
+        "2,1": 6.0,
+        "3,1": 6.0
+      }
+    },
+    "mu-mu06-dragon-water-basin": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mu-mu06-dragon-water-basin/f1.png",
+        "animations/mu-mu06-dragon-water-basin/f2.png",
+        "animations/mu-mu06-dragon-water-basin/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.5,
+        "1,0": 6.5,
+        "2,0": 6.5,
+        "0,1": 6.5,
+        "1,1": 6.5,
+        "2,1": 6.5
+      }
+    },
+    "mu-mu06-inn-calligraphy-banner": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mu-mu06-inn-calligraphy-banner/f1.png",
+        "animations/mu-mu06-inn-calligraphy-banner/f2.png",
+        "animations/mu-mu06-inn-calligraphy-banner/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1,
+        "1,2": 2.1
+      }
+    },
+    "mu-mu06-courtyard-lotus-rainjar": {
+      "modes": [
+        "water"
+      ],
+      "fps": 5.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mu-mu06-courtyard-lotus-rainjar/f1.png",
+        "animations/mu-mu06-courtyard-lotus-rainjar/f2.png",
+        "animations/mu-mu06-courtyard-lotus-rainjar/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 5.5,
+        "1,0": 5.5,
+        "0,1": 5.5,
+        "1,1": 5.5
+      }
+    },
+    "mu-mu06-bronze-incense-censer": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 6.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mu-mu06-bronze-incense-censer/f1.png",
+        "animations/mu-mu06-bronze-incense-censer/f2.png",
+        "animations/mu-mu06-bronze-incense-censer/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.8,
+        "1,0": 6.8
+      }
+    },
+    "mu-mu06-decal-plum-puddle": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mu-mu06-decal-plum-puddle/f1.png",
+        "animations/mu-mu06-decal-plum-puddle/f2.png",
+        "animations/mu-mu06-decal-plum-puddle/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.5,
+        "1,0": 6.5,
+        "0,1": 6.5,
+        "1,1": 6.5
+      }
+    },
+    "mu-mu06-fence-lantern-segment": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 6.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mu-mu06-fence-lantern-segment/f1.png",
+        "animations/mu-mu06-fence-lantern-segment/f2.png",
+        "animations/mu-mu06-fence-lantern-segment/f3.png"
+      ],
+      "changingCells": [
+        [
+          2,
+          0
+        ]
+      ],
+      "cellFps": {
+        "2,0": 6.8
+      }
+    },
+    "mu-mu06-inn-lantern-post-v2": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 7.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mu-mu06-inn-lantern-post-v2/f1.png",
+        "animations/mu-mu06-inn-lantern-post-v2/f2.png",
+        "animations/mu-mu06-inn-lantern-post-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "1,0": 7.4,
+        "0,1": 3.9,
+        "1,1": 7.4
+      }
+    },
+    "mu-mu06-inn-lantern-post-v3": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 7.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mu-mu06-inn-lantern-post-v3/f1.png",
+        "animations/mu-mu06-inn-lantern-post-v3/f2.png",
+        "animations/mu-mu06-inn-lantern-post-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "1,1": 7.4
+      }
+    },
+    "mu-mu06-sect-banner-pole-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mu-mu06-sect-banner-pole-v2/f1.png",
+        "animations/mu-mu06-sect-banner-pole-v2/f2.png",
+        "animations/mu-mu06-sect-banner-pole-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "0,2": 3.5,
+        "1,2": 3.5
+      }
+    },
+    "mu-mu06-sect-banner-pole-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mu-mu06-sect-banner-pole-v3/f1.png",
+        "animations/mu-mu06-sect-banner-pole-v3/f2.png",
+        "animations/mu-mu06-sect-banner-pole-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "0,2": 2.4,
+        "1,2": 2.4,
+        "0,3": 2.4
+      }
+    },
+    "mu-mu06-teahouse-plum-planter-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mu-mu06-teahouse-plum-planter-v2/f1.png",
+        "animations/mu-mu06-teahouse-plum-planter-v2/f2.png",
+        "animations/mu-mu06-teahouse-plum-planter-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7
+      }
+    },
+    "mu-mu06-teahouse-plum-planter-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/mu-mu06-teahouse-plum-planter-v3/f1.png",
+        "animations/mu-mu06-teahouse-plum-planter-v3/f2.png",
+        "animations/mu-mu06-teahouse-plum-planter-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9
+      }
+    }
+  }
+}

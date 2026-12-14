@@ -685,14 +685,17 @@ const STREET_LIFE_TOKENS = [
 ] as const;
 const NATURE_KIT_TOKENS = [
   "tree", "pine", "oak", "birch", "palm", "bamboo", "willow", "zelkova", "maple", "sakura",
+  "grove", "copse", "thicket", "windbreak", "elder", "banyan", "kapok", "acacia", "fir",
+  "beech", "rowan", "juniper", "joshua", "deadwood", "snag", "sapling", "sprout", "bramble",
+  "fungi", "mushroom", "shroom",
   "bush", "shrub", "flower", "reed", "grass", "moss", "fern", "rock", "boulder", "stone",
   "stump", "log", "cactus", "drift", "snowdrift", "cliff", "crag", "crop", "hay", "vine",
   "planter", "ginkgo", "cybertree", "weed",
-  "나무", "소나무", "덤불", "바위", "꽃", "갈대",
+  "나무", "소나무", "덤불", "바위", "꽃", "갈대", "군상", "거목", "수림", "버섯", "양치", "고사리",
 ] as const;
 
-const TALL_TREE_RE = /(?:tree|zelkova|ginkgo|pine|oak|apple|peach|cherry|pear|citrus|persimmon|bamboo|palm|cedar|willow|cypress|maple|birch|sakura|나무|가로수|느티|소나무|은행|벚꽃|대나무|오크)/i;
-const FOLIAGE_OVERLAP_RE = /(?:tree|bush|hedge|azalea|shrub|zelkova|ginkgo|pine|oak|apple|peach|cherry|pear|citrus|persimmon|bamboo|palm|cedar|willow|cypress|maple|birch|sakura|flower|plant|grass|weed|fern|moss|reed|나무|가로수|덤불|관목|꽃|수풀|갈대|잡초|화단)/i;
+const TALL_TREE_RE = /(?:tree|grove|copse|thicket|windbreak|elder|canopy|banyan|kapok|acacia|fir|beech|rowan|juniper|joshua|pagoda|deadwood|snag|zelkova|ginkgo|pine|oak|apple|peach|cherry|pear|citrus|persimmon|bamboo|palm|cedar|willow|cypress|maple|birch|sakura|나무|가로수|느티|소나무|은행|벚꽃|대나무|오크|군상|거목|수림|밀림|고사목|당산)/i;
+const FOLIAGE_OVERLAP_RE = /(?:tree|grove|copse|thicket|windbreak|elder|banyan|kapok|acacia|fir|beech|rowan|juniper|joshua|pagoda|deadwood|snag|sapling|sprout|bramble|fungi|mushroom|shroom|bush|hedge|azalea|shrub|zelkova|ginkgo|pine|oak|apple|peach|cherry|pear|citrus|persimmon|bamboo|palm|cedar|willow|cypress|maple|birch|sakura|flower|plant|grass|weed|fern|moss|reed|나무|가로수|덤불|관목|꽃|수풀|갈대|잡초|화단|군상|거목|수림|버섯|양치|고사리|유목|새싹)/i;
 const WALL_MOUNT_RE = /(?:out-ivy|ivy-wall|ivy-corner|vine-wall|sconce|wall-lamp|wall_lamp|lantern-wall|torch-wall|wall-torch|royal-wall-torch|dungeon-wall-torch|cav_torch|cav_moss|banner-hang|banner-aurora|furn-banner|crack-patch|벽\s*횃불|벽걸이\s*횃불|벽등|담쟁이|현수막)/i;
 const INDOOR_KIT_RE = /(?:^mc-in-|^mc-c-|-in-|실내|interior|bedroom|bathroom|kitchen|classroom|office-desk)/i;
 const TREE_KIT_RE = /(?:tree|bush|hedge|azalea|shrub|zelkova|ginkgo|pine|sakura|cherry|willow|flower|plant|나무|가로수|덤불|관목|꽃|수풀)/i;
@@ -789,7 +792,9 @@ function isFoliageOverlapKit(kit: StructureKitDef): boolean {
 }
 
 function isGroundDecalKit(ts: TilesetDef, kit: StructureKitDef): boolean {
-  if (kit.height !== 1 || kit.width > 2 || isBuildingKit(kit)) return false;
+  if (isBuildingKit(kit)) return false;
+  const explicitDecal = kit.width <= 3 && kit.height <= 3 && /데칼|decal/i.test(kit.ai?.placementRules ?? "");
+  if (!explicitDecal && (kit.height !== 1 || kit.width > 2)) return false;
   if (/(?:fence|wall|gate|bridge|bench|sign|vehicle|car|truck|bus|pole|lamp|post|stall|crate|barrel|table|chair|울타리|담장|다리|벤치|표지|차량|기둥|가로등|상자|통)/i.test(`${kit.id} ${kit.name ?? ""}`)) {
     return false;
   }
@@ -1020,7 +1025,7 @@ function stampKitDirect(
   lookKey?: string,
 ): void {
   const effectiveKit = ts
-    ? lookKit(ts, kit, lookKey ?? (ts.look ? (map.name || map.id) : undefined), `${x},${y}`)
+    ? lookKit(ts, kit, lookKey ?? (map.name || map.id || "beodeul"), `${x},${y}`)
     : kit;
   const W = map.width;
   const H = map.height;
@@ -3161,7 +3166,7 @@ function stampScatter(
       const patchField = smoothNoise2D(x, y, 7.5, seed + 41);
       const jitter = (((cellHash(x + seed * 17, y + seed * 53) & 0xff) / 255) - 0.5) * 0.28;
       const specIdx = Math.max(0, Math.min(resolvedKits.length - 1, Math.floor((patchField + jitter) * resolvedKits.length)));
-      const kit = resolvedKits[specIdx]!;
+      const kit = lookKit(ts, resolvedKits[specIdx]!, map.name || map.id || tilesetId, `${x},${y}`);
       if (x + kit.width > W || y + kit.height > H) continue;
       if (stoneWallBands.some((wb) => hitsStoneWallBand(wb, x, y, kit.width, kit.height))) continue;
       const anchorX = x + Math.floor(kit.width / 2);
@@ -3601,9 +3606,89 @@ function stampBeodeulCanvasForests(
     }
     if (!mask.size) continue;
 
+    // Stand-affinity weight & seasonal purity filter for the 300-sprite Beodeul Great Forest Master Ecosystem (bd-eco-*)
+    const effType: BeodeulForestType = f.forestType ?? defaultForestType;
+    const isBlossomStand = standId === "almondvale" || standId === "applewood" || standId === "citrus" || standId === "sunnyslope";
+    const isAutumnStand = standId === "maplewood" || standId === "beechwood" || standId === "chestnutwood";
+    const isBirchStand = standId === "birchwood" || standId === "poplars";
+    const isConiferStand = standId === "pinewood" || standId === "cypresshill" || standId === "hillwood" || standId === "firwood" || standId === "highwood" || effType === "conifer";
+    const isWatersideStand = standId === "willowbank" || standId === "riverwood";
+    const isRomanOliveStand = standId === "olivegrove" || standId === "garrigue";
+
+    const isDryIncompatWater = (id: string) =>
+      /(?:bridge|brook-riffle|brook-bend|marsh-lotus|cattail-shoal|sunken-log|lilypads|step-stones|mossy-ford|cliff-cascade)/i.test(id);
+    const isEcoDecal = (k: StructureKitDef) =>
+      (k.ai?.tags ?? []).includes("decal") ||
+      /(?:-mat$|fairy-ring|leaf-drift|moss-cushion|bellflower|wood-sorrel|wild-garlic|lily-valley|spider-lily|dandelion-clover|ivy-ground-runner|sunlit-buttercup|lavender-sage|mosaic-remnant|paved-flagstones|petal-puddle|autumn-puddle|mossy-plank-walk|campfire-cold|boar-mud-wallow|branch-litter|slate-step|pebble-bed|pebble-sm|sprout-oak-sm|chanterelle|puffball-patch)/i.test(k.id);
+    const isRareFocalOnce = (id: string) =>
+      /(?:-elder-|-arch-|-ruin-|-craft-|campfire|mud-wallow|mosaic|flagstones|plank-walk|fairy-ring|grotto|cascade-basin|spring-pool|ladle-spring)/i.test(id);
+
+    const ecoStandWeight = (id: string): number => {
+      if (isDryIncompatWater(id)) return 0;
+      const isLoudPinkBlossom = /(?:sakura|cherry|wisteria|petal-mat|petal-puddle|azalea-pink|azalea-hedge)/i.test(id);
+      const isLoudAutumn = /(?:maple|ginkgo|autumn|crimson|russet|sumac|birch-gold)/i.test(id);
+      const isConifer = /(?:pine|redpine|conifer|fir|cedar|cypress|yew)/i.test(id);
+      // Enforce seasonal & biome purity: pink sakura/wisteria stay in blossom stands; golden ginkgo/crimson maple stay in autumn stands
+      if (isLoudPinkBlossom && !isBlossomStand) return 0;
+      if (isLoudAutumn && !isAutumnStand) return 0;
+      if (isConiferStand && /(?:camellia|forsythia|hydrangea|apple|persimmon|olive)/i.test(id)) return 0;
+
+      if (isBirchStand) {
+        if (/(?:birch|columnar|morel|inkcap|lily-valley|fern)/i.test(id)) return 5;
+      } else if (isAutumnStand) {
+        if (isLoudAutumn || /(?:persimmon|chestnut|acorn|chanterelle|caesar)/i.test(id)) return 5;
+      } else if (isBlossomStand) {
+        if (isLoudPinkBlossom || /(?:bloom|magnolia|acacia|apple|fruit|camellia|forsythia|hydrangea|apiary|beehive|buttercup)/i.test(id)) return 5;
+      } else if (isConiferStand) {
+        if (isConifer || /(?:anthill|cone|ridge|bolete|slate|boulder)/i.test(id)) return 5;
+      } else if (isWatersideStand) {
+        if (/(?:willow|alder|spring|cascade-basin|seep|basin|grotto|frog|otter|beaver|reed|iris|fern)/i.test(id)) return 5;
+      } else if (isRomanOliveStand) {
+        if (/(?:olive|cypress|roman|column|pillar|capital|aqueduct|mosaic|flagstones|sundial|milestone|architrave|lavender|thistle)/i.test(id)) return 5;
+      } else {
+        if (/(?:oak|patriarch|burl|hollow|roman|shrine|menhir|stone-circle|craft|glow|fairy-ring|stag|fox|sword-in-stone)/i.test(id)) return 4;
+      }
+      return 2;
+    };
+
+    const buildWeightedEcoPool = (pred: (k: StructureKitDef) => boolean): StructureKitDef[] => {
+      const out: StructureKitDef[] = [];
+      for (const k of kits.values()) {
+        // Variant siblings (`ai.variantOf`, `variantScope: "site"`) are automatically rotated per-(x,y) site by `lookKit` inside `stampKitDirect`!
+        if (!k.id.startsWith("bd-eco-") || k.ai?.variantOf || !pred(k)) continue;
+        const w = ecoStandWeight(k.id);
+        for (let i = 0; i < w; i++) out.push(k);
+      }
+      return out;
+    };
+
+    const usedRareIds = new Set<string>();
+    const pickDistinct = (pool: readonly StructureKitDef[], hv: number, recent: string[], windowSize = 8): StructureKitDef | undefined => {
+      const n = pool.length;
+      if (!n) return undefined;
+      const start = (hv >>> 4) % n;
+      for (let step = 0; step < Math.min(n, 24); step++) {
+        const cand = pool[(start + step * 7) % n]!;
+        if (usedRareIds.has(cand.id)) continue;
+        if (!recent.includes(cand.id)) {
+          recent.push(cand.id);
+          if (recent.length > windowSize) recent.shift();
+          return cand;
+        }
+      }
+      for (let step = 0; step < n; step++) {
+        const cand = pool[(start + step) % n]!;
+        if (!usedRareIds.has(cand.id)) return cand;
+      }
+      return undefined;
+    };
+
     let plantedCore = new Set<number>();
+    const prePlannedFocal: { cand: StructureKitDef; tx: number; ty: number }[] = [];
+    const gladeTaken = new Uint8Array(W * H);
+
     if (f.mode === "woodland") {
-      const fType = f.forestType ?? defaultForestType;
+      const fType = effType;
       const isCustomSurface = Boolean(activeLook?.surface && activeLook.surface !== "grass");
       const canHoldCell = (x: number, y: number) => {
         const c = y * W + x;
@@ -3611,6 +3696,98 @@ function stampBeodeulCanvasForests(
       };
       const def = beodeulForestComposer(draft, lookTs, fType);
       const plan = planBeodeulForest(map, def, fType, (x, y) => mask.has(y * W + x), canHoldCell, fSeed);
+
+      // Carve focal pockets inside the woodland BEFORE composeTreesPlaced so monumental elders, multi-tree groves,
+      // walkable living arches, stand-signature species trees, and sanctuary ruins/craft nooks sit inside the forest heart!
+      const carvedBaseCells = new Set<number>();
+      if (canopyStyle === "leaf" && mask.size >= 24) {
+        const monumentPool = buildWeightedEcoPool(
+          (k) => !isEcoDecal(k) && /(?:-elder-|-grove-|-arch-)/i.test(k.id) && k.width <= 8 && k.height <= 6,
+        );
+        const speciesTreePool = buildWeightedEcoPool(
+          (k) => !isEcoDecal(k) && /-tree-/i.test(k.id) && k.height >= 3 && k.width <= 4 && k.height <= 5,
+        );
+        const sanctuaryNookPool = buildWeightedEcoPool(
+          (k) => !isEcoDecal(k) && /(?:-ruin-|-craft-|-water-)/i.test(k.id) && k.width >= 2 && k.width <= 4 && k.height <= 4,
+        );
+
+        const maskArr = [...mask];
+        const recentPre: string[] = [];
+        const tryReservePocket = (pool: readonly StructureKitDef[], maxCount: number, padX: number, padY: number, salt: number) => {
+          if (!pool.length || !maskArr.length) return;
+          let placed = 0;
+          const stride = Math.max(1, Math.floor(maskArr.length / Math.max(8, maxCount * 9)));
+          const offset = (spatialHash(fSeed + salt, maskArr.length) >>> 2) % maskArr.length;
+          for (let i = 0; i < maskArr.length && placed < maxCount; i += stride) {
+            const c = maskArr[(offset + i) % maskArr.length]!;
+            const x = c % W, y = Math.floor(c / W);
+            if (x < 3 || y < 5 || x >= W - 5 || y >= H - 3) continue;
+            const hv = spatialHash(x * 43 + fSeed + salt, y * 37 + fSeed + salt * 3);
+            const cand = pickDistinct(pool, hv, recentPre, 10);
+            if (!cand) continue;
+            const tx = x;
+            const ty = y - cand.height + 1;
+            if (tx < 2 || ty < 1 || tx + cand.width >= W - 2 || ty + cand.height >= H - 2) continue;
+            let ok = true;
+            const baseStart = Math.max(0, cand.height - 3);
+            for (let dy = 0; dy < cand.height && ok; dy++) {
+              for (let dx = 0; dx < cand.width; dx++) {
+                const ci = (ty + dy) * W + (tx + dx);
+                if (protectedCells.has(ci) || priorForestTreeCells.has(ci) || isWaterTile(ts, map.lowerTiles[ci] ?? -1)) {
+                  ok = false;
+                  break;
+                }
+                if (dy >= baseStart && (!mask.has(ci) || gladeTaken[ci])) {
+                  ok = false;
+                  break;
+                }
+              }
+            }
+            if (!ok) continue;
+            prePlannedFocal.push({ cand, tx, ty });
+            if (isRareFocalOnce(cand.id)) usedRareIds.add(cand.id);
+            // Reserve full sprite box (+1px skirt) in gladeTaken so other focal props don't overlap its upper crown,
+            // while carving ONLY the tight trunk/foot footprint (+padX/padY) from surrounding forest matrix trees!
+            for (let dy = -1; dy <= cand.height; dy++) {
+              for (let dx = -1; dx <= cand.width; dx++) {
+                const gx = tx + dx, gy = ty + dy;
+                if (gx >= 0 && gy >= 0 && gx < W && gy < H) gladeTaken[gy * W + gx] = 1;
+              }
+            }
+            const carveTop = Math.max(0, cand.height - 2 - padY);
+            for (let dy = carveTop; dy < cand.height + padY; dy++) {
+              for (let dx = -padX; dx < cand.width + padX; dx++) {
+                const gx = tx + dx, gy = ty + dy;
+                if (gx >= 0 && gy >= 0 && gx < W && gy < H) carvedBaseCells.add(gy * W + gx);
+              }
+            }
+            placed += 1;
+          }
+        };
+
+        const monumentBudget = Math.min(3, Math.max(1, Math.floor(mask.size / 160)));
+        const nookBudget = Math.min(3, Math.max(1, Math.floor(mask.size / 150)));
+        const treeBudget = Math.min(6, Math.max(2, Math.floor(mask.size / 70)));
+        tryReservePocket(monumentPool, monumentBudget, 0, 0, 101);
+        tryReservePocket(sanctuaryNookPool, nookBudget, 1, 1, 211);
+        tryReservePocket(speciesTreePool, treeBudget, 0, 0, 307);
+      }
+
+      const filteredPlacements = carvedBaseCells.size
+        ? plan.placements.filter((p) => {
+            for (let dy = Math.max(0, p.sprite.h - 2); dy < p.sprite.h; dy++) {
+              for (let dx = 0; dx < p.sprite.w; dx++) {
+                if ((p.sprite.tiles[dy * p.sprite.w + dx] ?? -1) < 0) continue;
+                const nx = p.x0 + dx, ny = p.y0 + dy;
+                if (nx >= 0 && ny >= 0 && nx < W && ny < H && carvedBaseCells.has(ny * W + nx)) {
+                  return false;
+                }
+              }
+            }
+            return true;
+          })
+        : plan.placements;
+
       // Restrict writes strictly to this entry's mask, planned tree overhang, and 1-cell apron so a second
       // woodland entry with the same forestType never clears tree tiles owned by an earlier forest entry.
       const entryWriteCells = new Set<number>(mask);
@@ -3623,7 +3800,7 @@ function stampBeodeulCanvasForests(
           }
         }
       }
-      for (const p of plan.placements) {
+      for (const p of filteredPlacements) {
         for (let dy = 0; dy < p.sprite.h; dy++) {
           for (let dx = 0; dx < p.sprite.w; dx++) {
             if ((p.sprite.tiles[dy * p.sprite.w + dx] ?? -1) < 0) continue;
@@ -3639,11 +3816,22 @@ function stampBeodeulCanvasForests(
         const c = y * W + x;
         return entryWriteCells.has(c) && !protectedCells.has(c) && !priorForestTreeCells.has(c);
       };
-      composeTreesPlaced(map, def, plan.placements, plan.shade, (x, y) => mask.has(y * W + x), canHoldCell, entryWrite);
+      composeTreesPlaced(map, def, filteredPlacements, plan.shade, (x, y) => mask.has(y * W + x), canHoldCell, entryWrite);
       if (!isCustomSurface) {
-        // Default grass surface gets dark-grass autotile floor; custom biome surfaces skip raw green 11628
-        // so layBeodeulGroundCover dresses the woodland floor seamlessly with stand.floor.
         paintBeodeulDarkGrass(draft, map, lookTs, "plain", plan.dark, entryWrite);
+      }
+      for (const p of prePlannedFocal) {
+        stampKitDirect(map, p.cand, p.tx, p.ty, true, lookTs, lookKey);
+        for (let dy = 0; dy < p.cand.height; dy++) {
+          for (let dx = 0; dx < p.cand.width; dx++) {
+            if (kitHasCell(p.cand, dx, dy)) {
+              const ci = (p.ty + dy) * W + (p.tx + dx);
+              priorForestTreeCells.add(ci);
+              allCoreForest.add(ci);
+            }
+          }
+        }
+        added += 1;
       }
       for (const c of entryWriteCells) {
         if (layerTileAt(map, 2, c) >= 0 || layerTileAt(map, 3, c) >= 0 || layerTileAt(map, 4, c) >= 0) {
@@ -3651,7 +3839,14 @@ function stampBeodeulCanvasForests(
         }
       }
       plantedCore = new Set<number>(plan.dark);
-      added += plan.placements.length;
+      for (const p of prePlannedFocal) {
+        for (let dy = Math.max(0, p.cand.height - 2); dy < p.cand.height; dy++) {
+          for (let dx = 0; dx < p.cand.width; dx++) {
+            plantedCore.add((p.ty + dy) * W + (p.tx + dx));
+          }
+        }
+      }
+      added += filteredPlacements.length;
       if (!plantedCore.size) plantedCore = mask;
     } else {
       shapeBeodeulCanopyMask(W, H, mask, {
@@ -3672,20 +3867,148 @@ function stampBeodeulCanvasForests(
 
     for (const c of plantedCore) allCoreForest.add(c);
 
-    // Ecotone feathered outer skirt: medium/small stand trees (dist 1..2) -> low shrubs/undergrowth (dist 1..3)
+    // Interior woodland undergrowth & walkable glade decals in remaining natural pockets
+    if (f.mode === "woodland" && canopyStyle === "leaf" && mask.size >= 16) {
+      const gladeSolidPool = buildWeightedEcoPool(
+        (k) =>
+          !isEcoDecal(k) &&
+          k.width <= 3 &&
+          k.height <= 3 &&
+          /(?:-ruin-|-craft-|-water-|-fungi-|-flora-|-fern-|-bush-|-bramble-|-stump-|-log-|-rock-|-fauna-)/i.test(k.id),
+      );
+      if (gladeSolidPool.length > 0) {
+        const recentGlade: string[] = [];
+        for (const c of mask) {
+          const x = c % W, y = Math.floor(c / W);
+          if (x < 2 || y < 2 || x >= W - 2 || y >= H - 2) continue;
+          const hv = spatialHash(x * 29 + fSeed + 17, y * 31 + fSeed + 41);
+          if ((hv % 100) >= 24) continue;
+          const cand = pickDistinct(gladeSolidPool, hv, recentGlade, 10);
+          if (!cand) continue;
+          const tx = x;
+          const ty = y - cand.height + 1;
+          if (tx < 1 || ty < 1 || tx + cand.width >= W - 1 || ty + cand.height >= H - 1) continue;
+          let clear = true;
+          for (let dy = -1; dy <= cand.height && clear; dy++) {
+            for (let dx = -1; dx <= cand.width; dx++) {
+              const ci = (ty + dy) * W + (tx + dx);
+              const inside = dx >= 0 && dx < cand.width && dy >= 0 && dy < cand.height;
+              if (inside && (!mask.has(ci) || protectedCells.has(ci) || gladeTaken[ci])) {
+                clear = false;
+                break;
+              }
+              if (layerTileAt(map, 3, ci) >= 0 || layerTileAt(map, 4, ci) >= 0) {
+                clear = false;
+                break;
+              }
+            }
+          }
+          if (!clear) continue;
+          stampKitDirect(map, cand, tx, ty, true, lookTs, lookKey);
+          if (isRareFocalOnce(cand.id)) usedRareIds.add(cand.id);
+          for (let dy = 0; dy < cand.height; dy++) {
+            for (let dx = 0; dx < cand.width; dx++) {
+              const ci = (ty + dy) * W + (tx + dx);
+              gladeTaken[ci] = 1;
+              if (kitHasCell(cand, dx, dy)) priorForestTreeCells.add(ci);
+            }
+          }
+          added += 1;
+        }
+      }
+
+      // Walkable Glade Floor Decals (100% passable under-foot mats, wildflowers, fairy rings, Roman flagstones, puddles)
+      const gladeDecalPool = buildWeightedEcoPool((k) => isEcoDecal(k) && k.width <= 3 && k.height <= 3);
+      if (gladeDecalPool.length > 0) {
+        const recentDecal: string[] = [];
+        for (const c of mask) {
+          const x = c % W, y = Math.floor(c / W);
+          if (x < 1 || y < 1 || x >= W - 2 || y >= H - 2) continue;
+          const hv = spatialHash(x * 53 + fSeed + 31, y * 47 + fSeed + 67);
+          if ((hv % 100) >= 24) continue;
+          const cand = pickDistinct(gladeDecalPool, hv, recentDecal, 8);
+          if (!cand || x + cand.width >= W - 1 || y + cand.height >= H - 1) continue;
+          let fitsDecal = true;
+          for (let dy = 0; dy < cand.height && fitsDecal; dy++) {
+            for (let dx = 0; dx < cand.width; dx++) {
+              const ci = (y + dy) * W + (x + dx);
+              if (!mask.has(ci) || protectedCells.has(ci) || gladeTaken[ci] || isWaterTile(ts, map.lowerTiles[ci] ?? -1) || layerTileAt(map, 3, ci) >= 0 || layerTileAt(map, 4, ci) >= 0) {
+                fitsDecal = false;
+                break;
+              }
+            }
+          }
+          if (!fitsDecal) continue;
+          stampKitDirect(map, cand, x, y, false, lookTs, lookKey);
+          if (isRareFocalOnce(cand.id)) usedRareIds.add(cand.id);
+          for (let dy = -1; dy <= cand.height; dy++) {
+            for (let dx = -1; dx <= cand.width; dx++) {
+              const gx = x + dx, gy = y + dy;
+              if (gx >= 0 && gy >= 0 && gx < W && gy < H) gladeTaken[gy * W + gx] = 1;
+            }
+          }
+          for (let dy = 0; dy < cand.height; dy++) {
+            for (let dx = 0; dx < cand.width; dx++) {
+              if (kitHasCell(cand, dx, dy)) priorForestTreeCells.add((y + dy) * W + (x + dx));
+            }
+          }
+          added += 1;
+        }
+      }
+    }
+
+    // Ecotone feathered outer skirt: medium/small stand trees & rocks/logs (dist 1..2) -> flowering shrubs/ferns/fungi (dist 1..3) -> subtle natural meadow decals
     if (f.skirt !== false && plantedCore.size > 0) {
-      const edgeMedium = ensemble.mainTrees.filter((k) => k.width <= 3 && k.height <= 4 && k.height >= 2);
+      const useEcoKits = canopyStyle === "leaf";
+      const ecoMedium = useEcoKits
+        ? buildWeightedEcoPool(
+            (k) =>
+              !isEcoDecal(k) &&
+              k.width <= 4 &&
+              k.height >= 2 &&
+              k.height <= 4 &&
+              /(?:-tree-|-rock-|-log-|-ruin-waystone|-ruin-trail-cairn|-ruin-moss-lantern|-craft-trail-lantern|-craft-birdhouse|-fauna-)/i.test(k.id),
+          )
+        : [];
+      const ecoLow = useEcoKits
+        ? buildWeightedEcoPool(
+            (k) =>
+              !isEcoDecal(k) &&
+              k.width <= 3 &&
+              k.height <= 2 &&
+              /(?:-fern-|-bush-|-bramble-|-flora-|-fungi-|-stump-|-sprout-|-sapling)/i.test(k.id),
+          )
+        : [];
+      const ecoSkirtDecals = useEcoKits
+        ? buildWeightedEcoPool(
+            (k) =>
+              isEcoDecal(k) &&
+              k.width <= 2 &&
+              k.height <= 2 &&
+              !/(?:campfire|mud-wallow|mosaic|flagstones|plank-walk)/i.test(k.id),
+          )
+        : [];
+      const edgeMedium = [
+        ...ensemble.mainTrees.filter((k) => k.width <= 3 && k.height <= 4 && k.height >= 2),
+        ...ecoMedium,
+      ];
       const edgeLow = [
         ...ensemble.plazaBedTrees.filter((k) => k.width <= 2 && k.height <= 2),
         kits.get("bd-mpart-bush-c"),
         kits.get("bd-mpart-bush-e"),
+        ...ecoLow,
       ].filter((k): k is StructureKitDef => Boolean(k));
+
+      const isSkirtGround = (ci: number) => {
+        const lo = map.lowerTiles[ci] ?? -1;
+        return lo === BEODEUL_GRASS_TILE || (!isWaterTile(ts, lo) && !isRoadOrYardTile(ts, lo));
+      };
 
       const skirtRing: { x: number; y: number; dist: number }[] = [];
       for (let y = 1; y < H - 1; y++) {
         for (let x = 1; x < W - 1; x++) {
           const c = y * W + x;
-          if (allCoreForest.has(c) || !cellOk(c) || map.lowerTiles[c] !== BEODEUL_GRASS_TILE) continue;
+          if (allCoreForest.has(c) || !cellOk(c) || !isSkirtGround(c)) continue;
           let minD = 99;
           for (let dy = -3; dy <= 3; dy++) {
             for (let dx = -3; dx <= 3; dx++) {
@@ -3702,24 +4025,31 @@ function stampBeodeulCanvasForests(
       }
 
       const skirtTaken = new Uint8Array(W * H);
+      const recentSkirt: string[] = [];
       for (const cell of skirtRing) {
         const hv = spatialHash(cell.x * 19 + fSeed, cell.y * 23 + fSeed);
-        const wantMed = cell.dist <= 2 && edgeMedium.length > 0 && (hv % 100) < (cell.dist === 1 ? 30 : 16);
-        const wantLow = !wantMed && edgeLow.length > 0 && (hv % 100) < (cell.dist <= 2 ? 34 : 18);
-        const pool = wantMed ? edgeMedium : wantLow ? edgeLow : [];
+        const roll = hv % 100;
+        const medCap = cell.dist === 1 ? 26 : cell.dist === 2 ? 12 : 0;
+        const lowCap = medCap + (cell.dist === 1 ? 22 : cell.dist === 2 ? 18 : 9);
+        const decalCap = lowCap + (cell.dist <= 2 ? 10 : 4);
+        const wantMed = medCap > 0 && edgeMedium.length > 0 && roll < medCap;
+        const wantLow = !wantMed && edgeLow.length > 0 && roll < lowCap;
+        const wantDecal = !wantMed && !wantLow && ecoSkirtDecals.length > 0 && roll < decalCap;
+        const pool = wantMed ? edgeMedium : wantLow ? edgeLow : wantDecal ? ecoSkirtDecals : [];
         if (!pool.length) continue;
-        const cand = pool[(hv >>> 5) % pool.length]!;
+        const cand = pickDistinct(pool, hv, recentSkirt, 8);
+        if (!cand) continue;
         const tx = cell.x;
-        const ty = cell.y - cand.height + 1;
+        const ty = wantDecal ? cell.y : cell.y - cand.height + 1;
         if (tx < 0 || ty < 0 || tx + cand.width > W || ty + cand.height > H) continue;
         let fits = true;
         for (let dy = 0; dy < cand.height && fits; dy++) {
           for (let dx = 0; dx < cand.width; dx++) {
             const ci = (ty + dy) * W + (tx + dx);
-            const isBaseRow = dy === cand.height - 1;
+            const isBaseRow = wantDecal || dy === cand.height - 1;
             if (skirtTaken[ci] || protectedCells.has(ci)) { fits = false; break; }
             if (isBaseRow) {
-              if (allCoreForest.has(ci) || map.lowerTiles[ci] !== BEODEUL_GRASS_TILE || layerTileAt(map, 3, ci) >= 0) {
+              if (allCoreForest.has(ci) || !isSkirtGround(ci) || layerTileAt(map, 3, ci) >= 0 || layerTileAt(map, 4, ci) >= 0) {
                 fits = false;
                 break;
               }
@@ -3730,12 +4060,17 @@ function stampBeodeulCanvasForests(
           }
         }
         if (!fits) continue;
-        stampKitDirect(map, cand, tx, ty, true, lookTs, lookKey);
+        stampKitDirect(map, cand, tx, ty, !wantDecal, lookTs, lookKey);
+        if (isRareFocalOnce(cand.id)) usedRareIds.add(cand.id);
+        for (let dy = 0; dy <= cand.height; dy++) {
+          for (let dx = -1; dx <= cand.width; dx++) {
+            const gx = tx + dx, gy = ty + dy;
+            if (gx >= 0 && gy >= 0 && gx < W && gy < H) skirtTaken[gy * W + gx] = 1;
+          }
+        }
         for (let dy = 0; dy < cand.height; dy++) {
           for (let dx = 0; dx < cand.width; dx++) {
-            const ci = (ty + dy) * W + (tx + dx);
-            skirtTaken[ci] = 1;
-            if (kitHasCell(cand, dx, dy)) priorForestTreeCells.add(ci);
+            if (kitHasCell(cand, dx, dy)) priorForestTreeCells.add((ty + dy) * W + (tx + dx));
           }
         }
         added += 1;
@@ -5420,36 +5755,235 @@ export function layVillageCanvasInDraft(
     if (tilesetId === "beodeul_city") {
       stampedProps += stampBeodeulCanvasForests(draft, map, ts, kits, layout.forests, forestProtected, options.lookKey, options.lookTaken);
     } else {
-      // Other outdoor chipsets: convert each forest region (rects, ellipses, and paths with organic shaping) into overlapping multi-tree scatter
-      const fallbackTreeIds = [...kits.values()]
-        .filter((k) => !isBuildingKit(k) && /\b(tree|pine|oak|birch|maple|bamboo|willow|palm|forest|bush|shrub)\b/i.test(`${k.id} ${k.name}`))
-        .slice(0, 10)
+      // Other outdoor chipsets: 3-tier stratified living forest ecosystem (Core Groves/Elders -> Multi-Species Canopy Trees -> Forest Floor & Feathered Ecotone Skirt)
+      const manMadePropRe = /(?:canoe|raft|boat|ship|anvil|forge|oven|stove|kiln|furnace|cage|jail|fence|gate|wall|crate|barrel|chest|box|table|chair|desk|bench|stool|bed|cot|board|notice|signboard|kiosk|vending|atm|console|server|monitor|screen|locker|rack|shelf|cabinet|tent|cart|wagon|barricade|banner|flag|well|pump|lamp|streetlight|pole|hydrant|mailbox|trash|dumpster|sawhorse|firewood|카누|뗏목|배|모루|화덕|가마|용광로|철창|감옥|울타리|담장|상자|통|테이블|탁자|의자|책상|벤치|침상|게시판|간판|자판기|단말기|서버|모니터|사물함|선반|거치대|천막|수레|바리케이드|깃발|우물|펌프|가로등|전봇대|쓰레기|장작|작업대)/i;
+      const outdoorPool = [...kits.values()].filter(
+        (k) => !k.ai?.variantOf && !isBuildingKit(k) && !isRetiredKit(k) && !isIndoorKit(k) && !isWallMountKit(k) && !/bridge/i.test(`${k.id} ${k.name ?? ""}`),
+      );
+      const dedicatedForestPool = outdoorPool.filter((k) =>
+        (k.ai?.tags ?? []).some((t) => /(?:forest_ecosystem|living_forest|mutant_overgrowth_forest|cursed_ritual_forest|forest-ecosystem|수림생태계|변이림|주술림|수림|죽림|설원림|과수원림|신사림)/i.test(t)),
+      );
+      const hasDedicatedForest = dedicatedForestPool.length >= 20;
+      const sourcePool = hasDedicatedForest ? dedicatedForestPool : outdoorPool.filter((k) => !manMadePropRe.test(`${k.id} ${k.name ?? ""}`));
+
+      const focalLandmarkRe = /(?:^|[-_\s])(elder|arch)(?:$|[-_\s])|(?:공동\s*거목|대거목|생목\s*아치|신목)/i;
+      const groveRe = /(?:^|[-_\s])(grove|copse|thicket|windbreak)(?:$|[-_\s])|(?:군상|수림대|밀림)/i;
+      const rareFloorFocalRe = /(?:^|[-_\s])(water|ruin|craft|campfire|bonfire|lantern|brazier|hokora|shrine|shishiodoshi|hotspring|brook|pond|trough|apiary|stele|pagoda|jizo|sword-mound)(?:$|[-_\s])|(?:모닥불|화톳불|석등|등롱|사당|약수|연못|온천|시냇물|물구유|벌통|비석|검총)/i;
+      const coniferRe = /(?:pine|fir|cedar|spruce|cypress|juniper|conifer|araucaria|metasequoia|yew|침엽|소나무|흑송|전나무|삼나무|향나무|편백|주목)/i;
+      const broadleafRe = /(?:oak|birch|maple|willow|palm|banyan|kapok|zelkova|pagoda|acacia|beech|cherry|persimmon|olive|durian|rowan|plum|peach|apple|orange|pear|sugi|momiji|zakura|mangrove|flamboyant|pandanus|plumeria|tamarisk|fig|pomegranate|treefern|cycad|magnolia|참나무|자작|단풍|버들|버드나무|야자|반얀|느티|회화|벚|은행|매화|복숭아|사과|석류|무화과|목련)/i;
+      const treeRe = /(?:^|[-_\s])(tree|pine|oak|birch|maple|bamboo|willow|palm|cedar|fir|acacia|banyan|kapok|zelkova|pagoda|snag|deadwood|joshua|cypress|juniper|persimmon|olive|beech|cherry|durian|rowan|spruce|larch|plum|peach|apple|orange|pear|sugi|momiji|zakura|akamatsu|hinoki)(?:$|[-_\s])|(?:나무|수목|거목|고사목|당산목|대나무|청죽|오죽|삼나무|단풍)/i;
+      const floorEcoRe = /(?:^|[-_\s])(fern|bramble|bush|shrub|fungi|mushroom|shroom|truffle|log|stump|nurse|uprooted|rock|boulder|ledge|outcrop|spring|shrine|cairn|waystone|jangseung|totem|cocoon|hive|nest|reeds|lilypad|lotus|herb|flora|sprout|sapling|fauna|water|ruin)(?:$|[-_\s])|(?:양치|고사리|가시덤불|관목|덤불|버섯|그루터기|바위|암석|암반|옹달샘|숲사당|성소|비석|돌탑|둥지|벌집|갈대|수초|수련|새싹|어린나무)/i;
+
+      const focalLandmarkKits = sourcePool.filter((k) => focalLandmarkRe.test(`${k.id} ${k.name ?? ""}`));
+      const focalLandmarkSet = new Set(focalLandmarkKits.map((k) => k.id));
+      const coreGroveIds = sourcePool
+        .filter((k) => !focalLandmarkSet.has(k.id) && (groveRe.test(`${k.id} ${k.name ?? ""}`) || (k.height >= 4 && k.width >= 5 && treeRe.test(`${k.id} ${k.name ?? ""}`))))
         .map((k) => k.id);
-      if (fallbackTreeIds.length) {
+      const coreGroveSet = new Set(coreGroveIds);
+      const allTreeKits = sourcePool.filter(
+        (k) => !focalLandmarkSet.has(k.id) && !coreGroveSet.has(k.id) && k.height >= 2 && treeRe.test(`${k.id} ${k.name ?? ""}`),
+      );
+      const treeIdSet = new Set(allTreeKits.map((k) => k.id));
+      const saplingIds = allTreeKits.filter((k) => k.width <= 3 && k.height <= 3).map((k) => k.id);
+      const allFloorKits = sourcePool.filter(
+        (k) => !focalLandmarkSet.has(k.id) && !coreGroveSet.has(k.id) && !treeIdSet.has(k.id) && k.width <= 4 && k.height <= 3 && (hasDedicatedForest || floorEcoRe.test(`${k.id} ${k.name ?? ""}`)),
+      );
+      const rareFloorFocalKits = allFloorKits.filter((k) => !isGroundDecalKit(ts, k) && rareFloorFocalRe.test(`${k.id} ${k.name ?? ""}`));
+      const rareFloorSet = new Set(rareFloorFocalKits.map((k) => k.id));
+      const ecoFloorIds = allFloorKits.filter((k) => !rareFloorSet.has(k.id)).map((k) => k.id);
+
+      if (focalLandmarkKits.length || coreGroveIds.length || allTreeKits.length || ecoFloorIds.length) {
+        const nonBeodeulProtected = new Set<number>(forestProtected);
+        for (let ci = 0; ci < W * H; ci++) {
+          const lo = map.lowerTiles[ci] ?? -1;
+          if (isWaterTile(ts, lo) || (!baseTileIds.has(lo) && isRoadOrYardTile(ts, lo))) {
+            nonBeodeulProtected.add(ci);
+          }
+        }
+        const naturalEarthAg = autotileGroupsForTileset(ts).find(
+          (ag) =>
+            ag.layer !== "upper" &&
+            !hasWaterToken(`${ag.id} ${ag.name ?? ""}`) &&
+            !/(?:farmland|plowed|furrow|crop|field|밭|경작|논)/i.test(`${ag.id} ${ag.name ?? ""}`) &&
+            /(?:grass-on-|moss-on-|잔디\s*오토타일|초원\s*오토타일)/i.test(`${ag.id} ${ag.name ?? ""}`),
+        );
+        const naturalSoilTg = (ts.tileGroups ?? []).find(
+          (tg) =>
+            tg.role === "terrain" &&
+            tg.tileIds.length > 0 &&
+            !hasWaterToken(`${tg.id} ${tg.name ?? ""}`) &&
+            !hasToken(`${tg.id} ${tg.name ?? ""}`, ROAD_TOKENS) &&
+            !/(?:실내|마루|리놀륨|대리석|판자|밭|경작|marble|linoleum|wood-floor|plank|farmland|plowed|ward-tile)/i.test(`${tg.id} ${tg.name ?? ""}`) &&
+            /(?:grass|lawn|meadow|steppe|moss|cavern|잔디|풀|초원|암반)/i.test(`${tg.id} ${tg.name ?? ""}`),
+        );
+        const isUrbanChipset = /(?:hunter_gate|occult_zombie|wasteland_ruins|cyberpunk_city|modern_city|modern_campus|jp_city|steampunk_city|sf_station)/i.test(tilesetId);
+
         const fbComposer = new CanvasLayerComposer(map, ts, true);
+        const usedFocalIds = new Set<string>();
         for (let fi = 0; fi < layout.forests.length; fi++) {
           const f = layout.forests[fi]!;
           const fSeed = f.seed ?? (901 + fi * 37);
           const { organic } = collectCanvasForestCells(W, H, f, fSeed);
           const maskCells = new Set<number>();
           for (const c of organic) {
-            if (!forestProtected.has(c)) maskCells.add(c);
+            if (!nonBeodeulProtected.has(c)) maskCells.add(c);
           }
           if (!maskCells.size) continue;
-          const res = stampScatter(
-            map,
-            ts,
-            fbComposer,
-            tilesetId,
-            kits,
-            { kitIds: fallbackTreeIds, region: "all", density: 0.72, clump: 0.85, overlap: true, seed: fSeed },
-            forestProtected,
-            stoneWallBands,
-            baseTileIds,
-            warnings,
-            maskCells,
-          );
-          stampedProps += res.stamped;
+
+          // Dress urban asphalt/concrete default backgrounds under forest masks with natural grass/cavern floor (only on urban chipsets)
+          if (isUrbanChipset) {
+            const urbanCellsToDress: { x: number; y: number; idx: number }[] = [];
+            for (const c of maskCells) {
+              const lo = map.lowerTiles[c] ?? -1;
+              if (baseTileIds.has(lo) && isRoadOrYardTile(ts, lo) && !isBaseGrassTile(ts, lo)) {
+                urbanCellsToDress.push({ x: c % W, y: Math.floor(c / W), idx: c });
+              }
+            }
+            if (urbanCellsToDress.length > 0) {
+              if (naturalEarthAg) {
+                const bodyTile = autotileBodyTile(naturalEarthAg);
+                if (bodyTile >= 0) {
+                  for (const pt of urbanCellsToDress) map.lowerTiles[pt.idx] = bodyTile;
+                  shapeAutotileGroupAround(map, naturalEarthAg, urbanCellsToDress);
+                }
+              } else if (naturalSoilTg) {
+                const tids = naturalSoilTg.tileIds;
+                const side = Math.round(Math.sqrt(tids.length));
+                const isSquare = side >= 2 && side * side === tids.length;
+                for (const pt of urbanCellsToDress) {
+                  map.lowerTiles[pt.idx] = isSquare
+                    ? tids[(pt.y % side) * side + (pt.x % side)]!
+                    : tids[(spatialHash(pt.x * 17 + fSeed, pt.y * 31 + fSeed) & 0x7fffffff) % tids.length]!;
+                }
+              }
+            }
+          }
+
+          // Filter canopy trees by forestType ("conifer" | "broadleaf" | "mixed") when matching kits exist
+          const typedTrees =
+            f.forestType === "conifer"
+              ? allTreeKits.filter((k) => coniferRe.test(`${k.id} ${k.name ?? ""}`))
+              : f.forestType === "broadleaf"
+                ? allTreeKits.filter((k) => broadleafRe.test(`${k.id} ${k.name ?? ""}`))
+                : allTreeKits;
+          const canopyTreeIds = (typedTrees.length >= 2 ? typedTrees : allTreeKits).map((k) => k.id);
+
+          const deepCore = new Set<number>();
+          for (const c of maskCells) {
+            const cx = c % W, cy = Math.floor(c / W);
+            if (
+              cx > 1 && cy > 1 && cx < W - 2 && cy < H - 2 &&
+              maskCells.has(c - 1) && maskCells.has(c + 1) && maskCells.has(c - W) && maskCells.has(c + W)
+            ) {
+              deepCore.add(c);
+            }
+          }
+
+          // Tier 0: At most ONE unique focal sanctuary landmark (elder giant tree or walkable arch) near the heart of this forest
+          const availFocals = focalLandmarkKits.filter((k) => !usedFocalIds.has(k.id));
+          if (availFocals.length && deepCore.size >= 16) {
+            let sumX = 0, sumY = 0;
+            for (const c of deepCore) { sumX += c % W; sumY += Math.floor(c / W); }
+            const midX = Math.round(sumX / deepCore.size);
+            const midY = Math.round(sumY / deepCore.size);
+            const pick = availFocals[(spatialHash(midX + fSeed, midY * 13 + fSeed) & 0x7fffffff) % availFocals.length]!;
+            const fx = Math.max(1, Math.min(W - pick.width - 1, midX - Math.floor(pick.width / 2)));
+            const fy = Math.max(1, Math.min(H - pick.height - 1, midY - Math.floor(pick.height / 2)));
+            if (fbComposer.canStamp(pick, fx, fy, { allowOverlap: false })) {
+              fbComposer.stamp(pick, fx, fy);
+              usedFocalIds.add(pick.id);
+              stampedProps++;
+            }
+          }
+
+          // Tier 1: Sparse multi-tree groves anchored inside deep core cells (never dense enough to clone landmarks)
+          if (coreGroveIds.length && maskCells.size >= 24) {
+            const groveTarget = deepCore.size >= 12 ? deepCore : maskCells;
+            stampedProps += stampScatter(
+              map, ts, fbComposer, tilesetId, kits,
+              { kitIds: coreGroveIds, region: "all", density: 0.16, clump: 0.72, minSpacing: 8, overlap: true, grassOnly: false, seed: fSeed + 11 },
+              nonBeodeulProtected, stoneWallBands, baseTileIds, warnings, groveTarget,
+            ).stamped;
+          }
+
+          // Tier 1B: 1~2 unique focal glade features (spring/lantern/campfire/shrine/apiary, never repeated side-by-side)
+          const availRareFloor = rareFloorFocalKits.filter((k) => !usedFocalIds.has(k.id));
+          if (availRareFloor.length && deepCore.size >= 12) {
+            const coreList = [...deepCore];
+            const pickCount = Math.min(2, availRareFloor.length);
+            for (let ri = 0; ri < pickCount; ri++) {
+              const rk = availRareFloor[((spatialHash(fSeed + ri * 41, ri * 97) & 0x7fffffff) + ri * 3) % availRareFloor.length]!;
+              if (usedFocalIds.has(rk.id)) continue;
+              for (let att = 0; att < 18; att++) {
+                const cell = coreList[((spatialHash(fSeed + att * 19, ri * 53 + att) & 0x7fffffff)) % coreList.length]!;
+                const rx = cell % W, ry = Math.floor(cell / W);
+                if (rx + rk.width >= W - 1 || ry + rk.height >= H - 1) continue;
+                if (fbComposer.canStamp(rk, rx, ry, { allowOverlap: false })) {
+                  fbComposer.stamp(rk, rx, ry);
+                  usedFocalIds.add(rk.id);
+                  stampedProps++;
+                  break;
+                }
+              }
+            }
+          }
+
+          // Tier 2: Overlapping multi-species canopy trees across the forest mask (lookKit rotates [v1, v2, v3] per coordinate!)
+          if (canopyTreeIds.length) {
+            stampedProps += stampScatter(
+              map, ts, fbComposer, tilesetId, kits,
+              { kitIds: canopyTreeIds, region: "all", density: 0.76, clump: 0.84, overlap: true, grassOnly: false, seed: fSeed },
+              nonBeodeulProtected, stoneWallBands, baseTileIds, warnings, maskCells,
+            ).stamped;
+          }
+
+          // Tier 3A: Interior woodland glade natural undergrowth (bushes, ferns, boulders, logs, stumps, fungi, walkable decals)
+          if (ecoFloorIds.length) {
+            stampedProps += stampScatter(
+              map, ts, fbComposer, tilesetId, kits,
+              { kitIds: ecoFloorIds, region: "all", density: 0.22, clump: 0.65, overlap: true, grassOnly: false, seed: fSeed + 29 },
+              nonBeodeulProtected, stoneWallBands, baseTileIds, warnings, maskCells,
+            ).stamped;
+          }
+
+          // Tier 3B: Feathered outer ecotone skirt (dist 1..3 around maskCells: saplings + undergrowth/fungi/rocks/logs)
+          if (f.skirt !== false && (saplingIds.length || ecoFloorIds.length)) {
+            const innerSkirt = new Set<number>();
+            const outerSkirt = new Set<number>();
+            for (let y = 1; y < H - 1; y++) {
+              for (let x = 1; x < W - 1; x++) {
+                const c = y * W + x;
+                if (maskCells.has(c) || nonBeodeulProtected.has(c)) continue;
+                let minD = 99;
+                for (let dy = -3; dy <= 3; dy++) {
+                  for (let dx = -3; dx <= 3; dx++) {
+                    const nx = x + dx, ny = y + dy;
+                    if (nx >= 0 && ny >= 0 && nx < W && ny < H && maskCells.has(ny * W + nx)) {
+                      const d = Math.max(Math.abs(dx), Math.abs(dy));
+                      if (d < minD) minD = d;
+                    }
+                  }
+                }
+                if (minD >= 1 && minD <= 2) innerSkirt.add(c);
+                if (minD >= 1 && minD <= 3) outerSkirt.add(c);
+              }
+            }
+            const medSkirtIds = saplingIds.length ? saplingIds : canopyTreeIds;
+            if (innerSkirt.size && medSkirtIds.length) {
+              stampedProps += stampScatter(
+                map, ts, fbComposer, tilesetId, kits,
+                { kitIds: medSkirtIds, region: "all", density: 0.28, clump: 0.72, overlap: true, grassOnly: false, seed: fSeed + 53 },
+                nonBeodeulProtected, stoneWallBands, baseTileIds, warnings, innerSkirt,
+              ).stamped;
+            }
+            if (outerSkirt.size && ecoFloorIds.length) {
+              stampedProps += stampScatter(
+                map, ts, fbComposer, tilesetId, kits,
+                { kitIds: ecoFloorIds, region: "all", density: 0.16, clump: 0.68, overlap: true, grassOnly: false, seed: fSeed + 79 },
+                nonBeodeulProtected, stoneWallBands, baseTileIds, warnings, outerSkirt,
+              ).stamped;
+            }
+          }
         }
         fbComposer.flush();
       }

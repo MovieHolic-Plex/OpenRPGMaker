@@ -49,7 +49,7 @@ export function gameVariation(project: Project, projectKey: string | undefined, 
   // 몬스터 수집 게임은 정해진 길(몬스터 마을 빌더)이 있다 — 변주를 얹지 않는다.
   if (project.system?.genre === "monster-collect" || MONSTER_WORDS.test(text)) return {};
   const words = worldRequestWords(text);
-  const have = WORLDS.filter((w) => project.tilesets[w.tilesetId]);
+  const have = WORLDS.filter((w) => Object.prototype.hasOwnProperty.call(project.tilesets, w.tilesetId));
   const lived = Object.values(project.maps).some((m) => isLivedMap(m));
   const declared = options.v1 ? ({ decided: false } as const) : declaredWorldFor(project, task);
   const settled = declared.decided ? declared.world : options.v1 ? have.find((w) => w.named(words)) : pickWorld(project, projectKey, words, text);

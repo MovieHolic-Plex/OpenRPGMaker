@@ -2,34 +2,32 @@
   "world": "wasteland_ruins",
   "dry": false,
   "categories": [
-    "wl01_scrap_town_bunker",
-    "wl02_ruined_city_factory",
-    "wl03_desert_mutant_nomad",
-    "wl04_survival_gear_relics",
-    "wl05_convoy_oasis_radio_arena"
+    "wl06_mutant_overgrowth_forest"
   ],
   "gate": {
-    "bundle_open": 380,
+    "bundle_open": 177,
     "owner_waiver": {
-      "batch": "owner-v5-remaster-16worlds-2026-12-14",
+      "batch": "owner-wasteland-ruins-living-2026-12-14",
       "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
-      "count": 380
+      "count": 177
     }
   },
-  "kits_before": 590,
-  "kits_after": 590,
-  "kits_added": 380,
-  "tileGroups_added": 5,
-  "tiles_before": 8161,
-  "tiles_after": 8165,
-  "cells_baked": 2782,
+  "kits_before": 613,
+  "kits_after": 670,
+  "kits_added": 57,
+  "variants_added": 12,
+  "animation_strips_added": 334,
+  "tileGroups_added": 1,
+  "tiles_before": 8305,
+  "tiles_after": 9864,
+  "cells_baked": 1559,
   "sheet_size_before": [
     768,
-    2736
+    2784
   ],
   "sheet_size_after": [
     768,
-    2736
+    3296
   ],
   "prior_tiles_changed": 0
 }

@@ -170,9 +170,26 @@ export function shareUploadedAssets(source: Project, copy: Project): void {
  * 계약은 위 두 함수와 같다 — 스토어의 타일셋·업로드 자산 항목은 제자리에서 고치지 않는다.
  * 왜(2026-09-28 실측, 새 프로젝트 기본 자료 149MB): `structuredClone(project)` 한 번이 1.3s, 그중 타일셋·업로드 자산이 거의 전부다.
  */
+function unwrapLazyMutationTilesets(tilesets: Project["tilesets"]): Project["tilesets"] {
+  const state = lazyTilesetStates.get(tilesets);
+  if (!state) return copyTilesetDictionaryPreservingLazy(tilesets);
+  const flat: Project["tilesets"] = {};
+  for (const id of Object.keys(tilesets)) {
+    const desc = Object.getOwnPropertyDescriptor(tilesets, id);
+    if (desc?.get) {
+      const defaultBuild = pendingDefaultTilesetBuilder(state.originals, id);
+      if (defaultBuild) registerLazyDefaultTileset(flat, id, freshDefaultTilesetBuilder(defaultBuild) as LazyDefaultTilesetBuilder<TilesetDef>);
+      else flat[id] = state.originals[id]!;
+    } else if (desc) {
+      flat[id] = desc.value as TilesetDef;
+    }
+  }
+  return flat;
+}
+
 export function cloneProjectSharingSharedDictionaries(project: Project): Project {
   const next = structuredClone(withoutSharedDictionaries(project)) as Project;
-  next.tilesets = copyTilesetDictionaryPreservingLazy(project.tilesets);
+  next.tilesets = unwrapLazyMutationTilesets(project.tilesets);
   shareUploadedAssets(project, next);
   shareContentDigests(project, next);
   return next;

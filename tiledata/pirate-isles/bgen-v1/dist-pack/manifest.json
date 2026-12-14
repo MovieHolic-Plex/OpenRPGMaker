@@ -1,7 +1,7 @@
 {
   "schema": "oprn-store-pack/1",
-  "title": "대항해 해적 군도(pirate_isles) 조립형 중·대형(L·XL) 5종 시공 건축 키트 v1",
-  "summary": "산호 석회암 요새·스페인풍 테라코타·선체 티크·붉은줄무늬 등대 조립 부품 30종 및 랜드마크 5종",
+  "title": "대항해 해적 군도(pirate_isles) 조립형 중·대형(M·L·XL) 11종 시공 건축 키트 v1",
+  "summary": "산호 석회암 요새·스페인풍 테라코타·선체 티크·붉은줄무늬 등대 조립 부품 35종 및 랜드마크·항구 상점 11종",
   "description": "Generated with building-gen 0.1.0 (gemini-4-carbon (thought_level: medium)).",
   "tags": [
     "pirate-isles",
@@ -21,14 +21,14 @@
         "id": "tex_pirate-isles-bgen-v1",
         "name": "pirate-isles-bgen-v1.png",
         "kind": "tileset",
-        "blob": "1207acf3051de1ab8618d9271bf5d3711a9dddb7541f435e9c28ac5634cfb93a",
+        "blob": "fda0853cb07a4716f9a00da4873bf8ad934fedf858c6b147a62cee9682c44da4",
         "mime": "image/png",
         "meta": {
           "width": 256,
-          "height": 256,
+          "height": 368,
           "tileSize": 16,
           "tilesPerRow": 16,
-          "frameCount": 250
+          "frameCount": 353
         },
         "generation": {
           "method": "generative-model",
@@ -40,7 +40,7 @@
     "tilesets": {
       "ts_pirate-isles-bgen-v1": {
         "id": "ts_pirate-isles-bgen-v1",
-        "name": "대항해 해적 군도(pirate_isles) 조립형 중·대형(L·XL) 5종 시공 건축 키트 v1",
+        "name": "대항해 해적 군도(pirate_isles) 조립형 중·대형(M·L·XL) 11종 시공 건축 키트 v1",
         "image": {
           "type": "uploaded",
           "id": "tex_pirate-isles-bgen-v1"
@@ -48,7 +48,7 @@
         "kind": "custom",
         "tileSize": 16,
         "tilesPerRow": 16,
-        "count": 250,
+        "count": 353,
         "passability": [
           {
             "up": true,
@@ -1549,6 +1549,624 @@
             "down": false,
             "left": false,
             "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           }
         ],
         "priority": [
@@ -1763,6 +2381,94 @@
           "upper",
           "upper",
           "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
           "upper",
           "upper",
           "upper",
@@ -1775,6 +2481,21 @@
           "upper",
           "lower",
           "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
           "upper",
           "upper",
           "upper",
@@ -1804,6 +2525,109 @@
           "upper"
         ],
         "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -6818,6 +7642,1892 @@
             "confidence": "high"
           },
           {
+            "label": "해적 화포·머스킷 대장간 (2,2)",
+            "description": "산호석 쌍둥이 화덕 굴뚝과 1층 모루·포탄 개방 주조 아케이드 좌측으로 조타륜 선체목재 박공 현관이 남향 돌출된 해적 화포·머스킷 대장간.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "gunsmith",
+              "cannon",
+              "foundry",
+              "blacksmith"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 화포·머스킷 대장간 (3,2)",
+            "description": "산호석 쌍둥이 화덕 굴뚝과 1층 모루·포탄 개방 주조 아케이드 좌측으로 조타륜 선체목재 박공 현관이 남향 돌출된 해적 화포·머스킷 대장간.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "gunsmith",
+              "cannon",
+              "foundry",
+              "blacksmith"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 화포·머스킷 대장간 (4,2)",
+            "description": "산호석 쌍둥이 화덕 굴뚝과 1층 모루·포탄 개방 주조 아케이드 좌측으로 조타륜 선체목재 박공 현관이 남향 돌출된 해적 화포·머스킷 대장간.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "gunsmith",
+              "cannon",
+              "foundry",
+              "blacksmith"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 화포·머스킷 대장간 (5,2)",
+            "description": "산호석 쌍둥이 화덕 굴뚝과 1층 모루·포탄 개방 주조 아케이드 좌측으로 조타륜 선체목재 박공 현관이 남향 돌출된 해적 화포·머스킷 대장간.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "gunsmith",
+              "cannon",
+              "foundry",
+              "blacksmith"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 화포·머스킷 대장간 (2,3)",
+            "description": "산호석 쌍둥이 화덕 굴뚝과 1층 모루·포탄 개방 주조 아케이드 좌측으로 조타륜 선체목재 박공 현관이 남향 돌출된 해적 화포·머스킷 대장간.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "gunsmith",
+              "cannon",
+              "foundry",
+              "blacksmith"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 화포·머스킷 대장간 (5,3)",
+            "description": "산호석 쌍둥이 화덕 굴뚝과 1층 모루·포탄 개방 주조 아케이드 좌측으로 조타륜 선체목재 박공 현관이 남향 돌출된 해적 화포·머스킷 대장간.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "gunsmith",
+              "cannon",
+              "foundry",
+              "blacksmith"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 화포·머스킷 대장간 (2,4)",
+            "description": "산호석 쌍둥이 화덕 굴뚝과 1층 모루·포탄 개방 주조 아케이드 좌측으로 조타륜 선체목재 박공 현관이 남향 돌출된 해적 화포·머스킷 대장간.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "gunsmith",
+              "cannon",
+              "foundry",
+              "blacksmith"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 화포·머스킷 대장간 (5,4)",
+            "description": "산호석 쌍둥이 화덕 굴뚝과 1층 모루·포탄 개방 주조 아케이드 좌측으로 조타륜 선체목재 박공 현관이 남향 돌출된 해적 화포·머스킷 대장간.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "gunsmith",
+              "cannon",
+              "foundry",
+              "blacksmith"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 화포·머스킷 대장간 (6,5)",
+            "description": "산호석 쌍둥이 화덕 굴뚝과 1층 모루·포탄 개방 주조 아케이드 좌측으로 조타륜 선체목재 박공 현관이 남향 돌출된 해적 화포·머스킷 대장간.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "gunsmith",
+              "cannon",
+              "foundry",
+              "blacksmith"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 화포·머스킷 대장간 (7,5)",
+            "description": "산호석 쌍둥이 화덕 굴뚝과 1층 모루·포탄 개방 주조 아케이드 좌측으로 조타륜 선체목재 박공 현관이 남향 돌출된 해적 화포·머스킷 대장간.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "gunsmith",
+              "cannon",
+              "foundry",
+              "blacksmith"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 화포·머스킷 대장간 (8,5)",
+            "description": "산호석 쌍둥이 화덕 굴뚝과 1층 모루·포탄 개방 주조 아케이드 좌측으로 조타륜 선체목재 박공 현관이 남향 돌출된 해적 화포·머스킷 대장간.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "gunsmith",
+              "cannon",
+              "foundry",
+              "blacksmith"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 화포·머스킷 대장간 (9,5)",
+            "description": "산호석 쌍둥이 화덕 굴뚝과 1층 모루·포탄 개방 주조 아케이드 좌측으로 조타륜 선체목재 박공 현관이 남향 돌출된 해적 화포·머스킷 대장간.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "gunsmith",
+              "cannon",
+              "foundry",
+              "blacksmith"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 화포·머스킷 대장간 (6,6)",
+            "description": "산호석 쌍둥이 화덕 굴뚝과 1층 모루·포탄 개방 주조 아케이드 좌측으로 조타륜 선체목재 박공 현관이 남향 돌출된 해적 화포·머스킷 대장간.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "gunsmith",
+              "cannon",
+              "foundry",
+              "blacksmith"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 화포·머스킷 대장간 (7,6)",
+            "description": "산호석 쌍둥이 화덕 굴뚝과 1층 모루·포탄 개방 주조 아케이드 좌측으로 조타륜 선체목재 박공 현관이 남향 돌출된 해적 화포·머스킷 대장간.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "gunsmith",
+              "cannon",
+              "foundry",
+              "blacksmith"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 화포·머스킷 대장간 (8,6)",
+            "description": "산호석 쌍둥이 화덕 굴뚝과 1층 모루·포탄 개방 주조 아케이드 좌측으로 조타륜 선체목재 박공 현관이 남향 돌출된 해적 화포·머스킷 대장간.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "gunsmith",
+              "cannon",
+              "foundry",
+              "blacksmith"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 화포·머스킷 대장간 (9,6)",
+            "description": "산호석 쌍둥이 화덕 굴뚝과 1층 모루·포탄 개방 주조 아케이드 좌측으로 조타륜 선체목재 박공 현관이 남향 돌출된 해적 화포·머스킷 대장간.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "gunsmith",
+              "cannon",
+              "foundry",
+              "blacksmith"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해도·나침반 항해술 상점 (5,2)",
+            "description": "산호석 해도 상점 본채 우측에 3/4 타원 암초 기단과 붉은·흰 줄무늬 원통 등대 관측탑이 남향 돌출 결합된 항해술·나침반 상점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "cartographer",
+              "compass",
+              "shop",
+              "navigation"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해도·나침반 항해술 상점 (5,3)",
+            "description": "산호석 해도 상점 본채 우측에 3/4 타원 암초 기단과 붉은·흰 줄무늬 원통 등대 관측탑이 남향 돌출 결합된 항해술·나침반 상점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "cartographer",
+              "compass",
+              "shop",
+              "navigation"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해도·나침반 항해술 상점 (1,4)",
+            "description": "산호석 해도 상점 본채 우측에 3/4 타원 암초 기단과 붉은·흰 줄무늬 원통 등대 관측탑이 남향 돌출 결합된 항해술·나침반 상점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "cartographer",
+              "compass",
+              "shop",
+              "navigation"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해도·나침반 항해술 상점 (4,4)",
+            "description": "산호석 해도 상점 본채 우측에 3/4 타원 암초 기단과 붉은·흰 줄무늬 원통 등대 관측탑이 남향 돌출 결합된 항해술·나침반 상점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "cartographer",
+              "compass",
+              "shop",
+              "navigation"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해도·나침반 항해술 상점 (5,4)",
+            "description": "산호석 해도 상점 본채 우측에 3/4 타원 암초 기단과 붉은·흰 줄무늬 원통 등대 관측탑이 남향 돌출 결합된 항해술·나침반 상점.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "cartographer",
+              "compass",
+              "shop",
+              "navigation"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사탕수수 럼주 증류 양조장 (2,4)",
+            "description": "붉은 줄무늬 범포 차양과 구리 증류기 현관, 밧줄 결속 선박 마스트 통기둥 본관 우측에 오크통 숙성 베란다 별관을 덧붙인 럼주 양조장.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "rum",
+              "distillery",
+              "cellar",
+              "brewery"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사탕수수 럼주 증류 양조장 (3,4)",
+            "description": "붉은 줄무늬 범포 차양과 구리 증류기 현관, 밧줄 결속 선박 마스트 통기둥 본관 우측에 오크통 숙성 베란다 별관을 덧붙인 럼주 양조장.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "rum",
+              "distillery",
+              "cellar",
+              "brewery"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사탕수수 럼주 증류 양조장 (4,4)",
+            "description": "붉은 줄무늬 범포 차양과 구리 증류기 현관, 밧줄 결속 선박 마스트 통기둥 본관 우측에 오크통 숙성 베란다 별관을 덧붙인 럼주 양조장.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "rum",
+              "distillery",
+              "cellar",
+              "brewery"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사탕수수 럼주 증류 양조장 (5,4)",
+            "description": "붉은 줄무늬 범포 차양과 구리 증류기 현관, 밧줄 결속 선박 마스트 통기둥 본관 우측에 오크통 숙성 베란다 별관을 덧붙인 럼주 양조장.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "rum",
+              "distillery",
+              "cellar",
+              "brewery"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사탕수수 럼주 증류 양조장 (2,5)",
+            "description": "붉은 줄무늬 범포 차양과 구리 증류기 현관, 밧줄 결속 선박 마스트 통기둥 본관 우측에 오크통 숙성 베란다 별관을 덧붙인 럼주 양조장.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "rum",
+              "distillery",
+              "cellar",
+              "brewery"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사탕수수 럼주 증류 양조장 (3,5)",
+            "description": "붉은 줄무늬 범포 차양과 구리 증류기 현관, 밧줄 결속 선박 마스트 통기둥 본관 우측에 오크통 숙성 베란다 별관을 덧붙인 럼주 양조장.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "rum",
+              "distillery",
+              "cellar",
+              "brewery"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사탕수수 럼주 증류 양조장 (4,5)",
+            "description": "붉은 줄무늬 범포 차양과 구리 증류기 현관, 밧줄 결속 선박 마스트 통기둥 본관 우측에 오크통 숙성 베란다 별관을 덧붙인 럼주 양조장.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "rum",
+              "distillery",
+              "cellar",
+              "brewery"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사탕수수 럼주 증류 양조장 (5,5)",
+            "description": "붉은 줄무늬 범포 차양과 구리 증류기 현관, 밧줄 결속 선박 마스트 통기둥 본관 우측에 오크통 숙성 베란다 별관을 덧붙인 럼주 양조장.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "rum",
+              "distillery",
+              "cellar",
+              "brewery"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사탕수수 럼주 증류 양조장 (2,6)",
+            "description": "붉은 줄무늬 범포 차양과 구리 증류기 현관, 밧줄 결속 선박 마스트 통기둥 본관 우측에 오크통 숙성 베란다 별관을 덧붙인 럼주 양조장.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "rum",
+              "distillery",
+              "cellar",
+              "brewery"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사탕수수 럼주 증류 양조장 (3,6)",
+            "description": "붉은 줄무늬 범포 차양과 구리 증류기 현관, 밧줄 결속 선박 마스트 통기둥 본관 우측에 오크통 숙성 베란다 별관을 덧붙인 럼주 양조장.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "rum",
+              "distillery",
+              "cellar",
+              "brewery"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사탕수수 럼주 증류 양조장 (4,6)",
+            "description": "붉은 줄무늬 범포 차양과 구리 증류기 현관, 밧줄 결속 선박 마스트 통기둥 본관 우측에 오크통 숙성 베란다 별관을 덧붙인 럼주 양조장.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "rum",
+              "distillery",
+              "cellar",
+              "brewery"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사탕수수 럼주 증류 양조장 (5,6)",
+            "description": "붉은 줄무늬 범포 차양과 구리 증류기 현관, 밧줄 결속 선박 마스트 통기둥 본관 우측에 오크통 숙성 베란다 별관을 덧붙인 럼주 양조장.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "rum",
+              "distillery",
+              "cellar",
+              "brewery"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "돛천·밧줄 선구 공방 (3,2)",
+            "description": "청록 루버 덧창 테라코타 본채 중앙으로 조타륜 선체목재 박공과 닻 현판 석조 대문이 凸자로 돌출된 항구 돛천·밧줄 선구 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "sailmaker",
+              "rigging",
+              "chandlery",
+              "workshop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "돛천·밧줄 선구 공방 (4,2)",
+            "description": "청록 루버 덧창 테라코타 본채 중앙으로 조타륜 선체목재 박공과 닻 현판 석조 대문이 凸자로 돌출된 항구 돛천·밧줄 선구 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "sailmaker",
+              "rigging",
+              "chandlery",
+              "workshop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "돛천·밧줄 선구 공방 (5,2)",
+            "description": "청록 루버 덧창 테라코타 본채 중앙으로 조타륜 선체목재 박공과 닻 현판 석조 대문이 凸자로 돌출된 항구 돛천·밧줄 선구 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "sailmaker",
+              "rigging",
+              "chandlery",
+              "workshop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "돛천·밧줄 선구 공방 (6,2)",
+            "description": "청록 루버 덧창 테라코타 본채 중앙으로 조타륜 선체목재 박공과 닻 현판 석조 대문이 凸자로 돌출된 항구 돛천·밧줄 선구 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "sailmaker",
+              "rigging",
+              "chandlery",
+              "workshop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "돛천·밧줄 선구 공방 (3,3)",
+            "description": "청록 루버 덧창 테라코타 본채 중앙으로 조타륜 선체목재 박공과 닻 현판 석조 대문이 凸자로 돌출된 항구 돛천·밧줄 선구 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "sailmaker",
+              "rigging",
+              "chandlery",
+              "workshop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "돛천·밧줄 선구 공방 (6,3)",
+            "description": "청록 루버 덧창 테라코타 본채 중앙으로 조타륜 선체목재 박공과 닻 현판 석조 대문이 凸자로 돌출된 항구 돛천·밧줄 선구 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "sailmaker",
+              "rigging",
+              "chandlery",
+              "workshop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "돛천·밧줄 선구 공방 (3,4)",
+            "description": "청록 루버 덧창 테라코타 본채 중앙으로 조타륜 선체목재 박공과 닻 현판 석조 대문이 凸자로 돌출된 항구 돛천·밧줄 선구 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "sailmaker",
+              "rigging",
+              "chandlery",
+              "workshop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "돛천·밧줄 선구 공방 (6,4)",
+            "description": "청록 루버 덧창 테라코타 본채 중앙으로 조타륜 선체목재 박공과 닻 현판 석조 대문이 凸자로 돌출된 항구 돛천·밧줄 선구 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "sailmaker",
+              "rigging",
+              "chandlery",
+              "workshop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "돛천·밧줄 선구 공방 (1,5)",
+            "description": "청록 루버 덧창 테라코타 본채 중앙으로 조타륜 선체목재 박공과 닻 현판 석조 대문이 凸자로 돌출된 항구 돛천·밧줄 선구 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "sailmaker",
+              "rigging",
+              "chandlery",
+              "workshop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "돛천·밧줄 선구 공방 (8,5)",
+            "description": "청록 루버 덧창 테라코타 본채 중앙으로 조타륜 선체목재 박공과 닻 현판 석조 대문이 凸자로 돌출된 항구 돛천·밧줄 선구 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "sailmaker",
+              "rigging",
+              "chandlery",
+              "workshop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "돛천·밧줄 선구 공방 (1,6)",
+            "description": "청록 루버 덧창 테라코타 본채 중앙으로 조타륜 선체목재 박공과 닻 현판 석조 대문이 凸자로 돌출된 항구 돛천·밧줄 선구 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "sailmaker",
+              "rigging",
+              "chandlery",
+              "workshop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "돛천·밧줄 선구 공방 (8,6)",
+            "description": "청록 루버 덧창 테라코타 본채 중앙으로 조타륜 선체목재 박공과 닻 현판 석조 대문이 凸자로 돌출된 항구 돛천·밧줄 선구 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "sailmaker",
+              "rigging",
+              "chandlery",
+              "workshop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "열대 항구 어시장 경매장 (2,2)",
+            "description": "경매 종루 큐폴라가 얹힌 좌측 개방 목조 어획물 매대 아케이드와 우측 남향 돌출 경매장 선체 박공 대문을 결합한 열대 항구 어시장.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "fishmarket",
+              "wharf",
+              "market",
+              "harbor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "열대 항구 어시장 경매장 (6,2)",
+            "description": "경매 종루 큐폴라가 얹힌 좌측 개방 목조 어획물 매대 아케이드와 우측 남향 돌출 경매장 선체 박공 대문을 결합한 열대 항구 어시장.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "fishmarket",
+              "wharf",
+              "market",
+              "harbor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "열대 항구 어시장 경매장 (9,2)",
+            "description": "경매 종루 큐폴라가 얹힌 좌측 개방 목조 어획물 매대 아케이드와 우측 남향 돌출 경매장 선체 박공 대문을 결합한 열대 항구 어시장.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "fishmarket",
+              "wharf",
+              "market",
+              "harbor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "열대 항구 어시장 경매장 (2,3)",
+            "description": "경매 종루 큐폴라가 얹힌 좌측 개방 목조 어획물 매대 아케이드와 우측 남향 돌출 경매장 선체 박공 대문을 결합한 열대 항구 어시장.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "fishmarket",
+              "wharf",
+              "market",
+              "harbor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "열대 항구 어시장 경매장 (6,3)",
+            "description": "경매 종루 큐폴라가 얹힌 좌측 개방 목조 어획물 매대 아케이드와 우측 남향 돌출 경매장 선체 박공 대문을 결합한 열대 항구 어시장.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "fishmarket",
+              "wharf",
+              "market",
+              "harbor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "열대 항구 어시장 경매장 (9,3)",
+            "description": "경매 종루 큐폴라가 얹힌 좌측 개방 목조 어획물 매대 아케이드와 우측 남향 돌출 경매장 선체 박공 대문을 결합한 열대 항구 어시장.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "fishmarket",
+              "wharf",
+              "market",
+              "harbor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "열대 항구 어시장 경매장 (6,4)",
+            "description": "경매 종루 큐폴라가 얹힌 좌측 개방 목조 어획물 매대 아케이드와 우측 남향 돌출 경매장 선체 박공 대문을 결합한 열대 항구 어시장.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "fishmarket",
+              "wharf",
+              "market",
+              "harbor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "열대 항구 어시장 경매장 (9,4)",
+            "description": "경매 종루 큐폴라가 얹힌 좌측 개방 목조 어획물 매대 아케이드와 우측 남향 돌출 경매장 선체 박공 대문을 결합한 열대 항구 어시장.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "fishmarket",
+              "wharf",
+              "market",
+              "harbor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "열대 항구 어시장 경매장 (6,5)",
+            "description": "경매 종루 큐폴라가 얹힌 좌측 개방 목조 어획물 매대 아케이드와 우측 남향 돌출 경매장 선체 박공 대문을 결합한 열대 항구 어시장.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "fishmarket",
+              "wharf",
+              "market",
+              "harbor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "열대 항구 어시장 경매장 (9,5)",
+            "description": "경매 종루 큐폴라가 얹힌 좌측 개방 목조 어획물 매대 아케이드와 우측 남향 돌출 경매장 선체 박공 대문을 결합한 열대 항구 어시장.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "fishmarket",
+              "wharf",
+              "market",
+              "harbor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "열대 항구 어시장 경매장 (5,6)",
+            "description": "경매 종루 큐폴라가 얹힌 좌측 개방 목조 어획물 매대 아케이드와 우측 남향 돌출 경매장 선체 박공 대문을 결합한 열대 항구 어시장.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "fishmarket",
+              "wharf",
+              "market",
+              "harbor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "열대 항구 어시장 경매장 (5,7)",
+            "description": "경매 종루 큐폴라가 얹힌 좌측 개방 목조 어획물 매대 아케이드와 우측 남향 돌출 경매장 선체 박공 대문을 결합한 열대 항구 어시장.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "fishmarket",
+              "wharf",
+              "market",
+              "harbor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호석 항해사 하숙 여관 (1,2)",
+            "description": "산호 석회암·회반죽 본관과 좌·우 3칸 나침반 선체 박공 객실동이 청록 덧창과 현관 계단 앞 마당을 ㄷ자로 감싸는 항해사 하숙 여관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "inn",
+              "boarding-house",
+              "sailor",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호석 항해사 하숙 여관 (2,2)",
+            "description": "산호 석회암·회반죽 본관과 좌·우 3칸 나침반 선체 박공 객실동이 청록 덧창과 현관 계단 앞 마당을 ㄷ자로 감싸는 항해사 하숙 여관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "inn",
+              "boarding-house",
+              "sailor",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호석 항해사 하숙 여관 (3,2)",
+            "description": "산호 석회암·회반죽 본관과 좌·우 3칸 나침반 선체 박공 객실동이 청록 덧창과 현관 계단 앞 마당을 ㄷ자로 감싸는 항해사 하숙 여관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "inn",
+              "boarding-house",
+              "sailor",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호석 항해사 하숙 여관 (8,2)",
+            "description": "산호 석회암·회반죽 본관과 좌·우 3칸 나침반 선체 박공 객실동이 청록 덧창과 현관 계단 앞 마당을 ㄷ자로 감싸는 항해사 하숙 여관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "inn",
+              "boarding-house",
+              "sailor",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호석 항해사 하숙 여관 (9,2)",
+            "description": "산호 석회암·회반죽 본관과 좌·우 3칸 나침반 선체 박공 객실동이 청록 덧창과 현관 계단 앞 마당을 ㄷ자로 감싸는 항해사 하숙 여관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "inn",
+              "boarding-house",
+              "sailor",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호석 항해사 하숙 여관 (10,2)",
+            "description": "산호 석회암·회반죽 본관과 좌·우 3칸 나침반 선체 박공 객실동이 청록 덧창과 현관 계단 앞 마당을 ㄷ자로 감싸는 항해사 하숙 여관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "inn",
+              "boarding-house",
+              "sailor",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호석 항해사 하숙 여관 (1,3)",
+            "description": "산호 석회암·회반죽 본관과 좌·우 3칸 나침반 선체 박공 객실동이 청록 덧창과 현관 계단 앞 마당을 ㄷ자로 감싸는 항해사 하숙 여관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "inn",
+              "boarding-house",
+              "sailor",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호석 항해사 하숙 여관 (2,3)",
+            "description": "산호 석회암·회반죽 본관과 좌·우 3칸 나침반 선체 박공 객실동이 청록 덧창과 현관 계단 앞 마당을 ㄷ자로 감싸는 항해사 하숙 여관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "inn",
+              "boarding-house",
+              "sailor",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호석 항해사 하숙 여관 (3,3)",
+            "description": "산호 석회암·회반죽 본관과 좌·우 3칸 나침반 선체 박공 객실동이 청록 덧창과 현관 계단 앞 마당을 ㄷ자로 감싸는 항해사 하숙 여관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "inn",
+              "boarding-house",
+              "sailor",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호석 항해사 하숙 여관 (8,3)",
+            "description": "산호 석회암·회반죽 본관과 좌·우 3칸 나침반 선체 박공 객실동이 청록 덧창과 현관 계단 앞 마당을 ㄷ자로 감싸는 항해사 하숙 여관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "inn",
+              "boarding-house",
+              "sailor",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호석 항해사 하숙 여관 (10,3)",
+            "description": "산호 석회암·회반죽 본관과 좌·우 3칸 나침반 선체 박공 객실동이 청록 덧창과 현관 계단 앞 마당을 ㄷ자로 감싸는 항해사 하숙 여관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "inn",
+              "boarding-house",
+              "sailor",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호석 항해사 하숙 여관 (1,4)",
+            "description": "산호 석회암·회반죽 본관과 좌·우 3칸 나침반 선체 박공 객실동이 청록 덧창과 현관 계단 앞 마당을 ㄷ자로 감싸는 항해사 하숙 여관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "inn",
+              "boarding-house",
+              "sailor",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호석 항해사 하숙 여관 (2,4)",
+            "description": "산호 석회암·회반죽 본관과 좌·우 3칸 나침반 선체 박공 객실동이 청록 덧창과 현관 계단 앞 마당을 ㄷ자로 감싸는 항해사 하숙 여관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "inn",
+              "boarding-house",
+              "sailor",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호석 항해사 하숙 여관 (3,4)",
+            "description": "산호 석회암·회반죽 본관과 좌·우 3칸 나침반 선체 박공 객실동이 청록 덧창과 현관 계단 앞 마당을 ㄷ자로 감싸는 항해사 하숙 여관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "inn",
+              "boarding-house",
+              "sailor",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호석 항해사 하숙 여관 (4,4)",
+            "description": "산호 석회암·회반죽 본관과 좌·우 3칸 나침반 선체 박공 객실동이 청록 덧창과 현관 계단 앞 마당을 ㄷ자로 감싸는 항해사 하숙 여관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "inn",
+              "boarding-house",
+              "sailor",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호석 항해사 하숙 여관 (7,4)",
+            "description": "산호 석회암·회반죽 본관과 좌·우 3칸 나침반 선체 박공 객실동이 청록 덧창과 현관 계단 앞 마당을 ㄷ자로 감싸는 항해사 하숙 여관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "inn",
+              "boarding-house",
+              "sailor",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호석 항해사 하숙 여관 (8,4)",
+            "description": "산호 석회암·회반죽 본관과 좌·우 3칸 나침반 선체 박공 객실동이 청록 덧창과 현관 계단 앞 마당을 ㄷ자로 감싸는 항해사 하숙 여관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "inn",
+              "boarding-house",
+              "sailor",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호석 항해사 하숙 여관 (10,4)",
+            "description": "산호 석회암·회반죽 본관과 좌·우 3칸 나침반 선체 박공 객실동이 청록 덧창과 현관 계단 앞 마당을 ㄷ자로 감싸는 항해사 하숙 여관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "inn",
+              "boarding-house",
+              "sailor",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호석 항해사 하숙 여관 (1,5)",
+            "description": "산호 석회암·회반죽 본관과 좌·우 3칸 나침반 선체 박공 객실동이 청록 덧창과 현관 계단 앞 마당을 ㄷ자로 감싸는 항해사 하숙 여관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "inn",
+              "boarding-house",
+              "sailor",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호석 항해사 하숙 여관 (2,5)",
+            "description": "산호 석회암·회반죽 본관과 좌·우 3칸 나침반 선체 박공 객실동이 청록 덧창과 현관 계단 앞 마당을 ㄷ자로 감싸는 항해사 하숙 여관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "inn",
+              "boarding-house",
+              "sailor",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호석 항해사 하숙 여관 (3,5)",
+            "description": "산호 석회암·회반죽 본관과 좌·우 3칸 나침반 선체 박공 객실동이 청록 덧창과 현관 계단 앞 마당을 ㄷ자로 감싸는 항해사 하숙 여관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "inn",
+              "boarding-house",
+              "sailor",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호석 항해사 하숙 여관 (8,5)",
+            "description": "산호 석회암·회반죽 본관과 좌·우 3칸 나침반 선체 박공 객실동이 청록 덧창과 현관 계단 앞 마당을 ㄷ자로 감싸는 항해사 하숙 여관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "inn",
+              "boarding-house",
+              "sailor",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호석 항해사 하숙 여관 (10,5)",
+            "description": "산호 석회암·회반죽 본관과 좌·우 3칸 나침반 선체 박공 객실동이 청록 덧창과 현관 계단 앞 마당을 ㄷ자로 감싸는 항해사 하숙 여관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "inn",
+              "boarding-house",
+              "sailor",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호석 항해사 하숙 여관 (3,6)",
+            "description": "산호 석회암·회반죽 본관과 좌·우 3칸 나침반 선체 박공 객실동이 청록 덧창과 현관 계단 앞 마당을 ㄷ자로 감싸는 항해사 하숙 여관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "inn",
+              "boarding-house",
+              "sailor",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호석 항해사 하숙 여관 (8,6)",
+            "description": "산호 석회암·회반죽 본관과 좌·우 3칸 나침반 선체 박공 객실동이 청록 덧창과 현관 계단 앞 마당을 ㄷ자로 감싸는 항해사 하숙 여관.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "pirate-isles",
+              "inn",
+              "boarding-house",
+              "sailor",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
             "label": "해적 선체목재 4칸 박공 골(^) 결합 (1,1)",
             "description": "Modular part pi_gable_valley_4w (gable_valley)",
             "role": "building",
@@ -6918,6 +9628,90 @@
           {
             "label": "해적 선체목재 4칸 박공 골(^) 결합 (4,2)",
             "description": "Modular part pi_gable_valley_4w (gable_valley)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:gable_valley"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 선체목재 3칸 박공 골(^) 결합 (1,1)",
+            "description": "Modular part pi_gable_valley_3w (gable_valley)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:gable_valley"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 선체목재 3칸 박공 골(^) 결합 (2,1)",
+            "description": "Modular part pi_gable_valley_3w (gable_valley)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:gable_valley"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 선체목재 3칸 박공 골(^) 결합 (3,1)",
+            "description": "Modular part pi_gable_valley_3w (gable_valley)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:gable_valley"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 선체목재 3칸 박공 골(^) 결합 (1,2)",
+            "description": "Modular part pi_gable_valley_3w (gable_valley)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:gable_valley"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 선체목재 3칸 박공 골(^) 결합 (2,2)",
+            "description": "Modular part pi_gable_valley_3w (gable_valley)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:gable_valley"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 선체목재 3칸 박공 골(^) 결합 (3,2)",
+            "description": "Modular part pi_gable_valley_3w (gable_valley)",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "upper",
@@ -7093,6 +9887,216 @@
               "building-gen",
               "modular-part",
               "part-role:terrace_stair"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 범포 차양·구리 증류기 베란다 현관 (1,1)",
+            "description": "Modular part pi_canopy_rum_veranda (canopy_portal)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:canopy_portal"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 범포 차양·구리 증류기 베란다 현관 (4,1)",
+            "description": "Modular part pi_canopy_rum_veranda (canopy_portal)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:canopy_portal"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 범포 차양·구리 증류기 베란다 현관 (1,2)",
+            "description": "Modular part pi_canopy_rum_veranda (canopy_portal)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:canopy_portal"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 범포 차양·구리 증류기 베란다 현관 (2,2)",
+            "description": "Modular part pi_canopy_rum_veranda (canopy_portal)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:canopy_portal"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 범포 차양·구리 증류기 베란다 현관 (3,2)",
+            "description": "Modular part pi_canopy_rum_veranda (canopy_portal)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:canopy_portal"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 범포 차양·구리 증류기 베란다 현관 (4,2)",
+            "description": "Modular part pi_canopy_rum_veranda (canopy_portal)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:canopy_portal"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 범포 차양·구리 증류기 베란다 현관 (1,3)",
+            "description": "Modular part pi_canopy_rum_veranda (canopy_portal)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:canopy_portal"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 범포 차양·구리 증류기 베란다 현관 (2,3)",
+            "description": "Modular part pi_canopy_rum_veranda (canopy_portal)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:canopy_portal"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 범포 차양·구리 증류기 베란다 현관 (3,3)",
+            "description": "Modular part pi_canopy_rum_veranda (canopy_portal)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:canopy_portal"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 범포 차양·구리 증류기 베란다 현관 (4,3)",
+            "description": "Modular part pi_canopy_rum_veranda (canopy_portal)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:canopy_portal"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "밧줄결속 선박 마스트 티크 통기둥 3h (1,1)",
+            "description": "Modular part pi_col_teak_3h (porch_column)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:porch_column"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "밧줄결속 선박 마스트 티크 통기둥 3h (1,2)",
+            "description": "Modular part pi_col_teak_3h (porch_column)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:porch_column"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "밧줄결속 선박 마스트 티크 통기둥 3h (1,3)",
+            "description": "Modular part pi_col_teak_3h (porch_column)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:porch_column"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 부두 어시장·대장간 개방 목조 아케이드 (1,1)",
+            "description": "Modular part pi_arcade_wharf_market (arcade_bay)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:arcade_bay"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해적 부두 어시장·대장간 개방 목조 아케이드 (1,2)",
+            "description": "Modular part pi_arcade_wharf_market (arcade_bay)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:arcade_bay"
             ],
             "source": "authored",
             "confidence": "high"
@@ -9473,6 +12477,1480 @@
             }
           },
           {
+            "id": "pi-bgen-cannon-gunsmith-foundry",
+            "kind": "section",
+            "name": "해적 화포·머스킷 대장간",
+            "width": 9,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  79,
+                  80,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  4,
+                  207,
+                  208,
+                  209,
+                  210,
+                  7,
+                  81,
+                  110,
+                  13
+                ]
+              },
+              {
+                "tiles": [
+                  14,
+                  211,
+                  94,
+                  95,
+                  212,
+                  17,
+                  16,
+                  22,
+                  23
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  24,
+                  213,
+                  100,
+                  101,
+                  214,
+                  27,
+                  26,
+                  28,
+                  29
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  103,
+                  43,
+                  44,
+                  104,
+                  215,
+                  216,
+                  217,
+                  -1
+                ],
+                "upperTiles": [
+                  126,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  218
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  105,
+                  53,
+                  54,
+                  106,
+                  219,
+                  220,
+                  221,
+                  -1
+                ],
+                "upperTiles": [
+                  128,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  222
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  64,
+                  65,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  107,
+                  -1,
+                  -1,
+                  108,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 2,
+                "dy": 6,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 4,
+                "dy": 4,
+                "w": 1,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "산호석 쌍둥이 화덕 굴뚝과 1층 모루·포탄 개방 주조 아케이드 좌측으로 조타륜 선체목재 박공 현관이 남향 돌출된 해적 화포·머스킷 대장간.",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:arcade_hall",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "pirate-isles",
+                "gunsmith",
+                "cannon",
+                "foundry",
+                "blacksmith"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 2,
+                  "dy": 7
+                },
+                {
+                  "dx": 3,
+                  "dy": 7
+                }
+              ]
+            }
+          },
+          {
+            "id": "pi-bgen-cartographer-compass-shop",
+            "kind": "section",
+            "name": "해도·나침반 항해술 상점",
+            "width": 8,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  130,
+                  131,
+                  132,
+                  133
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  4,
+                  5,
+                  7,
+                  12,
+                  223,
+                  135,
+                  136,
+                  137
+                ]
+              },
+              {
+                "tiles": [
+                  14,
+                  15,
+                  17,
+                  22,
+                  224,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  140,
+                  141,
+                  142
+                ]
+              },
+              {
+                "tiles": [
+                  225,
+                  43,
+                  44,
+                  226,
+                  227,
+                  144,
+                  145,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  146
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  53,
+                  54,
+                  55,
+                  158,
+                  152,
+                  153,
+                  -1
+                ],
+                "upperTiles": [
+                  124,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  154
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  159,
+                  160,
+                  66,
+                  161,
+                  162,
+                  163,
+                  -1
+                ],
+                "upperTiles": [
+                  107,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  164
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  165,
+                  166,
+                  -1,
+                  167,
+                  168,
+                  169,
+                  170
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 1,
+                "dy": 5,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 3,
+                "dy": 3,
+                "w": 1,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "산호석 해도 상점 본채 우측에 3/4 타원 암초 기단과 붉은·흰 줄무늬 원통 등대 관측탑이 남향 돌출 결합된 항해술·나침반 상점.",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:asymmetric_tower_l",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "pirate-isles",
+                "cartographer",
+                "compass",
+                "shop",
+                "navigation"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 1,
+                  "dy": 6
+                },
+                {
+                  "dx": 2,
+                  "dy": 6
+                }
+              ]
+            }
+          },
+          {
+            "id": "pi-bgen-rum-distillery-cellar",
+            "kind": "section",
+            "name": "사탕수수 럼주 증류 양조장",
+            "width": 9,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  4,
+                  5,
+                  6,
+                  7,
+                  12,
+                  13,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  14,
+                  15,
+                  16,
+                  17,
+                  22,
+                  23,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  7,
+                  12,
+                  13
+                ]
+              },
+              {
+                "tiles": [
+                  24,
+                  25,
+                  26,
+                  27,
+                  28,
+                  29,
+                  17,
+                  22,
+                  23
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  228,
+                  229,
+                  230,
+                  231,
+                  33,
+                  27,
+                  28,
+                  29
+                ],
+                "upperTiles": [
+                  30,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  232,
+                  233,
+                  234,
+                  235,
+                  56,
+                  48,
+                  49,
+                  -1
+                ],
+                "upperTiles": [
+                  126,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  57
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  236,
+                  237,
+                  238,
+                  239,
+                  67,
+                  59,
+                  60,
+                  -1
+                ],
+                "upperTiles": [
+                  128,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  68
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  165,
+                  166,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 2,
+                "dy": 5,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 4,
+                "dy": 3,
+                "w": 1,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "붉은 줄무늬 범포 차양과 구리 증류기 현관, 밧줄 결속 선박 마스트 통기둥 본관 우측에 오크통 숙성 베란다 별관을 덧붙인 럼주 양조장.",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:canopy_annex",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "pirate-isles",
+                "rum",
+                "distillery",
+                "cellar",
+                "brewery"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 2,
+                  "dy": 6
+                },
+                {
+                  "dx": 3,
+                  "dy": 6
+                }
+              ]
+            }
+          },
+          {
+            "id": "pi-bgen-sailmaker-rigging-loft",
+            "kind": "section",
+            "name": "돛천·밧줄 선구 공방",
+            "width": 8,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  79,
+                  80,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  4,
+                  5,
+                  240,
+                  241,
+                  242,
+                  243,
+                  12,
+                  13
+                ]
+              },
+              {
+                "tiles": [
+                  14,
+                  15,
+                  244,
+                  94,
+                  95,
+                  245,
+                  22,
+                  23
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  24,
+                  25,
+                  246,
+                  100,
+                  101,
+                  247,
+                  28,
+                  29
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  202,
+                  103,
+                  43,
+                  44,
+                  104,
+                  201,
+                  -1
+                ],
+                "upperTiles": [
+                  248,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  249
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  206,
+                  105,
+                  53,
+                  54,
+                  106,
+                  205,
+                  -1
+                ],
+                "upperTiles": [
+                  250,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  251
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  64,
+                  65,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  107,
+                  -1,
+                  -1,
+                  108,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 3,
+                "dy": 6,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 5,
+                "dy": 4,
+                "w": 1,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "청록 루버 덧창 테라코타 본채 중앙으로 조타륜 선체목재 박공과 닻 현판 석조 대문이 凸자로 돌출된 항구 돛천·밧줄 선구 공방.",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:cruciform_portico",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "pirate-isles",
+                "sailmaker",
+                "rigging",
+                "chandlery",
+                "workshop"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 3,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 3,
+                  "dy": 7
+                },
+                {
+                  "dx": 4,
+                  "dy": 7
+                }
+              ]
+            }
+          },
+          {
+            "id": "pi-bgen-harbor-fishmarket-wharf",
+            "kind": "section",
+            "name": "열대 항구 어시장 경매장",
+            "width": 10,
+            "height": 8,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  0,
+                  1,
+                  2,
+                  3,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  9,
+                  10,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  4,
+                  252,
+                  -1,
+                  -1,
+                  11,
+                  253,
+                  208,
+                  209,
+                  254,
+                  13
+                ]
+              },
+              {
+                "tiles": [
+                  14,
+                  255,
+                  19,
+                  20,
+                  21,
+                  256,
+                  88,
+                  89,
+                  257,
+                  23
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  24,
+                  25,
+                  26,
+                  27,
+                  26,
+                  258,
+                  94,
+                  95,
+                  259,
+                  29
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  41,
+                  41,
+                  41,
+                  41,
+                  260,
+                  100,
+                  101,
+                  261,
+                  -1
+                ],
+                "upperTiles": [
+                  40,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  46
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  215,
+                  216,
+                  217,
+                  262,
+                  103,
+                  43,
+                  44,
+                  104,
+                  -1
+                ],
+                "upperTiles": [
+                  126,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  127
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  219,
+                  220,
+                  221,
+                  263,
+                  105,
+                  53,
+                  54,
+                  106,
+                  -1
+                ],
+                "upperTiles": [
+                  128,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  129
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  64,
+                  65,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  107,
+                  -1,
+                  -1,
+                  108,
+                  -1
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 6,
+                "dy": 7,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 8,
+                "dy": 5,
+                "w": 1,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "경매 종루 큐폴라가 얹힌 좌측 개방 목조 어획물 매대 아케이드와 우측 남향 돌출 경매장 선체 박공 대문을 결합한 열대 항구 어시장.",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:arcade_hall",
+                "tier:large",
+                "large",
+                "building",
+                "landmark",
+                "pirate-isles",
+                "fishmarket",
+                "wharf",
+                "market",
+                "harbor"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 6,
+                "dy": 7
+              },
+              "access": [
+                {
+                  "dx": 6,
+                  "dy": 8
+                },
+                {
+                  "dx": 7,
+                  "dy": 8
+                }
+              ]
+            }
+          },
+          {
+            "id": "pi-bgen-buccaneer-boarding-inn",
+            "kind": "section",
+            "name": "산호석 항해사 하숙 여관",
+            "width": 10,
+            "height": 8,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  4,
+                  5,
+                  6,
+                  7,
+                  6,
+                  7,
+                  6,
+                  7,
+                  12,
+                  13
+                ]
+              },
+              {
+                "tiles": [
+                  264,
+                  265,
+                  266,
+                  17,
+                  16,
+                  17,
+                  16,
+                  267,
+                  268,
+                  269
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  270,
+                  271,
+                  272,
+                  27,
+                  26,
+                  27,
+                  26,
+                  273,
+                  271,
+                  274
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  276,
+                  277,
+                  278,
+                  43,
+                  44,
+                  279,
+                  280,
+                  276,
+                  -1
+                ],
+                "upperTiles": [
+                  275,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  281
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  283,
+                  284,
+                  52,
+                  53,
+                  54,
+                  55,
+                  285,
+                  283,
+                  -1
+                ],
+                "upperTiles": [
+                  282,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  286
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  92,
+                  287,
+                  63,
+                  159,
+                  160,
+                  66,
+                  288,
+                  92,
+                  -1
+                ],
+                "upperTiles": [
+                  30,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  34
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  202,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  202,
+                  -1
+                ],
+                "upperTiles": [
+                  248,
+                  -1,
+                  127,
+                  -1,
+                  165,
+                  166,
+                  -1,
+                  248,
+                  -1,
+                  127
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  206,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  206,
+                  -1
+                ],
+                "upperTiles": [
+                  250,
+                  -1,
+                  129,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  250,
+                  -1,
+                  129
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 4,
+                "dy": 5,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 6,
+                "dy": 3,
+                "w": 1,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "산호 석회암·회반죽 본관과 좌·우 3칸 나침반 선체 박공 객실동이 청록 덧창과 현관 계단 앞 마당을 ㄷ자로 감싸는 항해사 하숙 여관.",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:courtyard_u",
+                "tier:large",
+                "large",
+                "building",
+                "landmark",
+                "pirate-isles",
+                "inn",
+                "boarding-house",
+                "sailor",
+                "courtyard"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 4,
+                "dy": 7
+              },
+              "access": [
+                {
+                  "dx": 4,
+                  "dy": 6
+                },
+                {
+                  "dx": 5,
+                  "dy": 6
+                }
+              ]
+            }
+          },
+          {
             "id": "mod-pi_roof_terra_l",
             "kind": "section",
             "name": "[부품] 카리브 스페인풍 테라코타 우진각지붕 좌측",
@@ -9716,10 +14194,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  207,
-                  208,
-                  209,
-                  210
+                  289,
+                  290,
+                  291,
+                  292
                 ]
               },
               {
@@ -9730,10 +14208,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  211,
-                  212,
-                  213,
-                  214
+                  293,
+                  294,
+                  295,
+                  296
                 ]
               }
             ],
@@ -9842,6 +14320,114 @@
             "learnedFrom": "pack-preset",
             "ai": {
               "description": "해적 선체목재·조타륜 4칸 박공 정면 — building-gen 조립 부품 (gable_front).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:gable_front"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mod-pi_gable_valley_3w",
+            "kind": "section",
+            "name": "[부품] 해적 선체목재 3칸 박공 골(^) 결합",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  297,
+                  298,
+                  299
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  300,
+                  301,
+                  302
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "해적 선체목재 3칸 박공 골(^) 결합 — building-gen 조립 부품 (gable_valley).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:gable_valley"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mod-pi_gable_prow_3w",
+            "kind": "section",
+            "name": "[부품] 해적 선체목재·나침반 3칸 박공 정면",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  276,
+                  -1
+                ],
+                "upperTiles": [
+                  275,
+                  -1,
+                  281
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  283,
+                  -1
+                ],
+                "upperTiles": [
+                  282,
+                  -1,
+                  286
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "해적 선체목재·나침반 3칸 박공 정면 — building-gen 조립 부품 (gable_front).",
               "placementRules": "조립형 L·XL 건물 시공 부품.",
               "tags": [
                 "building-gen",
@@ -10310,8 +14896,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  215,
-                  216
+                  303,
+                  304
                 ]
               },
               {
@@ -10320,8 +14906,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  217,
-                  218
+                  305,
+                  306
                 ]
               }
             ],
@@ -10520,10 +15106,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  219,
+                  307,
                   -1,
                   -1,
-                  220
+                  308
                 ]
               }
             ],
@@ -10609,8 +15195,8 @@
               {
                 "tiles": [
                   71,
-                  221,
-                  221,
+                  309,
+                  309,
                   73
                 ],
                 "upperTiles": [
@@ -10623,8 +15209,8 @@
               {
                 "tiles": [
                   76,
-                  222,
-                  222,
+                  310,
+                  310,
                   78
                 ],
                 "upperTiles": [
@@ -10670,8 +15256,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  223,
-                  224
+                  311,
+                  312
                 ]
               },
               {
@@ -10680,8 +15266,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  225,
-                  226
+                  313,
+                  314
                 ]
               }
             ],
@@ -10707,6 +15293,190 @@
             }
           },
           {
+            "id": "mod-pi_canopy_rum_veranda",
+            "kind": "section",
+            "name": "[부품] 해적 범포 차양·구리 증류기 베란다 현관",
+            "width": 4,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  229,
+                  230,
+                  -1
+                ],
+                "upperTiles": [
+                  315,
+                  -1,
+                  -1,
+                  316
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  317,
+                  318,
+                  319,
+                  320
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  322,
+                  323,
+                  -1
+                ],
+                "upperTiles": [
+                  321,
+                  -1,
+                  -1,
+                  324
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "해적 범포 차양·구리 증류기 베란다 현관 — building-gen 조립 부품 (canopy_portal).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:canopy_portal"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mod-pi_col_teak_3h",
+            "kind": "section",
+            "name": "[부품] 밧줄결속 선박 마스트 티크 통기둥 3h",
+            "width": 1,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  325
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  326
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  327
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "밧줄결속 선박 마스트 티크 통기둥 3h — building-gen 조립 부품 (porch_column).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:porch_column"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mod-pi_arcade_wharf_market",
+            "kind": "section",
+            "name": "[부품] 해적 부두 어시장·대장간 개방 목조 아케이드",
+            "width": 4,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  216,
+                  217,
+                  -1
+                ],
+                "upperTiles": [
+                  328,
+                  -1,
+                  -1,
+                  218
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  220,
+                  221,
+                  -1
+                ],
+                "upperTiles": [
+                  329,
+                  -1,
+                  -1,
+                  222
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "해적 부두 어시장·대장간 개방 목조 아케이드 — building-gen 조립 부품 (arcade_bay).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:arcade_bay"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
             "id": "mod-pi_tower_lighthouse_top",
             "kind": "section",
             "name": "[부품] 해군 암초 등대 3/4 화로·붉은줄무늬 상부탑",
@@ -10722,10 +15492,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  227,
-                  228,
-                  229,
-                  230
+                  330,
+                  331,
+                  332,
+                  333
                 ]
               },
               {
@@ -10750,7 +15520,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  231,
+                  334,
                   140,
                   141,
                   142
@@ -10764,7 +15534,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  232,
+                  335,
                   -1,
                   -1,
                   146
@@ -10808,7 +15578,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  233,
+                  336,
                   -1,
                   -1,
                   150
@@ -10822,7 +15592,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  234,
+                  337,
                   -1,
                   -1,
                   154
@@ -10866,7 +15636,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  235,
+                  338,
                   -1,
                   -1,
                   164
@@ -10924,10 +15694,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  236,
-                  237,
-                  238,
-                  239
+                  339,
+                  340,
+                  341,
+                  342
                 ]
               },
               {
@@ -10938,10 +15708,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  240,
-                  241,
-                  242,
-                  243
+                  343,
+                  344,
+                  345,
+                  346
                 ]
               },
               {
@@ -10952,10 +15722,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  244,
-                  245,
-                  246,
-                  247
+                  347,
+                  348,
+                  349,
+                  350
                 ]
               }
             ],
@@ -11004,8 +15774,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  248,
-                  249
+                  351,
+                  352
                 ]
               }
             ],
@@ -11085,18 +15855,18 @@
     }
   },
   "previews": [
-    "b825791cb1e6ad4537f0d88c60cac6fbb2c73f97c6718aaa5841130910aeba44"
+    "904859e6cf02304df3c4dc850539c1c7c36960554435a590bac3bbd31dc23f75"
   ],
   "blobs": [
     {
-      "sha256": "1207acf3051de1ab8618d9271bf5d3711a9dddb7541f435e9c28ac5634cfb93a",
+      "sha256": "fda0853cb07a4716f9a00da4873bf8ad934fedf858c6b147a62cee9682c44da4",
       "mime": "image/png",
-      "bytes": 20490
+      "bytes": 31326
     },
     {
-      "sha256": "b825791cb1e6ad4537f0d88c60cac6fbb2c73f97c6718aaa5841130910aeba44",
+      "sha256": "904859e6cf02304df3c4dc850539c1c7c36960554435a590bac3bbd31dc23f75",
       "mime": "image/png",
-      "bytes": 27053
+      "bytes": 42159
     }
   ]
 }

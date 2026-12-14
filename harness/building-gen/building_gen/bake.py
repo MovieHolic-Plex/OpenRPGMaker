@@ -41,6 +41,7 @@ WORLD_BUNDLES: dict[str, tuple[str, str, str, list[str], str]] = {
     "modern_campus": ("modernCampus", "modern-campus", "ca", ["현대 학교", "캠퍼스"], "campus_modern"),
     "desert_east": ("desertEast", "desert-east", "de", ["사막·동양풍", "오아시스 바자르"], "desert_sandstone"),
     "sf_station": ("sfStation", "sf-station", "sf", ["SF 정거장", "우주 식민지"], "sf_holo"),
+    "wild_frontier": ("wildFrontier", "wild-frontier", "wf", ["야생의 대지", "개척 변경", "하이랄 초원"], "farm_wood"),
 }
 
 SIGNBOARD_17_WORLDS = {
@@ -69,31 +70,40 @@ PROTECTED_KIT_PREFIXES = (
     "bd-manor-",
     "bd-wall-",
     "bd-house-",
+    "bd-river-bridge",
     "jp-bldg-f-",
     "wmi-",
+    "pi-gal-",
+    "pi-qd-",
+    "wf-cliff-",
+    "wf-bokoblin-skull-cave",
+    "wf-sheikah-shrine-",
+    "de-house-wide-5",
+    "de-house-hut-2",
 )
 
 
 def scan_code_referenced_kit_ids(repo_root: Path) -> set[str]:
-    """Scan TypeScript/Python/JSON project sources (excluding src/assets JSONs) for literal kit IDs."""
+    """Scan core runtime/flagship sources (excluding composers/tests that keep structureKits by-id fallbacks)."""
     pat = re.compile(r"\b[a-z]{2,4}-[a-z0-9_-]{2,64}\b")
     refs: set[str] = set()
-    for sub in ("src", "test"):
-        top = repo_root / sub
-        if not top.is_dir():
+    top = repo_root / "src"
+    if not top.is_dir():
+        return refs
+    for dp, _dns, fns in os.walk(top):
+        parts = Path(dp).parts
+        if "assets" in parts or "fixtures" in parts or "__pycache__" in parts or "harnesses" in parts:
             continue
-        for dp, _dns, fns in os.walk(top):
-            parts = Path(dp).parts
-            if "assets" in parts or "fixtures" in parts or "__pycache__" in parts:
+        for fn in fns:
+            if not fn.endswith((".ts", ".mts", ".tsx")):
                 continue
-            for fn in fns:
-                if not fn.endswith((".ts", ".mts", ".tsx", ".py", ".json")):
-                    continue
-                try:
-                    txt = (Path(dp) / fn).read_text(encoding="utf-8", errors="ignore")
-                except OSError:
-                    continue
-                refs.update(pat.findall(txt))
+            if fn.endswith("Composer.ts") or fn in ("composer.ts", "villageCanvas.ts"):
+                continue
+            try:
+                txt = (Path(dp) / fn).read_text(encoding="utf-8", errors="ignore")
+            except OSError:
+                continue
+            refs.update(pat.findall(txt))
     return refs
 
 

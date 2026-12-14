@@ -1,0 +1,89 @@
+{
+  "schema": "oprn-object-gen-v5-batch/1",
+  "chipset": "modern_city",
+  "batch": "ul_v02",
+  "title": "UL_V02 — 회양목·파라솔·자판기·배너 개체 변형 V2/V3 (8종)",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "items": [
+    {
+      "id": "mc-ul-planter-boxwood-hedge-v2",
+      "nameKo": "정형 회양목 경계 화분 V2",
+      "w": 2,
+      "h": 1,
+      "formClass": "A",
+      "brief": "Site variant V2 twin-dome sculpted boxwood topiary in dark steel planter trough.",
+      "variantOf": "mc-ul-planter-boxwood-hedge",
+      "variantScope": "site"
+    },
+    {
+      "id": "mc-ul-planter-boxwood-hedge-v3",
+      "nameKo": "정형 회양목 경계 화분 V3",
+      "w": 2,
+      "h": 1,
+      "formClass": "A",
+      "brief": "Site variant V3 clipped boxwood border hedge with tiny white blossom buds in stone trough.",
+      "variantOf": "mc-ul-planter-boxwood-hedge",
+      "variantScope": "site"
+    },
+    {
+      "id": "mc-ul-street-cafe-parasol-v2",
+      "nameKo": "노천카페 파라솔 테이블 V2",
+      "w": 2,
+      "h": 2,
+      "formClass": "A",
+      "brief": "Site variant V2 terracotta-red and cream striped café parasol table with 4-frame breeze.",
+      "variantOf": "mc-ul-street-cafe-parasol",
+      "variantScope": "site"
+    },
+    {
+      "id": "mc-ul-street-cafe-parasol-v3",
+      "nameKo": "노천카페 파라솔 테이블 V3",
+      "w": 2,
+      "h": 2,
+      "formClass": "A",
+      "brief": "Site variant V3 coastal blue-and-white striped café parasol table with cedar tabletop.",
+      "variantOf": "mc-ul-street-cafe-parasol",
+      "variantScope": "site"
+    },
+    {
+      "id": "mc-ul-street-led-vending-v2",
+      "nameKo": "네온 음료 자판기 V2",
+      "w": 1,
+      "h": 2,
+      "formClass": "A",
+      "brief": "Site variant V2 crimson hot-and-cold soda/coffee vending machine with warm gold LED chase.",
+      "variantOf": "mc-ul-street-led-vending",
+      "variantScope": "site"
+    },
+    {
+      "id": "mc-ul-street-led-vending-v3",
+      "nameKo": "네온 음료 자판기 V3",
+      "w": 1,
+      "h": 2,
+      "formClass": "A",
+      "brief": "Site variant V3 teal green-tea & sparkling beverage vending machine with emerald LED chase.",
+      "variantOf": "mc-ul-street-led-vending",
+      "variantScope": "site"
+    },
+    {
+      "id": "mc-ul-street-banner-flag-v2",
+      "nameKo": "거리 문화제 배너 깃발 V2",
+      "w": 1,
+      "h": 3,
+      "formClass": "A",
+      "brief": "Site variant V2 sakura-pink spring festival street banner flag with 4-frame cloth wave.",
+      "variantOf": "mc-ul-street-banner-flag",
+      "variantScope": "site"
+    },
+    {
+      "id": "mc-ul-street-banner-flag-v3",
+      "nameKo": "거리 문화제 배너 깃발 V3",
+      "w": 1,
+      "h": 3,
+      "formClass": "A",
+      "brief": "Site variant V3 navy-and-amber night festival street banner flag with 4-frame cloth wave.",
+      "variantOf": "mc-ul-street-banner-flag",
+      "variantScope": "site"
+    }
+  ]
+}

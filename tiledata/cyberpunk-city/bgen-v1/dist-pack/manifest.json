@@ -1,7 +1,7 @@
 {
   "schema": "oprn-store-pack/1",
-  "title": "사이버펑크 시티(cyberpunk_city) 조립형 중·대형(L·XL) 건축 키트 v1",
-  "summary": "메가코프 아콜로지·구룡 캡슐합·사이버 야시장·트라우마 클리닉·신디케이트 클럽 5종 조립 키트",
+  "title": "사이버펑크 시티(cyberpunk_city) 조립형 중·대형(M·L·XL) 건축 키트 v1",
+  "summary": "메가코프 아콜로지·구룡 캡슐합·사이버 야시장·트라우마 클리닉·신디케이트 클럽 및 네온 거리 상업·치안 시설 11종 조립 키트",
   "description": "Generated with building-gen 0.1.0 (gemini-4-carbon (thought_level: medium)).",
   "tags": [
     "cyberpunk",
@@ -21,14 +21,14 @@
         "id": "tex_cyberpunk-city-bgen-v1",
         "name": "cyberpunk-city-bgen-v1.png",
         "kind": "tileset",
-        "blob": "00b06589225fc205fce753ef5ab76d149de4b8759194a12d87b61d4a16a00789",
+        "blob": "eccaacb64abc6cb13cb2f581bb211fb945ac0c03e2af851d45d950c8d609542b",
         "mime": "image/png",
         "meta": {
           "width": 256,
-          "height": 144,
+          "height": 240,
           "tileSize": 16,
           "tilesPerRow": 16,
-          "frameCount": 136
+          "frameCount": 234
         },
         "generation": {
           "method": "generative-model",
@@ -40,7 +40,7 @@
     "tilesets": {
       "ts_cyberpunk-city-bgen-v1": {
         "id": "ts_cyberpunk-city-bgen-v1",
-        "name": "사이버펑크 시티(cyberpunk_city) 조립형 중·대형(L·XL) 건축 키트 v1",
+        "name": "사이버펑크 시티(cyberpunk_city) 조립형 중·대형(M·L·XL) 건축 키트 v1",
         "image": {
           "type": "uploaded",
           "id": "tex_cyberpunk-city-bgen-v1"
@@ -48,7 +48,7 @@
         "kind": "custom",
         "tileSize": 16,
         "tilesPerRow": 16,
-        "count": 136,
+        "count": 234,
         "passability": [
           {
             "up": true,
@@ -783,6 +783,594 @@
             "right": false
           },
           {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
             "up": false,
             "down": false,
             "left": false,
@@ -980,6 +1568,87 @@
           "lower",
           "lower",
           "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
           "upper",
           "upper",
           "upper",
@@ -1002,10 +1671,125 @@
           "upper",
           "upper",
           "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
           "upper",
           "upper"
         ],
         "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -3721,6 +4505,1869 @@
             "confidence": "high"
           },
           {
+            "label": "홀로그램 네온 라멘·이자카야 (3,5)",
+            "description": "1층 개방형 노렌 포장마차 바 카운터 회랑과 라멘 홀로그램 간판 위로 구룡식 다락 주방이 적층된 사이버 이자카야.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "ramen",
+              "izakaya",
+              "arcade",
+              "food"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "홀로그램 네온 라멘·이자카야 (4,5)",
+            "description": "1층 개방형 노렌 포장마차 바 카운터 회랑과 라멘 홀로그램 간판 위로 구룡식 다락 주방이 적층된 사이버 이자카야.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "ramen",
+              "izakaya",
+              "arcade",
+              "food"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "홀로그램 네온 라멘·이자카야 (5,5)",
+            "description": "1층 개방형 노렌 포장마차 바 카운터 회랑과 라멘 홀로그램 간판 위로 구룡식 다락 주방이 적층된 사이버 이자카야.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "ramen",
+              "izakaya",
+              "arcade",
+              "food"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "홀로그램 네온 라멘·이자카야 (6,5)",
+            "description": "1층 개방형 노렌 포장마차 바 카운터 회랑과 라멘 홀로그램 간판 위로 구룡식 다락 주방이 적층된 사이버 이자카야.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "ramen",
+              "izakaya",
+              "arcade",
+              "food"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "홀로그램 네온 라멘·이자카야 (1,6)",
+            "description": "1층 개방형 노렌 포장마차 바 카운터 회랑과 라멘 홀로그램 간판 위로 구룡식 다락 주방이 적층된 사이버 이자카야.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "ramen",
+              "izakaya",
+              "arcade",
+              "food"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "홀로그램 네온 라멘·이자카야 (2,6)",
+            "description": "1층 개방형 노렌 포장마차 바 카운터 회랑과 라멘 홀로그램 간판 위로 구룡식 다락 주방이 적층된 사이버 이자카야.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "ramen",
+              "izakaya",
+              "arcade",
+              "food"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "홀로그램 네온 라멘·이자카야 (3,6)",
+            "description": "1층 개방형 노렌 포장마차 바 카운터 회랑과 라멘 홀로그램 간판 위로 구룡식 다락 주방이 적층된 사이버 이자카야.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "ramen",
+              "izakaya",
+              "arcade",
+              "food"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "홀로그램 네온 라멘·이자카야 (4,6)",
+            "description": "1층 개방형 노렌 포장마차 바 카운터 회랑과 라멘 홀로그램 간판 위로 구룡식 다락 주방이 적층된 사이버 이자카야.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "ramen",
+              "izakaya",
+              "arcade",
+              "food"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "홀로그램 네온 라멘·이자카야 (5,6)",
+            "description": "1층 개방형 노렌 포장마차 바 카운터 회랑과 라멘 홀로그램 간판 위로 구룡식 다락 주방이 적층된 사이버 이자카야.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "ramen",
+              "izakaya",
+              "arcade",
+              "food"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "홀로그램 네온 라멘·이자카야 (6,6)",
+            "description": "1층 개방형 노렌 포장마차 바 카운터 회랑과 라멘 홀로그램 간판 위로 구룡식 다락 주방이 적층된 사이버 이자카야.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "ramen",
+              "izakaya",
+              "arcade",
+              "food"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "홀로그램 네온 라멘·이자카야 (1,7)",
+            "description": "1층 개방형 노렌 포장마차 바 카운터 회랑과 라멘 홀로그램 간판 위로 구룡식 다락 주방이 적층된 사이버 이자카야.",
+            "role": "building",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "ramen",
+              "izakaya",
+              "arcade",
+              "food"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "홀로그램 네온 라멘·이자카야 (2,7)",
+            "description": "1층 개방형 노렌 포장마차 바 카운터 회랑과 라멘 홀로그램 간판 위로 구룡식 다락 주방이 적층된 사이버 이자카야.",
+            "role": "building",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "ramen",
+              "izakaya",
+              "arcade",
+              "food"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "홀로그램 네온 라멘·이자카야 (3,7)",
+            "description": "1층 개방형 노렌 포장마차 바 카운터 회랑과 라멘 홀로그램 간판 위로 구룡식 다락 주방이 적층된 사이버 이자카야.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "ramen",
+              "izakaya",
+              "arcade",
+              "food"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "홀로그램 네온 라멘·이자카야 (4,7)",
+            "description": "1층 개방형 노렌 포장마차 바 카운터 회랑과 라멘 홀로그램 간판 위로 구룡식 다락 주방이 적층된 사이버 이자카야.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "ramen",
+              "izakaya",
+              "arcade",
+              "food"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "홀로그램 네온 라멘·이자카야 (5,7)",
+            "description": "1층 개방형 노렌 포장마차 바 카운터 회랑과 라멘 홀로그램 간판 위로 구룡식 다락 주방이 적층된 사이버 이자카야.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "ramen",
+              "izakaya",
+              "arcade",
+              "food"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "홀로그램 네온 라멘·이자카야 (6,7)",
+            "description": "1층 개방형 노렌 포장마차 바 카운터 회랑과 라멘 홀로그램 간판 위로 구룡식 다락 주방이 적층된 사이버 이자카야.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "ramen",
+              "izakaya",
+              "arcade",
+              "food"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "넷러너 사이버덱 암시장 상가 (4,4)",
+            "description": "불법 개조 사이버덱과 아이스브레이커 칩을 밀거래하는 넷러너 서버 은신처와 크롬 통기둥 차양 상가.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "cyberdeck",
+              "blackmarket",
+              "netrunner",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "넷러너 사이버덱 암시장 상가 (5,4)",
+            "description": "불법 개조 사이버덱과 아이스브레이커 칩을 밀거래하는 넷러너 서버 은신처와 크롬 통기둥 차양 상가.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "cyberdeck",
+              "blackmarket",
+              "netrunner",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "넷러너 사이버덱 암시장 상가 (3,5)",
+            "description": "불법 개조 사이버덱과 아이스브레이커 칩을 밀거래하는 넷러너 서버 은신처와 크롬 통기둥 차양 상가.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "cyberdeck",
+              "blackmarket",
+              "netrunner",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "넷러너 사이버덱 암시장 상가 (4,5)",
+            "description": "불법 개조 사이버덱과 아이스브레이커 칩을 밀거래하는 넷러너 서버 은신처와 크롬 통기둥 차양 상가.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "cyberdeck",
+              "blackmarket",
+              "netrunner",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "넷러너 사이버덱 암시장 상가 (5,5)",
+            "description": "불법 개조 사이버덱과 아이스브레이커 칩을 밀거래하는 넷러너 서버 은신처와 크롬 통기둥 차양 상가.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "cyberdeck",
+              "blackmarket",
+              "netrunner",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "넷러너 사이버덱 암시장 상가 (6,5)",
+            "description": "불법 개조 사이버덱과 아이스브레이커 칩을 밀거래하는 넷러너 서버 은신처와 크롬 통기둥 차양 상가.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "cyberdeck",
+              "blackmarket",
+              "netrunner",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "넷러너 사이버덱 암시장 상가 (3,6)",
+            "description": "불법 개조 사이버덱과 아이스브레이커 칩을 밀거래하는 넷러너 서버 은신처와 크롬 통기둥 차양 상가.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "cyberdeck",
+              "blackmarket",
+              "netrunner",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "넷러너 사이버덱 암시장 상가 (4,6)",
+            "description": "불법 개조 사이버덱과 아이스브레이커 칩을 밀거래하는 넷러너 서버 은신처와 크롬 통기둥 차양 상가.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "cyberdeck",
+              "blackmarket",
+              "netrunner",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "넷러너 사이버덱 암시장 상가 (5,6)",
+            "description": "불법 개조 사이버덱과 아이스브레이커 칩을 밀거래하는 넷러너 서버 은신처와 크롬 통기둥 차양 상가.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "cyberdeck",
+              "blackmarket",
+              "netrunner",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "넷러너 사이버덱 암시장 상가 (6,6)",
+            "description": "불법 개조 사이버덱과 아이스브레이커 칩을 밀거래하는 넷러너 서버 은신처와 크롬 통기둥 차양 상가.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "cyberdeck",
+              "blackmarket",
+              "netrunner",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "넷러너 사이버덱 암시장 상가 (3,7)",
+            "description": "불법 개조 사이버덱과 아이스브레이커 칩을 밀거래하는 넷러너 서버 은신처와 크롬 통기둥 차양 상가.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "cyberdeck",
+              "blackmarket",
+              "netrunner",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "넷러너 사이버덱 암시장 상가 (4,7)",
+            "description": "불법 개조 사이버덱과 아이스브레이커 칩을 밀거래하는 넷러너 서버 은신처와 크롬 통기둥 차양 상가.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "cyberdeck",
+              "blackmarket",
+              "netrunner",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "넷러너 사이버덱 암시장 상가 (5,7)",
+            "description": "불법 개조 사이버덱과 아이스브레이커 칩을 밀거래하는 넷러너 서버 은신처와 크롬 통기둥 차양 상가.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "cyberdeck",
+              "blackmarket",
+              "netrunner",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "넷러너 사이버덱 암시장 상가 (6,7)",
+            "description": "불법 개조 사이버덱과 아이스브레이커 칩을 밀거래하는 넷러너 서버 은신처와 크롬 통기둥 차양 상가.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "cyberdeck",
+              "blackmarket",
+              "netrunner",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "신스웨이브 네온 클럽 바 (1,3)",
+            "description": "좌측 홀로그램 안테나 크라운 타워와 이퀄라이저 네온 정문, 우측 마젠타 VIP 칵테일 라운지가 ㄱ자로 맞물린 나이트클럽 바.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "nightclub",
+              "bar",
+              "synthwave",
+              "neon"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "신스웨이브 네온 클럽 바 (4,3)",
+            "description": "좌측 홀로그램 안테나 크라운 타워와 이퀄라이저 네온 정문, 우측 마젠타 VIP 칵테일 라운지가 ㄱ자로 맞물린 나이트클럽 바.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "nightclub",
+              "bar",
+              "synthwave",
+              "neon"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "신스웨이브 네온 클럽 바 (1,4)",
+            "description": "좌측 홀로그램 안테나 크라운 타워와 이퀄라이저 네온 정문, 우측 마젠타 VIP 칵테일 라운지가 ㄱ자로 맞물린 나이트클럽 바.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "nightclub",
+              "bar",
+              "synthwave",
+              "neon"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "신스웨이브 네온 클럽 바 (4,4)",
+            "description": "좌측 홀로그램 안테나 크라운 타워와 이퀄라이저 네온 정문, 우측 마젠타 VIP 칵테일 라운지가 ㄱ자로 맞물린 나이트클럽 바.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "nightclub",
+              "bar",
+              "synthwave",
+              "neon"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "신스웨이브 네온 클럽 바 (2,5)",
+            "description": "좌측 홀로그램 안테나 크라운 타워와 이퀄라이저 네온 정문, 우측 마젠타 VIP 칵테일 라운지가 ㄱ자로 맞물린 나이트클럽 바.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "nightclub",
+              "bar",
+              "synthwave",
+              "neon"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "신스웨이브 네온 클럽 바 (3,5)",
+            "description": "좌측 홀로그램 안테나 크라운 타워와 이퀄라이저 네온 정문, 우측 마젠타 VIP 칵테일 라운지가 ㄱ자로 맞물린 나이트클럽 바.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "nightclub",
+              "bar",
+              "synthwave",
+              "neon"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "신스웨이브 네온 클럽 바 (4,5)",
+            "description": "좌측 홀로그램 안테나 크라운 타워와 이퀄라이저 네온 정문, 우측 마젠타 VIP 칵테일 라운지가 ㄱ자로 맞물린 나이트클럽 바.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "nightclub",
+              "bar",
+              "synthwave",
+              "neon"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "크롬 의체 튜닝 정비 공방 (1,6)",
+            "description": "1층 개방형 크롬 의체 튜닝 작업대 아케이드와 유압 셔터 게이트 위로 냉각 배관 연구층을 얹은 사이버웨어 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "chrome",
+              "cyberware",
+              "workshop",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "크롬 의체 튜닝 정비 공방 (2,6)",
+            "description": "1층 개방형 크롬 의체 튜닝 작업대 아케이드와 유압 셔터 게이트 위로 냉각 배관 연구층을 얹은 사이버웨어 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "chrome",
+              "cyberware",
+              "workshop",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "크롬 의체 튜닝 정비 공방 (3,6)",
+            "description": "1층 개방형 크롬 의체 튜닝 작업대 아케이드와 유압 셔터 게이트 위로 냉각 배관 연구층을 얹은 사이버웨어 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "chrome",
+              "cyberware",
+              "workshop",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "크롬 의체 튜닝 정비 공방 (4,6)",
+            "description": "1층 개방형 크롬 의체 튜닝 작업대 아케이드와 유압 셔터 게이트 위로 냉각 배관 연구층을 얹은 사이버웨어 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "chrome",
+              "cyberware",
+              "workshop",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "크롬 의체 튜닝 정비 공방 (5,6)",
+            "description": "1층 개방형 크롬 의체 튜닝 작업대 아케이드와 유압 셔터 게이트 위로 냉각 배관 연구층을 얹은 사이버웨어 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "chrome",
+              "cyberware",
+              "workshop",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "크롬 의체 튜닝 정비 공방 (6,6)",
+            "description": "1층 개방형 크롬 의체 튜닝 작업대 아케이드와 유압 셔터 게이트 위로 냉각 배관 연구층을 얹은 사이버웨어 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "chrome",
+              "cyberware",
+              "workshop",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "크롬 의체 튜닝 정비 공방 (1,7)",
+            "description": "1층 개방형 크롬 의체 튜닝 작업대 아케이드와 유압 셔터 게이트 위로 냉각 배관 연구층을 얹은 사이버웨어 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "chrome",
+              "cyberware",
+              "workshop",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "크롬 의체 튜닝 정비 공방 (2,7)",
+            "description": "1층 개방형 크롬 의체 튜닝 작업대 아케이드와 유압 셔터 게이트 위로 냉각 배관 연구층을 얹은 사이버웨어 공방.",
+            "role": "building",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "chrome",
+              "cyberware",
+              "workshop",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "크롬 의체 튜닝 정비 공방 (3,7)",
+            "description": "1층 개방형 크롬 의체 튜닝 작업대 아케이드와 유압 셔터 게이트 위로 냉각 배관 연구층을 얹은 사이버웨어 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "chrome",
+              "cyberware",
+              "workshop",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "크롬 의체 튜닝 정비 공방 (4,7)",
+            "description": "1층 개방형 크롬 의체 튜닝 작업대 아케이드와 유압 셔터 게이트 위로 냉각 배관 연구층을 얹은 사이버웨어 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "chrome",
+              "cyberware",
+              "workshop",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "크롬 의체 튜닝 정비 공방 (5,7)",
+            "description": "1층 개방형 크롬 의체 튜닝 작업대 아케이드와 유압 셔터 게이트 위로 냉각 배관 연구층을 얹은 사이버웨어 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "chrome",
+              "cyberware",
+              "workshop",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "크롬 의체 튜닝 정비 공방 (6,7)",
+            "description": "1층 개방형 크롬 의체 튜닝 작업대 아케이드와 유압 셔터 게이트 위로 냉각 배관 연구층을 얹은 사이버웨어 공방.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "chrome",
+              "cyberware",
+              "workshop",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "레트로 홀로 오락실 센터 (3,5)",
+            "description": "CRT 아케이드 캐비닛들이 도열한 네온 포티코 로비와 중앙 홀로그램 옥탑을 갖춘 레트로 사이버 오락실 센터.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "arcade-parlor",
+              "game-center",
+              "holo",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "레트로 홀로 오락실 센터 (4,5)",
+            "description": "CRT 아케이드 캐비닛들이 도열한 네온 포티코 로비와 중앙 홀로그램 옥탑을 갖춘 레트로 사이버 오락실 센터.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "arcade-parlor",
+              "game-center",
+              "holo",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "레트로 홀로 오락실 센터 (6,5)",
+            "description": "CRT 아케이드 캐비닛들이 도열한 네온 포티코 로비와 중앙 홀로그램 옥탑을 갖춘 레트로 사이버 오락실 센터.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "arcade-parlor",
+              "game-center",
+              "holo",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "레트로 홀로 오락실 센터 (3,6)",
+            "description": "CRT 아케이드 캐비닛들이 도열한 네온 포티코 로비와 중앙 홀로그램 옥탑을 갖춘 레트로 사이버 오락실 센터.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "arcade-parlor",
+              "game-center",
+              "holo",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "레트로 홀로 오락실 센터 (4,6)",
+            "description": "CRT 아케이드 캐비닛들이 도열한 네온 포티코 로비와 중앙 홀로그램 옥탑을 갖춘 레트로 사이버 오락실 센터.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "arcade-parlor",
+              "game-center",
+              "holo",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "레트로 홀로 오락실 센터 (5,6)",
+            "description": "CRT 아케이드 캐비닛들이 도열한 네온 포티코 로비와 중앙 홀로그램 옥탑을 갖춘 레트로 사이버 오락실 센터.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "arcade-parlor",
+              "game-center",
+              "holo",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "레트로 홀로 오락실 센터 (6,6)",
+            "description": "CRT 아케이드 캐비닛들이 도열한 네온 포티코 로비와 중앙 홀로그램 옥탑을 갖춘 레트로 사이버 오락실 센터.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "arcade-parlor",
+              "game-center",
+              "holo",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "레트로 홀로 오락실 센터 (3,7)",
+            "description": "CRT 아케이드 캐비닛들이 도열한 네온 포티코 로비와 중앙 홀로그램 옥탑을 갖춘 레트로 사이버 오락실 센터.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "arcade-parlor",
+              "game-center",
+              "holo",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "레트로 홀로 오락실 센터 (4,7)",
+            "description": "CRT 아케이드 캐비닛들이 도열한 네온 포티코 로비와 중앙 홀로그램 옥탑을 갖춘 레트로 사이버 오락실 센터.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "arcade-parlor",
+              "game-center",
+              "holo",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "레트로 홀로 오락실 센터 (5,7)",
+            "description": "CRT 아케이드 캐비닛들이 도열한 네온 포티코 로비와 중앙 홀로그램 옥탑을 갖춘 레트로 사이버 오락실 센터.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "arcade-parlor",
+              "game-center",
+              "holo",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "레트로 홀로 오락실 센터 (6,7)",
+            "description": "CRT 아케이드 캐비닛들이 도열한 네온 포티코 로비와 중앙 홀로그램 옥탑을 갖춘 레트로 사이버 오락실 센터.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "arcade-parlor",
+              "game-center",
+              "holo",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "메가코프 치안 드론 분소 (4,5)",
+            "description": "순찰 드론 충전 도크와 경광등 장갑 캐노피, 다크 스틸 장갑 외벽으로 무장한 메가코프 지역 치안 통제 분소.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "security",
+              "precinct",
+              "megacorp",
+              "drone"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "메가코프 치안 드론 분소 (5,5)",
+            "description": "순찰 드론 충전 도크와 경광등 장갑 캐노피, 다크 스틸 장갑 외벽으로 무장한 메가코프 지역 치안 통제 분소.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "security",
+              "precinct",
+              "megacorp",
+              "drone"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "메가코프 치안 드론 분소 (6,5)",
+            "description": "순찰 드론 충전 도크와 경광등 장갑 캐노피, 다크 스틸 장갑 외벽으로 무장한 메가코프 지역 치안 통제 분소.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "security",
+              "precinct",
+              "megacorp",
+              "drone"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "메가코프 치안 드론 분소 (3,6)",
+            "description": "순찰 드론 충전 도크와 경광등 장갑 캐노피, 다크 스틸 장갑 외벽으로 무장한 메가코프 지역 치안 통제 분소.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "security",
+              "precinct",
+              "megacorp",
+              "drone"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "메가코프 치안 드론 분소 (4,6)",
+            "description": "순찰 드론 충전 도크와 경광등 장갑 캐노피, 다크 스틸 장갑 외벽으로 무장한 메가코프 지역 치안 통제 분소.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "security",
+              "precinct",
+              "megacorp",
+              "drone"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "메가코프 치안 드론 분소 (5,6)",
+            "description": "순찰 드론 충전 도크와 경광등 장갑 캐노피, 다크 스틸 장갑 외벽으로 무장한 메가코프 지역 치안 통제 분소.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "security",
+              "precinct",
+              "megacorp",
+              "drone"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "메가코프 치안 드론 분소 (6,6)",
+            "description": "순찰 드론 충전 도크와 경광등 장갑 캐노피, 다크 스틸 장갑 외벽으로 무장한 메가코프 지역 치안 통제 분소.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "security",
+              "precinct",
+              "megacorp",
+              "drone"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "메가코프 치안 드론 분소 (7,6)",
+            "description": "순찰 드론 충전 도크와 경광등 장갑 캐노피, 다크 스틸 장갑 외벽으로 무장한 메가코프 지역 치안 통제 분소.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "security",
+              "precinct",
+              "megacorp",
+              "drone"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "메가코프 치안 드론 분소 (8,6)",
+            "description": "순찰 드론 충전 도크와 경광등 장갑 캐노피, 다크 스틸 장갑 외벽으로 무장한 메가코프 지역 치안 통제 분소.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "security",
+              "precinct",
+              "megacorp",
+              "drone"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "메가코프 치안 드론 분소 (3,7)",
+            "description": "순찰 드론 충전 도크와 경광등 장갑 캐노피, 다크 스틸 장갑 외벽으로 무장한 메가코프 지역 치안 통제 분소.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "security",
+              "precinct",
+              "megacorp",
+              "drone"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "메가코프 치안 드론 분소 (4,7)",
+            "description": "순찰 드론 충전 도크와 경광등 장갑 캐노피, 다크 스틸 장갑 외벽으로 무장한 메가코프 지역 치안 통제 분소.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "security",
+              "precinct",
+              "megacorp",
+              "drone"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "메가코프 치안 드론 분소 (5,7)",
+            "description": "순찰 드론 충전 도크와 경광등 장갑 캐노피, 다크 스틸 장갑 외벽으로 무장한 메가코프 지역 치안 통제 분소.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "security",
+              "precinct",
+              "megacorp",
+              "drone"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "메가코프 치안 드론 분소 (6,7)",
+            "description": "순찰 드론 충전 도크와 경광등 장갑 캐노피, 다크 스틸 장갑 외벽으로 무장한 메가코프 지역 치안 통제 분소.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "security",
+              "precinct",
+              "megacorp",
+              "drone"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "메가코프 치안 드론 분소 (7,7)",
+            "description": "순찰 드론 충전 도크와 경광등 장갑 캐노피, 다크 스틸 장갑 외벽으로 무장한 메가코프 지역 치안 통제 분소.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "security",
+              "precinct",
+              "megacorp",
+              "drone"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "메가코프 치안 드론 분소 (8,7)",
+            "description": "순찰 드론 충전 도크와 경광등 장갑 캐노피, 다크 스틸 장갑 외벽으로 무장한 메가코프 지역 치안 통제 분소.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "security",
+              "precinct",
+              "megacorp",
+              "drone"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "메가코프 치안 드론 분소 (3,8)",
+            "description": "순찰 드론 충전 도크와 경광등 장갑 캐노피, 다크 스틸 장갑 외벽으로 무장한 메가코프 지역 치안 통제 분소.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "security",
+              "precinct",
+              "megacorp",
+              "drone"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "메가코프 치안 드론 분소 (4,8)",
+            "description": "순찰 드론 충전 도크와 경광등 장갑 캐노피, 다크 스틸 장갑 외벽으로 무장한 메가코프 지역 치안 통제 분소.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "security",
+              "precinct",
+              "megacorp",
+              "drone"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "메가코프 치안 드론 분소 (5,8)",
+            "description": "순찰 드론 충전 도크와 경광등 장갑 캐노피, 다크 스틸 장갑 외벽으로 무장한 메가코프 지역 치안 통제 분소.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "security",
+              "precinct",
+              "megacorp",
+              "drone"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "메가코프 치안 드론 분소 (6,8)",
+            "description": "순찰 드론 충전 도크와 경광등 장갑 캐노피, 다크 스틸 장갑 외벽으로 무장한 메가코프 지역 치안 통제 분소.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "security",
+              "precinct",
+              "megacorp",
+              "drone"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "메가코프 치안 드론 분소 (7,8)",
+            "description": "순찰 드론 충전 도크와 경광등 장갑 캐노피, 다크 스틸 장갑 외벽으로 무장한 메가코프 지역 치안 통제 분소.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "security",
+              "precinct",
+              "megacorp",
+              "drone"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "메가코프 치안 드론 분소 (8,8)",
+            "description": "순찰 드론 충전 도크와 경광등 장갑 캐노피, 다크 스틸 장갑 외벽으로 무장한 메가코프 지역 치안 통제 분소.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "cyberpunk",
+              "security",
+              "precinct",
+              "megacorp",
+              "drone"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
             "label": "사이버 홀로그램 픽토그램 현판 3w (1,1)",
             "description": "Modular part cp_sign_holo_3w (prop_addon)",
             "role": "building",
@@ -4052,6 +6699,244 @@
               "building-gen",
               "modular-part",
               "part-role:tower_top"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "홀로그램 라멘·이자카야 포장마차 회랑 2w (1,2)",
+            "description": "Modular part cp_arcade_ramen_2w (arcade_bay)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:arcade_bay"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "홀로그램 라멘·이자카야 포장마차 회랑 2w (2,2)",
+            "description": "Modular part cp_arcade_ramen_2w (arcade_bay)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:arcade_bay"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "넷러너 사이버덱 암시장 캐노피 4w (1,1)",
+            "description": "Modular part cp_canopy_blackmarket_4w (canopy_portal)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:canopy_portal"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "넷러너 사이버덱 암시장 캐노피 4w (4,1)",
+            "description": "Modular part cp_canopy_blackmarket_4w (canopy_portal)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:canopy_portal"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "넷러너 사이버덱 암시장 캐노피 4w (1,2)",
+            "description": "Modular part cp_canopy_blackmarket_4w (canopy_portal)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:canopy_portal"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "넷러너 사이버덱 암시장 캐노피 4w (4,2)",
+            "description": "Modular part cp_canopy_blackmarket_4w (canopy_portal)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:canopy_portal"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "넷러너 사이버덱 암시장 캐노피 4w (1,3)",
+            "description": "Modular part cp_canopy_blackmarket_4w (canopy_portal)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:canopy_portal"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "넷러너 사이버덱 암시장 캐노피 4w (4,3)",
+            "description": "Modular part cp_canopy_blackmarket_4w (canopy_portal)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:canopy_portal"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "크롬 의체 튜닝 정비 베이 회랑 3w (2,2)",
+            "description": "Modular part cp_arcade_chrome_3w (arcade_bay)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:arcade_bay"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "메가코프 치안 드론 분소 장갑 캐노피 6w (1,1)",
+            "description": "Modular part cp_canopy_precinct_6w (canopy_portal)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:canopy_portal"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "메가코프 치안 드론 분소 장갑 캐노피 6w (6,1)",
+            "description": "Modular part cp_canopy_precinct_6w (canopy_portal)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:canopy_portal"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "메가코프 치안 드론 분소 장갑 캐노피 6w (1,2)",
+            "description": "Modular part cp_canopy_precinct_6w (canopy_portal)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:canopy_portal"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "메가코프 치안 드론 분소 장갑 캐노피 6w (6,2)",
+            "description": "Modular part cp_canopy_precinct_6w (canopy_portal)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:canopy_portal"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "메가코프 치안 드론 분소 장갑 캐노피 6w (1,3)",
+            "description": "Modular part cp_canopy_precinct_6w (canopy_portal)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:canopy_portal"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "메가코프 치안 드론 분소 장갑 캐노피 6w (6,3)",
+            "description": "Modular part cp_canopy_precinct_6w (canopy_portal)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:canopy_portal"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "넷러너 사이버덱 픽토그램 현판 2w (1,1)",
+            "description": "Modular part cp_sign_cyberdeck_2w (prop_addon)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:prop_addon"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "넷러너 사이버덱 픽토그램 현판 2w (2,1)",
+            "description": "Modular part cp_sign_cyberdeck_2w (prop_addon)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:prop_addon"
             ],
             "source": "authored",
             "confidence": "high"
@@ -6050,6 +8935,1466 @@
             }
           },
           {
+            "id": "cp-bgen-neon-ramen-izakaya",
+            "kind": "section",
+            "name": "홀로그램 네온 라멘·이자카야",
+            "width": 8,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  12,
+                  16,
+                  16,
+                  16,
+                  16,
+                  17,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  12,
+                  21,
+                  22,
+                  22,
+                  22,
+                  22,
+                  23,
+                  17
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  21,
+                  22,
+                  22,
+                  22,
+                  22,
+                  22,
+                  22,
+                  23
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  58,
+                  59,
+                  60,
+                  59,
+                  60,
+                  59,
+                  60,
+                  61
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  62,
+                  63,
+                  112,
+                  113,
+                  114,
+                  115,
+                  64,
+                  65
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  116,
+                  117,
+                  118,
+                  119,
+                  120,
+                  121,
+                  116,
+                  117
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  122,
+                  123,
+                  124,
+                  125,
+                  126,
+                  127,
+                  122,
+                  123
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 3,
+                "dy": 6,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 3,
+                "dy": 4,
+                "w": 2,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "1층 개방형 노렌 포장마차 바 카운터 회랑과 라멘 홀로그램 간판 위로 구룡식 다락 주방이 적층된 사이버 이자카야.",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:arcade_hall",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "cyberpunk",
+                "ramen",
+                "izakaya",
+                "arcade",
+                "food"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 3,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 3,
+                  "dy": 7
+                },
+                {
+                  "dx": 4,
+                  "dy": 7
+                }
+              ]
+            }
+          },
+          {
+            "id": "cp-bgen-cyberdeck-blackmarket-shop",
+            "kind": "section",
+            "name": "넷러너 사이버덱 암시장 상가",
+            "width": 8,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  12,
+                  16,
+                  16,
+                  17,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  12,
+                  16,
+                  21,
+                  22,
+                  22,
+                  23,
+                  16,
+                  17
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  21,
+                  22,
+                  12,
+                  16,
+                  16,
+                  17,
+                  22,
+                  23
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  58,
+                  59,
+                  21,
+                  128,
+                  129,
+                  23,
+                  60,
+                  61
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  46,
+                  35,
+                  130,
+                  131,
+                  132,
+                  133,
+                  36,
+                  37
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  52,
+                  43,
+                  134,
+                  135,
+                  136,
+                  137,
+                  44,
+                  45
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  138,
+                  139,
+                  140,
+                  141,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 3,
+                "dy": 6,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 3,
+                "dy": 3,
+                "w": 2,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "불법 개조 사이버덱과 아이스브레이커 칩을 밀거래하는 넷러너 서버 은신처와 크롬 통기둥 차양 상가.",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:canopy_annex",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "cyberpunk",
+                "cyberdeck",
+                "blackmarket",
+                "netrunner",
+                "canopy"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 3,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 3,
+                  "dy": 7
+                },
+                {
+                  "dx": 4,
+                  "dy": 7
+                }
+              ]
+            }
+          },
+          {
+            "id": "cp-bgen-synth-bar-nightclub",
+            "kind": "section",
+            "name": "신스웨이브 네온 클럽 바",
+            "width": 10,
+            "height": 8,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  5,
+                  6,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  4,
+                  -1,
+                  -1,
+                  7,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  142,
+                  9,
+                  10,
+                  143,
+                  17,
+                  16,
+                  16,
+                  16,
+                  16,
+                  17
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  144,
+                  14,
+                  14,
+                  145,
+                  23,
+                  22,
+                  22,
+                  22,
+                  22,
+                  23
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  24,
+                  146,
+                  147,
+                  148,
+                  27,
+                  25,
+                  26,
+                  25,
+                  26,
+                  27
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  38,
+                  39,
+                  40,
+                  41,
+                  42,
+                  35,
+                  36,
+                  35,
+                  36,
+                  37
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  47,
+                  48,
+                  49,
+                  50,
+                  51,
+                  43,
+                  44,
+                  43,
+                  44,
+                  45
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  53,
+                  54,
+                  55,
+                  56,
+                  57,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 2,
+                "dy": 7,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 1,
+                "dy": 4,
+                "w": 3,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "좌측 홀로그램 안테나 크라운 타워와 이퀄라이저 네온 정문, 우측 마젠타 VIP 칵테일 라운지가 ㄱ자로 맞물린 나이트클럽 바.",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:asymmetric_tower_l",
+                "tier:large",
+                "large",
+                "building",
+                "landmark",
+                "cyberpunk",
+                "nightclub",
+                "bar",
+                "synthwave",
+                "neon"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 7
+              },
+              "access": [
+                {
+                  "dx": 2,
+                  "dy": 8
+                },
+                {
+                  "dx": 3,
+                  "dy": 8
+                }
+              ]
+            }
+          },
+          {
+            "id": "cp-bgen-chrome-mod-workshop",
+            "kind": "section",
+            "name": "크롬 의체 튜닝 정비 공방",
+            "width": 9,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  12,
+                  16,
+                  16,
+                  16,
+                  17,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  12,
+                  16,
+                  21,
+                  22,
+                  22,
+                  22,
+                  23,
+                  16,
+                  17
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  21,
+                  22,
+                  22,
+                  22,
+                  22,
+                  22,
+                  22,
+                  22,
+                  23
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  58,
+                  59,
+                  60,
+                  59,
+                  60,
+                  59,
+                  60,
+                  59,
+                  61
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  62,
+                  63,
+                  64,
+                  67,
+                  68,
+                  69,
+                  64,
+                  63,
+                  65
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  149,
+                  150,
+                  151,
+                  152,
+                  153,
+                  154,
+                  149,
+                  150,
+                  151
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  155,
+                  156,
+                  157,
+                  158,
+                  159,
+                  160,
+                  155,
+                  156,
+                  157
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 4,
+                "dy": 6,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 3,
+                "dy": 4,
+                "w": 3,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "1층 개방형 크롬 의체 튜닝 작업대 아케이드와 유압 셔터 게이트 위로 냉각 배관 연구층을 얹은 사이버웨어 공방.",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:arcade_hall",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "cyberpunk",
+                "chrome",
+                "cyberware",
+                "workshop",
+                "arcade"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 4,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 4,
+                  "dy": 7
+                },
+                {
+                  "dx": 5,
+                  "dy": 7
+                }
+              ]
+            }
+          },
+          {
+            "id": "cp-bgen-holo-arcade-parlor",
+            "kind": "section",
+            "name": "레트로 홀로 오락실 센터",
+            "width": 8,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  12,
+                  16,
+                  16,
+                  17,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  12,
+                  16,
+                  21,
+                  22,
+                  22,
+                  23,
+                  16,
+                  17
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  21,
+                  22,
+                  12,
+                  16,
+                  16,
+                  17,
+                  22,
+                  23
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  24,
+                  25,
+                  21,
+                  128,
+                  129,
+                  23,
+                  26,
+                  27
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  46,
+                  35,
+                  161,
+                  162,
+                  162,
+                  163,
+                  36,
+                  37
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  52,
+                  43,
+                  164,
+                  165,
+                  166,
+                  167,
+                  44,
+                  45
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  168,
+                  169,
+                  170,
+                  171,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 3,
+                "dy": 6,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 3,
+                "dy": 3,
+                "w": 2,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "CRT 아케이드 캐비닛들이 도열한 네온 포티코 로비와 중앙 홀로그램 옥탑을 갖춘 레트로 사이버 오락실 센터.",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:cruciform_portico",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "cyberpunk",
+                "arcade-parlor",
+                "game-center",
+                "holo",
+                "portico"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 3,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 3,
+                  "dy": 7
+                },
+                {
+                  "dx": 4,
+                  "dy": 7
+                }
+              ]
+            }
+          },
+          {
+            "id": "cp-bgen-corp-security-precinct",
+            "kind": "section",
+            "name": "메가코프 치안 드론 분소",
+            "width": 10,
+            "height": 8,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  12,
+                  16,
+                  16,
+                  16,
+                  16,
+                  17,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  12,
+                  16,
+                  21,
+                  22,
+                  22,
+                  22,
+                  22,
+                  23,
+                  16,
+                  17
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  21,
+                  22,
+                  22,
+                  22,
+                  22,
+                  22,
+                  22,
+                  22,
+                  22,
+                  23
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  24,
+                  25,
+                  12,
+                  16,
+                  16,
+                  16,
+                  16,
+                  17,
+                  26,
+                  27
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  28,
+                  29,
+                  21,
+                  172,
+                  173,
+                  174,
+                  22,
+                  23,
+                  30,
+                  31
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  46,
+                  35,
+                  175,
+                  176,
+                  177,
+                  178,
+                  179,
+                  180,
+                  36,
+                  37
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  52,
+                  43,
+                  181,
+                  182,
+                  183,
+                  184,
+                  185,
+                  186,
+                  44,
+                  45
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  187,
+                  188,
+                  189,
+                  190,
+                  191,
+                  192,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 4,
+                "dy": 7,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 3,
+                "dy": 4,
+                "w": 3,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "순찰 드론 충전 도크와 경광등 장갑 캐노피, 다크 스틸 장갑 외벽으로 무장한 메가코프 지역 치안 통제 분소.",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:canopy_annex",
+                "tier:large",
+                "large",
+                "building",
+                "landmark",
+                "cyberpunk",
+                "security",
+                "precinct",
+                "megacorp",
+                "drone"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 4,
+                "dy": 7
+              },
+              "access": [
+                {
+                  "dx": 4,
+                  "dy": 8
+                },
+                {
+                  "dx": 5,
+                  "dy": 8
+                }
+              ]
+            }
+          },
+          {
             "id": "mod-cp_deck_nw",
             "kind": "section",
             "name": "[부품] 사이버 루프데크 북서",
@@ -6958,9 +11303,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  112,
-                  113,
-                  114
+                  193,
+                  194,
+                  195
                 ]
               }
             ],
@@ -6999,8 +11344,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  115,
-                  116
+                  196,
+                  197
                 ]
               }
             ],
@@ -7185,10 +11530,10 @@
             "rows": [
               {
                 "tiles": [
-                  117,
+                  198,
                   101,
                   102,
-                  118
+                  199
                 ],
                 "upperTiles": [
                   -1,
@@ -7199,10 +11544,10 @@
               },
               {
                 "tiles": [
-                  119,
+                  200,
                   105,
                   106,
-                  120
+                  201
                 ],
                 "upperTiles": [
                   -1,
@@ -7213,10 +11558,10 @@
               },
               {
                 "tiles": [
-                  121,
+                  202,
                   109,
                   110,
-                  122
+                  203
                 ],
                 "upperTiles": [
                   -1,
@@ -7260,7 +11605,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  123
+                  204
                 ]
               },
               {
@@ -7268,7 +11613,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  124
+                  205
                 ]
               },
               {
@@ -7276,7 +11621,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  125
+                  206
                 ]
               }
             ],
@@ -7326,8 +11671,8 @@
               {
                 "tiles": [
                   90,
-                  126,
-                  127,
+                  207,
+                  208,
                   93
                 ],
                 "upperTiles": [
@@ -7404,8 +11749,8 @@
                 ],
                 "upperTiles": [
                   74,
-                  128,
-                  129,
+                  209,
+                  210,
                   77
                 ]
               }
@@ -7447,10 +11792,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  130,
-                  131,
-                  132,
-                  133
+                  211,
+                  212,
+                  213,
+                  214
                 ]
               },
               {
@@ -7489,10 +11834,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  134,
+                  215,
                   -1,
                   -1,
-                  135
+                  216
                 ]
               }
             ],
@@ -7516,24 +11861,522 @@
                 "dy": 3
               }
             }
+          },
+          {
+            "id": "mod-cp_arcade_ramen_2w",
+            "kind": "section",
+            "name": "[부품] 홀로그램 라멘·이자카야 포장마차 회랑 2w",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  116,
+                  117
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  217,
+                  218
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "홀로그램 라멘·이자카야 포장마차 회랑 2w — building-gen 조립 부품 (arcade_bay).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:arcade_bay"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mod-cp_portal_izakaya_4w",
+            "kind": "section",
+            "name": "[부품] 네온 라멘·이자카야 노렌 대문 4w",
+            "width": 4,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  112,
+                  113,
+                  114,
+                  115
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  118,
+                  119,
+                  120,
+                  121
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  124,
+                  125,
+                  126,
+                  127
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "네온 라멘·이자카야 노렌 대문 4w — building-gen 조립 부품 (grand_portal).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:grand_portal"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mod-cp_canopy_blackmarket_4w",
+            "kind": "section",
+            "name": "[부품] 넷러너 사이버덱 암시장 캐노피 4w",
+            "width": 4,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  219,
+                  131,
+                  132,
+                  220
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  221,
+                  135,
+                  136,
+                  222
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  223,
+                  139,
+                  140,
+                  224
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "넷러너 사이버덱 암시장 캐노피 4w — building-gen 조립 부품 (canopy_portal).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:canopy_portal"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mod-cp_arcade_chrome_3w",
+            "kind": "section",
+            "name": "[부품] 크롬 의체 튜닝 정비 베이 회랑 3w",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  149,
+                  150,
+                  151
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  155,
+                  225,
+                  157
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "크롬 의체 튜닝 정비 베이 회랑 3w — building-gen 조립 부품 (arcade_bay).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:arcade_bay"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mod-cp_portal_chrome_3w",
+            "kind": "section",
+            "name": "[부품] 크롬 의체 공방 셔터 출입구 3w",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  152,
+                  153,
+                  154
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  158,
+                  159,
+                  160
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "크롬 의체 공방 셔터 출입구 3w — building-gen 조립 부품 (portal).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:portal"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mod-cp_portal_arcade_4w",
+            "kind": "section",
+            "name": "[부품] 레트로 홀로 오락실 네온 포털 4w",
+            "width": 4,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  161,
+                  162,
+                  162,
+                  163
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  164,
+                  165,
+                  166,
+                  167
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  168,
+                  169,
+                  170,
+                  171
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "레트로 홀로 오락실 네온 포털 4w — building-gen 조립 부품 (grand_portal).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:grand_portal"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mod-cp_canopy_precinct_6w",
+            "kind": "section",
+            "name": "[부품] 메가코프 치안 드론 분소 장갑 캐노피 6w",
+            "width": 6,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  226,
+                  176,
+                  177,
+                  178,
+                  179,
+                  227
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  228,
+                  182,
+                  183,
+                  184,
+                  185,
+                  229
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  230,
+                  188,
+                  189,
+                  190,
+                  191,
+                  231
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "메가코프 치안 드론 분소 장갑 캐노피 6w — building-gen 조립 부품 (canopy_portal).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:canopy_portal"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mod-cp_sign_cyberdeck_2w",
+            "kind": "section",
+            "name": "[부품] 넷러너 사이버덱 픽토그램 현판 2w",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  232,
+                  233
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "넷러너 사이버덱 픽토그램 현판 2w — building-gen 조립 부품 (prop_addon).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:prop_addon"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
           }
         ]
       }
     }
   },
   "previews": [
-    "5cd18590d47713ce3e2940e46b4a063eac69b63878362cd1c3384c35e4b4addd"
+    "51ddc1d15c33797b1d07ebf7ca137fbb2260dccee86cb575f9284e5b32de68af"
   ],
   "blobs": [
     {
-      "sha256": "00b06589225fc205fce753ef5ab76d149de4b8759194a12d87b61d4a16a00789",
+      "sha256": "eccaacb64abc6cb13cb2f581bb211fb945ac0c03e2af851d45d950c8d609542b",
       "mime": "image/png",
-      "bytes": 8816
+      "bytes": 15353
     },
     {
-      "sha256": "5cd18590d47713ce3e2940e46b4a063eac69b63878362cd1c3384c35e4b4addd",
+      "sha256": "51ddc1d15c33797b1d07ebf7ca137fbb2260dccee86cb575f9284e5b32de68af",
       "mime": "image/png",
-      "bytes": 12019
+      "bytes": 20895
     }
   ]
 }

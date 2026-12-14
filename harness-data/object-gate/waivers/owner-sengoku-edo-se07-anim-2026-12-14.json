@@ -1,0 +1,3611 @@
+{
+ "schema": "oprn-object-gate-owner-waiver/1",
+ "id": "owner-sengoku-edo-se07-anim-2026-12-14",
+ "owner": "구워도 되고 앞으로는 전부 오너 면제다 (2026-11-12 상시 면제 · 남은거 다 해 2026-12-14)",
+ "decidedAt": "2026-12-14",
+ "recordedBy": "Antigravity (owner standing waiver 2026-11-12; sengoku_edo/se07 mechanical & VQA PASS + 4-frame tailTile animations)",
+ "contexts": [
+  "bundle",
+  "shared"
+ ],
+ "items": [
+  {
+   "pixelSha256": "ac31b0c20acc09badeb4f23729a3c7a712fc0d6d02113f2c8207c8a783d1512b",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-clan-nobori-banner",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "0385ba62dd0abd4e",
+     "2605f6498aeb161a",
+     "6266db3badf2cc6c",
+     "923e12215d85c549",
+     "9e191fe892379c02",
+     "b16b42c087899efc",
+     "bec0410942b8e5bc",
+     "f73b4db1715c1d1d"
+    ],
+    "24": [
+     "00a3af36a7504e82",
+     "04b85c71481e9990",
+     "10a020ab613320d0",
+     "1607255f5517fc6a",
+     "1c420a34b8175818",
+     "2ea696a512bb47fb",
+     "39402f6acd0e4dae",
+     "395df125cd7394c0",
+     "3a32d1bf6c20ab21",
+     "3b273e32415e79a7",
+     "50e0714d8a2abfcd",
+     "5325d46671eeb142",
+     "5e9985a2e91edb6d",
+     "66146288316dca1c",
+     "69733bb78760419d",
+     "6c977f35d80a7d19",
+     "7594419dfb3cfe36",
+     "7d52d7cf765bd255",
+     "82edb1a5f42deb9a",
+     "8406c9e19cc3c919",
+     "8bf15ad3647d78a6",
+     "abb6ac4fde500d87",
+     "ac82a90aa57c204d",
+     "b19a420091d7a8cf",
+     "b27d5e1d1935c83d",
+     "c2ca1a135c26564d",
+     "c4e0a0f54486f535",
+     "d16044a4087ed2d4",
+     "d4ff85ad8b0e5cec",
+     "e1021e676051483e",
+     "e87d9b8f94e2dbc2",
+     "f3a550a260fb0e50"
+    ],
+    "32": [
+     "aea2dfa037df8e82",
+     "c895d1503fd923e3"
+    ],
+    "48": [
+     "0488986efb86e516",
+     "465c3800360617aa",
+     "511ab1c1e838b6c0",
+     "7c08ec5f991efc74",
+     "7d3eea04fad51d8e",
+     "8ac739a60e30ab34",
+     "9c3cb560b2890894",
+     "b8615a9aa77ed260",
+     "c7839090ea4e39bb",
+     "e720ed9150f60f2b",
+     "e8d98e3542538abd",
+     "ea6f1d202ac761b0"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "cef912f45f3387a8fa02b9e8442f17e7c8cf642b2320b2f2ce1960b1c637666a",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-chochin-lantern-post",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "06b99436060348b1",
+     "411f0be7cea4e232",
+     "4317475b643bcf19",
+     "a659a0585e343d0b",
+     "dd9cc2524ba33335",
+     "e1f9b47cf9356249"
+    ],
+    "24": [
+     "02b827f94d308c4a",
+     "62a6229361302414",
+     "6caf8fd0300ad430",
+     "6e0de160624e79cd",
+     "7c4e07c88f1b6dbb",
+     "8211bc526102f7ed",
+     "aac10d185cac6d5a",
+     "ab66c1e0a19725b5",
+     "b82d66d0169f5b29",
+     "c033907774ab1ce3",
+     "d2023fac24e64b76",
+     "d371f6a7a9b801a0"
+    ],
+    "32": [
+     "1d95f65a7804a4ec",
+     "79ffe6a28c30e6ee",
+     "a0762f299ccf8504",
+     "d73c85e0cc724d12"
+    ],
+    "48": [
+     "000bc91f2e2a45d1",
+     "2fb337ebe813d7e6",
+     "c63934fe44b55660"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0c60785eb72162252a7794f327cecf5116b75cc352139aac7e8f3b457a35741f",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-sake-barrel-stack",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "544fbe869c42cba2",
+     "86d8136abf1499ef",
+     "8f454b1ad44e6327",
+     "ed801eb2f7d3d770"
+    ],
+    "24": [
+     "10ebd069597f3bb1",
+     "1304c25530188403",
+     "219e841632837e4b",
+     "236a24f5b2bdcd23",
+     "2fedeadb6e62c8a7",
+     "305f758be6f0f818",
+     "37625a29940a5a97",
+     "37d650496c03c4f1",
+     "3b90c7ac4ce41599",
+     "41e115ea54e9e317",
+     "4dac78045ac10473",
+     "5f691db75b7ce1d5",
+     "73f9de2544c552fb",
+     "8c1a29dd62548cc4",
+     "98a036466e56a93f",
+     "9b6174a1bf182901",
+     "bd9ab71cba05cb37",
+     "bee20e649ed0b151",
+     "d17f3725fb7e32f5",
+     "e32102a188ee79dc",
+     "f94b2936013a40e7",
+     "fc587800b89123a1"
+    ],
+    "32": [
+     "753afd0a0a4834d2"
+    ],
+    "48": [
+     "11970cbcfbc7d7e6",
+     "578a162a7bc4a5ec",
+     "7728adad6ee0f18b",
+     "b16d434eaa543587",
+     "bf817a4c726d5607",
+     "c76d531838cbb781"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4efd2abe2dcc918748a6f750f7e6caae34fda968acb3e2103c0dd59ba1c9c1e0",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-machiya-camellia-planter",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "50d972b8f0ec78e3",
+     "b3aac15b9f205865",
+     "c2032df9944d828a",
+     "deb2b7f9d81fadca"
+    ],
+    "24": [
+     "26db86658abd7c75",
+     "2c9a82ddad28cae5",
+     "3448d9a87f61736e",
+     "3b1d884f98dca433",
+     "4185f2a4fa450a67",
+     "627ae30016c131d8",
+     "65cbab70b837c489",
+     "703281bbbcfbe57f",
+     "749159b77622f742",
+     "89559a24f8e80227",
+     "8aba79504a46f3ff",
+     "8bdbb0760f0787e1",
+     "8f2dfb3c8d1bc1a6",
+     "94c1771bda8f6eb3",
+     "9b3ba6a187ad2934",
+     "ac30a10b4b916dfc",
+     "b8e32f5e829335c8",
+     "c01876289f20f34b",
+     "c33e2bbc8becc389",
+     "dfd83b796413efcf",
+     "e15b9385e4e3c097",
+     "e211e1b0e419a146",
+     "f4353d807ca48494"
+    ],
+    "32": [
+     "986a62ad53334503"
+    ],
+    "48": [
+     "0780ba52ca067746",
+     "473be93cfa0d48f1",
+     "56f3cf9dd17c30b1",
+     "6bf5e5fe951884e9",
+     "b593826271d7ef87",
+     "f4e88b0b64af5d69"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "339a8e61f9ed03592e67908ed5b1bdfff4b08559dc036c9c28288d22363188e1",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-outdoor-onsen-bath",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0944fa5db9d6b84f",
+     "0bccd454b66e1d17",
+     "2230d06810120407",
+     "326c74c545e68fbb",
+     "4332a33c807826db",
+     "45215f2bc903a760",
+     "79a7c0612c9d4d5d",
+     "cd0a3af10963c185",
+     "db48154937e59293",
+     "e5e2229e025fcdb0",
+     "f38829378920af6b",
+     "f442663be91fa27d"
+    ],
+    "24": [
+     "0c975307b3706c06",
+     "170ed5caf666c36a",
+     "1a4cdf0ab6437cda",
+     "2bee381f828be879",
+     "3b4846ba97966ef7",
+     "439e46175717e4d8",
+     "4ac134621cd31534",
+     "9f9694fd3b25e8fe",
+     "9fda49967c453994",
+     "a992dd9608305ec7",
+     "bf864253c1cfc7d3",
+     "c180d8271eb17ad9",
+     "c4d6b505dd32d775",
+     "c4ed69c7e6c23947",
+     "d51216f44110649b",
+     "dd4de54109310d47",
+     "f20b0819e8bf613d",
+     "fbc6f1a565966e9a"
+    ],
+    "32": [
+     "205b80c3bace544d",
+     "264258011a1f609e",
+     "51d7dc8ed88160e9",
+     "551d168e6479b155",
+     "65489f27f9d69b68",
+     "7d72a96ad35262c4",
+     "b933aa6a424197af",
+     "e9aa415ef8993e99"
+    ],
+    "48": [
+     "0cbe6b9f158f270c",
+     "3fd20e85a5b396fe",
+     "826d5da261c06401",
+     "b284f8586601fe9c",
+     "cff287a6c424f1ec",
+     "f719e7059972c670"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9fb24ae67dad670cc927de8b319f201bcf8af66a95fd9fa7cef79561d0bccacb",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-shishiodoshi-tsukubai",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "65b107f9868c2851",
+     "94f51822922345e3",
+     "acbedd13518c7324",
+     "ad3a525eb3f3561b",
+     "b344741c3112689e",
+     "f604da36f8504cd8"
+    ],
+    "24": [
+     "5c297901805bb0f0",
+     "8c23360fe8fdc8c6",
+     "9d35b7b3cf092ea4",
+     "a92f1bbbae8bbe8d",
+     "bd66c066aa010676",
+     "c87fa5b27c5da714",
+     "d5a85079830cd58b"
+    ],
+    "32": [
+     "76f4eeaa1fc7453b",
+     "8d50af4964a54189",
+     "8e0848ed7d8341c3",
+     "a14775a1f9285225",
+     "c9e8d5dbbeafef11",
+     "e70360b6cfd084ee"
+    ],
+    "48": [
+     "67a2b020bf043222",
+     "d5f5b8ea199e0aab"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ce5b49fff7199878b947fb2fb1cbb66d6c6bd4f985175f8214847c6bc0648aaa",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-katana-tatara-hearth",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "53f5aec0c897a95a",
+     "64a6634f7ceb92e2",
+     "6a9513123ad07bc0",
+     "6cdcbe981e7b7f35",
+     "8002e563896319d1",
+     "9f5886827a1bf1df",
+     "af623bc9b9308831",
+     "cd90e4aa8ea74a1e"
+    ],
+    "24": [
+     "894aea623d0f3bb9",
+     "c51eac720f28b4f1",
+     "cbbd7549e16c1bae",
+     "f135368d1d07b97e"
+    ],
+    "32": [
+     "06634807e0f4e9f4",
+     "1ce4f0a38594f8c9",
+     "21d2756d5e0f6836",
+     "38fcb88c868a8936",
+     "40044cfa08234c19",
+     "40c4293888c81c34",
+     "41d881d590d05ae6",
+     "59dd526689a27f02",
+     "5a1b71f7ab4577f1",
+     "65792fd1c8f60a3f",
+     "6911f80b478b3a97",
+     "75e833ceb6e58b32",
+     "8bfedb0daf95ad73",
+     "9240ba6c30d36e98",
+     "a11d0cf4218460c8",
+     "b8b2574791f25b59",
+     "bfc0ff3905e30db9",
+     "c37b120f3ecc182f",
+     "c387f071a90f97f9",
+     "cad3a81c662f5810",
+     "d3bd567c0558301e",
+     "dd2fa7167bf5504d"
+    ],
+    "48": [
+     "e2d27acb51920fec"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0cf540657489eaa6421718e4a255036389e3d890809b4d2da87b7470fb5d97af",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-yatai-ramen-glow-stall",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "083e864770509ea7",
+     "1d7509e7056c4c82",
+     "3f9f767afda313c2",
+     "4c3171d2834210ec",
+     "5ec959967192766d",
+     "7861146fffc7cfe4",
+     "80d23d77b1ed3626",
+     "81ecd203e3fa9731",
+     "ed1ab3c479f177cd"
+    ],
+    "24": [
+     "132dc8cdbd23d092",
+     "8153eed4efa0e329",
+     "966b8278d1d06e4a",
+     "c929a5022c2d382b"
+    ],
+    "32": [
+     "01ad6dbd4f165db3",
+     "1656e5a43b88ad17",
+     "1eb18a20ddfb3b85",
+     "1ed367f87ef6db53",
+     "202598e26cb701fb",
+     "20cc70e969dd3d92",
+     "23aa688345dd478f",
+     "401021080e01a4dd",
+     "4161f1b346b76544",
+     "4c6fcead68a9a60b",
+     "5e7d886157d47394",
+     "6042d1a0994a5e4a",
+     "65fab055474088b1",
+     "76f5766836fb4818",
+     "85e3b84d48124eb0",
+     "89acf9496db98516",
+     "8f15b011608aa13e",
+     "905ef506d6e08df0",
+     "922684cb3133f187",
+     "9f30ba141e251a75",
+     "a1fba4db09e20af4",
+     "afcae2abc8ab192f",
+     "dc3ed12851e44283",
+     "dda2d5aaf027d974"
+    ],
+    "48": [
+     "89a4e3a643901644"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0ce2448805e7db94f6bed2394a98bfa4a02dd5a7494f874147a7447b02b0b29d",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-shop-noren-rack",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "18e4986feab32d0e",
+     "319a91009d8348be",
+     "58411fb42960ace1",
+     "95f5ca9787e78a72",
+     "97431b413e697c60",
+     "e4f5a29715ff7a06"
+    ],
+    "24": [
+     "43618f0318bcd65a",
+     "57cda21754b51df7",
+     "6d5d2dd6d00643f9",
+     "b8ae003bd9b27671",
+     "c84ad8bf48ecbcd4",
+     "d9fceca14155c3e3",
+     "dca463ffdf2b4005",
+     "f580234435e4ff2f"
+    ],
+    "32": [
+     "05c7b1d2e7b57db8",
+     "1e51aefc94fde93d",
+     "5c98952274b9815d",
+     "6314af045188a5b5",
+     "686c675c27416b41",
+     "d5f0c262d62d3f7c"
+    ],
+    "48": [
+     "07c908d79bebdb44",
+     "612f9db1d3c547f2"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0fb44f0a63a3a1d6ea1d85ec76d273d90878cca52b376d896a683a60a739c3b7",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-temple-incense-koro",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "130a796f4f907e7c",
+     "290221b5cbbddac0",
+     "3b9663e5ecc6c4ea",
+     "f11cccb50e80ce71"
+    ],
+    "24": [
+     "0353332877c701aa",
+     "07312d95a1f3dd28",
+     "0fa0bc723d3ffee5",
+     "10e0ab83deb13048",
+     "1e094a15cf391473",
+     "2367b52dcab33430",
+     "3bdbb7bc053f4465",
+     "4150bd514b55b0a7",
+     "480f4828db1c7ce7",
+     "4ab8de31bc95f320",
+     "5002025643e6168d",
+     "54a8c179c6adad7c",
+     "555a90114a649bb8",
+     "58fd5742480349a5",
+     "80096b12aef0c898",
+     "8dfa73bdc83f8f63",
+     "8fe04abcb2a9f3f9",
+     "98d97b967f9c66f4",
+     "a4212021c9f00e48",
+     "a6da830b244bbf04",
+     "f1dc4e71e22bfe24",
+     "fd22fc6036213dc6"
+    ],
+    "32": [
+     "8ff60eea0abc7e86"
+    ],
+    "48": [
+     "0d1720343d64b5bc",
+     "57899330345cfb7e",
+     "b21f7a126f78423f",
+     "eb276c71ad4c8a77",
+     "fa321546e55b1016",
+     "fa522c2cb4e655f8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "64c7fdce0269039e62e84e17df0aa1ce020bd1def05877245ad7fbf6ffaeab5a",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-river-pleasure-skiff",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "01594b7a6755c733",
+     "0977e4d5dcc61e01",
+     "0adfa521f110cefc",
+     "36d31598fe8780b2",
+     "511139994c124649",
+     "7d08afc0be2ad7f7",
+     "901ec394ebd50104",
+     "9fa6675ea608c5e0"
+    ],
+    "24": [
+     "0192d949f18d7558",
+     "042b9eaa90529d9f",
+     "0563301311b62f16",
+     "089f075bca010129",
+     "0e33b728a767571d",
+     "185418ae468ee8db",
+     "19e3266c10d49b3f",
+     "251925e243442396",
+     "43405551b462b01c",
+     "4fafa8963dcfa83b",
+     "65df8289dd542530",
+     "857cae98ee766a67",
+     "8bd41b6adfe8f294",
+     "915ed9bd58ff72c3",
+     "a24cc71cd6a9d8da",
+     "a330f4cdb7d9f7dd",
+     "a77402d6bd26f8f0",
+     "b5364fea381d73e0",
+     "bcc44130e20f3e94",
+     "bec61f82b417aea4",
+     "d1d581594d489641",
+     "d2df02ab27634045",
+     "d5e97b36ccb4c410",
+     "dd0e0a86d2ce6aba",
+     "e0ca334566100410",
+     "f078283bfd1af62e",
+     "ffbbeccd7a9e481f"
+    ],
+    "32": [
+     "843cdc60b4e8b891",
+     "feb4e85d3400f9aa"
+    ],
+    "48": [
+     "01501ab8ba8ac57a",
+     "1fadabce9f90509c",
+     "3358706b75a1d86a",
+     "5e99bbafc8f7287a",
+     "78a02e1a6791bc22",
+     "a8b4aa30931ce5eb",
+     "b264a552f28800ae",
+     "b8c46e7f5e81cb8d",
+     "bcc477b069eba2af",
+     "d284b9f5d8c70f52",
+     "d7bc1328485481aa",
+     "f41917f14529f633"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "86440d1f8c6a19464132674c7d5baf01ebf445245eccc804f77fa656c5b99383",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-watch-yagura-bell",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "227d386a8c22409c",
+     "46cecad46b223040",
+     "76063143c10e6625",
+     "c61355c5afde919b",
+     "cf6955a1924aebbb",
+     "f45588e5fd506197",
+     "f9a481c5dff556f1",
+     "fc8ebfc76c1d499b"
+    ],
+    "24": [
+     "06519148ebf873f9",
+     "145c86fb8285e8be",
+     "20beb912af613a4c",
+     "2712d9613723cbea",
+     "2b41d1c72b503098",
+     "2dd886333e4cd356",
+     "2f81ec139bb191c6",
+     "2ff6ca892f3bffc1",
+     "423f2fa1e07c35ba",
+     "46b8cfb6ac310435",
+     "53b62a561d509d5a",
+     "57d2e8f971932c3e",
+     "598caf3b4051e83d",
+     "5d1c9b508fa943c5",
+     "61286cc5e58fd209",
+     "6347a90d06120bd4",
+     "671e10c86469dc65",
+     "70bb41604aaaadc8",
+     "720cabe8579e751c",
+     "8615f31ffeae2610",
+     "920edde64e5a3bb2",
+     "9ad3fda81abab8cd",
+     "a30ae6fc355835c3",
+     "a41e15b522cd0f4d",
+     "a584d7d997beae45",
+     "ae6e9ce6c7281cc2",
+     "b2dfdce64917fa4c",
+     "b6e3874bb9ae9097",
+     "b8ffc39fddb2080a",
+     "c96894a1ccc82953",
+     "dab2c2c0efdc7e43",
+     "de8dcc8d2a992ae8",
+     "dffc1692aed61bd1",
+     "e2294f421eb5ab6b",
+     "f28dc1502de26801",
+     "f4c1bbbb1f7c0bb5"
+    ],
+    "32": [
+     "4a31903834b36cef",
+     "603df3fb2c062242"
+    ],
+    "48": [
+     "19dcb4813fed28e2",
+     "21cbb20687932d6c",
+     "459f90611f7793f9",
+     "4f2daad67fcc24ee",
+     "517bdac63edd2027",
+     "53ec76ac02fea434",
+     "79c228a418e5bc79",
+     "916b6cf059c86c10",
+     "b104eece05a3287e",
+     "de233b53178489d3",
+     "e8fb7d3e575d1e12",
+     "f6044071a448ebe4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "863718a41203a8a4c721d129637f994fe0caa1c120b0b01add8cdeb0e95ec048",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-samurai-weapon-stand",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1e0311f935ede1cc",
+     "35c1c4561504efa9",
+     "3890268afd8cfdbd",
+     "6e00fbb8113c1b89",
+     "f44dbb4cf022cd0f",
+     "fb0715e0eecd2a8a"
+    ],
+    "24": [
+     "5879688dcb4d42c8",
+     "5e4e8312b54c0721",
+     "88fc01fc1a82d0a2",
+     "8d4725b9d8465b71",
+     "9c48a4a8eda4e4ba",
+     "cc84ff56fe838f22",
+     "e1d9b4d80345a155"
+    ],
+    "32": [
+     "10c1a0e94cd8d4a9",
+     "b24cbee1c92acd58",
+     "c9a2f0ff8268e8ed",
+     "e3c4605b28eb0fe6",
+     "ef41bd6894fb3d3d",
+     "f48ab6f964bd6ffc"
+    ],
+    "48": [
+     "3a9773a6f9e2c21e",
+     "afcf964f16a562b4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8037b9d5e06c86f7ca1af483713416bfdd926266ece90ec2dde7d430ed70027b",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-drying-persimmon-rack",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "124f5615fd9ff271",
+     "22e9a38fe06947c6",
+     "589a6a812a311991",
+     "adc1f62baf22bff7",
+     "c3d33948390a7dcd",
+     "d54c917cf07caf2a"
+    ],
+    "24": [
+     "48f790b285ac334a",
+     "57bda4c0b8b7bdf2",
+     "5de1d5aa8652a3c0",
+     "6d4eba137fbdc492",
+     "a36a0b71e07eba86",
+     "aeb8fe16ea2e917b",
+     "bb65e0347b7b62fb",
+     "e73ae41cf666aa85"
+    ],
+    "32": [
+     "34608b76277bd0c8",
+     "70e1a73f6dd3fae0",
+     "81bb5393bd87fd63",
+     "dd7e68ead6661ac0",
+     "dd904c398fd0493a",
+     "f9d8b874586d91cc"
+    ],
+    "48": [
+     "ae3af95a01a08821",
+     "f39886ab6e3e8dde"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7a3690b776af12f0adaca299828f3f3a7c647740f9fc7def91487f72d98f96a6",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-decal-moss-puddle",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "29a2dc6e2e98bf22",
+     "6eb9c440b705da49",
+     "7e441e303ee83d91",
+     "b70f253f57e167a1"
+    ],
+    "24": [
+     "0fc575b04740d0fd",
+     "14006d545961c766",
+     "1bac346cdc1f0319",
+     "21bc7e177c2513c8",
+     "385152730e25239c",
+     "38ea69845f3c246d",
+     "3eb04bef9e1fbb10",
+     "41a293ce393952d6",
+     "4477e0e1777c5d06",
+     "4abf516b8df6ac0e",
+     "4d5b11be2e8682cf",
+     "53e79a4f6d7becf6",
+     "612234bb64a4d8d3",
+     "74a57e409c365fef",
+     "800620384d1853a5",
+     "833143b8e3d9a0ec",
+     "88dadd07c1833419",
+     "9be70840f6634e48",
+     "b944c9a161ad2217",
+     "e6a67a8d18e27f49"
+    ],
+    "32": [
+     "6df1737603bcde49"
+    ],
+    "48": [
+     "2a2363c616cb4266",
+     "3c5f9e3fd7fb8f8d",
+     "77a5ca6f27843a31",
+     "7b2deca1704c28a6",
+     "9e1b5652623a1c16",
+     "cc86ebd16d663cb8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0e38bb1a84f5aa21a1e396435c1bffcad2ad707f7ab9de9aa1799388bfef9a14",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-decal-sakura-street-mat",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2997ae47bde2219c",
+     "70b8c1a5637618bf",
+     "7d320bef44dbf974",
+     "dd2cf8f6fb56edf9"
+    ],
+    "24": [
+     "12a66848e2ebf39b",
+     "24ffe03f1a0ee8f5",
+     "27560e2cb4cbaa73",
+     "2e13cd18e2b3d52f",
+     "3bc1577a258a9103",
+     "407bb23df55e01f9",
+     "72f61fee9c262e8d",
+     "78e625e5fe8deae5",
+     "7d8a2ba6bd05786c",
+     "be34177fd6c4be26",
+     "bef49aa5c13ec4fb",
+     "cedddfdcf6bfb95e",
+     "d63c09bd680edd71",
+     "e24f7dae87681909",
+     "ee509e6706b7eae6",
+     "f8d3ad9b865e3676"
+    ],
+    "32": [
+     "4cd1258ab201285c"
+    ],
+    "48": [
+     "4e7707d9f00b15be",
+     "738b337c9ebcac3b",
+     "802d451995c7cadd",
+     "ae05bd33175adf0a",
+     "c69fa05ad3e360bd",
+     "fd253e94ae97f453"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1a6304c6c3240b9440b180bcf0dd3ad0fb9a23eb412ac42ca4eaa7be7e4c5b3e",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-clan-nobori-banner-v2",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "0b21a759bc156adf",
+     "2d21db53acf939a8",
+     "46466bf084a0e000",
+     "52e3c0941a4be14e",
+     "5875d41f1a649e8b",
+     "a058d4c580e4ae44",
+     "cc0e34cb6ca8ff2b",
+     "e5a33d0be63b0821"
+    ],
+    "24": [
+     "013d668584a33ae3",
+     "059112e4f510086f",
+     "08221a2c497eecba",
+     "09376eb9c1a008aa",
+     "1d9ebcd175320547",
+     "20911e9d268036bb",
+     "20d0efc99a0c0030",
+     "2ecadddb068b9aaf",
+     "36f508f677b1b68a",
+     "46ed865aaf156cee",
+     "47f14e3566ca5003",
+     "56660a2d552967da",
+     "5e9177bd385aae39",
+     "61c42048b92ba1bf",
+     "6d5eacbb873441f4",
+     "7bb17c766b8939c9",
+     "81ab3f1b5b19b8b1",
+     "81caa666f290138e",
+     "90bd10f5a1dfe2f0",
+     "955b9badb4fb84da",
+     "9560e392d52835ae",
+     "9d2c4645a3305162",
+     "a8d33b384f41fe0c",
+     "ad9be0a36d86cfe6",
+     "c4018df2fdadfb1e",
+     "c52717e0fb26f301",
+     "cc9267a717a9f720",
+     "ddda0c3e87183df7",
+     "e62d3a4253c69474",
+     "f6ded32a8920834d",
+     "f9fa3e39a7eb91f2"
+    ],
+    "32": [
+     "45a55330e09a4bac",
+     "9fbbbfad3b06d28e"
+    ],
+    "48": [
+     "13a56249bf379415",
+     "1b453d0e16fc668b",
+     "2eeefb5972ce6ddd",
+     "3ab16e6fb251942a",
+     "73f7e15c462b1eeb",
+     "8048fe9b32584303",
+     "a3d24f2fe56f7015",
+     "c6cfe6d2a705f419",
+     "f04a9410252e3615",
+     "f4a7dd823433a35e",
+     "f5f7d7555f8d7093",
+     "fb479e31e821a404"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "07124485f08981ba7d8f082d0583c5c9221ad32bf14a24b0cc11dc4e62492baf",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-clan-nobori-banner-v3",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "438eabe40b8cff9e",
+     "6eb0a0aa5012b83a",
+     "8ce5ebc27602aff7",
+     "9e191fe892379c02",
+     "ae1a1d1430d29383",
+     "d3b6b158adcaa3ce",
+     "d514cc4012b41bde",
+     "feb9e2b611656d34"
+    ],
+    "24": [
+     "0981af3dd5943953",
+     "111513c6a0bbff5c",
+     "207a9769bb9a5563",
+     "21de25c54417d406",
+     "3e22afd4c50c7e25",
+     "402867aabd39ec60",
+     "50c8b7eb893e5bc8",
+     "55ecec277b901506",
+     "5aa6799912a56bb0",
+     "5f5ea302d62ca30c",
+     "7612ada11d4c6177",
+     "791935ad220d9bbe",
+     "7b7e9a9569f555d1",
+     "8076dee471847d24",
+     "826661278d7a83f7",
+     "93c61416a78aa5c8",
+     "b0f3234dcb54d126",
+     "d38a3f31f130e95f",
+     "d6b1c432147d699d",
+     "d7a92f2299017cf0",
+     "da1e9c54269f7c7b",
+     "db8b642f86edf31a",
+     "e0944003ac680384",
+     "ea01da8b241ee676",
+     "f2f39398806fb7d6",
+     "f2f6ad75fb680b24",
+     "f3a550a260fb0e50",
+     "f5da8c9e7f8ed861",
+     "f5e2b9e78d4451b7",
+     "fd71c108ca91e766",
+     "ffda3e503ae7a384"
+    ],
+    "32": [
+     "5782319eeba8d8c0",
+     "6d9a5f7cd4f58a7d"
+    ],
+    "48": [
+     "05733ed6e2da1df4",
+     "3317f16b72718b9b",
+     "631c2721278ac459",
+     "707d27080f8cb9bf",
+     "86f802ffa32afb9c",
+     "98b48736be86767f",
+     "ae1d27faf74ec990",
+     "bb7541c26051038a",
+     "bbb6ed0cad50fc6b",
+     "bbffedee97627cbb",
+     "c2392d992475e8c5",
+     "dd1757811329ab1a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c725248fc44cf95a4752bcd69f16c1a7ad9bceadb94f138ef81998916b3c2684",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-chochin-lantern-post-v2",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1241850e503970f7",
+     "2d8ea53357643d6e",
+     "713baa4b3cf465d2",
+     "72cd6c2df5762d82",
+     "ab4877b174efaaec",
+     "b5d03dc509504e81"
+    ],
+    "24": [
+     "30b64296f8b64602",
+     "409c2c55d5f0a12e",
+     "551077dfe5650e75",
+     "695c8fa210378f91",
+     "815a5d272d87c564",
+     "9c5e445d68b3c046",
+     "ada67e6500fd4897",
+     "b3f1f593ac73a768",
+     "d9700a80f0dc9e42",
+     "dc741cd0494f374a"
+    ],
+    "32": [
+     "8fb5454fa5cd7150",
+     "9c6123725f924ea9",
+     "d8332794a228a14a",
+     "e6b0e36c4bd29105"
+    ],
+    "48": [
+     "14878d9c274a1b74",
+     "b13e3a8fe9491c84",
+     "e9ab65b2c6b9f610"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "635a679de056d066eff9cedb92104055a107f4638d80dfc80ba42ee83ed49f44",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-chochin-lantern-post-v3",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "04dfe78961225edc",
+     "068d8380fd122715",
+     "1d038422ecf676d8",
+     "57f6318a97c4f17d",
+     "b4c968f1f7908044",
+     "dbb301a773bd6274"
+    ],
+    "24": [
+     "42fee3b4e18a2416",
+     "58b97e6a2ac28651",
+     "68508a72eddcd30e",
+     "7393a53bdba76114",
+     "7d9f0f6aa3883bf1",
+     "81c37ee2bd470f3c",
+     "86479f42473e8874",
+     "a8aebcf1445cd643",
+     "c12431a123805b27",
+     "c5abe05a34e1dcd3",
+     "e1386d38dbb09bab",
+     "fbb87d0a4b93dbcf"
+    ],
+    "32": [
+     "10578eeb55366b48",
+     "3f2ec54fba7cc5c0",
+     "53cd00906d8673f3",
+     "fcd981ed55d910ea"
+    ],
+    "48": [
+     "3f77035ff21e544f",
+     "8d4cc0bfa39eeb83",
+     "a8838dc5daa0a62d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "df0161f99a39d987b689a2f9bb90ec825fe00d9965f4d07966e4b3b5845d9e0d",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-sake-barrel-stack-v2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "31f41f0dbb9ddd2b",
+     "6e466aba2cb759c2",
+     "d3543ccd4ff4ea84",
+     "fd6362ca65ee9ff9"
+    ],
+    "24": [
+     "025582d5c9d1f275",
+     "12a89cc45b270ac3",
+     "1b7d6e83267f2556",
+     "30374c7f21f6be6d",
+     "31542af8be0eb91a",
+     "5279ac672fe1d8ac",
+     "657b577d2e569d79",
+     "718370ec6d513cb8",
+     "794c6ba1c4d6d8e1",
+     "90aa2a034b6291ce",
+     "a12eb9640eea2d18",
+     "a183b3e9386264d6",
+     "bf873a0822ed7bdf",
+     "c02fd67d7fb3d495",
+     "c1a53990ff59c93d",
+     "c3fda69a574946d0",
+     "c8ee863374574ea4",
+     "ca385b3c0409518e",
+     "db6935a4dd766cef",
+     "e45cc45450046035",
+     "e7a65bc04f083b54",
+     "f24ed54b8ebe228a"
+    ],
+    "32": [
+     "e171920a8de3513c"
+    ],
+    "48": [
+     "2f716aa0c087579f",
+     "7b0ebe624b3ba632",
+     "c12e059b9ccd8ab5",
+     "ecddcdbc294901a6",
+     "f42ef0302d4c86b7",
+     "f5847d6754dc685a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "136b986e1a021a2fd4d1e9d53f08845817d48842a27ab95178cfbadce8f6a126",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-sake-barrel-stack-v3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "27fd5d9a4c076370",
+     "3d8036406e2ee191",
+     "8345198903fb2c1a",
+     "acf844b9a81b8bca"
+    ],
+    "24": [
+     "0c0d64bbb791b936",
+     "126bd18ab9b1975a",
+     "17d90e92e83ad2df",
+     "1d900af52516fa23",
+     "1ed775e54bc5f183",
+     "342d1c22ff742ef8",
+     "3ff7f2b4e0b383bf",
+     "430b157456b4beaf",
+     "5169ab3583135394",
+     "61ed746275297099",
+     "6d110d52bff32fd7",
+     "765c1dd31900e0e3",
+     "78b3bb9852186092",
+     "7ad860133e335c7b",
+     "80546079917b2f73",
+     "8819e5c7fdfc8d6f",
+     "979a2d92d66ae3c7",
+     "b3cb5ad269f559b7",
+     "b66e2b841ae126eb",
+     "bfa931363f6a38f5",
+     "c8bb1d9dc3b1adb2",
+     "cc15a5f8de49e5f5",
+     "ecf9c31504606e06"
+    ],
+    "32": [
+     "42412d8a8babfd2e"
+    ],
+    "48": [
+     "1880f77c5fdc8ed9",
+     "24e2ef0a53e88c24",
+     "439db6b0bf08a537",
+     "6e7ab1b6e49a4b12",
+     "b7b1c3aaaf0486c4",
+     "ed29c85d3c3705de"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7850edce1deec84654450d0cf472b69041338eaee7c9568de542edcd4f931971",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-machiya-camellia-planter-v2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "39f861116198c472",
+     "411b50a99641bf80",
+     "6318e52fd4a495f2",
+     "f728d0e21e529814"
+    ],
+    "24": [
+     "02c3021dd083c53a",
+     "065bca60eb51af91",
+     "07b5e7dc59e5f729",
+     "26f0bebca5398761",
+     "3f99d0eacfc0ebd1",
+     "492f00146b775fc5",
+     "4d9feb07a5a29d05",
+     "5a0e6ba4e1108c94",
+     "6213efdd61892cf5",
+     "6cda2fbca9ddd3ac",
+     "828b7f2d34542604",
+     "8c99ec318ad64ca0",
+     "8f11d0e95568d414",
+     "9d72bf04d7f99c5d",
+     "9ecd03a24476a32d",
+     "ae3e3fc5f17d154d",
+     "c46e2e9922974ca8",
+     "d07193930bd9f087",
+     "dde757b5a8254915",
+     "ed170c9690eac7c6",
+     "eea28ae51a75f797",
+     "f1087195cfe2f366",
+     "f1f20c232986eafb"
+    ],
+    "32": [
+     "98acc3eb0017acec"
+    ],
+    "48": [
+     "15cb9a7f46a7226b",
+     "1f645ac5cc765f77",
+     "2ade72964f0b5446",
+     "b338ad97738d3712",
+     "c55843b10cfb6503",
+     "d08eb1ce3d227551"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "269041cb0bb6107ff511603ef7057641ce381a62f262eca2063c525690f9d582",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-machiya-camellia-planter-v3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "25028ea3915ccb00",
+     "4beab905f9ee7d79",
+     "a44e43ada5324f38",
+     "a4b0f49879551909"
+    ],
+    "24": [
+     "07619120b121f181",
+     "1542de7cfa7f3c30",
+     "159e2803cbb2e868",
+     "175e0d7dcac70d2a",
+     "1cdb8d7efdcc1e85",
+     "50217b9387c67029",
+     "83ebbdda61d9f7e4",
+     "854f1791a82c5ac3",
+     "9a273cfef64f16e9",
+     "a3a20bbb9b07b635",
+     "ab6ff4e4b179ba7a",
+     "b31f3ac2b8bc86a9",
+     "c15af34a0a9d767d",
+     "c1a0bdeb6b506ce9",
+     "c3cb6dacded400b6",
+     "d338a32339dd4ae9",
+     "d84f7df8d81528d2",
+     "df06d090406facaf",
+     "e357d8993e2bd082",
+     "e5ff90ad837ab089",
+     "ec7c15b1d097e53b",
+     "fbaf6938160b85d8"
+    ],
+    "32": [
+     "ad8482a51213aaab"
+    ],
+    "48": [
+     "14e828d85899f387",
+     "181d8ee676fad7df",
+     "2dc83acbf426d066",
+     "a31ac7ebbc5298ba",
+     "c81e319570f8c6b3",
+     "d711356e18c29a1a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "97f271f24a3ac6148de9ce41a98000f899ca5f12598ae211ba3be991bb09aaae",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-chochin-lantern-post#f1",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "06b99436060348b1",
+     "0b23b667e0fffa77",
+     "4317475b643bcf19",
+     "a659a0585e343d0b",
+     "de3fe5a41e32a9a1",
+     "e1f9b47cf9356249"
+    ],
+    "24": [
+     "05374e86d7572125",
+     "08bf4cba4b767274",
+     "17c20e71d4e255bb",
+     "4a605fda858667e6",
+     "6caf8fd0300ad430",
+     "6e0de160624e79cd",
+     "88a1f906f5277725",
+     "ab66c1e0a19725b5",
+     "b82d66d0169f5b29",
+     "d2023fac24e64b76",
+     "d4dfced1df894fe1",
+     "dcc575b023be1a3a"
+    ],
+    "32": [
+     "1bf761707af14cde",
+     "2c689c56442b4b4d",
+     "b9da2772c49da66f",
+     "d73c85e0cc724d12"
+    ],
+    "48": [
+     "3a41b335d4576968",
+     "d5fde6ed502f0757",
+     "ebbaf23b40b5dcda"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c382f92e8bec5cf79d975652e2952740a5cacb83e06bfca5e9207e1e36ea5dec",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-chochin-lantern-post-v2#f1",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "2d8ea53357643d6e",
+     "38b05e5caa3e217e",
+     "72cd6c2df5762d82",
+     "7eb8e371dd9ba502",
+     "a86a2e0e5d4cd71e",
+     "b5d03dc509504e81"
+    ],
+    "24": [
+     "044a895a2df1b414",
+     "19277609efa74175",
+     "30b64296f8b64602",
+     "4c25a93cb1e78cfa",
+     "4d572861822bfa36",
+     "551077dfe5650e75",
+     "a0d7d45a3e4cfe63",
+     "ad54055a8922db37",
+     "b3f1f593ac73a768",
+     "dc741cd0494f374a"
+    ],
+    "32": [
+     "0292b9ada59f720a",
+     "903823b52028ef56",
+     "ccd9ed527f39a321",
+     "fd1d0154877a154a"
+    ],
+    "48": [
+     "2763b6b6546c3db0",
+     "2a3f1df70eafe2c8",
+     "8e1f2ff2f99c3c13"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9d65a465408a2ed7e1b17ded690644ead23ee65076ee86e72d12533d8eb3d205",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-chochin-lantern-post-v3#f1",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "068d8380fd122715",
+     "1d038422ecf676d8",
+     "2a03a3d053e17142",
+     "57f6318a97c4f17d",
+     "7e8b208ccce987e4",
+     "b4c968f1f7908044"
+    ],
+    "24": [
+     "3f1432d9ed782bae",
+     "40850115ac747ae3",
+     "416668a70c424306",
+     "436a952e5eab3bd8",
+     "4a2468555f9479d2",
+     "68508a72eddcd30e",
+     "a8aebcf1445cd643",
+     "c12431a123805b27",
+     "c2dfd0f18193472e",
+     "fa3caed454092775",
+     "fbb87d0a4b93dbcf",
+     "fc915ca4752b3f5f"
+    ],
+    "32": [
+     "2c5bcfc41c1b633c",
+     "53cd00906d8673f3",
+     "9c179b0f5e2aa06a",
+     "a53ce467ada5a85b"
+    ],
+    "48": [
+     "83702eac46cbcece",
+     "cf2c282796da421c",
+     "fdbef4d0e2ca4221"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5d92ad4e907252c6798d0f5385dbdc563d4d4fee236e9cc4ea6583417744fe6b",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-clan-nobori-banner#f1",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "0dd6743edd4965d6",
+     "18f947694ab5479f",
+     "377b486957305e89",
+     "4739fefffcd4f678",
+     "9e191fe892379c02",
+     "a2ae40794d63142e",
+     "b0e083ddf98b6775",
+     "bec0410942b8e5bc"
+    ],
+    "24": [
+     "0908716c5827263f",
+     "0bdc71f27e31f769",
+     "10a47d5cf61e94cd",
+     "1c420a34b8175818",
+     "25c3c9c2e1239e9d",
+     "26b57b7c079ca7d8",
+     "29a720afe691554a",
+     "2d45e73d107ed420",
+     "2eebcbb382f43fcf",
+     "35e96a7f97bfa1f2",
+     "3b12ecd0912c3c25",
+     "3b273e32415e79a7",
+     "56ad7f7648425737",
+     "5e9985a2e91edb6d",
+     "64827ad2ef0fcb2c",
+     "69733bb78760419d",
+     "72228ba73f525f53",
+     "7b8408f05219235d",
+     "8cb812eedc7654df",
+     "9a9b79b827853c63",
+     "a015830bf784cd35",
+     "a2126c2a2fdf9315",
+     "a988db108599896e",
+     "ac82a90aa57c204d",
+     "b19a420091d7a8cf",
+     "b8ae19b7a58b7c25",
+     "c4e0a0f54486f535",
+     "ca2fb3466d7be7fe",
+     "cc89a2393b3caaf7",
+     "d7f9a1c89d2cc722",
+     "e5ef98663a2ffe7c",
+     "f3a550a260fb0e50"
+    ],
+    "32": [
+     "2bdcf863cc0127f4",
+     "6bb0ab3722e6fe89"
+    ],
+    "48": [
+     "3ebff18b73518d3e",
+     "411ebfb74a9cfda2",
+     "4589ee005e23e702",
+     "465c3800360617aa",
+     "48f088772c75041d",
+     "55e7d70a3e327a9a",
+     "7c08ec5f991efc74",
+     "8a874c9411428c32",
+     "8ac739a60e30ab34",
+     "a2c70106c291603f",
+     "b71065bd75f53b37",
+     "bf2f47a01ecafa95"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a51f97fb3b88645042bcb6c4e48aa036668d89f4a75530415e118d39c66b55d9",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-clan-nobori-banner#f2",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "1c45c7c81c0178e7",
+     "4f893949be29701b",
+     "59b02a392b359b10",
+     "5b540008f9ebd494",
+     "7eeee5d27804d1d0",
+     "9e191fe892379c02",
+     "bec0410942b8e5bc",
+     "efd496ba5b299ed3"
+    ],
+    "24": [
+     "009675fe14735993",
+     "138d81ecb60207af",
+     "139a356ce783ba38",
+     "1c420a34b8175818",
+     "20a64437919a7e59",
+     "2da26ec8012b24cd",
+     "352de345f90a1fa1",
+     "3b273e32415e79a7",
+     "409d6a2f5c03d253",
+     "55bcf1ba97358e05",
+     "5e9985a2e91edb6d",
+     "6378d329e359d814",
+     "69733bb78760419d",
+     "74d9c9c8184a8b60",
+     "7c466f059d5f2cff",
+     "8874521e0c3b68a1",
+     "89d1e861208a6f9a",
+     "8f55658f10799930",
+     "ac82a90aa57c204d",
+     "b67605d26e500a17",
+     "bbb72b645ccf5816",
+     "c4e0a0f54486f535",
+     "c5960c998e0426d8",
+     "d80ca1a4258231fe",
+     "da015bb37f08a908",
+     "e6c2cc4a1552f6f2",
+     "ed68f60b17fbc218",
+     "f3a550a260fb0e50",
+     "f490611e2d0e5176",
+     "f7c508d56484f93b",
+     "faa0f8f3b4fe2f0f",
+     "ffe3794200f26858"
+    ],
+    "32": [
+     "25ec9a3d1b323662",
+     "fbf2bbe6e2667e50"
+    ],
+    "48": [
+     "1a18752c302acf06",
+     "20f15773d5e612b7",
+     "29cb6bc9c6939dc2",
+     "2aae393f8e14c678",
+     "465c3800360617aa",
+     "6bfa8cdf2bc1d956",
+     "7a35566539af7492",
+     "7c08ec5f991efc74",
+     "8668348fc60c071f",
+     "8ac739a60e30ab34",
+     "a4e335371fda0bda",
+     "fffe2abdbb5b9754"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "353648b5321528b90c28469793e92653d16102aa9a6153e3a6bbe2853a7d10d7",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-clan-nobori-banner#f3",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "161c228af6835fc7",
+     "6266db3badf2cc6c",
+     "73004e91be9e01e7",
+     "9e191fe892379c02",
+     "b5deab40c1d618d3",
+     "bec0410942b8e5bc",
+     "c5812a5008fce076",
+     "f73b4db1715c1d1d"
+    ],
+    "24": [
+     "04b85c71481e9990",
+     "09cbe3d5fab147cc",
+     "10a020ab613320d0",
+     "1607255f5517fc6a",
+     "199643efb12bf197",
+     "1c420a34b8175818",
+     "27efa6de984c8eaf",
+     "2ea696a512bb47fb",
+     "39402f6acd0e4dae",
+     "3b273e32415e79a7",
+     "4c173578de7e5e00",
+     "4f14848b90278b76",
+     "5130af6948921ad7",
+     "527d1ac3b602d4ce",
+     "55df391ce212fd0f",
+     "5e9985a2e91edb6d",
+     "5eb6217c98054087",
+     "627fc6adae01e4be",
+     "66146288316dca1c",
+     "69733bb78760419d",
+     "82edb1a5f42deb9a",
+     "8fc80b648a4374f1",
+     "9e43e30a014949a0",
+     "aac2fb115da8a68c",
+     "ac82a90aa57c204d",
+     "b27d5e1d1935c83d",
+     "c4e0a0f54486f535",
+     "d4ff85ad8b0e5cec",
+     "df7d50c5e4b0e55a",
+     "e1021e676051483e",
+     "f3a550a260fb0e50",
+     "fa97bb76d66a6a67"
+    ],
+    "32": [
+     "6c56b9a36e2c540e",
+     "86b5456311269022"
+    ],
+    "48": [
+     "465c3800360617aa",
+     "511ab1c1e838b6c0",
+     "7c08ec5f991efc74",
+     "7d3eea04fad51d8e",
+     "8ac739a60e30ab34",
+     "b1cc909a8f665456",
+     "c7839090ea4e39bb",
+     "cadeeb97d00db099",
+     "d98decbb38adabf6",
+     "e8d88a945e0249ef",
+     "fb07ffc1bfbb394c",
+     "fdcc862eebf62185"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0d68a5ccf5f0eca1edeaf8bdc8b8fb19801dafb8751b56f82630167c82e85b99",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-clan-nobori-banner-v2#f1",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "08e4459f1dba4f53",
+     "15c8999db4a03806",
+     "501c3c65fcef08aa",
+     "52e3c0941a4be14e",
+     "7cb00e37215f0604",
+     "a058d4c580e4ae44",
+     "d9607e830fcafccb",
+     "e5a33d0be63b0821"
+    ],
+    "24": [
+     "0334de165f945eb7",
+     "08221a2c497eecba",
+     "09376eb9c1a008aa",
+     "0f5765e721e398a0",
+     "217e207c7f324fb3",
+     "2ecadddb068b9aaf",
+     "37a717937adb606c",
+     "4379ceef221fee36",
+     "489576aa7c2ac929",
+     "50a38c8cd328dce2",
+     "56660a2d552967da",
+     "580b814020723975",
+     "61c42048b92ba1bf",
+     "67c13f25dd52109b",
+     "79b6bc8347cd2adb",
+     "7bb17c766b8939c9",
+     "86c8045a9b0cd8c7",
+     "955b9badb4fb84da",
+     "9b1d515b5d74180b",
+     "a8d33b384f41fe0c",
+     "b1f0208521daec91",
+     "b3b8c783a2fe1a0d",
+     "bd7ba9bd8fb700a7",
+     "d0b0dedc474e321a",
+     "d196db6e10500290",
+     "d4e9e9b1ce54d819",
+     "d92cb1cc9facd293",
+     "e61bed5aa90de329",
+     "e62d3a4253c69474",
+     "ea8aa86bb9edb038",
+     "f9ef92b5ef95740b"
+    ],
+    "32": [
+     "28c4da7ef7c8247b",
+     "60e3143f0de74166"
+    ],
+    "48": [
+     "0270efeab3c8c393",
+     "181659daed0d12b7",
+     "2eeefb5972ce6ddd",
+     "4fabc2b82fdeee71",
+     "516a179155a15a02",
+     "5d3afa1564ffaefe",
+     "6acc21cc8327cb8c",
+     "93c390679d8bedf3",
+     "a3d24f2fe56f7015",
+     "b537f5c924a1114e",
+     "e59f711fd528ed6f",
+     "f04a9410252e3615"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f6430ad6e2711d6723ace62069fb5cb1d593df184d270e3e29365b7bcc842b68",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-clan-nobori-banner-v2#f2",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "458c2f086bfd7444",
+     "52e3c0941a4be14e",
+     "72f6807e52922284",
+     "8f6915605587a221",
+     "a72af28c2af97907",
+     "c001651cc8bc99ab",
+     "e1b7502e1cb79b0f",
+     "e5a33d0be63b0821"
+    ],
+    "24": [
+     "08221a2c497eecba",
+     "09376eb9c1a008aa",
+     "0aaa09baba89cdc0",
+     "1615b18b49530d77",
+     "198fb6057d8000dd",
+     "26b89a0226946a58",
+     "295390484496589a",
+     "433954631625b3cd",
+     "4739ff2880ef1156",
+     "4857cb22f79ec25c",
+     "56660a2d552967da",
+     "5d398cd229bf8c32",
+     "60f6c9ef4fba5bb0",
+     "63d589d50b660cfd",
+     "63d801360b9a15b8",
+     "657b79e4e6348dff",
+     "7220867d84c54435",
+     "75452a0d3202777b",
+     "760dddc71aa80c3c",
+     "8e34a636f96352c5",
+     "8f6b3e5b6281b012",
+     "934826a0de5e873a",
+     "955b9badb4fb84da",
+     "a84eaed495179622",
+     "a8d33b384f41fe0c",
+     "c2a51a04f039f912",
+     "c6da18e98c2755e1",
+     "e62d3a4253c69474",
+     "f70265c8e6101db4",
+     "f714ce8af52a59c0",
+     "fd52e15751f85c78"
+    ],
+    "32": [
+     "2bc841fb24cf6107",
+     "2d11377d6d361d69"
+    ],
+    "48": [
+     "020295470c199abd",
+     "096d272a03f01d7d",
+     "0df46bacdf5f6581",
+     "2eeefb5972ce6ddd",
+     "353e321d8f7ef68c",
+     "775da18d472fde95",
+     "a3d24f2fe56f7015",
+     "da77671968b71102",
+     "f04a9410252e3615",
+     "f1ec81c95a43bea4",
+     "fb129a3a07b4f845",
+     "fe98ec82ca01151c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "cbe3bf8d12b011a8cc40dc7d8a91aef080d987c1e4f26eac159c92db03f2e2d9",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-clan-nobori-banner-v2#f3",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "0b21a759bc156adf",
+     "0e95a7d15949baae",
+     "446c1643be656f1f",
+     "45bb0539c09b06fc",
+     "52e3c0941a4be14e",
+     "a058d4c580e4ae44",
+     "c7cf6937d6443ae1",
+     "e5a33d0be63b0821"
+    ],
+    "24": [
+     "059112e4f510086f",
+     "08221a2c497eecba",
+     "09376eb9c1a008aa",
+     "0b19c745cc5e81de",
+     "1f571d09801232fa",
+     "20911e9d268036bb",
+     "2a4c6970238c2f80",
+     "2aca99e9ca5d1d53",
+     "2ecadddb068b9aaf",
+     "47f14e3566ca5003",
+     "4e0e1e9a2be843d5",
+     "51aa373e39847c41",
+     "56660a2d552967da",
+     "7314e7302f84059b",
+     "7bb17c766b8939c9",
+     "8521e5def09a756e",
+     "90bd10f5a1dfe2f0",
+     "91a8ea162ba49896",
+     "94d7090190300095",
+     "955b9badb4fb84da",
+     "9560e392d52835ae",
+     "a8d33b384f41fe0c",
+     "ad8d8dbb46bae1e5",
+     "ad9be0a36d86cfe6",
+     "b9ac1edc621d50ae",
+     "bb71cb98b5b0fefe",
+     "c4018df2fdadfb1e",
+     "cca81f56d650c459",
+     "dac904a125716d81",
+     "e62d3a4253c69474",
+     "f9fa3e39a7eb91f2"
+    ],
+    "32": [
+     "c5dd2890d0b3fea9",
+     "d05bdb882f879822"
+    ],
+    "48": [
+     "2eeefb5972ce6ddd",
+     "3ab16e6fb251942a",
+     "6c6657629fa51a07",
+     "73f7e15c462b1eeb",
+     "a3d24f2fe56f7015",
+     "c0aabd847b5347e4",
+     "cb353bf7ed092fcc",
+     "d503e0986c898771",
+     "ef3e7bf2d3a55193",
+     "f04a9410252e3615",
+     "f4a7dd823433a35e",
+     "fedf67fa3c0726be"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5824e77432e2ffe00a511c5c085e137050e1c2c64e7d5214ea866efdc50500b9",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-clan-nobori-banner-v3#f1",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "0bb94885f795e6b6",
+     "59efbde9d388d9aa",
+     "91463ef6cc7f6941",
+     "95cf4e32d6975b46",
+     "9e191fe892379c02",
+     "a598847ce038b20a",
+     "c56dc2122eb512c6",
+     "ee289ac76958570d"
+    ],
+    "24": [
+     "088197a5d91046ea",
+     "1822dfcf1a6901e6",
+     "2addab59860821e2",
+     "394da7179646a9dc",
+     "46036989e7b19db2",
+     "4a32dc5ddc00f42a",
+     "55676e9d74b8e3b5",
+     "55ecec277b901506",
+     "70938d73423adefd",
+     "72490adad7d97d9f",
+     "72c03fae20ddcbaa",
+     "7469b149d0fec9c0",
+     "786a17f89810b54c",
+     "87deae74e4503265",
+     "95ea0243b3f4a273",
+     "a36938f992d57b90",
+     "aa01f2af8182b54a",
+     "aa8fe92edf4e80a5",
+     "b0f3234dcb54d126",
+     "c9ca2e26e5dc63c1",
+     "d02bc75601a65b80",
+     "d2d8456e51f0adf3",
+     "d6b1c432147d699d",
+     "e2db3ecd985989e3",
+     "ee9341e4e2642ab8",
+     "f0b5ba7d90518a0b",
+     "f2f6ad75fb680b24",
+     "f3a550a260fb0e50",
+     "f5e2b9e78d4451b7",
+     "f652223cccaa1518",
+     "f8b51ca81d8792c5"
+    ],
+    "32": [
+     "022174228ac895a0",
+     "09ad8f944ac06c97"
+    ],
+    "48": [
+     "2d72b1d58672ccf0",
+     "62b989f0a96aae04",
+     "79833c3ee5d8b078",
+     "7d067834d740494b",
+     "7fdcd5f9c748641e",
+     "a819877ba5d097ff",
+     "ab977dfa12265749",
+     "d5415dfde9bd3be7",
+     "e632413ab6ec0f31",
+     "e88f8eace9c9a92a",
+     "f4735ae6f7786d04",
+     "fb91f0b2106e7ad2"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "daae96ce34dcdd97cf87b3f2424c926d93dab30fa3c61ec7f17246a052ce7b9a",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-clan-nobori-banner-v3#f2",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "0ab15506221255ae",
+     "25d946f408cff99d",
+     "3d0ac6ac946e8d0a",
+     "438eabe40b8cff9e",
+     "741f76a8a4156e08",
+     "9e191fe892379c02",
+     "a52338c610c7a653",
+     "c4aa46422cc09c69"
+    ],
+    "24": [
+     "1a797206a5727afb",
+     "31d26831637a8da1",
+     "3ae744562acdb7d6",
+     "4446df7a77b3bdeb",
+     "44bac99bc5b98700",
+     "46452ea7146f70bf",
+     "48a791ebf06cbbb1",
+     "497c3ac05f554689",
+     "508dc4a0d63a439c",
+     "51d573ee1806bb1b",
+     "55ecec277b901506",
+     "5aa6799912a56bb0",
+     "64a5770c14f2829c",
+     "778133d7bc78dcce",
+     "78a9154fb1f150e1",
+     "7b7e9a9569f555d1",
+     "8017b819de14e9aa",
+     "810d5a412b1b6c97",
+     "84de7e4c97c356da",
+     "891722bd7ff70316",
+     "91f83b787ba7a053",
+     "924a0f29c52aae18",
+     "ad68559b0fad38ea",
+     "c2cfaa546cfe01a3",
+     "d6b1c432147d699d",
+     "e5b73d198ed9e8b8",
+     "e6bd3b81bf3d8c10",
+     "f2f6ad75fb680b24",
+     "f3a550a260fb0e50",
+     "f5da8c9e7f8ed861",
+     "f5e2b9e78d4451b7"
+    ],
+    "32": [
+     "8022a904059095b9",
+     "a69d7c353346faf2"
+    ],
+    "48": [
+     "3f9096ac62a60ee3",
+     "4be33654e376c367",
+     "5553af5972cbf52b",
+     "6d765ea60c69438d",
+     "707d27080f8cb9bf",
+     "769e7b0874255009",
+     "96bd9d3c927a621d",
+     "bb7541c26051038a",
+     "bbffedee97627cbb",
+     "eb24becbe0bc79c1",
+     "ee8685fa12981457",
+     "f26517022284bbeb"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6946e918e8a83ce304743c7400d05b4e67ccce7529c8e8bdaa321135fe68031a",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-clan-nobori-banner-v3#f3",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "3e159ec5913f8720",
+     "76717f00f668f3e6",
+     "780a4a86905c1f76",
+     "846d1d36bca310c9",
+     "8ce5ebc27602aff7",
+     "9e191fe892379c02",
+     "c4c1fd4f251a1297",
+     "d514cc4012b41bde"
+    ],
+    "24": [
+     "0981af3dd5943953",
+     "111513c6a0bbff5c",
+     "3dbf21110b0f02bf",
+     "402867aabd39ec60",
+     "43cc7f81819f9cf1",
+     "4ffc97fb57e2eef5",
+     "55ecec277b901506",
+     "5d3d50702b6db691",
+     "5f5ea302d62ca30c",
+     "6b2eda733112a62e",
+     "791935ad220d9bbe",
+     "8076dee471847d24",
+     "83814c01b0778d77",
+     "83ccce14c9c0ab6b",
+     "986cca805e13b717",
+     "98b7bf99e933ef27",
+     "a54762c941ca42af",
+     "a71dbce3815f3241",
+     "b0f3234dcb54d126",
+     "b8ccdb86359d0eec",
+     "d670b0feb94222c6",
+     "d6b1c432147d699d",
+     "db8b642f86edf31a",
+     "def4683fbcc7f0cb",
+     "e8f698365204fc29",
+     "ea01da8b241ee676",
+     "f2f39398806fb7d6",
+     "f2f6ad75fb680b24",
+     "f3a550a260fb0e50",
+     "f493bdd6955eced8",
+     "f5e2b9e78d4451b7"
+    ],
+    "32": [
+     "10178db4b79edfeb",
+     "d60004a07fe3c948"
+    ],
+    "48": [
+     "05733ed6e2da1df4",
+     "0d42fdf7d81935a8",
+     "566fba64a9c4f432",
+     "606211eb8827e753",
+     "6be63a518bcd7f72",
+     "7b6bb410c7bd17ce",
+     "9133eb489ed4157b",
+     "a1ed8a8e55ba9c72",
+     "afe31541e0875825",
+     "bbb6ed0cad50fc6b",
+     "bdbbe51fa0887d52",
+     "c2392d992475e8c5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0ee8c39aa66c4e61e308d407198257bc98b1ba5c9fe3371d3e6a92d5911df092",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-decal-moss-puddle#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "02025261991b77d9",
+     "19835f4da7a75af9",
+     "297cd42038eb50e9",
+     "67f01e21430dca89"
+    ],
+    "24": [
+     "06624e1460b7198f",
+     "0fc575b04740d0fd",
+     "1b6711a2e8fbb7ee",
+     "21bc7e177c2513c8",
+     "2cb28bd97cba5fc2",
+     "34a045d20936ef37",
+     "385152730e25239c",
+     "38ea69845f3c246d",
+     "3eb04bef9e1fbb10",
+     "41a293ce393952d6",
+     "4326a268ca491b92",
+     "4477e0e1777c5d06",
+     "53e79a4f6d7becf6",
+     "612234bb64a4d8d3",
+     "74a57e409c365fef",
+     "800620384d1853a5",
+     "9be70840f6634e48",
+     "bf523b5783f58238",
+     "c5039632ec97b449",
+     "d1248a64278fe342"
+    ],
+    "32": [
+     "5b5b7a11c1a35fb7"
+    ],
+    "48": [
+     "035e373ace4659ea",
+     "164566879793e9c4",
+     "1b22b7885738ed1b",
+     "21a050663ec4a6b6",
+     "beac0d2da3dfa980",
+     "bf756bb3354bbaf8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4b183641ac21db53b02017c90eb6adb628f575da50aacf31c219e551e96f7a07",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-decal-moss-puddle#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "23523c5a34c4e658",
+     "4b8223fd17e64d46",
+     "570e85327531dbc6",
+     "65222534d37bc872"
+    ],
+    "24": [
+     "0fc575b04740d0fd",
+     "21bc7e177c2513c8",
+     "38ea69845f3c246d",
+     "41a293ce393952d6",
+     "4477e0e1777c5d06",
+     "53e79a4f6d7becf6",
+     "53f91b2f8e084710",
+     "5766af91585c1b9a",
+     "5d6432a1bb4ab2e4",
+     "612234bb64a4d8d3",
+     "729e982a60d75686",
+     "74a57e409c365fef",
+     "800620384d1853a5",
+     "9be70840f6634e48",
+     "9c9f14045099fac3",
+     "a619647334e53f8c",
+     "abb57bb5a135c336",
+     "bb5d27298159b449",
+     "bec87691e507635a",
+     "f132c8a3ed498434"
+    ],
+    "32": [
+     "0c8449047518f7c1"
+    ],
+    "48": [
+     "06d587c842e2c36e",
+     "094f4233d8d1048d",
+     "1d249f60d928a42a",
+     "5f936fad00a73d46",
+     "d179b5f465468be1",
+     "f1e09c84ea2038b4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a8bd17b4305b7886e5e6e84321fe398f91fd56a085806e6135f76965ee543907",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-decal-moss-puddle#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0a7a4aeac4ea6c71",
+     "961769ffcf616ced",
+     "97317b765c0bc8fc",
+     "af50c2ac7e6008f1"
+    ],
+    "24": [
+     "00a42fd244281069",
+     "0fc575b04740d0fd",
+     "11a1ccb15cae5f38",
+     "21bc7e177c2513c8",
+     "2a706c997d709c13",
+     "385152730e25239c",
+     "38ea69845f3c246d",
+     "3eb04bef9e1fbb10",
+     "41a293ce393952d6",
+     "4477e0e1777c5d06",
+     "4982358c399caaee",
+     "53e79a4f6d7becf6",
+     "5601c8c3540aad6c",
+     "612234bb64a4d8d3",
+     "74a57e409c365fef",
+     "800620384d1853a5",
+     "8b6a74b6965e9f12",
+     "9be70840f6634e48",
+     "a8f682a07b0fa731",
+     "f3a11441548266e8"
+    ],
+    "32": [
+     "550fe2505c297cff"
+    ],
+    "48": [
+     "2335991944f0501d",
+     "7e6f83e543b2b3dc",
+     "a7d8559f7917232f",
+     "b08de299a51ebca0",
+     "c88f565a94c8a362",
+     "ecc311b62c6425ea"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c4d57644374420c7cf49df2ebce9035ce34d79cfda8b599de3ead863a4c379c4",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-drying-persimmon-rack#f1",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "04e19e8d52e69a91",
+     "1b0dca816ee2167d",
+     "445833a8e7fc18cc",
+     "58e1366744ab490a",
+     "bf0cc83719aeebdd",
+     "db7056f6a039f3dd"
+    ],
+    "24": [
+     "57bda4c0b8b7bdf2",
+     "6d4eba137fbdc492",
+     "959fa0036dfd8eea",
+     "9821d230a36da991",
+     "a36a0b71e07eba86",
+     "d8482c51791bff56",
+     "dfef9d1039795206",
+     "e73ae41cf666aa85"
+    ],
+    "32": [
+     "731c7bc6d848446d",
+     "827b38e2c0a620de",
+     "92dc7e3e8c9722a2",
+     "a8bb6e0b40848fb7",
+     "cc550dd8c5a570d3",
+     "e70c339f2df4c2d0"
+    ],
+    "48": [
+     "c2176ff303007e39",
+     "e92842e414bc535e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "56c7aa41cdb0e90ea7176154ef2e00c6d3a377bd648fbb0738b9a7b739a07b79",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-drying-persimmon-rack#f2",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4579b1e69c894edd",
+     "6375544ca73d4768",
+     "6b60cb64abb6b4a9",
+     "b6ad9a3600b3de4a",
+     "c809de56fa0802ab",
+     "ef7b0344b2193b9d"
+    ],
+    "24": [
+     "2a4adae8fa0a4219",
+     "2bf9b4bfa4fdd1c4",
+     "57bda4c0b8b7bdf2",
+     "6d4eba137fbdc492",
+     "7d7661951e8cf2a9",
+     "9961b1d295b6a91b",
+     "a36a0b71e07eba86",
+     "e73ae41cf666aa85"
+    ],
+    "32": [
+     "1cb7355ceb36d6b8",
+     "215be5480770eaf1",
+     "375d8c907c7015ed",
+     "3d055011a2ca59ca",
+     "4aab7b5eff182179",
+     "92991de2a9ae5e17"
+    ],
+    "48": [
+     "840edfaf16804540",
+     "d68cb66eaf5b6780"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0aff080c53a34d85937f4a3ba44f33cb3272e75d918694c47934b5182cafa09f",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-drying-persimmon-rack#f3",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "39a54715410fe467",
+     "65d2ddecdc247b1e",
+     "8b624d5dfe509eb5",
+     "a119f0800074d616",
+     "c910ea5509a85875",
+     "ce247d7ae5a31fe9"
+    ],
+    "24": [
+     "0d26d222b4df0f58",
+     "57bda4c0b8b7bdf2",
+     "6b4f9b1ed1dfd678",
+     "6d4eba137fbdc492",
+     "a36a0b71e07eba86",
+     "d07e24c04c3c9fb5",
+     "e73ae41cf666aa85",
+     "f1b065db6e7c431e"
+    ],
+    "32": [
+     "2236587518591caa",
+     "245b4059bd9c1b20",
+     "9034a8f9a5ff31c1",
+     "aa452afba804ae44",
+     "aaa87f99dd1327ce",
+     "b8fbf55b3aa95c6a"
+    ],
+    "48": [
+     "7db2fc2020cd3e39",
+     "c0cd820490cf5a9e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "cdbc2fe173297c19e6d8616caccb498d77cff5202f886fe21275f90c002cab0c",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-katana-tatara-hearth#f1",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "6a9513123ad07bc0",
+     "825b2a80eb03d425",
+     "923e485f70278189",
+     "9f5886827a1bf1df",
+     "af623bc9b9308831",
+     "c0e7a475df17f156",
+     "cd90e4aa8ea74a1e",
+     "de461f09514d1710"
+    ],
+    "24": [
+     "1a8233abd1e527c1",
+     "b40232dd8e2eef1c",
+     "c51eac720f28b4f1",
+     "f135368d1d07b97e"
+    ],
+    "32": [
+     "08b67afb849e61d8",
+     "0f445a58b4c9c64e",
+     "1ce4f0a38594f8c9",
+     "2f904581df87c72f",
+     "38fcb88c868a8936",
+     "40f7788366b14fc3",
+     "4a43d890a143695b",
+     "59dd526689a27f02",
+     "65792fd1c8f60a3f",
+     "68c433d2bae64e4b",
+     "786279e52c59f03b",
+     "8bfedb0daf95ad73",
+     "90b1e7f87e979da2",
+     "9240ba6c30d36e98",
+     "9f77ba6746c1d06f",
+     "a441a0eea6b53251",
+     "abf93de4a8f44415",
+     "c387f071a90f97f9",
+     "cad3a81c662f5810",
+     "d40f2b019b63d158",
+     "eb9e42621c22a3b3",
+     "fd1e7e663b957c10"
+    ],
+    "48": [
+     "cd9fa00fd61c1f75"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "aea9174118e275cf27fc0b9a381ea1d1e39a631464c64b424331f12f16b7d17e",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-machiya-camellia-planter#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2e31a161d136be3a",
+     "35ddc4ae69062a2c",
+     "daf82388fee245bb",
+     "deb2b7f9d81fadca"
+    ],
+    "24": [
+     "1f5583395f2522b0",
+     "26db86658abd7c75",
+     "3448d9a87f61736e",
+     "3b1d884f98dca433",
+     "4d468c21c98ace7e",
+     "52de857e714d29c4",
+     "627ae30016c131d8",
+     "65cbab70b837c489",
+     "6be2fbe1e3433395",
+     "703281bbbcfbe57f",
+     "749159b77622f742",
+     "7bfd8cbafe8c5e6d",
+     "8aba79504a46f3ff",
+     "8fb55cb5b420805a",
+     "ac30a10b4b916dfc",
+     "bdebad1a058eb072",
+     "c33e2bbc8becc389",
+     "cf4c9bf062d82623",
+     "d88713e2b5c9707d",
+     "e15b9385e4e3c097",
+     "e211e1b0e419a146",
+     "f4353d807ca48494",
+     "f52f1edad072f19f"
+    ],
+    "32": [
+     "0ae8aca8539f3b89"
+    ],
+    "48": [
+     "3e9d991cb371e798",
+     "694a41a20ffd9d7a",
+     "ab9d735939eb8378",
+     "b07e000e0e3d58a5",
+     "d0285262ffe3a6b2",
+     "db01e692dd42a547"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7b75c73d4b2084fdef80f288680f64ae086f0409dc1267690d20ad14768b0f11",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-machiya-camellia-planter#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "7d66ad4f579868f5",
+     "c1199c3106749ed6",
+     "d838d07f7693db47",
+     "eade7ce5296460dd"
+    ],
+    "24": [
+     "0be4d430ba359366",
+     "26d3870d6aacd010",
+     "314a0b914806a2aa",
+     "3448d9a87f61736e",
+     "3b1d884f98dca433",
+     "3e79f9acbb7a658f",
+     "484913fb32ee02c4",
+     "5cd5d816028002f1",
+     "5da40ccbd5eec2d8",
+     "61d4144c2b7b3d02",
+     "65cbab70b837c489",
+     "6e76a6ea5f58bfaa",
+     "703281bbbcfbe57f",
+     "756ee87d65b25eca",
+     "7a8316df1b05599b",
+     "84d61a040974b67a",
+     "93332563262e02c0",
+     "98f8f28381bcb524",
+     "b6f52ea3fa0ddf5f",
+     "e0c8d47eda80ee65",
+     "e211e1b0e419a146",
+     "ebb001de48701deb",
+     "f4353d807ca48494"
+    ],
+    "32": [
+     "7e4b4516e0c304d6"
+    ],
+    "48": [
+     "55731a9d3e5f1996",
+     "7a7ca665c96e6c64",
+     "8954ec433014b001",
+     "9eb269bf51d3a699",
+     "e28785c10876986f",
+     "f39a2d88c3d98fc6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0e1bf9313be1dc5eb89a665e1a0f3e19f27d9a446b62249c08535a8d6cc5c5c5",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-machiya-camellia-planter#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "07253fe286481139",
+     "0ccac879c20b4359",
+     "b3aac15b9f205865",
+     "deb2b7f9d81fadca"
+    ],
+    "24": [
+     "0853a19e5203f1c1",
+     "163f1a395299449f",
+     "1ff1356ff4ad6e4b",
+     "3448d9a87f61736e",
+     "3b1d884f98dca433",
+     "4dcf14521d87ea11",
+     "5d6a84252cc6438e",
+     "65cbab70b837c489",
+     "661958fb488bb915",
+     "6ec5e70faf76f383",
+     "6fd2332f3f0769f8",
+     "703281bbbcfbe57f",
+     "752c92b303c8118d",
+     "769fa7c6e4470917",
+     "93332563262e02c0",
+     "b6cd27be96421bea",
+     "bebcda599857bcea",
+     "d0eea1d137a14b90",
+     "e211e1b0e419a146",
+     "e38ae2ae7f64c63f",
+     "ee307533ba38bfef",
+     "ef608d3fe1b44176",
+     "f4353d807ca48494"
+    ],
+    "32": [
+     "8a736d1810a2c4f4"
+    ],
+    "48": [
+     "241116a6f2959ea2",
+     "3463318fd106221a",
+     "36e023f583c20eab",
+     "4962702dd690b175",
+     "60576fe94b49adb7",
+     "f5b4d1724f63eb33"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9e2d124fe6c7f1238f3dcde16e509aea421ee3e3f7365a463b40473abcd97834",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-machiya-camellia-planter-v2#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "42e92663b23b0319",
+     "aa2677edac200414",
+     "c8fdb6c7efedeea9",
+     "e3defaeae55f7767"
+    ],
+    "24": [
+     "065bca60eb51af91",
+     "25c662faa607181f",
+     "26f0bebca5398761",
+     "3c4fbc76f7d269ed",
+     "3e75ae778b6d0a1f",
+     "44d112aaa3963ca0",
+     "4d9feb07a5a29d05",
+     "5a0e6ba4e1108c94",
+     "61f430b1302f2951",
+     "6cda2fbca9ddd3ac",
+     "8bfd87278b9e9f6f",
+     "8f11d0e95568d414",
+     "944ec1609b58e4c8",
+     "988a5e05d117569f",
+     "9ecd03a24476a32d",
+     "af4e6a7ca4adcd65",
+     "b1115a2fa049da7c",
+     "c46e2e9922974ca8",
+     "c8dee5707e8a5ad6",
+     "d07193930bd9f087",
+     "dcf0938bdd1e71b7",
+     "e878c0dd544fb492",
+     "eaaf716c6242049b"
+    ],
+    "32": [
+     "f6e2c5c664ae1787"
+    ],
+    "48": [
+     "0773b336370e5aa9",
+     "25f39f014ea5df71",
+     "3b9a053961b36cd7",
+     "4973d6f7fe5b02b0",
+     "56ac02da06634bca",
+     "69e19698892b929b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "47a3578de2c3b851d73c2dabcd62a33a8744df4d288edd672651be102d616b9f",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-machiya-camellia-planter-v2#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "04c87a5830891ec9",
+     "15c058cdd912b783",
+     "29429896febe89e4",
+     "6f66de9b25ede495"
+    ],
+    "24": [
+     "17b2f1384b0b6708",
+     "1f8d2461c2528ae6",
+     "26f0bebca5398761",
+     "3a626cbda1e8de85",
+     "3c7717cd27fcc25f",
+     "4d9feb07a5a29d05",
+     "593a8e3db860f64b",
+     "5a0e6ba4e1108c94",
+     "6032a5d18e1cd4ea",
+     "6cda2fbca9ddd3ac",
+     "70a7b64db12a3a88",
+     "71c38208fd454e7d",
+     "83f7e2f95d19d278",
+     "8b3cec00af66ac20",
+     "8f11d0e95568d414",
+     "8fc383c874a90339",
+     "95a1e5b33a3a0a7b",
+     "9d3c372bb9eaaef5",
+     "9f520dc238fca4e5",
+     "bc3d6c62ccf5c401",
+     "c46e2e9922974ca8",
+     "df0653d9d551c8f2",
+     "f2e3053734db4c15",
+     "f35cb771ae90fc49"
+    ],
+    "32": [
+     "ec313a073284ded3"
+    ],
+    "48": [
+     "19b63dae57dca90c",
+     "1bcb66a5651ea7e7",
+     "25aac667618c8938",
+     "57199695c30dabdb",
+     "e3b4977e1a7931aa",
+     "e8ebe9e7ebe52cde"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5558402db524f288905f9821503996f7422051c8a9d611d90886fbc6b7ed80be",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-machiya-camellia-planter-v2#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "39f861116198c472",
+     "411b50a99641bf80",
+     "608eea18f11e8163",
+     "811654194624b35e"
+    ],
+    "24": [
+     "068690930f44f23b",
+     "2073518d9d270a0f",
+     "26f0bebca5398761",
+     "28631cdde1300273",
+     "3034dfa0f8e48165",
+     "40b125a5f66af78d",
+     "492f00146b775fc5",
+     "4d9feb07a5a29d05",
+     "5a0e6ba4e1108c94",
+     "5b05c46ae2a07a70",
+     "6213efdd61892cf5",
+     "67017f8dfd7fbf5a",
+     "6cda2fbca9ddd3ac",
+     "8f11d0e95568d414",
+     "9ecd03a24476a32d",
+     "ae3e3fc5f17d154d",
+     "b40abed436f66d52",
+     "c46e2e9922974ca8",
+     "d07193930bd9f087",
+     "d277f6eaeac266b6",
+     "dde757b5a8254915",
+     "e68900ef388ee99b",
+     "f29fce198fd6b233",
+     "fb7c532a9f1ecae0"
+    ],
+    "32": [
+     "0136ce22263b1f61"
+    ],
+    "48": [
+     "1db9fa8615c36327",
+     "998a24d156d6a697",
+     "9db399d54aeea9d7",
+     "b3ee5ddfba7dd232",
+     "c03eac3e769cd697",
+     "c25759ab4042f71d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2e1e32126cc3bad5ed950cb848a897ccf97f317e0e23cd50e712130831d01b0a",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-machiya-camellia-planter-v3#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2146a1cc0b26173d",
+     "4beab905f9ee7d79",
+     "642ff12770a09871",
+     "f9094a2bd61ba850"
+    ],
+    "24": [
+     "07619120b121f181",
+     "0810e094444792e1",
+     "175e0d7dcac70d2a",
+     "1cdb8d7efdcc1e85",
+     "1e4923092140bdbc",
+     "39ae52a61a59993f",
+     "41525bd1117cea40",
+     "50217b9387c67029",
+     "5e5e0743ffc06bba",
+     "6a18ac3327d0d97d",
+     "854f1791a82c5ac3",
+     "8aaa8307a092cb4f",
+     "a3a20bbb9b07b635",
+     "ab6ff4e4b179ba7a",
+     "c895d815dac25e90",
+     "d84f7df8d81528d2",
+     "e16d1a3ccb41df8c",
+     "e357d8993e2bd082",
+     "e5ff90ad837ab089",
+     "e9fc14e6f715b8d6",
+     "ec7c15b1d097e53b",
+     "fbaf6938160b85d8"
+    ],
+    "32": [
+     "3bea744b0d115f47"
+    ],
+    "48": [
+     "0ead11ca8fcf231f",
+     "172f796890cd81a9",
+     "1de8ae808c630bd2",
+     "2d43244ca4ff28e5",
+     "31ab99e7113fd6a7",
+     "f3084be2843791ca"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2c67d7f313adeec5d64be624e6484c4315027c32182e863ec1ffc31c2d43db08",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-machiya-camellia-planter-v3#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2b40efe42c9cc969",
+     "6269288bd9aea3e7",
+     "9049c5e9b913ed49",
+     "cc491a51b6e7f802"
+    ],
+    "24": [
+     "12162cd6b36cad01",
+     "134dd1ec09379031",
+     "1b7dade061778bc3",
+     "1cdb8d7efdcc1e85",
+     "2250f1be0781483a",
+     "46ff8b7da5e68c5f",
+     "569fd21fbe5fd579",
+     "59848a31f52d12db",
+     "69520dcba8c7c7cb",
+     "8511f6be28e54138",
+     "854f1791a82c5ac3",
+     "920cb59814eefb4e",
+     "9d67a16b4e66033f",
+     "a09bd0aa0f0b35ef",
+     "a3a20bbb9b07b635",
+     "c15af34a0a9d767d",
+     "c1a0bdeb6b506ce9",
+     "d2d7ea6d0ab7b902",
+     "d84f7df8d81528d2",
+     "dc433c240e105241",
+     "e357d8993e2bd082",
+     "fbaf6938160b85d8"
+    ],
+    "32": [
+     "ab4cd34152231cfb"
+    ],
+    "48": [
+     "13918a7b87c208d8",
+     "4fc07f217f1281f3",
+     "6753baffaf2597df",
+     "9609e7b06adcf336",
+     "a515eec81e966841",
+     "fe600b48d020d7d5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "87431a6edebffe660285701411f9734466da4d762951f7431f3c6dcafdcc41a9",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-machiya-camellia-planter-v3#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "25028ea3915ccb00",
+     "76a4c499c5a215c8",
+     "9c9f74ace66f9530",
+     "a4b0f49879551909"
+    ],
+    "24": [
+     "05ff4a2b093489d6",
+     "123afbcbaeeb0d70",
+     "134dd1ec09379031",
+     "1965035128aa034f",
+     "1b204edb158de5a6",
+     "1cdb8d7efdcc1e85",
+     "313b9e013f3a31f7",
+     "59848a31f52d12db",
+     "7081207feecf8bbe",
+     "854f1791a82c5ac3",
+     "9181d3d9b4f3c32e",
+     "9d67a16b4e66033f",
+     "a09bd0aa0f0b35ef",
+     "a3a20bbb9b07b635",
+     "b48473a62d78be65",
+     "bea7e3f30995b1f4",
+     "c15af34a0a9d767d",
+     "c1a0bdeb6b506ce9",
+     "d84f7df8d81528d2",
+     "db6de2ff20372a0e",
+     "e357d8993e2bd082",
+     "fbaf6938160b85d8"
+    ],
+    "32": [
+     "23252216ef53af16"
+    ],
+    "48": [
+     "03a364a95e36e25f",
+     "06ddbc91a8463623",
+     "2d1627550c7be70d",
+     "4a4cc60947861fd4",
+     "678e2978e7df8dd5",
+     "c2764a2574d1ddca"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5d05efbae2ccae79a99a35235af5210f372f49439e6d249e7f3e539c84dda66c",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-outdoor-onsen-bath#f1",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "036a206c6c705887",
+     "2230d06810120407",
+     "418b536f9f253b84",
+     "4332a33c807826db",
+     "45215f2bc903a760",
+     "79a7c0612c9d4d5d",
+     "7a4ebf36bb5f56bc",
+     "bf5206e5d50fdbc8",
+     "c2d727112b980ac4",
+     "e0e76a067ddfc47f",
+     "f38829378920af6b",
+     "f442663be91fa27d"
+    ],
+    "24": [
+     "10847e56c1ad2f59",
+     "198e521f135c0a0d",
+     "2461e2e01d4f6ae1",
+     "2d634bb8455ec5f9",
+     "48d0070e842d8862",
+     "7b697ed29e337d76",
+     "7f1fd6d30833c223",
+     "95e66ce2ef117391",
+     "98487fd83d3cf321",
+     "a45b4b78ad19d5a6",
+     "c2d9be11e414e771",
+     "c5e7919d163ea937",
+     "d6e7418fcf888427",
+     "e23797b9951a7f55",
+     "ee71b1f21e8fb48d",
+     "f1aadf155e46ee6c",
+     "fa6ade628e82efd7",
+     "fe0f30b8a515f61d"
+    ],
+    "32": [
+     "264258011a1f609e",
+     "574eefc96d7cee72",
+     "7d72a96ad35262c4",
+     "95301fc936820020",
+     "9d093e0d6ed40d9f",
+     "9dc65f69a5462696",
+     "b8e4bc7f1f77ee0e",
+     "fb8ba3e931516dff"
+    ],
+    "48": [
+     "3780fcdee874f0a0",
+     "4ccc5ebebe2c9b9d",
+     "57c61c8f7cdaa86c",
+     "8b2191aa8c562042",
+     "d15190ac975c5771",
+     "ebf52ba144b06a34"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "36eddd56fab1be28955d49e1a8cc631167618aec9bc6545b3cd9ccd09cb77e6a",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-outdoor-onsen-bath#f2",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0de79207c9b78090",
+     "2230d06810120407",
+     "416561919febe54b",
+     "4332a33c807826db",
+     "45215f2bc903a760",
+     "6871a421ef168bf2",
+     "79a7c0612c9d4d5d",
+     "8c4d58de22649e05",
+     "972cce1fda1cabb9",
+     "a5b61bd3116b59c3",
+     "f38829378920af6b",
+     "f442663be91fa27d"
+    ],
+    "24": [
+     "144974b676fda481",
+     "2f1313e6a659311c",
+     "43579217f33d1d65",
+     "5d9ae594e1b6e9e6",
+     "676353a4ce0cf28a",
+     "963676cd20a03074",
+     "97d11119ddbe7066",
+     "98c7c0ba04758d4c",
+     "9c69af4b5d00d6fe",
+     "9d3d719f23ed9544",
+     "a653288f364c9608",
+     "a7e0e8708658d923",
+     "af9dff9308f36e80",
+     "b334092af497a841",
+     "bab4db7a6e2da515",
+     "c39ac2c973280de5",
+     "ce4e32a07c66d34e",
+     "dbf74f299d9c7365"
+    ],
+    "32": [
+     "09074ecbe9d576a6",
+     "1769443fad3df8fb",
+     "264258011a1f609e",
+     "7d72a96ad35262c4",
+     "9c0b634d414c86cd",
+     "9f1828c28c49cfc6",
+     "c04188aca91e92d5",
+     "caeebcaad93aad17"
+    ],
+    "48": [
+     "527a3055e859ed71",
+     "6733c1b17cf898ea",
+     "8fd369f4c94bf66e",
+     "a033a62a3a420619",
+     "d271ce4e597c5db2",
+     "fe993680acb20653"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4eba1b7d2d802e7290514b1eb182add7f459b232ac0b160bf0521d74203f95cc",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-outdoor-onsen-bath#f3",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "04f017e84737ad0a",
+     "2230d06810120407",
+     "3ee2b5d8e329de32",
+     "4332a33c807826db",
+     "45215f2bc903a760",
+     "5ac88d087155b726",
+     "79a7c0612c9d4d5d",
+     "b21db4cb9c54f31e",
+     "bf986830962cb06c",
+     "f38829378920af6b",
+     "f442663be91fa27d",
+     "ff1fd60c33aff5ba"
+    ],
+    "24": [
+     "08018ebc0846cbf8",
+     "08606b4d173c217c",
+     "109231560ba7cf3d",
+     "19a863b36b21a394",
+     "1d6f7cdd5d8ec629",
+     "36a6a9b7092b0bc9",
+     "4d616548c95e46c3",
+     "5cfc676b0bf70f12",
+     "5e3983d441137f0a",
+     "62a86d4e273b47c0",
+     "7de5418e48410359",
+     "93e5c164204e5e72",
+     "9ad16ffb9f4634b8",
+     "a775e320f24e5d5f",
+     "a92b7fc48876e2f3",
+     "d1826d37990d1a26",
+     "d726d612c0428f95",
+     "fe0f30b8a515f61d"
+    ],
+    "32": [
+     "1e05799883a60aac",
+     "264258011a1f609e",
+     "28c19ae0008bfdd1",
+     "62d95e9df8a9ebc4",
+     "7d39a4db74e643d4",
+     "7d72a96ad35262c4",
+     "978d80504a6b9a5e",
+     "e1bf190bd320adb7"
+    ],
+    "48": [
+     "02613a36ceac5ac5",
+     "295405e7f2405148",
+     "43ff14bfd0a79a0a",
+     "528e75a421785aa6",
+     "9b7aa0ef2bdfffe9",
+     "d7a423e294fb5118"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f58ea09d3b2c3736de7a596c37c82157294dd0c3c629180070121617cb6bde94",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-river-pleasure-skiff#f1",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0443eb2f531716a4",
+     "0977e4d5dcc61e01",
+     "09b900e2bd9031d7",
+     "0d9c7c32e207c569",
+     "36d31598fe8780b2",
+     "7d08afc0be2ad7f7",
+     "7ee7fadd362bcca6",
+     "901ec394ebd50104"
+    ],
+    "24": [
+     "0eb08647fbc6935c",
+     "170f51e45bed9f1d",
+     "254b673374159e80",
+     "2b17c03695454e51",
+     "3573b099b052baec",
+     "3df03f392ced3266",
+     "476307d8b5547e22",
+     "729ca9bd15b6dfd8",
+     "7a103610efa55030",
+     "80fc3fb0ad62f2a1",
+     "897da8982da6c00c",
+     "9ce300e5e93495da",
+     "9db09f032d5c049e",
+     "a1e014b9b01973e2",
+     "a2a57c0cc46c5083",
+     "a77402d6bd26f8f0",
+     "b12cacfe7b580dd3",
+     "b5364fea381d73e0",
+     "bec61f82b417aea4",
+     "c9cc9327e54a05fd",
+     "cd03ebac0096c65c",
+     "e43e33d23f5f6986",
+     "e74521533da6900f",
+     "f2bef6b13af34f3d",
+     "f49879a1c6a41fc0",
+     "f8d4f6ed96f29afe",
+     "fdaad2a76079aae4"
+    ],
+    "32": [
+     "41b90ee49781e7da",
+     "869f5e366d517745"
+    ],
+    "48": [
+     "05a362406bef7d28",
+     "0c2bd1efb96c592a",
+     "0f22d7525dc6e4c0",
+     "45a7a0575ac33768",
+     "5089b81c8c16e799",
+     "60c144dbb7f42917",
+     "6472a47d244b038c",
+     "875720d877dcd5d6",
+     "8f7ee3a8ec7fbc6b",
+     "b5039c038cd4adec",
+     "b722b8342cc5dfb5",
+     "c2840185cb758556"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "18f57a9319a80dce13a65cf4d7517ab728cb96bce99dfd91e58525d0a0a8ac1f",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-river-pleasure-skiff#f2",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "02cdd8e83e7aea3e",
+     "0977e4d5dcc61e01",
+     "36d31598fe8780b2",
+     "7d08afc0be2ad7f7",
+     "832a1f64ddf80638",
+     "901ec394ebd50104",
+     "9e8fcde29bc3bc5c",
+     "cc941905829fe9f5"
+    ],
+    "24": [
+     "0534dc0d4a43acba",
+     "0a5a98ff892978f4",
+     "1243d39180aa6671",
+     "197d2b0cbd58a17f",
+     "2af9ff59a3fd6a08",
+     "37bafef001aacb7b",
+     "3ad2add48d7e82f6",
+     "3c16480d5bb77d38",
+     "4e7b47f9e5822f81",
+     "59aba1b9553f28ba",
+     "65f0c934714f2319",
+     "6a478e40cf5fc4eb",
+     "7024d4fae680bb94",
+     "803f965ca4a75613",
+     "83585b64830d66c6",
+     "886c85f00405bac9",
+     "8fddd11b83aeae98",
+     "917fa1676d3f985b",
+     "9339f33372547d22",
+     "9f8143303f3d2dbf",
+     "9fd110060e9e0cc5",
+     "a77402d6bd26f8f0",
+     "aac71a35bf0a528a",
+     "b5364fea381d73e0",
+     "bdf1997e66e49d61",
+     "bec61f82b417aea4",
+     "d8c5a69806672584"
+    ],
+    "32": [
+     "7b84f1e5924707fc",
+     "86d702bbfef03d15"
+    ],
+    "48": [
+     "1691be0c83a9b92e",
+     "3b4b17d9a45b3bd2",
+     "6d07bb82a11c1faf",
+     "6d0a328dd5613a88",
+     "8402e0c2cf4a53ef",
+     "864f1e1f4b79af0e",
+     "a40832e0fcacdf1b",
+     "b6bbecf4d9b96e77",
+     "ce1035cb0488a08b",
+     "dad31833499ec979",
+     "eaf4b5319b679db0",
+     "fe4c77da1575291f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "406d0a816b829882e930b5347b845147b8ae59a169995df6907b42ccc1f5a741",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-river-pleasure-skiff#f3",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0977e4d5dcc61e01",
+     "21c73ded830265ce",
+     "278ec3e116f38c63",
+     "36d31598fe8780b2",
+     "7d08afc0be2ad7f7",
+     "901ec394ebd50104",
+     "9761dc8f05ea9111",
+     "fbd99686525fce9e"
+    ],
+    "24": [
+     "0134e10b489e7cf5",
+     "05849beb7bc29b50",
+     "0690fb9d9442f779",
+     "0a98ce7ca48cbb6c",
+     "1c7432882faca751",
+     "1fdf973164943fc5",
+     "22f6449366c6b709",
+     "35facecb0780a1a9",
+     "37ad432153fab3d4",
+     "3c8b83da67a839ea",
+     "4f9cb7a6da7dc8f1",
+     "5c339d97ec4d0d2e",
+     "687fab34ad319170",
+     "68ff0f6873287a54",
+     "7d837e04fa76e8a7",
+     "9645c6d2c0f67160",
+     "a613bc15195a8af6",
+     "a77402d6bd26f8f0",
+     "b5364fea381d73e0",
+     "b7846c0da1c607bd",
+     "bec61f82b417aea4",
+     "c6395d43df5c64d3",
+     "c6ca94eaa85e35e6",
+     "cbb8d88ca7e37c07",
+     "d358929112fcb12f",
+     "d637885d11f21c02",
+     "dd69b0eaef11301f"
+    ],
+    "32": [
+     "21d556a09aadb3fd",
+     "dc1519194bd91290"
+    ],
+    "48": [
+     "08cd662057cef87f",
+     "20bd9b1c08c37121",
+     "27548e52d3273b73",
+     "373b02c716084307",
+     "4c48d6874681d4d4",
+     "50723268f31c1b93",
+     "6bd095b2ef67adba",
+     "78711207c5c5c871",
+     "b237c4b75abe2890",
+     "c36f3e4c3e73a232",
+     "f818b201606243f3",
+     "fde71e973a2bc9f0"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5b487ecfd675d726bf13350b52c026d10accaf3f5c76db977fb9904e3e97f8b8",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-shishiodoshi-tsukubai#f1",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "04eaa797abf04a44",
+     "65b107f9868c2851",
+     "94f51822922345e3",
+     "ad3a525eb3f3561b",
+     "b344741c3112689e",
+     "fd4031e1f1a7d942"
+    ],
+    "24": [
+     "04a67cec86673f80",
+     "0dc5eee82e8040d1",
+     "4646795871147e05",
+     "5c297901805bb0f0",
+     "8c23360fe8fdc8c6",
+     "a732ef0c215a9946",
+     "c87fa5b27c5da714"
+    ],
+    "32": [
+     "294c18be4b514c82",
+     "455dae2c5fe5426b",
+     "4a67de9455e55ffb",
+     "e4203ed8efc26169",
+     "e70360b6cfd084ee",
+     "fcd63f57007bec97"
+    ],
+    "48": [
+     "f226fe01f1cb0a08",
+     "f9d8bb580aa3d7c0"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2a54729b07e99aee3b7f166156543461d4b13fbe04e01461b6f8855ded7a35da",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-shishiodoshi-tsukubai#f2",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "65b107f9868c2851",
+     "94f51822922345e3",
+     "aa588aaf711d91ab",
+     "ad3a525eb3f3561b",
+     "b344741c3112689e",
+     "f0163a4fc9fca69e"
+    ],
+    "24": [
+     "065e9e67e5394162",
+     "0c468b00627ecb01",
+     "3b0483717e759035",
+     "5c297901805bb0f0",
+     "8c23360fe8fdc8c6",
+     "be02217ef8dda21e",
+     "c87fa5b27c5da714"
+    ],
+    "32": [
+     "152fcb54888e44b1",
+     "54555faa571070b3",
+     "719299b0d66a9a61",
+     "d6f83ca22a437583",
+     "e5a4da21a6c22eb9",
+     "e70360b6cfd084ee"
+    ],
+    "48": [
+     "cc2e15301dd5a2ad",
+     "f9451edd0499e1c0"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ee9105a0e792afa733582ce5c20cec3721080418f16922f4c671c4c430e1f077",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-shishiodoshi-tsukubai#f3",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "06547f02c5fd516d",
+     "65b107f9868c2851",
+     "94f51822922345e3",
+     "98bc35be5a94e890",
+     "ad3a525eb3f3561b",
+     "b344741c3112689e"
+    ],
+    "24": [
+     "41f18928ba646918",
+     "5b4ef1e4f319e7df",
+     "5c297901805bb0f0",
+     "8c23360fe8fdc8c6",
+     "a5080c0aed19f06d",
+     "b02b0ca1b5ea79e5",
+     "c87fa5b27c5da714"
+    ],
+    "32": [
+     "1b0adf84bba7457e",
+     "4122fe851df0fd65",
+     "886c884e589cfa40",
+     "d8852c0016956f83",
+     "e70360b6cfd084ee",
+     "f30db4a71f70b4b3"
+    ],
+    "48": [
+     "bcc5f48865c28051",
+     "d44be9cf2f2d6792"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "66a2b8239e1b4baa9a917633396053261a7a3443e75688d7582eab9e75406f5d",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-shop-noren-rack#f1",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "5d7feb260ea3e4b2",
+     "951609ba58e112c0",
+     "955c1d65f32455ab",
+     "9f8a53571b5b53a2",
+     "c2a1773ec4cca40a",
+     "c46d80d2ff8673fb"
+    ],
+    "24": [
+     "0e5a6a798a8f55f5",
+     "36384a7a3d3bec12",
+     "6d5d2dd6d00643f9",
+     "7ad947643045e7a0",
+     "84af1148b9dec314",
+     "aa960d0cd5b8742e",
+     "da363ae1fb47231e",
+     "dca463ffdf2b4005"
+    ],
+    "32": [
+     "1063c18adb3a72e3",
+     "23165ca84b844b65",
+     "30e1b534b77a8c89",
+     "44b17424121f4355",
+     "72fd116843020083",
+     "eaacfc213f279fdf"
+    ],
+    "48": [
+     "03d3d0952ea8b456",
+     "2cd5dd4b9a53fbc5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "bde619e775e41c4daecd0cb8ce4aca4e48e14edf9c538c161fdc055a005e0234",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-shop-noren-rack#f2",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "05ecdee43eaa513c",
+     "405a7f539060a626",
+     "42a833c7f97835e5",
+     "806aab1fe62cc2ee",
+     "aef2decaa68adf0e",
+     "bfc81f3406c19384"
+    ],
+    "24": [
+     "0ea1816a58e704f5",
+     "0ea5cffe69b6851e",
+     "1dcea46d260967c7",
+     "3d281718df2c7820",
+     "5dc6c91e5d55a437",
+     "6d5d2dd6d00643f9",
+     "71ec7c29472f8e3f",
+     "dca463ffdf2b4005"
+    ],
+    "32": [
+     "0456e908edf9f719",
+     "4e26edf875b605ae",
+     "5183867d25891fcf",
+     "73ce4477e00aa00d",
+     "790f48f174a0819a",
+     "d50c89746f4b1964"
+    ],
+    "48": [
+     "61866df9f9e9ed82",
+     "f49e82b4bcdb2f1d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b25a611b361e28040f169f48ec3c09c02b994e246affa43e78a1433bbd79cbf7",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-shop-noren-rack#f3",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0b61822664ce1b9e",
+     "0e76c61904e51d25",
+     "311eb5b78f43dc6b",
+     "52c8ef5551b9f6c6",
+     "5594dd15687678a2",
+     "59d6ac54ea42c8cf"
+    ],
+    "24": [
+     "6a166ed4712c0bf5",
+     "6d5d2dd6d00643f9",
+     "b559e6d5c24837b0",
+     "b8ae003bd9b27671",
+     "d9fceca14155c3e3",
+     "dca463ffdf2b4005",
+     "e7226110c7626ffe",
+     "ec77aaf4f8a30c57"
+    ],
+    "32": [
+     "173c4ed1579af958",
+     "841815b119f485ee",
+     "9505cd53ae148541",
+     "a38a94d75d65039c",
+     "c1d6b6e82c02b680",
+     "d076d6a4cd198b5d"
+    ],
+    "48": [
+     "c4194a991e32fe69",
+     "d2f631703adf1077"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5ece9de0c18de2d20739dbe3e158e5f5f00cf591410520bd6924c80b52c521c2",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-temple-incense-koro#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "130a796f4f907e7c",
+     "3b9663e5ecc6c4ea",
+     "6792ffb1d5b8252a",
+     "d08ed286c8002777"
+    ],
+    "24": [
+     "0353332877c701aa",
+     "07312d95a1f3dd28",
+     "0fa0bc723d3ffee5",
+     "10e0ab83deb13048",
+     "28bc9573f8e7efbe",
+     "3ba1f91d5f759812",
+     "3bdbb7bc053f4465",
+     "480f4828db1c7ce7",
+     "4d1755d0207dfa08",
+     "5002025643e6168d",
+     "555a90114a649bb8",
+     "58a982e93ff1a226",
+     "58fd5742480349a5",
+     "8dfa73bdc83f8f63",
+     "8fe04abcb2a9f3f9",
+     "98d97b967f9c66f4",
+     "a4212021c9f00e48",
+     "a7035712fec922a7",
+     "ab1a1b8edc4f7b03",
+     "cefa66668c22894f",
+     "e9f8c33996ad89ad",
+     "f1dc4e71e22bfe24"
+    ],
+    "32": [
+     "d06a0bbccd0c4005"
+    ],
+    "48": [
+     "0a67e694b499b87e",
+     "0e49b452c00d5e0b",
+     "7798229916709f6a",
+     "848515ca2c64870e",
+     "a948a32517c1f1f3",
+     "ba2a989d599ac0eb"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e4813114844a3d622089f5f9d77a13c51a2cf8545f90fee94aae0415c561caf6",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-yatai-ramen-glow-stall#f1",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "083e864770509ea7",
+     "0e203e32f89e4069",
+     "112c7e4c9dd52ee2",
+     "3f9f767afda313c2",
+     "4c3171d2834210ec",
+     "752d0f357408f802",
+     "7861146fffc7cfe4",
+     "9ca267f89bbb7d8a",
+     "ed1ab3c479f177cd"
+    ],
+    "24": [
+     "4922b6a5b1d2dd73",
+     "8153eed4efa0e329",
+     "c929a5022c2d382b",
+     "e8c7b30e55fabd8c"
+    ],
+    "32": [
+     "0b1b1b4b19de18d5",
+     "202598e26cb701fb",
+     "20cc70e969dd3d92",
+     "23aa688345dd478f",
+     "3e7f47a3d704121b",
+     "4161f1b346b76544",
+     "58b25fb93dffe363",
+     "5e7d886157d47394",
+     "6330e3588af90b65",
+     "76cf2746c78deaeb",
+     "76f5766836fb4818",
+     "85e3b84d48124eb0",
+     "89acf9496db98516",
+     "905ef506d6e08df0",
+     "9cfae443f2ef5c8a",
+     "9e2ac937549ef9ad",
+     "a8978c04a9765a02",
+     "b229070bff8acf43",
+     "b87469d38b2d1f6c",
+     "c6c4a92050ed2aac",
+     "d13315bb5f9ae250",
+     "d788c79cfac49315",
+     "db93841dea06a4a9",
+     "ee2f89ee355f6f56"
+    ],
+    "48": [
+     "cc7b9de1f1f9e32c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "01b9beae746f0598aea13ccede2e54d3d6d3a93a174ae319b93a2097489cc9a8",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-yatai-ramen-glow-stall#f2",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "083e864770509ea7",
+     "3f9f767afda313c2",
+     "4c3171d2834210ec",
+     "53d6fd6147f774ca",
+     "6f39c22f7c5f07e5",
+     "7861146fffc7cfe4",
+     "816f4ea2718e2578",
+     "e41bb5b7a947cccb",
+     "ed1ab3c479f177cd"
+    ],
+    "24": [
+     "460270b07509d5a4",
+     "6d39335443e6ce34",
+     "8153eed4efa0e329",
+     "af01b3073b835060"
+    ],
+    "32": [
+     "202598e26cb701fb",
+     "20cc70e969dd3d92",
+     "23aa688345dd478f",
+     "31665a87f6cd0364",
+     "4161f1b346b76544",
+     "43d7b88c983b4226",
+     "49973ab82eb1adda",
+     "598188925d727383",
+     "5b735e6e20e3360d",
+     "5e7d886157d47394",
+     "76f5766836fb4818",
+     "85d156e637c7717b",
+     "85e3b84d48124eb0",
+     "89acf9496db98516",
+     "905ef506d6e08df0",
+     "9719b316581d32ee",
+     "b1b85323d7339235",
+     "bef271d23e9aece8",
+     "c297de456f918310",
+     "cc9bedea355ca042",
+     "e8adabf96dc022ca",
+     "f617134a31d4dc0f",
+     "f95bd38c70e27446",
+     "fdda5dfcb776f4fd"
+    ],
+    "48": [
+     "57bf018acf36e701"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e3899ee4ee430d6c648a511e6296c36011a13cf42413632798c1f6952c8f44b9",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se07_jokamachi_lantern_onsen_town_life/se-se07-yatai-ramen-glow-stall#f3",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "083e864770509ea7",
+     "3f9f767afda313c2",
+     "4c3171d2834210ec",
+     "4cd73150e0f3c4ac",
+     "7861146fffc7cfe4",
+     "83ff860850701b97",
+     "936064a425cf42e6",
+     "e991a0a92fb80a1a",
+     "ed1ab3c479f177cd"
+    ],
+    "24": [
+     "6d39335443e6ce34",
+     "8153eed4efa0e329",
+     "9e43fa456a4830b5",
+     "ba9ccec6fe6388bf"
+    ],
+    "32": [
+     "0ffd94bfa11f0fb3",
+     "202598e26cb701fb",
+     "20cc70e969dd3d92",
+     "23aa688345dd478f",
+     "3c9c92ea11a0ce46",
+     "3df62024098aa2fb",
+     "4161f1b346b76544",
+     "4363acbb77b93756",
+     "585a5e79661685a0",
+     "5c11e5b8b0b56dfb",
+     "5dd6af588e66571c",
+     "5e7d886157d47394",
+     "66c0821d60504893",
+     "725b0c6cf1e4d01b",
+     "746ecda115c174af",
+     "76f5766836fb4818",
+     "7ca92f2f83beedd6",
+     "85e3b84d48124eb0",
+     "89acf9496db98516",
+     "905ef506d6e08df0",
+     "a92c08d2a3829cec",
+     "cc0a8f9321fc9e9a",
+     "cf9fbc664e8a010d",
+     "df6260c80c634735"
+    ],
+    "48": [
+     "563a323bdff2bcb2"
+    ]
+   }
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
   "kitId": "steampunk-city-bgen-v1",
-  "title": "스팀펑크 시티(steampunk_city) 조립형 중·대형(L·XL) 6종 시공 건축 키트 v1",
-  "summary": "빅토리아 적벽돌·주철·황동 태엽·수정궁 유리 볼트 조립 부품 30종 및 다중 토폴로지 랜드마크 6종",
+  "title": "스팀펑크 시티(steampunk_city) 조립형 중·대형(M·L·XL) 12종 시공 건축 키트 v1",
+  "summary": "빅토리아 적벽돌·주철·황동 태엽·수정궁 유리 볼트 조립 부품 35종 및 다중 토폴로지 랜드마크·시가 상점 12종",
   "model": "gemini-4-carbon (thought_level: medium)",
   "license": "CC0",
   "palette": "../../../harness/building-gen/palettes/fable-city.json",
@@ -103,6 +103,22 @@
       "w": 4,
       "h": 2,
       "file": "sp_gable_clock_4w.png"
+    },
+    {
+      "id": "sp_gable_valley_3w",
+      "name": "스팀펑크 3칸 상점 박공 골(^) 결합",
+      "role": "gable_valley",
+      "w": 3,
+      "h": 2,
+      "file": "sp_gable_valley_3w.png"
+    },
+    {
+      "id": "sp_gable_shop_3w",
+      "name": "스팀펑크 3칸 황동 기어·원형창 상점 박공",
+      "role": "gable_front",
+      "w": 3,
+      "h": 2,
+      "file": "sp_gable_shop_3w.png"
     },
     {
       "id": "sp_wall_brick_l",
@@ -229,6 +245,31 @@
       "w": 4,
       "h": 3,
       "file": "sp_skybridge_gantry.png"
+    },
+    {
+      "id": "sp_win_vitrine_shop",
+      "name": "빅토리아 황동 쇼윈도·에테르 진열창",
+      "role": "window",
+      "w": 2,
+      "h": 2,
+      "file": "sp_win_vitrine_shop.png"
+    },
+    {
+      "id": "sp_arcade_tram_bay",
+      "name": "스팀펑크 주철 아치 증기전차 차고 베이",
+      "role": "arcade_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "sp_arcade_tram_bay.png"
+    },
+    {
+      "id": "sp_addon_telegraph_mast",
+      "name": "증기 전신국 황동 애자 안테나 마스트",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 2,
+      "file": "sp_addon_telegraph_mast.png"
     },
     {
       "id": "sp_tower_bigben_top",
@@ -1346,6 +1387,681 @@
         {
           "part": "sp_arcade_concourse",
           "x": 8,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "sp-bgen-clockmaker-automaton-shop",
+      "name": "태엽 오토마톤 시계 공방",
+      "topology": "asymmetric_tower_l",
+      "tier": "medium",
+      "w": 9,
+      "h": 7,
+      "door": {
+        "dx": 2,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 3,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "태엽 시계공방",
+        "en": "CLOCKMAKER",
+        "ja": "歯車時計工房",
+        "zh": "发条钟表坊"
+      },
+      "tags": [
+        "steampunk",
+        "shop",
+        "clockmaker",
+        "automaton",
+        "watchmaker"
+      ],
+      "description": "4면 황동 발광 시계탑과 오토마톤 기어 쇼윈도가 남향 돌출된 우측 종탑에 슬레이트 맨사드 적벽돌 공방과 황동 아치 현관을 결합한 시계 공방.",
+      "stamps": [
+        {
+          "part": "sp_chimney_steam_dual",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "sp_roof_mansard_l",
+          "mids": [
+            "sp_roof_mansard_mA",
+            "sp_roof_mansard_mB"
+          ],
+          "right": "sp_roof_mansard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "sp_wall_plinth_l",
+          "mids": [
+            "sp_wall_plinth_mA"
+          ],
+          "right": "sp_wall_plinth_mA"
+        },
+        {
+          "part": "sp_portal_brass_arch",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_stair_overbite_2w",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "sp_tower_bigben_top",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "left": "sp_wall_brick_mA",
+          "mids": [
+            "sp_wall_brick_mA",
+            "sp_wall_brick_mB"
+          ],
+          "right": "sp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 5,
+          "w": 4,
+          "left": "sp_wall_plinth_l",
+          "mids": [
+            "sp_wall_plinth_mA"
+          ],
+          "right": "sp_wall_plinth_r"
+        },
+        {
+          "part": "sp_win_vitrine_shop",
+          "x": 6,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "sp-bgen-aether-alchemist-apothecary",
+      "name": "증기 에테르 연금 약국",
+      "topology": "canopy_annex",
+      "tier": "medium",
+      "w": 8,
+      "h": 7,
+      "door": {
+        "dx": 2,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 4,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "에테르 약국",
+        "en": "APOTHECARY",
+        "ja": "エーテル薬局",
+        "zh": "以太炼金药房"
+      },
+      "tags": [
+        "steampunk",
+        "apothecary",
+        "alchemy",
+        "aether",
+        "potion-shop"
+      ],
+      "description": "주철 유리 볼트 온실 지붕과 마호가니·청동 캐노피 현관, 전고 주철 통기둥 본관 우측에 에테르 플라스크 진열 증류 별관을 덧붙인 연금 약국.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "sp_roof_crystal_l",
+          "mids": [
+            "sp_roof_crystal_mA"
+          ],
+          "right": "sp_roof_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "sp_wall_brick_l",
+          "mids": [
+            "sp_wall_brick_mA",
+            "sp_wall_brick_mB"
+          ],
+          "right": "sp_wall_brick_mA"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "sp_wall_plinth_l",
+          "mids": [
+            "sp_wall_plinth_mA"
+          ],
+          "right": "sp_wall_plinth_mA"
+        },
+        {
+          "part": "sp_canopy_mahogany",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_col_castiron_3h",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "sp_col_castiron_3h",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sp_stair_overbite_2w",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "sp_roof_mansard_r",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "left": "sp_wall_plinth_mA",
+          "mids": [
+            "sp_wall_plinth_mA"
+          ],
+          "right": "sp_wall_plinth_r"
+        },
+        {
+          "part": "sp_win_vitrine_shop",
+          "x": 6,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "sp-bgen-brass-boiler-pub",
+      "name": "황동 보일러 선술집 주점",
+      "topology": "arcade_hall",
+      "tier": "medium",
+      "w": 9,
+      "h": 7,
+      "door": {
+        "dx": 2,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 4,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "보일러 주점",
+        "en": "BOILER PUB",
+        "ja": "蒸気酒場",
+        "zh": "铜炉蒸汽酒馆"
+      },
+      "tags": [
+        "steampunk",
+        "pub",
+        "tavern",
+        "boiler",
+        "brewery"
+      ],
+      "description": "우측 1층 개방 주철 아케이드 안에 구리 증기 양조 보일러와 오크통이 드러나고 좌측으로 황동 시계 박공 현관이 돌출된 동네 보일러 주점.",
+      "stamps": [
+        {
+          "part": "sp_chimney_steam_dual",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "left": "sp_roof_mansard_l",
+          "mids": [
+            "sp_roof_mansard_mA",
+            "sp_roof_mansard_mB"
+          ],
+          "right": "sp_roof_mansard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "sp_wall_plinth_l",
+          "mids": [
+            "sp_wall_plinth_mA"
+          ],
+          "right": "sp_wall_plinth_r"
+        },
+        {
+          "part": "sp_arcade_concourse",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sp_gable_valley_4w",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "sp_gable_clock_4w",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "sp_portal_brass_arch",
+          "x": 1,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "sp-bgen-telegraph-press-office",
+      "name": "증기 전신국·신문 인쇄소",
+      "topology": "cruciform_portico",
+      "tier": "medium",
+      "w": 8,
+      "h": 7,
+      "door": {
+        "dx": 3,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 4,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "증기 전신국",
+        "en": "TELEGRAPH",
+        "ja": "蒸気電信局",
+        "zh": "蒸汽电报报馆"
+      },
+      "tags": [
+        "steampunk",
+        "telegraph",
+        "press",
+        "newspaper",
+        "office"
+      ],
+      "description": "옥상 황동 애자 안테나 마스트와 슬레이트 맨사드 지붕 아래 남향 시계 박공 포티코가 凸자로 돌출된 빅토리아 증기 전신국·신문 인쇄소.",
+      "stamps": [
+        {
+          "part": "sp_addon_telegraph_mast",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "sp_roof_mansard_l",
+          "mids": [
+            "sp_roof_mansard_mA",
+            "sp_roof_mansard_mB"
+          ],
+          "right": "sp_roof_mansard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "sp_wall_plinth_l",
+          "mids": [
+            "sp_wall_plinth_mA"
+          ],
+          "right": "sp_wall_plinth_r"
+        },
+        {
+          "part": "sp_win_vitrine_shop",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "sp_win_arch_brass",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sp_gable_valley_4w",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "sp_gable_clock_4w",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "sp_portal_brass_arch",
+          "x": 2,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "sp-bgen-steam-tram-depot",
+      "name": "주철 아치 증기 전차 차고지",
+      "topology": "arcade_hall",
+      "tier": "large",
+      "w": 10,
+      "h": 8,
+      "door": {
+        "dx": 6,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 8,
+        "dy": 5,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "증기전차 차고",
+        "en": "TRAM DEPOT",
+        "ja": "蒸気電車庫",
+        "zh": "蒸汽电车库"
+      },
+      "tags": [
+        "steampunk",
+        "tram",
+        "depot",
+        "station",
+        "arcade"
+      ],
+      "description": "철골 유리 볼트 지붕 아래 붉은 증기전차 전면부와 궤도가 보이는 개방 주철 차고 아케이드와 우측 배차 대합실 박공 현관을 결합한 전차 차고지.",
+      "stamps": [
+        {
+          "part": "sp_chimney_steam_dual",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "sp_addon_telegraph_mast",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "sp_roof_crystal_l",
+          "mids": [
+            "sp_roof_crystal_mA"
+          ],
+          "right": "sp_roof_crystal_r"
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "sp_band_rivet_l",
+          "mids": [
+            "sp_band_rivet_m"
+          ],
+          "right": "sp_band_rivet_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "sp_wall_plinth_l",
+          "mids": [
+            "sp_wall_plinth_mA"
+          ],
+          "right": "sp_wall_plinth_r"
+        },
+        {
+          "part": "sp_arcade_tram_bay",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "macro": "gable_wing",
+          "x": 5,
+          "y": 1,
+          "valley": "sp_gable_valley_4w",
+          "slope": "sp_gable_slope_4w",
+          "slopeRows": 0,
+          "front": "sp_gable_clock_4w"
+        },
+        {
+          "part": "sp_portal_brass_arch",
+          "x": 5,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "sp-bgen-goggle-tailor-arcade",
+      "name": "빅토리아 양장·고글 상점가",
+      "topology": "courtyard_u",
+      "tier": "large",
+      "w": 10,
+      "h": 8,
+      "door": {
+        "dx": 4,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 6,
+        "dy": 3,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "고글 양장점",
+        "en": "TAILOR SHOP",
+        "ja": "ゴーグル洋装店",
+        "zh": "风镜裁缝商街"
+      },
+      "passableCells": [
+        [
+          3,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "tags": [
+        "steampunk",
+        "tailor",
+        "goggles",
+        "boutique",
+        "courtyard"
+      ],
+      "description": "청동 돔이 솟은 중앙 양장 본관과 좌·우 3칸 황동 쇼윈도 박공 부티크 날개가 도심 쇼핑 중정을 ㄷ자로 감싸는 빅토리아 양장·고글 상점가.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "left": "sp_roof_mansard_l",
+          "mids": [
+            "sp_roof_mansard_mA",
+            "sp_roof_mansard_mB"
+          ],
+          "right": "sp_roof_mansard_r"
+        },
+        {
+          "part": "sp_crown_mooring_dome",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "sp_wall_brick_l",
+          "mids": [
+            "sp_wall_brick_mA",
+            "sp_wall_brick_mB"
+          ],
+          "right": "sp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "sp_wall_plinth_l",
+          "mids": [
+            "sp_wall_plinth_mA"
+          ],
+          "right": "sp_wall_plinth_r"
+        },
+        {
+          "part": "sp_portal_brass_arch",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sp_stair_overbite_2w",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sp_gable_valley_3w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "sp_gable_shop_3w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "sp_wall_brick_l",
+          "mids": [
+            "sp_wall_brick_mA"
+          ],
+          "right": "sp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "sp_wall_plinth_l",
+          "mids": [
+            "sp_wall_plinth_mA"
+          ],
+          "right": "sp_wall_plinth_r"
+        },
+        {
+          "part": "sp_win_vitrine_shop",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "sp_gable_valley_3w",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "sp_gable_shop_3w",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 3,
+          "left": "sp_wall_brick_l",
+          "mids": [
+            "sp_wall_brick_mA"
+          ],
+          "right": "sp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 3,
+          "left": "sp_wall_plinth_l",
+          "mids": [
+            "sp_wall_plinth_mA"
+          ],
+          "right": "sp_wall_plinth_r"
+        },
+        {
+          "part": "sp_win_vitrine_shop",
+          "x": 7,
           "y": 6
         }
       ]

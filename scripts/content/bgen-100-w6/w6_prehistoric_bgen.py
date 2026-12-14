@@ -871,6 +871,167 @@ def build_parts(pal: LoadedPalette) -> list[tuple[dict[str, Any], Image.Image]]:
                 cv.px(xx, yy, og[5] if r <= 3.0 else (rd[4] if r <= 4.8 else cr[6]))
     out.append(({"id": "pr_crown_mammoth_tusks_4w", "name": "선사 거대 교차 매머드 상아·태양토템 크라운", "role": "crown", "w": 4, "h": 2}, cv.to_image()))
 
+    # 29. pr_gable_valley_1h_4w (4x1 = 64x16, gable_valley: Compact 1-Row Reed-Thatch Gable Valley)
+    cv = Canvas(4, 1, pal)
+    for y in range(16):
+        half_span = int(round(4 + (y / 15.0) * 29.0))
+        xl, xr = max(0, 31 - half_span), min(63, 32 + half_span)
+        for x in range(xl, xr + 1):
+            if x in (xl, xl + 1) and y < 14:
+                cv.px(x, y, cr[5] if x == xl + 1 else fw[3])
+            elif x in (xr - 1, xr) and y < 14:
+                cv.px(x, y, cr[3] if x == xr - 1 else wd[1])
+            else:
+                cv.px(x, y, _gable_diag_thatch_px(cv, x, y))
+    out.append(({"id": "pr_gable_valley_1h_4w", "name": "선사 4칸 단층 이엉 박공 골지붕", "role": "gable_valley", "w": 4, "h": 1}, cv.to_image()))
+
+    # 30. pr_stair_megalith_4w (4x1 = 64x16, terrace_stair, grounded=True: Compact 4w Megalithic Steps)
+    cv = Canvas(4, 1, pal)
+    for bx0, bx1 in ((0, 15), (48, 63)):
+        cv.rect(bx0 + 4, 0, bx0 + 11, 3, og[5])
+        cv.rect(bx0 + 3, 3, bx0 + 12, 5, gl[1])
+        for y in range(5, 16):
+            for x in range(bx0, bx1 + 1):
+                col = asph[1] if y == 15 else (pv[0] if y == 14 else (cr[5] if y == 5 else st[2]))
+                cv.px(x, y, col)
+    for y in range(16):
+        sy = y % 4
+        for x in range(16, 48):
+            in_run = 27 <= x <= 36
+            if x in (16, 47):
+                col = cr[5] if x == 16 else cr[3]
+            elif y >= 14:
+                col = pv[1] if y == 14 else asph[1]
+            elif in_run:
+                col = yl[5] if x in (27, 36) else (rd[4] if sy < 2 else rd[3])
+            else:
+                col = cr[4] if sy == 0 else (st[4] if sy in (1, 2) else st[3])
+            cv.px(x, y, col)
+    out.append(({"id": "pr_stair_megalith_4w", "name": "선사 4칸 거석 제단 돌계단", "role": "terrace_stair", "w": 4, "h": 1, "grounded": True}, cv.to_image()))
+
+    # 31. pr_arcade_knapper_2w (2x2 = 32x32, arcade_bay, grounded=True: Open Obsidian Knapping Workbay)
+    cv = Canvas(2, 2, pal)
+    paint_primal_wall(cv, 0, 0, 31, 8, seed=289, grounded_basalt=False, beam_bottom=True, style="hewn_log")
+    cv.rect(3, 9, 28, 29, asph[1])
+    for px0 in (0, 28):
+        cv.rect(px0, 9, px0 + 3, 30, fw[3])
+        cv.vline(px0 + 1, 9, 29, fw[4])
+    # Spearhead rack on back wall (x=6..25, y=11..17) + glossy black-blue obsidian anvil core (`y=19..28`)
+    cv.hline(6, 25, 12, fw[4])
+    for sx_p in (8, 13, 18, 23):
+        cv.vline(sx_p, 13, 17, cr[5])
+        cv.rect(sx_p, 10, sx_p + 1, 12, gl[5])
+    # 3/4 Stone knapping table + obsidian boulder
+    cv.rect(6, 22, 25, 24, st[4])
+    cv.rect(6, 25, 25, 29, st[2])
+    cv.rect(11, 18, 19, 22, gl[2])
+    cv.hline(12, 17, 18, gl[5])
+    cv.rect(0, 30, 31, 30, pv[0])
+    cv.rect(0, 31, 31, 31, asph[1])
+    out.append(({"id": "pr_arcade_knapper_2w", "name": "선사 흑요석 창촉 제작 개방 공방칸", "role": "arcade_bay", "w": 2, "h": 2, "grounded": True}, cv.to_image()))
+
+    # 32. pr_canopy_tannery_4w (4x3 = 64x48, canopy_portal, grounded=True: Mammoth-Hide Tannery Frame Canopy)
+    cv = Canvas(4, 3, pal)
+    paint_primal_wall(cv, 0, 0, 63, 47, seed=293, log_notches_left=True, log_notches_right=True, grounded_basalt=True, style="hewn_log")
+    # Lashed hide signboard plaque (x=17..46, y=2..9)
+    cv.rect(17, 2, 46, 9, fw[3])
+    cv.rect(18, 3, 45, 8, wd[1])
+    cv.hline(24, 39, 5, yl[5])
+    # Projecting stretched mammoth-hide pelt canopy laced to cedar log frame (x=3..60, y=11..21)
+    cv.rect(3, 11, 60, 21, wd[2])
+    for hx0, hcol, hhi in ((6, fw[3], fw[5]), (24, og[3], og[5]), (42, fw[4], yl[4])):
+        cv.rect(hx0, 12, hx0 + 15, 20, hcol)
+        cv.hline(hx0 + 1, hx0 + 14, 12, hhi)
+        cv.px(hx0, 12, cr[6])
+        cv.px(hx0 + 15, 12, cr[6])
+    # Stretched tanning rack on left (x=5..15, y=24..41) & scraping vat on right (x=48..58, y=28..41)
+    cv.rect(5, 24, 15, 41, fw[3])
+    cv.rect(7, 26, 13, 39, yl[4])
+    cv.rect(48, 29, 58, 41, wd[2])
+    cv.rect(49, 28, 57, 31, og[4])
+    # Central curing lodge entrance with parted leather curtains (x=18..45, y=22..44)
+    cv.rect(18, 22, 45, 44, fw[3])
+    cv.rect(20, 24, 43, 44, wd[1])
+    for x in range(20, 44):
+        if x not in (31, 32):
+            cv.vline(x, 24, 43, rd[3] if (x % 5 == 0) else fw[2])
+    cv.vline(31, 26, 44, og[5])
+    cv.vline(32, 26, 44, og[4])
+    for x in range(0, 18):
+        cv.px(x, 46, pv[0])
+        cv.px(x, 47, asph[1])
+    for x in range(46, 64):
+        cv.px(x, 46, pv[0])
+        cv.px(x, 47, asph[1])
+    for x in range(18, 46):
+        cv.px(x, 44, cr[5])
+        cv.px(x, 45, yl[4])
+        cv.px(x, 46, st[3])
+        cv.px(x, 47, st[2])
+    out.append(({"id": "pr_canopy_tannery_4w", "name": "선사 매머드 가죽 건조틀 캐노피 공방문", "role": "canopy_portal", "w": 4, "h": 3, "grounded": True}, cv.to_image()))
+
+    # 33. pr_canopy_amber_4w (4x3 = 64x48, canopy_portal, grounded=True: Amber Medicine & Fern Healer Canopy)
+    cv = Canvas(4, 3, pal)
+    paint_primal_wall(cv, 0, 0, 63, 47, seed=307, log_notches_left=True, log_notches_right=True, grounded_basalt=True, style="ochre_mural")
+    # Carved bone & glowing amber signboard (x=17..46, y=2..9)
+    cv.rect(17, 2, 46, 9, cr[5])
+    cv.rect(18, 3, 45, 8, wd[1])
+    cv.rect(29, 4, 34, 7, og[5])
+    # Projecting cycad-fern & golden fossil-amber medicine awning (x=4..59, y=11..21)
+    for y in range(11, 22):
+        for x in range(4, 60):
+            if y == 11:
+                col = cr[6]
+            elif y >= 20:
+                col = og[5] if (x % 6 in (2, 3)) else fl[5]
+            else:
+                col = fl[5] if ((x + y) % 4 == 0) else (fl[4] if y < 16 else fl[3])
+            cv.px(x, y, col)
+    # Hanging amber crystal lanterns (x=9..13, x=50..54) + Herbal Steam Healer Doorway (x=18..45, y=22..44)
+    for ax0 in (9, 50):
+        cv.vline(ax0 + 2, 22, 25, cr[5])
+        cv.rect(ax0, 25, ax0 + 4, 31, og[4])
+        cv.rect(ax0 + 1, 26, ax0 + 3, 29, og[5])
+    cv.rect(18, 22, 45, 44, cr[5])
+    cv.rect(20, 24, 43, 44, wd[1])
+    for hx_b in range(22, 42, 5):
+        cv.vline(hx_b, 24, 32, fl[5])
+        cv.px(hx_b, 33, og[5])
+    cv.rect(28, 33, 35, 44, og[4])
+    cv.rect(30, 35, 33, 43, og[5])
+    for x in range(0, 18):
+        cv.px(x, 46, pv[0])
+        cv.px(x, 47, asph[1])
+    for x in range(46, 64):
+        cv.px(x, 46, pv[0])
+        cv.px(x, 47, asph[1])
+    for x in range(18, 46):
+        cv.px(x, 44, cr[5])
+        cv.px(x, 45, st[4])
+        cv.px(x, 46, st[3])
+        cv.px(x, 47, st[2])
+    out.append(({"id": "pr_canopy_amber_4w", "name": "선사 호박석·약초 덩굴 치유사 캐노피 문", "role": "canopy_portal", "w": 4, "h": 3, "grounded": True}, cv.to_image()))
+
+    # 34. pr_addon_dino_rib_2w (2x2 = 32x32, prop_addon, grounded=True: Dinosaur Trophy Skull & Spear Rack)
+    cv = Canvas(2, 2, pal)
+    cv.rect(4, 28, 27, 29, st[2])
+    cv.rect(3, 30, 28, 30, pv[0])
+    cv.rect(4, 31, 27, 31, asph[1])
+    # Lashed cedar trophy posts
+    cv.rect(6, 8, 8, 28, fw[3])
+    cv.rect(23, 8, 25, 28, fw[3])
+    cv.hline(5, 26, 11, fw[4])
+    # Horned dinosaur skull trophy mounted in center (`x=10..21, y=6..19`)
+    cv.rect(10, 9, 21, 17, cr[5])
+    cv.rect(11, 10, 20, 15, cr[6])
+    cv.line(10, 9, 5, 4, cr[6])
+    cv.line(21, 9, 26, 4, cr[5])
+    cv.rect(12, 12, 13, 14, asph[1])
+    cv.rect(18, 12, 19, 14, asph[1])
+    for tx_f in range(12, 20, 2):
+        cv.vline(tx_f, 18, 20, cr[6])
+    out.append(({"id": "pr_addon_dino_rib_2w", "name": "선사 뿔공룡 두개골 전리품 걸이대", "role": "prop_addon", "w": 2, "h": 2, "grounded": True}, cv.to_image()))
+
     return out
 
 
@@ -1097,6 +1258,211 @@ def build_compounds() -> list[dict[str, Any]]:
                 {"part": "pr_tower_shaman_thatch_4w", "x": 8, "y": 0},
             ],
         },
+        # 6. ph-bgen-obsidian-knapper-hut (arcade_hall, M 8x7 = 56 cells)
+        {
+            "id": "ph-bgen-obsidian-knapper-hut",
+            "name": "흑요석 석기·창촉 제작 움집",
+            "topology": "arcade_hall",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 3, "dy": 6, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 4, "w": 2, "h": 1},
+            "labels": {
+                "ko": "흑요석 석기움집",
+                "en": "OBSIDIAN KNAPPER",
+                "ja": "黒曜石槍先工房",
+                "zh": "黑曜石矛头工坊",
+            },
+            "passableCells": [
+                [0, 0], [1, 0], [2, 0], [5, 0], [6, 0], [7, 0],
+                [1, 6], [6, 6],
+            ],
+            "tags": ["prehistoric", "obsidian", "knapper", "weapons", "arcade"],
+            "description": "1층 좌·우 개방 작업칸에 흑요석 원석 모루와 창촉 거치대가 놓이고 중앙 삼석탑 화로문이 타오르는 석기 제작 움집",
+            "stamps": [
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 8, "left": "pr_roof_thatch_l", "mids": ["pr_roof_thatch_mA", "pr_roof_thatch_mB"], "right": "pr_roof_thatch_r"},
+                {"part": "pr_chimney_kiln_2w", "x": 3, "y": 0},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 8, "left": "pr_wall_ochre2f_l", "mids": ["pr_wall_ochre2f_mA", "pr_wall_ochre2f_mB"], "right": "pr_wall_ochre2f_r"},
+                {"part": "pr_win_bone_totem", "x": 1, "y": 4},
+                {"part": "pr_win_bone_totem", "x": 6, "y": 4},
+                {"part": "pr_arcade_knapper_2w", "x": 0, "y": 5},
+                {"part": "pr_portal_obsidian_altar_4w", "x": 2, "y": 4},
+                {"part": "pr_arcade_knapper_2w", "x": 6, "y": 5},
+            ],
+        },
+        # 7. ph-bgen-shaman-totem-sanctuary (asymmetric_tower_l, M 9x7 = 63 cells)
+        {
+            "id": "ph-bgen-shaman-totem-sanctuary",
+            "name": "주술사 토템 성화 신당",
+            "topology": "asymmetric_tower_l",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 2, "dy": 5, "w": 2, "h": 1},
+            "signSlot": {"dx": 2, "dy": 3, "w": 2, "h": 1},
+            "labels": {
+                "ko": "토템 성화신당",
+                "en": "SHAMAN FIRE SHRINE",
+                "ja": "呪術師聖火祠堂",
+                "zh": "萨满图腾圣火堂",
+            },
+            "passableCells": [
+                [0, 0], [1, 0], [2, 0], [3, 0], [4, 0],
+                [0, 6], [2, 6], [3, 6],
+            ],
+            "tags": ["prehistoric", "shaman", "totem", "sanctuary", "fire"],
+            "description": "우측 3/4 이엉 주술 감시탑과 좌측 흑요석 성화 제단 본당이 비대칭 ㄱ자로 맞물린 부족 주술사 성화 신당",
+            "stamps": [
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 6, "left": "pr_roof_thatch_l", "mids": ["pr_roof_thatch_mB", "pr_roof_thatch_mA"], "right": "pr_roof_thatch_r"},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 6, "left": "pr_wall_log1f_l", "mids": ["pr_wall_log1f_mB", "pr_wall_log1f_mA"], "right": "pr_wall_log1f_r"},
+                {"part": "pr_win_bone_totem", "x": 0, "y": 4},
+                {"part": "pr_portal_obsidian_altar_4w", "x": 1, "y": 3},
+                {"part": "pr_stair_megalith_4w", "x": 1, "y": 6},
+                # Forward-Projecting Shaman Totem Tower (x=5..8, y=0..6)
+                {"part": "pr_tower_base_megalith_4w", "x": 5, "y": 5},
+                {"part": "pr_tower_shaft_ochre_4w", "x": 5, "y": 3},
+                {"part": "pr_tower_shaman_thatch_4w", "x": 5, "y": 0},
+            ],
+        },
+        # 8. ph-bgen-mammoth-hide-tannery (canopy_annex, M 9x7 = 63 cells)
+        {
+            "id": "ph-bgen-mammoth-hide-tannery",
+            "name": "매머드 가죽 건조·무두질 공방",
+            "topology": "canopy_annex",
+            "tier": "medium",
+            "w": 9,
+            "h": 7,
+            "door": {"dx": 5, "dy": 5, "w": 2, "h": 1},
+            "signSlot": {"dx": 5, "dy": 3, "w": 2, "h": 1},
+            "labels": {
+                "ko": "매머드가죽 공방",
+                "en": "MAMMOTH TANNERY",
+                "ja": "マンモス革なめし処",
+                "zh": "猛犸皮革鞣制坊",
+            },
+            "passableCells": [
+                [0, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0],
+                [0, 6], [3, 6], [8, 6], [5, 6], [6, 6],
+            ],
+            "tags": ["prehistoric", "tannery", "mammoth", "leather", "craft", "canopy"],
+            "description": "팽팽하게 펼친 매머드 모피 건조틀 캐노피와 훈연 화덕 굴뚝, 뿔공룡 전리품 걸이대가 어우러진 무두질 공방",
+            "stamps": [
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 9, "left": "pr_roof_thatch_l", "mids": ["pr_roof_thatch_mB", "pr_roof_thatch_mA", "pr_roof_thatch_mB"], "right": "pr_roof_thatch_r"},
+                {"part": "pr_chimney_kiln_2w", "x": 1, "y": 0},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 9, "left": "pr_wall_log1f_l", "mids": ["pr_wall_log1f_mA", "pr_wall_log1f_mB"], "right": "pr_wall_log1f_r"},
+                {"part": "pr_win_bone_totem", "x": 1, "y": 4},
+                {"part": "pr_win_bone_totem", "x": 2, "y": 4},
+                {"part": "pr_addon_dino_rib_2w", "x": 1, "y": 5},
+                {"part": "pr_canopy_tannery_4w", "x": 4, "y": 3},
+                {"part": "pr_stair_megalith_4w", "x": 4, "y": 6},
+            ],
+        },
+        # 9. ph-bgen-hearth-pit-cookhouse (cruciform_portico, M 8x7 = 56 cells)
+        {
+            "id": "ph-bgen-hearth-pit-cookhouse",
+            "name": "부족 화덕 바비큐 공동 취사장",
+            "topology": "cruciform_portico",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 3, "dy": 5, "w": 2, "h": 1},
+            "signSlot": {"dx": 3, "dy": 3, "w": 2, "h": 1},
+            "labels": {
+                "ko": "부족 화덕취사장",
+                "en": "HEARTH COOKHOUSE",
+                "ja": "部族火床炊事場",
+                "zh": "部落火塘炊事屋",
+            },
+            "passableCells": [
+                [0, 6], [1, 6], [6, 6], [7, 6],
+                [3, 6], [4, 6],
+            ],
+            "tags": ["prehistoric", "cookhouse", "hearth", "feast", "portico"],
+            "description": "매머드 두개골 박공과 전고 주술 토템 기둥 포티코 아래 장작 화덕 불빛이 새어 나오는 부족 공동 바비큐 취사장",
+            "stamps": [
+                {"macro": "ridge_span", "x": 0, "y": 0, "w": 8, "left": "pr_roof_thatch_l", "mids": ["pr_roof_thatch_mB", "pr_roof_thatch_mA"], "right": "pr_roof_thatch_r"},
+                {"macro": "wall_span", "x": 0, "y": 3, "w": 8, "left": "pr_wall_ochre2f_l", "mids": ["pr_wall_ochre2f_mA", "pr_wall_ochre2f_mB"], "right": "pr_wall_ochre2f_r"},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 8, "left": "pr_wall_log1f_l", "mids": ["pr_wall_log1f_mA", "pr_wall_log1f_mB"], "right": "pr_wall_log1f_r"},
+                {"part": "pr_win_bone_totem", "x": 1, "y": 4},
+                {"part": "pr_win_bone_totem", "x": 6, "y": 4},
+                {"macro": "gable_wing", "x": 2, "y": 0, "valley": "pr_gable_valley_1h_4w", "valleyH": 1, "slopeRows": 0, "front": "pr_gable_front_4w"},
+                {"part": "pr_portal_mammoth_4w", "x": 2, "y": 3},
+                {"part": "pr_stair_megalith_4w", "x": 2, "y": 6},
+                {"part": "pr_porch_col_totem_3h", "x": 2, "y": 3},
+                {"part": "pr_porch_col_totem_3h", "x": 5, "y": 3},
+            ],
+        },
+        # 10. ph-bgen-hunter-trophy-lodge (courtyard_u, L 10x8 = 80 cells)
+        {
+            "id": "ph-bgen-hunter-trophy-lodge",
+            "name": "공룡 뼈 장식 사냥꾼 합숙소",
+            "topology": "courtyard_u",
+            "tier": "large",
+            "w": 10,
+            "h": 8,
+            "door": {"dx": 4, "dy": 5, "w": 2, "h": 1},
+            "signSlot": {"dx": 4, "dy": 3, "w": 2, "h": 1},
+            "labels": {
+                "ko": "사냥꾼 합숙소",
+                "en": "HUNTER TROPHY LODGE",
+                "ja": "竜骨狩人の合宿所",
+                "zh": "龙骨猎人宿营寨",
+            },
+            "passableCells": [
+                [0, 0], [1, 0], [2, 0], [7, 0], [8, 0], [9, 0],
+                [4, 6], [5, 6], [4, 7], [5, 7],
+            ],
+            "tags": ["prehistoric", "hunter", "trophy", "dinosaur", "lodge", "courtyard"],
+            "description": "거대 교차 상아 태양토템이 솟은 본채와 양측 통나무 침상 날개동이 ㄷ자 사냥 출정 마당을 이루는 사냥꾼 합숙소",
+            "stamps": [
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 10, "left": "pr_roof_thatch_l", "mids": ["pr_roof_thatch_mB", "pr_roof_thatch_mA"], "right": "pr_roof_thatch_r"},
+                {"part": "pr_crown_mammoth_tusks_4w", "x": 3, "y": 0},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 10, "left": "pr_wall_log1f_l", "mids": ["pr_wall_log1f_mA", "pr_wall_log1f_mB"], "right": "pr_wall_log1f_r"},
+                {"part": "pr_portal_mammoth_4w", "x": 3, "y": 3},
+                # West & East Hunter Bunk Wings (x=0..3 and x=6..9, y=3..7 -> open ㄷ courtyard at x=4..5, y=6..7)
+                {"macro": "ridge_span", "x": 0, "y": 3, "w": 4, "left": "pr_roof_thatch_l", "mids": [], "right": "pr_roof_thatch_r"},
+                {"macro": "wall_span", "x": 0, "y": 6, "w": 4, "left": "pr_wall_log1f_l", "mids": ["pr_wall_log1f_mA", "pr_wall_log1f_mB"], "right": "pr_wall_log1f_r"},
+                {"part": "pr_win_bone_totem", "x": 1, "y": 6},
+                {"part": "pr_win_bone_totem", "x": 2, "y": 6},
+                {"macro": "ridge_span", "x": 6, "y": 3, "w": 4, "left": "pr_roof_thatch_l", "mids": [], "right": "pr_roof_thatch_r"},
+                {"macro": "wall_span", "x": 6, "y": 6, "w": 4, "left": "pr_wall_log1f_l", "mids": ["pr_wall_log1f_mB", "pr_wall_log1f_mA"], "right": "pr_wall_log1f_r"},
+                {"part": "pr_win_bone_totem", "x": 7, "y": 6},
+                {"part": "pr_win_bone_totem", "x": 8, "y": 6},
+            ],
+        },
+        # 11. ph-bgen-amber-medicine-hut (canopy_annex, M 8x7 = 56 cells)
+        {
+            "id": "ph-bgen-amber-medicine-hut",
+            "name": "호박석 약초 치유사 움막",
+            "topology": "canopy_annex",
+            "tier": "medium",
+            "w": 8,
+            "h": 7,
+            "door": {"dx": 4, "dy": 5, "w": 2, "h": 1},
+            "signSlot": {"dx": 4, "dy": 3, "w": 2, "h": 1},
+            "labels": {
+                "ko": "호박석 치유움막",
+                "en": "AMBER MEDICINE HUT",
+                "ja": "琥珀薬草癒し小屋",
+                "zh": "琥珀草药医者庐",
+            },
+            "passableCells": [
+                [0, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+                [0, 6], [1, 6], [2, 6], [7, 6], [4, 6], [5, 6],
+            ],
+            "tags": ["prehistoric", "amber", "medicine", "healer", "herb", "canopy"],
+            "description": "황금빛 화석 호박석 등불과 양치 약초 덩굴 캐노피, 약탕 연기 화덕 굴뚝이 어우러진 부족 치유사 움막",
+            "stamps": [
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 8, "left": "pr_roof_thatch_l", "mids": ["pr_roof_thatch_mA", "pr_roof_thatch_mB"], "right": "pr_roof_thatch_r"},
+                {"part": "pr_chimney_kiln_2w", "x": 1, "y": 0},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 8, "left": "pr_wall_log1f_l", "mids": ["pr_wall_log1f_mB", "pr_wall_log1f_mA"], "right": "pr_wall_log1f_r"},
+                {"part": "pr_win_bone_totem", "x": 1, "y": 4},
+                {"part": "pr_win_bone_totem", "x": 2, "y": 4},
+                {"part": "pr_canopy_amber_4w", "x": 3, "y": 3},
+                {"part": "pr_stair_megalith_4w", "x": 3, "y": 6},
+            ],
+        },
     ]
 
 
@@ -1118,8 +1484,8 @@ def main() -> None:
 
     kit_doc = {
         "kitId": "prehistoric-bgen-v1",
-        "title": "선사 원시부족(prehistoric) 조립형 중·대형(L·XL) 건축 키트 v1",
-        "summary": "매머드 상아·갈비뼈·억새이엉·흑요석 거석·적토 벽화 모듈 28종 + 5대 선사 부족 성소 랜드마크",
+        "title": "선사 원시부족(prehistoric) 조립형 중·대형(M·L·XL) 건축 키트 v1",
+        "summary": "매머드 상아·갈비뼈·억새이엉·흑요석 거석·적토 벽화 모듈 34종 + 11대 선사 부족 성소·공방 건축물",
         "model": "gemini-4-carbon (thought_level: medium)",
         "license": "CC0",
         "palette": PALETTE_REL,

@@ -1,0 +1,1814 @@
+{
+  "packId": "world-obj-desert-east-de05",
+  "title": "사막·동양 DE05 — 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계 (48종)",
+  "summary": "Carbon Medium 1-pass 3/4 사막·동양 RPG objects (사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계, 48 sprites)",
+  "description": "사막·동양 DE05 (사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계), 48 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "desert_east",
+    "사막·동양",
+    "de05",
+    "3/4",
+    "object-gen-v2",
+    "사막",
+    "동양",
+    "오아시스",
+    "대추야자",
+    "황금",
+    "아카시아",
+    "유향수"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "de-w05-elder-wadi-waterfall-palm",
+      "name": "와디 폭포 품은 천년 오아시스야자",
+      "w": 5,
+      "h": 5,
+      "type": "prop",
+      "description": "와디 폭포 품은 천년 오아시스야자 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Grand 3/4 desert sandstone cliff oasis crowned with lush date palms and a cascading turquoise waterfall into an emerald pool.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "와디 폭포 품은 천년 오아시스야자"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-elder-golden-frankincense",
+      "name": "황금 유향(乳香) 신목 거목",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "황금 유향(乳香) 신목 거목 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Ancient 3/4 gnarled desert frankincense tree with wide emerald-and-gold umbrella canopy, glowing amber resin tears, and carved sandstone shrine.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "황금 유향(乳香) 신목 거목"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-grove-oasis-date-palms",
+      "name": "오아시스 대추야자 수림 군상",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "오아시스 대추야자 수림 군상 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Cluster of 4 overlapping 3/4 curving date palm trunks with arching emerald fronds and golden date bunches.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "오아시스 대추야자 수림 군상"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-arch-palm-bougainvillea",
+      "name": "야자·부겐빌레아 오아시스 생목아치",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "야자·부겐빌레아 오아시스 생목아치 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Walkable 3/4 oasis archway of curving twin palms and vivid magenta-pink bougainvillea vines with open 2-tile center walkway.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "야자·부겐빌레아 오아시스 생목아치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-tree-royal-date-palm",
+      "name": "황금 열매 대추야자수",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "황금 열매 대추야자수 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Tall curved 3/4 desert date palm with textured diamond-ring trunk, layered emerald frond crown, and hanging orange-gold dates.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "황금 열매 대추야자수"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-tree-twin-oasis-palm",
+      "name": "쌍둥이 사막 야자수",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "쌍둥이 사막 야자수 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Two asymmetric diverging 3/4 oasis palms rising from a mossy sandstone root cluster.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "쌍둥이 사막 야자수"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-tree-desert-acacia",
+      "name": "사막 우산 아카시아",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "사막 우산 아카시아 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Broad flat-topped 3/4 golden-green savanna acacia with sunlit tiered leaf plates over forked darkwood trunk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "사막 우산 아카시아"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-tree-pomegranate-ripe",
+      "name": "오아시스 붉은 석류나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "오아시스 붉은 석류나무 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — 3/4 lush oasis fruit tree dotted with chunky glossy crimson pomegranates.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "오아시스 붉은 석류나무"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-tree-wadi-fig",
+      "name": "와디 바위 무화과나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "와디 바위 무화과나무 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Gnarled 3/4 pale-barked desert fig gripping a sandstone boulder with broad green leaf tufts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "와디 바위 무화과나무"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-tree-bloom-tamarisk",
+      "name": "분홍 꽃 사막 위성류(타마리스크)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "분홍 꽃 사막 위성류(타마리스크) (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Feathery 3/4 desert tamarisk tree crowned with soft pink blossom plumes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "분홍 꽃 사막 위성류(타마리스크)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-tree-saguaro-giant",
+      "name": "거대 기둥 선인장(사구아로)",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "거대 기둥 선인장(사구아로) (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Sculpted 3/4 ribbed emerald columnar cactus with two upturned arms and bright yellow-pink crown flowers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "거대 기둥 선인장(사구아로)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-tree-sun-bleached-snag",
+      "name": "열사 태양 백골 고사목",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "열사 태양 백골 고사목 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Sun-bleached 3/4 twisted cream-wood desert snag with sandstone base and hardy green succulent.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "열사 태양 백골 고사목"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-bush-prickly-pear",
+      "name": "부채 선인장·붉은열매 수풀",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "부채 선인장·붉은열매 수풀 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — 3/4 cluster of chunky green cactus pads topped with red prickly-pear fruits and yellow blooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "부채 선인장·붉은열매 수풀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-bush-bougainvillea-bloom",
+      "name": "선홍 부겐빌레아 꽃덤불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "선홍 부겐빌레아 꽃덤불 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Vibrant 3/4 oasis shrub overflowing with crimson-pink blossoms over rich green foliage.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "선홍 부겐빌레아 꽃덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-bush-agave-rosette",
+      "name": "사막 용설란(아가베) 수풀",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "사막 용설란(아가베) 수풀 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Radiating 3/4 thick blue-green spiky agave leaves on sandy stone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "사막 용설란(아가베) 수풀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-bush-papyrus-reeds",
+      "name": "오아시스 파피루스 갈대수풀",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "오아시스 파피루스 갈대수풀 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — 3/4 waterside green papyrus stalks with feathery umbel heads.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "오아시스 파피루스 갈대수풀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-fern-oasis-fronds",
+      "name": "그늘 샘물 양치수풀",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "그늘 샘물 양치수풀 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Lush 3/4 cool-green oasis fern cluster thriving beside damp sandstone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "그늘 샘물 양치수풀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-rock-sandstone-arch-sm",
+      "name": "풍화 사암 기암바위",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "풍화 사암 기암바위 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Layered 3/4 warm ochre-and-tan eroded desert sandstone outcrop with shaded alcove.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "풍화 사암 기암바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-log-palm-moss",
+      "name": "쓰러진 야자 통나무",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "쓰러진 야자 통나무 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Fallen 3/4 ringed palm trunk colonized by oasis succulents and lizards' shade.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "쓰러진 야자 통나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-stump-amber-resin",
+      "name": "황금 유향 송진 그루터기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황금 유향 송진 그루터기 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — 3/4 weathered desert tree stump exuding glowing golden amber resin droplets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "황금 유향 송진 그루터기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-water-mirage-spring",
+      "name": "오아시스 비취 샘물웅덩이",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "오아시스 비취 샘물웅덩이 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — 3/4 sandstone-rimmed desert spring filled with sparkling turquoise-blue water and floating lotus.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "오아시스 비취 샘물웅덩이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-water-wadi-trickle",
+      "name": "와디 바위 계류 물줄기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "와디 바위 계류 물줄기 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — 3/4 stepped sandstone basin with rippling clear blue desert spring water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "와디 바위 계류 물줄기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-ruin-brass-lantern-pillar",
+      "name": "사막 대상로 황동등불 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "사막 대상로 황동등불 기둥 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — 3/4 carved sandstone obelisk hanging an ornate brass lantern with flickering orange flame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "사막 대상로 황동등불 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-craft-nomad-campfire",
+      "name": "유목민 오아시스 야영 모닥불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "유목민 오아시스 야영 모닥불 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — 3/4 desert stone-ring campfire with warm dancing orange-yellow flames.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "유목민 오아시스 야영 모닥불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-fungi-mirage-crystal-glow",
+      "name": "야광 신기루 수정·사막버섯",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "야광 신기루 수정·사막버섯 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — 3/4 bioluminescent cyan-teal desert crystals and night-blooming caps beside sandstone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "야광 신기루 수정·사막버섯"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-craft-honey-clay-hives",
+      "name": "오아시스 토기 양봉 벌통",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "오아시스 토기 양봉 벌통 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — 3/4 stacked sun-baked clay cylinder beehives dripping golden honey with orbiting bees.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "오아시스 토기 양봉 벌통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-ruin-sunken-jar-mosaic",
+      "name": "모래 묻힌 청자 항아리·유적석",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "모래 묻힌 청자 항아리·유적석 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — 3/4 half-buried glazed blue amphora jar beside carved desert ruin block.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "모래 묻힌 청자 항아리·유적석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-flora-palm-frond-mat",
+      "name": "마른 야자잎·대추 낙엽매트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마른 야자잎·대추 낙엽매트 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Walkable 3/4 ground decal of fallen green-tan palm fronds and golden dates.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "마른 야자잎·대추 낙엽매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w05-flora-bougainvillea-mat",
+      "name": "오아시스 선홍 꽃잎 카펫",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "오아시스 선홍 꽃잎 카펫 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Walkable 3/4 scattered crimson-pink blossom petal drift ground decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "오아시스 선홍 꽃잎 카펫"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w05-water-oasis-puddle",
+      "name": "비취 샘물 스민 물웅덩이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "비취 샘물 스민 물웅덩이 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Walkable 3/4 clear blue oasis seep puddle decal rimmed with green moss.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "비취 샘물 스민 물웅덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w05-flora-sandstone-steps",
+      "name": "사암 모자이크 디딤돌",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "사암 모자이크 디딤돌 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Walkable 3/4 warm carved sandstone stepping slabs edged with grass tufts.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "사암 모자이크 디딤돌"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w05-flora-desert-succulent-mat",
+      "name": "사막 다육·들꽃 매트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "사막 다육·들꽃 매트 (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Walkable 3/4 cluster of small desert succulents and yellow sand-flowers.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "사막 다육·들꽃 매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w05-tree-royal-date-palm-v2",
+      "name": "황금 열매 대추야자수 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "황금 열매 대추야자수 (개체변형 B) (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Distinct non-mirrored sibling variant -v2 of de-w05-tree-royal-date-palm (Tall curved 3/4 desert date palm with textured diamond-ring trunk, layered emerald frond crown, and hanging orange-gold dates.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "황금 열매 대추야자수 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-tree-royal-date-palm-v3",
+      "name": "황금 열매 대추야자수 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "황금 열매 대추야자수 (개체변형 C) (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Distinct non-mirrored sibling variant -v3 of de-w05-tree-royal-date-palm (Tall curved 3/4 desert date palm with textured diamond-ring trunk, layered emerald frond crown, and hanging orange-gold dates.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "황금 열매 대추야자수 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-tree-desert-acacia-v2",
+      "name": "사막 우산 아카시아 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "사막 우산 아카시아 (개체변형 B) (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Distinct non-mirrored sibling variant -v2 of de-w05-tree-desert-acacia (Broad flat-topped 3/4 golden-green savanna acacia with sunlit tiered leaf plates over forked darkwood trunk.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "사막 우산 아카시아 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-tree-desert-acacia-v3",
+      "name": "사막 우산 아카시아 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "사막 우산 아카시아 (개체변형 C) (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Distinct non-mirrored sibling variant -v3 of de-w05-tree-desert-acacia (Broad flat-topped 3/4 golden-green savanna acacia with sunlit tiered leaf plates over forked darkwood trunk.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "사막 우산 아카시아 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-tree-pomegranate-ripe-v2",
+      "name": "오아시스 붉은 석류나무 (개체변형 B)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "오아시스 붉은 석류나무 (개체변형 B) (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Distinct non-mirrored sibling variant -v2 of de-w05-tree-pomegranate-ripe (3/4 lush oasis fruit tree dotted with chunky glossy crimson pomegranates.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "오아시스 붉은 석류나무 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-tree-pomegranate-ripe-v3",
+      "name": "오아시스 붉은 석류나무 (개체변형 C)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "오아시스 붉은 석류나무 (개체변형 C) (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Distinct non-mirrored sibling variant -v3 of de-w05-tree-pomegranate-ripe (3/4 lush oasis fruit tree dotted with chunky glossy crimson pomegranates.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "오아시스 붉은 석류나무 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-tree-saguaro-giant-v2",
+      "name": "거대 기둥 선인장(사구아로) (개체변형 B)",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "거대 기둥 선인장(사구아로) (개체변형 B) (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Distinct non-mirrored sibling variant -v2 of de-w05-tree-saguaro-giant (Sculpted 3/4 ribbed emerald columnar cactus with two upturned arms and bright yellow-pink crown flowers.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "거대 기둥 선인장(사구아로) (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-tree-saguaro-giant-v3",
+      "name": "거대 기둥 선인장(사구아로) (개체변형 C)",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "거대 기둥 선인장(사구아로) (개체변형 C) (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Distinct non-mirrored sibling variant -v3 of de-w05-tree-saguaro-giant (Sculpted 3/4 ribbed emerald columnar cactus with two upturned arms and bright yellow-pink crown flowers.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "거대 기둥 선인장(사구아로) (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-bush-prickly-pear-v2",
+      "name": "부채 선인장·붉은열매 수풀 (개체변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "부채 선인장·붉은열매 수풀 (개체변형 B) (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Distinct non-mirrored sibling variant -v2 of de-w05-bush-prickly-pear (3/4 cluster of chunky green cactus pads topped with red prickly-pear fruits and yellow blooms.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "부채 선인장·붉은열매 수풀 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-bush-prickly-pear-v3",
+      "name": "부채 선인장·붉은열매 수풀 (개체변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "부채 선인장·붉은열매 수풀 (개체변형 C) (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Distinct non-mirrored sibling variant -v3 of de-w05-bush-prickly-pear (3/4 cluster of chunky green cactus pads topped with red prickly-pear fruits and yellow blooms.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "부채 선인장·붉은열매 수풀 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-bush-bougainvillea-bloom-v2",
+      "name": "선홍 부겐빌레아 꽃덤불 (개체변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "선홍 부겐빌레아 꽃덤불 (개체변형 B) (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Distinct non-mirrored sibling variant -v2 of de-w05-bush-bougainvillea-bloom (Vibrant 3/4 oasis shrub overflowing with crimson-pink blossoms over rich green foliage.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "선홍 부겐빌레아 꽃덤불 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-bush-bougainvillea-bloom-v3",
+      "name": "선홍 부겐빌레아 꽃덤불 (개체변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "선홍 부겐빌레아 꽃덤불 (개체변형 C) (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Distinct non-mirrored sibling variant -v3 of de-w05-bush-bougainvillea-bloom (Vibrant 3/4 oasis shrub overflowing with crimson-pink blossoms over rich green foliage.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "선홍 부겐빌레아 꽃덤불 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-rock-sandstone-arch-sm-v2",
+      "name": "풍화 사암 기암바위 (개체변형 B)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "풍화 사암 기암바위 (개체변형 B) (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Distinct non-mirrored sibling variant -v2 of de-w05-rock-sandstone-arch-sm (Layered 3/4 warm ochre-and-tan eroded desert sandstone outcrop with shaded alcove.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "풍화 사암 기암바위 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-rock-sandstone-arch-sm-v3",
+      "name": "풍화 사암 기암바위 (개체변형 C)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "풍화 사암 기암바위 (개체변형 C) (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Distinct non-mirrored sibling variant -v3 of de-w05-rock-sandstone-arch-sm (Layered 3/4 warm ochre-and-tan eroded desert sandstone outcrop with shaded alcove.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "풍화 사암 기암바위 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w05-water-oasis-puddle-v2",
+      "name": "비취 샘물 스민 물웅덩이 (개체변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "비취 샘물 스민 물웅덩이 (개체변형 B) (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Distinct non-mirrored sibling variant -v2 of de-w05-water-oasis-puddle (Walkable 3/4 clear blue oasis seep puddle decal rimmed with green moss.) matching occupied 16x16 cell mask.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "비취 샘물 스민 물웅덩이 (개체변형 B)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w05-water-oasis-puddle-v3",
+      "name": "비취 샘물 스민 물웅덩이 (개체변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "비취 샘물 스민 물웅덩이 (개체변형 C) (사막·동양 · 사막·동양 오아시스 대추야자·황금 아카시아·유향수·와디 폭포샘 수림생태계) — Distinct non-mirrored sibling variant -v3 of de-w05-water-oasis-puddle (Walkable 3/4 clear blue oasis seep puddle decal rimmed with green moss.) matching occupied 16x16 cell mask.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de05_oasis_palm_wadi_forest_ecosystem",
+        "사막",
+        "동양",
+        "오아시스",
+        "대추야자",
+        "황금",
+        "아카시아",
+        "유향수",
+        "와디",
+        "폭포샘",
+        "수림생태계",
+        "비취 샘물 스민 물웅덩이 (개체변형 C)"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

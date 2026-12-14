@@ -1,7 +1,7 @@
 {
   "kitId": "sf-station-bgen-v1",
-  "title": "SF 우주정거장(sf_station) 조립형 중·대형(L·XL) 건축 키트 v1",
-  "summary": "궤도 사령부·감압 거주모듈·수경 바이오돔·셔틀 격납고·핵융합 코어 플랫폼 5종 조립 키트",
+  "title": "SF 우주정거장(sf_station) 조립형 중·대형(M·L·XL) 건축 키트 v1",
+  "summary": "궤도 사령부·감압 거주모듈·수경 바이오돔·셔틀 격납고·핵융합 코어 플랫폼 및 식민지 생활·연구·물류 시설 11종 조립 키트",
   "model": "gemini-4-carbon (thought_level: medium)",
   "license": "CC0",
   "palette": "../../../harness/building-gen/palettes/fable-city.json",
@@ -268,6 +268,78 @@
       "w": 5,
       "h": 3,
       "projection": "radial_34"
+    },
+    {
+      "id": "sf_canopy_medbay_4w",
+      "name": "동면·재생 의료 메드베이 에어록 캐노피 4w",
+      "file": "sf_canopy_medbay_4w.png",
+      "role": "canopy_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "sf_arcade_rover_3w",
+      "name": "행성 탐사 로버 정비·충전 회랑 3w",
+      "file": "sf_arcade_rover_3w.png",
+      "role": "arcade_bay",
+      "w": 3,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "sf_portal_rover_3w",
+      "name": "탐사 로버 정비동 에어록 출입구 3w",
+      "file": "sf_portal_rover_3w.png",
+      "role": "portal",
+      "w": 3,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "sf_portal_commissary_4w",
+      "name": "승무원 배식·보급 라운지 파노라마 에어록 4w",
+      "file": "sf_portal_commissary_4w.png",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "sf_crown_comms_dish_4w",
+      "name": "심우주 양자 통신 안테나 관측탑 크라운",
+      "file": "sf_crown_comms_dish_4w.png",
+      "role": "tower_top",
+      "w": 4,
+      "h": 3,
+      "projection": "pavilion_34",
+      "minSideEavePx": 12
+    },
+    {
+      "id": "sf_canopy_xenolab_5w",
+      "name": "외계 광물·샘플 분석 연구동 방역 캐노피 5w",
+      "file": "sf_canopy_xenolab_5w.png",
+      "role": "canopy_portal",
+      "w": 5,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "sf_portal_cargo_4w",
+      "name": "가압 화물 에어록 물류 도킹 게이트 4w",
+      "file": "sf_portal_cargo_4w.png",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "sf_sign_medbay_2w",
+      "name": "동면 메드베이 청록 십자 픽토그램 현판 2w",
+      "file": "sf_sign_medbay_2w.png",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1
     }
   ],
   "compounds": [
@@ -1310,6 +1382,904 @@
           "part": "sf_wall_truss_2w",
           "x": 11,
           "y": 8
+        }
+      ]
+    },
+    {
+      "id": "sf-bgen-cryo-medbay-clinic",
+      "name": "동면·재생 의료 메드베이 동",
+      "topology": "canopy_annex",
+      "tier": "medium",
+      "w": 8,
+      "h": 7,
+      "door": {
+        "dx": 3,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 3,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "동면 메드베이",
+        "en": "CRYO MEDBAY",
+        "ja": "冷凍医療棟",
+        "zh": "冬眠医疗舱"
+      },
+      "description": "청록 극저온 동면 캡슐실과 무균 가압 에어록 캐노피, 유압 도킹 기둥을 갖춘 우주 식민지 응급 메드베이 동.",
+      "tags": [
+        "sf-station",
+        "medbay",
+        "cryo",
+        "clinic",
+        "canopy"
+      ],
+      "passableCells": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "h": 2,
+          "nw": "sf_deck_nw",
+          "n": "sf_deck_n",
+          "ne": "sf_deck_ne",
+          "w_edge": "sf_deck_w",
+          "center": "sf_deck_c",
+          "e_edge": "sf_deck_e",
+          "sw": "sf_deck_sw",
+          "s": "sf_deck_s",
+          "se": "sf_deck_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "sf_deck_nw",
+          "n": "sf_deck_n",
+          "ne": "sf_deck_ne",
+          "w_edge": "sf_deck_w",
+          "center": "sf_deck_c",
+          "e_edge": "sf_deck_e",
+          "sw": "sf_deck_sw",
+          "s": "sf_deck_s",
+          "se": "sf_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "sf_wall_hull_l",
+          "mids": [
+            "sf_wall_hull_mA",
+            "sf_wall_hull_mB"
+          ],
+          "right": "sf_wall_hull_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "sf_wall_base_l",
+          "mids": [
+            "sf_wall_base_mA",
+            "sf_wall_base_mB"
+          ],
+          "right": "sf_wall_base_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "sf_deck_nw",
+          "n": "sf_deck_n",
+          "ne": "sf_deck_ne",
+          "w_edge": "sf_deck_w",
+          "center": "sf_deck_c",
+          "e_edge": "sf_deck_e",
+          "sw": "sf_deck_sw",
+          "s": "sf_deck_s",
+          "se": "sf_deck_se"
+        },
+        {
+          "part": "sf_canopy_medbay_4w",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "sf_col_hydraulic_3h",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "sf_col_hydraulic_3h",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sf_sign_medbay_2w",
+          "x": 3,
+          "y": 3
+        }
+      ]
+    },
+    {
+      "id": "sf-bgen-rover-engineering-bay",
+      "name": "행성 탐사 로버 정비 베이",
+      "topology": "arcade_hall",
+      "tier": "medium",
+      "w": 9,
+      "h": 7,
+      "door": {
+        "dx": 4,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 4,
+        "w": 3,
+        "h": 1
+      },
+      "labels": {
+        "ko": "로버 정비베이",
+        "en": "ROVER BAY",
+        "ja": "探査車整備棟",
+        "zh": "探测车整备舱"
+      },
+      "description": "1층 개방형 유압 리프트 로버 정비·충전 베이와 중앙 에어록 도어 위로 로봇 관제 데크를 적층한 탐사 엔지니어링 동.",
+      "tags": [
+        "sf-station",
+        "rover",
+        "engineering",
+        "garage",
+        "arcade"
+      ],
+      "passableCells": [
+        [
+          1,
+          6
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "h": 2,
+          "nw": "sf_deck_nw",
+          "n": "sf_deck_n",
+          "ne": "sf_deck_ne",
+          "w_edge": "sf_deck_w",
+          "center": "sf_deck_c",
+          "e_edge": "sf_deck_e",
+          "sw": "sf_deck_sw",
+          "s": "sf_deck_s",
+          "se": "sf_deck_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "sf_deck_nw",
+          "n": "sf_deck_n",
+          "ne": "sf_deck_ne",
+          "w_edge": "sf_deck_w",
+          "center": "sf_deck_c",
+          "e_edge": "sf_deck_e",
+          "sw": "sf_deck_sw",
+          "s": "sf_deck_s",
+          "se": "sf_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "sf_wall_hull_l",
+          "mids": [
+            "sf_wall_hull_mA",
+            "sf_wall_hull_mB"
+          ],
+          "right": "sf_wall_hull_r"
+        },
+        {
+          "part": "sf_arcade_rover_3w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "sf_portal_rover_3w",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sf_arcade_rover_3w",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sf_sign_orbital_3w",
+          "x": 3,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "sf-bgen-crew-mess-commissary",
+      "name": "승무원 배식·보급 라운지",
+      "topology": "cruciform_portico",
+      "tier": "medium",
+      "w": 8,
+      "h": 7,
+      "door": {
+        "dx": 3,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 3,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "승무원 배식소",
+        "en": "CREW MESS",
+        "ja": "乗員食堂棟",
+        "zh": "乘员配给餐厅"
+      },
+      "description": "수경 채소 배양 갤러리와 따뜻한 조명의 남향 파노라마 식당 에어록 포티코를 결합한 승무원 배식·휴게 라운지.",
+      "tags": [
+        "sf-station",
+        "mess-hall",
+        "commissary",
+        "lounge",
+        "portico"
+      ],
+      "passableCells": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "h": 2,
+          "nw": "sf_deck_nw",
+          "n": "sf_deck_n",
+          "ne": "sf_deck_ne",
+          "w_edge": "sf_deck_w",
+          "center": "sf_deck_c",
+          "e_edge": "sf_deck_e",
+          "sw": "sf_deck_sw",
+          "s": "sf_deck_s",
+          "se": "sf_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "sf_wall_hull_l",
+          "mids": [
+            "sf_wall_bio_mA",
+            "sf_wall_bio_mB"
+          ],
+          "right": "sf_wall_hull_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "sf_wall_base_l",
+          "mids": [
+            "sf_wall_base_mA",
+            "sf_wall_base_mB"
+          ],
+          "right": "sf_wall_base_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "nw": "sf_deck_nw",
+          "n": "sf_deck_n",
+          "ne": "sf_deck_ne",
+          "w_edge": "sf_deck_w",
+          "center": "sf_deck_c",
+          "e_edge": "sf_deck_e",
+          "sw": "sf_deck_sw",
+          "s": "sf_deck_s",
+          "se": "sf_deck_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "sf_deck_nw",
+          "n": "sf_deck_n",
+          "ne": "sf_deck_ne",
+          "w_edge": "sf_deck_w",
+          "center": "sf_deck_c",
+          "e_edge": "sf_deck_e",
+          "sw": "sf_deck_sw",
+          "s": "sf_deck_s",
+          "se": "sf_deck_se"
+        },
+        {
+          "part": "sf_portal_commissary_4w",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "sf_sign_bio_2w",
+          "x": 3,
+          "y": 3
+        }
+      ]
+    },
+    {
+      "id": "sf-bgen-comms-relay-observatory",
+      "name": "심우주 양자 통신 관측소",
+      "topology": "asymmetric_tower_l",
+      "tier": "large",
+      "w": 10,
+      "h": 8,
+      "door": {
+        "dx": 2,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 1,
+        "dy": 4,
+        "w": 3,
+        "h": 1
+      },
+      "labels": {
+        "ko": "양자 통신관측소",
+        "en": "COMMS RELAY",
+        "ja": "量子通信観測所",
+        "zh": "深空量子观测站"
+      },
+      "description": "좌측 양자 레이저 안테나 관측탑과 대형 팔각 에어록, 우측 태양광 방열 연산 모듈이 ㄱ자 비대칭을 이루는 심우주 통신소.",
+      "tags": [
+        "sf-station",
+        "comms",
+        "observatory",
+        "relay",
+        "antenna"
+      ],
+      "passableCells": [
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          7
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 2,
+          "w": 6,
+          "h": 2,
+          "nw": "sf_deck_nw",
+          "n": "sf_deck_n",
+          "ne": "sf_deck_ne",
+          "w_edge": "sf_deck_w",
+          "center": "sf_deck_c",
+          "e_edge": "sf_deck_e",
+          "sw": "sf_deck_sw",
+          "s": "sf_deck_s",
+          "se": "sf_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 6,
+          "left": "sf_wall_hull_mB",
+          "mids": [
+            "sf_wall_hull_mA",
+            "sf_wall_hull_mB"
+          ],
+          "right": "sf_wall_hull_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 6,
+          "left": "sf_wall_base_mB",
+          "mids": [
+            "sf_wall_base_mA",
+            "sf_wall_base_mB"
+          ],
+          "right": "sf_wall_base_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "h": 2,
+          "nw": "sf_deck_nw",
+          "n": "sf_deck_n",
+          "ne": "sf_deck_ne",
+          "w_edge": "sf_deck_w",
+          "center": "sf_deck_c",
+          "e_edge": "sf_deck_e",
+          "sw": "sf_deck_sw",
+          "s": "sf_deck_s",
+          "se": "sf_deck_se"
+        },
+        {
+          "part": "sf_crown_comms_dish_4w",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "sf_wall_hull_l",
+          "mids": [
+            "sf_wall_hull_mA",
+            "sf_wall_hull_mB"
+          ],
+          "right": "sf_wall_hull_r"
+        },
+        {
+          "part": "sf_portal_airlock_5w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "sf_sign_orbital_3w",
+          "x": 1,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "sf-bgen-xeno-assay-lab",
+      "name": "외계 광물·샘플 분석 연구동",
+      "topology": "canopy_annex",
+      "tier": "medium",
+      "w": 9,
+      "h": 7,
+      "door": {
+        "dx": 3,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 3,
+        "w": 3,
+        "h": 1
+      },
+      "labels": {
+        "ko": "외계샘플 연구동",
+        "en": "XENO ASSAY LAB",
+        "ja": "異星鉱物分析棟",
+        "zh": "异星样本分析室"
+      },
+      "description": "채취된 외계 광물과 유기 샘플을 무균 방역 캐노피 에어록을 통해 반입·분광 분석하는 행성 탐사 연구 모듈.",
+      "tags": [
+        "sf-station",
+        "laboratory",
+        "xeno",
+        "assay",
+        "canopy"
+      ],
+      "passableCells": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          6
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "h": 2,
+          "nw": "sf_deck_nw",
+          "n": "sf_deck_n",
+          "ne": "sf_deck_ne",
+          "w_edge": "sf_deck_w",
+          "center": "sf_deck_c",
+          "e_edge": "sf_deck_e",
+          "sw": "sf_deck_sw",
+          "s": "sf_deck_s",
+          "se": "sf_deck_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "sf_deck_nw",
+          "n": "sf_deck_n",
+          "ne": "sf_deck_ne",
+          "w_edge": "sf_deck_w",
+          "center": "sf_deck_c",
+          "e_edge": "sf_deck_e",
+          "sw": "sf_deck_sw",
+          "s": "sf_deck_s",
+          "se": "sf_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 9,
+          "left": "sf_wall_hull_l",
+          "mids": [
+            "sf_wall_bio_mA",
+            "sf_wall_bio_mB"
+          ],
+          "right": "sf_wall_hull_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "sf_wall_base_l",
+          "mids": [
+            "sf_wall_base_mA",
+            "sf_wall_base_mB"
+          ],
+          "right": "sf_wall_base_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 2,
+          "w": 5,
+          "h": 2,
+          "nw": "sf_deck_nw",
+          "n": "sf_deck_n",
+          "ne": "sf_deck_ne",
+          "w_edge": "sf_deck_w",
+          "center": "sf_deck_c",
+          "e_edge": "sf_deck_e",
+          "sw": "sf_deck_sw",
+          "s": "sf_deck_s",
+          "se": "sf_deck_se"
+        },
+        {
+          "part": "sf_canopy_xenolab_5w",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "sf_col_hydraulic_3h",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "sf_col_hydraulic_3h",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sf_sign_orbital_3w",
+          "x": 3,
+          "y": 3
+        }
+      ]
+    },
+    {
+      "id": "sf-bgen-cargo-airlock-depot",
+      "name": "가압 화물 에어록 물류창고",
+      "topology": "courtyard_u",
+      "tier": "large",
+      "w": 10,
+      "h": 8,
+      "door": {
+        "dx": 4,
+        "dy": 4,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 2,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "화물 에어록창고",
+        "en": "CARGO DEPOT",
+        "ja": "加圧貨物倉庫",
+        "zh": "加压货运气闸仓"
+      },
+      "description": "행성 보급 컨테이너를 하역하는 남향 도킹 중정을 ㄷ자 가압 티타늄 보관 모듈과 대형 화물 에어록이 감싸는 물류창고.",
+      "tags": [
+        "sf-station",
+        "cargo",
+        "depot",
+        "airlock",
+        "courtyard"
+      ],
+      "passableCells": [
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "h": 2,
+          "nw": "sf_deck_nw",
+          "n": "sf_deck_n",
+          "ne": "sf_deck_ne",
+          "w_edge": "sf_deck_w",
+          "center": "sf_deck_c",
+          "e_edge": "sf_deck_e",
+          "sw": "sf_deck_sw",
+          "s": "sf_deck_s",
+          "se": "sf_deck_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "h": 4,
+          "nw": "sf_deck_nw",
+          "n": "sf_deck_n",
+          "ne": "sf_deck_ne",
+          "w_edge": "sf_deck_w",
+          "center": "sf_deck_c",
+          "e_edge": "sf_deck_e",
+          "sw": "sf_deck_sw",
+          "s": "sf_deck_s",
+          "se": "sf_deck_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 0,
+          "w": 3,
+          "h": 4,
+          "nw": "sf_deck_nw",
+          "n": "sf_deck_n",
+          "ne": "sf_deck_ne",
+          "w_edge": "sf_deck_w",
+          "center": "sf_deck_c",
+          "e_edge": "sf_deck_e",
+          "sw": "sf_deck_sw",
+          "s": "sf_deck_s",
+          "se": "sf_deck_se"
+        },
+        {
+          "part": "sf_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "sf_deck_n",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "sf_deck_c",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "sf_deck_c",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 4,
+          "left": "sf_wall_base_mA",
+          "mids": [
+            "sf_wall_base_mA",
+            "sf_wall_base_mB"
+          ],
+          "right": "sf_wall_base_mA"
+        },
+        {
+          "part": "sf_portal_cargo_4w",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "sf_wall_hull_l",
+          "mids": [
+            "sf_wall_hull_mA",
+            "sf_wall_hull_mB"
+          ],
+          "right": "sf_wall_hull_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "sf_wall_base_l",
+          "mids": [
+            "sf_wall_base_mA",
+            "sf_wall_base_mB"
+          ],
+          "right": "sf_wall_base_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 4,
+          "w": 3,
+          "left": "sf_wall_hull_l",
+          "mids": [
+            "sf_wall_hull_mA",
+            "sf_wall_hull_mB"
+          ],
+          "right": "sf_wall_hull_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 3,
+          "left": "sf_wall_base_l",
+          "mids": [
+            "sf_wall_base_mA",
+            "sf_wall_base_mB"
+          ],
+          "right": "sf_wall_base_r"
         }
       ]
     }

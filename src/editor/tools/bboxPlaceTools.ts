@@ -13,6 +13,7 @@ import { upsertEventIntoMap } from "./eventTools";
 import { resolveGraphic } from "./eventCompile";
 import { DUNGEON_ENTRANCE_TAG, linkEntranceInDraft } from "./dungeonLinkTools";
 import { ToolError, type ToolDefinition } from "./types";
+import { isBlankMap } from "./mapEmptiness";
 import { layBboxVillageInDraft, type BboxVillageLayout } from "./bboxVillage";
 import { layVillageCanvasInDraft, villageCanvasCatalog, VILLAGE_CANVAS_SCHEMA, type CanvasPlacedBuilding, type VillageCanvasLayout } from "./villageCanvas";
 
@@ -62,7 +63,12 @@ function prepareMap(draft: Project, args: Record<string, unknown>, W: number, H:
   if (mapId) {
     const existing = draft.maps[mapId];
     if (!existing) throw new ToolError(`map ${mapId} does not exist.`, { code: "map-not-found", mapId });
-    if (existing.tilesetId !== tilesetId) throw new ToolError(`map ${mapId} is not a ${tilesetId} map — leave mapId out to build a new map.`, { code: "tileset-family-mismatch", mapId });
+    if (existing.tilesetId !== tilesetId) {
+      if (!isBlankMap(existing)) {
+        throw new ToolError(`map ${mapId} is not a ${tilesetId} map — leave mapId out to build a new map.`, { code: "tileset-family-mismatch", mapId });
+      }
+      existing.tilesetId = tilesetId;
+    }
     old = existing.events;
     existing.events = [];
     delete existing.lowerTileStacks; delete existing.upperTileStacks;

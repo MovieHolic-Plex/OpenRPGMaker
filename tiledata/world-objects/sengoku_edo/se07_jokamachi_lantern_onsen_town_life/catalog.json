@@ -1,0 +1,252 @@
+{
+  "code": "SE07",
+  "slug": "se07_jokamachi_lantern_onsen_town_life",
+  "nameKo": "전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활",
+  "count": 24,
+  "palette": "harness/object-gen-v2/palettes/sengoku-edo.json",
+  "batches": {
+    "se07_b01": {
+      "title": "SE07 se07_b01 Repeatable Jokamachi Street Props (4 items)",
+      "items": [
+        {
+          "id": "se-se07-clan-nobori-banner",
+          "nameKo": "가문 문장 노보리 군기 깃대",
+          "w": 2,
+          "h": 4,
+          "formClass": "B",
+          "brief": "3/4 granite ishigaki pedestal and tall bamboo L-pole flying a fluttering crimson-and-white samurai clan kamon nobori war-banner."
+        },
+        {
+          "id": "se-se07-chochin-lantern-post",
+          "nameKo": "조카마치 홍백 초롱(提灯) 가로등",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 kawara-capped cedar street post suspending a swaying ribbed red-and-white paper Edo chochin lantern with warm amber flame."
+        },
+        {
+          "id": "se-se07-sake-barrel-stack",
+          "nameKo": "짚단 묶음 코모다루 청주통 더미",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 stacked straw-wrapped Edo ceremonial komodaru sake casks bound in braided dark rope with crisp white brewery crest seals."
+        },
+        {
+          "id": "se-se07-machiya-camellia-planter",
+          "nameKo": "마치야 소나무 분재·동백 화분함",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 charred-cedar machiya street planter box holding a sculpted green pine bonsai beside blooming red tsubaki camellia blossoms."
+        }
+      ]
+    },
+    "se07_b02": {
+      "title": "SE07 se07_b02 Onsen, Shishi-Odoshi, Tatara Forge & Yatai (4 items)",
+      "items": [
+        {
+          "id": "se-se07-outdoor-onsen-bath",
+          "nameKo": "노천 히노키·자연석 온천탕",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 steaming outdoor mossy-boulder and hinoki-cypress onsen hot-spring bath with turquoise-blue water and floating wooden sake tray."
+        },
+        {
+          "id": "se-se07-shishiodoshi-tsukubai",
+          "nameKo": "정원 대나무 시시오도시 석수반",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 mossy granite tsukubai garden water basin fed by a green bamboo shishi-odoshi rocker spout spilling clear blue spring water."
+        },
+        {
+          "id": "se-se07-katana-tatara-hearth",
+          "nameKo": "일본도 제련 타타라 숯불 화덕",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 clay-and-stone Edo katana-smith tatara charcoal forge hearth with roaring amber coal fire, wooden fuigo box-bellows, and glowing blade."
+        },
+        {
+          "id": "se-se07-yatai-ramen-glow-stall",
+          "nameKo": "야간 당고·라멘 야타이 포장마차",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 wheeled cedar yatai night-stall with shingled eave, indigo noren valance, steaming broth pot, dango skewers, and softly glowing paper lamp."
+        }
+      ]
+    },
+    "se07_b03": {
+      "title": "SE07 se07_b03 Noren Curtain, Temple Incense, Skiff & Yagura Bell (4 items)",
+      "items": [
+        {
+          "id": "se-se07-shop-noren-rack",
+          "nameKo": "상점 남색 노렌(暖簾) 걸이대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 freestanding cedar shopfront frame hanging split indigo-navy machiya noren cloth panels dyed with white mon crests."
+        },
+        {
+          "id": "se-se07-temple-incense-koro",
+          "nameKo": "사찰 주철 대형 향로(常香炉)",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 heavy cast-iron temple courtyard incense cauldron on granite plinth with glowing ember sticks and rising incense wisp."
+        },
+        {
+          "id": "se-se07-river-pleasure-skiff",
+          "nameKo": "에도 강변 계류 유람 나룻배",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 moored cedar Edo river pleasure-skiff with straw tatami deck mat, red lacquer tea tray, and oar on rippling blue canal water."
+        },
+        {
+          "id": "se-se07-watch-yagura-bell",
+          "nameKo": "목조 화경 망루 반종(火の見櫓)",
+          "w": 2,
+          "h": 4,
+          "formClass": "B",
+          "brief": "3/4 braced timber Edo town fire-watch ladder yagura tower topped with an ibushi-kawara rooflet and hanging bronze alarm bell."
+        }
+      ]
+    },
+    "se07_b04": {
+      "title": "SE07 se07_b04 Weapon Stand, Persimmon Rack & Street Decals (4 items)",
+      "items": [
+        {
+          "id": "se-se07-samurai-weapon-stand",
+          "nameKo": "무가 저택 일본도·창 병기 거치대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 black-lacquered dojo weapon stand displaying horizontal sheathed katanas beside upright steel-tipped yari spears."
+        },
+        {
+          "id": "se-se07-drying-persimmon-rack",
+          "nameKo": "처마 곶감(干し柿) 건조 걸이대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 rustic cedar and bamboo drying frame suspending rows of bright orange hoshigaki peeled persimmons swaying in autumn air."
+        },
+        {
+          "id": "se-se07-decal-moss-puddle",
+          "nameKo": "젖은 이끼 토비이시 디딤돌 웅덩이",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "decal": true,
+          "brief": "Walkable 3/4 wet garden stepping stones framed by emerald moss and rippling rainwater puddle decal."
+        },
+        {
+          "id": "se-se07-decal-sakura-street-mat",
+          "nameKo": "성하마을 벚꽃잎 흩날린 돌길 데칼",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "decal": true,
+          "brief": "Walkable 3/4 jokamachi cobblestone drift of pale-pink cherry petals and warm gold festival paper flecks."
+        }
+      ]
+    },
+    "se07_b05": {
+      "title": "SE07 se07_b05 Sibling Variants (8 items)",
+      "items": [
+        {
+          "id": "se-se07-clan-nobori-banner-v2",
+          "nameKo": "가문 문장 노보리 군기 깃대 (개체변형 B)",
+          "w": 2,
+          "h": 4,
+          "formClass": "B",
+          "variantOf": "se-se07-clan-nobori-banner",
+          "variantScope": "site",
+          "basePng": "se07_b01/pieces/se-se07-clan-nobori-banner.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of se-se07-clan-nobori-banner (indigo-navy and gold Takeda-diamond clan war-banner) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "se-se07-clan-nobori-banner-v3",
+          "nameKo": "가문 문장 노보리 군기 깃대 (개체변형 C)",
+          "w": 2,
+          "h": 4,
+          "formClass": "B",
+          "variantOf": "se-se07-clan-nobori-banner",
+          "variantScope": "site",
+          "basePng": "se07_b01/pieces/se-se07-clan-nobori-banner.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of se-se07-clan-nobori-banner (crisp white and black-banded crescent-mon samurai banner) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "se-se07-chochin-lantern-post-v2",
+          "nameKo": "조카마치 홍백 초롱(提灯) 가로등 (개체변형 B)",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "variantOf": "se-se07-chochin-lantern-post",
+          "variantScope": "site",
+          "basePng": "se07_b01/pieces/se-se07-chochin-lantern-post.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of se-se07-chochin-lantern-post (twin stacked festival chochin lanterns in cream and vermilion) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "se-se07-chochin-lantern-post-v3",
+          "nameKo": "조카마치 홍백 초롱(提灯) 가로등 (개체변형 C)",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "variantOf": "se-se07-chochin-lantern-post",
+          "variantScope": "site",
+          "basePng": "se07_b01/pieces/se-se07-chochin-lantern-post.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of se-se07-chochin-lantern-post (tall cylindrical takahari guard-post paper lantern under wood rooflet) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "se-se07-sake-barrel-stack-v2",
+          "nameKo": "짚단 묶음 코모다루 청주통 더미 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "variantOf": "se-se07-sake-barrel-stack",
+          "variantScope": "site",
+          "basePng": "se07_b01/pieces/se-se07-sake-barrel-stack.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of se-se07-sake-barrel-stack (pyramid of 3 straw komodaru barrels with red-and-white celebratory rope) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "se-se07-sake-barrel-stack-v3",
+          "nameKo": "짚단 묶음 코모다루 청주통 더미 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "variantOf": "se-se07-sake-barrel-stack",
+          "variantScope": "site",
+          "basePng": "se07_b01/pieces/se-se07-sake-barrel-stack.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of se-se07-sake-barrel-stack (large sake cask beside cedar masu measuring cups and ceramic tokuri flasks) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "se-se07-machiya-camellia-planter-v2",
+          "nameKo": "마치야 소나무 분재·동백 화분함 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "se-se07-machiya-camellia-planter",
+          "variantScope": "site",
+          "basePng": "se07_b01/pieces/se-se07-machiya-camellia-planter.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of se-se07-machiya-camellia-planter (glazed Oribe ceramic pot with crimson momiji maple and white camellia) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "se-se07-machiya-camellia-planter-v3",
+          "nameKo": "마치야 소나무 분재·동백 화분함 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "se-se07-machiya-camellia-planter",
+          "variantScope": "site",
+          "basePng": "se07_b01/pieces/se-se07-machiya-camellia-planter.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of se-se07-machiya-camellia-planter (stepped stone trough with dwarf bamboo and pink winter camellias) matching occupied 16x16 cell mask."
+        }
+      ]
+    }
+  }
+}

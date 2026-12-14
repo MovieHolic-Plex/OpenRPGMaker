@@ -1,7 +1,7 @@
 {
   "schema": "oprn-store-pack/1",
-  "title": "선사 원시부족(prehistoric) 조립형 중·대형(L·XL) 건축 키트 v1",
-  "summary": "매머드 상아·갈비뼈·억새이엉·흑요석 거석·적토 벽화 모듈 28종 + 5대 선사 부족 성소 랜드마크",
+  "title": "선사 원시부족(prehistoric) 조립형 중·대형(M·L·XL) 건축 키트 v1",
+  "summary": "매머드 상아·갈비뼈·억새이엉·흑요석 거석·적토 벽화 모듈 34종 + 11대 선사 부족 성소·공방 건축물",
   "description": "Generated with building-gen 0.1.0 (gemini-4-carbon (thought_level: medium)).",
   "tags": [
     "prehistoric",
@@ -23,14 +23,14 @@
         "id": "tex_prehistoric-bgen-v1",
         "name": "prehistoric-bgen-v1.png",
         "kind": "tileset",
-        "blob": "588840499fd7da56d54f7dc15af64f262a936861e8bfe1278223abf7a8d01124",
+        "blob": "9348a25df2cfc12238c3192ce8799ae8de08cf9a6d742fa7c8e6679d6983113c",
         "mime": "image/png",
         "meta": {
           "width": 256,
-          "height": 240,
+          "height": 304,
           "tileSize": 16,
           "tilesPerRow": 16,
-          "frameCount": 236
+          "frameCount": 302
         },
         "generation": {
           "method": "generative-model",
@@ -42,7 +42,7 @@
     "tilesets": {
       "ts_prehistoric-bgen-v1": {
         "id": "ts_prehistoric-bgen-v1",
-        "name": "선사 원시부족(prehistoric) 조립형 중·대형(L·XL) 건축 키트 v1",
+        "name": "선사 원시부족(prehistoric) 조립형 중·대형(M·L·XL) 건축 키트 v1",
         "image": {
           "type": "uploaded",
           "id": "tex_prehistoric-bgen-v1"
@@ -50,7 +50,7 @@
         "kind": "custom",
         "tileSize": 16,
         "tilesPerRow": 16,
-        "count": 236,
+        "count": 302,
         "passability": [
           {
             "up": true,
@@ -1229,6 +1229,402 @@
             "right": false
           },
           {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
             "up": false,
             "down": false,
             "left": false,
@@ -1663,6 +2059,64 @@
           "upper",
           "upper",
           "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
           "upper",
           "upper",
           "upper",
@@ -1704,10 +2158,84 @@
           "upper",
           "upper",
           "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
           "upper",
           "upper"
         ],
         "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -6340,6 +6868,1377 @@
             "confidence": "high"
           },
           {
+            "label": "흑요석 석기·창촉 제작 움집 (4,2)",
+            "description": "1층 좌·우 개방 작업칸에 흑요석 원석 모루와 창촉 거치대가 놓이고 중앙 삼석탑 화로문이 타오르는 석기 제작 움집",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "obsidian",
+              "knapper",
+              "weapons",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흑요석 석기·창촉 제작 움집 (5,2)",
+            "description": "1층 좌·우 개방 작업칸에 흑요석 원석 모루와 창촉 거치대가 놓이고 중앙 삼석탑 화로문이 타오르는 석기 제작 움집",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "obsidian",
+              "knapper",
+              "weapons",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흑요석 석기·창촉 제작 움집 (1,6)",
+            "description": "1층 좌·우 개방 작업칸에 흑요석 원석 모루와 창촉 거치대가 놓이고 중앙 삼석탑 화로문이 타오르는 석기 제작 움집",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "obsidian",
+              "knapper",
+              "weapons",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흑요석 석기·창촉 제작 움집 (2,6)",
+            "description": "1층 좌·우 개방 작업칸에 흑요석 원석 모루와 창촉 거치대가 놓이고 중앙 삼석탑 화로문이 타오르는 석기 제작 움집",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "obsidian",
+              "knapper",
+              "weapons",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흑요석 석기·창촉 제작 움집 (1,7)",
+            "description": "1층 좌·우 개방 작업칸에 흑요석 원석 모루와 창촉 거치대가 놓이고 중앙 삼석탑 화로문이 타오르는 석기 제작 움집",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "obsidian",
+              "knapper",
+              "weapons",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흑요석 석기·창촉 제작 움집 (2,7)",
+            "description": "1층 좌·우 개방 작업칸에 흑요석 원석 모루와 창촉 거치대가 놓이고 중앙 삼석탑 화로문이 타오르는 석기 제작 움집",
+            "role": "building",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "obsidian",
+              "knapper",
+              "weapons",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흑요석 석기·창촉 제작 움집 (7,7)",
+            "description": "1층 좌·우 개방 작업칸에 흑요석 원석 모루와 창촉 거치대가 놓이고 중앙 삼석탑 화로문이 타오르는 석기 제작 움집",
+            "role": "building",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "obsidian",
+              "knapper",
+              "weapons",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흑요석 석기·창촉 제작 움집 (8,7)",
+            "description": "1층 좌·우 개방 작업칸에 흑요석 원석 모루와 창촉 거치대가 놓이고 중앙 삼석탑 화로문이 타오르는 석기 제작 움집",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:arcade_hall",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "obsidian",
+              "knapper",
+              "weapons",
+              "arcade"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주술사 토템 성화 신당 (1,5)",
+            "description": "우측 3/4 이엉 주술 감시탑과 좌측 흑요석 성화 제단 본당이 비대칭 ㄱ자로 맞물린 부족 주술사 성화 신당",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "shaman",
+              "totem",
+              "sanctuary",
+              "fire"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주술사 토템 성화 신당 (6,5)",
+            "description": "우측 3/4 이엉 주술 감시탑과 좌측 흑요석 성화 제단 본당이 비대칭 ㄱ자로 맞물린 부족 주술사 성화 신당",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "shaman",
+              "totem",
+              "sanctuary",
+              "fire"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주술사 토템 성화 신당 (1,6)",
+            "description": "우측 3/4 이엉 주술 감시탑과 좌측 흑요석 성화 제단 본당이 비대칭 ㄱ자로 맞물린 부족 주술사 성화 신당",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "shaman",
+              "totem",
+              "sanctuary",
+              "fire"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주술사 토템 성화 신당 (6,6)",
+            "description": "우측 3/4 이엉 주술 감시탑과 좌측 흑요석 성화 제단 본당이 비대칭 ㄱ자로 맞물린 부족 주술사 성화 신당",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "shaman",
+              "totem",
+              "sanctuary",
+              "fire"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주술사 토템 성화 신당 (2,7)",
+            "description": "우측 3/4 이엉 주술 감시탑과 좌측 흑요석 성화 제단 본당이 비대칭 ㄱ자로 맞물린 부족 주술사 성화 신당",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "shaman",
+              "totem",
+              "sanctuary",
+              "fire"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주술사 토템 성화 신당 (3,7)",
+            "description": "우측 3/4 이엉 주술 감시탑과 좌측 흑요석 성화 제단 본당이 비대칭 ㄱ자로 맞물린 부족 주술사 성화 신당",
+            "role": "building",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "shaman",
+              "totem",
+              "sanctuary",
+              "fire"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주술사 토템 성화 신당 (4,7)",
+            "description": "우측 3/4 이엉 주술 감시탑과 좌측 흑요석 성화 제단 본당이 비대칭 ㄱ자로 맞물린 부족 주술사 성화 신당",
+            "role": "building",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "shaman",
+              "totem",
+              "sanctuary",
+              "fire"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매머드 가죽 건조·무두질 공방 (5,4)",
+            "description": "팽팽하게 펼친 매머드 모피 건조틀 캐노피와 훈연 화덕 굴뚝, 뿔공룡 전리품 걸이대가 어우러진 무두질 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "tannery",
+              "mammoth",
+              "leather",
+              "craft",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매머드 가죽 건조·무두질 공방 (6,4)",
+            "description": "팽팽하게 펼친 매머드 모피 건조틀 캐노피와 훈연 화덕 굴뚝, 뿔공룡 전리품 걸이대가 어우러진 무두질 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "tannery",
+              "mammoth",
+              "leather",
+              "craft",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매머드 가죽 건조·무두질 공방 (7,4)",
+            "description": "팽팽하게 펼친 매머드 모피 건조틀 캐노피와 훈연 화덕 굴뚝, 뿔공룡 전리품 걸이대가 어우러진 무두질 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "tannery",
+              "mammoth",
+              "leather",
+              "craft",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매머드 가죽 건조·무두질 공방 (8,4)",
+            "description": "팽팽하게 펼친 매머드 모피 건조틀 캐노피와 훈연 화덕 굴뚝, 뿔공룡 전리품 걸이대가 어우러진 무두질 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "tannery",
+              "mammoth",
+              "leather",
+              "craft",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매머드 가죽 건조·무두질 공방 (2,5)",
+            "description": "팽팽하게 펼친 매머드 모피 건조틀 캐노피와 훈연 화덕 굴뚝, 뿔공룡 전리품 걸이대가 어우러진 무두질 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "tannery",
+              "mammoth",
+              "leather",
+              "craft",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매머드 가죽 건조·무두질 공방 (3,5)",
+            "description": "팽팽하게 펼친 매머드 모피 건조틀 캐노피와 훈연 화덕 굴뚝, 뿔공룡 전리품 걸이대가 어우러진 무두질 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "tannery",
+              "mammoth",
+              "leather",
+              "craft",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매머드 가죽 건조·무두질 공방 (5,5)",
+            "description": "팽팽하게 펼친 매머드 모피 건조틀 캐노피와 훈연 화덕 굴뚝, 뿔공룡 전리품 걸이대가 어우러진 무두질 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "tannery",
+              "mammoth",
+              "leather",
+              "craft",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매머드 가죽 건조·무두질 공방 (6,5)",
+            "description": "팽팽하게 펼친 매머드 모피 건조틀 캐노피와 훈연 화덕 굴뚝, 뿔공룡 전리품 걸이대가 어우러진 무두질 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "tannery",
+              "mammoth",
+              "leather",
+              "craft",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매머드 가죽 건조·무두질 공방 (7,5)",
+            "description": "팽팽하게 펼친 매머드 모피 건조틀 캐노피와 훈연 화덕 굴뚝, 뿔공룡 전리품 걸이대가 어우러진 무두질 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "tannery",
+              "mammoth",
+              "leather",
+              "craft",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매머드 가죽 건조·무두질 공방 (8,5)",
+            "description": "팽팽하게 펼친 매머드 모피 건조틀 캐노피와 훈연 화덕 굴뚝, 뿔공룡 전리품 걸이대가 어우러진 무두질 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "tannery",
+              "mammoth",
+              "leather",
+              "craft",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매머드 가죽 건조·무두질 공방 (2,6)",
+            "description": "팽팽하게 펼친 매머드 모피 건조틀 캐노피와 훈연 화덕 굴뚝, 뿔공룡 전리품 걸이대가 어우러진 무두질 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "tannery",
+              "mammoth",
+              "leather",
+              "craft",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매머드 가죽 건조·무두질 공방 (3,6)",
+            "description": "팽팽하게 펼친 매머드 모피 건조틀 캐노피와 훈연 화덕 굴뚝, 뿔공룡 전리품 걸이대가 어우러진 무두질 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "tannery",
+              "mammoth",
+              "leather",
+              "craft",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매머드 가죽 건조·무두질 공방 (5,6)",
+            "description": "팽팽하게 펼친 매머드 모피 건조틀 캐노피와 훈연 화덕 굴뚝, 뿔공룡 전리품 걸이대가 어우러진 무두질 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "tannery",
+              "mammoth",
+              "leather",
+              "craft",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매머드 가죽 건조·무두질 공방 (6,6)",
+            "description": "팽팽하게 펼친 매머드 모피 건조틀 캐노피와 훈연 화덕 굴뚝, 뿔공룡 전리품 걸이대가 어우러진 무두질 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "tannery",
+              "mammoth",
+              "leather",
+              "craft",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매머드 가죽 건조·무두질 공방 (7,6)",
+            "description": "팽팽하게 펼친 매머드 모피 건조틀 캐노피와 훈연 화덕 굴뚝, 뿔공룡 전리품 걸이대가 어우러진 무두질 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "tannery",
+              "mammoth",
+              "leather",
+              "craft",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매머드 가죽 건조·무두질 공방 (8,6)",
+            "description": "팽팽하게 펼친 매머드 모피 건조틀 캐노피와 훈연 화덕 굴뚝, 뿔공룡 전리품 걸이대가 어우러진 무두질 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "tannery",
+              "mammoth",
+              "leather",
+              "craft",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매머드 가죽 건조·무두질 공방 (2,7)",
+            "description": "팽팽하게 펼친 매머드 모피 건조틀 캐노피와 훈연 화덕 굴뚝, 뿔공룡 전리품 걸이대가 어우러진 무두질 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "tannery",
+              "mammoth",
+              "leather",
+              "craft",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매머드 가죽 건조·무두질 공방 (3,7)",
+            "description": "팽팽하게 펼친 매머드 모피 건조틀 캐노피와 훈연 화덕 굴뚝, 뿔공룡 전리품 걸이대가 어우러진 무두질 공방",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "tannery",
+              "mammoth",
+              "leather",
+              "craft",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부족 화덕 바비큐 공동 취사장 (3,1)",
+            "description": "매머드 두개골 박공과 전고 주술 토템 기둥 포티코 아래 장작 화덕 불빛이 새어 나오는 부족 공동 바비큐 취사장",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "cookhouse",
+              "hearth",
+              "feast",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부족 화덕 바비큐 공동 취사장 (4,1)",
+            "description": "매머드 두개골 박공과 전고 주술 토템 기둥 포티코 아래 장작 화덕 불빛이 새어 나오는 부족 공동 바비큐 취사장",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "cookhouse",
+              "hearth",
+              "feast",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부족 화덕 바비큐 공동 취사장 (5,1)",
+            "description": "매머드 두개골 박공과 전고 주술 토템 기둥 포티코 아래 장작 화덕 불빛이 새어 나오는 부족 공동 바비큐 취사장",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "cookhouse",
+              "hearth",
+              "feast",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부족 화덕 바비큐 공동 취사장 (6,1)",
+            "description": "매머드 두개골 박공과 전고 주술 토템 기둥 포티코 아래 장작 화덕 불빛이 새어 나오는 부족 공동 바비큐 취사장",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "cookhouse",
+              "hearth",
+              "feast",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부족 화덕 바비큐 공동 취사장 (2,6)",
+            "description": "매머드 두개골 박공과 전고 주술 토템 기둥 포티코 아래 장작 화덕 불빛이 새어 나오는 부족 공동 바비큐 취사장",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "cookhouse",
+              "hearth",
+              "feast",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부족 화덕 바비큐 공동 취사장 (7,6)",
+            "description": "매머드 두개골 박공과 전고 주술 토템 기둥 포티코 아래 장작 화덕 불빛이 새어 나오는 부족 공동 바비큐 취사장",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cruciform_portico",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "cookhouse",
+              "hearth",
+              "feast",
+              "portico"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공룡 뼈 장식 사냥꾼 합숙소 (5,2)",
+            "description": "거대 교차 상아 태양토템이 솟은 본채와 양측 통나무 침상 날개동이 ㄷ자 사냥 출정 마당을 이루는 사냥꾼 합숙소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "prehistoric",
+              "hunter",
+              "trophy",
+              "dinosaur",
+              "lodge",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공룡 뼈 장식 사냥꾼 합숙소 (3,4)",
+            "description": "거대 교차 상아 태양토템이 솟은 본채와 양측 통나무 침상 날개동이 ㄷ자 사냥 출정 마당을 이루는 사냥꾼 합숙소",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "prehistoric",
+              "hunter",
+              "trophy",
+              "dinosaur",
+              "lodge",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공룡 뼈 장식 사냥꾼 합숙소 (4,4)",
+            "description": "거대 교차 상아 태양토템이 솟은 본채와 양측 통나무 침상 날개동이 ㄷ자 사냥 출정 마당을 이루는 사냥꾼 합숙소",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "prehistoric",
+              "hunter",
+              "trophy",
+              "dinosaur",
+              "lodge",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공룡 뼈 장식 사냥꾼 합숙소 (7,4)",
+            "description": "거대 교차 상아 태양토템이 솟은 본채와 양측 통나무 침상 날개동이 ㄷ자 사냥 출정 마당을 이루는 사냥꾼 합숙소",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "prehistoric",
+              "hunter",
+              "trophy",
+              "dinosaur",
+              "lodge",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공룡 뼈 장식 사냥꾼 합숙소 (8,4)",
+            "description": "거대 교차 상아 태양토템이 솟은 본채와 양측 통나무 침상 날개동이 ㄷ자 사냥 출정 마당을 이루는 사냥꾼 합숙소",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "prehistoric",
+              "hunter",
+              "trophy",
+              "dinosaur",
+              "lodge",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공룡 뼈 장식 사냥꾼 합숙소 (4,5)",
+            "description": "거대 교차 상아 태양토템이 솟은 본채와 양측 통나무 침상 날개동이 ㄷ자 사냥 출정 마당을 이루는 사냥꾼 합숙소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "prehistoric",
+              "hunter",
+              "trophy",
+              "dinosaur",
+              "lodge",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공룡 뼈 장식 사냥꾼 합숙소 (7,5)",
+            "description": "거대 교차 상아 태양토템이 솟은 본채와 양측 통나무 침상 날개동이 ㄷ자 사냥 출정 마당을 이루는 사냥꾼 합숙소",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:courtyard_u",
+              "tier:large",
+              "large",
+              "building",
+              "landmark",
+              "prehistoric",
+              "hunter",
+              "trophy",
+              "dinosaur",
+              "lodge",
+              "courtyard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호박석 약초 치유사 움막 (4,4)",
+            "description": "황금빛 화석 호박석 등불과 양치 약초 덩굴 캐노피, 약탕 연기 화덕 굴뚝이 어우러진 부족 치유사 움막",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "amber",
+              "medicine",
+              "healer",
+              "herb",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호박석 약초 치유사 움막 (5,4)",
+            "description": "황금빛 화석 호박석 등불과 양치 약초 덩굴 캐노피, 약탕 연기 화덕 굴뚝이 어우러진 부족 치유사 움막",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "amber",
+              "medicine",
+              "healer",
+              "herb",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호박석 약초 치유사 움막 (6,4)",
+            "description": "황금빛 화석 호박석 등불과 양치 약초 덩굴 캐노피, 약탕 연기 화덕 굴뚝이 어우러진 부족 치유사 움막",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "amber",
+              "medicine",
+              "healer",
+              "herb",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호박석 약초 치유사 움막 (7,4)",
+            "description": "황금빛 화석 호박석 등불과 양치 약초 덩굴 캐노피, 약탕 연기 화덕 굴뚝이 어우러진 부족 치유사 움막",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "amber",
+              "medicine",
+              "healer",
+              "herb",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호박석 약초 치유사 움막 (4,5)",
+            "description": "황금빛 화석 호박석 등불과 양치 약초 덩굴 캐노피, 약탕 연기 화덕 굴뚝이 어우러진 부족 치유사 움막",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "amber",
+              "medicine",
+              "healer",
+              "herb",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호박석 약초 치유사 움막 (5,5)",
+            "description": "황금빛 화석 호박석 등불과 양치 약초 덩굴 캐노피, 약탕 연기 화덕 굴뚝이 어우러진 부족 치유사 움막",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "amber",
+              "medicine",
+              "healer",
+              "herb",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호박석 약초 치유사 움막 (6,5)",
+            "description": "황금빛 화석 호박석 등불과 양치 약초 덩굴 캐노피, 약탕 연기 화덕 굴뚝이 어우러진 부족 치유사 움막",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "amber",
+              "medicine",
+              "healer",
+              "herb",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호박석 약초 치유사 움막 (7,5)",
+            "description": "황금빛 화석 호박석 등불과 양치 약초 덩굴 캐노피, 약탕 연기 화덕 굴뚝이 어우러진 부족 치유사 움막",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "amber",
+              "medicine",
+              "healer",
+              "herb",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호박석 약초 치유사 움막 (4,6)",
+            "description": "황금빛 화석 호박석 등불과 양치 약초 덩굴 캐노피, 약탕 연기 화덕 굴뚝이 어우러진 부족 치유사 움막",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "amber",
+              "medicine",
+              "healer",
+              "herb",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호박석 약초 치유사 움막 (5,6)",
+            "description": "황금빛 화석 호박석 등불과 양치 약초 덩굴 캐노피, 약탕 연기 화덕 굴뚝이 어우러진 부족 치유사 움막",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "amber",
+              "medicine",
+              "healer",
+              "herb",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호박석 약초 치유사 움막 (6,6)",
+            "description": "황금빛 화석 호박석 등불과 양치 약초 덩굴 캐노피, 약탕 연기 화덕 굴뚝이 어우러진 부족 치유사 움막",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "amber",
+              "medicine",
+              "healer",
+              "herb",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호박석 약초 치유사 움막 (7,6)",
+            "description": "황금빛 화석 호박석 등불과 양치 약초 덩굴 캐노피, 약탕 연기 화덕 굴뚝이 어우러진 부족 치유사 움막",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:canopy_annex",
+              "tier:medium",
+              "medium",
+              "building",
+              "landmark",
+              "prehistoric",
+              "amber",
+              "medicine",
+              "healer",
+              "herb",
+              "canopy"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
             "label": "선사 4칸 이엉 박공 골지붕 연결 (1,1)",
             "description": "Modular part pr_gable_valley_4w (gable_valley)",
             "role": "building",
@@ -6965,6 +8864,118 @@
               "building-gen",
               "modular-part",
               "part-role:crown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "선사 4칸 단층 이엉 박공 골지붕 (1,1)",
+            "description": "Modular part pr_gable_valley_1h_4w (gable_valley)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:gable_valley"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "선사 4칸 단층 이엉 박공 골지붕 (2,1)",
+            "description": "Modular part pr_gable_valley_1h_4w (gable_valley)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:gable_valley"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "선사 4칸 단층 이엉 박공 골지붕 (3,1)",
+            "description": "Modular part pr_gable_valley_1h_4w (gable_valley)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:gable_valley"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "선사 4칸 단층 이엉 박공 골지붕 (4,1)",
+            "description": "Modular part pr_gable_valley_1h_4w (gable_valley)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:gable_valley"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "선사 4칸 거석 제단 돌계단 (2,1)",
+            "description": "Modular part pr_stair_megalith_4w (terrace_stair)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:terrace_stair"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "선사 4칸 거석 제단 돌계단 (3,1)",
+            "description": "Modular part pr_stair_megalith_4w (terrace_stair)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:terrace_stair"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "선사 뿔공룡 두개골 전리품 걸이대 (1,1)",
+            "description": "Modular part pr_addon_dino_rib_2w (prop_addon)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:prop_addon"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "선사 뿔공룡 두개골 전리품 걸이대 (2,1)",
+            "description": "Modular part pr_addon_dino_rib_2w (prop_addon)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:prop_addon"
             ],
             "source": "authored",
             "confidence": "high"
@@ -9057,6 +11068,1429 @@
             }
           },
           {
+            "id": "ph-bgen-obsidian-knapper-hut",
+            "kind": "section",
+            "name": "흑요석 석기·창촉 제작 움집",
+            "width": 8,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  111,
+                  112,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  4,
+                  5,
+                  6,
+                  191,
+                  192,
+                  7,
+                  10,
+                  11
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  13,
+                  14,
+                  15,
+                  14,
+                  15,
+                  20,
+                  -1
+                ],
+                "upperTiles": [
+                  12,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  21
+                ]
+              },
+              {
+                "tiles": [
+                  22,
+                  23,
+                  24,
+                  25,
+                  24,
+                  25,
+                  30,
+                  31
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  32,
+                  40,
+                  87,
+                  88,
+                  89,
+                  90,
+                  34,
+                  41
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  193,
+                  194,
+                  92,
+                  93,
+                  94,
+                  95,
+                  193,
+                  194
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  195,
+                  196,
+                  98,
+                  99,
+                  100,
+                  101,
+                  197,
+                  198
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 3,
+                "dy": 6,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 3,
+                "dy": 4,
+                "w": 2,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "1층 좌·우 개방 작업칸에 흑요석 원석 모루와 창촉 거치대가 놓이고 중앙 삼석탑 화로문이 타오르는 석기 제작 움집",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:arcade_hall",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "prehistoric",
+                "obsidian",
+                "knapper",
+                "weapons",
+                "arcade"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 3,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 3,
+                  "dy": 7
+                },
+                {
+                  "dx": 4,
+                  "dy": 7
+                }
+              ]
+            }
+          },
+          {
+            "id": "ph-bgen-shaman-totem-sanctuary",
+            "kind": "section",
+            "name": "주술사 토템 성화 신당",
+            "width": 9,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  151,
+                  152,
+                  153,
+                  154
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  160,
+                  161,
+                  -1
+                ],
+                "upperTiles": [
+                  4,
+                  5,
+                  7,
+                  6,
+                  10,
+                  159,
+                  -1,
+                  -1,
+                  162
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  13,
+                  15,
+                  14,
+                  20,
+                  165,
+                  166,
+                  167,
+                  -1
+                ],
+                "upperTiles": [
+                  12,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  168
+                ]
+              },
+              {
+                "tiles": [
+                  22,
+                  87,
+                  88,
+                  89,
+                  90,
+                  169,
+                  170,
+                  171,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  172
+                ]
+              },
+              {
+                "tiles": [
+                  199,
+                  92,
+                  93,
+                  94,
+                  95,
+                  200,
+                  178,
+                  179,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  180
+                ]
+              },
+              {
+                "tiles": [
+                  201,
+                  98,
+                  99,
+                  100,
+                  101,
+                  202,
+                  184,
+                  185,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  186
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  204,
+                  205,
+                  -1,
+                  -1,
+                  188,
+                  189,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  203,
+                  -1,
+                  -1,
+                  203,
+                  187,
+                  -1,
+                  -1,
+                  190
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 2,
+                "dy": 5,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 2,
+                "dy": 3,
+                "w": 2,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "우측 3/4 이엉 주술 감시탑과 좌측 흑요석 성화 제단 본당이 비대칭 ㄱ자로 맞물린 부족 주술사 성화 신당",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:asymmetric_tower_l",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "prehistoric",
+                "shaman",
+                "totem",
+                "sanctuary",
+                "fire"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 2,
+                  "dy": 6
+                },
+                {
+                  "dx": 3,
+                  "dy": 6
+                }
+              ]
+            }
+          },
+          {
+            "id": "ph-bgen-mammoth-hide-tannery",
+            "kind": "section",
+            "name": "매머드 가죽 건조·무두질 공방",
+            "width": 9,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  111,
+                  112,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  4,
+                  113,
+                  114,
+                  6,
+                  7,
+                  7,
+                  6,
+                  10,
+                  11
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  13,
+                  15,
+                  14,
+                  15,
+                  15,
+                  14,
+                  20,
+                  -1
+                ],
+                "upperTiles": [
+                  12,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  21
+                ]
+              },
+              {
+                "tiles": [
+                  22,
+                  23,
+                  25,
+                  24,
+                  206,
+                  207,
+                  208,
+                  209,
+                  31
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  91,
+                  210,
+                  211,
+                  55,
+                  212,
+                  213,
+                  214,
+                  215,
+                  96
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  97,
+                  216,
+                  217,
+                  64,
+                  218,
+                  219,
+                  220,
+                  221,
+                  102
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  204,
+                  205,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  222,
+                  223,
+                  -1,
+                  203,
+                  -1,
+                  -1,
+                  203,
+                  -1
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 5,
+                "dy": 5,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 5,
+                "dy": 3,
+                "w": 2,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "팽팽하게 펼친 매머드 모피 건조틀 캐노피와 훈연 화덕 굴뚝, 뿔공룡 전리품 걸이대가 어우러진 무두질 공방",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:canopy_annex",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "prehistoric",
+                "tannery",
+                "mammoth",
+                "leather",
+                "craft",
+                "canopy"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 5,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 5,
+                  "dy": 6
+                },
+                {
+                  "dx": 6,
+                  "dy": 6
+                }
+              ]
+            }
+          },
+          {
+            "id": "ph-bgen-hearth-pit-cookhouse",
+            "kind": "section",
+            "name": "부족 화덕 바비큐 공동 취사장",
+            "width": 8,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  4,
+                  5,
+                  224,
+                  225,
+                  226,
+                  227,
+                  10,
+                  11
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  13,
+                  35,
+                  36,
+                  37,
+                  38,
+                  20,
+                  -1
+                ],
+                "upperTiles": [
+                  12,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  21
+                ]
+              },
+              {
+                "tiles": [
+                  22,
+                  23,
+                  45,
+                  46,
+                  47,
+                  48,
+                  30,
+                  31
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  32,
+                  33,
+                  57,
+                  58,
+                  59,
+                  60,
+                  39,
+                  41
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  91,
+                  210,
+                  66,
+                  67,
+                  68,
+                  69,
+                  211,
+                  96
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  97,
+                  228,
+                  70,
+                  71,
+                  72,
+                  73,
+                  229,
+                  102
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  204,
+                  205,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  203,
+                  -1,
+                  -1,
+                  203,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 3,
+                "dy": 5,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 3,
+                "dy": 3,
+                "w": 2,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "매머드 두개골 박공과 전고 주술 토템 기둥 포티코 아래 장작 화덕 불빛이 새어 나오는 부족 공동 바비큐 취사장",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:cruciform_portico",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "prehistoric",
+                "cookhouse",
+                "hearth",
+                "feast",
+                "portico"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 3,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 3,
+                  "dy": 6
+                },
+                {
+                  "dx": 4,
+                  "dy": 6
+                }
+              ]
+            }
+          },
+          {
+            "id": "ph-bgen-hunter-trophy-lodge",
+            "kind": "section",
+            "name": "공룡 뼈 장식 사냥꾼 합숙소",
+            "width": 10,
+            "height": 8,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  0,
+                  1,
+                  2,
+                  3,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  4,
+                  5,
+                  7,
+                  6,
+                  230,
+                  9,
+                  7,
+                  6,
+                  10,
+                  11
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  13,
+                  15,
+                  14,
+                  15,
+                  14,
+                  15,
+                  14,
+                  20,
+                  -1
+                ],
+                "upperTiles": [
+                  12,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  21
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  58,
+                  59,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  135,
+                  136,
+                  231,
+                  232,
+                  -1,
+                  -1,
+                  233,
+                  234,
+                  141,
+                  142
+                ]
+              },
+              {
+                "tiles": [
+                  143,
+                  13,
+                  20,
+                  235,
+                  67,
+                  68,
+                  236,
+                  13,
+                  20,
+                  146
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  22,
+                  23,
+                  30,
+                  31,
+                  71,
+                  72,
+                  22,
+                  23,
+                  30,
+                  31
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  91,
+                  210,
+                  211,
+                  96,
+                  -1,
+                  -1,
+                  91,
+                  211,
+                  210,
+                  96
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  97,
+                  228,
+                  229,
+                  102,
+                  -1,
+                  -1,
+                  97,
+                  229,
+                  228,
+                  102
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 4,
+                "dy": 5,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 4,
+                "dy": 3,
+                "w": 2,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "거대 교차 상아 태양토템이 솟은 본채와 양측 통나무 침상 날개동이 ㄷ자 사냥 출정 마당을 이루는 사냥꾼 합숙소",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:courtyard_u",
+                "tier:large",
+                "large",
+                "building",
+                "landmark",
+                "prehistoric",
+                "hunter",
+                "trophy",
+                "dinosaur",
+                "lodge",
+                "courtyard"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 4,
+                "dy": 7
+              },
+              "access": [
+                {
+                  "dx": 4,
+                  "dy": 6
+                },
+                {
+                  "dx": 5,
+                  "dy": 6
+                }
+              ]
+            }
+          },
+          {
+            "id": "ph-bgen-amber-medicine-hut",
+            "kind": "section",
+            "name": "호박석 약초 치유사 움막",
+            "width": 8,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  111,
+                  112,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  4,
+                  113,
+                  192,
+                  7,
+                  6,
+                  7,
+                  10,
+                  11
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  13,
+                  14,
+                  15,
+                  14,
+                  15,
+                  20,
+                  -1
+                ],
+                "upperTiles": [
+                  12,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  21
+                ]
+              },
+              {
+                "tiles": [
+                  22,
+                  23,
+                  24,
+                  237,
+                  238,
+                  239,
+                  240,
+                  31
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  91,
+                  211,
+                  210,
+                  241,
+                  242,
+                  243,
+                  244,
+                  96
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  97,
+                  229,
+                  228,
+                  245,
+                  246,
+                  247,
+                  248,
+                  102
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  204,
+                  205,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  203,
+                  -1,
+                  -1,
+                  203,
+                  -1
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "door",
+                "kind": "entrance",
+                "dx": 4,
+                "dy": 5,
+                "w": 2,
+                "h": 1,
+                "note": "대형 정문 출입구"
+              },
+              {
+                "id": "sign",
+                "kind": "sign",
+                "dx": 4,
+                "dy": 3,
+                "w": 2,
+                "h": 1,
+                "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "황금빛 화석 호박석 등불과 양치 약초 덩굴 캐노피, 약탕 연기 화덕 굴뚝이 어우러진 부족 치유사 움막",
+              "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
+              "tags": [
+                "building-gen",
+                "modular-compound",
+                "topology:canopy_annex",
+                "tier:medium",
+                "medium",
+                "building",
+                "landmark",
+                "prehistoric",
+                "amber",
+                "medicine",
+                "healer",
+                "herb",
+                "canopy"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 4,
+                "dy": 6
+              },
+              "access": [
+                {
+                  "dx": 4,
+                  "dy": 6
+                },
+                {
+                  "dx": 5,
+                  "dy": 6
+                }
+              ]
+            }
+          },
+          {
             "id": "mod-pr_roof_thatch_l",
             "kind": "section",
             "name": "[부품] 선사 억새이엉·갈비뼈 3/4 우진각지붕 좌측",
@@ -9300,10 +12734,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  191,
-                  192,
-                  193,
-                  194
+                  249,
+                  250,
+                  251,
+                  252
                 ]
               },
               {
@@ -9314,10 +12748,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  195,
-                  196,
-                  197,
-                  198
+                  253,
+                  254,
+                  255,
+                  256
                 ]
               }
             ],
@@ -9352,10 +12786,10 @@
             "rows": [
               {
                 "tiles": [
-                  199,
+                  257,
                   27,
                   28,
-                  200
+                  258
                 ],
                 "upperTiles": [
                   -1,
@@ -9825,7 +13259,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  201
+                  259
                 ]
               },
               {
@@ -9833,7 +13267,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  202
+                  260
                 ]
               }
             ],
@@ -10047,8 +13481,8 @@
                 ],
                 "upperTiles": [
                   124,
-                  203,
-                  204,
+                  261,
+                  262,
                   127
                 ]
               }
@@ -10101,9 +13535,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  205,
-                  206,
-                  207
+                  263,
+                  264,
+                  265
                 ]
               }
             ],
@@ -10141,7 +13575,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  208
+                  266
                 ]
               },
               {
@@ -10149,7 +13583,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  209
+                  267
                 ]
               },
               {
@@ -10157,7 +13591,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  210
+                  268
                 ]
               }
             ],
@@ -10193,10 +13627,10 @@
               {
                 "tiles": [
                   -1,
-                  211,
-                  212,
-                  213,
-                  214,
+                  269,
+                  270,
+                  271,
+                  272,
                   -1
                 ],
                 "upperTiles": [
@@ -10211,10 +13645,10 @@
               {
                 "tiles": [
                   80,
-                  215,
-                  216,
-                  217,
-                  218,
+                  273,
+                  274,
+                  275,
+                  276,
                   85
                 ],
                 "upperTiles": [
@@ -10322,8 +13756,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  219,
-                  220
+                  277,
+                  278
                 ]
               }
             ],
@@ -10364,10 +13798,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  221,
-                  222,
-                  223,
-                  224
+                  279,
+                  280,
+                  281,
+                  282
                 ]
               },
               {
@@ -10378,7 +13812,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  225,
+                  283,
                   -1,
                   -1,
                   162
@@ -10392,7 +13826,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  226,
+                  284,
                   -1,
                   -1,
                   168
@@ -10406,7 +13840,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  227,
+                  285,
                   -1,
                   -1,
                   172
@@ -10450,7 +13884,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  228,
+                  286,
                   -1,
                   -1,
                   176
@@ -10464,7 +13898,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  229,
+                  287,
                   -1,
                   -1,
                   180
@@ -10566,10 +14000,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  230,
-                  231,
-                  232,
-                  233
+                  288,
+                  289,
+                  290,
+                  291
                 ]
               },
               {
@@ -10581,8 +14015,8 @@
                 ],
                 "upperTiles": [
                   -1,
-                  234,
-                  235,
+                  292,
+                  293,
                   -1
                 ]
               }
@@ -10607,24 +14041,356 @@
                 "dy": 1
               }
             }
+          },
+          {
+            "id": "mod-pr_gable_valley_1h_4w",
+            "kind": "section",
+            "name": "[부품] 선사 4칸 단층 이엉 박공 골지붕",
+            "width": 4,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  294,
+                  295,
+                  296,
+                  297
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "선사 4칸 단층 이엉 박공 골지붕 — building-gen 조립 부품 (gable_valley).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:gable_valley"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "mod-pr_stair_megalith_4w",
+            "kind": "section",
+            "name": "[부품] 선사 4칸 거석 제단 돌계단",
+            "width": 4,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  298,
+                  299,
+                  -1
+                ],
+                "upperTiles": [
+                  203,
+                  -1,
+                  -1,
+                  203
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "선사 4칸 거석 제단 돌계단 — building-gen 조립 부품 (terrace_stair).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:terrace_stair"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "perCell",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "mod-pr_arcade_knapper_2w",
+            "kind": "section",
+            "name": "[부품] 선사 흑요석 창촉 제작 개방 공방칸",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  193,
+                  194
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  195,
+                  198
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "선사 흑요석 창촉 제작 개방 공방칸 — building-gen 조립 부품 (arcade_bay).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:arcade_bay"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mod-pr_canopy_tannery_4w",
+            "kind": "section",
+            "name": "[부품] 선사 매머드 가죽 건조틀 캐노피 공방문",
+            "width": 4,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  206,
+                  207,
+                  208,
+                  209
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  212,
+                  213,
+                  214,
+                  215
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  218,
+                  219,
+                  220,
+                  221
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "선사 매머드 가죽 건조틀 캐노피 공방문 — building-gen 조립 부품 (canopy_portal).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:canopy_portal"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mod-pr_canopy_amber_4w",
+            "kind": "section",
+            "name": "[부품] 선사 호박석·약초 덩굴 치유사 캐노피 문",
+            "width": 4,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  237,
+                  238,
+                  239,
+                  240
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  241,
+                  242,
+                  243,
+                  244
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  245,
+                  246,
+                  247,
+                  248
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "선사 호박석·약초 덩굴 치유사 캐노피 문 — building-gen 조립 부품 (canopy_portal).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:canopy_portal"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mod-pr_addon_dino_rib_2w",
+            "kind": "section",
+            "name": "[부품] 선사 뿔공룡 두개골 전리품 걸이대",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  300,
+                  301
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  222,
+                  223
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "선사 뿔공룡 두개골 전리품 걸이대 — building-gen 조립 부품 (prop_addon).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:prop_addon"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
           }
         ]
       }
     }
   },
   "previews": [
-    "655caf3ec2cd08bad742fe3165a4d32ab5b3f2e5fbec989673e6cee86ec33f10"
+    "00c6632d399aa76e5cb5ee7b059ba31086dddec73192e3a19089595237257951"
   ],
   "blobs": [
     {
-      "sha256": "588840499fd7da56d54f7dc15af64f262a936861e8bfe1278223abf7a8d01124",
+      "sha256": "9348a25df2cfc12238c3192ce8799ae8de08cf9a6d742fa7c8e6679d6983113c",
       "mime": "image/png",
-      "bytes": 22316
+      "bytes": 29481
     },
     {
-      "sha256": "655caf3ec2cd08bad742fe3165a4d32ab5b3f2e5fbec989673e6cee86ec33f10",
+      "sha256": "00c6632d399aa76e5cb5ee7b059ba31086dddec73192e3a19089595237257951",
       "mime": "image/png",
-      "bytes": 29027
+      "bytes": 38878
     }
   ]
 }

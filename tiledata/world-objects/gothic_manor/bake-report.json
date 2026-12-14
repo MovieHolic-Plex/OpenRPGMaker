@@ -2,33 +2,32 @@
   "world": "gothic_manor",
   "dry": false,
   "categories": [
-    "gm01_victorian_manor_salon",
-    "gm02_crypt_cathedral_cemetery",
-    "gm03_vampire_alchemy_occult",
-    "gm04_cursed_forest_carriage"
+    "gm05_bloodmoon_weeping_crypt_forest_ecosystem"
   ],
   "gate": {
-    "bundle_open": 350,
+    "bundle_open": 153,
     "owner_waiver": {
-      "batch": "owner-v5-remaster-16worlds-2026-12-14",
+      "batch": "owner-gothic-manor-living-2026-12-14",
       "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
-      "count": 350
+      "count": 153
     }
   },
-  "kits_before": 649,
-  "kits_after": 649,
-  "kits_added": 350,
-  "tileGroups_added": 4,
-  "tiles_before": 6053,
-  "tiles_after": 6053,
-  "cells_baked": 2657,
+  "kits_before": 671,
+  "kits_after": 719,
+  "kits_added": 48,
+  "variants_added": 16,
+  "animation_strips_added": 275,
+  "tileGroups_added": 1,
+  "tiles_before": 6212,
+  "tiles_after": 7497,
+  "cells_baked": 1285,
   "sheet_size_before": [
     768,
-    2032
+    2080
   ],
   "sheet_size_after": [
     768,
-    2032
+    2512
   ],
   "prior_tiles_changed": 0
 }

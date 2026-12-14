@@ -1,0 +1,2262 @@
+{
+  "packId": "world-obj-farm-valley-fm05",
+  "title": "농장·목장 FM05 — 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계 (60종)",
+  "summary": "Carbon Medium 1-pass 3/4 농장·목장 RPG objects (농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계, 60 sprites)",
+  "description": "농장·목장 FM05 (농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계), 60 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "farm_valley",
+    "농장·목장",
+    "fm05",
+    "3/4",
+    "object-gen-v2",
+    "농장",
+    "목장",
+    "계절",
+    "과수원",
+    "시냇물",
+    "통나무",
+    "양봉"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/farm-valley.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "fm-w05-elder-brook-oak",
+      "name": "시냇물 품은 목장 당산참나무",
+      "w": 5,
+      "h": 5,
+      "type": "prop",
+      "description": "시냇물 품은 목장 당산참나무 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Grand 3/4 sunny meadow oak overarching a bubbling blue farm brook with mossy stones and wildflowers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "시냇물 품은 목장 당산참나무"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-elder-honey-apple",
+      "name": "황금 벌통 대사과나무",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "황금 벌통 대사과나무 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Massive 3/4 heirloom orchard apple tree loaded with ripe red apples and a hanging golden beehive with orbiting bees.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "황금 벌통 대사과나무"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-grove-orchard-trio",
+      "name": "계절 과수원 3주 군상",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "계절 과수원 3주 군상 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Lush 3/4 overlapping trio of fruiting apple, golden pear, and blossom peach trees.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "계절 과수원 3주 군상"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-arch-blossom-trellis",
+      "name": "사과꽃·덩굴 과수원 아치",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "사과꽃·덩굴 과수원 아치 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Walkable 3/4 rustic timber-and-living-bough orchard archway covered in pink-white apple blossoms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "사과꽃·덩굴 과수원 아치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-tree-red-apple",
+      "name": "탐스러운 빨간 사과나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "탐스러운 빨간 사과나무 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Rounded 3/4 emerald canopy dotted with chunky 2-3px glossy red apples over warm wood trunk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "탐스러운 빨간 사과나무"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-tree-peach-bloom",
+      "name": "분홍 만개 복숭아나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "분홍 만개 복숭아나무 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Sunny 3/4 pink-and-cream blossom canopy over warm cedar trunk with fallen petals around roots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "분홍 만개 복숭아나무"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-tree-golden-orange",
+      "name": "황금 감귤·오렌지 과수",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "황금 감귤·오렌지 과수 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Crisp 3/4 rich dark-green citrus crown studded with bright orange fruits.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "황금 감귤·오렌지 과수"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-tree-honey-pear",
+      "name": "꿀배 과수원 나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "꿀배 과수원 나무 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — 3/4 tiered spring-green pear tree bearing golden-yellow fruit clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "꿀배 과수원 나무"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-tree-meadow-oak",
+      "name": "목장 초원 둥근 참나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "목장 초원 둥근 참나무 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Broad 3/4 Keyaki-tufted sunlit green farm oak casting cool shade.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "목장 초원 둥근 참나무"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-tree-brook-willow",
+      "name": "시냇가 초록 수양버들",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "시냇가 초록 수양버들 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Graceful 3/4 trailing lime-and-emerald willow curtains beside waterside roots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "시냇가 초록 수양버들"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-tree-harvest-maple",
+      "name": "추수철 주홍 단풍나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "추수철 주홍 단풍나무 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Warm 3/4 autumn scarlet-and-amber maple tree with leaf drift at base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "추수철 주홍 단풍나무"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-tree-butter-ginkgo",
+      "name": "농장길 황금 은행나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "농장길 황금 은행나무 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Bright 3/4 yellow ginkgo crown over sturdy pale-brown trunk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "농장길 황금 은행나무"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-tree-white-birch",
+      "name": "목초지 흰자작나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "목초지 흰자작나무 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Clean 3/4 cream-barked birch tree with fresh green leaf shelves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "목초지 흰자작나무"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-tree-orchard-sapling",
+      "name": "과수원 어린 묘목",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "과수원 어린 묘목 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Young 3/4 staked fruit sapling with fresh green leaves and wooden support stick.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "과수원 어린 묘목"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-bush-raspberry-ripe",
+      "name": "산딸기 열매 덤불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "산딸기 열매 덤불 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — 3/4 plump green berry bush covered in ripe red raspberries.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "산딸기 열매 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-bush-blueberry-clump",
+      "name": "블루베리 과수 관목",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "블루베리 과수 관목 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — 3/4 rounded foliage bush dotted with clusters of blue berries.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "블루베리 과수 관목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-bush-sunflower-patch",
+      "name": "해바라기 들꽃 수풀",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "해바라기 들꽃 수풀 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Tall 3/4 cheerful golden-yellow sunflower heads with dark brown centers over broad green leaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "해바라기 들꽃 수풀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-bush-hydrangea-farm",
+      "name": "농장 담장 푸른 수국",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "농장 담장 푸른 수국 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — 3/4 lush shrub bursting with sky-blue and cream hydrangea flower balls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "농장 담장 푸른 수국"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-bush-forsythia-hedge",
+      "name": "봄 개나리 꽃덤불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "봄 개나리 꽃덤불 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — 3/4 arching bright-yellow spring forsythia shrub.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "봄 개나리 꽃덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-fern-pasture-bracken",
+      "name": "목장 어귀 고사리 수풀",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "목장 어귀 고사리 수풀 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — 3/4 crisp green pasture fern fronds.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "목장 어귀 고사리 수풀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-bush-wild-rose",
+      "name": "들장미 가시 꽃덤불",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "들장미 가시 꽃덤불 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — 3/4 arching green briar bush with pink-red wild roses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "들장미 가시 꽃덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-rock-pasture-boulder",
+      "name": "목초지 이끼 밭담바위",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "목초지 이끼 밭담바위 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — 3/4 warm grey-brown fieldstone boulder topped with green moss and daisies.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "목초지 이끼 밭담바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-rock-brook-ledge",
+      "name": "시냇가 물이끼 바위",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "시냇가 물이끼 바위 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — 3/4 smooth rounded river stones nestled with ferns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "시냇가 물이끼 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-log-oyster-mushroom",
+      "name": "느타리버섯 참나무 골목",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "느타리버섯 참나무 골목 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — 3/4 mossy fallen oak log cultivating cream-and-tan mushroom clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "느타리버섯 참나무 골목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-stump-woodcutter",
+      "name": "장작 패는 도끼 그루터기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "장작 패는 도끼 그루터기 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — 3/4 wide farm chopping stump with steel axe wedged in bright heartwood.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "장작 패는 도끼 그루터기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-stump-sprout-hollow",
+      "name": "새싹 돋은 옛 그루터기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "새싹 돋은 옛 그루터기 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — 3/4 hollow mossy stump sprouting young green shoots and tiny red mushrooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "새싹 돋은 옛 그루터기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-water-stepping-brook",
+      "name": "징검돌 맑은 시냇물",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "징검돌 맑은 시냇물 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — 3/4 sparkling blue meadow brook pool with 3 flat stepping stones and grassy banks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "징검돌 맑은 시냇물"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-water-spring-trough",
+      "name": "통나무 옹달샘 물구유",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "통나무 옹달샘 물구유 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — 3/4 carved hollow log spring trough overflowing with rippling clear water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "통나무 옹달샘 물구유"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-craft-log-apiary",
+      "name": "과수원 통나무 양봉 벌통",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "과수원 통나무 양봉 벌통 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — 3/4 pair of rustic straw-roofed wooden beehives dripping golden honey with orbiting bees.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "과수원 통나무 양봉 벌통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-craft-kettle-campfire",
+      "name": "들판 새참 모닥불·주전자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "들판 새참 모닥불·주전자 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — 3/4 cheerful stone-ring campfire with flickering orange flame under an iron tea kettle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "들판 새참 모닥불·주전자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-craft-apple-basket-stump",
+      "name": "수확 사과 바구니·그루터기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "수확 사과 바구니·그루터기 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — 3/4 woven wicker basket overflowing with glossy red and gold apples beside a stump.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "수확 사과 바구니·그루터기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-fungi-redcap-ring",
+      "name": "초원 빨간 광대버섯 가족",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "초원 빨간 광대버섯 가족 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — 3/4 trio of charming red-capped white-spotted toadstools in green grass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "초원 빨간 광대버섯 가족"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-fauna-firefly-cattails",
+      "name": "반딧불 물가 부들수풀",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "반딧불 물가 부들수풀 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — 3/4 evening creekside cattail reeds twinkling with warm golden fireflies.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "반딧불 물가 부들수풀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-ruin-waystone-lantern",
+      "name": "과수원 오솔길 나무등롱",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "과수원 오솔길 나무등롱 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — 3/4 rustic timber post hanging a warm glowing amber farm lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "과수원 오솔길 나무등롱"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-rock-cairn-milestone",
+      "name": "목장 돌탑 이정표",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "목장 돌탑 이정표 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — 3/4 stacked fieldstone cairn wrapped with wildflowers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "목장 돌탑 이정표"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-flora-clover-daisy-mat",
+      "name": "네잎클로버·데이지 꽃매트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "네잎클로버·데이지 꽃매트 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Walkable 3/4 lush green clover patch decal dotted with white-and-yellow daisies.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "네잎클로버·데이지 꽃매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w05-flora-blossom-petal-mat",
+      "name": "과수원 분홍 꽃잎 카펫",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "과수원 분홍 꽃잎 카펫 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Walkable 3/4 drift of pink-and-white orchard petals on meadow grass.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "과수원 분홍 꽃잎 카펫"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w05-flora-dandelion-mat",
+      "name": "노란 민들레 들꽃밭",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "노란 민들레 들꽃밭 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Walkable 3/4 sunny yellow dandelion cluster ground decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "노란 민들레 들꽃밭"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w05-flora-autumn-leaf-mat",
+      "name": "추수철 단풍·은행 낙엽매트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "추수철 단풍·은행 낙엽매트 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Walkable 3/4 warm orange, red, and gold fallen leaves decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "추수철 단풍·은행 낙엽매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w05-water-brook-puddle",
+      "name": "꽃잎 뜬 시냇가 물웅덩이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "꽃잎 뜬 시냇가 물웅덩이 (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Walkable 3/4 clear blue puddle decal with floating white apple petals.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "꽃잎 뜬 시냇가 물웅덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w05-tree-red-apple-v2",
+      "name": "탐스러운 빨간 사과나무 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "탐스러운 빨간 사과나무 (개체변형 B) (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Distinct non-mirrored sibling variant -v2 of fm-w05-tree-red-apple (Rounded 3/4 emerald canopy dotted with chunky 2-3px glossy red apples over warm wood trunk.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "탐스러운 빨간 사과나무 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-tree-red-apple-v3",
+      "name": "탐스러운 빨간 사과나무 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "탐스러운 빨간 사과나무 (개체변형 C) (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Distinct non-mirrored sibling variant -v3 of fm-w05-tree-red-apple (Rounded 3/4 emerald canopy dotted with chunky 2-3px glossy red apples over warm wood trunk.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "탐스러운 빨간 사과나무 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-tree-peach-bloom-v2",
+      "name": "분홍 만개 복숭아나무 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "분홍 만개 복숭아나무 (개체변형 B) (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Distinct non-mirrored sibling variant -v2 of fm-w05-tree-peach-bloom (Sunny 3/4 pink-and-cream blossom canopy over warm cedar trunk with fallen petals around roots.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "분홍 만개 복숭아나무 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-tree-peach-bloom-v3",
+      "name": "분홍 만개 복숭아나무 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "분홍 만개 복숭아나무 (개체변형 C) (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Distinct non-mirrored sibling variant -v3 of fm-w05-tree-peach-bloom (Sunny 3/4 pink-and-cream blossom canopy over warm cedar trunk with fallen petals around roots.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "분홍 만개 복숭아나무 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-tree-golden-orange-v2",
+      "name": "황금 감귤·오렌지 과수 (개체변형 B)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "황금 감귤·오렌지 과수 (개체변형 B) (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Distinct non-mirrored sibling variant -v2 of fm-w05-tree-golden-orange (Crisp 3/4 rich dark-green citrus crown studded with bright orange fruits.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "황금 감귤·오렌지 과수 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-tree-golden-orange-v3",
+      "name": "황금 감귤·오렌지 과수 (개체변형 C)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "황금 감귤·오렌지 과수 (개체변형 C) (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Distinct non-mirrored sibling variant -v3 of fm-w05-tree-golden-orange (Crisp 3/4 rich dark-green citrus crown studded with bright orange fruits.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "황금 감귤·오렌지 과수 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-tree-meadow-oak-v2",
+      "name": "목장 초원 둥근 참나무 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "목장 초원 둥근 참나무 (개체변형 B) (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Distinct non-mirrored sibling variant -v2 of fm-w05-tree-meadow-oak (Broad 3/4 Keyaki-tufted sunlit green farm oak casting cool shade.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "목장 초원 둥근 참나무 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-tree-meadow-oak-v3",
+      "name": "목장 초원 둥근 참나무 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "목장 초원 둥근 참나무 (개체변형 C) (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Distinct non-mirrored sibling variant -v3 of fm-w05-tree-meadow-oak (Broad 3/4 Keyaki-tufted sunlit green farm oak casting cool shade.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "목장 초원 둥근 참나무 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-tree-brook-willow-v2",
+      "name": "시냇가 초록 수양버들 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "시냇가 초록 수양버들 (개체변형 B) (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Distinct non-mirrored sibling variant -v2 of fm-w05-tree-brook-willow (Graceful 3/4 trailing lime-and-emerald willow curtains beside waterside roots.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "시냇가 초록 수양버들 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-tree-brook-willow-v3",
+      "name": "시냇가 초록 수양버들 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "시냇가 초록 수양버들 (개체변형 C) (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Distinct non-mirrored sibling variant -v3 of fm-w05-tree-brook-willow (Graceful 3/4 trailing lime-and-emerald willow curtains beside waterside roots.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "시냇가 초록 수양버들 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-bush-sunflower-patch-v2",
+      "name": "해바라기 들꽃 수풀 (개체변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "해바라기 들꽃 수풀 (개체변형 B) (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Distinct non-mirrored sibling variant -v2 of fm-w05-bush-sunflower-patch (Tall 3/4 cheerful golden-yellow sunflower heads with dark brown centers over broad green leaves.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "해바라기 들꽃 수풀 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-bush-sunflower-patch-v3",
+      "name": "해바라기 들꽃 수풀 (개체변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "해바라기 들꽃 수풀 (개체변형 C) (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Distinct non-mirrored sibling variant -v3 of fm-w05-bush-sunflower-patch (Tall 3/4 cheerful golden-yellow sunflower heads with dark brown centers over broad green leaves.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "해바라기 들꽃 수풀 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-rock-pasture-boulder-v2",
+      "name": "목초지 이끼 밭담바위 (개체변형 B)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "목초지 이끼 밭담바위 (개체변형 B) (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Distinct non-mirrored sibling variant -v2 of fm-w05-rock-pasture-boulder (3/4 warm grey-brown fieldstone boulder topped with green moss and daisies.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "목초지 이끼 밭담바위 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-rock-pasture-boulder-v3",
+      "name": "목초지 이끼 밭담바위 (개체변형 C)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "목초지 이끼 밭담바위 (개체변형 C) (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Distinct non-mirrored sibling variant -v3 of fm-w05-rock-pasture-boulder (3/4 warm grey-brown fieldstone boulder topped with green moss and daisies.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "목초지 이끼 밭담바위 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-log-oyster-mushroom-v2",
+      "name": "느타리버섯 참나무 골목 (개체변형 B)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "느타리버섯 참나무 골목 (개체변형 B) (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Distinct non-mirrored sibling variant -v2 of fm-w05-log-oyster-mushroom (3/4 mossy fallen oak log cultivating cream-and-tan mushroom clusters.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "느타리버섯 참나무 골목 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-log-oyster-mushroom-v3",
+      "name": "느타리버섯 참나무 골목 (개체변형 C)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "느타리버섯 참나무 골목 (개체변형 C) (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Distinct non-mirrored sibling variant -v3 of fm-w05-log-oyster-mushroom (3/4 mossy fallen oak log cultivating cream-and-tan mushroom clusters.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "느타리버섯 참나무 골목 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w05-flora-clover-daisy-mat-v2",
+      "name": "네잎클로버·데이지 꽃매트 (개체변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "네잎클로버·데이지 꽃매트 (개체변형 B) (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Distinct non-mirrored sibling variant -v2 of fm-w05-flora-clover-daisy-mat (Walkable 3/4 lush green clover patch decal dotted with white-and-yellow daisies.) matching occupied 16x16 cell mask.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "네잎클로버·데이지 꽃매트 (개체변형 B)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w05-flora-clover-daisy-mat-v3",
+      "name": "네잎클로버·데이지 꽃매트 (개체변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "네잎클로버·데이지 꽃매트 (개체변형 C) (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Distinct non-mirrored sibling variant -v3 of fm-w05-flora-clover-daisy-mat (Walkable 3/4 lush green clover patch decal dotted with white-and-yellow daisies.) matching occupied 16x16 cell mask.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "네잎클로버·데이지 꽃매트 (개체변형 C)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w05-flora-blossom-petal-mat-v2",
+      "name": "과수원 분홍 꽃잎 카펫 (개체변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "과수원 분홍 꽃잎 카펫 (개체변형 B) (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Distinct non-mirrored sibling variant -v2 of fm-w05-flora-blossom-petal-mat (Walkable 3/4 drift of pink-and-white orchard petals on meadow grass.) matching occupied 16x16 cell mask.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "과수원 분홍 꽃잎 카펫 (개체변형 B)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w05-flora-blossom-petal-mat-v3",
+      "name": "과수원 분홍 꽃잎 카펫 (개체변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "과수원 분홍 꽃잎 카펫 (개체변형 C) (농장·목장 · 농장·목장 계절 과수원·시냇물·통나무 양봉·들꽃 방풍림 과수원림 생태계) — Distinct non-mirrored sibling variant -v3 of fm-w05-flora-blossom-petal-mat (Walkable 3/4 drift of pink-and-white orchard petals on meadow grass.) matching occupied 16x16 cell mask.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm05_orchard_brook_meadow_forest_ecosystem",
+        "농장",
+        "목장",
+        "계절",
+        "과수원",
+        "시냇물",
+        "통나무",
+        "양봉",
+        "들꽃",
+        "방풍림",
+        "과수원림",
+        "생태계",
+        "과수원 분홍 꽃잎 카펫 (개체변형 C)"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}
