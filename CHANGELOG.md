@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.650.0 — 2026-12-14
+
+### 주요 변경
+
+- **world-assets** — Track 3 bake 4 bus shelters & retire final 113 legacy monoliths (100% manifest) (#5996) (`9b9d28e`)
+
+### 기능
+
+- **world-assets** — Track 3 bake 4 bus shelters & retire final 113 legacy monoliths (100% manifest) (#5996) (`9b9d28e`)
+
 ## 0.649.0 — 2026-12-14
 
 ### 주요 변경
