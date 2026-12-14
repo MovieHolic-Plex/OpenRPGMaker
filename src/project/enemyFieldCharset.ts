@@ -344,8 +344,8 @@ export function resolveEnemyFieldEventAppearance(
     if (giant) {
       return {
         graphic: giantBossPageGraphic(idx, direction, giant.textureKey),
-        giantFootprint: GIANT_BOSS_FOOTPRINT,
-        giantPassRows: GIANT_BOSS_PASS_ROWS,
+        giantFootprint: giant.footprint,
+        giantPassRows: giant.passRows,
       };
     }
     const isUploaded = Boolean(project.assets?.uploaded?.[rid]);
