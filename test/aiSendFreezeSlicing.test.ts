@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { sha256HexPiecesSliced } from "@/util/sha256";
 import { assetsJsonPieces, sharedDictionaryJsonPieces, stringifyAssets, stringifySharedDictionary } from "@/project/io/sharedDictionaryJson";
 import { forgetTrustedSharedEntries, jsonContentDigest, primeSharedEntryDigests, withTrustedSharedEntries } from "@/project/persistence/core/contentDigest";
-import { planHeavyWire, resetHeavyWireForTests } from "@/ai/piAgent/heavyWire";
+import { planHeavyWire, resetHeavyWireForTests, tilesetsHeavyWireView } from "@/ai/piAgent/heavyWire";
 import { createStarterBlankProject } from "@/project/defaults";
 
 const sha = (text: string) => createHash("sha256").update(text).digest("hex");
@@ -88,6 +88,6 @@ describe("planHeavyWire", () => {
     channel.port2.postMessage(null);
     const { plan, interleavedBeforeDone } = await planning;
     expect(interleavedBeforeDone).toBe(true);
-    expect(plan?.body.heavy?.tilesets).toBe(sha(JSON.stringify(project.tilesets)));
+    expect(plan?.body.heavy?.tilesets).toBe(sha(JSON.stringify(tilesetsHeavyWireView(project.tilesets as unknown as Record<string, unknown>))));
   });
 });

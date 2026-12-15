@@ -1,27 +1,40 @@
 import { gunzipSync } from "node:zlib";
 
 /**
- * 받은(압축된) 몸통 상한. 풀어낸 상한(maxOutputLength)·워커 상한(oh-my-pi-worker maxRequestBodySize)과 같다.
- * 예전 64MiB 는 풀어낸 상한보다 낮아 의미가 없었다 — 2026-09-28 실측: 새 빈 프로젝트의 첫 Pi 요청이 해시 전송에도
- * gzip 69MB(풀면 203MB, 공용 업로드 아틀라스 dataURL 414개 85MB + 타일셋 101MB)라 호스트가 매번 「Request body is
- * too large」로 끊었고, 팀·단독 모두 새 프로젝트에서 첫 요청이 한 번도 돌지 못했다.
+ * 받은(압축된) 몸통 상한. 풀어낸 상한(maxOutputLength)·워커 상한(oh-my-pi-worker MAX_BODY_BYTES)과 같다.
+ * 예전 64MiB(2026-09-28) → 256MiB(2026-12-15 20월드 번들 타일셋 204MB가 heavyBlobs 이중 이스케이프로 281.5MB가 되어
+ * gunzipSync ERR_BUFFER_TOO_LARGE 로 실패). 타일셋은 이제 bundledTilesetDiff(~1~2.5MB)로 보내지만, 대형 커스텀 에셋
+ * 프로젝트를 위해 V8 문자열 상한(512MiB) 아래 여유치인 500MiB 로 올리고 초과 시 413 을 돌려준다.
  */
-export const MAX_REQUEST_BYTES = 256 * 1024 * 1024;
+export const MAX_REQUEST_BYTES = 500 * 1024 * 1024;
 
-export async function readRequestJson(req) {
+export async function readRequestJson(req, options = {}) {
   if (req.method === "GET" || req.method === "OPTIONS") return {};
+  const maxBytes = typeof options.maxBytes === "number" && options.maxBytes > 0 ? options.maxBytes : MAX_REQUEST_BYTES;
   const encoding = req.headers?.["content-encoding"] ?? "identity";
   if (encoding !== "identity" && encoding !== "gzip") throw new Error("Unsupported request content encoding");
   const chunks = [];
   let size = 0;
   for await (const chunk of req) {
     size += chunk.length;
-    if (size > MAX_REQUEST_BYTES) throw Object.assign(new Error("Request body is too large"), { status: 413 });
+    if (size > maxBytes) throw Object.assign(new Error("Request body is too large"), { status: 413 });
     chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
   }
   const wire = Buffer.concat(chunks);
-  // Bound decompression independently of the compressed cap.
-  const decoded = encoding === "gzip" ? gunzipSync(wire, { maxOutputLength: MAX_REQUEST_BYTES }) : wire;
+  // Bound decompression independently of the compressed cap, and surface overflows as 413 instead of raw ERR_BUFFER_TOO_LARGE 500.
+  let decoded;
+  if (encoding === "gzip") {
+    try {
+      decoded = gunzipSync(wire, { maxOutputLength: maxBytes });
+    } catch (error) {
+      if (error && typeof error === "object" && error.code === "ERR_BUFFER_TOO_LARGE") {
+        throw Object.assign(new Error(`Request body is too large after decompression (limit ${Math.round(maxBytes / (1024 * 1024))}MiB)`), { status: 413 });
+      }
+      throw error;
+    }
+  } else {
+    decoded = wire;
+  }
   const raw = decoded.toString("utf8") || "{}";
   return JSON.parse(raw);
 }

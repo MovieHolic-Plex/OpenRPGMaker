@@ -53,6 +53,14 @@ describe("piAgent", () => {
         const request = Object.assign(Readable.from([...chunks, Buffer.from("{}")]), { method: "POST", headers: {} });
         await expect(readRequestJson(request)).resolves.toEqual({});
       });
+
+      it("surfaces decompressed gzip overflow as 413 instead of raw ERR_BUFFER_TOO_LARGE", async () => {
+        const wire = await piRequestBody({ data: "a".repeat(2 * 1024 * 1024) });
+        const request = Object.assign(Readable.from([Buffer.from(wire.body as ArrayBuffer)]), {
+          method: "POST", headers: { "content-encoding": "gzip" },
+        });
+        await expect(readRequestJson(request, { maxBytes: 1024 * 1024 })).rejects.toMatchObject({ status: 413 });
+      });
     });
   });
   describe("piAgentTeamAssignments", () => {

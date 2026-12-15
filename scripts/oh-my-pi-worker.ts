@@ -22,6 +22,7 @@ import { preparePiWorkerSharedContent } from "./lib/piWorkerSharedContent.ts";
 import { preparePiWorkerAudio } from "./lib/piWorkerAudio.ts";
 import { holdWorkerKeys, refreshWorkerKeys } from "./lib/piWorkerKeys.ts";
 import type { PiAgentRequest } from "../src/ai/piAgent/protocol.ts";
+import { restoreBundledTilesetDiffs, withLazyBundledTilesets } from "../src/project/bundledTilesetDiff.ts";
 import { applyLegacyEnvAliases } from "./lib/oprnEnv.mjs";
 import { piTimer } from "./lib/piRunTiming.mjs";
 import { registerOpenAiCompatEndpoints } from "./lib/openAiCompatModel.ts";
@@ -30,7 +31,7 @@ import { configureWorkerStore } from "./lib/workerStore.ts";
 applyLegacyEnvAliases();
 
 const port = Number(process.env.OPRN_OH_MY_PI_WORKER_PORT || 0);
-const MAX_BODY_BYTES = 256 * 1024 * 1024;
+const MAX_BODY_BYTES = 500 * 1024 * 1024;
 
 function sendJson(res: ServerResponse, data: unknown, status = 200): void {
   if (res.headersSent) {
@@ -48,7 +49,7 @@ function readJsonBody(req: IncomingMessage): Promise<Record<string, unknown>> {
   const declared = Number(req.headers["content-length"]);
   if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) {
     req.pause();
-    return Promise.reject(Object.assign(new Error("요청 본문이 최대 크기(256MiB)를 넘었습니다."), { status: 413 }));
+    return Promise.reject(Object.assign(new Error("요청 본문이 최대 크기(500MiB)를 넘었습니다."), { status: 413 }));
   }
   return new Promise((resolve, reject) => {
     const chunks: Buffer[] = [];
@@ -69,7 +70,7 @@ function readJsonBody(req: IncomingMessage): Promise<Record<string, unknown>> {
         cleanup();
         // 소켓을 즉시 파괴하지 않고 읽기만 멈춰 413 JSON 응답이 클라이언트에 정상 전달되도록 한다.
         req.pause();
-        reject(Object.assign(new Error("요청 본문이 최대 크기(256MiB)를 넘었습니다."), { status: 413 }));
+        reject(Object.assign(new Error("요청 본문이 최대 크기(500MiB)를 넘었습니다."), { status: 413 }));
         return;
       }
       chunks.push(buf);
@@ -128,6 +129,11 @@ const HEAVY_KEYS = ["tilesets", "database", "assets"] as const;
 const HEAVY_CACHE_MAX = 18;
 const heavyCache = new Map<string, unknown>();
 
+function restoreWorkerTilesetDiffs(tilesets: unknown): void {
+  if (!tilesets || typeof tilesets !== "object" || Array.isArray(tilesets)) return;
+  withLazyBundledTilesets(new Set(), () => restoreBundledTilesetDiffs({ tilesets }));
+}
+
 function resolveWorkerHeavy(
   project: PiAgentRequest["project"],
   refs: Record<string, string>,
@@ -149,6 +155,7 @@ function resolveWorkerHeavy(
       missing.push(hash);
       continue;
     }
+    if (key === "tilesets") restoreWorkerTilesetDiffs(value);
     heavyCache.delete(hash);
     heavyCache.set(hash, value);
     next[key] = value;
@@ -214,6 +221,7 @@ const server = createServer(async (req, res) => {
     }
     if (req.method === "POST" && url.pathname === "/agent/checkpoint") {
       const body = await readJsonBody(req) as { checkpointId?: string; ok?: boolean; issue?: string; project?: PiAgentRequest["project"] };
+      restoreWorkerTilesetDiffs(body.project?.tilesets);
       const found = typeof body.checkpointId === "string" && resolvePiCheckpoint(body.checkpointId, { ok: body.ok === true, issue: body.issue, project: body.project });
       sendJson(res, { ok: found }, found ? 200 : 409);
       return;
@@ -251,6 +259,7 @@ const server = createServer(async (req, res) => {
         return;
       }
       const resolvedRequest: PiAgentRequest = resolved ? { ...sentRequest, project: resolved.project } : sentRequest;
+      restoreWorkerTilesetDiffs(resolvedRequest.project.tilesets);
       const agentRequest: PiAgentRequest = resolvedRequest.monsterTurn === undefined
         ? { ...resolvedRequest, monsterTurn: isMonsterRequestTurn(resolvedRequest.task) }
         : resolvedRequest;

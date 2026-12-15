@@ -5,9 +5,10 @@
 // 브라우저는 보낸 해시를 기억한다 — 같은 호스트에 같은 내용이면 두 번째 요청부터 몸통이 수 MB 로 준다.
 // 호스트가 캐시를 잃었으면(재시작·축출) 409 heavy-missing 을 돌려주고, 그 해시의 내용만 다시 보낸다.
 
-import type { Project } from "@/project/types";
-import { assetsJsonPieces, sharedDictionaryJsonPieces, stringifyAssets, stringifySharedDictionary } from "@/project/io/sharedDictionaryJson";
-import { pendingLazyBundledTilesetIds, preloadPendingLazyBundledTilesets } from "@/project/bundledTilesetDiff";
+import type { Project, TilesetDef } from "@/project/types";
+import { assetsJsonPieces, entryJsonPieces, stringifyAssets, stringifySharedDictionary } from "@/project/io/sharedDictionaryJson";
+import { bundledTilesetDiffView, bundledTilesetDiffViewForPendingDefault } from "@/project/bundledTilesetDiff";
+import { bundledTilesetDefinitionReady, preloadBundledTilesetDefinitions } from "@/project/defaults/defaultAssets";
 import { isPendingLazyTileset } from "@/project/bundledTilesetLazy";
 import { hasPendingDefaultTilesets, pendingDefaultTilesetBuilder } from "@/project/defaults/lazyDefaultTilesets";
 import { isTrustedSharedEntry, jsonContentDigest, trustSharedProjectEntries, withTrustedSharedEntries } from "@/project/persistence/core/contentDigest";
@@ -178,19 +179,98 @@ function rememberHash(key: PiHeavyProjectKey, digest: string, hash: string): voi
 const queueByKey = new Map<PiHeavyProjectKey, Promise<unknown>>();
 const inflightByValue = new WeakMap<object, Promise<string | null>>();
 
+function tilesetWireEntry(dict: Record<string, unknown>, id: string, hasPending: boolean): unknown {
+  if (hasPending && pendingDefaultTilesetBuilder(dict, id)) {
+    const pendingView = bundledTilesetDiffViewForPendingDefault(id);
+    if (pendingView !== undefined) return pendingView;
+  }
+  const entry = dict[id];
+  if (entry && typeof entry === "object") {
+    const diff = bundledTilesetDiffView(id, entry as TilesetDef, entry);
+    if (diff !== undefined) return diff;
+  }
+  return entry;
+}
+
 /**
- * 무거운 키의 JSON. 타일셋·업로드 자산은 항목 글을 기억해 조립한다 — 글자까지 `JSON.stringify` 와 같다(sharedDictionaryJson).
+ * Pi 전송용 타일셋 사전 보기 — 번들 타일셋은 번들 정의와의 차이(`bundledTilesetDiff`)로 싣는다.
+ * 2026-12-15 실측: 20개 월드 번들 타일셋이 203.7MB(heavyBlobs 이중 이스케이프 시 281.5MB)로 커져 호스트 256MiB gunzip
+ * 상한을 넘겼다. 지연 타일셋은 깨우지 않고 받은 차이 보기를 그대로 쓰며, 워커(`scripts/oh-my-pi-worker.ts`)가 같은 번들
+ * 정의로 되돌린다.
+ */
+export function tilesetsHeavyWireView(tilesets: Record<string, unknown>): Record<string, unknown> {
+  if (Array.isArray(tilesets) || typeof (tilesets as { toJSON?: unknown }).toJSON === "function") return tilesets;
+  const hasPending = hasPendingDefaultTilesets(tilesets);
+  const out: Record<string, unknown> = {};
+  let changed = false;
+  for (const id of Object.keys(tilesets)) {
+    const isPendingDefault = hasPending && Boolean(pendingDefaultTilesetBuilder(tilesets, id));
+    const wireEntry = tilesetWireEntry(tilesets, id, hasPending);
+    out[id] = wireEntry;
+    if (!changed && (isPendingDefault || wireEntry !== tilesets[id])) changed = true;
+  }
+  return changed ? out : tilesets;
+}
+
+function* tilesetsHeavyJsonPieces(dictionary: unknown): Generator<string, void, undefined> {
+  if (!dictionary || typeof dictionary !== "object" || Array.isArray(dictionary) || typeof (dictionary as { toJSON?: unknown }).toJSON === "function") {
+    const text = JSON.stringify(dictionary) as string | undefined;
+    if (text !== undefined) yield text;
+    return;
+  }
+  const dict = dictionary as Record<string, unknown>;
+  const hasPending = hasPendingDefaultTilesets(dict);
+  let first = true;
+  yield "{";
+  for (const id of Object.keys(dict)) {
+    const wireEntry = tilesetWireEntry(dict, id, hasPending);
+    if (wireEntry === undefined || typeof wireEntry === "function" || typeof wireEntry === "symbol") continue;
+    let yielded = false;
+    for (const part of entryJsonPieces(wireEntry)) {
+      if (!yielded) {
+        yield `${first ? "" : ","}${JSON.stringify(id)}:`;
+        yielded = true;
+        first = false;
+      }
+      yield part;
+    }
+  }
+  yield "}";
+}
+
+function unreadyBundledTilesetIdsForWire(tilesets: Record<string, unknown>): string[] {
+  const hasPending = hasPendingDefaultTilesets(tilesets);
+  const ids: string[] = [];
+  for (const id of Object.keys(tilesets)) {
+    if (bundledTilesetDefinitionReady(id) !== false) continue;
+    if (hasPending && pendingDefaultTilesetBuilder(tilesets, id)) {
+      ids.push(id);
+      continue;
+    }
+    const entry = tilesets[id];
+    if (entry && typeof entry === "object" && !isPendingLazyTileset(entry)) ids.push(id);
+  }
+  return ids;
+}
+
+function preloadUnreadyBundledTilesetsForWire(tilesets: Record<string, unknown>): Promise<void> | null {
+  const ids = unreadyBundledTilesetIdsForWire(tilesets);
+  return ids.length > 0 ? preloadBundledTilesetDefinitions(ids) : null;
+}
+
+/**
+ * 무거운 키의 JSON. 타일셋은 번들 차이 보기를, 업로드 자산은 항목 글을 기억해 조립한다(sharedDictionaryJson).
  * 왜(2026-09-28 실측, 149MB 새 프로젝트): 턴마다 사전 객체가 새것이라 hashMemo 가 빗나가 타일셋·자산 전체를 다시 직렬화했다(약 1s).
  */
 function heavyJson(key: PiHeavyProjectKey, value: object): string {
-  if (key === "tilesets") return stringifySharedDictionary(value) ?? "null";
+  if (key === "tilesets") return stringifySharedDictionary(tilesetsHeavyWireView(value as Record<string, unknown>)) ?? "null";
   if (key === "assets") return stringifyAssets(value) ?? "null";
   return JSON.stringify(value);
 }
 
 /** heavyJson 과 같은 글을 이어 붙이면 되는 조각 — 타일셋·자산은 항목 하나씩 만들어 해시가 사이사이 양보할 수 있다. */
 function heavyJsonPieces(key: PiHeavyProjectKey, value: object): Iterable<string> {
-  if (key === "tilesets") return { [Symbol.iterator]: () => sharedDictionaryJsonPieces(value) };
+  if (key === "tilesets") return { [Symbol.iterator]: () => tilesetsHeavyJsonPieces(value) };
   if (key === "assets") return { [Symbol.iterator]: () => assetsJsonPieces(value) };
   return [JSON.stringify(value)];
 }
@@ -286,6 +366,7 @@ async function computeHeavyHash(
       }
     }
   }
+  await yieldNow();
   const { hex: hash, length } = await sha256HexPiecesSliced(heavyJsonPieces(key, value), yieldNow);
   if (length < MIN_HEAVY_BYTES) return null;
   exactHashMemo.set(value, hash);
@@ -307,10 +388,13 @@ export async function planHeavyWire<T extends { project: Project }>(request: T):
     if (!value || typeof value !== "object") continue;
     let hash = hashMemo.get(value);
     if (!hash) {
-      // 아직 되돌리지 않은 지연 번들 타일셋은 글을 만들 때 되돌린다 — 그 정의를 먼저 비동기로 읽는다(동기 요청 대비책을 피한다).
-      if (key === "tilesets") await preloadPendingLazyBundledTilesets(value as Record<string, unknown>);
+      // 지연 diff 타일셋은 깨우지 않고 받은 차이 보기를 그대로 쓴다. 이미 깨워져 있거나 기본 지연 자리인데 정의 JSON 이 아직 안 읽힌 번들 타일셋만 미리 읽는다.
+      if (key === "tilesets") await preloadUnreadyBundledTilesetsForWire(value as Record<string, unknown>);
       const made = await heavyHash(key, value);
-      if (!made) continue;
+      if (!made) {
+        if (key === "tilesets") project[key] = tilesetsHeavyWireView(value as Record<string, unknown>);
+        continue;
+      }
       hash = made;
       hashMemo.set(value, hash);
     }
@@ -348,12 +432,11 @@ export function warmHeavyWire(
       const value = (getProject() as unknown as Record<string, unknown>)[key];
       const next = () => step(index + 1);
       if (!value || typeof value !== "object" || hashMemo.has(value)) { next(); return; }
-      // 지연 번들 타일셋(diff 지연 또는 기본 타일셋 지연)이 남았으면 미리 만들지 않는다 — 글을 만들면 모든 정의를 읽고 되돌린다(로드가 아낀 것을 한가할 때 다시 쓴다).
-      // 첫 조수 턴(planHeavyWire)이 정의를 비동기로 읽고 만든다.
-      if (
-        key === "tilesets"
-        && (hasPendingDefaultTilesets(value) || pendingLazyBundledTilesetIds(value as Record<string, unknown>).length > 0)
-      ) { next(); return; }
+      // 정의 JSON 이 아직 안 읽힌 번들 타일셋이 남아 있으면 한가한 예열이 동기 XHR 로 끌지 않게 건너뛴다 — 첫 턴(planHeavyWire)이 비동기로 읽는다.
+      if (key === "tilesets" && unreadyBundledTilesetIdsForWire(value as Record<string, unknown>).length > 0) {
+        next();
+        return;
+      }
       void heavyHash(key, value, yieldNow, { skipBundledSeed: true }).then((made) => { if (made) hashMemo.set(value, made); }, () => undefined).finally(next);
     });
   };

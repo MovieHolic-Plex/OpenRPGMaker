@@ -8,7 +8,7 @@ import { companionAuthUrl } from "@/ai/chatgptOAuthClient";
 import { describeCompanionFailure, fetchCompanion } from "@/ai/companionConnection";
 import { createPiAgentLineDecoder, PI_AGENT_HEARTBEAT_MS, PI_AGENT_STALE_MS, restoreCheckpointProject, slimCheckpointProject, type PiAgentDoneEvent, type PiAgentEvent, type PiAgentRequest, type PiCheckpointHeavyKey } from "./protocol";
 import { piRequestBody } from "./requestBody";
-import { forgetHeavySent, markHeavySent, planHeavyWire, withHeavyBlobs } from "./heavyWire";
+import { forgetHeavySent, markHeavySent, planHeavyWire, tilesetsHeavyWireView, withHeavyBlobs } from "./heavyWire";
 import { defaultYieldToUi } from "../yieldToUi";
 import { loadAiConfig } from '../llmClient';
 import { resolvePixelModel } from '../pixelModel';
@@ -78,7 +78,13 @@ async function openRun(request: PiAgentRequest, runId: string, readerId: string,
     const wire = await piRequestBody(body, signal);
     return fetchCompanion(url, { method: "POST", ...wire, headers: wire.headers, ...(signal ? { signal } : {}) }, { fetchImpl: doFetch, notifyProblems: !request.smallTask });
   };
-  if (!plan) return post({ ...request, runId });
+  if (!plan) {
+    const tilesets = request.project?.tilesets;
+    const slimProject = tilesets && typeof tilesets === "object"
+      ? { ...request.project, tilesets: tilesetsHeavyWireView(tilesets as Record<string, unknown>) as Project["tilesets"] }
+      : request.project;
+    return post({ ...request, project: slimProject, runId });
+  }
   let response = await post({ ...(await withHeavyBlobs(plan, origin, [])), runId });
   if (response.status === 409) {
     const payload = await readError(response.clone());
