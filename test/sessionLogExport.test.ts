@@ -4,7 +4,7 @@
 import { describe, expect, it } from "vitest";
 import { AssistantSession, type AuditEntry } from "@/ai/assistantSession";
 import { combineAuditJson } from "@/editor/panels/aiChatPanel";
-import { createBlankProject } from "@/project/defaults";
+import { createEmptyToolProject } from "@/editor/tools/emptyProject";
 import type { AiConfig, ChatResult } from "@/ai/llmClient";
 
 const CONFIG: AiConfig = {
@@ -23,7 +23,7 @@ describe("세션 감사 로그 타임라인", () => {
       if (round === 1) return { message: { role: "assistant", content: "네." }, finishReason: "stop" };
       throw new Error("네트워크 오류: 연결 실패");
     };
-    const session = new AssistantSession(createBlankProject(), { config: CONFIG, chat });
+    const session = new AssistantSession(createEmptyToolProject(), { config: CONFIG, chat });
 
     await session.sendUserMessage("안녕", () => {});
     await session.sendUserMessage("두 번째", () => {});

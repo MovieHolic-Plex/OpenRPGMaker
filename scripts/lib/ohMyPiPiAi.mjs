@@ -518,6 +518,17 @@ export async function createOhMyPiAdapters() {
         timer.mark("workerMissing", `${missing.length}`);
         response = await post(missing);
       }
+      const sentTilesetDiffs = Boolean(
+        (heavy?.refs?.tilesets && typeof heavy.blobs[heavy.refs.tilesets] === "string" && heavy.blobs[heavy.refs.tilesets].includes('"bundledTilesetDiff"'))
+        || (body.project?.tilesets && typeof body.project.tilesets === "object"
+          && Object.values(body.project.tilesets).some((entry) => entry && typeof entry === "object" && Object.prototype.hasOwnProperty.call(entry, "bundledTilesetDiff"))),
+      );
+      if (response.ok && sentTilesetDiffs && response.headers.get("X-Oprn-Tileset-Diffs") !== "1") {
+        // 번들 타일셋 차이를 되돌리지 못하는 옛 워커(stale dist-electron/ai-worker.mjs 등) — 끊고 클라이언트가 원문으로 다시 보내게 한다.
+        void response.body?.cancel().catch(() => undefined);
+        if (heavy?.refs?.tilesets) workerSentHashes.delete(heavy.refs.tilesets);
+        throw Object.assign(new Error("tileset-diffs-unsupported"), { status: 409 });
+      }
       if (heavy && response.ok && response.headers.get("X-Oprn-Heavy-Refs") === "1") {
         for (const hash of Object.values(heavy.refs)) workerSentHashes.add(hash);
       }

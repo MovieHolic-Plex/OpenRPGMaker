@@ -6,8 +6,8 @@
 // 호스트가 캐시를 잃었으면(재시작·축출) 409 heavy-missing 을 돌려주고, 그 해시의 내용만 다시 보낸다.
 
 import type { Project, TilesetDef } from "@/project/types";
-import { assetsJsonPieces, entryJsonPieces, stringifyAssets, stringifySharedDictionary } from "@/project/io/sharedDictionaryJson";
-import { bundledTilesetDiffView, bundledTilesetDiffViewForPendingDefault } from "@/project/bundledTilesetDiff";
+import { assetsJsonPieces, entryJsonPieces, sharedDictionaryJsonPieces, stringifyAssets, stringifySharedDictionary } from "@/project/io/sharedDictionaryJson";
+import { bundledTilesetDiffView, bundledTilesetDiffViewForPendingDefault, preloadPendingLazyBundledTilesets } from "@/project/bundledTilesetDiff";
 import { bundledTilesetDefinitionReady, preloadBundledTilesetDefinitions } from "@/project/defaults/defaultAssets";
 import { isPendingLazyTileset } from "@/project/bundledTilesetLazy";
 import { hasPendingDefaultTilesets, pendingDefaultTilesetBuilder } from "@/project/defaults/lazyDefaultTilesets";
@@ -39,10 +39,13 @@ export interface HeavyWirePlan {
 export interface HeavySource {
   readonly key: PiHeavyProjectKey;
   readonly value: object;
+  readonly inlineBundledTilesets?: boolean;
 }
 
 /** 호스트(오리진)별로 이미 보낸 해시. 호스트가 잃었으면 409 로 알려 준다 — 이 표는 추측일 뿐 권위가 아니다. */
 const sentByOrigin = new Map<string, Set<string>>();
+/** 번들 타일셋 차이 복원을 지원하지 않는 옛 워커(stale bundle) 오리진. */
+const tilesetDiffsUnsupportedOrigins = new Set<string>();
 
 /**
  * 글(또는 이어 붙일 조각들)의 SHA-256. 한 번에 UTF-8 배열로 만들어 crypto.subtle 에 넘기지 않고 조각째 흘리며 12ms 마다 양보한다.
@@ -262,15 +265,19 @@ function preloadUnreadyBundledTilesetsForWire(tilesets: Record<string, unknown>)
  * 무거운 키의 JSON. 타일셋은 번들 차이 보기를, 업로드 자산은 항목 글을 기억해 조립한다(sharedDictionaryJson).
  * 왜(2026-09-28 실측, 149MB 새 프로젝트): 턴마다 사전 객체가 새것이라 hashMemo 가 빗나가 타일셋·자산 전체를 다시 직렬화했다(약 1s).
  */
-function heavyJson(key: PiHeavyProjectKey, value: object): string {
-  if (key === "tilesets") return stringifySharedDictionary(tilesetsHeavyWireView(value as Record<string, unknown>)) ?? "null";
+function heavyJson(key: PiHeavyProjectKey, value: object, inlineBundledTilesets = false): string {
+  if (key === "tilesets") {
+    return stringifySharedDictionary(inlineBundledTilesets ? value : tilesetsHeavyWireView(value as Record<string, unknown>)) ?? "null";
+  }
   if (key === "assets") return stringifyAssets(value) ?? "null";
   return JSON.stringify(value);
 }
 
 /** heavyJson 과 같은 글을 이어 붙이면 되는 조각 — 타일셋·자산은 항목 하나씩 만들어 해시가 사이사이 양보할 수 있다. */
-function heavyJsonPieces(key: PiHeavyProjectKey, value: object): Iterable<string> {
-  if (key === "tilesets") return { [Symbol.iterator]: () => tilesetsHeavyJsonPieces(value) };
+function heavyJsonPieces(key: PiHeavyProjectKey, value: object, inlineBundledTilesets = false): Iterable<string> {
+  if (key === "tilesets") {
+    return { [Symbol.iterator]: () => (inlineBundledTilesets ? sharedDictionaryJsonPieces(value) : tilesetsHeavyJsonPieces(value)) };
+  }
   if (key === "assets") return { [Symbol.iterator]: () => assetsJsonPieces(value) };
   return [JSON.stringify(value)];
 }
@@ -378,28 +385,40 @@ async function computeHeavyHash(
   return hash;
 }
 
-export async function planHeavyWire<T extends { project: Project }>(request: T): Promise<HeavyWirePlan | null> {
+export async function planHeavyWire<T extends { project: Project }>(
+  request: T,
+  options?: { readonly inlineBundledTilesets?: boolean },
+): Promise<HeavyWirePlan | null> {
   if (typeof crypto === "undefined" || !crypto.subtle) return null;
+  const inlineBundledTilesets = options?.inlineBundledTilesets === true;
   const project = { ...request.project } as Record<string, unknown>;
   const heavy: Partial<Record<PiHeavyProjectKey, string>> = {};
   const blobs = new Map<string, HeavySource>();
   for (const key of PI_HEAVY_PROJECT_KEYS) {
     const value = project[key];
     if (!value || typeof value !== "object") continue;
-    let hash = hashMemo.get(value);
+    const inlineTilesets = key === "tilesets" && inlineBundledTilesets;
+    let hash = inlineTilesets ? undefined : hashMemo.get(value);
     if (!hash) {
-      // 지연 diff 타일셋은 깨우지 않고 받은 차이 보기를 그대로 쓴다. 이미 깨워져 있거나 기본 지연 자리인데 정의 JSON 이 아직 안 읽힌 번들 타일셋만 미리 읽는다.
-      if (key === "tilesets") await preloadUnreadyBundledTilesetsForWire(value as Record<string, unknown>);
-      const made = await heavyHash(key, value);
-      if (!made) {
-        if (key === "tilesets") project[key] = tilesetsHeavyWireView(value as Record<string, unknown>);
-        continue;
+      if (inlineTilesets) {
+        await preloadPendingLazyBundledTilesets(value as Record<string, unknown>);
+        const { hex, length } = await sha256HexPiecesSliced(heavyJsonPieces(key, value, true), yieldToTask);
+        if (length < MIN_HEAVY_BYTES) continue;
+        hash = hex;
+      } else {
+        // 지연 diff 타일셋은 깨우지 않고 받은 차이 보기를 그대로 쓴다. 이미 깨워져 있거나 기본 지연 자리인데 정의 JSON 이 아직 안 읽힌 번들 타일셋만 미리 읽는다.
+        if (key === "tilesets") await preloadUnreadyBundledTilesetsForWire(value as Record<string, unknown>);
+        const made = await heavyHash(key, value);
+        if (!made) {
+          if (key === "tilesets") project[key] = tilesetsHeavyWireView(value as Record<string, unknown>);
+          continue;
+        }
+        hash = made;
+        hashMemo.set(value, hash);
       }
-      hash = made;
-      hashMemo.set(value, hash);
     }
     heavy[key] = hash;
-    blobs.set(hash, { key, value });
+    blobs.set(hash, inlineTilesets ? { key, value, inlineBundledTilesets: true } : { key, value });
     project[key] = key === "database" ? {} : {};
   }
   if (Object.keys(heavy).length === 0) return null;
@@ -453,15 +472,18 @@ export async function withHeavyBlobs(plan: HeavyWirePlan, origin: string, force?
   let heavy = plan.body.heavy;
   for (const [hash, source] of plan.blobs) {
     if (!(force ? force.includes(hash) : !sent.has(hash))) continue;
-    const json = heavyJson(source.key, source.value);
-    const actual = exactHashMemo.get(source.value) === hash ? hash : await sha256Hex(json);
+    const inline = source.inlineBundledTilesets === true;
+    const json = heavyJson(source.key, source.value, inline);
+    const actual = !inline && exactHashMemo.get(source.value) === hash ? hash : await sha256Hex(json);
     if (actual !== hash) {
       heavy = { ...heavy, [source.key]: actual };
-      hashMemo.set(source.value, actual);
-      exactHashMemo.set(source.value, actual);
-      recentByKey.delete(source.key);
-      recentRefsByKey.delete(source.key);
-    } else {
+      if (!inline) {
+        hashMemo.set(source.value, actual);
+        exactHashMemo.set(source.value, actual);
+        recentByKey.delete(source.key);
+        recentRefsByKey.delete(source.key);
+      }
+    } else if (!inline) {
       exactHashMemo.set(source.value, hash);
     }
     heavyBlobs[actual] = json;
@@ -484,9 +506,18 @@ export function forgetHeavySent(origin: string, hashes: readonly string[]): void
   for (const hash of hashes) sent.delete(hash);
 }
 
+export function isTilesetDiffsUnsupported(origin: string): boolean {
+  return tilesetDiffsUnsupportedOrigins.has(origin);
+}
+
+export function markTilesetDiffsUnsupported(origin: string): void {
+  tilesetDiffsUnsupportedOrigins.add(origin);
+}
+
 /** 테스트 전용. */
 export function resetHeavyWireForTests(): void {
   sentByOrigin.clear();
+  tilesetDiffsUnsupportedOrigins.clear();
   recentByKey.clear();
   recentRefsByKey.clear();
   queueByKey.clear();
