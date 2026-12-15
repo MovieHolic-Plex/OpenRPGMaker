@@ -77,7 +77,7 @@ export function stringifySharedDictionary(dictionary: unknown): string | undefin
 const LARGE_ARRAY_JSON_SLICE = 4096;
 
 /** Yield `JSON.stringify(entry)` field-by-field (and slice large arrays) so streaming hashers can yield without 300ms stalls. */
-function* entryJsonPieces(entry: unknown): Generator<string, void, undefined> {
+export function* entryJsonPieces(entry: unknown): Generator<string, void, undefined> {
   if (entry === null || typeof entry !== "object" || hasToJson(entry)) {
     const text = JSON.stringify(entry) as string | undefined;
     if (text !== undefined) yield text;
