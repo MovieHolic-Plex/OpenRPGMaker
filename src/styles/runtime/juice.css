@@ -475,6 +475,10 @@
   opacity: 0;
   transform: translateY(-10px);
 }
+/* 전투·컷신·메뉴 오버레이가 열리면 떠 있던 자동 지역명 표지판을 즉시 숨겨 겹침을 방지한다. */
+.play-viewport:has([data-testid="battle-scene"], [data-testid="cinematic-sequence"], [data-testid="status-menu"]) .oprn-auto-loc-banner {
+  display: none !important;
+}
 @keyframes oprn-auto-loc-in {
   from { opacity: 0; transform: translateY(-10px); }
   to { opacity: 1; transform: translateY(0); }

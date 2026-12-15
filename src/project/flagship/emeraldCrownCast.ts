@@ -194,12 +194,12 @@ export function castTheAstraHorizon(project: Project): void {
     mx_troop_mx_map_grove_gym_grunt_1: "astra_gardener",
     mx_troop_mx_map_grove_gym_grunt_2: "astra_trainee",
     ah_troop_route1_boy: "astra_stroll_boy",
-    ah_troop_route1_scout: "astra_researcher",
+    ah_troop_route1_scout: "astra_agent",
     ah_troop_route1_tamer: "astra_tamer",
     ah_troop_woods_gardener: "astra_gardener",
     ah_troop_gym_vine: "astra_vine_keeper",
     ah_troop_gym_trainee: "astra_trainee",
-    ah_troop_cave_guard: "astra_researcher",
+    ah_troop_cave_guard: "astra_agent",
   };
   for (const troop of project.database.troops) {
     const cid = troopFor[troop.id];

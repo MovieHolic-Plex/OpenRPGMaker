@@ -92,7 +92,11 @@ export class FieldHud {
         (widget.condition === "action" && action) ||
         (widget.condition === "switch" && !!widget.switchId && session.switches[widget.switchId] === true) ||
         (widget.condition === "changed" && now - mount.changedAt < 3000);
-      const hidden = !widget.enabled || !reading.available || !condition ||
+      // 자동 지역명 표지판(autoLocationBanner)이 켜져 있으면 좌상단 고정 맵 이름 위젯과 겹치지 않게 숨긴다.
+      const autoBannerOwnsMapName =
+        widget.source === "map"
+        && (project.system.autoLocationBanner ?? (project.system.monsterCollection === true));
+      const hidden = !widget.enabled || !reading.available || !condition || autoBannerOwnsMapName ||
         (widget.hideEmpty && ["slots", "timers", "party"].includes(widget.kind) && reading.value === 0);
       if (mount.node.hidden !== hidden) mount.node.hidden = hidden;
       if (widget.enabled && reading.available && widget.kind === "party" && widget.source !== "friendship") hpOwned = true;

@@ -33,6 +33,8 @@ export function showAutoLocationBanner(scene: PlaySceneContext, fromMapId: strin
 
   const host = dialogueHost(scene);
   if (!host) return;
+  // 전투·시네마틱 오버레이가 떠 있으면 지역명 표지판을 띄우지 않는다.
+  if (document.querySelector('[data-testid="battle-scene"], [data-testid="cinematic-sequence"]')) return;
   // 기존 자동 표지판이나 수동 배너가 있으면 즉시 교체한다.
   host.querySelectorAll('[data-testid="auto-location-banner"]').forEach((node) => node.remove());
 

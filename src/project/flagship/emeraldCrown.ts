@@ -25,6 +25,7 @@ import { configureEmeraldMonsterStyle } from "@/project/emeraldMonsterStyle";
 import { configureExpeditionAudio, EXPEDITION_AUDIO as AUDIO } from "@/project/examples/monsterExpedition/audio";
 import { expeditionEnemyActions } from "@/project/examples/monsterExpedition/enemyActions";
 import mapTemplates from "@/project/examples/monsterExpedition/mapTemplates.json" with { type: "json" };
+import markerAssets from "@/project/examples/monsterExpedition/markers.json" with { type: "json" };
 import {
   configureExpeditionRoster,
   EXPEDITION_BALL_IDS,
@@ -571,7 +572,7 @@ function treasureEvent(
         sw(flag),
         text(message),
       ],
-      { graphic: { sprite: { type: "bundled", id: "tex_monster_overworld" }, pattern: 0, transparent: false }, priority: "same" },
+      { graphic: { sprite: { type: "uploaded", id: "mx_marker_chest" }, pattern: 0, transparent: false }, priority: "same" },
     ),
     simplePage(`${id}_open`, [text("이미 챙긴 보급함이다.")], {
       conditions: [cond(flag)],
@@ -677,6 +678,9 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     hud: { hearts: false, stamina: false, enemyHpBars: "never" },
   };
   ensureGrassTerrainRecord(project.database.terrains ??= []);
+  for (const [aid, asset] of Object.entries(markerAssets)) {
+    project.assets.uploaded[aid] = structuredClone(asset) as Project["assets"]["uploaded"][string];
+  }
 
   // ── 14개 전용 맵 생성 ─────────────────────────────────────────────────
   const home2f = mapFromTemplate(project, AH_MAP.home2f, "물결항구 · 내 방", "overworld/room-house-2f", AUDIO.town);
@@ -724,7 +728,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "ah_troop_lab_rival_fire",
     "라이벌 나루 (첫 대결 · 숯꼬미)",
     "나루",
-    "소꿉친구 라이벌",
+    "라이벌",
     "astra_naru",
     [{ speciesId: "mx_species_coalbit", level: 5 }],
     320,
@@ -735,7 +739,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "ah_troop_lab_rival_water",
     "라이벌 나루 (첫 대결 · 아가핀)",
     "나루",
-    "소꿉친구 라이벌",
+    "라이벌",
     "astra_naru",
     [{ speciesId: "mx_species_rivulet", level: 5 }],
     320,
@@ -746,7 +750,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "ah_troop_lab_rival_grass",
     "라이벌 나루 (첫 대결 · 토리프)",
     "나루",
-    "소꿉친구 라이벌",
+    "라이벌",
     "astra_naru",
     [{ speciesId: "mx_species_spriglet", level: 5 }],
     320,
@@ -803,7 +807,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "이클립스단 조무래기 도윤",
     "조무래기 도윤",
     "이클립스단",
-    "astra_researcher",
+    "astra_agent",
     [{ speciesId: "mx_species_zaptoe", level: 6 }, { speciesId: "mx_species_threadimp", level: 6 }],
     420,
     "battle-scenery-plains",
@@ -857,7 +861,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "ah_troop_gym_yurim",
     "관장 유림",
     "유림",
-    "솔바람 체육관 관장",
+    "체육관 관장",
     "astra_yurim",
     [{ speciesId: "mx_species_wickworm", level: 10 }, { speciesId: "mx_species_frondhare", level: 12 }],
     1200,
@@ -869,7 +873,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "이클립스단 조무래기 강혁",
     "조무래기 강혁",
     "이클립스단",
-    "astra_researcher",
+    "astra_agent",
     [{ speciesId: "mx_species_miretail", level: 10 }, { speciesId: "mx_species_coilcrest", level: 11 }],
     720,
     "battle-scenery-cave",
