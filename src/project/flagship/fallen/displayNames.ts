@@ -19,6 +19,7 @@ export const FS_DISPLAY_RENAMES: readonly { readonly id: string; readonly from: 
   { id: "skill_dragoon_high_jump", from: "하이 점프", to: "큰 도약", why: "영어 음차. 「도약」과 짝" },
   { id: "item_elixir", from: "엘릭서", to: "영약", why: "영어 음차. 「회복약·마력약·만능약」과 같은 결" },
   { id: "equip_gen_halberd_guard", from: "경비 할버드", to: "경비 미늘창", why: "외래 무기명. 다른 창은 「철 창」「별꿰기 창」" },
+  { id: "equip_gen_gun_flint", from: "화승총", to: "불꽃 사출봉", why: "세계관 금기(총과 화약 없음) — 별불 결정을 쏘는 성광 사출봉으로" },
 ];
 
 const BY_LENGTH = [...FS_DISPLAY_RENAMES].sort((a, b) => b.from.length - a.from.length);
@@ -44,6 +45,12 @@ export function applyFallenDisplayNames(project: Project): string[] {
     }
   }
   for (const pool of pools) for (const record of pool) {
+    if (record.id === "equip_gen_gun_flint" && record.description) {
+      record.description = record.description
+        .replace(/[^\n]*화약[^\n]*/gu, "별불 결정을 튕겨 빛줄기를 쏘아 내는 황동 사출봉.")
+        .replace(/[^\n]*총알[^\n]*/gu, "별불 결정을 튕겨 빛줄기를 쏘아 내는 황동 사출봉.")
+        .replace(/총을|화기/gu, "사출봉을");
+    }
     const next = swapQuoted(record.description);
     if (next !== record.description) record.description = next;
   }

@@ -83,6 +83,7 @@ description: Use when authoring or reviewing story scenes, events, cutscenes, NP
 7. **예/아니오는 진행하는 쪽이 기본 커서.** 「기술을 잊고 새 기술을 배울까?」 기본이 «아니오» 면 Enter 연타로 중요한 강화를 놓친다.
 8. **조건부 선택지 줄은 이벤트 페이지를 쪼개지 말고 줄에 조건을 단다.** 「계약을 받으면 그 줄이 사라진다」는 `options[i].showWhen`, 「돈이 모자라면 흐리게 두고 이유를 보인다」는 `options[i].enableWhen` + `disabledText`(「보증금 은화 50」). 같은 대화를 페이지 둘·fork 둘로 복제하면 한쪽만 고쳐져 어긋난다. 흐린 줄은 결정해도 경고음만 나고 창이 남는다. 확인: `run_scene_test` 의 choices 멈춤이 보이는 줄만 세고, 흐린 번호를 고르면 거절한다.
 6. **흉상은 대화 상대를 본다 — 왼쪽 흉상은 오른쪽을, 오른쪽 흉상은 왼쪽을.** 공용 현대 흉상·전신(`shared-modern-*-expressions-bust|full-*`)은 원래 화면 오른쪽을 본다. 대화창이 자리에 맞춰 오른쪽 자리 흉상을 거울로 돌리고, 인물마다 저작한 자리를 지킨다(같은 쪽 사람끼리 말할 때 듣는 쪽은 그리지 않는다 — 좌우를 맞바꾸지 않는다). 그러니 `changeFace`·`face` 에 `flipHorizontally` 를 주지 말고 자리(left/right)만 장면 안에서 한결같이 정한다(주인공 왼쪽, 상대 오른쪽). 뒤집으면 둘 다 화면 바깥을 본다(첫사랑 r4 사용자 지적). 확인: `scene-bust-faces-away` 0, 실행 프레임에서 두 흉상이 마주 본다.
+9. **초상 규격(흉상 `bust` · 전신 `full` · 48×48 네모 `face`)은 게임 전체에서 하나로 통일하고, 전투 중 대사(`battleEventPages`)에도 빠짐없이 건다.** 대화창 위에 크게 뜨는 흉상(`-bust-base`)과 상자 안에 갇히는 48×48 네모 얼굴(`easyrpg-faceset-*`·`-expressions-00`)이 한 게임에 섞이거나, NPC 의 걷기 칩과 다른 인물의 흉상(어린아이 칩에 요정 날개 흉상, 남성 칩에 여왕 왕관 흉상 등)을 억지로 붙여 런타임 보정기가 첫 줄만 48px 얼굴로 덮어쓰면 **한 대화 안에서 네모 초상화가 나왔다가 둘째 줄에 갑자기 큰 흉상이 튀어나온다**(Fallen Star 사용자 지적). 걷기 칩과 1:1로 검토된 같은 인물의 흉상(`sharedCharacterGraphics.json` 대응 짝)만 쓰고, 파티원 `actor.faceResourceId` 와 부대 `troops[].battleEventPages` 속 화자 대사에도 같은 흉상을 건다. 석판·일지·단말 같은 비인물 화자는 `context:"sign"` 으로 구분하고 초상을 비운다. 확인: `scene-portrait-mode-mixed` 0.
 
 ## 5. 맵마다 음악
 
@@ -243,6 +244,7 @@ description: Use when authoring or reviewing story scenes, events, cutscenes, NP
 | `scene-ending-under-fade` | 검게 덮은 채 그림·엔딩 카드가 있는 엔딩을 부른다 → 엔딩 카드·에필로그가 검은 화면. 그림을 먼저 띄우고 fadeIn 뒤 호출 |
 | `scene-ending-duplicate-epilogue` | 맵 이벤트가 이미 `showPicture`+대사로 에필로그를 연출하고 `triggerEnding` 을 부르는데 `endings[].epilogue` 도 비어 있지 않다 → 에필로그 2회 재생·2회차 배경 노출. 이벤트 직접 연출 시 `endings[].epilogue: []` |
 | `scene-event-name-dev-note` | 조사(`action`) 이벤트의 `event.name` 에 개발 메모(`—`·`TODO`·긴 내부 id)나 24자 초과 설명이 남아 하단 `Z 조사 · …` 알약에 잘려 노출된다 → 2~10자 한국어 명칭으로 정리 |
+| `scene-portrait-mode-mixed` | 흉상(`-bust-*`)·전신(`-full-*`) 게임에 48×48 네모 얼굴(`easyrpg-faceset-*`·`-expressions-00`)이 섞였거나, 필드 초상이 있는 화자가 전투 이벤트(`battleEventPages`)에서 `changeFace` 없이 말한다 → 1:1 걷기 칩 짝의 `-bust-base` 한 규격으로 통일하고 전투 대사에도 흉상을 건다(4절 9번) |
 | `scene-talk-stacked` | 대사 화자와 듣는 인물(또는 선택지의 NPC와 주인공)이 같은 열에서 세로 1~2칸이다 → 아래 인물은 3/4 시점에서 뒷모습만 보인다. 한 줄 옆 칸으로 세워 마주 보게(3절 12번) |
 | `scene-text-during-picture-fade` | 거의 불투명하게 번지는(`waitForPicture:false`) 그림이 다 보이기 전에 대사가 뜬다 → 지도와 그림이 반투명으로 겹친다. 그림을 600ms 안팎으로 띄우고 그만큼 wait 한 뒤 대사(3절 33번) |
 | `scene-seated-standing` | 의자 칸(타일 태그 「의자」)에 선 자세 그림을 놓았고 앉은 페이지가 하나도 없다 → 의자가 사람에 가려져 서 있는 사람으로 읽힌다. 그림에 `pose: "seated"`(3절 31번) |

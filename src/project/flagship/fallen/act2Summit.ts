@@ -174,7 +174,7 @@ function summitData(project: Project, exec: Exec): void {
   const tweak: Record<string, (v: number) => number> = { maxHp: (v) => Math.round(v * 1.15), attack: (v) => v + 4, defense: (v) => v + 6, mind: (v) => Math.round(v * 0.75) };
   exec(project, "upsert_actor", { actor: {
     id: VALEN_ACTOR, name: VALEN, nickname: "심문관", classId: "class_general", initialLevel: 15, maxLevel: 99,
-    faceResourceId: "easyrpg-faceset-actor1-04", characterResourceId: "easyrpg-charset-actor1", characterIndex: 4,
+    faceResourceId: "shared-fs-inquisitor-valen-expressions-bust-base", characterResourceId: "oprn-charset-fs-valen", characterIndex: 0,
     battleCharacterResourceId: "charset-battler-fs-valen",
     initialEquipment: { weapon: "equip_gen_sword_steel", armor: "equip_gen_armor_plate" },
     parameterCurves: Object.fromEntries(Object.entries(hc).map(([k, arr]) => [k, arr.map((v) => (tweak[k] ?? ((x: number) => x))(v))])), expCurve: hero.expCurve,
@@ -389,7 +389,7 @@ function summitScenes(project: Project, exec: Exec): void {
   // B12 — 렌즈실에 들어서면(통로 끝 세 칸).
   const confession: Command[] = [
     cutBegin(), letterbox(),
-    { kind: "stopAudio", channel: "bgm", fadeOutMs: 1200 } as unknown as Command,
+    { kind: "stopAudio", channel: "bgm" } as unknown as Command,
     player(walk(["up", "up", "up"])),
     camTo("ev_fs2_top_valen", 1300, 2, 16),
     se("cc0-se-osx-machine-03"),

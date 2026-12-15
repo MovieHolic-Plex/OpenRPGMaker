@@ -38,6 +38,7 @@
 //  - scene-river-diagonal-seam              물(강·호수) 타일이 직교 연결 없이 대각선으로만 맞닿아 계단 이음새가 생긴다
 //  - scene-ending-duplicate-epilogue        맵 이벤트가 이미 showPicture+대사로 에필로그를 연출하고 triggerEnding 을 부르는데 endings[].epilogue 도 비어 있지 않아 이중 재생된다
 //  - scene-event-name-dev-note              조사(action) 이벤트의 event.name 에 개발 메모(—·TODO·긴 id)가 남아 하단 «Z 조사 · …» 안내가 잘리거나 그대로 노출된다
+//  - scene-portrait-mode-mixed              흉상(bust)·전신(full) 게임에 48×48 네모 얼굴(face)이 섞였거나, 필드에서 흉상이 있는 화자가 전투 이벤트(battleEventPages)에서 무초상으로 말한다
 
 import { nestedCommandLists } from "../authoredCommandIndex";
 import type { Command, Dir, EventPage, GameEvent, GameMap, MoveCommand, Project, TilesetDef } from "../types";
@@ -2056,6 +2057,100 @@ function checkPuzzleSingleState(project: Project, issues: LintIssue[]): void {
   }
 }
 
+function classifyPortraitResourceMode(project: Project, appearanceId: string | undefined, resourceId: string): "bust" | "full" | "face" | null {
+  const rid = resourceId.trim();
+  if (!rid || isAppearanceExpressionResource(project, appearanceId, rid)) return null;
+  if (/(?:^appearance-full|-full(?:-|$))/iu.test(rid)) return "full";
+  if (/(?:^appearance-bust|-bust(?:-|$))/iu.test(rid)) return "bust";
+  return "face";
+}
+
+function checkPortraitModeMixed(project: Project, issues: LintIssue[]): void {
+  const modes = new Map<"bust" | "full" | "face", { count: number; where: string; mapId?: string; eventId?: string }>();
+  const speakerHasPortrait = new Set<string>();
+  const recordMode = (mode: "bust" | "full" | "face", where: string, mapId?: string, eventId?: string): void => {
+    const cur = modes.get(mode);
+    if (cur) cur.count += 1;
+    else modes.set(mode, { count: 1, where, mapId, eventId });
+  };
+  const inspectSequential = (commands: readonly Command[] | undefined, where: string, mapId?: string, eventId?: string): void => {
+    let activeFace = "";
+    let activeAppearance: string | undefined;
+    for (const cmd of commands ?? []) {
+      if (!cmd || typeof cmd !== "object") continue;
+      if (cmd.kind === "changeFace") {
+        activeFace = typeof cmd.resourceId === "string" ? cmd.resourceId.trim() : "";
+        activeAppearance = typeof (cmd as { appearanceId?: unknown }).appearanceId === "string" ? (cmd as { appearanceId: string }).appearanceId : undefined;
+        const mode = classifyPortraitResourceMode(project, activeAppearance, activeFace);
+        if (mode) recordMode(mode, where, mapId, eventId);
+      } else if (cmd.kind === "text") {
+        const spk = typeof cmd.speaker === "string" ? cmd.speaker.trim() : "";
+        if (spk && activeFace && classifyPortraitResourceMode(project, activeAppearance, activeFace)) {
+          speakerHasPortrait.add(spk);
+        }
+      }
+      for (const branch of nestedCommandLists(cmd)) inspectSequential(branch, where, mapId, eventId);
+    }
+  };
+  for (const map of Object.values(project.maps)) {
+    for (const event of map.events ?? []) {
+      for (const page of pagesOf(event)) {
+        inspectSequential(page.commands, `${map.id} ${event.id}`, map.id, event.id);
+      }
+    }
+  }
+  for (const ce of project.commonEvents ?? []) {
+    inspectSequential(ce.commands, `공통 이벤트 ${ce.id}`);
+  }
+  for (const troop of project.database?.troops ?? []) {
+    for (const page of troop.battleEventPages ?? []) {
+      inspectSequential(page.commands, `부대 ${troop.id} ${page.id}`);
+    }
+  }
+
+  const bustOrFull = (modes.get("bust")?.count ?? 0) + (modes.get("full")?.count ?? 0);
+  const faceEntry = modes.get("face");
+  if (bustOrFull > 0 && faceEntry && faceEntry.count > 0) {
+    issues.push({
+      severity: "warning",
+      code: "scene-portrait-mode-mixed",
+      mapId: faceEntry.mapId,
+      eventId: faceEntry.eventId,
+      message: `대화 초상 규격이 섞였다: 흉상·전신 ${bustOrFull}곳 vs 48×48 네모 얼굴 ${faceEntry.count}곳(예: ${faceEntry.where}) — 한 게임 안에서 대화창 위 흉상과 상자 안 네모 얼굴이 번갈아 뜨면 버그로 읽힌다(Fallen Star 니나·오사). 모든 인물을 -bust-base(또는 전신/48px 한 가지 규격)와 1:1 걷기 칩 짝으로 통일한다.`,
+    });
+  }
+
+  // 필드/공통 이벤트에서 초상이 있는 화자가 전투 이벤트(battleEventPages)에서 changeFace 없이 말하면 전투 중에만 무초상이 된다.
+  for (const troop of project.database?.troops ?? []) {
+    for (const page of troop.battleEventPages ?? []) {
+      let activeFace = "";
+      let reportedPage = false;
+      const scanBattle = (commands: readonly Command[] | undefined): void => {
+        for (const cmd of commands ?? []) {
+          if (reportedPage || !cmd || typeof cmd !== "object") continue;
+          if (cmd.kind === "changeFace") {
+            activeFace = typeof cmd.resourceId === "string" ? cmd.resourceId.trim() : Boolean((cmd as { appearanceId?: string }).appearanceId) ? "appearance" : "";
+          } else if (cmd.kind === "text") {
+            const spk = typeof cmd.speaker === "string" ? cmd.speaker.trim() : "";
+            if (spk && speakerHasPortrait.has(spk) && !activeFace) {
+              reportedPage = true;
+              issues.push({
+                severity: "warning",
+                code: "scene-portrait-mode-mixed",
+                eventId: `${troop.id}:${page.id}`,
+                message: `전투 이벤트 ${troop.id}(${page.name || page.id}) 에서 화자 「${spk}」 가 초상(changeFace) 없이 말한다 — 필드 대화에서는 초상이 뜨는데 전투 중 대사에서만 얼굴이 사라진다. battleEventPages 의 화자 대사 앞에도 같은 흉상을 건다.`,
+              });
+              return;
+            }
+          }
+          for (const branch of nestedCommandLists(cmd)) scanBattle(branch);
+        }
+      };
+      scanBattle(page.commands);
+    }
+  }
+}
+
 export function lintScenePolish(project: Project): LintIssue[] {
   const issues: LintIssue[] = [];
   let gates: Gate[] = [];
@@ -2066,6 +2161,7 @@ export function lintScenePolish(project: Project): LintIssue[] {
   guard(checkTransfers);
   guard(checkNpcVanish);
   guard(checkDialogue);
+  guard(checkPortraitModeMixed);
   guard(checkDialoguePositionJump);
   guard(checkMapBgm);
   guard(checkVehicles);

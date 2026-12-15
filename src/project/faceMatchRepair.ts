@@ -45,17 +45,39 @@ export function repairFaceMatches(project: Project): FaceMatchRepairResult {
   return { actors, eventFaces };
 }
 
+function replaceAllMatchingFacesOnPage(
+  commands: Command[],
+  oldResourceId: string,
+  newResourceId: string | null,
+): void {
+  for (let i = 0; i < commands.length; i += 1) {
+    const cmd = commands[i]!;
+    if (cmd.kind === "changeFace" && !cmd.appearanceId && cmd.resourceId === oldResourceId) {
+      if (newResourceId === null) {
+        commands.splice(i, 1);
+        i -= 1;
+        continue;
+      }
+      commands[i] = { ...cmd, resourceId: newResourceId };
+      continue;
+    }
+    for (const branch of nestedCommandLists(cmd)) {
+      replaceAllMatchingFacesOnPage(branch as Command[], oldResourceId, newResourceId);
+    }
+  }
+}
+
 function repairPageFace(project: Project, eventName: string | undefined, page: EventPage): boolean {
   const graphic = page.graphic ? resolveEventAppearanceGraphic(project, page.graphic) : undefined;
   const sprite = graphic && !graphic.transparent ? graphic.sprite : undefined;
   if (!sprite || sprite.type !== "bundled" || !sprite.id) return false;
   const found = firstFace(page.commands, eventName?.trim() || "");
   if (!found || !found.command.resourceId || found.command.appearanceId) return false;
+  const oldResourceId = found.command.resourceId;
   const characterIndex = decodeCharsetFrameIndex(graphic!.pattern ?? 0).characterIndex;
-  const reconciled = reconcileFaceWithCharset(found.command.resourceId, sprite.id, characterIndex);
-  if (reconciled.faceResourceId === found.command.resourceId) return false;
-  if (reconciled.faceResourceId === null) found.list.splice(found.index, 1);
-  else found.list[found.index] = { ...found.command, resourceId: reconciled.faceResourceId };
+  const reconciled = reconcileFaceWithCharset(oldResourceId, sprite.id, characterIndex);
+  if (reconciled.faceResourceId === oldResourceId) return false;
+  replaceAllMatchingFacesOnPage(page.commands, oldResourceId, reconciled.faceResourceId);
   return true;
 }
 

@@ -743,6 +743,10 @@ function renderPartyFace(
       dataset: { testid: testId },
     });
   }
+  const isBust = Boolean(row.faceResourceId && /(?:^appearance-bust|-bust(?:-|$))/iu.test(row.faceResourceId));
+  const bgFit = isBust
+    ? "background-size:cover;background-position:center 15%"
+    : `background-size:${boxSize}px ${boxSize}px`;
   return el("span", {
     class: "status-menu-face",
     attrs: {
@@ -750,7 +754,7 @@ function renderPartyFace(
       "aria-label": row.name,
       style: [
         `background-image:url("${url}")`,
-        `background-size:${boxSize}px ${boxSize}px`,
+        bgFit,
         "background-repeat:no-repeat",
         "image-rendering:pixelated",
         `width:${boxSize}px`,

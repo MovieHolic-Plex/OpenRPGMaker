@@ -66,6 +66,7 @@ import { applyFallenMonsterArt16 } from "./fallen/monsterArt16";
 import { finishFallenWellBeastArt } from "./fallen/wellBeast";
 import { applyFallenAreaBackdrops } from "./fallen/areaBackdrops";
 import { applyFallenBattleMusic } from "./fallen/battleMusic";
+import { applyFallenAdversarialPolish, applyFallenAdversarialPrePortraits } from "./fallen/adversarialPolish";
 import { applyFallenWeaponTraits } from "./fallen/weaponTraits";
 
 /** 브라우저(출하 플레이어)에는 process 가 없다 — 직접 읽으면 ReferenceError 로 게임이 안 뜬다. */
@@ -103,7 +104,16 @@ function setupCast(project: Project): void {
   hero.characterResourceId = "easyrpg-charset-actor1";
   hero.characterIndex = 0;
   hero.battleCharacterResourceId = "charset-battler-actor1-0";
+  hero.faceResourceId = "shared-brown-headband-expressions-bust-base";
   hero.initialLevel = 6;
+  hero.initialEquipment = {
+    ...(hero.initialEquipment ?? {}),
+    weapon: "equip_gen_sword_bronze",
+    shield: "equip_gen_shield_wood",
+    armor: "equip_gen_armor_leather",
+    helmet: "equip_gen_hat_traveler",
+    accessory: "equip_gen_amulet_moon",
+  };
 
   const make = (id: string, templateId: string, patch: Partial<Actor>): void => {
     const template = actors.find((a) => a.id === templateId) ?? hero;
@@ -549,15 +559,30 @@ function stageTalk(event: GameEvent | undefined): void {
  * 서술은 내레이션 창, 얻음·동료 합류·화로 진행은 시스템 안내, 석판은 표지판, 정해 둔 외침 두 줄은 외침.
  */
 const SYSTEM_LINE = /(얻었다|받았다|손에 넣었다|동료가 되었다|\(\d\/\d\)|불붙은 화로는 이제|상자는 비어 있다)/u;
+const SIGN_SPEAKERS = new Set([
+  "석판",
+  "룬",
+  "명령서",
+  "수첩",
+  "물지기 일지",
+  "물지기 석판",
+  "옛 저수조 석판",
+  "단말",
+  "알 속의 목소리",
+]);
 function tagLineContext(cmd: Command): void {
   const line = cmd as Command & { speaker?: string; body?: string; context?: string };
   if (line.kind !== "text" || typeof line.body !== "string") return;
+  // 3인칭 보스 페이즈 서술에 잘못 붙은 화자 이름("재의 회수자")은 내레이션으로 정리한다.
+  if (line.speaker?.trim() === "재의 회수자") {
+    delete line.speaker;
+  }
   // 가혹 검수 r12: 외침(굵은 붉은 테두리·이름판이 상자 밖)과 내레이션(테두리 없는 검정 띠)만 다른 창이라 한 게임에 창이 셋이었다.
   // 서술·외침도 같은 패널에 싣는다 — 서술은 이름·얼굴이 없는 것으로 구별된다.
   if (line.context === "narration" || line.context === "shout") delete line.context;
   if (line.context) return;
   const speaker = line.speaker?.trim();
-  if (speaker === "석판") line.context = "sign";
+  if (speaker && SIGN_SPEAKERS.has(speaker)) line.context = "sign";
   else if (!speaker && SYSTEM_LINE.test(line.body)) line.context = "system";
 }
 
@@ -628,6 +653,11 @@ function applySpeakerFaces(project: Project, faces: Readonly<Record<string, stri
   }
   for (const ce of project.commonEvents ?? []) {
     if (Array.isArray(ce.commands)) walkLists(ce.commands as Command[]);
+  }
+  for (const troop of project.database.troops ?? []) {
+    for (const page of troop.battleEventPages ?? []) {
+      if (Array.isArray(page.commands)) walkLists(page.commands as Command[]);
+    }
   }
 }
 
@@ -753,11 +783,11 @@ function marchOffAfterProclamation(project: Project, hub: GameMap): void {
   // 호위 여덟 — 기사 이벤트를 그대로 본떠 RTP 칩만 바꾼다(기사 넷 · 흰 두건 사제 넷). 오프닝 아침 그림은 흰 옷 행렬이
   // 두 줄로 성문을 지난다 — 셋·넷으로는 행렬이 아니라 일행으로 읽혔다(VQA r3).
   const escorts: [string, string, number, string][] = [
-    // 흰 머리 사제·민머리 칩은 행렬 속 「백성」으로 읽혔다(VQA r12·r13 — 백성이 호위보다 먼저 성문을 나간다) — 여덟 모두 갑옷 기사.
-    ["a", "tex_easyrpg_charset_actor1", 3, "심문회 기사"], ["b", "tex_easyrpg_charset_actor1", 2, "심문회 기사"],
-    ["c", "tex_easyrpg_charset_actor1", 3, "심문회 기사"], ["d", "tex_easyrpg_charset_actor1", 2, "심문회 기사"],
-    ["e", "tex_easyrpg_charset_actor1", 3, "심문회 기사"], ["f", "tex_easyrpg_charset_actor1", 2, "심문회 기사"],
-    ["g", "tex_easyrpg_charset_actor1", 3, "심문회 기사"], ["h", "tex_easyrpg_charset_actor1", 2, "심문회 기사"],
+    // 여덟 모두 일반 심문회 갑옷 기사(Actor1 #2) — 옛 #3 은 새라 전용 칩이라 광장 행렬에 새라 복제 4명이 서 있었다.
+    ["a", "tex_easyrpg_charset_actor1", 2, "심문회 기사"], ["b", "tex_easyrpg_charset_actor1", 2, "심문회 기사"],
+    ["c", "tex_easyrpg_charset_actor1", 2, "심문회 기사"], ["d", "tex_easyrpg_charset_actor1", 2, "심문회 기사"],
+    ["e", "tex_easyrpg_charset_actor1", 2, "심문회 기사"], ["f", "tex_easyrpg_charset_actor1", 2, "심문회 기사"],
+    ["g", "tex_easyrpg_charset_actor1", 2, "심문회 기사"], ["h", "tex_easyrpg_charset_actor1", 2, "심문회 기사"],
   ].map(([k, tex, index, name]) => [`ev_${FS_PREFIX}_escort_${k}`, tex as string, index as number, name as string]);
   hub.events = hub.events.filter((e) => !escorts.some(([id]) => id === e.id));
   for (const [id, tex, index, name] of escorts) {
@@ -1094,13 +1124,20 @@ function marchOffAfterProclamation(project: Project, hub: GameMap): void {
   // 행렬 가운데 사람을 따라 성문 통로까지 비추다가, 행렬이 통로로 사라지면 주인공에게 돌아온다.
   const camera = (fields: Record<string, string>): Command => ({ kind: "m2Command", commandId: "m2-201-camera-control", fields } as unknown as Command);
   const middle = order[Math.floor(order.length / 2) + 1]![0].id; // 가운데보다 한 오 뒤 — 앞줄이 통로에 들어설 때 성문루가 화면에 든다
+  const marchTickVar = "var_fs_march_wait_ticks";
+  if (!project.variables.some((v) => v.id === marchTickVar)) {
+    project.variables.push({ id: marchTickVar, name: "행렬 대기 틱" });
+  }
+  const forceAllMarched: Command[] = Object.values(switches).map((swId) => ({ kind: "setSwitch", switchId: swId, value: true } as Command));
   const follow: Command[] = [
     { kind: "wait", ms: 400 } as Command,
     camera({ mode: "follow", targetEventId: middle, durationMs: "900", wait: "true" }),
-    // 따라가는 사람이 성문 통로로 사라질 때까지(벽시계 대기는 느린 기기에서 행렬보다 먼저 끝났다).
+    { kind: "setVariable", variableId: marchTickVar, op: "=", value: 0 } as unknown as Command,
+    // 따라가는 사람이 성문 통로로 사라질 때까지 기다리되, 최대 64틱(16초) 안전 상한을 두어 헤드리스·경로 지연 소프트락을 원천 차단한다.
     { kind: "loop", body: [
-      // 맨 뒤 발렌까지 성문으로 사라진 뒤에 돌아온다 — 가운데 사람 기준이면 발렌이 홀로 남은 채 엘레나 대사가 시작됐다(VQA r14 major).
       { kind: "fork", condition: { kind: "switch", switchId: switches[order[order.length - 1]![0].id]!, value: true }, then: [{ kind: "breakLoop" }] },
+      { kind: "setVariable", variableId: marchTickVar, op: "+=", value: 1 },
+      { kind: "fork", condition: { kind: "variable", variableId: marchTickVar, op: ">=", value: 64 }, then: [...forceAllMarched, { kind: "breakLoop" }] },
       { kind: "wait", ms: 250 },
     ] } as unknown as Command,
     { kind: "wait", ms: 500 } as Command,
@@ -1112,12 +1149,26 @@ function marchOffAfterProclamation(project: Project, hub: GameMap): void {
   // F2 — 소원 빈 아이(복선). 포고 끝, 행진 직전: 겁먹은 토비가 걸어 나오고, 발렌은 아이에게 소원을 묻는다.
   // 왼손 장갑을 쥐었다 펴는 한 줄은 제2막 「망설임」의 첫 단서다. 토비가 마을에 없으면(마을 대본이 바뀌면) 건너뛴다.
   const tobi = hub.events.find((e) => e.id === `ev_${FS_PREFIX}_kid`);
-  const wishSpot = tobi ? nearFree(project, hub, { x: valen.x, y: valen.y + 2 }, 4, tobi.id) : undefined;
-  // 토비는 포고 처음부터 군중 앞줄(발렌 아래 서너 칸)에 서 있다가, 「먼저 본 자도 마찬가지다」에 겁을 먹고 걸어 나온다.
-  // 전에는 포고가 끝나면 발렌 코앞으로 순간이동해 대뜸 말을 걸었다 — 어색하다(사용자 2026-10-28).
-  const freeCell = (x: number, y: number): boolean => isPassable(project, hub, x, y) && !hub.events.some((e) => e.id !== tobi?.id && e.x === x && e.y === y);
+  const cleanHubCell = (x: number, y: number): boolean =>
+    isPassable(project, hub, x, y)
+    && (hub.upperTiles[y * hub.width + x] ?? -1) < 0
+    && (y <= 0 || (hub.upperTiles[(y - 1) * hub.width + x] ?? -1) < 0)
+    && !hub.events.some((e) => e.id !== tobi?.id && e.x === x && e.y === y);
+  const wishSpot = tobi
+    ? ([
+      { x: valen.x, y: valen.y + 2 },
+      { x: valen.x - 1, y: valen.y + 2 },
+      { x: valen.x, y: valen.y + 3 },
+      { x: valen.x - 1, y: valen.y + 3 },
+    ].find((c) => cleanHubCell(c.x, c.y)) ?? nearFree(project, hub, { x: valen.x, y: valen.y + 2 }, 4, tobi.id))
+    : undefined;
+  const freeCell = (x: number, y: number): boolean => cleanHubCell(x, y);
   const tobiSteps = !wishSpot ? 0 : [2, 1].find((d) => Array.from({ length: d }, (_, k) => freeCell(wishSpot.x, wishSpot.y + k + 1)).every(Boolean)) ?? 0;
   const tobiStart = wishSpot ? { x: wishSpot.x, y: wishSpot.y + tobiSteps } : undefined;
+  if (tobi && tobiStart) {
+    tobi.x = tobiStart.x;
+    tobi.y = tobiStart.y;
+  }
   const tobiPlace: Command[] = tobi && tobiStart ? [
     { kind: "m2Command", commandId: "m2-040-set-event-location", fields: { target: tobi.id, mapId: hub.id, x: tobiStart.x, y: tobiStart.y } } as unknown as Command,
     // 돌아다니는 아이라 포고 동안 제자리를 지키게 한다 — 위(발렌)를 보는 되풀이 경로가 자율 걸음을 덮는다. 걸어 나올 때 다음 경로가 이걸 바꾼다.
@@ -2568,12 +2619,13 @@ function buildChronoBellFlagshipDemo(): FlagshipDemoBuildResult {
   polishFallenCrashClearing(project, ids.forest);
   // 떨어진 별 — 관 그림 둘레 어디서든, 브람 전·퀘스트 전에도 조사된다(fallen/act1MapPolish.ts, 1.26 사용자 신고).
   makeFallenPodExaminable(project, ids.forest);
-  // 파티원 5명의 메뉴·전투 얼굴(actor.faceResourceId)을 대화창 흉상 세트와 1:1로 맞춘다.
+  applyFallenAdversarialPrePortraits(project);
+  // 파티원 5명 모두 메뉴·상태창·전투·대화창에서 동일한 고해상도 흉상(-bust-base)을 쓰도록 통일한다.
   const syncedActorFaces: Readonly<Record<string, string>> = {
-    [DEFAULT_ACTOR_ID]: "shared-brown-headband-expressions-00",
-    actor_fs_elena: "shared-blue-hat-woman-expressions-00",
-    actor_fs_iris: "shared-actor2-blue-hat-woman-expressions-00",
-    actor_fs2_sarah: "shared-helmet-blonde-expressions-00",
+    [DEFAULT_ACTOR_ID]: "shared-brown-headband-expressions-bust-base",
+    actor_fs_elena: "shared-blue-hat-woman-expressions-bust-base",
+    actor_fs_iris: "shared-actor2-blue-hat-woman-expressions-bust-base",
+    actor_fs2_sarah: "shared-helmet-blonde-expressions-bust-base",
     actor_fs2_valen_guest: "shared-fs-inquisitor-valen-expressions-bust-base",
   };
   for (const actor of project.database.actors) {
@@ -2585,62 +2637,66 @@ function buildChronoBellFlagshipDemo(): FlagshipDemoBuildResult {
     엘레나: actorFace("actor_fs_elena"),
     이리스: actorFace("actor_fs_iris"),
     새라: actorFace("actor_fs2_sarah"),
-    "천문대장 하넬": "easyrpg-faceset-people2-04",
+    "천문대장 하넬": "shared-people2-white-elder-expressions-bust-base",
     // 발렌 — 칩(푸른 장발·금테·검은 갑옷·남색 망토)에 맞춰 같은 화풍으로 새로 그린 흉상(cast-portrait 하네스, 2026-10-25).
     "심문관 발렌": "shared-fs-inquisitor-valen-expressions-bust-base",
     발렌: "shared-fs-inquisitor-valen-expressions-bust-base",
     // 두건 쓴 광신도 — 복면 흉상.
     "교단 광신도": "shared-actor2-masked-expressions-bust-base",
     "광신도 설교자": "shared-actor2-masked-expressions-bust-base",
-    "심문회 기사": "easyrpg-faceset-actor1-02",
-    // 리노 — 일반 투구 기사와 구분되는 젊은 심문회 기사 고유 흉상.
+    "심문회 기사": "shared-helmet-guard-expressions-bust-base",
+    // 리노 — 일반 투구 기사와 구분되는 젊은 심문회 기사 1:1 흉상(Actor3 #6 ↔ Actor2 #6).
     리노: "shared-actor2-brown-youth-expressions-bust-base",
-    "숲지기 브람": "easyrpg-faceset-actor1-10",
-    // 여관 주인 마르타(people1 #5)와 공방 장인 니나를 분리해 마르타 42줄 무얼굴 충돌을 없앤다.
-    "여관 주인 마르타": "easyrpg-faceset-people1-05",
-    마르타: "easyrpg-faceset-people1-05",
-    "공방 장인 니나": "shared-people1-mint-woman-expressions-bust-base",
-    니나: "shared-people1-mint-woman-expressions-bust-base",
-    "광장의 할머니": "shared-people1-red-woman-expressions-bust-base",
-    "꼬마 토비": "easyrpg-faceset-people1-00",
-    "빵집 아주머니": "easyrpg-faceset-people1-03",
-    "빵집 아저씨 토마": "easyrpg-faceset-people1-04",
-    토마: "easyrpg-faceset-people1-04",
-    "늙은 별지기 오스본": "easyrpg-faceset-people1-06",
-    오스본: "easyrpg-faceset-people1-06",
-    "나루지기 하르마": "easyrpg-faceset-people1-07",
-    하르마: "easyrpg-faceset-people1-07",
-    // 서리나루 여관 주인 오사 — 아스텔 미레와 중복되던 얼굴을 고유 흉상으로 분리.
-    "여관 주인 오사": "shared-people2-blue-woman-expressions-bust-base",
-    오사: "shared-people2-blue-woman-expressions-bust-base",
-    "떠돌이 행상 베른": "easyrpg-faceset-people1-02",
-    베른: "easyrpg-faceset-people1-02",
-    "하르마네 손주 나래": "easyrpg-faceset-people1-01",
-    나래: "easyrpg-faceset-people1-01",
-    // 경비·문지기·서리나루·여관 조연 — 칩 대응 흉상이 비어 무얼굴이던 화자들에게 미사용 공용 흉상 배정.
+    "숲지기 브람": "shared-green-scholar-expressions-bust-base",
+    "대장장이 로한": "shared-bearded-bandana-expressions-bust-base",
+    "약재상 오든": "shared-people1-bald-man-expressions-bust-base",
+    리사: "shared-people2-blonde-curls-expressions-bust-base",
+    "등 만드는 소이": "shared-people2-blue-ribbon-expressions-bust-base",
+    "여관 주인 마르타": "shared-people1-village-woman-expressions-bust-base",
+    마르타: "shared-people1-village-woman-expressions-bust-base",
+    "공방 장인 니나": "shared-fp-honey-candle-chandler-expressions-bust-base",
+    니나: "shared-fp-honey-candle-chandler-expressions-bust-base",
+    "광장의 할머니": "shared-fp-hearth-knitting-grandma-expressions-bust-base",
+    "꼬마 토비": "shared-people1-boy-expressions-bust-base",
+    "빵집 아주머니 미레": "shared-people1-blonde-woman-expressions-bust-base",
+    "빵집 아주머니": "shared-people1-blonde-woman-expressions-bust-base",
+    "빵집 아저씨 토마": "shared-people1-mustache-expressions-bust-base",
+    토마: "shared-people1-mustache-expressions-bust-base",
+    "늙은 별지기 오스본": "shared-people1-old-man-expressions-bust-base",
+    오스본: "shared-people1-old-man-expressions-bust-base",
+    "나루지기 하르마": "shared-people1-old-woman-expressions-bust-base",
+    하르마: "shared-people1-old-woman-expressions-bust-base",
+    "여관 주인 오사": "shared-fp-inn-warm-hostess-matron-expressions-bust-base",
+    오사: "shared-fp-inn-warm-hostess-matron-expressions-bust-base",
+    "떠돌이 행상 베른": "shared-fp-cobbler-leather-shoemaker-expressions-bust-base",
+    베른: "shared-fp-cobbler-leather-shoemaker-expressions-bust-base",
+    "하르마네 손주 나래": "shared-people1-girl-expressions-bust-base",
+    나래: "shared-people1-girl-expressions-bust-base",
     "동문 문지기": "shared-people2-blue-guard-expressions-bust-base",
     "북문 문지기": "shared-people2-blue-guard-expressions-bust-base",
-    순찰병: "shared-actor2-blue-man-expressions-bust-base",
-    "탑 문 기사": "shared-actor2-white-band-expressions-bust-base",
-    "징발대 병사": "shared-actor2-blonde-man-expressions-bust-base",
-    "어부 도윤": "shared-people2-mustache-expressions-bust-base",
-    "떠돌이 악사": "shared-green-bandana-expressions-bust-base",
-    길손: "shared-people2-auburn-man-expressions-bust-base",
-    "우물가 아낙": "shared-actor2-brown-woman-expressions-bust-base",
-    "그물 깁는 어부": "shared-people1-black-man-expressions-bust-base",
-    "얼음낚시 노인": "shared-blue-traveler-expressions-bust-base",
-    "장작 패는 청년": "shared-people1-black-wave-expressions-bust-base",
-    "눈사람 만드는 아이": "shared-green-cap-blonde-expressions-bust-base",
-    "광장의 아낙": "shared-actor2-mauve-woman-expressions-bust-base",
-    "광장의 상인": "shared-people1-blonde-wave-expressions-bust-base",
-    "광장의 노인": "shared-actor2-long-blue-expressions-bust-base",
-    "광장의 처녀": "shared-actor2-teal-woman-expressions-bust-base",
-    "광장의 청년": "shared-purple-mage-expressions-bust-base",
-    "농부네 꼬마": "shared-pink-hat-expressions-bust-base",
-    "술래 아이": "shared-orange-woman-expressions-bust-base",
-    "도망치는 아이": "shared-actor2-blonde-expressions-bust-base",
+    순찰병: "shared-fp-lantern-night-watchman-expressions-bust-base",
+    "탑 문 기사": "shared-fp-silver-shield-hospitaller-expressions-bust-base",
+    "징발대 병사": "shared-fp-town-halberd-sentry-expressions-bust-base",
+    "어부 도윤": "shared-fp-young-harbor-fisherman-expressions-bust-base",
+    "떠돌이 악사": "shared-fp-emerald-lute-bard-expressions-bust-base",
+    길손: "shared-fp-dungeon-torch-guide-expressions-bust-base",
+    "우물가 아낙": "shared-fp-town-well-washerwoman-expressions-bust-base",
+    "그물 깁는 어부": "shared-fp-harbor-old-fisherman-expressions-bust-base",
+    "얼음낚시 노인": "shared-fp-village-mayor-elder-expressions-bust-base",
+    "장작 패는 청년": "shared-fp-glacier-sled-youth-expressions-bust-base",
+    "눈사람 만드는 아이": "shared-fp-reindeer-herder-girl-expressions-bust-base",
+    "광장의 아낙": "shared-fp-wharf-rope-netmaker-expressions-bust-base",
+    "광장의 상인": "shared-fp-general-store-shopkeeper-expressions-bust-base",
+    "광장의 노인": "shared-fp-herb-garden-grandpa-expressions-bust-base",
+    "광장의 처녀": "shared-fp-orchard-shepherdess-expressions-bust-base",
+    "광장의 청년": "shared-people1-blue-man-expressions-bust-base",
+    "농부네 꼬마": "shared-fp-street-apple-urchin-boy-expressions-bust-base",
+    "술래 아이": "shared-fp-flower-basket-florist-girl-expressions-bust-base",
+    "도망치는 소년": "shared-fp-town-courier-postboy-expressions-bust-base",
+    "도망치는 소녀": "shared-fp-starlight-alchemist-kid-expressions-bust-base",
     // 지하 심문회 — 칩 짝 얼굴이 엉뚱한 사람이라 흉상을 직접 준다(fallen/vaultCombat.ts).
     ...FS_INQ_BUSTS,
+    "사슬 참회자": "shared-fp-wandering-zen-pilgrim-expressions-bust-base",
   };
   for (const [alias, of] of Object.entries(FS_QUEST_FACE_ALIASES)) if (speakerFaces[of]) speakerFaces[alias] = speakerFaces[of]!;
   // 말하는 사람마다 흉상 — 칩의 짝 얼굴 → 공용 표정 세트 흉상(fallenSpeakerBusts). 대사 표정이 같은 세트 안에서 바꾼다.
@@ -2688,6 +2744,8 @@ function buildChronoBellFlagshipDemo(): FlagshipDemoBuildResult {
   applyFallenDisplayNames(project);
   // 전투곡 — 일반은 프로젝트·지역 맵 곡, 보스·우두머리만 보스곡(fallen/battleMusic.ts). 전투가 다 놓인 뒤.
   applyFallenBattleMusic(project);
+  // 적대적 플레이·정적 검수 마감 — 조명·이동 짝·천장·컷신 동선·수납 이름·줄바꿈 정합화(fallen/adversarialPolish.ts).
+  applyFallenAdversarialPolish(project, execTool);
   // 조사 칸이 걸어 가서 살필 수 있는 자리인가 — 사람·가구가 다 놓인 뒤(fallen/worldPass/examine.ts).
   assertExaminesReachable(project);
   const serialized = serialize(project);

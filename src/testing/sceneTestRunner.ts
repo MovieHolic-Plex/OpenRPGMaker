@@ -6,6 +6,7 @@ import { DIR_DELTA as STAGE_DIR_DELTA, planApproach } from "@/project/staging/ap
 import { PLAYER_MOVE_TARGET } from "@/project/moveRouteTarget";
 import { headlessBattleSnapshot, createBattleRuntime, BattleEventInputRequiredError, type BattleResult } from "@/battle/runtime";
 import { predictSkillDamageFor } from "@/battle/battlePredict";
+import { chooseAutoBattleCommand } from "@/battle/battleAuto";
 import { SENSIBLE_POTION_HP_RATIO } from "@/battle/simulate";
 import { DEFAULT_SKILL_ID } from "@/project/defaults/constants";
 import type { ActorCommand } from "@/battle/types";
@@ -1668,6 +1669,13 @@ function pump(state: RunnerState, interp: Interpreter, first: StepResult): PumpS
       case "spriteLook":
         step = interp.resume(undefined);
         break;
+      case "liftRide":
+        if (step.mode === "move" && step.riders !== "none") {
+          const delta = (step.direction === "down" ? 1 : -1) * (step.distance ?? 0);
+          state.session.y = Math.max(0, state.session.y + delta);
+        }
+        step = interp.resume(undefined);
+        break;
       case "moveEvent":
         // 컷신이 인물을 옮기면 실제 플레이어처럼 그 자리에 둔다 — 저작 칸으로 걸어가 «말 걸 사람 없음»을 모른 채 통과하지 않게(J92).
         if (!step.repeat) applyMoveEventForRunner(state, step.eventId, step.moves);
@@ -1718,6 +1726,35 @@ function pump(state: RunnerState, interp: Interpreter, first: StepResult): PumpS
         step = interp.resume(undefined);
         break;
       case "returnToTitle":
+        if (step.continueTo && state.project.maps[step.continueTo.mapId]) {
+          const next = step.continueTo;
+          if (state.rewardProof && next.direction) state.facing = next.direction;
+          state.lastTransfer = state.executingEventId ? { fromMapId: state.session.currentMapId, eventId: state.executingEventId, toMapId: next.mapId } : undefined;
+          const left = leaveAllLocationsOnMap(state.session, state.session.currentMapId);
+          const leaveFailure = runLocationTransitionTriggersForRunner(state, left);
+          if (leaveFailure) return { stop: "failed", reason: leaveFailure };
+          recordDungeonEntrance(state.session, state.project.maps[state.session.currentMapId], state.project.maps[next.mapId], { x: state.session.x, y: state.session.y });
+          state.session.currentMapId = next.mapId;
+          state.session.x = next.x;
+          state.session.y = next.y;
+          resetRuntimeMapForRunner(state, next.mapId);
+          const targetMap = currentMap(state);
+          if (targetMap) applyMapDefaultLighting(state.session, targetMap);
+          if (targetMap) applyMapBgmToSession(state.session.audio, resolveMapBgm(state.project, next.mapId));
+          if (resolveCompanionRules(state.project.system.companions).clearOnTransfer) {
+            removeFollowerFromSession(state.session, { all: true });
+          }
+          resetFollowerTrailNearPlayer(state.session, state.project.maps[next.mapId], state.project.system.companions, { project: state.project });
+          applyNpcSchedulesForRunner(state);
+          refreshChasers(state);
+          syncFollowCamera(state);
+          clearMapAutoKeys(state);
+          beginLocationOccupancyOnMap(state.session, state.session.currentMapId);
+          const locFailure = fireLocationTransitionsForRunner(state);
+          if (locFailure) return { stop: "failed", reason: locFailure };
+          const autoReason = runAutoTriggers(state);
+          if (autoReason) return { stop: "failed", reason: autoReason };
+        }
         step = interp.resume(undefined);
         break;
     }
@@ -3152,10 +3189,11 @@ function actHeadless(project: Project, runtime: ReturnType<typeof createBattleRu
     ? (active.skillIds ?? []).map((skillId) => skills.get(skillId)).find((skill) => !!skill && skill.scope === "self" && skill.effect.kind === "healing")
     : undefined;
   const healWithMove: ActorCommand[] = healMove ? [{ kind: "skill", skillId: healMove.id, targetEnemyId }] : [];
+  const smart = project.system.battleModel !== "gen1" && !tactics ? chooseAutoBattleCommand(project, snapshot, () => 0) : undefined;
   const attempts: ActorCommand[] = project.system.battleModel === "gen1"
     ? [...run, ...healSelf, ...healWithMove, ...throwBall, ...damaging.map((skill) => ({ kind: "skill" as const, skillId: skill.id, targetEnemyId })), { kind: "attack", targetEnemyId }]
-    // 배우 파티도 가진 기술 가운데 가장 센 것을 쓴다(MP 가 모자라 안 받으면 다음 수) — 사람은 «공격» 만 누르지 않는다(2026-11-13).
-    : [...healSelf, ...damaging.filter((skill) => skill.id !== DEFAULT_SKILL_ID).map((skill) => ({ kind: "skill" as const, skillId: skill.id, targetEnemyId })), { kind: "attack", targetEnemyId }];
+    // 배우 파티도 자동 전투 AI(회복·상태이상·연계기·유효 기술)와 공격 기술을 쓴다 — 사람은 «공격» 만 누르지 않는다(2026-11-13).
+    : [...healSelf, ...(smart ? [smart] : []), ...damaging.filter((skill) => skill.id !== DEFAULT_SKILL_ID).map((skill) => ({ kind: "skill" as const, skillId: skill.id, targetEnemyId })), { kind: "attack", targetEnemyId }];
   for (const command of attempts) {
     runtime.performActorCommand(command);
     const after = read();

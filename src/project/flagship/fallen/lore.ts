@@ -598,6 +598,7 @@ const PROFILES: readonly { readonly id: string; readonly displayName: string; re
   { id: "fs_sarah", displayName: "새라", note: "로한의 딸. 심문회 견습 창기사.", nameColor: "#ff9c8a" },
   { id: "fs_hanel", displayName: "천문대장 하넬", note: "별빛 천문대장. 카엘의 스승.", nameColor: "#e8d28c" },
   { id: "fs_valen", displayName: "심문관 발렌", note: "심문회의 심문관. 새벽샘에서 걸어 나온 아이.", nameColor: "#b4a6ff" },
+  { id: "fs_valen_short", displayName: "발렌", note: "심문회의 심문관. 새벽샘에서 걸어 나온 아이.", nameColor: "#b4a6ff" },
   { id: "fs_bram", displayName: "숲지기 브람", note: "속삭이는 숲의 숲지기." },
   { id: "fs_rohan", displayName: "대장장이 로한", note: "창은 팔지 않는 대장장이. 새라의 아버지." },
   { id: "fs_toma", displayName: "빵집 아저씨 토마", note: "뒤채에서 빵을 굽는다." },
