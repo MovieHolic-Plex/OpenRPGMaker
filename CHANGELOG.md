@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.651.2 — 2026-12-15
+
+### 주요 변경
+
+- **ai** — send bundled tilesets as diffs over Pi heavyWire and raise body cap (#6001) (`19c14fc`)
+
+### 수정
+
+- **ai** — send bundled tilesets as diffs over Pi heavyWire and raise body cap (#6001) (`19c14fc`)
+
 ## 0.651.1 — 2026-12-15
 
 ### 주요 변경
