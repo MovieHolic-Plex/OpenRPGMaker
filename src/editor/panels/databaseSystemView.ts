@@ -536,6 +536,26 @@ function systemSectionNodes(
             else delete draft.system.monsterBattleParty;
           });
         }),
+        checkboxField(
+          "맵 전환 시 자동 지역명 표지판",
+          "db-field-system-auto-location-banner",
+          project.system.autoLocationBanner ?? (project.system.monsterCollection === true),
+          (checked) => {
+            updateSystem((draft) => {
+              draft.system.autoLocationBanner = checked;
+            });
+          },
+        ),
+        checkboxField(
+          "풀숲 걸음 잎사귀 흔들림",
+          "db-field-system-tall-grass-rustle",
+          project.system.tallGrassRustle ?? (project.system.monsterCollection === true),
+          (checked) => {
+            updateSystem((draft) => {
+              draft.system.tallGrassRustle = checked;
+            });
+          },
+        ),
         ...obedienceCapFields(project, rerender),
         checkboxField("클릭(탭)으로 걷기", "db-field-system-pointer-movement", project.system.pointerMovement === true, (checked) => {
           updateSystem((draft) => {

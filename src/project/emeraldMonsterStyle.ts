@@ -25,6 +25,8 @@ export function configureEmeraldMonsterStyle(project: Project): void {
   project.system.playResolution = { width: 480, height: 320 };
   project.system.cameraZoom = 2;
   project.system.dialogueStyle = 'handheld';
+  project.system.autoLocationBanner ??= true;
+  project.system.tallGrassRustle ??= true;
   project.system.fieldHud = {
     ...project.system.fieldHud, theme: 'collector', font: 'pixel', menuStyle: 'project',
     vitals: false, clock: false, tools: false, objective: false, hideEmpty: true,

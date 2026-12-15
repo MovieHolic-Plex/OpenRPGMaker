@@ -89,6 +89,8 @@ export function applyGenrePreset(project: Project, id: GenrePresetId): void {
       system.monsterBattleParty = true;
       system.battleParty = "monsters";
       system.battleFlow = "strict";
+      system.autoLocationBanner = true;
+      system.tallGrassRustle = true;
       // 화면과 규칙을 따로 쓰지 않고 전투 방식 하나로 맞춘다(battleMethod.ts).
       applyBattleMethod(project, "monster");
       system.monsterCare = { stepsPerTick: 50, walkFriendship: 1, walkExp: 1, dailyCareCap: 30 };

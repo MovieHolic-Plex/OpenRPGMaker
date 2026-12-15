@@ -31,7 +31,8 @@ import { mountBattleCommandCss } from "@/project/battleCommandCss";
 import { withJosa } from "@/util/josa";
 import { teamSwapCommandNodes } from "@/player/battleTeamSwapDom";
 import { elementDisplayName, skillHelp, skillHelpOneLiner, skillHelpTagLine } from "@/battle/skillHelp";
-import { resolveBattleStaging } from "@/project/battleStaging";
+import { battlerTypes, typeChartMultiplierForTypes } from "@/battle/typeChart";
+import { effectivenessFeedbackHidden, resolveBattleStaging } from "@/project/battleStaging";
 
 export type BattleCommandSubmenu =
   | { readonly kind: "skill"; readonly command: RuntimeBattleCommand }
@@ -275,7 +276,8 @@ function attachScrollCue(menu: HTMLElement): void {
 export function enemyListPanel(snapshot: BattleSnapshot): HTMLElement {
   const panel = document.createElement("div");
   panel.className = "battle-enemy-list-panel";
-  panel.append(enemyNameList(snapshot.enemies));
+  panel.append(enemyNameList(snapshot.enemies, snapshot));
+  syncEnemyPartyBalls(panel, snapshot);
   return panel;
 }
 
@@ -598,13 +600,63 @@ function commandTestId(command: RuntimeBattleCommand): string {
   }
 }
 
-function enemyNameList(enemies: readonly BattleBattlerSnapshot[]): HTMLElement {
+function enemyNameList(enemies: readonly BattleBattlerSnapshot[], snapshot?: BattleSnapshot): HTMLElement {
   const list = document.createElement("div");
   list.className = "battle-enemy-list";
   for (const enemy of enemies) {
-    list.append(enemyListRow(enemy, enemies));
+    list.append(enemyListRow(enemy, enemies, snapshot));
   }
   return list;
+}
+
+function isSpeciesCaughtInSnapshot(snapshot: BattleSnapshot | undefined, speciesId: string | undefined): boolean {
+  if (!snapshot || !speciesId) return false;
+  if (snapshot.eventState.switches[`mx_caught_${speciesId}`] === true) return true;
+  const instances = snapshot.eventState.monsterCollection?.instances;
+  if (!instances) return false;
+  return Object.values(instances).some((inst) => inst.speciesId === speciesId);
+}
+
+function syncEnemyPartyBalls(panel: HTMLElement, snapshot: BattleSnapshot | undefined): void {
+  const project = store.getCurrent();
+  const troop = snapshot?.troopId ? project.database.troops.find((record) => record.id === snapshot.troopId) : undefined;
+  const existing = panel.querySelector<HTMLElement>(":scope > .battle-enemy-balls");
+  if (!snapshot || project.system.battleUiStyle !== "pokemon" || !troop?.trainerBattle) {
+    existing?.remove();
+    return;
+  }
+  const totalSlots = Math.min(6, Math.max(snapshot.enemies.length, troop.members?.length ?? troop.enemyIds.length));
+  if (totalSlots <= 0) {
+    existing?.remove();
+    return;
+  }
+  const strip = existing ?? document.createElement("div");
+  if (!existing) {
+    strip.className = "battle-party-balls battle-enemy-balls";
+    strip.dataset.testid = "battle-enemy-balls";
+    strip.setAttribute("aria-label", "상대 트레이너 파티");
+    panel.append(strip);
+  }
+  const defeatedCount = snapshot.enemies.filter((e) => e.defeated).length;
+  const activeStatused = snapshot.enemies.filter((e) => !e.defeated && e.stateIds.length > 0).length;
+  const aliveCount = Math.max(0, totalSlots - defeatedCount);
+  const states: string[] = [];
+  for (let i = 0; i < totalSlots; i++) {
+    if (i < aliveCount - activeStatused) states.push("alive");
+    else if (i < aliveCount) states.push("status");
+    else states.push("fainted");
+  }
+  const sig = states.join(",");
+  if (strip.dataset.ballSig === sig) return;
+  strip.dataset.ballSig = sig;
+  strip.replaceChildren(
+    ...states.map((state) => {
+      const orb = document.createElement("span");
+      orb.className = "battle-party-ball";
+      orb.dataset.ballState = state;
+      return orb;
+    }),
+  );
 }
 
 export function syncEnemyListPanel(
@@ -612,6 +664,7 @@ export function syncEnemyListPanel(
   enemies: readonly BattleBattlerSnapshot[],
   ledger?: BattlePresentationLedger,
   retainDepartedEnemies = false,
+  snapshot?: BattleSnapshot,
 ): void {
   const list = panel.querySelector<HTMLElement>(".battle-enemy-list");
   if (!list) return;
@@ -624,11 +677,11 @@ export function syncEnemyListPanel(
   for (const enemy of enemies) {
     let row = list.querySelector<HTMLElement>(`.battle-enemy-list-row[data-enemy-id="${enemy.id}"]`);
     if (!row) {
-      list.append(enemyListRow(enemy, enemies));
+      list.append(enemyListRow(enemy, enemies, snapshot));
       row = list.querySelector<HTMLElement>(`.battle-enemy-list-row[data-enemy-id="${enemy.id}"]`);
     }
     if (!row) continue;
-    syncEnemyListName(row, enemy, enemies);
+    syncEnemyListName(row, enemy, enemies, snapshot);
     const vitals = ledger?.vitalsFor(enemy.id);
     const shownHp = vitals ? vitals.hp : enemy.hp;
     const shownDefeated = vitals ? vitals.defeated : enemy.defeated;
@@ -646,11 +699,13 @@ export function syncEnemyListPanel(
     // 에메랄드 상대 HP 상자에도 상태 배지를 단다(스프라이트 쪽 배지는 CSS 가 숨긴다).
     if (isEmeraldMonsterStyle(store.getCurrent())) syncStatusIcons(row, { ...enemy, defeated: false, stateIds: shownDefeated ? [] : enemy.stateIds, statStages: shownDefeated ? undefined : enemy.statStages });
   }
+  syncEnemyPartyBalls(panel, snapshot);
 }
 
 function enemyListRow(
   enemy: BattleBattlerSnapshot,
   enemies: readonly BattleBattlerSnapshot[],
+  snapshot?: BattleSnapshot,
 ): HTMLElement {
   const row = document.createElement("div");
   row.className = "battle-enemy-list-row";
@@ -658,7 +713,7 @@ function enemyListRow(
   const name = document.createElement("span");
   name.className = "battle-enemy-list-name";
   row.append(name);
-  syncEnemyListName(row, enemy, enemies);
+  syncEnemyListName(row, enemy, enemies, snapshot);
   const hp = document.createElement("span");
   hp.className = "battle-enemy-list-hp";
   hp.dataset.testid = `battle-enemy-list-hp-${enemy.id}`;
@@ -680,17 +735,30 @@ function syncEnemyListName(
   row: HTMLElement,
   enemy: BattleBattlerSnapshot,
   enemies: readonly BattleBattlerSnapshot[],
+  snapshot?: BattleSnapshot,
 ): void {
   const name = row.querySelector<HTMLElement>(".battle-enemy-list-name");
   if (!name) return;
-  name.replaceChildren(battleNameText(disambiguatedBattlerName(enemy, enemies)));
-  if (!enemy.level) return;
-  const level = document.createElement("span");
-  level.className = "battle-enemy-list-level";
-  // 에메랄드 HP 상자는 「Lv9」 — 아군 상자(「레벨 14」)와 띄어쓰기까지 달라 두 상자가 다른 게임처럼 보였다.
-  level.textContent = isEmeraldMonsterStyle(store.getCurrent()) ? `Lv${enemy.level}`
-    : store.getCurrent().system.battleUiStyle === "pokemon" ? `레벨${enemy.level}` : `Lv.${enemy.level}`;
-  name.append(level);
+  const project = store.getCurrent();
+  const troop = snapshot?.troopId ? project.database.troops.find((record) => record.id === snapshot.troopId) : undefined;
+  const children: Node[] = [];
+  if (project.system.monsterCollection === true && !troop?.trainerBattle && isSpeciesCaughtInSnapshot(snapshot, enemy.speciesId)) {
+    const caught = document.createElement("span");
+    caught.className = "battle-caught-orb";
+    caught.dataset.testid = "battle-caught-orb";
+    caught.title = "이미 포획한 종";
+    children.push(caught);
+  }
+  children.push(battleNameText(disambiguatedBattlerName(enemy, enemies)));
+  if (enemy.level) {
+    const level = document.createElement("span");
+    level.className = "battle-enemy-list-level";
+    // 에메랄드 HP 상자는 「Lv9」 — 아군 상자(「레벨 14」)와 띄어쓰기까지 달라 두 상자가 다른 게임처럼 보였다.
+    level.textContent = isEmeraldMonsterStyle(project) ? `Lv${enemy.level}`
+      : project.system.battleUiStyle === "pokemon" ? `레벨${enemy.level}` : `Lv.${enemy.level}`;
+    children.push(level);
+  }
+  name.replaceChildren(...children);
 }
 
 // 동명 구분은 필드 이름표도 써야 해서 battleFieldDom(하위 계층)으로 내렸다.
@@ -921,10 +989,11 @@ function skillSubmenu(snapshot: BattleSnapshot, options: BattleCommandPanelOptio
 function moveInfoBox(
   slot: string,
   project: ReturnType<typeof store.getCurrent>,
-  elementId: string | undefined,
+  skill: SkillRecord | undefined,
   pp: number | undefined,
   maxPp: number | undefined,
   reason: string | undefined,
+  foe: BattleBattlerSnapshot | undefined,
 ): HTMLElement {
   const box = document.createElement("div");
   box.className = "battle-move-info";
@@ -935,6 +1004,7 @@ function moveInfoBox(
   ppNode.dataset.ppState = pp === undefined || maxPp === undefined ? "none" : pp === 0 ? "empty" : pp * 4 <= maxPp ? "low" : "ok";
   ppNode.textContent = pp === undefined || maxPp === undefined ? "PP --" : `PP ${pp}/${maxPp}`;
   box.append(ppNode);
+  const elementId = skill?.elementId;
   if (elementId) {
     const label = (project.database.elements ?? []).find((record) => record.id === elementId)?.name ?? elementId;
     const type = document.createElement("span");
@@ -942,6 +1012,28 @@ function moveInfoBox(
     type.dataset.skillType = elementId;
     type.textContent = label;
     box.append(type);
+  }
+  if (!reason && skill) {
+    const eff = document.createElement("span");
+    eff.className = "battle-move-eff";
+    const showEff = !effectivenessFeedbackHidden(project.system.battleStaging)
+      && resolveBattleStaging(project.system.battleStaging).revealWeakness !== "never";
+    if (skill.effect?.kind !== "damage") {
+      eff.dataset.eff = "status";
+      eff.textContent = "변화";
+      box.append(eff);
+    } else if (showEff && foe && elementId) {
+      const mult = typeChartMultiplierForTypes(project, elementId, [], battlerTypes(project, foe));
+      if (mult === 0) { eff.dataset.eff = "immune"; eff.textContent = "효과 없음"; }
+      else if (mult >= 2) { eff.dataset.eff = "super"; eff.textContent = "효과 굉장 ▲"; }
+      else if (mult < 1) { eff.dataset.eff = "resist"; eff.textContent = "효과 별로 ▼"; }
+      else if (skill.power > 0) { eff.dataset.eff = "power"; eff.textContent = `위력 ${skill.power}`; }
+      if (eff.textContent) box.append(eff);
+    } else if (skill.power > 0) {
+      eff.dataset.eff = "power";
+      eff.textContent = `위력 ${skill.power}`;
+      box.append(eff);
+    }
   }
   if (reason) {
     const why = document.createElement("span");
@@ -993,7 +1085,7 @@ function pokemonFightSubmenu(snapshot: BattleSnapshot, options: BattleCommandPan
     button.dataset.moveSlot = slot;
     nodes.push(button);
     // PP 0 은 우측 상자의 붉은 「PP 0/N」 이 이미 말한다 — 같은 뜻의 긴 문장을 또 쓰면 「뒤로」 와 겹쳤다(2026-10-21 PP-empty overlap). 버튼의 reason(title/aria)은 그대로.
-    infoNodes.push(moveInfoBox(slot, project, skill?.elementId, pp, skill?.maxPp, ppFailure ? undefined : reason));
+    infoNodes.push(moveInfoBox(slot, project, skill, pp, skill?.maxPp, ppFailure ? undefined : reason, foe));
   }
   // 3세대 화면의 우측 정보 상자: 커서가 선 기술의 PP·타입. 커서 연동은 CSS(형제 선택자)가 한다.
   nodes.push(...infoNodes);

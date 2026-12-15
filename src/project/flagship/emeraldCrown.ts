@@ -86,6 +86,7 @@ export const AH_MAP = {
 const SW = {
   introDone: "ah_sw_intro",
   momGift: "ah_sw_mom_gift",
+  pokedex: "mx_pokedex_received",
   starter: "mx_starter",
   starterGrass: "mx_starter_mx_species_spriglet",
   starterFire: "mx_starter_mx_species_coalbit",
@@ -99,6 +100,7 @@ const SW = {
   silvanaRivalMet: "ah_sw_silvana_rival_met",
   woodsTrainerWon: "ah_sw_woods_trainer_won",
   woodsChest: "ah_sw_woods_chest",
+  gymGuideGift: "ah_sw_gym_guide_gift",
   gymStage1: "ah_sw_gym_stage1",
   gymStage2: "ah_sw_gym_stage2",
   gymTrainer1Won: "ah_sw_gym_t1_won",
@@ -599,7 +601,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
   project.meta.author = "OPRN Flagship Studio";
   hero.name = "하늘";
   hero.characterResourceId = ASTRA_CAST_CHIP_SHEET;
-  hero.characterIndex = 2;
+  hero.characterIndex = 0;
 
   // 종 이름·도감 설명 정리
   for (const sp of project.database.monsterSpecies ?? []) {
@@ -634,6 +636,11 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
   project.system.menuUiStyle = "pixel";
   project.system.dialogueStyle = "handheld";
   project.system.dialogueSpeed = 2;
+  project.system.autoLocationBanner = true;
+  project.system.tallGrassRustle = true;
+  project.system.monsterStatRules = { natures: true, evs: true };
+  project.system.shinyRate = 512;
+  project.system.monsterBoxNames = ["별빛 상자", "해풍 상자", "숲속 상자", "동굴 상자", "전설 상자"];
   project.system.fieldHud = {
     theme: "collector",
     font: "pixel",
@@ -668,6 +675,20 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
   const seaCave = mapFromTemplate(project, AH_MAP.seaCave, "별모래 해식동굴", "dungeon/sea_cave", AUDIO.cave);
   const shrine = mapFromTemplate(project, AH_MAP.shrine, "별모래 신전 · 여명의 성소", "dungeon/ruins", AUDIO.league);
 
+  // GBA 에메랄드 배틀 아레나 지형(emeraldBattleTerrain) — 맵별 발판·배경 통일
+  port.battleBackground = "emerald:sand";
+  lab.battleBackground = "emerald:indoor";
+  portCenter.battleBackground = "emerald:indoor";
+  portMart.battleBackground = "emerald:indoor";
+  route1.battleBackground = "emerald:grass";
+  silvana.battleBackground = "emerald:grass";
+  silvanaCenter.battleBackground = "emerald:indoor";
+  silvanaMart.battleBackground = "emerald:indoor";
+  woods.battleBackground = "emerald:grass";
+  gym.battleBackground = "emerald:indoor";
+  seaCave.battleBackground = "emerald:cave";
+  shrine.battleBackground = "emerald:sand";
+
   // 다우닝 항구 북동쪽 빈 가장자리(22..25, 0)를 나무 타일로 막아 북쪽 출구가 도로(10..11, 0) 한 곳뿐이게 정리
   const portTreeL = port.lowerTiles[0]!;
   const portTreeU = port.upperTiles[0]!;
@@ -676,18 +697,42 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     port.upperTiles[x] = portTreeU;
   }
 
-  // ── 트룹 정의 (전용 배틀 트레이너 10종 전원 활용) ──────────────────────
-  const trLabRival = ensureTrainerTroop(
+  // ── 트룹 정의 (전용 배틀 트레이너 10종 + 상성 대응 라이벌 나루) ──────────
+  // 플레이어가 고른 스타터의 약점을 찌르는 카운터 스타터를 나루가 고른다 (포켓몬 정통 규칙).
+  const trLabRivalFire = ensureTrainerTroop(
     project,
-    "ah_troop_lab_rival",
-    "라이벌 나루 (첫 대결)",
+    "ah_troop_lab_rival_fire",
+    "라이벌 나루 (첫 대결 · 숯꼬미)",
     "나루",
     "소꿉친구 라이벌",
     "astra_naru",
-    [{ speciesId: "mx_species_zaptoe", level: 5 }],
+    [{ speciesId: "mx_species_coalbit", level: 5 }],
     320,
     "battle-scenery-beach",
   );
+  const trLabRivalWater = ensureTrainerTroop(
+    project,
+    "ah_troop_lab_rival_water",
+    "라이벌 나루 (첫 대결 · 아가핀)",
+    "나루",
+    "소꿉친구 라이벌",
+    "astra_naru",
+    [{ speciesId: "mx_species_rivulet", level: 5 }],
+    320,
+    "battle-scenery-beach",
+  );
+  const trLabRivalGrass = ensureTrainerTroop(
+    project,
+    "ah_troop_lab_rival_grass",
+    "라이벌 나루 (첫 대결 · 토리프)",
+    "나루",
+    "소꿉친구 라이벌",
+    "astra_naru",
+    [{ speciesId: "mx_species_spriglet", level: 5 }],
+    320,
+    "battle-scenery-beach",
+  );
+  const trLabRival = trLabRivalFire;
   const trRouteBoy = ensureTrainerTroop(
     project,
     "ah_troop_route1_boy",
@@ -791,10 +836,25 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     1800,
     "battle-scenery-sky-shrine",
   );
-  const trFinalRival = ensureTrainerTroop(
+  const trFinalRivalFire = ensureTrainerTroop(
     project,
-    "ah_troop_shrine_naru",
-    "라이벌 나루 (여명의 결전)",
+    "ah_troop_shrine_naru_fire",
+    "라이벌 나루 (여명의 결전 · 불박치)",
+    "나루",
+    "소꿉친구 라이벌",
+    "astra_naru",
+    [
+      { speciesId: "mx_species_ribbonwing", level: 12 },
+      { speciesId: "mx_species_coilcrest", level: 13 },
+      { speciesId: "mx_species_kilnclaw", level: 14 },
+    ],
+    2000,
+    "battle-scenery-sky-shrine",
+  );
+  const trFinalRivalWater = ensureTrainerTroop(
+    project,
+    "ah_troop_shrine_naru_water",
+    "라이벌 나루 (여명의 결전 · 마린웨이)",
     "나루",
     "소꿉친구 라이벌",
     "astra_naru",
@@ -802,6 +862,21 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
       { speciesId: "mx_species_ribbonwing", level: 12 },
       { speciesId: "mx_species_coilcrest", level: 13 },
       { speciesId: "mx_species_brookraft", level: 14 },
+    ],
+    2000,
+    "battle-scenery-sky-shrine",
+  );
+  const trFinalRivalGrass = ensureTrainerTroop(
+    project,
+    "ah_troop_shrine_naru_grass",
+    "라이벌 나루 (여명의 결전 · 실바리온)",
+    "나루",
+    "소꿉친구 라이벌",
+    "astra_naru",
+    [
+      { speciesId: "mx_species_ribbonwing", level: 12 },
+      { speciesId: "mx_species_coilcrest", level: 13 },
+      { speciesId: "mx_species_frondhare", level: 14 },
     ],
     2000,
     "battle-scenery-sky-shrine",
@@ -859,12 +934,12 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
       [
         text("일어났구나! 아침부터 나루가 창밖에서 손을 흔들며 뛰어갔단다.", "엄마"),
         text("천문박사님이 오르비스 천문 연구소에서 기다리고 계셔.\n집을 나가 북동쪽 초록 지붕 건물로 가 보렴.", "엄마"),
-        text("그리고 혹시 모르니 회복약과 여행 경비도 챙겨 가거라. 다치면 언제든 집에 들르고!", "엄마"),
+        text("그리고 새 『러닝 슈즈』랑 회복약도 챙겨 가거라! Shift 키를 누르면 훨씬 빠르게 달릴 수 있단다.", "엄마"),
         gain("item_potion", 3),
         sw(SW.momGift),
-        text("회복약 3개를 받았다!"),
+        text("러닝 슈즈를 신고 회복약 3개를 받았다!"),
       ],
-      { graphic: castChip(0, "left") },
+      { graphic: castChip(7, "left") },
     ),
     simplePage(
       "mom_heal",
@@ -882,7 +957,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
           ],
         },
       ],
-      { conditions: [cond(SW.momGift)], graphic: castChip(0, "left") },
+      { conditions: [cond(SW.momGift)], graphic: castChip(7, "left") },
     ),
   ]);
   addDoor(home1f, "ev_home1f_stairs", { x: 10, y: 2 }, AH_MAP.home2f, { x: 10, y: 3 }, "down");
@@ -928,7 +1003,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
       [
         text("늦잠 잤지? 천문박사님이 안에서 기다리셔! 얼른 초록 지붕 연구소로 들어가자!", "나루"),
       ],
-      { conditions: [cond(SW.starter, false)], graphic: scarloxyChip("people15", 0, "down") },
+      { conditions: [cond(SW.starter, false)], graphic: castChip(1, "down") },
     ),
     simplePage("port_naru_gone", [], { conditions: [cond(SW.starter)], graphic: INVISIBLE, priority: "below" }),
   ]);
@@ -969,11 +1044,13 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     notes: STARTER_NOTES,
     afterGive: (sid, name) => [
       sw(SW.starter),
+      sw(SW.pokedex),
       sw(`mx_starter_${sid}`),
       me(AUDIO.victory),
       gain("item_capture_orb", 5),
       gain("mx_held_oran", 1),
-      text(`${name}가 네 첫 파트너가 되었다! (포획 구슬 5개와 회복 열매를 받았다)`, "천문박사"),
+      text(`${name}가 네 첫 파트너가 되었다!`, "천문박사"),
+      text("그리고 내 평생의 꿈이 담긴 『아스트라 몬스터 도감』과 포획 구슬 5개를 맡길게!\n새로운 몬스터를 만나거나 포획하면 메뉴의 도감과 지방 지도에 자동으로 기록된단다.", "천문박사"),
       text("좋아! 북쪽 1번 도로를 지나 실바나 마을의 관장 유림에게 도전해 보렴.\n그리고 등대 불빛이 꺼지는 이유도 함께 알아봐 주겠니?", "천문박사"),
       text("잠깐! 출발하기 전에 입구 쪽에서 기다리는 나루와 첫 실전 연습을 해 보고 가렴.", "천문박사"),
     ],
@@ -987,15 +1064,15 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
         text("오른쪽 탁자 위에 너를 기다리는 세 파트너가 있단다. 직접 말을 걸어 한 마리를 골라 보렴!", "천문박사"),
         ...pickStarter,
       ],
-      { graphic: castChip(1, "down") },
+      { graphic: castChip(2, "down") },
     ),
     simplePage(
       "prof_post",
       [
         text("1번 도로의 풀숲에서는 야생 몬스터가 나타난단다. 체력을 줄인 뒤 가방에서 포획 구슬을 던져 보렴!", "천문박사"),
-        text("실바나 체육관의 새잎 배지를 받으면 별모래 해식동굴로 들어갈 수 있을 거야.", "천문박사"),
+        text("파티가 6마리로 가득 차면 회복 센터의 『보관함 PC』로 자동 전송되니 언제든 편하게 교체하렴.", "천문박사"),
       ],
-      { conditions: [cond(SW.starter)], graphic: castChip(1, "down") },
+      { conditions: [cond(SW.starter)], graphic: castChip(2, "down") },
     ),
   ]);
 
@@ -1005,39 +1082,54 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     simplePage("cap_post", [text("남은 파트너 캡슐들이 따뜻하게 빛나고 있다.")], { conditions: [cond(SW.starter)] }),
   ]);
 
-  // 연구소 라이벌 나루 첫 대결
-  trainerEvent(
-    lab,
-    "ah_lab_rival",
-    "나루",
-    { x: 7, y: 7 },
-    "up",
-    scarloxyChip("people15", 0, "up"),
-    SW.labRivalWon,
-    trLabRival,
-    [
-      text("드디어 첫 파트너를 골랐구나! 내 볼트온이랑 첫 승부 해 보자!", "나루"),
-    ],
-    [
-      { kind: "recoverAll" },
-      gain("item_capture_orb", 5),
-      text("와, 첫 승부부터 만만치 않은데?! 자, 포획 구슬 다섯 개 더 줄게. 도감은 내가 먼저 채울 거야!", "나루"),
-      text("난 먼저 실바나 마을로 출발할게. 1번 도로에서 봐!", "나루"),
-    ],
-    "실바나 마을에서 다시 만나자! 그전까지 파트너를 튼튼하게 키워 둬!",
+  // 연구소 라이벌 나루 첫 대결 — 주인공 스타터 상성을 찌르는 카운터 스타터 자동 분기
+  const buildLabRivalBattle = (troopId: string, rivalPickLine: string): Command[] => [
+    text(rivalPickLine, "나루"),
+    setBattleBgm(AUDIO.trainerBattle),
     {
+      kind: "battleProcessing",
+      troopId,
+      canEscape: false,
       canLose: true,
-      bgm: AUDIO.trainerBattle,
-      extraCond: [cond(SW.starter)],
-      loseBranch: [
+      victoryBranch: [
         setBattleBgm(),
         sw(SW.labRivalWon),
         { kind: "recoverAll" },
         gain("item_capture_orb", 5),
-        text("헤헤, 이번엔 내가 이겼네! 그래도 네 파트너 눈빛이 아주 좋았어.\n포획 구슬 다섯 개 나눠 줄게. 실바나 마을에서 다시 붙자!", "나루"),
+        text("와, 상성도 내가 유리했는데 첫 승부부터 만만치 않은데?! 자, 포획 구슬 다섯 개 더 줄게. 도감은 내가 먼저 채울 거야!", "나루"),
+        text("난 먼저 실바나 마을로 출발할게. 1번 도로에서 봐!", "나루"),
+      ],
+      defeatBranch: [
+        setBattleBgm(),
+        sw(SW.labRivalWon),
+        { kind: "recoverAll" },
+        gain("item_capture_orb", 5),
+        text("헤헤, 이번엔 상성 빨로 내가 이겼네! 그래도 네 파트너 눈빛이 아주 좋았어.\n포획 구슬 다섯 개 나눠 줄게. 실바나 마을에서 다시 붙자!", "나루"),
       ],
     },
-  );
+  ];
+  addEvent(lab, "ah_lab_rival", "나루", { x: 7, y: 7 }, [
+    simplePage(
+      "ah_lab_rival_vs_grass",
+      buildLabRivalBattle(trLabRivalFire, "오, 풀 타입 토리프를 골랐구나! 그럼 난 불꽃 타입 『숯꼬미』로 간다! 첫 승부 시작하자!"),
+      { conditions: [cond(SW.starter), cond(SW.starterGrass), cond(SW.labRivalWon, false)], graphic: castChip(1, "up") },
+    ),
+    simplePage(
+      "ah_lab_rival_vs_fire",
+      buildLabRivalBattle(trLabRivalWater, "불꽃 타입 숯꼬미를 골랐구나! 그럼 난 물 타입 『아가핀』을 데려갈게! 첫 승부 시작하자!"),
+      { conditions: [cond(SW.starter), cond(SW.starterFire), cond(SW.labRivalWon, false)], graphic: castChip(1, "up") },
+    ),
+    simplePage(
+      "ah_lab_rival_vs_water",
+      buildLabRivalBattle(trLabRivalGrass, "물 타입 아가핀을 골랐구나! 그럼 난 풀 타입 『토리프』로 맞설게! 첫 승부 시작하자!"),
+      { conditions: [cond(SW.starter), cond(SW.starterWater), cond(SW.labRivalWon, false)], graphic: castChip(1, "up") },
+    ),
+    simplePage(
+      "ah_lab_rival_post",
+      [text("실바나 마을에서 다시 만나자! 그전까지 파트너를 튼튼하게 키워 둬!", "나루")],
+      { conditions: [cond(SW.labRivalWon)], graphic: castChip(1, "up") },
+    ),
+  ]);
 
   // ── 5) 다우닝 회복 센터 & 도구점 ──────────────────────────────────────
   const wireCenter = (map: GameMap, idPrefix: string, exitMap: string, exitPos: Point, label: string) => {
@@ -1052,10 +1144,22 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     });
     // 간호사(카운터 뒤) + 카운터 앞 트리거
     addEvent(map, `${idPrefix}_center_nurse`, "센터 직원", { x: 7, y: 3 }, [
-      simplePage(`${idPrefix}_nurse_p`, cmds, { graphic: castChip(3, "down") }),
+      simplePage(`${idPrefix}_nurse_p`, cmds, { graphic: castChip(6, "down") }),
     ]);
     addEvent(map, `${idPrefix}_counter_trigger`, "회복 접수대", { x: 7, y: 4 }, [
       simplePage(`${idPrefix}_cnt_p`, cmds, { graphic: INVISIBLE, priority: "same" }),
+    ]);
+    // 몬스터 보관함 PC 단말 (room-center c_pc.0.1 위치 = x:11, y:2)
+    addEvent(map, `${idPrefix}_pc_terminal`, "몬스터 보관함 PC", { x: 11, y: 2 }, [
+      simplePage(
+        `${idPrefix}_pc_p`,
+        [
+          se("cc0-sound-monster-ui-confirm"),
+          text("오르비스 박사의 『몬스터 보관함 PC』를 켰다!"),
+          { kind: "m2Command", commandId: "m2-078-open-menu-screen", fields: { screen: "monster-box" } },
+        ],
+        { graphic: INVISIBLE, priority: "same" },
+      ),
     ]);
   };
   wireCenter(portCenter, "ah_port", AH_MAP.port, { x: 14, y: 8 }, "다우닝 회복 센터");
@@ -1120,7 +1224,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "밤막회사 정찰원",
     { x: 11, y: 17 },
     "down",
-    scarloxyChip("people17", 2, "down"),
+    castChip(5, "down"),
     SW.route1ScoutWon,
     trRouteScout,
     [
@@ -1198,14 +1302,14 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
         sw(SW.silvanaRivalMet),
         text("나루에게서 상급 회복약 2개를 받았다!"),
       ],
-      { conditions: [cond(SW.silvanaRivalMet, false)], graphic: scarloxyChip("people15", 0, "down") },
+      { conditions: [cond(SW.silvanaRivalMet, false)], graphic: castChip(1, "down") },
     ),
     simplePage(
       "sil_naru_wait",
       [
         text("오른쪽 위 유리 지붕 건물이 실바나 체육관이야! 배지를 받으면 동굴 너머 별모래 신전에서 만나자!", "나루"),
       ],
-      { conditions: [cond(SW.silvanaRivalMet), cond(SW.badge1, false)], graphic: scarloxyChip("people15", 0, "down") },
+      { conditions: [cond(SW.silvanaRivalMet), cond(SW.badge1, false)], graphic: castChip(1, "down") },
     ),
     simplePage("sil_naru_gone", [], { conditions: [cond(SW.badge1)], graphic: INVISIBLE, priority: "below" }),
   ]);
@@ -1265,11 +1369,19 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     text("가시 덤불이 말끔히 걷히며 관장 유림이 기다리는 안쪽 온실로 길이 열렸다!"),
   ];
 
-  // 체육관 안내원
+  // 체육관 안내원 (포켓몬 정통 "미래의 챔피언!" + 무료 회복약)
   addEvent(gym, "ev_gym_guide", "체육관 안내원", { x: 6, y: 17 }, [
-    simplePage("gym_guide_p", [
-      text("실바나 체육관에 어서 오세요! 가운데 『새싹 돌 받침』을 눌러 덩굴 문을 열고, 안쪽 가시 덤불을 정리하면 관장 유림 님께 닿을 수 있어요!", "안내원"),
-    ], { graphic: scarloxyChip("people18", 7, "right") }),
+    simplePage("gym_guide_pre", [
+      text("어이, 미래의 챔피언! 실바나 체육관에 잘 왔어!", "안내원"),
+      text("관장 유림 님은 풀 타입 전문가야. 불꽃이나 비행 타입 기술을 준비하면 아주 유리하지!\n응원 선물이야, 챙겨 둬!", "안내원"),
+      gain("item_potion", 1),
+      sw(SW.gymGuideGift),
+      text("안내원에게서 회복약을 1개 받았다!"),
+      text("가운데 『새싹 돌 받침』을 눌러 덩굴 문을 열고, 안쪽 가시 덤불을 정리하면 관장 유림 님께 닿을 수 있어!", "안내원"),
+    ], { conditions: [cond(SW.gymGuideGift, false)], graphic: scarloxyChip("people18", 7, "right") }),
+    simplePage("gym_guide_post", [
+      text("미래의 챔피언! 가운데 『새싹 돌 받침』을 누르고 안쪽 가시 덤불을 치우면 관장 유림 님이 기다리고 있어!", "안내원"),
+    ], { conditions: [cond(SW.gymGuideGift)], graphic: scarloxyChip("people18", 7, "right") }),
   ]);
   // 1단 장치: 새싹 돌 받침
   addEvent(gym, "ev_gym_pedestal", "새싹 돌 받침", { x: 8, y: 16 }, [
@@ -1319,7 +1431,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "관장 유림",
     { x: 14, y: 3 },
     "down",
-    scarloxyChip("people15", 1, "down"),
+    castChip(3, "down"),
     SW.badge1,
     trGymLeader,
     [
@@ -1337,7 +1449,8 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
         line: "관장 유림에게서 『새잎 배지』를 받았다!",
       }),
       gain("mx_revive", 2),
-      text("부활의 깃털 두 개도 챙겨 줘. 이제 실바나 마을 북동쪽 『별모래 해식동굴』이 열렸어.\n밤막회사가 등대의 빛을 꺼뜨리기 전에 꼭 막아 줘!", "유림"),
+      text("새잎 배지를 가진 트레이너라면 Lv30까지의 몬스터도 모두 믿고 따를 거야.\n부활의 깃털 두 개도 챙겨 줘. 이제 실바나 마을 북동쪽 『별모래 해식동굴』이 열렸어!", "유림"),
+      text("밤막회사가 등대의 빛을 꺼뜨리기 전에 꼭 막아 줘!", "유림"),
     ],
     "별모래 해식동굴 너머 성소에 밤막회사 대표 무영이 있어. 네 파트너들과 함께라면 반드시 빛을 되찾을 수 있을 거야!",
     { bgm: AUDIO.trainerBattle },
@@ -1352,7 +1465,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "밤막회사 요원 강혁",
     { x: 11, y: 13 },
     "down",
-    scarloxyChip("people17", 3, "down"),
+    castChip(5, "down"),
     SW.caveGuardWon,
     trCaveGuard,
     [text("여기까지 쫓아오다니! 별모래 성소로 가는 사다리는 절대 못 넘긴다!", "요원 강혁")],
@@ -1374,7 +1487,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "무영",
     { x: 10, y: 5 },
     "down",
-    scarloxyChip("people17", 4, "down"),
+    castChip(4, "down"),
     SW.beaconRestored,
     trMuyeong,
     [
@@ -1407,29 +1520,48 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     { bgm: AUDIO.league },
   );
 
-  // 피날레: 복구된 등대 성소에서 나루와 최종 라이벌 결전 → 엔딩
-  trainerEvent(
-    shrine,
-    "ah_shrine_naru",
-    "나루",
-    { x: 12, y: 6 },
-    "left",
-    scarloxyChip("people15", 0, "left"),
-    SW.ending,
-    trFinalRival,
-    [
-      text("등대 불빛이 돌아오는 걸 항구에서 보고 달려왔어! 방금 전설의 아스트록도 봤지?!", "나루"),
-      text("우리 첫 모험의 마무리는 역시 둘이서 정해야지.\n전력을 다해 붙자! 아스트라 군도의 여명 아래서!", "나루"),
-    ],
-    [
-      text("하하… 역시 네가 한 발 더 빨랐네! 오늘 승부, 평생 잊지 못할 거야!", "나루"),
-      text("새벽 하늘 위로 『여명의 날개』 새떼가 다시 날아오른다.\n우리의 진짜 모험은 이제부터 시작이야!", "나루"),
-      wait(600),
-      { kind: "triggerEnding", endingId: "mx_ending_starlight" },
-    ],
-    "여명의 등대가 다시 빛나는 한, 우리 모험은 계속될 거야!",
-    { bgm: AUDIO.league, extraCond: [cond(SW.beaconRestored)] },
-  );
+  // 피날레: 복구된 등대 성소에서 나루와 최종 라이벌 결전 (진화한 카운터 스타터) → 엔딩
+  const buildFinalRivalBattle = (troopId: string, aceName: string): Command[] => [
+    text("등대 불빛이 돌아오는 걸 항구에서 보고 달려왔어! 방금 전설의 아스트록도 봤지?!", "나루"),
+    text(`우리 첫 모험의 마무리는 역시 둘이서 정해야지.\n연구소에서 데려온 파트너도 이제 늠름한 『${aceName}』로 진화했어! 전력을 다해 붙자!`, "나루"),
+    setBattleBgm(AUDIO.league),
+    {
+      kind: "battleProcessing",
+      troopId,
+      canEscape: false,
+      canLose: false,
+      victoryBranch: [
+        setBattleBgm(),
+        sw(SW.ending),
+        text("하하… 역시 네가 한 발 더 빨랐네! 오늘 승부, 평생 잊지 못할 거야!", "나루"),
+        text("새벽 하늘 위로 『여명의 날개』 새떼가 다시 날아오른다.\n우리의 진짜 모험은 이제부터 시작이야!", "나루"),
+        wait(600),
+        { kind: "triggerEnding", endingId: "mx_ending_starlight" },
+      ],
+    },
+  ];
+  addEvent(shrine, "ah_shrine_naru", "나루", { x: 12, y: 6 }, [
+    simplePage(
+      "ah_shrine_naru_fire",
+      buildFinalRivalBattle(trFinalRivalFire, "불박치"),
+      { conditions: [cond(SW.beaconRestored), cond(SW.starterGrass), cond(SW.ending, false)], graphic: castChip(1, "left") },
+    ),
+    simplePage(
+      "ah_shrine_naru_water",
+      buildFinalRivalBattle(trFinalRivalWater, "마린웨이"),
+      { conditions: [cond(SW.beaconRestored), cond(SW.starterFire), cond(SW.ending, false)], graphic: castChip(1, "left") },
+    ),
+    simplePage(
+      "ah_shrine_naru_grass",
+      buildFinalRivalBattle(trFinalRivalGrass, "실바리온"),
+      { conditions: [cond(SW.beaconRestored), cond(SW.starterWater), cond(SW.ending, false)], graphic: castChip(1, "left") },
+    ),
+    simplePage(
+      "ah_shrine_naru_post",
+      [text("여명의 등대가 다시 빛나는 한, 우리 모험은 계속될 거야!", "나루")],
+      { conditions: [cond(SW.ending)], graphic: castChip(1, "left") },
+    ),
+  ]);
 
   shrine.events.push(createSkybird("ev_shrine_bird", "아스트라별새", { x: 6, y: 3 }, 7, "right"));
 
@@ -1465,6 +1597,10 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
       { id: "beacon", summary: "여명의 등대 복구", title: "별모래 해식동굴 너머 성소에서 무영을 막고 등대의 빛을 되찾아라.", switchId: SW.beaconRestored, requiresSwitchId: SW.badge1 },
       { id: "finale", summary: "나루와 여명의 결전", title: "복구된 여명의 성소에서 소꿉친구 나루와 마지막 승부를 겨뤄라.", switchId: SW.ending, requiresSwitchId: SW.beaconRestored },
     ],
+    obedienceLevelCaps: {
+      enabled: true,
+      caps: [{ badges: 0, maxLevel: 15 }, { badges: 1, maxLevel: 30 }],
+    },
   };
 
   project.endings = [
@@ -1548,9 +1684,11 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     ],
   };
 
-  // 미사용 타일셋 정리
+  // 미사용 타일셋 및 구형 Scarloxy People1/2 에셋 카탈로그 항목 정리
   const usedTilesets = new Set(Object.values(project.maps).map((m) => m.tilesetId));
   project.tilesets = Object.fromEntries(Object.entries(project.tilesets).filter(([id]) => usedTilesets.has(id)));
+  delete project.assets.sprites.tex_scarloxy_charset_people1;
+  delete project.assets.sprites.tex_scarloxy_charset_people2;
 
   // 스타일·캐스트·오프닝·타이틀·로어 배선
   configureEmeraldMonsterStyle(project);

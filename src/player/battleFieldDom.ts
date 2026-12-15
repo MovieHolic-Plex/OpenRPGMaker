@@ -510,6 +510,7 @@ export function syncBattleParty(party: HTMLElement, snapshot: BattleSnapshot, pr
     party.replaceChildren(...Array.from(rebuilt.childNodes));
   }
   syncPartyGaugeNode(party, snapshot);
+  syncPlayerPartyBalls(party, snapshot);
   for (const actor of snapshot.actors) {
     const row = party.querySelector<HTMLElement>(`.battle-actor-status[data-record-id="${actor.recordId}"]`);
     if (!row) continue;
@@ -567,6 +568,43 @@ export function syncBattleParty(party: HTMLElement, snapshot: BattleSnapshot, pr
     }
     row.classList.toggle("defeated", presented.defeated);
   }
+}
+
+/** 포켓몬식 아군 6볼 파티 표시줄 — 현재 출전 + 대기 동료의 건강/상태/기절/빈칸 상태를 한눈에 보여준다. */
+function syncPlayerPartyBalls(party: HTMLElement, snapshot: BattleSnapshot): void {
+  const project = store.getCurrent();
+  const existing = party.querySelector<HTMLElement>(":scope > .battle-player-balls");
+  if (project.system.battleUiStyle !== "pokemon" || project.system.monsterCollection !== true) {
+    existing?.remove();
+    return;
+  }
+  const allMembers = [...snapshot.actors, ...snapshot.reserveActors].slice(0, 6);
+  const states: string[] = [];
+  for (let i = 0; i < 6; i++) {
+    const member = allMembers[i];
+    if (!member) states.push("empty");
+    else if (member.defeated || member.hp <= 0) states.push("fainted");
+    else if (member.stateIds.length > 0) states.push("status");
+    else states.push("alive");
+  }
+  const strip = existing ?? document.createElement("div");
+  if (!existing) {
+    strip.className = "battle-party-balls battle-player-balls";
+    strip.dataset.testid = "battle-player-balls";
+    strip.setAttribute("aria-label", "내 파티 상태");
+    party.append(strip);
+  }
+  const sig = states.join(",");
+  if (strip.dataset.ballSig === sig) return;
+  strip.dataset.ballSig = sig;
+  strip.replaceChildren(
+    ...states.map((state) => {
+      const orb = document.createElement("span");
+      orb.className = "battle-party-ball";
+      orb.dataset.ballState = state;
+      return orb;
+    }),
+  );
 }
 
 /** 스냅샷의 액터 recordId 집합과 현재 DOM 행의 recordId 집합이 같은지 비교한다.

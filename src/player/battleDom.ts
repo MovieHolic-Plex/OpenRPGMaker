@@ -1583,7 +1583,7 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
     messageWindow.style.visibility = eventSurfaceOpen ? "hidden" : "";
     playbackStatus.hidden = eventSurfaceOpen || showingResult;
     syncPlaybackStatus();
-    syncEnemyListPanel(enemyPanel, snapshot.enemies, presentation, sequenceBusy);
+    syncEnemyListPanel(enemyPanel, snapshot.enemies, presentation, sequenceBusy, snapshot);
     rebuildCommandPanelIfNeeded(snapshot);
     applyBattleDirectorState(root, directorState, snapshot);
     syncResultHost(snapshot, showingResult);

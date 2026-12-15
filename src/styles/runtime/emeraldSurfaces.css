@@ -225,7 +225,67 @@
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-stat-bar-hp::after { content: "HP"; font: 18px/20px var(--runtime-pixel-font); right: calc(100% + 8px); top: -4px; color: #d8a020; text-shadow: none; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-stat-bar-hp::before { background: #48b888; border-radius: 0; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-stat-bar-hp[data-hp-state="mid"]::before { background: #e8c040; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-stat-bar-hp[data-hp-state="low"]::before { background: #e85848; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-stat-bar-hp[data-hp-state="low"]::before {
+  background: #e85848;
+  animation: pkmn-hp-low-pulse 0.9s steps(2, end) infinite;
+}
+@keyframes pkmn-hp-low-pulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.32); }
+}
+/* 야생 조우 포획 완료(도감 등록) 몬스터볼 마크 — 에메랄드/파이어레드 규격 10×10 픽셀 볼 */
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-caught-orb {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  align-self: center;
+  border-radius: 50%;
+  border: 2px solid #384840;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #e04838 0 44%, #384840 44% 56%, #f8f8f0 56% 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+/* 트레이너·아군 6-볼 파티 스트립 — 전투 중 남은 마리 수·상태이상을 한눈에 표시 */
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party-balls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 12px;
+  padding: 0 6px;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-enemy-balls {
+  justify-content: flex-start;
+  margin-top: -4px;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-player-balls {
+  justify-content: flex-end;
+  margin-top: -4px;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party-ball {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid #384840;
+  box-sizing: border-box;
+  background: #d0d8c8;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party-ball[data-ball-state="alive"] {
+  background: linear-gradient(180deg, #e04838 0 46%, #384840 46% 58%, #f8f8f0 58% 100%);
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party-ball[data-ball-state="status"] {
+  background: linear-gradient(180deg, #e0a828 0 46%, #384840 46% 58%, #f8f8e0 58% 100%);
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party-ball[data-ball-state="fainted"] {
+  background: linear-gradient(180deg, #788078 0 46%, #384840 46% 58%, #a8b0a8 58% 100%);
+  opacity: 0.78;
+}
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-party-ball[data-ball-state="empty"] {
+  border-color: #889888;
+  background: rgba(248, 248, 232, 0.45);
+}
 /* 상태 배지: HP 상자 안 셋째 줄 왼쪽(HP 막대·「HP」 글자 줄 밑 — 둘째 줄에 두면 「HP」 라벨을 가린다, R5-3). 내 몬스터 상자는 셋째 줄 오른쪽이 HP 숫자라 서로 비켜 선다. 스프라이트에 붙은 배지는 숨긴다. */
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] :is(.battle-actor-group .battle-actor, .battle-enemy) > .battle-status-icons { display: none; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] :is(.battle-enemy-list-row, .battle-party .battle-actor-status) > .battle-status-icons { grid-area: 3 / 1; justify-self: start; align-self: center; display: flex; gap: 2px; position: static; margin: 0; z-index: 1; }
@@ -305,13 +365,13 @@
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-panel .battle-command-menu:has(.battle-submenu-header) .battle-command { min-height: 24px; }
 /* 기술 상자(3세대): 왼쪽 2×2 기술 이름 + 오른쪽 정보 상자(PP·타입). 정보 상자는 기술마다 하나씩 DOM 에 있고
    커서가 선 기술 것만 보인다(형제 선택자 — 커서 이동에 JS 가 끼지 않는다). 머리글 「싸운다」는 3세대 화면에 없다. */
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-panel .battle-command-menu:has(.battle-move-info) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 104px; grid-template-rows: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); /* clip: hidden 이면 아래 줄 기술에 커서가 갈 때 scrollIntoView 가 상자를 밀어 PP 글자 윗줄이 잘렸다 */ overflow: clip; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-panel .battle-command-menu:has(.battle-move-info) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 124px; grid-template-rows: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); /* clip: hidden 이면 아래 줄 기술에 커서가 갈 때 scrollIntoView 가 상자를 밀어 PP 글자 윗줄이 잘렸다 */ overflow: clip; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-menu:has(.battle-move-info) .battle-submenu-header { display: none; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-panel .battle-command-menu:has(.battle-move-info) .battle-command { min-height: 0; height: 100%; align-items: center; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-menu:has(.battle-move-info) .battle-command-text { justify-content: flex-start; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-menu:has(.battle-move-info) .battle-command-text small { display: none; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-menu:has(.battle-move-info) .battle-command[data-battle-command-inert="true"] .battle-command-text strong { color: #98a090; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-info { display: grid; visibility: hidden; grid-column: 3; grid-row: 1 / 3; align-content: start; justify-items: start; grid-auto-rows: min-content; gap: 1px; margin: 0 -8px -4px 0; padding: 0 8px 26px; border-left: 4px solid #586050; box-sizing: border-box; font: 16px/18px var(--runtime-pixel-font); color: #384840; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-info { display: grid; visibility: hidden; grid-column: 3; grid-row: 1 / 3; align-content: start; justify-items: start; grid-auto-rows: min-content; gap: 2px; margin: 0 -8px -4px 0; padding: 1px 6px 20px; border-left: 4px solid #586050; box-sizing: border-box; font: 16px/16px var(--runtime-pixel-font); color: #384840; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command[data-move-slot="1"][data-battle-command-cursor="true"] ~ .battle-move-info[data-move-slot="1"],
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command[data-move-slot="2"][data-battle-command-cursor="true"] ~ .battle-move-info[data-move-slot="2"],
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command[data-move-slot="3"][data-battle-command-cursor="true"] ~ .battle-move-info[data-move-slot="3"],
@@ -319,10 +379,15 @@
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-panel .battle-command-menu:has(.battle-move-info) .battle-command[data-testid="actor-command-back"] { grid-column: 3; grid-row: 2; justify-self: end; align-self: end; width: auto; height: 20px; min-height: 0; margin-bottom: -2px; padding: 0 4px 0 16px; z-index: 1; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-menu:has(.battle-move-info) .battle-command[data-testid="actor-command-back"] strong { font: 18px/20px var(--runtime-pixel-font); color: #586858; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-info > * { text-shadow: none; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-pp { font: 16px/18px var(--runtime-pixel-font); color: #384840; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-pp { font: 16px/16px var(--runtime-pixel-font); color: #384840; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-pp[data-pp-state="low"] { color: #c88820; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-pp[data-pp-state="empty"] { color: #c85048; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-type { display: inline-block; min-width: 48px; padding: 0 6px; box-sizing: border-box; text-align: center; font: 16px/16px var(--runtime-pixel-font); color: #fff; text-shadow: 1px 1px #384840; background: #686868; border: 2px solid #384840; border-radius: 0; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-type { display: inline-block; min-width: 48px; padding: 0 6px; box-sizing: border-box; text-align: center; font: 14px/15px var(--runtime-pixel-font); color: #fff; text-shadow: 1px 1px #384840; background: #686868; border: 2px solid #384840; border-radius: 0; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-eff { display: inline-block; font: 14px/15px var(--runtime-pixel-font); color: #586858; white-space: nowrap; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-eff[data-eff="super"] { color: #c83828; font-weight: 700; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-eff[data-eff="resist"] { color: #3870b8; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-eff[data-eff="immune"] { color: #787878; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-eff[data-eff="status"] { color: #685898; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-reason { font: 16px/18px var(--runtime-pixel-font); color: #c85048; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; max-width: 100%; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-type[data-skill-type="normal"] { background: #a8a878; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-move-type[data-skill-type="fire"] { background: #f08030; }
@@ -823,3 +888,34 @@
 /* 목표 안내창은 대사보다 한 단 작은 Galmuri9 원래 격자(10px)로 — 18px 로는 한 문장이 다섯 줄 판이 되어 마을 4분의 1을 덮었다(장부 hud #132·#133·#136). */
 /* 목표 줄은 두 줄까지(zoneFeedback.css) — 480×320 에서 두 줄 26px(화면 높이의 8%). */
 .zone-feedback[data-monster-style="emerald"] .zone-feedback-objective { font: 10px/12px var(--font-pixel-small); padding: 0 6px; border-width: 1px; max-width: 45%; }
+
+/* 에메랄드/파이어레드 규격 좌상단 자동 지역명 표지판(480×320 픽셀 창) */
+.oprn-auto-loc-banner[data-monster-style="emerald"] {
+  top: 6px;
+  left: 6px;
+  border-radius: 0;
+  background: #f8f8e8;
+  border: 3px solid #486050;
+  box-shadow: 3px 3px 0 #384840;
+}
+.oprn-auto-loc-banner[data-monster-style="emerald"] .oprn-auto-loc-accent {
+  width: 6px;
+  background: #48a878;
+}
+.oprn-auto-loc-banner[data-monster-style="emerald"][data-location-kind="route"] .oprn-auto-loc-accent { background: #68b848; }
+.oprn-auto-loc-banner[data-monster-style="emerald"][data-location-kind="dungeon"] .oprn-auto-loc-accent { background: #c87838; }
+.oprn-auto-loc-banner[data-monster-style="emerald"][data-location-kind="league"] .oprn-auto-loc-accent { background: #d8a020; }
+.oprn-auto-loc-banner[data-monster-style="emerald"] .oprn-auto-loc-body {
+  padding: 3px 10px 4px 8px;
+  gap: 0;
+}
+.oprn-auto-loc-banner[data-monster-style="emerald"] .oprn-auto-loc-kicker {
+  font: 10px/12px var(--font-pixel-small);
+  color: #587060;
+  letter-spacing: 0.08em;
+}
+.oprn-auto-loc-banner[data-monster-style="emerald"] .oprn-auto-loc-title {
+  font: 16px/20px var(--font-pixel-small);
+  color: #384840;
+  text-shadow: none;
+}

@@ -93,6 +93,7 @@ import {
 } from "@/player/playSceneActionCombat";
 import { isFogGateBlockingTransferEvent } from "@/player/soulslikeLoop";
 import { applyBattleDefeat } from "@/player/playSceneDefeat";
+import { spawnTallGrassRustle } from "@/player/playSceneMonsterPolish";
 import { boardedVehicleId, vehicleCanEnter, vehicleSpeedFactor } from "@/project/vehicles";
 import { isWorldPaceMap, WORLD_MAP_STEP_FRAMES } from "@/project/worldMapPace";
 import { tryBoardVehicle, tryGetOffVehicle } from "@/player/playSceneVehicles";
@@ -1403,8 +1404,11 @@ export function maybeTriggerRandomEncounter(scene: PlaySceneContext): void {
   }
   const map = scene.map;
   const terrain = terrainRecordAt(store.getCurrent(), { mapId: map.id, x: scene.tileX, y: scene.tileY });
-  // 몬스터 장르: 풀숲(조우 확률이 있는 지형) 한 걸음마다 바스락 소리.
-  if ((terrain?.record.encounterRatePercent ?? 0) > 0) playMonsterSfx(store.getCurrent(), "walk-grass");
+  // 몬스터 장르: 풀숲(조우 확률이 있는 지형) 한 걸음마다 바스락 소리 + 잎사귀 이펙트.
+  if ((terrain?.record.encounterRatePercent ?? 0) > 0) {
+    playMonsterSfx(store.getCurrent(), "walk-grass");
+    spawnTallGrassRustle(scene, scene.tileX, scene.tileY);
+  }
   const baseRate = scaledEncounterRate(map.encounterRate ?? 0, terrain?.record.encounterRatePercent);
   const rate = baseRate * difficultyRate(store.getCurrent().system, scene.session, "encounterRate");
   if (rate <= 0) return;

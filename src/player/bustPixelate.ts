@@ -8,9 +8,9 @@
 export const BUST_ART_WIDTH = 44;
 export const BUST_ART_HEIGHT = 46;
 export const BUST_PIXEL_SCALE = 2;
-/** 큰 원래 격자 흉상(아스트라 인물 2판, 64x64 = 전투 트레이너 그림과 같은 화소 크기). 화면에서 2배 = 128x128 칸. */
+/** 큰 원래 격자 흉상(아스트라 인물 2판 64x64 또는 char-gen-v3 pixel-hd ~132x144). 화면에서 128x128 칸. */
 export const BUST_LARGE_SIZE = 64;
-const LARGE_BUST_PATH = /\/assets\/emerald-monster\/cast\/[a-z][a-z0-9-]*\/bust-[a-z]+\.png(?:$|[?#])/u;
+const LARGE_BUST_PATH = /\/assets\/emerald-monster\/cast(?:-v3)?\/[a-z][a-z0-9_-]*\/bust-[a-z]+\.png(?:$|[?#])/u;
 const PALETTE_SIZE = 16;
 const ALPHA_CUT = 128;
 const OUTLINE: readonly [number, number, number] = [0x20, 0x30, 0x28];
@@ -128,6 +128,22 @@ async function render(url: string): Promise<RenderedBust | null> {
     if (!largeCtx) return null;
     largeCtx.imageSmoothingEnabled = false;
     largeCtx.drawImage(image, 0, 0, large.width, large.height);
+    return { dataUrl: large.toDataURL("image/png"), large: true };
+  }
+  // char-gen-v3 pixel-hd 도트 흉상(96..160px 대역, 예: 132x144)은 44x46 으로 뭉개지 않고
+  // 원래 도트 결을 보존한 채 128x128 큰 흉상 칸 하단 중앙에 깨끗하게 맞춘다.
+  if (w >= 80 && w <= 160 && h >= 80 && h <= 160) {
+    const boxSize = BUST_LARGE_SIZE * BUST_PIXEL_SCALE;
+    const large = document.createElement("canvas");
+    large.width = boxSize;
+    large.height = boxSize;
+    const largeCtx = large.getContext("2d");
+    if (!largeCtx) return null;
+    largeCtx.imageSmoothingEnabled = false;
+    const scale = Math.min(boxSize / w, boxSize / h);
+    const dw = Math.max(1, Math.round(w * scale));
+    const dh = Math.max(1, Math.round(h * scale));
+    largeCtx.drawImage(image, Math.floor((boxSize - dw) / 2), boxSize - dh, dw, dh);
     return { dataUrl: large.toDataURL("image/png"), large: true };
   }
   const big = document.createElement("canvas");

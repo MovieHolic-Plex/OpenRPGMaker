@@ -33,6 +33,8 @@ const configureMonsterSystem: ToolDefinition = {
       boxNames: { type: 'array', items: { type: 'string' }, description: '보관함(PC) 상자 이름 — 첫 상자부터 순서대로(최대 8글자, 빈 문자열 = 「상자 N」 그대로). 비운 배열 [] 이면 모두 기본 이름. 상자는 최소 8개, 보관 수가 늘면 자동으로 늘어난다. 화면은 place_monster_pc 로 놓은 PC 에서 열린다.' },
       statRules: { type: 'object', description: '능력치 심화(옵트인, 생략 = 그대로). {natures?: boolean, evs?: boolean} 주지 않은 축은 현재 값을 유지한다. natures = 새로 얻는 몬스터마다 성격(공격·방어·특공·속도 중 하나 +10% 하나 −10%, 요약 화면에 「성격」 줄), evs = 승리하면 쓰러뜨린 적 종의 evYield(define_monster_species)가 참전 몬스터에게 쌓여 능력치 +floor(EV/4)(한 종목 255·합 510). 둘 다 false 면 규칙 필드를 지운다.', properties: { natures: { type: 'boolean' }, evs: { type: 'boolean' } }, additionalProperties: false },
       captureShakesVariableId: { type: 'string', description: '포획 던지기마다 흔들린 횟수(0~3, 잡히면 4)를 담을 변수 id(create_variable 로 먼저 만든다). 이벤트(전투 뒤 분기)가 읽어 「아깝다!」 같은 반응을 만든다. 빈 문자열이면 기록을 끈다. 화면 연출은 바뀌지 않는다.' },
+      autoLocationBanner: { type: 'boolean', description: '맵 전환 시 좌상단 지역명 표지판을 자동 표시할지 여부(포켓몬 에메랄드/파이어레드식). 생략 시 몬스터 수집 프로젝트는 자동 켜짐.' },
+      tallGrassRustle: { type: 'boolean', description: '풀숲(조우 지형)을 밟을 때 발밑 잎사귀 바스락 이펙트를 표시할지 여부. 생략 시 몬스터 수집 프로젝트는 자동 켜짐.' },
     },
     required: ["enabled"],
     additionalProperties: false,
@@ -93,6 +95,8 @@ const configureMonsterSystem: ToolDefinition = {
       else if (!draft.variables.some(v => v.id === variableId)) throw new ToolError(`captureShakesVariableId 변수가 없습니다: ${variableId} — create_variable 로 먼저 만들고 id 를 주세요(기존 변수: ${draft.variables.slice(0, 6).map(v => v.id).join(', ') || '없음'}).`, { code: 'variable-not-found' });
       else draft.system.captureShakesVariableId = variableId;
     }
+    if (typeof args.autoLocationBanner === 'boolean') draft.system.autoLocationBanner = args.autoLocationBanner;
+    if (typeof args.tallGrassRustle === 'boolean') draft.system.tallGrassRustle = args.tallGrassRustle;
     // battleParty 를 생략하면 지금 설정을 지킨다. 몬스터 수집 프리셋은 이미 몬스터 파티 전투로 시작하는데,
     // 조수가 {enabled:true} 만 보내면 조용히 영웅 전투로 떨어뜨렸다(잡은 몬스터가 싸우지 않는 포켓몬풍).
     const current = draft.system.monsterBattleParty === true || draft.system.battleParty === "monsters";

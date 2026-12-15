@@ -1863,3 +1863,61 @@
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-look] .battle-enemy-list-row:has(.battle-type-badges) {
   padding-right: 52px;
 }
+
+/* 공용 포켓몬 배틀 HUD: 도감 등록(포획 완료) 볼 마크 · 파티 6-볼 스트립 · 기술 상성 정보 */
+.battle-scene[data-battle-ui-style="pokemon"] .battle-caught-orb {
+  display: inline-block;
+  flex: none;
+  width: 11px;
+  height: 11px;
+  margin-right: 5px;
+  vertical-align: middle;
+  border-radius: 50%;
+  border: 1.5px solid #26313a;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #e04838 0 46%, #26313a 46% 58%, #f8f8f4 58% 100%);
+}
+.battle-scene[data-battle-ui-style="pokemon"] .battle-party-balls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+}
+.battle-scene[data-battle-ui-style="pokemon"] .battle-enemy-balls {
+  justify-content: flex-start;
+}
+.battle-scene[data-battle-ui-style="pokemon"] .battle-player-balls {
+  justify-content: flex-end;
+}
+.battle-scene[data-battle-ui-style="pokemon"] .battle-party-ball {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid #26313a;
+  box-sizing: border-box;
+  background: #cfd8dc;
+}
+.battle-scene[data-battle-ui-style="pokemon"] .battle-party-ball[data-ball-state="alive"] {
+  background: linear-gradient(180deg, #e04838 0 46%, #26313a 46% 58%, #f8f8f4 58% 100%);
+}
+.battle-scene[data-battle-ui-style="pokemon"] .battle-party-ball[data-ball-state="status"] {
+  background: linear-gradient(180deg, #e5a928 0 46%, #26313a 46% 58%, #fff8dc 58% 100%);
+}
+.battle-scene[data-battle-ui-style="pokemon"] .battle-party-ball[data-ball-state="fainted"] {
+  background: linear-gradient(180deg, #74808a 0 46%, #26313a 46% 58%, #aeb8c0 58% 100%);
+  opacity: 0.72;
+}
+.battle-scene[data-battle-ui-style="pokemon"] .battle-party-ball[data-ball-state="empty"] {
+  border-color: rgb(110 124 136 / 65%);
+  background: rgb(255 255 255 / 22%);
+}
+.battle-scene[data-battle-ui-style="pokemon"] .battle-move-eff {
+  font-size: 0.85em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.battle-scene[data-battle-ui-style="pokemon"] .battle-move-eff[data-eff="super"] { color: #d63c2d; font-weight: 700; }
+.battle-scene[data-battle-ui-style="pokemon"] .battle-move-eff[data-eff="resist"] { color: #3672c2; }
+.battle-scene[data-battle-ui-style="pokemon"] .battle-move-eff[data-eff="immune"] { color: #7c858e; }
+.battle-scene[data-battle-ui-style="pokemon"] .battle-move-eff[data-eff="status"] { color: #6c5aa6; }

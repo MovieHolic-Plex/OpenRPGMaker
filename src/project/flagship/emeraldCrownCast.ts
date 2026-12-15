@@ -14,6 +14,7 @@ const SPEAKERS: readonly [RegExp, AstraCastId][] = [
   [/^센터 직원$/u, "nurse"],
   [/(^|· |관장 )유림$/u, "yurim"],
   [/(^|· )무영$/u, "muyeong"],
+  [/^(?:정찰원|요원)\s/u, "agent"],
 ];
 const castOf = (speaker: string | undefined): AstraCastId | undefined => speaker ? SPEAKERS.find(([re]) => re.test(speaker.trim()))?.[1] : undefined;
 
@@ -35,7 +36,7 @@ const CLEAR = (): Command => ({ kind: "changeFace", resourceId: "", position: "l
 const SPOTLIGHT = "astra_cast_spotlight";
 /** card-base.png 크기(scripts/content/monsters/bake_astra_cast.py 가 굽는다). */
 const CARD_SIZE: Readonly<Record<AstraCastId, readonly [number, number]>> = {
-  hero: [88, 188], mom: [72, 188], professor: [80, 188], naru: [84, 188], nurse: [74, 188], yurim: [82, 188], muyeong: [90, 188],
+  hero: [88, 188], mom: [72, 188], professor: [80, 188], naru: [84, 188], nurse: [74, 188], yurim: [82, 188], muyeong: [90, 188], agent: [80, 188],
 };
 
 /** 명령 목록 하나에 흉상을 끼운다. 안쪽 목록(분기·선택지)도 같은 규칙으로 따로 처리한다. 얼굴을 띄운 채 끝나면 끝에서 지운다. */
@@ -119,13 +120,18 @@ const TRAINER_FRONTS: Readonly<Record<string, string>> = {
   muyeong: "astra_muyeong",
 };
 
-/** 같은 인물의 걷기 칩: ScarloxyPeople14 칸(0 엄마 · 1 천문박사 · 2 주인공 · 3 센터 직원). 나루·유림·무영은 원래 칩이 흉상과 맞아 그대로 둔다. */
-export const ASTRA_CAST_CHIP_SHEET = "oprn-charset-scarloxy-people14";
-const ASTRA_CAST_CHIP_TEXTURE = "tex_oprn_charset_scarloxy_people14";
+/** 같은 인물의 걷기 칩: ScarloxyPeople19 (char-gen-v3 · gpt-6.3-astra medium 전용 8인 시트)
+ *  0 주인공 · 1 나루 · 2 천문박사 · 3 유림 · 4 무영 · 5 밤막회사 요원 · 6 센터 직원 · 7 엄마 */
+export const ASTRA_CAST_CHIP_SHEET = "oprn-charset-scarloxy-people19";
+const ASTRA_CAST_CHIP_TEXTURE = "tex_oprn_charset_scarloxy_people19";
 const CHIP_SLOT: readonly [RegExp, number][] = [
-  [/^(?:mx_map_home_house_resident|ah_home_mom)$/u, 0],
-  [/^(?:mx_map_lab_professor|ah_lab_professor)$/u, 1],
-  [/_center_nurse(_sprite)?$/u, 3],
+  [/^(?:ah_lab_rival|ah_silvana_naru|ah_shrine_naru)$/u, 1],
+  [/^(?:mx_map_lab_professor|ah_lab_professor)$/u, 2],
+  [/^ah_gym_leader_yurim$/u, 3],
+  [/^ah_shrine_muyeong$/u, 4],
+  [/^(?:ev_r1_scout|ev_cave_guard)$/u, 5],
+  [/_center_nurse(_sprite)?$/u, 6],
+  [/^(?:mx_map_home_house_resident|ah_home_mom)$/u, 7],
 ];
 
 function dressChips(project: Project): void {
@@ -140,7 +146,11 @@ function dressChips(project: Project): void {
     }
   }
   const hero = project.database.actors[0];
-  if (hero) { hero.characterResourceId = ASTRA_CAST_CHIP_SHEET; hero.characterIndex = 2; }
+  if (hero) {
+    hero.characterResourceId = ASTRA_CAST_CHIP_SHEET;
+    hero.characterIndex = 0;
+    hero.faceResourceId = astraCastBustId("hero", "base");
+  }
 }
 
 export function castTheAstraHorizon(project: Project): void {
@@ -148,7 +158,7 @@ export function castTheAstraHorizon(project: Project): void {
   for (const [mapId, map] of Object.entries(project.maps)) {
     for (const event of map.events) {
       const pages = event.pages ?? [];
-      if (!JSON.stringify(pages).match(/"speaker":"[^"]*(엄마|천문박사|나루|센터 직원|유림|무영)"/u)) continue;
+      if (!JSON.stringify(pages).match(/"speaker":"[^"]*(엄마|천문박사|나루|센터 직원|유림|무영|정찰원 |요원 )/u)) continue;
       const spot = SPOTLIGHTS.find(([m, e]) => m === mapId && e === event.id)?.[2];
       const target = spot ? pages.map((page) => firstMeeting(page.commands as Command[], spot)).find(Boolean) : undefined;
       for (const page of pages) castList(page.commands as Command[], target && spot ? { cid: spot, list: target } : undefined);
@@ -162,9 +172,15 @@ export function castTheAstraHorizon(project: Project): void {
     mx_troop_mx_map_observatory_boss: "muyeong",
     mx_troop_mx_map_league_0_league_challenge: "naru",
     ah_troop_lab_rival: "naru",
+    ah_troop_lab_rival_fire: "naru",
+    ah_troop_lab_rival_water: "naru",
+    ah_troop_lab_rival_grass: "naru",
     ah_troop_gym_yurim: "yurim",
     ah_troop_shrine_muyeong: "muyeong",
     ah_troop_shrine_naru: "naru",
+    ah_troop_shrine_naru_fire: "naru",
+    ah_troop_shrine_naru_water: "naru",
+    ah_troop_shrine_naru_grass: "naru",
   };
   // 이름 있는 인물이 아닌 트레이너도 이 게임 전용 앞모습으로(공용 boy·hiker 등은 매끈한 그림이라 새 그림과 어긋났다, 2026-10-21 Opus 검수).
   const genericFront: Readonly<Record<string, string>> = {

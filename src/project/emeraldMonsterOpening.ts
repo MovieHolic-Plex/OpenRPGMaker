@@ -25,11 +25,11 @@ function fieldChip(project: Project, id: RegExp): EmeraldOpeningChip | undefined
   return undefined;
 }
 
-// 컷의 사람들은 별빛섬 캠페인이 쓰는 내장 캐릭터 시트에서 고른다(천문박사·라이벌·새순 체육관 관장). 게임에 같은 인물 이벤트가 있으면 그 칩.
-const PROFESSOR: EmeraldOpeningChip = { resourceId: 'tex_oprn_charset_scarloxy_people3', index: charsetPatternIndex(76) };
-const RIVAL: EmeraldOpeningChip = { resourceId: 'tex_scarloxy_charset_people1', index: charsetPatternIndex(34) };
-const LEADER: EmeraldOpeningChip = { resourceId: 'tex_scarloxy_charset_people2', index: charsetPatternIndex(28) };
-const HERO: EmeraldOpeningChip = { resourceId: 'scarloxy-charset-people1', index: 0 };
+// 컷의 기본 인물은 char-gen-v3(gpt-6.3-astra medium) ScarloxyPeople19 시트를 쓴다. 게임에 같은 인물 이벤트가 있으면 그 칩.
+const PROFESSOR: EmeraldOpeningChip = { resourceId: 'tex_oprn_charset_scarloxy_people19', index: 2 };
+const RIVAL: EmeraldOpeningChip = { resourceId: 'tex_oprn_charset_scarloxy_people19', index: 1 };
+const LEADER: EmeraldOpeningChip = { resourceId: 'tex_oprn_charset_scarloxy_people19', index: 3 };
+const HERO: EmeraldOpeningChip = { resourceId: 'oprn-charset-scarloxy-people19', index: 0 };
 const MONSTER_CHIPS = 'tex_oprn_charset_harness_monster1';
 const FLYER: EmeraldOpeningChip = { resourceId: 'oprn-charset-dawning-skybirds', index: 0 };
 const WILD: EmeraldOpeningChip = { resourceId: MONSTER_CHIPS, index: 5 };
@@ -42,7 +42,7 @@ function emeraldOpeningCast(project: Project): EmeraldOpeningCast {
   const lead = project.database.actors[0];
   return {
     hero: lead?.characterResourceId ? { resourceId: lead.characterResourceId, index: lead.characterIndex ?? 0 } : HERO,
-    professor: fieldChip(project, /_lab_professor$/u) ?? PROFESSOR, rival: fieldChip(project, /_lab_rival$/u) ?? RIVAL, leader: fieldChip(project, /_gym_leader$/u) ?? LEADER, flyer: FLYER, wild: WILD,
+    professor: fieldChip(project, /_lab_professor$/u) ?? PROFESSOR, rival: fieldChip(project, /_lab_rival$/u) ?? RIVAL, leader: fieldChip(project, /_gym_leader(?:_|$)/u) ?? LEADER, flyer: FLYER, wild: WILD,
     starters: ['grass', 'fire', 'water'].flatMap(type => {
       const starter = species.find(s => s.types?.includes(type)), front = starter?.graphic.monsterResourceId;
       return starter && front ? [{ frontResourceId: front, chip: chipOf(starter.graphic.fieldGraphic), ...(starter.name ? { name: starter.name } : {}) }] : [];

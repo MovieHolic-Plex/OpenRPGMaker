@@ -234,7 +234,7 @@ export const FLAGSHIP_BEAT_MANIFESTS: Readonly<Record<FlagshipDemoId, FlagshipBe
     summary: "등대 불빛이 꺼져 가는 항구 도시 다우닝에서 첫 파트너(토리프·숯꼬미·아가핀)를 만나고, 해풍 들길·별이슬 숲·신록의 온실 체육관 2단 덩굴 퍼즐·별모래 해식동굴을 거쳐 여명의 성소에서 밤막회사 대표 무영과 라이벌 나루에 맞서는 14맵 단독 저작 몬스터 수집 데모.",
     thumb: "/assets/emerald-monster/astra/title-day.png",
     cast: [
-      { id: "actor_hero", name: "여행자", role: "주인공 트레이너", assetId: "oprn-charset-scarloxy-people14" },
+      { id: "actor_hero", name: "하늘", role: "주인공 트레이너", assetId: "oprn-charset-scarloxy-people19" },
       { id: "npc_professor", name: "천문박사", role: "오르비스 천문 연구소 박사", assetId: "oprn_emerald_professor" },
       { id: "npc_rival_naru", name: "나루", role: "소꿉친구 라이벌 · 챔피언 전당의 마지막 상대", assetId: "oprn_emerald_trainer_hero_f_front" },
       { id: "npc_leader_yurim", name: "유림", role: "실바나 체육관 관장", assetId: "oprn_emerald_trainer_leader_grass" },
