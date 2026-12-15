@@ -12,9 +12,6 @@ import {
 import { createChronoBellFlagshipDemo } from "./chronoBell";
 import { createEmeraldCrownFlagshipDemo } from "./emeraldCrown";
 import { createFirstLoveFlagshipDemo } from "./firstLove";
-import { createMaouKonbiniFlagshipDemo } from "./maouKonbini";
-import { createShitamachiFourthSeasonFlagshipDemo } from "./shitamachiFourthSeason";
-import { createStormBastionFlagshipDemo } from "./stormBastion";
 import {
   FLAGSHIP_DEMO_IDS,
   type FlagshipBeat,
@@ -33,9 +30,6 @@ export {
   createChronoBellFlagshipDemo,
   createEmeraldCrownFlagshipDemo,
   createFirstLoveFlagshipDemo,
-  createMaouKonbiniFlagshipDemo,
-  createShitamachiFourthSeasonFlagshipDemo,
-  createStormBastionFlagshipDemo,
   flagshipBeatManifestForChoice,
   formatFlagshipExemplarPrompt,
   validateFlagshipIpCleanliness,
@@ -61,29 +55,11 @@ export const FLAGSHIP_DEMO_SPECS: Readonly<Record<FlagshipDemoId, FlagshipDemoSp
     manifest: FLAGSHIP_BEAT_MANIFESTS["emerald-crown"],
     build: createEmeraldCrownFlagshipDemo,
   },
-  "shitamachi-fourth-season": {
-    id: "shitamachi-fourth-season",
-    choiceId: "story-cutscene",
-    manifest: FLAGSHIP_BEAT_MANIFESTS["shitamachi-fourth-season"],
-    build: createShitamachiFourthSeasonFlagshipDemo,
-  },
   "first-love": {
     id: "first-love",
     choiceId: "story-cutscene",
     manifest: FLAGSHIP_BEAT_MANIFESTS["first-love"],
     build: createFirstLoveFlagshipDemo,
-  },
-  "maou-konbini": {
-    id: "maou-konbini",
-    choiceId: "story-cutscene",
-    manifest: FLAGSHIP_BEAT_MANIFESTS["maou-konbini"],
-    build: createMaouKonbiniFlagshipDemo,
-  },
-  "storm-bastion": {
-    id: "storm-bastion",
-    choiceId: "adventure-jrpg",
-    manifest: FLAGSHIP_BEAT_MANIFESTS["storm-bastion"],
-    build: createStormBastionFlagshipDemo,
   },
 };
 
@@ -146,7 +122,7 @@ export function validateFlagshipStyleLock(id: FlagshipDemoId, project: Project):
   }
 
   const openingShotCount = project.system.opening?.scenes.length ?? 0;
-  const minimumShots = id === "maou-konbini" ? 4 : 5;
+  const minimumShots = 5;
   if (openingShotCount < minimumShots) {
     violations.push(`오프닝 샷 수 부족: ${openingShotCount} < ${minimumShots}`);
   }

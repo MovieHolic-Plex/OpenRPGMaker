@@ -4,10 +4,7 @@ import type { Project } from "@/project/types";
 export const FLAGSHIP_DEMO_IDS = [
   "chrono-bell",
   "emerald-crown",
-  "shitamachi-fourth-season",
   "first-love",
-  "maou-konbini",
-  "storm-bastion",
 ] as const;
 
 export type FlagshipDemoId = (typeof FLAGSHIP_DEMO_IDS)[number];

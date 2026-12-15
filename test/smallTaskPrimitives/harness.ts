@@ -11,7 +11,7 @@ import { createBlankProject } from "@/project/defaults/blankProject";
 import { buildFixture } from "@/harnesses/assistant-capability/node/smallJobs/fixtures";
 import { createInterpreter, type StepResult } from "@/player/interpreter";
 import { cloneProjectSharingSharedDictionaries } from "@/project/projectClone";
-import { createMaouKonbiniFlagshipDemo } from "@/project/flagship/maouKonbini";
+import { createMaouKonbiniFlagshipDemo } from "../fixtures/maouKonbini/maouKonbini";
 import { runtimeEventViewById } from "@/project/runtimeEventState";
 import { startSession } from "@/project/session";
 import { store } from "@/project/store";

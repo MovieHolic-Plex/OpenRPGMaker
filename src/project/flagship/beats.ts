@@ -60,18 +60,6 @@ export const EMERALD_CROWN_STYLE_LOCK: FlagshipStyleLock = {
   bannedProperNouns: BANNED_IP_PROPER_NOUNS,
 } as const;
 
-export const SHITAMACHI_STYLE_LOCK: FlagshipStyleLock = {
-  demoId: "shitamachi-fourth-season",
-  presetId: "story-cutscene",
-  resolution: { width: 480, height: 270 },
-  cameraZoom: 1,
-  dialogueStyle: "glass",
-  allowedTilesetIds: ["jp_city", "modern_city"],
-  allowedCharsetPrefixes: ["oprn-charset-modern", "tex_oprn_charset_modern"],
-  allowedPortraitPrefixes: ["shared-modern-"],
-  bannedProperNouns: BANNED_IP_PROPER_NOUNS,
-} as const;
-
 export const FIRST_LOVE_STYLE_LOCK: FlagshipStyleLock = {
   demoId: "first-love",
   presetId: "story-cutscene",
@@ -84,46 +72,10 @@ export const FIRST_LOVE_STYLE_LOCK: FlagshipStyleLock = {
   bannedProperNouns: BANNED_IP_PROPER_NOUNS,
 } as const;
 
-export const MAOU_KONBINI_STYLE_LOCK: FlagshipStyleLock = {
-  demoId: "maou-konbini",
-  presetId: "story-cutscene",
-  resolution: { width: 480, height: 270 },
-  cameraZoom: 1,
-  dialogueStyle: "glass",
-  allowedTilesetIds: ["jp_city", "modern_city", "atlas_biome_interior"],
-  allowedCharsetPrefixes: ["oprn-charset-modern", "tex_oprn_charset_modern", "easyrpg-charset-", "tex_easyrpg_charset_", "oprn-charset-scarloxy-people5", "tex_oprn_charset_scarloxy_people5"],
-  allowedPortraitPrefixes: ["shared-modern-", "easyrpg-faceset-"],
-  bannedProperNouns: BANNED_IP_PROPER_NOUNS,
-} as const;
-
-export const STORM_BASTION_STYLE_LOCK: FlagshipStyleLock = {
-  demoId: "storm-bastion",
-  presetId: "adventure-jrpg",
-  resolution: { width: 480, height: 270 },
-  cameraZoom: 1,
-  dialogueStyle: "pixel-cinematic",
-  allowedTilesetIds: ["beodeul_city", "atlas_biome_interior"],
-  allowedCharsetPrefixes: [
-    "oprn-charset-heroes",
-    "tex_oprn_charset_heroes",
-    "oprn-charset-fantasy-people",
-    "tex_oprn_charset_fantasy_people",
-    "easyrpg-charset-",
-    "tex_easyrpg_charset_",
-    "oprn-boss-charset-",
-    "tex_oprn_boss_charset_",
-  ],
-  allowedPortraitPrefixes: ["shared-", "generated-faceset-", "easyrpg-faceset-"],
-  bannedProperNouns: BANNED_IP_PROPER_NOUNS,
-} as const;
-
 export const FLAGSHIP_STYLE_LOCKS: Readonly<Record<FlagshipDemoId, FlagshipStyleLock>> = {
   "chrono-bell": CHRONO_BELL_STYLE_LOCK,
   "emerald-crown": EMERALD_CROWN_STYLE_LOCK,
-  "shitamachi-fourth-season": SHITAMACHI_STYLE_LOCK,
   "first-love": FIRST_LOVE_STYLE_LOCK,
-  "maou-konbini": MAOU_KONBINI_STYLE_LOCK,
-  "storm-bastion": STORM_BASTION_STYLE_LOCK,
 } as const;
 
 export const CHRONO_BELL_BEATS: readonly FlagshipBeat[] = [
@@ -232,16 +184,6 @@ export const EMERALD_CROWN_BEATS: readonly FlagshipBeat[] = [
   },
 ] as const;
 
-export const SHITAMACHI_FOURTH_SEASON_BEATS: readonly FlagshipBeat[] = [
-  { id: "sf-00", atMinute: 0, act: "오프닝", mapKey: "opening_stage_384x216", sceneTitle: "게임 속 맵 그대로 5컷", playerFeel: "상점가·빵집·센토·사무소·정문을 게임 맵 그대로 보여 주고 자막만 흐른다", mechanics: ["place_opening_background(mapId)", "set_opening_caption"], sharedAssets: ["oprn-charset-modern1", "oprn-charset-modern3"] },
-  { id: "sf-01", atMinute: 1, act: "저녁", mapKey: "map_venue_train", sceneTitle: "같은 칸의 유나", playerFeel: "통학 전철에서 필름 카메라를 든 아이에게 말을 걸지 고른다", mechanics: ["autorun", "choices", "affection"], sharedAssets: ["shared-modern-uni-girl-sailor-expressions-bust-base"] },
-  { id: "sf-02", atMinute: 3, act: "저녁", mapKey: "map_shitamachi_arcade", sceneTitle: "소원 등롱 셋", playerFeel: "학생회장 서연이 축제 일을 부탁하고 걸어간다 — 목표가 생긴다", mechanics: ["autorun", "moveEvent", "variable-stage"], sharedAssets: ["shared-modern-uni-girl-navy-expressions-bust-base"] },
-  { id: "sf-03", atMinute: 5, act: "등롱 모으기", mapKey: "map_venue_bakery", sceneTitle: "빵집·센토·사무소", playerFeel: "거리 문으로 걸어 들어가 세 사람을 만나고 등롱을 받는다. 집의 옛 사진이 지호와의 약속을 떠올리게 한다", mechanics: ["link_jp_city_interior", "choices", "affection", "switch"], sharedAssets: ["shared-modern-apron-olive-expressions-bust-base"] },
-  { id: "sf-04", atMinute: 11, act: "밤", mapKey: "map_shitamachi_arcade", sceneTitle: "점등", playerFeel: "등롱지기에게 셋을 건네면 거리가 어두워지고 등롱이 하나씩 켜진다. 누구와 걸을지 고른다", mechanics: ["setLighting", "addLight", "choices"], sharedAssets: ["shared-modern-teacher-tweed-expressions-bust-base"] },
-  { id: "sf-05", atMinute: 13, act: "밤", mapKey: "map_venue_rooftop", sceneTitle: "옥상의 고백", playerFeel: "쌓인 마음 점수가 진심 결말과 청춘 결말을 가른다", mechanics: ["fork", "triggerEnding", "define_ending"], sharedAssets: [] },
-];
-
-
 const FIRST_LOVE_BEATS: readonly FlagshipBeat[] = [
   { id: "fl-01", atMinute: 0, act: "월요일", mapKey: "fl_platform_am", sceneTitle: "첫 출근", playerFeel: "아침 승강장에서 회사까지 걸어간다", mechanics: ["autorun", "letterbox"], sharedAssets: ["oprn-charset-modern2"] },
   { id: "fl-02", atMinute: 2, act: "월요일", mapKey: "fl_office", sceneTitle: "처음 뵙겠습니다", playerFeel: "사수로 온 첫사랑이 모르는 척한다", mechanics: ["choices", "bust-expression"], sharedAssets: ["shared-modern-casual-boy-hoodie-expressions-bust-base"] },
@@ -250,23 +192,6 @@ const FIRST_LOVE_BEATS: readonly FlagshipBeat[] = [
   { id: "fl-05", atMinute: 11, act: "수요일", mapKey: "fl_office_pm", sceneTitle: "야근", playerFeel: "실수를 숨길지 말할지, 수첩 속 편지", mechanics: ["choices", "switch"], sharedAssets: [] },
   { id: "fl-06", atMinute: 15, act: "금요일", mapKey: "fl_office_fri", sceneTitle: "발표와 발령", playerFeel: "늦은 답장 — 그리고 또 떠나는 사람", mechanics: ["choices", "fork"], sharedAssets: [] },
   { id: "fl-07", atMinute: 17, act: "금요일 밤", mapKey: "fl_platform_pm", sceneTitle: "막차", playerFeel: "이번엔 먼저 말할까", mechanics: ["triggerEnding", "affection"], sharedAssets: [] },
-];
-
-const MAOU_KONBINI_BEATS: readonly FlagshipBeat[] = [
-  { id: "mk-00", atMinute: 0, act: "오프닝", mapKey: "opening_stage_384x216", sceneTitle: "마왕과 사천왕 → 용사 일행 → 결전 → 「편의점에서 일하게 되는 이야기다」", playerFeel: "게임 맵 그대로의 도트 애니메틱 네 컷, 마지막 컷에서 계산대에 선 마왕", mechanics: ["place_opening_background(mapId)", "place_opening_charset_actor", "upsert_opening_emote"], sharedAssets: ["easyrpg-charset-monster2", "oprn-charset-modern2"] },
-  { id: "mk-01", atMinute: 1, act: "프롤로그", mapKey: "map_mk_throne", sceneTitle: "세계의 절반", playerFeel: "마왕으로 용사와 흥정하다 싸운다 — 이겨도 져도 『동귀어진』", mechanics: ["battleProcessing", "flash", "changeParty"], sharedAssets: ["easyrpg-faceset-monster-15"] },
-  { id: "mk-02", atMinute: 3, act: "전생", mapKey: "map_mk_room", sceneTitle: "잔고 0엔", playerFeel: "원룸에서 눈뜨고 통장과 전단지를 읽는다", mechanics: ["autorun", "playerTouch", "letter"], sharedAssets: ["shared-modern-casual-boy-olive-expressions-bust-base"] },
-  { id: "mk-03", atMinute: 5, act: "면접", mapKey: "map_mk_konbini", sceneTitle: "명찰 이름은 「마오」", playerFeel: "이력서 개그와 선택지, 갸루 선배 히나 등장, 채용 뒤 점원 앞치마로 갈아입는다", mechanics: ["choices", "bust-expression", "m2-024-change-actor-graphic"], sharedAssets: ["shared-modern-teacher-cardigan-expressions-bust-base", "shared-modern-casual-girl-pink-expressions-bust-base", "oprn-charset-scarloxy-people5"] },
-  { id: "mk-04", atMinute: 7, act: "근무 사흘", mapKey: "map_mk_konbini", sceneTitle: "계산대 · 진열 · 분리수거 · 핫스낵 · 발주 · 폐기", playerFeel: "손님마다 매뉴얼과 마왕식 답 중 고른다. 상자는 changeTile 로 치운다", mechanics: ["choices", "changeTile", "fieldHud", "variable"], sharedAssets: ["shared-modern-suit-boy-charcoal-expressions-bust-base"] },
-  { id: "mk-05", atMinute: 12, act: "저녁", mapKey: "map_mk_street", sceneTitle: "사천왕 리리스 · 고양이 가르곤 · 신사의 용사", playerFeel: "노을 상점가를 걸어 다니며 옛 부하와 원수를 만난다", mechanics: ["setLighting", "add_street_walkers", "link_jp_city_interior"], sharedAssets: ["shared-modern-apron-navy-expressions-bust-base"] },
-  { id: "mk-06", atMinute: 18, act: "사흘째 밤", mapKey: "map_mk_konbini", sceneTitle: "마왕의 힘인가, 알바 매뉴얼인가", playerFeel: "기억을 되찾은 용사가 쳐들어온다. 고른 길로 싸우고 결말이 갈린다", mechanics: ["battleProcessing", "changeParty", "triggerEnding"], sharedAssets: ["shared-modern-uni-boy-grey-expressions-bust-base"] },
-];
-
-const STORM_BASTION_BEATS: readonly FlagshipBeat[] = [
-  { id: "sb-00", atMinute: 0, act: "오프닝", mapKey: "opening_stage_480x270", sceneTitle: "폭풍 속 마력로 역류 → 전도성 수문 해자 → 3인 전술 진형 출격", playerFeel: "5컷 브리핑 오프닝으로 수면 감전·기둥 엄폐·삼각 합체기 규칙을 한눈에 체감", mechanics: ["opening.scenes"], sharedAssets: ["oprn-charset-heroes1"] },
-  { id: "sb-01", atMinute: 1, act: "전초기지", mapKey: "map_sb_outpost", sceneTitle: "수문 전초기지 작전 브리핑", playerFeel: "부관 레나의 브리핑과 전술 비석, 응급 보급함을 챙기고 3인 동행 대형으로 출격", mechanics: ["companions.fromParty", "changeItems"], sharedAssets: ["oprn-charset-fantasy-people1"] },
-  { id: "sb-02", atMinute: 2, act: "수문 해자", mapKey: "map_sb_sluice", sceneTitle: "전도성 수면 감전과 수문 레버 개방", playerFeel: "얕은 물 해자 위의 바위 대게·전기 뱀장어·동굴 박쥐를 번개창 연쇄 감전과 기둥 격돌로 제압하고 레버로 차단석을 개방", mechanics: ["author_field_command_scene", "changeTile", "waterChainLightning", "wallSlam"], sharedAssets: ["easyrpg-charset-monster7", "easyrpg-charset-monster8"] },
-  { id: "sb-03", atMinute: 4, act: "봉인 제단 결전", mapKey: "map_sb_sanctum", sceneTitle: "3×3 태고의 룬 거신병 다부위 파괴와 델타 트라이어드", playerFeel: "48×48 네이티브 3×3 거신병의 양팔·코어를 파괴하고 빙창으로 과부하 차징을 끊은 뒤 3인 삼각 합체기로 마무리", mechanics: ["configure_field_boss", "triple_delta_triad", "triggerEnding"], sharedAssets: ["oprn-boss-charset-fantasy1"] },
 ];
 
 export const FLAGSHIP_BEAT_MANIFESTS: Readonly<Record<FlagshipDemoId, FlagshipBeatManifest>> = {
@@ -318,27 +243,6 @@ export const FLAGSHIP_BEAT_MANIFESTS: Readonly<Record<FlagshipDemoId, FlagshipBe
     beats: EMERALD_CROWN_BEATS,
     styleLock: EMERALD_CROWN_STYLE_LOCK,
   },
-  "shitamachi-fourth-season": {
-    id: "shitamachi-fourth-season",
-    title: "시타마치의 네 번째 계절",
-    subtitle: "현대·일본 일상 연애 · 등롱 축제 전날의 상점가",
-    genreChoiceId: "story-cutscene",
-    targetMinutes: 15,
-    mapCount: 7,
-    endingCount: 4,
-    releaseOrder: 3,
-    priorityRank: 3,
-    summary: "등롱 축제 전날, 시타마치 상점가의 빵집·센토·진흥회 사무소를 걸어 다니며 소원 등롱 셋을 모으고, 점등 뒤 옥상에서 고백한다. 장면마다 고른 마음이 진심 결말 셋과 청춘 결말을 가른다.",
-    thumb: "/assets/generated/welcome/mini-03-moon.png",
-    cast: [
-      { id: "actor_hajin", name: "하진", role: "주인공 · 돌아온 전학생", assetId: "shared-modern-uni-boy-navy-expressions-bust-base" },
-      { id: "char_seoyeon", name: "서연", role: "학생회장 · 축제를 떠맡았다", assetId: "shared-modern-uni-girl-navy-expressions-bust-base" },
-      { id: "char_jiho", name: "지호", role: "빵집 딸 · 소꿉친구", assetId: "shared-modern-apron-olive-expressions-bust-base" },
-      { id: "char_yuna", name: "유나", role: "센토 손녀 · 같은 칸의 사진가", assetId: "shared-modern-uni-girl-sailor-expressions-bust-base" },
-    ],
-    beats: SHITAMACHI_FOURTH_SEASON_BEATS,
-    styleLock: SHITAMACHI_STYLE_LOCK,
-  },
   "first-love": {
     id: "first-love",
     title: "첫사랑",
@@ -347,8 +251,8 @@ export const FLAGSHIP_BEAT_MANIFESTS: Readonly<Record<FlagshipDemoId, FlagshipBe
     targetMinutes: 18,
     mapCount: 10,
     endingCount: 3,
-    releaseOrder: 4,
-    priorityRank: 4,
+    releaseOrder: 3,
+    priorityRank: 3,
     summary: "앱 회사 스튜디오 늘봄에 첫 출근한 디자이너 윤서하. 사수로 배정된 선임은 10년 전 말없이 전학 간 고등학교 방송부 선배 강지후였다. 그는 「처음 뵙겠습니다」라고 말한다. 월요일 옥상과 편의점, 수요일 야근, 금요일 발표와 막차까지 — 선택이 쌓여 세 결말로 갈린다.",
     thumb: "/assets/start/builtin/firstlove-title.webp",
     cast: [
@@ -360,57 +264,13 @@ export const FLAGSHIP_BEAT_MANIFESTS: Readonly<Record<FlagshipDemoId, FlagshipBe
     beats: FIRST_LOVE_BEATS,
     styleLock: FIRST_LOVE_STYLE_LOCK,
   },
-  "maou-konbini": {
-    id: "maou-konbini",
-    title: "전생한 마왕, 편의점 알바 시작하다",
-    subtitle: "현대 일본 일상 코미디 · 잔고 0엔에서 시작하는 마왕의 사흘",
-    genreChoiceId: "story-cutscene",
-    targetMinutes: 20,
-    mapCount: 6,
-    endingCount: 3,
-    releaseOrder: 5,
-    priorityRank: 5,
-    summary: "용사와의 동귀어진 끝에 현대 일본 원룸에서 눈뜬 암흑 마왕 제르바스. 잔고 0엔, 편의점 알바 전단지 한 장. 명찰 이름 「마오」로 사흘을 일하며 갸루 선배·점장·단골을 만나고, 저녁에는 찻집 알바가 된 사천왕과 고양이가 된 용왕을 만난다. 사흘째 밤, 기억을 되찾은 용사가 쳐들어온다 — 마왕의 힘인가, 알바 매뉴얼인가.",
-    thumb: "/assets/generated/title/maou-konbini-title.png",
-    cast: [
-      { id: "actor_hero", name: "마오(마왕 제르바스)", role: "주인공 · 전생한 마왕, 신입 알바", assetId: "shared-modern-casual-boy-olive-expressions-bust-base" },
-      { id: "npc_mk_hina", name: "히나", role: "2년 차 선배 알바 · 대학생", assetId: "shared-modern-casual-girl-pink-expressions-bust-base" },
-      { id: "npc_mk_manager", name: "사토미 점장", role: "해피 마트 점장", assetId: "shared-modern-teacher-cardigan-expressions-bust-base" },
-      { id: "npc_mk_tanaka", name: "다나카", role: "아침 8시 12분의 단골", assetId: "shared-modern-suit-boy-charcoal-expressions-bust-base" },
-      { id: "npc_mk_leon", name: "레온", role: "전생한 용사 · 고등학생", assetId: "shared-modern-uni-boy-grey-expressions-bust-base" },
-      { id: "npc_mk_lily", name: "리리", role: "옛 사천왕 몽마 리리스 · 찻집 알바", assetId: "shared-modern-apron-navy-expressions-bust-base" },
-    ],
-    beats: MAOU_KONBINI_BEATS,
-    styleLock: MAOU_KONBINI_STYLE_LOCK,
-  },
-  "storm-bastion": {
-    id: "storm-bastion",
-    title: "폭풍의 수문 요새",
-    subtitle: "현장 커맨드 전술 쇼케이스 · 수면 감전 해자와 3×3 거신병 부위 파괴",
-    genreChoiceId: "adventure-jrpg",
-    targetMinutes: 5,
-    mapCount: 3,
-    endingCount: 2,
-    releaseOrder: 6,
-    priorityRank: 6,
-    summary: "폭풍우가 몰아치는 밤, 버들항 북쪽 수문 요새의 마력로가 역류한다. 선봉대장 카이·뇌광 사수 세라·빙결 현자 볼트 3인 파티가 화면 전환 없이 걷던 맵 위에서 기둥 엄폐·벽 격돌·전도성 수면 감전 연쇄·삼각 합체기 『델타 트라이어드』로 3×3 거대 보스 『태고의 룬 거신병』을 제압하는 5분 전술 쇼케이스.",
-    thumb: "/assets/start/builtin/storm-title.webp",
-    cast: [
-      { id: "actor_hero", name: "카이", role: "수문 기사단 선봉장", assetId: "oprn-charset-heroes1" },
-      { id: "actor_sb_sera", name: "세라", role: "뇌광 전술 사수", assetId: "oprn-charset-heroes1" },
-      { id: "actor_sb_volt", name: "볼트", role: "빙결 룬 현자", assetId: "oprn-charset-heroes1" },
-      { id: "ev_sb_rune_titan", name: "태고의 룬 거신병", role: "3×3 제단 수호 거신 보스", assetId: "oprn-boss-charset-fantasy1" },
-    ],
-    beats: STORM_BASTION_BEATS,
-    styleLock: STORM_BASTION_STYLE_LOCK,
-  },
 } as const;
 
 export const FLAGSHIP_DEMO_BY_CHOICE: Partial<Record<NewProjectChoiceId, FlagshipDemoId>> = {
   "adventure-jrpg": "chrono-bell",
   "monster-collect": "emerald-crown",
   "partner-raise": "emerald-crown",
-  "story-cutscene": "shitamachi-fourth-season",
+  "story-cutscene": "first-love",
 } as const;
 
 export const FLAGSHIP_DEMO_ID_BY_CHOICE = FLAGSHIP_DEMO_BY_CHOICE;

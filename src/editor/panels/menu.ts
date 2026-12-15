@@ -1250,10 +1250,7 @@ function sampleProjectCommands(): readonly MenuCommand[] {
   return [
     item("폴른 스타: 추락한 별과 태엽의 성녀 (기본 JRPG 데모)", "menu-project-demo-chrono-bell", () => void loadFlagshipDemoInEditor("chrono-bell")),
     item("아스트라 호라이즌: 다우닝 시티와 여명의 날개 (기본 몬스터 수집 데모)", "menu-project-demo-emerald-crown", () => void loadFlagshipDemoInEditor("emerald-crown")),
-    item("시타마치 사계절 (기본 현대 연애 데모)", "menu-project-demo-shitamachi", () => void loadFlagshipDemoInEditor("shitamachi-fourth-season")),
-    item("첫사랑 (기본 오피스 로맨스 데모)", "menu-project-demo-first-love", () => void loadFlagshipDemoInEditor("first-love")),
-    item("전생한 마왕, 편의점 알바 시작하다 (기본 현대 코미디 데모)", "menu-project-demo-maou-konbini", () => void loadFlagshipDemoInEditor("maou-konbini")),
-    item("폭풍의 수문 요새 (현장 커맨드·합체기 전술 데모)", "menu-project-demo-storm-bastion", () => void loadFlagshipDemoInEditor("storm-bastion")),
+    item("첫사랑 (기본 감성 스토리 데모)", "menu-project-demo-first-love", () => void loadFlagshipDemoInEditor("first-love")),
     { kind: "separator" },
     item("고대 유적의 파수꾼: 세 개의 무기 (2D 액션 RPG · 손맛 튜닝 예제)", "menu-project-action-rpg-demo", () => void newActionRpgDemoProject()),
     item("Scarloxy 몬스터 초원 데모", "menu-project-scarloxy-demo", () => void newScarloxyDemoProject()),

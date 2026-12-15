@@ -7,7 +7,7 @@
  * 결말 갈래와 새벽 2시의 진실은 visibility "ai-hidden" 으로 두어 조수의 새 글이 미리 새지 않게 한다.
  */
 import type { Project } from "@/project/types";
-import { loreExec, writeCodex, type CodexEntry, type CodexRelation, type LoreExec } from "./loreKit";
+import { loreExec, writeCodex, type CodexEntry, type CodexRelation, type LoreExec } from "@/project/flagship/loreKit";
 
 const MAP = {
   store: "map_mk_konbini",

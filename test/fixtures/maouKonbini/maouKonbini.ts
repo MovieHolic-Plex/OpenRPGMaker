@@ -25,7 +25,6 @@ import { createJpCityTileset, JP_CITY_ID } from "@/project/defaults/jpCity";
 import { deserialize, serialize } from "@/project/io";
 import { applyMaouKonbiniLore } from "./maouKonbiniLore";
 import type { ActorRecord as Actor, Command, EnemyRecord as Enemy, GameMap, Project, TroopRecord as Troop } from "@/project/types";
-import { FLAGSHIP_BEAT_MANIFESTS } from "./beats";
 import {
   approach, bgm, CAST, caption, type Cell, choices, clearTint, emote, event, execTool, exitVia, face, faceHero, fadeIn, fadeOut, flash,
   gone, ifCond, m2, mustBlock, mustReach, mustWalk, nearestFree, note, page, panBack, panTo, playSe, say, setSw, setVar, shake, stopBgm, swOff, swOn, think, thinkAs,
@@ -34,7 +33,6 @@ import {
 import throneBackdrop from "./maouKonbiniBackdrops/battle_backdrop_maou_throne_212b9127.json" with { type: "json" };
 import konbiniBackdrop from "./maouKonbiniBackdrops/battle_backdrop_maou_konbini_night_matte_63290325.json" with { type: "json" };
 import { buildMaouOpening, buildMaouThrone, setupMaouTitle, stageMaouRoomWake } from "./maouKonbiniOpening";
-import type { FlagshipDemoBuildResult } from "./types";
 
 // ── 상태 ──
 const V_STAGE = "var_mk_stage";
@@ -1317,7 +1315,7 @@ function defineEndings(project: Project): void {
   end(END_POWER, "마왕 재림… 그리고 변상", 5, "dark", "암흑 마왕 제르바스", "마왕 엔딩", END_ART.power);
 }
 
-export function createMaouKonbiniFlagshipDemo(): FlagshipDemoBuildResult {
+export function createMaouKonbiniFlagshipDemo(): { project: Project; serialized: string } {
   const project = createBlankProject();
   project.meta.title = "전생한 마왕, 편의점 알바 시작하다";
   project.meta.author = "OPRN Flagship Studio";
@@ -1390,8 +1388,6 @@ export function createMaouKonbiniFlagshipDemo(): FlagshipDemoBuildResult {
   const serialized = serialize(project);
   const reloaded = deserialize(serialized);
   return {
-    id: "maou-konbini",
-    manifest: { ...FLAGSHIP_BEAT_MANIFESTS["maou-konbini"], mapCount: Object.keys(reloaded.maps).length, endingCount: reloaded.endings?.length ?? 0 },
     project: reloaded,
     serialized,
   };

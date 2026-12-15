@@ -219,7 +219,7 @@ await withTsModule("src/project/flagship/index.ts", "flagship-showcase.mjs", asy
   const {
     createChronoBellFlagshipDemo,
     createEmeraldCrownFlagshipDemo,
-    createShitamachiFourthSeasonFlagshipDemo,
+    createFirstLoveFlagshipDemo,
     validateFlagshipStyleLock,
   } = flagshipMod;
 
@@ -227,9 +227,9 @@ await withTsModule("src/project/flagship/index.ts", "flagship-showcase.mjs", asy
   console.log(`1. Building flagship demo project(s)${ONLY_DEMO ? ` (${ONLY_DEMO})` : ""}...`);
   const chrono = !ONLY_DEMO || ONLY_DEMO === "chrono-bell" ? createChronoBellFlagshipDemo() : null;
   const emerald = !ONLY_DEMO || ONLY_DEMO === "emerald-crown" ? createEmeraldCrownFlagshipDemo() : null;
-  const shitamachi = !ONLY_DEMO || ONLY_DEMO === "shitamachi-fourth-season" ? createShitamachiFourthSeasonFlagshipDemo() : null;
+  const firstLove = !ONLY_DEMO || ONLY_DEMO === "first-love" ? createFirstLoveFlagshipDemo() : null;
 
-  for (const built of [chrono, emerald, shitamachi].filter(Boolean)) {
+  for (const built of [chrono, emerald, firstLove].filter(Boolean)) {
     const lockReport = validateFlagshipStyleLock(built.id, built.project);
     console.log(`[style-lock] ${built.id}:`, JSON.stringify(lockReport));
     assert.equal(lockReport.ok, true, `Style lock failed for ${built.id}: ${lockReport.violations.join(", ")}`);
@@ -528,99 +528,6 @@ await withTsModule("src/project/flagship/index.ts", "flagship-showcase.mjs", asy
       });
       await page.screenshot({ path: path.join(OUT_DIR, "emerald-12-ending.png") });
       rec.screenshots.push("emerald-12-ending.png");
-      rec.consoleErrors = consoleErrors;
-      await context.close();
-    }
-
-    // =========================================================================
-    // FLAGSHIP #3: 시타마치의 네 번째 계절 (`shitamachi-fourth-season`)
-    // =========================================================================
-    if (!ONLY_DEMO || ONLY_DEMO === "shitamachi-fourth-season") {
-      console.log("4. Playing Flagship #3: shitamachi-fourth-season in player.html...");
-      const { context, page, consoleErrors } = await bootFlagshipInPlayer(
-        browser,
-        server.url,
-        "shitamachi-fourth-season",
-        shitamachi.serialized,
-        { width: 1024, height: 768 },
-      );
-      const rec = showcaseReport.demos["shitamachi-fourth-season"];
-
-      await page.screenshot({ path: path.join(OUT_DIR, "shitamachi-01-title.png") });
-      rec.screenshots.push("shitamachi-01-title.png");
-
-      await page.keyboard.press("Enter");
-      await waitForOpeningReady(page);
-      await page.screenshot({ path: path.join(OUT_DIR, "shitamachi-02-opening.png") });
-      rec.screenshots.push("shitamachi-02-opening.png");
-
-      const openingGif = await captureGifFrames(page, "shitamachi-opening", 12, 240);
-      rec.gifs.push(openingGif);
-
-      await waitForFieldReady(page);
-      await page.screenshot({ path: path.join(OUT_DIR, "shitamachi-03-arcade-street.png") });
-      rec.screenshots.push("shitamachi-03-arcade-street.png");
-
-      // Tour key daily routine interior venues (#2944)
-      const startState = await page.evaluate(() => window.__oprnDebug.readState());
-      for (const [slug, mapId, tx, ty] of [
-        ["shitamachi-04-council-room.png", "map_venue_council", 9, 7],
-        ["shitamachi-05-bakery-cafe.png", "map_venue_bakery", 9, 7],
-        ["shitamachi-06-rooftop-sunset.png", "map_venue_rooftop", 10, 7],
-        ["shitamachi-07-sento-bathhouse.png", "map_venue_sento", 11, 8],
-      ]) {
-        if (shitamachi.project.maps[mapId]) {
-          await page.evaluate(([id, x, y]) => window.__oprnDebug.teleport(id, x, y), [mapId, tx, ty]);
-          await page.waitForTimeout(500);
-          await page.screenshot({ path: path.join(OUT_DIR, slug) });
-          rec.screenshots.push(slug);
-        }
-      }
-
-      await page.evaluate(
-        ([id, x, y]) => window.__oprnDebug.teleport(id, x, y),
-        [startState.currentMapId, startState.x, startState.y],
-      );
-      await page.waitForTimeout(500);
-
-      // Talk to Seoyeon (`ev_shitamachi_seoyeon`) -> 1024x768 dual-fullbody-veil stage + lantern `changeTile`
-      await page.evaluate(() => window.__oprnInput.face("up"));
-      await page.evaluate(() => {
-        void window.__oprnInput.action();
-      });
-      await page.waitForSelector('[data-testid="dialogue-box"]', { timeout: 15_000 });
-      await page.waitForTimeout(400);
-      await page.screenshot({ path: path.join(OUT_DIR, "shitamachi-08-dual-fullbody-dialogue.png") });
-      rec.screenshots.push("shitamachi-08-dual-fullbody-dialogue.png");
-
-      const dialogueGif = await captureGifFrames(page, "shitamachi-dialogue-choice", 10, 220, async (i) => {
-        if (i === 2) await page.keyboard.press("Enter").catch(() => {});
-      });
-      rec.gifs.push(dialogueGif);
-
-      const st1 = await advanceDialogueToChoicesOrClose(page);
-      if (st1 === "choices") {
-        await page.screenshot({ path: path.join(OUT_DIR, "shitamachi-09-lantern-choice.png") });
-        rec.screenshots.push("shitamachi-09-lantern-choice.png");
-        await clickChoiceButton(page, 0);
-      }
-      await advanceDialogueToChoicesOrClose(page);
-      await page.waitForTimeout(400);
-
-      // Talk to Confession Stage (`ev_shitamachi_confession`) -> Seoyeon True Ending
-      await page.evaluate(() => window.__oprnInput.face("right"));
-      await page.evaluate(() => {
-        void window.__oprnInput.action();
-      });
-      const st2 = await advanceDialogueToChoicesOrClose(page);
-      assert.equal(st2, "choices", "Expected festival confession route choices");
-      await page.screenshot({ path: path.join(OUT_DIR, "shitamachi-10-confession-choices.png") });
-      rec.screenshots.push("shitamachi-10-confession-choices.png");
-      await clickChoiceButton(page, 0);
-
-      await waitForEndingReady(page, 30_000);
-      await page.screenshot({ path: path.join(OUT_DIR, "shitamachi-11-ending.png") });
-      rec.screenshots.push("shitamachi-11-ending.png");
       rec.consoleErrors = consoleErrors;
       await context.close();
     }
