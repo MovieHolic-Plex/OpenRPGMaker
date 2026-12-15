@@ -381,8 +381,8 @@ export function battleMessageWindow(state: BattleDirectorState): HTMLElement {
   return windowNode;
 }
 
-/** 3세대 문장 출력 속도: 한 글자당 ms(약 2프레임). 문장 하나는 최대 1.2초 비트 안에 끝난다. */
-const MESSAGE_TYPE_MS = 28;
+/** 3세대 문장 출력 속도: 한 글자당 ms(GBA Fast 약 1프레임). 공격 전 문장이 시원하게 끝나도록 14ms 로 유지. */
+const MESSAGE_TYPE_MS = 14;
 const messageTypers = new WeakMap<HTMLElement, { timer: number; finish: () => void }>();
 
 /** 글자 단위로 나오는 중이면 한 번에 끝낸다. 끝낸 게 있으면 true — 호출자는 이 확인키를 여기서 소비한다. */

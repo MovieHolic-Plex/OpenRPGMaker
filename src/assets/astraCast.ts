@@ -49,7 +49,7 @@ export const astraProfessorVariantBustId = (variant: AstraProfessorBustVariant, 
   `oprn_astra_cast_professor_${variant.replace(/-/gu, "_")}_bust_${expression}`;
 
 const castBustUrl = (cid: AstraCastId, expression: AstraCastExpression): string =>
-  `/assets/emerald-monster/cast-v3/${cid}/bust-${expression}.png`;
+  `/assets/emerald-monster/cast-pixel64/${cid}/bust-${expression}.png`;
 
 export const ASTRA_CAST_URLS: Readonly<Record<string, string>> = Object.fromEntries(
   (Object.entries(ASTRA_CAST_EXPRESSIONS) as [AstraCastId, readonly AstraCastExpression[]][]).flatMap(([cid, expressions]) => expressions.flatMap((expression) => [

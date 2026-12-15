@@ -1087,6 +1087,14 @@ function pokemonFightSubmenu(snapshot: BattleSnapshot, options: BattleCommandPan
     // PP 0 은 우측 상자의 붉은 「PP 0/N」 이 이미 말한다 — 같은 뜻의 긴 문장을 또 쓰면 「뒤로」 와 겹쳤다(2026-10-21 PP-empty overlap). 버튼의 reason(title/aria)은 그대로.
     infoNodes.push(moveInfoBox(slot, project, skill, pp, skill?.maxPp, ppFailure ? undefined : reason, foe));
   }
+  // GBA 4칸 기술 상자에서 빈 칸은 「-」로 채워 좌우 대칭을 지킨다(커서 탐색 대상에서 제외).
+  for (let emptySlot = moves.length; emptySlot < 4; emptySlot += 1) {
+    const empty = document.createElement("div");
+    empty.className = "battle-move-empty";
+    empty.setAttribute("aria-hidden", "true");
+    empty.textContent = "-";
+    nodes.push(empty);
+  }
   // 3세대 화면의 우측 정보 상자: 커서가 선 기술의 PP·타입. 커서 연동은 CSS(형제 선택자)가 한다.
   nodes.push(...infoNodes);
   return nodes;

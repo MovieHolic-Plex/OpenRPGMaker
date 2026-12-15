@@ -1,0 +1,167 @@
+{
+  "pass": false,
+  "fails": [
+    "base: eyes differ in colour counts by 15 px (> 2)",
+    "surprised: eyes differ in colour counts by 10 px (> 6)"
+  ],
+  "measures": {
+    "base": {
+      "size": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "partialAlpha": 0,
+      "cornersTransparent": true,
+      "top": 3,
+      "bottomCover": 0.969,
+      "headTouchesSide": false,
+      "headWidth": 48,
+      "headCentreOffset": 0.0,
+      "outlineDark": 1.0,
+      "eyes": [
+        [
+          7,
+          6,
+          31,
+          36
+        ],
+        [
+          7,
+          5,
+          32,
+          36
+        ]
+      ],
+      "eyeColourGap": 15,
+      "eyesSymmetric": false
+    },
+    "happy": {
+      "size": [
+        64,
+        64
+      ],
+      "colours": 15,
+      "partialAlpha": 0,
+      "cornersTransparent": true,
+      "top": 3,
+      "bottomCover": 0.969,
+      "headTouchesSide": false,
+      "headWidth": 48,
+      "headCentreOffset": 0.0,
+      "outlineDark": 1.0,
+      "eyes": null,
+      "eyeColourGap": null,
+      "eyesSymmetric": null
+    },
+    "sad": {
+      "size": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "partialAlpha": 0,
+      "cornersTransparent": true,
+      "top": 3,
+      "bottomCover": 0.969,
+      "headTouchesSide": false,
+      "headWidth": 48,
+      "headCentreOffset": 0.0,
+      "outlineDark": 1.0,
+      "eyes": [
+        [
+          7,
+          5,
+          33,
+          37
+        ],
+        [
+          7,
+          5,
+          33,
+          37
+        ]
+      ],
+      "eyeColourGap": 0,
+      "eyesSymmetric": true
+    },
+    "angry": {
+      "size": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "partialAlpha": 0,
+      "cornersTransparent": true,
+      "top": 3,
+      "bottomCover": 0.969,
+      "headTouchesSide": false,
+      "headWidth": 48,
+      "headCentreOffset": 0.0,
+      "outlineDark": 1.0,
+      "eyes": [
+        [
+          7,
+          7,
+          31,
+          37
+        ],
+        [
+          7,
+          6,
+          32,
+          37
+        ]
+      ],
+      "eyeColourGap": 7,
+      "eyesSymmetric": false
+    },
+    "surprised": {
+      "size": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "partialAlpha": 0,
+      "cornersTransparent": true,
+      "top": 3,
+      "bottomCover": 0.969,
+      "headTouchesSide": false,
+      "headWidth": 48,
+      "headCentreOffset": 0.0,
+      "outlineDark": 1.0,
+      "eyes": [
+        [
+          7,
+          7,
+          31,
+          37
+        ],
+        [
+          7,
+          6,
+          32,
+          37
+        ]
+      ],
+      "eyeColourGap": 10,
+      "eyesSymmetric": false
+    }
+  },
+  "hashes": {
+    "base": "e0aa58abfb4afb91eca5000d086de47d016d43be4a9defb35ba47bfa5d4ed999",
+    "happy": "f36ccbdea59a97ea1a028652da53962325a8f70be113b07ed4356b51dabbf82a",
+    "sad": "f82043c719453413055ed02fb78687af00bd2b67237a8d7177efd6cf99182634",
+    "angry": "307b1030b68c6ac3f1d80eaaa6255f3d9fa792a3c7bc4c41d470f3b5c3d342fb",
+    "surprised": "3b947deddfd53c59d60b66faad954927f4f466359f353dfaf8c9c36dc4696002"
+  },
+  "nativeGrid": [
+    62,
+    62
+  ],
+  "place": {
+    "f": 1.0,
+    "x0": -1,
+    "y0": -2
+  }
+}

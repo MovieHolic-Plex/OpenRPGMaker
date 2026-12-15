@@ -1,0 +1,57 @@
+{
+  "pipeline": "chargen-busts64-quad2x2",
+  "nativeGrid": [
+    63,
+    62
+  ],
+  "gridPeriod": 19.6,
+  "place": {
+    "f": 1.0,
+    "x0": 0,
+    "y0": -2
+  },
+  "fixes": [],
+  "pictures": {
+    "bust-base.png": {
+      "source": "/tmp/astra-pixel64-raw/agent-base-raw.png",
+      "sourceSha256": "d838d9a313d0d425acbc95b4c692c16f98ac55afde9d12cf65fcb0b50edd5a32",
+      "pixelSha256": "4db7dc1ccc2106ac7409e550538e3700514fe1a49cccbfe539abc289c1c32591",
+      "face48Sha256": "59491e039fe8ffed80e1c240b498c68bc97021d702d837ef8cdb2d0ea3d52519"
+    },
+    "bust-happy.png": {
+      "source": "/tmp/astra-pixel64-raw/agent-quad-raw.png",
+      "sourceSha256": "a68a56a0b7edc29aa87c79d830e474539dedb66324057c3dbfec3d12729198bd",
+      "pixelSha256": "9bbeb22494a96b87bc52a4a020c6d9e7a32d4ebe5e6c2539db3a78ea41d57940",
+      "face48Sha256": "9927159796c887e7896ef0f6880b0764df6cc9f4b5c4928fc1a41da3cb8aada8"
+    },
+    "bust-sad.png": {
+      "source": "/tmp/astra-pixel64-raw/agent-quad-raw.png",
+      "sourceSha256": "a68a56a0b7edc29aa87c79d830e474539dedb66324057c3dbfec3d12729198bd",
+      "pixelSha256": "e9a0c15ccb77d7d173922814cded3f8d4420f98461d83bbd4d3b05be0253c114",
+      "face48Sha256": "c69febe13e0c76f34008ba01bef952f184e6e4a480f2bcb6a875cb9817ada082"
+    },
+    "bust-angry.png": {
+      "source": "/tmp/astra-pixel64-raw/agent-quad-raw.png",
+      "sourceSha256": "a68a56a0b7edc29aa87c79d830e474539dedb66324057c3dbfec3d12729198bd",
+      "pixelSha256": "142a5304f73e330dc3a752668800499d0dd74d0136bfe1e4e73c7bf2e21320dc",
+      "face48Sha256": "ad1e42ca5cbd8f8f66f7ace47a28bbd462b198c170ee5a983e098c227ba93a26"
+    },
+    "bust-surprised.png": {
+      "source": "/tmp/astra-pixel64-raw/agent-quad-raw.png",
+      "sourceSha256": "a68a56a0b7edc29aa87c79d830e474539dedb66324057c3dbfec3d12729198bd",
+      "pixelSha256": "6d5ef8347ae871dc9f6a720697499a8102611e9d93d90fce87dace47be0ab1da",
+      "face48Sha256": "b93c13a455e8f60b1597de9737f942db9d5f547e334bb22964a2b198805d0a31"
+    }
+  },
+  "face48Crop": {
+    "x0": 8,
+    "y0": 6,
+    "scale": 1.0,
+    "bg": [
+      130,
+      185,
+      228,
+      255
+    ]
+  }
+}

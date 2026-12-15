@@ -90,7 +90,7 @@ function helloShot(cast: AstraIntroCast): OpeningAnimatic {
     meadow({ x: 0 }),
     { id: "soft", kind: "shape", shape: "rect", role: "effect", space: "screen", color: "#ffffff", x: 0, y: 0, width: STAGE.width, height: STAGE.height, opacity: 0.28 },
     ...pops,
-  ], { kind: "wipe-left", durationMs: 250, color: "#ffffff" }, cast.starters.slice(0, 3).map((_, i) => ({ id: `pop-${i}`, resourceId: SE.pop, atMs: 120 + i * 220, durationMs: 700, volume: 0.5 })));
+  ], { kind: "fade", durationMs: 220, color: "#ffffff" }, cast.starters.slice(0, 3).map((_, i) => ({ id: `pop-${i}`, resourceId: SE.pop, atMs: 120 + i * 220, durationMs: 700, volume: 0.5 })));
 }
 
 // ── 3. 로고 ─────────────────────────────────────────────────────────────

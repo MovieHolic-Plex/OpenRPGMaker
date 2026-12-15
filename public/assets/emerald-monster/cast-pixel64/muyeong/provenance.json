@@ -1,0 +1,57 @@
+{
+  "pipeline": "chargen-busts64-quad2x2",
+  "nativeGrid": [
+    62,
+    62
+  ],
+  "gridPeriod": 19.6,
+  "place": {
+    "f": 1.0,
+    "x0": -1,
+    "y0": -2
+  },
+  "fixes": [],
+  "pictures": {
+    "bust-base.png": {
+      "source": "/tmp/astra-pixel64-raw/muyeong-base-raw.png",
+      "sourceSha256": "c8c0b74dd6813bf07d6ce152c0bd47d30ecde1e61f47e7cd247bdf7194e13e5d",
+      "pixelSha256": "e0aa58abfb4afb91eca5000d086de47d016d43be4a9defb35ba47bfa5d4ed999",
+      "face48Sha256": "67ad94a6a5d1597339e5f95861f26908ed2feebe7a8f5ca8499fc4f5277d069c"
+    },
+    "bust-happy.png": {
+      "source": "/tmp/astra-pixel64-raw/muyeong-quad-raw.png",
+      "sourceSha256": "9be334c3f29b7e649312212f668e47b04e14064bcee633ae04b9ae5d2a43b409",
+      "pixelSha256": "f36ccbdea59a97ea1a028652da53962325a8f70be113b07ed4356b51dabbf82a",
+      "face48Sha256": "b127e05ba7ed3c1e2ec1d98a4590ba592d3e0c24fb6492674334f2a34867e476"
+    },
+    "bust-sad.png": {
+      "source": "/tmp/astra-pixel64-raw/muyeong-quad-raw.png",
+      "sourceSha256": "9be334c3f29b7e649312212f668e47b04e14064bcee633ae04b9ae5d2a43b409",
+      "pixelSha256": "f82043c719453413055ed02fb78687af00bd2b67237a8d7177efd6cf99182634",
+      "face48Sha256": "38bbc467a0d4fd524eaf49b7ea46ecad6c4ff9015267919193c89bf7738958c5"
+    },
+    "bust-angry.png": {
+      "source": "/tmp/astra-pixel64-raw/muyeong-quad-raw.png",
+      "sourceSha256": "9be334c3f29b7e649312212f668e47b04e14064bcee633ae04b9ae5d2a43b409",
+      "pixelSha256": "307b1030b68c6ac3f1d80eaaa6255f3d9fa792a3c7bc4c41d470f3b5c3d342fb",
+      "face48Sha256": "fa06d80eb9369d522cb028fcd3b6ac15bd68c423ff1455d2f0d691dfff8e003b"
+    },
+    "bust-surprised.png": {
+      "source": "/tmp/astra-pixel64-raw/muyeong-quad-raw.png",
+      "sourceSha256": "9be334c3f29b7e649312212f668e47b04e14064bcee633ae04b9ae5d2a43b409",
+      "pixelSha256": "3b947deddfd53c59d60b66faad954927f4f466359f353dfaf8c9c36dc4696002",
+      "face48Sha256": "589b19784044bd2ccf9662ea238acfe53600eb909409eba5f8e759cd05430562"
+    }
+  },
+  "face48Crop": {
+    "x0": 8,
+    "y0": 6,
+    "scale": 1.0,
+    "bg": [
+      130,
+      185,
+      228,
+      255
+    ]
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "pass": false,
+  "fails": [
+    "base: head top y7 outside [1, 4]",
+    "base: eyes differ in colour counts by 4 px (> 2)",
+    "happy: head top y7 outside [1, 4]",
+    "sad: head top y7 outside [1, 4]",
+    "angry: head top y7 outside [1, 4]",
+    "surprised: head top y7 outside [1, 4]",
+    "surprised: eyes differ in colour counts by 8 px (> 6)"
+  ],
+  "measures": {
+    "base": {
+      "size": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "partialAlpha": 0,
+      "cornersTransparent": true,
+      "top": 7,
+      "bottomCover": 0.797,
+      "headTouchesSide": false,
+      "headWidth": 45,
+      "headCentreOffset": -0.5,
+      "outlineDark": 0.956,
+      "eyes": [
+        [
+          6,
+          5,
+          34,
+          38
+        ],
+        [
+          5,
+          5,
+          34,
+          38
+        ]
+      ],
+      "eyeColourGap": 4,
+      "eyesSymmetric": false
+    },
+    "happy": {
+      "size": [
+        64,
+        64
+      ],
+      "colours": 14,
+      "partialAlpha": 0,
+      "cornersTransparent": true,
+      "top": 7,
+      "bottomCover": 0.797,
+      "headTouchesSide": false,
+      "headWidth": 45,
+      "headCentreOffset": -0.5,
+      "outlineDark": 0.956,
+      "eyes": [
+        [
+          3,
+          4,
+          29,
+          32
+        ],
+        [
+          4,
+          3,
+          29,
+          31
+        ]
+      ],
+      "eyeColourGap": 0,
+      "eyesSymmetric": true
+    },
+    "sad": {
+      "size": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "partialAlpha": 0,
+      "cornersTransparent": true,
+      "top": 7,
+      "bottomCover": 0.797,
+      "headTouchesSide": false,
+      "headWidth": 45,
+      "headCentreOffset": -0.5,
+      "outlineDark": 0.956,
+      "eyes": [
+        [
+          8,
+          6,
+          34,
+          39
+        ],
+        [
+          8,
+          6,
+          34,
+          39
+        ]
+      ],
+      "eyeColourGap": 6,
+      "eyesSymmetric": false
+    },
+    "angry": {
+      "size": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "partialAlpha": 0,
+      "cornersTransparent": true,
+      "top": 7,
+      "bottomCover": 0.797,
+      "headTouchesSide": false,
+      "headWidth": 45,
+      "headCentreOffset": -0.5,
+      "outlineDark": 0.956,
+      "eyes": [
+        [
+          9,
+          6,
+          34,
+          39
+        ],
+        [
+          8,
+          6,
+          34,
+          39
+        ]
+      ],
+      "eyeColourGap": 7,
+      "eyesSymmetric": false
+    },
+    "surprised": {
+      "size": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "partialAlpha": 0,
+      "cornersTransparent": true,
+      "top": 7,
+      "bottomCover": 0.797,
+      "headTouchesSide": false,
+      "headWidth": 45,
+      "headCentreOffset": -0.5,
+      "outlineDark": 0.956,
+      "eyes": [
+        [
+          7,
+          7,
+          33,
+          39
+        ],
+        [
+          8,
+          7,
+          33,
+          39
+        ]
+      ],
+      "eyeColourGap": 8,
+      "eyesSymmetric": false
+    }
+  },
+  "hashes": {
+    "base": "55551d1ca14659cce784084f57659394075f6f628a9bae1fcac1ca7c28677b97",
+    "happy": "16b8a2dfc7d163ce5e6d371f77d2ccda86268204659dafb6e34d681e0be7511b",
+    "sad": "3cbd3032910aed541cab3a5d24485b5f3668b19c5bb6aae990cce9ea1910a81d",
+    "angry": "60b7f3d917fbfc99727dd501ce8bd67058fa37369d8882323ecfd1530136a618",
+    "surprised": "534268d1a2615f29d67b030ce4e1b6fa1feebcf81dd3b230cb5c17849a659ffd"
+  },
+  "nativeGrid": [
+    59,
+    59
+  ],
+  "place": {
+    "f": 1.0,
+    "x0": -2,
+    "y0": -5
+  }
+}

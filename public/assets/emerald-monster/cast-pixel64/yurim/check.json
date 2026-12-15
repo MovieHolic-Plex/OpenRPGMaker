@@ -1,0 +1,178 @@
+{
+  "pass": false,
+  "fails": [
+    "base: head top y15 outside [1, 4]",
+    "base: head width 34 outside 37..63",
+    "base: eyes not symmetric [[6, 5, 34, 38], [6, 7, 34, 40]]",
+    "base: eyes differ in colour counts by 6 px (> 2)",
+    "happy: head top y15 outside [1, 4]",
+    "happy: head width 34 outside 37..63",
+    "sad: head top y15 outside [1, 4]",
+    "sad: head width 34 outside 37..63",
+    "angry: head top y15 outside [1, 4]",
+    "angry: head width 34 outside 37..63",
+    "surprised: head top y15 outside [1, 4]",
+    "surprised: head width 34 outside 37..63",
+    "surprised: eyes not symmetric [[7, 5, 34, 38], [7, 7, 34, 40]]"
+  ],
+  "measures": {
+    "base": {
+      "size": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "partialAlpha": 0,
+      "cornersTransparent": true,
+      "top": 15,
+      "bottomCover": 0.766,
+      "headTouchesSide": false,
+      "headWidth": 34,
+      "headCentreOffset": 0.0,
+      "outlineDark": 1.0,
+      "eyes": [
+        [
+          6,
+          5,
+          34,
+          38
+        ],
+        [
+          6,
+          7,
+          34,
+          40
+        ]
+      ],
+      "eyeColourGap": 6,
+      "eyesSymmetric": false
+    },
+    "happy": {
+      "size": [
+        64,
+        64
+      ],
+      "colours": 15,
+      "partialAlpha": 0,
+      "cornersTransparent": true,
+      "top": 15,
+      "bottomCover": 0.766,
+      "headTouchesSide": false,
+      "headWidth": 34,
+      "headCentreOffset": 0.0,
+      "outlineDark": 1.0,
+      "eyes": null,
+      "eyeColourGap": null,
+      "eyesSymmetric": null
+    },
+    "sad": {
+      "size": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "partialAlpha": 0,
+      "cornersTransparent": true,
+      "top": 15,
+      "bottomCover": 0.766,
+      "headTouchesSide": false,
+      "headWidth": 34,
+      "headCentreOffset": 0.0,
+      "outlineDark": 1.0,
+      "eyes": [
+        [
+          5,
+          3,
+          36,
+          38
+        ],
+        [
+          5,
+          5,
+          36,
+          40
+        ]
+      ],
+      "eyeColourGap": 5,
+      "eyesSymmetric": false
+    },
+    "angry": {
+      "size": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "partialAlpha": 0,
+      "cornersTransparent": true,
+      "top": 15,
+      "bottomCover": 0.766,
+      "headTouchesSide": false,
+      "headWidth": 34,
+      "headCentreOffset": 0.0,
+      "outlineDark": 1.0,
+      "eyes": [
+        [
+          8,
+          5,
+          34,
+          38
+        ],
+        [
+          9,
+          7,
+          34,
+          40
+        ]
+      ],
+      "eyeColourGap": 6,
+      "eyesSymmetric": false
+    },
+    "surprised": {
+      "size": [
+        64,
+        64
+      ],
+      "colours": 16,
+      "partialAlpha": 0,
+      "cornersTransparent": true,
+      "top": 15,
+      "bottomCover": 0.766,
+      "headTouchesSide": false,
+      "headWidth": 34,
+      "headCentreOffset": 0.0,
+      "outlineDark": 1.0,
+      "eyes": [
+        [
+          7,
+          5,
+          34,
+          38
+        ],
+        [
+          7,
+          7,
+          34,
+          40
+        ]
+      ],
+      "eyeColourGap": 3,
+      "eyesSymmetric": false
+    }
+  },
+  "hashes": {
+    "base": "7fd379b8f2bce535b0ee84b71cd80d0b4ad796bcedbf9c2497a872bf03d4790a",
+    "happy": "a3f28f2b9d7aa9736184bc8319e0bfca76c109f7f680238991c2c26d073cb105",
+    "sad": "e8b2a1a4413493d2f3aaad3826aa3567b4aa0d51adbd40a976777f84381581f9",
+    "angry": "aa80d2e6c4f6aed97f4d837f5dd54da31648d1961e3b9db28778bd4272d3efce",
+    "surprised": "e55f2f14b95e3a152453497f17849b404bfb9f14f9014d592992e054fccedf0c"
+  },
+  "nativeGrid": [
+    51,
+    51
+  ],
+  "place": {
+    "f": 1.0,
+    "x0": -7,
+    "y0": -13
+  }
+}

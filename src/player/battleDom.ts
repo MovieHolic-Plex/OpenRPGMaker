@@ -86,7 +86,7 @@ import { keepResultPanelOffParty } from "@/player/battleResultPlacement";
 import { runtimeUiText } from "@/player/runtimeUiStrings";
 
 /** 포켓몬 스킨의 동작 템포(배율). 05-poses-motion.css·20-pokemon-skin.css 의 포켓몬 전환 길이도 이 배율로 줄여 두었다. */
-export const POKEMON_MOTION_TEMPO = 1.5;
+export const POKEMON_MOTION_TEMPO = 1.75;
 
 export interface BattleDomOptions {
   readonly host: HTMLElement;
