@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.651.1 — 2026-12-15
+
+### 주요 변경
+
+- **fallen-star** — resolve adversarial review portrait, world, map, cutscene, and QA defects (#6000) (`b8c4dd8`)
+
+### 수정
+
+- **fallen-star** — resolve adversarial review portrait, world, map, cutscene, and QA defects (#6000) (`b8c4dd8`)
+
 ## 0.651.0 — 2026-12-14
 
 ### 주요 변경
