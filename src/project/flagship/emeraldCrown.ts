@@ -184,7 +184,11 @@ function scarloxyChip(sheet: "people1" | "people2" | "people3" | "people4", inde
   const id = sheet === "people1" || sheet === "people2"
     ? `tex_scarloxy_charset_${sheet}`
     : `tex_oprn_charset_scarloxy_${sheet}`;
-  return charsetGraphic(id, index, dir);
+  return {
+    ...charsetGraphic(id, index),
+    direction: dir,
+    pattern: charsetFrameIndex({ characterIndex: index, direction: dir, pattern: 1 }),
+  };
 }
 
 function addEvent(
@@ -201,9 +205,6 @@ function addEvent(
     x: at.x,
     y: at.y,
     trigger: first?.trigger ?? { kind: "action" },
-    priority: first?.priority ?? "same",
-    graphic: first?.graphic ?? INVISIBLE,
-    movement: first?.movement ?? FIXED,
     commands: first?.commands ?? [],
     pages,
   };
@@ -281,9 +282,6 @@ function createSkybird(id: string, name: string, at: Point, characterIndex: numb
     x: at.x,
     y: at.y,
     trigger: { kind: "action" },
-    priority: "above",
-    graphic,
-    movement,
     commands: [],
     pages: [
       {
@@ -321,7 +319,7 @@ function mapFromTemplate(
     lowerTiles: [...t.lower],
     upperTiles: [...t.upper],
     events: [],
-    bgm: { mode: "custom", resourceId: bgmResourceId, volume: 0.72 },
+    bgm: { mode: "custom", resourceId: bgmResourceId },
     ...extra,
   };
   project.maps[id] = map;
@@ -411,12 +409,12 @@ function ensureTrainerTroop(
     const sp = speciesMap.get(slot.speciesId);
     if (!sp) throw new Error(`[astra-horizon] unknown species: ${slot.speciesId}`);
     const enemyId = `${troopId}_m${idx}`;
-    const stats = monsterBattleStatsForSpecies(sp, slot.level);
+    const stats = monsterBattleStatsForSpecies(sp, slot.level, { hp: 12, atk: 12, def: 12, spd: 12 });
     const skillIds = monsterSkillIdsAtLevel(sp, slot.level);
     const enemy = demoEnemy(
       enemyId,
       sp.name,
-      sp.graphic.monsterResourceId,
+      sp.graphic.monsterResourceId ?? "",
       { maxHp: stats.maxHp, maxMp: 30, attack: stats.attack, defense: stats.defense, mind: stats.mind, agility: stats.agility },
       { exp: Math.max(24, slot.level * 16), gold: idx === 0 ? rewardGold : 0 },
       skillIds,
@@ -448,12 +446,12 @@ function makeWildEncounterTable(
     if (!sp) throw new Error(`[astra-horizon] unknown wild species: ${slot.speciesId}`);
     const enemyId = `${prefix}_we_${idx}`;
     const troopId = `${prefix}_wt_${idx}`;
-    const stats = monsterBattleStatsForSpecies(sp, slot.level);
+    const stats = monsterBattleStatsForSpecies(sp, slot.level, { hp: 12, atk: 12, def: 12, spd: 12 });
     const skillIds = monsterSkillIdsAtLevel(sp, slot.level);
     const enemy = demoEnemy(
       enemyId,
       sp.name,
-      sp.graphic.monsterResourceId,
+      sp.graphic.monsterResourceId ?? "",
       { maxHp: stats.maxHp, maxMp: 24, attack: stats.attack, defense: stats.defense, mind: stats.mind, agility: stats.agility },
       { exp: Math.max(18, slot.level * 12), gold: slot.level * 6 },
       skillIds,
@@ -1462,7 +1460,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     {
       id: "mx_ending_starlight",
       name: "아스트라 호라이즌 · 여명의 등대",
-      conditions: [cond(SW.ending)],
+      conditions: [{ kind: "switch", switchId: SW.ending, value: true }],
       priority: 100,
       presentation: {
         tone: "warm",
