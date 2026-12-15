@@ -9,12 +9,12 @@ import type { Command, Project } from "@/project/types";
 
 const SPEAKERS: readonly [RegExp, AstraCastId][] = [
   [/^엄마$/u, "mom"],
-  [/^천문박사$/u, "professor"],
+  [/^(?:한별 박사|천문박사)$/u, "professor"],
   [/(^|· |라이벌 )나루$/u, "naru"],
   [/^센터 직원$/u, "nurse"],
   [/(^|· |관장 )유림$/u, "yurim"],
-  [/(^|· )무영$/u, "muyeong"],
-  [/^(?:정찰원|요원)\s/u, "agent"],
+  [/(^|· |단장 )무영$/u, "muyeong"],
+  [/^(?:조무래기|정찰원|요원)\s/u, "agent"],
 ];
 const castOf = (speaker: string | undefined): AstraCastId | undefined => speaker ? SPEAKERS.find(([re]) => re.test(speaker.trim()))?.[1] : undefined;
 
@@ -158,7 +158,7 @@ export function castTheAstraHorizon(project: Project): void {
   for (const [mapId, map] of Object.entries(project.maps)) {
     for (const event of map.events) {
       const pages = event.pages ?? [];
-      if (!JSON.stringify(pages).match(/"speaker":"[^"]*(엄마|천문박사|나루|센터 직원|유림|무영|정찰원 |요원 )/u)) continue;
+      if (!JSON.stringify(pages).match(/"speaker":"[^"]*(엄마|한별 박사|천문박사|나루|센터 직원|유림|무영|조무래기 |정찰원 |요원 )/u)) continue;
       const spot = SPOTLIGHTS.find(([m, e]) => m === mapId && e === event.id)?.[2];
       const target = spot ? pages.map((page) => firstMeeting(page.commands as Command[], spot)).find(Boolean) : undefined;
       for (const page of pages) castList(page.commands as Command[], target && spot ? { cid: spot, list: target } : undefined);
@@ -175,6 +175,9 @@ export function castTheAstraHorizon(project: Project): void {
     ah_troop_lab_rival_fire: "naru",
     ah_troop_lab_rival_water: "naru",
     ah_troop_lab_rival_grass: "naru",
+    ah_troop_mid_rival_fire: "naru",
+    ah_troop_mid_rival_water: "naru",
+    ah_troop_mid_rival_grass: "naru",
     ah_troop_gym_yurim: "yurim",
     ah_troop_shrine_muyeong: "muyeong",
     ah_troop_shrine_naru: "naru",

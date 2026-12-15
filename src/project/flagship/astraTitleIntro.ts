@@ -110,7 +110,7 @@ function logoShot(): OpeningAnimatic {
     { id: "soft", kind: "shape", shape: "rect", role: "effect", space: "screen", color: "#ffffff", x: 0, y: 0, width: STAGE.width, height: STAGE.height, opacity: 0.18 },
     logo("logo-shadow", "#23406e", 3, 4),
     logo("logo", "#ffd23f", 0, 0),
-    { id: "subtitle", kind: "text", role: "credit", space: "screen", text: "여명의 등대", color: "#ffffff", x: 0, y: logoY + 66, width: STAGE.width, height: 24,
+    { id: "subtitle", kind: "text", role: "credit", space: "screen", text: "바람과 별의 제도", color: "#ffffff", x: 0, y: logoY + 66, width: STAGE.width, height: 24,
       typography: { fontSize: 17, weight: 800, align: "center" }, startMs: 700, keys: { opacity: [key(700, 0), key(1100, 1, "ease-out")] } },
     { id: "sparks", kind: "particles", role: "effect", space: "screen", color: "#fff6b0", blend: "lighter", x: 60, y: logoY - 10, width: 360, height: 100, startMs: at + 200,
       particles: { preset: "sparks", count: 36, seed: 61, speed: 14, size: 1.6 }, keys: { opacity: [key(at + 200, 1), key(ms, 0.4)] } },
