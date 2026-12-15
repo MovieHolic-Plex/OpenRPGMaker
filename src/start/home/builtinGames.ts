@@ -43,11 +43,16 @@ export const BUILTIN_GAMES: readonly BuiltinGame[] = [
   },
   {
     id: "first-love",
-    title: "첫사랑",
-    genre: "오피스 로맨스 · 약 20분 · 엔딩 3개",
-    description: "첫 출근 날, 사수로 배정된 사람은 10년 전 그 선배였다. 그런데 그는 「처음 뵙겠습니다」라고 했다.",
-    cover: ART + "firstlove-title.webp",
-    frames: [ART + "firstlove-title.webp", ART + "firstlove-op1.webp", ART + "firstlove-konbini.webp", ART + "firstlove-flashback.webp"],
+    title: "첫사랑: 10년 전의 주파수",
+    genre: "풀 도트 감성 어드벤처 · 기억 탐색 · 엔딩 3종",
+    description: "첫 출근 날 사수로 마주친 10년 전 첫사랑. 도심과 기억 속 방송실을 탐색해 5개의 기억 조각과 94.3MHz의 진실을 되찾는다.",
+    cover: "/assets/generated/title/first-love-ending-a.jpg",
+    frames: [
+      "/assets/generated/title/first-love-ending-a.jpg",
+      "/assets/generated/title/first-love-memory.jpg",
+      "/assets/generated/title/first-love-ending-b.jpg",
+      "/assets/generated/title/first-love-ending-c.jpg",
+    ],
   },
 ];
 

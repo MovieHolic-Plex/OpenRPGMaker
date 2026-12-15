@@ -298,6 +298,8 @@ export function buildFirstLoveMaps(project: Project, exec: ExecTool): FirstLoveA
     }
   }
   const broadcast = project.maps[FL_MAP.broadcast]!;
+  // 방송실도 편의점처럼 2배 줌으로 채워 검은 여백 속 상자 느낌을 없앤다(풀 도트 감성 어드벤처 리부트).
+  broadcast.cameraZoom = 2;
 
   // 사무층 좌표(예제 office-floor 평면 기준): 위 큰 방 = 자리, 아래 왼쪽 = 회의실, 가운데 = 탕비실, 계단실, 엘리베이터 홀.
   const anchors: FirstLoveAnchors = {
