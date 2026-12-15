@@ -160,7 +160,7 @@ const LAMP_HOUSE: Room = {
     tables: [{ style: "work", x: 5, y: 5, w: 3, h: 2 }],
     goods: [{ id: "papers", x: 5, y: 5 }, { id: "lamp", x: 6, y: 5 }, { id: "scissors", x: 7, y: 5 }, { id: "candle", x: 5, y: 6 }, { id: "lamp", x: 7, y: 6 }],
   },
-  npc: { id: "ev_fs2_frost_lampmaker", name: "등 만드는 소이", chip: "ev_fs_crowd_b", at: { x: 6, y: 4 }, lines: [
+  npc: { id: "ev_fs2_frost_lampmaker", name: "등 만드는 소이", chip: "rtp:tex_easyrpg_charset_people3#5", at: { x: 6, y: 4 }, lines: [
     "오늘이 「대답의 등」 띄우는 밤이에요.\n기름이 모자라 아껴 써야 하는데,\n그래도 등은 띄워야죠.",
     "등마다 한 줄씩 적어요. 받을 사람이\n누군지 몰라도 돼요.\n「잘 지내」 한마디면 돼요.",
     "세린 언니가 그랬어요.\n대답은 받는 사람보다\n하는 사람을 살린다고.",
@@ -177,7 +177,7 @@ const FISHER_HOUSE: Room = {
     connect: [{ a: "main", b: "bed" }],
     exit: { room: "main", x: 5 },
     objects: [
-      { id: "stove", x: 2, y: 3 }, { id: "firewood rack", x: 3, y: 3 }, { id: "fishing net", x: 5, y: 1 }, { id: "hang:fish", x: 9, y: 1 },
+      { id: "stove", x: 2, y: 3 }, { id: "firewood rack", x: 3, y: 3 }, { id: "hanging lantern", x: 5, y: 1 }, { id: "hang:fish", x: 9, y: 1 },
       { id: "barrel", x: 9, y: 3 }, { id: "water jar", x: 10, y: 3 }, { id: "chopping block", x: 9, y: 8 }, { id: "stool", x: 4, y: 7 },
       { id: "firewood bundle", x: 2, y: 8 },
       { id: "straw bed", x: 13, y: 3 }, { id: "chest", x: 15, y: 3 }, { id: "hang:fishr", x: 14, y: 1 },
@@ -185,7 +185,7 @@ const FISHER_HOUSE: Room = {
     tables: [{ style: "dining", x: 5, y: 5, w: 2, h: 1 }],
     goods: [{ id: "fishplate", x: 5, y: 5 }, { id: "mug", x: 6, y: 5 }],
   },
-  npc: { id: "ev_fs2_frost_fisher", name: "어부 도윤", chip: "ev_fs_crowd_f", at: { x: 7, y: 7 }, lines: [
+  npc: { id: "ev_fs2_frost_fisher", name: "어부 도윤", chip: "rtp:tex_oprn_charset_fantasy_people13#5", at: { x: 7, y: 7 }, lines: [
     "썰매를 다 끌어가니 얼음 위로\n나갈 수가 있나. 구멍 하나에 매달려 사는 거지.",
     "밤에 섬 사당에 등 하나가 뜨면\n그건 세린네 아들이야. 해마다 몰래 와.",
     "심문회 옷을 입고서도\n등 띄우는 손은 안 떨더라.",
@@ -203,14 +203,14 @@ const HARMA_HOUSE: Room = {
     exit: { room: "living", x: 6 },
     objects: [
       { id: "fireplace", x: 3, y: 3 }, { id: "armchair", x: 2, y: 5 }, { id: "fur rug", x: 3, y: 5 }, { id: "firewood bundle", x: 5, y: 3 },
-      { id: "fishing net", x: 7, y: 1 }, { id: "window", x: 5, y: 1 }, { id: "water jar", x: 10, y: 3 }, { id: "barrel", x: 9, y: 3 },
+      { id: "picture", x: 7, y: 1 }, { id: "window", x: 5, y: 1 }, { id: "water jar", x: 10, y: 3 }, { id: "barrel", x: 9, y: 3 },
       { id: "stool", x: 8, y: 6 },
       { id: "bed blue", x: 13, y: 3 }, { id: "child bed", x: 15, y: 3 }, { id: "chest", x: 16, y: 6 },
     ],
     tables: [{ style: "dining", x: 8, y: 7, w: 2, h: 1 }],
     goods: [{ id: "teapot", x: 8, y: 7 }, { id: "cup", x: 9, y: 7 }],
   },
-  npc: { id: "ev_fs2_frost_child", name: "하르마네 손주 나래", chip: "ev_fs_crowd_a", at: { x: 5, y: 7 }, lines: [
+  npc: { id: "ev_fs2_frost_child", name: "하르마네 손주 나래", chip: "rtp:tex_easyrpg_charset_people1#1", at: { x: 5, y: 7 }, lines: [
     "할머니는 부두에 나가 있어.\n난 등 접고 있어. 이거 봐, 별 모양!",
     "옛날에 우리 할머니의 할머니가\n달에서 온 아이한테 「잘 지내」 했대.",
     "오늘 밤엔 나도 등 띄울 거야.\n형도 같이 띄워!",
@@ -325,7 +325,7 @@ function frostford(project: Project, exec: Exec, hubId: string): void {
   FS2_FROST.innExit = buildRoom(project, exec, FS2_FROST_INN_ID, INN);
   linkDoor(project, exec, inn, FS2_FROST_INN_ID, FS2_FROST.innExit);
   placeNpc(project, exec, FS2_FROST_INN_ID, { x: 10, y: 7 }, {
-    id: "ev_fs2_frost_innkeeper", name: OSA, graphic: { textureKey: "tex_easyrpg_charset_people2", characterIndex: 4 },
+    id: "ev_fs2_frost_innkeeper", name: OSA, graphic: { textureKey: "tex_oprn_charset_fantasy_people15", characterIndex: 1 },
     pages: [
       { name: "기본", commands: [say(OSA, "장작을 다 뺏겨서 방이 좀 차요.\n대신 담요는 두툼해요. 하룻밤에 20골드예요."), { kind: "inn", price: 20 }] },
       { name: "썰매 뒤", conditions: [sw(SW_Q6_DONE)], commands: [say(OSA, "썰매 찾아 준 손님한테 돈 받았다간\n하르마 할머니한테 혼나요. 그냥 주무세요."), { kind: "inn", price: 0 }] },
@@ -345,7 +345,8 @@ function frostford(project: Project, exec: Exec, hubId: string): void {
     linkDoor(project, exec, h, mapId, exit);
     FS2_FROST.homes[role] = h.front;
     if (room.npc) {
-      const c = chipOf(project, room.npc.chip, hubId);
+      const rtp = /^rtp:(.+)#(\d+)$/u.exec(room.npc.chip);
+      const c = rtp ? { textureKey: rtp[1]!, characterIndex: Number(rtp[2]) } : chipOf(project, room.npc.chip, hubId);
       placeNpc(project, exec, mapId, room.npc.at, { id: room.npc.id, name: room.npc.name, graphic: c,
         pages: [{ name: "이야기", commands: room.npc.lines.map((line) => say(room.npc!.name, line)) }] });
     }
@@ -363,9 +364,9 @@ function frostford(project: Project, exec: Exec, hubId: string): void {
     addEv(project, FS2_FROST_ID, `ev_fs2_frost_door_${h.role}`, "닫힌 문", h.door, [page(`ev_fs2_frost_door_${h.role}_p`, "닫힌 문", [], [narrate(line)])]);
   }
 
-  // 하르마 — 큰 부두 끝.
+  // 하르마 — 큰 부두 끝(1:1 백발 할머니 흉상과 일치하는 RTP 노인 여성 칩).
   FS2_FROST.harma = placeNpc(project, exec, FS2_FROST_ID, L.pierHead, {
-    id: "ev_fs2_harma", name: HARMA, graphic: { query: "노인 여성" },
+    id: "ev_fs2_harma", name: HARMA, graphic: { textureKey: "tex_easyrpg_charset_people1", characterIndex: 7 },
     pages: [
       { name: "처음", commands: [
         say(HARMA, "별지기 옷이구먼. 오랜만에 보는 옷이야."),
@@ -442,10 +443,9 @@ function frostford(project: Project, exec: Exec, hubId: string): void {
   });
 
   // Q6 징발된 장작 — 징발 창고 앞 썰매 곁 병사. 새라가 말하면 물러난다.
-  const knight = chipOf(project, "ev_fs_knight", hubId);
   FS2_FROST.sled = L.sled;
   placeNpc(project, exec, FS2_FROST_ID, L.soldier, {
-    id: "ev_fs2_frost_requisition", name: "징발대 병사", graphic: knight,
+    id: "ev_fs2_frost_requisition", name: "징발대 병사", graphic: { textureKey: "tex_oprn_charset_fantasy_people5", characterIndex: 3 },
     pages: [
       { name: "썰매 지킴", commands: [
         say("징발대 병사", "물러서라. 이 썰매와 장작은\n하늘탑 수비대의 몫이다."),
@@ -469,7 +469,7 @@ function frostford(project: Project, exec: Exec, hubId: string): void {
   // 탑 문 — 낮엔 심문회 기사 둘이 막는다.
   for (const [k, at] of L.gateFront.entries()) {
     placeNpc(project, exec, FS2_FROST_ID, at, {
-      id: `ev_fs2_frost_gate_knight_${k}`, name: "탑 문 기사", graphic: knight,
+      id: `ev_fs2_frost_gate_knight_${k}`, name: "탑 문 기사", graphic: { textureKey: "tex_oprn_charset_fantasy_people16", characterIndex: 6 },
       pages: [{ name: "막음", commands: k === 0 ? [
         say("탑 문 기사", "여기부터 하늘탑이다. 심문회 명령으로\n해 지기 전엔 아무도 못 들인다."),
         say("탑 문 기사", "얼음 위로 여기까지 왔나? 미끄러지기 전에\n마을로 돌아가라."),
@@ -481,14 +481,13 @@ function frostford(project: Project, exec: Exec, hubId: string): void {
     });
   }
 
-  // 마을 사람 — 1막 광장 칩.
+  // 마을 사람 — 각자 1:1 흉상과 일치하는 고유 칩.
   const people: [string, string, string, string[]][] = [
-    ["well", "ev_fs_crowd_d", "우물가 아낙", ["우물물도 얼어서 아침마다 깨야 해요.", "썰매를 다 뺏겨서 장작을 못 해 와요.\n오늘 밤엔 등이라도 띄워야죠."]],
-    ["child", "ev_fs_crowd_e", "눈사람 만드는 아이", ["이 눈사람, 탑 문 기사 아저씨야.\n코가 빨개!", "밤에 등 띄우는 거 보러 갈 거야.\n할머니가 같이 가 준댔어."]],
-    ["net", "ev_fs_crowd_c", "그물 깁는 어부", ["썰매가 없으니 그물만 기워.\n고기는 구멍에서 한 마리씩 낚고.", "섬까지는 장대를 따라가.\n장대 밖 얼음은 믿지 마."]],
-    ["wood", "ev_fs_crowd_f", "장작 패는 청년", ["남은 통나무는 이게 다예요.\n징발대가 창고째 잠갔거든요."]],
-    // 얼음낚시 노인 — 그물 깁는 어부와 같은 붉은 두건 칩이었다(같은 빨간 망토가 여럿, 첫 플레이 검수 2026-10-31). 흰머리 노인 칩(People3 #4).
-    ["icefisher", "rtp:tex_easyrpg_charset_people3#4", "얼음낚시 노인", ["쉿, 고기 놀란다.\n…오늘 등 띄우는 날인 거 알지?", "띄운 등은 섬 사당까지 흘러가.\n거기서 누가 꼭 받아 주더라고."]],
+    ["well", "rtp:tex_oprn_charset_fantasy_people15#2", "우물가 아낙", ["우물물도 얼어서 아침마다 깨야 해요.", "썰매를 다 뺏겨서 장작을 못 해 와요.\n오늘 밤엔 등이라도 띄워야죠."]],
+    ["child", "rtp:tex_oprn_charset_fantasy_people8#4", "눈사람 만드는 아이", ["이 눈사람, 탑 문 기사 아저씨야.\n코가 빨개!", "밤에 등 띄우는 거 보러 갈 거야.\n할머니가 같이 가 준댔어."]],
+    ["net", "rtp:tex_oprn_charset_fantasy_people4#4", "그물 깁는 어부", ["썰매가 없으니 그물만 기워.\n고기는 구멍에서 한 마리씩 낚고.", "섬까지는 장대를 따라가.\n장대 밖 얼음은 믿지 마."]],
+    ["wood", "rtp:tex_oprn_charset_fantasy_people24#3", "장작 패는 청년", ["남은 통나무는 이게 다예요.\n징발대가 창고째 잠갔거든요."]],
+    ["icefisher", "rtp:tex_oprn_charset_fantasy_people6#7", "얼음낚시 노인", ["쉿, 고기 놀란다.\n…오늘 등 띄우는 날인 거 알지?", "띄운 등은 섬 사당까지 흘러가.\n거기서 누가 꼭 받아 주더라고."]],
   ];
   for (const [spot, chipId, name, lines] of people) {
     const at = L.people[spot];
@@ -524,19 +523,19 @@ function frostFestival(project: Project, exec: Exec, L: FrostLayout): void {
   // 0.82 덮기 막(#2a1236)은 눈·지붕·나무를 같은 분홍빛 판으로 뭉갰고 그림자가 하나도 없었다(적대 검수 r2: 5/10 「대낮 오버레이·평면적」).
   // 이제 곱하기 막 — 흰 눈은 보랏빛 그늘로, 어두운 통나무·소나무는 더 어둡게 가라앉아 밝기 차가 남는다. 서쪽 지평선 밖 낮은 해가
   // 서쪽 기슭을 주홍으로 물들이고, 집·소나무·숲은 동쪽으로 긴 그림자(map.sunlight 고도 14°)를 드리운다. 가장자리는 비네트로 저문다.
-  const W = M(project, FS2_FROST_ID).width, H = M(project, FS2_FROST_ID).height;
+  const H = M(project, FS2_FROST_ID).height;
   const sun = [] as { id: string; at: Cell; radius: number; intensity: number; color: string }[];
-  for (let y = 0, i = 0; y <= H; y += 8, i += 1) sun.push({ id: `low_sun_${i}`, at: { x: -10, y }, radius: W * 0.9, intensity: 0.42, color: "#ff7a2a" });
+  for (let y = 4, i = 0; y <= H; y += 8, i += 1) sun.push({ id: `low_sun_${i}`, at: { x: 2, y }, radius: 7.5, intensity: 0.45, color: "#ff7a2a" });
   const lamp = (id: string, c: Cell) => ({ id, at: { x: c.x, y: c.y }, radius: 1.8, intensity: 1, color: "#ffb050", flicker: true });
   exec(project, "set_lighting_volume", {
-    mapId: FS2_FROST_ID, applyMode: "map", ambient: 0.9, color: "#5a3f86", blend: "multiply", vignette: 0.55,
+    mapId: FS2_FROST_ID, applyMode: "map", ambient: 0.55, color: "#5a3f86", blend: "multiply", vignette: 0.45,
     sources: [
       ...sun,
       ...L.lamps.map((c, i) => lamp(`answer_lamp_${i}`, { x: c.x, y: c.y - 2 })),
       ...L.streetLamps.map((c, i) => lamp(`street_${i}`, c)),
-      { id: "bonfire", at: { x: L.bonfire.x, y: L.bonfire.y }, radius: 2.4, intensity: 0.9, color: "#ff9a40", flicker: true },
+      { id: "bonfire", at: { x: L.bonfire.x, y: L.bonfire.y }, radius: 2.8, intensity: 0.9, color: "#ff9a40", flicker: true },
       ...L.gateLights.map((c, i) => lamp(`gate_${i}`, c)),
-      { id: "player", at: { kind: "player" }, radius: 1.6, intensity: 0.3, color: "#ffc890" },
+      { id: "player", at: { kind: "player" }, radius: 3.4, intensity: 0.35, color: "#ffc890" },
     ],
   });
   // 해는 서쪽 낮은 곳(방위 262°) — 그림자가 동쪽으로 눕는다. 고도 14° 는 집 높이의 네 배(16칸)로 뻗어 그림자끼리 이어진 계단 띠가 됐다(감독 r1) —
@@ -621,8 +620,8 @@ function lanternNight(project: Project, exec: Exec): void {
       ...L.streetLamps.map((c, i) => ({ id: `street_${i}`, at: { x: c.x, y: c.y }, radius: 1.7, intensity: 0.85, color: "#ffb050", flicker: true })),
       // 탈출길 — 지그재그 굽이마다 희미한 달빛(푸른 얼음): 어디가 안전한지 밤에도 읽히되 흰 원으로 튀지 않는다.
       ...routeLights.map((c, i) => ({ id: `route_${i}`, at: { x: c.x, y: c.y }, radius: 1, intensity: 0.28, color: "#7fa8ff" })),
-      // 주인공 손등불 — 흰 원판으로 떴다(적대 검수 r2 「광원 없는 차가운 흰 원」). 등불과 같은 주황, 조금 약하게.
-      { id: "player", at: { kind: "player" }, radius: 1.5, intensity: 0.42, color: "#ffa850", flicker: true },
+      // 주인공 손등불 — 반경 3.2 칸으로 발밑 얼음길을 비추되 등불과 같은 따뜻한 주황 톤으로 맞춘다.
+      { id: "player", at: { kind: "player" }, radius: 3.2, intensity: 0.45, color: "#ffa850", flicker: true },
     ],
   });
   exec(project, "set_scene_mood", { mapId: FS2_FROST_NIGHT_ID, applyMode: "map", weather: { kind: "none" } });

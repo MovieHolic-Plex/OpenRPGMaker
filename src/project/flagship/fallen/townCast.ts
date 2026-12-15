@@ -63,16 +63,25 @@ function renameSpeaker(map: GameMap, eventId: string, name: string): void {
   }
 }
 
-/** B — 이름에 맞는 칩. 모두 기존 RTP 걷기 칩이다. */
+/** B — 이름에 맞는 칩. 모두 공식 검토된 1:1 흉상 짝 걷기 칩(EasyRPG / FantasyPeople)이다. */
 function recast(project: Project): void {
   const hub = project.maps.fs_hub!;
   setChip(project.maps.fs_smithy, "ev_fs_smith", "tex_easyrpg_charset_actor2", 4); // 두건 두른 수염 장정
   setChip(project.maps.fs_apothecary, "ev_fs_apothecary", "tex_easyrpg_charset_people2", 2); // 머리 민 약초꾼(백발 장로 얼굴은 하넬 몫)
+  setChip(project.maps.fs_stargazer_home, "ev_fs_old_stargazer", "tex_easyrpg_charset_people1", 6); // 늙은 별지기 오스본(1:1 백발 노인 흉상)
+  setChip(project.maps.fs_inn, "ev_fs_inn_bard", "tex_oprn_charset_fantasy_people8", 7); // 떠돌이 악사(초록 음유시인)
+  setChip(project.maps.fs_inn, "ev_fs_inn_guest", "tex_oprn_charset_fantasy_people24", 6); // 길손(여행 안내자)
   setChip(hub, "ev_fs_gate", "tex_easyrpg_charset_people3", 7); // 푸른 갑옷 문지기
-  setChip(hub, "ev_fs_crowd_b", "tex_easyrpg_charset_people3", 5); // 아낙(예전: 어린 소녀)
-  setChip(hub, "ev_fs_crowd_e", "tex_easyrpg_charset_people2", 3); // 처녀(예전: 이국 의상)
-  setChip(hub, "ev_fs_crowd_f", "tex_easyrpg_charset_people1", 2); // 청년(예전: 여자아이)
-  renameSpeaker(hub, "ev_fs_crowd_a", "농부네 꼬마"); // 빵모자 아이 칩 — 「우리 밭에도 불똥이 튀었는데」는 아이 입에도 맞다
+  setChip(hub, "ev_fs_baker", "tex_easyrpg_charset_people1", 3); // 빵집 아주머니 미레(금발 마을 여인 1:1)
+  setChip(hub, "ev_fs_elder", "tex_oprn_charset_fantasy_people13", 7); // 광장의 할머니(천사 날개 대신 따뜻한 할머니 1:1)
+  setChip(hub, "ev_fs_rino", "tex_easyrpg_charset_actor3", 6); // 젊은 기사 리노(갈색 머리 청년 기사 1:1)
+  renameSpeaker(hub, "ev_fs_crowd_a", "농부네 꼬마");
+  setChip(hub, "ev_fs_crowd_a", "tex_oprn_charset_fantasy_people15", 6); // 농부네 꼬마(사과 든 거리 소년 1:1)
+  setChip(hub, "ev_fs_crowd_b", "tex_oprn_charset_fantasy_people22", 4); // 광장의 아낙(중세 일꾼 아낙 1:1)
+  setChip(hub, "ev_fs_crowd_c", "tex_oprn_charset_fantasy_people14", 3); // 광장의 상인(잡화점 상인 1:1 — 바니걸 흉상 제거)
+  setChip(hub, "ev_fs_crowd_d", "tex_oprn_charset_fantasy_people16", 4); // 광장의 노인(약초 정원 할아버지 1:1)
+  setChip(hub, "ev_fs_crowd_e", "tex_oprn_charset_fantasy_people12", 3); // 광장의 처녀(과수원 아가씨 1:1)
+  setChip(hub, "ev_fs_crowd_f", "tex_easyrpg_charset_people1", 2); // 광장의 청년(푸른 머리 청년 1:1)
 }
 
 /** A — 이리스가 쥘 수 있는 것. 무기는 총사답게 석궁·총, 몸은 가벼운 가죽, 장신구는 둘이 같이 쓰던 것 전부. */
@@ -147,8 +156,8 @@ const EMOTIONS: readonly [RegExp, RegExp, string][] = [
   [/^동문 문지기$/, /뭘 하는 거냐/, "angry"],
   [/^리노$/, /물러서라|압수품이다/, "angry"],
   [/^리사$/, /나가요|분명히 말했죠/, "angry"],
-  [/^심문관 발렌$/, /깨어나라|부서져라/, "angry"],
-  [/^심문관 발렌$/, /틀렸기를 바란다|그 집에 있었다/, "sad"],
+  [/^(?:심문관 )?발렌$/, /깨어나라|부서져라/, "angry"],
+  [/^(?:심문관 )?발렌$/, /틀렸기를 바란다|그 집에 있었다/, "sad"],
   [/마르타$/, /제 창고/, "angry"],
   [/오스본$/, /나가게|분명히 일렀네/, "angry"],
   [/토마$/, /나가시오|내가 말했잖소/, "angry"],
@@ -219,9 +228,9 @@ function addRunningKids(project: Project, hub: GameMap): Cell[] | null {
   const step = (a: Cell, b: Cell): string => Object.entries(DIR).find(([, [dx, dy]]) => a.x + dx === b.x && a.y + dy === b.y)![0];
   const moves = ring.map((c, i) => step(c, ring[(i + 1) % ring.length]!));
   const kids: [string, string, number, string, string][] = [
-    ["kid_run_a", "tex_easyrpg_charset_people1", 1, "술래 아이", "잡았다! …아, 놓쳤다. 거기 서!"],
-    ["kid_run_b", "tex_easyrpg_charset_people4", 0, "도망치는 아이", "못 잡겠지~ 별지기 형도 같이 뛸래?"],
-    ["kid_run_c", "tex_easyrpg_charset_people5", 1, "도망치는 아이", "심문관님들 다 갔다! 맘껏 뛰어도 돼."],
+    ["kid_run_a", "tex_oprn_charset_fantasy_people13", 6, "술래 아이", "잡았다! …아, 놓쳤다. 거기 서!"],
+    ["kid_run_b", "tex_oprn_charset_fantasy_people12", 4, "도망치는 소년", "못 잡겠지~ 별지기 형도 같이 뛸래?"],
+    ["kid_run_c", "tex_oprn_charset_fantasy_people1", 6, "도망치는 소녀", "심문관님들 다 갔다! 맘껏 뛰어도 돼."],
   ];
   kids.forEach(([key, tex, index, name, line], k) => {
     const id = `ev_${FS_PREFIX}_${key}`;

@@ -44,10 +44,10 @@ export function placeSnowMerchant(project: Project, mapId: string, at: Cell, ent
   ];
   putEvent(map, "ev_fs2_snow_merchant", BERN, at, [
     page("ev_fs2_snow_merchant_first", "처음", [], [...greet, { kind: "setSelfSwitch", key: "A", value: true } satisfies Command, shop(FS2_MERCHANT_STOCK, "행상 베른")],
-      { graphic: chipGraphic("tex_easyrpg_charset_people4", 4), trigger: { kind: "action" } }),
+      { graphic: chipGraphic("tex_oprn_charset_fantasy_people14", 7), trigger: { kind: "action" } }),
     page("ev_fs2_snow_merchant_again", "다시", [{ kind: "selfSwitch", key: "A", value: true } satisfies Condition],
       [say(BERN, "또 왔군. 불 쬐고 가게."), shop(FS2_MERCHANT_STOCK, "행상 베른")],
-      { graphic: chipGraphic("tex_easyrpg_charset_people4", 4), trigger: { kind: "action" } }),
+      { graphic: chipGraphic("tex_oprn_charset_fantasy_people14", 7), trigger: { kind: "action" } }),
   ]);
   const after = reachable(project, mapId, entry);
   const front = { x: at.x, y: at.y + 1 };

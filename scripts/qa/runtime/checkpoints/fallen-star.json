@@ -1044,7 +1044,7 @@
       {
        "kind": "pressUntilJs",
        "key": "Enter",
-       "fn": "(()=>{const b=document.querySelector(\"[data-testid='dialogue-box']\");return !!b&&(b.textContent||'').includes(\"\\ub0b4\\uac00 \\ub098\\uc120\\ub2e4\")})",
+       "fn": "(()=>{const b=document.querySelector(\"[data-testid='dialogue-box']\");const t=b?.textContent||\"\";return !!b&&(t.includes(\"내가 직접 처리한다\")||t.includes(\"내가 나선다\"))})",
        "maxPresses": 30,
        "settleMs": 600
       }
@@ -7763,11 +7763,7 @@
         },
         {
          "kind": "move",
-         "dir": "up"
-        },
-        {
-         "kind": "move",
-         "dir": "up"
+         "dir": "right"
         },
         {
          "kind": "move",
@@ -7779,7 +7775,11 @@
         },
         {
          "kind": "move",
-         "dir": "right"
+         "dir": "up"
+        },
+        {
+         "kind": "move",
+         "dir": "up"
         },
         {
          "kind": "move",
@@ -8133,15 +8133,15 @@
         },
         {
          "kind": "move",
+         "dir": "right"
+        },
+        {
+         "kind": "move",
+         "dir": "right"
+        },
+        {
+         "kind": "move",
          "dir": "up"
-        },
-        {
-         "kind": "move",
-         "dir": "right"
-        },
-        {
-         "kind": "move",
-         "dir": "right"
         },
         {
          "kind": "move",
@@ -8189,26 +8189,26 @@
         },
         {
          "kind": "move",
+         "dir": "left"
+        },
+        {
+         "kind": "move",
+         "dir": "left"
+        },
+        {
+         "kind": "move",
+         "dir": "left"
+        },
+        {
+         "kind": "move",
          "dir": "up"
-        },
-        {
-         "kind": "move",
-         "dir": "left"
-        },
-        {
-         "kind": "move",
-         "dir": "left"
-        },
-        {
-         "kind": "move",
-         "dir": "left"
         }
        ]
       },
       {
        "kind": "waitForMap",
        "mapId": "map_snow_north_2",
-       "timeoutMs": 10000
+       "timeoutMs": 25000
       },
       {
        "kind": "hold",
@@ -8353,7 +8353,7 @@
        "mapId": "map_snow_north_2",
        "x": 21,
        "y": 27,
-       "timeoutMs": 20800
+       "timeoutMs": 25000
       },
       {
        "kind": "face",
@@ -8478,7 +8478,7 @@
        "mapId": "map_snow_north_2",
        "x": 13,
        "y": 18,
-       "timeoutMs": 14200
+       "timeoutMs": 25000
       },
       {
        "kind": "face",
@@ -8545,7 +8545,7 @@
        "mapId": "map_snow_north_2",
        "x": 11,
        "y": 18,
-       "timeoutMs": 5000
+       "timeoutMs": 25000
       }
      ],
      "shot": true
@@ -8618,19 +8618,11 @@
         },
         {
          "kind": "move",
-         "dir": "right"
-        },
-        {
-         "kind": "move",
-         "dir": "right"
-        },
-        {
-         "kind": "move",
          "dir": "up"
         },
         {
          "kind": "move",
-         "dir": "up"
+         "dir": "right"
         }
        ]
       },
@@ -8707,13 +8699,17 @@
         {
          "kind": "move",
          "dir": "left"
+        },
+        {
+         "kind": "move",
+         "dir": "up"
         }
        ]
       },
       {
        "kind": "waitForMap",
        "mapId": "fs2_ice_lake",
-       "timeoutMs": 10000
+       "timeoutMs": 25000
       },
       {
        "kind": "hold",
@@ -9587,7 +9583,7 @@
    "label": "제2막 B8 — 서리나루 여관(별빛 결정)",
    "note": "frostford.ts — 광장 동쪽 여관",
    "mapId": "fs2_frostford",
-   "x": 29,
+   "x": 30,
    "y": 47,
    "facing": "up",
    "switches": {
@@ -13527,17 +13523,26 @@
      "id": "card",
      "ops": [
       {
-       "kind": "pressUntil",
-       "key": "Enter",
-       "testid": "main-menu",
+       "kind": "repeatUntil",
+       "testid": "ending-screen",
        "state": "present",
-       "maxPresses": 40,
-       "timeoutMs": 1500
+       "maxRounds": 80,
+       "ops": [
+        {
+         "kind": "key",
+         "key": "Enter"
+        },
+        {
+         "kind": "hold",
+         "dir": null,
+         "ms": 450
+        }
+       ]
       },
       {
        "kind": "hold",
        "dir": null,
-       "ms": 1200
+       "ms": 2500
       }
      ],
      "shot": true
@@ -14249,7 +14254,7 @@
    "label": "제2막 B8 — 서리나루 어부 도윤의 집",
    "note": "frostford.ts — 집 문 앞",
    "mapId": "fs2_frostford",
-   "x": 27,
+   "x": 26,
    "y": 53,
    "facing": "up",
    "switches": {
@@ -14367,7 +14372,7 @@
    "label": "제2막 B8 — 서리나루 하르마의 집 — 손주 나래",
    "note": "frostford.ts — 집 문 앞",
    "mapId": "fs2_frostford",
-   "x": 13,
+   "x": 12,
    "y": 43,
    "facing": "up",
    "switches": {

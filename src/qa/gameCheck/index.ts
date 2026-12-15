@@ -142,7 +142,7 @@ export function runGameCheck(project: Project, options: GameCheckOptions = {}): 
       if (troops.length === 0 || roster.length === 0) return null;
       try {
         const worst = Math.min(...troops.map((troopId) =>
-          simulateBattle({ project, troopId, heroLevel: BOSS_CHECK_LEVEL, partyActorIds: roster, n: 5, seed: 1 }).winRate));
+          simulateBattle({ project, troopId, heroLevel: BOSS_CHECK_LEVEL, partyActorIds: roster, useSkills: true, n: 5, seed: 1 }).winRate));
         if (worst <= 0) return null;
         return `모의전으로는 동료 합류 파티 ${roster.length}명 Lv${BOSS_CHECK_LEVEL} 에서 승률 ${Math.round(worst * 100)}% — 도달 시점 레벨에서는 지지만 레벨을 올리면 이깁니다`;
       } catch {
