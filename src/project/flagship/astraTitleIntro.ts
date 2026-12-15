@@ -8,13 +8,13 @@
  * 모두 8.6초. 아무 키나 누르면 타이틀로 간다. 엔진 기능만 쓴다(시트 걷기·크기 키·말풍선·입자·효과음 큐).
  * 새 화소 없음 — 배경은 타이틀 키아트(oprn_emerald_title_meadow, 240×160 을 정확히 2배), 몬스터는 게임 속 종의 정면 그림·필드 칩 그대로다.
  */
+import { ASTRA_INTRO_MEADOW_ID } from "@/assets/astraCast";
 import { charsetPatternIndex } from "@/project/emeraldMonsterOpeningShots";
-import { MONSTER_TITLE_ART_IDS } from "@/project/emeraldMonsterTitleArt";
 import { validateOpeningAnimatic, type AnimaticKey, type AnimaticLayer, type OpeningAnimatic } from "@/project/openingAnimatic";
 import type { CinematicSequence, Project } from "@/project/types";
 
 const STAGE = { width: 480, height: 320 } as const;
-const MEADOW = MONSTER_TITLE_ART_IDS.default;
+const MEADOW = ASTRA_INTRO_MEADOW_ID;
 
 const SE = {
   pop: "cc0-se-ors-item-gem-02",

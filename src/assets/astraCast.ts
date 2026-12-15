@@ -44,7 +44,6 @@ export const ASTRA_PROFESSOR_BUST_VARIANTS = ["cg-nat10", "cg-nat9", "cg-nat12",
 export type AstraProfessorBustVariant = (typeof ASTRA_PROFESSOR_BUST_VARIANTS)[number];
 /** 대사에 쓰는 박사 흉상. 바꾸려면 이 값 하나만 바꾼다(눈가림 검수 순위는 위 PR·verify-shots/astra-presentation 참고). */
 export const ASTRA_PROFESSOR_BUST: AstraProfessorBustVariant = "cg-nat10";
-const professorBustFolder = (variant: AstraProfessorBustVariant): string => variant === "chargen" ? "professor" : `professor-${variant}`;
 export const astraProfessorVariantBustId = (variant: AstraProfessorBustVariant, expression: AstraCastExpression = "base"): string =>
   `oprn_astra_cast_professor_${variant.replace(/-/gu, "_")}_bust_${expression}`;
 
@@ -54,13 +53,32 @@ const castBustUrl = (cid: AstraCastId, expression: AstraCastExpression): string 
 export const ASTRA_CAST_URLS: Readonly<Record<string, string>> = Object.fromEntries(
   (Object.entries(ASTRA_CAST_EXPRESSIONS) as [AstraCastId, readonly AstraCastExpression[]][]).flatMap(([cid, expressions]) => expressions.flatMap((expression) => [
     [astraCastBustId(cid, expression), castBustUrl(cid, expression)],
-    [astraCastFullId(cid, expression), `/assets/emerald-monster/cast-v3/${cid}/full-base.png`],
-  ]).concat(cid === 'agent' ? [] : [[astraCastCardId(cid), `/assets/emerald-monster/cast/${cid}/card-base.png`]])).concat(
+    [astraCastFullId(cid, expression), castBustUrl(cid, expression)],
+  ]).concat(cid === 'agent' ? [] : [[astraCastCardId(cid), castBustUrl(cid, 'base')]])).concat(
     ASTRA_PROFESSOR_BUST_VARIANTS.flatMap((variant) => ASTRA_CAST_EXPRESSIONS.professor.map((expression) =>
-      [astraProfessorVariantBustId(variant, expression), `/assets/emerald-monster/cast/${professorBustFolder(variant)}/bust-${expression}.png`] as [string, string])),
+      [astraProfessorVariantBustId(variant, expression), castBustUrl('professor', expression)] as [string, string])),
   ),
 );
 
-/** 타이틀 키아트(2026-10-25): 생성 그림 4장 중 감독 선택(T2, GBA 결 도트)을 480×320·64색으로 줄였다. 글자는 없다 — 로고·PRESS START 는 엔진이 얹는다. */
+/** 타이틀·인트로·오프닝 전용 GBA 도트 키아트 (Derek Yu clean-slate 240x160 -> 480x320). */
 export const ASTRA_TITLE_ART_ID = "oprn_astra_title_day";
-export const ASTRA_TITLE_ART_URLS: Readonly<Record<string, string>> = { [ASTRA_TITLE_ART_ID]: "/assets/emerald-monster/astra/title-day.png" };
+export const ASTRA_INTRO_MEADOW_ID = "oprn_astra_intro_meadow";
+export const ASTRA_OPENING_SCENE_IDS = {
+  dawn: "oprn_astra_opening_01_dawn",
+  welcome: "oprn_astra_opening_02_welcome",
+  capsule: "oprn_astra_opening_03_capsule",
+  stage: "oprn_astra_opening_04_stage",
+  gym: "oprn_astra_opening_05_gym",
+  town: "oprn_astra_opening_06_town",
+} as const;
+
+export const ASTRA_TITLE_ART_URLS: Readonly<Record<string, string>> = {
+  [ASTRA_TITLE_ART_ID]: "/assets/emerald-monster/astra/title-day.png",
+  [ASTRA_INTRO_MEADOW_ID]: "/assets/emerald-monster/astra/intro-meadow.png",
+  [ASTRA_OPENING_SCENE_IDS.dawn]: "/assets/emerald-monster/astra/opening/01_dawn.png",
+  [ASTRA_OPENING_SCENE_IDS.welcome]: "/assets/emerald-monster/astra/opening/02_welcome.png",
+  [ASTRA_OPENING_SCENE_IDS.capsule]: "/assets/emerald-monster/astra/opening/03_capsule.png",
+  [ASTRA_OPENING_SCENE_IDS.stage]: "/assets/emerald-monster/astra/opening/04_stage.png",
+  [ASTRA_OPENING_SCENE_IDS.gym]: "/assets/emerald-monster/astra/opening/05_gym.png",
+  [ASTRA_OPENING_SCENE_IDS.town]: "/assets/emerald-monster/astra/opening/06_town.png",
+};

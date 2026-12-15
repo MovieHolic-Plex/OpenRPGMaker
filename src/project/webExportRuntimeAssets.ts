@@ -36,8 +36,8 @@ const CONDITIONAL_RUNTIME_ASSET_GROUPS: readonly ConditionalRuntimeAssetGroup[] 
   },
   {
     // emeraldSurfaces.css 가 경로로만 참조하는 에메랄드 전투 배경 — 에메랄드 몬스터 스타일이 아니면 그 화면이 없다.
-    reason: "에메랄드 전투 배경 여섯 장 — 에메랄드 몬스터 스타일 프로젝트만 쓴다",
-    paths: ["cave", "grass", "indoor", "sand", "snow", "water"].map((terrain) => `assets/emerald-monster/battle/${terrain}.png`),
+    reason: "에메랄드 전투 배경 여덟 장 — 에메랄드 몬스터 스타일 프로젝트만 쓴다",
+    paths: ["cave", "forest", "grass", "indoor", "sand", "shrine", "snow", "water"].map((terrain) => `assets/emerald-monster/battle/${terrain}.png`),
     needed: isEmeraldMonsterStyle,
   },
 ];

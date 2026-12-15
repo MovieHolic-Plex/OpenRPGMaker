@@ -20,7 +20,7 @@ import { DEFAULT_ACTOR_ID } from "@/project/defaults/constants";
 import { ensureGrassTerrainRecord, GRASS_TERRAIN_ID } from "@/project/defaults/defaultDatabaseUtilityRecords";
 import { charsetGraphic, demoEnemy, demoTroop } from "@/project/defaults/scarloxyDemoGame";
 import { configureScarloxyPokemonDemoProject } from "@/project/defaults/scarloxyPokemonDemoGame";
-import { configureEmeraldMonsterOpening, type EmeraldOpeningPage } from "@/project/emeraldMonsterOpening";
+import { configureEmeraldMonsterTitle } from "@/project/emeraldMonsterOpening";
 import { configureEmeraldMonsterStyle } from "@/project/emeraldMonsterStyle";
 import { configureExpeditionAudio, EXPEDITION_AUDIO as AUDIO } from "@/project/examples/monsterExpedition/audio";
 import { expeditionEnemyActions } from "@/project/examples/monsterExpedition/enemyActions";
@@ -53,6 +53,7 @@ import type {
   GameMap,
   Project,
 } from "@/project/types";
+import { buildAstraOpening } from "./astraOpening";
 import { buildAstraTitleIntro } from "./astraTitleIntro";
 import { FLAGSHIP_BEAT_MANIFESTS } from "./beats";
 import { DAWNING_SKYBIRDS_CHARSET_ID } from "./dawningSkybirdsAsset";
@@ -581,16 +582,6 @@ function treasureEvent(
     }),
   ]);
 }
-
-// ── 오프닝 6컷 (정통 포켓몬 박사 인트로 리듬) ────────────────────────────
-const OPENING_PAGES: EmeraldOpeningPage[] = [
-  { id: "ah_op_dawn", shot: "dawn", text: "안녕! 아스트라 제도에 온 걸 환영해!\n바다와 바람이 가득한 이곳은 몬스터들의 천국이야." },
-  { id: "ah_op_welcome", shot: "welcome", text: "나는 한별 박사!\n다들 그냥 박사님이라고 부르니까 편하게 불러." },
-  { id: "ah_op_capsule", shot: "capsule", text: "이 섬에는 아주 신기한 몬스터들이 잔뜩 살고 있어.\n같이 여행도 하고, 배틀도 하며 최고의 파트너가 되지!" },
-  { id: "ah_op_stage", shot: "stage", text: "토리프, 숯꼬미, 아가핀…\n연구소 탁자 위에서 벌써 네 파트너가 기다리고 있어." },
-  { id: "ah_op_gym", shot: "gym", text: "솔바람 체육관 배지도 따고, 요즘 수상한 녀석들도 혼내 주고!\n네만의 모험이 지금 바로 시작될 거야." },
-  { id: "ah_op_town", shot: "town", text: "자, 물결항구의 아침이야!\n늦잠 그만 자고 얼른 한별 연구소로 뛰어와!" },
-];
 
 // ── 메인 빌더 ────────────────────────────────────────────────────────────
 export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
@@ -1842,7 +1833,8 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
   configureEmeraldMonsterStyle(project);
   remapAstraBuildingKits(project);
   castTheAstraHorizon(project);
-  configureEmeraldMonsterOpening(project, { pages: OPENING_PAGES, musicResourceId: AUDIO.title });
+  configureEmeraldMonsterTitle(project);
+  buildAstraOpening(project, AUDIO.title);
   if (project.system.titleScreen) {
     project.system.titleScreen.title = "아스트라 호라이즌";
     project.system.titleScreen.logoSubtitle = "바람과 별의 제도";
