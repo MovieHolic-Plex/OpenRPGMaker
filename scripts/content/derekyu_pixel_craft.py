@@ -934,6 +934,18 @@ def load_monster_catalog() -> tuple[list[dict[str, Any]], set[str]]:
     return items, active_slugs
 
 
+TRUE_64_MONSTER_RULES = (
+    "CRITICAL TRUE 64x64 LOW-RES GBA PIXEL ART RULE (ZERO MUSH, ZERO SPECKLES, ZERO BROKEN LINES): "
+    "You MUST draw on a TINY 64x64 pixel grid (ONLY 44 to 58 art pixels wide/tall — each art pixel MUST be a GIANT visible 20x20-screen-pixel solid square block!). "
+    "DO NOT draw fine 128x128 pixel art! Think authentic Game Boy Advance Pokemon Emerald / FireRed / Ruby / Sapphire 64x64 battle sprites: "
+    "1) LARGE CLEAN FLAT COLOR CLUSTERS (2 to 3 crisp shading tones per body surface sculpted from top-left light — ZERO noisy dithering, ZERO tiny 1px speckles, ZERO muddy gradients!). "
+    "2) BOLD EXPRESSIVE ANIME-CREATURE FACE: Crisp readable 3x4 or 4x5 art-pixel eyes with a clean 1px white specular highlight dot, simple charming mouth, instantly recognizable silhouette. "
+    "3) CRISP CONTINUOUS 1px OUTER OUTLINE (rich deep indigo-plum #241C34 or deep tinted shadow ink, ZERO pure #000000 black) touching the flat #FF00FF magenta background directly on EVERY side! "
+    "4) STRICTLY FORBIDDEN: ZERO dark sticker border, ZERO thick dark aura/halo/glow, ZERO drop shadow, ZERO pedestal, ZERO text, ZERO frame! "
+    "5) STRICT 14-to-16 COLOR PALETTE, ZERO anti-aliasing, ZERO blur."
+)
+
+
 def run_monsters(tier: str = "active", concurrency: int = 5, force: bool = False, only: list[str] | None = None) -> None:
     items, active_slugs = load_monster_catalog()
     if only:
@@ -946,39 +958,82 @@ def run_monsters(tier: str = "active", concurrency: int = 5, force: bool = False
     else:
         batch = items
 
-    cache = CACHE_DIR / "monsters"
+    cache = CACHE_DIR / "monsters_v2_1to1"
     cache.mkdir(parents=True, exist_ok=True)
     out_root = ROOT / "public/assets/harnesses/monster-collect-species"
 
     def do_one(it: dict[str, Any]):
         slug = it["slug"]
         t0 = time.time()
-        raw_p = cache / f"raw_{slug}_pair.png"
         types_str = "/".join(it["types"]) or "monster"
         design = MONSTER_BIBLE.get(slug, f"Original charming {types_str}-type RPG monster '{it['name']}' ({slug}).")
-        prompt = (
-            f"Create a 100% BRAND-NEW original GBA Pokemon Emerald 64x64 battle sprite PAIR (FRONT on left, BACK on right) of a {types_str}-type monster: {design} "
-            "LAYOUT: Landscape 3:2 sheet on 100% flat uniform solid pure magenta #FF00FF background with a WIDE empty magenta vertical gap down the center so the two sprites NEVER touch. "
-            "LEFT HALF: Dynamic iconic 3/4 FRONT battle pose facing front-left with super appealing eyes, bold silhouette, and charming creature character. "
-            "RIGHT HALF: Matching 3/4 BACK battle pose seen from behind-left looking away toward top-right — EXACT same creature proportions, markings, ears/tail/wings, matching scale, and IDENTICAL 16-color palette as the left sprite! "
-            "ZERO text, ZERO pedestals, ZERO ground shadows, ZERO frames. "
-            f"{DEREK_YU_SPRITE_RULES}"
-        )
-        if force or not raw_p.exists():
-            # ZERO old reference images — 100% fresh ground-up design!
-            raw_bytes = P._generate_with_retry(f"mon-fresh-{slug}", prompt, [], "1536x1024")
-            raw_p.write_bytes(raw_bytes)
 
-        full = Image.open(raw_p).convert("RGB")
-        left_raw, right_raw = _split_pair_raw(full)
-        left_nat = recover_grid_clean(left_raw)
-        right_nat = recover_grid_clean(right_raw)
+        # Stage 1: Standalone TRUE 1:1 64x64 FRONT sprite (1024x1024, ZERO old ref, auto-gated <= 64px!)
+        raw_fr = cache / f"raw_{slug}_front.png"
+        best_fr_nat: Image.Image | None = None
+        best_fr_span = 9999
+        for attempt in range(3):
+            extra = "" if attempt == 0 else (
+                f" RETRY #{attempt}: Previous attempt had pixels TOO FINE/SMALL! MAKE EVERY SINGLE PIXEL SQUARE 2X BIGGER AND CHUNKIER (ONLY 44 to 58 art pixels wide/tall across the entire canvas)!"
+            )
+            fr_prompt = (
+                f"Create a 100% BRAND-NEW original TRUE 64x64 GBA Pokemon Emerald FRONT battle sprite of a {types_str}-type monster: {design} "
+                "POSE: Dynamic, charming iconic 3/4 FRONT battle pose facing FRONT-LEFT, centered on 100% flat uniform solid pure magenta #FF00FF background with comfortable empty magenta margin around all sides. "
+                f"{TRUE_64_MONSTER_RULES}{extra}"
+            )
+            if force or attempt > 0 or not raw_fr.exists():
+                raw_fr.write_bytes(P._generate_with_retry(f"mon64-fr-{slug}-a{attempt}", fr_prompt, [], "1024x1024"))
+            nat = recover_grid_clean(Image.open(raw_fr).convert("RGB"))
+            bb = nat.getbbox()
+            span = max(bb[2] - bb[0], bb[3] - bb[1]) if bb else 999
+            if span < best_fr_span:
+                best_fr_span = span
+                best_fr_nat = nat
+            if 36 <= span <= 64:
+                break
+            print(f"[mon-fr:{slug:14s}] attempt {attempt} too fine (span={span}px > 64px) -> retrying chunkier!", flush=True)
 
-        fr64 = fit_to_64(left_nat, target_max=54, bottom_y=60)
-        bk64 = fit_to_64(right_nat, target_max=56, bottom_y=62)
-        fr_pol = derekyu_polish_64(fr64, max_colors=16)
-        bk_pol = derekyu_polish_64(bk64, max_colors=16)
-        fr_pol, bk_pol = B.shared_palette([fr_pol, bk_pol], 16)
+        assert best_fr_nat is not None
+        # Exact 1:1 copy if <= 58px, gentle fit if 59..64px!
+        fr64 = fit_to_64(best_fr_nat, target_max=58, bottom_y=60)
+        fr64 = derekyu_polish_64(fr64, max_colors=16, apply_selout=False)
+
+        # Stage 2: Standalone TRUE 1:1 64x64 BACK sprite referencing ONLY our brand-new 1:1 front sprite!
+        ref_bg = Image.new("RGBA", (64, 64), (255, 0, 255, 255))
+        ref_bg.alpha_composite(fr64)
+        ref_fr_p = cache / f"ref_fr_{slug}.png"
+        ref_bg.convert("RGB").resize((512, 512), Image.NEAREST).save(ref_fr_p)
+
+        raw_bk = cache / f"raw_{slug}_back.png"
+        best_bk_nat: Image.Image | None = None
+        best_bk_span = 9999
+        for attempt in range(3):
+            extra = "" if attempt == 0 else (
+                f" RETRY #{attempt}: Previous pixels were TOO FINE! Match the EXACT GIANT CHUNKY pixel square size of the reference image (44 to 58 art pixels max)!"
+            )
+            bk_prompt = (
+                f"Create the matching TRUE 64x64 GBA Pokemon Emerald BACK battle sprite for THIS EXACT monster shown in the reference image ({design}). "
+                "VIEW: Classic Pokemon Emerald 3/4 BACK view seen from BEHIND-LEFT looking away toward TOP-RIGHT (we see its back, tail, ears/horns/wings from behind, NOT its front face!). "
+                "CRITICAL MATCH: Use the EXACT SAME giant chunky pixel square size, EXACT SAME proportions, and IDENTICAL 16-color palette as the reference sprite! "
+                "SINGLE sprite centered on 100% flat uniform solid pure magenta #FF00FF background. "
+                f"{TRUE_64_MONSTER_RULES}{extra}"
+            )
+            if force or attempt > 0 or not raw_bk.exists():
+                raw_bk.write_bytes(P._generate_with_retry(f"mon64-bk-{slug}-a{attempt}", bk_prompt, [ref_fr_p], "1024x1024"))
+            nat = recover_grid_clean(Image.open(raw_bk).convert("RGB"))
+            bb = nat.getbbox()
+            span = max(bb[2] - bb[0], bb[3] - bb[1]) if bb else 999
+            if span < best_bk_span:
+                best_bk_span = span
+                best_bk_nat = nat
+            if 36 <= span <= 64:
+                break
+            print(f"[mon-bk:{slug:14s}] attempt {attempt} too fine (span={span}px > 64px) -> retrying chunkier!", flush=True)
+
+        assert best_bk_nat is not None
+        bk64 = fit_to_64(best_bk_nat, target_max=58, bottom_y=62)
+        bk64 = derekyu_polish_64(bk64, max_colors=16, apply_selout=False)
+        fr_pol, bk_pol = B.shared_palette([fr64, bk64], 16)
 
         dest_dir = out_root / slug
         dest_dir.mkdir(parents=True, exist_ok=True)
@@ -986,7 +1041,7 @@ def run_monsters(tier: str = "active", concurrency: int = 5, force: bool = False
         bk_pol.save(dest_dir / "back.png", optimize=True)
 
         mf, mb = derekyu_metrics(fr_pol), derekyu_metrics(bk_pol)
-        print(f"[mon:{slug:14s}] {time.time()-t0:5.1f}s | nat={left_nat.size}/{right_nat.size} | fr_sel={mf['seloutDelta']:+5.1f} bk_sel={mb['seloutDelta']:+5.1f} | orph={mf['orphans']}/{mb['orphans']}", flush=True)
+        print(f"[mon:{slug:14s}] {time.time()-t0:5.1f}s | span={best_fr_span}/{best_bk_span}px | orph={mf['orphans']}/{mb['orphans']}", flush=True)
         return slug, mf, mb
 
     report = {}
