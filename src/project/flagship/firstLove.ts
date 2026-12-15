@@ -277,7 +277,7 @@ export function createFirstLoveFlagshipDemo(): FlagshipDemoBuildResult {
         { trigger: "auto", priority: "below" },
       ),
     ]),
-    event("ev_fl_station_poster", "역내 광고판", nearestFree(project, mapPlatformAm, { x: 24, y: 4 }), [
+    event("ev_fl_station_poster", "역내 광고판", nearestFree(project, mapPlatformAm, { x: 16, y: 5 }), [
       page("p_poster", [], [
         ...caption("승강장 광고판: 『밤 10시, 하루 끝의 사연 한 통 — 감성 라디오 앱 하루끝』"),
         ...think("내가 면접 포트폴리오로 냈던 앱 화면이 그대로 걸려 있다.\n왠지 10년 전 고등학교 금요일 점심 방송이 떠오르는 이름이다."),
@@ -612,7 +612,7 @@ export function createFirstLoveFlagshipDemo(): FlagshipDemoBuildResult {
         transfer(FL_MAP.officePm, anchors.office.heroDesk.x, anchors.office.heroDesk.y, "down", "black"),
       ]),
     ]),
-    event("ev_fl_y_jihu", "열아홉의 지후", nearestFree(project, mapBroadcast, { x: 11, y: 8 }), [
+    event("ev_fl_y_jihu", "열아홉의 지후", nearestFree(project, mapBroadcast, { x: 12, y: 7 }), [
       page("p_yj", [], [
         faceHero("ev_fl_y_jihu"),
         ...say("jihuYoung", "happy", "매주 금요일마다 사연함 앞에서 서성이는 애를 모를 수가 있나.\n부스에서 94.3MHz를 켜면, 그날 못 읽은 마지막 사연이 들릴 거야."),

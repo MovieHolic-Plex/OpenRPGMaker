@@ -79,14 +79,14 @@ function standing(id: string, who: Who, dir: "left" | "right" | "up" | "down", a
 const shot = (layers: AnimaticLayer[], transition: OpeningAnimatic["transition"], background = "#0b0a12"): OpeningAnimatic =>
   ({ width: STAGE.width, height: STAGE.height, background, letterbox: 0.12, layers, ...(transition ? { transition } : {}) });
 
-const M = { modern1: "oprn-charset-modern1", modern2: "oprn-charset-modern2", modern3: "oprn-charset-modern3" } as const;
+const M = { city1: "oprn-charset-modern-city1", city2: "oprn-charset-modern-city2", city3: "oprn-charset-modern-city3" } as const;
 const extra = (resource: string, index: number) => ({ resource, index });
 
 /** 1. 벚꽃 거리 — 꽃잎이 화면 가득 흩날리고, 출근하는 사람 둘이 보도를 지난다. */
 function blossomShot(): OpeningAnimatic {
   return shot([
     mapBackdrop("blossom", { x: 0, y: -6 }, { x: -20, y: -20 }),
-    walker("w1", extra(M.modern3, 0), "right", { x: 230, y: 134 }, { x: 420, y: 134 }),
+    walker("w1", extra(M.city2, 2), "right", { x: 230, y: 134 }, { x: 420, y: 134 }),
     walker("w2", "seoha", "right", { x: 190, y: 198 }, { x: 390, y: 198 }, SHOT_MS, 400),
     petals("petals-far", 70, 3, { opacity: 0.7 }),
     petals("petals-near", 40, 11, { particles: { preset: "petals", count: 40, seed: 11, size: 3, speed: 40 } } as Partial<AnimaticLayer>),
@@ -98,9 +98,9 @@ function blossomShot(): OpeningAnimatic {
 function subwayShot(): OpeningAnimatic {
   return shot([
     mapBackdrop("subway", { x: -16, y: 0 }, { x: -48, y: 0 }),   // 맵 왼쪽 끝 칸(벽 밖)이 안 비치게 -16 부터(Argon op2)
-    walker("c1", extra(M.modern3, 0), "right", { x: 20, y: 114 }, { x: 260, y: 114 }),
+    walker("c1", extra(M.city2, 2), "right", { x: 20, y: 114 }, { x: 260, y: 114 }),
     walker("c2", "commuterB", "right", { x: -40, y: 132 }, { x: 220, y: 132 }),
-    walker("c3", extra(M.modern3, 2), "left", { x: 470, y: 114 }, { x: 250, y: 114 }),
+    walker("c3", extra(M.city2, 4), "left", { x: 470, y: 114 }, { x: 250, y: 114 }),
     walker("c4", "seoha", "right", { x: 120, y: 132 }, { x: 330, y: 132 }, SHOT_MS - 400, 200),
     caption("8시 41분, 한결역."),
   ], { kind: "fade", durationMs: 500 });
@@ -161,8 +161,8 @@ function castShot(pair: readonly { who: Who; role: string; expr?: "base" | "happ
     const left = i % 2 === 0;
     const bustX = left ? 20 : 280, nameX = left ? 236 : 40;   // 오른쪽 흉상은 무대 끝(480)에 붙인다 — 250 이면 들어 올린 팔이 그림 끝(450)에서 잘려 보였다(Argon op1)
     layers.push({
-      id: `bust-${p.who}`, kind: "image", role: "actor", resourceId: bustId(p.who, p.expr ?? "base"), sampling: "linear",
-      x: bustX, y: 34, width: 200, height: 200, startMs: at, endMs: end,
+      id: `bust-${p.who}`, kind: "image", role: "actor", resourceId: bustId(p.who, p.expr ?? "base"), sampling: "nearest",
+      x: bustX, y: 34, width: 152, height: 200, startMs: at, endMs: end,
       keys: {
         x: [key(at, bustX + (left ? -60 : 60), "ease-out"), key(at + 500, bustX, "ease-out"), key(end - 300, bustX), key(end, bustX + (left ? 30 : -30), "ease-in")],
         opacity: [key(at, 0), key(at + 400, 1, "ease-out"), key(end - 300, 1), key(end, 0, "ease-in")],

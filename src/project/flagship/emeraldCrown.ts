@@ -180,10 +180,8 @@ function castChip(slot: number, dir: Dir = "down"): EventPageGraphic {
   };
 }
 
-function scarloxyChip(sheet: "people1" | "people2" | "people3" | "people4", index: number, dir: Dir = "down"): EventPageGraphic {
-  const id = sheet === "people1" || sheet === "people2"
-    ? `tex_scarloxy_charset_${sheet}`
-    : `tex_oprn_charset_scarloxy_${sheet}`;
+function scarloxyChip(sheet: "people14" | "people15" | "people16" | "people17" | "people18", index: number, dir: Dir = "down"): EventPageGraphic {
+  const id = `tex_oprn_charset_scarloxy_${sheet}`;
   return {
     ...charsetGraphic(id, index),
     direction: dir,
@@ -402,6 +400,7 @@ function ensureTrainerTroop(
   trainerSpriteFront: string,
   party: readonly { readonly speciesId: string; readonly level: number }[],
   rewardGold: number,
+  backdropId = "battle-scenery-plains",
 ): string {
   const speciesMap = new Map((project.database.monsterSpecies ?? []).map((s) => [s.id, s]));
   const members: { enemyId: string; x: number; y: number }[] = [];
@@ -424,7 +423,7 @@ function ensureTrainerTroop(
     project.database.enemies.push(enemy);
     members.push({ enemyId, x: 240, y: 120 });
   });
-  const troop = demoTroop(troopId, `${trainerTitle} ${trainerName} · ${name}`, "cc0-backdrop-meadow", members, {
+  const troop = demoTroop(troopId, `${trainerTitle} ${trainerName} · ${name}`, backdropId, members, {
     uncapturable: true,
     trainerBattle: true,
   });
@@ -438,6 +437,7 @@ function makeWildEncounterTable(
   prefix: string,
   slots: readonly { readonly speciesId: string; readonly level: number; readonly weight: number }[],
   grassOnly = true,
+  backdropId = "battle-scenery-plains",
 ): NonNullable<GameMap["encounterTable"]> {
   const speciesMap = new Map((project.database.monsterSpecies ?? []).map((s) => [s.id, s]));
   const entries: NonNullable<GameMap["encounterTable"]> = [];
@@ -460,7 +460,7 @@ function makeWildEncounterTable(
     enemy.actions = expeditionEnemyActions(skillIds, project.database.skills);
     project.database.enemies.push(enemy);
     project.database.troops.push(
-      demoTroop(troopId, `야생 ${sp.name}`, "cc0-backdrop-meadow", [{ enemyId, x: 240, y: 120 }], {
+      demoTroop(troopId, `야생 ${sp.name}`, backdropId, [{ enemyId, x: 240, y: 120 }], {
         uncapturable: false,
         trainerBattle: false,
       }),
@@ -686,6 +686,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "astra_naru",
     [{ speciesId: "mx_species_zaptoe", level: 5 }],
     320,
+    "battle-scenery-beach",
   );
   const trRouteBoy = ensureTrainerTroop(
     project,
@@ -696,6 +697,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "astra_stroll_boy",
     [{ speciesId: "mx_species_gustchick", level: 5 }, { speciesId: "mx_species_pipbug", level: 5 }],
     260,
+    "battle-scenery-plains",
   );
   const trRouteScout = ensureTrainerTroop(
     project,
@@ -706,6 +708,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "astra_researcher",
     [{ speciesId: "mx_species_zaptoe", level: 6 }, { speciesId: "mx_species_threadimp", level: 6 }],
     420,
+    "battle-scenery-plains",
   );
   const trRouteTamer = ensureTrainerTroop(
     project,
@@ -716,6 +719,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "astra_tamer",
     [{ speciesId: "mx_species_rootpig", level: 6 }, { speciesId: "mx_species_coralpin", level: 6 }],
     340,
+    "battle-scenery-plains",
   );
   const trWoodsGardener = ensureTrainerTroop(
     project,
@@ -726,6 +730,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "astra_gardener",
     [{ speciesId: "mx_species_wickworm", level: 8 }, { speciesId: "mx_species_podback", level: 8 }],
     480,
+    "battle-scenery-forest",
   );
   const trGym1 = ensureTrainerTroop(
     project,
@@ -736,6 +741,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "astra_vine_keeper",
     [{ speciesId: "mx_species_pipbug", level: 9 }, { speciesId: "mx_species_spriglet", level: 9 }],
     520,
+    "battle-scenery-forest",
   );
   const trGym2 = ensureTrainerTroop(
     project,
@@ -746,6 +752,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "astra_trainee",
     [{ speciesId: "mx_species_rootpig", level: 9 }, { speciesId: "mx_species_wickworm", level: 10 }],
     560,
+    "battle-scenery-forest",
   );
   const trGymLeader = ensureTrainerTroop(
     project,
@@ -756,6 +763,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "astra_yurim",
     [{ speciesId: "mx_species_wickworm", level: 10 }, { speciesId: "mx_species_frondhare", level: 12 }],
     1200,
+    "battle-scenery-forest",
   );
   const trCaveGuard = ensureTrainerTroop(
     project,
@@ -766,6 +774,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "astra_researcher",
     [{ speciesId: "mx_species_miretail", level: 10 }, { speciesId: "mx_species_coilcrest", level: 11 }],
     720,
+    "battle-scenery-cave",
   );
   const trMuyeong = ensureTrainerTroop(
     project,
@@ -780,6 +789,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
       { speciesId: "mx_species_trancescythe", level: 13 },
     ],
     1800,
+    "battle-scenery-sky-shrine",
   );
   const trFinalRival = ensureTrainerTroop(
     project,
@@ -794,6 +804,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
       { speciesId: "mx_species_brookraft", level: 14 },
     ],
     2000,
+    "battle-scenery-sky-shrine",
   );
 
   // ── 3개 생태계 야생 조우 테이블 ───────────────────────────────────────
@@ -803,21 +814,21 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     { speciesId: "mx_species_coralpin", level: 5, weight: 20 },
     { speciesId: "mx_species_zaptoe", level: 5, weight: 16 },
     { speciesId: "mx_species_gritnose", level: 5, weight: 10 },
-  ], true);
+  ], true, "battle-scenery-plains");
   woods.encounterTable = makeWildEncounterTable(project, "ah_wd", [
     { speciesId: "mx_species_wickworm", level: 7, weight: 28 },
     { speciesId: "mx_species_rootpig", level: 7, weight: 24 },
     { speciesId: "mx_species_dozemite", level: 8, weight: 20 },
     { speciesId: "mx_species_gustchick", level: 8, weight: 16 },
     { speciesId: "mx_species_threadimp", level: 8, weight: 12 },
-  ], true);
+  ], true, "battle-scenery-forest");
   seaCave.encounterTable = makeWildEncounterTable(project, "ah_cv", [
     { speciesId: "mx_species_coralpin", level: 9, weight: 26 },
     { speciesId: "mx_species_miretail", level: 9, weight: 24 },
     { speciesId: "mx_species_curlfin", level: 10, weight: 20 },
     { speciesId: "mx_species_gritnose", level: 10, weight: 18 },
     { speciesId: "mx_species_threadimp", level: 10, weight: 12 },
-  ], false);
+  ], false, "battle-scenery-cave");
 
   project.system.initialTroopId = trLabRival;
 
@@ -917,7 +928,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
       [
         text("늦잠 잤지? 천문박사님이 안에서 기다리셔! 얼른 초록 지붕 연구소로 들어가자!", "나루"),
       ],
-      { conditions: [cond(SW.starter, false)], graphic: scarloxyChip("people1", 2, "down") },
+      { conditions: [cond(SW.starter, false)], graphic: scarloxyChip("people15", 0, "down") },
     ),
     simplePage("port_naru_gone", [], { conditions: [cond(SW.starter)], graphic: INVISIBLE, priority: "below" }),
   ]);
@@ -926,12 +937,12 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
   addEvent(port, "ev_port_sailor", "항구 뱃사람", { x: 25, y: 9 }, [
     simplePage("sailor_p", [
       text("요즘 새벽마다 등대 불빛이 약해져서 『여명의 날개』 새들이 바다 위에서 길을 헤매고 있어.\n누군가 별모래 신전을 건드린 게 틀림없다네.", "뱃사람"),
-    ], { graphic: scarloxyChip("people2", 0, "right") }),
+    ], { graphic: scarloxyChip("people18", 3, "right") }),
   ]);
   addEvent(port, "ev_port_market", "시장 상인", { x: 6, y: 10 }, [
     simplePage("market_p", [
       text("다우닝 항구 시장에 어서 오세요! 여행 떠나기 전에 왼쪽 위 파란 지붕 도구점에서 포획 구슬을 꼭 챙기세요.", "상인"),
-    ], { graphic: scarloxyChip("people2", 3, "down") }),
+    ], { graphic: scarloxyChip("people18", 4, "down") }),
   ]);
   addEvent(port, "ev_port_sign", "항구 안내판", { x: 8, y: 8 }, [
     simplePage("sign_p", [
@@ -1001,7 +1012,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "나루",
     { x: 7, y: 7 },
     "up",
-    scarloxyChip("people1", 2, "up"),
+    scarloxyChip("people15", 0, "up"),
     SW.labRivalWon,
     trLabRival,
     [
@@ -1053,12 +1064,12 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
   addEvent(portCenter, "ev_port_center_tip", "여행자", { x: 10, y: 7 }, [
     simplePage("pctip", [
       text("상성 기본! 풀은 물에 강하고, 물은 불꽃에 강하고, 불꽃은 풀에 강해요.\n그리고 야생 몬스터는 HP가 노란색 이하일 때 구슬이 훨씬 잘 잡혀요!", "여행자"),
-    ], { graphic: scarloxyChip("people3", 1, "left") }),
+    ], { graphic: scarloxyChip("people18", 5, "left") }),
   ]);
   addEvent(silvanaCenter, "ev_silvana_center_tip", "숲 연구원", { x: 10, y: 7 }, [
     simplePage("sctip", [
       text("실바나 체육관 관장 유림 님은 풀 타입 전문가예요!\n서쪽 별이슬 숲에서 만나는 『루미링(벌레/불꽃)』이나 『피오르(비행)』가 큰 도움이 될 거예요.", "숲 연구원"),
-    ], { graphic: scarloxyChip("people3", 2, "left") }),
+    ], { graphic: scarloxyChip("people15", 5, "left") }),
   ]);
 
   const wireMart = (map: GameMap, idPrefix: string, exitMap: string, exitPos: Point, itemIds: string[]) => {
@@ -1069,7 +1080,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
       { kind: "shop", itemIds, allowSell: true, quantityMode: "select", shopUiPreset: "pixel" },
     ];
     addEvent(map, `${idPrefix}_clerk`, "도구점 점원", { x: 2, y: 5 }, [
-      simplePage(`${idPrefix}_clerk_p`, shopCmds, { graphic: scarloxyChip("people2", 2, "right") }),
+      simplePage(`${idPrefix}_clerk_p`, shopCmds, { graphic: scarloxyChip("people18", 0, "right") }),
     ]);
     addEvent(map, `${idPrefix}_counter`, "계산대", { x: 3, y: 6 }, [
       simplePage(`${idPrefix}_cnt_p`, shopCmds, { graphic: INVISIBLE, priority: "same" }),
@@ -1094,7 +1105,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "산책 소년 민준",
     { x: 14, y: 26 },
     "left",
-    scarloxyChip("people1", 4, "left"),
+    scarloxyChip("people15", 4, "left"),
     SW.route1BoyWon,
     trRouteBoy,
     [text("오, 새 트레이너다! 1번 도로 첫 승부 가자!", "민준")],
@@ -1109,7 +1120,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "밤막회사 정찰원",
     { x: 11, y: 17 },
     "down",
-    scarloxyChip("people3", 5, "down"),
+    scarloxyChip("people17", 2, "down"),
     SW.route1ScoutWon,
     trRouteScout,
     [
@@ -1129,7 +1140,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "해풍 조련사 소라",
     { x: 15, y: 9 },
     "left",
-    scarloxyChip("people2", 5, "left"),
+    scarloxyChip("people17", 1, "left"),
     SW.route1TamerWon,
     trRouteTamer,
     [text("실바나 마을이 코앞이야! 체육관 가기 전에 실력을 점검해 볼래?", "소라")],
@@ -1144,7 +1155,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
       me(AUDIO.victory),
       { kind: "recoverAll" },
       text("파티의 체력과 PP가 모두 회복되었다!"),
-    ], { graphic: scarloxyChip("people2", 6, "right") }),
+    ], { graphic: scarloxyChip("people18", 1, "right") }),
   ]);
   treasureEvent(route1, "ev_r1_chest1", { x: 18, y: 22 }, SW.route1Chest1, [["item_capture_orb", 3], ["item_potion", 2]], "포획 구슬 3개와 회복약 2개를 찾았다!");
   treasureEvent(route1, "ev_r1_chest2", { x: 7, y: 5 }, SW.route1Chest2, [["mx_candy", 1], ["mx_ball_net", 2]], "성장 사탕 1개와 그물 구슬 2개를 찾았다!");
@@ -1187,14 +1198,14 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
         sw(SW.silvanaRivalMet),
         text("나루에게서 상급 회복약 2개를 받았다!"),
       ],
-      { conditions: [cond(SW.silvanaRivalMet, false)], graphic: scarloxyChip("people1", 2, "down") },
+      { conditions: [cond(SW.silvanaRivalMet, false)], graphic: scarloxyChip("people15", 0, "down") },
     ),
     simplePage(
       "sil_naru_wait",
       [
         text("오른쪽 위 유리 지붕 건물이 실바나 체육관이야! 배지를 받으면 동굴 너머 별모래 신전에서 만나자!", "나루"),
       ],
-      { conditions: [cond(SW.silvanaRivalMet), cond(SW.badge1, false)], graphic: scarloxyChip("people1", 2, "down") },
+      { conditions: [cond(SW.silvanaRivalMet), cond(SW.badge1, false)], graphic: scarloxyChip("people15", 0, "down") },
     ),
     simplePage("sil_naru_gone", [], { conditions: [cond(SW.badge1)], graphic: INVISIBLE, priority: "below" }),
   ]);
@@ -1213,7 +1224,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "숲지기 해솔",
     { x: 15, y: 17 },
     "down",
-    scarloxyChip("people2", 4, "down"),
+    scarloxyChip("people17", 5, "down"),
     SW.woodsTrainerWon,
     trWoodsGardener,
     [text("별이슬 숲 깊은 곳까지 왔구나! 숲의 동료들과 겨뤄 볼래?", "해솔")],
@@ -1258,7 +1269,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
   addEvent(gym, "ev_gym_guide", "체육관 안내원", { x: 6, y: 17 }, [
     simplePage("gym_guide_p", [
       text("실바나 체육관에 어서 오세요! 가운데 『새싹 돌 받침』을 눌러 덩굴 문을 열고, 안쪽 가시 덤불을 정리하면 관장 유림 님께 닿을 수 있어요!", "안내원"),
-    ], { graphic: scarloxyChip("people2", 1, "right") }),
+    ], { graphic: scarloxyChip("people18", 7, "right") }),
   ]);
   // 1단 장치: 새싹 돌 받침
   addEvent(gym, "ev_gym_pedestal", "새싹 돌 받침", { x: 8, y: 16 }, [
@@ -1278,7 +1289,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "덩굴 수련생 시우",
     { x: 5, y: 11 },
     "right",
-    scarloxyChip("people1", 5, "right"),
+    scarloxyChip("people15", 2, "right"),
     SW.gymTrainer1Won,
     trGym1,
     [text("덩굴 문을 열었구나! 온실의 첫 시험을 받아 봐!", "시우")],
@@ -1292,7 +1303,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "수련생 다인",
     { x: 13, y: 10 },
     "left",
-    scarloxyChip("people1", 6, "left"),
+    scarloxyChip("people16", 7, "left"),
     SW.gymTrainer2Won,
     trGym2,
     [text("관장님께 가기 전에 나랑 한 판 겨루고 가!", "다인")],
@@ -1308,7 +1319,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "관장 유림",
     { x: 14, y: 3 },
     "down",
-    scarloxyChip("people2", 7, "down"),
+    scarloxyChip("people15", 1, "down"),
     SW.badge1,
     trGymLeader,
     [
@@ -1341,7 +1352,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "밤막회사 요원 강혁",
     { x: 11, y: 13 },
     "down",
-    scarloxyChip("people3", 5, "down"),
+    scarloxyChip("people17", 3, "down"),
     SW.caveGuardWon,
     trCaveGuard,
     [text("여기까지 쫓아오다니! 별모래 성소로 가는 사다리는 절대 못 넘긴다!", "요원 강혁")],
@@ -1363,7 +1374,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "무영",
     { x: 10, y: 5 },
     "down",
-    scarloxyChip("people4", 1, "down"),
+    scarloxyChip("people17", 4, "down"),
     SW.beaconRestored,
     trMuyeong,
     [
@@ -1403,7 +1414,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "나루",
     { x: 12, y: 6 },
     "left",
-    scarloxyChip("people1", 2, "left"),
+    scarloxyChip("people15", 0, "left"),
     SW.ending,
     trFinalRival,
     [

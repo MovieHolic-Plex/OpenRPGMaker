@@ -47,8 +47,6 @@ export const EMERALD_CROWN_STYLE_LOCK: FlagshipStyleLock = {
     "monster_gyms",
   ],
   allowedCharsetPrefixes: [
-    "scarloxy-charset-",
-    "tex_scarloxy_charset_",
     "oprn-charset-scarloxy-",
     "tex_oprn_charset_scarloxy_",
     "oprn-charset-harness-monster",
@@ -56,7 +54,7 @@ export const EMERALD_CROWN_STYLE_LOCK: FlagshipStyleLock = {
     "oprn-charset-dawning-skybirds",
     "tex_oprn_charset_dawning_skybirds",
   ],
-  allowedPortraitPrefixes: ["oprn_emerald_", "harness-monster-", "mx_art_"],
+  allowedPortraitPrefixes: ["oprn_emerald_", "harness-monster-", "mx_art_", "shared-sc-"],
   bannedProperNouns: BANNED_IP_PROPER_NOUNS,
 } as const;
 
@@ -66,9 +64,14 @@ export const FIRST_LOVE_STYLE_LOCK: FlagshipStyleLock = {
   resolution: { width: 480, height: 270 },
   cameraZoom: 1,
   dialogueStyle: "pixel-cinematic",
-  allowedTilesetIds: ["jp_city", "modern_city"],
-  allowedCharsetPrefixes: ["oprn-charset-modern", "tex_oprn_charset_modern"],
-  allowedPortraitPrefixes: ["shared-modern-"],
+  allowedTilesetIds: ["modern_city", "modern_campus"],
+  allowedCharsetPrefixes: [
+    "oprn-charset-modern-city",
+    "tex_oprn_charset_modern_city",
+    "oprn-charset-modern-school",
+    "tex_oprn_charset_modern_school",
+  ],
+  allowedPortraitPrefixes: ["shared-mc-", "shared-ms-"],
   bannedProperNouns: BANNED_IP_PROPER_NOUNS,
 } as const;
 
@@ -185,13 +188,12 @@ export const EMERALD_CROWN_BEATS: readonly FlagshipBeat[] = [
 ] as const;
 
 const FIRST_LOVE_BEATS: readonly FlagshipBeat[] = [
-  { id: "fl-01", atMinute: 0, act: "월요일", mapKey: "fl_platform_am", sceneTitle: "첫 출근", playerFeel: "아침 승강장에서 회사까지 걸어간다", mechanics: ["autorun", "letterbox"], sharedAssets: ["oprn-charset-modern2"] },
-  { id: "fl-02", atMinute: 2, act: "월요일", mapKey: "fl_office", sceneTitle: "처음 뵙겠습니다", playerFeel: "사수로 온 첫사랑이 모르는 척한다", mechanics: ["choices", "bust-expression"], sharedAssets: ["shared-modern-casual-boy-hoodie-expressions-bust-base"] },
-  { id: "fl-03", atMinute: 6, act: "월요일", mapKey: "fl_rooftop", sceneTitle: "옥상", playerFeel: "모르는 사이로 하자는 부탁", mechanics: ["choices", "affection"], sharedAssets: [] },
-  { id: "fl-04", atMinute: 8, act: "월요일 밤", mapKey: "fl_broadcast", sceneTitle: "금요일의 방송실", playerFeel: "세피아 회상 — 이름을 쓴 마지막 사연", mechanics: ["tint", "letterbox", "original-bgm"], sharedAssets: [] },
-  { id: "fl-05", atMinute: 11, act: "수요일", mapKey: "fl_office_pm", sceneTitle: "야근", playerFeel: "실수를 숨길지 말할지, 수첩 속 편지", mechanics: ["choices", "switch"], sharedAssets: [] },
-  { id: "fl-06", atMinute: 15, act: "금요일", mapKey: "fl_office_fri", sceneTitle: "발표와 발령", playerFeel: "늦은 답장 — 그리고 또 떠나는 사람", mechanics: ["choices", "fork"], sharedAssets: [] },
-  { id: "fl-07", atMinute: 17, act: "금요일 밤", mapKey: "fl_platform_pm", sceneTitle: "막차", playerFeel: "이번엔 먼저 말할까", mechanics: ["triggerEnding", "affection"], sharedAssets: [] },
+  { id: "fl-01", atMinute: 0, act: "월요일", mapKey: "fl_platform_am", sceneTitle: "첫 출근", playerFeel: "아침 승강장에서 회사까지 걸어간다", mechanics: ["autorun"], sharedAssets: ["oprn-charset-modern-city3"] },
+  { id: "fl-02", atMinute: 2, act: "월요일", mapKey: "fl_office", sceneTitle: "처음 뵙겠습니다", playerFeel: "사수로 온 첫사랑이 모르는 척한다", mechanics: ["choices", "bust-expression"], sharedAssets: ["shared-mc-casual-m02-expressions-bust-base"] },
+  { id: "fl-03", atMinute: 6, act: "월요일", mapKey: "fl_rooftop", sceneTitle: "옥상", playerFeel: "모르는 사이로 하자는 부탁", mechanics: ["choices", "affection", "changeTile"], sharedAssets: [] },
+  { id: "fl-04", atMinute: 8, act: "월요일 밤", mapKey: "fl_broadcast", sceneTitle: "94.3MHz 방송실", playerFeel: "세피아 회상 — 주파수 퍼즐로 마지막 사연 해금", mechanics: ["tint", "puzzle", "original-bgm"], sharedAssets: ["modern_campus"] },
+  { id: "fl-05", atMinute: 12, act: "금요일 밤", mapKey: "fl_office_pm", sceneTitle: "야근과 승차권", playerFeel: "비워진 책상에서 부산행 승차권을 발견한다", mechanics: ["choices", "switch"], sharedAssets: [] },
+  { id: "fl-06", atMinute: 16, act: "금요일 밤", mapKey: "fl_platform_pm", sceneTitle: "막차", playerFeel: "기억 조각과 선택으로 3종 엔딩 분기", mechanics: ["triggerEnding", "affection"], sharedAssets: [] },
 ];
 
 export const FLAGSHIP_BEAT_MANIFESTS: Readonly<Record<FlagshipDemoId, FlagshipBeatManifest>> = {
@@ -232,7 +234,7 @@ export const FLAGSHIP_BEAT_MANIFESTS: Readonly<Record<FlagshipDemoId, FlagshipBe
     summary: "등대 불빛이 꺼져 가는 항구 도시 다우닝에서 첫 파트너(토리프·숯꼬미·아가핀)를 만나고, 해풍 들길·별이슬 숲·신록의 온실 체육관 2단 덩굴 퍼즐·별모래 해식동굴을 거쳐 여명의 성소에서 밤막회사 대표 무영과 라이벌 나루에 맞서는 14맵 단독 저작 몬스터 수집 데모.",
     thumb: "/assets/emerald-monster/astra/title-day.png",
     cast: [
-      { id: "actor_hero", name: "여행자", role: "주인공 트레이너", assetId: "scarloxy-charset-people1" },
+      { id: "actor_hero", name: "여행자", role: "주인공 트레이너", assetId: "oprn-charset-scarloxy-people14" },
       { id: "npc_professor", name: "천문박사", role: "오르비스 천문 연구소 박사", assetId: "oprn_emerald_professor" },
       { id: "npc_rival_naru", name: "나루", role: "소꿉친구 라이벌 · 챔피언 전당의 마지막 상대", assetId: "oprn_emerald_trainer_hero_f_front" },
       { id: "npc_leader_yurim", name: "유림", role: "실바나 체육관 관장", assetId: "oprn_emerald_trainer_leader_grass" },
@@ -256,10 +258,10 @@ export const FLAGSHIP_BEAT_MANIFESTS: Readonly<Record<FlagshipDemoId, FlagshipBe
     summary: "첫 출근 날, 10년 전 말없이 사라졌던 방송부 첫사랑을 사수로 다시 만난 신입 디자이너 윤서하. 사무실·도심·편의점·노을 옥상과 10년 전 방송실을 직접 탐색하며 5개의 기억 조각을 모으고 94.3MHz 주파수 퍼즐을 풀어 진심에 닿는 100% 픽셀아트 감성 어드벤처.",
     thumb: "/assets/generated/title/first-love-ending-a.jpg",
     cast: [
-      { id: "actor_hero", name: "윤서하", role: "주인공 · 신입 UX 디자이너", assetId: "shared-modern-casual-girl-lavender-expressions-bust-base" },
-      { id: "npc_fl_jihu", name: "강지후", role: "첫사랑 · 앱 개발 선임, 서하의 사수", assetId: "shared-modern-casual-boy-hoodie-expressions-bust-base" },
-      { id: "npc_fl_minho", name: "차민호", role: "입사 동기 · 백엔드 신입", assetId: "shared-modern-casual-boy-mustard-expressions-bust-base" },
-      { id: "npc_fl_lead", name: "오정민", role: "프로덕트팀 팀장", assetId: "shared-modern-suit-girl-navy-expressions-bust-base" },
+      { id: "actor_hero", name: "윤서하", role: "주인공 · 신입 UX 디자이너", assetId: "shared-mc-office-f03-expressions-bust-base" },
+      { id: "npc_fl_jihu", name: "강지후", role: "첫사랑 · 앱 개발 선임, 서하의 사수", assetId: "shared-mc-casual-m02-expressions-bust-base" },
+      { id: "npc_fl_minho", name: "차민호", role: "입사 동기 · 백엔드 신입", assetId: "shared-mc-casual-m03-expressions-bust-base" },
+      { id: "npc_fl_lead", name: "오정민", role: "프로덕트팀 팀장", assetId: "shared-mc-office-f02-expressions-bust-base" },
     ],
     beats: FIRST_LOVE_BEATS,
     styleLock: FIRST_LOVE_STYLE_LOCK,

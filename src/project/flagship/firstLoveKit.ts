@@ -23,22 +23,21 @@ interface CastMember {
 }
 
 export const CAST: Readonly<Record<Who, CastMember>> = {
-  seoha: { name: "서하", stem: "casual-girl-lavender", tex: "tex_oprn_charset_modern2", resource: "oprn-charset-modern2", index: 6, side: "left" },
-  jihu: { name: "지후", stem: "casual-boy-hoodie", tex: "tex_oprn_charset_modern2", resource: "oprn-charset-modern2", index: 2, side: "right" },
-  minho: { name: "민호", stem: "casual-boy-mustard", tex: "tex_oprn_charset_modern2", resource: "oprn-charset-modern2", index: 1, side: "right" },
-  // 팀장은 버건디 카디건 — 정장 차림 본부장·출근길 회사원과 칩에서 바로 갈린다(VQA 7차).
-  lead: { name: "오 팀장", stem: "teacher-cardigan", tex: "tex_oprn_charset_modern3", resource: "oprn-charset-modern3", index: 7, side: "right" },
-  client: { name: "박 본부장", stem: "suit-boy-charcoal", tex: "tex_oprn_charset_modern3", resource: "oprn-charset-modern3", index: 1, side: "right" },
-  clerk: { name: "점원", stem: "konbini-clerk", tex: "tex_oprn_charset_modern3", resource: "oprn-charset-modern3", index: 4, side: "right" },
-  seohaYoung: { name: "열일곱의 서하", stem: "uni-girl-long", tex: "tex_oprn_charset_modern2", resource: "oprn-charset-modern2", index: 0, side: "left" },
-  jihuYoung: { name: "열아홉의 지후", stem: "uni-boy-navy", tex: "tex_oprn_charset_modern1", resource: "oprn-charset-modern1", index: 0, side: "right" },
-  // 엑스트라 — 주요 인물과 겹치지 않는 칩(승강장에서 팀장·본부장 칩을 미리 보이면 같은 사람으로 읽힌다).
-  commuterA: { name: "회사원", stem: "suit-boy-navy", tex: "tex_oprn_charset_modern3", resource: "oprn-charset-modern3", index: 0, side: "right" },
-  commuterB: { name: "회사원", stem: "casual-girl-stripe", tex: "tex_oprn_charset_modern2", resource: "oprn-charset-modern2", index: 7, side: "right" },
+  // 현행 Dec-2026 char-gen-v2 ModernCity1~5 · ModernSchool1~4 + 109×144 도트 초상(구형 Modern1~3 · 512px 스무스 일러스트 폐기)
+  seoha: { name: "서하", stem: "mc-office-f03", tex: "tex_oprn_charset_modern_city3", resource: "oprn-charset-modern-city3", index: 0, side: "left" },
+  jihu: { name: "지후", stem: "mc-casual-m02", tex: "tex_oprn_charset_modern_city1", resource: "oprn-charset-modern-city1", index: 1, side: "right" },
+  minho: { name: "민호", stem: "mc-casual-m03", tex: "tex_oprn_charset_modern_city1", resource: "oprn-charset-modern-city1", index: 2, side: "right" },
+  lead: { name: "오 팀장", stem: "mc-office-f02", tex: "tex_oprn_charset_modern_city2", resource: "oprn-charset-modern-city2", index: 7, side: "right" },
+  client: { name: "박 본부장", stem: "mc-office-m02", tex: "tex_oprn_charset_modern_city2", resource: "oprn-charset-modern-city2", index: 3, side: "right" },
+  clerk: { name: "점원", stem: "mc-svc-01", tex: "tex_oprn_charset_modern_city4", resource: "oprn-charset-modern-city4", index: 0, side: "right" },
+  seohaYoung: { name: "열일곱의 서하", stem: "ms-girl-01", tex: "tex_oprn_charset_modern_school2", resource: "oprn-charset-modern-school2", index: 2, side: "left" },
+  jihuYoung: { name: "열아홉의 지후", stem: "ms-boy-01", tex: "tex_oprn_charset_modern_school1", resource: "oprn-charset-modern-school1", index: 0, side: "right" },
+  commuterA: { name: "회사원", stem: "mc-office-m01", tex: "tex_oprn_charset_modern_city2", resource: "oprn-charset-modern-city2", index: 2, side: "right" },
+  commuterB: { name: "회사원", stem: "mc-office-f01", tex: "tex_oprn_charset_modern_city2", resource: "oprn-charset-modern-city2", index: 6, side: "right" },
 };
 
-export function bustId(who: Who, expr: Expr): string {
-  return `shared-modern-${CAST[who].stem}-expressions-bust-${expr}`;
+export function bustId(who: Who, _expr: Expr): string {
+  return `shared-${CAST[who].stem}-expressions-bust-base`;
 }
 
 const CLEAR_FACE: Command = { kind: "changeFace", resourceId: "", position: "left", flipHorizontally: false };
