@@ -123,8 +123,8 @@ const TRAINER_FRONTS: Readonly<Record<string, string>> = {
 export const ASTRA_CAST_CHIP_SHEET = "oprn-charset-scarloxy-people14";
 const ASTRA_CAST_CHIP_TEXTURE = "tex_oprn_charset_scarloxy_people14";
 const CHIP_SLOT: readonly [RegExp, number][] = [
-  [/^mx_map_home_house_resident$/u, 0],
-  [/^mx_map_lab_professor$/u, 1],
+  [/^(?:mx_map_home_house_resident|ah_home_mom)$/u, 0],
+  [/^(?:mx_map_lab_professor|ah_lab_professor)$/u, 1],
   [/_center_nurse(_sprite)?$/u, 3],
 ];
 
@@ -161,6 +161,10 @@ export function castTheAstraHorizon(project: Project): void {
     mx_troop_mx_map_grove_gym_leader: "yurim",
     mx_troop_mx_map_observatory_boss: "muyeong",
     mx_troop_mx_map_league_0_league_challenge: "naru",
+    ah_troop_lab_rival: "naru",
+    ah_troop_gym_yurim: "yurim",
+    ah_troop_shrine_muyeong: "muyeong",
+    ah_troop_shrine_naru: "naru",
   };
   // 이름 있는 인물이 아닌 트레이너도 이 게임 전용 앞모습으로(공용 boy·hiker 등은 매끈한 그림이라 새 그림과 어긋났다, 2026-10-21 Opus 검수).
   const genericFront: Readonly<Record<string, string>> = {
@@ -170,6 +174,13 @@ export function castTheAstraHorizon(project: Project): void {
     mx_troop_mx_map_grove_gym_grunt_0: "astra_vine_keeper",
     mx_troop_mx_map_grove_gym_grunt_1: "astra_gardener",
     mx_troop_mx_map_grove_gym_grunt_2: "astra_trainee",
+    ah_troop_route1_boy: "astra_stroll_boy",
+    ah_troop_route1_scout: "astra_researcher",
+    ah_troop_route1_tamer: "astra_tamer",
+    ah_troop_woods_gardener: "astra_gardener",
+    ah_troop_gym_vine: "astra_vine_keeper",
+    ah_troop_gym_trainee: "astra_trainee",
+    ah_troop_cave_guard: "astra_researcher",
   };
   for (const troop of project.database.troops) {
     const cid = troopFor[troop.id];

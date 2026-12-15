@@ -35,11 +35,11 @@ export const BUILTIN_GAMES: readonly BuiltinGame[] = [
   },
   {
     id: "emerald-crown",
-    title: "아스트라 호라이즌: 다우닝 시티와 여명의 날개",
-    genre: "몬스터 수집 RPG · 약 30분",
-    description: "다우닝 시티에서 첫 파트너를 고르고 체육관을 돌아 아스트라 성소까지.",
-    cover: ART + "astra-title.webp",
-    frames: [ART + "astra-title.webp", ART + "astra-op1.webp", ART + "astra-op2.webp", ART + "astra-lab.webp"],
+    title: "아스트라 호라이즌: 여명의 등대",
+    genre: "몬스터 수집 RPG · 제1막 완결 · 14맵",
+    description: "다우닝 항구에서 첫 파트너를 만나고, 해풍 들길과 실바나 체육관을 지나 꺼져 가는 여명의 등대를 되살리는 모험.",
+    cover: "/assets/emerald-monster/astra/title-day.png",
+    frames: ["/assets/emerald-monster/astra/title-day.png", ART + "astra-op1.webp", ART + "astra-lab.webp"],
   },
   {
     id: "first-love",

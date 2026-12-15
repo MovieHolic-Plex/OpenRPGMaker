@@ -1,338 +1,173 @@
 /**
- * 아스트라 호라이즌: 다우닝 시티와 여명의 날개(emerald-crown 데모)의 「이야기」 탭.
+ * 아스트라 호라이즌: 여명의 등대(emerald-crown 데모)의 「이야기」 탭.
  *
- * 사실은 전부 emeraldCrown.ts · emeraldCrownCast.ts · beats.ts 와 구운 프로젝트의 대사·이벤트에서 왔다.
- * 조수 도구(set_world_canon · upsert_world_codex · upsert_character_profile)만 쓰므로 몇 번을 불러도 같은 결과가 나온다.
- * 신전의 별무늬(챔피언이 된 뒤에 열리는 희귀 몬스터)는 visibility "ai-hidden" 으로 두어 조수의 새 글이 미리 새지 않게 한다.
+ * 14개 전용 맵(다우닝 항구 → 해풍 들길 → 실바나 숲마을 & 별이슬 숲 → 신록의 온실 체육관 → 별모래 해식동굴 → 여명의 성소)과
+ * 실제 이벤트/인물 ID에 맞춘 정본 세계관·백과·인물 프로필을 기록한다.
  */
 import type { Project } from "@/project/types";
 import { loreExec, writeCodex, type CodexEntry, type CodexRelation, type LoreExec } from "./loreKit";
 
 const MAP = {
-  home: "mx_map_home",
-  homeHouse: "mx_map_home_house",
-  homeCenter: "mx_map_home_center",
-  school: "mx_map_school",
-  lab: "mx_map_lab",
-  meadow: "mx_map_meadow",
-  grove: "mx_map_grove",
-  groveGym: "mx_map_grove_gym",
-  garden: "mx_map_garden",
-  temple: "mx_map_observatory",
-  hall: "mx_map_league_0",
+  port: "ah_dawning_port",
+  home1f: "ah_home_1f",
+  portCenter: "ah_dawning_center",
+  lab: "ah_orbis_lab",
+  route1: "ah_route1",
+  silvana: "ah_silvana_town",
+  silvanaCenter: "ah_silvana_center",
+  woods: "ah_whisper_woods",
+  gym: "ah_silvana_gym",
+  seaCave: "ah_starsand_cave",
+  shrine: "ah_starlight_shrine",
 } as const;
 
 const CANON_BODY = [
-  "아스트라 군도는 바다 위에 흩어진 섬들이다. 섬마다 마을이 있고, 사람은 몬스터와 함께 산다. 몬스터는 길가 풀숲에도, 바위 틈에도, 물가에도 산다. 사람은 구슬로 몬스터를 만나 동료로 삼고, 기록은 별빛 도감에 남긴다. 다친 몬스터는 마을마다 있는 회복 센터에서 고친다.",
-  "군도의 길잡이는 등대의 불빛이다. 봄가을마다 새떼 여명의 날개가 바다를 건너오는데, 새들은 이 불빛을 보고 길을 찾는다. 그 등대가 요즘 새벽마다 깜빡인다. 새들은 다우닝 시티 광장 위를 맴돌고, 바다 위에서 길을 잃는 새도 생겼다. 주인공은 이 등대를 다시 밝히려고 길을 떠난다.",
-  "이야기는 다우닝 시티에서 시작한다. 주인공은 첫 동료를 받는 날 아침에 엄마의 목소리로 눈을 뜬다. 오르비스 천문 연구소에서 천문박사가 토리프, 숯꼬미, 아가핀 중 한 마리를 고르게 한다. 같은 마을의 라이벌 나루는 연구소에서 지내던 볼트온을 데리고 첫 대결을 건다. 박사는 별빛 도감과 시험용 구슬을 주고, 등대를 살리려면 먼 길을 함께 걸을 동료가 필요하다고 말한다.",
-  "1번 도로 새싹 들길을 따라가면 실바나 마을이 나온다. 실바나는 해마다 몬스터와 나무를 함께 심는 마을이고, 체육관의 덩굴도 그렇게 자랐다. 관장 유림은 풀 타입을 쓰는 사람이다. 체육관 안에서는 새싹 돌 받침에 해가 움직이는 차례대로 물을 주어야 덩굴 문이 열린다. 유림에게 이기면 새잎 배지와 부활의 깃털을 받는다. 배지가 없으면 별모래 신전으로 가는 다리를 건너지 못한다.",
-  "별모래 신전에는 밤막회사의 대표 무영이 있다. 그는 별빛을 한곳에 모아 두면 누구도 길을 잃지 않는다고 믿고, 등대의 빛까지 가두려 했다. 주인공이 무영을 이기자 배지의 빛과 몬스터들의 울음이 하나로 모여 등대가 군도 위로 다시 밝아진다. 새떼가 날아오르고, 실바나 북쪽 끝의 챔피언 전당 문이 열린다. 무영은 이 군도를 처음부터 다시 걸어 보겠다고 말한다.",
-  "마지막은 챔피언 전당이다. 같은 마을에서 출발한 나루가 챔피언으로 기다리고, 주인공이 이기면 아스트라 군도의 새 챔피언이 된다. 그래도 모험은 끝나지 않는다. 신전의 별무늬는 챔피언이 된 뒤에 다시 가야 풀리고, 희귀 몬스터와 도감 채우기가 그때부터 남는다.",
-  "몬스터와 사람은 서로 기대는 사이다. 트레이너가 몬스터를 이끌고, 몬스터가 트레이너를 믿고 움직인다. 유림이 시험하는 것도 그 믿음이다. 다른 사람의 몬스터는 잡을 수 없다. 야생 몬스터는 힘을 뺀 뒤 구슬을 던져서 잡는다.",
-  "톤은 밝고 느긋하다. 악당도 끝에는 길을 다시 걷겠다고 말한다. 대사는 짧고 다정하며, 위기는 등대가 깜빡이는 정도로만 다가온다.",
+  "아스트라 군도는 맑은 바다 위에 흩어진 섬들의 나라다. 항구 도시 다우닝 항구와 숲마을 실바나에서 사람과 몬스터는 함께 살아간다. 트레이너는 포획 구슬로 야생 몬스터와 동료가 되고, 기록은 별빛 도감에 남긴다.",
+  "군도의 길잡이는 다우닝 항구 동쪽 부두에 선 여명의 등대다. 해마다 철새 여명의 날개 새떼가 등대 불빛을 따라 섬과 섬을 오가지만, 최근 등대가 깜빡이며 새들이 길을 잃기 시작했다.",
+  "이야기는 다우닝 항구의 아침에 시작한다. 주인공 하늘은 오르비스 천문 연구소에서 천문박사에게 토리프·숯꼬미·아가핀 중 첫 파트너를 받고, 소꿉친구 나루와 첫 실전 승부를 겨룬다.",
+  "1번 도로 해풍 들길에서는 밤막회사 정찰원이 등대 중계기를 회수하려는 현장을 마주친다. 실바나 숲마을과 서쪽 별이슬 숲에서 동료를 키운 뒤, 신록의 온실 체육관에서 2단 덩굴·가시 덤불 퍼즐을 풀고 관장 유림에게서 새잎 배지를 받는다.",
+  "새잎 배지로 열린 별모래 해식동굴을 지나 여명의 성소에 오르면, 밤막회사 대표 무영이 별빛을 제단에 가두려 하고 있다. 무영을 꺾어 등대를 되살리면 수호 몬스터 아스트록이 별빛 속에 모습을 드러내고, 복구된 여명 아래서 나루와 마지막 승부를 겨루며 제1막이 마무리된다.",
 ].join("\n\n");
 
 const ENTRIES: readonly CodexEntry[] = [
-  // 장소
   {
     id: "ec_place_archipelago", type: "place", name: "아스트라 군도",
-    summary: "여러 섬에 마을이 흩어진 바다 위의 군도. 등대의 불빛이 길을 잡아 주고, 철새 여명의 날개가 건너온다.",
-    body: "사람과 몬스터가 함께 산다. 다우닝 시티, 실바나 마을, 별모래 신전, 챔피언 전당이 모험의 길목이다. 등대가 꺼지면 새와 배가 길을 잃는다.",
-    tags: ["장소", "세계"], source: "엔딩 크레딧과 마을 대사",
+    summary: "바다 위에 흩어진 섬들의 군도. 여명의 등대가 길잡이가 되어 주고, 철새 여명의 날개가 오간다.",
+    body: "다우닝 항구, 해풍 들길, 실바나 숲마을, 별이슬 숲, 별모래 해식동굴과 여명의 성소가 이어진다.",
+    tags: ["장소", "세계"], source: "오프닝과 마을 대사",
   },
   {
-    id: "ec_place_dawning_city", type: "place", name: "다우닝 시티",
-    summary: "주인공의 고향 마을. 집, 연구소, 트레이너 학교, 회복 센터, 도구점이 광장을 둘러싼다.",
-    body: "광장 위에는 새떼가 맴돈다. 전망 카페 바리스타는 등대가 흐려서 새들이 헤맨다고 말한다. 마을 사람들은 등대가 새벽마다 깜빡인다고 수군댄다. 북쪽 문으로 1번 도로 새싹 들길에 닿는다.",
-    tags: ["장소", "시작 마을"], refs: [{ kind: "map", id: MAP.home }], source: "다우닝 시티 맵과 주민 대사",
+    id: "ec_place_dawning_port", type: "place", name: "다우닝 항구",
+    summary: "주인공 하늘의 고향 항구 도시. 부두와 돛배, 여명의 등대, 오르비스 천문 연구소가 있다.",
+    body: "동쪽 방파제 끝에 빨간 줄무늬 여명의 등대가 서 있고, 광장 북동쪽 초록 지붕 건물이 오르비스 천문 연구소다.",
+    tags: ["장소", "시작 마을"], refs: [{ kind: "map", id: MAP.port }, { kind: "event", id: "ev_port_lighthouse" }], source: "다우닝 항구 맵",
   },
   {
     id: "ec_place_lab", type: "place", name: "오르비스 천문 연구소",
-    summary: "다우닝 광장의 초록 지붕 큰 건물. 천문박사가 첫 동료를 나눠 주고 별빛 도감을 건넨다.",
-    body: "볼트온처럼 연구소에서 자란 몬스터도 있다. 박사는 여기서 실바나 체육관이 다음 목표라고 알려 주고, 배지는 메뉴의 배지 칸에서 확인하라고 일러 준다.",
-    tags: ["장소", "첫 동료"], refs: [{ kind: "map", id: MAP.lab }, { kind: "event", id: "mx_map_lab_professor" }], source: "연구소 대사",
-  },
-  {
-    id: "ec_place_school", type: "place", name: "다우닝 트레이너 학교",
-    summary: "전투와 포획의 기본을 가르치는 학교. 선생님이 순서를 차근차근 알려 준다.",
-    body: "전투는 싸운다, 기술을 고른다, 상대를 고른다 순서로 흐른다. 몬스터가 쓰러지면 교체한다. 잡으려면 먼저 체력을 깎는다. 박스 정리와 기술 다시 익히기는 메뉴의 몬스터 화면에서 한다.",
-    tags: ["장소", "튜토리얼"], refs: [{ kind: "map", id: MAP.school }], source: "학교 선생님 대사",
+    summary: "천문박사가 몬스터와 별빛을 연구하는 곳. 토리프·숯꼬미·아가핀 중 첫 파트너를 고른다.",
+    body: "첫 파트너를 받은 직후 소꿉친구 나루와 첫 승부를 겨루고 포획 구슬을 얻는다.",
+    tags: ["장소", "첫 동료"], refs: [{ kind: "map", id: MAP.lab }, { kind: "event", id: "ah_lab_professor" }], source: "연구소 이벤트",
   },
   {
     id: "ec_place_center", type: "place", name: "회복 센터",
-    summary: "마을마다 있는 몬스터 치료소. 센터 직원이 파티를 모두 고쳐 준다.",
-    body: "다우닝과 실바나에 있고, 2층 휴게실 손님들이 상성 요령을 흘려 준다. 불은 풀에 강하고, 물은 불에 강하고, 풀은 물에 강하다. 체력 표시가 노랗게 줄었을 때 구슬이 더 잘 듣는다는 말도 여기서 듣는다.",
-    tags: ["장소", "회복"], refs: [{ kind: "map", id: MAP.homeCenter }, { kind: "map", id: "mx_map_grove_center" }], source: "센터 직원과 라운지 손님 대사",
+    summary: "다우닝 항구와 실바나 숲마을에 있는 몬스터 치료소. 파티 전원의 HP와 PP를 회복한다.",
+    tags: ["장소", "회복"], refs: [{ kind: "map", id: MAP.portCenter }, { kind: "map", id: MAP.silvanaCenter }], source: "회복 센터",
   },
   {
-    id: "ec_place_route1", type: "place", name: "1번 도로 새싹 들길",
-    summary: "다우닝에서 실바나로 가는 첫 길. 풀숲에 야생 몬스터가 살고 길목마다 트레이너가 선다.",
-    body: "산책하는 소년, 연구원, 길을 걷는 조련사가 막아서고, 시간이 지나면 다시 겨루게 된다. 약초 아주머니는 지나가는 사람에게 약초차를 내어 준다. 시험용 구슬은 이 길에서 쓰라고 받은 구슬이다.",
-    tags: ["장소", "도로"], refs: [{ kind: "map", id: MAP.meadow }], source: "1번 도로 대사",
+    id: "ec_place_route1", type: "place", name: "1번 도로 · 해풍 들길",
+    summary: "다우닝 항구와 실바나 숲마을을 잇는 해안 들길. 풀숲 야생 조우와 밤막회사 정찰원 사건이 벌어진다.",
+    body: "산책 소년 민준, 밤막회사 정찰원 도윤, 조련사 소라와 만나며 약초 아주머니에게 중간 회복을 받을 수 있다.",
+    tags: ["장소", "도로"], refs: [{ kind: "map", id: MAP.route1 }, { kind: "event", id: "ev_r1_scout" }], source: "1번 도로",
   },
   {
-    id: "ec_place_grove", type: "place", name: "실바나 마을",
-    summary: "해마다 몬스터와 나무를 함께 심는 숲 마을. 체육관과 회복 센터, 도구점이 있다.",
-    body: "체육관의 덩굴도 마을 사람들이 심은 나무에서 자랐다. 마을 북쪽에서 챔피언 전당의 문이 보이지만 신전 일이 끝나기 전에는 닫혀 있다. 라이벌 나루가 여기서 다시 나타나 배지를 받았는지 묻는다.",
-    tags: ["장소", "두 번째 마을"], refs: [{ kind: "map", id: MAP.grove }], source: "실바나 주민 대사",
+    id: "ec_place_silvana", type: "place", name: "실바나 숲마을",
+    summary: "온실 체육관과 꽃밭이 어우러진 숲마을. 서쪽 별이슬 숲과 북동쪽 별모래 해식동굴의 갈림길이다.",
+    tags: ["장소", "두 번째 마을"], refs: [{ kind: "map", id: MAP.silvana }], source: "실바나 맵",
   },
   {
-    id: "ec_place_gym", type: "place", name: "실바나 체육관",
-    summary: "유리 지붕 아래 덩굴이 자란 풀 타입 체육관. 새싹 돌 받침 퍼즐과 수련생 셋을 지나야 관장 유림이 나온다.",
-    body: "입구에서 체육관 안내원이 규칙을 알려 준다. 가시 덤불은 정원 가위로 치우고, 새싹 돌 받침에는 해가 도는 차례대로 물을 준다. 동쪽 받침이 먼저다. 맞게 주면 덩굴 문이 열린다.",
-    tags: ["장소", "체육관"], refs: [{ kind: "map", id: MAP.groveGym }, { kind: "event", id: "mx_map_grove_gym_leader" }], source: "체육관 퍼즐과 대사",
+    id: "ec_place_woods", type: "place", name: "별이슬 숲",
+    summary: "실바나 서쪽의 깊은 숲길. 풀 체육관 공략에 유용한 불꽃·벌레·비행 몬스터와 아스트록 비석이 있다.",
+    tags: ["장소", "숲"], refs: [{ kind: "map", id: MAP.woods }, { kind: "event", id: "ev_woods_tablet" }], source: "별이슬 숲",
   },
   {
-    id: "ec_place_route2", type: "place", name: "2번 도로 솔방울 언덕",
-    summary: "실바나 동쪽의 언덕길. 1번 도로에는 없던 드문 몬스터가 산다.",
-    body: "서식지 연구원이 길을 지킨다. 보물 상자에는 포획 구슬 세 개와 상급 회복약, 성장 사탕이 들어 있다.",
-    tags: ["장소", "도로"], refs: [{ kind: "map", id: MAP.garden }], source: "2번 도로 맵과 대사",
+    id: "ec_place_gym", type: "place", name: "실바나 체육관 · 신록의 온실",
+    summary: "관장 유림이 지키는 풀 타입 체육관. 새싹 돌 받침과 가시 덤불 2단 장치를 열어 안쪽 온실로 들어간다.",
+    tags: ["장소", "체육관"], refs: [{ kind: "map", id: MAP.gym }, { kind: "event", id: "ah_gym_leader_yurim" }], source: "체육관 퍼즐",
   },
   {
-    id: "ec_place_temple", type: "place", name: "별모래 신전",
-    summary: "실바나에서 다리로 닿는 신전. 밤막회사 대표 무영이 별빛을 모으던 곳이다.",
-    body: "새잎 배지가 없는 사람은 다리 앞에서 수련생에게 돌려보내진다. 신전 안쪽 벽에는 빛을 잃은 별무늬가 새겨져 있다.",
-    tags: ["장소", "최종 무대"], refs: [{ kind: "map", id: MAP.temple }, { kind: "event", id: "mx_map_observatory_boss" }], source: "신전 대사",
+    id: "ec_place_seacave", type: "place", name: "별모래 해식동굴",
+    summary: "새잎 배지가 있어야 진입할 수 있는 해안 동굴. 등대 수맥이 흐르며 여명의 성소로 이어진다.",
+    tags: ["장소", "던전"], refs: [{ kind: "map", id: MAP.seaCave }], source: "해식동굴",
   },
   {
-    id: "ec_place_hall", type: "place", name: "챔피언 전당",
-    summary: "실바나 북쪽 끝의 리그 전당. 신전의 일이 끝나야 문이 열리고, 챔피언 나루가 기다린다.",
-    body: "리그 안내원은 챔피언이 되어도 모험은 계속된다고 말한다. 고향에 돌아가 희귀 몬스터와 도감을 찾아보라고도 한다.",
-    tags: ["장소", "리그"], refs: [{ kind: "map", id: MAP.hall }, { kind: "event", id: "mx_map_league_0_league_challenge" }], source: "전당 대사",
-  },
-
-  // 세력
-  {
-    id: "ec_faction_league", type: "faction", name: "아스트라 리그",
-    summary: "군도의 트레이너 협회. 체육관의 배지를 모은 사람이 챔피언 전당에서 챔피언과 겨룬다.",
-    body: "관장과 챔피언이 리그의 얼굴이다. 이긴 트레이너에게는 군도의 챔피언이라는 이름이 붙는다.",
-    tags: ["세력"], refs: [{ kind: "map", id: MAP.hall }], source: "전당 대사",
+    id: "ec_place_shrine", type: "place", name: "별모래 신전 · 여명의 성소",
+    summary: "아스트라 군도의 등대 수맥이 모이는 고대 제단. 무영과의 결전과 나루와의 최종 승부가 펼쳐진다.",
+    tags: ["장소", "최종 무대"], refs: [{ kind: "map", id: MAP.shrine }, { kind: "event", id: "ah_shrine_muyeong" }], source: "여명의 성소",
   },
   {
     id: "ec_faction_nightcurtain", type: "faction", name: "밤막회사",
-    summary: "별빛을 한곳에 모아 두려는 회사. 대표 무영이 별모래 신전에서 등대의 빛을 막고 있었다.",
-    body: "회사는 별빛을 한곳에 모으면 누구도 길을 잃지 않는 질서가 생긴다고 주장한다. 주인공에게 패한 뒤 대표는 빛을 가둘 수 없다고 인정한다.",
-    tags: ["세력", "악역"], refs: [{ kind: "event", id: "mx_map_observatory_boss" }], source: "무영 대사",
+    summary: "대표 무영이 이끄는 조직. 별빛을 한곳에 모아 통제된 질서를 만들려 한다.",
+    tags: ["세력", "악역"], refs: [{ kind: "event", id: "ah_shrine_muyeong" }], source: "정찰원·무영 대사",
   },
-
-  // 인물
   {
-    id: "ec_char_hero", type: "character", name: "주인공",
-    summary: "다우닝 시티에 사는 젊은 트레이너. 첫 동료를 받은 날 등대를 되살리는 길을 떠난다.",
-    body: "이름은 플레이어가 정한다. 엄마가 깨워 주는 아침에 이야기가 시작되고, 챔피언 전당에서 나루를 이기며 끝난다.",
-    tags: ["인물", "주인공"], refs: [{ kind: "actor", id: "actor_hero" }], source: "오프닝",
+    id: "ec_char_hero", type: "character", name: "하늘",
+    summary: "다우닝 항구에서 첫 파트너를 만나 등대의 빛을 되찾는 젊은 트레이너.",
+    tags: ["인물", "주인공"], refs: [{ kind: "actor", id: "actor_hero" }], source: "주인공",
   },
   {
     id: "ec_char_mom", type: "character", name: "엄마",
-    summary: "주인공의 어머니. 박사가 기다린다며 아침에 깨워 주고, 구슬이 떨어지면 세 개를 챙겨 준다.",
-    tags: ["인물", "가족"], refs: [{ kind: "event", id: "mx_map_home_house_resident" }], source: "우리 집 대사",
+    summary: "주인공의 어머니. 여행 출발 날 회복약을 챙겨 주고, 포획 구슬이 떨어지면 비상용을 건넨다.",
+    tags: ["인물", "가족"], refs: [{ kind: "event", id: "ah_home_mom" }], source: "우리 집",
   },
   {
     id: "ec_char_professor", type: "character", name: "천문박사",
-    summary: "오르비스 천문 연구소의 박사. 세 마리 중 첫 동료를 고르게 하고 별빛 도감을 준다.",
-    body: "등대를 살리려면 먼 길을 함께 걸을 동료가 필요하다고 말한다. 다음 목표로 실바나 체육관 관장 유림을 가리킨다.",
-    tags: ["인물", "안내자"], refs: [{ kind: "event", id: "mx_map_lab_professor" }], source: "연구소 대사",
+    summary: "오르비스 천문 연구소장. 세 스타터 중 첫 파트너를 맡기고 등대 조사를 부탁한다.",
+    tags: ["인물", "안내자"], refs: [{ kind: "event", id: "ah_lab_professor" }], source: "연구소",
   },
   {
     id: "ec_char_naru", type: "character", name: "나루",
-    summary: "같은 마을 출신 라이벌이자 마지막 상대. 도감은 자기가 먼저 채운다고 큰소리친다.",
-    body: "연구소에서 자란 볼트온을 파트너로 삼았다. 첫 대결에서 주인공에게 포획 구슬 세 개를 나눠 주고, 실바나에서 다시 만나 배지를 받았는지 묻는다. 끝에는 챔피언으로 전당에서 기다린다.",
-    tags: ["인물", "라이벌", "챔피언"],
-    refs: [{ kind: "event", id: "mx_map_lab_rival" }, { kind: "event", id: "mx_map_grove_rival" }], source: "라이벌과 챔피언 대사",
+    summary: "같은 항구 출신 소꿉친구 라이벌. 볼트온과 함께 여행하며 여명의 성소에서 마지막 승부를 겨룬다.",
+    tags: ["인물", "라이벌"], refs: [{ kind: "event", id: "ah_lab_rival" }, { kind: "event", id: "ah_shrine_naru" }], source: "라이벌 이벤트",
   },
   {
     id: "ec_char_yurim", type: "character", name: "유림",
-    summary: "실바나 체육관의 관장. 풀 타입 트레이너로, 동료와 서로의 그늘이 되어 주는 강함을 본다.",
-    body: "이긴 주인공에게 동료가 믿고 움직이는 걸 봤다며 새잎의 약속을 맡긴다. 새잎 배지와 부활의 깃털을 건넨다.",
-    tags: ["인물", "관장"], refs: [{ kind: "event", id: "mx_map_grove_gym_leader" }], source: "체육관 대사",
+    summary: "실바나 체육관의 풀 타입 관장. 파트너와의 신뢰를 시험하고 새잎 배지를 수여한다.",
+    tags: ["인물", "관장"], refs: [{ kind: "event", id: "ah_gym_leader_yurim" }], source: "실바나 체육관",
   },
   {
     id: "ec_char_muyeong", type: "character", name: "무영",
-    summary: "밤막회사 대표. 별빛을 한곳에 모아 군도를 한 질서로 묶으려 했고, 신전에서 주인공에게 막힌다.",
-    body: "배지 없이 온 사람에게는 돌아가라고 한다. 패한 뒤에는 이 군도를 처음부터 다시 걸어 보겠다고 말한다.",
-    tags: ["인물", "악역"], refs: [{ kind: "event", id: "mx_map_observatory_boss" }], source: "신전 대사",
+    summary: "밤막회사 대표. 빛을 독점해 질서를 세우려다 주인공에게 패한 뒤 군도를 다시 걷기로 한다.",
+    tags: ["인물", "악역"], refs: [{ kind: "event", id: "ah_shrine_muyeong" }], source: "여명의 성소",
   },
   {
-    id: "ec_char_center_staff", type: "character", name: "센터 직원",
-    summary: "마을 회복 센터의 직원. 말을 걸면 파티의 몬스터를 모두 고쳐 준다.",
-    tags: ["인물", "회복"], refs: [{ kind: "event", id: "mx_map_home_center_nurse" }], source: "회복 센터 대사",
-  },
-  {
-    id: "ec_char_gym_trainees", type: "character", name: "덩굴지기 하람, 정원사 소이, 수련생 도윤",
-    summary: "실바나 체육관에서 관장 앞을 막는 세 트레이너.",
-    body: "체육관 퍼즐 구간마다 한 명씩 선다. 도윤 같은 수련생은 배지가 없는 사람이 신전 다리를 건너지 못하게 막기도 한다.",
-    tags: ["인물", "체육관"],
-    refs: [{ kind: "event", id: "mx_map_grove_gym_grunt_0" }, { kind: "event", id: "mx_map_grove_gym_grunt_1" }, { kind: "event", id: "mx_map_grove_gym_grunt_2" }],
-    source: "체육관 대사",
-  },
-
-  // 몬스터
-  {
-    id: "ec_mon_toriph", type: "concept", name: "토리프 계통(풀)",
-    summary: "첫 동료 후보. 귀 끝의 새싹으로 바람을 읽는다. 토리프, 실바리온, 벨데로드로 진화한다.",
-    body: "씨앗을 묻은 장소를 잊지 않는다. 16레벨에 실바리온, 34레벨에 벨데로드(풀과 에스퍼)가 된다.",
-    tags: ["몬스터", "첫 동료"], source: "연구소 대사와 종 데이터",
-  },
-  {
-    id: "ec_mon_coalbit", type: "concept", name: "숯꼬미 계통(불)",
-    summary: "첫 동료 후보. 바위 틈의 잔열을 먹고, 졸리면 비늘에서 작은 불꽃이 샌다. 숯꼬미, 불박치, 마그렉스로 진화한다.",
-    body: "16레벨에 불박치, 34레벨에 마그렉스(불과 격투)가 된다.",
-    tags: ["몬스터", "첫 동료"], source: "연구소 대사와 종 데이터",
-  },
-  {
-    id: "ec_mon_rivulet", type: "concept", name: "아가핀 계통(물)",
-    summary: "첫 동료 후보. 조약돌을 배 위에 올리고 물에 뜨며 맑은 물소리를 좋아한다. 아가핀, 마린웨이, 네레이드로 진화한다.",
-    body: "16레벨에 마린웨이, 34레벨에 네레이드(물과 얼음)가 된다.",
-    tags: ["몬스터", "첫 동료"], source: "연구소 대사와 종 데이터",
-  },
-  {
-    id: "ec_mon_zaptoe", type: "concept", name: "볼트온 계통(전기)",
-    summary: "라이벌 나루의 파트너. 연구소에서 자란 전기 몬스터로 볼트온, 코일라군, 라이곤으로 진화한다.",
-    body: "18레벨 또는 번개의 돌로 코일라군이 되고, 36레벨에 라이곤(전기와 드래곤)이 된다.",
-    tags: ["몬스터", "라이벌"], source: "종 데이터와 라이벌 대결",
-  },
-
-  // 물건과 용어
-  {
-    id: "ec_item_dex", type: "item", name: "별빛 도감",
-    summary: "박사가 주는 도감. 만난 몬스터가 저절로 기록된다.",
-    body: "나루는 도감을 자기가 먼저 채우겠다고 말한다. 신전에서 희귀 몬스터를 만나면 도감에 별빛의 만남으로 적힌다.",
-    tags: ["물건", "도감"], source: "연구소 대사",
-  },
-  {
-    id: "ec_item_badge", type: "item", name: "새잎 배지",
-    summary: "실바나 체육관의 배지. 메뉴의 배지 칸 맨 앞에 들어가고, 신전 다리를 건너는 통행증이 된다.",
-    tags: ["물건", "배지"], refs: [{ kind: "event", id: "mx_map_grove_gym_leader" }], source: "유림 대사",
-  },
-  {
-    id: "ec_item_orb", type: "item", name: "포획 구슬",
-    summary: "야생 몬스터를 동료로 삼는 구슬. 힘을 뺀 뒤 가방에서 던진다.",
-    body: "체력이 노랗게 줄었을 때 더 잘 듣는다. 도구점에서 팔고, 떨어지면 엄마가 세 개를 준다. 다른 사람의 몬스터에는 쓸 수 없다.",
-    tags: ["물건", "포획"], refs: [{ kind: "item", id: "item_capture_orb" }], source: "학교와 도구점 대사",
-  },
-  {
-    id: "ec_item_trial_orb", type: "item", name: "시험용 구슬",
-    summary: "박사가 처음에 주는 구슬. 처음 한 번은 꼭 잡힌다.",
-    body: "1번 도로에서 써 보라고 받는다.",
-    tags: ["물건", "포획"], refs: [{ kind: "item", id: "mx_item_trial_orb" }], source: "연구소 대사",
-  },
-  {
-    id: "ec_item_feather", type: "item", name: "부활의 깃털",
-    summary: "유림이 새잎 배지와 함께 주는 깃털. 쓰러진 몬스터를 되살린다.",
-    tags: ["물건", "회복"], refs: [{ kind: "item", id: "mx_revive" }], source: "체육관 보상",
-  },
-
-  // 사건
-  {
-    id: "ec_event_lighthouse", type: "event", name: "깜빡이는 등대와 여명의 날개",
-    summary: "등대의 불빛이 흐려져 철새가 길을 잃는다. 이야기 전체의 문제이자 마지막에 해결되는 일.",
-    body: "마을 사람들은 등대가 새벽마다 깜빡인다고 말한다. 새들은 광장 위를 맴돈다. 무영을 이기자 배지의 빛과 몬스터들의 울음이 한데 모여 등대가 다시 밝아지고, 새떼가 군도를 건넌다.",
-    tags: ["사건", "핵심"], source: "마을 대사와 엔딩",
-  },
-  {
-    id: "ec_event_gym_puzzle", type: "event", name: "새싹 돌 받침 퍼즐",
-    summary: "해가 도는 차례로 물을 주면 체육관의 덩굴 문이 열린다.",
-    body: "동쪽부터 차례로 물을 준다. 가시 덤불은 정원 가위로 치운다. 푸는 동안 수련생 세 명과 만난다.",
-    tags: ["사건", "체육관"], refs: [{ kind: "map", id: MAP.groveGym }], source: "체육관 맵과 이벤트",
-  },
-  {
-    id: "ec_event_temple_battle", type: "event", name: "별모래 신전의 결전",
-    summary: "주인공이 무영을 이겨 등대의 불을 되살린 순간. 챔피언 전당의 문이 열린다.",
-    body: "무영은 배지 하나로 자신을 막을 수 있겠느냐고 외친다. 진 뒤에는 빛을 가둬 둘 수 없다는 것을 알게 된다.",
-    tags: ["사건", "결전"], refs: [{ kind: "event", id: "mx_map_observatory_boss" }], source: "신전 대사",
-  },
-  {
-    id: "ec_event_champion", type: "event", name: "챔피언 나루와의 마지막 대결",
-    summary: "전당에서 나루와 겨룬다. 이기면 아스트라 군도의 챔피언이 된다.",
-    body: "나루는 같은 마을에서 출발한 둘이 여기서 다시 만났다며 온 마음으로 싸우자고 한다. 지고 나서는 챔피언은 너라고 말한다.",
-    tags: ["사건", "결말"], refs: [{ kind: "event", id: "mx_map_league_0_league_challenge" }], source: "챔피언 대사",
-  },
-  {
-    id: "ec_secret_starlight", type: "event", name: "신전의 별무늬와 별빛의 만남",
-    summary: "챔피언이 되기 전에는 빛을 잃은 별무늬만 보인다. 챔피언이 된 뒤 신전에 가면 희귀 몬스터 여섯 마리가 별빛을 따라 나타난다.",
-    body: "챔피언이 되기 전에는 신전의 벽에서 빛을 잃은 별무늬가 보이고, 챔피언이 된 뒤에 다시 와 보자는 말만 나온다. 챔피언이 된 뒤에는 뇌제라칸, 빙화세라, 솔라레온, 루나만타, 스카라킹, 아스트록이 별빛을 따라 나타난다. 도감에는 별빛의 만남으로 기록된다. 놓쳐도 언젠가 다시 나타난다.",
-    tags: ["비밀", "희귀 몬스터"], visibility: "ai-hidden", refs: [{ kind: "map", id: MAP.temple }], source: "신전 별무늬 이벤트",
+    id: "ec_mon_astralhart", type: "concept", name: "수호자 아스트록",
+    summary: "등대의 빛이 되살아날 때 별모래 성소에 내려오는 전설의 풀·고스트 수호 몬스터.",
+    tags: ["몬스터", "전설"], visibility: "ai-hidden", refs: [{ kind: "map", id: MAP.shrine }], source: "별이슬 숲 비석 및 성소 컷신",
   },
 ];
 
 const RELATIONS: readonly CodexRelation[] = [
-  { a: "ec_place_dawning_city", b: "ec_place_archipelago", kind: "locatedIn" },
-  { a: "ec_place_grove", b: "ec_place_archipelago", kind: "locatedIn" },
-  { a: "ec_place_temple", b: "ec_place_archipelago", kind: "locatedIn" },
-  { a: "ec_place_hall", b: "ec_place_archipelago", kind: "locatedIn" },
-  { a: "ec_place_lab", b: "ec_place_dawning_city", kind: "locatedIn" },
-  { a: "ec_place_school", b: "ec_place_dawning_city", kind: "locatedIn" },
-  { a: "ec_place_center", b: "ec_place_dawning_city", kind: "locatedIn", note: "실바나에도 같은 센터가 있다" },
-  { a: "ec_place_route1", b: "ec_place_dawning_city", kind: "custom", note: "다우닝에서 실바나로 이어지는 길" },
-  { a: "ec_place_gym", b: "ec_place_grove", kind: "locatedIn" },
-  { a: "ec_place_route2", b: "ec_place_grove", kind: "custom", note: "실바나에서 이어지는 언덕길" },
-  { a: "ec_place_temple", b: "ec_place_grove", kind: "custom", note: "다리로 닿는다. 새잎 배지가 있어야 건넌다" },
-  { a: "ec_place_hall", b: "ec_place_grove", kind: "custom", note: "마을 북쪽 끝. 신전 일이 끝나야 문이 열린다" },
-  { a: "ec_char_hero", b: "ec_place_dawning_city", kind: "locatedIn" },
-  { a: "ec_char_mom", b: "ec_place_dawning_city", kind: "locatedIn" },
+  { a: "ec_place_dawning_port", b: "ec_place_archipelago", kind: "locatedIn" },
+  { a: "ec_place_silvana", b: "ec_place_archipelago", kind: "locatedIn" },
+  { a: "ec_place_shrine", b: "ec_place_archipelago", kind: "locatedIn" },
+  { a: "ec_place_lab", b: "ec_place_dawning_port", kind: "locatedIn" },
+  { a: "ec_place_center", b: "ec_place_dawning_port", kind: "locatedIn" },
+  { a: "ec_place_gym", b: "ec_place_silvana", kind: "locatedIn" },
+  { a: "ec_place_woods", b: "ec_place_silvana", kind: "custom", note: "서쪽 숲길로 연결" },
+  { a: "ec_place_seacave", b: "ec_place_silvana", kind: "custom", note: "새잎 배지 획득 후 개방" },
+  { a: "ec_place_shrine", b: "ec_place_seacave", kind: "custom", note: "해식동굴 북쪽 사다리 너머" },
+  { a: "ec_char_hero", b: "ec_place_dawning_port", kind: "locatedIn" },
   { a: "ec_char_professor", b: "ec_place_lab", kind: "locatedIn" },
-  { a: "ec_char_center_staff", b: "ec_place_center", kind: "locatedIn" },
   { a: "ec_char_yurim", b: "ec_place_gym", kind: "locatedIn" },
-  { a: "ec_char_gym_trainees", b: "ec_place_gym", kind: "locatedIn" },
-  { a: "ec_char_muyeong", b: "ec_place_temple", kind: "locatedIn" },
-  { a: "ec_char_naru", b: "ec_place_hall", kind: "locatedIn", note: "챔피언으로 기다린다" },
-  { a: "ec_char_naru", b: "ec_faction_league", kind: "memberOf", note: "챔피언" },
-  { a: "ec_char_yurim", b: "ec_faction_league", kind: "memberOf", note: "실바나 체육관 관장" },
-  { a: "ec_char_muyeong", b: "ec_faction_nightcurtain", kind: "memberOf", note: "대표" },
-  { a: "ec_faction_nightcurtain", b: "ec_char_hero", kind: "enemyOf" },
-  { a: "ec_char_muyeong", b: "ec_char_hero", kind: "enemyOf" },
-  { a: "ec_char_muyeong", b: "ec_event_lighthouse", kind: "causedBy", note: "별빛을 모아 등대의 빛을 막았다" },
-  { a: "ec_char_hero", b: "ec_char_professor", kind: "knows" },
-  { a: "ec_char_hero", b: "ec_char_mom", kind: "knows" },
-  { a: "ec_char_hero", b: "ec_char_naru", kind: "custom", note: "같은 마을의 라이벌" },
-  { a: "ec_char_hero", b: "ec_char_yurim", kind: "custom", note: "배지를 받는 스승 같은 상대" },
-  { a: "ec_char_professor", b: "ec_char_hero", kind: "allyOf" },
-  { a: "ec_char_naru", b: "ec_mon_zaptoe", kind: "owns" },
-  { a: "ec_char_hero", b: "ec_item_dex", kind: "owns" },
-  { a: "ec_char_hero", b: "ec_item_badge", kind: "owns" },
-  { a: "ec_item_badge", b: "ec_char_yurim", kind: "causedBy" },
-  { a: "ec_item_feather", b: "ec_char_yurim", kind: "causedBy" },
-  { a: "ec_event_gym_puzzle", b: "ec_place_gym", kind: "locatedIn" },
-  { a: "ec_event_temple_battle", b: "ec_place_temple", kind: "locatedIn" },
-  { a: "ec_event_champion", b: "ec_place_hall", kind: "locatedIn" },
-  { a: "ec_event_champion", b: "ec_event_temple_battle", kind: "causedBy", note: "신전의 일이 끝나야 전당 문이 열린다" },
-  { a: "ec_secret_starlight", b: "ec_place_temple", kind: "locatedIn" },
-  { a: "ec_secret_starlight", b: "ec_event_champion", kind: "causedBy", note: "챔피언이 된 뒤에 열린다" },
+  { a: "ec_char_muyeong", b: "ec_place_shrine", kind: "locatedIn" },
+  { a: "ec_char_muyeong", b: "ec_faction_nightcurtain", kind: "memberOf" },
+  { a: "ec_char_hero", b: "ec_char_naru", kind: "custom", note: "소꿉친구 라이벌" },
+  { a: "ec_mon_astralhart", b: "ec_place_shrine", kind: "locatedIn" },
 ];
 
-interface Profile {
-  readonly characterId: string;
-  readonly displayName: string;
-  readonly note: string;
-  readonly nameColor: string;
-}
-
-/** displayName 은 게임 대사의 화자 이름과 글자까지 같아야 이름 색이 붙는다. */
-const PROFILES: readonly Profile[] = [
-  { characterId: "ec_professor", displayName: "천문박사", note: "오르비스 천문 연구소의 박사. 첫 동료와 별빛 도감을 건넨다.", nameColor: "#3f7c85" },
-  { characterId: "ec_naru_rival", displayName: "라이벌 나루", note: "같은 마을 출신 라이벌. 볼트온과 함께 도감을 먼저 채우겠다고 한다.", nameColor: "#d9a432" },
-  { characterId: "ec_naru_champion", displayName: "챔피언 · 나루", note: "챔피언 전당에서 기다리는 아스트라 군도의 챔피언.", nameColor: "#c97a2c" },
-  { characterId: "ec_yurim", displayName: "유림", note: "실바나 체육관의 관장. 풀 타입을 쓴다.", nameColor: "#4f9a56" },
-  { characterId: "ec_muyeong", displayName: "밤막회사 대표 · 무영", note: "별빛을 한곳에 모으려 한 밤막회사의 대표.", nameColor: "#6b5a9e" },
-  { characterId: "ec_mom", displayName: "엄마", note: "주인공의 어머니. 구슬이 떨어지면 세 개를 챙겨 준다.", nameColor: "#c8667f" },
-  { characterId: "ec_center_staff", displayName: "센터 직원", note: "회복 센터에서 파티의 몬스터를 고쳐 준다.", nameColor: "#4a9bb5" },
-];
+const PROFILES = [
+  { characterId: "ec_professor", displayName: "천문박사", note: "오르비스 천문 연구소장. 첫 파트너와 등대 조사를 맡긴다.", nameColor: "#3f7c85" },
+  { characterId: "ec_naru", displayName: "나루", note: "다우닝 항구의 소꿉친구 라이벌. 여명의 성소에서 최종 승부를 겨룬다.", nameColor: "#d9a432" },
+  { characterId: "ec_yurim", displayName: "유림", note: "실바나 체육관 관장. 풀 타입 전문가.", nameColor: "#4f9a56" },
+  { characterId: "ec_muyeong", displayName: "무영", note: "밤막회사 대표. 별빛을 독점하려다 패배한다.", nameColor: "#6b5a9e" },
+  { characterId: "ec_mom", displayName: "엄마", note: "다우닝 항구에서 주인공을 응원하는 어머니.", nameColor: "#c8667f" },
+  { characterId: "ec_center_staff", displayName: "센터 직원", note: "회복 센터에서 몬스터 파티를 치료한다.", nameColor: "#4a9bb5" },
+] as const;
 
 export function applyEmeraldCrownLore(project: Project, exec: LoreExec = loreExec): void {
   exec(project, "set_world_canon", {
     canon: {
-      name: "아스트라 호라이즌: 다우닝 시티와 여명의 날개",
-      premise: "등대의 불빛이 흐려져 철새 여명의 날개가 바다 위에서 길을 잃는다. 다우닝 시티의 젊은 트레이너가 첫 동료와 함께 실바나, 별모래 신전, 챔피언 전당을 지나 등대를 되살린다.",
+      name: "아스트라 호라이즌: 여명의 등대",
+      premise: "깜빡이는 여명의 등대를 되살리기 위해 다우닝 항구에서 출발한 트레이너가 첫 파트너와 함께 실바나 체육관, 별모래 해식동굴, 여명의 성소를 돌파하는 몬스터 수집 RPG 제1막.",
       tones: ["hopeful", "slice", "fairytale"],
-      era: "현대에 가까운 섬나라, 별빛이 길을 밝히는 시대",
-      techCeiling: "구슬과 도감, 회복 센터 같은 몬스터 포획과 치료 기술",
-      absences: ["전쟁", "사람을 해치는 폭력"],
+      era: "바다와 등대, 별빛이 공존하는 섬나라 현대 판타지",
+      techCeiling: "포획 구슬·별빛 도감·회복 센터",
+      absences: ["전쟁", "유혈 폭력"],
       laws: {
-        power: { present: true, note: "몬스터가 기술을 쓰고, 별빛이 길과 몬스터를 부른다." },
-        gods: { present: false, note: "신앙은 별모래 신전과 별빛의 전설로만 남아 있다." },
-        death: { present: false, note: "쓰러진 몬스터는 센터에서 고친다. 죽음은 다루지 않는다." },
-        money: { present: true, note: "도구점이 구슬과 회복약을 판다." },
+        power: { present: true, note: "몬스터의 속성 기술과 별빛 수맥의 공명." },
+        gods: { present: false, note: "수호 몬스터 아스트록의 전설만 전해진다." },
+        death: { present: false, note: "쓰러진 몬스터는 회복 센터에서 치료한다." },
+        money: { present: true, note: "도구점에서 구슬과 회복 도구를 거래한다." },
       },
       body: CANON_BODY,
       status: "canon",
@@ -342,17 +177,12 @@ export function applyEmeraldCrownLore(project: Project, exec: LoreExec = loreExe
   writeCodex(project, exec, ENTRIES, RELATIONS);
 
   for (const profile of PROFILES) {
-    const existing = project.characters?.[profile.characterId];
-    const note = existing?.note?.trim() ? existing.note : profile.note;
     exec(project, "upsert_character_profile", {
       characterId: profile.characterId,
       profile: {
-        displayName: existing?.displayName ? existing.displayName : profile.displayName,
-        ...(note ? { note } : {}),
-        ...(existing?.birthday ? { birthday: existing.birthday } : {}),
-        ...(existing?.giftPrefs ? { giftPrefs: existing.giftPrefs } : {}),
-        ...(existing?.giftResponses ? { giftResponses: existing.giftResponses } : {}),
-        dialogue: { ...(existing?.dialogue ?? {}), nameColor: profile.nameColor },
+        displayName: profile.displayName,
+        note: profile.note,
+        dialogue: { nameColor: profile.nameColor },
       },
     });
   }
