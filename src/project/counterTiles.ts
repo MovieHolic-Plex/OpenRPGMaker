@@ -332,10 +332,12 @@ export function isTableOrDeskTile(
 ): boolean {
   if (!tileset || tile < 0) return false;
   const m = tileset.tileMeta?.[tile];
-  if (m?.role && !TABLE_OR_DESK_ROLE.test(m.role)) return false;
   const label = (m?.label ?? "").trim();
-  if (label) return isTableOrDeskLabel(label);
-  return kitTableTileSet(tileset).has(tile);
+  if (kitTableTileSet(tileset).has(tile)) {
+    return !label || !NOT_TABLE_OR_DESK_LABEL.test(label);
+  }
+  if (m?.role && !TABLE_OR_DESK_ROLE.test(m.role)) return false;
+  return Boolean(label && isTableOrDeskLabel(label));
 }
 
 /** 구조물 기물(SectionStructureKitDef)이 '테이블'·'탁자'·'책상' 기물인가. */

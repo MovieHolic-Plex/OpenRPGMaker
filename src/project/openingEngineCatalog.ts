@@ -313,37 +313,6 @@ export function recommendOpeningEngine(input: {
       reason: "동화·신사·택틱스·아기자기한 미니어처 세계관은 Ultra-HD 마이크로 복셀 Pro v2의 Baked AO와 발광 창문 연출(또는 수채 에디토리얼/그림책 도입)이 압도적입니다.",
     };
   }
-  if (/(군도|섬|등대|바다|해양|비공정|탐험|모험|젤다|zelda|오픈월드|포켓몬|몬스터\s*수집|archipelago|lighthouse|island|airship|voyage)/iu.test(text)) {
-    return {
-      primary: "pixelated-3d",
-      specEngine: "pixelated-3d",
-      alternatives: ["hd2d-diorama", "voxel-baked-ao"],
-      tool: "compose_3d_opening",
-      suggestedArchetypes: ["long-march", "tactical-map", "diorama"],
-      suggestedTemplates: ["ocean-voyage", "tactical-map", "constellation-draw", "party-lineup"],
-      approaches: [
-        { id: "3d-spatial", label: "320×180 픽셀 3D 항해·비공정 시네마", tool: "compose_3d_opening", engine: "pixelated-3d", recipe: "compose_3d_opening(engine:'pixelated-3d')로 절벽 등대·돛단배·비공정 모듈을 가로지르는 활공 카메라." },
-        { id: "2d-thematic-motion", label: "항해도 경로 드로잉 + 파티 라인업", tool: "compose_opening", engine: "2d-animatic", templates: ["tactical-map", "ocean-voyage", "party-lineup"], recipe: "compose_opening으로 고지도 항로 선화(path drawMs) → 파도 항해 → 동료 실루엣 라인업 구성." },
-        STAGE_APPROACH,
-      ],
-      reason: "해양·군도·등대·비공정 탐험 모험 장르는 RenderPixelatedPass 3D의 320×180 픽셀 3D 공간감이 가장 생동감 있습니다.",
-    };
-  }
-  if (/(비주얼\s*노벨|visual\s*novel|연애|로맨스|romance|추리|미스터리|mystery|현대\s*일상|학원|편의점|드라마|일러스트|만화|웹툰|서사\s*중심)/iu.test(text)) {
-    return {
-      primary: "2d-animatic",
-      alternatives: ["hd2d-diorama", "ps1-retro-3d"],
-      tool: "compose_opening",
-      suggestedArchetypes: ["living-still", "split-panels", "before-after", "poem-drop"],
-      suggestedTemplates: ["living-still", "polaroid-memory", "rainy-window", "split-panels", "train-window", "evidence-board"],
-      approaches: [
-        EDITORIAL_APPROACH,
-        { id: "2d-thematic-motion", label: "만화 분할 컷 · 폴라로이드 기억 몽타주", tool: "compose_opening", engine: "2d-animatic", templates: ["split-panels", "polaroid-memory", "kinetic-beat", "map-tour"], recipe: "compose_opening의 BPM 비트 컷·인물 분할 패널·폴라로이드 스냅샷에서 시작 맵 매치컷으로 직결." },
-        { id: "25d-depth-mesh", label: "2.5D 깊이 메쉬 키 비주얼", tool: "compose_3d_opening", engine: "depth-mesh-25d", recipe: "핵심 인물·장소 CG 2~3장을 compose_3d_opening(engine:'depth-mesh-25d')로 입체 패럴랙스 연출." },
-      ],
-      reason: "인물 감정·추리·연애·현대 일상 서사는 여백 에디토리얼 리릭 OP, 2D 60기법 분할 몽타주, 또는 depth-mesh-25d 입체 일러스트가 표정과 타이포 전달력이 가장 높습니다.",
-    };
-  }
   if (/(무림|무협|강호|문파|객잔|협객|검객|조선|사극|한양|궁궐|고려|선협|동양|수묵|산수|wuxia|murim|joseon|samurai|eastern)/iu.test(text)) {
     return {
       primary: "2d-animatic",
@@ -419,6 +388,37 @@ export function recommendOpeningEngine(input: {
         CUSTOM_2D_APPROACH,
       ],
       reason: "방탈출·감옥·주점 소동·코미디는 거창한 풍경 영상보다 실제 맵 현장에서 인물이 즉시 움직이고 부딪히는 라이브 무대(author_opening_stage)나 경쾌한 극장식 커튼/수배서 매치컷이 훨씬 생생합니다.",
+    };
+  }
+  if (/(비주얼\s*노벨|visual\s*novel|연애|로맨스|romance|추리|미스터리|mystery|현대\s*일상|학원|편의점|드라마|일러스트|만화|웹툰|서사\s*중심)/iu.test(text)) {
+    return {
+      primary: "2d-animatic",
+      alternatives: ["hd2d-diorama", "ps1-retro-3d"],
+      tool: "compose_opening",
+      suggestedArchetypes: ["living-still", "split-panels", "before-after", "poem-drop"],
+      suggestedTemplates: ["living-still", "polaroid-memory", "rainy-window", "split-panels", "train-window", "evidence-board"],
+      approaches: [
+        EDITORIAL_APPROACH,
+        { id: "2d-thematic-motion", label: "만화 분할 컷 · 폴라로이드 기억 몽타주", tool: "compose_opening", engine: "2d-animatic", templates: ["split-panels", "polaroid-memory", "kinetic-beat", "map-tour"], recipe: "compose_opening의 BPM 비트 컷·인물 분할 패널·폴라로이드 스냅샷에서 시작 맵 매치컷으로 직결." },
+        { id: "25d-depth-mesh", label: "2.5D 깊이 메쉬 키 비주얼", tool: "compose_3d_opening", engine: "depth-mesh-25d", recipe: "핵심 인물·장소 CG 2~3장을 compose_3d_opening(engine:'depth-mesh-25d')로 입체 패럴랙스 연출." },
+      ],
+      reason: "인물 감정·추리·연애·현대 일상 서사는 여백 에디토리얼 리릭 OP, 2D 60기법 분할 몽타주, 또는 depth-mesh-25d 입체 일러스트가 표정과 타이포 전달력이 가장 높습니다.",
+    };
+  }
+  if (/(군도|섬|등대|바다|해양|비공정|탐험|젤다|zelda|오픈월드|포켓몬|몬스터\s*수집|archipelago|lighthouse|island|airship|voyage)/iu.test(text)) {
+    return {
+      primary: "pixelated-3d",
+      specEngine: "pixelated-3d",
+      alternatives: ["hd2d-diorama", "voxel-baked-ao"],
+      tool: "compose_3d_opening",
+      suggestedArchetypes: ["long-march", "tactical-map", "diorama"],
+      suggestedTemplates: ["ocean-voyage", "tactical-map", "constellation-draw", "party-lineup"],
+      approaches: [
+        { id: "3d-spatial", label: "320×180 픽셀 3D 항해·비공정 시네마", tool: "compose_3d_opening", engine: "pixelated-3d", recipe: "compose_3d_opening(engine:'pixelated-3d')로 절벽 등대·돛단배·비공정 모듈을 가로지르는 활공 카메라." },
+        { id: "2d-thematic-motion", label: "항해도 경로 드로잉 + 파티 라인업", tool: "compose_opening", engine: "2d-animatic", templates: ["tactical-map", "ocean-voyage", "party-lineup"], recipe: "compose_opening으로 고지도 항로 선화(path drawMs) → 파도 항해 → 동료 실루엣 라인업 구성." },
+        STAGE_APPROACH,
+      ],
+      reason: "해양·군도·등대·비공정 탐험 모험 장르는 RenderPixelatedPass 3D의 320×180 픽셀 3D 공간감이 가장 생동감 있습니다.",
     };
   }
 

@@ -125,8 +125,7 @@ export function inspectObjectCell(
   const passageMark = hasTile ? passageMarkForTile(tileset, activeTile) : null;
   const passability = hasTile ? (tileset.passability[activeTile] ?? null) : null;
   const counterAllowed = hasTile
-    ? (isTableOrDeskTile(tileset, activeTile)
-      || (!(tileset.tileMeta?.[activeTile]?.label ?? "").trim() && isTableOrDeskLabel(kit.name)))
+    ? (isTableOrDeskTile(tileset, activeTile) || isTableOrDeskLabel(kit.name))
     : false;
   const counter = counterAllowed && isCounterTile(tileset, activeTile);
   const sharedWithOtherKits = hasTile ? (otherKitUsage?.get(activeTile) ?? 0) : 0;

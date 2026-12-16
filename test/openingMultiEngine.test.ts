@@ -415,6 +415,15 @@ describe("OPRN Multi-Engine Opening System (5 Core Engines × 14 Archetypes)", (
   });
 
   it("unifies v1/v2 exposure, 3D cross-tool arg normalization, live stage, and storybook across all completion gates", () => {
+    const sharedBlank = createBlankProject() as Project;
+    const liteClone = (src: Project): Project => ({
+      ...src,
+      meta: structuredClone(src.meta),
+      maps: structuredClone(src.maps),
+      tilesets: { ...src.tilesets },
+      system: structuredClone(src.system),
+      assets: structuredClone(src.assets),
+    });
     const coreTools = [
       "recommend_opening_engine",
       "compose_3d_opening",
@@ -427,14 +436,14 @@ describe("OPRN Multi-Engine Opening System (5 Core Engines × 14 Archetypes)", (
       "review_opening",
     ];
 
-    // 1) Both topics:["opening"] AND kits:["opening"] expose all 9 core tools upFront (<= 20 total) + load openingTierCard
+    // 1) Both topics:["opening"] AND kits:["opening"] expose all 9 core tools upFront (<= 20 total) + load 6-paradigm opening guidance
     for (const [label, decl] of [
       ["edit-topic", { scope: "edit" as const, topics: ["opening" as const] }],
       ["edit-kit", { scope: "edit" as const, kits: ["opening" as const] }],
       ["edit-topic-logic", { scope: "edit" as const, topics: ["opening" as const], jobs: ["logic" as const] }],
       ["whole", { scope: "wholeGame" as const }],
     ]) {
-      const p = createBlankProject() as Project;
+      const p = sharedBlank;
       const task = `deep-opening-exposure:${label}`;
       declareTurn(task, decl);
       try {
@@ -454,7 +463,10 @@ describe("OPRN Multi-Engine Opening System (5 Core Engines × 14 Archetypes)", (
         if (decl.scope === "edit") expect(upNames.length, label).toBeLessThanOrEqual(20);
         for (const ct of coreTools) expect(upNames, `${label} missing ${ct}`).toContain(ct);
         const cards = knowledgeCards(p, p.startMapId, task, label, { model: "gemini-3.8-flash", canGenerateImages: true }).join("\n");
-        expect(cards, `${label} missing openingTierCard`).toContain("Choosing an opening method");
+        expect(cards, `${label} missing 6-paradigm guidance`).toContain("recommend_opening_engine");
+        expect(cards, `${label} missing compose_3d_opening`).toContain("compose_3d_opening");
+        expect(cards, `${label} missing make_opening_storybook`).toContain("make_opening_storybook");
+        if (decl.scope === "edit") expect(cards, `${label} missing openingTierCard`).toContain("Choosing an opening method");
       } finally {
         clearTurnDeclaration(task);
       }
@@ -471,7 +483,7 @@ describe("OPRN Multi-Engine Opening System (5 Core Engines × 14 Archetypes)", (
     expect(escalated).toEqual(expect.arrayContaining(["recommend_opening_engine", "compose_3d_opening", "compose_opening", "author_opening_stage", "make_opening_storybook"]));
 
     // 3) compose_3d_opening normalizes cross-tool args (durationMs, camera.{from,to}, captions, natural-language module synonyms, omitted title)
-    const p3d = createBlankProject() as Project;
+    const p3d = liteClone(sharedBlank);
     p3d.system.titleScreen = { ...(p3d.system.titleScreen ?? {}), title: "부유섬의 연대기" };
     compose3dTool.run(p3d, {
       spec: {
@@ -491,8 +503,8 @@ describe("OPRN Multi-Engine Opening System (5 Core Engines × 14 Archetypes)", (
     expect(p3d.system.opening?.scenes[0]?.composition?.engine3d?.title).toBe("부유섬의 연대기");
 
     // 4) author_opening_stage strips untouched factory kingdom-prologue, passes assessOpeningQuality, review_opening, advisor, romance & jrpg checks
-    const pStageBefore = createBlankProject() as Project;
-    const pStage = structuredClone(pStageBefore);
+    const pStageBefore = liteClone(sharedBlank);
+    const pStage = liteClone(pStageBefore);
     getTool("author_opening_stage")!.run(pStage, {
       mapId: pStage.startMapId,
       beats: [{ kind: "say", speaker: "파수꾼", text: "성문 앞 안개가 걷히고 있군!" }],
@@ -508,7 +520,7 @@ describe("OPRN Multi-Engine Opening System (5 Core Engines × 14 Archetypes)", (
     expect(jrpgCompletionGaps(pStage).some((g) => g.includes("오프닝"))).toBe(false);
 
     // 5) make_opening_storybook (both confirm AND auto, with resourceId alias, omitted id, and invitation role) passes quality & completion checks
-    const pBookConfirm = createBlankProject() as Project;
+    const pBookConfirm = liteClone(sharedBlank);
     getTool("make_opening_storybook")!.run(pBookConfirm, {
       slides: [
         { role: "world", resourceId: "oprn-still-harbor", text: "오래전 등대섬에는 꺼지지 않는 푸른 불꽃이 있었다." },
@@ -521,7 +533,7 @@ describe("OPRN Multi-Engine Opening System (5 Core Engines × 14 Archetypes)", (
     expect(romanceCompletionGaps(pBookConfirm).some((g) => g.includes("오프닝"))).toBe(false);
     expect(jrpgCompletionGaps(pBookConfirm).some((g) => g.includes("오프닝"))).toBe(false);
 
-    const pBookAuto = createBlankProject() as Project;
+    const pBookAuto = liteClone(sharedBlank);
     getTool("make_opening_storybook")!.run(pBookAuto, {
       progression: "auto",
       slides: [
