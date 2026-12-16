@@ -1,7 +1,7 @@
 {
   "atlas_biome_interior": {
-    "digest": "1b4c9f271a00111e0da002548088bc2cc72009f50dc43b6c1f2abd46cb920eaa",
-    "count": 12671
+    "digest": "3c419070a1707b059bb1aaa4ec26dd25c9691ecda0e4b27eef889800cd5932a8",
+    "count": 13199
   },
   "atlas_cartography": {
     "digest": "dd7dcdcaf2ca22403eefea37dfdb5d3d5743b15dfb4012cdeaa842e60af56d9d",
@@ -12,7 +12,7 @@
     "count": 336
   },
   "beodeul_city": {
-    "digest": "283741c29bf939741fa3592491856a5ac4e8077571263ad63aa80ef738d22123",
+    "digest": "0fba85e8961a53267d7a6ad74cce2ce5e7dacbd5ff03a75f142f29ed739c53f1",
     "count": 109440
   },
   "beodeul_door": {

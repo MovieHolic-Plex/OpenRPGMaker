@@ -340,8 +340,15 @@ describe("object-gen-v5 all-19-world + RPG 128-pack Astra v3 terrain expansion",
     expect(resolveWorldPillarSet("거대기둥")?.slug).toBe("pillar-grand-temple-2w");
   });
 
-  it("bakes 38 modular H=3 drop-in wall feature bays across 6 themes with spacious 2x3 & 3x3 doors", () => {
-    expect(WORLD_WALL_BAY_SETS).toHaveLength(38);
+  it("bakes 138 modular H=3 drop-in wall feature bays across all 20 H=3 cliffs/walls with 3x3/4x3 centerpieces & spacious 2x3/3x3 doors", () => {
+    expect(WORLD_WALL_BAY_SETS).toHaveLength(138);
+    const extCliffSlugs = new Set(WORLD_CLIFF_SETS.filter((c) => c.extensibleHeight).map((c) => c.slug));
+    const coveredWalls = new Set(WORLD_WALL_BAY_SETS.map((b) => b.parentWall));
+    // Every single one of the 20 extensible H=3 cliffs/walls has dedicated drop-in bays
+    for (const slug of extCliffSlugs) {
+      expect(coveredWalls.has(slug), `H=3 wall missing feature bays: ${slug}`).toBe(true);
+    }
+
     for (const def of WORLD_WALL_BAY_SETS) {
       const ts = TILESETS[def.world];
       const groupsById = new Map((ts.tileGroups ?? []).map((g) => [g.id, g]));
@@ -368,11 +375,29 @@ describe("object-gen-v5 all-19-world + RPG 128-pack Astra v3 terrain expansion",
       }
     }
 
-    expect(wallBaysForWall("int-inn-timber-wall")).toHaveLength(6);
-    expect(wallBaysForWall("int-palace-marble-wall")).toHaveLength(4);
-    expect(wallBaysForWall("dungeon-stone-wall")).toHaveLength(6);
-    expect(wallBaysForWall("cave-limestone-wall")).toHaveLength(6);
+    expect(wallBaysForWall("int-inn-timber-wall")).toHaveLength(10);
+    expect(wallBaysForWall("int-palace-marble-wall")).toHaveLength(8);
+    expect(wallBaysForWall("int-cathedral-stone-wall")).toHaveLength(8);
+    expect(wallBaysForWall("dungeon-stone-wall")).toHaveLength(11);
+    expect(wallBaysForWall("cave-limestone-wall")).toHaveLength(9);
+    expect(wallBaysForWall("int-manor-wallpaper-wall")).toHaveLength(6);
+    expect(wallBaysForWall("int-gothic-wainscot-wall")).toHaveLength(6);
+    expect(wallBaysForWall("int-library-wood-wall")).toHaveLength(6);
+    expect(wallBaysForWall("int-modern-clinic-wall")).toHaveLength(6);
+    expect(wallBaysForWall("meadow-limestone")).toHaveLength(5);
+    expect(wallBaysForWall("castle-rampart")).toHaveLength(5);
+    expect(wallBaysForWall("alpine-frost-cliff")).toHaveLength(5);
+
     expect(resolveWorldWallBaySet("왕궁대문")?.slug).toBe("bay-palace-grand-door");
+    expect(resolveWorldWallBaySet("왕좌캐노피")?.width).toBe(4);
+    expect(resolveWorldWallBaySet("파이프오르간")?.width).toBe(4);
+    expect(resolveWorldWallBaySet("네온전광판")?.width).toBe(4);
+    expect(resolveWorldWallBaySet("함교스크린")?.width).toBe(4);
+    expect(resolveWorldWallBaySet("보스방문")?.slug).toBe("bay-dungeon-boss-gate");
+    expect(resolveWorldWallBaySet("황금병풍")?.slug).toBe("bay-eastern-shogun-screen");
+    expect(resolveWorldWallBaySet("성문")?.slug).toBe("bay-castle-portcullis");
+    expect(resolveWorldWallBaySet("교실칠판")?.slug).toBe("bay-clinic-chalkboard");
+    expect(resolveWorldWallBaySet("대형책장")?.slug).toBe("bay-library-mega-bookcase");
     expect(resolveWorldWallBaySet("여관문")?.width).toBe(2);
     expect(resolveWorldWallBaySet("장지문")?.slug).toBe("bay-eastern-shoji-door");
     expect(resolveWorldWallBaySet("방폭문")?.slug).toBe("bay-sf-blast-door");

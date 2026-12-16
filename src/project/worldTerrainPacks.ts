@@ -156,7 +156,7 @@ export type WallBayKind = "plain" | "door" | "window" | "feature";
 export interface WorldWallBaySetDef {
   readonly world: ExpandedTerrainWorldSlug;
   readonly slug: string;
-  readonly width: 1 | 2 | 3;
+  readonly width: 1 | 2 | 3 | 4;
   readonly height: 3;
   readonly parentWall: string;
   readonly bayKind: WallBayKind;
@@ -492,7 +492,7 @@ export const WORLD_PILLAR_SETS: readonly WorldPillarSetDef[] = rpgTerrainCatalog
 export const WORLD_WALL_BAY_SETS: readonly WorldWallBaySetDef[] = rpgTerrainCatalog.wallBays.map((b) => ({
   world: b.world as ExpandedTerrainWorldSlug,
   slug: b.slug,
-  width: (b.width === 3 ? 3 : b.width === 2 ? 2 : 1) as 1 | 2 | 3,
+  width: (b.width === 4 ? 4 : b.width === 3 ? 3 : b.width === 2 ? 2 : 1) as 1 | 2 | 3 | 4,
   height: 3 as const,
   parentWall: b.parentWall,
   bayKind: b.bayKind as WallBayKind,
