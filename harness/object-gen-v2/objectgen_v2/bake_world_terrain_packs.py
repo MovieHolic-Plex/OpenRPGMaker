@@ -34,8 +34,12 @@ from .terrain_packs import (
 )
 
 BRIDGE_TILE_NAMES: tuple[str, ...] = ("h_l", "h_m", "h_r", "v_t", "v_m", "v_b")
+WATERFALL_TILE_NAMES: tuple[str, ...] = ("top_l", "top_m", "top_r", "mid_l", "mid_m", "mid_r", "bot_l", "bot_m", "bot_r")
+PORTAL_TILE_NAMES: tuple[str, ...] = ("t_0_0", "t_1_0", "t_2_0", "t_0_1", "t_1_1", "t_2_1")
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
+RPG_MANIFEST_JSON = REPO_ROOT / "tiledata/rpg_terrain_v3_manifest.json"
+RPG_CATALOG_JSON = REPO_ROOT / "src/assets/rpgTerrainV3Catalog.json"
 PASS = {"up": True, "down": True, "left": True, "right": True}
 BLOCK = {"up": False, "down": False, "left": False, "right": False}
 
@@ -1312,21 +1316,92 @@ WORLD_TERRAIN_SPECS: dict[str, dict[str, Any]] = {
             },
         ],
     },
+    "atlas-biome-interior": {
+        "prefix": "ai",
+        "theme": "실내 · 던전 · 보스 아레나 공용",
+        "palette": "harness/object-gen-v2/palettes/fable-city.json",
+        "sheetPng": "public/assets/atlas-interior/interior-chipset.png",
+        "tilesetJson": "src/assets/atlasBiomeInteriorTileset.json",
+        "sheetJson": "src/assets/atlasBiomeInteriorSheet.json",
+        "pinsJson": "tiledata/atlas-biome-interior/bgen-pins/pins-terrain-v3.json",
+        "cliffs": [],
+        "fences": [],
+        "waters": [],
+        "roads": [],
+        "biomes": [],
+        "bridges": [],
+        "tracks": [],
+        "waterfalls": [],
+        "portals": [],
+    },
 }
+
+
+def _merge_rpg_manifest_specs() -> None:
+    """Merge 90-pack RPG terrain expansion manifest (`tiledata/rpg_terrain_v3_manifest.json`) into WORLD_TERRAIN_SPECS."""
+    if not RPG_MANIFEST_JSON.is_file():
+        return
+    mdata = json.loads(RPG_MANIFEST_JSON.read_text(encoding="utf-8"))
+    cat_map = {
+        "cliff": "cliffs",
+        "fence": "fences",
+        "water": "waters",
+        "road": "roads",
+        "biome": "biomes",
+        "bridge": "bridges",
+        "track": "tracks",
+        "waterfall": "waterfalls",
+        "portal": "portals",
+    }
+    for item in mdata.get("packs") or []:
+        w = item["world"]
+        if w not in WORLD_TERRAIN_SPECS:
+            continue
+        ck = cat_map[item["category"]]
+        lst = WORLD_TERRAIN_SPECS[w].setdefault(ck, [])
+        if any(s["slug"] == item["slug"] for s in lst):
+            continue
+        tags = list(item.get("tags") or [])
+        kws = list(tags) + [item["slug"], item["name"]]
+        lst.append({
+            "slug": item["slug"],
+            "dir": item["dir"],
+            "name": item["name"],
+            "en": item["en"],
+            "palette": item["palette"],
+            "passable": bool(item.get("passable", True)),
+            "tags": [w, item["category"], item["pillar"]] + tags,
+            "keywords": kws[:8],
+            "pillar": item["pillar"],
+        })
+
+
+_merge_rpg_manifest_specs()
 
 
 def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
     cfg = WORLD_TERRAIN_SPECS[world_slug]
     pfx = cfg["prefix"]
     theme = cfg["theme"]
-    pal_path = REPO_ROOT / cfg["palette"]
+    default_pal_path = REPO_ROOT / cfg["palette"]
+    pal_set_cache: dict[str, set[tuple[int, int, int]]] = {}
 
-    # 1. Verify every pack folder strictly against its world palette
+    def _spec_pal_path(spec: dict[str, Any]) -> Path:
+        return REPO_ROOT / spec.get("palette", cfg["palette"])
+
+    def _spec_pal_set(spec: dict[str, Any]) -> set[tuple[int, int, int]]:
+        pp = _spec_pal_path(spec)
+        key = str(pp)
+        if key not in pal_set_cache:
+            pal_set_cache[key] = load_palette(pp)
+        return pal_set_cache[key]
+
+    # 1. Verify every pack folder strictly against its palette
     errors: list[str] = []
     cliff_loaded: dict[str, dict[str, Image.Image]] = {}
-    for spec in cfg["cliffs"]:
+    for spec in cfg.get("cliffs", []):
         rdir = REPO_ROOT / spec["dir"]
-        ok, _m, errs = verify_terrain_pack_dir(rdir, kind="cliff", palette_path=pal_path)
+        ok, _m, errs = verify_terrain_pack_dir(rdir, kind="cliff", palette_path=_spec_pal_path(spec))
         if not ok:
             errors.append(f"{world_slug}/cliff/{spec['slug']}: {errs[:5]}")
         imgs: dict[str, Image.Image] = {}
@@ -1342,9 +1417,9 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
         cliff_loaded[spec["slug"]] = imgs
 
     fence_loaded: dict[str, dict[str, Image.Image]] = {}
-    for spec in cfg["fences"]:
+    for spec in cfg.get("fences", []):
         rdir = REPO_ROOT / spec["dir"]
-        ok, _m, errs = verify_terrain_pack_dir(rdir, kind="fence", palette_path=pal_path)
+        ok, _m, errs = verify_terrain_pack_dir(rdir, kind="fence", palette_path=_spec_pal_path(spec))
         if not ok:
             errors.append(f"{world_slug}/fence/{spec['slug']}: {errs[:5]}")
         imgs = {}
@@ -1359,6 +1434,24 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
             imgs[f"m_{m:02d}.png"] = im
         fence_loaded[spec["slug"]] = imgs
 
+    track_loaded: dict[str, dict[str, Image.Image]] = {}
+    for spec in cfg.get("tracks", []):
+        rdir = REPO_ROOT / spec["dir"]
+        ok, _m, errs = verify_terrain_pack_dir(rdir, kind="fence", palette_path=_spec_pal_path(spec))
+        if not ok:
+            errors.append(f"{world_slug}/track/{spec['slug']}: {errs[:5]}")
+        imgs = {}
+        for m in MASKS_16:
+            p = rdir / f"m_{m:02d}.png"
+            if not p.is_file():
+                errors.append(f"Missing {p}")
+                continue
+            im = Image.open(p).convert("RGBA")
+            if im.size != (T, T):
+                errors.append(f"{p}: expected 16x16, got {im.size}")
+            imgs[f"m_{m:02d}.png"] = im
+        track_loaded[spec["slug"]] = imgs
+
     blob_categories = [
         ("waters", "water", "water", "water", False),
         ("roads", "road", "road", "path", True),
@@ -1369,7 +1462,7 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
     for cat_key, vkind, _mid, _role, _def_pass in blob_categories:
         for spec in cfg.get(cat_key, []):
             rdir = REPO_ROOT / spec["dir"]
-            ok, _m, errs = verify_terrain_pack_dir(rdir, kind=vkind, palette_path=pal_path)
+            ok, _m, errs = verify_terrain_pack_dir(rdir, kind=vkind, palette_path=_spec_pal_path(spec))
             if not ok:
                 errors.append(f"{world_slug}/{vkind}/{spec['slug']}: {errs[:5]}")
             imgs = {}
@@ -1385,25 +1478,64 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
             blob_loaded[cat_key][spec["slug"]] = imgs
 
     bridge_loaded: dict[str, dict[str, Image.Image]] = {}
-    if cfg.get("bridges"):
-        allowed_pal = load_palette(pal_path)
-        for spec in cfg.get("bridges", []):
-            rdir = REPO_ROOT / spec["dir"]
-            imgs = {}
-            for bname in BRIDGE_TILE_NAMES:
-                p = rdir / f"{bname}.png"
-                if not p.is_file():
-                    errors.append(f"Missing {p}")
-                    continue
-                im = Image.open(p).convert("RGBA")
-                if im.size != (T, T):
-                    errors.append(f"{p}: expected 16x16, got {im.size}")
-                    continue
-                res = verify_sprite(p, allowed_pal, forbid_pure_black=True)
-                if res.errors:
-                    errors.append(f"{p}: {'; '.join(res.errors)}")
-                imgs[f"{bname}.png"] = im
-            bridge_loaded[spec["slug"]] = imgs
+    for spec in cfg.get("bridges", []):
+        rdir = REPO_ROOT / spec["dir"]
+        allowed_pal = _spec_pal_set(spec)
+        imgs = {}
+        for bname in BRIDGE_TILE_NAMES:
+            p = rdir / f"{bname}.png"
+            if not p.is_file():
+                errors.append(f"Missing {p}")
+                continue
+            im = Image.open(p).convert("RGBA")
+            if im.size != (T, T):
+                errors.append(f"{p}: expected 16x16, got {im.size}")
+                continue
+            res = verify_sprite(p, allowed_pal, forbid_pure_black=True)
+            if res.errors:
+                errors.append(f"{p}: {'; '.join(res.errors)}")
+            imgs[f"{bname}.png"] = im
+        bridge_loaded[spec["slug"]] = imgs
+
+    waterfall_loaded: dict[str, dict[str, Image.Image]] = {}
+    for spec in cfg.get("waterfalls", []):
+        rdir = REPO_ROOT / spec["dir"]
+        allowed_pal = _spec_pal_set(spec)
+        imgs = {}
+        for wname in WATERFALL_TILE_NAMES:
+            p = rdir / f"{wname}.png"
+            if not p.is_file():
+                errors.append(f"Missing {p}")
+                continue
+            im = Image.open(p).convert("RGBA")
+            if im.size != (T, T):
+                errors.append(f"{p}: expected 16x16, got {im.size}")
+                continue
+            res = verify_sprite(p, allowed_pal, forbid_pure_black=True)
+            if res.errors:
+                errors.append(f"{p}: {'; '.join(res.errors)}")
+            imgs[f"{wname}.png"] = im
+        waterfall_loaded[spec["slug"]] = imgs
+
+    portal_loaded: dict[str, dict[str, Image.Image]] = {}
+    for spec in cfg.get("portals", []):
+        rdir = REPO_ROOT / spec["dir"]
+        allowed_pal = _spec_pal_set(spec)
+        imgs = {}
+        for pname in PORTAL_TILE_NAMES:
+            p = rdir / f"{pname}.png"
+            if not p.is_file():
+                errors.append(f"Missing {p}")
+                continue
+            im = Image.open(p).convert("RGBA")
+            if im.size != (T, T):
+                errors.append(f"{p}: expected 16x16, got {im.size}")
+                continue
+            res = verify_sprite(p, allowed_pal, forbid_pure_black=True)
+            if res.errors:
+                errors.append(f"{p}: {'; '.join(res.errors)}")
+            imgs[f"{pname}.png"] = im
+        portal_loaded[spec["slug"]] = imgs
 
     if errors:
         raise RuntimeError(f"Verification failed for {world_slug}:\n" + "\n".join(errors[:25]))
@@ -1445,6 +1577,18 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
         slug = s["slug"]
         owned_tg_ids.add(f"{pfx}:bridge-{slug}")
         owned_kit_ids.update({f"{pfx}-bridge-{slug}-h", f"{pfx}-bridge-{slug}-v"})
+    for s in cfg.get("tracks", []):
+        slug = s["slug"]
+        owned_at_ids.add(f"{pfx}-at-track-{slug}")
+        owned_tg_ids.add(f"{pfx}:at-track-{slug}")
+    for s in cfg.get("waterfalls", []):
+        slug = s["slug"]
+        owned_tg_ids.add(f"{pfx}:waterfall-{slug}")
+        owned_kit_ids.update({f"{pfx}-waterfall-{slug}", f"{pfx}-waterfall-{slug}-mid"})
+    for s in cfg.get("portals", []):
+        slug = s["slug"]
+        owned_tg_ids.add(f"{pfx}:portal-{slug}")
+        owned_kit_ids.add(f"{pfx}-portal-{slug}")
 
     prev_own = json.loads(pins_path.read_text(encoding="utf-8")) if pins_path.is_file() else {}
     if prev_own.get("baseCount") is not None and int(prev_own["baseCount"]) <= count0 and prev_own.get("cells"):
@@ -1957,8 +2101,223 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
             },
         ])
 
+    # 7. Bake Walkable 16-Mask Upper Tracks (rails, drains, conduits, leylines)
+    for spec in cfg.get("tracks", []):
+        slug = spec["slug"]
+        at_id = f"{pfx}-at-track-{slug}"
+        tg_id = f"{pfx}:at-track-{slug}"
+        tname = spec["name"]
+        ttags = _sanitize_tags(list(spec["tags"]), world_slug)
+        kw_str = " · ".join(spec["keywords"])
+        desc = (
+            f"{tname} ({spec['en']}) — 키워드: {kw_str}. "
+            "투명 배경 4방 16-마스크 상위 레이어 통행 가능 선로·배수로·도관 오토타일."
+        )
+        imgs = track_loaded[slug]
+        vm: dict[str, int] = {}
+        members: list[int] = []
+        for m in MASKS_16:
+            pkey = f"{pfx}:at-track:{slug}:m:{m:02d}"
+            mobj = {
+                "label": f"{tname} (mask {m})",
+                "description": desc,
+                "role": "path",
+                "passage": "passable",
+                "defaultLayer": "upper",
+                "tags": ttags,
+                "source": "bundled-default",
+                "confidence": "high",
+                "repeatability": "auto",
+            }
+            tid = alloc_slot(pkey, imgs[f"m_{m:02d}.png"], mobj, PASS, "lower")
+            vm[str(m)] = tid
+            members.append(tid)
+
+        new_autotiles.append({
+            "id": at_id,
+            "name": tname,
+            "neighborhood": 4,
+            "memberTileIds": members,
+            "connectTileIds": members,
+            "variantMap": vm,
+            "layer": "upper",
+            "edgeConnects": True,
+        })
+        new_groups.append({
+            "id": tg_id,
+            "name": tname,
+            "role": "path",
+            "defaultLayer": "upper",
+            "layerHome": "upper",
+            "tileIds": members,
+            "description": desc,
+            "placementRules": "상위 레이어(upper)에 선형으로 깔면 4방 연결(직선·곡선·분기·교차)이 자동 완성되며 통행 가능하다.",
+            "source": "bundled-default",
+            "confidence": "high",
+        })
+
+    # 8. Bake 3/4 Waterfalls (3x3 cascade + repeatable 3x1 middle strip)
+    for spec in cfg.get("waterfalls", []):
+        slug = spec["slug"]
+        tg_id = f"{pfx}:waterfall-{slug}"
+        wname_ko = spec["name"]
+        wtags = _sanitize_tags(list(spec["tags"]), world_slug)
+        kw_str = " · ".join(spec["keywords"])
+        desc = f"{wname_ko} ({spec['en']}) — 키워드: {kw_str}. 절벽 위에 얹는 3×3 3/4 낙차 폭포 킷."
+        imgs = waterfall_loaded[slug]
+        wmap: dict[str, int] = {}
+        wtids: list[int] = []
+        for piece in WATERFALL_TILE_NAMES:
+            pkey = f"{pfx}:waterfall:{slug}:{piece}"
+            mobj = {
+                "label": f"{wname_ko} ({piece})",
+                "description": desc,
+                "role": "water",
+                "passage": "blocked",
+                "defaultLayer": "upper",
+                "tags": wtags,
+                "source": "bundled-default",
+                "confidence": "high",
+                "repeatability": "repeat",
+            }
+            tid = alloc_slot(pkey, imgs[f"{piece}.png"], mobj, BLOCK, "lower")
+            wmap[piece] = tid
+            wtids.append(tid)
+        new_groups.append({
+            "id": tg_id,
+            "name": wname_ko,
+            "role": "water",
+            "defaultLayer": "upper",
+            "layerHome": "upper",
+            "tileIds": wtids,
+            "description": desc,
+            "placementRules": "절벽면(cliff) 위 상위 레이어(upper)에 3×3으로 놓아 수직 낙차 폭포를 연출한다.",
+            "source": "bundled-default",
+            "confidence": "high",
+        })
+        new_kits.extend([
+            {
+                "id": f"{pfx}-waterfall-{slug}",
+                "kind": "section",
+                "name": f"{wname_ko} (3×3)",
+                "width": 3,
+                "height": 3,
+                "tileSize": T,
+                "rows": [
+                    {"tiles": [-1, -1, -1], "upperTiles": [wmap["top_l"], wmap["top_m"], wmap["top_r"]]},
+                    {"tiles": [-1, -1, -1], "upperTiles": [wmap["mid_l"], wmap["mid_m"], wmap["mid_r"]]},
+                    {"tiles": [-1, -1, -1], "upperTiles": [wmap["bot_l"], wmap["bot_m"], wmap["bot_r"]]},
+                ],
+                "learnedFrom": "db-authored",
+                "ai": {
+                    "description": desc,
+                    "placementRules": "절벽·단차 위 상위 레이어에 3×3으로 배치한다.",
+                    "tags": wtags,
+                    "role": "water",
+                    "repeatability": "fixed",
+                    "layerHome": "upper",
+                    "themes": [theme],
+                    "origin": "ai",
+                    "confidence": "high",
+                },
+            },
+            {
+                "id": f"{pfx}-waterfall-{slug}-mid",
+                "kind": "section",
+                "name": f"{wname_ko} 연장 구간 (3×1)",
+                "width": 3,
+                "height": 1,
+                "tileSize": T,
+                "rows": [
+                    {"tiles": [-1, -1, -1], "upperTiles": [wmap["mid_l"], wmap["mid_m"], wmap["mid_r"]]},
+                ],
+                "learnedFrom": "db-authored",
+                "ai": {
+                    "description": f"{wname_ko} 높은 절벽용 세로 연장 스트립(3×1).",
+                    "placementRules": "긴 절벽 폭포의 중단부에 세로로 반복 배치한다.",
+                    "tags": wtags,
+                    "role": "water",
+                    "repeatability": "repeat",
+                    "layerHome": "upper",
+                    "themes": [theme],
+                    "origin": "ai",
+                    "confidence": "high",
+                    "growthAxis": "vertical",
+                },
+            },
+        ])
+
+    # 9. Bake Cliffside Cave / Mine Entrance Portals (3x2 with bottom-center walkable entrance)
+    for spec in cfg.get("portals", []):
+        slug = spec["slug"]
+        tg_id = f"{pfx}:portal-{slug}"
+        pname_ko = spec["name"]
+        ptags = _sanitize_tags(list(spec["tags"]), world_slug)
+        kw_str = " · ".join(spec["keywords"])
+        desc = f"{pname_ko} ({spec['en']}) — 키워드: {kw_str}. 절벽면에 끼우는 3×2 동굴·광산 입구 킷."
+        imgs = portal_loaded[slug]
+        pmap: dict[str, int] = {}
+        ptids: list[int] = []
+        for piece in PORTAL_TILE_NAMES:
+            is_entrance = piece == "t_1_1"
+            is_top = piece.endswith("_0")
+            walk = is_entrance or is_top
+            pkey = f"{pfx}:portal:{slug}:{piece}"
+            mobj = {
+                "label": f"{pname_ko} 입구" if is_entrance else f"{pname_ko} ({piece})",
+                "description": desc,
+                "role": "path" if is_entrance else "edge",
+                "passage": "star" if is_top else ("passable" if is_entrance else "solid"),
+                "defaultLayer": "upper",
+                "tags": _sanitize_tags(ptags + (["입구"] if is_entrance else []), world_slug),
+                "source": "bundled-default",
+                "confidence": "high",
+                "repeatability": "fixed",
+            }
+            tid = alloc_slot(pkey, imgs[f"{piece}.png"], mobj, PASS if walk else BLOCK, "upper" if is_top else "lower")
+            pmap[piece] = tid
+            ptids.append(tid)
+        new_groups.append({
+            "id": tg_id,
+            "name": pname_ko,
+            "role": "edge",
+            "defaultLayer": "upper",
+            "layerHome": "upper",
+            "tileIds": ptids,
+            "description": desc,
+            "placementRules": "절벽면 3×2 자리에 올려 동굴·광산 진입 입구를 만든다(하단 중앙 칸 통행 가능).",
+            "source": "bundled-default",
+            "confidence": "high",
+        })
+        new_kits.append({
+            "id": f"{pfx}-portal-{slug}",
+            "kind": "section",
+            "name": f"{pname_ko} (3×2)",
+            "width": 3,
+            "height": 2,
+            "tileSize": T,
+            "rows": [
+                {"tiles": [-1, -1, -1], "upperTiles": [pmap["t_0_0"], pmap["t_1_0"], pmap["t_2_0"]]},
+                {"tiles": [-1, -1, -1], "upperTiles": [pmap["t_0_1"], pmap["t_1_1"], pmap["t_2_1"]]},
+            ],
+            "learnedFrom": "db-authored",
+            "ai": {
+                "description": desc,
+                "placementRules": "절벽면 위에 3×2로 배치하며 하단 중앙(t_1_1)에 맵 이동 이벤트를 건다.",
+                "tags": ptags,
+                "role": "prop",
+                "repeatability": "fixed",
+                "layerHome": "upper",
+                "themes": [theme],
+                "origin": "ai",
+                "confidence": "high",
+            },
+        })
+
     rows_n = math.ceil(count / cols)
     final_h = max(sheet0.height, rows_n * T)
+    if world_slug != "beodeul-city":
+        assert final_h <= 8192, f"{world_slug}: sheet height {final_h}px exceeds WebGL 8192px limit"
     added_unique = count - base_count
     print(
         f"[bake_world:{world_slug}] baseCount={base_count} -> newCount={count} (+{added_unique} tiles), "

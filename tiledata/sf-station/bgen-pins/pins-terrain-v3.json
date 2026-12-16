@@ -198,7 +198,13 @@
     "sf:at-biome:titanium-hex-floor:v:2": 6716,
     "sf:at-biome:titanium-hex-floor:v:3": 6717,
     "sf:at-biome:titanium-hex-floor:v:4": 6718,
-    "sf:at-biome:titanium-hex-floor:outer": 6719
+    "sf:at-biome:titanium-hex-floor:outer": 6719,
+    "sf:bridge:hardlight-deck-bridge:h_l": 6720,
+    "sf:bridge:hardlight-deck-bridge:h_m": 6721,
+    "sf:bridge:hardlight-deck-bridge:h_r": 6722,
+    "sf:bridge:hardlight-deck-bridge:v_t": 6723,
+    "sf:bridge:hardlight-deck-bridge:v_m": 6724,
+    "sf:bridge:hardlight-deck-bridge:v_b": 6725
   },
   "baseCount": 6523
 }

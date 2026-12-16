@@ -198,7 +198,22 @@
     "wl:at-biome:scrap-metal-floor:v:2": 10057,
     "wl:at-biome:scrap-metal-floor:v:3": 10058,
     "wl:at-biome:scrap-metal-floor:v:4": 10059,
-    "wl:at-biome:scrap-metal-floor:outer": 10060
+    "wl:at-biome:scrap-metal-floor:outer": 10060,
+    "wl:bridge:scrap-steel-bridge:h_l": 10061,
+    "wl:bridge:scrap-steel-bridge:h_m": 10062,
+    "wl:bridge:scrap-steel-bridge:h_r": 10063,
+    "wl:bridge:scrap-steel-bridge:v_t": 10064,
+    "wl:bridge:scrap-steel-bridge:v_m": 10065,
+    "wl:bridge:scrap-steel-bridge:v_b": 10066,
+    "wl:waterfall:waterfall-toxic-sludge:top_l": 10067,
+    "wl:waterfall:waterfall-toxic-sludge:top_m": 10068,
+    "wl:waterfall:waterfall-toxic-sludge:top_r": 10069,
+    "wl:waterfall:waterfall-toxic-sludge:mid_l": 10070,
+    "wl:waterfall:waterfall-toxic-sludge:mid_m": 10071,
+    "wl:waterfall:waterfall-toxic-sludge:mid_r": 10072,
+    "wl:waterfall:waterfall-toxic-sludge:bot_l": 10073,
+    "wl:waterfall:waterfall-toxic-sludge:bot_m": 10074,
+    "wl:waterfall:waterfall-toxic-sludge:bot_r": 10075
   },
   "baseCount": 9864
 }

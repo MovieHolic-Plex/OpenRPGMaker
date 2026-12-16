@@ -1,10 +1,10 @@
 // project/worldTerrainPacks.ts
-// `object-gen-v5` (`object-gen-v2 terrain`) 전 세계관 지형 확장 카탈로그 & 자연어 해석기.
-// 18개 세계관(버들항 + 17개 장르 세계관)의 48×32 3-변주 무반복 5×2 절벽 킷(26종),
-// 4방 16-마스크 울타리(21종), 8방 47-블롭 수계(17종)·도로(17종)·바이옴/실내(17종) 오토타일 총 98종을 통합 노출한다.
+// `object-gen-v5` (`object-gen-v2 terrain`) 전 세계관 + 실내·던전·숲·폭포·기믹·보스 지형 확장 카탈로그 & 자연어 해석기.
+import rpgTerrainCatalog from "../assets/rpgTerrainV3Catalog.json";
 
 export const EXPANDED_TERRAIN_WORLD_SLUGS = [
   "beodeul-city",
+  "atlas-biome-interior",
   "murim-wuxia",
   "desert-east",
   "sengoku-edo",
@@ -92,6 +92,38 @@ export interface WorldBridgeSetDef {
   readonly tileGroupId: string;
   readonly horizontalKitId: `${string}-h`;
   readonly verticalKitId: `${string}-v`;
+  readonly ko: string;
+  readonly en: string;
+  readonly aliases: readonly string[];
+}
+
+export interface WorldTrackAutotileDef {
+  readonly world: ExpandedTerrainWorldSlug;
+  readonly slug: string;
+  readonly autotileId: string;
+  readonly tileGroupId: string;
+  readonly passable: boolean;
+  readonly ko: string;
+  readonly en: string;
+  readonly aliases: readonly string[];
+}
+
+export interface WorldWaterfallSetDef {
+  readonly world: ExpandedTerrainWorldSlug;
+  readonly slug: string;
+  readonly tileGroupId: string;
+  readonly cascadeKitId: string;
+  readonly midStripKitId: string;
+  readonly ko: string;
+  readonly en: string;
+  readonly aliases: readonly string[];
+}
+
+export interface WorldPortalSetDef {
+  readonly world: ExpandedTerrainWorldSlug;
+  readonly slug: string;
+  readonly tileGroupId: string;
+  readonly portalKitId: string;
   readonly ko: string;
   readonly en: string;
   readonly aliases: readonly string[];
@@ -255,6 +287,7 @@ export const WORLD_CLIFF_SETS: readonly WorldCliffSetDef[] = [
   cliffDef("occult-zombie", "oz", "talisman-stone-wall", "오컬트 낡은 사당 석축 옹벽", "Occult Weathered Shrine Retaining Wall", ["talisman-stone-wall", "occult-cliff", "사당석축", "오컬트옹벽", "부적석축"]),
   cliffDef("hunter-gate", "hg", "mana-crystal-cliff", "게이트 던전 마석 암반 절벽", "Hunter Gate Mana Crystal Cliff", ["mana-crystal-cliff", "hunter-cliff", "마석절벽", "게이트절벽", "던전암반"]),
   cliffDef("modern-campus", "mcmp", "campus-brick-terrace", "대학 캠퍼스 적벽돌 광장 단차", "University Campus Red-Brick Terrace", ["campus-brick-terrace", "campus-cliff", "캠퍼스단차", "적벽돌옹벽", "학교계단"]),
+  ...rpgTerrainCatalog.cliffs.map((c) => cliffDef(c.world as ExpandedTerrainWorldSlug, c.pfx, c.slug, c.ko, c.en, c.aliases)),
 ];
 
 export const WORLD_FENCE_AUTOTILES: readonly WorldFenceAutotileDef[] = [
@@ -301,6 +334,7 @@ export const WORLD_WATER_AUTOTILES: readonly WorldWaterAutotileDef[] = [
   waterDef("occult-zombie", "oz", "blood-mist-stream", "오컬트 핏빛 안개 하천", "Occult Crimson-Mist Drainage Stream", ["blood-mist-stream", "occult-stream", "핏빛하천", "안개수로"]),
   waterDef("hunter-gate", "hg", "mana-rift-pool", "게이트 던전 마력 균열 수계", "Dungeon Mana Rift Spring Pool", ["mana-rift-pool", "mana-pool", "마력수조", "마력연못", "균열샘"]),
   waterDef("modern-campus", "mcmp", "campus-koi-pond", "캠퍼스 식물원 연못 수계", "Campus Botanical Reflection Pond", ["campus-koi-pond", "campus-pond", "캠퍼스연못", "식물원연못"]),
+  ...rpgTerrainCatalog.waters.map((w) => waterDef(w.world as ExpandedTerrainWorldSlug, w.pfx, w.slug, w.ko, w.en, w.aliases)),
 ];
 
 export const WORLD_ROAD_AUTOTILES: readonly WorldRoadAutotileDef[] = [
@@ -341,6 +375,7 @@ export const WORLD_BIOME_AUTOTILES: readonly WorldBiomeAutotileDef[] = [
   biomeDef("occult-zombie", "oz", "worn-linoleum-floor", "낡은 폐건물 리놀륨 바닥", "Worn Abandoned Hospital Linoleum Floor", ["worn-linoleum-floor", "리놀륨바닥", "폐병원바닥", "폐건물실내"]),
   biomeDef("hunter-gate", "hg", "crystal-cavern-floor", "수정 동굴 마석 암반 바닥", "Mana-Crystal Cavern Stone Floor", ["crystal-cavern-floor", "수정동굴바닥", "마석암반", "던전바닥"]),
   biomeDef("modern-campus", "mcmp", "lecture-wood-floor", "강의동 원목 마루 바닥", "University Lecture-Hall Wood Floor", ["lecture-wood-floor", "강의실바닥", "교실마루", "원목복도"]),
+  ...rpgTerrainCatalog.biomes.map((b) => biomeDef(b.world as ExpandedTerrainWorldSlug, b.pfx, b.slug, b.ko, b.en, b.aliases)),
 ];
 
 export const WORLD_BRIDGE_SETS: readonly WorldBridgeSetDef[] = [
@@ -350,7 +385,40 @@ export const WORLD_BRIDGE_SETS: readonly WorldBridgeSetDef[] = [
   bridgeDef("sengoku-edo", "se", "vermilion-taiko-bridge", "에도 주홍 타이코바시 목교", "Edo Vermilion Taiko-Bashi Bridge", ["vermilion-taiko-bridge", "taiko-bridge", "타이코바시", "에도다리", "해자다리"]),
   bridgeDef("cyberpunk-city", "cp", "neon-steel-bridge", "사이버 네온 강철 보도교", "Cyberpunk Neon Steel Footbridge", ["neon-steel-bridge", "cyber-bridge", "네온보도교", "사이버다리", "운하철교"]),
   bridgeDef("steampunk-city", "sp", "brass-rivet-bridge", "스팀펑크 황동 리벳 철교", "Steampunk Brass Riveted Canal Bridge", ["brass-rivet-bridge", "steampunk-bridge", "황동철교", "리벳다리", "증기운하교"]),
+  ...rpgTerrainCatalog.bridges.map((b) => bridgeDef(b.world as ExpandedTerrainWorldSlug, b.pfx, b.slug, b.ko, b.en, b.aliases)),
 ];
+
+export const WORLD_TRACK_AUTOTILES: readonly WorldTrackAutotileDef[] = rpgTerrainCatalog.tracks.map((t) => ({
+  world: t.world as ExpandedTerrainWorldSlug,
+  slug: t.slug,
+  autotileId: `${t.pfx}-at-track-${t.slug}`,
+  tileGroupId: `${t.pfx}:at-track-${t.slug}`,
+  passable: t.passable,
+  ko: t.ko,
+  en: t.en,
+  aliases: t.aliases,
+}));
+
+export const WORLD_WATERFALL_SETS: readonly WorldWaterfallSetDef[] = rpgTerrainCatalog.waterfalls.map((w) => ({
+  world: w.world as ExpandedTerrainWorldSlug,
+  slug: w.slug,
+  tileGroupId: `${w.pfx}:waterfall-${w.slug}`,
+  cascadeKitId: `${w.pfx}-waterfall-${w.slug}`,
+  midStripKitId: `${w.pfx}-waterfall-${w.slug}-mid`,
+  ko: w.ko,
+  en: w.en,
+  aliases: w.aliases,
+}));
+
+export const WORLD_PORTAL_SETS: readonly WorldPortalSetDef[] = rpgTerrainCatalog.portals.map((p) => ({
+  world: p.world as ExpandedTerrainWorldSlug,
+  slug: p.slug,
+  tileGroupId: `${p.pfx}:portal-${p.slug}`,
+  portalKitId: `${p.pfx}-portal-${p.slug}`,
+  ko: p.ko,
+  en: p.en,
+  aliases: p.aliases,
+}));
 
 function resolveWorldItem<
   T extends { readonly world: ExpandedTerrainWorldSlug; readonly slug: string; readonly aliases: readonly string[]; readonly ko: string; readonly en: string },
@@ -420,3 +488,18 @@ export const resolveWorldBridgeSet = (
   query: string | undefined,
   world?: ExpandedTerrainWorldSlug,
 ): WorldBridgeSetDef | null => resolveWorldItem(WORLD_BRIDGE_SETS, query, world);
+
+export const resolveWorldTrackAutotile = (
+  query: string | undefined,
+  world?: ExpandedTerrainWorldSlug,
+): WorldTrackAutotileDef | null => resolveWorldItem(WORLD_TRACK_AUTOTILES, query, world);
+
+export const resolveWorldWaterfallSet = (
+  query: string | undefined,
+  world?: ExpandedTerrainWorldSlug,
+): WorldWaterfallSetDef | null => resolveWorldItem(WORLD_WATERFALL_SETS, query, world);
+
+export const resolveWorldPortalSet = (
+  query: string | undefined,
+  world?: ExpandedTerrainWorldSlug,
+): WorldPortalSetDef | null => resolveWorldItem(WORLD_PORTAL_SETS, query, world);

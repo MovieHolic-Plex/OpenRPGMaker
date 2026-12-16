@@ -198,7 +198,13 @@
     "wz:at-biome:great-hall-flagstone:v:2": 10609,
     "wz:at-biome:great-hall-flagstone:v:3": 10610,
     "wz:at-biome:great-hall-flagstone:v:4": 10611,
-    "wz:at-biome:great-hall-flagstone:outer": 10612
+    "wz:at-biome:great-hall-flagstone:outer": 10612,
+    "wz:bridge:arcane-stone-bridge:h_l": 10613,
+    "wz:bridge:arcane-stone-bridge:h_m": 10614,
+    "wz:bridge:arcane-stone-bridge:h_r": 10615,
+    "wz:bridge:arcane-stone-bridge:v_t": 10616,
+    "wz:bridge:arcane-stone-bridge:v_m": 10617,
+    "wz:bridge:arcane-stone-bridge:v_b": 10618
   },
   "baseCount": 10416
 }

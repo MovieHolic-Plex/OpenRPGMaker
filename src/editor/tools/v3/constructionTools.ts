@@ -17,6 +17,7 @@ import {
   resolveWorldBiomeAutotile,
   resolveWorldFenceAutotile,
   resolveWorldRoadAutotile,
+  resolveWorldTrackAutotile,
   resolveWorldWaterAutotile,
 } from "@/project/worldTerrainPacks";
 import { worldmapAutoTile, worldmapEraseTile, worldmapMaterialGroup } from '@/project/worldmapAutoBrush';
@@ -777,7 +778,7 @@ function directExpandedTerrainGroup(
     if (kind === "water") return [resolveWorldWaterAutotile(material), resolveModernWaterAutotile(material)];
     if (kind === "biome") return [resolveWorldBiomeAutotile(material), resolveModernBiomeAutotile(material)];
     if (kind === "fence") return [resolveWorldFenceAutotile(material), resolveModernFenceAutotile(material)];
-    return [resolveModernTrackAutotile(material)];
+    return [resolveWorldTrackAutotile(material), resolveModernTrackAutotile(material)];
   };
   for (const kind of kinds) {
     for (const def of candidatesFor(kind)) {

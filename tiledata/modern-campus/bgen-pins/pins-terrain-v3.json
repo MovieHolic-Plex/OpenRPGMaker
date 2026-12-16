@@ -198,7 +198,13 @@
     "mcmp:at-biome:lecture-wood-floor:v:2": 7231,
     "mcmp:at-biome:lecture-wood-floor:v:3": 7232,
     "mcmp:at-biome:lecture-wood-floor:v:4": 7233,
-    "mcmp:at-biome:lecture-wood-floor:outer": 7234
+    "mcmp:at-biome:lecture-wood-floor:outer": 7234,
+    "mcmp:bridge:campus-brick-bridge:h_l": 7235,
+    "mcmp:bridge:campus-brick-bridge:h_m": 7236,
+    "mcmp:bridge:campus-brick-bridge:h_r": 7237,
+    "mcmp:bridge:campus-brick-bridge:v_t": 7238,
+    "mcmp:bridge:campus-brick-bridge:v_m": 7239,
+    "mcmp:bridge:campus-brick-bridge:v_b": 7240
   },
   "baseCount": 7038
 }

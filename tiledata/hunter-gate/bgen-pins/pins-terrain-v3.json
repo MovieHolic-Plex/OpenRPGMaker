@@ -198,7 +198,13 @@
     "hg:at-biome:crystal-cavern-floor:v:2": 8486,
     "hg:at-biome:crystal-cavern-floor:v:3": 8487,
     "hg:at-biome:crystal-cavern-floor:v:4": 8488,
-    "hg:at-biome:crystal-cavern-floor:outer": 8489
+    "hg:at-biome:crystal-cavern-floor:outer": 8489,
+    "hg:bridge:mana-crystal-bridge:h_l": 8490,
+    "hg:bridge:mana-crystal-bridge:h_m": 8491,
+    "hg:bridge:mana-crystal-bridge:h_r": 8492,
+    "hg:bridge:mana-crystal-bridge:v_t": 8493,
+    "hg:bridge:mana-crystal-bridge:v_m": 8494,
+    "hg:bridge:mana-crystal-bridge:v_b": 8495
   },
   "baseCount": 8293
 }

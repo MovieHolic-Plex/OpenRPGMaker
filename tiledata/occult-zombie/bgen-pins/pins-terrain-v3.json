@@ -198,7 +198,13 @@
     "oz:at-biome:worn-linoleum-floor:v:2": 7819,
     "oz:at-biome:worn-linoleum-floor:v:3": 7820,
     "oz:at-biome:worn-linoleum-floor:v:4": 7821,
-    "oz:at-biome:worn-linoleum-floor:outer": 7822
+    "oz:at-biome:worn-linoleum-floor:outer": 7822,
+    "oz:bridge:rusted-iron-bridge:h_l": 7823,
+    "oz:bridge:rusted-iron-bridge:h_m": 7824,
+    "oz:bridge:rusted-iron-bridge:h_r": 7825,
+    "oz:bridge:rusted-iron-bridge:v_t": 7826,
+    "oz:bridge:rusted-iron-bridge:v_m": 7827,
+    "oz:bridge:rusted-iron-bridge:v_b": 7828
   },
   "baseCount": 7626
 }

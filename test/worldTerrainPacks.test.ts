@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import atlasBiomeInteriorTileset from "../src/assets/atlasBiomeInteriorTileset.json";
 import beodeulCityTileset from "../src/assets/beodeulCityTileset.json";
 import cyberpunkCityTileset from "../src/assets/cyberpunkCityTileset.json";
 import desertEastTileset from "../src/assets/desertEastTileset.json";
@@ -25,19 +26,26 @@ import {
   WORLD_BRIDGE_SETS,
   WORLD_CLIFF_SETS,
   WORLD_FENCE_AUTOTILES,
+  WORLD_PORTAL_SETS,
   WORLD_ROAD_AUTOTILES,
+  WORLD_TRACK_AUTOTILES,
   WORLD_WATER_AUTOTILES,
+  WORLD_WATERFALL_SETS,
   preferredWorldCliffFacadeKitId,
   resolveWorldBiomeAutotile,
   resolveWorldBridgeSet,
   resolveWorldCliffSet,
   resolveWorldFenceAutotile,
+  resolveWorldPortalSet,
   resolveWorldRoadAutotile,
+  resolveWorldTrackAutotile,
   resolveWorldWaterAutotile,
+  resolveWorldWaterfallSet,
 } from "../src/project/worldTerrainPacks";
 
 const TILESETS: Record<ExpandedTerrainWorldSlug, TilesetDef> = {
   "beodeul-city": beodeulCityTileset as unknown as TilesetDef,
+  "atlas-biome-interior": atlasBiomeInteriorTileset as unknown as TilesetDef,
   "murim-wuxia": murimWuxiaTileset as unknown as TilesetDef,
   "desert-east": desertEastTileset as unknown as TilesetDef,
   "sengoku-edo": sengokuEdoTileset as unknown as TilesetDef,
@@ -57,9 +65,9 @@ const TILESETS: Record<ExpandedTerrainWorldSlug, TilesetDef> = {
   "modern-campus": modernCampusTileset as unknown as TilesetDef,
 };
 
-describe("object-gen-v5 all-18-world Astra v3 terrain expansion packs", () => {
-  it("bakes all 26 non-repeating 48x32 3-variant cliff sets across 18 worlds with 5x2 wide facade & walkable stairs", () => {
-    expect(WORLD_CLIFF_SETS).toHaveLength(26);
+describe("object-gen-v5 all-19-world + RPG 90-pack Astra v3 terrain expansion", () => {
+  it("bakes all 34 non-repeating 48x32 3-variant cliff/dungeon-wall sets across 19 worlds with 5x2 wide facade & walkable stairs", () => {
+    expect(WORLD_CLIFF_SETS).toHaveLength(26 + 8);
     for (const def of WORLD_CLIFF_SETS) {
       const ts = TILESETS[def.world];
       const surface = tilesetSurface(ts);
@@ -130,10 +138,10 @@ describe("object-gen-v5 all-18-world Astra v3 terrain expansion packs", () => {
     }
   });
 
-  it("bakes all 51 8-way 47-blob water/road/biome autotiles across 17 genre worlds with 4x4 interior variants", () => {
-    expect(WORLD_WATER_AUTOTILES).toHaveLength(17);
+  it("bakes all 111 8-way 47-blob water/chasm/forest/road/biome/interior/gimmick/boss autotiles with 4x4 interior variants", () => {
+    expect(WORLD_WATER_AUTOTILES).toHaveLength(17 + 14);
     expect(WORLD_ROAD_AUTOTILES).toHaveLength(17);
-    expect(WORLD_BIOME_AUTOTILES).toHaveLength(17);
+    expect(WORLD_BIOME_AUTOTILES).toHaveLength(17 + 46);
     for (const def of [...WORLD_WATER_AUTOTILES, ...WORLD_ROAD_AUTOTILES, ...WORLD_BIOME_AUTOTILES]) {
       const ts = TILESETS[def.world];
       const autotilesById = new Map((ts.autotileGroups ?? []).map((g) => [g.id, g]));
@@ -203,8 +211,8 @@ describe("object-gen-v5 all-18-world Astra v3 terrain expansion packs", () => {
     expect(resolveWorldBridgeSet("황동철교", "steampunk-city")?.slug).toBe("brass-rivet-bridge");
   });
 
-  it("bakes all 6 multi-genre walkable upper-layer water bridge kits (3x1 H & 1x3 V, priority='lower')", () => {
-    expect(WORLD_BRIDGE_SETS).toHaveLength(6);
+  it("bakes all 18 multi-genre walkable upper-layer water bridge kits (3x1 H & 1x3 V, priority='lower')", () => {
+    expect(WORLD_BRIDGE_SETS).toHaveLength(6 + 12);
     for (const def of WORLD_BRIDGE_SETS) {
       const ts = TILESETS[def.world];
       const groupsById = new Map((ts.tileGroups ?? []).map((g) => [g.id, g]));
@@ -228,5 +236,50 @@ describe("object-gen-v5 all-18-world Astra v3 terrain expansion packs", () => {
         expect(ts.tileMeta?.[tid]?.defaultLayer).toBe("upper");
       }
     }
+  });
+
+  it("bakes all 5 walkable 16-mask tracks, 4 3x3 waterfalls, and 1 3x2 cliff cave portal", () => {
+    expect(WORLD_TRACK_AUTOTILES).toHaveLength(5);
+    for (const def of WORLD_TRACK_AUTOTILES) {
+      const ts = TILESETS[def.world];
+      const at = (ts.autotileGroups ?? []).find((g) => g.id === def.autotileId);
+      expect(at, `${def.world}: missing ${def.autotileId}`).toBeDefined();
+      expect(at!.neighborhood).toBe(4);
+      expect(at!.layer).toBe("upper");
+      expect(Object.keys(at!.variantMap)).toHaveLength(16);
+      for (const tid of at!.memberTileIds) {
+        expect(ts.passability[tid]).toEqual({ up: true, down: true, left: true, right: true });
+        expect(ts.priority[tid]).toBe("lower");
+      }
+    }
+
+    expect(WORLD_WATERFALL_SETS).toHaveLength(4);
+    for (const def of WORLD_WATERFALL_SETS) {
+      const ts = TILESETS[def.world];
+      const kitsById = new Map((ts.structureKits ?? []).map((k) => [k.id, k]));
+      expect(kitsById.get(def.cascadeKitId)?.width).toBe(3);
+      expect(kitsById.get(def.cascadeKitId)?.height).toBe(3);
+      expect(kitsById.get(def.midStripKitId)?.width).toBe(3);
+      expect(kitsById.get(def.midStripKitId)?.height).toBe(1);
+    }
+
+    expect(WORLD_PORTAL_SETS).toHaveLength(1);
+    for (const def of WORLD_PORTAL_SETS) {
+      const ts = TILESETS[def.world];
+      const kit = (ts.structureKits ?? []).find((k) => k.id === def.portalKitId);
+      expect(kit?.width).toBe(3);
+      expect(kit?.height).toBe(2);
+      const entTid = kit!.rows[1]!.upperTiles![1]!;
+      expect(ts.passability[entTid]).toEqual({ up: true, down: true, left: true, right: true });
+      expect(ts.tileMeta?.[entTid]?.tags).toContain("입구");
+    }
+
+    expect(resolveWorldTrackAutotile("광차레일")?.slug).toBe("track-minecart-rail");
+    expect(resolveWorldWaterfallSet("계곡폭포")?.slug).toBe("waterfall-clear-valley");
+    expect(resolveWorldPortalSet("동굴입구")?.slug).toBe("cliff-cave-portals");
+    expect(resolveWorldWaterAutotile("활엽수림")?.slug).toBe("forest-oak-thicket");
+    expect(resolveWorldWaterAutotile("심연구멍")?.slug).toBe("dungeon-abyss-chasm");
+    expect(resolveWorldBiomeAutotile("다다미")?.slug).toBe("int-tatami-mat");
+    expect(resolveWorldBiomeAutotile("마왕성바닥")?.slug).toBe("boss-obsidian-rift");
   });
 });
