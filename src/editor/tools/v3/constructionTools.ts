@@ -752,34 +752,44 @@ function directExpandedTerrainGroup(
   if (typeof material !== "string" || !material.trim()) return undefined;
   const groups = tileset.tileGroups ?? [];
   if (groups.length === 0) return undefined;
+  const rawLower = material.trim().toLowerCase();
+  const norm = rawLower.replace(/[\s_]+/g, "-");
   const findPresent = (groupId: string | undefined): TileGroupMetadata | undefined => {
     if (!groupId) return undefined;
     const hit = groups.find((g) => g.id === groupId);
     return hit && autotileGroupForVocab(tileset, hit) ? hit : undefined;
   };
+  const isExactDef = (def: { slug?: string; ko?: string; en?: string; aliases?: readonly string[] } | null | undefined, hit: TileGroupMetadata | undefined): boolean => {
+    if (!hit) return false;
+    if (hit.name.trim().toLowerCase() === rawLower) return true;
+    if (!def) return false;
+    return (
+      def.slug?.toLowerCase() === norm
+      || def.ko?.toLowerCase() === rawLower
+      || def.en?.toLowerCase() === rawLower
+      || (def.aliases ?? []).some((a) => a.toLowerCase() === rawLower || a.toLowerCase().replace(/[\s_]+/g, "-") === norm)
+    );
+  };
+  // Pass 1: exact normalized match across all eligible kinds (prevents e.g. "오아시스 모자이크 안뜰" matching "오아시스" water)
+  let firstFuzzy: TileGroupMetadata | undefined;
+  const candidatesFor = (kind: "road" | "water" | "biome" | "fence" | "track") => {
+    if (kind === "road") return [resolveModernRoadCondition(material), resolveWorldRoadAutotile(material)];
+    if (kind === "water") return [resolveWorldWaterAutotile(material), resolveModernWaterAutotile(material)];
+    if (kind === "biome") return [resolveWorldBiomeAutotile(material), resolveModernBiomeAutotile(material)];
+    if (kind === "fence") return [resolveWorldFenceAutotile(material), resolveModernFenceAutotile(material)];
+    return [resolveModernTrackAutotile(material)];
+  };
   for (const kind of kinds) {
-    if (kind === "road") {
-      const hit = findPresent(resolveModernRoadCondition(material)?.tileGroupId)
-        ?? findPresent(resolveWorldRoadAutotile(material)?.tileGroupId);
-      if (hit) return hit;
-    } else if (kind === "water") {
-      const hit = findPresent(resolveWorldWaterAutotile(material)?.tileGroupId)
-        ?? findPresent(resolveModernWaterAutotile(material)?.tileGroupId);
-      if (hit) return hit;
-    } else if (kind === "biome") {
-      const hit = findPresent(resolveWorldBiomeAutotile(material)?.tileGroupId)
-        ?? findPresent(resolveModernBiomeAutotile(material)?.tileGroupId);
-      if (hit) return hit;
-    } else if (kind === "fence") {
-      const hit = findPresent(resolveWorldFenceAutotile(material)?.tileGroupId)
-        ?? findPresent(resolveModernFenceAutotile(material)?.tileGroupId);
-      if (hit) return hit;
-    } else if (kind === "track") {
-      const hit = findPresent(resolveModernTrackAutotile(material)?.tileGroupId);
-      if (hit) return hit;
+    for (const def of candidatesFor(kind)) {
+      const hit = findPresent(def?.tileGroupId);
+      if (!hit) continue;
+      if (isExactDef(def, hit)) return hit;
+      if (!firstFuzzy) firstFuzzy = hit;
     }
   }
-  return undefined;
+  // If any baked group on the tileset itself matches the query exactly by name, defer to normal exact-group resolution
+  if (groups.some((g) => g.name.trim().toLowerCase() === rawLower)) return undefined;
+  return firstFuzzy;
 }
 
 const layPath: ToolDefinition = {
@@ -860,7 +870,7 @@ const layPath: ToolDefinition = {
       failWithExample("경로가 전부 맵 밖(또는 선택 영역 밖)입니다 — points 좌표를 안으로 고치세요", PATH_EXAMPLE);
     }
     const reshaped = worldmapAuto ? shapeAllAutotileGroupsAround(map, autotileGroupsForTileset(tileset), painted, inLockRegion)
-      : resolveAutotile(autotile, painted, map, (x, y) => inLockRegion(x, y) && mask(x, y) !== "structure");
+      : resolveAutotile(autotile, painted, upperPath ? autotileLayerView(map, 3) : map, (x, y) => inLockRegion(x, y) && mask(x, y) !== "structure");
     const warnings = roadRepairWarnings(repair);
     return withSoftConfirm({
       summary: `${map.name}에 '${group.name}' 길 ${painted.length}칸 — 자연도 ${naturalnessLabel(naturalness)}, 오토타일 재계산 ${reshaped}칸(inner corner 포함).`

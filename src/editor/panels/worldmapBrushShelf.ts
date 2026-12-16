@@ -27,7 +27,7 @@ export function makeWorldmapBrushShelf(t: TilesetDef, layer: 'lower' | 'upper', 
     for(const [id,name] of [['terrain','지형'],['icons','거점 · 소품']]) tabs.append(el('button',{class:'btn'+(category===id?' active':''),text:name,attrs:{type:'button','aria-pressed':String(category===id),style:'flex:1'},dataset:{testid:'worldmap-category-'+id},on:{click:()=>{category=id;rerender();}}}));
     root.append(tabs);
     if(category==='icons') {
-        root.append(el('p',{text:'v2 거점(24종) · 교량(6종) · 해양 소품(6종) 및 판타지 아이콘을 골라 지도에 놓으세요.',attrs:{style:'font-size:11px;line-height:1.5'}}));
+        root.append(el('p',{text:'v2 거점(24종) · 교량(6종) · 해양·대륙 소품(6종)을 골라 지도에 놓으세요.',attrs:{style:'font-size:11px;line-height:1.5'}}));
         const shelf=makeStructureKitShelf({tileset:t,title:'거점 · 교량 · 소품',activeKitId:editorState.get().activePaletteStamp?.kitId??null,rerender,showNames:true});
         if(shelf) root.append(shelf);
         return root;

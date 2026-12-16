@@ -1,7 +1,7 @@
 import { bundledJson } from '@/project/defaults/bundledJson';
 const worldmapBrushes = () => bundledJson('worldmapAuthoringSheet').brushes;
 import type { GameMap, TileGroupMetadata, TilesetDef } from './types';
-import { resolveWorldmapTerrainV2 } from './worldmapTerrainV2';
+import { resolveWorldmapTerrainV2Exact } from './worldmapTerrainV2';
 
 type Material = { kind: string; background: string };
 type Point = { x: number; y: number };
@@ -46,7 +46,7 @@ export function worldmapMaterialGroup(t: TilesetDef, query: unknown): TileGroupM
   const raw = query.trim();
   const kind = ALIASES[raw] ?? brushes.find(b => b.name === raw)?.kind;
   if (!kind) {
-    const v2 = resolveWorldmapTerrainV2(raw);
+    const v2 = resolveWorldmapTerrainV2Exact(raw);
     return v2 ? t.tileGroups?.find(g => g.id === v2.brushId) : undefined;
   }
   const brush = brushes.find(b => b.kind === kind && b.background === (LAND.has(kind) ? 'sea' : 'any'))

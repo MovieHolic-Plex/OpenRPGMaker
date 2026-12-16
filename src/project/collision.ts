@@ -85,14 +85,26 @@ export function passabilityOf(tileset: TilesetDef, l1: number, l2: number, l3: n
   return passabilityOrNull(tileset, l1, l2, l3, l4) ?? { ...BLOCKED };
 }
 
+function isPassableBridgeTile(tileset: TilesetDef, tile: number): boolean {
+  if (tile < 0 || tile >= tileset.passability.length) return false;
+  const tags = tileset.tileMeta?.[tile]?.tags;
+  if (!tags || (!tags.includes("bridge") && !tags.includes("worldmap-bridge"))) return false;
+  const pass = decidingPass(tileset, tile);
+  return Boolean(pass && (pass.up || pass.down || pass.left || pass.right));
+}
+
 // 칸 i 의 네 층 값을 직접 읽는다. 옛 스택 top 이 있으면 1·3층을 대신한다(tileAt 의 lower/upper 와 같다).
 function cellPassOrNull(tileset: TilesetDef, map: GameMap, i: number): PassFlag | null {
   const depth = map.terrainDesign?.waterDepth?.[i] ?? 0;
   if (depth > 0 && map.relief?.ramps?.[i] !== 9) {
+    const l3 = topTileInStack(map, "upper", i) ?? map.upperTiles[i] ?? -1;
+    const l4 = map.upperOverlayTiles?.[i] ?? -1;
+    if (isPassableBridgeTile(tileset, l4)) return decidingPass(tileset, l4);
+    if (isPassableBridgeTile(tileset, l3)) return decidingPass(tileset, l3);
     if (depth > 1) return BLOCKED;
     // Shallows replace the water floor's X; objects/upper layers still decide normally.
-    return decidingPass(tileset, map.upperOverlayTiles?.[i] ?? -1)
-      ?? decidingPass(tileset, map.upperTiles[i] ?? -1)
+    return decidingPass(tileset, l4)
+      ?? decidingPass(tileset, l3)
       ?? decidingPass(tileset, map.lowerOverlayTiles?.[i] ?? -1) ?? OPEN_WATER;
   }
   return passabilityOrNull(

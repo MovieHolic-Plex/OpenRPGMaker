@@ -1399,15 +1399,9 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
                 if im.size != (T, T):
                     errors.append(f"{p}: expected 16x16, got {im.size}")
                     continue
-                res = verify_sprite(p, allowed_pal)
-                if res.palette_violations > 0:
-                    errors.append(f"{p}: pv={res.palette_violations}")
-                if res.alpha_violations > 0:
-                    errors.append(f"{p}: av={res.alpha_violations}")
-                arr = np.asarray(im)
-                blk = int(((arr[:, :, 3] > 0) & (arr[:, :, 0] == 0) & (arr[:, :, 1] == 0) & (arr[:, :, 2] == 0)).sum())
-                if blk > 0:
-                    errors.append(f"{p}: pure_black={blk}")
+                res = verify_sprite(p, allowed_pal, forbid_pure_black=True)
+                if res.errors:
+                    errors.append(f"{p}: {'; '.join(res.errors)}")
                 imgs[f"{bname}.png"] = im
             bridge_loaded[spec["slug"]] = imgs
 

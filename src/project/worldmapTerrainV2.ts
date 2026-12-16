@@ -220,7 +220,7 @@ export function worldmapV2BrushesForTheme(themeId: string | undefined): readonly
   return WORLDMAP_TERRAIN_V2_BRUSHES.filter((b) => fams.includes(b.family));
 }
 
-export function resolveWorldmapTerrainV2(query: string | undefined): WorldmapTerrainV2Def | null {
+export function resolveWorldmapTerrainV2Exact(query: string | undefined): WorldmapTerrainV2Def | null {
   if (!query) return null;
   const raw = query.trim().toLowerCase();
   const norm = raw.replace(/[\s_]+/g, "-");
@@ -236,6 +236,15 @@ export function resolveWorldmapTerrainV2(query: string | undefined): WorldmapTer
       return item;
     }
   }
+  return null;
+}
+
+export function resolveWorldmapTerrainV2(query: string | undefined): WorldmapTerrainV2Def | null {
+  const exact = resolveWorldmapTerrainV2Exact(query);
+  if (exact) return exact;
+  if (!query) return null;
+  const raw = query.trim().toLowerCase();
+  if (!raw) return null;
   let best: { item: WorldmapTerrainV2Def; score: number } | null = null;
   for (const item of WORLDMAP_TERRAIN_V2_BRUSHES) {
     for (const cand of [item.slug, item.ko.toLowerCase(), item.en.toLowerCase(), ...item.aliases.map((a) => a.toLowerCase())]) {

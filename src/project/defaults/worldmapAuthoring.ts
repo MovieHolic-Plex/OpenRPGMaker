@@ -1,6 +1,5 @@
 import { bundledJson } from './bundledJson';
 import type { AutotileGroup, TilesetDef } from '../types';
-import { WORLDMAP_SELECTED_TEXTURE, WORLDMAP_SELECTED_ICONS } from './worldmapSelected';
 export const WORLDMAP_AUTHORING_ID = 'worldmap_authoring';
 export const WORLDMAP_AUTHORING_TEXTURE = 'tex_worldmap_authoring';
 const getSheet = () => bundledJson('worldmapAuthoringSheet');
@@ -163,22 +162,28 @@ export function attachWorldmapAuthoringBrushes(t: TilesetDef): boolean {
 
     const ext = sheet as unknown as { landmarks?: readonly SheetLandmark[]; bridges?: readonly SheetBridge[]; props?: readonly SheetProp[] };
     t.structureKits ??= [];
+    const canInitMeta = (target: number) => {
+        const cur = t.tileMeta?.[target];
+        return !cur || (cur.source === 'bundled-default' && !cur.locked);
+    };
 
     // Attach all v2 overworld landmarks (2x2 & 3x3)
     for (const lm of ext.landmarks ?? []) {
         const rows = lm.rows.map((row, dy) => row.map((srcTile, dx) => {
             const target = remap(srcTile), bottom = dy === lm.height - 1, entrance = bottom && dx === Math.floor(lm.width / 2), walk = !bottom || entrance;
-            t.passability[target] = { up: walk, down: walk, left: walk, right: walk };
-            t.priority[target] = 'upper';
-            t.terrain[target] = 0;
-            t.tileMeta![target] = {
-                label: entrance ? `${lm.name} 입구` : lm.name,
-                description: `${lm.name} (${lm.en})`,
-                defaultLayer: 'upper',
-                passage: !bottom ? 'star' : entrance ? 'passable' : 'solid',
-                tags: entrance ? ['worldmap-icon', 'worldmap-v2', lm.family, '입구'] : ['worldmap-icon', 'worldmap-v2', lm.family],
-                source: 'bundled-default',
-            };
+            if (canInitMeta(target)) {
+                t.passability[target] = { up: walk, down: walk, left: walk, right: walk };
+                t.priority[target] = 'upper';
+                t.terrain[target] = 0;
+                t.tileMeta![target] = {
+                    label: entrance ? `${lm.name} 입구` : lm.name,
+                    description: `${lm.name} (${lm.en})`,
+                    defaultLayer: 'upper',
+                    passage: !bottom ? 'star' : entrance ? 'passable' : 'solid',
+                    tags: entrance ? ['worldmap-icon', 'worldmap-v2', lm.family, '입구'] : ['worldmap-icon', 'worldmap-v2', lm.family],
+                    source: 'bundled-default',
+                };
+            }
             return target;
         }));
         const kitId = 'wmi-v2-' + lm.id;
@@ -208,17 +213,19 @@ export function attachWorldmapAuthoringBrushes(t: TilesetDef): boolean {
     // Attach all 6 walkable overworld bridge kits (upperTiles + priority='lower' + PASS overrides water/river underneath!)
     for (const br of ext.bridges ?? []) {
         const target = remap(br.tile);
-        t.passability[target] = { up: true, down: true, left: true, right: true };
-        t.priority[target] = 'lower';
-        t.terrain[target] = 0;
-        t.tileMeta![target] = {
-            label: br.name,
-            description: `${br.name} (${br.en}) — 강·해협 위를 통행 가능하게 잇는 오버월드 교량.`,
-            defaultLayer: 'upper',
-            passage: 'passable',
-            tags: ['worldmap-bridge', 'worldmap-v2', br.axis],
-            source: 'bundled-default',
-        };
+        if (canInitMeta(target)) {
+            t.passability[target] = { up: true, down: true, left: true, right: true };
+            t.priority[target] = 'lower';
+            t.terrain[target] = 0;
+            t.tileMeta![target] = {
+                label: br.name,
+                description: `${br.name} (${br.en}) — 강·해협 위를 통행 가능하게 잇는 오버월드 교량.`,
+                defaultLayer: 'upper',
+                passage: 'passable',
+                tags: ['worldmap-bridge', 'worldmap-v2', br.axis],
+                source: 'bundled-default',
+            };
+        }
         const kitId = 'wmi-v2-' + br.id;
         if (!t.structureKits.some(k => k.id === kitId)) {
             t.structureKits.push({
@@ -246,17 +253,19 @@ export function attachWorldmapAuthoringBrushes(t: TilesetDef): boolean {
     // Attach all 6 maritime & overworld decorative props (1x1 upper kits)
     for (const pr of ext.props ?? []) {
         const target = remap(pr.tile);
-        t.passability[target] = { up: pr.walkable, down: pr.walkable, left: pr.walkable, right: pr.walkable };
-        t.priority[target] = pr.walkable ? 'lower' : 'upper';
-        t.terrain[target] = 0;
-        t.tileMeta![target] = {
-            label: pr.name,
-            description: `${pr.name} (${pr.en})`,
-            defaultLayer: 'upper',
-            passage: pr.walkable ? 'passable' : 'solid',
-            tags: ['worldmap-prop', 'worldmap-v2', pr.family],
-            source: 'bundled-default',
-        };
+        if (canInitMeta(target)) {
+            t.passability[target] = { up: pr.walkable, down: pr.walkable, left: pr.walkable, right: pr.walkable };
+            t.priority[target] = pr.walkable ? 'lower' : 'upper';
+            t.terrain[target] = 0;
+            t.tileMeta![target] = {
+                label: pr.name,
+                description: `${pr.name} (${pr.en})`,
+                defaultLayer: 'upper',
+                passage: pr.walkable ? 'passable' : 'solid',
+                tags: ['worldmap-prop', 'worldmap-v2', pr.family],
+                source: 'bundled-default',
+            };
+        }
         const kitId = 'wmi-v2-' + pr.id;
         if (!t.structureKits.some(k => k.id === kitId)) {
             t.structureKits.push({
@@ -290,20 +299,6 @@ export function createWorldmapAuthoringTileset(): TilesetDef {
         image: { type: 'bundled', id: WORLDMAP_AUTHORING_TEXTURE }, tileSize: 16, tilesPerRow: sheet.tilesPerRow, count: sheet.count,
         priority: [], passability: [], terrain: [], referenceSourceTilesetId: 'worldmap_selected' };
     attachWorldmapAuthoringBrushes(t);
-    for (const icon of WORLDMAP_SELECTED_ICONS.filter(i => i.theme === 'fantasy')) {
-        const rows = icon.rows.map((row, dy) => row.map((sourceTile, dx) => {
-            const target = t.count++, bottom = dy === icon.height - 1, entrance = bottom && dx === Math.floor(icon.width / 2), walk = !bottom || entrance;
-            (t.tileGrafts ??= []).push({ targetTile: target, sourceChipset: WORLDMAP_SELECTED_TEXTURE, sourceTile });
-            t.passability[target] = { up: walk, down: walk, left: walk, right: walk };
-            t.priority[target] = 'upper';
-            t.terrain[target] = 0;
-            t.tileMeta![target] = { label: entrance ? `${icon.name} 입구` : icon.name, description: icon.name, defaultLayer: 'upper', passage: !bottom ? 'star' : entrance ? 'passable' : 'solid', tags: entrance ? ['worldmap-icon', '입구'] : ['worldmap-icon'], source: 'bundled-default' };
-            return target;
-        }));
-        (t.structureKits ??= []).push({ id: 'wmi-' + icon.id, name: icon.name, kind: 'section', tileSize: 16, width: icon.width, height: icon.height,
-            rows: rows.map(row => ({ tiles: row.map(() => -1), upperTiles: row })), learnedFrom: 'db-authored',
-            ai: { role: 'prop', repeatability: 'fixed', layerHome: 'upper', description: icon.name, placementRules: '열린 육지 위에 전체 키트로 놓는다. 이동 이벤트는 별도.' } });
-    }
     return t;
 }
 

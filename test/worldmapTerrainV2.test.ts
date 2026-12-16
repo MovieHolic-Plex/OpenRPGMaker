@@ -81,6 +81,7 @@ describe("worldmap-terrain-v2 full overhaul (29 brushes, 6 bridges, 24 landmarks
     expect(worldmapMaterialGroup(ts, "청류강")?.id).toBe("worldmap-brush-wm_v2_azure_river-any");
     expect(worldmapMaterialGroup(ts, "증기철도")?.id).toBe("worldmap-brush-wm_v2_steam_railway-any");
     expect(worldmapMaterialGroup(ts, "왕도")?.id).toBe("worldmap-brush-wm_v2_royal_cobble_road-any");
+    expect(worldmapMaterialGroup(ts, "고속도로 없는 초원")).toBeUndefined();
     const deepOceanTid = ts.autotileGroups!.find((g) => g.id === "worldmap-brush-wm_v2_deep_ocean-any")!.variantMap["255"]!;
     expect(ts.tileMeta?.[deepOceanTid]?.tags).toContain("water");
     expect(ts.autotileGroups!.find((g) => g.id === "worldmap-brush-wm_v2_highway_network-any")?.layer).toBe("upper");
@@ -94,6 +95,8 @@ describe("worldmap-terrain-v2 full overhaul (29 brushes, 6 bridges, 24 landmarks
 
     const ts = createWorldmapAuthoringTileset();
     const kitsById = new Map((ts.structureKits ?? []).map((k) => [k.id, k]));
+    expect((ts.structureKits ?? []).every((k) => k.id.startsWith("wmi-v2-"))).toBe(true);
+    expect(ts.structureKits).toHaveLength(24 + 6 + 6);
 
     for (const lm of WORLDMAP_V2_LANDMARKS) {
       const kit = kitsById.get(lm.kitId);
