@@ -356,11 +356,19 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     // zoneFeedback 과 동일하게 update 에서 host 를 다시 해석해 붙인다.
     this.syncHandSlotChip();
     this.playerSprite = resolvePlayerSpriteResource(project, this.session);
-    // ESC 메뉴·상점을 처음 열 때도 워커 스프라이트가 0ms 즉시 표시되도록 파티 걷기 칩 색상 키를 백그라운드로 미리 워밍한다.
+    // ESC 메뉴·상점을 처음 열 때도 워커 스프라이트와 얼굴 초상화가 0ms 즉시 표시되도록 파티 이미지를 미리 워밍한다.
     for (const actorId of this.session.partyActorIds) {
       const sp = resolvePlayerSpriteResource(project, { ...this.session, vehicle: undefined, partyActorIds: [actorId] });
       const spriteUrl = resolveAssetResourceUrl(sp.resourceId, { project });
       if (spriteUrl) warmTransparentColorKeyBackground(spriteUrl);
+      const actor = project.database.actors.find((entry) => entry.id === actorId);
+      const faceUrl = actor?.faceResourceId ? resolveAssetResourceUrl(actor.faceResourceId, { project }) : undefined;
+      if (faceUrl && typeof Image !== "undefined") {
+        const pre = new Image();
+        pre.decoding = "async";
+        pre.src = faceUrl;
+        void pre.decode?.().catch(() => undefined);
+      }
     }
     this.loadMap(this.session.currentMapId, { preserveErasedEvents: true, applyDefaultLighting: false, applyMapBgm: false });
     this.recoverFailedPreloadChipsets(project);
@@ -908,11 +916,19 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     this.input_.dropPendingEdgesOnNextUpdate();
     const project = store.getCurrent();
     this.playerSprite = resolvePlayerSpriteResource(project, this.session);
-    // ESC 메뉴·상점을 처음 열 때도 워커 스프라이트가 0ms 즉시 표시되도록 파티 걷기 칩 색상 키를 백그라운드로 미리 워밍한다.
+    // ESC 메뉴·상점을 처음 열 때도 워커 스프라이트와 얼굴 초상화가 0ms 즉시 표시되도록 파티 이미지를 미리 워밍한다.
     for (const actorId of this.session.partyActorIds) {
       const sp = resolvePlayerSpriteResource(project, { ...this.session, vehicle: undefined, partyActorIds: [actorId] });
       const spriteUrl = resolveAssetResourceUrl(sp.resourceId, { project });
       if (spriteUrl) warmTransparentColorKeyBackground(spriteUrl);
+      const actor = project.database.actors.find((entry) => entry.id === actorId);
+      const faceUrl = actor?.faceResourceId ? resolveAssetResourceUrl(actor.faceResourceId, { project }) : undefined;
+      if (faceUrl && typeof Image !== "undefined") {
+        const pre = new Image();
+        pre.decoding = "async";
+        pre.src = faceUrl;
+        void pre.decode?.().catch(() => undefined);
+      }
     }
     this.loadMap(this.session.currentMapId, { preserveErasedEvents: true, applyDefaultLighting: false, applyMapBgm: false });
     this.recoverFailedPreloadChipsets(project);

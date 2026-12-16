@@ -30,6 +30,14 @@ export function bindQuickGameToolLookup(fn: (name: string) => ToolDefinition | u
   toolLookup = fn;
 }
 
+interface CompanionSpec {
+  readonly name: string;
+  readonly title: string;
+  readonly sheet: "actor1" | "actor2" | "actor3" | "actor4";
+  readonly index: number;
+  readonly joinLine: string;
+}
+
 interface WorldBlueprint {
   readonly id: string;
   readonly map1Scene: string;
@@ -42,8 +50,12 @@ interface WorldBlueprint {
   readonly opening: readonly [string, string];
   readonly heroName: string;
   readonly heroTitle: string;
+  readonly heroSheet?: "actor1" | "actor2" | "actor3" | "actor4";
   readonly heroIndex: number;
+  readonly heroBattleOverride?: string;
+  readonly companion?: CompanionSpec;
   readonly mentorName: string;
+  readonly mentorSheet?: "people1" | "people2" | "people3" | "people4" | "people5";
   readonly mentorIndex: number;
   readonly mentorAsk: string;
   readonly mentorAccept: string;
@@ -55,10 +67,14 @@ interface WorldBlueprint {
   readonly bossFieldSheet: string;
   readonly bossFieldIndex: number;
   readonly bossBattleMonsterId: string;
+  readonly minionName?: string;
+  readonly minionMonsterId?: string;
   readonly troopName: string;
   readonly battleBg: string;
   readonly endingName: string;
   readonly endingText: string;
+  readonly altEndingName?: string;
+  readonly altEndingText?: string;
 }
 
 const BLUEPRINTS: Readonly<Record<Exclude<QuickGameGenre, "voyage">, readonly WorldBlueprint[]>> = {
@@ -71,12 +87,14 @@ const BLUEPRINTS: Readonly<Record<Exclude<QuickGameGenre, "voyage">, readonly Wo
       defaultTitle: "서리빛 마을과 얼음 동굴",
       subtitle: "북방 설원의 얼어붙은 봉인을 깨워라",
       opening: ["만년설이 덮인 북방 서리빛 마을에 밤마다 냉기가 스며들고 있다.", "얼음 동굴 깊은 곳의 수호자를 쓰러뜨려 마을의 난로를 되살려라."],
-      heroName: "아린", heroTitle: "설원 순찰대원", heroIndex: 0,
-      mentorName: "촌장 하르만", mentorIndex: 6, mentorAsk: "북쪽 얼음 동굴에서 서리 기사가 깨어났네. 마을이 얼어붙기 전에 막아 주겠나?",
-      mentorAccept: "고맙네! 보급금 120G를 챙겨 두고 얼음 동굴로 향해 주게.",
+      heroName: "아린", heroTitle: "설원 순찰대원", heroSheet: "actor1", heroIndex: 0,
+      mentorName: "촌장 하르만", mentorSheet: "people1", mentorIndex: 6, mentorAsk: "북쪽 얼음 동굴에서 서리 기사가 깨어났네. 마을이 얼어붙기 전에 막아 주겠나?",
+      mentorAccept: "고맙네! 대장간에서 철 검을 벼려 두었으니 얼음 동굴로 향해 주게.",
       mentorWait: "서리빛 보급소에서 방한 물약을 챙겨 두면 큰 도움이 될 걸세.",
       shopName: "서리빛 보급소", bossName: "서리 수호 기사", bossTaunt: "만년설의 봉인을 깨려는 자여, 얼어붙은 검을 받아라!", bossSkillId: "skill_ice",
-      bossFieldSheet: "tex_easyrpg_charset_monster2", bossFieldIndex: 3, bossBattleMonsterId: "generated-enemy-frost-knight", troopName: "얼음 동굴의 서리 수호자",
+      bossFieldSheet: "tex_easyrpg_charset_monster2", bossFieldIndex: 3, bossBattleMonsterId: "generated-enemy-frost-knight",
+      minionName: "서리 망령", minionMonsterId: "generated-enemy-frost-wraith",
+      troopName: "얼음 동굴의 서리 수호대",
       battleBg: "battle-scenery-ice-cave",
       endingName: "되살아난 서리빛 마을", endingText: "얼음 동굴의 냉기가 가시고 서리빛 마을에 따뜻한 봄빛이 돌아왔다.",
     },
@@ -88,12 +106,14 @@ const BLUEPRINTS: Readonly<Record<Exclude<QuickGameGenre, "voyage">, readonly Wo
       defaultTitle: "황금 오아시스와 모래의 왕",
       subtitle: "열사의 모래바람 너머 잠든 봉인을 열어라",
       opening: ["끝없는 사막 한가운데, 오아시스의 샘이 갑자기 마르기 시작했다.", "고대 피라미드 깊은 곳에 잠든 모래 수호자를 잠재워야 한다."],
-      heroName: "카림", heroTitle: "사막 길잡이", heroIndex: 2,
-      mentorName: "대상인 자파르", mentorIndex: 4, mentorAsk: "피라미드에서 불어오는 저주 탓에 오아시스가 메마르고 있네. 도와주겠나?",
-      mentorAccept: "역시 믿음직하군! 길값 120G를 쥐어 줄 테니 모래 피라미드로 떠나게.",
+      heroName: "카림", heroTitle: "사막 길잡이", heroSheet: "actor2", heroIndex: 2,
+      mentorName: "대상인 자파르", mentorSheet: "people1", mentorIndex: 4, mentorAsk: "피라미드에서 불어오는 저주 탓에 오아시스가 메마르고 있네. 도와주겠나?",
+      mentorAccept: "역시 믿음직하군! 사막 대장장이의 벼린 검을 맡길 테니 모래 피라미드로 떠나게.",
       mentorWait: "오아시스 교역소에서 물약을 먼저 챙겨 두는 편이 안전하네.",
       shopName: "오아시스 교역소", bossName: "아누비스 수호병", bossTaunt: "모래의 성역에 발을 들인 필멸자여, 심판을 견뎌 보아라!", bossSkillId: "skill_earth",
-      bossFieldSheet: "tex_easyrpg_charset_monster2", bossFieldIndex: 4, bossBattleMonsterId: "generated-enemy-anubis-guard", troopName: "피라미드의 모래 수호자",
+      bossFieldSheet: "tex_easyrpg_charset_monster2", bossFieldIndex: 3, bossBattleMonsterId: "generated-enemy-anubis-guard",
+      minionName: "사막 약탈자", minionMonsterId: "generated-enemy-dune-raider",
+      troopName: "피라미드의 모래 수호대",
       battleBg: "battle-scenery-desert",
       endingName: "오아시스의 축복", endingText: "피라미드의 저주가 풀리고 황금 오아시스에 맑은 샘물이 다시 솟아올랐다.",
     },
@@ -105,12 +125,14 @@ const BLUEPRINTS: Readonly<Record<Exclude<QuickGameGenre, "voyage">, readonly Wo
       defaultTitle: "안개 고찰의 요괴 봉인",
       subtitle: "붉은 단풍 너머 울려 퍼지는 범종 소리",
       opening: ["단풍이 물든 산촌 위로 매 밤 불길한 안개가 내려앉고 있다.", "산 위 고찰에 깃든 요괴 무사를 진정시키고 마을의 평화를 되찾아라."],
-      heroName: "렌", heroTitle: "떠돌이 검객", heroIndex: 0,
-      mentorName: "촌장 겐조", mentorIndex: 6, mentorAsk: "안개 고찰에서 요기가 흘러나오고 있소. 검을 들어 마을을 지켜 주시오!",
-      mentorAccept: "은혜를 잊지 않겠소! 노잣돈 120G를 받아 두고 안개 고찰로 올라가 주시오.",
+      heroName: "렌", heroTitle: "떠돌이 검객", heroSheet: "actor3", heroIndex: 0, heroBattleOverride: "charset-battler-actor3-0-samurai",
+      mentorName: "촌장 겐조", mentorSheet: "people1", mentorIndex: 6, mentorAsk: "안개 고찰에서 요기가 흘러나오고 있소. 검을 들어 마을을 지켜 주시오!",
+      mentorAccept: "은혜를 잊지 않겠소! 대장간에서 벼린 명검을 받아 두고 고찰로 올라가 주시오.",
       mentorWait: "산촌 만물상에서 상비약을 챙겨 두면 요기를 버티는 데 보탬이 될 것이오.",
       shopName: "산촌 만물상", bossName: "안개 요괴 무사", bossTaunt: "범종 소리를 끊은 것은 내 검이다! 산 자는 물러가라!", bossSkillId: "skill_sword_slash",
-      bossFieldSheet: "tex_easyrpg_charset_monster2", bossFieldIndex: 3, bossBattleMonsterId: "generated-enemy-baram-dokkaebi", troopName: "고찰의 안개 요괴",
+      bossFieldSheet: "tex_easyrpg_charset_monster2", bossFieldIndex: 3, bossBattleMonsterId: "generated-enemy-baram-dokkaebi",
+      minionName: "산촌 요호", minionMonsterId: "generated-enemy-baram-fox",
+      troopName: "고찰의 안개 요괴 무리",
       battleBg: "battle-scenery-edo-town",
       endingName: "고요한 산촌의 새벽", endingText: "안개가 걷히고 고찰의 종소리가 맑게 울리며 산촌에 평온이 돌아왔다.",
     },
@@ -177,12 +199,14 @@ const BLUEPRINTS: Readonly<Record<Exclude<QuickGameGenre, "voyage">, readonly Wo
       defaultTitle: "녹슨 방벽의 마지막 신호",
       subtitle: "폐허 너머 구조 비콘을 가동하라",
       opening: ["모래폭풍이 몰아치는 황무지 정착지의 발전기가 한계에 다다랐다.", "폐허 도시에 남은 핵심 부품을 회수하고 감시 기계를 돌파하라."],
-      heroName: "카이", heroTitle: "황무지 수색대원", heroIndex: 6,
-      mentorName: "거점 대장 마크", mentorIndex: 2, mentorAsk: "폐허 도시의 중계기가 살아 있어. 보급품을 챙겨 감시 드론을 뚫고 신호를 켜 줘!",
-      mentorAccept: "고마워, 카이! 비상 크레딧 120G를 챙겨 두고 폐허 고속도로로 돌파해 줘.",
+      heroName: "카이", heroTitle: "황무지 수색대원", heroSheet: "actor2", heroIndex: 0,
+      mentorName: "거점 대장 마크", mentorSheet: "people1", mentorIndex: 2, mentorAsk: "폐허 도시의 중계기가 살아 있어. 모래폭풍이 덮치기 전 180초 안에 비콘을 켜 줘!",
+      mentorAccept: "무선 연결 완료! 비상 크레딧 90G를 넘길 테니 폐허 고속도로의 전력 코어를 회수해 줘.",
       mentorWait: "고철 보급상에서 구급 키트를 먼저 챙겨 두는 게 좋을 거야.",
       shopName: "고철 보급상", bossName: "폭주 정찰 드론", bossTaunt: "[경고] 미인가 침입자 감지. 고전압 제압 프로토콜 가동!", bossSkillId: "skill_thunder",
-      bossFieldSheet: "tex_easyrpg_charset_monster2", bossFieldIndex: 4, bossBattleMonsterId: "generated-enemy-cyber-drone", troopName: "폐허의 폭주 드론",
+      bossFieldSheet: "tex_easyrpg_charset_monster2", bossFieldIndex: 3, bossBattleMonsterId: "generated-enemy-cyber-drone",
+      minionName: "폐허 습격자", minionMonsterId: "generated-enemy-cyber-punk",
+      troopName: "폐허 감시 기동대",
       battleBg: "battle-scenery-brick-street",
       endingName: "가동된 구조 신호", endingText: "폐허 위로 푸른 구조 신호탄이 솟아오르며 정착지에 새로운 희망이 켜졌다.",
     },
@@ -192,16 +216,18 @@ const BLUEPRINTS: Readonly<Record<Exclude<QuickGameGenre, "voyage">, readonly Wo
       map2Scene: "sf_station:moonbase", map2Name: "달 표면 기지",
       uiLook: "terminal",
       defaultTitle: "오르빗 섹터 9 탈출",
-      subtitle: "달 기지의 수동 셔틀 잠금을 해제하라",
-      opening: ["경보음과 함께 오르빗 정거장의 자동 항법 AI가 격리 모드를 발동했다.", "달 표면 기지로 넘어가 폭주한 보안 코어를 정지시키고 탈출하라."],
-      heroName: "레이", heroTitle: "정비 엔지니어", heroIndex: 6,
-      mentorName: "관제사 윤", mentorIndex: 2, mentorAsk: "달 표면 기지의 보안 코어를 멈춰야 셔틀이 열립니다. 준비되셨나요?",
-      mentorAccept: "비상 자금 120G를 전송했습니다. 달 표면 기지로 이동해 코어를 차단해 주세요!",
+      subtitle: "산소 고갈 전 달 기지 보안 코어를 차단하라",
+      opening: ["경보음과 함께 오르빗 정거장의 자동 항법 AI가 격리 모드를 발동했다.", "180초 안에 달 표면 기지의 보조 전력을 복구하고 보안 코어를 정지시켜라."],
+      heroName: "레이", heroTitle: "정비 엔지니어", heroSheet: "actor2", heroIndex: 1,
+      mentorName: "관제사 윤", mentorSheet: "people1", mentorIndex: 2, mentorAsk: "달 기지 산소 잔량이 3분뿐입니다. 지금 격리 구역으로 내려가 보안 코어를 끊어 주십시오!",
+      mentorAccept: "[무선 동기화 완료] 비상 칩과 90G를 전송했습니다. 달 기지 전력 노드를 먼저 확보하세요!",
       mentorWait: "자동 보급기에서 비상 회복제를 챙긴 뒤 출발하시기 바랍니다.",
-      shopName: "자동 보급기", bossName: "보안 코어 센티넬", bossTaunt: "[SYSTEM] 격리 구역 이탈 시도를 차단합니다. 전기 충격 개시.", bossSkillId: "skill_thunder",
-      bossFieldSheet: "tex_easyrpg_charset_monster2", bossFieldIndex: 4, bossBattleMonsterId: "generated-enemy-security-bot", troopName: "달 기지 보안 센티넬",
+      shopName: "자동 보급기", bossName: "보안 코어 센티넬", bossTaunt: "[SYSTEM] 격리 구역 이탈 시도를 차단합니다. 드론 편대 동시 타격 개시.", bossSkillId: "skill_thunder",
+      bossFieldSheet: "tex_easyrpg_charset_monster2", bossFieldIndex: 3, bossBattleMonsterId: "generated-enemy-security-bot",
+      minionName: "경비 드론", minionMonsterId: "generated-enemy-cyber-drone",
+      troopName: "달 기지 보안 편대",
       battleBg: "battle-scenery-station",
-      endingName: "궤도 탈출 성공", endingText: "보안 격리가 해제되고 비상 셔틀이 푸른 행성을 향해 무사히 이륙했다.",
+      endingName: "궤도 탈출 성공", endingText: "카운트다운 0초 직전 보안 격리가 해제되고 비상 셔틀이 푸른 행성을 향해 이륙했다.",
     },
     {
       id: "occult_zombie",
@@ -210,13 +236,15 @@ const BLUEPRINTS: Readonly<Record<Exclude<QuickGameGenre, "voyage">, readonly Wo
       uiLook: "haunted",
       defaultTitle: "봉쇄구역과 당산의 부적",
       subtitle: "붉은 안개가 번지기 전에 근원을 끊어라",
-      opening: ["원인 불명의 검은 안개가 도심 격리구역을 집어삼키기 시작했다.", "산 너머 당산나무 마을에 남은 저주의 근원을 정화하고 탈출하라."],
-      heroName: "지훈", heroTitle: "야간 구조대원", heroIndex: 6,
-      mentorName: "통제소 반장", mentorIndex: 2, mentorAsk: "안개의 진원지는 당산나무 마을 쪽이야. 구급약을 챙겨 돌파해 줘!",
-      mentorAccept: "부탁한다! 비상금 120G를 줄 테니 당산나무 신당 마을로 바로 이동해 줘.",
+      opening: ["원인 불명의 검은 안개가 도심 격리구역을 집어삼키기 시작했다.", "자정이 넘기 전 당산나무 마을에 남은 저주의 근원을 정화하고 탈출하라."],
+      heroName: "지훈", heroTitle: "야간 구조대원", heroSheet: "actor2", heroIndex: 0,
+      mentorName: "통제소 반장", mentorSheet: "people1", mentorIndex: 2, mentorAsk: "안개가 3분 안에 방역선을 넘어와! 당산나무 마을로 돌파해 부적 단말을 회수해 줘!",
+      mentorAccept: "[무선 채널 4] 비상금 90G와 신호기를 보냈다. 신당 마을로 진입 즉시 카운트다운이 시작된다!",
       mentorWait: "비상 구호소에서 구급약을 넉넉히 챙겨 두는 편이 안전할 거야.",
       shopName: "비상 구호소", bossName: "원혼 강시", bossTaunt: "당산의 금기를 깬 산 자여... 검은 안개 속으로 꺼져라!", bossSkillId: "skill_dark",
-      bossFieldSheet: "tex_easyrpg_charset_monster2", bossFieldIndex: 2, bossBattleMonsterId: "generated-enemy-jiangshi", troopName: "당산의 폭주 원혼",
+      bossFieldSheet: "tex_easyrpg_charset_monster2", bossFieldIndex: 2, bossBattleMonsterId: "generated-enemy-jiangshi",
+      minionName: "묘지 망자", minionMonsterId: "generated-enemy-grave-ghoul",
+      troopName: "당산의 원혼 무리",
       battleBg: "battle-scenery-swamp",
       endingName: "걷혀 가는 검은 안개", endingText: "당산의 저주가 풀리자 봉쇄구역을 덮던 검은 안개가 서서히 사라졌다.",
     },
@@ -228,16 +256,19 @@ const BLUEPRINTS: Readonly<Record<Exclude<QuickGameGenre, "voyage">, readonly Wo
       map2Scene: "sky_island:shrine", map2Name: "바람의 공중 신전",
       uiLook: "kingdom",
       defaultTitle: "구름나루와 바람의 성유물",
-      subtitle: "하늘섬 신전의 잠든 수호자를 깨워라",
-      opening: ["구름 바다 위에 떠 있는 구름나루 마을의 부유석이 빛을 잃어 가고 있다.", "바람의 공중 신전으로 건너가 성유물의 수호자를 시험하라."],
-      heroName: "소라", heroTitle: "비공정 항해사", heroIndex: 1,
-      mentorName: "장로 미르", mentorIndex: 6, mentorAsk: "공중 신전의 수호자를 쓰러뜨려야 부유석이 다시 떠오르네. 부탁하네!",
-      mentorAccept: "하늘의 가호가 있기를! 여비 120G를 받아 두고 바람의 공중 신전으로 향해 주게.",
+      subtitle: "동료와 함께 하늘섬 신전의 수호자를 시험하라",
+      opening: ["구름 바다 위에 떠 있는 구름나루 마을의 부유석이 빛을 잃어 가고 있다.", "정비사 리오와 함께 바람의 공중 신전으로 건너가 성유물을 되살려라."],
+      heroName: "소라", heroTitle: "비공정 항해사", heroSheet: "actor2", heroIndex: 5,
+      companion: { name: "리오", title: "비공정 기사", sheet: "actor2", index: 7, joinLine: "소라, 혼자 보내진 않겠어! 바람 신전까지 내가 옆에서 엄호할게!" },
+      mentorName: "장로 미르", mentorSheet: "people1", mentorIndex: 6, mentorAsk: "공중 신전의 수호자를 쓰러뜨려야 부유석이 다시 떠오르네. 리오와 함께 다녀오겠나?",
+      mentorAccept: "고맙네! 기사 리오가 자네 파티에 합류할 걸세. 신전의 바람 제단에서 축복을 받고 결전하게!",
       mentorWait: "구름나루 잡화점에서 채비를 마친 뒤 출발해도 늦지 않네.",
       shopName: "구름나루 잡화점", bossName: "천공 그리핀", bossTaunt: "구름 위의 성유물을 시험할 자격이 있는지 질풍으로 가려 보겠다!", bossSkillId: "skill_wind",
-      bossFieldSheet: "tex_easyrpg_charset_monster2", bossFieldIndex: 0, bossBattleMonsterId: "generated-enemy-griffin-sky", troopName: "바람 신전의 수호자",
+      bossFieldSheet: "tex_easyrpg_charset_monster2", bossFieldIndex: 5, bossBattleMonsterId: "generated-enemy-griffin-sky",
+      minionName: "질풍 매", minionMonsterId: "generated-enemy-bird-hawk",
+      troopName: "바람 신전의 수호 편대",
       battleBg: "battle-scenery-sky-shrine",
-      endingName: "다시 떠오른 구름나루", endingText: "성유물이 찬란히 빛나며 구름나루 마을이 푸른 하늘 위로 힘차게 솟아올랐다.",
+      endingName: "다시 떠오른 구름나루", endingText: "소라와 리오가 성유물을 되살리자 구름나루 마을이 푸른 하늘 위로 힘차게 솟아올랐다.",
     },
     {
       id: "murim_wuxia",
@@ -245,16 +276,19 @@ const BLUEPRINTS: Readonly<Record<Exclude<QuickGameGenre, "voyage">, readonly Wo
       map2Scene: "murim_wuxia:sect_mountain", map2Name: "천산 명문 본산",
       uiLook: "ink-night",
       defaultTitle: "청풍 객잔과 천산 비급",
-      subtitle: "강호를 뒤흔든 비급의 주인을 가려라",
-      opening: ["강호 제일의 무공 비급이 천산 본산에 나타났다는 소문이 퍼졌다.", "청풍 객잔에서 채비를 갖추고 본산의 수문장과 일전을 겨뤄라."],
-      heroName: "백운", heroTitle: "청풍 문하생", heroIndex: 6,
-      mentorName: "객잔 주인 장씨", mentorIndex: 4, mentorAsk: "천산 본산의 수문장이 무림인을 시험하고 있소. 채비를 마치고 도전해 보시게!",
-      mentorAccept: "호쾌하군! 은자 120G를 노자로 챙겨 두고 천산 명문 본산으로 오르게나.",
+      subtitle: "사매와 함께 강호 제일의 비급에 도전하라",
+      opening: ["강호 제일의 무공 비급이 천산 본산에 나타났다는 소문이 퍼졌다.", "사매 연화와 합공을 맞춰 천산 본산의 수문장들과 일전을 겨뤄라."],
+      heroName: "백운", heroTitle: "청풍 문하생", heroSheet: "actor3", heroIndex: 1,
+      companion: { name: "연화", title: "청풍 사매", sheet: "actor2", index: 5, joinLine: "사형, 천산 비무는 혼자는 위험해요. 저도 검을 보태겠어요!" },
+      mentorName: "객잔 주인 장씨", mentorSheet: "people1", mentorIndex: 4, mentorAsk: "천산 본산의 수문장이 무림인을 시험하고 있소. 연화 소저와 함께 올라가 보시게!",
+      mentorAccept: "호쾌하군! 연화 소저가 동행할 테니 본산의 비석 제단에서 내공을 가다듬고 도전하게!",
       mentorWait: "객잔 행상에게 금창약 몇 첩 챙겨 두면 큰 도움이 될 걸세.",
-      shopName: "객잔 행상", bossName: "천산 수문 장로", bossTaunt: "천산 비급을 탐하는 젊은 협객이여, 내 질풍검을 받아 보아라!", bossSkillId: "skill_wind",
-      bossFieldSheet: "tex_easyrpg_charset_monster2", bossFieldIndex: 2, bossBattleMonsterId: "generated-enemy-assassin", troopName: "천산 본산 수문장",
+      shopName: "객잔 행상", bossName: "천산 수문 장로", bossTaunt: "천산 비급을 탐하는 젊은 협객들이여, 내 질풍검을 받아 보아라!", bossSkillId: "skill_wind",
+      bossFieldSheet: "tex_easyrpg_charset_monster2", bossFieldIndex: 2, bossBattleMonsterId: "generated-enemy-assassin",
+      minionName: "천산 호법", minionMonsterId: "generated-enemy-baram-bandit",
+      troopName: "천산 본산 수문대",
       battleBg: "battle-scenery-edo-town",
-      endingName: "강호의 새 이름", endingText: "천산의 시험을 통과한 백운의 이름이 강호 전역에 드높이 울려 퍼졌다.",
+      endingName: "강호의 새 이름", endingText: "천산의 시험을 함께 돌파한 백운과 연화의 이름이 강호 전역에 드높이 울려 퍼졌다.",
     },
     {
       id: "prehistoric",
@@ -263,13 +297,16 @@ const BLUEPRINTS: Readonly<Record<Exclude<QuickGameGenre, "voyage">, readonly Wo
       uiLook: "storybook",
       defaultTitle: "불꽃 부족과 화산의 포효",
       subtitle: "원시의 화산 너머 부족의 불씨를 지켜라",
-      opening: ["붉은 화산이 거칠게 울부짖으며 부족 마을의 사냥터가 흔들리고 있다.", "화산 지대로 들어가 깨어난 원시 야수를 물리치고 부족을 구하라."],
-      heroName: "타르", heroTitle: "부족 사냥꾼", heroIndex: 0,
-      mentorName: "족장 바루", mentorIndex: 4, mentorAsk: "붉은 화산의 야수가 날뛰고 있다. 약초를 챙겨 화산으로 떠나거라!",
-      mentorAccept: "용맹하구나! 부족의 증표와 120G를 챙겨 붉은 화산 지대로 가거라.",
+      opening: ["붉은 화산이 거칠게 울부짖으며 부족 마을의 사냥터가 흔들리고 있다.", "사냥꾼 카야와 힘을 합쳐 깨어난 원시 야수를 물리치고 부족을 구하라."],
+      heroName: "타르", heroTitle: "부족 사냥꾼", heroSheet: "actor2", heroIndex: 4,
+      companion: { name: "카야", title: "불꽃 궁수", sheet: "actor2", index: 3, joinLine: "타르, 화산 야수는 협공이 필요해! 내 화살로 등을 지킬게!" },
+      mentorName: "족장 바루", mentorSheet: "people1", mentorIndex: 4, mentorAsk: "붉은 화산의 야수가 날뛰고 있다. 카야와 함께 화산으로 떠나거라!",
+      mentorAccept: "용맹하구나! 카야가 동행할 테니 화산의 토템 제단에서 불씨의 축복을 받고 싸우거라!",
       mentorWait: "부족 교환대에서 약초를 충분히 챙긴 뒤 출발하거라.",
-      shopName: "부족 교환대", bossName: "화산 갑주 야수", bossTaunt: "크아아악! 뜨거운 용암의 대지를 침범한 사냥꾼을 불태워 주마!", bossSkillId: "skill_fire",
-      bossFieldSheet: "tex_easyrpg_charset_monster2", bossFieldIndex: 5, bossBattleMonsterId: "generated-enemy-triceratops", troopName: "붉은 화산의 야수",
+      shopName: "부족 교환대", bossName: "화산 갑주 야수", bossTaunt: "크아아악! 뜨거운 용암의 대지를 침범한 사냥꾼들을 불태워 주마!", bossSkillId: "skill_fire",
+      bossFieldSheet: "tex_easyrpg_charset_monster2", bossFieldIndex: 5, bossBattleMonsterId: "generated-enemy-triceratops",
+      minionName: "화염 지네", minionMonsterId: "generated-enemy-centipede-fire",
+      troopName: "붉은 화산의 원시 무리",
       battleBg: "battle-scenery-volcano",
       endingName: "평온해진 원시의 대지", endingText: "화산의 포효가 잦아들고 불꽃 부족 마을에 풍요로운 사냥의 계절이 돌아왔다.",
     },
@@ -441,18 +478,19 @@ function buildVoyageBlueprint(shipStyle: PirateShipStyle, seed: number): WorldBl
         ? "갑판의 채비를 마치고 선실 깊은 곳의 적대 우두머리를 제압하라."
         : "갑판에서 출항 준비를 마치고 유령 난파선 섬의 보물을 되찾아라.",
     ],
-    heroName: "마르코", heroTitle: "항해사", heroIndex: (seed % 7) + 1,
+    heroName: "마르코", heroTitle: "항해사", heroSheet: "actor2", heroIndex: 0,
     mentorName: "항해장 브라운",
+    mentorSheet: "people1",
     mentorIndex: 4,
     mentorAsk: useIndoorShip
       ? "선실 아래쪽에서 수상한 놈들이 반란을 일으켰다! 갑판에서 채비를 마치고 내려가 주겠나?"
       : "저 너머 유령 암초에 보물이 잠들어 있네! 갑판 보급을 챙겨 함께 출항하겠나?",
     mentorAccept: useIndoorShip
-      ? "좋아, 믿음직하군! 군자금 120G를 받아 두고 바로 선실로 내려가 반란을 진압해 주게!"
-      : "역시 훌륭한 항해사야! 항해 자금 120G를 챙겨 두고 유령 난파선 섬으로 출항하자!",
+      ? "좋아, 믿음직하군! 함포 준비를 마쳤으니 바로 선실로 내려가 반란을 진압해 주게!"
+      : "역시 훌륭한 항해사야! 돛을 올렸으니 유령 난파선 섬으로 출항하자!",
     mentorWait: "선상 보급고에서 물약을 넉넉히 챙겨 두는 편이 안전하네.",
     shopName: "선상 보급고",
-    bossName: shipStyle === "ghost" ? "유령 선장 바르보사" : shipStyle === "navy" ? "반란 포격 대장" : "난파선 해적 두목",
+    bossName: shipStyle === "ghost" ? "유령 선장" : shipStyle === "navy" ? "반란 포격 대장" : "해적 두목",
     bossTaunt: shipStyle === "ghost"
       ? "푸른 안개 바다에 발을 들인 산 자여, 영원한 선원이 되어라!"
       : "이 배의 주인은 나다! 칼을 빼 들 각오는 되었나!",
@@ -464,10 +502,18 @@ function buildVoyageBlueprint(shipStyle: PirateShipStyle, seed: number): WorldBl
       : shipStyle === "navy" || shipStyle === "boarding"
         ? "generated-enemy-pirate-gunner"
         : "generated-enemy-corsair-raider",
-    troopName: `${styleKo}의 결전`,
-    battleBg: useIndoorShip ? "battle-scenery-shipwreck" : "battle-scenery-beach",
-    endingName: "바다를 제패한 항해",
-    endingText: `${styleKo}의 항해가 승리로 끝나며, 수평선 너머로 황금빛 새벽이 떠올랐다.`,
+    minionName: shipStyle === "ghost" ? "저주받은 수병" : "갑판 해적",
+    minionMonsterId: "generated-enemy-corsair-raider",
+    troopName: `${styleKo} 선단 결전`,
+    battleBg: useIndoorShip
+      ? (shipStyle === "ghost" ? "battle-scenery-tomb" : "battle-scenery-boiler-room")
+      : "battle-scenery-beach",
+    endingName: shipStyle === "ghost" ? "해방된 유령선" : "바다를 제패한 항해",
+    endingText: shipStyle === "ghost"
+      ? `${styleKo}의 저주가 풀리고 묶여 있던 선원들의 영혼이 푸른 새벽빛 속으로 안식을 찾았다.`
+      : `${styleKo}의 항해가 승리로 끝나며, 수평선 너머로 황금빛 새벽이 떠올랐다.`,
+    altEndingName: "황금 함대의 주인",
+    altEndingText: `${styleKo}의 보물 창고를 손에 넣은 마르코의 이름이 일곱 바다에 전설로 남았다.`,
   };
 }
 
@@ -605,26 +651,49 @@ export const SCAFFOLD_QUICK_GAME_TOOL: ToolDefinition = {
       ],
     } as Project["system"]["opening"];
 
-    // 3. 주인공 · 아이템 · 적 · 트룹 · 스위치 · 변수 · 엔딩
+    // 3. 주인공 · 동료 · 아이템 · 적(2종) · 트룹 · 스위치 · 변수 · 엔딩(분기 포함)
+    const actorFaceFor = (sheet: "actor1" | "actor2" | "actor3" | "actor4", idx: number): string => {
+      const fSheet = sheet === "actor1" || sheet === "actor2" ? sheet : "actor2";
+      return `easyrpg-faceset-${fSheet}-0${idx % 8}`;
+    };
+    const peopleFaceFor = (sheet: "people1" | "people2" | "people3" | "people4" | "people5", idx: number): string => {
+      const fSheet = sheet === "people1" || sheet === "people2" ? sheet : "people1";
+      return `easyrpg-faceset-${fSheet}-0${idx % 8}`;
+    };
+
     const hero = draft.database.actors[0];
     if (hero) {
       hero.name = typeof args.heroName === "string" && args.heroName.trim() ? args.heroName.trim() : bp.heroName;
       hero.nickname = bp.heroTitle;
+      const hSheet = bp.heroSheet ?? "actor1";
       const hIdx = bp.heroIndex % 8;
-      hero.characterResourceId = "easyrpg-charset-actor1";
+      hero.characterResourceId = `easyrpg-charset-${hSheet}`;
       hero.characterIndex = hIdx;
-      hero.battleCharacterResourceId = `charset-battler-actor1-${hIdx}`;
-      hero.faceResourceId = `easyrpg-faceset-actor1-0${hIdx}`;
+      hero.battleCharacterResourceId = bp.heroBattleOverride ?? `charset-battler-${hSheet}-${hIdx}`;
+      hero.faceResourceId = actorFaceFor(hSheet, hIdx);
+    }
+
+    const companionActor = bp.companion ? draft.database.actors[1] : undefined;
+    if (companionActor && bp.companion) {
+      companionActor.name = bp.companion.name;
+      companionActor.nickname = bp.companion.title;
+      const cIdx = bp.companion.index % 8;
+      companionActor.characterResourceId = `easyrpg-charset-${bp.companion.sheet}`;
+      companionActor.characterIndex = cIdx;
+      companionActor.battleCharacterResourceId = `charset-battler-${bp.companion.sheet}-${cIdx}`;
+      companionActor.faceResourceId = actorFaceFor(bp.companion.sheet, cIdx);
     }
 
     const firstItem = draft.database.items[0];
+    const etherItem = draft.database.items.find((it) => it.id === "item_ether") ?? firstItem;
+    const ironSword = draft.database.equipment.find((eq) => eq.id === "equip_iron_sword");
     const enemy = draft.database.enemies[0];
     if (enemy) {
       enemy.name = bp.bossName;
       enemy.monsterResourceId = bp.bossBattleMonsterId;
       // 1타 즉사(maxHp=46) 방지 + 세계관 전용 보스 스킬 부여(기본 슬라임 산성 침 상속 제거)
-      enemy.stats = { ...enemy.stats, maxHp: 150, maxMp: 60, attack: 12, defense: 6 };
-      enemy.rewards = { ...enemy.rewards, exp: 40, gold: 80 };
+      enemy.stats = { ...enemy.stats, maxHp: 165, maxMp: 60, attack: 13, defense: 6 };
+      enemy.rewards = { ...enemy.rewards, exp: 45, gold: 90 };
       const hasBossSkill = draft.database.skills.some((s) => s.id === bp.bossSkillId);
       enemy.actions = [
         {
@@ -645,19 +714,41 @@ export const SCAFFOLD_QUICK_GAME_TOOL: ToolDefinition = {
           : []),
       ];
     }
+    const minion = bp.minionMonsterId ? draft.database.enemies[1] : undefined;
+    if (minion && bp.minionMonsterId) {
+      minion.name = bp.minionName ?? "호위 병력";
+      minion.monsterResourceId = bp.minionMonsterId;
+      minion.stats = { ...minion.stats, maxHp: 85, maxMp: 30, attack: 9, defense: 4 };
+      minion.rewards = { ...minion.rewards, exp: 20, gold: 40 };
+      minion.actions = [
+        {
+          skillId: "skill_attack",
+          priority: 8,
+          condition: { kind: "always" },
+          switchOnAfterAction: { enabled: false },
+          switchOffAfterAction: { enabled: false },
+        },
+      ];
+    }
     const troop = draft.database.troops[0];
     if (troop && enemy) {
       troop.name = bp.troopName;
       troop.previewBackgroundResourceId = bp.battleBg;
-      troop.members = [{ enemyId: enemy.id, x: 160, y: 120 }];
+      troop.members = minion
+        ? [
+            { enemyId: enemy.id, x: 158, y: 118 },
+            { enemyId: minion.id, x: 96, y: 150 },
+          ]
+        : [{ enemyId: enemy.id, x: 160, y: 120 }];
     }
 
     if (draft.switches[0]) draft.switches[0].name = "메인 의뢰 수락";
     if (draft.switches[1]) draft.switches[1].name = genre === "mystery" ? "단서 1 확보" : "보스 격파";
-    if (draft.switches[2]) draft.switches[2].name = "단서 2 확보";
-    if (draft.variables[0]) draft.variables[0].name = "수집 단서 수";
+    if (draft.switches[2]) draft.switches[2].name = genre === "expedition" ? "성소 축복" : "단서 2 확보";
+    if (draft.variables[0]) draft.variables[0].name = genre === "survival" ? "복구 전력 노드" : "수집 단서 수";
 
     const endingId = `end_qg_${genre.replace(/-/g, "_")}`;
+    const altEndingId = `${endingId}_alt`;
     draft.endings = [
       {
         id: endingId,
@@ -667,11 +758,21 @@ export const SCAFFOLD_QUICK_GAME_TOOL: ToolDefinition = {
         presentation: { backgroundResourceId: `map-view:${map1Id}` },
         epilogue: [{ kind: "text", body: bp.endingText }],
       },
+      ...(bp.altEndingName && bp.altEndingText
+        ? [{
+            id: altEndingId,
+            name: bp.altEndingName,
+            conditions: [],
+            priority: 2,
+            presentation: { backgroundResourceId: `map-view:${map2Id}` },
+            epilogue: [{ kind: "text", body: bp.altEndingText }],
+          }]
+        : []),
     ];
 
     // 4. 통행 검증된 이벤트 배치(100% isPassable + 최대 연결 덩이 + 3칸 간격)
     const s1 = findPassableSpots(draft, map1, 6);
-    const s2 = findPassableSpots(draft, map2, 4);
+    const s2 = findPassableSpots(draft, map2, 5);
     draft.startPos = { x: s1[0]!.x, y: s1[0]!.y };
 
     const sw0 = draft.switches[0]?.id ?? "sw_0001";
@@ -679,7 +780,9 @@ export const SCAFFOLD_QUICK_GAME_TOOL: ToolDefinition = {
     const sw2 = draft.switches[2]?.id ?? "sw_0003";
     const var0 = draft.variables[0]?.id ?? "var_0001";
     const itemId = firstItem?.id ?? "item_potion";
+    const etherId = etherItem?.id ?? itemId;
     const heroFace = hero?.faceResourceId;
+    const companionFace = companionActor?.faceResourceId;
     const setFace = (resourceId: string): Command => ({
       kind: "changeFace",
       resourceId,
@@ -689,14 +792,16 @@ export const SCAFFOLD_QUICK_GAME_TOOL: ToolDefinition = {
     });
     const CLEAR_FACE: Command = { kind: "changeFace", resourceId: "", position: "left", flipHorizontally: false };
 
+    const mentorSheet = bp.mentorSheet ?? "people1";
     const mentorIdx = bp.mentorIndex % 8;
-    const mentorFace = `easyrpg-faceset-people1-0${mentorIdx}`;
+    const mentorCharset = `tex_easyrpg_charset_${mentorSheet}`;
+    const mentorFace = peopleFaceFor(mentorSheet, mentorIdx);
 
     if (genre === "mystery") {
       // 추리 장르: 안내인(선택지+초상화) + 단서 2개(스위치/변수) + 2페이지 봉인석 포털(독립 실내 공중문 방지) + 수수께끼 엔딩
       map1.events = [
         makeEvent("ev_qg_mentor", bp.mentorName, s1[1]!.x, s1[1]!.y, [
-          charPage("ev_qg_mentor_p1", "의뢰", "tex_easyrpg_charset_people1", mentorIdx, [
+          charPage("ev_qg_mentor_p1", "의뢰", mentorCharset, mentorIdx, [
             setFace(mentorFace),
             { kind: "text", speaker: bp.mentorName, body: bp.mentorAsk },
             {
@@ -798,31 +903,29 @@ export const SCAFFOLD_QUICK_GAME_TOOL: ToolDefinition = {
           ], { direction: "down" }),
         ]),
       ];
-    } else {
-      const shopFace = "easyrpg-faceset-people1-02";
-      const healerFace = "easyrpg-faceset-people1-05";
-      const guideFace = "easyrpg-faceset-people1-07";
-      // 모험/JRPG/항해/생존/탐험 공통 완성 루프: 멘토(선택지+초상화) + 상점 + 회복 + 포털 + 상자 + 보스전 엔딩
+    } else if (genre === "survival") {
+      // 생존 장르 전용 구조: 무선 브리핑 + 기술 보급관(비중복 people2:0) + 180초 실시간 카운트다운 HUD + 전력 코어 회수 단말 + 2인 경비 편대 습격
       map1.events = [
         makeEvent("ev_qg_mentor", bp.mentorName, s1[1]!.x, s1[1]!.y, [
-          charPage("ev_qg_mentor_p1", "의뢰", "tex_easyrpg_charset_people1", mentorIdx, [
+          charPage("ev_qg_mentor_p1", "비상 브리핑", mentorCharset, mentorIdx, [
             setFace(mentorFace),
-            { kind: "text", speaker: bp.mentorName, body: bp.mentorAsk },
+            { kind: "text", speaker: bp.mentorName, body: bp.mentorAsk, context: "radio" },
             {
               kind: "choices",
-              prompt: "어떻게 답할까?",
+              prompt: "격리 구역으로 출동할까?",
               options: [
                 {
-                  text: "맡겨 주세요!",
+                  text: "카운트다운 내 돌파한다!",
                   branch: [
                     { kind: "setSwitch", switchId: sw0, value: true },
-                    { kind: "changeGold", op: "+=", amount: 120 },
-                    { kind: "text", speaker: bp.mentorName, body: bp.mentorAccept },
+                    { kind: "changeGold", op: "+=", amount: 90 },
+                    { kind: "changeItem", itemId, op: "+=", amount: 2 },
+                    { kind: "text", speaker: bp.mentorName, body: bp.mentorAccept, context: "radio" },
                     CLEAR_FACE,
                   ],
                 },
                 {
-                  text: "채비를 먼저 갖추겠습니다",
+                  text: "장비를 먼저 점검한다",
                   branch: [
                     { kind: "text", speaker: bp.mentorName, body: bp.mentorWait },
                     CLEAR_FACE,
@@ -833,25 +936,133 @@ export const SCAFFOLD_QUICK_GAME_TOOL: ToolDefinition = {
           ]),
         ]),
         makeEvent("ev_qg_shop", bp.shopName, s1[2]!.x, s1[2]!.y, [
-          charPage("ev_qg_shop_p1", "상점", "tex_easyrpg_charset_people1", 2, [
-            setFace(shopFace),
-            { kind: "text", speaker: "보급 상인", body: "출발하기 전에 필요한 보급품을 챙겨 가세요!" },
+          charPage("ev_qg_shop_p1", "보급 단말", "tex_easyrpg_charset_people2", 0, [
+            setFace("easyrpg-faceset-people2-00"),
+            { kind: "text", speaker: "보급 담당관", body: "격리 구역 진입 전 구급 키트와 마력 셀을 확보해 두세요." },
             CLEAR_FACE,
-            { kind: "shop", shopType: "normal", title: bp.shopName, itemIds: [itemId], allowSell: true } as Command,
+            { kind: "shop", shopType: "normal", title: bp.shopName, itemIds: [itemId, etherId], allowSell: true } as Command,
           ]),
         ]),
-        makeEvent("ev_qg_healer", "휴식처", s1[3]!.x, s1[3]!.y, [
-          charPage("ev_qg_healer_p1", "회복", "tex_easyrpg_charset_people1", 5, [
-            setFace(healerFace),
-            { kind: "text", speaker: "치유사", body: "잠시 숨을 고르세요. 체력과 기력을 모두 회복해 드릴게요." },
+        makeEvent("ev_qg_healer", "응급 치료실", s1[3]!.x, s1[3]!.y, [
+          charPage("ev_qg_healer_p1", "응급 회복", "tex_easyrpg_charset_people2", 1, [
+            setFace("easyrpg-faceset-people2-01"),
+            { kind: "text", speaker: "의무관", body: "바이탈 정상화 완료. 제한 시간 안에 무사히 복귀하세요." },
             CLEAR_FACE,
             { kind: "recoverAll" },
           ]),
         ]),
-        makeEvent("ev_qg_portal_to_2", `${bp.map2Name} 이동`, s1[4]!.x, s1[4]!.y, [
-          charPage("ev_qg_portal_p1", "출발", "tex_easyrpg_charset_people1", 7, [
-            setFace(guideFace),
-            { kind: "text", speaker: "안내원", body: `${bp.map2Name}(으)로 안내하겠습니다.` },
+        makeEvent("ev_qg_portal_to_2", `${bp.map2Name} 에어록`, s1[4]!.x, s1[4]!.y, [
+          charPage("ev_qg_portal_p1", "출격", "tex_easyrpg_charset_object2", 3, [
+            { kind: "text", body: `[경보] ${bp.map2Name} 격리 해치 개방! 산소 타이머 180초 카운트다운 시작!`, context: "system" },
+            { kind: "timer", action: "set", seconds: 180, timerId: "timer1" },
+            { kind: "timer", action: "start", timerId: "timer1" },
+            { kind: "transfer", mapId: map2Id, x: s2[0]!.x, y: s2[0]!.y, direction: "up", fade: "black" },
+          ], { direction: "up" }),
+        ]),
+      ];
+
+      map2.events = [
+        makeEvent("ev_qg_portal_back", `${bp.map1Name} 귀환 해치`, s2[1]!.x, s2[1]!.y, [
+          charPage("ev_qg_back_p1", "귀환", "tex_easyrpg_charset_object2", 3, [
+            { kind: "timer", action: "stop", timerId: "timer1" },
+            { kind: "transfer", mapId: map1Id, x: s1[0]!.x, y: s1[0]!.y, direction: "down", fade: "black" },
+          ], { direction: "down" }),
+        ]),
+        makeEvent("ev_qg_chest", "비상 전력 노드", s2[2]!.x, s2[2]!.y, [
+          charPage("ev_qg_chest_p1", "오프라인", "tex_easyrpg_charset_object2", 0, [
+            { kind: "text", body: "[단말] 보조 전력 셀 회수 완료! 응급 키트 2개 확보 및 보안 방어막 약화!", context: "system" },
+            { kind: "changeItem", itemId, op: "+=", amount: 2 },
+            { kind: "setVariable", variableId: var0, op: "+=", value: 1 },
+            { kind: "setSelfSwitch", key: "A", value: true },
+          ], { direction: "down" }),
+          charPage("ev_qg_chest_p2", "복구 완료", "tex_easyrpg_charset_object2", 0, [
+            { kind: "text", body: "[단말] 보조 전력 노드는 이미 정상 가동 중이다.", context: "system" },
+          ], { direction: "up", conditions: [{ kind: "selfSwitch", key: "A", value: true }] }),
+        ]),
+        makeEvent("ev_qg_boss", bp.bossName, s2[3]!.x, s2[3]!.y, [
+          charPage("ev_qg_boss_p1", "보안 차단", bp.bossFieldSheet, bp.bossFieldIndex, [
+            { kind: "text", speaker: bp.bossName, body: bp.bossTaunt, context: "radio" },
+            {
+              kind: "battleProcessing",
+              troopId: troop?.id ?? "troop_001",
+              canEscape: true,
+              canLose: false,
+              branchOnResult: true,
+              victoryBranch: [
+                { kind: "timer", action: "stop", timerId: "timer1" },
+                { kind: "setSwitch", switchId: sw1, value: true },
+                ...(heroFace ? [setFace(heroFace)] : []),
+                { kind: "text", speaker: hero?.name ?? bp.heroName, body: `${bp.bossName} 격파! 격리 잠금이 풀렸다, 지금 탈출한다!` },
+                CLEAR_FACE,
+                { kind: "triggerEnding", endingId },
+              ],
+              escapeBranch: [
+                { kind: "text", body: "긴급 후퇴! 산소가 떨어지기 전에 전열을 가다듬자." },
+              ],
+            } as Command,
+          ]),
+        ]),
+      ];
+    } else if (genre === "expedition") {
+      // 탐험 장르 전용 구조: 2인 동료 즉시 합류(changeParty -> 2인 파티 ESC/전투) + 성소 제단 축복 + 2인 수호 편대 결전
+      const compJoinCmds: Command[] = companionActor && bp.companion
+        ? [
+            { kind: "changeParty", actorId: companionActor.id, action: "add" },
+            ...(companionFace ? [setFace(companionFace)] : []),
+            { kind: "text", speaker: bp.companion.name, body: bp.companion.joinLine },
+            CLEAR_FACE,
+          ]
+        : [];
+      map1.events = [
+        makeEvent("ev_qg_mentor", bp.mentorName, s1[1]!.x, s1[1]!.y, [
+          charPage("ev_qg_mentor_p1", "원정 편성", mentorCharset, mentorIdx, [
+            setFace(mentorFace),
+            { kind: "text", speaker: bp.mentorName, body: bp.mentorAsk },
+            {
+              kind: "choices",
+              prompt: "원정대를 편성할까?",
+              options: [
+                {
+                  text: "동료와 함께 원정을 떠난다!",
+                  branch: [
+                    { kind: "setSwitch", switchId: sw0, value: true },
+                    { kind: "changeGold", op: "+=", amount: 150 },
+                    { kind: "text", speaker: bp.mentorName, body: bp.mentorAccept },
+                    CLEAR_FACE,
+                    ...compJoinCmds,
+                  ],
+                },
+                {
+                  text: "마을을 먼저 둘러본다",
+                  branch: [
+                    { kind: "text", speaker: bp.mentorName, body: bp.mentorWait },
+                    CLEAR_FACE,
+                  ],
+                },
+              ],
+            } as Command,
+          ]),
+        ]),
+        makeEvent("ev_qg_shop", bp.shopName, s1[2]!.x, s1[2]!.y, [
+          charPage("ev_qg_shop_p1", "원정 보급", "tex_easyrpg_charset_people2", 3, [
+            setFace("easyrpg-faceset-people2-03"),
+            { kind: "text", speaker: "원정 보급상", body: "둘이서 떠나는 원정이니 회복약과 마력약을 넉넉히 챙겨 가세요!" },
+            CLEAR_FACE,
+            { kind: "shop", shopType: "normal", title: bp.shopName, itemIds: [itemId, etherId], allowSell: true } as Command,
+          ]),
+        ]),
+        makeEvent("ev_qg_healer", "야영 천막", s1[3]!.x, s1[3]!.y, [
+          charPage("ev_qg_healer_p1", "휴식", "tex_easyrpg_charset_people2", 2, [
+            setFace("easyrpg-faceset-people2-02"),
+            { kind: "text", speaker: "원정대 안내승", body: "출발 전 파티 전원의 기력을 온전히 회복시켜 드리겠소." },
+            CLEAR_FACE,
+            { kind: "recoverAll" },
+          ]),
+        ]),
+        makeEvent("ev_qg_portal_to_2", `${bp.map2Name} 출정`, s1[4]!.x, s1[4]!.y, [
+          charPage("ev_qg_portal_p1", "출정", "tex_easyrpg_charset_people1", 7, [
+            setFace("easyrpg-faceset-people1-07"),
+            { kind: "text", speaker: "원정 길잡이", body: `${bp.map2Name} 쪽 바람이 거세오. 조심해서 건너가시오!` },
             CLEAR_FACE,
             { kind: "transfer", mapId: map2Id, x: s2[0]!.x, y: s2[0]!.y, direction: "up", fade: "black" },
           ]),
@@ -859,20 +1070,243 @@ export const SCAFFOLD_QUICK_GAME_TOOL: ToolDefinition = {
       ];
 
       map2.events = [
-        makeEvent("ev_qg_portal_back", `${bp.map1Name} 복귀`, s2[1]!.x, s2[1]!.y, [
-          charPage("ev_qg_back_p1", "복귀", "tex_easyrpg_charset_people1", 7, [
+        makeEvent("ev_qg_portal_back", `${bp.map1Name} 귀환`, s2[1]!.x, s2[1]!.y, [
+          charPage("ev_qg_back_p1", "귀환", "tex_easyrpg_charset_people1", 7, [
             { kind: "transfer", mapId: map1Id, x: s1[0]!.x, y: s1[0]!.y, direction: "down", fade: "black" },
           ]),
         ]),
-        makeEvent("ev_qg_chest", "보급 상자", s2[2]!.x, s2[2]!.y, [
-          charPage("ev_qg_chest_p1", "닫힘", "tex_easyrpg_charset_object1", 6, [
-            { kind: "text", body: "보급 상자를 열어 회복약과 100G를 손에 넣었다!" },
-            { kind: "changeItem", itemId, op: "+=", amount: 1 },
-            { kind: "changeGold", op: "+=", amount: 100 },
+        makeEvent("ev_qg_chest", "고대 성유물 제단", s2[2]!.x, s2[2]!.y, [
+          charPage("ev_qg_chest_p1", "축복", "tex_easyrpg_charset_object2", 2, [
+            { kind: "text", body: "고대 제단이 은은히 공명한다! 파티 전원의 체력이 회복되고 마력약 2개를 얻었다!" },
+            { kind: "recoverAll" },
+            { kind: "changeItem", itemId: etherId, op: "+=", amount: 2 },
+            { kind: "setSwitch", switchId: sw2, value: true },
+            { kind: "setSelfSwitch", key: "A", value: true },
+          ], { direction: "down" }),
+          charPage("ev_qg_chest_p2", "공명 완료", "tex_easyrpg_charset_object2", 2, [
+            { kind: "text", body: "제단의 온기가 아직 남아 있다. 이제 수호자와 맞설 차례다." },
+          ], { direction: "up", conditions: [{ kind: "selfSwitch", key: "A", value: true }] }),
+        ]),
+        makeEvent("ev_qg_boss", bp.bossName, s2[3]!.x, s2[3]!.y, [
+          charPage("ev_qg_boss_p1", "수호자 시험", bp.bossFieldSheet, bp.bossFieldIndex, [
+            { kind: "text", speaker: bp.bossName, body: bp.bossTaunt },
+            {
+              kind: "battleProcessing",
+              troopId: troop?.id ?? "troop_001",
+              canEscape: true,
+              canLose: false,
+              branchOnResult: true,
+              victoryBranch: [
+                { kind: "setSwitch", switchId: sw1, value: true },
+                ...(heroFace ? [setFace(heroFace)] : []),
+                { kind: "text", speaker: hero?.name ?? bp.heroName, body: `${bp.bossName}의 시험을 통과했다! 성유물이 빛난다!` },
+                CLEAR_FACE,
+                { kind: "triggerEnding", endingId },
+              ],
+              escapeBranch: [
+                { kind: "text", body: "잠시 숨을 고르고 제단에서 재정비한 뒤 다시 도전하자." },
+              ],
+            } as Command,
+          ]),
+        ]),
+      ];
+    } else if (genre === "voyage") {
+      // 항해 장르 전용 구조: 선상 함포/사기 준비 + 갑판장/선의 + 2인 해적/유령 선단 결전 + 승리 후 2갈래 분기 엔딩(해방 vs 보물)
+      map1.events = [
+        makeEvent("ev_qg_mentor", bp.mentorName, s1[1]!.x, s1[1]!.y, [
+          charPage("ev_qg_mentor_p1", "항해 지휘", mentorCharset, mentorIdx, [
+            setFace(mentorFace),
+            { kind: "text", speaker: bp.mentorName, body: bp.mentorAsk },
+            {
+              kind: "choices",
+              prompt: "선원들에게 어떤 명령을 내릴까?",
+              options: [
+                {
+                  text: "함포를 장전하고 돌입한다!",
+                  branch: [
+                    { kind: "setSwitch", switchId: sw0, value: true },
+                    { kind: "changeGold", op: "+=", amount: 140 },
+                    { kind: "text", speaker: bp.mentorName, body: bp.mentorAccept },
+                    CLEAR_FACE,
+                  ],
+                },
+                {
+                  text: "갑판 보급부터 확인한다",
+                  branch: [
+                    { kind: "text", speaker: bp.mentorName, body: bp.mentorWait },
+                    CLEAR_FACE,
+                  ],
+                },
+              ],
+            } as Command,
+          ]),
+        ]),
+        makeEvent("ev_qg_shop", bp.shopName, s1[2]!.x, s1[2]!.y, [
+          charPage("ev_qg_shop_p1", "선상 창고", "tex_easyrpg_charset_people1", 2, [
+            setFace("easyrpg-faceset-people1-02"),
+            { kind: "text", speaker: "갑판 보급장", body: "거친 파도엔 럼주 대신 회복약이 최고지! 필요한 만큼 챙겨 가라!" },
+            CLEAR_FACE,
+            { kind: "shop", shopType: "normal", title: bp.shopName, itemIds: [itemId, etherId], allowSell: true } as Command,
+          ]),
+        ]),
+        makeEvent("ev_qg_healer", "선실 의무대", s1[3]!.x, s1[3]!.y, [
+          charPage("ev_qg_healer_p1", "선의", "tex_easyrpg_charset_people2", 1, [
+            setFace("easyrpg-faceset-people2-01"),
+            { kind: "text", speaker: "선상 의관", body: "뱃멀미와 상처를 깨끗이 손봐 두었소. 결전에 대비하시오." },
+            CLEAR_FACE,
+            { kind: "recoverAll" },
+          ]),
+        ]),
+        makeEvent("ev_qg_portal_to_2", `${bp.map2Name} 진입`, s1[4]!.x, s1[4]!.y, [
+          charPage("ev_qg_portal_p1", "이동", "tex_easyrpg_charset_people2", 0, [
+            setFace("easyrpg-faceset-people2-00"),
+            { kind: "text", speaker: "조타수", body: `키를 고정했습니다! ${bp.map2Name}(으)로 진입합니다!` },
+            CLEAR_FACE,
+            { kind: "transfer", mapId: map2Id, x: s2[0]!.x, y: s2[0]!.y, direction: "up", fade: "black" },
+          ]),
+        ]),
+      ];
+
+      map2.events = [
+        makeEvent("ev_qg_portal_back", `${bp.map1Name} 갑판 복귀`, s2[1]!.x, s2[1]!.y, [
+          charPage("ev_qg_back_p1", "복귀", "tex_easyrpg_charset_people2", 0, [
+            { kind: "transfer", mapId: map1Id, x: s1[0]!.x, y: s1[0]!.y, direction: "down", fade: "black" },
+          ]),
+        ]),
+        makeEvent("ev_qg_chest", "선장의 밀수 화물함", s2[2]!.x, s2[2]!.y, [
+          charPage("ev_qg_chest_p1", "봉인됨", "tex_easyrpg_charset_object1", 6, [
+            { kind: "text", body: "녹슨 화물함을 비틀어 열자 은화 150G와 비상 회복약이 쏟아져 나왔다!" },
+            { kind: "changeItem", itemId, op: "+=", amount: 2 },
+            { kind: "changeGold", op: "+=", amount: 150 },
             { kind: "setSelfSwitch", key: "A", value: true },
           ], { direction: "down" }),
           charPage("ev_qg_chest_p2", "열림", "tex_easyrpg_charset_object1", 6, [
-            { kind: "text", body: "상자는 이미 비어 있다." },
+            { kind: "text", body: "화물함 바닥엔 젖은 해도 조각만 남아 있다." },
+          ], { direction: "up", conditions: [{ kind: "selfSwitch", key: "A", value: true }] }),
+        ]),
+        makeEvent("ev_qg_boss", bp.bossName, s2[3]!.x, s2[3]!.y, [
+          charPage("ev_qg_boss_p1", "선상 결전", bp.bossFieldSheet, bp.bossFieldIndex, [
+            { kind: "text", speaker: bp.bossName, body: bp.bossTaunt },
+            {
+              kind: "battleProcessing",
+              troopId: troop?.id ?? "troop_001",
+              canEscape: true,
+              canLose: false,
+              branchOnResult: true,
+              victoryBranch: [
+                { kind: "setSwitch", switchId: sw1, value: true },
+                ...(heroFace ? [setFace(heroFace)] : []),
+                { kind: "text", speaker: hero?.name ?? bp.heroName, body: `${bp.bossName}을(를) 제압했다! 이 배의 운명을 어떻게 결정할까?` },
+                CLEAR_FACE,
+                ...(bp.altEndingName
+                  ? [{
+                      kind: "choices",
+                      prompt: "승리 후 선택은?",
+                      options: [
+                        { text: "저주를 풀어 선원들을 해방한다", branch: [{ kind: "triggerEnding", endingId }] },
+                        { text: "배의 황금 보물을 모두 차지한다", branch: [{ kind: "triggerEnding", endingId: altEndingId }] },
+                      ],
+                    } as Command]
+                  : [{ kind: "triggerEnding", endingId } as Command]),
+              ],
+              escapeBranch: [
+                { kind: "text", body: "갑판으로 물러났다. 화약을 다시 챙겨 도전하자." },
+              ],
+            } as Command,
+          ]),
+        ]),
+      ];
+    } else {
+      // village-dungeon 전용 구조: 마을 대장장이 무기 단조(changeEquipment -> 철 검 장착) + 위험/보상 유물 석관 선택지 + 2인 수호대 보스전
+      map1.events = [
+        makeEvent("ev_qg_mentor", bp.mentorName, s1[1]!.x, s1[1]!.y, [
+          charPage("ev_qg_mentor_p1", "의뢰", mentorCharset, mentorIdx, [
+            setFace(mentorFace),
+            { kind: "text", speaker: bp.mentorName, body: bp.mentorAsk },
+            {
+              kind: "choices",
+              prompt: "마을의 부탁을 수락할까?",
+              options: [
+                {
+                  text: "맡겨 주세요! 무기를 받아 가겠습니다",
+                  branch: [
+                    { kind: "setSwitch", switchId: sw0, value: true },
+                    { kind: "changeGold", op: "+=", amount: 110 },
+                    ...(hero && ironSword
+                      ? [{ kind: "changeEquipment", actorId: hero.id, slot: "weapon", equipmentId: ironSword.id } as Command]
+                      : []),
+                    { kind: "text", speaker: bp.mentorName, body: bp.mentorAccept },
+                    CLEAR_FACE,
+                  ],
+                },
+                {
+                  text: "마을을 먼저 둘러보겠습니다",
+                  branch: [
+                    { kind: "text", speaker: bp.mentorName, body: bp.mentorWait },
+                    CLEAR_FACE,
+                  ],
+                },
+              ],
+            } as Command,
+          ]),
+        ]),
+        makeEvent("ev_qg_shop", bp.shopName, s1[2]!.x, s1[2]!.y, [
+          charPage("ev_qg_shop_p1", "교역상", "tex_easyrpg_charset_people2", 3, [
+            setFace("easyrpg-faceset-people2-03"),
+            { kind: "text", speaker: "마을 상인", body: "던전 안쪽은 험합니다. 회복약과 마력약을 준비해 두세요." },
+            CLEAR_FACE,
+            { kind: "shop", shopType: "normal", title: bp.shopName, itemIds: [itemId, etherId], allowSell: true } as Command,
+          ]),
+        ]),
+        makeEvent("ev_qg_healer", "여관 휴식처", s1[3]!.x, s1[3]!.y, [
+          charPage("ev_qg_healer_p1", "여관", "tex_easyrpg_charset_people1", 5, [
+            setFace("easyrpg-faceset-people1-05"),
+            { kind: "text", speaker: "여관 주인", body: "따뜻한 차 한 잔 드시고 가세요. 기력을 모두 회복해 드릴게요." },
+            CLEAR_FACE,
+            { kind: "recoverAll" },
+          ]),
+        ]),
+        makeEvent("ev_qg_portal_to_2", `${bp.map2Name} 입구`, s1[4]!.x, s1[4]!.y, [
+          charPage("ev_qg_portal_p1", "출발", "tex_easyrpg_charset_people1", 7, [
+            setFace("easyrpg-faceset-people1-07"),
+            { kind: "text", speaker: "길잡이", body: `여기서부터 ${bp.map2Name} 영역입니다. 무운을 빕니다!` },
+            CLEAR_FACE,
+            { kind: "transfer", mapId: map2Id, x: s2[0]!.x, y: s2[0]!.y, direction: "up", fade: "black" },
+          ]),
+        ]),
+      ];
+
+      map2.events = [
+        makeEvent("ev_qg_portal_back", `${bp.map1Name} 귀환`, s2[1]!.x, s2[1]!.y, [
+          charPage("ev_qg_back_p1", "귀환", "tex_easyrpg_charset_people1", 7, [
+            { kind: "transfer", mapId: map1Id, x: s1[0]!.x, y: s1[0]!.y, direction: "down", fade: "black" },
+          ]),
+        ]),
+        makeEvent("ev_qg_chest", "봉인된 유물 석관", s2[2]!.x, s2[2]!.y, [
+          charPage("ev_qg_chest_p1", "봉인", "tex_easyrpg_charset_object1", 6, [
+            { kind: "text", body: "수상한 기운이 감도는 고대 유물함이다. 열어 볼까?" },
+            {
+              kind: "choices",
+              prompt: "유물함을 어떻게 할까?",
+              options: [
+                {
+                  text: "과감히 연다 (보상 확보)",
+                  branch: [
+                    { kind: "text", body: "고대 유물함에서 비약 2병과 황금 180G를 손에 넣었다!" },
+                    { kind: "changeItem", itemId, op: "+=", amount: 2 },
+                    { kind: "changeGold", op: "+=", amount: 180 },
+                    { kind: "setSelfSwitch", key: "A", value: true },
+                  ],
+                },
+                {
+                  text: "함정일지 모르니 두고 간다",
+                  branch: [{ kind: "text", body: "조심스럽게 발걸음을 돌렸다." }],
+                },
+              ],
+            } as Command,
+          ], { direction: "down" }),
+          charPage("ev_qg_chest_p2", "열림", "tex_easyrpg_charset_object1", 6, [
+            { kind: "text", body: "유물함은 이미 비어 있다." },
           ], { direction: "up", conditions: [{ kind: "selfSwitch", key: "A", value: true }] }),
         ]),
         makeEvent("ev_qg_boss", bp.bossName, s2[3]!.x, s2[3]!.y, [
@@ -892,7 +1326,7 @@ export const SCAFFOLD_QUICK_GAME_TOOL: ToolDefinition = {
                 { kind: "triggerEnding", endingId },
               ],
               escapeBranch: [
-                { kind: "text", body: "일단 한 발 물러섰다. 채비를 마치고 다시 도전하자." },
+                { kind: "text", body: "일단 한 발 물러섰다. 마을에서 재정비하고 다시 도전하자." },
               ],
             } as Command,
           ]),

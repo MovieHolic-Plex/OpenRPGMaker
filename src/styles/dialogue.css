@@ -1183,8 +1183,8 @@
   }
 
   100% {
-    opacity: 0;
-    transform: translate3d(0, 4px, 0) scaleY(0.96);
+    opacity: 1;
+    transform: translate3d(0, 4px, 0) scaleY(0.84);
   }
 }
 
