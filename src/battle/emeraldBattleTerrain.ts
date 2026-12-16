@@ -1,7 +1,10 @@
 import type { Project, TroopId } from "@/project/types";
 
 /** 에메랄드 전투 배경 갈래. 그림은 pixel-art battle scenery 또는 emerald-monster/battle, 발판 색은 emeraldSurfaces.css. */
-export const EMERALD_BATTLE_TERRAINS = ["grass", "forest", "sand", "beach", "snow", "water", "cave", "shrine", "indoor", "city"] as const;
+export const EMERALD_BATTLE_TERRAINS = [
+  "grass", "forest", "sand", "beach", "snow", "water", "cave", "shrine", "indoor", "city",
+  "gym_grass", "volcano", "autumn", "swamp", "sunset", "league",
+] as const;
 export type EmeraldBattleTerrain = (typeof EMERALD_BATTLE_TERRAINS)[number];
 
 const TAG_TERRAIN: Readonly<Record<number, EmeraldBattleTerrain>> = { 1: "water", 2: "sand", 3: "snow", 5: "grass" };

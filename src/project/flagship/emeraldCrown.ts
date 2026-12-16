@@ -707,7 +707,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
   silvanaCenter.battleBackground = "emerald:indoor";
   silvanaMart.battleBackground = "emerald:indoor";
   woods.battleBackground = "emerald:forest";
-  gym.battleBackground = "emerald:forest";
+  gym.battleBackground = "emerald:gym_grass";
   seaCave.battleBackground = "emerald:cave";
   shrine.battleBackground = "emerald:shrine";
 

@@ -678,6 +678,604 @@
           "kind": "structure"
         }
       ]
+    },
+    {
+      "file": "scarloxy-chipset-harbor.png",
+      "blocks": [
+        {
+          "name": "harbor-pier-kit",
+          "col": 0,
+          "row": 0,
+          "w": 6,
+          "h": 4,
+          "kind": "terrain"
+        },
+        {
+          "name": "harbor-beach-kit",
+          "col": 6,
+          "row": 0,
+          "w": 6,
+          "h": 4,
+          "kind": "terrain"
+        },
+        {
+          "name": "route-ledge-waterfall",
+          "col": 12,
+          "row": 0,
+          "w": 6,
+          "h": 4,
+          "kind": "terrain"
+        },
+        {
+          "name": "berry-trees-strip",
+          "col": 18,
+          "row": 0,
+          "w": 4,
+          "h": 2,
+          "kind": "tree"
+        },
+        {
+          "name": "route-flowers-signs",
+          "col": 22,
+          "row": 0,
+          "w": 4,
+          "h": 2,
+          "kind": "deco"
+        },
+        {
+          "name": "beach-parasol-gear",
+          "col": 26,
+          "row": 0,
+          "w": 4,
+          "h": 2,
+          "kind": "structure"
+        },
+        {
+          "name": "wooden-bridge",
+          "col": 18,
+          "row": 2,
+          "w": 3,
+          "h": 2,
+          "kind": "structure"
+        },
+        {
+          "name": "harbor-anchor-crates",
+          "col": 21,
+          "row": 2,
+          "w": 3,
+          "h": 1,
+          "kind": "structure"
+        },
+        {
+          "name": "route-gatehouse",
+          "col": 0,
+          "row": 4,
+          "w": 5,
+          "h": 4,
+          "kind": "structure"
+        },
+        {
+          "name": "harbor-ferry",
+          "col": 5,
+          "row": 4,
+          "w": 7,
+          "h": 5,
+          "kind": "structure"
+        },
+        {
+          "name": "harbor-prof-lab",
+          "col": 0,
+          "row": 10,
+          "w": 7,
+          "h": 6,
+          "kind": "structure"
+        },
+        {
+          "name": "harbor-lighthouse",
+          "col": 12,
+          "row": 9,
+          "w": 5,
+          "h": 7,
+          "kind": "structure"
+        }
+      ]
+    },
+    {
+      "file": "scarloxy-chipset-volcano.png",
+      "blocks": [
+        {
+          "name": "volcano-ash-kit",
+          "col": 0,
+          "row": 0,
+          "w": 8,
+          "h": 4,
+          "kind": "terrain"
+        },
+        {
+          "name": "volcano-lava-pool",
+          "col": 8,
+          "row": 0,
+          "w": 6,
+          "h": 3,
+          "kind": "water"
+        },
+        {
+          "name": "onsen-hotspring-kit",
+          "col": 14,
+          "row": 0,
+          "w": 6,
+          "h": 3,
+          "kind": "water"
+        },
+        {
+          "name": "canyon-arch",
+          "col": 20,
+          "row": 0,
+          "w": 3,
+          "h": 3,
+          "kind": "structure"
+        },
+        {
+          "name": "ash-pine-tree",
+          "col": 23,
+          "row": 0,
+          "w": 2,
+          "h": 3,
+          "kind": "tree"
+        },
+        {
+          "name": "desert-cacti-strip",
+          "col": 25,
+          "row": 0,
+          "w": 3,
+          "h": 2,
+          "kind": "deco"
+        },
+        {
+          "name": "volcano-vent-geyser",
+          "col": 28,
+          "row": 0,
+          "w": 2,
+          "h": 2,
+          "kind": "structure"
+        },
+        {
+          "name": "onsen-props-strip",
+          "col": 25,
+          "row": 2,
+          "w": 3,
+          "h": 1,
+          "kind": "structure"
+        },
+        {
+          "name": "volcano-cable-station",
+          "col": 0,
+          "row": 4,
+          "w": 6,
+          "h": 5,
+          "kind": "structure"
+        },
+        {
+          "name": "volcano-onsen-inn",
+          "col": 6,
+          "row": 4,
+          "w": 6,
+          "h": 6,
+          "kind": "structure"
+        }
+      ]
+    },
+    {
+      "file": "scarloxy-chipset-traditional.png",
+      "blocks": [
+        {
+          "name": "trad-autumn-kit",
+          "col": 0,
+          "row": 0,
+          "w": 6,
+          "h": 4,
+          "kind": "terrain"
+        },
+        {
+          "name": "trad-bamboo-pond-kit",
+          "col": 6,
+          "row": 0,
+          "w": 6,
+          "h": 4,
+          "kind": "terrain"
+        },
+        {
+          "name": "trad-torii-gate",
+          "col": 12,
+          "row": 0,
+          "w": 3,
+          "h": 3,
+          "kind": "structure"
+        },
+        {
+          "name": "trad-maple-tree",
+          "col": 15,
+          "row": 0,
+          "w": 2,
+          "h": 3,
+          "kind": "tree"
+        },
+        {
+          "name": "trad-sakura-tree",
+          "col": 17,
+          "row": 0,
+          "w": 2,
+          "h": 3,
+          "kind": "tree"
+        },
+        {
+          "name": "trad-bamboo-cluster",
+          "col": 19,
+          "row": 0,
+          "w": 2,
+          "h": 3,
+          "kind": "tree"
+        },
+        {
+          "name": "trad-glow-mushroom-tree",
+          "col": 21,
+          "row": 0,
+          "w": 2,
+          "h": 3,
+          "kind": "tree"
+        },
+        {
+          "name": "trad-festival-stall-lantern",
+          "col": 23,
+          "row": 0,
+          "w": 4,
+          "h": 2,
+          "kind": "structure"
+        },
+        {
+          "name": "trad-teahouse-dojo",
+          "col": 0,
+          "row": 4,
+          "w": 6,
+          "h": 5,
+          "kind": "structure"
+        },
+        {
+          "name": "trad-bell-pagoda",
+          "col": 6,
+          "row": 4,
+          "w": 6,
+          "h": 7,
+          "kind": "structure"
+        }
+      ]
+    },
+    {
+      "file": "scarloxy-chipset-interior-props.png",
+      "blocks": [
+        {
+          "name": "pkmn-healing-machine",
+          "col": 0,
+          "row": 0,
+          "w": 2,
+          "h": 2,
+          "kind": "furniture"
+        },
+        {
+          "name": "pkmn-pc-terminal",
+          "col": 2,
+          "row": 0,
+          "w": 1,
+          "h": 2,
+          "kind": "furniture"
+        },
+        {
+          "name": "lab-starter-table",
+          "col": 3,
+          "row": 0,
+          "w": 3,
+          "h": 2,
+          "kind": "furniture"
+        },
+        {
+          "name": "lab-supercomputer",
+          "col": 6,
+          "row": 0,
+          "w": 2,
+          "h": 3,
+          "kind": "furniture"
+        },
+        {
+          "name": "lab-wall-monitors",
+          "col": 8,
+          "row": 0,
+          "w": 2,
+          "h": 1,
+          "kind": "furniture"
+        },
+        {
+          "name": "mart-shelf-red",
+          "col": 10,
+          "row": 0,
+          "w": 2,
+          "h": 2,
+          "kind": "furniture"
+        },
+        {
+          "name": "mart-shelf-blue",
+          "col": 12,
+          "row": 0,
+          "w": 2,
+          "h": 2,
+          "kind": "furniture"
+        },
+        {
+          "name": "mart-shelf-green",
+          "col": 14,
+          "row": 0,
+          "w": 2,
+          "h": 2,
+          "kind": "furniture"
+        },
+        {
+          "name": "mart-checkout-counter",
+          "col": 16,
+          "row": 0,
+          "w": 3,
+          "h": 2,
+          "kind": "furniture"
+        },
+        {
+          "name": "mart-display-rug",
+          "col": 19,
+          "row": 0,
+          "w": 3,
+          "h": 2,
+          "kind": "furniture"
+        },
+        {
+          "name": "home-bed",
+          "col": 0,
+          "row": 3,
+          "w": 2,
+          "h": 3,
+          "kind": "furniture"
+        },
+        {
+          "name": "home-tv-console",
+          "col": 2,
+          "row": 3,
+          "w": 2,
+          "h": 2,
+          "kind": "furniture"
+        },
+        {
+          "name": "home-study-desk",
+          "col": 4,
+          "row": 3,
+          "w": 2,
+          "h": 2,
+          "kind": "furniture"
+        },
+        {
+          "name": "home-bookshelf",
+          "col": 6,
+          "row": 3,
+          "w": 2,
+          "h": 2,
+          "kind": "furniture"
+        },
+        {
+          "name": "home-stairs-plants",
+          "col": 8,
+          "row": 3,
+          "w": 4,
+          "h": 2,
+          "kind": "furniture"
+        },
+        {
+          "name": "home-clock-map",
+          "col": 12,
+          "row": 3,
+          "w": 2,
+          "h": 1,
+          "kind": "furniture"
+        }
+      ]
+    },
+    {
+      "file": "scarloxy-chipset-dungeon-gym.png",
+      "blocks": [
+        {
+          "name": "cave-terrain-kit",
+          "col": 0,
+          "row": 0,
+          "w": 8,
+          "h": 4,
+          "kind": "terrain"
+        },
+        {
+          "name": "cave-entrance-arch",
+          "col": 8,
+          "row": 0,
+          "w": 3,
+          "h": 3,
+          "kind": "structure"
+        },
+        {
+          "name": "cave-crystal-pool",
+          "col": 11,
+          "row": 0,
+          "w": 3,
+          "h": 3,
+          "kind": "water"
+        },
+        {
+          "name": "cave-crystals-strip",
+          "col": 14,
+          "row": 0,
+          "w": 3,
+          "h": 2,
+          "kind": "rock"
+        },
+        {
+          "name": "cave-hm-rocks-ladder",
+          "col": 17,
+          "row": 0,
+          "w": 3,
+          "h": 2,
+          "kind": "rock"
+        },
+        {
+          "name": "cave-bridge",
+          "col": 20,
+          "row": 0,
+          "w": 3,
+          "h": 2,
+          "kind": "structure"
+        },
+        {
+          "name": "ruin-altar",
+          "col": 23,
+          "row": 0,
+          "w": 3,
+          "h": 2,
+          "kind": "structure"
+        },
+        {
+          "name": "ghost-tower-props",
+          "col": 26,
+          "row": 0,
+          "w": 2,
+          "h": 2,
+          "kind": "structure"
+        },
+        {
+          "name": "gym-court-floor",
+          "col": 0,
+          "row": 4,
+          "w": 6,
+          "h": 4,
+          "kind": "terrain"
+        },
+        {
+          "name": "gym-glass-arch",
+          "col": 6,
+          "row": 4,
+          "w": 4,
+          "h": 2,
+          "kind": "structure"
+        },
+        {
+          "name": "gym-statues-banners",
+          "col": 10,
+          "row": 4,
+          "w": 4,
+          "h": 2,
+          "kind": "structure"
+        },
+        {
+          "name": "gym-leader-dais",
+          "col": 6,
+          "row": 6,
+          "w": 4,
+          "h": 3,
+          "kind": "structure"
+        }
+      ]
+    },
+    {
+      "file": "scarloxy-chipset-marsh-factory.png",
+      "blocks": [
+        {
+          "name": "marsh-boardwalk-kit",
+          "col": 0,
+          "row": 0,
+          "w": 8,
+          "h": 4,
+          "kind": "terrain"
+        },
+        {
+          "name": "safari-gate-arch",
+          "col": 8,
+          "row": 0,
+          "w": 4,
+          "h": 3,
+          "kind": "structure"
+        },
+        {
+          "name": "marsh-willow-tree",
+          "col": 12,
+          "row": 0,
+          "w": 2,
+          "h": 3,
+          "kind": "tree"
+        },
+        {
+          "name": "marsh-reeds-lilies",
+          "col": 14,
+          "row": 0,
+          "w": 3,
+          "h": 1,
+          "kind": "deco"
+        },
+        {
+          "name": "factory-transformers",
+          "col": 14,
+          "row": 1,
+          "w": 4,
+          "h": 2,
+          "kind": "structure"
+        },
+        {
+          "name": "cargo-container-red",
+          "col": 18,
+          "row": 0,
+          "w": 4,
+          "h": 2,
+          "kind": "structure"
+        },
+        {
+          "name": "cargo-container-blue",
+          "col": 22,
+          "row": 0,
+          "w": 4,
+          "h": 2,
+          "kind": "structure"
+        },
+        {
+          "name": "factory-conveyor-fence",
+          "col": 18,
+          "row": 2,
+          "w": 6,
+          "h": 1,
+          "kind": "structure"
+        },
+        {
+          "name": "factory-pipes-cones",
+          "col": 24,
+          "row": 2,
+          "w": 3,
+          "h": 1,
+          "kind": "deco"
+        },
+        {
+          "name": "power-plant-bldg",
+          "col": 0,
+          "row": 4,
+          "w": 6,
+          "h": 6,
+          "kind": "structure"
+        },
+        {
+          "name": "wind-turbine",
+          "col": 6,
+          "row": 4,
+          "w": 2,
+          "h": 4,
+          "kind": "structure"
+        }
+      ]
     }
   ],
   "charsets": [

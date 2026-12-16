@@ -41,6 +41,12 @@ export const SCARLOXY_CHIPSET_ASSETS = [
   { textureKey: "tex_scarloxy_chipset_wilds", path: `${ASSET_DIR}/scarloxy-chipset-wilds.png`, name: "Scarloxy 사막/설원 ChipSet" },
   { textureKey: "tex_scarloxy_chipset_indoor", path: `${ASSET_DIR}/scarloxy-chipset-indoor.png`, name: "Scarloxy 실내 가구 ChipSet (가구만 · 바닥·벽 없음)" },
   { textureKey: "tex_scarloxy_chipset_city", path: `${ASSET_DIR}/scarloxy-chipset-city.png`, name: "Scarloxy 대도시 ChipSet (GBA 포켓몬)" },
+  { textureKey: "tex_scarloxy_chipset_harbor", path: `${ASSET_DIR}/scarloxy-chipset-harbor.png`, name: "Scarloxy 항구·해변·연구소·도로 ChipSet (GBA 포켓몬)" },
+  { textureKey: "tex_scarloxy_chipset_volcano", path: `${ASSET_DIR}/scarloxy-chipset-volcano.png`, name: "Scarloxy 화산·온천·협곡 ChipSet (GBA 포켓몬)" },
+  { textureKey: "tex_scarloxy_chipset_traditional", path: `${ASSET_DIR}/scarloxy-chipset-traditional.png`, name: "Scarloxy 전통·단풍·신사·발광숲 ChipSet (GBA 포켓몬)" },
+  { textureKey: "tex_scarloxy_chipset_interior_props", path: `${ASSET_DIR}/scarloxy-chipset-interior-props.png`, name: "Scarloxy 실내 전문 기물 ChipSet (센터·연구소·마트·민가)" },
+  { textureKey: "tex_scarloxy_chipset_dungeon_gym", path: `${ASSET_DIR}/scarloxy-chipset-dungeon-gym.png`, name: "Scarloxy 동굴·유적·온실체육관 ChipSet (GBA 포켓몬)" },
+  { textureKey: "tex_scarloxy_chipset_marsh_factory", path: `${ASSET_DIR}/scarloxy-chipset-marsh-factory.png`, name: "Scarloxy 대습초원·사파리·발전소 ChipSet (GBA 포켓몬)" },
 ] as const satisfies readonly ScarloxyBundledAsset[];
 
 export const SCARLOXY_CHARSET_ASSETS = [
@@ -208,6 +214,15 @@ const TERRAIN_BLOCK_LABELS: Record<string, { readonly name: string; readonly des
   "indoor-all": { name: "실내 타일", description: "실내 벽 프레임·바닥·창문·계단 단상 타일입니다. 벽 타일은 통행 불가로 조정해 사용하세요." },
   "city-road-kit": { name: "대도시 도로·횡단보도·인도", description: "포켓몬 대도시 아스팔트 차도·횡단보도·보도블록·공원 녹지 지형입니다." },
   "city-plaza-tiles": { name: "대도시 광장 바닥·계단", description: "포켓몬 대도시 중앙 광장 석재 바닥·문양 타일·계단 지형입니다." },
+  "harbor-pier-kit": { name: "항구 목조 부두·안벽", description: "목조 부두·석재 안벽·다리·부표 지형 키트입니다." },
+  "harbor-beach-kit": { name: "열대 해변·파도·산호초", description: "백사장·파도 포말·산호초 얕은 물·해변 소품 지형입니다." },
+  "route-ledge-waterfall": { name: "일방통행 점프턱·폭포·울타리", description: "포켓몬 도로 점프 턱(Ledge)·폭포·흰/나무 울타리·징검다리 키트입니다." },
+  "volcano-ash-kit": { name: "화산재·붉은 협곡 지형", description: "화산재 풀밭·붉은 협곡 절벽·화산 계단 지형 키트입니다." },
+  "trad-autumn-kit": { name: "단풍길·신사 석재 마당", description: "단풍 낙엽 잔디·신사 돌바닥·주홍 계단·선정원 지형입니다." },
+  "trad-bamboo-pond-kit": { name: "연못·대나무숲·발광초원", description: "잉어 연꽃 연못·대나무숲·주홍 아치다리 지형 키트입니다." },
+  "cave-terrain-kit": { name: "고명도 청회색 동굴 지형", description: "청회색 GBA 동굴 암벽·바닥·계단·광산 레일 지형입니다." },
+  "gym-court-floor": { name: "체육관 배틀 코트·온실 바닥", description: "배틀 원형 코트·온실 화단 바닥·방향 화살표·워프 발판입니다." },
+  "marsh-boardwalk-kit": { name: "대습초원·목조 데크 지형", description: "늪지 연못·진흙·목조 산책로·사파리 풀숲 지형입니다." },
 };
 
 /**
