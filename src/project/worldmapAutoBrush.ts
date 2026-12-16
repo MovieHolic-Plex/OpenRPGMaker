@@ -12,6 +12,14 @@ const ALIASES: Record<string, string> = {
   '숲': 'forest', '활엽수 숲': 'forest', '침엽수 숲': 'conifer', '눈 숲': 'snowforest', '설원 숲': 'snowforest',
   '눈 덮인 숲': 'snowforest', '눈 덮인 침엽수 숲': 'snowforest', '설원 침엽수림': 'snowforest',
   '산': 'mountain', '산맥': 'mountain', '설산': 'snowmountain', '눈 산맥': 'snowmountain',
+  // worldmap-terrain-v2 miniature overworld aliases
+  '심해': 'wm_v2_deep_ocean', '대양': 'wm_v2_deep_ocean', '에메랄드 평원': 'wm_v2_emerald_plains', '고원 숲': 'wm_v2_highland_forest',
+  '알파인 산맥': 'wm_v2_alpine_peaks', '만년설 산맥': 'wm_v2_alpine_peaks',
+  '벚꽃숲': 'wm_v2_sakura_grove', '동양 숲': 'wm_v2_sakura_grove', '카르스트 산맥': 'wm_v2_karst_peaks', '기암산맥': 'wm_v2_karst_peaks',
+  '계단식 논': 'wm_v2_terraced_fields', '황금 모래언덕': 'wm_v2_golden_dunes', '산호초 바다': 'wm_v2_coral_atoll',
+  '붉은 메사 산맥': 'wm_v2_red_canyon_peaks', '메가시티': 'wm_v2_megacity_sprawl', '고속도로망': 'wm_v2_highway_network',
+  '황무지 분화구': 'wm_v2_wasteland_crater', '운해': 'wm_v2_cloud_sea', '구름바다': 'wm_v2_cloud_sea',
+  '수정 산맥': 'wm_v2_crystal_peaks', '가시숲': 'wm_v2_blighted_mire', '저주받은 숲': 'wm_v2_blighted_mire',
 };
 export function worldmapBrushMaterial(t: TilesetDef | undefined, tile: number): Material | undefined {
   const tags = t?.tileMeta?.[tile]?.tags;

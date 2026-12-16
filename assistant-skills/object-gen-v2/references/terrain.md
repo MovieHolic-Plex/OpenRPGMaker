@@ -40,6 +40,19 @@ RPG 맵에서 캐릭터(`24×32`)·NPC·기물이 바닥에 묻히지 않으려�
 2. **외곽 바닥(`outer.png`) 랜덤 모래알 노이즈 금지:** 전체 면적의 `88~92%`를 차분한 기본 톤으로 두고 `2px` 가로 미세 다발(`±1` 스텝)을 `6~10%`만 배치해 16px 타일링 와플 노이즈를 없앤다.
 3. **24×32 캐릭터 전경 VQA 필수:** `terrain sheet --charset public/assets/generated/charsets/FantasyPeople1.png`로 실제 캐릭터를 바닥 위에 올린 3× 시트를 육안 검수한 뒤에만 번들에 굽는다.
 
+## v3 유기적 손도트 & 무반복 제작 레시피 (`GPT-6.3 Astra Medium` 권장, `2026-12-15` 실증)
+
+지형 팩 신규 제작·리마스터에서는 **`gpt-6.3-astra` (`reasoningEffort: "medium"`)** 또는 `gemini-4-carbon (medium)`에서 아래 3대 규칙을 강제한다:
+
+1. **48×32 연속 3변주 절벽 (`cliff-34` 26타일 표준):**
+   - `face_top_m`/`face_bot_m` 1종만 그리면 16px마다 암반 균열이 도장처럼 반복된다. **48×32px 연속 래핑 절벽 캔버스**에 비대칭 암괴·균열·이끼·낙석을 조각한 뒤 `face_top_m0..m2.png`, `face_bot_m0..m2.png`(및 호환 복사본 `face_top_m.png`, `face_bot_m.png`)로 슬라이스하고, 상·하단 림도 2변주(`rim_n0/n1`, `rim_s0/s1`)로 만든다.
+   - `bake_modern_city_terrain_packs.py`가 6개 변주 타일(`face_top_m1/m2`, `face_bot_m1/m2`, `rim_n1`, `rim_s1`)을 자동 감지해 `mc-cliff-<slug>-facade-wide`(5×2 무반복 절벽 킷)과 `<cliffGroupId>-variants` 그룹으로 가산 베이킹한다(`pinDiffs=0`).
+2. **비격자 손도트 문법 (인공 "코드 도트" 격자·삼각파 금지):**
+   - 균일 `range(0, 64, 8)` 동일 직사각 벽돌·주기적 `sin/cos` 파형 금지. 돌길은 가변 크기 판석(`4×3~9×7`)과 온·냉 석재 톤 혼합, 원목 마루는 가변 널 길이·옹이·에이징, 밭고랑은 불규칙 흙덩이로 유기적 손도트 질감을 빚는다.
+3. **`b00` 무방향 균일 + 수계 호안 명시 (`organic_pit_rim` vs `recessed_collar`):**
+   - 1~2칸 직선 변두리(`m != 255`)가 1:1 재사용하는 `b00` 셀에는 **방향성 강한 사선 띠·밝은 점·이끼 뭉침·큰 균열을 절대 넣지 않는다**(포인트 장식은 `b01..b15`에만 배치).
+   - 자연 강·바다·늪·빙하·용암은 반드시 `synthesize_basin_47(..., style="natural", organic_pit_rim=True)`를, 도시 운하·하수·사이버 수로는 `style="stone", recessed_collar=True`를 명시한다.
+
 ## 팩 로드맵 (`TERRAIN_PACK_REGISTRY`)
 
 - **`roads`** (16종 · 8방 47-블롭): 현대·노면파손·아포칼립스·좀비랜드·배드랜드·눈길·네온야간·중세자갈·중세마차흙길·고대유적·동양박석·사막사암·사이버금속·목재판자·시골자갈·화산흑요석

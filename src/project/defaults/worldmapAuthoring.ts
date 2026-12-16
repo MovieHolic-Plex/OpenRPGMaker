@@ -9,6 +9,10 @@ const BACKGROUND_NAMES: Record<string, string> = { grass: '초원', sand: '사�
 function materialName(name: string, background: string): string {
     return BACKGROUND_NAMES[background] ? `${name} · ${BACKGROUND_NAMES[background]}` : name;
 }
+const WATER_V2_KINDS = ['wm_v2_deep_ocean', 'wm_v2_coral_atoll', 'wm_v2_cloud_sea'] as const;
+const LIQUID_KINDS = ['sea', 'river', 'lava', 'toxic', ...WATER_V2_KINDS];
+const WATER_TAG_KINDS = ['sea', 'river', 'wm_v2_deep_ocean', 'wm_v2_coral_atoll'];
+
 /** Refresh only bundle-owned liquid flags, including prototypes saved before deployment. */
 function ensureWaterFlags(t: TilesetDef): boolean {
     const sheet = getSheet();
@@ -20,7 +24,7 @@ function ensureWaterFlags(t: TilesetDef): boolean {
     let changed = false;
     for (const {sourceTile, targetTile} of cells) {
         const kind = sheet.tiles[sourceTile]?.kind;
-        if (!kind || !['sea', 'river', 'lava', 'toxic'].includes(kind) && !kind.startsWith('bridge-')) continue;
+        if (!kind || !LIQUID_KINDS.includes(kind) && !kind.startsWith('bridge-')) continue;
         const meta = t.tileMeta?.[targetTile];
         if (meta?.source !== 'bundled-default') continue;
         const pass = t.passability[targetTile];
@@ -31,7 +35,7 @@ function ensureWaterFlags(t: TilesetDef): boolean {
             meta.passage = horizontal || vertical ? 'passable' : 'solid';
             changed = true;
         }
-        if (['sea', 'river'].includes(kind) && !meta.tags?.includes('water')) {
+        if (WATER_TAG_KINDS.includes(kind) && !meta.tags?.includes('water')) {
             meta.tags = [...(meta.tags ?? []), 'water'];
             changed = true;
         }
@@ -46,9 +50,9 @@ function groups(remap: (tile: number) => number): AutotileGroup[] {
         // Cross-background paths join. River mouths meet the sea; coasts meet all land.
         // A river draws its own banks, so land beside it (coast or another ground) does not draw a second edge.
         const riverLike = (t: { kind: string }) => t.kind === 'river' || t.kind.startsWith('bridge-');
-        const lowerGround = b.layer !== 'upper' && !['sea', 'river', 'lava', 'toxic', 'road'].includes(b.kind) && !b.kind.startsWith('bridge-');
+        const lowerGround = b.layer !== 'upper' && ![...LIQUID_KINDS, 'road', 'wm_v2_highway_network'].includes(b.kind) && !b.kind.startsWith('bridge-');
         const connects = sheet.tiles.flatMap((t, i) => (b.background === 'sea'
-            ? t.layer === 'lower' && !['sea', 'lava', 'toxic'].includes(t.kind)
+            ? t.layer === 'lower' && !['sea', 'lava', 'toxic', ...WATER_V2_KINDS].includes(t.kind)
             : b.kind === 'river' || b.kind.startsWith('bridge-') ? ['river', 'sea'].includes(t.kind) || t.kind.startsWith('bridge-')
                 : b.kind === 'road' ? t.kind === 'road' || t.kind.startsWith('bridge-')
                     : forests.includes(b.kind) ? forests.includes(t.kind)
