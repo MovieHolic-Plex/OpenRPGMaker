@@ -52,9 +52,9 @@ async function buildSingleDemo(id: FlagshipDemoId): Promise<FlagshipDemoBuildRes
       result = createEmeraldCrownFlagshipDemo();
       break;
     }
-    case "first-love": {
-      const { createFirstLoveFlagshipDemo } = await import("@/project/flagship/firstLove");
-      result = createFirstLoveFlagshipDemo();
+    case "festival-heart": {
+      const { createFestivalHeartFlagshipDemo } = await import("@/project/flagship/festivalHeart");
+      result = createFestivalHeartFlagshipDemo();
       break;
     }
     default: {

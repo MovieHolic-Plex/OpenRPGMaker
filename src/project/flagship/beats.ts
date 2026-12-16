@@ -58,27 +58,31 @@ export const EMERALD_CROWN_STYLE_LOCK: FlagshipStyleLock = {
   bannedProperNouns: BANNED_IP_PROPER_NOUNS,
 } as const;
 
-export const FIRST_LOVE_STYLE_LOCK: FlagshipStyleLock = {
-  demoId: "first-love",
+export const FESTIVAL_HEART_STYLE_LOCK: FlagshipStyleLock = {
+  demoId: "festival-heart",
   presetId: "story-cutscene",
   resolution: { width: 480, height: 270 },
-  cameraZoom: 1,
-  dialogueStyle: "pixel-cinematic",
-  allowedTilesetIds: ["modern_city", "modern_campus"],
-  allowedCharsetPrefixes: [
-    "oprn-charset-modern-city",
-    "tex_oprn_charset_modern_city",
-    "oprn-charset-modern-school",
-    "tex_oprn_charset_modern_school",
+  cameraZoom: 2,
+  dialogueStyle: "cinematic-bust-veil",
+  allowedTilesetIds: [
+    "modern_campus",
+    "modern_city",
   ],
-  allowedPortraitPrefixes: ["shared-mc-", "shared-ms-"],
+  allowedCharsetPrefixes: [
+    "oprn-charset-festival-heart",
+    "fh_walk_",
+  ],
+  allowedPortraitPrefixes: [
+    "fh_bust_",
+    "fh_cg_",
+  ],
   bannedProperNouns: BANNED_IP_PROPER_NOUNS,
 } as const;
 
 export const FLAGSHIP_STYLE_LOCKS: Readonly<Record<FlagshipDemoId, FlagshipStyleLock>> = {
   "chrono-bell": CHRONO_BELL_STYLE_LOCK,
   "emerald-crown": EMERALD_CROWN_STYLE_LOCK,
-  "first-love": FIRST_LOVE_STYLE_LOCK,
+  "festival-heart": FESTIVAL_HEART_STYLE_LOCK,
 } as const;
 
 export const CHRONO_BELL_BEATS: readonly FlagshipBeat[] = [
@@ -187,14 +191,58 @@ export const EMERALD_CROWN_BEATS: readonly FlagshipBeat[] = [
   },
 ] as const;
 
-const FIRST_LOVE_BEATS: readonly FlagshipBeat[] = [
-  { id: "fl-01", atMinute: 0, act: "월요일", mapKey: "fl_platform_am", sceneTitle: "첫 출근", playerFeel: "아침 승강장에서 회사까지 걸어간다", mechanics: ["autorun"], sharedAssets: ["oprn-charset-modern-city3"] },
-  { id: "fl-02", atMinute: 2, act: "월요일", mapKey: "fl_office", sceneTitle: "처음 뵙겠습니다", playerFeel: "사수로 온 첫사랑이 모르는 척한다", mechanics: ["choices", "bust-expression"], sharedAssets: ["shared-mc-casual-m02-expressions-bust-base"] },
-  { id: "fl-03", atMinute: 6, act: "월요일", mapKey: "fl_rooftop", sceneTitle: "옥상", playerFeel: "모르는 사이로 하자는 부탁", mechanics: ["choices", "affection", "changeTile"], sharedAssets: [] },
-  { id: "fl-04", atMinute: 8, act: "월요일 밤", mapKey: "fl_broadcast", sceneTitle: "94.3MHz 방송실", playerFeel: "세피아 회상 — 주파수 퍼즐로 마지막 사연 해금", mechanics: ["tint", "puzzle", "original-bgm"], sharedAssets: ["modern_campus"] },
-  { id: "fl-05", atMinute: 12, act: "금요일 밤", mapKey: "fl_office_pm", sceneTitle: "야근과 승차권", playerFeel: "비워진 책상에서 부산행 승차권을 발견한다", mechanics: ["choices", "switch"], sharedAssets: [] },
-  { id: "fl-06", atMinute: 16, act: "금요일 밤", mapKey: "fl_platform_pm", sceneTitle: "막차", playerFeel: "기억 조각과 선택으로 3종 엔딩 분기", mechanics: ["triggerEnding", "affection"], sharedAssets: [] },
-];
+export const FESTIVAL_HEART_BEATS: readonly FlagshipBeat[] = [
+  {
+    id: "fh_beat_00_opening",
+    atMinute: 0,
+    act: "0막 · 5컷 도트 오프닝 & D-7 교실 난입",
+    mapKey: "fh_classroom",
+    sceneTitle: "가을 불꽃 D-7 → 한유나 5만 원 예산 봉투 난입 → 축제 기획부실 아지트 결성",
+    playerFeel: "첫 60초 안에 이름 입력(선택) 후 유나가 교실에 뛰어들어 예산 봉투를 떠안기고, 부실에서 도현·소라·민재와 만나 곧장 자유 탐험을 시작한다.",
+    mechanics: ["enterHeroName", "transfer", "locationBanner", "changeFace"],
+    sharedAssets: ["modern_campus", "fh_cg_title", "fh_bust_yuna_surprised"],
+  },
+  {
+    id: "fh_beat_01_minigames",
+    atMinute: 3,
+    act: "1막 · 7일 × 3슬롯 자유 행동 & 3대 네이티브 미니게임",
+    mapKey: "fh_cafe",
+    sceneTitle: "카페 라떼아트(센스↑) · 옥상 기타 리듬(용기↑) · 부실 포스터 검수(배려↑) · 교실 서류 정리",
+    playerFeel: "학교와 번화가를 오가며 3종 네이티브 미니게임과 핫스팟으로 스탯·용돈·축제 준비도를 올리고, 부실 벽에 포스터가 걸리는 changeTile 변화를 체감한다.",
+    mechanics: ["actionGauge", "Timed Choice", "inspectHotspot", "changeTile"],
+    sharedAssets: ["modern_campus", "modern_city"],
+  },
+  {
+    id: "fh_beat_02_gifts_and_schedule",
+    atMinute: 7,
+    act: "2막 · 24시 편의점 선물 숍 & 시간대별 NPC 스케줄",
+    mapKey: "fh_konbini",
+    sceneTitle: "딸기 산도 · 참치마요 삼각김밥 · 빈티지 기타 피크 맞춤 선물 & 5표정 흉상 반응",
+    playerFeel: "시간대(아침/방과후/저녁/밤)에 따라 달라지는 4인의 동선을 쫓아가 맞춤 선물을 건네며 64×64 5표정 도트 흉상 반응을 본다.",
+    mechanics: ["shop", "presentItem", "changeFriendship", "npcSchedule"],
+    sharedAssets: ["modern_city", "fh_bust_yuna_blush", "fh_bust_dohyun_blush", "fh_bust_sora_blush"],
+  },
+  {
+    id: "fh_beat_03_d4_jealousy",
+    atMinute: 11,
+    act: "3막 · D-4 저녁 6시 더블부킹 질투 클라이맥스",
+    mapKey: "fh_clubroom",
+    sceneTitle: "두 사람 동시 초대 충돌 & D-5~D-6 진심 사과 + 최애 선물 회복 루트",
+    playerFeel: "두 명 이상과 가까워지면 D-4 저녁 6시 약속이 충돌해 삐진 표정(bust-sad)이 뜨고, 다음 날 최애 선물과 진심 사과로 화해하며 호감이 반등한다.",
+    mechanics: ["choices", "fork", "changeFace", "changeFriendship"],
+    sharedAssets: ["modern_campus", "fh_bust_sora_sad", "fh_bust_minjae_surprised"],
+  },
+  {
+    id: "fh_beat_04_dday_endings",
+    atMinute: 15,
+    act: "4막 · D-DAY 강변 불꽃놀이 클라이맥스 & 6종 멀티 엔딩",
+    mapKey: "fh_riverpark",
+    sceneTitle: "강변 야시장 부스·등불 점등(changeTile) → 불꽃 아래 고백 → 6종 엔딩 & 추억 앨범 해금",
+    playerFeel: "준비도에 따라 야시장 노점과 등불이 켜진 강변 불꽃공원에서 고백을 선택해 유나·도현·소라 트루 엔딩, 우정·노멀·솔로 6종 엔딩과 VN 갤러리 CG를 해금한다.",
+    mechanics: ["changeTile", "showPicture", "triggerEnding", "oprnVnExtras"],
+    sharedAssets: ["modern_city", "fh_cg_yuna", "fh_cg_dohyun", "fh_cg_sora", "fh_cg_group"],
+  },
+] as const;
 
 export const FLAGSHIP_BEAT_MANIFESTS: Readonly<Record<FlagshipDemoId, FlagshipBeatManifest>> = {
   "chrono-bell": {
@@ -245,26 +293,27 @@ export const FLAGSHIP_BEAT_MANIFESTS: Readonly<Record<FlagshipDemoId, FlagshipBe
     beats: EMERALD_CROWN_BEATS,
     styleLock: EMERALD_CROWN_STYLE_LOCK,
   },
-  "first-love": {
-    id: "first-love",
-    title: "첫사랑: 10년 전의 주파수",
-    subtitle: "풀 도트 감성 기억 탐색 어드벤처 · 5개의 기억 조각과 3종의 엔딩",
+  "festival-heart": {
+    id: "festival-heart",
+    title: "D-7: 축제의 밤에 고백할게!",
+    subtitle: "일주일 뒤 불꽃이 터지는 밤 · 현대 청춘 연애 시뮬레이션 RPG",
     genreChoiceId: "story-cutscene",
     targetMinutes: 18,
-    mapCount: 9,
-    endingCount: 3,
+    mapCount: 8,
+    endingCount: 6,
     releaseOrder: 3,
     priorityRank: 3,
-    summary: "첫 출근 날, 10년 전 말없이 사라졌던 방송부 첫사랑을 사수로 다시 만난 신입 디자이너 윤서하. 사무실·도심·편의점·노을 옥상과 10년 전 방송실을 직접 탐색하며 5개의 기억 조각을 모으고 94.3MHz 주파수 퍼즐을 풀어 진심에 닿는 100% 픽셀아트 감성 어드벤처.",
-    thumb: "/assets/generated/title/first-love-ending-a.jpg",
+    summary: "한빛고 가을 불꽃축제까지 남은 일주일, 전학생 한시우가 축제 기획부에서 한유나·서도현·채소라와 함께 라떼아트·기타 리듬·포스터 검수 미니게임과 선물·D-4 더블부킹 질투 분기를 거쳐 6종 멀티 엔딩에 도달하는 현대 청춘 연애 시뮬레이션 RPG.",
+    thumb: "/assets/festival-heart/cg/title-keyart.png",
     cast: [
-      { id: "actor_hero", name: "윤서하", role: "주인공 · 신입 UX 디자이너", assetId: "shared-mc-office-f03-expressions-bust-base" },
-      { id: "npc_fl_jihu", name: "강지후", role: "첫사랑 · 앱 개발 선임, 서하의 사수", assetId: "shared-mc-casual-m02-expressions-bust-base" },
-      { id: "npc_fl_minho", name: "차민호", role: "입사 동기 · 백엔드 신입", assetId: "shared-mc-casual-m03-expressions-bust-base" },
-      { id: "npc_fl_lead", name: "오정민", role: "프로덕트팀 팀장", assetId: "shared-mc-office-f02-expressions-bust-base" },
+      { id: "actor_hero", name: "한시우", role: "주인공 · 2학년 3반 전학생", assetId: "oprn-charset-festival-heart" },
+      { id: "fh_yuna", name: "한유나", role: "축제 기획부 부장 · 공략 1", assetId: "fh_bust_yuna_base" },
+      { id: "fh_dohyun", name: "서도현", role: "밴드부 3학년 기타리스트 · 공략 2", assetId: "fh_bust_dohyun_base" },
+      { id: "fh_sora", name: "채소라", role: "미술부 & 편의점 알바 · 공략 3", assetId: "fh_bust_sora_base" },
+      { id: "fh_minjae", name: "강민재", role: "2학년 3반 절친 · 연애 윙맨", assetId: "fh_bust_minjae_base" },
     ],
-    beats: FIRST_LOVE_BEATS,
-    styleLock: FIRST_LOVE_STYLE_LOCK,
+    beats: FESTIVAL_HEART_BEATS,
+    styleLock: FESTIVAL_HEART_STYLE_LOCK,
   },
 } as const;
 
@@ -272,7 +321,7 @@ export const FLAGSHIP_DEMO_BY_CHOICE: Partial<Record<NewProjectChoiceId, Flagshi
   "adventure-jrpg": "chrono-bell",
   "monster-collect": "emerald-crown",
   "partner-raise": "emerald-crown",
-  "story-cutscene": "first-love",
+  "story-cutscene": "festival-heart",
 } as const;
 
 export const FLAGSHIP_DEMO_ID_BY_CHOICE = FLAGSHIP_DEMO_BY_CHOICE;

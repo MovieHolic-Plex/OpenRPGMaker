@@ -46,10 +46,6 @@ const DEMOS: Record<string, { readonly slug: string; readonly builtin?: string; 
     slug: "astra-horizon", builtin: "emerald-crown", pointer: true,
     description: "OPRN 에디터로 만든 몬스터 수집 RPG 데모입니다. 다우닝 시티 연구소에서 첫 파트너를 고르고, 풀숲에서 몬스터를 잡고, 체육관을 돌아 아스트라 성소까지 갑니다(약 30분).",
   },
-  "first-love": {
-    slug: "first-love", builtin: "first-love",
-    description: "OPRN 에디터로 만든 감성 도트 스토리 어드벤처 데모입니다. 선택과 기억 탐색에 따라 엔딩이 갈립니다(약 20분).",
-  },
 };
 const ALIASES: Record<string, FlagshipDemoId> = { "fallen-star": "chrono-bell", "astra-horizon": "emerald-crown" };
 

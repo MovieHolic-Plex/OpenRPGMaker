@@ -4,7 +4,7 @@ import type { Project } from "@/project/types";
 export const FLAGSHIP_DEMO_IDS = [
   "chrono-bell",
   "emerald-crown",
-  "first-love",
+  "festival-heart",
 ] as const;
 
 export type FlagshipDemoId = (typeof FLAGSHIP_DEMO_IDS)[number];

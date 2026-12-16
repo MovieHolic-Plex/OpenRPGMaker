@@ -1250,7 +1250,7 @@ function sampleProjectCommands(): readonly MenuCommand[] {
   return [
     item("폴른 스타: 추락한 별과 태엽의 성녀 (기본 JRPG 데모)", "menu-project-demo-chrono-bell", () => void loadFlagshipDemoInEditor("chrono-bell")),
     item("아스트라 호라이즌: 다우닝 시티와 여명의 날개 (기본 몬스터 수집 데모)", "menu-project-demo-emerald-crown", () => void loadFlagshipDemoInEditor("emerald-crown")),
-    item("첫사랑 (기본 감성 스토리 데모)", "menu-project-demo-first-love", () => void loadFlagshipDemoInEditor("first-love")),
+    item("D-7: 축제의 밤에 고백할게! (기본 연애 시뮬레이션 RPG 데모)", "menu-project-demo-festival-heart", () => void loadFlagshipDemoInEditor("festival-heart")),
     { kind: "separator" },
     item("고대 유적의 파수꾼: 세 개의 무기 (2D 액션 RPG · 손맛 튜닝 예제)", "menu-project-action-rpg-demo", () => void newActionRpgDemoProject()),
     item("Scarloxy 몬스터 초원 데모", "menu-project-scarloxy-demo", () => void newScarloxyDemoProject()),

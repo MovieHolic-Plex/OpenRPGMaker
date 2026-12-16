@@ -299,8 +299,134 @@
   transition: transform 220ms ease-out;
 }
 
+.battle-capture-orb[data-ball-variant="super"] {
+  background:
+    linear-gradient(125deg, transparent 22%, rgb(228 60 66) 23% 34%, transparent 35% 65%, rgb(228 60 66) 66% 77%, transparent 78%),
+    radial-gradient(circle at 34% 28%, rgb(172 224 255) 0 16%, rgb(46 116 218) 18% 58%, rgb(24 54 118) 100%);
+  border-color: rgb(22 36 70);
+}
+.battle-capture-orb[data-ball-variant="ultra"] {
+  background:
+    linear-gradient(90deg, transparent 36%, rgb(246 204 58) 37% 63%, transparent 64%),
+    radial-gradient(circle at 34% 28%, rgb(120 124 134) 0 14%, rgb(48 52 60) 16% 62%, rgb(20 22 28) 100%);
+  border-color: rgb(26 24 20);
+}
+.battle-capture-orb[data-ball-variant="master"] {
+  background:
+    radial-gradient(circle at 26% 32%, rgb(236 88 186) 0 18%, transparent 20%),
+    radial-gradient(circle at 74% 32%, rgb(236 88 186) 0 18%, transparent 20%),
+    radial-gradient(circle at 36% 28%, rgb(216 176 255) 0 14%, rgb(126 56 186) 16% 60%, rgb(62 24 102) 100%);
+  border-color: rgb(42 18 68);
+  box-shadow: 0 0 8px rgb(196 116 255 / 65%);
+}
+.battle-capture-orb[data-ball-variant="net"] {
+  background:
+    repeating-linear-gradient(45deg, rgb(24 44 52 / 70%) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(-45deg, rgb(24 44 52 / 70%) 0 2px, transparent 2px 6px),
+    radial-gradient(circle at 34% 28%, rgb(186 248 242) 0 14%, rgb(44 166 172) 16% 60%, rgb(22 86 98) 100%);
+  border-color: rgb(20 50 58);
+}
+.battle-capture-orb[data-ball-variant="quick"] {
+  background:
+    linear-gradient(45deg, transparent 40%, rgb(252 216 56) 41% 59%, transparent 60%),
+    linear-gradient(-45deg, transparent 40%, rgb(252 216 56) 41% 59%, transparent 60%),
+    radial-gradient(circle at 34% 28%, rgb(176 226 255) 0 14%, rgb(44 134 226) 16% 60%, rgb(22 68 142) 100%);
+  border-color: rgb(22 46 96);
+}
+.battle-capture-orb[data-ball-variant="timer"] {
+  background:
+    linear-gradient(0deg, transparent 44%, rgb(224 58 58) 45% 55%, transparent 56%),
+    linear-gradient(90deg, transparent 44%, rgb(38 42 52) 45% 55%, transparent 56%),
+    radial-gradient(circle at 34% 28%, rgb(255 255 248) 0 18%, rgb(232 226 212) 20% 62%, rgb(156 150 140) 100%);
+  border-color: rgb(54 34 34);
+}
+.battle-capture-orb[data-ball-variant="repeat"] {
+  background:
+    radial-gradient(circle, rgb(252 214 68) 0 22%, rgb(34 32 38) 23% 34%, transparent 36%),
+    radial-gradient(circle at 34% 28%, rgb(255 186 152) 0 14%, rgb(224 72 48) 16% 62%, rgb(138 34 24) 100%);
+  border-color: rgb(56 22 18);
+}
+.battle-capture-orb[data-critical-capture="true"] {
+  box-shadow: 0 0 10px rgb(172 232 255 / 95%), 0 0 2px rgb(255 255 255);
+  filter: brightness(1.22) contrast(1.15);
+}
+.battle-capture-orb[data-critical-capture="true"].battle-orb-shake {
+  animation: battle-orb-crit-rock 340ms ease-in-out 1;
+}
+@keyframes battle-orb-crit-rock {
+  0%, 100% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+  18% { transform: translate(calc(-50% - 8px), -54%) rotate(-22deg) scale(1.08); }
+  38% { transform: translate(calc(-50% + 8px), -54%) rotate(22deg) scale(1.08); }
+  62% { transform: translate(calc(-50% - 5px), -52%) rotate(-12deg) scale(1.04); }
+  82% { transform: translate(calc(-50% + 4px), -50%) rotate(8deg) scale(1.02); }
+}
+
+/* 에메랄드 네이티브 도트 구슬 변종 색조(원본 도트 외곽을 유지하면서 볼 종류 구분) */
+.battle-scene[data-monster-style="emerald"] .battle-capture-orb[data-ball-variant="super"] {
+  filter: hue-rotate(195deg) saturate(1.35) drop-shadow(0 3px 0 rgb(24 32 44 / 55%));
+}
+.battle-scene[data-monster-style="emerald"] .battle-capture-orb[data-ball-variant="ultra"] {
+  filter: saturate(0.28) brightness(0.84) contrast(1.35) drop-shadow(0 0 2px rgb(246 204 58)) drop-shadow(0 3px 0 rgb(24 32 44 / 60%));
+}
+.battle-scene[data-monster-style="emerald"] .battle-capture-orb[data-ball-variant="master"] {
+  filter: hue-rotate(270deg) saturate(1.5) drop-shadow(0 0 3px rgb(216 146 255)) drop-shadow(0 3px 0 rgb(24 32 44 / 60%));
+}
+.battle-scene[data-monster-style="emerald"] .battle-capture-orb[data-ball-variant="net"] {
+  filter: hue-rotate(148deg) saturate(1.25) drop-shadow(0 3px 0 rgb(24 32 44 / 55%));
+}
+.battle-scene[data-monster-style="emerald"] .battle-capture-orb[data-ball-variant="quick"] {
+  filter: hue-rotate(210deg) brightness(1.12) saturate(1.45) drop-shadow(0 0 2px rgb(252 216 56)) drop-shadow(0 3px 0 rgb(24 32 44 / 55%));
+}
+.battle-scene[data-monster-style="emerald"] .battle-capture-orb[data-ball-variant="timer"] {
+  filter: saturate(0.45) brightness(1.18) drop-shadow(0 3px 0 rgb(24 32 44 / 55%));
+}
+.battle-scene[data-monster-style="emerald"] .battle-capture-orb[data-ball-variant="repeat"] {
+  filter: hue-rotate(24deg) saturate(1.45) drop-shadow(0 3px 0 rgb(24 32 44 / 55%));
+}
+.battle-scene[data-monster-style="emerald"] .battle-capture-orb[data-critical-capture="true"] {
+  filter: brightness(1.28) contrast(1.2) drop-shadow(0 0 4px rgb(172 232 255)) drop-shadow(0 3px 0 rgb(24 32 44 / 60%));
+}
+
+/* 잡힘 3별 황금 버스트 */
+.battle-capture-star {
+  position: absolute;
+  left: var(--orb-to-x);
+  top: var(--orb-to-y);
+  width: 18px;
+  height: 18px;
+  background: rgb(255 224 72);
+  clip-path: polygon(50% 0%, 63% 35%, 100% 38%, 72% 60%, 82% 96%, 50% 75%, 18% 96%, 28% 60%, 0% 38%, 37% 35%);
+  filter: drop-shadow(0 0 2px rgb(36 28 52)) drop-shadow(0 0 5px rgb(255 232 122 / 90%));
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 8;
+  animation: battle-capture-star-fly 640ms cubic-bezier(0.2, 0.85, 0.35, 1) forwards;
+}
+@keyframes battle-capture-star-fly {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4) rotate(-25deg); }
+  22% { opacity: 1; transform: translate(calc(-50% + var(--star-dx, 0px) * 0.55), calc(-50% + var(--star-dy, -36px) * 0.6)) scale(1.18) rotate(10deg); }
+  75% { opacity: 1; transform: translate(calc(-50% + var(--star-dx, 0px)), calc(-50% + var(--star-dy, -36px))) scale(1) rotate(24deg); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--star-dx, 0px)), calc(-50% + var(--star-dy, -36px) - 8px)) scale(0.6) rotate(36deg); }
+}
+
+/* 진화 장면 취소 힌트 */
+.emerald-evolution-cancel-hint {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  padding: 2px 8px;
+  border: 2px solid rgb(248 240 200 / 70%);
+  border-radius: 4px;
+  background: rgb(20 34 42 / 78%);
+  color: rgb(248 248 232);
+  font: 12px / 1.3 var(--runtime-pixel-font);
+  letter-spacing: 0.03em;
+  z-index: 4;
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .battle-capture-orb, .battle-orb-shake, .battle-orb-caught, .battle-orb-burst, .battle-capture-thrower, .battle-capture-flash, .battle-capture-spark,
+  .battle-capture-orb, .battle-orb-shake, .battle-orb-caught, .battle-orb-burst, .battle-capture-thrower, .battle-capture-flash, .battle-capture-spark, .battle-capture-star,
   .battle-enemy.defeated .battle-enemy-image { animation-duration: 1ms; }
   .battle-scene .battle-field { transition: none; }
 }

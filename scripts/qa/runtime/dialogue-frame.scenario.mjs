@@ -1,5 +1,5 @@
 // 대사창 고정 틀 — 화자 → 내레이션 → 선택지 → 화자 … 를 넘기는 동안 상자의 위·아래 줄이 움직이지 않는지 잰다.
-// 픽스처: dialogue-frame-fixture.mts (DFRAME_WHICH=fallen|astra|firstlove) → .omo/runtime-qa/dframe/<which>.json
+// 픽스처: dialogue-frame-fixture.mts (DFRAME_WHICH=fallen|astra) → .omo/runtime-qa/dframe/<which>.json
 // 실행: DFRAME_WHICH=fallen npm run qa:runtime -- --scenario dialogue-frame --out verify-shots/runtime-qa/dialogue-frame-fallen
 // 숫자 근거: 페이지 안 rAF 기록기가 매 프레임 상자 사각을 남긴다 → <out>/rects.json (비트 스크린샷은 약 0.2초 간격의 띠).
 const which = process.env.DFRAME_WHICH ?? "fallen";

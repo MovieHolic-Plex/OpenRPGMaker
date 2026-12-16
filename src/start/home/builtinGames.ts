@@ -6,7 +6,7 @@
 // 2026-10-21 다시 찍음: 폴른 스타 새 타이틀 키아트(감독 선택)·아스트라 오프닝 재연출 판(데모를 다듬는 브랜치의 스냅숏에서 찍었다).
 // 소개 글은 하는 사람 기준 한 줄이다 — 「96px 보스전」「30×24 맵」 같은 만든 사람 수치는 쓰지 않는다.
 
-export type BuiltinGameId = "chrono-bell" | "emerald-crown" | "first-love";
+export type BuiltinGameId = "chrono-bell" | "emerald-crown" | "festival-heart";
 
 export type BuiltinGame = {
   readonly id: BuiltinGameId;
@@ -42,16 +42,17 @@ export const BUILTIN_GAMES: readonly BuiltinGame[] = [
     frames: ["/assets/emerald-monster/astra/title-day.png", ART + "astra-op1.webp", ART + "astra-lab.webp"],
   },
   {
-    id: "first-love",
-    title: "첫사랑: 10년 전의 주파수",
-    genre: "풀 도트 감성 어드벤처 · 기억 탐색 · 엔딩 3종",
-    description: "첫 출근 날 사수로 마주친 10년 전 첫사랑. 도심과 기억 속 방송실을 탐색해 5개의 기억 조각과 94.3MHz의 진실을 되찾는다.",
-    cover: "/assets/generated/title/first-love-ending-a.jpg",
+    id: "festival-heart",
+    title: "D-7: 축제의 밤에 고백할게!",
+    genre: "현대 청춘 연애 시뮬레이션 RPG · 8맵 · 엔딩 6종",
+    description: "불꽃축제까지 딱 일주일! 한빛고 축제 기획부에서 한유나·서도현·채소라와 마음을 키워 D-DAY 밤에 고백하는 청춘 이야기.",
+    cover: "/assets/festival-heart/cg/title-keyart.png",
     frames: [
-      "/assets/generated/title/first-love-ending-a.jpg",
-      "/assets/generated/title/first-love-memory.jpg",
-      "/assets/generated/title/first-love-ending-b.jpg",
-      "/assets/generated/title/first-love-ending-c.jpg",
+      "/assets/festival-heart/cg/title-keyart.png",
+      "/assets/festival-heart/cg/cg-yuna-rooftop.png",
+      "/assets/festival-heart/cg/cg-dohyun-stage.png",
+      "/assets/festival-heart/cg/cg-sora-riverside.png",
+      "/assets/festival-heart/cg/cg-group-fireworks.png",
     ],
   },
 ];

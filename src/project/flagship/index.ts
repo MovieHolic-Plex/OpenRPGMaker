@@ -11,7 +11,7 @@ import {
 } from "./beats";
 import { createChronoBellFlagshipDemo } from "./chronoBell";
 import { createEmeraldCrownFlagshipDemo } from "./emeraldCrown";
-import { createFirstLoveFlagshipDemo } from "./firstLove";
+import { createFestivalHeartFlagshipDemo } from "./festivalHeart";
 import {
   FLAGSHIP_DEMO_IDS,
   type FlagshipBeat,
@@ -29,7 +29,7 @@ export {
   FLAGSHIP_DEMO_IDS,
   createChronoBellFlagshipDemo,
   createEmeraldCrownFlagshipDemo,
-  createFirstLoveFlagshipDemo,
+  createFestivalHeartFlagshipDemo,
   flagshipBeatManifestForChoice,
   formatFlagshipExemplarPrompt,
   validateFlagshipIpCleanliness,
@@ -55,11 +55,11 @@ export const FLAGSHIP_DEMO_SPECS: Readonly<Record<FlagshipDemoId, FlagshipDemoSp
     manifest: FLAGSHIP_BEAT_MANIFESTS["emerald-crown"],
     build: createEmeraldCrownFlagshipDemo,
   },
-  "first-love": {
-    id: "first-love",
+  "festival-heart": {
+    id: "festival-heart",
     choiceId: "story-cutscene",
-    manifest: FLAGSHIP_BEAT_MANIFESTS["first-love"],
-    build: createFirstLoveFlagshipDemo,
+    manifest: FLAGSHIP_BEAT_MANIFESTS["festival-heart"],
+    build: createFestivalHeartFlagshipDemo,
   },
 };
 

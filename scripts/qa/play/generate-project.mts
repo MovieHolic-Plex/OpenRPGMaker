@@ -35,7 +35,6 @@ async function startSeed(choice: string): Promise<Built> {
 const builders: Record<string, () => Promise<Built>> = {
   "fallen-star": () => flagship("chrono-bell"),
   "astra-horizon": () => flagship("emerald-crown"),
-  "first-love": () => flagship("first-love"),
   "scarloxy-demo": async () => {
     const { createScarloxyDemoProject } = await import("../../../src/project/defaults/defaultProject");
     return { project: createScarloxyDemoProject() };

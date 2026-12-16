@@ -21,7 +21,7 @@ type Apply = (project: Project, exec?: LoreExec) => void;
 const LORE: Record<string, () => Promise<Apply>> = {
   "chrono-bell": async () => (await import("@/project/flagship/fallen/lore")).applyFallenStarLore,
   "emerald-crown": async () => (await import("@/project/flagship/emeraldCrownLore")).applyEmeraldCrownLore,
-  "first-love": async () => (await import("@/project/flagship/firstLoveLore")).applyFirstLoveLore,
+  "festival-heart": async () => (await import("@/project/flagship/festivalHeartLore")).applyFestivalHeartLore,
 };
 
 const demo = argOf("demo");

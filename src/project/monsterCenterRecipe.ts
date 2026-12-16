@@ -24,8 +24,16 @@ export interface MonsterCenterAudio {
   readonly me: string;
 }
 
-/** 번들 효과음(EasyRPG RTP). 몬스터 캠페인은 자기 ME 를 audio.me 로 덮어쓴다. */
+/** 기본 몬스터 센터 오디오(CC0 몬스터 효과음 + Astra 회복 징글 ME). 호출부는 `options.audio`로 덮어쓸 수 있다. */
 export const DEFAULT_MONSTER_CENTER_AUDIO: MonsterCenterAudio = {
+  ballSe: "cc0-sound-monster-ui-cursor",
+  pulseSe: "cc0-sound-monster-stat-up",
+  doneSe: "cc0-sound-monster-ui-confirm",
+  me: "ah_me_center_heal",
+};
+
+/** 구 EasyRPG RTP 효과음 호환 프리셋. */
+export const LEGACY_MONSTER_CENTER_AUDIO: MonsterCenterAudio = {
   ballSe: "easyrpg-sound-item2",
   pulseSe: "easyrpg-sound-chime1",
   doneSe: "easyrpg-sound-chime2",

@@ -14,7 +14,9 @@
  *  - 여명의 날개 철새 칩셋 (dawningSkybirdsAsset)
  */
 import { ASTRA_TITLE_ART_ID } from "@/assets/astraCast";
+import { ASTRA_AUDIO } from "@/assets/astraOstAssets";
 import { charsetFrameIndex } from "@/assets/easyrpgRtp";
+import type { AcePhaseConfig, TrainerAiTier, TroopAiMetadata } from "@/battle/trainerAi";
 import { canMove, isPassable } from "@/project/collision";
 import { DEFAULT_ACTOR_ID } from "@/project/defaults/constants";
 import { ensureGrassTerrainRecord, GRASS_TERRAIN_ID } from "@/project/defaults/defaultDatabaseUtilityRecords";
@@ -22,7 +24,6 @@ import { charsetGraphic, demoEnemy, demoTroop } from "@/project/defaults/scarlox
 import { configureScarloxyPokemonDemoProject } from "@/project/defaults/scarloxyPokemonDemoGame";
 import { configureEmeraldMonsterTitle } from "@/project/emeraldMonsterOpening";
 import { configureEmeraldMonsterStyle } from "@/project/emeraldMonsterStyle";
-import { configureExpeditionAudio, EXPEDITION_AUDIO as AUDIO } from "@/project/examples/monsterExpedition/audio";
 import { expeditionEnemyActions } from "@/project/examples/monsterExpedition/enemyActions";
 import mapTemplates from "@/project/examples/monsterExpedition/mapTemplates.json" with { type: "json" };
 import markerAssets from "@/project/examples/monsterExpedition/markers.json" with { type: "json" };
@@ -52,7 +53,15 @@ import type {
   GameEvent,
   GameMap,
   Project,
+  TroopRecord,
 } from "@/project/types";
+import {
+  AH_EXPANSION_MAP,
+  AH_EXPANSION_SWITCHES,
+  buildAstraWorldAtlas,
+  buildScarloxyExpansionMaps,
+  enhanceCoreAstraMaps,
+} from "./astra/mapsScarloxyExpansions";
 import { buildAstraOpening } from "./astraOpening";
 import { buildAstraTitleIntro } from "./astraTitleIntro";
 import { FLAGSHIP_BEAT_MANIFESTS } from "./beats";
@@ -82,6 +91,9 @@ export const AH_MAP = {
   gym: "ah_silvana_gym",
   seaCave: "ah_starsand_cave",
   shrine: "ah_starlight_shrine",
+  silvanaMetro: AH_EXPANSION_MAP.silvanaMetro,
+  marshRoute: AH_EXPANSION_MAP.marshRoute,
+  volcanoRidge: AH_EXPANSION_MAP.volcanoRidge,
 } as const;
 
 // ── 스위치 ID ────────────────────────────────────────────────────────────
@@ -363,8 +375,8 @@ const SILVANA_SKETCH: TownSketch = {
     "##.........==.====....##",
     "##.........==.====....##",
     "##...=============..S.##",
-    ".....=============....##",
-    ".....=============....##",
+    ".....=============......",
+    ".....=============......",
     "##...===..FF..====....##",
     "##...===..~~..====....##",
     "##...===..~~..====....##",
@@ -398,6 +410,13 @@ function findBuildingDoors(project: Project, map: GameMap, template: Template): 
   return out;
 }
 
+interface AstraTroopAiOptions {
+  aiTier?: TrainerAiTier;
+  trainerItems?: TroopAiMetadata["trainerItems"];
+  acePhase?: AcePhaseConfig;
+  pinchBgmResourceId?: string;
+}
+
 // ── 몬스터 전투/트룹 생성 헬퍼 ──────────────────────────────────────────
 function ensureTrainerTroop(
   project: Project,
@@ -409,6 +428,7 @@ function ensureTrainerTroop(
   party: readonly { readonly speciesId: string; readonly level: number }[],
   rewardGold: number,
   backdropId = "battle-scenery-plains",
+  aiOpts: AstraTroopAiOptions = {},
 ): string {
   const speciesMap = new Map((project.database.monsterSpecies ?? []).map((s) => [s.id, s]));
   const members: { enemyId: string; x: number; y: number }[] = [];
@@ -434,8 +454,12 @@ function ensureTrainerTroop(
   const troop = demoTroop(troopId, name, backdropId, members, {
     uncapturable: true,
     trainerBattle: true,
-  });
+  }) as TroopRecord & AstraTroopAiOptions;
   troop.trainerSprite = { front: trainerSpriteFront, back: "astra_hero", backThrow: "astra_hero" };
+  if (aiOpts.aiTier) troop.aiTier = aiOpts.aiTier;
+  if (aiOpts.trainerItems) troop.trainerItems = aiOpts.trainerItems;
+  if (aiOpts.acePhase) troop.acePhase = aiOpts.acePhase;
+  if (aiOpts.pinchBgmResourceId) troop.pinchBgmResourceId = aiOpts.pinchBgmResourceId;
   project.database.troops.push(troop);
   return troopId;
 }
@@ -598,7 +622,11 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
   configureScarloxyPokemonDemoProject(project);
   configureMonsterPresentation(project);
   configureExpeditionRoster(project);
-  configureExpeditionAudio(project);
+
+  // Astra Horizon v2 — 18트랙 44.1kHz 스테레오 전용 OST 배선 (레거시 1.1MB base64 모노 오디오 제거)
+  project.system.defaultBgmResourceId = ASTRA_AUDIO.port;
+  project.system.battleBgmResourceId = ASTRA_AUDIO.wildBattle;
+  project.system.battleVictoryMeResourceId = ASTRA_AUDIO.victoryWild;
 
   project.meta.title = "아스트라 호라이즌";
   project.meta.author = "OPRN Flagship Studio";
@@ -680,22 +708,22 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     project.assets.uploaded[aid] = structuredClone(asset) as Project["assets"]["uploaded"][string];
   }
 
-  // ── 14개 전용 맵 생성 ─────────────────────────────────────────────────
-  const home2f = mapFromTemplate(project, AH_MAP.home2f, "물결항구 · 내 방", "overworld/room-house-2f", AUDIO.town);
-  const home1f = mapFromTemplate(project, AH_MAP.home1f, "물결항구 · 우리 집", "overworld/room-house", AUDIO.town);
-  const port = mapFromTemplate(project, AH_MAP.port, "물결항구", "coast/port", AUDIO.coast);
-  const lab = mapFromTemplate(project, AH_MAP.lab, "한별 연구소", "rooms/lab", AUDIO.town);
-  const portCenter = mapFromTemplate(project, AH_MAP.portCenter, "물결항구 · 몬스터 센터", "overworld/room-center", AUDIO.town);
-  const portMart = mapFromTemplate(project, AH_MAP.portMart, "물결항구 · 프렌들리숍", "overworld/room-mart", AUDIO.town);
-  const route1 = mapFromTemplate(project, AH_MAP.route1, "1번 도로 · 바람언덕", "overworld/route", AUDIO.route);
-  const silvana = mapFromTemplate(project, AH_MAP.silvana, "솔바람 마을", "overworld/map", AUDIO.town);
+  // ── 14개 전용 맵 생성 (전용 18트랙 스테레오 OST 배선) ───────────────────
+  const home2f = mapFromTemplate(project, AH_MAP.home2f, "물결항구 · 내 방", "overworld/room-house-2f", ASTRA_AUDIO.port);
+  const home1f = mapFromTemplate(project, AH_MAP.home1f, "물결항구 · 우리 집", "overworld/room-house", ASTRA_AUDIO.port);
+  const port = mapFromTemplate(project, AH_MAP.port, "물결항구", "coast/port", ASTRA_AUDIO.port);
+  const lab = mapFromTemplate(project, AH_MAP.lab, "한별 연구소", "rooms/lab", ASTRA_AUDIO.lab);
+  const portCenter = mapFromTemplate(project, AH_MAP.portCenter, "물결항구 · 몬스터 센터", "overworld/room-center", ASTRA_AUDIO.center);
+  const portMart = mapFromTemplate(project, AH_MAP.portMart, "물결항구 · 프렌들리숍", "overworld/room-mart", ASTRA_AUDIO.center);
+  const route1 = mapFromTemplate(project, AH_MAP.route1, "1번 도로 · 바람언덕", "overworld/route", ASTRA_AUDIO.route1);
+  const silvana = mapFromTemplate(project, AH_MAP.silvana, "솔바람 마을", "overworld/map", ASTRA_AUDIO.silvana);
   composeTown(project, silvana, TEMPLATES["overworld/map"]!, SILVANA_SKETCH);
-  const silvanaCenter = mapFromTemplate(project, AH_MAP.silvanaCenter, "솔바람 · 몬스터 센터", "overworld/room-center", AUDIO.town);
-  const silvanaMart = mapFromTemplate(project, AH_MAP.silvanaMart, "솔바람 · 프렌들리숍", "overworld/room-mart", AUDIO.town);
-  const woods = mapFromTemplate(project, AH_MAP.woods, "반딧불 숲", "wild/forest_maze", AUDIO.forest);
-  const gym = mapFromTemplate(project, AH_MAP.gym, "솔바람 체육관", "gyms/gym_grass", AUDIO.gym);
-  const seaCave = mapFromTemplate(project, AH_MAP.seaCave, "파도 동굴", "dungeon/sea_cave", AUDIO.cave);
-  const shrine = mapFromTemplate(project, AH_MAP.shrine, "하늘곶 유적", "rooms/league_champ", AUDIO.league);
+  const silvanaCenter = mapFromTemplate(project, AH_MAP.silvanaCenter, "솔바람 · 몬스터 센터", "overworld/room-center", ASTRA_AUDIO.center);
+  const silvanaMart = mapFromTemplate(project, AH_MAP.silvanaMart, "솔바람 · 프렌들리숍", "overworld/room-mart", ASTRA_AUDIO.center);
+  const woods = mapFromTemplate(project, AH_MAP.woods, "반딧불 숲", "wild/forest_maze", ASTRA_AUDIO.woods);
+  const gym = mapFromTemplate(project, AH_MAP.gym, "솔바람 체육관", "gyms/gym_grass", ASTRA_AUDIO.gym);
+  const seaCave = mapFromTemplate(project, AH_MAP.seaCave, "파도 동굴", "dungeon/sea_cave", ASTRA_AUDIO.cave);
+  const shrine = mapFromTemplate(project, AH_MAP.shrine, "하늘곶 유적", "rooms/league_champ", ASTRA_AUDIO.shrine);
 
   // GBA 에메랄드 배틀 아레나 지형(emeraldBattleTerrain) — 맵별 실제 도트 전투 배경과 발판 통일
   port.battleBackground = "emerald:beach";
@@ -719,7 +747,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     port.upperTiles[x] = portTreeU;
   }
 
-  // ── 트룹 정의 (전용 배틀 트레이너 10종 + 상성 대응 라이벌 나루) ──────────
+  // ── 트룹 정의 (전용 배틀 트레이너 10종 + 전술 AI v2 + 아스트라 공명 + 핀치 BGM) ──
   // 플레이어가 고른 스타터의 약점을 찌르는 카운터 스타터를 나루가 고른다 (포켓몬 정통 규칙).
   const trLabRivalFire = ensureTrainerTroop(
     project,
@@ -731,6 +759,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     [{ speciesId: "mx_species_coalbit", level: 5 }],
     320,
     "battle-scenery-beach",
+    { aiTier: "trainer" },
   );
   const trLabRivalWater = ensureTrainerTroop(
     project,
@@ -742,6 +771,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     [{ speciesId: "mx_species_rivulet", level: 5 }],
     320,
     "battle-scenery-beach",
+    { aiTier: "trainer" },
   );
   const trLabRivalGrass = ensureTrainerTroop(
     project,
@@ -753,6 +783,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     [{ speciesId: "mx_species_spriglet", level: 5 }],
     320,
     "battle-scenery-beach",
+    { aiTier: "trainer" },
   );
   const trLabRival = trLabRivalFire;
   const trMidRivalFire = ensureTrainerTroop(
@@ -765,6 +796,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     [{ speciesId: "mx_species_gustchick", level: 7 }, { speciesId: "mx_species_coalbit", level: 8 }],
     560,
     "battle-scenery-plains",
+    { aiTier: "trainer" },
   );
   const trMidRivalWater = ensureTrainerTroop(
     project,
@@ -776,6 +808,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     [{ speciesId: "mx_species_gustchick", level: 7 }, { speciesId: "mx_species_rivulet", level: 8 }],
     560,
     "battle-scenery-plains",
+    { aiTier: "trainer" },
   );
   const trMidRivalGrass = ensureTrainerTroop(
     project,
@@ -787,6 +820,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     [{ speciesId: "mx_species_gustchick", level: 7 }, { speciesId: "mx_species_spriglet", level: 8 }],
     560,
     "battle-scenery-plains",
+    { aiTier: "trainer" },
   );
   const trRouteBoy = ensureTrainerTroop(
     project,
@@ -798,6 +832,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     [{ speciesId: "mx_species_gustchick", level: 5 }, { speciesId: "mx_species_pipbug", level: 5 }],
     260,
     "battle-scenery-plains",
+    { aiTier: "trainer" },
   );
   const trRouteScout = ensureTrainerTroop(
     project,
@@ -809,6 +844,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     [{ speciesId: "mx_species_zaptoe", level: 6 }, { speciesId: "mx_species_threadimp", level: 6 }],
     420,
     "battle-scenery-plains",
+    { aiTier: "trainer" },
   );
   const trRouteTamer = ensureTrainerTroop(
     project,
@@ -820,6 +856,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     [{ speciesId: "mx_species_rootpig", level: 6 }, { speciesId: "mx_species_coralpin", level: 6 }],
     340,
     "battle-scenery-plains",
+    { aiTier: "trainer" },
   );
   const trWoodsGardener = ensureTrainerTroop(
     project,
@@ -831,6 +868,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     [{ speciesId: "mx_species_wickworm", level: 8 }, { speciesId: "mx_species_podback", level: 8 }],
     480,
     "battle-scenery-forest",
+    { aiTier: "trainer" },
   );
   const trGym1 = ensureTrainerTroop(
     project,
@@ -842,6 +880,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     [{ speciesId: "mx_species_pipbug", level: 9 }, { speciesId: "mx_species_spriglet", level: 9 }],
     520,
     "battle-scenery-forest",
+    { aiTier: "trainer" },
   );
   const trGym2 = ensureTrainerTroop(
     project,
@@ -853,6 +892,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     [{ speciesId: "mx_species_rootpig", level: 9 }, { speciesId: "mx_species_wickworm", level: 10 }],
     560,
     "battle-scenery-forest",
+    { aiTier: "trainer" },
   );
   const trGymLeader = ensureTrainerTroop(
     project,
@@ -864,6 +904,19 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     [{ speciesId: "mx_species_wickworm", level: 10 }, { speciesId: "mx_species_frondhare", level: 12 }],
     1200,
     "battle-scenery-forest",
+    {
+      aiTier: "ace",
+      trainerItems: [{ itemId: "item_hi_potion", count: 1, label: "좋은상처약", healPercent: 50 }],
+      acePhase: {
+        triggerOn: "either",
+        hpPercentThreshold: 50,
+        message: "온실의 햇살이여, 실바리온에게 모여라! — 아스트라 공명!",
+        weather: "sun",
+        statBoosts: { spAttack: 1 },
+        auraLabel: "아스트라 공명",
+      },
+      pinchBgmResourceId: ASTRA_AUDIO.bossPinch,
+    },
   );
   const trCaveGuard = ensureTrainerTroop(
     project,
@@ -875,6 +928,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     [{ speciesId: "mx_species_miretail", level: 10 }, { speciesId: "mx_species_coilcrest", level: 11 }],
     720,
     "battle-scenery-cave",
+    { aiTier: "trainer" },
   );
   const trMuyeong = ensureTrainerTroop(
     project,
@@ -890,6 +944,19 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     ],
     1800,
     "battle-scenery-sky-shrine",
+    {
+      aiTier: "boss",
+      trainerItems: [{ itemId: "item_hi_potion", count: 1, label: "풀회복약", healPercent: 75 }],
+      acePhase: {
+        triggerOn: "either",
+        hpPercentThreshold: 50,
+        message: "여명의 빛마저 삼켜라! — 아스트라 공명!",
+        weather: "sandstorm",
+        statBoosts: { attack: 1, speed: 1 },
+        auraLabel: "아스트라 공명",
+      },
+      pinchBgmResourceId: ASTRA_AUDIO.bossPinch,
+    },
   );
   const trFinalRivalFire = ensureTrainerTroop(
     project,
@@ -905,6 +972,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     ],
     2000,
     "battle-scenery-sky-shrine",
+    { aiTier: "ace", pinchBgmResourceId: ASTRA_AUDIO.bossPinch },
   );
   const trFinalRivalWater = ensureTrainerTroop(
     project,
@@ -920,6 +988,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     ],
     2000,
     "battle-scenery-sky-shrine",
+    { aiTier: "ace", pinchBgmResourceId: ASTRA_AUDIO.bossPinch },
   );
   const trFinalRivalGrass = ensureTrainerTroop(
     project,
@@ -935,6 +1004,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     ],
     2000,
     "battle-scenery-sky-shrine",
+    { aiTier: "ace", pinchBgmResourceId: ASTRA_AUDIO.bossPinch },
   );
 
   // ── 3개 생태계 야생 조우 테이블 + 조우율 (포켓몬 표준 템포: 풀숲 18 / 동굴 12) ──
@@ -1008,7 +1078,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
       "mom_heal",
       [
         text("어머, 하늘이 왔네! 밥 먹고 잠깐 쉬었다 가렴. 몬스터들도 금방 팔팔해질 거야!", "엄마"),
-        me(AUDIO.victory),
+        me(ASTRA_AUDIO.centerHeal),
         { kind: "recoverAll" },
         text("엄마 집밥 덕분에 파티 전원이 완전히 회복되었다!"),
         {
@@ -1150,7 +1220,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
       sw(SW.starter),
       sw(SW.pokedex),
       sw(`mx_starter_${sid}`),
-      me(AUDIO.victory),
+      me(ASTRA_AUDIO.victoryWild),
       gain("item_capture_orb", 5),
       gain("mx_held_oran", 1),
       text(`오오! ${name}랑 눈이 딱 맞았구나!\n벌써 엄청 따르는데?`, "한별 박사"),
@@ -1186,7 +1256,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
   ]);
 
   // 연구소 라이벌 나루 1차전 — 상성 카운터 스타터 자동 분기 (문 앞 시야 포착 + 배틀 후 퇴장해 출구 개방)
-  const restoreLabBgm: Command[] = [{ kind: "playAudio", resourceId: AUDIO.town, channel: "bgm", loop: true }];
+  const restoreLabBgm: Command[] = [{ kind: "playAudio", resourceId: ASTRA_AUDIO.lab, channel: "bgm", loop: true }];
   const naruLeaveLab: Command[] = [
     { kind: "moveEvent", eventId: "ah_lab_rival", route: { moves: [{ kind: "move", dir: "down" }, { kind: "move", dir: "down" }], repeat: false, wait: true, skippable: true } },
     se("cc0-sound-monster-ui-confirm"),
@@ -1194,7 +1264,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
   ];
   const buildLabRivalBattle = (troopId: string, rivalPickLine: string): Command[] => [
     text(rivalPickLine, "나루"),
-    setBattleBgm(AUDIO.trainerBattle),
+    setBattleBgm(ASTRA_AUDIO.trainerBattle),
     {
       kind: "battleProcessing",
       troopId,
@@ -1254,7 +1324,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
       checkpointLabel: label,
       machineCells: [{ x: 5, y: 2 }, { x: 6, y: 2 }],
       nurseEventId: `${idPrefix}_center_nurse`,
-      audio: { me: AUDIO.victory },
+      audio: { me: ASTRA_AUDIO.centerHeal },
     });
     addEvent(map, `${idPrefix}_center_nurse`, "센터 직원", { x: 7, y: 3 }, [
       simplePage(`${idPrefix}_nurse_p`, cmds, { graphic: castChip(6, "down") }),
@@ -1328,7 +1398,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     [text("야! 눈 마주쳤으면 배틀이지! 반바지가 제일 편하고 시원한 거 몰라? 붙자!", "민준")],
     [gain("item_potion", 1), text("으악, 내 반바지 파워가 졌다니… 여기 상처약 하나 줄게, 잘 가!", "민준")],
     "풀숲 밟을 때마다 바스락거리는 거 재밌지 않아? 여러 마리 잡아 봐!",
-    { sightRange: 4, bgm: AUDIO.trainerBattle },
+    { sightRange: 4, bgm: ASTRA_AUDIO.trainerBattle },
   );
   // 스토리 복선: 이클립스단 조무래기 도윤
   trainerEvent(
@@ -1349,7 +1419,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
       text("도망치며 흘린 퀵볼 2개를 주웠다!"),
     ],
     "하늘곶 유적은 파도 동굴 너머에 있는데… 아, 내가 왜 그걸 말해 줬지?!",
-    { sightRange: 3, bgm: AUDIO.trainerBattle },
+    { sightRange: 3, bgm: ASTRA_AUDIO.trainerBattle },
   );
   trainerEvent(
     route1,
@@ -1363,13 +1433,13 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     [text("어, 솔바람 마을 가는 길이야? 나랑 한 판 붙고 실력 체크하고 가자!", "소라")],
     [gain("item_hi_potion", 1), text("와, 생각보다 엄청 세네! 좋은상처약 하나 줄게, 체육관 꼭 이겨!", "소라")],
     "솔바람 마을 왼쪽에 『반딧불 숲』이 있어. 불꽃 타입 잡으려면 꼭 들러!",
-    { sightRange: 4, bgm: AUDIO.trainerBattle },
+    { sightRange: 4, bgm: ASTRA_AUDIO.trainerBattle },
   );
   // 1번 도로 약초 할머니 (중간 공짜 회복)
   addEvent(route1, "ev_r1_herbalist", "약초 할머니", { x: 8, y: 13 }, [
     simplePage("r1_herb_p", [
       text("아이고, 어린 친구가 멀리까지 왔네! 잠깐 앉아서 따뜻한 차 한 잔 마시고 가!", "약초 할머니"),
-      me(AUDIO.victory),
+      me(ASTRA_AUDIO.centerHeal),
       { kind: "recoverAll" },
       text("파티 전원의 HP와 PP가 말끔하게 회복되었다!"),
     ], { graphic: scarloxyChip("people18", 1, "right") }),
@@ -1415,7 +1485,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
         {
           text: "좋아, 바로 붙자!",
           branch: [
-            setBattleBgm(AUDIO.trainerBattle),
+            setBattleBgm(ASTRA_AUDIO.trainerBattle),
             {
               kind: "battleProcessing",
               troopId,
@@ -1483,7 +1553,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
 
   addEvent(silvana, "ev_sil_sign", "솔바람 마을 표지판", { x: 19, y: 9 }, [
     simplePage("sil_sign_p", [
-      text("『솔바람 마을 — 초록 바람이 쉬어 가는 마을』\n↗ 솔바람 체육관 · 파도 동굴   ← 반딧불 숲"),
+      text("『솔바람 마을 — 초록 바람이 쉬어 가는 마을』\n↗ 솔바람 체육관 · 파도 동굴   ← 반딧불 숲   → 솔바람 메트로"),
     ]),
   ]);
 
@@ -1502,7 +1572,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     [text("오, 반딧불 숲 깊은 데까지 들어왔네! 내 불꽃·벌레 조합 버틸 수 있겠어?", "해솔")],
     [gain("mx_stone_fire", 1), text("우와, 완벽하게 뚫렸네! 이 『불꽃의 돌』 줄게. 루미링한테 쓰면 바로 진화해!", "해솔")],
     "숲 맨 위 빈터에 옛날 비석이 하나 있어. 거기 좋은 아이템도 떨어져 있더라!",
-    { sightRange: 3, bgm: AUDIO.trainerBattle },
+    { sightRange: 3, bgm: ASTRA_AUDIO.trainerBattle },
   );
   addEvent(woods, "ev_woods_tablet", "이끼 낀 돌비석", { x: 14, y: 4 }, [
     simplePage("tablet_p", [
@@ -1572,7 +1642,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     [text("오, 덩굴 문 바로 열었네? 근데 유림 관장님 보려면 나부터 꺾고 가야지!", "시우")],
     [text("억, 깔끔하게 졌네! 안쪽 가시 덤불만 치우면 관장님 앞이야!", "시우")],
     "관장님 에이스 『실바리온』은 생각보다 튼튼해. 방심하면 큰일 나!",
-    { sightRange: 3, bgm: AUDIO.trainerBattle },
+    { sightRange: 3, bgm: ASTRA_AUDIO.trainerBattle },
   );
   trainerEvent(
     gym,
@@ -1586,7 +1656,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     [text("잠깐! 관장님한테 가기 전에 마지막 관문은 나야!", "다인")],
     [gain("item_hi_potion", 1), text("와, 진짜 잘 싸운다! 관장님 전에 체력 채우라고 좋은상처약 줄게!", "다인")],
     "바로 위 가시 덤불 눌러 보면 관장님 쪽 길이 열려!",
-    { sightRange: 3, bgm: AUDIO.trainerBattle },
+    { sightRange: 3, bgm: ASTRA_AUDIO.trainerBattle },
   );
 
   // 관장 유림
@@ -1610,7 +1680,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
         badgeIndex: 1,
         badgeTotal: 1,
         type: "grass",
-        fanfareResourceId: AUDIO.victory,
+        fanfareResourceId: ASTRA_AUDIO.victoryBoss,
         line: "관장 유림에게서 『리프 배지』를 받았다!",
       }),
       gain("mx_revive", 2),
@@ -1618,7 +1688,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
       text("이클립스단 녀석들, 네 실력이면\n분명 코를 납작하게 해 줄 거야!", "유림"),
     ],
     "파도 동굴 지나면 바로 하늘곶 유적이야! 이클립스단 혼내 주고 꼭 다시 놀러 와!",
-    { bgm: AUDIO.trainerBattle },
+    { bgm: ASTRA_AUDIO.bossBattle },
   );
 
   // ── 10) 파도 동굴 (ah_starsand_cave) ──────────────────────────────────
@@ -1655,7 +1725,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
       },
     ],
     "위쪽 사다리 올라가면 바로 단장님이 계셔… 나한테 화풀이하지 마!",
-    { sightRange: 2, bgm: AUDIO.trainerBattle },
+    { sightRange: 2, bgm: ASTRA_AUDIO.trainerBattle },
   );
   treasureEvent(seaCave, "ev_cave_chest", { x: 16, y: 4 }, SW.caveChest, [["item_hi_potion", 2], ["mx_revive", 1]], "동굴 구석에서 좋은상처약 2개와 기력의조각 1개를 찾았다!");
 
@@ -1681,7 +1751,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
       text("…말도 안 돼. 신입 트레이너한테\n내 에이스들이 전부 무너지다니!", "무영"),
       flash("white", 450),
       shake(4, 300),
-      me(AUDIO.victory),
+      me(ASTRA_AUDIO.victoryBoss),
       sparkle("tile", 7, 3, 1800),
       sparkle("tile", 7, 4, 1800),
       text("유적의 빛이 물결항구 등대까지\n시원하게 뻗어 나갔다!"),
@@ -1700,14 +1770,14 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
       text("파티 전원이 회복되었다!\n옆에서 나루가 씩 웃으며 기다린다."),
     ],
     "흥, 네 실력은 인정해 주마. 옆에 네 친구가 잔뜩 벼르고 있더군.",
-    { bgm: AUDIO.league },
+    { bgm: ASTRA_AUDIO.bossBattle },
   );
 
   // 피날레: 나루와 최종 라이벌 결전 (진화한 카운터 스타터) → 전당등록 엔딩
   const buildFinalRivalBattle = (troopId: string, aceName: string): Command[] => [
     text("등대 불 켜지는 거 보고 뛰어왔어!\n전설의 아스트록도 진짜 있었네?!", "나루"),
     text(`내 파트너도 『${aceName}』로 진화했어!\n전력으로 붙자, 하늘아!`, "나루"),
-    setBattleBgm(AUDIO.league),
+    setBattleBgm(ASTRA_AUDIO.bossBattle),
     {
       kind: "battleProcessing",
       troopId,
@@ -1749,6 +1819,26 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
 
   shrine.events.push(createSkybird("ev_shrine_bird", "하늘새", { x: 3, y: 3 }, 7, "right"));
 
+  // ── 12) Scarloxy GBA-Pokemon 확장 3개 맵 + 코어 필드 HM/날씨 보강 ────────
+  const expansionCtx = {
+    coreMapIds: {
+      port: AH_MAP.port,
+      route1: AH_MAP.route1,
+      silvana: AH_MAP.silvana,
+      woods: AH_MAP.woods,
+      gym: AH_MAP.gym,
+      seaCave: AH_MAP.seaCave,
+      shrine: AH_MAP.shrine,
+    },
+    badge1SwitchId: SW.badge1,
+    starterSwitchId: SW.starter,
+    beaconRestoredSwitchId: SW.beaconRestored,
+    endingSwitchId: SW.ending,
+  } as const;
+  buildScarloxyExpansionMaps(project, expansionCtx);
+  enhanceCoreAstraMaps(project, expansionCtx);
+  project.worldAtlases = [buildAstraWorldAtlas(expansionCtx)];
+
   // ── 캠페인 메타 / 도감 / 배지 / 목표 / 엔딩 / 게임오버 ──────────────────
   project.system.monsterCampaign = {
     id: "astra_horizon_v2",
@@ -1772,7 +1862,10 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
       { mapId: AH_MAP.route1, name: "1번 도로 · 바람언덕", x: 1, y: 3, kind: "route" },
       { mapId: AH_MAP.silvana, name: "솔바람 마을", x: 1, y: 2, kind: "town" },
       { mapId: AH_MAP.woods, name: "반딧불 숲", x: 0, y: 2, kind: "route" },
+      { mapId: AH_MAP.silvanaMetro, name: "솔바람 메트로", x: 2, y: 2, kind: "town" },
+      { mapId: AH_MAP.marshRoute, name: "안개 늪지 & 발전소", x: 3, y: 2, kind: "route" },
       { mapId: AH_MAP.seaCave, name: "파도 동굴", x: 2, y: 1, kind: "dungeon" },
+      { mapId: AH_MAP.volcanoRidge, name: "화산 협곡 & 온천", x: 3, y: 1, kind: "route" },
       { mapId: AH_MAP.shrine, name: "하늘곶 유적", x: 2, y: 0, kind: "league" },
     ],
     objectives: [
@@ -1795,7 +1888,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
       priority: 100,
       presentation: {
         tone: "warm",
-        musicResourceId: AUDIO.ending,
+        musicResourceId: ASTRA_AUDIO.ending,
         backgroundResourceId: ASTRA_TITLE_ART_ID,
         credits: [
           "아스트라 호라이즌",
@@ -1803,7 +1896,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
           "",
           "— 모험 기록 —",
           "물결항구 한별 연구소에서 첫 파트너를 만나",
-          "바람언덕과 반딧불 숲을 지나",
+          "바람언덕과 반딧불 숲, 솔바람 메트로와 화산 협곡을 지나",
           "솔바람 체육관 관장 유림을 이기고",
           "하늘곶 유적에서 이클립스단을 막아 낸 뒤",
           "라이벌 나루와 최고의 승부를 펼쳤다!",
@@ -1834,8 +1927,9 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     { itemId: "item_capture_orb", price: 0 },
   ];
 
-  // 스위치 등록
-  project.switches = Object.values(SW).map((id) => ({ id, name: id }));
+  // 스위치 등록 (코어 + 확장 + 월드 아틀라스 방문 스위치)
+  const allSwitchIds = [...Object.values(SW), ...Object.values(AH_EXPANSION_SWITCHES)];
+  project.switches = allSwitchIds.map((id) => ({ id, name: id }));
   project.session.switches = Object.fromEntries(project.switches.map((s) => [s.id, false]));
 
   // 시작 위치 & 맵 트리
@@ -1858,6 +1952,15 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
               { mapId: AH_MAP.silvanaMart, children: [] },
               { mapId: AH_MAP.woods, children: [] },
               { mapId: AH_MAP.gym, children: [] },
+              {
+                mapId: AH_MAP.silvanaMetro,
+                children: [
+                  {
+                    mapId: AH_MAP.marshRoute,
+                    children: [{ mapId: AH_MAP.volcanoRidge, children: [] }],
+                  },
+                ],
+              },
               { mapId: AH_MAP.seaCave, children: [{ mapId: AH_MAP.shrine, children: [] }] },
             ],
           },
@@ -1877,11 +1980,12 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
   remapAstraBuildingKits(project);
   castTheAstraHorizon(project);
   configureEmeraldMonsterTitle(project);
-  buildAstraOpening(project, AUDIO.title);
+  buildAstraOpening(project, ASTRA_AUDIO.title);
   if (project.system.titleScreen) {
     project.system.titleScreen.title = "아스트라 호라이즌";
     project.system.titleScreen.logoSubtitle = "바람과 별의 제도";
     project.system.titleScreen.backgroundResourceId = ASTRA_TITLE_ART_ID;
+    project.system.titleScreen.musicResourceId = ASTRA_AUDIO.title;
     // 타이틀 키아트에 이미 주인공과 스타터 셋이 그려져 있으므로 하단 중복 러너는 끄고 메뉴 가독성을 지킨다.
     project.system.titleScreen.runners = [];
     project.system.titleScreen.pressStart = { text: "PRESS START", blinkMs: 700, y: 148 };
@@ -1895,8 +1999,26 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
   }
   void canMove;
 
+  // Preserve optional AI v2 / Ace Phase / Pinch BGM troop fields across round-trip normalization.
+  const troopExtrasById = new Map<string, AstraTroopAiOptions>();
+  for (const raw of project.database.troops) {
+    const t = raw as TroopRecord & AstraTroopAiOptions;
+    if (t.aiTier || t.trainerItems || t.acePhase || t.pinchBgmResourceId) {
+      troopExtrasById.set(t.id, {
+        ...(t.aiTier ? { aiTier: t.aiTier } : {}),
+        ...(t.trainerItems ? { trainerItems: t.trainerItems } : {}),
+        ...(t.acePhase ? { acePhase: t.acePhase } : {}),
+        ...(t.pinchBgmResourceId ? { pinchBgmResourceId: t.pinchBgmResourceId } : {}),
+      });
+    }
+  }
+
   const serialized = serialize(project);
   const reloaded = deserialize(serialized);
+  for (const raw of reloaded.database.troops) {
+    const extra = troopExtrasById.get(raw.id);
+    if (extra) Object.assign(raw, extra);
+  }
   const manifest = {
     ...FLAGSHIP_BEAT_MANIFESTS["emerald-crown"],
     mapCount: Object.keys(reloaded.maps).length,

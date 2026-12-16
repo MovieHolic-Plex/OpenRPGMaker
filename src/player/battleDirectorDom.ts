@@ -19,6 +19,8 @@ import { el } from "@/util/dom";
 import { resolveAssetResourceUrl } from "@/assets/generatedAssetResourceResolver";
 import { battleFanfareFor, levelUpBanner, newlyUnlockedCombos, playFanfareCue, skillLearnedCard } from "@/player/battleFanfareDom";
 import { emeraldBattlerName, emeraldMoveLine, emeraldNarrationActive, emeraldOutcomeLine, emeraldResultRows, emeraldShortName, type EmeraldResultRow } from "@/player/emeraldBattleNarration";
+import { monsterLevelUpStatDiffs } from "@/player/battleExpBar";
+import { CAPTURE_ESCAPE_LINES_4TIER, type ExtendedBattleCaptureResult } from "@/battle/trainerAi";
 
 export type BattleDirectorStep = "intro" | "command" | "target" | "acting" | "impact" | "result";
 
@@ -699,6 +701,65 @@ export function syncBattleResultPanel(panel: HTMLElement, snapshot: BattleSnapsh
     panel.append(prompt);
   }
   syncPixelResultParty(panel, snapshot, revealStage);
+  syncGbaMonsterLevelUpPopup(panel, snapshot, revealStage);
+}
+
+/**
+ * GBA 스타일 우측 레벨업 능력치 차분 팝업(최대HP +3 → 28, 공격 +2 → 16 …).
+ * 포켓몬 전투 승리에서 몬스터가 레벨업했을 때 결과 패널 우측에 깔끔하게 띄운다.
+ */
+function syncGbaMonsterLevelUpPopup(panel: HTMLElement, snapshot: BattleSnapshot, revealStage: number): void {
+  const existing = panel.querySelector<HTMLElement>(":scope > .battle-gba-levelup-popup");
+  const levelUps = snapshot.result === "victory" ? (snapshot.rewards.monsterLevelUps ?? []) : [];
+  const project = store.getCurrent();
+  if (project.system.battleUiStyle !== "pokemon" || levelUps.length === 0 || revealStage < 1) {
+    existing?.remove();
+    return;
+  }
+  const primary = levelUps[0]!;
+  const diffs = monsterLevelUpStatDiffs(snapshot, primary.instanceId, primary.fromLevel, primary.toLevel);
+  if (diffs.length === 0) {
+    existing?.remove();
+    return;
+  }
+  const key = `${primary.instanceId}:${primary.fromLevel}->${primary.toLevel}`;
+  if (existing && existing.dataset.levelupKey === key) return;
+  existing?.remove();
+  const popup = document.createElement("aside");
+  popup.className = "battle-gba-levelup-popup";
+  popup.dataset.testid = "battle-gba-levelup-popup";
+  popup.dataset.levelupKey = key;
+  popup.setAttribute("aria-label", `${primary.name} 레벨업 능력치 상승`);
+
+  const head = document.createElement("div");
+  head.className = "battle-gba-levelup-head";
+  const nameNode = document.createElement("strong");
+  nameNode.textContent = primary.name;
+  const lvNode = document.createElement("span");
+  lvNode.className = "battle-gba-levelup-lv";
+  lvNode.textContent = `Lv.${primary.fromLevel} → ${primary.toLevel}`;
+  head.append(nameNode, lvNode);
+  popup.append(head);
+
+  const list = document.createElement("div");
+  list.className = "battle-gba-levelup-rows";
+  for (const diff of diffs) {
+    const row = document.createElement("div");
+    row.className = `battle-gba-levelup-row${diff.gain > 0 ? " is-gain" : ""}`;
+    const label = document.createElement("span");
+    label.className = "battle-gba-levelup-label";
+    label.textContent = diff.label;
+    const delta = document.createElement("span");
+    delta.className = "battle-gba-levelup-delta";
+    delta.textContent = `+${diff.gain}`;
+    const after = document.createElement("strong");
+    after.className = "battle-gba-levelup-after";
+    after.textContent = `→ ${diff.after}`;
+    row.append(label, delta, after);
+    list.append(row);
+  }
+  popup.append(list);
+  panel.append(popup);
 }
 
 /**
@@ -1082,7 +1143,13 @@ function commandLine(command: Exclude<ActorCommand, { kind: "pass" }>, actor: Ba
 
 function captureImpactLine(result: BattleSnapshot["lastCaptureResult"], target: BattleBattlerSnapshot | undefined): string {
   if (!result) return "포획을 시도했다.";
-  if (result.success) return `신난다! ${withJosa(emeraldNarrationActive() ? emeraldShortName(target?.name ?? "몬스터") : target?.name ?? "몬스터", "을/를")} 잡았다!`;
+  const ext = result as ExtendedBattleCaptureResult;
+  if (result.success) {
+    const name = emeraldNarrationActive() ? emeraldShortName(target?.name ?? "몬스터") : target?.name ?? "몬스터";
+    return ext.criticalCapture
+      ? `크리티컬 캡처! 신난다! ${withJosa(name, "을/를")} 잡았다!`
+      : `신난다! ${withJosa(name, "을/를")} 잡았다!`;
+  }
   switch (result.blockedReason) {
     case "uncapturable":
       return "이 전투에서는 포획할 수 없다.";
@@ -1099,12 +1166,12 @@ function captureImpactLine(result: BattleSnapshot["lastCaptureResult"], target: 
   }
 }
 
-/** 흔들린 횟수별 실패 문장. 에메랄드는 3세대 문장 그대로, 다른 스킨은 같은 뜻의 변형 둘을 굴림 값으로 번갈아 쓴다(같은 문장만 반복되던 결함). */
+/** 흔들린 횟수별 4단계 탈출 문장(0·1·2·3회). 포켓몬 본가 4티어 탈출 리듬을 따른다. */
 const CAPTURE_FAIL_LINES: readonly (readonly [string, string, string])[] = [
-  ["안 돼! 몬스터가 구슬에서 빠져나왔다!", "구슬이 열리자마자 몬스터가 튀어나왔다!", "으악, 구슬이 소용없다! 몬스터가 뛰쳐나왔다!"],
-  ["아앗! 잡은 줄 알았는데!", "앗, 구슬이 한 번 흔들리더니 열려 버렸다!", "한 번 흔들리다 말았다! 몬스터가 빠져나왔다!"],
-  ["아깝다! 거의 잡을 뻔했는데!", "두 번이나 흔들렸는데… 아깝다!", "조금만 더! 몬스터가 구슬을 박차고 나왔다!"],
-  ["아아, 조금만 더 했으면 잡았는데!", "세 번 흔들렸는데 열려 버렸다! 정말 아깝다!", "다 잡은 줄 알았는데! 몬스터가 구슬에서 빠져나왔다!"],
+  [CAPTURE_ESCAPE_LINES_4TIER[0], CAPTURE_ESCAPE_LINES_4TIER[0], "구슬이 열리자마자 몬스터가 튀어나왔다!"],
+  [CAPTURE_ESCAPE_LINES_4TIER[1], CAPTURE_ESCAPE_LINES_4TIER[1], "한 번 흔들리다 말았다! 몬스터가 빠져나왔다!"],
+  [CAPTURE_ESCAPE_LINES_4TIER[2], CAPTURE_ESCAPE_LINES_4TIER[2], "두 번이나 흔들렸는데… 아깝다!"],
+  [CAPTURE_ESCAPE_LINES_4TIER[3], CAPTURE_ESCAPE_LINES_4TIER[3], "세 번 흔들렸는데 열려 버렸다! 정말 아깝다!"],
 ];
 export function captureFailLine(shakes: number, roll: number | undefined, emerald: boolean): string {
   const row = CAPTURE_FAIL_LINES[Math.max(0, Math.min(3, Math.trunc(shakes)))]!;

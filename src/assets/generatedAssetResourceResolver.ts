@@ -7,8 +7,9 @@ import { BATTLE_SCENERY_CATALOG, BATTLE_SCENERY_STILLS } from "./battleSceneryCa
 import { RETRO_PIXEL_FX_URLS } from "./retroPixelAnimations";
 import { EMERALD_OPENING_BACKDROP_URLS } from "./emeraldOpeningBackdrops";
 import { ASTRA_CAST_URLS, ASTRA_TITLE_ART_URLS } from "./astraCast";
+import { ASTRA_OST_URLS } from "./astraOstAssets";
+import { FESTIVAL_HEART_ASSET_URLS } from "./festivalHeartAssets";
 import { FALLEN_STAR_BACKDROP_URLS } from "./fallenStarOpeningBackdrops";
-import { FIRST_LOVE_OPENING_BACKDROP_URLS } from "./firstLoveOpeningBackdrops";
 import { uploadedAssetUrl } from "@/project/persistence/assetAccessors";
 import { withInlineAsset } from "./inlineAssetStore";
 import { resolveCc0IconAssetUrl } from "./cc0IconAssets";
@@ -79,13 +80,14 @@ const BUILTIN_GENERATED_RESOURCE_URLS: Record<string, string | null> = {
   ...RETRO_PIXEL_FX_URLS,
   // 몬스터 수집 오프닝 애니메틱의 맵 배경(별빛섬 맵을 1:1 로 구운 그림).
   ...EMERALD_OPENING_BACKDROP_URLS,
-  // 아스트라 호라이즌 등장인물 흉상·전신(char-gen, 감독 선택, 원래 도트 크기).
+  // 아스트라 호라이즌 등장인물 흉상·전신(char-gen, 감독 선택, 원래 도트 크기) + 18종 44.1kHz 스테레오 OST.
   ...ASTRA_CAST_URLS,
   ...ASTRA_TITLE_ART_URLS,
+  ...ASTRA_OST_URLS,
+  // 『D-7: 축제의 밤에 고백할게!』 주연 5인 걷기·5표정 흉상·5종 CG (35종 도트 에셋).
+  ...FESTIVAL_HEART_ASSET_URLS,
   // 『폴른 스타』 오프닝·타이틀 배경(게임 맵을 1:1 로 구운 그림).
   ...FALLEN_STAR_BACKDROP_URLS,
-  // 『첫사랑』 오프닝 몽타주 배경(게임 맵을 1:1 로 구운 그림).
-  ...FIRST_LOVE_OPENING_BACKDROP_URLS,
   hero: null,
   "sample-movie.webm": "/assets/movies/sample-movie.webm",
   "oprn-title-bright": "/assets/generated/title/oprn-title-bright-v2.png",
@@ -98,12 +100,6 @@ const BUILTIN_GENERATED_RESOURCE_URLS: Record<string, string | null> = {
   "oprn-title-romance-school": "/assets/generated/title/romance-school.jpg",
   "oprn-title-romance-office": "/assets/generated/title/romance-office.jpg",
   "oprn-title-romance-town": "/assets/generated/title/romance-town.jpg",
-  // 『첫사랑』 엔딩 A·B·C 카드와 승강장 고백의 회상 그림 — 게임 속 맵(옥상·밤거리·방송실)을 찍은 그림 + 파노라마 + 걷기 칩으로 지은 16px 도트 장면
-  // (새로 생성한 사람·그림 없음). 생성기 scripts/content/first-love/bake_ending_cards.py.
-  "oprn-first-love-ending-a": "/assets/generated/title/first-love-ending-a.jpg",
-  "oprn-first-love-ending-b": "/assets/generated/title/first-love-ending-b.jpg",
-  "oprn-first-love-ending-c": "/assets/generated/title/first-love-ending-c.jpg",
-  "oprn-first-love-memory": "/assets/generated/title/first-love-memory.jpg",
   // 몬스터 수집 프리셋 오프닝 박사 반신상(2026-10-16) — gpt-image-2.5-sunburst 생성 → 격자 복원 도트화. 출처·프롬프트: public/assets/emerald-monster/professor-bust-provenance.json.
   "oprn_emerald_professor_bust": "/assets/emerald-monster/professor-bust.png",
   "horror-mystery-blue-gallery": "/assets/generated/title/horror-mystery-blue-gallery.png",

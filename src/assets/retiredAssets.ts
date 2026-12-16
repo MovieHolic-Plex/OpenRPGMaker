@@ -26,6 +26,9 @@ const RETIRED_RESOURCE_ID_PREFIXES: readonly string[] = [
   "tex_oprn_charset_refmap_doll",
   "oprn-charset-refmap-doll",
   "charset-battler-refmap-doll",
+  // 2026-12-16: Retired legacy first-love demo assets (prevents old saves from failing export).
+  "oprn-first-love-",
+  "oprn_first_love_opening_",
 ];
 
 export function isRetiredResourceId(id: string): boolean {

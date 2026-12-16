@@ -219,7 +219,6 @@ await withTsModule("src/project/flagship/index.ts", "flagship-showcase.mjs", asy
   const {
     createChronoBellFlagshipDemo,
     createEmeraldCrownFlagshipDemo,
-    createFirstLoveFlagshipDemo,
     validateFlagshipStyleLock,
   } = flagshipMod;
 
@@ -227,9 +226,8 @@ await withTsModule("src/project/flagship/index.ts", "flagship-showcase.mjs", asy
   console.log(`1. Building flagship demo project(s)${ONLY_DEMO ? ` (${ONLY_DEMO})` : ""}...`);
   const chrono = !ONLY_DEMO || ONLY_DEMO === "chrono-bell" ? createChronoBellFlagshipDemo() : null;
   const emerald = !ONLY_DEMO || ONLY_DEMO === "emerald-crown" ? createEmeraldCrownFlagshipDemo() : null;
-  const firstLove = !ONLY_DEMO || ONLY_DEMO === "first-love" ? createFirstLoveFlagshipDemo() : null;
 
-  for (const built of [chrono, emerald, firstLove].filter(Boolean)) {
+  for (const built of [chrono, emerald].filter(Boolean)) {
     const lockReport = validateFlagshipStyleLock(built.id, built.project);
     console.log(`[style-lock] ${built.id}:`, JSON.stringify(lockReport));
     assert.equal(lockReport.ok, true, `Style lock failed for ${built.id}: ${lockReport.violations.join(", ")}`);

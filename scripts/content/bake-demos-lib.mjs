@@ -11,14 +11,14 @@ import { join } from "node:path";
 export const DEMO_ENTRY_FILES = Object.freeze({
   "chrono-bell": "src/project/flagship/chronoBell.ts",
   "emerald-crown": "src/project/flagship/emeraldCrown.ts",
-  "first-love": "src/project/flagship/firstLove.ts",
+  "festival-heart": "src/project/flagship/festivalHeart.ts",
 });
 
 /** Order heaviest demo first so worker pools start the critical path immediately. */
 export const DEMO_WEIGHT_ORDER = Object.freeze([
   "chrono-bell",
-  "first-love",
   "emerald-crown",
+  "festival-heart",
 ]);
 
 /** 헤드리스 데모 굽기가 실행하지 않거나 컴파일 때 사라지는 경로(캐시 키에서 제외). */
