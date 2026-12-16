@@ -407,7 +407,7 @@ function configureSystemAndTitle(project: Project): void {
   project.system.playResolution = { width: 480, height: 270 };
   project.system.cameraZoom = 2;
   project.system.playSurfaceScale = "adaptive";
-  project.system.dialogueStyle = "handheld";
+  project.system.dialogueStyle = "cinematic-bust-veil";
   project.system.dialogueKeepActorsVisible = true;
   project.system.autoLocationBanner = true;
   project.system.giftSystem = true;
@@ -445,7 +445,7 @@ function configureSystemAndTitle(project: Project): void {
     logoSubtitle: "일주일 뒤 불꽃이 터지는 밤",
     backgroundResourceId: FH_CG_IDS.title,
     backgroundFit: "cover",
-    backgroundRendering: "pixelated",
+    backgroundRendering: "smooth",
     musicResourceId: FH_AUDIO.title,
     logoStyle: "glow",
     menuStyle: "plain",
