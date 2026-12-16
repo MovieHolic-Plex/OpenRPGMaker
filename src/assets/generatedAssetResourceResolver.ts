@@ -24,6 +24,7 @@ import { resolveFarmingAssetUrl } from "./farmingSprites";
 import { resolveOprnMonsterCharsetUrl } from "./oprnMonsterCharsets";
 import { resolveHeroesCharsetUrl } from "./heroesCharsets";
 import { resolveFantasyPeopleCharsetUrl } from "./fantasyPeopleCharsets";
+import { resolveAstraMasterCharsetUrl } from "./astraMasterCharsets";
 import { resolveModernCharsetUrl } from "./modernCharsets";
 import { resolveModernSchoolCharsetUrl } from "./modernSchoolCharsets";
 import { resolveModernCityCharsetUrl } from "./modernCityCharsets";
@@ -308,6 +309,7 @@ export function resolveAssetResourceUrl(resourceId: string | undefined, options:
     resolveJoseonCharsetUrl(resourceId) ??
     resolveHeroesCharsetUrl(resourceId) ??
     resolveFantasyPeopleCharsetUrl(resourceId) ??
+    resolveAstraMasterCharsetUrl(resourceId) ??
     resolveModernCharsetUrl(resourceId) ??
     resolveModernSchoolCharsetUrl(resourceId) ??
     resolveModernCityCharsetUrl(resourceId) ??
