@@ -46,24 +46,61 @@ function loadDatabaseModal(): Promise<DatabaseModalModule> {
   return modulePromise;
 }
 
+const TILESET_DEPENDENT_TABS = new Set<DatabaseTab>([
+  "tilesets",
+  "spatialTiles",
+  "tilesetAutotile",
+  "tilesetUnlabeled",
+  "tilesetSpaces",
+  "scratchConcepts",
+  "structureKits",
+  "spatialObjects",
+  "spatialThemes",
+  "spatialSpaces",
+  "spatialPlaces",
+  "spatialRegions",
+  "spatialWorlds",
+]);
+
+function needsTilesetsForTab(tab?: DatabaseTab): boolean {
+  return tab !== undefined && TILESET_DEPENDENT_TABS.has(tab);
+}
+
 function hasPendingLazyTilesets(): boolean {
   const project = store.getCurrent();
   return !!project && (hasPendingDefaultTilesets(project.tilesets) || pendingLazyBundledTilesetIds(project.tilesets).length > 0);
 }
 
-/** 자료집은 모든 타일셋을 읽는다 — 지연 번들 타일셋(diff·기본 지연 자리 모두)의 정의를 먼저 비동기로 읽는다. */
-function loadDatabaseModalWithTilesets(): Promise<DatabaseModalModule> {
+let tilesetPreloadPromise: Promise<void> | null = null;
+
+/** 지연 번들 타일셋 정의를 백그라운드에서 미리 읽는다. 일반 탭(파티·기술·몬스터·시스템 등)은 이 완료를 기다리지 않고 즉시 연다. */
+function preloadLazyTilesets(): Promise<void> {
   const project = store.getCurrent();
-  if (!project || !hasPendingLazyTilesets()) return loadDatabaseModal();
+  if (!project || !hasPendingLazyTilesets()) return Promise.resolve();
+  if (tilesetPreloadPromise) return tilesetPreloadPromise;
   const pendingDefaults = hasPendingDefaultTilesets(project.tilesets)
     ? Object.keys(project.tilesets).filter((id) => Boolean(pendingDefaultTilesetBuilder(project.tilesets, id)))
     : [];
   const diffPreload = preloadPendingLazyBundledTilesets(project.tilesets);
   const defaultPreload = pendingDefaults.length > 0 ? preloadBundledTilesetDefinitions(pendingDefaults) : null;
-  const waits: Promise<unknown>[] = [loadDatabaseModal()];
+  const waits: Promise<unknown>[] = [];
   if (diffPreload) waits.push(diffPreload);
   if (defaultPreload) waits.push(defaultPreload);
-  return waits.length > 1 ? Promise.all(waits).then(([mod]) => mod as DatabaseModalModule) : loadDatabaseModal();
+  if (waits.length === 0) return Promise.resolve();
+  tilesetPreloadPromise = Promise.all(waits).then(() => undefined).finally(() => {
+    tilesetPreloadPromise = null;
+  });
+  return tilesetPreloadPromise;
+}
+
+/** 타일셋 의존 탭일 때만 지연 번들 타일셋 정의 완료를 기다린다. 그 외 탭은 자료집 본문만 즉시 연다. */
+function loadDatabaseModalForTab(tab?: DatabaseTab): Promise<DatabaseModalModule> {
+  if (!needsTilesetsForTab(tab)) {
+    if (hasPendingLazyTilesets()) void preloadLazyTilesets().catch(() => {});
+    return loadDatabaseModal();
+  }
+  if (!hasPendingLazyTilesets()) return loadDatabaseModal();
+  return Promise.all([loadDatabaseModal(), preloadLazyTilesets()]).then(([mod]) => mod);
 }
 
 function runningUnderTest(): boolean {
@@ -207,8 +244,10 @@ export function openDatabaseModalLazy(
   const serial = ++requestSerial;
   pending = { serial, tab: initialTab, options };
   void preloadRuntimeStyles();
-  // 미리 읽어 둔 본문은 껍데기 없이 바로 연다(지연 번들 타일셋이 남았으면 그 정의를 읽는 동안 껍데기를 띄운다).
-  if (readyModule && !hasPendingLazyTilesets()) {
+  const mustWaitTilesets = needsTilesetsForTab(initialTab) && hasPendingLazyTilesets();
+  // 미리 읽어 둔 본문은 껍데기 없이 바로 연다(타일셋 의존 탭에 지연 번들 타일셋이 남았을 때만 껍데기를 띄운다).
+  if (readyModule && !mustWaitTilesets) {
+    if (hasPendingLazyTilesets()) void preloadLazyTilesets().catch(() => {});
     try {
       if (shell) dismissShell(shellToken);
       readyModule.openDatabaseModal(initialTab, { ...options, deferInitialBody: true });
@@ -221,7 +260,7 @@ export function openDatabaseModalLazy(
   }
   // 이미 열린 자료집은 본문만 갈아탄다. 여는 중 껍데기를 겹치지 않는다.
   if (document.querySelector("[data-testid='database-modal']")) {
-    void loadDatabaseModalWithTilesets().then((mod) => {
+    void loadDatabaseModalForTab(initialTab).then((mod) => {
       if (serial !== pending?.serial) return;
       mod.openDatabaseModal(initialTab, options);
       pending = null;
@@ -231,7 +270,7 @@ export function openDatabaseModalLazy(
     return;
   }
   const token = mountOpeningShell();
-  void loadDatabaseModalWithTilesets().then((mod) => {
+  void loadDatabaseModalForTab(initialTab).then((mod) => {
     finishOpen(token, serial, mod);
   }).catch(() => {
     if (serial === pending?.serial) showOpeningFailure(token);

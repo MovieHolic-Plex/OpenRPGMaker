@@ -849,6 +849,16 @@ export function canonicalizeCommandFieldAlias(raw: unknown): string | undefined 
       return "addLight.source.radius 의 픽셀 단위 착각 값을 타일 반경으로 보정했습니다.";
     }
   }
+  // label / gotoLabel 은 name 필드가 정본이다 — 모델이 {kind:"label", label:"..."} / {kind:"gotoLabel", label:"..."} 로 쓰면
+  // 런타임이 label 을 무시해 라벨 점프·수수께끼 루프가 통째로 깨진다(Round 11 실측).
+  if ((command.kind === "label" || command.kind === "gotoLabel") && typeof command.name !== "string") {
+    const aliasKey = (["label", "target", "id"] as const).find((k) => typeof command[k] === "string" && (command[k] as string).trim().length > 0);
+    if (aliasKey) {
+      command.name = (command[aliasKey] as string).trim();
+      delete command[aliasKey];
+      return `${String(command.kind)}.${aliasKey} 를 정본 name:${JSON.stringify(command.name)} 으로 옮겼습니다.`;
+    }
+  }
   return undefined;
 }
 

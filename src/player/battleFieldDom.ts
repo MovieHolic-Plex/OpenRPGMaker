@@ -1,4 +1,5 @@
 import { stateBadgeLabel } from "@/player/battleStatusLabel";
+import { enemyWeaknesses } from "@/battle/battlePredict";
 import { enemyHidesHp } from "@/project/enemyHpVisibility";
 import { withInlineAsset } from "@/assets/inlineAssetStore";
 import { STAT_STAGE_ABBREVIATIONS, STAT_STAGE_KEYS, STAT_STAGE_LABELS } from "@/battle/statStages";
@@ -1549,10 +1550,11 @@ function enemyButton(
   // 이름·순번·상태·HP 는 스프라이트 **아래에 겹쳐** 놓는다(.battle-enemy-chrome 이 절대 배치).
   // 흐름에 두면 HUD 를 펼칠 때 노드 높이가 변하고, 그 높이로 스프라이트 top 을 보정하던
   // 옛 코드(alignEnemyFeetToAuthoredY) 때문에 몬스터가 눈에 보이게 튀었다.
+  const weaknesses = enemyWeaknessRow(enemy);
   if (enemyIconsOutsideChrome()) {
-    enemyNode.append(enemyChrome(name, enemyIndexBadge(index), enemyHpHud(enemy)), statusIconCluster(enemy));
+    enemyNode.append(enemyChrome(name, enemyIndexBadge(index), enemyHpHud(enemy), ...(weaknesses ? [weaknesses] : [])), statusIconCluster(enemy));
   } else {
-    enemyNode.append(enemyChrome(name, enemyIndexBadge(index), statusIconCluster(enemy), enemyHpHud(enemy)));
+    enemyNode.append(enemyChrome(name, enemyIndexBadge(index), statusIconCluster(enemy), enemyHpHud(enemy), ...(weaknesses ? [weaknesses] : [])));
   }
   if (snapshot.targetSelection?.side === "enemy" && snapshot.targetSelection.selectedTargetId === enemy.id) {
     const brackets = document.createElement("span");
@@ -1594,6 +1596,28 @@ function enemyIndexBadge(index: number): HTMLElement {
   badge.setAttribute("aria-hidden", "true");
   badge.textContent = String(index + 1);
   return badge;
+}
+
+function enemyWeaknessRow(enemy: BattleBattlerSnapshot): HTMLElement | null {
+  const project = store.getCurrent();
+  if (isEmeraldMonsterStyle(project)) return null;
+  const weaknesses = enemyWeaknesses(project, enemy.recordId).slice(0, 3);
+  if (weaknesses.length === 0) return null;
+  const row = document.createElement("span");
+  row.className = "battle-enemy-weaknesses";
+  row.dataset.testid = `battle-enemy-weaknesses-${enemy.id}`;
+  const label = document.createElement("span");
+  label.className = "battle-enemy-weakness-tag";
+  label.textContent = "약점";
+  row.append(label);
+  for (const w of weaknesses) {
+    const chip = document.createElement("span");
+    chip.className = "battle-enemy-weakness-pill";
+    chip.dataset.elementId = w.elementId;
+    chip.textContent = w.name;
+    row.append(chip);
+  }
+  return row;
 }
 
 function enemyHpHud(enemy: BattleBattlerSnapshot): HTMLElement {

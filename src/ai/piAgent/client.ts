@@ -150,6 +150,7 @@ export async function runPiAgentViaCompanion(request: PiAgentRequest, options: R
   if (!response.body) throw new PiAgentClientError("Pi 에이전트 응답에 본문이 없습니다");
   // 호스트가 실행 기록을 들고 있으면(헤더) 끊겨도 이어 받는다. 없으면 예전처럼 한 연결이 전부다.
   const resumable = response.headers.get("X-Oprn-Run-Id") === runId;
+  const workerSupportsTilesetDiffs = response.headers.get("X-Oprn-Tileset-Diffs") === "1";
   // 사용자 중단은 연결을 끊는 것만으로는 실행이 멈추지 않는다(호스트가 이어 받기를 기다린다) — 명시적으로 알린다.
   const onUserAbort = () => {
     if (!resumable) return;
@@ -316,8 +317,11 @@ export async function runPiAgentViaCompanion(request: PiAgentRequest, options: R
           const ackProject = project
             ? (hasSlimUnchanged ? (jsonEqual(slimmedAck, event.project) ? undefined : slimmedAck) : project)
             : undefined;
+          const wireAckProject = ackProject && workerSupportsTilesetDiffs && ackProject.tilesets
+            ? { ...ackProject, tilesets: tilesetsHeavyWireView(ackProject.tilesets as Record<string, unknown>) as Project["tilesets"] }
+            : ackProject;
           options.onEvent?.({ type: "execution_status", name: "checkpoint.apply", summary: "단계 적용 완료", ok: true, data: { checkpointId: event.checkpointId } });
-          const ackWire = await piRequestBody({ checkpointId: event.checkpointId, ok: true, ...(ackProject ? { project: ackProject } : {}) }, options.signal);
+          const ackWire = await piRequestBody({ checkpointId: event.checkpointId, ok: true, ...(wireAckProject ? { project: wireAckProject } : {}) }, options.signal);
           const ack = await postAck(() => fetchCompanion(companionAuthUrl("/v1/agent/checkpoint", request.provider), {
             method: "POST",
             ...ackWire,

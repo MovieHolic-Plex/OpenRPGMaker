@@ -4,6 +4,7 @@ import { system2GaugeCssVars } from "@/assets/system2Sheet";
 import { transparentColorKeyDataUrl } from "@/assets/transparentColorKeyBackground";
 import { DEFAULT_RUNTIME_WINDOW_SKIN_ID, normalizeSystemWindowSkinId } from "@/project/databaseRecordModel";
 import { isEmeraldMonsterStyle } from "@/project/emeraldMonsterStyle";
+import { effectiveDialogueStyleId } from "@/project/uiLook";
 import type { Project, TitleBackgroundFit, TitleBackgroundRendering } from "@/project/types";
 import { openingMapViewMapId } from "@/project/openingMapView";
 import { titleMapFrame, TITLE_MAP_SHADE } from "./titleMapFraming";
@@ -135,8 +136,15 @@ export function applyWindowSkinGraphic(node: HTMLElement, resourceId?: string, p
  * 같은 윈도스킨 9칸 그림으로 그린다(src/styles/runtime/windowSkinSurfaces.css 가 `data-window-skin="classic"` 아래에서 칠한다).
  * 유리(기본)·다른 대화창 스타일·에메랄드 몬스터 화면은 표식을 붙이지 않는다 — 지금 화면 그대로다.
  */
-export function usesClassicWindowSkin(project: Pick<Project, "system" | "meta">): boolean {
-  return project.system.dialogueStyle === "classic" && !isEmeraldMonsterStyle(project);
+export function usesClassicWindowSkin(
+  project: Pick<Project, "system" | "meta"> & Partial<Pick<Project, "maps" | "tilesets" | "startMapId" | "gameBlueprint" | "worldCanon">>,
+): boolean {
+  if (isEmeraldMonsterStyle(project)) return false;
+  if (project.system.dialogueStyle) return project.system.dialogueStyle === "classic";
+  if (project.maps && project.tilesets) {
+    return effectiveDialogueStyleId(project as Pick<Project, "maps" | "tilesets" | "system"> & Partial<Pick<Project, "startMapId" | "gameBlueprint" | "worldCanon" | "meta">>) === "classic";
+  }
+  return false;
 }
 
 export function markClassicWindowSkin(node: HTMLElement, project?: Project): boolean {

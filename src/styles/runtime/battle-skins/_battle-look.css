@@ -1480,6 +1480,9 @@
   display: block;
   width: 96px;
 }
+.battle-scene[data-battle-motion="retro"][data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-layout="sideview"][data-look-enemy-hp="on"] .battle-enemy .battle-enemy-chrome > .battle-enemy-weaknesses {
+  display: inline-flex;
+}
 .battle-scene[data-battle-motion="retro"][data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-layout="sideview"][data-look-enemy-hp="on"] .battle-enemy .battle-enemy-hud > :not(.battle-enemy-hp-bar):not(.battle-enemy-hp-text) { display: none; }
 /* 막대 위에 작은 수치 — 「바만 있고 수치가 없다」(가혹 검수 r4·r5). */
 .battle-scene[data-battle-motion="retro"][data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-layout="sideview"][data-look-enemy-hp="on"] .battle-enemy .battle-enemy-hud > .battle-enemy-hp-text {

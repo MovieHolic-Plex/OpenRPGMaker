@@ -1365,6 +1365,7 @@ export function syncCutsceneHudVisibility(scene: {
 }
 
 export function refreshRuntimeSurfaces(scene: PlaySceneContext): void {
+  if (!scene.add || !scene.cameras?.main || scene.sys?.isActive() === false) return;
   scene.renderTiles();
   scene.registerPageMoveRoutes();
   syncScreenEffects(scene);
@@ -1392,6 +1393,7 @@ function noteBestiaryUnlocks(scene: PlaySceneContext): void {
  * NPC 위치·페이지·시간표처럼 이벤트 계층만 달라진 갱신에 쓴다.
  */
 export function refreshRuntimeEntities(scene: PlaySceneContext): void {
+  if (!scene.add || !scene.cameras?.main || scene.sys?.isActive() === false) return;
   renderEventLayer(scene);
   scene.registerPageMoveRoutes();
   syncScreenEffects(scene);

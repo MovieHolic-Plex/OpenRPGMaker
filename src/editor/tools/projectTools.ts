@@ -38,6 +38,7 @@ import { MAX_BATTLE_TEAMS, isTeamSwapCost, normalizeBattleTeams } from "@/projec
 import { DEFAULT_TEAM_SWAP_COST } from "@/battle/battleTeams";
 import { DEFAULT_DIALOGUE_STYLE_ID, DIALOGUE_FULL_PORTRAIT_DEFAULTS, DIALOGUE_FULL_PORTRAIT_LIMITS, DIALOGUE_PROJECT_SPEED_LIMITS, DIALOGUE_STYLE_IDS, DIALOGUE_STYLES, PROJECT_DIALOGUE_CONTAINER_IDS, dialogueStyleGuideLines, isDialogueStyleId, isProjectDialogueContainerId, normalizeDialogueFullPortraitSettings, recommendedDialogueStyleForPreset } from "@/project/dialogueStyles";
 import { resolveVnLook } from "@/project/vnLook";
+import { UI_LOOK_IDS, applyUiLook } from "@/project/uiLook";
 import { FONT_REGISTRY, FONT_ROLES, fontOptionsForRole, isFontFamilyId, normalizeSystemFontConfig } from "@/project/fontRegistry";
 import {
   CHAPTER_LABEL_MAX,
@@ -173,6 +174,7 @@ const setProjectSettings: ToolDefinition = {
     properties: {
       title: { type: "string" },
       author: { type: "string" },
+      uiLook: { type: "string", enum: [...UI_LOOK_IDS], description: "대사창·ESC 메뉴·상점·전투창·타이틀 로고/메뉴·HUD를 한 벌로 통일하는 UI 룩 프리셋(예: gilded, storybook, hanji, ink-night, terminal, haunted, kingdom, rm2003)." },
       fonts: {
         type: "object",
         description: "게임 공통 글꼴: ui=메뉴·일반 UI, pixel=도트 UI, mono=고정폭 숫자/기록. 대사(dialogue.font)와 전투(battle.look.font)의 개별 선택이 우선한다. 지정한 역할만 바꾸며 빈 문자열은 그 역할을 기본값으로 되돌린다. 조선 도트 RPG에는 galmuri9/galmuri11, 고전 둥근 도트에는 neodgm이 어울린다.",
@@ -618,12 +620,25 @@ const setProjectSettings: ToolDefinition = {
       changed.push("화면");
       viewportChanged = true;
     }
+    if (typeof args.uiLook === "string" && args.uiLook.trim()) {
+      const appliedLook = applyUiLook(draft, args.uiLook.trim(), { force: true });
+      if (appliedLook.length > 0) changed.push(`UI 룩(${args.uiLook.trim()}: ${appliedLook.join(", ")})`);
+      else if (UI_LOOK_IDS.includes(args.uiLook.trim())) changed.push(`UI 룩(${args.uiLook.trim()})`);
+      else throw new ToolError(`알 수 없는 uiLook: ${args.uiLook}. 가능: ${UI_LOOK_IDS.join(", ")}`, { code: "invalid-args" });
+    }
     if (args.resources && typeof args.resources === "object" && !Array.isArray(args.resources)) {
       const resources = args.resources as Record<string, unknown>;
+      const normalizeWindowSkinAlias = (raw: string): string => {
+        const lower = raw.trim().toLowerCase();
+        if (lower === "windowskin-gilded" || lower === "windowskin-gold" || lower === "windowskin-parchment" || lower === "windowskin-wood") return "windowskin-warm";
+        if (lower === "windowskin-blue" || lower === "windowskin-classic" || lower === "windowskin-retro") return "windowskin-default";
+        return raw;
+      };
       for (const key of ["titleResourceId", "systemResourceId", "defaultBgmResourceId", "battleBgmResourceId", "battleVictoryMeResourceId", "battleDefeatSeResourceId", "battleEscapeSeResourceId"] as const) {
         if (typeof resources[key] === "string") {
-          if (!isCatalogBgmAvailable(resources[key])) throw new ToolError(`미설치 BGM '${resources[key]}'는 지정할 수 없습니다. recommend_bgm으로 현재 사용 가능한 곡을 고르세요.`, { code: 'resource-not-found' });
-          draft.system[key] = resources[key];
+          const val = key === "systemResourceId" ? normalizeWindowSkinAlias(resources[key]) : resources[key];
+          if (!isCatalogBgmAvailable(val)) throw new ToolError(`미설치 BGM '${val}'는 지정할 수 없습니다. recommend_bgm으로 현재 사용 가능한 곡을 고르세요.`, { code: 'resource-not-found' });
+          draft.system[key] = val;
         }
       }
       changed.push("리소스");

@@ -44,7 +44,7 @@ export const KIT_AREA_TOOLS: readonly ToolDefinition[] = [{
     + "region(사용자가 말한 쪽)을 주면 그 구역 안에서만 찾고 구역 사각형(regionRect)과 맨땅 비율도 돌려준다. 채우기는 furnish_outdoor_area 에 같은 region 을 주면 된다.",
   parameters: { type: "object", properties: {
     mapId: { type: "string" },
-    limit: { type: "integer", minimum: 1, maximum: 16 },
+    limit: { type: "integer", minimum: 1, maximum: 50 },
     region: { type: "string", enum: [...REGIONS], description: "all|top|bottom|left|right|top-left|top-right|bottom-left|bottom-right|center (기본 all)" },
     area: { ...RECT_SCHEMA, description: "{x,y,w,h} 찾을 정확한 사각형(선택 영역 등). 주면 region 대신 이 사각형 안에서만 찾는다." },
   }, required: ["mapId"], additionalProperties: false },
