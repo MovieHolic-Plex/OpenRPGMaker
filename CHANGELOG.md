@@ -6,6 +6,37 @@
 
 <!-- releases -->
 
+## 0.654.0 — 2026-12-16
+
+### 주요 변경
+
+- **terrain** — add 90 Astra v3 RPG terrain packs across P0–P2 pillars (dungeon, forest, interior, transitions, gimmicks, boss arenas) (`e8853c7`)
+- **worldmap** — add 200 Astra 6.3 Medium overworld objects (3x3/2x3/2x2/1x1) & size filters (`bf91d19`)
+- **worldmap** — full overhaul — reskin 0..3822 legacy atlas, 29 v2 brushes, 6 bridges, 24 landmarks, 6 maritime props & UI (`8a743e2`)
+- **terrain** — wire AI/UI tools, add 6 walkable water bridges & 6 worldmap-v2 landmarks (`b994b63`)
+- **terrain** — overhaul all 19 field worlds & add worldmap-terrain-v2 with Astra 6.3 v3 (`cfe63e3`)
+
+### 기능
+
+- **terrain** — add 90 Astra v3 RPG terrain packs across P0–P2 pillars (dungeon, forest, interior, transitions, gimmicks, boss arenas) (`e8853c7`)
+- **worldmap** — add 200 Astra 6.3 Medium overworld objects (3x3/2x3/2x2/1x1) & size filters (`bf91d19`)
+- **worldmap** — full overhaul — reskin 0..3822 legacy atlas, 29 v2 brushes, 6 bridges, 24 landmarks, 6 maritime props & UI (`8a743e2`)
+- **terrain** — wire AI/UI tools, add 6 walkable water bridges & 6 worldmap-v2 landmarks (`b994b63`)
+- **terrain** — overhaul all 19 field worlds & add worldmap-terrain-v2 with Astra 6.3 v3 (`cfe63e3`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **worldmap** — drop legacy wmi-* objects from worldmap_authoring & authorWorldMap + fix PR #6003 review findings (`160fc0d`)
+
+### 기타
+
+- Revert "feat(worldmap): add 200 Astra 6.3 Medium overworld objects (3x3/2x3/2x2/1x1) & size filters" (`aeb39a5`)
+
+</details>
+
 ## 0.653.0 — 2026-12-16
 
 ### 주요 변경
