@@ -1,10 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, writeFile, rm, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { EventEmitter } from 'node:events';
 import { launchServer, decideBuild, computeBuildFingerprint, ensureBuilt, readBuildStamp } from '../scripts/mac-launch.mjs';
+
+test('fresh clone: launcher statically imports only node builtins and setup-local before npm ci runs', async () => {
+  const source = await readFile(new URL('../scripts/mac-launch.mjs', import.meta.url), 'utf8');
+  const specifiers = [...source.matchAll(/^import\s[^;]*?from\s+'([^']+)'/gm)].map(match => match[1]);
+  assert.deepEqual(specifiers.filter(spec => !spec.startsWith('node:') && spec !== './setup-local.mjs'), []);
+  const setup = await readFile(new URL('../scripts/setup-local.mjs', import.meta.url), 'utf8');
+  assert.deepEqual([...setup.matchAll(/^import\s[^;]*?from\s+'([^']+)'/gm)].map(match => match[1]).filter(spec => !spec.startsWith('node:')), []);
+});
 
 async function options(t) {
   const root = await mkdtemp(join(tmpdir(), 'oprn launcher 한글 '));
