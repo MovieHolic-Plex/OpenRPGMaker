@@ -10,6 +10,7 @@ import { hasRelief } from "@/project/relief/walk";
 import { effectiveTilesetForMap } from "@/project/tilesetLook";
 import { getLoadedPhaser } from "@/app/phaserRuntime";
 import { readCanvasSurroundColor, watchCanvasSurroundColor } from "@/editor/canvasSurround";
+import { markEditCanvasFirstPaint } from "@/util/bootSettled";
 import {
   BAKED_TILE_TEXTURES_REMOVED_EVENT,
   ensureBundledProjectTextures,
@@ -812,6 +813,12 @@ export class EditScene extends PhaserRuntime.Scene {
     // scene 정지/파괴 시 구독 해제(이중 호출 방지).
     this.events.once(PhaserRuntime.Scenes.Events.SHUTDOWN, () => this.cleanup());
     this.events.once(PhaserRuntime.Scenes.Events.DESTROY, () => this.cleanup());
+    // 첫 맵 프레임이 캔버스에 그려진 뒤에만 미뤄 둔 부팅 정규화·테스트 훅을 풀어 콜드부팅 스피너 정체를 방지한다.
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(() => markEditCanvasFirstPaint());
+    } else {
+      markEditCanvasFirstPaint();
+    }
   }
 
   private cleanup(): void {
@@ -1471,7 +1478,7 @@ export class EditScene extends PhaserRuntime.Scene {
       ensureUploadedCharsetTextures(this, currentProject, this.requestTextureRedraw);
       ensureUploadedEventSpriteTextures(this, currentProject, this.requestTextureRedraw);
       ensureUploadedTilesetTextures(this, currentProject, this.requestTextureRedraw, { onlyMapTilesets: true });
-      ensureBundledProjectTextures(this, currentProject, this.requestTextureRedraw);
+      ensureBundledProjectTextures(this, currentProject, this.requestTextureRedraw, { skipActorPoses: true });
     } else if (!handledInteractivePropTexture) {
       this.queueGraftSourceCheck();
     }
@@ -3081,7 +3088,7 @@ export class EditScene extends PhaserRuntime.Scene {
       // 맵 전환은 editorState 변경이라 redrawForStoreChange 를 타지 않는다.
       const currentProject = store.getCurrent();
       ensureUploadedTilesetTextures(this, currentProject, this.requestTextureRedraw, { onlyMapTilesets: true });
-      ensureBundledProjectTextures(this, currentProject, this.requestTextureRedraw);
+      ensureBundledProjectTextures(this, currentProject, this.requestTextureRedraw, { skipActorPoses: true });
       this.navigationGeometry = null;
       this.lastNavGeometryKey = "";
       this.lastPointerTile = null;
@@ -3098,7 +3105,7 @@ export class EditScene extends PhaserRuntime.Scene {
       const currentProject = store.getCurrent();
       if (this.mapNeedsTilesetTexture(currentProject, mid)) {
         ensureUploadedTilesetTextures(this, currentProject, this.requestTextureRedraw, { onlyMapTilesets: true });
-        ensureBundledProjectTextures(this, currentProject, this.requestTextureRedraw);
+        ensureBundledProjectTextures(this, currentProject, this.requestTextureRedraw, { skipActorPoses: true });
       }
     }
     this.lastRenderedMapId = mid;

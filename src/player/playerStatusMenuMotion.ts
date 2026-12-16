@@ -35,7 +35,7 @@ export function animateStatusMenuPage(panel: HTMLElement, backwards = false): vo
 
 export function animateStatusMenuFeedback(menu: HTMLElement, event: RuntimeJuiceEvent): void {
   if (event === "menu-open") {
-    animate(menu, [{ opacity: 0, transform: "translateY(2px)" }, { opacity: 1, transform: "translateY(0)" }], STATUS_MENU_MOTION.open);
+    animate(menu, [{ opacity: 1, transform: "translateY(2px)" }, { opacity: 1, transform: "translateY(0)" }], 80);
     return;
   }
   if (event === "menu-back") { animateStatusMenuPage(menu, true); return; }

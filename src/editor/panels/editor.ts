@@ -35,7 +35,7 @@ import { installLocationDrawModeGuard } from "@/editor/locationDrawMode";
 import { getMapEditHistoryState } from "@/editor/mapEditHistory";
 import { isObjectEditMode } from "@/editor/objectEditMode";
 import { bindMapSurfaceFocusHandoff } from "@/editor/mapSurfaceFocus";
-import { installEditorToolHook } from "@/editor/editorToolHook";
+import { afterEditCanvasFirstPaint } from "@/util/bootSettled";
 import { cleanupProjectE2EBridge } from "@/editor/editorToolHook";
 import { selectEditorMap } from "@/editor/mapSelection";
 import { renderAiChatPanel, teardownAiChatPanel } from "@/editor/panels/aiChatPanel";
@@ -246,7 +246,13 @@ function bootEditCanvas(container: HTMLElement): void {
 
 export function renderEditor(main: HTMLElement): void {
   clearChildren(main);
-  installEditorToolHook(); // 헤드리스(Playwright) 에디터 조작용 window.__oprnEditorTool.
+  // 헤드리스(Playwright) 에디터 조작용 훅은 webdriver 환경에서 캔버스 첫 페인트 뒤 지연 적재한다 —
+  // 일반 사용자 부팅에 toolRegistry·storeTools·typescript 컴파일러(3.4s)가 실리지 않게 차단.
+  if (typeof navigator !== "undefined" && navigator.webdriver === true) {
+    afterEditCanvasFirstPaint(() => {
+      void import("@/editor/editorToolHook").then((mod) => mod.installEditorToolHook()).catch(() => undefined);
+    });
+  }
 
   // 도크는 하나(입력줄 = float)다. 예전에는 glass/side/float 3분기가 첫 페인트부터
   // 클래스와 `--ai-chat-side-width` 를 갈라 잡았다 — side 가 사라지면서 캔버스는 항상

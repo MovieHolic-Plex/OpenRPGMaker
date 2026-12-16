@@ -21,7 +21,7 @@
   /* 연출 지속시간은 src/player/dialoguePresentation.ts 가 상자에 인라인으로 심는다.
      여기 값은 폴백일 뿐이다 — 없으면 var() 가 무효가 되어 animation-duration 이 0s 로
      떨어지고 연출이 통째로 죽는다(battleTransition 의 TS/CSS 이중 기재 실수 회피). */
-  --dialogue-enter-ms: 170ms;
+  --dialogue-enter-ms: 110ms;
   --dialogue-exit-ms: 120ms;
   --dialogue-nameplate-delay-ms: 40ms;
   --dialogue-portrait-ms: 200ms;
@@ -1129,14 +1129,14 @@
 @keyframes dialogue-box-enter {
   0% {
     animation-timing-function: var(--runtime-dialogue-enter-ease);
-    opacity: 0.35;
-    transform: translate3d(0, 8px, 0) scaleY(0.86);
+    opacity: 1;
+    transform: translate3d(0, 5px, 0) scaleY(0.94);
   }
 
-  58% {
+  60% {
     animation-timing-function: var(--runtime-dialogue-enter-ease-soft);
     opacity: 1;
-    transform: translate3d(0, -3px, 0) scaleY(1.05);
+    transform: translate3d(0, -1px, 0) scaleY(1.02);
   }
 
   100% {
@@ -1148,14 +1148,14 @@
 @keyframes dialogue-box-enter-pop {
   0% {
     animation-timing-function: var(--runtime-dialogue-enter-ease);
-    opacity: 0.3;
-    transform: translate3d(0, 10px, 0) scaleY(0.82);
+    opacity: 1;
+    transform: translate3d(0, 6px, 0) scaleY(0.9);
   }
 
   56% {
     animation-timing-function: var(--runtime-dialogue-enter-ease-soft);
     opacity: 1;
-    transform: translate3d(0, -4px, 0) scaleY(1.075);
+    transform: translate3d(0, -2px, 0) scaleY(1.04);
   }
 
   100% {
@@ -1166,8 +1166,8 @@
 
 @keyframes dialogue-box-enter-soft {
   0% {
-    opacity: 0.2;
-    transform: translate3d(0, 10px, 0) scaleY(0.94);
+    opacity: 1;
+    transform: translate3d(0, 5px, 0) scaleY(0.96);
   }
 
   100% {
