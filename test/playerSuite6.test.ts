@@ -1833,6 +1833,48 @@ describe("eventLayerReuse", () => {
       legacyRenderEvents(scene);
       expect(state(scene)).toEqual(actual);
     });
+    it('divides balloon anchor by playPixelDensity, prefers currentEventId among same-named NPCs, and falls back to undefined for non-actor voices', () => {
+      const { scene } = fixture(2);
+      scene.map.events[0].name = '경비병';
+      scene.map.events[0].x = 1;
+      scene.map.events[0].y = 1;
+      scene.map.events[1].name = '경비병';
+      scene.map.events[1].x = 7;
+      scene.map.events[1].y = 8;
+      Object.assign(scene, {
+        tileX: 7,
+        tileY: 9,
+        cameras: { main: { scrollX: 0, scrollY: 0, zoom: 2 } },
+        game: { registry: { get: (k: string) => (k === 'playPixelDensity' ? 2 : undefined) } },
+      });
+      renderEventLayer(scene);
+      const nearGuardHooks = dialogueSceneHooks(scene as unknown as PlaySceneContext, {
+        speaker: '경비병',
+        currentEventId: 'npc1',
+      });
+      expect(nearGuardHooks.speakerKey).toBe('npc1');
+      // zoom=2, playPixelDensity=2 cancels to 1x logical stage coordinates rather than 2x canvas pixels.
+      expect(nearGuardHooks.anchor()?.x).toBe(characterSpriteX(7));
+
+      const systemVoiceHooks = dialogueSceneHooks(scene as unknown as PlaySceneContext, {
+        speaker: '시스템',
+      });
+      expect(systemVoiceHooks.anchor()).toBeUndefined();
+
+      const paBroadcastHooks = dialogueSceneHooks(scene as unknown as PlaySceneContext, {
+        speaker: '안내 방송',
+      });
+      expect(paBroadcastHooks.anchor()).toBeUndefined();
+
+      scene.map.events[0].name = '안내원';
+      scene.map.events[1].name = '안내원';
+      const receptionistHooks = dialogueSceneHooks(scene as unknown as PlaySceneContext, {
+        speaker: '안내원',
+        currentEventId: 'npc1',
+      });
+      expect(receptionistHooks.speakerKey).toBe('npc1');
+      expect(receptionistHooks.anchor()?.x).toBe(characterSpriteX(7));
+    });
     it('preserves equal-depth order against other root objects after an event is replaced', () => {
       const { scene } = fixture(3);
       const children = { list: [] as unknown[], queueDepthSort() {} };

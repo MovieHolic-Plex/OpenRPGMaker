@@ -73,7 +73,7 @@ import {
   footprintSpriteX,
   isAlwaysAboveCharacterUpperTile,
   mapUpperTileDepth,
-  starRestsOnSolidFurniture,
+  starSortsWithRowOnMap,
   placeCharacterSprite,
 } from "@/player/characterDepth";
 // ★ 수관은 upperTileLayer(고정 250k). 솔리드 가구(×)는 root display list + y-sort.
@@ -746,18 +746,6 @@ function trackRootYSortTile<TImage extends RenderedTileImage, TSprite extends Re
   rootYSortTiles.set(host, tiles);
 }
 
-/** 칸 (x,y) 의 하층이 막혔고(×) 바로 아래 칸의 하층은 밟을 수 있는가 — 벽면에 박힌 기물의 맨 아래 줄. */
-function isWallFaceCell(map: PlaySceneContext["map"], tileset: TilesetDef, x: number, y: number): boolean {
-  if (y + 1 >= map.height) return false;
-  const lowerAt = (cy: number): number => {
-    const index = cy * map.width + x;
-    return topTileInStack(map, "lower", index) ?? map.lowerTiles[index] ?? -1;
-  };
-  const here = lowerAt(y), below = lowerAt(y + 1);
-  if (here < 0 || below < 0) return false;
-  return passageMarkForTile(tileset, here) === "x" && passageMarkForTile(tileset, below) !== "x";
-}
-
 function placeMapTileImage<TImage extends RenderedTileImage, TSprite extends RenderedEventSprite>(
   scene: RenderTilesSceneContext<TImage, TSprite>,
   image: TImage,
@@ -771,11 +759,9 @@ function placeMapTileImage<TImage extends RenderedTileImage, TSprite extends Ren
   upperSlot?: string,
 ): void {
   const aboveTile = layer === "upper" && cachedTileValue(pass.above, tile, () => isAlwaysAboveCharacterUpperTile(tileset, tile));
-  // 벽면 기물(엘리베이터 문·벽에 박힌 문틀): ★ 이어도 막힌 칸에 얹혀 있고 바로 아래가 밟는 칸(문턱)이면 그 앞에 선 사람의
-  // 머리가 그 칸에 걸친다 — 늘 위에 그리면 문턱에 선 사람이 문틀 밑에 짓눌려 보였다(첫사랑 r2 사무실 승강기, #3231 리뷰).
-  // 그런 칸은 제 줄로 캐릭터와 y 정렬한다(같은 줄은 타일이 이긴다 — 문 안쪽 칸에 들어간 사람은 계속 가려진다).
-  // 막힌 가구 위 ★(계산대 위 단말 등)도 같은 규칙 — 그 칸은 아무도 밟지 못하니 늘 위에 둘 까닭이 없고, 남쪽 칸 사람 머리를 덮는다.
-  const wallFace = aboveTile && (isWallFaceCell(scene.map, tileset, x, y) || starRestsOnSolidFurniture(scene.map, tileset, x, y));
+  // 벽면 기물·막힌 가구 위 ★·바로 남쪽 칸에 이어지는 본체가 없는 실내 ★ 소품은 고정 상층(250k)에 두면
+  // 남쪽 칸에 선 32px 캐릭터의 머리를 덮으므로 제 줄로 캐릭터와 y 정렬한다(starSortsWithRowOnMap).
+  const wallFace = aboveTile && starSortsWithRowOnMap(scene.map, tileset, x, y);
   const alwaysAbove = aboveTile && !wallFace;
   if (layer === "upper" && upperSlot) upperTileRenderKey.set(image, `${y * scene.map.width + x}:${upperSlot}:${tile}`);
   bumpPerfCounter(scene, "tileObjectsCreated");

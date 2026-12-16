@@ -235,13 +235,13 @@ describe("projectSuite", () => {
     function tileset(): TilesetDef {
       const meta = (label: string): TileAiMetadata => ({ label, description: "", role: "furniture" });
       return {
-        id: "t", name: "t", image: { type: "bundled", id: "x" }, tileSize: 16, tilesPerRow: 8, count: 5,
-        passability: [OPEN, SHUT, OPEN, SHUT, SHUT], priority: ["lower", "upper", "upper", "upper", "upper"], terrain: [0, 0, 0, 0, 0],
-        tileMeta: [meta("바닥"), meta("카운터 2×1 (0,0)"), meta("카운터 2×1 (0,-1)"), meta("바 의자 (0,0)"), meta("vegetable crate")],
+        id: "t", name: "t", image: { type: "bundled", id: "x" }, tileSize: 16, tilesPerRow: 8, count: 6,
+        passability: [OPEN, SHUT, OPEN, SHUT, SHUT, SHUT], priority: ["lower", "upper", "upper", "upper", "upper", "upper"], terrain: [0, 0, 0, 0, 0, 0],
+        tileMeta: [meta("바닥"), meta("탁자 2×1 (0,0)"), meta("탁자 2×1 (0,-1)"), meta("바 의자 (0,0)"), meta("vegetable crate"), meta("서재 책상 (0,0)")],
       } as TilesetDef;
     }
     function map(): GameMap {
-      // 3×5: 0행 벽 뒤 바닥, 1행 카운터 윗면(통과), 2행 카운터 발밑(막힘), 3·4행 바닥.
+      // 3×5: 0행 벽 뒤 바닥, 1행 탁자 윗면(통과), 2행 탁자 발밑(막힘), 3·4행 바닥.
       const w = 3, h = 5;
       const lower = new Array(w * h).fill(0);
       const upper = new Array(w * h).fill(-1);
@@ -249,28 +249,54 @@ describe("projectSuite", () => {
       return { id: "m", width: w, height: h, lowerTiles: lower, upperTiles: upper, events: [] } as unknown as GameMap;
     }
     describe("counter tiles", () => {
-      it("derives blocked counter/table furniture only — not the walkable top, stools or English substrings", () => {
-        expect(deriveCounterTiles(tileset())).toEqual([1]);
+      it("derives blocked table/desk furniture only — excluding shop counters, shelves, workbenches, stools and crates", () => {
+        expect(deriveCounterTiles(tileset())).toEqual([1, 5]);
+        const meta = (label: string, tags?: string[]): TileAiMetadata => ({ label, description: "", role: "furniture", tags });
+        const nonTables = {
+          id: "nt", name: "nt", image: { type: "bundled", id: "x" }, tileSize: 16, tilesPerRow: 8, count: 6,
+          passability: [SHUT, SHUT, SHUT, SHUT, SHUT, SHUT],
+          priority: ["upper", "upper", "upper", "upper", "upper", "upper"],
+          terrain: [0, 0, 0, 0, 0, 0],
+          tileMeta: [
+            meta("카운터 2×1 (0,0)"),
+            meta("상점 계산대"),
+            meta("빵집 진열 선반", ["table"]),
+            meta("대장간 작업대"),
+            meta("부엌 조리대"),
+            meta("원목 테이블"),
+          ],
+        } as TilesetDef;
+        expect(deriveCounterTiles(nonTables)).toEqual([5]);
       });
 
-      it("reaches the cell beyond a counter, and stops at a non-counter cell", () => {
+      it("reaches the cell beyond a table/desk, and stops at a non-table cell", () => {
         const t = tileset(), m = map();
         expect(isCounterCell(t, m, 1, 2)).toBe(true);
         expect(isCounterCell(t, m, 1, 1)).toBe(false);
         const hit = counterReachTarget(t, m, { x: 1, y: 2 }, { x: 0, y: -1 }, (x, y) => x === 1 && y === 1);
         expect(hit).toEqual({ x: 1, y: 1 });
-        // 정면이 카운터가 아니면 너머를 보지 않는다.
+        // 정면이 탁자·책상이 아니면 너머를 보지 않는다.
         expect(counterReachTarget(t, m, { x: 1, y: 3 }, { x: 0, y: -1 }, () => true)).toBeNull();
       });
 
-      it("an explicit list wins; setCounterTile freezes the derived default first", () => {
+      it("restricts setCounterTile and explicit counterTiles strictly to table/desk tiles", () => {
         const t = tileset();
-        expect(setCounterTile(t, 4, true)).toBe(true);
-        expect(t.counterTiles).toEqual([1, 4]);
-        setCounterTile(t, 1, false);
-        setCounterTile(t, 4, false);
+        // 비-테이블 오브젝트(vegetable crate, tile 4)는 켤 수 없고 강제 배열에 넣어도 무시된다.
+        expect(setCounterTile(t, 4, true)).toBe(false);
+        expect(t.counterTiles).toBeUndefined();
+        t.counterTiles = [4];
         expect(effectiveCounterTiles(t)).toEqual([]);
         expect(counterReachTarget(t, map(), { x: 1, y: 2 }, { x: 0, y: -1 }, () => true)).toBeNull();
+
+        // 테이블·탁자·책상 타일(1, 5)은 개별 토글이 가능하다.
+        delete t.counterTiles;
+        expect(setCounterTile(t, 5, false)).toBe(true);
+        expect(t.counterTiles).toEqual([1]);
+        expect(setCounterTile(t, 1, false)).toBe(true);
+        expect(effectiveCounterTiles(t)).toEqual([]);
+        expect(counterReachTarget(t, map(), { x: 1, y: 2 }, { x: 0, y: -1 }, () => true)).toBeNull();
+        expect(setCounterTile(t, 1, true)).toBe(true);
+        expect(effectiveCounterTiles(t)).toEqual([1]);
       });
 
       it("crosses 2-row counter overhang in both directions only when paired with a solid counter", () => {

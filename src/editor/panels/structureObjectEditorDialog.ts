@@ -40,7 +40,7 @@ import {
 } from "@/editor/structureObjectEditorModel";
 import { restampStructurePlacement } from "@/editor/structurePlacementActions";
 import { showConfirm } from "@/editor/ui/modal";
-import { isCounterTile, setCounterTile } from "@/project/counterTiles";
+import { isCounterTile, isTableOrDeskKit, isTableOrDeskTile, setCounterTile } from "@/project/counterTiles";
 import { TILE } from "@/project/defaults/constants";
 import { store } from "@/project/store";
 import { structurePlacementsOf } from "@/project/structurePlacements";
@@ -263,25 +263,37 @@ export function openStructureObjectEditor(options: OpenStructureObjectEditorOpti
   };
 
   const toggleCounter = (tile: number, nextOn: boolean): void => {
-    recordEdit("기물 카운터 속성");
+    const state = requireState();
+    if (!state) return;
+    if (nextOn && !isTableOrDeskTile(state.tileset, tile) && !isTableOrDeskKit(state.tileset, state.kit)) {
+      toast("너머로 말 걸기는 '테이블'·'탁자'·'책상' 기물에만 설정할 수 있습니다.", "info");
+      redraw();
+      return;
+    }
+    recordEdit("기물 탁자·책상 너머 대화 속성");
     store.update((project) => {
       const target = project.tilesets[tilesetId];
       if (target) setCounterTile(target, tile, nextOn);
-    }, { scope: "project", label: "기물 카운터 속성" });
+    }, { scope: "project", label: "기물 탁자·책상 너머 대화 속성" });
     redraw();
   };
 
   const toggleAllCounters = (nextOn: boolean): void => {
     const state = requireState();
     if (!state) return;
+    if (nextOn && !isTableOrDeskKit(state.tileset, state.kit)) {
+      toast("너머로 말 걸기는 '테이블'·'탁자'·'책상' 기물에만 설정할 수 있습니다.", "info");
+      redraw();
+      return;
+    }
     const tiles = kitUniqueTileIds(state.kit);
     if (tiles.length === 0) return;
-    recordEdit("기물 카운터 일괄 설정");
+    recordEdit("기물 탁자·책상 너머 대화 일괄 설정");
     store.update((project) => {
       const target = project.tilesets[tilesetId];
       if (!target) return;
       for (const tile of tiles) setCounterTile(target, tile, nextOn);
-    }, { scope: "project", label: "기물 카운터 일괄 설정" });
+    }, { scope: "project", label: "기물 탁자·책상 너머 대화 일괄 설정" });
     redraw();
   };
 
@@ -785,7 +797,8 @@ function buildQuickPresets(
 
   if (tab === "layer") {
     const tiles = kitUniqueTileIds(kit);
-    const anyCounter = tiles.some((tile) => isCounterTile(tileset, tile));
+    const tableKit = isTableOrDeskKit(tileset, kit);
+    const anyCounter = tableKit && tiles.some((tile) => isCounterTile(tileset, tile));
     return el("div", {
       class: "soe-presets",
       children: [
@@ -803,13 +816,15 @@ function buildQuickPresets(
           dataset: { testid: "structure-object-editor-layer-all-lower" },
           on: { click: () => onAllLayer("lower") },
         }),
-        el("button", {
-          class: "soe-preset-btn",
-          attrs: { type: "button" },
-          text: anyCounter ? "카운터 모두 끄기" : "카운터 모두 켜기",
-          dataset: { testid: "structure-object-editor-counter-all" },
-          on: { click: () => onAllCounter(!anyCounter) },
-        }),
+        ...(tableKit ? [
+          el("button", {
+            class: "soe-preset-btn",
+            attrs: { type: "button" },
+            text: anyCounter ? "탁자 너머 대화 모두 끄기" : "탁자 너머 대화 모두 켜기",
+            dataset: { testid: "structure-object-editor-counter-all" },
+            on: { click: () => onAllCounter(!anyCounter) },
+          }),
+        ] : []),
       ],
     });
   }
@@ -934,7 +949,11 @@ function buildLayerInspector(
     });
 
   const counterInput = el("input", {
-    attrs: info.counter ? { type: "checkbox", checked: "" } : { type: "checkbox" },
+    attrs: {
+      type: "checkbox",
+      ...(info.counter ? { checked: "" } : {}),
+      ...(!info.counterAllowed ? { disabled: "" } : {}),
+    },
     dataset: { testid: "structure-object-editor-counter" },
     on: {
       change: (event: Event) => {
@@ -972,8 +991,13 @@ function buildLayerInspector(
           el("span", {
             class: "soe-toggle-text",
             children: [
-              el("span", { class: "soe-toggle-title", text: "카운터 (너머로 말 걸기)" }),
-              el("span", { class: "soe-toggle-help", text: "상점 계산대·식탁 너머 NPC와 조사 버튼으로 대화 가능" }),
+              el("span", { class: "soe-toggle-title", text: "탁자·책상 너머로 말 걸기" }),
+              el("span", {
+                class: "soe-toggle-help",
+                text: info.counterAllowed
+                  ? "테이블·탁자·책상 건너편 NPC와 조사 버튼으로 대화 가능"
+                  : "'테이블'·'탁자'·'책상' 기물에만 적용할 수 있습니다",
+              }),
             ],
           }),
           counterInput,

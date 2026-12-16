@@ -56,6 +56,15 @@ const ESCALATION_COMPANIONS: Readonly<Record<string, readonly string[]>> = {
   list_gothic_places: ["build_gothic_place"],
   generate_character_appearance: ["upsert_character_appearance", "upsert_actor", "list_assistant_skills"],
   upsert_character_appearance: ["generate_character_appearance", "upsert_actor"],
+  // 오프닝 도구 하나만 승격되면(예: set_opening·get_opening) 좁은 창/중소형 모델이 옛 정지 슬라이드만 쓰게 되므로 6대 연출 패러다임 도구를 함께 얹는다.
+  get_opening: ["recommend_opening_engine", "compose_3d_opening", "compose_opening", "author_opening_stage", "make_opening_storybook", "edit_opening", "preview_opening_animatic", "review_opening"],
+  set_opening: ["recommend_opening_engine", "compose_3d_opening", "compose_opening", "author_opening_stage", "make_opening_storybook", "preview_opening_animatic", "review_opening"],
+  edit_opening: ["get_opening", "recommend_opening_engine", "compose_3d_opening", "compose_opening", "author_opening_stage", "make_opening_storybook", "preview_opening_animatic", "review_opening"],
+  compose_opening: ["recommend_opening_engine", "compose_3d_opening", "author_opening_stage", "make_opening_storybook", "preview_opening_animatic", "review_opening"],
+  compose_3d_opening: ["recommend_opening_engine", "compose_opening", "author_opening_stage", "make_opening_storybook", "preview_opening_animatic", "review_opening"],
+  author_opening_stage: ["recommend_opening_engine", "compose_3d_opening", "compose_opening", "make_opening_storybook", "review_opening"],
+  make_opening_storybook: ["recommend_opening_engine", "compose_3d_opening", "compose_opening", "author_opening_stage", "review_opening"],
+  recommend_opening_engine: ["compose_3d_opening", "compose_opening", "author_opening_stage", "make_opening_storybook", "preview_opening_animatic", "review_opening"],
 };
 
 function hasSearchableWord(text: string): boolean {

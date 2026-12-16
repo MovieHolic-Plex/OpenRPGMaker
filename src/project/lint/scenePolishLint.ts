@@ -43,6 +43,7 @@
 import { nestedCommandLists } from "../authoredCommandIndex";
 import type { Command, Dir, EventPage, GameEvent, GameMap, MoveCommand, Project, TilesetDef } from "../types";
 import { canMove, isPassable } from "../collision";
+import { starSortsWithRowOnMap } from "../starPropDepth";
 import { resolveMapCameraZoom } from "../cameraZoom";
 import { passageMarkForTile } from "../tilesetPassage";
 import { createTransitSim, transitPose, transitRectCells } from "../mapTransit";
@@ -1299,7 +1300,8 @@ function checkActorHeadUnderUpper(project: Project, issues: LintIssue[]): void {
     if (!tileset || !upper) continue;
     const covered = (c: Cell): boolean => {
       if (c.y <= 0) return false;
-      // 막힌(×) 위층 가구는 인물과 y 정렬되어 아래 줄 인물이 앞에 그려진다. 덮는 것은 「항상 위」(★) 위층 타일뿐이다(characterDepth).
+      // 막힌(×) 위층 가구·벽면·밑동 없는 실내 ★ 소품은 제 줄로 y 정렬되어 아래 줄 인물이 앞에 그려진다(starSortsWithRowOnMap).
+      if (starSortsWithRowOnMap(map, tileset, c.x, c.y - 1)) return false;
       const at = (c.y - 1) * map.width + c.x;
       const overlay = (map as { upperOverlayTiles?: readonly number[] }).upperOverlayTiles;
       return [upper[at], overlay?.[at]].some((tile) => {
@@ -1316,10 +1318,14 @@ function checkActorHeadUnderUpper(project: Project, issues: LintIssue[]): void {
       seen.add(key);
       issues.push({
         severity: "warning", code: "scene-actor-head-under-upper", mapId: map.id, eventId: host, x: at.x, y: at.y,
-        message: `인물 ${id} 가 (${at.x},${at.y}) 에 서는데 바로 위 칸에 인물보다 항상 위에 그려지는 위층 소품(★, 계산대 위 물건 등)이 있다 — 소품이 머리를 덮는다. 위 칸이 비었거나 막힌 가구(y 정렬)인 칸에 세운다.`,
+        message: `인물 ${id} 가 (${at.x},${at.y}) 에 서는데 바로 위 칸에 인물보다 항상 위에 그려지는 위층 소품(★, 처마·수관 등)이 있다 — 소품이 머리를 덮는다. 위 칸이 비었거나 막힌 가구(y 정렬)인 칸에 세운다.`,
       });
     };
     for (const host of map.events ?? []) {
+      const hasTransfer = pagesOf(host).some((p) => [...walk(p.commands)].some((cmd) => cmd.kind === "transfer"));
+      if (!hasTransfer && pagesOf(host).some((p) => visibleGraphic(p)) && isPassable(project, map, host.x, host.y) && covered(host)) {
+        report(host.id, { x: host.x, y: host.y }, host.id);
+      }
       for (const page of pagesOf(host)) {
         const pos = new Map<string, Cell>();
         for (const command of walk(page.commands)) {

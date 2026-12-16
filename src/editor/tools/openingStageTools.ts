@@ -3,6 +3,7 @@
 // 무대 = system.opening.stage(src/project/openingStage.ts). 새 게임이 무대 맵의 그 칸에서 열리고, 무대 컷신(자동 실행·한 번·건너뛰기 가능)이
 // 맵의 조명·날씨·BGM 그대로 인물을 이동 경로로 걷게 하며, 끝(건너뛰기로도)은 프로젝트 시작 위치로 옮긴다.
 import { clearOpeningStageCommand } from "@/project/openingStage";
+import { isLeftoverDefaultOpening } from "@/project/blueprintAssembly";
 import { inBounds, isPassable } from "@/project/collision";
 import { compileCutscene, type CutsceneBeat } from "@/editor/cutscene";
 import { resolveWhere } from "@/ai/v2/place/where";
@@ -94,10 +95,16 @@ const authorOpeningStage: ToolDefinition = {
     const lastTransfer = page.commands.map((command) => command.kind).lastIndexOf("transfer");
     page.commands.splice(lastTransfer + 1);
     const opening = draft.system.opening ?? { enabled: true, skippable: true, scenes: [] };
-    // 끝맺음이 스스로 깐 맵 조각 장면(bp-open-*)은 무대가 대신한다 — 남으면 무대 앞에서 같은 맵의 멈춘 그림이 먼저 돌고, 화면 검수는 그 그림만 본다.
-    const scenes = opening.scenes.filter((scene) => !String(scene.id ?? "").startsWith(BLUEPRINT_OPENING_SHOT_PREFIX));
+    // 끝맺음이 스스로 깐 맵 조각 장면(bp-open-*)과 손대지 않은 프로젝트 공장 기본 왕국 오프닝은 무대가 대신한다.
+    const dropFactory = isLeftoverDefaultOpening(draft);
+    const scenes = dropFactory
+      ? []
+      : opening.scenes.filter((scene) =>
+        !String(scene.id ?? "").startsWith(BLUEPRINT_OPENING_SHOT_PREFIX)
+        && !(scene as { isDefault?: boolean }).isDefault);
     const replaced = opening.scenes.length - scenes.length;
     draft.system.opening = { ...opening, scenes, enabled: true, stage: { mapId: map.id, x, y, eventId } };
+    delete draft.meta.oprnOpeningBook;
     return {
       summary: `엔진 무대 오프닝 — ${map.name}(${x},${y}) 에서 컷신 '${eventId}' 재생 후 시작 위치(${draft.startMapId} ${draft.startPos.x},${draft.startPos.y})로 이동. 그림 장면 ${draft.system.opening.scenes.length}개가 앞에 남아 있다.${replaced ? ` Replaced the automatic map-still opening (${replaced} scenes).` : ""}${picked ? ` Stage cell picked by the tool: (${x},${y}).` : ""}`,
       data: { mapId: map.id, x, y, eventId, pictureScenes: draft.system.opening.scenes.length, replacedDefaultScenes: replaced, ...(cut.data as object | undefined) },

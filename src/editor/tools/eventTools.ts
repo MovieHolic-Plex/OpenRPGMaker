@@ -1,6 +1,7 @@
 import { buildingEntrances, isEntranceArt } from "@/ai/v2/place/entrances";
 import { handInteriorMapExits } from "@/editor/handInterior/exits";
 import { isDoorArtCell } from "@/project/staging/doorCells";
+import { starSortsWithRowOnMap } from "@/project/starPropDepth";
 import { isRoadCell } from "@/ai/v2/place/surface";
 import { jsonEqual } from "@/util/structuralJson";
 import { readMap, readTileset } from "@/project/lazyTilesetRead";
@@ -1782,7 +1783,7 @@ const placeNpc: ToolDefinition = {
     + "한 줄 인사만 놓고 끝내지 마라. graphic은 {query} 또는 {textureKey,characterIndex}. query는 기존 별칭(villager|people|npc|human|사람|주민|actor|hero|animal|monster)과 자유 질의를 허용한다: 예 '할머니', 'old woman', '노인 남성'. "
     + "pages는 SimplePage로 EventPage로 컴파일된다. 페이지마다 name/graphic/conditions 를 줄 수 있다. 호감/선물은 characterId 를 명시. "
     + "**대사가 있으면 charset에 대응하는 faceset changeFace를 자동 삽입**한다(page.face로 덮어쓰기 가능). page.conditions 단수 객체/null, page.commands 단수 객체, command→kind alias는 warning과 함께 정규화한다. 통행 불가/점유 칸이면 근처 통행 가능 칸으로 자동 착지한다. 사람은 차도·횡단보도·선로 한가운데 세우지 않는다 — 보도·가게 안·벤치 옆·카운터 뒤·문 앞에 세우고, 하나뿐인 출구 길목에는 세우거나 배회시키지 않는다(끝맺음 검사가 짚는다). "
-    + "상점·여관 주인은 카운터 뒤 칸(카운터 윗면 칸)에 세워라: 카운터·탁자 칸은 카운터 속성(set_tile_rules counter, 손 도트 실내·버들항의 카운터/탁자/책상 칸은 기본으로 켜짐)이라 주인공이 카운터 앞에서 마주 보고 조사하면 너머 사람에게 말이 걸린다(연속 카운터 2칸까지). 카운터 앞 칸이 주인공이 설 수 있는 바닥인지 확인하라. "
+    + "너머 대화는 '테이블'·'탁자'·'책상' 기물에만 한정된다(일반 상점 매대·진열대·선반·상자는 너머 대화 불가). 상점·여관 주인은 테이블·탁자·책상 뒤 열린 바닥 칸(또는 직접 걸어 닿는 열린 바닥 칸)에 세우고, 제 칸(y)이나 머리 칸(y-1)을 덮는 ★ 상층 기물 밑에는 세우지 마라. "
     + "guide:'action-controls'는 예외: pages 없이 실제 키 계약의 조작 안내 한 페이지만 만든다. 맵마다 같은 안내를 재사용하며 재시도 시 기존 위치를 유지한다. 명시 id가 우선한다.",
   mode: "write",
   parameters: {
@@ -2745,11 +2746,41 @@ function nearestPassableCellWhere(
       star: passage === "star" || passage === "above" || passage === "over",
     };
   };
+  const isWalkableStairMeta = (tileId: number): boolean => {
+    const tags = tileset?.tileMeta?.[tileId]?.tags ?? [];
+    if (tileset?.tileMeta?.[tileId]?.role === "building") return false;
+    return tags.some((t) => /stair/i.test(t) || t.includes("계단") || t.includes("사다리"));
+  };
+  const hasAlwaysAboveStarAt = (cx: number, cy: number): boolean => {
+    if (!tileset || cy < 0 || cy >= map.height) return false;
+    if (starSortsWithRowOnMap(map, tileset, cx, cy)) return false;
+    const idx = cy * map.width + cx;
+    for (const layer of [map.upperOverlayTiles, map.upperTiles] as const) {
+      const tileId = layer && idx >= 0 && idx < layer.length ? (layer[idx] ?? -1) : -1;
+      if (tileId < 0 || passageMarkForTile(tileset, tileId) !== "star" || isWalkableStairMeta(tileId)) continue;
+      const tags = tileset.tileMeta?.[tileId]?.tags ?? [];
+      if (tags.some((t) => /^foot-dy:/i.test(t))) continue;
+      return true;
+    }
+    return false;
+  };
   const isFurnitureOrRoadwayCell = (cx: number, cy: number): { bad: boolean; curb: boolean } => {
     const idx = cy * map.width + cx;
+    if (tileset) {
+      for (const layer of [map.upperOverlayTiles, map.upperTiles] as const) {
+        const tileId = layer && idx >= 0 && idx < layer.length ? (layer[idx] ?? -1) : -1;
+        if (tileId >= 0 && passageMarkForTile(tileset, tileId) === "star" && !isWalkableStairMeta(tileId)) {
+          return { bad: true, curb: false };
+        }
+      }
+      // 32px 키 캐릭터의 머리 칸(cy - 1)에 항상 위에 그려지는 ★ 기물·처마·수관이 있으면 머리를 덮는다.
+      if (cy > 0 && hasAlwaysAboveStarAt(cx, cy - 1)) {
+        return { bad: true, curb: false };
+      }
+    }
     for (const layer of [map.upperOverlayTiles, map.upperTiles, map.lowerOverlayTiles] as const) {
-      const { label, star } = tileLabelAt(layer, idx);
-      if (label && !(star && /나무|인방/u.test(label)) && /책상|의자|소파|테이블|탁자|선반|책장|캐비닛|서랍|화분|나무|가로등|벤치|기둥|벽|엘리베이터|승강기|계단|프린터|복합기|정수기|자판기|모니터|컴퓨터|카운터|데스크|파티션|칸막이|울타리|생울타리|난간|게시판|간판|조각|분수|차량|자동차|버스|쓰레기|우체통|소화전/u.test(label)) {
+      const { label } = tileLabelAt(layer, idx);
+      if (label && /책상|의자|소파|테이블|탁자|선반|책장|캐비닛|서랍|화분|나무|가로등|벤치|기둥|벽|엘리베이터|승강기|계단|프린터|복합기|정수기|자판기|모니터|컴퓨터|카운터|데스크|파티션|칸막이|울타리|생울타리|난간|게시판|간판|조각|분수|차량|자동차|버스|쓰레기|우체통|소화전|게이트|진열대|매대|상자|배럴|침대|냉장고/u.test(label)) {
         return { bad: true, curb: false };
       }
     }

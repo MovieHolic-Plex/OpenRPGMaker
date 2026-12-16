@@ -37,7 +37,19 @@ describe("openingPolicy", () => {
     };
     const smallNoImg = runExposure("gemini-3.8-flash", false);
     const bigWithImg = runExposure("claude-sonnet-5-5", true);
-    for (const tool of ["compose_opening", "author_opening_stage", "animate_opening_camera", "upsert_opening_layer"]) {
+    for (const tool of [
+      "recommend_opening_engine",
+      "compose_3d_opening",
+      "compose_opening",
+      "author_opening_stage",
+      "make_opening_storybook",
+      "get_opening",
+      "edit_opening",
+      "preview_opening_animatic",
+      "review_opening",
+      "animate_opening_camera",
+      "upsert_opening_layer",
+    ]) {
       expect(smallNoImg.has(tool), tool).toBe(true);
       expect(bigWithImg.has(tool), tool).toBe(true);
     }
@@ -95,14 +107,19 @@ describe("openingPolicy", () => {
     expect(((coerced as Record<string, unknown>).beats as Array<{ kind: string; text?: string }>)[0]?.text).toBe("방금 등대 쪽 하늘 봤어?");
   });
 
-  it("adapts v2 system prompt guidance to image generation only", () => {
+  it("adapts v2 system prompt guidance to image generation only across all 6 opening paradigms", () => {
     const p = createBlankProject() as Project;
     const noImg = buildV2SystemPrompt(p, p.startMapId, "새 게임 오프닝 만들어 줘", undefined, "k", { model: "gemini-4-neon", canGenerateImages: false }).join("\n");
-    expect(noImg).toContain("Opening (use compose_opening first)");
+    expect(noImg).toContain("Choosing an opening method");
+    expect(noImg).toContain("recommend_opening_engine");
+    expect(noImg).toContain("compose_3d_opening");
+    expect(noImg).toContain("compose_opening");
+    expect(noImg).toContain("author_opening_stage");
+    expect(noImg).toContain("make_opening_storybook");
     expect(noImg).toContain("No image generation in this run");
     expect(noImg).not.toMatch(/(high|medium) tier/u);
     const withImg = buildV2SystemPrompt(p, p.startMapId, "새 게임 오프닝 만들어 줘", undefined, "k", { model: "claude-haiku-5-5", canGenerateImages: true }).join("\n");
-    expect(withImg).toContain("Opening (use compose_opening first)");
+    expect(withImg).toContain("Choosing an opening method");
     expect(withImg).toContain("generate_art{target:'opening'");
     expect(withImg).toContain("referenceResourceId");
   });

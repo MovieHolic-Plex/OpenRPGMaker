@@ -181,7 +181,7 @@ export function sceneChecks({ before, after, changed, cmds, kinds, asked }: Game
     // 요청이 오프닝을 고치라는데 공장 기본이 그대로면, 설정(켜기·음악)만 바꿨어도 문제다 — 「오프닝을 새로 만들었다」는 거짓 보고가 났다(2026-10-25 G35).
     const openingAsk = asked.has("opening");
     if (factory && (openingAsk || newGame && JSON.stringify(op) === JSON.stringify(before.system.opening))) {
-      problems.push(tagged("game", "오프닝", "게임을 새로 만들었는데 오프닝이 프로젝트 기본(「강을 낀 왕국에는 오래도록 전쟁이 없었다」)이 그대로 켜져 있다 — 새 게임 첫 화면에 엉뚱한 이야기가 나온다. plan_opening/set_opening 으로 이 게임 이야기(주인공·목표) 몇 장면으로 바꾸거나, 오프닝을 원하지 않으면 set_opening{enabled:false}."));
+      problems.push(tagged("game", "오프닝", "게임을 새로 만들었는데 오프닝이 프로젝트 기본(「강을 낀 왕국에는 오래도록 전쟁이 없었다」)이 그대로 켜져 있다 — 새 게임 첫 화면에 엉뚱한 이야기가 나온다. recommend_opening_engine 으로 이 게임에 어울리는 연출을 골라 compose_3d_opening / compose_opening / author_opening_stage / make_opening_storybook 으로 바꾸거나, 오프닝을 원하지 않으면 set_opening{enabled:false}."));
     }
   }
   return problems;

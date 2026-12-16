@@ -132,7 +132,7 @@ export type DialogueTextRequest = DialogueSurfaceSettings & {
    * 말하는 캐릭터의 머리 위 한 점(대사 무대의 논리 px). 말풍선·흘림 대사가 여기에 붙는다.
    * 매 프레임 다시 부른다 — 캐릭터가 움직이면 말풍선도 따라간다. 없으면 말풍선은 상자가 된다.
    */
-  readonly anchor?: () => { readonly x: number; readonly y: number } | undefined;
+  readonly anchor?: () => { readonly x: number; readonly y: number; readonly footY?: number } | undefined;
   /** 초상 무대가 「같은 화자인가」를 가르는 열쇠. 생략하면 화자 이름. */
   readonly speakerKey?: string;
   /** [소리:id] 태그. 런타임이 효과음을 낸다. */
@@ -2231,7 +2231,7 @@ export function createDialogueUI(
  */
 function placeBalloonNode(
   node: HTMLElement,
-  anchor: { readonly x: number; readonly y: number } | undefined,
+  anchor: { readonly x: number; readonly y: number; readonly footY?: number } | undefined,
   host: HTMLElement,
 ): void {
   const container = node.offsetParent instanceof HTMLElement ? node.offsetParent : host;
@@ -2239,14 +2239,15 @@ function placeBalloonNode(
   const hostHeight = container.clientHeight > 0 ? Math.min(logicalHostHeight(host), container.clientHeight) : logicalHostHeight(host);
   const width = node.offsetWidth;
   const height = node.offsetHeight;
-  const point = anchor ?? { x: hostWidth / 2, y: height + DIALOGUE_BALLOON_TAIL + DIALOGUE_BALLOON_EDGE * 2 };
+  const point: { readonly x: number; readonly y: number; readonly footY?: number } =
+    anchor ?? { x: hostWidth / 2, y: height + DIALOGUE_BALLOON_TAIL + DIALOGUE_BALLOON_EDGE * 2 };
   const minTop = DIALOGUE_BALLOON_EDGE + (node.classList.contains("has-speaker") ? 13 : 0);
   const maxLeft = Math.max(DIALOGUE_BALLOON_EDGE, hostWidth - width - DIALOGUE_BALLOON_EDGE);
   const maxTop = Math.max(minTop, hostHeight - height - DIALOGUE_BALLOON_EDGE);
   const left = Math.min(maxLeft, Math.max(DIALOGUE_BALLOON_EDGE, point.x - width / 2));
   let top = point.y - height - DIALOGUE_BALLOON_TAIL;
   const below = top < minTop;
-  if (below) top = point.y + DIALOGUE_BALLOON_BELOW;
+  if (below) top = point.footY !== undefined ? point.footY + DIALOGUE_BALLOON_TAIL : point.y + DIALOGUE_BALLOON_BELOW;
   top = Math.min(maxTop, Math.max(minTop, top));
   node.style.left = `${Math.round(left)}px`;
   node.style.top = `${Math.round(top)}px`;

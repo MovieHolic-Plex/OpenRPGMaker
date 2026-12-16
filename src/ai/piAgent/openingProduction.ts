@@ -35,8 +35,9 @@ export function openingImageProject(project: Project, resourceIds: readonly stri
  * 오프닝 검토 영수증을 요구해 다 지은 게임을 「오프닝 제작 미완료」로 실패시켰다.
  */
 export const OPENING_ANIMATIC_AUTHORING_TOOLS = [
+  'recommend_opening_engine', 'compose_3d_opening', 'compose_opening', 'author_opening_stage', 'make_opening_storybook',
   'plan_opening', 'get_opening', 'get_opening_direction', 'get_animatic_capabilities',
-  'list_opening_media', 'generate_opening_image', 'show_opening_image', 'generate_title_art',
+  'list_opening_media', 'generate_opening_image', 'show_opening_image', 'generate_title_art', 'generate_art',
   'get_title_screen', 'set_title_screen', 'create_opening_animatic_shot', 'set_opening_pixel_grid',
   'place_opening_background', 'place_opening_charset_actor', 'apply_opening_walk',
   'set_opening_region_loop', 'upsert_opening_light_fx', 'upsert_opening_emote', 'set_opening_caption',
@@ -74,12 +75,14 @@ export function withoutAuthoringPresetManual(task: string): string {
 }
 
 const OPENING_EXPLICIT_TOOLS = [
+  'recommend_opening_engine',
   'plan_opening',
   'create_opening_animatic_shot',
   'set_opening_pixel_grid',
   'make_opening_storybook',
   'compose_opening',
   'compose_3d_opening',
+  'author_opening_stage',
 ] as const;
 
 /**
@@ -112,6 +115,7 @@ export function requestsInGameOpening(rawTask: string): boolean {
 /** Evidence belongs to the executor, never to a model-supplied completed flag. */
 export class PiOpeningProduction {
   private plan = false;
+  private composedDeclaratively = false;
   private titleArt = false;
   private plannedShotCount = 0;
   private bible: Record<string, unknown> | null = null;
@@ -121,7 +125,7 @@ export class PiOpeningProduction {
   private readonly viewed = new Map<string, string>();
   private readonly animatics = new Map<string, { fingerprint: string; times: number[] }>();
   readonly inGame: boolean;
-  /** Ordinary new-game openings must use the pixel animatic route unless storybook was explicitly requested. */
+  /** Ordinary new-game openings require moving visual direction (3D/2.5D, 2D motion/editorial, or live map stage) unless storybook was chosen. */
   readonly requiresPixelAnimatic: boolean;
   /** 인게임 컷신 객관 측정+독립 판정 결과 — 시작 맵 이벤트 명령 지문에 묶인다(바뀌면 무효). */
   private cutsceneReview?: { readonly fingerprint: string; readonly probeIssues: readonly string[]; readonly judge?: { readonly verdict: string; readonly fix: string; readonly scores: Readonly<Record<string, number>>; readonly judge: string } };
@@ -138,7 +142,10 @@ export class PiOpeningProduction {
     if (name === 'plan_opening') { this.plan = true; const shots = (args as { shots?: unknown } | undefined)?.shots; this.plannedShotCount = Array.isArray(shots) ? shots.length : 0;
       const bible = (args as { bible?: unknown } | undefined)?.bible; this.bible = bible && typeof bible === 'object' ? bible as Record<string, unknown> : null;
       this.plannedAngles = (Array.isArray(shots) ? shots : []).map(s => String((s as { angle?: unknown })?.angle ?? '').trim().toLowerCase()).filter(Boolean); }
-    if (name === 'generate_title_art') this.titleArt = true;
+    if (name === 'compose_3d_opening' || name === 'compose_opening' || name === 'author_opening_stage' || name === 'make_opening_storybook') {
+      this.composedDeclaratively = true;
+    }
+    if (name === 'generate_title_art' || name === 'generate_art') this.titleArt = true;
     if (name === 'review_opening') this.reviewed = this.fingerprint(project);
   }
   /** 바이블의 화풍·팔레트를 컷마다 다시 적게 하지 않는다 — 모델이 직접 준 값이 우선이다. */
@@ -234,22 +241,24 @@ export class PiOpeningProduction {
     if (this.fingerprint(project) === this.fingerprint(base)) issues.push('오프닝 설정이 요청 전과 같습니다. 실제 변경 또는 변경하지 못한 이유를 보고하세요.');
     if (this.task.includes('generate_title_art') && !this.titleArt && !String(project.system.titleScreen?.backgroundResourceId ?? '').startsWith('title_art_')) issues.push('요청에 게임을 켜자마자 보이는 첫 화면(타이틀)이 포함됩니다. 기본 이미지를 두지 말고 오프닝과 같은 화풍·모티프로 generate_title_art(artStyle·light·palette·candidates 지정)를 실행하고 set_title_screen으로 음악·효과를 구성하세요.');
     for (const sc of project.system.opening?.scenes ?? []) if ((sc.presentation?.text?.size ?? 0) > 16) issues.push(`${sc.id}: presentation.text.size ${sc.presentation!.text!.size}는 너무 큽니다. 무대는 320×240 논리 픽셀이라 화면에서 3배로 보입니다. 자막은 10~13, 장 제목은 최대 16으로 줄이세요.`);
-    if (!this.plan) issues.push('plan_opening으로 사건·구도·연속성·플레이 진입을 설계하세요.');
-    else if (!this.bible) issues.push('plan_opening의 bible(전제·질문·모티프·팔레트·화풍·글 목소리)이 없습니다. 작품 고유 연출 기준을 먼저 세우세요.');
+    if (!this.plan && !this.composedDeclaratively) issues.push('recommend_opening_engine → compose_3d_opening / compose_opening / author_opening_stage / make_opening_storybook 으로 연출하거나, 저수준 애니메틱을 쓸 때는 plan_opening으로 사건·구도·연속성·플레이 진입을 설계하세요.');
+    else if (this.plan && !this.bible) issues.push('plan_opening의 bible(전제·질문·모티프·팔레트·화풍·글 목소리)이 없습니다. 작품 고유 연출 기준을 먼저 세우세요.');
     if (this.plannedAngles.length >= 3) {
       const counts = new Map<string, number>(); for (const a of this.plannedAngles) counts.set(a, (counts.get(a) ?? 0) + 1);
       if (Math.max(...counts.values()) > Math.ceil(this.plannedAngles.length / 2)) issues.push('계획한 카메라 앵글이 절반 넘게 같습니다. 컷마다 위치·거리를 달리해 같은 엽서 구도를 반복하지 마세요.');
     }
     const opening = project.system.opening;
     if (!opening?.enabled || (!opening.scenes?.length && !opening.stage)) issues.push('지정한 위치에서 재생할 오프닝이 활성화되지 않았습니다.');
-    if (this.plannedShotCount && opening?.scenes.length !== this.plannedShotCount && !opening?.scenes.some(s => s.kind === 'video')) issues.push(`제출한 계획 ${this.plannedShotCount}샷과 연결된 ${opening?.scenes.length ?? 0}장면이 다릅니다. 계획을 실제 장면으로 연결하거나 변경 이유를 반영해 계획을 수정하세요.`);
+    const has3dScene = Boolean(opening?.scenes.some(s => s.kind === 'animatic' && Boolean(s.composition.engine3d)));
+    if (this.plan && !this.composedDeclaratively && !has3dScene && this.plannedShotCount && opening?.scenes.length !== this.plannedShotCount && !opening?.scenes.some(s => s.kind === 'video')) issues.push(`제출한 계획 ${this.plannedShotCount}샷과 연결된 ${opening?.scenes.length ?? 0}장면이 다릅니다. 계획을 실제 장면으로 연결하거나 변경 이유를 반영해 계획을 수정하세요.`);
     for (const id of new Set((opening?.scenes ?? []).filter(s => s.kind === 'image').map(s => s.resourceId ?? ''))) {
       if (this.critics.get(id) === 'regenerate') issues.push(`독립 판정자가 그림 ${id}에 재생성을 권고했습니다(지시 없는 인물·결함·범용 벽지). 권고한 수정으로 다시 생성해 교체하세요.`);
       if (!id || this.viewed.get(id) !== this.media(project, id)) issues.push(`show_opening_image로 현재 그림 ${id || '(미지정)'}의 실제 이미지를 확인하세요. 이름 조회는 시각 검수가 아닙니다.`);
     }
-    if (this.requiresPixelAnimatic) {
+    const storybookUsed = Boolean(project.meta.oprnOpeningBook) || this.task.includes('make_opening_storybook');
+    if (this.requiresPixelAnimatic && !storybookUsed) {
       const quality = assessOpeningQuality(opening);
-      if (!quality.ok) issues.push(`새 게임 오프닝을 요청받았습니다. 정지 그림 컷이나 자막 카드가 아니라 실제로 움직이는 그림 샷으로 저작하세요 — ${quality.shortfalls.join(', ')}. ${OPENING_STYLE_GUIDE}`);
+      if (!quality.ok) issues.push(`새 게임 오프닝을 요청받았습니다. 정지 그림 컷이나 자막 카드가 아니라 실제로 움직이는 장면/무대로 저작하세요 — ${quality.shortfalls.join(', ')}. ${OPENING_STYLE_GUIDE}`);
     }
     if (this.task.includes('set_opening_pixel_grid') && !opening?.scenes.some(s => isMovingPictureShot(s) && (Boolean(s.composition.engine3d) || Boolean(s.composition.pixelGrid) || s.composition.upscale === 'nearest' || s.composition.layers.some(l => l.kind === 'image' && l.role === 'background' && l.sampling === 'nearest')))) {
       issues.push('도트/픽셀 오프닝을 요청받았습니다. 움직이는 도트 그림 샷이 필요합니다 — compose_opening 샷에 도트 그림(nearest)을 쓰거나, 3D 픽셀 엔진(compose_3d_opening) 또는 create_opening_animatic_shot(384×216) → set_opening_pixel_grid 를 쓰세요.');
@@ -325,54 +334,58 @@ export class PiOpeningProduction {
     }
     const stills = (opening?.scenes ?? []).filter(sc => sc.kind === 'image');
     const animaticScenes = (opening?.scenes ?? []).filter(sc => sc.kind === 'animatic');
-    // 참조 도입부(KNIGHT OF LUMERIA, 2026-10-15 조사)는 정지 그림 한 장 + 카메라 줌이 아니라
-    // 번들 캐릭터 칩 배우·지역 루프·시차 레이어가 동시에 사는 격자 무대 샷이다. 그림책을 명시로 요청한 게 아닌데
-    // 그림 컷만 3장 이상이고 애니메틱 샷이 0이면 그 요청은 이행되지 않았다(2026-10-16 run-2: 그림 6장만 남았다).
-    const storybookRequest = this.task.includes('make_opening_storybook');
-    if (!storybookRequest && !animaticScenes.length && stills.length >= 1) {
-      issues.push(`그림 컷만 ${stills.length}장이고 실제 합성 애니메틱 샷이 하나도 없습니다. 참조 도입부 같은 다층 연출을 내려면 create_opening_animatic_shot(384×216) + set_opening_pixel_grid 로 격자 무대 샷을 만들고, 배경/전경을 독립 레이어로 나눈 뒤 place_opening_charset_actor(번들 24×32 캐릭터 칩)로 인물을 움직이고 set_opening_region_loop(물·불빛)·upsert_opening_light_fx·animate_opening_camera 를 겹쳐 한 샷에 최소 3개가 동시에 살아 있게 하세요. get_animatic_capabilities 의 pixelOpening 계약과 get_opening_direction 의 pixel-animatic-opening 레시피를 읽으세요.`);
+    if (!storybookUsed && !opening?.stage && !animaticScenes.length && stills.length >= 1) {
+      issues.push(`정지 그림 컷만 ${stills.length}장이고 움직이는 시네마틱 샷이나 실제 맵 무대가 없습니다. ${OPENING_STYLE_GUIDE}`);
     }
-    if (stills.length >= 3 && stills.every(sc => !sc.direction?.layers?.length && !sc.direction?.effects?.length)) issues.push('모든 컷이 정지 그림 한 장 + 줌뿐입니다. 컷 안에서 움직이는 것(빛줄기·안개 effects, 자라거나 나타나는 투명 전경 레이어)을 최소 절반의 컷에 넣으세요.');
-    else if (stills.length >= 3 && stills.filter(sc => sc.direction?.layers?.length).length === 0) issues.push('투명 전경 레이어(generate_opening_image role:foreground → direction.layers)를 쓴 컷이 하나도 없습니다. 위협이 자라거나 눈이 뜨이는 식의 컷 내부 변화를 한 컷 이상 넣으세요.');
+    if (!storybookUsed && stills.length >= 3 && stills.every(sc => !sc.direction?.layers?.length && !sc.direction?.effects?.length)) issues.push('모든 컷이 정지 그림 한 장 + 줌뿐입니다. compose_3d_opening / compose_opening / author_opening_stage 로 실제로 살아 움직이는 오프닝을 연출하세요.');
     if (this.reviewed !== this.fingerprint(project)) issues.push('마지막 변경 뒤 review_opening으로 연결·시간·읽기 속도를 검토하세요.');
     return issues;
   }
 }
 
-export const OPENING_PRODUCTION_PROMPT = `[오프닝 제작]
-이 작업이 새로하기/게임 시작 오프닝이고 사용자가 그림책·스토리북을 명시하지 않았다면 pixel-animatic-opening이 강제 기본 경로다. make_opening_storybook이나 3장 이상의 kind:image 정지 컷을 완료 경로로 쓰지 마라. 먼저 create_opening_animatic_shot(width:384,height:216)와 set_opening_pixel_grid를 호출하고, 마지막에는 set_opening으로 그 애니메틱 shotId들을 저장해야 한다. review_opening에 zero animatic/title art missing/no moving layers가 남으면 완료 선언·중지를 하지 말고 도구를 더 호출한다.
+export const OPENING_PRODUCTION_PROMPT = `[오프닝 제작 — 6대 연출 패러다임 중 작품에 가장 어울리는 방식을 능동 선택]
+단일 고정 템플릿(384×216 격자 한 가지 방식이나 key-cg→title-card 반복)을 모든 게임에 강제하지 마라. 먼저 get_opening · get_title_screen · 시작 맵을 확인하고 recommend_opening_engine({genre, setting, mood, stylePreference?})을 호출해 반환된 approaches(3~4가지 대안 방식)를 비교한 뒤, 아래 6가지 패러다임 중 이 작품의 시대·장르·초반 훅에 가장 어울리는 방식을 고른다:
+1) 3D / 2.5D 공간 시네마 (compose_3d_opening 1회 선언형 호출):
+   - hd2d-diorama: 정통 중세 판타지·마을/항구 JRPG (실제 OPRN 건물·수면 반사·일출 조명·원형 보케 DoF·배우 산책)
+   - depth-mesh-25d: 신화·다크 판타지·시간여행·회화적 서사 (생성 CG 2~3장을 3D 깊이 변위 카메라·챕터 타이포로 연출)
+   - ps1-retro-3d: 사이버펑크·SF 느와르·호러·디스토피아 (어파인 UV·버텍스 스냅·네온 안개)
+   - pixelated-3d: 해양·군도·등대·비공정·스팀펑크 모험 (320×180 RenderPixelatedPass + 텍셀 스냅)
+   - voxel-baked-ao: 동화·부유섬·신사·택틱스 SRPG (8배 마이크로 복셀 + Baked AO + 베벨 조명)
+2) 테마형 2D 60기법 모션그래픽 & 백지 자유 합성 (compose_opening 1회 호출):
+   - 무림·조선·동양 사극: sumi-ink-scroll · ukiyo-waves · sword-slash-reveal · lantern-festival
+   - 고딕·예언·붕괴·회상: stained-glass · tarot-spread · blood-moon-eclipse · before-after
+   - 전쟁·원정·연대기: tactical-map · long-march · duotone-clash · split-panels
+   - 스팀펑크·기계·추리: clockwork-gears · blueprint-spec · train-window · crt-terminal · evidence-board
+   - 또는 template:"custom" + layers[](clip 마스크, path 점진 선화/균열/궤적, paper 질감 9종, Mode-7 ground 7종, particles/glow)로 고유 시각 은유를 자유 작곡.
+3) 여백 에디토리얼 · 애니 리릭 OP (compose_opening):
+   - 연애·학원·청춘·감성 드라마에 추천. letterbox:0, cameraFocus:{from,to} 피사체 시선 유도, editorialText(세로 명조/세리프 여백 타이포 + 무언의 호흡 컷), titleStyle:"airy-serif" 조합.
+4) 인게임 실제 맵 라이브 무대 (author_opening_stage):
+   - 방탈출·주점 소동·코미디·현장 급습처럼 사건 한가운데(in medias res)에서 시작할 때 실제 맵 위 인물 이동·이모트·날씨/조명·대사로 연출한 뒤 즉시 조작을 넘긴다. (주의: 애니메틱 그림 레이어 위로 캐릭터 칩을 걷게 하면 opening-picture-walkers 결함이 나므로 걷는 연기는 반드시 author_opening_stage로 연출한다.)
+5) 넘김형 삽화 그림책 프롤로그 (make_opening_storybook):
+   - 전설·설화·우화·일기·사건 기록을 플레이어가 Enter로 한 장씩 넘기며 읽는 서사 도입(progression:"confirm", 4~7페이지).
+6) 매치컷 하이브리드 & 정통 8/16비트 도트 격자:
+   - 짧은 2~3샷 시네마(compose_3d_opening 또는 compose_opening map-tour matchCut:true) 직후 author_opening_stage로 실제 맵 배우에게 자연스럽게 연결하거나, 8/16비트 콘솔 감성을 의도할 때 create_opening_animatic_shot(384×216) + set_opening_pixel_grid로 저작한다.
 계획·진행·최종 보고는 사용자가 요청한 언어로 작성한다. 한국어 요청이면 한국어로 보고한다. 이미지 모델용 프롬프트는 영어여도 된다.
-기존 오프닝·시작 세션·등장인물 리소스를 먼저 읽고 plan_opening으로 샷의 사건, 구도, 연속성, 플레이 진입을 설계한다. 장르와 사용자 의도가 우선이며 샷 수나 시간을 획일화하지 않는다.
-사용자가 「새로하기 오프닝」(게임을 새로 시작할 때 나오는 도입)을 요청했고 그림책·정지 패널을 명시로 원한 것이 아니면, 정지 그림 컷을 나열하지 말고 get_opening_direction 의 pixel-animatic-opening 레시피대로 **격자 무대 애니메틱 샷**으로 저작한다: create_opening_animatic_shot(width:384,height:216) → set_opening_pixel_grid(384,216) → 배경/전경 독립 레이어 + place_opening_charset_actor(번들 24×32 캐릭터 칩) + set_opening_region_loop/upsert_opening_light_fx/animate_opening_camera 로 한 샷에 최소 3개가 동시에 살아 있게 한다. 참조 도입부(KNIGHT OF LUMERIA 조사본)가 이 형태다. 정지 그림 + 카메라 줌만인 오프닝은 이 요청의 답이 아니다.
-각 애니메틱 샷의 role:background는 반드시 그 샷을 위해 generate_opening_image(role:"backdrop")로 새로 만든 환경 그림 하나를 사용한다. 다른 샷의 배경 ID를 재사용하지 말고, oprn-still/battle-scenery/title_art 같은 번들 스틸을 배경으로 대체하지 않는다. 이미지 생성이 실패하면 실패 결과의 안내를 따른다: 로그인·연결이 없으면 같은 생성을 되풀이하지 말고, 안 쓴 전용 그림 → 그림 설명(list_resources kind:backdrop 의 description)이 가장 가까운 라이브러리 그림 → 그림 없는 장면 순서로 두고 오프닝을 끝까지 짓는다. 실패를 성공으로 보고하거나 이름만 있는 resourceId 를 쓰지 않고, 보고에 «새 그림 생성 불가 — 가장 가까운 그림 사용»을 적는다. 성당·수정 동굴처럼 한 beat에 구도 변화가 필요한 곳은 wide→close-up→reaction/crowd를 별도 샷과 별도 배경으로 만든다.
+각 애니메틱 샷의 배경 CG가 필요하면 generate_art(target:"opening") 또는 generate_opening_image(role:"backdrop")로 이 작품의 장르·시대에 맞는 전용 그림을 만들고 첫 샷의 resourceId를 referenceResourceId로 이어 화풍과 팔레트를 통일한다. 이미지 생성이 불가능하거나 실패하면 3D 공간 모듈, 백지 벡터/선화 레이어, map-tour, author_opening_stage로 지체 없이 완결한다.
 애니메틱 샷을 이미 create_opening_animatic_shot으로 만들었다면 set_opening으로 다시 빈 composition을 보내지 않는다. set_opening은 각 장면의 composition:{shotId:"기존샷ID"} 별칭으로 현재 애니메틱을 저장하고, 이전 그림책/0ms 장면을 제거해 계획한 샷 수만 남긴다. 기존 샷을 replace해야 하면 clearLayers:true 없이는 교체하지 않는다.
 get_opening.generatedStills에는 앞선 제작에서 만든 그림과 미연결 여부가 있다. 이미 생성한 그림을 활용하라는 요청이면 이 ID들을 실제로 보고 계획에 연결한다. list_opening_media는 프로젝트 그림을 공용 샘플보다 먼저 반환한다. 그림을 다시 만들기 전에 제작 중인 소재가 있는지 확인한다.
-사용자가 언더테일 같은 서사 도입이나 그림책을 요청하면 get_opening_direction을 읽고 세계→균열→위기→플레이 진입을 원문과 단색 패널로 설계한다. 정지 패널과 짧은 내레이션도 의도적인 연출이다. make_opening_storybook의 기본 progression=confirm으로 Enter까지 문장을 유지한다. 같은 그림은 여러 문장 페이지에 재사용하고 페이지마다 페이드/자동 넘김을 넣지 않는다. 자동 연출은 사용자가 요청한 경우에만 progression=auto와 읽기 시간을 명시한다. 그 요청에 캐릭터 소개 몽타주를 강요하지 않는다. 새 음악을 원하면 get_music_composer/compose_music로 기억할 원문 모티프와 구간별 악보를 만들고 실제 WAV를 연결한다. 모델은 소리를 듣지 않으므로 청취 검증을 주장하지 않는다.
+사용자가 언더테일 같은 서사 도입이나 그림책을 요청하거나 설화형 프롤로그가 어울리면 make_opening_storybook의 기본 progression=confirm으로 Enter까지 문장을 유지한다. 같은 그림은 여러 문장 페이지에 재사용하고 페이지마다 페이드/자동 넘김을 넣지 않는다. 새 음악을 원하면 get_music_composer/compose_music 또는 recommend_bgm으로 정서에 맞는 곡을 연결한다.
 설명문을 배경 위에 반복하는 것으로 연출을 대체하지 않는다. 각 샷에서 무엇이 실제로 달라지고 다음 샷을 보고 싶게 하는지 정한다. 먼저 사건을 보여주고 필요한 문구만 붙인다. 동료 선택 전에는 이미 선택·소유한 동료처럼 그리지 않는다.
 샷 사이의 시간대·광원·사건 결과를 유지한다. 꺼진 등대가 이유 없이 다시 켜지거나 같은 밤이 갑자기 노을로 바뀌면 생성 그림을 수정한다. 참고 그림의 분위기보다 현재 이야기의 사건 상태를 우선한다.
 캐릭터와 장소가 나오면 show_opening_image로 실제 참고 외형을 보고 generate_opening_image의 referenceResourceIds로 전달한다. 새 그림은 실제 생성·등록된 resourceId만 사용한다. 생성 실패를 이름만 있는 리소스로 덮지 않는다.
-plan_opening의 bible에 한 줄 전제, 오프닝이 끝날 때의 단 하나의 질문, 반복 모티프 1~4개, 팔레트, 화풍 문장, 글의 목소리를 먼저 쓴다. 팔레트와 화풍은 이후 그림 생성에 자동 적용된다. 첫 컷은 설명이 아니라 질문을 던지는 구체적 이미지로 연다. 자막은 설명문이 아니라 bible.voice의 한 조각이며 그림에 보이는 것을 되풀이하지 않는다. 컷마다 감정이 변해야 하고(beat), 모티프가 컷을 가로질러 돌아온다. 마지막 컷은 질문을 풀지 않고 첫 행동으로 넘긴다.
-artStyle은 형용사가 아니라 기법으로 쓴다(예: "visible square pixels, 32-colour palette, hand-placed dithering, 1px outlines"). "painterly", "gouache" 같은 이름만 적으면 모델 기본 시네마틱 화면으로 수렴한다(2026-10-11 같은 컷 3화풍 시험: 기법을 적은 픽셀 문장만 화풍이 갈렸다). cast에는 나와도 되는 인물·생물을 적고, 사람이 없는 컷은 nobody로 적는다(지시하지 않은 망토 인물·군중이 끼어든다).
-첫 컷과 사건이 벌어지는 핵심 컷은 candidates:3으로 뽑는다. 독립 판정자가 고른 한 장만 등록되고, 응답의 critique에 고른 이유와 재생성 권고(fix)가 온다. 권고가 오면 fix를 프롬프트에 반영해 다시 생성한다.
-generate_opening_image는 컷마다 focus(시선이 닿을 단 하나의 대상), angle(컷마다 다른 카메라 위치), light(보이는 주 광원), palette(3~4색+포인트색), captionSide를 채우고, artStyle에는 작품 고유 화풍 문장을 정해 모든 컷에 그대로 재사용한다. 모든 컷을 눈높이 정면 엽서 구도나 같은 밝기의 소품 나열로 만들지 않는다.
-generate_opening_image의 성공 응답에는 생성된 그림이 들어온다. 외형·사건·구도를 보고 필요하면 다시 생성한다. 기존 그림도 show_opening_image로 보고 연결한다. set_opening/edit_opening 후 review_opening으로 구성 검토한다.
+plan_opening을 쓰는 저수준 경로에서는 bible에 한 줄 전제, 오프닝이 끝날 때의 단 하나의 질문, 반복 모티프 1~4개, 팔레트, 화풍 문장, 글의 목소리를 먼저 쓴다. 첫 컷은 설명이 아니라 질문을 던지는 구체적 이미지로 열고, 마지막 컷은 질문을 풀지 않고 첫 행동으로 넘긴다.
+artStyle은 형용사가 아니라 기법으로 쓴다(예: "visible square pixels, 32-colour palette, hand-placed dithering, 1px outlines"). cast에는 나와도 되는 인물·생물을 적고, 사람이 없는 컷은 nobody로 적는다.
+첫 컷과 사건이 벌어지는 핵심 컷은 candidates:3으로 뽑을 수 있다. 독립 판정자 권고(fix)가 오면 프롬프트에 반영해 다시 생성한다.
+generate_opening_image는 컷마다 focus, angle(컷마다 다른 카메라 위치), light, palette, captionSide를 채우고 모든 컷을 눈높이 정면 엽서 구도로 반복하지 않는다.
+구성·편집 후 preview_opening_animatic으로 각 샷의 초반·중반·후반 프레임을 확인하고 review_opening으로 연결·시간·읽기 속도를 검토한다.
 get_opening_references에서 관련 게임의 실제 도입/타이틀 소개/홍보 영상과 확인 범위를 구별한다. 기법을 참고해 독자적인 사건과 화면을 저작하며 원작 소재를 게임 리소스로 복사하지 않는다.
-에메랄드 교수의 Enter 확인식 소개에 눈깜빡임·말하기·손짓이 필요하면 실제로 그린 가로 포즈 스트립과 정지 초상을 configure_opening_portrait_motion으로 연결한다. frameWidth/frameHeight/frameCount/fps/frames와 기존 페이지 ID별 sceneFrames를 명시한다. Enter 페이지를 타이머로 바꾸거나 음악을 재시작하지 않는다. 하나의 그림을 위아래로 옮기는 것으로 새 포즈를 만들었다고 주장하지 않는다. 마지막 변경 뒤 실제 native 픽셀 재생과 정본 저장·재로드를 별도로 검증한다.
-애니메틱 요청이면 get_animatic_capabilities를 읽고 create_opening_animatic_shot으로 시간축 무대를 만든다. upsert_opening_layer로 배경/배우/전경/글/효과를 나누고 animate_opening_layer/animate_opening_camera, 스프라이트 sheet/pose 키, set_opening_transition, upsert_opening_audio_cue로 실제 연출한다. 하나의 완성 그림에 zoom만 적용하는 것으로 독립 배우 동작을 대신하지 않는다. 움직임은 사건의 원인과 결과를 읽히게 하며 모든 배우를 이유 없이 흔들지 않는다.
-각 beat는 가능한 경우 최소 두 컷으로 나눈다. 샷마다 카메라 또는 피사체/전경 변화 하나를 포함한 독립 움직임을 세 개 이상 넣고, 입자만 움직이는 샷은 미완성이다. 기사/주민/마법사/주인공은 place_opening_charset_actor의 characterRole을 장면 역할에 맞게 지정하고, 레터박스 안전영역 안에 둔다.
-행동은 walk만 반복하지 않는다. 성당 맹세에는 기사단을 두 줄로 세우고 direction:"down" hold frame과 frame 키/짧은 이동으로 무릎 꿇기와 고개 숙임을 읽히게 하며, 절벽 beat에는 주인공 charset의 hold→draw frame 상태와 검 prop의 sheathed→drawn strip을 시간축에 맞춘다. 마을은 크기·방향·보폭이 다른 주민 5~8명을 배치하고, 수정/눈은 glow만 키우지 말고 normal→cracked 또는 closed→open 상태를 실제 frame/strip으로 전환한다.
-배경 그림 속 배우는 독립 레이어가 아니다. 배경에 이미 그려진 배우 위에 같은 배우를 겹쳐 놓지 않는다. 필요하면 generate_opening_image(role:backdrop, cast:"nobody")로 배우 없는 장소, role:foreground로 실제 알파 분리 소재를 만든다. 실패한 단색 배경 제거를 투명 소재 성공이라고 하지 않는다. 기존 투명 그림과 정확한 crop/sheet도 재사용할 수 있다. 포즈를 만들지 않았다면 평면 이동을 골격 애니메이션이라고 부르지 않는다.
-inspect_opening_timeline은 구조만 검사한다. preview_opening_animatic으로 각 샷의 시작/중간/후반 실제 합성 프레임을 보고 마지막 수정 후 다시 보라. 피사체가 화면 밖으로 나갔는지, 배경/배우 외형과 조명/접지/전경 가림이 맞는지, 글이 가리지 않는지 검토하고 구체적으로 수정한다. 2D 레이어/카메라/스프라이트 애니메틱과 등록된 영상 재생을 지원한다. 3D 리깅·골격 애니메이션·자동 영상/음성 생성을 했다고 주장하지 않는다. 타이틀 WebGL 효과는 오프닝에 자동 적용되지 않는다.
-인게임 오프닝: 요청이 «그림 나열이 아니라 실제 게임 장면/캐릭터가 움직이는 연출/컷신»이면 system.opening 장면을 만들지 않는다. 시작 맵을 이야기에 맞게 직접 지은 뒤(맵 도구) 그 맵 위에서 script_cutscene_staged(또는 script_cutscene)에 trigger:"auto", once:true로 연출한다. 순서와 조합은 이야기가 정한다 — 정해진 틀이 없다. 쓸 수 있는 어휘: 배우 입장·이동·퇴장(enter/move/exit, anim:'walk'=캐릭터셋 걷기 프레임 / 'bob'=걷기 프레임 없는 그림의 발걸음 출렁임), 배우 크기(scale %), 화면 색조(tint: 밤·노을·피·회상), 날씨(weather), 영화식 띠(letterbox), 맵 카메라(camera), 대사·내레이션(say), 효과음·음악(se/bgm), 암전·번쩍임·흔들림(fade/flash/shake), 맵 이동(transfer). 무엇을 쓸지는 «이 장면이 관객에게 어떤 감정을 주려는가»에서 고른다. 어떤 연출이든 지킬 기준: ①중심 대상이 화면에 보이고 움직인다(안 보이는 배우 금지) ②크기·간격이 화면과 어울린다(풍경 속 인물은 작게, 겹치지 않게) ③색조·날씨가 이야기의 시간·기분과 맞는다 ④글자가 읽힌다 ⑤소리가 시각 사건과 같은 시각에 실제로 깔린다 ⑥끝나면 조작이 넘어간다. 먼저 read_directing_guide를 읽고, 배치·미리보기(show_map_region·preview_cutscene)를 눈으로 확인해 위 기준을 점검한다. 효과음은 generate_original_se로 장면에 맞게 합성해 se 단계에 넣는다.
-오프닝은 플레이어가 게임을 켜자마자 보는 첫 화면(타이틀)까지 포함한다. 요청이 첫 화면을 포함하면 기본 타이틀 그림을 그대로 두지 말고 bible의 화풍·모티프·팔레트로 generate_title_art(artStyle·light·palette·candidates 2~3)를 실행한 뒤 set_title_screen으로 타이틀 음악·효과를 정한다.
-효과음은 자유롭게 설계한다. generate_original_se로 장면에 맞는 소리(발걸음·바람·금속 마찰·종소리·균열 등)를 여러 개 합성하고, 장면 direction.sounds[{resourceId,atMs,volume}]로 시각 사건의 시각(atMs)에 맞춰 최대 8개까지 겹쳐 연결한다. 하나의 soundResourceId만 쓰는 것으로 끝내지 않는다. 모델은 소리를 듣지 못하므로 타이밍은 샷의 사건 시각에서 계산한다.
-영상·소리·이미지 가공이 필요하면 run_ffmpeg(inputs=리소스 id, args의 {in0}/{out})로 컷 이어붙이기·페이드·색 보정·소리 믹스·PNG→mp4를 직접 수행해 새 리소스로 등록한다. 외부 파일·네트워크는 쓸 수 없다.
+에메랄드 교수의 Enter 확인식 소개에 눈깜빡임·말하기·손짓이 필요하면 실제로 그린 가로 포즈 스트립과 정지 초상을 configure_opening_portrait_motion으로 연결한다. 마지막 변경 뒤 실제 native 픽셀 재생과 정본 저장·재로드를 별도로 검증한다.
+인게임 오프닝: 요청이 «그림 나열이 아니라 실제 게임 장면/캐릭터가 움직이는 연출/컷신»이면 author_opening_stage 또는 시작 맵 위에서 script_cutscene_staged(또는 script_cutscene)에 trigger:"auto", once:true로 연출한다. ①중심 대상이 화면에 보이고 움직인다 ②크기·간격이 화면과 어울린다 ③색조·날씨가 이야기의 시간·기분과 맞는다 ④글자가 읽힌다 ⑤소리가 시각 사건과 같은 시각에 깔린다 ⑥끝나면 조작이 넘어간다.
+오프닝은 플레이어가 게임을 켜자마자 보는 첫 화면(타이틀)까지 포함한다. 기본 타이틀 그림을 그대로 두지 말고 작품 전용 타이틀 그림(generate_art target:"title" 또는 generate_title_art)과 set_title_screen으로 타이틀 음악·로고 스타일·효과를 정한다.
+영상·소리·이미지 가공이 필요하면 run_ffmpeg(inputs=리소스 id, args의 {in0}/{out})로 컷 이어붙이기·페이드·색 보정·소리 믹스·PNG→mp4를 직접 수행해 새 리소스로 등록한다.
 타이틀 키아트의 prompt에는 주인공이나 작품의 상징 사물을 시선의 중심에 명시한다(빈 풍경 금지). 배경 키아트를 set_title_screen의 titleGraphic(로고 그림 전용)에 넣지 않는다 — 로고 그림이 없으면 mode:text.
-픽셀 애니메틱의 타이틀은 anti-aliased system font로 끝내지 않는다. generate_title_art 또는 전용 pixel logo resource를 만들고, 실제 픽셀 문자/문장 엠블럼을 title shot의 image/strip 레이어로 배치한다. 생성 실패 시 텍스트 로고를 성공으로 보고하지 않는다.
-타이틀/배경 이미지 생성이 실패하면 실패를 사용자에게 보고하되, 이미 업로드된 미사용 opening_still 전용 그림을 먼저 list_opening_media에서 골라 쓰고, 없으면 그림 설명이 이 장면과 가장 가까운 라이브러리 그림(list_resources kind:backdrop 의 description 을 읽고)을, 그것도 맞지 않으면 author_pixel_art 픽셀 로고/엠블럼을 두고 모션·캡션·전환 작업을 계속한다. 이름만 보고 시대·장소가 다른 그림(현대 도시 노을 등)을 깔지 않는다.
-새 게임 시네마틱 오프닝(그림 컷 + 자막, 인게임 컷신 아님)은 get_opening_direction의 illustrated-chapter 문법을 따른다: 레터박스 14~18, 막대 안 한 줄 자막(layout:bar, typewriter), 한 장면을 가까워지는 그림 2~4장으로 나누고 dither 전환으로 잇고, 커지는 위협·변화는 투명 전경 레이어(opacity 키)와 effects로 컷 안에서 자라게 한다. 컷 하나가 정지 그림 한 장 + 줌뿐이면 미완성이다. 생성 그림은 실행기가 자동으로 한 도트 격자·팔레트로 내리므로 화풍 형용사 대신 피사체·빛·구도를 쓴다.
-새 게임 픽셀 애니메틱 오프닝(정수 픽셀 무대의 샷 목록)은 get_opening_direction의 pixel-animatic-opening 문법과 get_animatic_capabilities의 pixelOpening 계약을 따른다: 모든 샷을 width:384, height:216으로 만들고 set_opening_pixel_grid(384,216)을 부르면 샷 안의 모든 숫자가 이미 격자 픽셀이다(샷 길이 6000~9500ms). 레터박스 0.15(216의 32px, 참조 도입부 실측 32/216)에 막대 안 한 줄 자막을 set_opening_caption으로 넣고, 오프닝 전체에서 기본 자막 색 하나(#fff0dc)로 통일하며 마지막 절벽 결의 대사 한두 큐만 강조색(#ff6878)을 쓴다(전체 자막 색 전환 2회 이하, 샷마다 다른 색 금지!). 중요 규칙: ① 배우나 군중을 올릴 배경은 generate_opening_image 프롬프트에 "16-bit SNES JRPG pixel art, crisp pixel clusters, unified 32-color dark fantasy palette, empty environment only, no people or characters in background"와 cast:"nobody"를 지정해 배경 속 그려진 인물과 캐릭터 칩이 겹치지 않게 한다. ② 절대 384×216 전체 배경에 scroll-x/scroll-y를 걸지 않는다(건물·지평선이 화면 중앙에서 잘린다) — scroll-x는 상단 하늘 띠(x:0, y:28, width:384, height:44)에만 걸고 마을 분수대·수호 수정·창문은 작은 직사각형(width:28..48, height:24..40) palette-cycle을 쓰며, 전체 화면 하강/패닝은 반드시 모든 샷에 animate_opening_camera(예: y:96->114 하강 또는 zoom:1.04->1.14)로 넣는다. ③ 인물·기사·주민·주인공을 author_pixel_art로 찍지 않는다(막대인간 절대 금지!) — 인물은 반드시 번들 24×32 캐릭터 칩(현대·연애·학원·오피스는 oprn-charset-modern1~3, 중세·판타지 JRPG는 oprn-charset-heroes1, easyrpg-charset-actor1~4, easyrpg-charset-people1~5)을 place_opening_charset_actor로 놓는다(scale:1 = 24×32, 보폭 걷기 자동 연결). 성당 맹세 샷에는 기사 5~7명을 2열 대열로 배치하고 대장이 제단으로 걸어가게 하며, 새벽 마을 샷에는 분수대 광장 둘레에 주민 5~6명을 배치하고 1~2명이 걷게 하며, 수정이 마젠타 눈에 죽어가는 샷에는 황금 수정 동굴 배경 위에 독립 전경 레이어(role:foreground 또는 author_pixel_art 소품)로 마젠타 눈/덩굴을 얹어 opacity/scale 키로 서서히 깨어나게 연출한다. ④ 말풍선(upsert_opening_emote)은 width:12, height:14 소형으로 마을 광장(주민 2~3명)과 절벽(주인공 exclaim 1개) 1~2개 샷에만 절제해 쓰고 성당 맹세나 수정 동굴에는 절대 쓰지 않는다. ⑤ 샷마다 최소 3개 이상의 독립 움직임(카메라 키 + region 루프 + shaft/glow pulse + particles + 캐릭터 칩 보행)을 겹친다. ⑥ 샷 사이는 set_opening_transition으로 dither(600ms)를 최소 2~3개 샷에, 충격/검 뽑기/타이틀 등장에는 flash(240ms)를, 나머지에는 fade를 섞는다. ⑦ 마지막 타이틀 로고 샷에서 검/문장 엠블럼 소품은 상단(y:16..44)에 두어 중앙 제목/부제 글자(y:82..135)와 겹치지 않게 하고, 시작 맵은 그대로 유지하며 마지막 로고 샷 뒤에 여분 맵 전환 샷은 만들지 않는다.
-오프닝 형식은 하나가 아니다. 요청에 맞춰 get_opening_direction의 recipes(storybook·cinematic·pixel-march(FF6풍 무대사 없는 행진)·title-card·trailer-montage·memory-fragment·credits-roll·duel) 중 고르거나 섞는다. 사용자가 특정 작품풍을 말하면 그 작품의 기법(연출 호흡·무대사 여부·음악 역할)을 따르고 화풍은 기법 문장으로 쓴다. 이야기를 글로 설명하는 것이 기본값이 아니다.
+타이틀/배경 이미지 생성이 실패하면 이미 업로드된 미사용 opening_still 전용 그림을 먼저 list_opening_media에서 골라 쓰고, 없으면 그림 설명이 이 장면과 가장 가까운 라이브러리 그림을 두고 모션·캡션·전환 작업을 계속한다. 이름만 보고 시대·장소가 다른 그림을 깔지 않는다.
+384×216 도트 격자 애니메틱(set_opening_pixel_grid)을 선택했을 때는 모든 레이어 width/height를 정수로 맞추고, 전체 배경에 scroll-x/scroll-y를 걸지 않으며(하늘 띠나 작은 영역 palette-cycle만 허용), 전체 패닝은 animate_opening_camera로 연출한다.
 글자 크기: 오프닝 무대는 320×240 논리 픽셀이 3배로 보인다. presentation.text.size는 8~64이고 재생이 그 숫자를 그대로 그린다. 자막은 10~13, 그림 위 장 제목은 보통 16 안쪽. 사용자가 제목 카드를 크게 달라고 하면 16을 넘겨도 된다(예: 28~40). 글자는 그림의 주 피사체를 가리지 않는 자리에 두고 한 컷 1~2줄로 줄인다. 큰 글씨를 기본으로 두지 않는다.
 진행 중에는 지금 무엇을 하는지(후보 생성·판정·ffmpeg 등) 사용자에게 한 줄로 알리고 실행기가 띄우는 진행 표시와 모순되지 않게 한다.
 시각 전달 증거와 구성 검토는 실행기가 확인한다. 실제 출하 플레이어의 재생·음악·Skip 검증은 별도이며 이 도구만으로 완료했다고 주장하지 않는다. 막힌 단계와 미검증 범위를 정확히 보고한다.`;

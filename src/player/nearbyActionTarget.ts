@@ -1,5 +1,6 @@
 import type { Dir } from "@/player/input";
 import { nestedCommandLists } from "@/project/authoredCommandIndex";
+import { isCounterTalkablePage } from "@/project/counterTiles";
 import type { RuntimeEventView } from "@/project/runtimeEventState";
 import type { Command } from "@/project/types";
 
@@ -93,6 +94,8 @@ export function pickNearbyActionTarget(
     readonly usable?: (view: RuntimeEventView) => boolean;
     /** 닿으면 싸우는 접촉 이벤트(보이는 적·보스)인가 — 참이면 action 이 아니어도 고른다. */
     readonly fieldFoe?: (view: RuntimeEventView) => boolean;
+    /** 칸 (x,y) 가 벽·막힌 오브젝트로 가로막혀 있는지 판정 — 대각 사이에 막힌 오브젝트가 끼어 있으면 사람 대화를 건너뛴다. */
+    readonly isCellBlocked?: (x: number, y: number) => boolean;
   } = {},
 ): NearbyActionTarget | undefined {
   let best: { target: NearbyActionTarget; rank: number } | undefined;
@@ -111,6 +114,10 @@ export function pickNearbyActionTarget(
     if (ax > 1 || ay > 1 || (ax === 0 && ay === 0)) continue;
     const diagonal = ax === 1 && ay === 1;
     if (!diagonal && options.front && options.front.x === tileX + dx && options.front.y === tileY + dy) continue;
+    if (diagonal && !foe && options.isCellBlocked && isCounterTalkablePage(view.page, view.event)) {
+      // 대각 모서리 사이에 막힌 오브젝트·벽이 끼어 있으면 오브젝트 너머 대화가 되므로 사람 NPC 는 고르지 않는다.
+      if (options.isCellBlocked(tileX + dx, tileY) || options.isCellBlocked(tileX, tileY + dy)) continue;
+    }
     const face: Dir = dx < 0 ? "left" : dx > 0 ? "right" : dy < 0 ? "up" : "down";
     const order = face === "up" ? 0 : face === "left" ? 1 : face === "right" ? 2 : 3;
     const rank = (options.preferIds?.has(view.event.id) ? 0 : 100) + (diagonal ? 10 : 0) + order;
