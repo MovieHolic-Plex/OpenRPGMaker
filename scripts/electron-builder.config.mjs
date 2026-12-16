@@ -63,6 +63,8 @@ export default {
     artifactName: "OPRN.Studio-${version}-${arch}.${ext}",
     files: APP_FILES,
   },
+  // dmg 타깃은 mac.artifactName 을 따르지 않고 x64 에서 arch 를 뺀 자기 기본 이름을 쓴다(실측) — 여기서 못박는다.
+  dmg: { artifactName: "OPRN.Studio-${version}-${arch}.${ext}" },
   // 다른 OS 의 워커·애드온(각 약 150~200MB)을 뺀다. 제외 패턴만 주면 빌더가 «무엇이든 포함»(`**/*`)으로
   // 읽어 저장소 전체를 싣는다(실측: app.asar 4.9GB, AppImage 3.5GB) — 그래서 APP_FILES 를 펼친다.
   linux: {
