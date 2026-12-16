@@ -1358,6 +1358,7 @@ def _merge_rpg_manifest_specs() -> None:
         "waterfall": "waterfalls",
         "portal": "portals",
         "pillar": "pillars",
+        "wall_bay": "wallBays",
     }
     for item in mdata.get("packs") or []:
         w = item["world"]
@@ -1382,6 +1383,12 @@ def _merge_rpg_manifest_specs() -> None:
         }
         if item.get("width") is not None:
             entry["width"] = int(item["width"])
+        if item.get("height") is not None:
+            entry["height"] = int(item["height"])
+        if item.get("parentWall"):
+            entry["parentWall"] = str(item["parentWall"])
+        if item.get("bayKind"):
+            entry["bayKind"] = str(item["bayKind"])
         if item.get("extensibleHeight"):
             entry["extensibleHeight"] = True
         lst.append(entry)
@@ -1588,6 +1595,33 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
             imgs[f"{pname}.png"] = im
         pillar_loaded[spec["slug"]] = imgs
 
+    wall_bay_loaded: dict[str, dict[str, Image.Image]] = {}
+    for spec in cfg.get("wallBays", []):
+        rdir = REPO_ROOT / spec["dir"]
+        allowed_pal = _spec_pal_set(spec)
+        bw = int(spec.get("width", 1))
+        bh = int(spec.get("height", 3))
+        imgs = {}
+        for r in range(bh):
+            for c in range(bw):
+                pname = f"t_{c}_{r}"
+                p = rdir / f"{pname}.png"
+                if not p.is_file():
+                    errors.append(f"Missing {p}")
+                    continue
+                im = Image.open(p).convert("RGBA")
+                if im.size != (T, T):
+                    errors.append(f"{p}: expected 16x16, got {im.size}")
+                    continue
+                if np.any(np.asarray(im)[:, :, 3] != 255):
+                    errors.append(f"{p}: wall_bay tile must be opaque (alpha==255)")
+                    continue
+                res = verify_sprite(p, allowed_pal, forbid_pure_black=True)
+                if res.errors:
+                    errors.append(f"{p}: {'; '.join(res.errors)}")
+                imgs[f"{pname}.png"] = im
+        wall_bay_loaded[spec["slug"]] = imgs
+
     if errors:
         raise RuntimeError(f"Verification failed for {world_slug}:\n" + "\n".join(errors[:25]))
 
@@ -1660,6 +1694,10 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
             f"{pfx}-pillar-{slug}-h4",
             f"{pfx}-pillar-{slug}-broken",
         })
+    for s in cfg.get("wallBays", []):
+        slug = s["slug"]
+        owned_tg_ids.add(f"{pfx}:wall-bay-{slug}")
+        owned_kit_ids.add(f"{pfx}-wall-bay-{slug}")
 
     prev_own = json.loads(pins_path.read_text(encoding="utf-8")) if pins_path.is_file() else {}
     if prev_own.get("baseCount") is not None and int(prev_own["baseCount"]) <= count0 and prev_own.get("cells"):
@@ -2584,6 +2622,89 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
                     "growthAxis": "vertical",
                 },
             })
+
+    # 11. Bake Modular H=3 Drop-In Wall Feature Bays (1x3 / 2x3 / 3x3 plain, door, window, feature modules)
+    for spec in cfg.get("wallBays", []):
+        slug = spec["slug"]
+        tg_id = f"{pfx}:wall-bay-{slug}"
+        bname_ko = spec["name"]
+        bw = int(spec.get("width", 1))
+        bh = int(spec.get("height", 3))
+        parent_wall = str(spec.get("parentWall", ""))
+        bay_kind = str(spec.get("bayKind", "feature"))
+        btags = _sanitize_tags(
+            list(spec["tags"]) + [f"parent:{parent_wall}", bay_kind, "wall-bay", f"{bw}x{bh}", "H3"],
+            world_slug,
+        )
+        kw_str = " · ".join(spec["keywords"])
+        desc = (
+            f"{bname_ko} ({spec['en']}) — 키워드: {kw_str}. "
+            f"`{parent_wall}` 3칸 높이 벽면에 이음새 없이 삽입하는 {bw}×{bh} {bay_kind} 벽면 모듈."
+        )
+        imgs = wall_bay_loaded[slug]
+        bmap: dict[tuple[int, int], int] = {}
+        btids: list[int] = []
+        for r in range(bh):
+            for c in range(bw):
+                piece = f"t_{c}_{r}"
+                pkey = f"{pfx}:wall-bay:{slug}:{piece}"
+                mobj = {
+                    "label": f"{bname_ko} ({piece})",
+                    "description": desc,
+                    "role": "edge",
+                    "passage": "solid",
+                    "defaultLayer": "lower",
+                    "tags": btags,
+                    "source": "bundled-default",
+                    "confidence": "high",
+                    "repeatability": "repeat" if bay_kind == "plain" else "fixed",
+                }
+                tid = alloc_slot(pkey, imgs[f"{piece}.png"], mobj, BLOCK, "lower")
+                bmap[(c, r)] = tid
+                btids.append(tid)
+        if bay_kind == "plain":
+            prules = f"1층(lower). `{parent_wall}` 3칸 높이 벽면의 60~70%를 차분한 평벽으로 채워 창·문·기능 베이가 돋보이게 한다."
+        elif bay_kind == "door":
+            prules = f"1층(lower). `{parent_wall}` 3칸 높이 평벽 사이에 {bw}×{bh} 넓은 출입문을 삽입하고, 바로 앞 바닥 칸(y+{bh})에 상호작용/맵 이동 이벤트를 연결한다."
+        else:
+            prules = f"1층(lower). `{parent_wall}` 3칸 높이 평벽 사이에 {bw}×{bh} 벽면 기능 베이({bay_kind})를 자연스러운 간격으로 끼워 넣는다."
+        new_groups.append({
+            "id": tg_id,
+            "name": bname_ko,
+            "role": "edge",
+            "defaultLayer": "lower",
+            "layerHome": "lower",
+            "tileIds": btids,
+            "description": desc,
+            "placementRules": prules,
+            "source": "bundled-default",
+            "confidence": "high",
+        })
+        new_kits.append({
+            "id": f"{pfx}-wall-bay-{slug}",
+            "kind": "section",
+            "name": f"{bname_ko} ({bw}×{bh})",
+            "width": bw,
+            "height": bh,
+            "tileSize": T,
+            "rows": [
+                {"tiles": [bmap[(c, r)] for c in range(bw)], "upperTiles": [-1] * bw}
+                for r in range(bh)
+            ],
+            "learnedFrom": "db-authored",
+            "ai": {
+                "description": desc,
+                "placementRules": prules,
+                "tags": btags,
+                "role": "edge",
+                "repeatability": "repeat" if bay_kind == "plain" else "fixed",
+                "layerHome": "lower",
+                "themes": [theme],
+                "origin": "ai",
+                "confidence": "high",
+                "growthAxis": "horizontal" if bay_kind == "plain" else "none",
+            },
+        })
 
     rows_n = math.ceil(count / cols)
     final_h = max(sheet0.height, rows_n * T)

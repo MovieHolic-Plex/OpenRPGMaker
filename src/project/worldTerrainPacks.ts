@@ -151,6 +151,22 @@ export interface WorldPillarSetDef {
   readonly aliases: readonly string[];
 }
 
+export type WallBayKind = "plain" | "door" | "window" | "feature";
+
+export interface WorldWallBaySetDef {
+  readonly world: ExpandedTerrainWorldSlug;
+  readonly slug: string;
+  readonly width: 1 | 2 | 3;
+  readonly height: 3;
+  readonly parentWall: string;
+  readonly bayKind: WallBayKind;
+  readonly tileGroupId: string;
+  readonly bayKitId: string;
+  readonly ko: string;
+  readonly en: string;
+  readonly aliases: readonly string[];
+}
+
 function cliffDef(
   world: ExpandedTerrainWorldSlug,
   pfx: string,
@@ -473,6 +489,20 @@ export const WORLD_PILLAR_SETS: readonly WorldPillarSetDef[] = rpgTerrainCatalog
   aliases: p.aliases,
 }));
 
+export const WORLD_WALL_BAY_SETS: readonly WorldWallBaySetDef[] = rpgTerrainCatalog.wallBays.map((b) => ({
+  world: b.world as ExpandedTerrainWorldSlug,
+  slug: b.slug,
+  width: (b.width === 3 ? 3 : b.width === 2 ? 2 : 1) as 1 | 2 | 3,
+  height: 3 as const,
+  parentWall: b.parentWall,
+  bayKind: b.bayKind as WallBayKind,
+  tileGroupId: `${b.pfx}:wall-bay-${b.slug}`,
+  bayKitId: `${b.pfx}-wall-bay-${b.slug}`,
+  ko: b.ko,
+  en: b.en,
+  aliases: b.aliases,
+}));
+
 function resolveWorldItem<
   T extends { readonly world: ExpandedTerrainWorldSlug; readonly slug: string; readonly aliases: readonly string[]; readonly ko: string; readonly en: string },
 >(items: readonly T[], query: string | undefined, world?: ExpandedTerrainWorldSlug): T | null {
@@ -574,3 +604,11 @@ export const preferredWorldPillarKitId = (
   def: WorldPillarSetDef,
   heightTiles: 2 | 3 | 4 = 3,
 ): string => (heightTiles === 4 ? def.h4KitId : heightTiles === 2 ? def.h2KitId : def.h3KitId);
+
+export const resolveWorldWallBaySet = (
+  query: string | undefined,
+  world?: ExpandedTerrainWorldSlug,
+): WorldWallBaySetDef | null => resolveWorldItem(WORLD_WALL_BAY_SETS, query, world);
+
+export const wallBaysForWall = (parentWallSlug: string): readonly WorldWallBaySetDef[] =>
+  WORLD_WALL_BAY_SETS.filter((b) => b.parentWall === parentWallSlug);

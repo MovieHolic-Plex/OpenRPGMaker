@@ -12,17 +12,18 @@
     "worldmapV2Brushes": 29,
     "totalTerrainPacks": 337,
     "totalPngFiles": 8597,
-    "uniqueSha256": 11550,
+    "uniqueSha256": 11743,
     "multiGenreBridges": 18,
     "worldmapV2Landmarks": 24,
     "worldmapV2Bridges": 6,
     "worldmapV2Props": 6,
     "worldmapLegacyReskinnedTiles": 3823,
     "rpgTerrainV3PillarsP0toP2": 90,
-    "rpgTerrainV3ManifestPacks": 140,
+    "rpgTerrainV3ManifestPacks": 178,
     "sTierInteriorPortalRoadPacks": 38,
     "variableHeightCliffs": 20,
-    "freestandingPillars": 12
+    "freestandingPillars": 12,
+    "wallFeatureBays": 38
   },
   "hashes": {
     "cbbab44ecf6cf55880ec8998be464790f0c8bc938fba10272e75d0d19fa3bde4": {
@@ -57774,7 +57775,972 @@
       "path": "public/assets/beodeul-city/beodeul-city-chipset.png",
       "kind": "chipset",
       "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e7a7ba7d23535a3ecfe6d884b568d138e17aec00bd88f68a9d20339332ca52b1": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-plain/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9f37e30ea93dac82f73dbbc7bc2726311d6a7bfa17b31816dffed3f087a3c32b": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-plain/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5bbeeebbd965e4d34ba5f78e4316160e7a9ad697a90542b860245337a250ba98": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-plain/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "773e2080fbd2d1332e4df53f864acb44a343c152388a8381bd28ce1b536b8408": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-window/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e1c5e47e582a1aad0994cbe5236d4437e8831997c3fcb509247a574cad25faae": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-window/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0cb2804f3e29f8e8f1b115878ae6f212c623f5dd6315edbd55c12516ecb400f6": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-window/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f247874befc2724f37f883564e16ef7e176f19997489d28aa907cb9523446e61": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-window/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5d99f23b3278a2a8417d94e95505b36bd7937a0bbdff7a37136f81f78c95a573": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-window/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6ca73da43b3c1663f9193e042d89d99508da39081c382e42e655625e7b8a49bd": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-window/t_1_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0d1e2ddb096ec449a26c07bfc2d043af2d7c2c557adfc5e4e71fbf926b5dbf10": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-fireplace/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "55971e3d90002002788a3f54b8d5ed62f86b59c4a6f48d8b464114c0626ffde2": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-fireplace/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6ef823dc4871b00777ddac918d48a640f5d00b359de93193921b185b7ca376bf": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-fireplace/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6a6de45b4c5c7e32eccc56ee07af4105abbd0e6335d0ab42721fc7648bc3f8d9": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-fireplace/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3a2aee3ce5760674b32cb40ebbd6ffae223208c8a1e90e41954150e6e324a1e6": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-fireplace/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "339ea02604a2486d66619cf92bea05ea300b7aaffa9a9c38d9a387f4acd4ad09": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-fireplace/t_1_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6e7a53b060beb9c2001086150c26b8c6311d9866b95bd5964803b0b9e3cd0abe": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-bookshelf/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5f4bc297a55205b5e2844dfc6ff1de47bcfc12e5d307ae072187f023fcfe8223": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-bookshelf/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "35165efee26a19529f7f7d50aff932f7928e0f6085c0ebb58ffe2085bd4c73ad": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-bookshelf/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "72522701e66872f09bfd3c33f9385d93c2874db21d3124551aa8d6ef68abb4a8": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-bookshelf/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "821410500ff1281d02b407be99a73e0bc0187ed5e00df4a71c4e2f5404bf66ff": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-bookshelf/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3ce40dc5f43ddb558e22fcef63a271efdca9236646c3b5cb20d4e0c0869cf9a4": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-bookshelf/t_1_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "13a5a9bb5109c826dc2e3d116f6c0b1127f43c8841dc63c2cba0cd2fc1fadd63": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-door/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8eea49f522ceeead2558e4f56b598a6947c7939e3e10a01452fdca25fdb45df4": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-door/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "01840232efe6f641e9ff4f9fd2f8d361d6260b589020b2b5829d111e431021a7": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-door/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "bcb8ce9332c331935cd26043974b0f5fa02f04d92a1da5f62b49f5a031990f8d": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-door/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "54e67147254d6ab6346b8e0578dd442940b7af1d0c65d788a0045cd572eef0a2": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-door/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "21052eb1dcadc6442ee75c5265ae5ccb8c6cf11cc86fe9dc2c5b630e9fdce00e": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-door/t_1_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1b75c7f30a4322d820fa813d3e706df68a8203738b47dacae73ed1f5d594999a": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-shield-sconce/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c51b2c83535246186414367acae6ccacdfccfae68c249778fd1bc05ebf517618": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-shield-sconce/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d9369c6199f818296476d691237b4ea82a65d5ba221435bed91e54ee77f4780b": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-shield-sconce/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7bc0b47d4fe4e35d66743e15fe71a28eed5c823a1e936e4a93af35edc11111ea": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-palace-plain/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8d44be66c8cdbb96dfe351ccdf46702402e4f4ca3b8e951f7b12878caa3898dd": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-palace-plain/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6adad2fca9ad87265165179dd9502002700bb39fed4a717c21355591753c4357": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-palace-plain/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9f807b2a40c995525ee7f6113f4bc354ea97923c3691366e4e9a84f431fa1370": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-palace-banner/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e0cea5eb98ad0815616f0873e40e31a12c41445a7ecbfadf291b5acebe401c28": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-palace-banner/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c0bf09fcf88116af8e8b5637b9d552b1d9530aac4d6e125305d58fc38cc25b2b": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-palace-banner/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "27a0e640c2a54ef367f1c84eef436596ba9efb5ed1be24d740a5b66e13f8c61a": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-palace-arch-win/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "819c3e016bb1d44d26528d1ab8fc364f6443796a39a16c8803e033c45176c0cd": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-palace-arch-win/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d888864d2d29111ab9b5fe7a17f8f67be6744739a7857b0db4b282f863623bf9": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-palace-arch-win/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ada82b2d4f2ac9ae97142444c0283a55fdc1228cf4950f440e82462273a4eb8e": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-palace-arch-win/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "fdb3a19a72c9a098d1f9dfe151e249fd9005493a80b72f50dec9b02bfedf9e63": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-palace-arch-win/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a30b405885715af49ce01a3d2a2439ec8ceef577c4bbe024e6fccedc83eb6d0e": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-palace-arch-win/t_1_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "222c2193cb4a33b721972969679117ffdbeb2c68f875c8f8c96a0e4d13f302e1": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-palace-grand-door/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c8c4c046cf67602d4451fd241a96d0290033725ff6af43870a6d4391d897bad3": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-palace-grand-door/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "397b424606b00d0fc38f738cbf5a5655baf6c0ac8ca98419f4ee0d37e4593674": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-palace-grand-door/t_2_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6c6964e7a732d409aace6356cb6d295934582517c8b79aa7acc7df32ee54dd57": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-palace-grand-door/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "adb6a6eb7244e0f30cedda93924214ccd129039533eef9c72be3e64d21b58506": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-palace-grand-door/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "be7b53c4ab7202d650106bc94ca6bf9b4f2f29d3c1b83a54ffb3b94c2a907bfe": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-palace-grand-door/t_2_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6d628d40acc5a9c01883d838cd779835d9612caa0624ce8914c8e91dabbd3255": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-palace-grand-door/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d196fc7b9476e8fecd6d27860e48d33cb562cca630bf1e0b9b3d74da919813c0": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-palace-grand-door/t_1_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "137fd9fe102696463dcdec87e0d614142b2d4d3824593123a5496376f7b4796d": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-palace-grand-door/t_2_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ec477e90a2f893801738c6fa209b5b4302a48d5626b79c54da6e572029d6470a": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cathedral-plain/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "324abf95791d63d83ec93158f67ff6d52ff205325dda025f8e98c429eb877814": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cathedral-plain/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2b3cbf38f7df1a788086c2b77278849e2a9d9679ca3d7514dbbead059146fb73": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cathedral-plain/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8c756d6f13a1d7271b9d9582c20850dea11b9e52e4978afd4794cd4ef61eed8b": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cathedral-stained/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c82b991947fd1232f4dc4ee5346598e70b7395d88c315fd4244ece7913fa128f": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cathedral-stained/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a63c427300839794596fdbb6105f8697d0befaa6651b6fd2406186c9458b7fc8": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cathedral-stained/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "dd27946b948265c148554ea5c5bc44c9363a53bf4bbc132996dba72eb81a2326": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cathedral-stained/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6cbbcb935b742b11439b19979bf8ca60d902d47ce2f7b8e4df5bf7d8179b8ea0": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cathedral-stained/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8d1f1f26eaa62d094fb68837e82f670d1443d79e7a093457f65891731fd9ad8b": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cathedral-stained/t_1_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6f1da9d96b9554a4163fca8e7675822a1cd6277c5d64e303b461e23d13f10571": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cathedral-alcove/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "751f1d69f1c5b8a2a5a93977f260df664c9d5cd1ac875b581d2f5ea0f5be8b3a": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cathedral-alcove/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "18573ee113085b770d0721ecc313529b314c014f08e6e82f36c2a8b420f07c31": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cathedral-alcove/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a7903853de0fad008dc9fdc91dd7c8e64eeadc96f3215bb0939e4ab62952b853": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cathedral-door/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6425b6f90b82a51d1d4a9143de176d0d120a8084329e2dd203db085349e585e8": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cathedral-door/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a82461c17bf137ffed201792aeaeb37190ded12a5dca0b7bdbf065f84370a003": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cathedral-door/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "050fa15f50a429ed71080513a9de4382184c2fde11d56cfedaaa76776d65124d": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cathedral-door/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "cc0c376a8e7230233d5bf4a6ce42e760173c727dd79fd5db06c76592ed93d254": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cathedral-door/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d8b5526c2ece52ac2c66e85669abfbf09260661a130715054f7276eabcbd2f59": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cathedral-door/t_1_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6d681b175152539e3c8c396180565903266244f12ae4b6126af6d16b378115d4": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-grate/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d97f20dba28a7b6d99adbeaea469901a08fc12713e9f95b3d5a29c7c4397e634": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-grate/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3d53107d1ec8f9f39718ad6a470675838561da7aec6d6f6516632cbbdd89a9cf": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-grate/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c5a1136b40c53fc71a68024d788cb1ee55c734b82f7aa477ca9820d02c1da62d": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-crack-vine/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "533f1d4fd95cdfce67c0669dfabd5540bae4b883b9a8475f6c988f25706bf252": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-crack-vine/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "93a35784855d7124f30611c9f6585e7ed5f17010fa7855c5abd587afa180a2cd": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-crack-vine/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c0f3b457536c682044e184a342ab9a102e35d09fdddc478f9db17289cbb5f0c8": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-crack-vine/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f70c95a682454260c8f22c3622572d7341a7ebf4ec1aa03cbfc003337f15e52b": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-crack-vine/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "797a496b06b128605f41c392f8d780437c08a7defc0daaec111947d1f4cc4931": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-crack-vine/t_1_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "49696dfa7559268804c60ccb65a182ad9224e424982a711f7d48eafe06ad5a71": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-torch-niche/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9fbaa66d43652ca07caf69d1869bf697335bfc34fe09b62bc6f2a5fad87bcc8e": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-torch-niche/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b123fc4138b98e7caab471b0c4bb0c6a1bb78048767c8dee6dcfe1915fee9f84": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-torch-niche/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c73db9f6e177fece5ef54787fca51bcc166499f6758ceac1a3aa425c630185de": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-iron-door/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "cd2805246bb2cb1b52ede401a60e5e6160b3aee0ac78be75705b0fd09fd2a8c1": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-iron-door/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "fc790adf2470febba0d1b11bbe0546e5a91ab5c230edb6b4af73fc449a8d09e2": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-iron-door/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "237d72655373e216493706ad0f3edc30aefec4f6dd3c2a2b75b12805f31daf83": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-iron-door/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "97ab23bea4d05df8104185a81f30d5bd45e186a61ee741d25d252a2ec2d705b5": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-iron-door/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "cfc65ca7d55524fa1e4502dfe8a593d75af81694c3eb1fd3825b8aefe76c994d": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-iron-door/t_1_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9830156c567d2c2536d032f5513431957a2cf56fe73d70f1b3aefec6d2c85863": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-rune-tablet/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "64dccbd7ffdddc0a5ee12110d86d976af4ddcdeabfe6f7d0b5eb818827c7b4d8": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-rune-tablet/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "883295b48eeeaf0b5a80b4389aaddbd33916b55c58517af7c5e8e0d904b8a3cc": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-rune-tablet/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "dae33ffdeb67e449b0654105806f3adee4d1b9a7861a0bead6ecc9fbdca79dd9": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-rune-tablet/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "96e04123962b66589d810f5fc4b87cd1d4e12cccd60b9cfd532c386f0a081710": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-rune-tablet/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "f23621666b0772b1292788306bff1f5a2b47b91de3755ba61d774e5c502f6b70": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-rune-tablet/t_1_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "033ddd66ea642f3cce399be87229140677e630a0e6a4667b34ff8ae22cca32fe": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-chains/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3e694cc78cc30119100d88b6c1b4353b3ff4d1ca9f2364eef61b2e27a5e8a9e8": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-chains/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b7dd1ae386d3b13df0bc5fc40898846b7a7183d41a399e104f283bb907c8b05c": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-chains/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "343cd72af082caa5c960beb060e4eaa6c154751ee420d94a7327080a2c1ea464": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-waterfall-seep/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "65eeda8a35f6759e623d2afb0c7ea96d731326ebc3b1c228191eea5f7e9098eb": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-waterfall-seep/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "cd95db792a60b288402038a5c8721972c2093d8709eae1681d76c5ac57d0a10c": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-waterfall-seep/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a29ea85f34dc81fd9923b1c848ce017c7f8decb70bcd3eb8422aaab5acd44892": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-waterfall-seep/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2458a995e215fcd21d44d0194126b45b9c9706806de264adf78403712648e16a": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-waterfall-seep/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "cca2ded9c8479951f9d3bf280ef9d1ed87d587014bd69db46eb8f365863a7326": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-waterfall-seep/t_1_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "80947966211bdfae2a477231037c0f474de8d5795f7a12be1d4d15ef4591913a": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-crystal-vein/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3186612524bd4aa4623d4bb15dcd0c7c99f2f193e87914bc57001185555a3e35": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-crystal-vein/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a62e3cac99c1173caba11ecc57f0f815fbd355bc765da0779f02490d18798566": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-crystal-vein/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b7d313f4113bd1e058fd89617e009f387ea09189c90cbfa1a12194541873329d": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-crystal-vein/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ef47fcd530b29c58f6a0da09bce3a97fdab65346f6a366284c998c09c0cb9d74": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-crystal-vein/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "95f2cf850f5fbc8691379af966502367d89c42989457bd3053290fcccce6dbea": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-crystal-vein/t_1_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b4d3a972671e5a2e7e680aa5af35f88e17dad9f95a5d7d4458621afa779158b6": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-ivy-overhang/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "396a9f1317fdc7e085460eefcf6b339425d0e8db03d29ae0bbc49be3130fbcd6": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-ivy-overhang/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "eccf582d23cdaade270f542da3a313bda6533eceb3c015f778fc7a0a085e4a0e": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-ivy-overhang/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e2021623bbfa521d80c08ae4ecfca9964709b2cc1e8bb919cb0606a9550d5c78": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-ivy-overhang/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "071ebe66a6bd5cb1c3851d1372fbe0cf3ff069ec988a625467ace9894d1e4eb5": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-ivy-overhang/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b0f36e7284fec3e842150c03901cfeb3d58b403f5422f3ee3dcf05f6c15d04bd": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-ivy-overhang/t_1_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c99c7c5d30d98b581b065df575da7e37ea7844db868eab06d443e547f6d10dbe": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-fissure-passage/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "31ff23803db54cd617ae885ef06d8859a3e90757e6a4699015e607ddcffa95f4": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-fissure-passage/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6e8d1b7d33ba9d3be529cf0879822acda9554e8a7d57b8eb93973f48899e0d93": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-fissure-passage/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c84b94135ce24f826037d2bb3f97451e72326572822f18c53ca52ffb8106c839": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-fissure-passage/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ab2ee9e985c3afa95adbd9084e18020ea3101378a81edb07390e3d47651a37b7": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-fissure-passage/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "73ed0463e3305e12e4af708c7cdbe02235ca33f7e7cdab18fdffea5d0f5dfc6b": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-fissure-passage/t_1_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d043333029d522dbf3e371f48d82c5826c20409af5cc7c6e4c060df0ecc8c357": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-timber-brace/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "80a2707f9e76390af5e7fb0a0e1911991c57d0c98e3362d292a75f7f6ef30eee": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-timber-brace/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1b51fbb4226ec3c1eae4ece444a3f3c3bd12f03dd49e4c0cc1028c35e52691d2": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-timber-brace/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6ffb065f01cc6bef749338d00eb0eeca8467850210fa4dc52f116055b1d8e38c": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-timber-brace/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b0efaa1165863397e4310da03068a55db53c5c8b79d4837ee65191aa01b9230c": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-timber-brace/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0eb708ee1233fd50fbbfcea36c290a81cbb43c56dcfd8ff0bfa6d7762d708872": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-timber-brace/t_1_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7f0daa4bc57cb860e1e0b9b953cfcb3d472a57c40303c316454f52e2cacb3114": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-fossil-strata/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "26a0c90f3b56713480e6d613a2e238f75649ffa7badee78aac15a6d51f42124a": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-fossil-strata/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ec76e79f32e54112ee5fbd5021233ae621793fef23beccaee9736291de6d6d69": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-eastern-plain/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "631985aae10ab6ec52e9c52ff1586b4b8ebbc609828c9da6d8cf02e5f73591b3": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-eastern-plain/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "73412fcb5a8e6c2733f9d28e685c4df60d3983b88a103d18a315732e2d0b1147": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-eastern-plain/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1aedac1048bfa4b34be1bf42a3b2dc6dcc58d5ddf646d85c5c4cbc19cf7f2270": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-eastern-shoji-door/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9a64acd3c8eb0053efdd3868203db33574c1723664542ced6b2b88263330d026": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-eastern-shoji-door/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5026049f39dcc3ca0b93809e1f75223924515336e2ad98785b582b5b0f9b26ac": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-eastern-shoji-door/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "54a739837d50cd61273950d548e468d10f74c966712b0a7d38363cf7acc98fa7": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-eastern-shoji-door/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "87ae83323d9fa54d877c740248d4aa44ebf8e342c8a951a4c2ac5a6eb8bd953f": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-eastern-shoji-door/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "73cb1399e87ad10581dbd36a5aa057a3cfa19464c968f33e344faae1aefcae78": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-eastern-shoji-door/t_1_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c39ffd0d7dc92ff970d4b1cab30c8b4abdec2c3bd988f29f9c395c0545858c4e": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-eastern-tokonoma/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "863ded5310c67de442ec9168427c585215753656e0a47f7d81d58fab8589c0ea": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-eastern-tokonoma/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "267e100e6085fa87f05b40d7a3326daf19fcbef745c7b6840c15b46c41458c75": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-eastern-tokonoma/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "60ce2d4aea0c5bd41abb176955d9a2ae909e366d74c7cd43f2a01121fce0641b": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-eastern-tokonoma/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5b02c5de30c1d9ed8ee4eda56c574aa6b06f486b22debe5ab7c8606c287de598": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-eastern-tokonoma/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2cdd5cbe676e3a8a6d633d17dba0bed10a02583bed1dc7c42abb73b0e5e32380": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-eastern-tokonoma/t_1_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2849bb1edc0efa0555d3c66d44e20dd05adac8897340464c88dbda492c334450": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-desert-plain/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "10676545b892e6f07f14434c584dda10bd737e0eb6459f00852f678135927d1c": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-desert-plain/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a58c9dd2f26498720e1c95c713cf61125a34d6e6dca8b2b8df370bc5e0057101": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-desert-plain/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "98ecb51dde57d37c2e10d3a6f2097f8317b12fcb9b3b08dbcf6975e411414a51": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-desert-horseshoe-door/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6334988b55b83ec2550fcb3b8e497702bb5ae6afec416bcba7cb132cb53102ff": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-desert-horseshoe-door/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "da6a4f2b88eb37e31db5e8194979370911d56d26c2138a5e2db3626317c8122d": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-desert-horseshoe-door/t_2_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b7e1a11fd346e7d692d270897dae5862ea80baac64a43cf884f363b5a23db33f": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-desert-horseshoe-door/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "008b0a0b79710aeb0d044e0dbca38ae6688d70ff9ed637d5424dc2da5df28a09": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-desert-horseshoe-door/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1e83689cfb75e86fe01e2999dbc2da396c755fb6f99c477a8bf26cb184c7d41b": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-desert-horseshoe-door/t_2_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "90026722209efc83c2908e2d0622bde06744062012e6bdc577e83ca9fa39bf8b": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-desert-horseshoe-door/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "78c4822e3647942d5d5de17bb5aadf74f868a0b56dcc5b04ceeb0e863111eff9": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-desert-horseshoe-door/t_1_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a2db9b3d3acdc2a92a6962e14f093c49215b71e9c5ce7e0eaad46547dcd4e822": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-desert-horseshoe-door/t_2_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a463142801ba1fcc0015967ff5eb563390a016d0b68744847b2a719d7db67f6f": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-desert-lattice-win/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1b0991592fed7426e876f17df591ca3bfd4296117dbacd364703b75196bed561": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-desert-lattice-win/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e8c780420c40e96d66e3b2c5db9ffcbdff3ae1e7603b00a510013399f81d0f2b": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-desert-lattice-win/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "de8a1eaa8bbe78d6c3ca07e71886e695abc1b9db10c93f32d89777334e2a78fc": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-desert-lattice-win/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e7b97b76c95cff96e57e934295825ee842bf581c72d91e003419fc6b40ae9b3f": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-desert-lattice-win/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c54ee5bef74db6f6e804f2adc3e562ed9fd8223a5b2d383224939c91a68c1393": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-desert-lattice-win/t_1_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "fd384bf736fe0989d79d424cf1aa379f0e8458cb74bb32e7cdc81889c8504bde": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-modern-plain/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "52e791722e76e85f908d000b1cfafad5416c64eb06d3e9d970a167fffc37fa74": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-modern-plain/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "717a2395d4abc6c09ef2fa8aa0e70646b5eaa638547653edf30102fec325d38f": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-modern-glass-door/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e9d352a19c5a381ab57c28b2ab7800dba17942c9ea5474e51c1e44624b065070": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-modern-glass-door/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9aa0bf4c6708bd0146904b7d310378e8e6666411cf959cd9de765c23288e4d51": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-modern-glass-door/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "41cfb4e0ac1d29f6fb5c9e8b4e343f8389228d33dd658490a36a40d6ae06d4c6": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-modern-glass-door/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a715579bc21a0b470dd3a72d706844c9a86cc69d686f7c6938dab2617c4738f9": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-modern-glass-door/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4625bd87c7dcb58f4ef82a828a2a752a716df8e0c3475bca30fcfbeb56476969": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-modern-glass-door/t_1_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "66a5642154aad8cb4a3199a3960518aa5a332312c3c5644b3392e181ea78df1f": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cyber-plain/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d698369ea5d679302beb0fe850d82fb6ad18171531892fe9a9ace258c753d551": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cyber-plain/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d1b61de669e26856852eef4bdab94a28a38bb6166c4e5a94c3111a8a2062892f": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cyber-plain/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7850dd0f30677b40fd1812ea09e0bfc1e9451a5552e5547c1350e5f8e75ad5a9": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cyber-holo-display/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6001a8a6144c97939a6b6bb0ccbbf7093c7c5e6e53ec479b1d9cefde08822f58": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cyber-holo-display/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "9889a4633a1319eaa9b0bbb1879398605aeaa7fbf7585e126a08c66dea0c2a25": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cyber-holo-display/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a48e438ad7a63520b1ed6397fcb60fa1ba661d93e6216eaf35a372418c55fb56": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cyber-holo-display/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4afeb6891b50e3c5e5b6e4a28dd00b46fa2188d800ff13da6ffc59ead774f7dd": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cyber-holo-display/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4bcc74d3e2d12b9d5e1dfa939ad79ea0dee6ff94d57b4779e708f9dcb4f680b0": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cyber-holo-display/t_1_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c3a490faf1b48ef74da943bfb316d8fc23017fa7139b128a3e745f8f48ba1ac2": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-sf-blast-door/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6bba1942ac50b960c1ea72fdec15e9afbd8458afd90b891ca22ac1debd1f995e": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-sf-blast-door/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c5da88cdd9c24c9b707d0371ba2c4aa9cf9141df991285965346eb1e61f6c771": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-sf-blast-door/t_2_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "05304d02db7be11dee86d51c5c24103971cd455a8345a8d3c6ba9bc34a5f75e2": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-sf-blast-door/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1b8cdccd7ff58330b4d477673bd3d71066e012bae9159b282ab2d4d720eb485b": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-sf-blast-door/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7ebc0edb8f6a8ee9c9c10be96de5c5ca95f998610394ff0b847b0629dbdbc685": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-sf-blast-door/t_2_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3099e9876b5588806f15fdd6760652416823d40e8f3f088f33c7af789e6357b7": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-sf-blast-door/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a511822afc8a75c1e680a1b8b713d423e055c047e852ee09f10425e1a0e36694": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-sf-blast-door/t_1_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c1c7d19e4bf4aac0854f1eed7d11c20c3ce073ac67fb06fee9b2f64aec501d1b": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-sf-blast-door/t_2_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "721b60c01f6042f32e1969320c14508a52fd279b38c0049659f6a17e22c03908": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-sf-viewport/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "92ee88b37807b33d8c8d9e8c5913dd52f86a1e72be64d46e84db9f9eea55fd64": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-sf-viewport/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5e6f419810edf4ff34f8abc119395e7557c6135b5b2bceb0895643989f523245": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-sf-viewport/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b92e20d559c995600ce0cc82ac6682aecf8d4bd30512fbf4fbed58c0ad1572a0": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-sf-viewport/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8782a96bd92e6d0f64603990003731ab960500da171376e17d49da816638e816": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-sf-viewport/t_0_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b96ccb617095a799bdcd942797a56ff595f4385692a2b21b4b71fc8abdd6a6ec": {
+      "path": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-sf-viewport/t_1_2.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
     }
   },
-  "updatedAt": "2026-12-16"
+  "updatedAt": "2026-12-16T17:53:39Z"
 }

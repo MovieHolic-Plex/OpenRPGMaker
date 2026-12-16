@@ -30,6 +30,7 @@ import {
   WORLD_PORTAL_SETS,
   WORLD_ROAD_AUTOTILES,
   WORLD_TRACK_AUTOTILES,
+  WORLD_WALL_BAY_SETS,
   WORLD_WATER_AUTOTILES,
   WORLD_WATERFALL_SETS,
   preferredWorldCliffFacadeKitId,
@@ -42,8 +43,10 @@ import {
   resolveWorldPortalSet,
   resolveWorldRoadAutotile,
   resolveWorldTrackAutotile,
+  resolveWorldWallBaySet,
   resolveWorldWaterAutotile,
   resolveWorldWaterfallSet,
+  wallBaysForWall,
 } from "../src/project/worldTerrainPacks";
 
 const TILESETS: Record<ExpandedTerrainWorldSlug, TilesetDef> = {
@@ -335,5 +338,44 @@ describe("object-gen-v5 all-19-world + RPG 128-pack Astra v3 terrain expansion",
     }
     expect(resolveWorldPillarSet("대리석기둥")?.slug).toBe("pillar-palace-marble");
     expect(resolveWorldPillarSet("거대기둥")?.slug).toBe("pillar-grand-temple-2w");
+  });
+
+  it("bakes 38 modular H=3 drop-in wall feature bays across 6 themes with spacious 2x3 & 3x3 doors", () => {
+    expect(WORLD_WALL_BAY_SETS).toHaveLength(38);
+    for (const def of WORLD_WALL_BAY_SETS) {
+      const ts = TILESETS[def.world];
+      const groupsById = new Map((ts.tileGroups ?? []).map((g) => [g.id, g]));
+      const kitsById = new Map((ts.structureKits ?? []).map((k) => [k.id, k]));
+
+      const tg = groupsById.get(def.tileGroupId);
+      const kit = kitsById.get(def.bayKitId);
+      expect(tg, `${def.world}: missing ${def.tileGroupId}`).toBeDefined();
+      expect(tg!.tileIds).toHaveLength(def.width * 3);
+      expect(kit, `${def.world}: missing ${def.bayKitId}`).toBeDefined();
+      expect(kit!.width).toBe(def.width);
+      expect(kit!.height).toBe(3);
+
+      // Every door bay must be at least 2 tiles wide (spacious for 24x32 RPG characters)
+      if (def.bayKind === "door") {
+        expect(def.width).toBeGreaterThanOrEqual(2);
+      }
+      for (const row of kit!.rows) {
+        expect(row.tiles).toHaveLength(def.width);
+        for (const tid of row.tiles) {
+          expect(ts.passability[tid]).toEqual({ up: false, down: false, left: false, right: false });
+          expect(ts.priority[tid]).toBe("lower");
+        }
+      }
+    }
+
+    expect(wallBaysForWall("int-inn-timber-wall")).toHaveLength(6);
+    expect(wallBaysForWall("int-palace-marble-wall")).toHaveLength(4);
+    expect(wallBaysForWall("dungeon-stone-wall")).toHaveLength(6);
+    expect(wallBaysForWall("cave-limestone-wall")).toHaveLength(6);
+    expect(resolveWorldWallBaySet("왕궁대문")?.slug).toBe("bay-palace-grand-door");
+    expect(resolveWorldWallBaySet("여관문")?.width).toBe(2);
+    expect(resolveWorldWallBaySet("장지문")?.slug).toBe("bay-eastern-shoji-door");
+    expect(resolveWorldWallBaySet("방폭문")?.slug).toBe("bay-sf-blast-door");
+    expect(resolveWorldWallBaySet("동굴폭포")?.slug).toBe("bay-cave-waterfall-seep");
   });
 });
