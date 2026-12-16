@@ -416,9 +416,11 @@
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-text strong { font: 16px/22px var(--runtime-pixel-font); color: #283834; text-shadow: 1px 1px #dcdcc4; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-text small { font: 18px/20px var(--runtime-pixel-font); color: #586858; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-submenu-header { font-size: 18px; line-height: 20px; color: #384840; }
-/* Submenus use the whole bottom strip; list scroll keeps items/PP/targets reachable. */
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"]:has(.battle-submenu-header, .battle-target-menu) .battle-command-host { grid-column: 1 / -1; z-index: 12; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"]:has(.battle-submenu-header, .battle-target-menu) .battle-message-window { visibility: hidden; }
+/* Submenus use the whole bottom strip; list scroll keeps items/PP/targets reachable.
+   Only apply when NOT playing an attack sequence — otherwise .battle-submenu-header staying in DOM
+   during sequenceBusy hides .battle-message-window and leaks a blank move box (▶ + PP only). */
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"]:not([data-battle-sequence-busy="true"]):has(.battle-submenu-header, .battle-target-menu) .battle-command-host { grid-column: 1 / -1; z-index: 12; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"]:not([data-battle-sequence-busy="true"]):has(.battle-submenu-header, .battle-target-menu) .battle-message-window { visibility: hidden; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-panel .battle-command-menu:has(.battle-submenu-header) { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 16px; grid-auto-rows: 24px; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-submenu-header { grid-column: 1 / -1; min-height: 16px; height: 16px; line-height: 16px; padding: 0; margin: 0; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-command-panel .battle-command-menu:has(.battle-submenu-header) .battle-command { min-height: 24px; }
@@ -469,8 +471,8 @@
    두 문장이 네 줄 — 가운데 정렬로 창 위아래로 넘쳐 몬스터 위에 겹쳤고, 빈 오른쪽엔 「싸운다」 커서 ▶ 만 떠 있었다(2026-10-06 여정 캡처·기하 탐침).
    넘칠 때는 safe 정렬로 첫 줄이 창 위로 나가지 않는다. 명령 창은 visibility 가 아니라 opacity 로 숨긴다 — 커서 ::before 가
    visibility: visible 을 따로 걸어 숨긴 창 위로 ▶ 가 남았다. */
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-battle-sequence-busy="true"] .battle-message-window { grid-column: 1 / -1; align-content: safe center; }
-.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-battle-sequence-busy="true"]:not(:has(.battle-submenu-header, .battle-target-menu)) .battle-command-host { opacity: 0; pointer-events: none; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-battle-sequence-busy="true"] .battle-message-window { grid-column: 1 / -1; align-content: safe center; visibility: visible; }
+.battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"][data-battle-sequence-busy="true"] .battle-command-host { opacity: 0; pointer-events: none; }
 .battle-scene[data-battle-ui-style="pokemon"][data-monster-style="emerald"] .battle-result-panel {
   inset: auto 12px 12px;
   width: auto;
@@ -1269,4 +1271,9 @@
   font: 16px/20px var(--font-pixel-small);
   color: #384840;
   text-shadow: none;
+}
+/* 대사창이 열려 있을 때 좌상단 자동 지역명 표지판이 상단 대사창 글자를 가리지 않도록 숨긴다. */
+.play-viewport:has([data-testid="dialogue-box"]:not([hidden])) .oprn-auto-loc-banner {
+  opacity: 0;
+  pointer-events: none;
 }

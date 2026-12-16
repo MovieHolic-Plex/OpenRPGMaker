@@ -225,7 +225,9 @@ export function actorCommandDirectorState(
   const target = commandEntry && commandEntry.targetId !== commanded?.id
     ? [...after.enemies, ...after.actors, ...(after.departedEnemies ?? [])].find((battler) => battler.id === commandEntry.targetId) ?? commanded
     : commanded;
-  const impact = battlerHpDelta(target?.id, before, after);
+  // 아이템 사용에 타임라인 엔트리가 없으면(만피 회복약·건강한 대상 해독초 등) before→after HP 차분은
+  // 같은 턴에 이어진 적 반격의 피해다. 이를 아이템 피해로 읽으면 「상처약을 썼다! 토리프에게 7 피해!」가 된다.
+  const impact = command.kind === "item" && !commandEntry ? 0 : battlerHpDelta(target?.id, before, after);
   const result = commandEntry
     ? {
       userRecordId: commandEntry.userRecordId ?? actor?.recordId ?? "",
@@ -246,10 +248,17 @@ export function actorCommandDirectorState(
       : after.lastActionResult;
   // 회복 여부와 자원은 타임라인 엔트리가 들고 있다. 부호나 HP 차이로 다시 추론하면
   // 양수 회복량이 "피해" 로, MP 회복이 HP 회복으로 둔갑한다(실측: 마력약 +30 팝업에
-  // "주인공에게 30 피해!").
+  // "주인공에게 30 피해!"). 만피 회복약처럼 엔트리가 비어도 DB 의 회복 프로필로 회복 명령임을 유지한다.
+  const itemRecord = command.kind === "item"
+    ? store.getCurrent().database.items.find((entry) => entry.id === command.itemId)
+    : undefined;
+  const itemHealsHp = Boolean(itemRecord && ((itemRecord.hpRecovery?.flat ?? 0) > 0 || (itemRecord.hpRecovery?.percentMax ?? 0) > 0));
+  const itemHealsMp = Boolean(itemRecord && ((itemRecord.mpRecovery?.flat ?? 0) > 0 || (itemRecord.mpRecovery?.percentMax ?? 0) > 0));
   const effect = commandEntry
     ? { healing: commandEntry.kind === "healing" || (commandEntry.amount ?? 0) < 0, resource: commandEntry.resource ?? "hp" as const }
-    : undefined;
+    : itemHealsHp || itemHealsMp
+      ? { healing: true, resource: itemHealsHp ? "hp" as const : "mp" as const }
+      : undefined;
   const emeraldMove = emeraldNarrationActive() && (command.kind === "attack" || command.kind === "skill") && actor;
   const emeraldOutcome = emeraldMove
     ? emeraldOutcomeLine({
@@ -309,11 +318,14 @@ function impactLine(
     ? disambiguatedBattlerName(target, after.enemies.some((enemy) => enemy.id === target.id) ? after.enemies : after.actors)
     : "적";
   if (effect?.healing) {
-    const healed = rolled > 0 ? rolled : Math.abs(impact);
+    const healed = result && result.hit && result.targetId === target?.id
+      ? Math.max(0, result.amount)
+      : Math.max(0, -impact);
     if (healed > 0) {
       const amountText = effect.resource === "mp" ? `MP를 ${healed}` : `${healed}`;
       return `${withJosa(target?.name ?? "대상", "이(가)")} ${amountText} 회복했다!`;
     }
+    return "효과가 충분하지 않았다.";
   }
   if (effect?.resource === "mp" && !effect.healing && rolled > 0) return `${targetName}의 MP가 ${rolled} 감소했다!`;
   if (result && result.critical && rolled > 0) return withEffectiveness(`급소에 맞았다! ${targetName}에게 ${rolled} 피해!`, true, result.effectiveness);

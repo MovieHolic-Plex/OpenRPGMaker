@@ -355,13 +355,13 @@ const SILVANA_SKETCH: TownSketch = {
   rows: [
     "##############....######",
     "##############....######",
-    "##..f.........====....##",
-    "##..T.........====....##",
-    "##............====....##",
-    "##............====....##",
-    "##............====....##",
-    "##............====....##",
-    "##............====....##",
+    "##..f......=======....##",
+    "##..T......==.====....##",
+    "##.........==.====....##",
+    "##.........==.====....##",
+    "##.........==.====....##",
+    "##.........==.====....##",
+    "##.........==.====....##",
     "##...=============..S.##",
     ".....=============....##",
     ".....=============....##",
@@ -508,21 +508,28 @@ function trainerEvent(
   const restoreBgm: Command[] = map.bgm?.resourceId
     ? [{ kind: "playAudio", resourceId: map.bgm.resourceId, channel: "bgm", loop: true }]
     : [];
+  // 패배 시 눈앞 깜깜해짐 → 몬스터 센터 복귀(project.system.gameOver)를 타도록 기본 canLose=false.
+  // (제자리 부활하면 sightRange 트레이너 시야 안에서 0.1초 만에 무한 재전투 소프트락에 빠진다.)
+  const canLose = opts.canLose ?? Boolean(opts.loseBranch);
   const battle: Command = {
     kind: "battleProcessing",
     troopId,
     canEscape: false,
-    canLose: opts.canLose ?? true,
+    canLose,
     branchOnResult: true,
     victoryBranch: [setBattleBgm(), sw(winSwitch), ...victory, ...restoreBgm],
-    defeatBranch: opts.loseBranch
-      ? [...opts.loseBranch, ...restoreBgm]
-      : [
-          setBattleBgm(),
-          { kind: "recoverAll" },
-          text("동료들이 기운을 되찾았다. 정비한 뒤 다시 도전하자!"),
-          ...restoreBgm,
-        ],
+    ...(canLose
+      ? {
+          defeatBranch: opts.loseBranch
+            ? [...opts.loseBranch, ...restoreBgm]
+            : [
+                setBattleBgm(),
+                { kind: "recoverAll" },
+                text("동료들이 기운을 되찾았다. 정비한 뒤 다시 도전하자!"),
+                ...restoreBgm,
+              ],
+        }
+      : {}),
     escapeBranch: [setBattleBgm(), ...restoreBgm],
   };
   const engage: Command[] = [
@@ -930,8 +937,8 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "battle-scenery-sky-shrine",
   );
 
-  // ── 3개 생태계 야생 조우 테이블 + 조우율 ──────────────────────────────
-  route1.encounterRate = 95;
+  // ── 3개 생태계 야생 조우 테이블 + 조우율 (포켓몬 표준 템포: 풀숲 18 / 동굴 12) ──
+  route1.encounterRate = 18;
   route1.encounterTable = makeWildEncounterTable(project, "ah_r1", [
     { speciesId: "mx_species_gustchick", level: 4, weight: 28 },
     { speciesId: "mx_species_pipbug", level: 4, weight: 26 },
@@ -939,7 +946,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     { speciesId: "mx_species_zaptoe", level: 5, weight: 16 },
     { speciesId: "mx_species_gritnose", level: 5, weight: 10 },
   ], true, "battle-scenery-plains");
-  woods.encounterRate = 90;
+  woods.encounterRate = 18;
   woods.encounterTable = makeWildEncounterTable(project, "ah_wd", [
     { speciesId: "mx_species_wickworm", level: 7, weight: 28 },
     { speciesId: "mx_species_rootpig", level: 7, weight: 24 },
@@ -947,7 +954,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     { speciesId: "mx_species_gustchick", level: 8, weight: 16 },
     { speciesId: "mx_species_threadimp", level: 8, weight: 12 },
   ], true, "battle-scenery-forest");
-  seaCave.encounterRate = 45;
+  seaCave.encounterRate = 12;
   seaCave.encounterTable = makeWildEncounterTable(project, "ah_cv", [
     { speciesId: "mx_species_coralpin", level: 9, weight: 26 },
     { speciesId: "mx_species_miretail", level: 9, weight: 24 },
@@ -1391,7 +1398,8 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     silvanaDoors.sort((a, b) => Math.hypot(a.x - cx, a.y - cy) - Math.hypot(b.x - cx, b.y - cy))[0] ?? { x: cx, y: cy };
   const silCenterDoor = nearestDoor(5, 8);
   const silMartDoor = nearestDoor(5, 15);
-  const silGymDoor = nearestDoor(16, 7);
+  // gym_leaf(7×7) 는 (14,3) 배치이므로 실제 유리 출입문 타일(1421)은 (17,9)다.
+  const silGymDoor: Point = { x: 17, y: 9 };
   addDoor(silvana, "ev_sil_to_center", silCenterDoor, AH_MAP.silvanaCenter, { x: 7, y: 8 }, "up");
   addDoor(silvana, "ev_sil_to_mart", silMartDoor, AH_MAP.silvanaMart, { x: 6, y: 7 }, "up");
   addDoor(silvana, "ev_sil_to_gym", silGymDoor, AH_MAP.gym, { x: 8, y: 18 }, "up");
@@ -1542,11 +1550,12 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
       text("미래의 챔피언! 불꽃·비행 기술 잊지 마! 유림 관장님 에이스는 풀 타입 『실바리온』이야!", "체육관 아저씨"),
     ], { conditions: [cond(SW.gymGuideGift)], graphic: scarloxyChip("people18", 7, "right") }),
   ]);
-  addEvent(gym, "ev_gym_pedestal", "덩굴 스위치", { x: 8, y: 16 }, [
+  // 실제 새싹 스위치 타일(upper=1253)은 (8,17), 가시 덤불(upper=1251, marks.X)은 (12,6)에 있다.
+  addEvent(gym, "ev_gym_pedestal", "덩굴 스위치", { x: 8, y: 17 }, [
     simplePage("ped_pre", openVineGate, { conditions: [cond(SW.gymStage1, false)] }),
     simplePage("ped_post", [text("덩굴 문이 활짝 열려 있다.")], { conditions: [cond(SW.gymStage1)] }),
   ]);
-  addEvent(gym, "ev_gym_bramble", "가시 덤불", { x: 12, y: 7 }, [
+  addEvent(gym, "ev_gym_bramble", "가시 덤불", { x: 12, y: 6 }, [
     simplePage("bram_pre", openThornBramble, { conditions: [cond(SW.gymStage2, false)] }),
     simplePage("bram_post", [text("가시 덤불이 말끔히 치워졌다.")], { conditions: [cond(SW.gymStage2)], priority: "below" }),
   ]);
@@ -1605,7 +1614,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
         line: "관장 유림에게서 『리프 배지』를 받았다!",
       }),
       gain("mx_revive", 2),
-      text("이제 Lv30 몬스터도 말을 잘 들어!\n북동쪽 『파도 동굴』도 열렸을 거야.", "유림"),
+      text("이제 Lv50 몬스터도 말을 잘 들어!\n북동쪽 『파도 동굴』도 열렸을 거야.", "유림"),
       text("이클립스단 녀석들, 네 실력이면\n분명 코를 납작하게 해 줄 거야!", "유림"),
     ],
     "파도 동굴 지나면 바로 하늘곶 유적이야! 이클립스단 혼내 주고 꼭 다시 놀러 와!",
@@ -1615,19 +1624,38 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
   // ── 10) 파도 동굴 (ah_starsand_cave) ──────────────────────────────────
   addDoor(seaCave, "ev_cave_south", { x: 11, y: 17 }, AH_MAP.silvana, { x: 15, y: 1 }, "down");
   addDoor(seaCave, "ev_cave_north", { x: 10, y: 2 }, AH_MAP.shrine, { x: 7, y: 12 }, "up");
+  // 입구 1칸 통로(11,15..17)를 막아 영구 소프트락되지 않도록 넓은 동굴 바닥(13,13)에서 왼쪽을 보며 감시하고,
+  // 패배 후에는 스스로 동쪽으로 비켜서서 길을 열어 준다.
   trainerEvent(
     seaCave,
     "ev_cave_guard",
     "이클립스단 조무래기",
-    { x: 11, y: 13 },
-    "down",
-    castChip(5, "down"),
+    { x: 13, y: 13 },
+    "left",
+    castChip(5, "left"),
     SW.caveGuardWon,
     trCaveGuard,
     [text("거기 서라! 여기부터 하늘곶 유적은\n이클립스단 구역이다! 돌아가!", "조무래기 강혁")],
-    [gain("item_ether", 2), text("으악, 배지 하나 땄다고 이렇게 세?!\n단장님, 저 먼저 퇴근하겠습니다…!", "조무래기 강혁")],
+    [
+      gain("item_ether", 2),
+      text("으악, 배지 하나 땄다고 이렇게 세?!\n단장님, 저 먼저 퇴근하겠습니다…!", "조무래기 강혁"),
+      {
+        kind: "moveEvent",
+        eventId: "ev_cave_guard",
+        route: {
+          moves: [
+            { kind: "move", dir: "right" },
+            { kind: "move", dir: "right" },
+            { kind: "turn", dir: "left" },
+          ],
+          repeat: false,
+          wait: true,
+          skippable: true,
+        },
+      },
+    ],
     "위쪽 사다리 올라가면 바로 단장님이 계셔… 나한테 화풀이하지 마!",
-    { sightRange: 3, bgm: AUDIO.trainerBattle },
+    { sightRange: 2, bgm: AUDIO.trainerBattle },
   );
   treasureEvent(seaCave, "ev_cave_chest", { x: 16, y: 4 }, SW.caveChest, [["item_hi_potion", 2], ["mx_revive", 1]], "동굴 구석에서 좋은상처약 2개와 기력의조각 1개를 찾았다!");
 
@@ -1755,7 +1783,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     ],
     obedienceLevelCaps: {
       enabled: true,
-      caps: [{ badges: 0, maxLevel: 15 }, { badges: 1, maxLevel: 30 }],
+      caps: [{ badges: 0, maxLevel: 30 }, { badges: 1, maxLevel: 50 }],
     },
   };
 
