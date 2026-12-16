@@ -2,7 +2,7 @@
  * 대표 데모 #3 『D-7: 축제의 밤에 고백할게!』 (`festival-heart`).
  *
  * 삭제된 구 `first-love` 데모를 대체하는 신규 플래그십 현대 청춘 연애 시뮬레이션 RPG.
- *  - 해상도 480×270 (16:9), cameraZoom 2, `cinematic-bust-veil`, 자연스럽고 재치 있는 현대 한국어 대사
+ *  - 해상도 1280×720 (16:9 HD), cameraZoom 3 (26.7×15타일 시야), `cinematic-bust-veil`, 자연스럽고 재치 있는 현대 한국어 대사
  *  - 신규 제작 35종 도트 에셋(주연 5인 걷기 칩 + 5표정 64×64 흉상 + 5종 320×180 CG)
  *  - 현행 정식 번들 2종(`modern_campus` 4맵 + `modern_city` 4맵 = 8맵)
  *  - 7일(D-7 → D-DAY) × 하루 3슬롯 루프 + `timeSystem` + `socialLoop` + `npcSchedule`
@@ -404,10 +404,11 @@ function configureSystemAndTitle(project: Project): void {
   project.meta.author = "OPRN Studio";
   project.meta.oprnVnExtras = romanceVnExtras();
 
-  project.system.playResolution = { width: 480, height: 270 };
-  project.system.cameraZoom = 2;
+  project.system.playResolution = { width: 1280, height: 720 };
+  project.system.cameraZoom = 3;
   project.system.playSurfaceScale = "adaptive";
   project.system.dialogueStyle = "cinematic-bust-veil";
+  project.system.portraitStyle = "smooth";
   project.system.dialogueKeepActorsVisible = true;
   project.system.autoLocationBanner = true;
   project.system.giftSystem = true;

@@ -61,8 +61,8 @@ export const EMERALD_CROWN_STYLE_LOCK: FlagshipStyleLock = {
 export const FESTIVAL_HEART_STYLE_LOCK: FlagshipStyleLock = {
   demoId: "festival-heart",
   presetId: "story-cutscene",
-  resolution: { width: 480, height: 270 },
-  cameraZoom: 2,
+  resolution: { width: 1280, height: 720 },
+  cameraZoom: 3,
   dialogueStyle: "cinematic-bust-veil",
   allowedTilesetIds: [
     "modern_campus",
