@@ -1140,11 +1140,18 @@ jobs:
           Apple Silicon(M1 이후)은 `OPRN.Studio-mac-arm64.dmg`, Intel 맥은 `OPRN.Studio-mac-x64.dmg` 를 받아 앱을 응용 프로그램 폴더로 끌어 넣습니다.
           Apple 개발자 서명·공증이 없는 앱이라 처음 열면 «확인할 수 없음» 경고가 뜹니다. 경고를 닫고 **시스템 설정 > 개인정보 보호 및 보안** 아래쪽의 **그래도 열기**를 누르세요. macOS 15 부터는 우클릭 «열기»로 넘어갈 수 없습니다.
           EOF
-              gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$id" -F "body=@$mac_notes" > /dev/null
+              # 초안 릴리스를 tag_name 없이 PATCH 하면 GitHub 가 tag_name 을 untagged-<hex> 로 덮고
+              # 그대로 발행해 버린다(2026-12-16 v0.653.0 실측). 두 PATCH 모두 tag_name 을 명시한다.
+              gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$id" \
+                -f tag_name="$TAG" -F "body=@$mac_notes" > /dev/null
             fi
           fi
-          gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$id" \
-            -F draft=false -F make_latest="$latest_flag" > /dev/null
+          published_tag="$(gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$id" \
+            -f tag_name="$TAG" -F draft=false -F make_latest="$latest_flag" --jq '.tag_name')"
+          if [[ "$published_tag" != "$TAG" ]]; then
+            echo "::error::발행된 릴리스 tag_name 불일치: got=$published_tag expected=$TAG"
+            exit 1
+          fi
           echo "$TAG 발행 완료 (latest=$latest_flag, 가장 높은 태그=$highest)"
 
       # 다운로드가 실제로 되는지 마지막으로 확인한다 — 이 링크가 README 의 주소다.
