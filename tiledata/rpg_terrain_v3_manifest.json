@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 90,
+  "count": 128,
   "packs": [
     {
       "pillar": "P0-dungeon",
@@ -1511,6 +1511,695 @@
         "무림결투장"
       ],
       "prompt": "Luminous pale-jade & cream carved martial-arts arena stone tiles bordered with carved cloud stone trim; outer=mountain stone"
+    },
+    {
+      "pillar": "S1-int-walls",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "int-inn-timber-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-inn-timber-wall",
+      "name": "여관·민가 목조 반목벽",
+      "en": "Inn & Tavern Half-Timber Interior Wall",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "실내벽",
+        "여관벽",
+        "목조벽",
+        "반목벽",
+        "민가벽"
+      ],
+      "prompt": "Warm cozy medieval inn interior 3/4 wall: dark oak ceiling-cut rim, cream-plaster upper wall with vertical oak timber studs, warm wood wainscot dado & baseboard, plus matching wooden interior staircase"
+    },
+    {
+      "pillar": "S1-int-walls",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "int-manor-wallpaper-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-manor-wallpaper-wall",
+      "name": "귀족 저택 벽지·몰딩 벽",
+      "en": "Noble Manor Striped Wallpaper & Wainscot Wall",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "저택벽",
+        "귀족벽",
+        "벽지벽",
+        "웨인스코팅",
+        "실내벽"
+      ],
+      "prompt": "Refined noble manor interior 3/4 wall: mahogany ceiling trim rim, muted sage/burgundy damask vertical-stripe wallpaper upper half, carved walnut wainscot lower paneling, plus carpeted manor staircase"
+    },
+    {
+      "pillar": "S1-int-walls",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "int-palace-marble-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-palace-marble-wall",
+      "name": "왕궁 백대리석·금장 기둥 벽",
+      "en": "Royal Palace Ivory Marble & Gilded Pilaster Wall",
+      "palette": "harness/object-gen-v2/palettes/sky-island.json",
+      "passable": false,
+      "tags": [
+        "왕궁벽",
+        "궁전벽",
+        "대리석벽",
+        "신전내부벽",
+        "실내벽"
+      ],
+      "prompt": "Grand royal palace interior 3/4 wall: pale ivory marble top cornice rim, fluted marble pilasters with subtle gold-leaf trim molding and recessed alabaster panels, plus ceremonial marble interior stairs"
+    },
+    {
+      "pillar": "S1-int-walls",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "int-eastern-plaster-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-eastern-plaster-wall",
+      "name": "동양 회벽·목조 격자 벽",
+      "en": "Eastern Ryokan Plaster & Cedar Lattice Wall",
+      "palette": "harness/object-gen-v2/palettes/sengoku-edo.json",
+      "passable": false,
+      "tags": [
+        "동양실내벽",
+        "료칸벽",
+        "객잔벽",
+        "한옥내벽",
+        "회벽"
+      ],
+      "prompt": "Traditional Eastern inn & dojo interior 3/4 wall: dark cedar top beam rim, warm white lime-plaster panels framed by dark hinoki timber posts and subtle lattice transom, plus polished cedar staircase"
+    },
+    {
+      "pillar": "S1-int-walls",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "int-desert-adobe-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-desert-adobe-wall",
+      "name": "사막 궁전 아도비·아치 니치 벽",
+      "en": "Desert Palace Carved Adobe & Arch Niche Wall",
+      "palette": "harness/object-gen-v2/chipsets/desert_east/palette.json",
+      "passable": false,
+      "tags": [
+        "사막실내벽",
+        "아도비벽",
+        "사막궁전벽",
+        "오아시스내벽"
+      ],
+      "prompt": "Ornate desert palace interior 3/4 wall: warm ochre sandstone top cornice rim, sunlit plastered adobe wall with shallow pointed-arch alcoves and turquoise mosaic dado band, plus sandstone stairs"
+    },
+    {
+      "pillar": "S1-int-walls",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "int-modern-clinic-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-modern-clinic-wall",
+      "name": "현대 병원·학교 청결 타일 벽",
+      "en": "Modern Clean Clinic & School Interior Wall",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "병원벽",
+        "학교벽",
+        "교실벽",
+        "현대실내벽"
+      ],
+      "prompt": "Clean modern hospital & school interior 3/4 wall: slate-grey wall-cap rim, crisp off-white painted drywall upper half with soft mint/blue-grey hygienic wainscot rail & trim baseboard, plus modern tiled stairs"
+    },
+    {
+      "pillar": "S1-int-walls",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "int-modern-shop-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-modern-shop-wall",
+      "name": "현대 편의점·매장 인테리어 벽",
+      "en": "Modern Retail Shop & Cafe Interior Wall",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "편의점벽",
+        "상점벽",
+        "매장벽",
+        "카페벽",
+        "현대실내벽"
+      ],
+      "prompt": "Modern retail shop & cafe interior 3/4 wall: dark charcoal ceiling-cut rim, warm cream panel wall with horizontal accent stripe and brick/tile lower kickplate, plus clean modern shop stairs"
+    },
+    {
+      "pillar": "S1-int-walls",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "int-cyber-neon-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-cyber-neon-wall",
+      "name": "사이버 바·아케이드 네온 벽",
+      "en": "Cyberpunk Club Concrete & Neon Strip Wall",
+      "palette": "harness/object-gen-v2/chipsets/cyberpunk_city/palette.json",
+      "passable": false,
+      "tags": [
+        "사이버실내벽",
+        "클럽벽",
+        "네온벽",
+        "아케이드벽"
+      ],
+      "prompt": "Cyberpunk nightclub & arcade interior 3/4 wall: dark steel ceiling-cut rim, ribbed dark concrete wall panels with slim horizontal cyan/magenta neon accent light tube and riveted kickplate, plus metal grid stairs"
+    },
+    {
+      "pillar": "S1-int-walls",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "int-sf-corridor-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-sf-corridor-wall",
+      "name": "SF 함선 복도 패널 격벽",
+      "en": "Sci-Fi Starship Corridor Panel Bulkhead",
+      "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+      "passable": false,
+      "tags": [
+        "SF실내벽",
+        "함선벽",
+        "우주선복도벽",
+        "격벽"
+      ],
+      "prompt": "Sleek sci-fi starship corridor interior 3/4 wall: dark hull-frame top rim, brushed cool-steel beveled bulkhead plates with recessed cyan status-light strips and hazard kickplate, plus alloy corridor stairs"
+    },
+    {
+      "pillar": "S1-int-walls",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "int-gothic-wainscot-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-gothic-wainscot-wall",
+      "name": "고딕 저택 다크우드·자주 벽지 벽",
+      "en": "Gothic Manor Darkwood & Plum Damask Wall",
+      "palette": "harness/object-gen-v2/palettes/gothic-manor.json",
+      "passable": false,
+      "tags": [
+        "고딕실내벽",
+        "뱀파이어저택벽",
+        "다크우드벽",
+        "고딕벽"
+      ],
+      "prompt": "Atmospheric gothic manor interior 3/4 wall: deep slate-ebony cornice rim, moody plum/violet damask wallpaper upper half with carved dark-oak gothic arch wainscoting below, plus dark wood manor stairs"
+    },
+    {
+      "pillar": "S1-int-walls",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "int-cathedral-stone-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-cathedral-stone-wall",
+      "name": "성당 고딕 석조·아치 기둥 벽",
+      "en": "Cathedral Dressed Stone & Gothic Arch Wall",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "성당벽",
+        "교회벽",
+        "신전벽",
+        "석조실내벽"
+      ],
+      "prompt": "Grand medieval cathedral interior 3/4 wall: pale limestone cornice rim, finely dressed warm-grey ashlar stonework with pointed blind-arch bays and slender carved stone pilasters, plus dressed limestone stairs"
+    },
+    {
+      "pillar": "S1-int-walls",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "int-library-wood-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-library-wood-wall",
+      "name": "서재·길드 원목 몰딩 벽",
+      "en": "Library & Guild Hall Carved Wood Panel Wall",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "서재벽",
+        "길드벽",
+        "도서관벽",
+        "원목벽"
+      ],
+      "prompt": "Classic RPG guild hall & library interior 3/4 wall: deep walnut cornice rim, full-height coffered dark-oak wood paneling with brass sconce trim and warm ochre frieze band, plus polished oak guild stairs"
+    },
+    {
+      "pillar": "S1-int-fences",
+      "world": "atlas-biome-interior",
+      "category": "fence",
+      "slug": "int-prison-bars",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/fences/int-prison-bars",
+      "name": "감옥 철창 창살 격벽",
+      "en": "Dungeon Iron Prison Cell Bars",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "감옥철창",
+        "철창",
+        "창살",
+        "지하감옥난간"
+      ],
+      "prompt": "16-mask transparent 3/4 dungeon iron prison cell bars: heavy dark-iron vertical bars with top/bottom crossbars, stone corner posts at junctions, crisp transparent cutouts between bars"
+    },
+    {
+      "pillar": "S1-int-fences",
+      "world": "atlas-biome-interior",
+      "category": "fence",
+      "slug": "int-dungeon-chain",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/fences/int-dungeon-chain",
+      "name": "던전 석주·쇠사슬 난간",
+      "en": "Dungeon Stone Bollard & Iron Chain Railing",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "쇠사슬난간",
+        "던전난간",
+        "석주난간",
+        "절벽난간"
+      ],
+      "prompt": "16-mask transparent 3/4 dungeon safety railing: weathered carved stone bollards linked by sagging forged-iron chains along cardinal directions, ideal for chasm walkways and arenas"
+    },
+    {
+      "pillar": "S1-int-fences",
+      "world": "atlas-biome-interior",
+      "category": "fence",
+      "slug": "int-marble-balustrade",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/fences/int-marble-balustrade",
+      "name": "왕궁·신전 대리석 발코니 난간",
+      "en": "Palace & Temple Ivory Marble Balustrade",
+      "palette": "harness/object-gen-v2/palettes/sky-island.json",
+      "passable": false,
+      "tags": [
+        "대리석난간",
+        "발코니난간",
+        "왕궁난간",
+        "신전난간"
+      ],
+      "prompt": "16-mask transparent 3/4 royal palace indoor balustrade: sculpted ivory-white marble balusters, smooth top handrail with subtle gold accents, square pedestal posts at corners"
+    },
+    {
+      "pillar": "S1-int-fences",
+      "world": "atlas-biome-interior",
+      "category": "fence",
+      "slug": "int-laser-barrier",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/fences/int-laser-barrier",
+      "name": "SF·사이버 레이저 보안 방벽",
+      "en": "Sci-Fi & Cyber Laser Security Barrier",
+      "palette": "harness/object-gen-v2/chipsets/cyberpunk_city/palette.json",
+      "passable": false,
+      "tags": [
+        "레이저방벽",
+        "보안방벽",
+        "SF난간",
+        "사이버방벽"
+      ],
+      "prompt": "16-mask transparent 3/4 sci-fi laser security fence: compact metallic emitter pylons projecting crisp horizontal glowing cyan/magenta energy beams with dark-metal bases"
+    },
+    {
+      "pillar": "S1-int-fences",
+      "world": "atlas-biome-interior",
+      "category": "fence",
+      "slug": "int-tavern-counter",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/fences/int-tavern-counter",
+      "name": "선술집·상점 원목 카운터 파티션",
+      "en": "Tavern & Shop Polished Oak Counter Partition",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "카운터",
+        "상점카운터",
+        "선술집카운터",
+        "길드접수대"
+      ],
+      "prompt": "16-mask transparent 3/4 RPG shop & tavern counter: warm polished oak bar countertop on top, paneled dark wood front skirt below, seamless L/T/cross counter layouts"
+    },
+    {
+      "pillar": "S1-int-fences",
+      "world": "atlas-biome-interior",
+      "category": "fence",
+      "slug": "int-chapel-railing",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/fences/int-chapel-railing",
+      "name": "성당·저택 조각 원목 난간",
+      "en": "Chapel & Manor Carved Wood Railing",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "성당난간",
+        "나무난간",
+        "실내난간",
+        "저택난간"
+      ],
+      "prompt": "16-mask transparent 3/4 medieval chapel & manor interior wood balustrade: warm carved walnut spindles, smooth molded wooden handrail, sturdy finial corner posts"
+    },
+    {
+      "pillar": "S1-int-fences",
+      "world": "atlas-biome-interior",
+      "category": "fence",
+      "slug": "int-lab-glass-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/fences/int-lab-glass-wall",
+      "name": "현대·SF 연구소 강화유리 파티션",
+      "en": "Modern & Sci-Fi Lab Tempered Glass Partition",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "유리파티션",
+        "연구소유리",
+        "현대칸막이",
+        "사무실칸막이"
+      ],
+      "prompt": "16-mask transparent 3/4 modern office & laboratory partition: brushed steel base kickplate and slim aluminum posts holding light-cyan tinted glass panels with crisp diagonal reflection sheen"
+    },
+    {
+      "pillar": "S1-int-fences",
+      "world": "atlas-biome-interior",
+      "category": "fence",
+      "slug": "int-eastern-screen",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/fences/int-eastern-screen",
+      "name": "동양 창호지 격자·병풍 칸막이",
+      "en": "Eastern Shoji Lattice & Folding Screen Partition",
+      "palette": "harness/object-gen-v2/palettes/sengoku-edo.json",
+      "passable": false,
+      "tags": [
+        "창호지칸막이",
+        "병풍",
+        "동양칸막이",
+        "격자문"
+      ],
+      "prompt": "16-mask transparent 3/4 traditional Eastern interior partition: dark cedar wooden frame with fine lattice bars over warm ivory rice-paper shoji panels and lacquered lower kickboard"
+    },
+    {
+      "pillar": "S2-portals",
+      "world": "snow-north",
+      "category": "portal",
+      "slug": "portal-ice-cavern",
+      "dir": "tiledata/snow-north/terrain_packs_v3/portals/portal-ice-cavern",
+      "name": "빙하 얼음 동굴 입구 포털",
+      "en": "Glacial Ice Cavern Entrance Portal",
+      "palette": "harness/object-gen-v2/palettes/snow-north.json",
+      "passable": true,
+      "tags": [
+        "얼음동굴입구",
+        "빙하동굴",
+        "동굴입구",
+        "설원던전입구"
+      ],
+      "prompt": "3x2 (48x32) 3/4 glacial ice-cliff cave entrance: snow-draped faceted ice arch with hanging icicles framing a deep dark blue-indigo cavern tunnel opening at bottom-center"
+    },
+    {
+      "pillar": "S2-portals",
+      "world": "prehistoric",
+      "category": "portal",
+      "slug": "portal-volcano-cave",
+      "dir": "tiledata/prehistoric/terrain_packs_v3/portals/portal-volcano-cave",
+      "name": "화산 현무암 용암굴 입구 포털",
+      "en": "Volcanic Basalt Magma Cave Entrance Portal",
+      "palette": "harness/object-gen-v2/palettes/prehistoric.json",
+      "passable": true,
+      "tags": [
+        "화산동굴입구",
+        "용암굴입구",
+        "화산던전입구",
+        "동굴입구"
+      ],
+      "prompt": "3x2 (48x32) 3/4 volcanic basalt cave entrance: jagged dark obsidian rock arch with warm glowing ember cracks framing a deep scorched magma-cavern entrance at bottom-center"
+    },
+    {
+      "pillar": "S2-portals",
+      "world": "desert-east",
+      "category": "portal",
+      "slug": "portal-pyramid-tomb",
+      "dir": "tiledata/desert-east/terrain_packs_v3/portals/portal-pyramid-tomb",
+      "name": "사막 피라미드 석실 신전 입구",
+      "en": "Desert Pyramid Sandstone Tomb Entrance Portal",
+      "palette": "harness/object-gen-v2/chipsets/desert_east/palette.json",
+      "passable": true,
+      "tags": [
+        "피라미드입구",
+        "사막유적입구",
+        "신전입구",
+        "던전입구"
+      ],
+      "prompt": "3x2 (48x32) 3/4 ancient desert pyramid entrance: stepped golden sandstone temple pylon lintel with carved winged-sun motif and battered flanking pillars framing a dark stone tomb doorway"
+    },
+    {
+      "pillar": "S2-portals",
+      "world": "gothic-manor",
+      "category": "portal",
+      "slug": "portal-gothic-crypt",
+      "dir": "tiledata/gothic-manor/terrain_packs_v3/portals/portal-gothic-crypt",
+      "name": "고딕 지하묘지·납골당 입구",
+      "en": "Gothic Catacomb Crypt Entrance Portal",
+      "palette": "harness/object-gen-v2/palettes/gothic-manor.json",
+      "passable": true,
+      "tags": [
+        "지하묘지입구",
+        "납골당입구",
+        "카타콤입구",
+        "고딕던전입구"
+      ],
+      "prompt": "3x2 (48x32) 3/4 gothic crypt entrance: weathered dark-slate pointed stone arch with gothic finials, wrought-iron open gate leaves on sides, and shadowed stone stairs descending into the crypt"
+    },
+    {
+      "pillar": "S2-portals",
+      "world": "beodeul-city",
+      "category": "portal",
+      "slug": "portal-mine-shaft",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/portals/portal-mine-shaft",
+      "name": "목조 버팀목 광산 갱도 입구",
+      "en": "Timber-Braced Mine Shaft Entrance Portal",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "광산입구",
+        "갱도입구",
+        "폐광입구",
+        "동굴입구"
+      ],
+      "prompt": "3x2 (48x32) 3/4 hillside mine shaft portal: mossy cliff rock face reinforced with sturdy notched oak timber beams, hanging warm brass lantern on left post, and deep dark mine tunnel opening"
+    },
+    {
+      "pillar": "S2-portals",
+      "world": "beodeul-city",
+      "category": "portal",
+      "slug": "portal-sewer-sluice",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/portals/portal-sewer-sluice",
+      "name": "하수도 아치 철격자 수문 입구",
+      "en": "Mossy Stone Sewer Sluice Gate Portal",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "하수도입구",
+        "수문입구",
+        "배수구입구",
+        "지하수로입구"
+      ],
+      "prompt": "3x2 (48x32) 3/4 mossy stone embankment sewer portal: rounded mossy brick archway with raised iron portcullis teeth at top and damp shadowed drainage tunnel entrance at bottom-center"
+    },
+    {
+      "pillar": "S2-portals",
+      "world": "sf-station",
+      "category": "portal",
+      "slug": "portal-sf-airlock",
+      "dir": "tiledata/sf-station/terrain_packs_v3/portals/portal-sf-airlock",
+      "name": "SF 지하 벙커·격벽 에어락 입구",
+      "en": "Sci-Fi Reinforced Bunker Airlock Portal",
+      "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+      "passable": true,
+      "tags": [
+        "SF입구",
+        "에어락입구",
+        "벙커입구",
+        "연구소입구"
+      ],
+      "prompt": "3x2 (48x32) 3/4 sci-fi reinforced bunker airlock portal: chamfered titanium blast-door frame with amber/cyan status LEDs and open blast aperture leading into dark alloy interior"
+    },
+    {
+      "pillar": "S2-portals",
+      "world": "wizarding-world",
+      "category": "portal",
+      "slug": "portal-arcane-gate",
+      "dir": "tiledata/wizarding-world/terrain_packs_v3/portals/portal-arcane-gate",
+      "name": "고대 룬 석조 차원문 포털",
+      "en": "Ancient Runic Stone Arcane Gate Portal",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "차원문",
+        "룬포털",
+        "마법게이트",
+        "유적입구"
+      ],
+      "prompt": "3x2 (48x32) 3/4 ancient carved-stone arcane portal arch: mossy monolith pillars inscribed with glowing cyan-gold runes framing a swirling magical violet-blue threshold at bottom-center"
+    },
+    {
+      "pillar": "S2-roads",
+      "world": "beodeul-city",
+      "category": "road",
+      "slug": "road-country-dirt",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/roads/road-country-dirt",
+      "name": "시골 다져진 흙길",
+      "en": "Countryside Packed Dirt Road",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "흙길",
+        "시골길",
+        "마을길",
+        "비포장도로"
+      ],
+      "prompt": "Calm SNES JRPG packed warm-ochre country dirt road (47-blob) transitioning softly to grassy meadow border; gentle compacted earth grain, occasional tiny pebble, low contrast interior"
+    },
+    {
+      "pillar": "S2-roads",
+      "world": "beodeul-city",
+      "category": "road",
+      "slug": "road-gravel-lane",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/roads/road-gravel-lane",
+      "name": "마을 자갈·잔돌길",
+      "en": "Village Pebbled Gravel Lane",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "자갈길",
+        "잔돌길",
+        "마을도로",
+        "오솔길"
+      ],
+      "prompt": "Calm warm-grey speckled gravel road (47-blob) with softly tucked stone-dust edges bordering meadow grass; fine low-contrast river-pebble texture suitable for RPG villages and roads"
+    },
+    {
+      "pillar": "S2-roads",
+      "world": "beodeul-city",
+      "category": "road",
+      "slug": "road-royal-flagstone",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/roads/road-royal-flagstone",
+      "name": "왕도 밝은 대형 판석대로",
+      "en": "Royal Capital Pale Limestone Flagstone Avenue",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "왕도도로",
+        "판석대로",
+        "성도돌길",
+        "판석길"
+      ],
+      "prompt": "Grand royal capital dressed pale-limestone flagstone road (47-blob) with neat cut-stone curb borders bordering turf; calm sunlit warm-grey stone slabs with soft hairline mortar seams"
+    },
+    {
+      "pillar": "S2-roads",
+      "world": "beodeul-city",
+      "category": "road",
+      "slug": "road-cobble-plaza",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/roads/road-cobble-plaza",
+      "name": "중세 광장 둥근 조약돌 포장",
+      "en": "Medieval Town Rounded Cobblestone Paving",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "조약돌길",
+        "광장포장",
+        "중세도로",
+        "돌포장"
+      ],
+      "prompt": "Classic European medieval town cobblestone plaza paving (47-blob) with stone curb edges; gently varied warm-slate and buff rounded cobbles kept calm and readable under RPG sprites"
+    },
+    {
+      "pillar": "S2-roads",
+      "world": "beodeul-city",
+      "category": "road",
+      "slug": "road-forest-trail",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/roads/road-forest-trail",
+      "name": "숲속 낙엽·이끼 오솔길",
+      "en": "Woodland Leaf-Dappled Forest Trail",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "숲길",
+        "숲오솔길",
+        "산길",
+        "낙엽길"
+      ],
+      "prompt": "Shaded woodland loam footpath (47-blob) bordered by mossy forest grass; soft rich umber-brown trail with sparse tiny golden fallen leaves and gentle dappled shade"
+    },
+    {
+      "pillar": "S2-roads",
+      "world": "beodeul-city",
+      "category": "road",
+      "slug": "road-mossy-ruin-way",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/roads/road-mossy-ruin-way",
+      "name": "고대 이끼 낀 유적 석판길",
+      "en": "Overgrown Ancient Mossy Ruin Stoneway",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "유적길",
+        "이끼돌길",
+        "고대석판길",
+        "폐허도로"
+      ],
+      "prompt": "Weathered ancient temple flagstone causeway (47-blob) with mossy emerald tufts creeping into worn cracks and broken stone borders blending naturally into meadow turf"
+    },
+    {
+      "pillar": "S2-roads",
+      "world": "beodeul-city",
+      "category": "road",
+      "slug": "road-timber-boardwalk",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/roads/road-timber-boardwalk",
+      "name": "습지·항구 목조 판자 보드워크",
+      "en": "Wetland & Harbor Timber Plank Boardwalk",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "보드워크",
+        "목조길",
+        "부두데크",
+        "나무판자길"
+      ],
+      "prompt": "Elevated weathered oak plank boardwalk & harbor deck (47-blob) with nailed side stringer curbs over mossy ground; warm golden-brown timber boards with calm low-contrast grain"
+    },
+    {
+      "pillar": "S2-roads",
+      "world": "beodeul-city",
+      "category": "road",
+      "slug": "road-brick-promenade",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/roads/road-brick-promenade",
+      "name": "성하마을 붉은 벽돌 산책로",
+      "en": "Castle-Town Terracotta Brick Promenade",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "벽돌길",
+        "산책로",
+        "적벽돌도로",
+        "광장벽돌"
+      ],
+      "prompt": "Warm castle-town herringbone terracotta brick walkway (47-blob) framed by pale limestone curbs bordering grass; soft sun-faded clay brick tones with calm mortar lines"
+    },
+    {
+      "pillar": "S2-roads",
+      "world": "beodeul-city",
+      "category": "road",
+      "slug": "road-mountain-slate",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/roads/road-mountain-slate",
+      "name": "산악 협곡 점판암 돌길",
+      "en": "Highland Mountain Slate Stone Path",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "산악길",
+        "점판암길",
+        "협곡도로",
+        "바위길"
+      ],
+      "prompt": "Cool blue-grey mountain slate stone-paved pass road (47-blob) with rough dry-stone curb edge bordering highland turf; flat layered slate flagstones kept calm for sprites"
+    },
+    {
+      "pillar": "S2-roads",
+      "world": "atlas-biome-interior",
+      "category": "road",
+      "slug": "road-royal-red-walk",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/roads/road-royal-red-walk",
+      "name": "왕궁·성당 레드카펫 보행로",
+      "en": "Royal Throne-Room Red Carpet Runner",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "레드카펫",
+        "왕궁카펫길",
+        "성당카펫",
+        "양탄자길"
+      ],
+      "prompt": "Ornate crimson-red velvet carpet runner road (47-blob) with woven gold-brocade border trim lying over pale ivory marble floor outer border; regal calm woven interior"
     }
   ]
 }

@@ -65,9 +65,9 @@ const TILESETS: Record<ExpandedTerrainWorldSlug, TilesetDef> = {
   "modern-campus": modernCampusTileset as unknown as TilesetDef,
 };
 
-describe("object-gen-v5 all-19-world + RPG 90-pack Astra v3 terrain expansion", () => {
-  it("bakes all 34 non-repeating 48x32 3-variant cliff/dungeon-wall sets across 19 worlds with 5x2 wide facade & walkable stairs", () => {
-    expect(WORLD_CLIFF_SETS).toHaveLength(26 + 8);
+describe("object-gen-v5 all-19-world + RPG 128-pack Astra v3 terrain expansion", () => {
+  it("bakes all 46 non-repeating 48x32 3-variant cliff/dungeon/interior-wall sets across 19 worlds with 5x2 wide facade & walkable stairs", () => {
+    expect(WORLD_CLIFF_SETS).toHaveLength(26 + 20);
     for (const def of WORLD_CLIFF_SETS) {
       const ts = TILESETS[def.world];
       const surface = tilesetSurface(ts);
@@ -116,8 +116,8 @@ describe("object-gen-v5 all-19-world + RPG 90-pack Astra v3 terrain expansion", 
     }
   });
 
-  it("bakes all 21 4-way 16-mask upper-layer fences across 18 worlds", () => {
-    expect(WORLD_FENCE_AUTOTILES).toHaveLength(21);
+  it("bakes all 29 4-way 16-mask upper-layer fences & interior partitions across 19 worlds", () => {
+    expect(WORLD_FENCE_AUTOTILES).toHaveLength(21 + 8);
     for (const def of WORLD_FENCE_AUTOTILES) {
       const ts = TILESETS[def.world];
       const autotilesById = new Map((ts.autotileGroups ?? []).map((g) => [g.id, g]));
@@ -138,9 +138,9 @@ describe("object-gen-v5 all-19-world + RPG 90-pack Astra v3 terrain expansion", 
     }
   });
 
-  it("bakes all 111 8-way 47-blob water/chasm/forest/road/biome/interior/gimmick/boss autotiles with 4x4 interior variants", () => {
+  it("bakes all 121 8-way 47-blob water/chasm/forest/road/biome/interior/gimmick/boss autotiles with 4x4 interior variants", () => {
     expect(WORLD_WATER_AUTOTILES).toHaveLength(17 + 14);
-    expect(WORLD_ROAD_AUTOTILES).toHaveLength(17);
+    expect(WORLD_ROAD_AUTOTILES).toHaveLength(17 + 10);
     expect(WORLD_BIOME_AUTOTILES).toHaveLength(17 + 46);
     for (const def of [...WORLD_WATER_AUTOTILES, ...WORLD_ROAD_AUTOTILES, ...WORLD_BIOME_AUTOTILES]) {
       const ts = TILESETS[def.world];
@@ -238,7 +238,7 @@ describe("object-gen-v5 all-19-world + RPG 90-pack Astra v3 terrain expansion", 
     }
   });
 
-  it("bakes all 5 walkable 16-mask tracks, 4 3x3 waterfalls, and 1 3x2 cliff cave portal", () => {
+  it("bakes all 5 walkable 16-mask tracks, 4 3x3 waterfalls, and 9 3x2 cliff/dungeon entrance portals", () => {
     expect(WORLD_TRACK_AUTOTILES).toHaveLength(5);
     for (const def of WORLD_TRACK_AUTOTILES) {
       const ts = TILESETS[def.world];
@@ -263,7 +263,7 @@ describe("object-gen-v5 all-19-world + RPG 90-pack Astra v3 terrain expansion", 
       expect(kitsById.get(def.midStripKitId)?.height).toBe(1);
     }
 
-    expect(WORLD_PORTAL_SETS).toHaveLength(1);
+    expect(WORLD_PORTAL_SETS).toHaveLength(9);
     for (const def of WORLD_PORTAL_SETS) {
       const ts = TILESETS[def.world];
       const kit = (ts.structureKits ?? []).find((k) => k.id === def.portalKitId);
@@ -277,6 +277,15 @@ describe("object-gen-v5 all-19-world + RPG 90-pack Astra v3 terrain expansion", 
     expect(resolveWorldTrackAutotile("광차레일")?.slug).toBe("track-minecart-rail");
     expect(resolveWorldWaterfallSet("계곡폭포")?.slug).toBe("waterfall-clear-valley");
     expect(resolveWorldPortalSet("동굴입구")?.slug).toBe("cliff-cave-portals");
+    expect(resolveWorldPortalSet("얼음동굴입구")?.slug).toBe("portal-ice-cavern");
+    expect(resolveWorldPortalSet("피라미드입구")?.slug).toBe("portal-pyramid-tomb");
+    expect(resolveWorldPortalSet("차원문")?.slug).toBe("portal-arcane-gate");
+    expect(resolveWorldCliffSet("여관벽")?.slug).toBe("int-inn-timber-wall");
+    expect(resolveWorldCliffSet("왕궁벽")?.slug).toBe("int-palace-marble-wall");
+    expect(resolveWorldFenceAutotile("감옥철창")?.slug).toBe("int-prison-bars");
+    expect(resolveWorldFenceAutotile("선술집카운터")?.slug).toBe("int-tavern-counter");
+    expect(resolveWorldRoadAutotile("판석대로")?.slug).toBe("road-royal-flagstone");
+    expect(resolveWorldRoadAutotile("레드카펫")?.slug).toBe("road-royal-red-walk");
     expect(resolveWorldWaterAutotile("활엽수림")?.slug).toBe("forest-oak-thicket");
     expect(resolveWorldWaterAutotile("심연구멍")?.slug).toBe("dungeon-abyss-chasm");
     expect(resolveWorldBiomeAutotile("다다미")?.slug).toBe("int-tatami-mat");

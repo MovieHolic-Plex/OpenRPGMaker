@@ -314,6 +314,7 @@ export const WORLD_FENCE_AUTOTILES: readonly WorldFenceAutotileDef[] = [
   fenceDef("occult-zombie", "oz", "rusted-corrugated-wall", "녹슨 함석판 골목 가림막", "Rusted Corrugated-Tin Alley Fence", ["rusted-corrugated-wall", "함석담장", "녹슨가림막", "폐골목펜스"]),
   fenceDef("hunter-gate", "hg", "mana-pylon-barrier", "마석 파일런 결계 울타리", "Mana Pylon Arcane Barrier Fence", ["mana-pylon-barrier", "결계울타리", "마석파일런", "게이트방벽"]),
   fenceDef("modern-campus", "mcmp", "campus-hedge-rail", "캠퍼스 화단 관목·철제 난간", "Campus Trimmed Hedge & Iron Railing", ["campus-hedge-rail", "캠퍼스난간", "학교울타리", "교정울타리"]),
+  ...rpgTerrainCatalog.fences.map((f) => fenceDef(f.world as ExpandedTerrainWorldSlug, f.pfx, f.slug, f.ko, f.en, f.aliases)),
 ];
 
 export const WORLD_WATER_AUTOTILES: readonly WorldWaterAutotileDef[] = [
@@ -355,6 +356,7 @@ export const WORLD_ROAD_AUTOTILES: readonly WorldRoadAutotileDef[] = [
   roadDef("occult-zombie", "oz", "damp-alley-asphalt", "습기 찬 밤골목 아스팔트", "Damp Night-Alley Asphalt Road", ["damp-alley-asphalt", "밤골목도로", "젖은아스팔트", "폐골목길"]),
   roadDef("hunter-gate", "hg", "obsidian-rune-path", "흑요석 룬 던전 통로", "Obsidian Rune-Inlaid Dungeon Path", ["obsidian-rune-path", "룬통로", "흑요석도로", "던전길"]),
   roadDef("modern-campus", "mcmp", "campus-brick-walk", "대학 교정 적벽돌 보도블록", "University Campus Red-Brick Walkway", ["campus-brick-walk", "교정보도블록", "캠퍼스산책로", "적벽돌길"]),
+  ...rpgTerrainCatalog.roads.map((r) => roadDef(r.world as ExpandedTerrainWorldSlug, r.pfx, r.slug, r.ko, r.en, r.aliases)),
 ];
 
 export const WORLD_BIOME_AUTOTILES: readonly WorldBiomeAutotileDef[] = [

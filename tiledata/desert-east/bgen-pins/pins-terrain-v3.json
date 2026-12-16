@@ -279,7 +279,13 @@
     "de:at-biome:wild-desert-scrub:v:2": 7170,
     "de:at-biome:wild-desert-scrub:v:3": 7171,
     "de:at-biome:wild-desert-scrub:v:4": 7172,
-    "de:at-biome:wild-desert-scrub:outer": 7173
+    "de:at-biome:wild-desert-scrub:outer": 7173,
+    "de:portal:portal-pyramid-tomb:t_0_0": 7174,
+    "de:portal:portal-pyramid-tomb:t_1_0": 7175,
+    "de:portal:portal-pyramid-tomb:t_2_0": 7176,
+    "de:portal:portal-pyramid-tomb:t_0_1": 7177,
+    "de:portal:portal-pyramid-tomb:t_1_1": 7178,
+    "de:portal:portal-pyramid-tomb:t_2_1": 7179
   },
   "baseCount": 6896
 }
