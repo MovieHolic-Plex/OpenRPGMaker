@@ -39,6 +39,12 @@ MINT_TO_EMERALD: dict[tuple[int, int, int], tuple[int, int, int]] = {
     (198, 236, 218): (188, 236, 138),
     (79, 180, 137): (84, 162, 74),
     (46, 138, 94): (50, 118, 56),
+    # Shadow-strip variants under gym planter walls (gy_fl_turf_s / e / se)
+    (102, 169, 136): (100, 168, 82),
+    (139, 184, 162): (130, 188, 98),
+    (66, 151, 115): (70, 136, 62),
+    (85, 141, 114): (82, 140, 66),
+    (116, 154, 136): (108, 156, 80),
 }
 
 # Vivid gba-pokemon calm water & sunny golden-ochre cliff ramps
