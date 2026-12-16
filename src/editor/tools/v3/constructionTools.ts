@@ -771,14 +771,15 @@ function directExpandedTerrainGroup(
       || (def.aliases ?? []).some((a) => a.toLowerCase() === rawLower || a.toLowerCase().replace(/[\s_]+/g, "-") === norm)
     );
   };
-  // Pass 1: exact normalized match across all eligible kinds (prevents e.g. "오아시스 모자이크 안뜰" matching "오아시스" water)
+  const presentGroupIds = new Set(groups.map((g) => g.id));
+  // Pass 1: exact normalized match across all eligible kinds (scoped to active tileset groups!)
   let firstFuzzy: TileGroupMetadata | undefined;
   const candidatesFor = (kind: "road" | "water" | "biome" | "fence" | "track") => {
-    if (kind === "road") return [resolveModernRoadCondition(material), resolveWorldRoadAutotile(material)];
-    if (kind === "water") return [resolveWorldWaterAutotile(material), resolveModernWaterAutotile(material)];
-    if (kind === "biome") return [resolveWorldBiomeAutotile(material), resolveModernBiomeAutotile(material)];
-    if (kind === "fence") return [resolveWorldFenceAutotile(material), resolveModernFenceAutotile(material)];
-    return [resolveWorldTrackAutotile(material), resolveModernTrackAutotile(material)];
+    if (kind === "road") return [resolveModernRoadCondition(material), resolveWorldRoadAutotile(material, undefined, presentGroupIds)];
+    if (kind === "water") return [resolveWorldWaterAutotile(material, undefined, presentGroupIds), resolveModernWaterAutotile(material)];
+    if (kind === "biome") return [resolveWorldBiomeAutotile(material, undefined, presentGroupIds), resolveModernBiomeAutotile(material)];
+    if (kind === "fence") return [resolveWorldFenceAutotile(material, undefined, presentGroupIds), resolveModernFenceAutotile(material)];
+    return [resolveWorldTrackAutotile(material, undefined, presentGroupIds), resolveModernTrackAutotile(material)];
   };
   for (const kind of kinds) {
     for (const def of candidatesFor(kind)) {

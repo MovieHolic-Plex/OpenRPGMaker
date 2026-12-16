@@ -1359,6 +1359,7 @@ def _merge_rpg_manifest_specs() -> None:
         "portal": "portals",
         "pillar": "pillars",
         "wall_bay": "wallBays",
+        "wall_overlay": "wallOverlays",
     }
     for item in mdata.get("packs") or []:
         w = item["world"]
@@ -1389,6 +1390,10 @@ def _merge_rpg_manifest_specs() -> None:
             entry["parentWall"] = str(item["parentWall"])
         if item.get("bayKind"):
             entry["bayKind"] = str(item["bayKind"])
+        if item.get("overlayKind"):
+            entry["overlayKind"] = str(item["overlayKind"])
+        if item.get("climbable"):
+            entry["climbable"] = True
         if item.get("extensibleHeight"):
             entry["extensibleHeight"] = True
         lst.append(entry)
@@ -1622,6 +1627,30 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
                 imgs[f"{pname}.png"] = im
         wall_bay_loaded[spec["slug"]] = imgs
 
+    wall_overlay_loaded: dict[str, dict[str, Image.Image]] = {}
+    for spec in cfg.get("wallOverlays", []):
+        rdir = REPO_ROOT / spec["dir"]
+        allowed_pal = _spec_pal_set(spec)
+        ow = int(spec.get("width", 1))
+        oh = int(spec.get("height", 2))
+        imgs = {}
+        for r in range(oh):
+            for c in range(ow):
+                pname = f"t_{c}_{r}"
+                p = rdir / f"{pname}.png"
+                if not p.is_file():
+                    errors.append(f"Missing {p}")
+                    continue
+                im = Image.open(p).convert("RGBA")
+                if im.size != (T, T):
+                    errors.append(f"{p}: expected 16x16, got {im.size}")
+                    continue
+                res = verify_sprite(p, allowed_pal, forbid_pure_black=True)
+                if res.errors:
+                    errors.append(f"{p}: {'; '.join(res.errors)}")
+                imgs[f"{pname}.png"] = im
+        wall_overlay_loaded[spec["slug"]] = imgs
+
     if errors:
         raise RuntimeError(f"Verification failed for {world_slug}:\n" + "\n".join(errors[:25]))
 
@@ -1698,6 +1727,10 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
         slug = s["slug"]
         owned_tg_ids.add(f"{pfx}:wall-bay-{slug}")
         owned_kit_ids.add(f"{pfx}-wall-bay-{slug}")
+    for s in cfg.get("wallOverlays", []):
+        slug = s["slug"]
+        owned_tg_ids.add(f"{pfx}:wall-overlay-{slug}")
+        owned_kit_ids.add(f"{pfx}-wall-overlay-{slug}")
 
     prev_own = json.loads(pins_path.read_text(encoding="utf-8")) if pins_path.is_file() else {}
     if prev_own.get("baseCount") is not None and int(prev_own["baseCount"]) <= count0 and prev_own.get("cells"):
@@ -2623,7 +2656,7 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
                 },
             })
 
-    # 11. Bake Modular H=3 Drop-In Wall Feature Bays (1x3 / 2x3 / 3x3 plain, door, window, feature modules)
+    # 11. Bake Modular Drop-In Wall Feature Bays (H=2 and H=3 plain, door, window, feature modules)
     for spec in cfg.get("wallBays", []):
         slug = spec["slug"]
         tg_id = f"{pfx}:wall-bay-{slug}"
@@ -2633,13 +2666,13 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
         parent_wall = str(spec.get("parentWall", ""))
         bay_kind = str(spec.get("bayKind", "feature"))
         btags = _sanitize_tags(
-            list(spec["tags"]) + [f"parent:{parent_wall}", bay_kind, "wall-bay", f"{bw}x{bh}", "H3"],
+            list(spec["tags"]) + [f"parent:{parent_wall}", bay_kind, "wall-bay", f"{bw}x{bh}", f"H{bh}"],
             world_slug,
         )
         kw_str = " · ".join(spec["keywords"])
         desc = (
             f"{bname_ko} ({spec['en']}) — 키워드: {kw_str}. "
-            f"`{parent_wall}` 3칸 높이 벽면에 이음새 없이 삽입하는 {bw}×{bh} {bay_kind} 벽면 모듈."
+            f"`{parent_wall}` {bh}칸 높이 벽면에 이음새 없이 삽입하는 {bw}×{bh} {bay_kind} 벽면 모듈."
         )
         imgs = wall_bay_loaded[slug]
         bmap: dict[tuple[int, int], int] = {}
@@ -2663,11 +2696,11 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
                 bmap[(c, r)] = tid
                 btids.append(tid)
         if bay_kind == "plain":
-            prules = f"1층(lower). `{parent_wall}` 3칸 높이 벽면의 60~70%를 차분한 평벽으로 채워 창·문·기능 베이가 돋보이게 한다."
+            prules = f"1층(lower). `{parent_wall}` {bh}칸 높이 벽면의 60~70%를 차분한 평벽으로 채워 창·문·기능 베이가 돋보이게 한다."
         elif bay_kind == "door":
-            prules = f"1층(lower). `{parent_wall}` 3칸 높이 평벽 사이에 {bw}×{bh} 넓은 출입문을 삽입하고, 바로 앞 바닥 칸(y+{bh})에 상호작용/맵 이동 이벤트를 연결한다."
+            prules = f"1층(lower). `{parent_wall}` {bh}칸 높이 평벽 사이에 {bw}×{bh} 넓은 출입문을 삽입하고, 바로 앞 바닥 칸(y+{bh})에 상호작용/맵 이동 이벤트를 연결한다."
         else:
-            prules = f"1층(lower). `{parent_wall}` 3칸 높이 평벽 사이에 {bw}×{bh} 벽면 기능 베이({bay_kind})를 자연스러운 간격으로 끼워 넣는다."
+            prules = f"1층(lower). `{parent_wall}` {bh}칸 높이 평벽 사이에 {bw}×{bh} 벽면 기능 베이({bay_kind})를 자연스러운 간격으로 끼워 넣는다."
         new_groups.append({
             "id": tg_id,
             "name": bname_ko,
@@ -2703,6 +2736,89 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
                 "origin": "ai",
                 "confidence": "high",
                 "growthAxis": "horizontal" if bay_kind == "plain" else "none",
+            },
+        })
+
+    # 12. Bake Transparent Upper-Layer Wall Overlays (combinatorial wall_overlay x ANY H=2/H=3 wall!)
+    for spec in cfg.get("wallOverlays", []):
+        slug = spec["slug"]
+        tg_id = f"{pfx}:wall-overlay-{slug}"
+        oname_ko = spec["name"]
+        ow = int(spec.get("width", 1))
+        oh = int(spec.get("height", 2))
+        ov_kind = str(spec.get("overlayKind", "decor"))
+        is_climb = bool(spec.get("climbable", False))
+        otags = _sanitize_tags(
+            list(spec["tags"]) + [ov_kind, "wall-overlay", f"{ow}x{oh}"] + (["계단", "stairs", "climbable"] if is_climb else []),
+            world_slug,
+        )
+        kw_str = " · ".join(spec["keywords"])
+        desc = (
+            f"{oname_ko} ({spec['en']}) — 키워드: {kw_str}. "
+            f"투명 배경 상위 레이어(upper) {ow}×{oh} 조합형 벽면 오버레이({ov_kind}). 모든 H=2/H=3 평벽·절벽 위에 자유롭게 조합 가능."
+        )
+        imgs = wall_overlay_loaded[slug]
+        omap: dict[tuple[int, int], int] = {}
+        otids: list[int] = []
+        for r in range(oh):
+            for c in range(ow):
+                piece = f"t_{c}_{r}"
+                pkey = f"{pfx}:wall-overlay:{slug}:{piece}"
+                mobj = {
+                    "label": f"{oname_ko} ({piece})",
+                    "description": desc,
+                    "role": "path" if is_climb else "prop",
+                    "passage": "passable" if is_climb else "solid",
+                    "defaultLayer": "upper",
+                    "tags": otags,
+                    "source": "bundled-default",
+                    "confidence": "high",
+                    "repeatability": "repeat" if is_climb else "fixed",
+                }
+                tid = alloc_slot(pkey, imgs[f"{piece}.png"], mobj, PASS if is_climb else BLOCK, "lower")
+                omap[(c, r)] = tid
+                otids.append(tid)
+        if is_climb:
+            orules = "상위 레이어(upper). 절벽·벽면 위에 세로로 얹으면 캐릭터가 오르내릴 수 있는 통행 가능 사다리/등반 덩굴이 된다."
+        elif ov_kind == "door":
+            orules = f"상위 레이어(upper). 어느 평벽 위에든 {ow}×{oh} 넓은 출입문을 얹고, 바로 앞 바닥 칸에 맵 이동 이벤트를 연결한다."
+        else:
+            orules = f"상위 레이어(upper). 어느 H=2/H=3 평벽·절벽 위에든 {ow}×{oh} 오버레이를 얹어 무한한 벽면 조합을 만든다."
+        new_groups.append({
+            "id": tg_id,
+            "name": oname_ko,
+            "role": "path" if is_climb else "prop",
+            "defaultLayer": "upper",
+            "layerHome": "upper",
+            "tileIds": otids,
+            "description": desc,
+            "placementRules": orules,
+            "source": "bundled-default",
+            "confidence": "high",
+        })
+        new_kits.append({
+            "id": f"{pfx}-wall-overlay-{slug}",
+            "kind": "section",
+            "name": f"{oname_ko} ({ow}×{oh})",
+            "width": ow,
+            "height": oh,
+            "tileSize": T,
+            "rows": [
+                {"tiles": [-1] * ow, "upperTiles": [omap[(c, r)] for c in range(ow)]}
+                for r in range(oh)
+            ],
+            "learnedFrom": "db-authored",
+            "ai": {
+                "description": desc,
+                "placementRules": orules,
+                "tags": otags,
+                "role": "path" if is_climb else "prop",
+                "repeatability": "repeat" if is_climb else "fixed",
+                "layerHome": "upper",
+                "themes": [theme],
+                "origin": "ai",
+                "confidence": "high",
+                "growthAxis": "none",
             },
         })
 

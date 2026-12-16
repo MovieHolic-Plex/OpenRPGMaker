@@ -22,6 +22,7 @@ import { tilesetSurface } from "../src/project/tilesetSurface";
 import type { TilesetDef } from "../src/project/types";
 import {
   type ExpandedTerrainWorldSlug,
+  EXPANDED_TERRAIN_WORLD_SLUGS,
   WORLD_BIOME_AUTOTILES,
   WORLD_BRIDGE_SETS,
   WORLD_CLIFF_SETS,
@@ -31,8 +32,12 @@ import {
   WORLD_ROAD_AUTOTILES,
   WORLD_TRACK_AUTOTILES,
   WORLD_WALL_BAY_SETS,
+  WORLD_WALL_OVERLAY_SETS,
   WORLD_WATER_AUTOTILES,
   WORLD_WATERFALL_SETS,
+  buildVariedWallRun,
+  composeWallLayerPair,
+  getCombinatorialWallStats,
   preferredWorldCliffFacadeKitId,
   preferredWorldPillarKitId,
   resolveWorldBiomeAutotile,
@@ -44,9 +49,11 @@ import {
   resolveWorldRoadAutotile,
   resolveWorldTrackAutotile,
   resolveWorldWallBaySet,
+  resolveWorldWallOverlaySet,
   resolveWorldWaterAutotile,
   resolveWorldWaterfallSet,
   wallBaysForWall,
+  wallOverlaysByKind,
 } from "../src/project/worldTerrainPacks";
 
 const TILESETS: Record<ExpandedTerrainWorldSlug, TilesetDef> = {
@@ -340,13 +347,22 @@ describe("object-gen-v5 all-19-world + RPG 128-pack Astra v3 terrain expansion",
     expect(resolveWorldPillarSet("거대기둥")?.slug).toBe("pillar-grand-temple-2w");
   });
 
-  it("bakes 138 modular H=3 drop-in wall feature bays across all 20 H=3 cliffs/walls with 3x3/4x3 centerpieces & spacious 2x3/3x3 doors", () => {
-    expect(WORLD_WALL_BAY_SETS).toHaveLength(138);
+  it("bakes 308 modular drop-in wall feature bays across all 19 worlds (138 H=3 + 170 H=2) with spacious >=2-tile doors", () => {
+    expect(WORLD_WALL_BAY_SETS).toHaveLength(308);
+    const h3Bays = WORLD_WALL_BAY_SETS.filter((b) => b.height === 3);
+    const h2Bays = WORLD_WALL_BAY_SETS.filter((b) => b.height === 2);
+    expect(h3Bays).toHaveLength(138);
+    expect(h2Bays).toHaveLength(170);
+
     const extCliffSlugs = new Set(WORLD_CLIFF_SETS.filter((c) => c.extensibleHeight).map((c) => c.slug));
     const coveredWalls = new Set(WORLD_WALL_BAY_SETS.map((b) => b.parentWall));
-    // Every single one of the 20 extensible H=3 cliffs/walls has dedicated drop-in bays
+    const coveredWorlds = new Set(WORLD_WALL_BAY_SETS.map((b) => b.world));
+    // Every single one of the 20 extensible H=3 cliffs/walls AND all 19 worlds have dedicated drop-in bays
     for (const slug of extCliffSlugs) {
       expect(coveredWalls.has(slug), `H=3 wall missing feature bays: ${slug}`).toBe(true);
+    }
+    for (const world of EXPANDED_TERRAIN_WORLD_SLUGS) {
+      expect(coveredWorlds.has(world), `World missing native wall bays: ${world}`).toBe(true);
     }
 
     for (const def of WORLD_WALL_BAY_SETS) {
@@ -357,10 +373,10 @@ describe("object-gen-v5 all-19-world + RPG 128-pack Astra v3 terrain expansion",
       const tg = groupsById.get(def.tileGroupId);
       const kit = kitsById.get(def.bayKitId);
       expect(tg, `${def.world}: missing ${def.tileGroupId}`).toBeDefined();
-      expect(tg!.tileIds).toHaveLength(def.width * 3);
+      expect(tg!.tileIds).toHaveLength(def.width * def.height);
       expect(kit, `${def.world}: missing ${def.bayKitId}`).toBeDefined();
       expect(kit!.width).toBe(def.width);
-      expect(kit!.height).toBe(3);
+      expect(kit!.height).toBe(def.height);
 
       // Every door bay must be at least 2 tiles wide (spacious for 24x32 RPG characters)
       if (def.bayKind === "door") {
@@ -387,6 +403,11 @@ describe("object-gen-v5 all-19-world + RPG 128-pack Astra v3 terrain expansion",
     expect(wallBaysForWall("meadow-limestone")).toHaveLength(5);
     expect(wallBaysForWall("castle-rampart")).toHaveLength(5);
     expect(wallBaysForWall("alpine-frost-cliff")).toHaveLength(5);
+    expect(wallBaysForWall("jade-mountain-cliff")).toHaveLength(10);
+    expect(wallBaysForWall("ishigaki-rampart")).toHaveLength(10);
+    expect(wallBaysForWall("neon-megawall-cliff")).toHaveLength(10);
+    expect(wallBaysForWall("mana-crystal-cliff")).toHaveLength(10);
+    expect(wallBaysForWall("campus-brick-terrace")).toHaveLength(10);
 
     expect(resolveWorldWallBaySet("왕궁대문")?.slug).toBe("bay-palace-grand-door");
     expect(resolveWorldWallBaySet("왕좌캐노피")?.width).toBe(4);
@@ -402,5 +423,82 @@ describe("object-gen-v5 all-19-world + RPG 128-pack Astra v3 terrain expansion",
     expect(resolveWorldWallBaySet("장지문")?.slug).toBe("bay-eastern-shoji-door");
     expect(resolveWorldWallBaySet("방폭문")?.slug).toBe("bay-sf-blast-door");
     expect(resolveWorldWallBaySet("동굴폭포")?.slug).toBe("bay-cave-waterfall-seep");
+    expect(resolveWorldWallBaySet("무림산문")?.slug).toBe("bay-mu-sect-gate");
+    expect(resolveWorldWallBaySet("오테몬")?.slug).toBe("bay-se-castle-gate");
+    expect(resolveWorldWallBaySet("레이드게이트")?.slug).toBe("bay-hg-raid-portal");
+    expect(resolveWorldWallBaySet("캠퍼스정문")?.slug).toBe("bay-mcmp-club-entrance");
+  });
+
+  it("bakes 120 transparent upper-layer wall overlays and exposes combinatorial wall composer APIs (4,700+ wall designs)", () => {
+    expect(WORLD_WALL_OVERLAY_SETS).toHaveLength(120);
+    const climbOverlays = WORLD_WALL_OVERLAY_SETS.filter((o) => o.climbable);
+    expect(climbOverlays).toHaveLength(4);
+    expect(wallOverlaysByKind("door").length).toBeGreaterThanOrEqual(18);
+    expect(wallOverlaysByKind("window").length).toBeGreaterThanOrEqual(18);
+
+    for (const def of WORLD_WALL_OVERLAY_SETS) {
+      const ts = TILESETS[def.world];
+      const surface = tilesetSurface(ts);
+      const groupsById = new Map((ts.tileGroups ?? []).map((g) => [g.id, g]));
+      const kitsById = new Map((ts.structureKits ?? []).map((k) => [k.id, k]));
+
+      const tg = groupsById.get(def.tileGroupId);
+      const kit = kitsById.get(def.overlayKitId);
+      expect(tg, `${def.world}: missing ${def.tileGroupId}`).toBeDefined();
+      expect(tg!.tileIds).toHaveLength(def.width * def.height);
+      expect(tg!.defaultLayer).toBe("upper");
+      expect(kit, `${def.world}: missing ${def.overlayKitId}`).toBeDefined();
+      expect(kit!.width).toBe(def.width);
+      expect(kit!.height).toBe(def.height);
+
+      if (def.overlayKind === "door") {
+        expect(def.width).toBeGreaterThanOrEqual(2);
+      }
+      for (const row of kit!.rows) {
+        expect(row.upperTiles).toHaveLength(def.width);
+        for (const tid of row.upperTiles!) {
+          expect(ts.priority[tid]).toBe("lower");
+          expect(ts.tileMeta?.[tid]?.defaultLayer).toBe("upper");
+          if (def.climbable) {
+            expect(ts.passability[tid]).toEqual({ up: true, down: true, left: true, right: true });
+            expect(surface.stairs.has(tid)).toBe(true);
+          } else {
+            expect(ts.passability[tid]).toEqual({ up: false, down: false, left: false, right: false });
+          }
+        }
+      }
+    }
+
+    // Combinatorial layer-pair composition & varied wall-run planner
+    const pair = composeWallLayerPair("왕궁벽", "장미창");
+    expect(pair).not.toBeNull();
+    expect(pair!.lowerWall.slug).toBe("int-palace-marble-wall");
+    expect(pair!.upperOverlay.overlayKind).toBe("window");
+
+    const run = buildVariedWallRun("int-palace-marble-wall", 16, {
+      heightTiles: 3,
+      includeDoor: true,
+      includeOverlays: true,
+      seed: 3,
+    });
+    expect(run.some((s) => s.kind === "native-bay")).toBe(true);
+    expect(run.some((s) => s.kind === "overlay" && s.layer === "upper")).toBe(true);
+    expect(run.some((s) => s.kind === "plain")).toBe(true);
+
+    const stats = getCombinatorialWallStats();
+    expect(stats.nativeWallBayCount).toBe(308);
+    expect(stats.nativeH3BayCount).toBe(138);
+    expect(stats.nativeH2BayCount).toBe(170);
+    expect(stats.transparentOverlayCount).toBe(120);
+    expect(stats.effectiveTotalWallDesigns).toBeGreaterThanOrEqual(4000);
+
+    // Tileset-scoped road alias disambiguation (PR #6014 review fix)
+    expect(
+      resolveWorldRoadAutotile("오솔길", undefined, new Set(["ph:at-road-red-clay-trail"]))?.slug,
+    ).toBe("red-clay-trail");
+    expect(
+      resolveWorldRoadAutotile("오솔길", undefined, new Set(["bd:at-road-road-forest-trail"]))?.slug,
+    ).toBe("road-forest-trail");
+    expect(resolveWorldWallOverlaySet("나무사다리")?.climbable).toBe(true);
   });
 });
