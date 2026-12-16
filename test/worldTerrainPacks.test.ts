@@ -1,0 +1,285 @@
+import { describe, expect, it } from "vitest";
+import atlasBiomeInteriorTileset from "../src/assets/atlasBiomeInteriorTileset.json";
+import beodeulCityTileset from "../src/assets/beodeulCityTileset.json";
+import cyberpunkCityTileset from "../src/assets/cyberpunkCityTileset.json";
+import desertEastTileset from "../src/assets/desertEastTileset.json";
+import farmValleyTileset from "../src/assets/farmValleyTileset.json";
+import gothicManorTileset from "../src/assets/gothicManorTileset.json";
+import hunterGateTileset from "../src/assets/hunterGateTileset.json";
+import modernCampusTileset from "../src/assets/modernCampusTileset.json";
+import murimWuxiaTileset from "../src/assets/murimWuxiaTileset.json";
+import occultZombieTileset from "../src/assets/occultZombieTileset.json";
+import pirateIslesTileset from "../src/assets/pirateIslesTileset.json";
+import prehistoricTileset from "../src/assets/prehistoricTileset.json";
+import sengokuEdoTileset from "../src/assets/sengokuEdoTileset.json";
+import sfStationTileset from "../src/assets/sfStationTileset.json";
+import skyIslandTileset from "../src/assets/skyIslandTileset.json";
+import snowNorthTileset from "../src/assets/snowNorthTileset.json";
+import steampunkCityTileset from "../src/assets/steampunkCityTileset.json";
+import wastelandRuinsTileset from "../src/assets/wastelandRuinsTileset.json";
+import wizardingWorldTileset from "../src/assets/wizardingWorldTileset.json";
+import { tilesetSurface } from "../src/project/tilesetSurface";
+import type { TilesetDef } from "../src/project/types";
+import {
+  type ExpandedTerrainWorldSlug,
+  WORLD_BIOME_AUTOTILES,
+  WORLD_BRIDGE_SETS,
+  WORLD_CLIFF_SETS,
+  WORLD_FENCE_AUTOTILES,
+  WORLD_PORTAL_SETS,
+  WORLD_ROAD_AUTOTILES,
+  WORLD_TRACK_AUTOTILES,
+  WORLD_WATER_AUTOTILES,
+  WORLD_WATERFALL_SETS,
+  preferredWorldCliffFacadeKitId,
+  resolveWorldBiomeAutotile,
+  resolveWorldBridgeSet,
+  resolveWorldCliffSet,
+  resolveWorldFenceAutotile,
+  resolveWorldPortalSet,
+  resolveWorldRoadAutotile,
+  resolveWorldTrackAutotile,
+  resolveWorldWaterAutotile,
+  resolveWorldWaterfallSet,
+} from "../src/project/worldTerrainPacks";
+
+const TILESETS: Record<ExpandedTerrainWorldSlug, TilesetDef> = {
+  "beodeul-city": beodeulCityTileset as unknown as TilesetDef,
+  "atlas-biome-interior": atlasBiomeInteriorTileset as unknown as TilesetDef,
+  "murim-wuxia": murimWuxiaTileset as unknown as TilesetDef,
+  "desert-east": desertEastTileset as unknown as TilesetDef,
+  "sengoku-edo": sengokuEdoTileset as unknown as TilesetDef,
+  "cyberpunk-city": cyberpunkCityTileset as unknown as TilesetDef,
+  "steampunk-city": steampunkCityTileset as unknown as TilesetDef,
+  "snow-north": snowNorthTileset as unknown as TilesetDef,
+  "gothic-manor": gothicManorTileset as unknown as TilesetDef,
+  "sky-island": skyIslandTileset as unknown as TilesetDef,
+  "pirate-isles": pirateIslesTileset as unknown as TilesetDef,
+  "wasteland-ruins": wastelandRuinsTileset as unknown as TilesetDef,
+  "wizarding-world": wizardingWorldTileset as unknown as TilesetDef,
+  "farm-valley": farmValleyTileset as unknown as TilesetDef,
+  prehistoric: prehistoricTileset as unknown as TilesetDef,
+  "sf-station": sfStationTileset as unknown as TilesetDef,
+  "occult-zombie": occultZombieTileset as unknown as TilesetDef,
+  "hunter-gate": hunterGateTileset as unknown as TilesetDef,
+  "modern-campus": modernCampusTileset as unknown as TilesetDef,
+};
+
+describe("object-gen-v5 all-19-world + RPG 90-pack Astra v3 terrain expansion", () => {
+  it("bakes all 34 non-repeating 48x32 3-variant cliff/dungeon-wall sets across 19 worlds with 5x2 wide facade & walkable stairs", () => {
+    expect(WORLD_CLIFF_SETS).toHaveLength(26 + 8);
+    for (const def of WORLD_CLIFF_SETS) {
+      const ts = TILESETS[def.world];
+      const surface = tilesetSurface(ts);
+      const groupsById = new Map((ts.tileGroups ?? []).map((g) => [g.id, g]));
+      const kitsById = new Map((ts.structureKits ?? []).map((k) => [k.id, k]));
+
+      const cg = groupsById.get(def.cliffGroupId);
+      const vg = groupsById.get(def.variantGroupId);
+      const sg = groupsById.get(def.stairGroupId);
+      const fk = kitsById.get(def.facadeKitId);
+      const wfk = kitsById.get(def.wideFacadeKitId);
+      const sk = kitsById.get(def.stairKitId);
+
+      expect(cg, `${def.world}: missing ${def.cliffGroupId}`).toBeDefined();
+      expect(cg!.tileIds).toHaveLength(14);
+      expect(vg, `${def.world}: missing ${def.variantGroupId}`).toBeDefined();
+      expect(vg!.tileIds).toHaveLength(6);
+      expect(sg, `${def.world}: missing ${def.stairGroupId}`).toBeDefined();
+      expect(sg!.tileIds).toHaveLength(2);
+
+      expect(fk, `${def.world}: missing ${def.facadeKitId}`).toBeDefined();
+      expect(fk!.width).toBe(3);
+      expect(fk!.height).toBe(2);
+      expect(wfk, `${def.world}: missing ${def.wideFacadeKitId}`).toBeDefined();
+      expect(wfk!.width).toBe(5);
+      expect(wfk!.height).toBe(2);
+      expect(sk, `${def.world}: missing ${def.stairKitId}`).toBeDefined();
+      expect(sk!.width).toBe(1);
+      expect(sk!.height).toBe(2);
+
+      expect(preferredWorldCliffFacadeKitId(def, 5)).toBe(def.wideFacadeKitId);
+      expect(preferredWorldCliffFacadeKitId(def, 3)).toBe(def.facadeKitId);
+
+      for (const row of wfk!.rows) {
+        expect(row.tiles).toHaveLength(5);
+        expect(new Set([row.tiles[1], row.tiles[2], row.tiles[3]]).size).toBe(3);
+        for (const tid of row.tiles) {
+          expect(ts.passability[tid]).toEqual({ up: false, down: false, left: false, right: false });
+          expect(surface.stairs.has(tid)).toBe(false);
+        }
+      }
+      for (const tid of sg!.tileIds) {
+        expect(ts.passability[tid]).toEqual({ up: true, down: true, left: true, right: true });
+        expect(surface.stairs.has(tid)).toBe(true);
+      }
+    }
+  });
+
+  it("bakes all 21 4-way 16-mask upper-layer fences across 18 worlds", () => {
+    expect(WORLD_FENCE_AUTOTILES).toHaveLength(21);
+    for (const def of WORLD_FENCE_AUTOTILES) {
+      const ts = TILESETS[def.world];
+      const autotilesById = new Map((ts.autotileGroups ?? []).map((g) => [g.id, g]));
+      const groupsById = new Map((ts.tileGroups ?? []).map((g) => [g.id, g]));
+
+      const at = autotilesById.get(def.autotileId);
+      expect(at, `${def.world}: missing ${def.autotileId}`).toBeDefined();
+      expect(at!.neighborhood).toBe(4);
+      expect(at!.layer).toBe("upper");
+      expect(Object.keys(at!.variantMap)).toHaveLength(16);
+
+      const tg = groupsById.get(def.tileGroupId);
+      expect(tg, `${def.world}: missing ${def.tileGroupId}`).toBeDefined();
+      expect(tg!.tileIds).toHaveLength(16);
+      for (const tid of at!.memberTileIds) {
+        expect(ts.passability[tid]).toEqual({ up: false, down: false, left: false, right: false });
+      }
+    }
+  });
+
+  it("bakes all 111 8-way 47-blob water/chasm/forest/road/biome/interior/gimmick/boss autotiles with 4x4 interior variants", () => {
+    expect(WORLD_WATER_AUTOTILES).toHaveLength(17 + 14);
+    expect(WORLD_ROAD_AUTOTILES).toHaveLength(17);
+    expect(WORLD_BIOME_AUTOTILES).toHaveLength(17 + 46);
+    for (const def of [...WORLD_WATER_AUTOTILES, ...WORLD_ROAD_AUTOTILES, ...WORLD_BIOME_AUTOTILES]) {
+      const ts = TILESETS[def.world];
+      const autotilesById = new Map((ts.autotileGroups ?? []).map((g) => [g.id, g]));
+      const groupsById = new Map((ts.tileGroups ?? []).map((g) => [g.id, g]));
+
+      const at = autotilesById.get(def.autotileId);
+      expect(at, `${def.world}: missing ${def.autotileId}`).toBeDefined();
+      expect(at!.neighborhood).toBe(8);
+      expect(at!.layer).toBe("lower");
+      expect(Object.keys(at!.variantMap)).toHaveLength(256);
+      expect(at!.interiorVariants?.[0]).toHaveLength(16);
+
+      expect(groupsById.get(def.tileGroupId)?.tileIds.length).toBeGreaterThanOrEqual(51);
+      expect(groupsById.get(def.outerGroupId)?.tileIds).toHaveLength(1);
+
+      const sampleTid = at!.variantMap["255"];
+      expect(ts.passability[sampleTid]).toEqual({
+        up: def.passable,
+        down: def.passable,
+        left: def.passable,
+        right: def.passable,
+      });
+    }
+  });
+
+  it("resolves Korean and English aliases across all 18 expanded worlds", () => {
+    expect(resolveWorldCliffSet("초원절벽", "beodeul-city")?.slug).toBe("meadow-limestone");
+    expect(resolveWorldCliffSet("문파석축", "murim-wuxia")?.slug).toBe("sect-stone-terrace");
+    expect(resolveWorldCliffSet("이시가키")?.slug).toBe("ishigaki-rampart");
+    expect(resolveWorldCliffSet("언더시티벽")?.slug).toBe("undercity-pipe-wall");
+    expect(resolveWorldCliffSet("황동옹벽")?.slug).toBe("brass-brick-viaduct");
+    expect(resolveWorldCliffSet("빙하절벽")?.slug).toBe("glacier-ice-cliff");
+    expect(resolveWorldCliffSet("고딕석축")?.slug).toBe("crypt-stone-terrace");
+    expect(resolveWorldCliffSet("천공절벽")?.slug).toBe("cloud-marble-cliff");
+    expect(resolveWorldCliffSet("산호절벽")?.slug).toBe("coral-sea-cliff");
+    expect(resolveWorldCliffSet("철근제방")?.slug).toBe("rusted-rebar-cliff");
+    expect(resolveWorldCliffSet("마법성절벽")?.slug).toBe("arcane-castle-cliff");
+    expect(resolveWorldCliffSet("흙언덕")?.slug).toBe("meadow-earth-bank");
+    expect(resolveWorldCliffSet("원시절벽")?.slug).toBe("volcanic-basalt-cliff");
+    expect(resolveWorldCliffSet("격벽단차")?.slug).toBe("bulkhead-deck-cliff");
+    expect(resolveWorldCliffSet("사당석축")?.slug).toBe("talisman-stone-wall");
+    expect(resolveWorldCliffSet("마석절벽")?.slug).toBe("mana-crystal-cliff");
+    expect(resolveWorldCliffSet("캠퍼스단차")?.slug).toBe("campus-brick-terrace");
+    expect(resolveWorldFenceAutotile("이끼돌담")?.slug).toBe("meadow-stone-wall");
+    expect(resolveWorldFenceAutotile("회벽담장")?.slug).toBe("plaster-tile-wall");
+    expect(resolveWorldFenceAutotile("홀로그램방벽")?.slug).toBe("holo-security-barrier");
+    expect(resolveWorldFenceAutotile("하얀울타리")?.slug).toBe("white-picket-fence");
+    expect(resolveWorldWaterAutotile("증기운하")?.slug).toBe("steam-canal");
+    expect(resolveWorldWaterAutotile("설원온천")?.slug).toBe("hot-spring");
+    expect(resolveWorldWaterAutotile("달빛해자")?.slug).toBe("moonlit-moat");
+    expect(resolveWorldWaterAutotile("에테르연못")?.slug).toBe("aether-pool");
+    expect(resolveWorldWaterAutotile("열대라군")?.slug).toBe("tropical-lagoon");
+    expect(resolveWorldWaterAutotile("마력연못")?.slug).toBe("mana-rift-pool");
+    expect(resolveWorldWaterAutotile("캠퍼스연못")?.slug).toBe("campus-koi-pond");
+    expect(resolveWorldRoadAutotile("청석길")?.slug).toBe("blue-stone-road");
+    expect(resolveWorldRoadAutotile("에도가도")?.slug).toBe("kaido-cobble-road");
+    expect(resolveWorldRoadAutotile("네온도로")?.slug).toBe("rain-neon-asphalt");
+    expect(resolveWorldRoadAutotile("룬통로")?.slug).toBe("obsidian-rune-path");
+    expect(resolveWorldBiomeAutotile("가레산스이")?.slug).toBe("zen-raked-gravel");
+    expect(resolveWorldBiomeAutotile("보일러데크")?.slug).toBe("brass-boiler-deck");
+    expect(resolveWorldBiomeAutotile("대연회장바닥")?.slug).toBe("great-hall-flagstone");
+    expect(resolveWorldBiomeAutotile("밭흙")?.slug).toBe("plowed-crop-soil");
+    expect(resolveWorldBridgeSet("석조다리", "beodeul-city")?.slug).toBe("stone-arch-bridge");
+    expect(resolveWorldBridgeSet("주칠목교", "murim-wuxia")?.slug).toBe("jade-pavilion-bridge");
+    expect(resolveWorldBridgeSet("타이코바시", "sengoku-edo")?.slug).toBe("vermilion-taiko-bridge");
+    expect(resolveWorldBridgeSet("네온보도교", "cyberpunk-city")?.slug).toBe("neon-steel-bridge");
+    expect(resolveWorldBridgeSet("황동철교", "steampunk-city")?.slug).toBe("brass-rivet-bridge");
+  });
+
+  it("bakes all 18 multi-genre walkable upper-layer water bridge kits (3x1 H & 1x3 V, priority='lower')", () => {
+    expect(WORLD_BRIDGE_SETS).toHaveLength(6 + 12);
+    for (const def of WORLD_BRIDGE_SETS) {
+      const ts = TILESETS[def.world];
+      const groupsById = new Map((ts.tileGroups ?? []).map((g) => [g.id, g]));
+      const kitsById = new Map((ts.structureKits ?? []).map((k) => [k.id, k]));
+
+      const tg = groupsById.get(def.tileGroupId);
+      const hk = kitsById.get(def.horizontalKitId);
+      const vk = kitsById.get(def.verticalKitId);
+      expect(tg, `${def.world}: missing ${def.tileGroupId}`).toBeDefined();
+      expect(tg!.tileIds).toHaveLength(6);
+      expect(hk, `${def.world}: missing ${def.horizontalKitId}`).toBeDefined();
+      expect(hk!.width).toBe(3);
+      expect(hk!.height).toBe(1);
+      expect(vk, `${def.world}: missing ${def.verticalKitId}`).toBeDefined();
+      expect(vk!.width).toBe(1);
+      expect(vk!.height).toBe(3);
+
+      for (const tid of tg!.tileIds) {
+        expect(ts.passability[tid]).toEqual({ up: true, down: true, left: true, right: true });
+        expect(ts.priority[tid]).toBe("lower");
+        expect(ts.tileMeta?.[tid]?.defaultLayer).toBe("upper");
+      }
+    }
+  });
+
+  it("bakes all 5 walkable 16-mask tracks, 4 3x3 waterfalls, and 1 3x2 cliff cave portal", () => {
+    expect(WORLD_TRACK_AUTOTILES).toHaveLength(5);
+    for (const def of WORLD_TRACK_AUTOTILES) {
+      const ts = TILESETS[def.world];
+      const at = (ts.autotileGroups ?? []).find((g) => g.id === def.autotileId);
+      expect(at, `${def.world}: missing ${def.autotileId}`).toBeDefined();
+      expect(at!.neighborhood).toBe(4);
+      expect(at!.layer).toBe("upper");
+      expect(Object.keys(at!.variantMap)).toHaveLength(16);
+      for (const tid of at!.memberTileIds) {
+        expect(ts.passability[tid]).toEqual({ up: true, down: true, left: true, right: true });
+        expect(ts.priority[tid]).toBe("lower");
+      }
+    }
+
+    expect(WORLD_WATERFALL_SETS).toHaveLength(4);
+    for (const def of WORLD_WATERFALL_SETS) {
+      const ts = TILESETS[def.world];
+      const kitsById = new Map((ts.structureKits ?? []).map((k) => [k.id, k]));
+      expect(kitsById.get(def.cascadeKitId)?.width).toBe(3);
+      expect(kitsById.get(def.cascadeKitId)?.height).toBe(3);
+      expect(kitsById.get(def.midStripKitId)?.width).toBe(3);
+      expect(kitsById.get(def.midStripKitId)?.height).toBe(1);
+    }
+
+    expect(WORLD_PORTAL_SETS).toHaveLength(1);
+    for (const def of WORLD_PORTAL_SETS) {
+      const ts = TILESETS[def.world];
+      const kit = (ts.structureKits ?? []).find((k) => k.id === def.portalKitId);
+      expect(kit?.width).toBe(3);
+      expect(kit?.height).toBe(2);
+      const entTid = kit!.rows[1]!.upperTiles![1]!;
+      expect(ts.passability[entTid]).toEqual({ up: true, down: true, left: true, right: true });
+      expect(ts.tileMeta?.[entTid]?.tags).toContain("입구");
+    }
+
+    expect(resolveWorldTrackAutotile("광차레일")?.slug).toBe("track-minecart-rail");
+    expect(resolveWorldWaterfallSet("계곡폭포")?.slug).toBe("waterfall-clear-valley");
+    expect(resolveWorldPortalSet("동굴입구")?.slug).toBe("cliff-cave-portals");
+    expect(resolveWorldWaterAutotile("활엽수림")?.slug).toBe("forest-oak-thicket");
+    expect(resolveWorldWaterAutotile("심연구멍")?.slug).toBe("dungeon-abyss-chasm");
+    expect(resolveWorldBiomeAutotile("다다미")?.slug).toBe("int-tatami-mat");
+    expect(resolveWorldBiomeAutotile("마왕성바닥")?.slug).toBe("boss-obsidian-rift");
+  });
+});

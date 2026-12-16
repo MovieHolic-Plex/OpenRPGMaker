@@ -1,0 +1,1516 @@
+{
+  "version": 1,
+  "count": 90,
+  "packs": [
+    {
+      "pillar": "P0-dungeon",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "dungeon-stone-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/dungeon-stone-wall",
+      "name": "고대 석조 던전 벽",
+      "en": "Ancient Stone Dungeon Wall",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "던전벽",
+        "지하감옥벽",
+        "석조던전"
+      ],
+      "prompt": "Weathered medieval grey-slate dungeon ashlar wall with mossy mortar joints, iron torch sconce brackets, damp stone rim & worn stone dungeon stairs"
+    },
+    {
+      "pillar": "P0-dungeon",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "cave-limestone-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/cave-limestone-wall",
+      "name": "자연 석회암 동굴 암벽",
+      "en": "Natural Limestone Cave Wall",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "동굴벽",
+        "자연동굴",
+        "암벽"
+      ],
+      "prompt": "Organic sculpted rocky cavern wall with layered limestone strata, mineral ledges, subtle stalactite crevices & carved rock cave stairs"
+    },
+    {
+      "pillar": "P0-dungeon",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "cave-ice-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/cave-ice-wall",
+      "name": "빙하 얼음 동굴 빙벽",
+      "en": "Glacial Ice Cavern Wall",
+      "palette": "harness/object-gen-v2/palettes/snow-north.json",
+      "passable": false,
+      "tags": [
+        "얼음동굴벽",
+        "빙벽",
+        "빙하동굴"
+      ],
+      "prompt": "Crystalline faceted pale-blue glacial ice wall with snow-dusted ledge rim, frozen icicle facets & carved ice cavern steps"
+    },
+    {
+      "pillar": "P0-dungeon",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "cave-lava-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/cave-lava-wall",
+      "name": "화산 현무암 용암굴 벽",
+      "en": "Volcanic Basalt Magma Wall",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "화산동굴벽",
+        "용암동굴",
+        "현무암벽"
+      ],
+      "prompt": "Jagged dark volcanic basalt cavern rock face laced with glowing orange magma hairline fissures & dark carved basalt steps"
+    },
+    {
+      "pillar": "P0-dungeon",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "dungeon-pyramid-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/dungeon-pyramid-wall",
+      "name": "사막 피라미드 석실 벽",
+      "en": "Ancient Pyramid Sandstone Wall",
+      "palette": "harness/object-gen-v2/chipsets/desert_east/palette.json",
+      "passable": false,
+      "tags": [
+        "피라미드벽",
+        "사막던전",
+        "유적석실"
+      ],
+      "prompt": "Sun-baked sandstone temple block wall with carved desert frieze relief bands, weathered golden cornice rim & sandstone steps"
+    },
+    {
+      "pillar": "P0-dungeon",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "dungeon-sewer-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/dungeon-sewer-wall",
+      "name": "지하 하수도 이끼 벽돌 벽",
+      "en": "Mossy Underground Sewer Wall",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "하수도벽",
+        "지하수로벽",
+        "배수구벽"
+      ],
+      "prompt": "Damp arched brick-and-stone sewer retaining wall with mossy slime streaks, iron grate drain slits & wet stone sewer stairs"
+    },
+    {
+      "pillar": "P0-dungeon",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "dungeon-catacomb-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/dungeon-catacomb-wall",
+      "name": "고딕 지하묘지 납골당 벽",
+      "en": "Gothic Catacomb Crypt Wall",
+      "palette": "harness/object-gen-v2/palettes/gothic-manor.json",
+      "passable": false,
+      "tags": [
+        "지하묘지벽",
+        "카타콤벽",
+        "납골당벽"
+      ],
+      "prompt": "Dark gothic slate crypt masonry with recessed arched ossuary alcoves, carved stone cornice & dark gothic crypt stairs"
+    },
+    {
+      "pillar": "P0-dungeon",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "dungeon-scifi-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/dungeon-scifi-wall",
+      "name": "SF 지하 연구소 보안 격벽",
+      "en": "Sci-Fi Bunker Bulkhead Wall",
+      "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+      "passable": false,
+      "tags": [
+        "SF던전벽",
+        "연구소격벽",
+        "보안격벽"
+      ],
+      "prompt": "Armored titanium laboratory bulkhead panels with subtle cyan status strips, ribbed ventilation grates & metallic grated steps"
+    },
+    {
+      "pillar": "P0-dungeon",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "dungeon-stone-floor",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/dungeon-stone-floor",
+      "name": "고대 석조 던전 판석 바닥",
+      "en": "Ancient Stone Dungeon Flagstone",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "던전바닥",
+        "석조바닥",
+        "지하감옥바닥"
+      ],
+      "prompt": "Calm low-contrast weathered grey-slate dungeon flagstones with subtle chipped seams and sparse corner moss only in b01..b15; outer=dark dungeon mortar dirt"
+    },
+    {
+      "pillar": "P0-dungeon",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "cave-earth-floor",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/cave-earth-floor",
+      "name": "동굴 자갈·흙 암반 바닥",
+      "en": "Natural Cave Gravel & Earth Floor",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "동굴바닥",
+        "암반바닥",
+        "동굴흙"
+      ],
+      "prompt": "Calm low-contrast packed cavern dirt and smooth embedded limestone pebbles with subtle damp patches in b01..b15; outer=darker cave rock"
+    },
+    {
+      "pillar": "P0-dungeon",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "cave-ice-floor",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/cave-ice-floor",
+      "name": "얼음 동굴 서리 빙판 바닥",
+      "en": "Glacial Cave Frost Stone Floor",
+      "palette": "harness/object-gen-v2/palettes/snow-north.json",
+      "passable": true,
+      "tags": [
+        "얼음동굴바닥",
+        "빙하바닥",
+        "서리바닥"
+      ],
+      "prompt": "Calm pale-blue packed frost and snowy cave slate with faint icy crystalline sheen in b01..b15; outer=deep frost stone"
+    },
+    {
+      "pillar": "P0-dungeon",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "cave-basalt-floor",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/cave-basalt-floor",
+      "name": "화산 현무암 암반 바닥",
+      "en": "Volcanic Basalt Cave Floor",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "화산바닥",
+        "현무암바닥",
+        "용암굴바닥"
+      ],
+      "prompt": "Calm dark charcoal-slate volcanic basalt slabs with faint warm cinder dust and tiny ash cracks in b01..b15; outer=charred obsidian"
+    },
+    {
+      "pillar": "P0-dungeon",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "dungeon-pyramid-floor",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/dungeon-pyramid-floor",
+      "name": "사막 사암 신전 석판 바닥",
+      "en": "Pyramid Sandstone Temple Floor",
+      "palette": "harness/object-gen-v2/chipsets/desert_east/palette.json",
+      "passable": true,
+      "tags": [
+        "피라미드바닥",
+        "사막유적바닥",
+        "사암석판"
+      ],
+      "prompt": "Calm sun-worn warm sandstone floor tiles with fine desert sand drifting into cracks in b01..b15; outer=desert sand"
+    },
+    {
+      "pillar": "P0-dungeon",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "dungeon-sewer-floor",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/dungeon-sewer-floor",
+      "name": "하수도 축축한 벽돌 바닥",
+      "en": "Damp Brick Sewer Walkway",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "하수도바닥",
+        "지하수로바닥"
+      ],
+      "prompt": "Calm weathered damp grey-brown sewer bricks with subtle moss puddles in b01..b15; outer=wet mossy stone"
+    },
+    {
+      "pillar": "P0-dungeon",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "dungeon-catacomb-floor",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/dungeon-catacomb-floor",
+      "name": "고딕 지하묘지 낡은 석판",
+      "en": "Gothic Catacomb Crypt Floor",
+      "palette": "harness/object-gen-v2/palettes/gothic-manor.json",
+      "passable": true,
+      "tags": [
+        "지하묘지바닥",
+        "카타콤바닥"
+      ],
+      "prompt": "Calm dusky violet-slate crypt flagstones with subtle cracked joints and fallen dust in b01..b15; outer=dark crypt earth"
+    },
+    {
+      "pillar": "P0-dungeon",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "dungeon-scifi-floor",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/dungeon-scifi-floor",
+      "name": "SF 연구소 합금 패널 바닥",
+      "en": "Sci-Fi Alloy Lab Deck Floor",
+      "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+      "passable": true,
+      "tags": [
+        "SF바닥",
+        "연구소바닥",
+        "합금데크"
+      ],
+      "prompt": "Calm brushed cool-slate laboratory alloy deck plates with recessed panel seams and tiny bolt studs in b01..b15; outer=dark steel"
+    },
+    {
+      "pillar": "P0-dungeon",
+      "world": "atlas-biome-interior",
+      "category": "water",
+      "slug": "dungeon-abyss-chasm",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/waters/dungeon-abyss-chasm",
+      "name": "던전 바닥 없는 심연 구멍",
+      "en": "Dungeon Bottomless Abyss Chasm",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "심연구멍",
+        "낭떠러지",
+        "던전구멍",
+        "chasm"
+      ],
+      "prompt": "Deep dark navy-indigo bottomless dungeon pit with 3/4 stone drop-off north wall ledge and dark cavernous void interior (zero pure black); outer=dungeon slate"
+    },
+    {
+      "pillar": "P0-dungeon",
+      "world": "atlas-biome-interior",
+      "category": "water",
+      "slug": "cave-chasm-pit",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/waters/cave-chasm-pit",
+      "name": "자연 동굴 낭떠러지 심연",
+      "en": "Natural Cave Cliff Chasm Pit",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "동굴심연",
+        "동굴낭떠러지"
+      ],
+      "prompt": "Organic jagged limestone rock pit plunging into deep cool dark-slate shadow with rocky north drop-off face; outer=cave earth"
+    },
+    {
+      "pillar": "P0-dungeon",
+      "world": "atlas-biome-interior",
+      "category": "water",
+      "slug": "dungeon-lava-river",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/waters/dungeon-lava-river",
+      "name": "화산 던전 끓어오르는 용암 수로",
+      "en": "Volcanic Dungeon Molten Lava",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "용암수로",
+        "마그마",
+        "화산용암"
+      ],
+      "prompt": "Glowing orange-gold molten magma channel with dark basalt crust islands and 3/4 scorched basalt north bank; outer=dark basalt"
+    },
+    {
+      "pillar": "P0-dungeon",
+      "world": "atlas-biome-interior",
+      "category": "water",
+      "slug": "dungeon-sewer-water",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/waters/dungeon-sewer-water",
+      "name": "지하 하수도 녹색 수로",
+      "en": "Underground Murky Sewer Canal",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "하수도물",
+        "지하수로"
+      ],
+      "prompt": "Murky dark olive-teal underground sewer canal with subtle ripples and 3/4 mossy brick north bank wall; outer=wet sewer stone"
+    },
+    {
+      "pillar": "P0-dungeon",
+      "world": "atlas-biome-interior",
+      "category": "water",
+      "slug": "dungeon-underground-lake",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/waters/dungeon-underground-lake",
+      "name": "동굴 지하 맑은 암반 호수",
+      "en": "Clear Subterranean Cave Lake",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "지하호수",
+        "동굴호수"
+      ],
+      "prompt": "Deep serene sapphire-teal underground cavern water with soft light glints and rocky limestone north bank; outer=cave gravel"
+    },
+    {
+      "pillar": "P0-dungeon",
+      "world": "atlas-biome-interior",
+      "category": "water",
+      "slug": "dungeon-ice-crevasse",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/waters/dungeon-ice-crevasse",
+      "name": "빙하 동굴 심연 크레바스",
+      "en": "Glacial Ice Crevasse Chasm",
+      "palette": "harness/object-gen-v2/palettes/snow-north.json",
+      "passable": false,
+      "tags": [
+        "크레바스",
+        "얼음균열"
+      ],
+      "prompt": "Deep icy navy glacial fissure with sharp translucent blue-white north ice overhang; outer=frost stone"
+    },
+    {
+      "pillar": "P0-dungeon",
+      "world": "atlas-biome-interior",
+      "category": "water",
+      "slug": "dungeon-poison-vat",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/waters/dungeon-poison-vat",
+      "name": "연금술 맹독 늪 수조",
+      "en": "Alchemical Toxic Poison Pool",
+      "palette": "harness/object-gen-v2/palettes/gothic-manor.json",
+      "passable": false,
+      "tags": [
+        "독늪",
+        "맹독수조",
+        "독수"
+      ],
+      "prompt": "Glowing chartreuse-violet bubbling poison mire inside recessed dark gothic stone north lip; outer=crypt stone"
+    },
+    {
+      "pillar": "P0-dungeon",
+      "world": "atlas-biome-interior",
+      "category": "water",
+      "slug": "dungeon-void-rift",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/waters/dungeon-void-rift",
+      "name": "차원 던전 시공 균열 심연",
+      "en": "Dimensional Astral Void Rift",
+      "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+      "passable": false,
+      "tags": [
+        "시공균열",
+        "차원심연"
+      ],
+      "prompt": "Deep cosmic indigo-violet dimensional rift shimmering with tiny cyan star-motes inside shattered stone border; outer=alloy slate"
+    },
+    {
+      "pillar": "P0-forest",
+      "world": "beodeul-city",
+      "category": "water",
+      "slug": "forest-oak-thicket",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/waters/forest-oak-thicket",
+      "name": "판타지 활엽수 울창한 숲벽",
+      "en": "Dense Fantasy Oak Forest Canopy Wall",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "숲벽",
+        "울창한숲",
+        "활엽수림",
+        "숲수관"
+      ],
+      "prompt": "Impassable 47-blob RPG forest thicket wall: rich overlapping emerald-green clustered leaf canopy top, shaded south trunk skirt along south border, seamless clearing meadow outer; NO lollipop circles, NO hash confetti"
+    },
+    {
+      "pillar": "P0-forest",
+      "world": "snow-north",
+      "category": "water",
+      "slug": "forest-pine-thicket",
+      "dir": "tiledata/snow-north/terrain_packs_v3/waters/forest-pine-thicket",
+      "name": "북방 설원 침엽수림 숲벽",
+      "en": "Snowy Northern Pine Thicket Wall",
+      "palette": "harness/object-gen-v2/palettes/snow-north.json",
+      "passable": false,
+      "tags": [
+        "설원숲벽",
+        "침엽수림벽",
+        "눈숲벽"
+      ],
+      "prompt": "Impassable 47-blob snow-laden evergreen pine forest wall: layered frosted spruce crowns with snow caps, shaded pine trunks on south edge, snowy tundra outer"
+    },
+    {
+      "pillar": "P0-forest",
+      "world": "murim-wuxia",
+      "category": "water",
+      "slug": "forest-bamboo-thicket",
+      "dir": "tiledata/murim-wuxia/terrain_packs_v3/waters/forest-bamboo-thicket",
+      "name": "무림 울창한 대나무 숲벽",
+      "en": "Dense Murim Bamboo Grove Wall",
+      "palette": "harness/object-gen-v2/palettes/murim-wuxia.json",
+      "passable": false,
+      "tags": [
+        "대나무숲벽",
+        "죽림벽",
+        "무림숲"
+      ],
+      "prompt": "Impassable 47-blob jade bamboo thicket wall: dense overlapping emerald bamboo foliage canopy, vertical segmented bamboo culms visible at south edge, soft mossy grass outer"
+    },
+    {
+      "pillar": "P0-forest",
+      "world": "sengoku-edo",
+      "category": "water",
+      "slug": "forest-sakura-thicket",
+      "dir": "tiledata/sengoku-edo/terrain_packs_v3/waters/forest-sakura-thicket",
+      "name": "에도 만개한 벚나무 숲벽",
+      "en": "Blooming Edo Sakura Forest Wall",
+      "palette": "harness/object-gen-v2/palettes/sengoku-edo.json",
+      "passable": false,
+      "tags": [
+        "벚꽃숲벽",
+        "벚나무숲",
+        "에도숲"
+      ],
+      "prompt": "Impassable 47-blob blooming pink cherry-blossom canopy wall: clustered soft sakura petal crowns with dark bark trunks along south border, calm grass outer"
+    },
+    {
+      "pillar": "P0-forest",
+      "world": "prehistoric",
+      "category": "water",
+      "slug": "forest-jungle-thicket",
+      "dir": "tiledata/prehistoric/terrain_packs_v3/waters/forest-jungle-thicket",
+      "name": "원시 열대 정글 밀림 숲벽",
+      "en": "Dense Prehistoric Jungle Canopy Wall",
+      "palette": "harness/object-gen-v2/palettes/prehistoric.json",
+      "passable": false,
+      "tags": [
+        "정글벽",
+        "밀림숲벽",
+        "열대우림벽"
+      ],
+      "prompt": "Impassable 47-blob tropical jungle wall: lush layered fern-palm and broad-leaf canopy clusters with thick vines at south rim, mossy jungle floor outer"
+    },
+    {
+      "pillar": "P0-forest",
+      "world": "gothic-manor",
+      "category": "water",
+      "slug": "forest-briar-thicket",
+      "dir": "tiledata/gothic-manor/terrain_packs_v3/waters/forest-briar-thicket",
+      "name": "고딕 저주받은 가시덤불 숲벽",
+      "en": "Cursed Gothic Briarwood Wall",
+      "palette": "harness/object-gen-v2/palettes/gothic-manor.json",
+      "passable": false,
+      "tags": [
+        "가시덤불벽",
+        "어둠숲벽",
+        "고딕숲벽"
+      ],
+      "prompt": "Impassable 47-blob haunted dark-plum & slate gnarled briar thicket wall with twisted dead branches & thorny edge, dusky moor outer"
+    },
+    {
+      "pillar": "P0-forest",
+      "world": "beodeul-city",
+      "category": "biome",
+      "slug": "wild-tall-grass",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/biomes/wild-tall-grass",
+      "name": "인카운터 키 큰 야생 풀숲",
+      "en": "Wild Encounter Tall Grass Patch",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "키큰풀숲",
+        "인카운터풀",
+        "야생풀숲"
+      ],
+      "prompt": "Classic JRPG/Pokemon walkable tall emerald grass tuft field with crisp layered grass blades and gentle shadow depth; outer=calm meadow grass"
+    },
+    {
+      "pillar": "P0-forest",
+      "world": "beodeul-city",
+      "category": "biome",
+      "slug": "wild-flower-meadow",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/biomes/wild-flower-meadow",
+      "name": "들꽃 만발한 야생 화원 초원",
+      "en": "Blooming Wildflower Meadow",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "야생화원",
+        "들꽃초원",
+        "꽃밭초원"
+      ],
+      "prompt": "Lush sunlit meadow speckled with soft cream, golden, and sky-blue wildflower clusters (confined delicately to avoid grid striping); outer=meadow grass"
+    },
+    {
+      "pillar": "P0-forest",
+      "world": "farm-valley",
+      "category": "biome",
+      "slug": "wild-golden-wheat",
+      "dir": "tiledata/farm-valley/terrain_packs_v3/biomes/wild-golden-wheat",
+      "name": "황금빛 물결 밀밭",
+      "en": "Golden Ripening Wheat Field",
+      "palette": "harness/object-gen-v2/palettes/farm-valley.json",
+      "passable": true,
+      "tags": [
+        "밀밭",
+        "황금밀밭",
+        "곡물밭"
+      ],
+      "prompt": "Warm sunlit swaying golden wheat stalks with subtle furrowed crop rows and calm low contrast; outer=farm earth"
+    },
+    {
+      "pillar": "P0-forest",
+      "world": "beodeul-city",
+      "category": "biome",
+      "slug": "wild-autumn-leaves",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/biomes/wild-autumn-leaves",
+      "name": "단풍·낙엽 깔린 가을 숲바닥",
+      "en": "Autumn Fallen Leaves Forest Floor",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "단풍바닥",
+        "낙엽숲길",
+        "가을숲"
+      ],
+      "prompt": "Warm ochre, russet, and amber fallen maple/oak leaves scattered organically over soft woodland loam; outer=meadow grass"
+    },
+    {
+      "pillar": "P0-forest",
+      "world": "beodeul-city",
+      "category": "biome",
+      "slug": "wild-mossy-clearing",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/biomes/wild-mossy-clearing",
+      "name": "고대 숲 이끼 낀 공터",
+      "en": "Ancient Mossy Woodland Clearing",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "이끼공터",
+        "고대숲바닥",
+        "이끼밭"
+      ],
+      "prompt": "Velvety deep-emerald forest moss carpet with subtle soft fern wisps and smooth sunken stones in b01..b15; outer=forest humus"
+    },
+    {
+      "pillar": "P0-forest",
+      "world": "beodeul-city",
+      "category": "biome",
+      "slug": "wild-shallow-ford",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/biomes/wild-shallow-ford",
+      "name": "걸어 건너는 얕은 강 여울",
+      "en": "Walkable Shallow River Ford",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "얕은여울",
+        "도하수면",
+        "개울여울"
+      ],
+      "prompt": "Translucent pale-turquoise ankle-deep stream water showing smooth river pebbles underneath so players clearly read it as walkable; outer=riverbank grass"
+    },
+    {
+      "pillar": "P0-forest",
+      "world": "beodeul-city",
+      "category": "biome",
+      "slug": "wild-marsh-reeds",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/biomes/wild-marsh-reeds",
+      "name": "갈대 우거진 습지 늪밭",
+      "en": "Marshy Wetland Reed Bed",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "갈대습지",
+        "습지늪밭"
+      ],
+      "prompt": "Damp olive-moss marsh soil with soft wetland puddles and slender reed tufts in b01..b15; outer=meadow grass"
+    },
+    {
+      "pillar": "P0-forest",
+      "world": "snow-north",
+      "category": "biome",
+      "slug": "wild-alpine-scree",
+      "dir": "tiledata/snow-north/terrain_packs_v3/biomes/wild-alpine-scree",
+      "name": "고산 자갈·눈 녹은 바위밭",
+      "en": "Alpine Rocky Scree & Snow Patches",
+      "palette": "harness/object-gen-v2/palettes/snow-north.json",
+      "passable": true,
+      "tags": [
+        "고산자갈",
+        "설산바위밭"
+      ],
+      "prompt": "Weathered cool-grey highland gravel and flat shale stones dusted with windblown snow patches; outer=snow tundra"
+    },
+    {
+      "pillar": "P0-forest",
+      "world": "desert-east",
+      "category": "biome",
+      "slug": "wild-desert-scrub",
+      "dir": "tiledata/desert-east/terrain_packs_v3/biomes/wild-desert-scrub",
+      "name": "사막 건조 관목·갈라진 흙",
+      "en": "Arid Desert Cracked Clay & Scrub",
+      "palette": "harness/object-gen-v2/chipsets/desert_east/palette.json",
+      "passable": true,
+      "tags": [
+        "사막황무지",
+        "건조관목",
+        "갈라진땅"
+      ],
+      "prompt": "Sun-parched cracked terracotta desert hardpan with sparse dry sagebrush tufts in b01..b15; outer=desert sand"
+    },
+    {
+      "pillar": "P0-forest",
+      "world": "pirate-isles",
+      "category": "biome",
+      "slug": "wild-coral-shallows",
+      "dir": "tiledata/pirate-isles/terrain_packs_v3/biomes/wild-coral-shallows",
+      "name": "열대 산호 얕은 해변 여울",
+      "en": "Walkable Tropical Coral Shallows",
+      "palette": "harness/object-gen-v2/palettes/pirate-isles.json",
+      "passable": true,
+      "tags": [
+        "산호여울",
+        "얕은바다",
+        "도하해변"
+      ],
+      "prompt": "Crystal-clear shallow turquoise coastal water over bright pale sand and tiny starfish/shells in b01..b15 (walkable!); outer=tropical beach sand"
+    },
+    {
+      "pillar": "P1-interior",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "int-oak-plank",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/int-oak-plank",
+      "name": "여관·민가 오크 원목 마루",
+      "en": "Warm Oak Hardwood Plank Floor",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "원목마루",
+        "오크마루",
+        "여관바닥",
+        "실내마루"
+      ],
+      "prompt": "Calm low-contrast warm honey-oak floorboards (8px staggered courses, fine grain, zero dark grid lines); outer=dark timber trim"
+    },
+    {
+      "pillar": "P1-interior",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "int-tavern-boards",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/int-tavern-boards",
+      "name": "주점·선술집 낡은 널빤지",
+      "en": "Weathered Dark Tavern Floorboards",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "주점바닥",
+        "선술집마루",
+        "낡은마루"
+      ],
+      "prompt": "Calm aged dark-walnut tavern wood planks with subtle worn scuffs and nail pegs in b01..b15; outer=dark wood"
+    },
+    {
+      "pillar": "P1-interior",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "int-cathedral-marble",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/int-cathedral-marble",
+      "name": "성당·신전 백대리석 바닥",
+      "en": "Cathedral Ivory Marble Floor",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "성당바닥",
+        "신전대리석",
+        "백대리석바닥"
+      ],
+      "prompt": "Calm luminous cream-and-silver veined marble temple tiles with gentle chamfered edges; outer=limestone trim"
+    },
+    {
+      "pillar": "P1-interior",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "int-royal-carpet",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/int-royal-carpet",
+      "name": "왕궁 진홍·금장 카펫",
+      "en": "Royal Crimson & Gold-Trimmed Carpet",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "왕궁카펫",
+        "진홍카펫",
+        "붉은양탄자"
+      ],
+      "prompt": "Plush deep crimson palace carpet with ornate golden woven border edge along all 47-blob boundaries; outer=ivory stone floor"
+    },
+    {
+      "pillar": "P1-interior",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "int-library-parquet",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/int-library-parquet",
+      "name": "서재·길드 헤링본 고급 마루",
+      "en": "Library & Guild Parquet Floor",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "서재마루",
+        "길드바닥",
+        "헤링본마루"
+      ],
+      "prompt": "Refined low-contrast woven amber-and-chestnut wood parquet flooring for guilds and academies; outer=dark walnut"
+    },
+    {
+      "pillar": "P1-interior",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "int-royal-blue-carpet",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/int-royal-blue-carpet",
+      "name": "귀족 저택 로열블루 카펫",
+      "en": "Noble Manor Royal Blue Carpet",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "파란카펫",
+        "귀족카펫",
+        "블루카펫"
+      ],
+      "prompt": "Rich sapphire-blue velvet manor carpet with silver-cream trim along 47-blob borders; outer=oak wood floor"
+    },
+    {
+      "pillar": "P1-interior",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "int-tatami-mat",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/int-tatami-mat",
+      "name": "동양 여관·도장 다다미 매트",
+      "en": "Traditional Woven Tatami Mat Floor",
+      "palette": "harness/object-gen-v2/palettes/sengoku-edo.json",
+      "passable": true,
+      "tags": [
+        "다다미",
+        "다다미바닥",
+        "료칸바닥"
+      ],
+      "prompt": "Calm pale-sage woven rush tatami mats with neat dark-cloth heri border framing along 47-blob edges; outer=polished cedar wood"
+    },
+    {
+      "pillar": "P1-interior",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "int-wood-engawa",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/int-wood-engawa",
+      "name": "동양 객잔·사당 광택 마루",
+      "en": "Polished Eastern Timber Engawa Floor",
+      "palette": "harness/object-gen-v2/palettes/murim-wuxia.json",
+      "passable": true,
+      "tags": [
+        "객잔마루",
+        "동양마루",
+        "사당바닥"
+      ],
+      "prompt": "Smooth lacquered warm cedar-brown Eastern inn & temple floorboards with subtle wood grain; outer=dark stone threshold"
+    },
+    {
+      "pillar": "P1-interior",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "int-persian-rug",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/int-persian-rug",
+      "name": "사막 궁전 페르시아 융단",
+      "en": "Desert Palace Ornate Persian Rug",
+      "palette": "harness/object-gen-v2/chipsets/desert_east/palette.json",
+      "passable": true,
+      "tags": [
+        "페르시아융단",
+        "사막카펫",
+        "사막융단"
+      ],
+      "prompt": "Intricate warm terracotta, turquoise & gold woven desert tapestry carpet with fringed border on sandstone outer"
+    },
+    {
+      "pillar": "P1-interior",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "int-modern-hospital",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/int-modern-hospital",
+      "name": "현대 병원·학교 청결 타일",
+      "en": "Modern Clean Clinic & School Tile",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "병원타일",
+        "학교타일",
+        "현대실내바닥"
+      ],
+      "prompt": "Calm pale-grey-blue smooth linoleum institutional tiles with ultra-subtle clean seams; outer=concrete hallway"
+    },
+    {
+      "pillar": "P1-interior",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "int-modern-shop",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/int-modern-shop",
+      "name": "현대 편의점·상점 체커 타일",
+      "en": "Modern Retail Checker Tile Floor",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "편의점바닥",
+        "상점타일",
+        "매장바닥"
+      ],
+      "prompt": "Calm low-contrast warm cream & pale-beige retail store checker floor tiles; outer=slate curb"
+    },
+    {
+      "pillar": "P1-interior",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "int-cyber-club",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/int-cyber-club",
+      "name": "사이버 바·아케이드 네온 바닥",
+      "en": "Cyberpunk Club Neon Grid Floor",
+      "palette": "harness/object-gen-v2/chipsets/cyberpunk_city/palette.json",
+      "passable": true,
+      "tags": [
+        "사이버실내",
+        "클럽바닥",
+        "네온바닥"
+      ],
+      "prompt": "Sleek dark matte-slate cyberpunk interior panels with subtle cyan-magenta edge trim along 47-blob borders; outer=dark steel"
+    },
+    {
+      "pillar": "P1-interior",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "int-sf-hangar",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/int-sf-hangar",
+      "name": "SF 함선 격납고 강판 바닥",
+      "en": "Sci-Fi Hangar Bay Steel Deck",
+      "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+      "passable": true,
+      "tags": [
+        "격납고바닥",
+        "SF함선바닥",
+        "강판바닥"
+      ],
+      "prompt": "Heavy brushed steel hangar bay plating with muted amber hazard boundary stripe along outer edges; outer=dark hull steel"
+    },
+    {
+      "pillar": "P1-interior",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "int-gothic-carpet",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/int-gothic-carpet",
+      "name": "고딕 저택 자줏빛 벨벳 카펫",
+      "en": "Gothic Manor Plum Velvet Carpet",
+      "palette": "harness/object-gen-v2/palettes/gothic-manor.json",
+      "passable": true,
+      "tags": [
+        "고딕카펫",
+        "벨벳카펫",
+        "저택카펫"
+      ],
+      "prompt": "Deep burgundy-plum haunted manor carpet with tarnished silver trim on dark gothic wood floor outer"
+    },
+    {
+      "pillar": "P1-water",
+      "world": "beodeul-city",
+      "category": "waterfall",
+      "slug": "waterfall-clear-valley",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/waterfalls/waterfall-clear-valley",
+      "name": "맑은 계곡 3/4 절벽 폭포",
+      "en": "Clear Valley Cliff Waterfall",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "폭포",
+        "계곡폭포",
+        "절벽폭포"
+      ],
+      "prompt": "Crisp 48x48 (3x3 tiles) 3/4 vertical valley waterfall cascading over a cliff lip with bright falling turquoise-white water streams, side mossy rocks & billowing splash foam at bottom"
+    },
+    {
+      "pillar": "P1-water",
+      "world": "prehistoric",
+      "category": "waterfall",
+      "slug": "waterfall-lava-cascade",
+      "dir": "tiledata/prehistoric/terrain_packs_v3/waterfalls/waterfall-lava-cascade",
+      "name": "화산 용암 3/4 절벽 폭포",
+      "en": "Volcanic Molten Lava Waterfall",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "용암폭포",
+        "화산폭포",
+        "마그마폭포"
+      ],
+      "prompt": "Dramatic 48x48 (3x3 tiles) 3/4 vertical molten magma cascade pouring over dark basalt rock lip with glowing gold-orange core & bubbling lava splash at bottom"
+    },
+    {
+      "pillar": "P1-water",
+      "world": "wasteland-ruins",
+      "category": "waterfall",
+      "slug": "waterfall-toxic-sludge",
+      "dir": "tiledata/wasteland-ruins/terrain_packs_v3/waterfalls/waterfall-toxic-sludge",
+      "name": "독성 폐수 3/4 파이프 폭포",
+      "en": "Toxic Industrial Sludge Waterfall",
+      "palette": "harness/object-gen-v2/palettes/wasteland-ruins.json",
+      "passable": false,
+      "tags": [
+        "독수폭포",
+        "폐수폭포",
+        "황무지폭포"
+      ],
+      "prompt": "48x48 (3x3 tiles) 3/4 vertical glowing toxic-green industrial runoff cascading from rusted pipe sluice into foaming sludge pool below"
+    },
+    {
+      "pillar": "P1-water",
+      "world": "sky-island",
+      "category": "waterfall",
+      "slug": "waterfall-cloud-aether",
+      "dir": "tiledata/sky-island/terrain_packs_v3/waterfalls/waterfall-cloud-aether",
+      "name": "천공 운해 에테르 폭포",
+      "en": "Celestial Cloud-Sea Aether Waterfall",
+      "palette": "harness/object-gen-v2/palettes/sky-island.json",
+      "passable": false,
+      "tags": [
+        "천공폭포",
+        "운해폭포",
+        "하늘폭포"
+      ],
+      "prompt": "Radiant 48x48 (3x3 tiles) 3/4 luminous pale-cyan skywater & mist pouring off a white marble cloud ledge into billowy cloud-foam below"
+    },
+    {
+      "pillar": "P1-water",
+      "world": "pirate-isles",
+      "category": "biome",
+      "slug": "coast-wave-beach",
+      "dir": "tiledata/pirate-isles/terrain_packs_v3/biomes/coast-wave-beach",
+      "name": "파도 포말 부서지는 백사장 해변",
+      "en": "Coastal Surf & White Sand Beach",
+      "palette": "harness/object-gen-v2/palettes/pirate-isles.json",
+      "passable": true,
+      "tags": [
+        "백사장해변",
+        "파도해변",
+        "모래사장"
+      ],
+      "prompt": "Sunlit warm tropical cream beach sand with gentle white surf foam waves lapping smoothly along the 47-blob shoreline; outer=turquoise sea"
+    },
+    {
+      "pillar": "P1-water",
+      "world": "beodeul-city",
+      "category": "portal",
+      "slug": "cliff-cave-portals",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/portals/cliff-cave-portals",
+      "name": "절벽 동굴·광산 입구 포털",
+      "en": "Cliffside Cave & Mine Entrance Portal",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "동굴입구",
+        "절벽동굴",
+        "광산입구"
+      ],
+      "prompt": "48x32 (3x2 tiles) 3/4 rocky cliffside cave mouth archway with shaded dark interior entrance on bottom-center tile (walkable entrance) and timber-braced mossy rock arch overhead"
+    },
+    {
+      "pillar": "P1-water",
+      "world": "snow-north",
+      "category": "bridge",
+      "slug": "frost-timber-bridge",
+      "dir": "tiledata/snow-north/terrain_packs_v3/bridges/frost-timber-bridge",
+      "name": "북방 설원 서리 통나무 다리",
+      "en": "Northern Frost Timber Bridge",
+      "palette": "harness/object-gen-v2/palettes/snow-north.json",
+      "passable": true,
+      "tags": [
+        "설원다리",
+        "통나무다리"
+      ],
+      "prompt": "Sturdy snow-dusted Nordic timber log bridge with thick railings & icy frost accents"
+    },
+    {
+      "pillar": "P1-water",
+      "world": "gothic-manor",
+      "category": "bridge",
+      "slug": "gothic-stone-bridge",
+      "dir": "tiledata/gothic-manor/terrain_packs_v3/bridges/gothic-stone-bridge",
+      "name": "고딕 석조 아치 교량",
+      "en": "Gothic Slate Arch Bridge",
+      "palette": "harness/object-gen-v2/palettes/gothic-manor.json",
+      "passable": true,
+      "tags": [
+        "고딕다리",
+        "석조교량"
+      ],
+      "prompt": "Dark gothic carved stone bridge with wrought-iron spear parapets & crimson lantern posts"
+    },
+    {
+      "pillar": "P1-water",
+      "world": "sky-island",
+      "category": "bridge",
+      "slug": "marble-sky-bridge",
+      "dir": "tiledata/sky-island/terrain_packs_v3/bridges/marble-sky-bridge",
+      "name": "천공 백대리석 아치교",
+      "en": "Celestial White Marble Bridge",
+      "palette": "harness/object-gen-v2/palettes/sky-island.json",
+      "passable": true,
+      "tags": [
+        "천공다리",
+        "대리석다리"
+      ],
+      "prompt": "Elegant sunlit white marble sky-bridge with golden trim & balustrade rails"
+    },
+    {
+      "pillar": "P1-water",
+      "world": "pirate-isles",
+      "category": "bridge",
+      "slug": "pirate-plank-bridge",
+      "dir": "tiledata/pirate-isles/terrain_packs_v3/bridges/pirate-plank-bridge",
+      "name": "해적 항구 밧줄 판자교",
+      "en": "Pirate Harbor Rope Plank Bridge",
+      "palette": "harness/object-gen-v2/palettes/pirate-isles.json",
+      "passable": true,
+      "tags": [
+        "해적다리",
+        "판자다리"
+      ],
+      "prompt": "Weathered driftwood plank dock bridge flanked by wooden mooring posts & coiled hemp rope"
+    },
+    {
+      "pillar": "P1-water",
+      "world": "wasteland-ruins",
+      "category": "bridge",
+      "slug": "scrap-steel-bridge",
+      "dir": "tiledata/wasteland-ruins/terrain_packs_v3/bridges/scrap-steel-bridge",
+      "name": "황무지 철근 고철 교량",
+      "en": "Wasteland Scrap Steel Bridge",
+      "palette": "harness/object-gen-v2/palettes/wasteland-ruins.json",
+      "passable": true,
+      "tags": [
+        "황무지다리",
+        "고철다리"
+      ],
+      "prompt": "Welded rusted diamond-plate scrap metal bridge with rebar guardrails"
+    },
+    {
+      "pillar": "P1-water",
+      "world": "wizarding-world",
+      "category": "bridge",
+      "slug": "arcane-stone-bridge",
+      "dir": "tiledata/wizarding-world/terrain_packs_v3/bridges/arcane-stone-bridge",
+      "name": "마법 세계 룬 석조 다리",
+      "en": "Wizarding Rune Stone Bridge",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "마법다리",
+        "룬석교"
+      ],
+      "prompt": "Warm medieval limestone bridge inlaid with subtle glowing sapphire rune stones & lantern piers"
+    },
+    {
+      "pillar": "P1-water",
+      "world": "farm-valley",
+      "category": "bridge",
+      "slug": "farm-log-bridge",
+      "dir": "tiledata/farm-valley/terrain_packs_v3/bridges/farm-log-bridge",
+      "name": "농장 시골 통나무 다리",
+      "en": "Countryside Farm Footbridge",
+      "palette": "harness/object-gen-v2/palettes/farm-valley.json",
+      "passable": true,
+      "tags": [
+        "농장다리",
+        "시골다리"
+      ],
+      "prompt": "Charming rustic timber plank creek bridge with simple wood rail posts"
+    },
+    {
+      "pillar": "P1-water",
+      "world": "prehistoric",
+      "category": "bridge",
+      "slug": "fallen-trunk-bridge",
+      "dir": "tiledata/prehistoric/terrain_packs_v3/bridges/fallen-trunk-bridge",
+      "name": "선사 거목 통나무 다리",
+      "en": "Prehistoric Fallen Giant-Log Bridge",
+      "palette": "harness/object-gen-v2/palettes/prehistoric.json",
+      "passable": true,
+      "tags": [
+        "선사다리",
+        "거목다리"
+      ],
+      "prompt": "Thick hollowed ancient mossy tree trunk & lashed vines spanning a jungle stream"
+    },
+    {
+      "pillar": "P1-water",
+      "world": "sf-station",
+      "category": "bridge",
+      "slug": "hardlight-deck-bridge",
+      "dir": "tiledata/sf-station/terrain_packs_v3/bridges/hardlight-deck-bridge",
+      "name": "SF 하드라이트 에너지 브릿지",
+      "en": "Sci-Fi Hardlight Deck Bridge",
+      "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+      "passable": true,
+      "tags": [
+        "SF다리",
+        "에너지브릿지"
+      ],
+      "prompt": "Sleek metallic frame spanning glowing translucent cyan hardlight walkway panels"
+    },
+    {
+      "pillar": "P1-water",
+      "world": "occult-zombie",
+      "category": "bridge",
+      "slug": "rusted-iron-bridge",
+      "dir": "tiledata/occult-zombie/terrain_packs_v3/bridges/rusted-iron-bridge",
+      "name": "오컬트 녹슨 폐철교",
+      "en": "Occult Rusted Iron Footbridge",
+      "palette": "harness/object-gen-v2/palettes/occult-zombie.json",
+      "passable": true,
+      "tags": [
+        "오컬트다리",
+        "폐철교"
+      ],
+      "prompt": "Grim weathered steel walkway bridge with chipped yellow caution paint & rusted rail"
+    },
+    {
+      "pillar": "P1-water",
+      "world": "hunter-gate",
+      "category": "bridge",
+      "slug": "mana-crystal-bridge",
+      "dir": "tiledata/hunter-gate/terrain_packs_v3/bridges/mana-crystal-bridge",
+      "name": "헌터 게이트 마력 결정 다리",
+      "en": "Hunter Gate Mana Crystal Bridge",
+      "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+      "passable": true,
+      "tags": [
+        "헌터다리",
+        "마력다리"
+      ],
+      "prompt": "Dark obsidian stone bridge edged with luminous blue-violet mana crystal pylons"
+    },
+    {
+      "pillar": "P1-water",
+      "world": "modern-campus",
+      "category": "bridge",
+      "slug": "campus-brick-bridge",
+      "dir": "tiledata/modern-campus/terrain_packs_v3/bridges/campus-brick-bridge",
+      "name": "캠퍼스 연못 붉은 벽돌 다리",
+      "en": "Campus Red-Brick Pond Bridge",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "캠퍼스다리",
+        "벽돌다리"
+      ],
+      "prompt": "Neat modern campus red-brick & limestone park footbridge with dark metal handrails"
+    },
+    {
+      "pillar": "P2-gimmick",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "gimmick-spike-floor",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/gimmick-spike-floor",
+      "name": "던전 가시 함정 바닥",
+      "en": "Dungeon Retractable Spike Trap Floor",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "가시함정",
+        "트랩바닥",
+        "함정바닥"
+      ],
+      "prompt": "Weathered dungeon stone tiles perforated with neat iron spike slots & metallic glinting trap tips; outer=dungeon stone"
+    },
+    {
+      "pillar": "P2-gimmick",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "gimmick-cracked-floor",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/gimmick-cracked-floor",
+      "name": "밟으면 무너지는 균열 바닥",
+      "en": "Fragile Cracked Collapse Floor",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "균열바닥",
+        "붕괴바닥",
+        "함정퍼즐"
+      ],
+      "prompt": "Fractured dungeon stone slabs spiderwebbed with clear dark fault fissures signaling breakable puzzle floor; outer=dungeon stone"
+    },
+    {
+      "pillar": "P2-gimmick",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "gimmick-sliding-ice",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/gimmick-sliding-ice",
+      "name": "미끄러운 거울 빙판 퍼즐 바닥",
+      "en": "Slick Mirror Sliding-Ice Puzzle Floor",
+      "palette": "harness/object-gen-v2/palettes/snow-north.json",
+      "passable": true,
+      "tags": [
+        "빙판퍼즐",
+        "미끄러운얼음",
+        "얼음퍼즐"
+      ],
+      "prompt": "Polished translucent pale-cyan mirror ice sheet with crisp diagonal specular gleams (classic RPG ice-slide puzzle floor); outer=frost snow"
+    },
+    {
+      "pillar": "P2-gimmick",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "gimmick-lava-stones",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/gimmick-lava-stones",
+      "name": "용암 위 현무암 징검다리",
+      "en": "Basalt Stepping Stones Over Lava",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "용암징검다리",
+        "현무암발판"
+      ],
+      "prompt": "Walkable cooled flat dark-basalt stepping stones set securely across glowing molten lava cracks; outer=molten lava"
+    },
+    {
+      "pillar": "P2-gimmick",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "gimmick-bog-stepping",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/gimmick-bog-stepping",
+      "name": "독늪 위 나무판·돌 징검다리",
+      "en": "Swamp Plank & Stone Stepping Path",
+      "palette": "harness/object-gen-v2/palettes/gothic-manor.json",
+      "passable": true,
+      "tags": [
+        "독늪발판",
+        "늪징검다리"
+      ],
+      "prompt": "Walkable weathered timber duckboards and mossy stepping stones bridging bubbling purple-green bog; outer=toxic bog"
+    },
+    {
+      "pillar": "P2-gimmick",
+      "world": "atlas-biome-interior",
+      "category": "track",
+      "slug": "track-minecart-rail",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/tracks/track-minecart-rail",
+      "name": "광산 탄차 철도 레일",
+      "en": "Minecart Wooden-Tie Iron Rail",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "광차레일",
+        "광산레일",
+        "탄차선로"
+      ],
+      "prompt": "Crisp 16-mask 4-way connecting narrow-gauge steel minecart tracks on weathered timber sleepers (transparent background)"
+    },
+    {
+      "pillar": "P2-gimmick",
+      "world": "atlas-biome-interior",
+      "category": "track",
+      "slug": "track-steam-railway",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/tracks/track-steam-railway",
+      "name": "대륙 증기 철도 선로",
+      "en": "Heavy Steam Railway Track",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "증기철도",
+        "기차선로",
+        "철도레일"
+      ],
+      "prompt": "Crisp 16-mask 4-way connecting heavy iron railway rails on gravel ballast & dark wooden ties (transparent background)"
+    },
+    {
+      "pillar": "P2-gimmick",
+      "world": "atlas-biome-interior",
+      "category": "track",
+      "slug": "track-sewer-grate",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/tracks/track-sewer-grate",
+      "name": "던전·도시 배수로 그레이팅",
+      "en": "Iron Drainage Channel Grating",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "배수로",
+        "그레이팅",
+        "하수구격자"
+      ],
+      "prompt": "Crisp 16-mask 4-way connecting recessed dark-iron drainage grates and stone curb gutter channels (transparent background)"
+    },
+    {
+      "pillar": "P2-gimmick",
+      "world": "atlas-biome-interior",
+      "category": "track",
+      "slug": "track-sf-conduit",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/tracks/track-sf-conduit",
+      "name": "SF 바닥 에너지 도관·케이블",
+      "en": "Sci-Fi Floor Power Conduit",
+      "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+      "passable": true,
+      "tags": [
+        "SF도관",
+        "에너지케이블",
+        "전력선"
+      ],
+      "prompt": "Crisp 16-mask 4-way connecting armored alloy floor cable conduits with glowing cyan data line (transparent background)"
+    },
+    {
+      "pillar": "P2-gimmick",
+      "world": "atlas-biome-interior",
+      "category": "track",
+      "slug": "track-arcane-leyline",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/tracks/track-arcane-leyline",
+      "name": "마법진 발광 룬 회선",
+      "en": "Glowing Arcane Leyline Rune Circuit",
+      "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+      "passable": true,
+      "tags": [
+        "마법회선",
+        "룬라인",
+        "전송선"
+      ],
+      "prompt": "Crisp 16-mask 4-way connecting inlaid glowing sapphire-violet arcane rune energy channels on carved trim (transparent background)"
+    },
+    {
+      "pillar": "P2-boss",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "boss-obsidian-rift",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/boss-obsidian-rift",
+      "name": "마왕성 흑요석 마그마 균열 바닥",
+      "en": "Demon Citadel Obsidian Rift Floor",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "마왕성바닥",
+        "흑요석바닥",
+        "보스아레나"
+      ],
+      "prompt": "Imposing dark carved obsidian sanctuary slabs veined with subtle glowing crimson-orange lava cracks along borders; outer=volcanic stone"
+    },
+    {
+      "pillar": "P2-boss",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "boss-golden-sanctuary",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/boss-golden-sanctuary",
+      "name": "천공 황금 대리석 신전 회랑",
+      "en": "Celestial Golden Marble Sanctuary",
+      "palette": "harness/object-gen-v2/palettes/sky-island.json",
+      "passable": true,
+      "tags": [
+        "황금신전",
+        "천공신전바닥",
+        "성역바닥"
+      ],
+      "prompt": "Radiant ivory-white temple flagstones bordered with intricate gilded golden mosaic inlays; outer=celestial cloud"
+    },
+    {
+      "pillar": "P2-boss",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "boss-sunken-temple",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/boss-sunken-temple",
+      "name": "침수된 고대 해저 신전 바닥",
+      "en": "Sunken Underwater Ancient Temple",
+      "palette": "harness/object-gen-v2/palettes/pirate-isles.json",
+      "passable": true,
+      "tags": [
+        "해저신전",
+        "침수유적",
+        "수몰신전"
+      ],
+      "prompt": "Weathered sea-green ancient coral-encrusted temple flagstones covered in shallow luminous water caustics; outer=deep sea"
+    },
+    {
+      "pillar": "P2-boss",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "boss-astral-void",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/boss-astral-void",
+      "name": "성운·별빛 차원 우주 바닥",
+      "en": "Astral Nebula Starfield Floor",
+      "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+      "passable": true,
+      "tags": [
+        "우주바닥",
+        "차원바닥",
+        "별빛성운"
+      ],
+      "prompt": "Deep velvety cosmic navy-indigo astral walkway dusted with subtle cyan-violet starlight constellations & crystalline border; outer=deep void"
+    },
+    {
+      "pillar": "P2-boss",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "boss-scorched-ash",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/boss-scorched-ash",
+      "name": "불탄 결전장 화산재·잿더미 땅",
+      "en": "Scorched Battlefield Cinder & Ash",
+      "palette": "harness/object-gen-v2/palettes/wasteland-ruins.json",
+      "passable": true,
+      "tags": [
+        "불탄전장",
+        "잿더미땅",
+        "결전장바닥"
+      ],
+      "prompt": "Calm muted charcoal-grey compacted ash and charred ground with faint ember flecks in b01..b15; outer=dark wasteland"
+    },
+    {
+      "pillar": "P2-boss",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "boss-crystal-palace",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/boss-crystal-palace",
+      "name": "에테르 수정 궁전 유리 석판",
+      "en": "Aether Crystal Palace Floor",
+      "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+      "passable": true,
+      "tags": [
+        "수정궁전",
+        "에테르바닥",
+        "크리스탈바닥"
+      ],
+      "prompt": "Polished faceted pale-sapphire and lavender crystalline palace flagstones with crisp beveled edges; outer=dark crystal"
+    },
+    {
+      "pillar": "P2-boss",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "boss-blood-sanctum",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/boss-blood-sanctum",
+      "name": "뱀파이어 붉은 대리석 의식장",
+      "en": "Vampire Crimson Marble Sanctum",
+      "palette": "harness/object-gen-v2/palettes/gothic-manor.json",
+      "passable": true,
+      "tags": [
+        "뱀파이어의식장",
+        "붉은대리석",
+        "고딕보스장"
+      ],
+      "prompt": "Dark charcoal-and-crimson veined gothic ritual marble tiles with subtle silver-rose trim; outer=dark slate"
+    },
+    {
+      "pillar": "P2-boss",
+      "world": "atlas-biome-interior",
+      "category": "biome",
+      "slug": "boss-jade-summit",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/biomes/boss-jade-summit",
+      "name": "무림 천하제일 비무대 백옥 바닥",
+      "en": "Murim Grand Tournament White-Jade Stage",
+      "palette": "harness/object-gen-v2/palettes/murim-wuxia.json",
+      "passable": true,
+      "tags": [
+        "비무대",
+        "백옥바닥",
+        "무림결투장"
+      ],
+      "prompt": "Luminous pale-jade & cream carved martial-arts arena stone tiles bordered with carved cloud stone trim; outer=mountain stone"
+    }
+  ]
+}
