@@ -40,6 +40,7 @@ export const SCARLOXY_CHIPSET_ASSETS = [
   { textureKey: "tex_scarloxy_chipset_grassland", path: `${ASSET_DIR}/scarloxy-chipset-grassland.png`, name: "Scarloxy 초원 마을 ChipSet" },
   { textureKey: "tex_scarloxy_chipset_wilds", path: `${ASSET_DIR}/scarloxy-chipset-wilds.png`, name: "Scarloxy 사막/설원 ChipSet" },
   { textureKey: "tex_scarloxy_chipset_indoor", path: `${ASSET_DIR}/scarloxy-chipset-indoor.png`, name: "Scarloxy 실내 가구 ChipSet (가구만 · 바닥·벽 없음)" },
+  { textureKey: "tex_scarloxy_chipset_city", path: `${ASSET_DIR}/scarloxy-chipset-city.png`, name: "Scarloxy 대도시 ChipSet (GBA 포켓몬)" },
 ] as const satisfies readonly ScarloxyBundledAsset[];
 
 export const SCARLOXY_CHARSET_ASSETS = [
@@ -205,6 +206,8 @@ const TERRAIN_BLOCK_LABELS: Record<string, { readonly name: string; readonly des
   "sand-terrain": { name: "사막 지형", description: "사막 모래밭·풀 패치·절벽 링 지형입니다. 절벽 타일은 통행 설정을 조정하세요." },
   "ice-terrain": { name: "설원 지형", description: "설원 눈밭·풀 패치·절벽 링 지형입니다. 절벽 타일은 통행 설정을 조정하세요." },
   "indoor-all": { name: "실내 타일", description: "실내 벽 프레임·바닥·창문·계단 단상 타일입니다. 벽 타일은 통행 불가로 조정해 사용하세요." },
+  "city-road-kit": { name: "대도시 도로·횡단보도·인도", description: "포켓몬 대도시 아스팔트 차도·횡단보도·보도블록·공원 녹지 지형입니다." },
+  "city-plaza-tiles": { name: "대도시 광장 바닥·계단", description: "포켓몬 대도시 중앙 광장 석재 바닥·문양 타일·계단 지형입니다." },
 };
 
 /**

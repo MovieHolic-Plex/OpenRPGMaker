@@ -505,6 +505,179 @@
           "kind": "furniture"
         }
       ]
+    },
+    {
+      "file": "scarloxy-chipset-city.png",
+      "blocks": [
+        {
+          "name": "city-road-kit",
+          "col": 0,
+          "row": 0,
+          "w": 8,
+          "h": 4,
+          "kind": "terrain"
+        },
+        {
+          "name": "city-plaza-tiles",
+          "col": 8,
+          "row": 0,
+          "w": 4,
+          "h": 4,
+          "kind": "terrain"
+        },
+        {
+          "name": "city-fountain",
+          "col": 12,
+          "row": 0,
+          "w": 3,
+          "h": 3,
+          "kind": "structure"
+        },
+        {
+          "name": "city-tree-planter",
+          "col": 15,
+          "row": 0,
+          "w": 2,
+          "h": 3,
+          "kind": "tree"
+        },
+        {
+          "name": "city-bus-shelter",
+          "col": 17,
+          "row": 0,
+          "w": 3,
+          "h": 2,
+          "kind": "structure"
+        },
+        {
+          "name": "city-lamp",
+          "col": 20,
+          "row": 0,
+          "w": 1,
+          "h": 3,
+          "kind": "structure"
+        },
+        {
+          "name": "city-traffic-light",
+          "col": 21,
+          "row": 0,
+          "w": 1,
+          "h": 3,
+          "kind": "structure"
+        },
+        {
+          "name": "city-vending",
+          "col": 22,
+          "row": 0,
+          "w": 1,
+          "h": 2,
+          "kind": "structure"
+        },
+        {
+          "name": "city-kiosk",
+          "col": 23,
+          "row": 0,
+          "w": 1,
+          "h": 2,
+          "kind": "structure"
+        },
+        {
+          "name": "city-bench",
+          "col": 24,
+          "row": 0,
+          "w": 2,
+          "h": 1,
+          "kind": "structure"
+        },
+        {
+          "name": "city-flowerbox",
+          "col": 26,
+          "row": 0,
+          "w": 2,
+          "h": 1,
+          "kind": "deco"
+        },
+        {
+          "name": "city-postbox-trash",
+          "col": 28,
+          "row": 0,
+          "w": 2,
+          "h": 1,
+          "kind": "structure"
+        },
+        {
+          "name": "city-car-red",
+          "col": 24,
+          "row": 1,
+          "w": 4,
+          "h": 2,
+          "kind": "structure"
+        },
+        {
+          "name": "city-car-blue-front",
+          "col": 28,
+          "row": 1,
+          "w": 2,
+          "h": 3,
+          "kind": "structure"
+        },
+        {
+          "name": "city-bus",
+          "col": 17,
+          "row": 4,
+          "w": 5,
+          "h": 2,
+          "kind": "structure"
+        },
+        {
+          "name": "city-pokemart",
+          "col": 0,
+          "row": 4,
+          "w": 5,
+          "h": 5,
+          "kind": "structure"
+        },
+        {
+          "name": "city-cafe-shop",
+          "col": 5,
+          "row": 4,
+          "w": 5,
+          "h": 5,
+          "kind": "structure"
+        },
+        {
+          "name": "city-subway-station",
+          "col": 10,
+          "row": 4,
+          "w": 6,
+          "h": 5,
+          "kind": "structure"
+        },
+        {
+          "name": "city-dept-store",
+          "col": 0,
+          "row": 9,
+          "w": 7,
+          "h": 7,
+          "kind": "structure"
+        },
+        {
+          "name": "city-radio-tower",
+          "col": 7,
+          "row": 9,
+          "w": 6,
+          "h": 7,
+          "kind": "structure"
+        },
+        {
+          "name": "city-apartment",
+          "col": 13,
+          "row": 9,
+          "w": 6,
+          "h": 7,
+          "kind": "structure"
+        }
+      ]
     }
   ],
   "charsets": [
