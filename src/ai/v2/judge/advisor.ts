@@ -175,8 +175,21 @@ function openingText(project: Project): string {
   if (!op) return "없음";
   const scenes = (Array.isArray(op.scenes) ? op.scenes : []) as Obj[];
   const entry = obj(op.entry);
+  const stage = obj(op.stage);
+  const book = obj((project.meta as unknown as Obj | undefined)?.oprnOpeningBook);
   const factory = scenes.some((s) => s.resourceId === "oprn-still-kingdom-day" || s.isDefault === true);
-  return `${op.enabled ? "켜짐" : "꺼짐"}${entry ? ` 재생 ${String(entry.mode ?? "")}` : ""} · 장면 ${scenes.length}개${factory ? " · ⚠ 프로젝트 공장 기본(왕국·검 이야기) 그대로" : ""}: ${scenes.slice(0, 5).map((s) => `${String(s.kind)}${s.resourceId ? `(${String(s.resourceId)})` : ""} 「${clip(String(s.narration ?? ""), 40)}」`).join(" / ")}`;
+  const stageNote = stage ? ` · 라이브 무대(${String(stage.mapId ?? "")}:${String(stage.eventId ?? "")})` : "";
+  const bookNote = book ? ` · 스토리북(${String(book.ink ?? "amber")})` : "";
+  const sceneDesc = scenes.slice(0, 5).map((s) => {
+    const comp = obj(s.composition);
+    const e3d = obj(comp?.engine3d);
+    if (e3d) {
+      const shots = Array.isArray(e3d.shots) ? e3d.shots.length : 0;
+      return `animatic[3D:${String(e3d.engine ?? "")},${shots}샷] 「${clip(String(e3d.title ?? s.narration ?? ""), 40)}」`;
+    }
+    return `${String(s.kind)}${s.resourceId ? `(${String(s.resourceId)})` : ""} 「${clip(String(s.narration ?? ""), 40)}」`;
+  }).join(" / ");
+  return `${op.enabled ? "켜짐" : "꺼짐"}${entry ? ` 재생 ${String(entry.mode ?? "")}` : ""}${stageNote}${bookNote} · 장면 ${scenes.length}개${factory ? " · ⚠ 프로젝트 공장 기본(왕국·검 이야기) 그대로" : ""}${sceneDesc ? `: ${sceneDesc}` : ""}`;
 }
 
 function titleText(project: Project): string {

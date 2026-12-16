@@ -21,6 +21,7 @@ import { resolveSeCatalogAssetUrl } from "@/assets/seCatalogResolver";
 import { resolveAssetResourceUrl } from "@/assets/generatedAssetResourceResolver";
 import { collectResourceIds } from "@/project/io/resourceReferenceValidation";
 import { searchResources } from "@/assets/resourceSearch";
+import { horrorSoundFor } from "@/ai/v2/story/horrorSounds";
 import { createBlankProject } from "@/project/defaults";
 
 describe("CC0 효과음 카탈로그", () => {
@@ -147,5 +148,35 @@ describe("CC0 효과음 카탈로그", () => {
         `"${dir}" 검색에 징글 없음`,
       ).toBe(true);
     }
+  });
+
+  it("단음절·일반 한국어 효과음 질의가 주문·괴수 트림·벌레 물기·원룸 소음·타 장르 8비트 효과음으로 오탐되지 않는다", () => {
+    const project = createBlankProject();
+    const topId = (q: string) => searchResources("se", q, { audioProject: project })[0]?.resourceId ?? "";
+
+    expect(topId("문")).toBe("cc0-se-osx-door-open");
+    expect(topId("문 열기")).toBe("cc0-se-osx-door-open");
+    expect(topId("문 닫기")).toBe("cc0-se-osx-door-close-01");
+    expect(topId("상자")).toBe("cc0-se-osx-wooded-box-open");
+    expect(topId("물")).toBe("cc0-se-osx-splash-01");
+    expect(topId("돈")).toBe("cc0-se-orp-inventory-coin");
+    expect(topId("타격")).toBe("cc0-se-osx-hit-01");
+    expect(topId("베기")).toBe("cc0-se-ors-blade-01");
+    expect(topId("종")).toBe("cc0-se-osx-bell-01");
+    expect(topId("회복")).toBe("easyrpg-sound-recovery5");
+    expect(topId("노크")).toBe("easyrpg-sound-knock");
+
+    for (const q of ["문", "물", "비", "활", "점프", "돈", "회복", "획득", "베기", "파도"]) {
+      const id = topId(q);
+      expect(id, `${q} 결과 없음`).not.toBe("");
+      expect(id.startsWith("cc0-se-orp-npc-"), `${q} -> 몬스터 음성 오탐: ${id}`).toBe(false);
+      expect(id.startsWith("cc0-sound-monster-"), `${q} -> 몬스터 수집 전용 효과음 오탐: ${id}`).toBe(false);
+      expect(id.startsWith("cc0-sound-mk-op-"), `${q} -> 데모 오프닝 음원 오탐: ${id}`).toBe(false);
+    }
+
+    expect(horrorSoundFor("비명")?.key).toBe("scream");
+    expect(horrorSoundFor("심장 고동")?.key).toBe("heartbeat");
+    expect(horrorSoundFor("삐걱임")?.key).toBe("creak");
+    expect(horrorSoundFor("속삭임")?.key).toBe("whisper");
   });
 });

@@ -20,7 +20,7 @@ import { conditionWaitScenes } from "@/player/runtimeConditionWait";
 import { canMoveFootprint, inBounds, isPassable, ledgeDirectionAt } from "@/project/collision";
 import { qaGodModeForScene, qaNoclipForScene, qaNoEncountersForScene } from "@/player/qaRuntimeControls";
 import { slideAfterStep, slideRuleAt } from "@/project/slideTiles";
-import { findActionableEventAt, findActionEventAcrossCounter } from "@/player/counterActionTarget";
+import { findActionableEventAt, findActionEventAcrossCounter, isTalkableAcrossCounter } from "@/player/counterActionTarget";
 import { objectClusterAt } from "@/project/objectFootprint";
 import { loopStepTarget, wrapLoopPosition } from "@/project/mapLoop";
 // 경로 세팅은 잎 모듈에 있다(가벼운 소비자가 이 파일 전체를 끌어오지 않도록) — 기존
@@ -982,7 +982,9 @@ function performAction(
   const subPos = readSceneSubtilePosition(scene as object & { readonly map?: { readonly id?: string } });
   const candidateFrontCells = subPos
     ? (() => {
-        const list = subtileActionCandidateCells(subPos.x, subPos.y, scene.facing, playerBody.footprint);
+        // 서브타일 후보가 바라보는 축으로 2칸 앞(중간 오브젝트 너머)까지 튀지 않도록 정면 1칸 줄에만 가둔다.
+        const list = subtileActionCandidateCells(subPos.x, subPos.y, scene.facing, playerBody.footprint)
+          .filter((c) => (delta.x !== 0 ? c.x === defaultTx : c.y === defaultTy));
         if (!list.some((c) => c.x === defaultTx && c.y === defaultTy)) list.push({ x: defaultTx, y: defaultTy });
         return list;
       })()
@@ -1066,7 +1068,13 @@ function performAction(
     runtimeEventViewsForMap(world.project, scene.map, scene.session, scene.eventPositions),
     scene.tileX,
     scene.tileY,
-    { front: { x: tx, y: ty }, preferIds: new Set(objectiveMarkerIds(scene as PlaySceneContext)), usable: (view) => interactionPromptLabel(view.page) !== null, fieldFoe: isFieldFoeView },
+    {
+      front: { x: tx, y: ty },
+      preferIds: new Set(objectiveMarkerIds(scene as PlaySceneContext)),
+      usable: (view) => interactionPromptLabel(view.page) !== null,
+      fieldFoe: isFieldFoeView,
+      isCellBlocked: (x, y) => !inBounds(scene.map, x, y) || !isPassable(world.project, scene.map, x, y),
+    },
   );
   if (nearby) {
     if (nearby.view.event.id === scene.lastActionTargetKey) return true;
@@ -1148,8 +1156,10 @@ function findEventOnFacedObject(
     // 예전에는 가장 가까운 것만 골라서 1×1 기물도 두 칸 건너에서 발동했다(2026-11-05 사장 보고).
     if (!canExamineFrom(cluster.cells, map.width, scene.tileX, scene.tileY, x, y)) continue;
     const view = findRuntimeEventInScene(scene, x, y, "action");
+    // 가구 클러스터 확장은 책장·벽 장치 같은 기물 조사 지점 전용이다 — 기물 너머·오버행에 서 있는 사람 NPC 대화를 열어 주지 않는다.
+    if (!view || isTalkableAcrossCounter(view)) continue;
     const d = Math.abs(x - tx) + Math.abs(y - ty);
-    if (view && d < bestD) { best = view; bestD = d; }
+    if (d < bestD) { best = view; bestD = d; }
   }
   return best;
 }

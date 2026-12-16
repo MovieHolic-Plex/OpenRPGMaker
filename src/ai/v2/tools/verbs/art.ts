@@ -69,7 +69,7 @@ export function artVerbs(c: VerbContext) {
       if (!env.generateImage) {
         session.artAttempts.set(target, { status: "unavailable", error: "image generation is not available in this run" });
         if (target === "opening") {
-          return text({ ok: false, summary: "Picture generation is unavailable in this run — recorded. Finish the opening without generated CG using compose_opening (map-tour, mood title-card, or fitting landscape parallax) and/or author_opening_stage." });
+          return text({ ok: false, summary: "Picture generation is unavailable in this run — recorded. Finish the opening without generated CG via recommend_opening_engine → compose_3d_opening (hd2d-diorama / voxel-baked-ao / ps1-retro-3d / pixelated-3d), compose_opening (2D 60-technique / custom vector layers / map-tour / editorial title-card), make_opening_storybook, or author_opening_stage." });
         }
         if (target === "cg" || target === "gameOver" || target === "battleBackdrop") {
           return text({ ok: false, summary: `Picture generation is unavailable in this run — recorded. Proceed without generated ${target} art and note in the report that image generation was unavailable.` });
@@ -147,7 +147,7 @@ export function artVerbs(c: VerbContext) {
         const failures = (prior?.failures ?? 0) + 1;
         if (prior?.status !== "ok") session.artAttempts.set(target, { status: "failed", error: message.slice(0, 300), failures });
         if (target === "opening") {
-          return text({ ok: false, summary: `Opening CG generation failed (${failures}/2 recorded): ${message.slice(0, 200)}. Finish cleanly with compose_opening (map-tour / mood title-card / fitting parallax) and author_opening_stage without stalling.` });
+          return text({ ok: false, summary: `Opening CG generation failed (${failures}/2 recorded): ${message.slice(0, 200)}. Finish cleanly via recommend_opening_engine → compose_3d_opening (hd2d-diorama / voxel-baked-ao / ps1-retro-3d / pixelated-3d), compose_opening (2D 60-technique / custom vector layers / map-tour), make_opening_storybook, or author_opening_stage without stalling.` });
         }
         if (target === "cg" || target === "gameOver" || target === "battleBackdrop") {
           return text({ ok: false, summary: `${target} art generation failed (${failures}/2 recorded): ${message.slice(0, 200)}. Try once more with a simpler scene prompt or fall back cleanly without stalling.` });
@@ -161,7 +161,7 @@ export function artVerbs(c: VerbContext) {
         const failures = (prior?.failures ?? 0) + 1;
         if (prior?.status !== "ok") session.artAttempts.set(target, { status: "failed", error: `undecodable image: ${decodable.reason}`.slice(0, 300), failures });
         if (target === "opening") {
-          return text({ ok: false, summary: `The generated opening CG is not a valid image (${decodable.reason}) — it was NOT registered. Fall back to compose_opening (map-tour / mood title-card) and author_opening_stage.` });
+          return text({ ok: false, summary: `The generated opening CG is not a valid image (${decodable.reason}) — it was NOT registered. Fall back via recommend_opening_engine → compose_3d_opening (hd2d-diorama / voxel-baked-ao / ps1-retro-3d / pixelated-3d), compose_opening (2D 60-technique / custom layers / map-tour), make_opening_storybook, or author_opening_stage.` });
         }
         if (target === "cg" || target === "gameOver" || target === "battleBackdrop") {
           return text({ ok: false, summary: `The generated ${target} image is not a valid image (${decodable.reason}) — it was NOT registered (${failures}/2 recorded).` });
@@ -221,7 +221,7 @@ export function artVerbs(c: VerbContext) {
       session.artAttempts.set(target, { status: "ok" });
       await env.checkpoint("generate_art");
       if (target === "opening") {
-        return text({ ok: true, summary: `Opening key-art CG generated (${image.provider} ${image.model}) and registered as ${resourceId}. Attach it in compose_opening via { template:'key-cg', resourceId:'${resourceId}' } or { template:'title-card', resourceId:'${resourceId}' }. Pass referenceResourceId:'${resourceId}' on next generate_art{target:'opening'} calls to keep the exact same art style and palette.`, data: { resourceId } });
+        return text({ ok: true, summary: `Opening key-art CG generated (${image.provider} ${image.model}) and registered as ${resourceId}. Attach it in your chosen paradigm — compose_opening (any of the 60 motion templates, editorial OP, or template:'custom', not just key-cg), compose_3d_opening{spec:{engine:'depth-mesh-25d', ...}}, or make_opening_storybook. Pass referenceResourceId:'${resourceId}' on next generate_art{target:'opening'} calls to keep the exact same art style and palette.`, data: { resourceId } });
       }
       if (target === "cg") {
         return text({ ok: true, summary: `Event CG generated (${image.provider} ${image.model}) and registered as ${resourceId} (kind:'picture'). Display it in an event or cutscene with a picture command ({ kind:'picture', action:'show', pictureId:1, resourceId:'${resourceId}', x:0, y:0, opacity:255 }) and erase it afterwards ({ kind:'picture', action:'erase', pictureId:1 }). Pass referenceResourceId:'${resourceId}' for visual continuity in follow-up CGs.`, data: { resourceId } });

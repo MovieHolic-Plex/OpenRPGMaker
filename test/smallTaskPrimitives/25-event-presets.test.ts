@@ -7,6 +7,7 @@ import { mapTarget, type SmallTaskTarget } from "@/editor/smallTask/target";
 import { PASSIVE_MOVEMENT } from "@/editor/tools/eventCompile";
 import { createInterpreter } from "@/player/interpreter";
 import { isPassable, isPassableLanding } from "@/project/collision";
+import { isTableOrDeskTile } from "@/project/counterTiles";
 import { ensureSwitchVariableSlots } from "@/project/defaults/blankProject";
 import { createBlankMap } from "@/project/defaults/defaultMaps";
 import { doorstepArrival } from "@/project/doorEntries";
@@ -328,7 +329,7 @@ it("표지판은 배치 후 주인공 통행 사각을 가리는 자리만 남�
   expect(map.events).toEqual([]);
 });
 
-it.each(["벽", "카운터"])("표지판은 %s 주변에 읽을 자리가 있으면 고른 칸을 유지한다", surface => {
+it.each(["벽", "탁자"])("표지판은 %s 주변에 읽을 자리가 있으면 고른 칸을 유지한다", surface => {
   const project = blankWithMap();
   const map = project.maps[project.startMapId];
   const floor = map.lowerTiles[0]!;
@@ -337,11 +338,11 @@ it.each(["벽", "카운터"])("표지판은 %s 주변에 읽을 자리가 있으
     map.lowerTiles[2 * map.width + 3] = floor;
   } else {
     const tileset = project.tilesets[map.tilesetId];
-    const counter = tileset.passability.findIndex(pass => pass && !pass.up && !pass.down && !pass.left && !pass.right);
-    expect(counter).toBeGreaterThanOrEqual(0);
-    project.tilesets = { ...project.tilesets, [map.tilesetId]: { ...tileset, counterTiles: [counter] } };
+    const tableTile = tileset.passability.findIndex((pass, idx) => pass && !pass.up && !pass.down && !pass.left && !pass.right && isTableOrDeskTile(tileset, idx));
+    expect(tableTile).toBeGreaterThanOrEqual(0);
+    project.tilesets = { ...project.tilesets, [map.tilesetId]: { ...tileset, counterTiles: [tableTile] } };
     map.lowerTiles[2 * map.width + 2] = floor;
-    map.lowerTiles[2 * map.width + 3] = counter;
+    map.lowerTiles[2 * map.width + 3] = tableTile;
     map.lowerTiles[2 * map.width + 4] = floor;
     expect([[1, 2], [2, 1], [2, 3], [3, 2]].some(([x, y]) => isPassable(project, map, x, y))).toBe(false);
   }

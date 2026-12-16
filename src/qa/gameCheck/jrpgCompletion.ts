@@ -8,7 +8,7 @@
 
 import { SEGMENT_END_ENDING_ID, SEGMENT_ROUTE_MAP_ID } from "@/project/playableSegmentContract";
 import { isTitleCardNarration } from "@/project/defaults/defaultOpeningSequence";
-import { assessOpeningQuality, isMovingPictureShot, MIN_MOVING_OPENING_MS, MIN_MOVING_OPENING_SHOTS, OPENING_STYLE_GUIDE } from "@/project/openingQuality";
+import { assessOpeningQuality, isMovingPictureShot, OPENING_STYLE_GUIDE } from "@/project/openingQuality";
 import type { CinematicSequence, Project } from "@/project/types";
 import { briefTextOf } from "./brief";
 import { visitAllCommands } from "./walk";
@@ -58,12 +58,17 @@ export function jrpgCompletionGateApplies(project: Project, task = ""): boolean 
  * 오프닝이 제목 카드뿐인가 — 도입을 쓰지 않은 채 끝낸 것이다. 카드는 「— 제목 —」 모양(제목과 달라도·씨앗의 「— 새 게임 —」 포함),
  * 기본 제목 「새 게임」 글, 또는 게임 제목만 적은 글이다. 사용자가 끈 오프닝(enabled:false)·빈 오프닝은 아니다(빈 것은 부르는 쪽이 따로 본다).
  */
-export function openingIsOnlyTitleCard(opening: CinematicSequence | undefined, title?: string): boolean {
+export function openingIsOnlyTitleCard(
+  opening: CinematicSequence | undefined,
+  title?: string,
+  options?: { readonly hasStorybook?: boolean },
+): boolean {
   if (!opening || opening.enabled === false) return false;
+  if (opening.stage || options?.hasStorybook) return false;
   const scenes = opening.scenes ?? [];
   if (scenes.length === 0) return false;
   if (scenes.length === 1 && scenes[0]?.kind === "text") return true;
-  // 정지 그림 슬라이드뿐이면 미완 — 움직이는 그림 샷(도트 격자든 480×270 고해상도든)이 하나라도 있으면 아니다.
+  // 정지 그림 슬라이드뿐이면 미완 — 움직이는 그림 샷(도트 격자·480×270 고해상도·3D 엔진)이나 엔진 무대·스토리북이 있으면 아니다.
   if (scenes.some((scene) => scene.kind === "image") && !scenes.some(isMovingPictureShot)) return true;
   return scenes.every((scene) => scene.kind === "text" && typeof scene.narration === "string" && isTitleCardNarration(scene.narration, title));
 }
@@ -103,15 +108,17 @@ export function jrpgCompletionGaps(project: Project, briefText = briefTextOf(pro
   }
 
   // 1b) 오프닝 — 비어 있거나 제목/단문 카드 한 장, 정지 그림 슬라이드뿐이거나, 움직이는 그림 샷이 모자라면 미완이다.
-  //     형식(도트 격자·해상도)은 보지 않는다 — compose_opening 480×270·폴른 스타·시차 파노라마·도트 격자 모두 같은 기준이다(2026-11-29).
+  //     형식(도트 격자·해상도)은 보지 않으며, 3D 공간 시네마·2D 모션·라이브 맵 무대(stage)·스토리북(oprnOpeningBook) 모두 정식 패러다임으로 인정한다.
   const opening = project.system?.opening;
-  const openingEmpty = Boolean(userTask) && opening?.enabled !== false && (opening?.scenes ?? []).length === 0;
-  if (openingEmpty || openingIsOnlyTitleCard(opening, project.system?.titleScreen?.title ?? project.meta?.title)) {
-    gaps.push(`오프닝이 제목 카드(「— …  —」) 한 장뿐이거나 정지 슬라이드뿐입니다 — 새 게임을 누르면 검은 화면에 글자만 뜨거나 정지 그림만 넘어갑니다. 움직이는 그림 샷 ${MIN_MOVING_OPENING_SHOTS}개 이상·합 ${MIN_MOVING_OPENING_MS / 1000}초 이상으로 이 게임의 도입을 만들어 넣으세요. ${OPENING_STYLE_GUIDE}`);
-  } else if (Boolean(userTask) && opening && opening.enabled !== false) {
+  const hasStage = Boolean(opening?.stage);
+  const hasStorybook = Boolean(project.meta?.oprnOpeningBook && (opening?.scenes ?? []).length >= 2);
+  const openingEmpty = Boolean(userTask) && opening?.enabled !== false && !hasStage && (opening?.scenes ?? []).length === 0;
+  if (openingEmpty || openingIsOnlyTitleCard(opening, project.system?.titleScreen?.title ?? project.meta?.title, { hasStorybook })) {
+    gaps.push(`오프닝이 제목 카드(「— …  —」) 한 장뿐이거나 정지 슬라이드뿐입니다 — 새 게임을 누르면 검은 화면에 글자만 뜨거나 정지 그림만 넘어갑니다. recommend_opening_engine 으로 이 작품에 맞는 패러다임을 골라 도입을 연출하세요. ${OPENING_STYLE_GUIDE}`);
+  } else if (Boolean(userTask) && opening && opening.enabled !== false && !hasStorybook) {
     const quality = assessOpeningQuality(opening);
     if (!quality.ok) {
-      gaps.push(`오프닝이 아직 도입이 되지 못했습니다 — ${quality.shortfalls.join(", ")}. 그림이 있고 실제로 움직이는(카메라 이동·키프레임·걷기·입자·빛) 샷으로 채우세요. ${OPENING_STYLE_GUIDE}`);
+      gaps.push(`오프닝이 아직 도입이 되지 못했습니다 — ${quality.shortfalls.join(", ")}. ${OPENING_STYLE_GUIDE}`);
     }
   }
 

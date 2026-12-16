@@ -63,10 +63,10 @@ type LiftScene = {
   readonly game: { readonly canvas?: HTMLCanvasElement | null };
 };
 
-/** 덮개(대사창·선택지 창)의 가장 위 화면 y(px). 없으면 undefined. */
+/** 덮개(하단 대사창·선택지 창)의 가장 위 화면 y(px). 머리 위 말풍선(.dialogue-balloon)은 하단 덮개가 아니므로 제외한다. 없으면 undefined. */
 function coverTopPx(host: HTMLElement): number | undefined {
   let top: number | undefined;
-  const nodes = host.querySelectorAll<HTMLElement>(".dialogue-overlay .dialogue-box, [data-testid='runtime-choices']");
+  const nodes = host.querySelectorAll<HTMLElement>(".dialogue-overlay .dialogue-box:not(.dialogue-balloon), [data-testid='runtime-choices']");
   for (const node of nodes) {
     if (node.dataset.dialoguePhase === "exit") continue;
     const rect = node.getBoundingClientRect();

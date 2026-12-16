@@ -5,14 +5,19 @@ import { STARTER_TITLE_BGM_ID } from "@/assets/bgmStarterTracks";
 import { keepOpeningStage, type CinematicScene, type CinematicSequence } from "@/project/cinematicSettings";
 import { validateOpeningAnimatic, type OpeningAnimatic } from "@/project/openingAnimatic";
 import {
+  ALL_3D_MODULE_KINDS,
   HD2D_BUNDLED_ASSET_MAP,
   HD2D_CHARACTER_PRESETS,
+  normalizeOpening3DSpecInput,
   OPENING_2D_ARCHETYPES,
   OPENING_3D_ENGINE_KINDS,
   OPENING_ENGINE_CATALOG,
   opening3DTotalDurationMs,
+  PIXELATED_3D_MODULE_KINDS,
+  PS1_MODULE_KINDS,
   recommendOpeningEngine,
   validateOpening3DSpec,
+  VOXEL_MODULE_KINDS,
   type Opening3DEngineSpec,
 } from "@/project/openingEngineCatalog";
 import type { Project } from "@/project/types";
@@ -107,10 +112,11 @@ const compose3dSchema: JsonSchema = {
         },
         placements: {
           type: "array",
+          description: "For hd2d-diorama: sprite placements (church-native, brick-native, cream-native, ochre-native, cabin-native, tree-oak, tree-emerald, birch_tree, well_wooden_roof, campfire, bell_post_harbor, flowerbed, barrel, etc.).",
           items: {
             type: "object",
             properties: {
-              assetId: { type: "string" },
+              assetId: { type: "string", description: "Bundled HD-2D assetId (e.g. church-native, brick-native, cabin-native, tree-oak, well_wooden_roof, campfire) or uploaded resourceId." },
               x: { type: "number" },
               z: { type: "number" },
               y: { type: "number" },
@@ -133,12 +139,13 @@ const compose3dSchema: JsonSchema = {
         },
         actors: {
           type: "array",
+          description: "For hd2d-diorama: walking 24x32 billboard actors.",
           items: {
             type: "object",
             properties: {
-              characterId: { type: "string" },
-              from: { type: "array", items: { type: "number" } },
-              to: { type: "array", items: { type: "number" } },
+              characterId: { type: "string", description: "Preset id: hero_boy | hero_girl | knight | mage | ranger | cleric | merchant | elder | sailor | blacksmith | guard | noble." },
+              from: { type: "array", items: { type: "number" }, description: "[x, z] start ground coordinates." },
+              to: { type: "array", items: { type: "number" }, description: "[x, z] end ground coordinates." },
               y: { type: "number" },
               dir: { type: "string", enum: ["down", "up", "left", "right"] },
               scale: { type: "number" },
@@ -149,10 +156,11 @@ const compose3dSchema: JsonSchema = {
         },
         modules: {
           type: "array",
+          description: "3D scene modules for ps1-retro-3d (cyber-tower, neon-sign, monorail-viaduct, monolith-spire, hover-drone, orbital-planet), pixelated-3d (cliff-island, lighthouse, cottage, stone-ruins, pine-grove, wooden-pier, sailboat, sky-airship, sky-lanterns), or voxel-baked-ao (sky-island, river-waterfall, citadel-keep, torii-shrine, timber-forge, windmill, cherry-blossom, autumn-maple, emerald-pine, lantern-post, voxel-airship).",
           items: {
             type: "object",
             properties: {
-              kind: { type: "string" },
+              kind: { type: "string", enum: [...ALL_3D_MODULE_KINDS] },
               x: { type: "number" },
               y: { type: "number" },
               z: { type: "number" },
@@ -176,26 +184,28 @@ const compose3dSchema: JsonSchema = {
         },
         shots: {
           type: "array",
+          description: "1..8 3D/2.5D camera shots (total >= 8s recommended; include subtitle on story shots).",
           items: {
             type: "object",
             properties: {
-              duration: { type: "number" },
-              camFrom: { type: "array", items: { type: "number" } },
-              camTo: { type: "array", items: { type: "number" } },
-              lookFrom: { type: "array", items: { type: "number" } },
-              lookTo: { type: "array", items: { type: "number" } },
+              duration: { type: "number", description: "Shot duration in seconds (1..30, e.g. 4.5)." },
+              camFrom: { type: "array", items: { type: "number" }, description: "[x, y, z] camera start position." },
+              camTo: { type: "array", items: { type: "number" }, description: "[x, y, z] camera end position." },
+              lookFrom: { type: "array", items: { type: "number" }, description: "[x, y, z] look-at start target." },
+              lookTo: { type: "array", items: { type: "number" }, description: "[x, y, z] look-at end target." },
               roll: { type: "array", items: { type: "number" } },
               focusDist: { type: "number" },
-              subtitle: { type: "string" },
-              showTitle: { type: "boolean" },
-              resourceId: { type: "string" },
-              depthResourceId: { type: "string" },
+              subtitle: { type: "string", description: "On-screen narrative subtitle for this shot (<= 200 chars)." },
+              showTitle: { type: "boolean", description: "Show title/subtitle overlay on this shot (typically last shot)." },
+              resourceId: { type: "string", description: "For depth-mesh-25d: image resourceId." },
+              depthResourceId: { type: "string", description: "Optional grayscale depth-map resourceId for depth-mesh-25d." },
               chapter: { type: "string" },
               chapterTitle: { type: "string" },
               chapterCoords: { type: "string" },
               rain: { type: "boolean" },
               camera: {
                 type: "object",
+                description: "Camera rig for depth-mesh-25d (or alias for camFrom/camTo/lookFrom/lookTo).",
                 properties: {
                   from: { type: "array", items: { type: "number" } },
                   to: { type: "array", items: { type: "number" } },
@@ -225,14 +235,24 @@ export const recommendOpeningEngineTool: ToolDefinition = {
       stylePreference: typeof args.stylePreference === "string" ? args.stylePreference : undefined,
     });
     const chosen = OPENING_ENGINE_CATALOG.find((e) => e.id === rec.primary)!;
+    const approachSummary = (rec.approaches ?? [])
+      .map((a, idx) => `[방식 ${idx + 1}: ${a.label} → ${a.tool}${a.engine ? ` (${a.engine})` : ""}${a.templates?.length ? ` {${a.templates.join(", ")}}` : ""}]`)
+      .join(" / ");
     return {
-      summary: `추천 오프닝 엔진: ${chosen.label} (${rec.primary}) → 도구: ${rec.tool}. ${rec.reason}`,
+      summary: `추천 오프닝 엔진: ${chosen.label} (${rec.specEngine ?? rec.primary}) → 기본 도구: ${rec.tool}. ${rec.reason}${approachSummary ? ` 선택 가능한 연출 방식: ${approachSummary}` : ""}`,
       data: {
         recommendation: rec,
+        approaches: rec.approaches ?? [],
+        suggestedTemplates: rec.suggestedTemplates ?? [],
         engines: OPENING_ENGINE_CATALOG,
         archetypes2d: OPENING_2D_ARCHETYPES,
         hd2dBundledAssets: Object.keys(HD2D_BUNDLED_ASSET_MAP),
         hd2dCharacterPresets: HD2D_CHARACTER_PRESETS,
+        moduleCatalog: {
+          "ps1-retro-3d": [...PS1_MODULE_KINDS],
+          "pixelated-3d": [...PIXELATED_3D_MODULE_KINDS],
+          "voxel-baked-ao": [...VOXEL_MODULE_KINDS],
+        },
       },
     };
   },
@@ -245,7 +265,12 @@ export const compose3DOpeningTool: ToolDefinition = {
   mode: "write",
   parameters: compose3dSchema,
   run(draft: Project, args: Record<string, unknown>): ToolExecResult {
-    const rawSpec = args.spec;
+    const fallbackTitle =
+      draft.system.titleScreen?.title?.trim()
+      || draft.gameBlueprint?.title?.trim()
+      || draft.meta.title?.trim()
+      || "Opening";
+    const rawSpec = normalizeOpening3DSpecInput(args.spec, fallbackTitle);
     try {
       validateOpening3DSpec(rawSpec, "spec");
     } catch (err) {
@@ -301,7 +326,10 @@ export const compose3DOpeningTool: ToolDefinition = {
     const nextSeq = target === "opening" ? keepOpeningStage(existing, nextSeqBase) : nextSeqBase;
 
     if (target === "title-intro") draft.system.titleIntro = nextSeq;
-    else draft.system.opening = nextSeq;
+    else {
+      draft.system.opening = nextSeq;
+      delete draft.meta.oprnOpeningBook;
+    }
 
     const sampleTimes = [
       Math.round(durationMs * 0.16),

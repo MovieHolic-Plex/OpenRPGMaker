@@ -415,6 +415,30 @@ describe("databaseActions", () => {
         expect(normalizeSystemRecords({ startActorIds: [], dialogueKeepActorsVisible: false }).dialogueKeepActorsVisible).toBe(false);
         expect(normalizeSystemRecords({ startActorIds: [] }).dialogueKeepActorsVisible).toBeUndefined();
       });
+
+      it("ignores overhead .dialogue-balloon nodes so speech balloons never trigger bottom-panel camera lift", () => {
+        const restore = installFakeDom();
+        try {
+          const host = document.createElement("div");
+          const overlay = document.createElement("div");
+          overlay.className = "dialogue-overlay balloon-active";
+          const balloon = document.createElement("div");
+          balloon.className = "dialogue-box dialogue-balloon";
+          balloon.getBoundingClientRect = () => ({ top: 90, left: 100, width: 140, height: 48, right: 240, bottom: 138, x: 100, y: 90, toJSON: () => ({}) });
+          overlay.appendChild(balloon);
+          host.appendChild(overlay);
+          const canvas = document.createElement("canvas") as unknown as HTMLCanvasElement;
+          canvas.getBoundingClientRect = () => ({ top: 0, left: 0, width: 480, height: 270, right: 480, bottom: 270, x: 0, y: 0, toJSON: () => ({}) });
+          const calls: number[] = [];
+          const player = {};
+          const camera = { worldView: { height: 270 }, followOffset: { y: 0 }, _follow: player, setFollowOffset: (_x?: number, y?: number) => { calls.push(y ?? 0); } };
+          const scene = { cameras: { main: camera }, player, game: { canvas } };
+          expect(syncDialogueCameraLift(scene, host, true, false)).toBe(false);
+          expect(calls).toEqual([]);
+        } finally {
+          restore();
+        }
+      });
     });
   });
   describe("equipmentCatalogRuntimeAxes", () => {

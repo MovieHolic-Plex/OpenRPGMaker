@@ -16,6 +16,7 @@ import { isPassable } from "@/project/collision";
 import { findLocationById, resolveLocation } from "@/project/mapNamedLocations";
 import { chebyshev } from "@/project/staging/approach";
 import { probeCutscene } from "@/editor/cutscenePreview/probe";
+import { expandAudioShorthand } from "@/assets/assetShorthand";
 import { searchResources } from "@/assets/resourceSearch";
 import { horrorSoundFor } from "./horrorSounds";
 import { readStoreSoundMeta } from "@/assets/storeSoundMeta";
@@ -634,8 +635,11 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
           }
           const kind = action === "bgm" ? "bgm" : "se";
           if (!resourceId) {
-            const hit = searchResources(kind, q)[0];
-            if (hit) resourceId = hit.id.startsWith("bgm:") ? hit.id.slice(4) : hit.id.startsWith("se:") ? hit.id.slice(3) : hit.id;
+            const expanded = expandAudioShorthand(b.query!.trim(), kind === "bgm" ? "music" : "sound");
+            const curProject = project();
+            const hit = (searchResources(kind, expanded, { audioProject: curProject })[0]
+              ?? (expanded !== q ? searchResources(kind, q, { audioProject: curProject })[0] : undefined));
+            if (hit) resourceId = hit.resourceId ?? (hit.id.startsWith("bgm:") ? hit.id.slice(4) : hit.id.startsWith("se:") ? hit.id.slice(3) : hit.id);
           }
           if (!resourceId) { warnings.push(`music: '${b.query}' 에 맞는 ${action} 음원을 못 찾아 이 비트는 뺐다 — ${action === "bgs" ? "store_find_sound{ambient:true, query} 로 환경음을 넣거나 " : ""}list_resources 로 음원 id 를 찾아 다시 준다.`); break; }
         }

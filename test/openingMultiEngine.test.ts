@@ -14,6 +14,24 @@ import {
 import { collectWebExportAssets } from "@/project/webExportAssets";
 import { assessOpeningQuality, isMovingPictureShot } from "@/project/openingQuality";
 import { OPENING_3D_TOOLS } from "@/editor/tools/opening3dTools";
+import { openingMissing } from "@/ai/v2/judge/shipArtChecks";
+import { bespokeArtProblems } from "@/ai/v2/judge/finishGate";
+import { findingEn } from "@/ai/v2/judge/findingEn";
+import { blueprintOpeningReplaceable } from "@/editor/tools/blueprintOpening";
+import { clearTurnDeclaration, declareTurn } from "@/ai/v2/request/declaration";
+import { declaredToolGroups } from "@/ai/v2/request/toolGroups";
+import { smallJobTools } from "@/ai/v2/request/topics";
+import { V2Session } from "@/ai/v2/turn/session";
+import { exposeV2Tools } from "@/ai/v2/tools/toolExposure";
+import { createV2Tools } from "@/ai/v2/tools/verbs";
+import { knowledgeCards } from "@/ai/v2/prompt/systemPrompt";
+import { summarizeProjectDiff } from "@/ai/v2/judge/advisor";
+import { buildSessionRegistryTools } from "@/ai/sessionToolExposure";
+import { capabilityEscalatedToolNames } from "@/ai/capabilityEscalation";
+import { openingAuthoringStatus } from "@/project/openingAuthoringStatus";
+import { romanceCompletionGaps } from "@/qa/gameCheck/romance";
+import { jrpgCompletionGaps } from "@/qa/gameCheck/jrpgCompletion";
+import { PiOpeningProduction } from "@/ai/piAgent/openingProduction";
 import { getTool } from "@/editor/tools";
 import type { Project } from "@/project/types";
 
@@ -225,9 +243,318 @@ describe("OPRN Multi-Engine Opening System (5 Core Engines × 14 Archetypes)", (
   it("returns engine recommendations and bundled HD-2D catalog from recommend_opening_engine", () => {
     const project = createBlankProject() as Project;
     const out = recommendTool.run(project, { genre: "사이버펑크", mood: "noir" });
-    const data = out.data as { recommendation: { primary: string }; engines: unknown[]; archetypes2d: unknown[] };
+    const data = out.data as {
+      recommendation: { primary: string; approaches?: readonly { id: string; tool: string }[] };
+      approaches: readonly { id: string; tool: string }[];
+      engines: unknown[];
+      archetypes2d: unknown[];
+    };
     expect(data.recommendation.primary).toBe("ps1-retro-3d");
+    expect(data.approaches.length).toBeGreaterThanOrEqual(3);
     expect(data.engines).toHaveLength(5);
     expect(data.archetypes2d).toHaveLength(14);
+  });
+
+  it("diversifies opening recommendations across Eastern/Murim, steampunk, mythic/dark-fantasy, war, storybook, and live-stage genres and passes ship checks", () => {
+    const murim = recommendOpeningEngine({ genre: "정통 무협 강호록", setting: "조선 한양과 객잔" });
+    expect(murim.tool).toBe("compose_opening");
+    expect(murim.suggestedTemplates).toContain("sumi-ink-scroll");
+    expect((murim.approaches ?? []).map((a) => a.tool)).toContain("author_opening_stage");
+
+    const steampunk = recommendOpeningEngine({ genre: "스팀펑크 연금술 모험", setting: "증기 시계탑과 열차" });
+    expect(steampunk.suggestedTemplates).toContain("clockwork-gears");
+
+    const mythic = recommendOpeningEngine({ genre: "다크 판타지 신화", setting: "봉인된 성당과 시간 여행" });
+    expect(mythic.specEngine).toBe("depth-mesh-25d");
+    expect(mythic.tool).toBe("compose_3d_opening");
+
+    const war = recommendOpeningEngine({ genre: "왕국 전쟁 원정기", setting: "북부 전선" });
+    expect(war.suggestedTemplates).toContain("tactical-map");
+
+    const fable = recommendOpeningEngine({ genre: "전래 동화 어드벤처", stylePreference: "그림책 스토리북" });
+    expect(fable.tool).toBe("make_opening_storybook");
+
+    const escape = recommendOpeningEngine({ genre: "밀실 방탈출 코미디", setting: "지하감옥" });
+    expect(escape.tool).toBe("author_opening_stage");
+
+    // 1-scene multi-shot compose_3d_opening must satisfy openingMissing ship check without requiring a second scene!
+    const project = createBlankProject() as Project;
+    compose3dTool.run(project, { spec: sampleSpecs[0] });
+    expect(project.system.opening?.scenes).toHaveLength(1);
+    expect(openingMissing(project)).toEqual([]);
+
+    // Focused opening turns (topics:["opening"]) must expose all major opening authoring tools up front.
+    const groups = declaredToolGroups({
+      wholeGame: false,
+      editsBuilt: true,
+      audio: { only: false, music: false, musicOnly: false, sound: false },
+      combat: { encounters: false, foes: false },
+      kits: [],
+      topics: ["opening"],
+    });
+    const exposed = smallJobTools(
+      ["opening"],
+      { people: false, logic: false, moveOnly: false, sells: false },
+      groups,
+      { only: false, music: false, musicOnly: false, sound: false },
+      { encounters: false, foes: false },
+    );
+    expect(exposed).toEqual(
+      expect.arrayContaining([
+        "recommend_opening_engine",
+        "compose_opening",
+        "compose_3d_opening",
+        "author_opening_stage",
+        "make_opening_storybook",
+      ]),
+    );
+
+    // PiOpeningProduction accepts declarative compose_3d_opening without demanding legacy plan_opening/pixelGrid.
+    const base = createBlankProject() as Project;
+    const prod = new PiOpeningProduction(true, "새 게임 오프닝 만들어 줘");
+    prod.record("compose_3d_opening", true, project);
+    prod.sawAnimatic(project, project.system.opening!.scenes[0]!.id, [1500, 6000]);
+    prod.record("review_opening", true, project);
+    expect(prod.inspect(project, base)).toEqual([]);
+  });
+
+  it("preserves all 6 authored opening paradigms across finishGate, blueprintOpening, and wholeGame tool exposure for every LLM", () => {
+    const mkWholeProject = () => {
+      const p = createBlankProject() as Project;
+      p.gameBlueprint = {
+        title: "테스트 모험",
+        genre: "모험",
+        playerGoal: "섬의 비밀을 밝히자.",
+        steps: [{ id: "s1", kind: "talk", place: "시작 마을", action: "장로와 대화", feeling: "설렘" }],
+        ending: { name: "여명", how: "비밀을 밝혔다." },
+      } as never;
+      return p;
+    };
+
+    // 1) Whole-game tool group offers all 6 paradigm authoring + inspection tools so V2_UP_FRONT keeps them up-front on every model.
+    const wholeGroups = declaredToolGroups({
+      wholeGame: true,
+      audio: { only: false, music: false, musicOnly: false, sound: false },
+      combat: { encounters: false, foes: false },
+      kits: [],
+      topics: [],
+    });
+    expect(wholeGroups.extra).toEqual(
+      expect.arrayContaining([
+        "recommend_opening_engine",
+        "compose_3d_opening",
+        "compose_opening",
+        "author_opening_stage",
+        "make_opening_storybook",
+        "get_opening",
+        "edit_opening",
+        "review_opening",
+      ]),
+    );
+
+    // 2) Auto bp-open-* fallback triggers opening-art with multi-paradigm English/Korean guidance (NOT compose_opening-only!).
+    const wholeTask = "test-whole-game-opening-paradigms";
+    declareTurn(wholeTask, { scope: "wholeGame" });
+    try {
+      const bpProj = mkWholeProject();
+      bpProj.system.opening = {
+        enabled: true,
+        skippable: true,
+        scenes: [{ id: "bp-open-1", kind: "animatic", durationMs: 4000, composition: { width: 384, height: 216, layers: [] } }] as never,
+      };
+      const bpFindings = bespokeArtProblems(bpProj, new V2Session(), true, wholeTask);
+      const bpOpenArt = bpFindings.find((f) => f.variant === "opening-art");
+      expect(bpOpenArt).toBeTruthy();
+      const enMsg = findingEn(bpOpenArt!);
+      expect(enMsg).toContain("compose_3d_opening");
+      expect(enMsg).toContain("compose_opening");
+      expect(enMsg).toContain("author_opening_stage");
+      expect(enMsg).toContain("make_opening_storybook");
+      expect(blueprintOpeningReplaceable(bpProj).replace).toBe(true);
+
+      // 3) 3D engine (compose_3d_opening) passes finishGate opening-art AND is protected from blueprintOpening overwrite!
+      const p3d = mkWholeProject();
+      compose3dTool.run(p3d, { spec: sampleSpecs[0] });
+      expect(bespokeArtProblems(p3d, new V2Session(), true, wholeTask).some((f) => f.variant === "opening-art")).toBe(false);
+      expect(blueprintOpeningReplaceable(p3d).replace).toBe(false);
+
+      // 4) Procedural 2D motion (compose_opening sumi-ink-scroll) passes finishGate opening-art AND is protected from blueprintOpening overwrite!
+      const p2d = mkWholeProject();
+      getTool("compose_opening")!.run(p2d, {
+        shots: [
+          { id: "ink_1", template: "sumi-ink-scroll", caption: "강호의 새벽이 열린다.", durationSec: 4.2 },
+          { id: "title_1", template: "title-card", title: "청풍검록", titleStyle: "ink", durationSec: 3.8 },
+        ],
+      });
+      expect(bespokeArtProblems(p2d, new V2Session(), true, wholeTask).some((f) => f.variant === "opening-art")).toBe(false);
+      expect(blueprintOpeningReplaceable(p2d).replace).toBe(false);
+
+      // 5) Live map stage (author_opening_stage) passes finishGate opening-art AND is protected from blueprintOpening overwrite!
+      const pStage = mkWholeProject();
+      getTool("author_opening_stage")!.run(pStage, {
+        mapId: pStage.startMapId,
+        beats: [{ kind: "wait", ms: 400 }],
+      });
+      expect(bespokeArtProblems(pStage, new V2Session(), true, wholeTask).some((f) => f.variant === "opening-art")).toBe(false);
+      expect(blueprintOpeningReplaceable(pStage).replace).toBe(false);
+
+      // 6) Interactive storybook (make_opening_storybook) is protected from blueprintOpening overwrite even with bundled stills!
+      const pBook = mkWholeProject();
+      getTool("make_opening_storybook")!.run(pBook, {
+        slides: [
+          { id: "b1", role: "world", imageResourceId: "oprn-still-harbor", text: "오래전 등대섬에는 푸른 불꽃이 타올랐다." },
+          { id: "b2", role: "rupture", imageResourceId: "oprn-still-dark-citadel", text: "어느 밤 폭풍과 함께 등불이 꺼졌다." },
+          { id: "b3", role: "stakes", text: "바닷길이 닫히자 배들은 항구를 떠날 수 없었다." },
+          { id: "b4", role: "handoff", text: "이제 소년이 마지막 부싯돌을 쥐고 탑으로 향한다." },
+        ],
+      });
+      expect(blueprintOpeningReplaceable(pBook).replace).toBe(false);
+    } finally {
+      clearTurnDeclaration(wholeTask);
+    }
+  });
+
+  it("unifies v1/v2 exposure, 3D cross-tool arg normalization, live stage, and storybook across all completion gates", () => {
+    const sharedBlank = createBlankProject() as Project;
+    const liteClone = (src: Project): Project => ({
+      ...src,
+      meta: structuredClone(src.meta),
+      maps: structuredClone(src.maps),
+      tilesets: { ...src.tilesets },
+      system: structuredClone(src.system),
+      assets: structuredClone(src.assets),
+    });
+    const coreTools = [
+      "recommend_opening_engine",
+      "compose_3d_opening",
+      "compose_opening",
+      "author_opening_stage",
+      "make_opening_storybook",
+      "get_opening",
+      "edit_opening",
+      "preview_opening_animatic",
+      "review_opening",
+    ];
+
+    // 1) Both topics:["opening"] AND kits:["opening"] expose all 9 core tools upFront (<= 20 total) + load 6-paradigm opening guidance
+    for (const [label, decl] of [
+      ["edit-topic", { scope: "edit" as const, topics: ["opening" as const] }],
+      ["edit-kit", { scope: "edit" as const, kits: ["opening" as const] }],
+      ["edit-topic-logic", { scope: "edit" as const, topics: ["opening" as const], jobs: ["logic" as const] }],
+      ["whole", { scope: "wholeGame" as const }],
+    ]) {
+      const p = sharedBlank;
+      const task = `deep-opening-exposure:${label}`;
+      declareTurn(task, decl);
+      try {
+        const env = {
+          ctx: { project: p, currentMapId: p.startMapId, assistantRun: true },
+          request: { task, provider: "local-cli:claude", model: "gemini-3.8-flash", mapIds: [], project: p, projectKey: label },
+          canGenerateImages: true,
+          generateImage: async () => ({ dataUrl: "", mimeType: "image/png", model: "mock", provider: "mock" }),
+          emit() {},
+          record() {},
+          sideChat: async () => "{}",
+          render: async () => "",
+          checkpoint: async () => {},
+        } as never;
+        const exp = exposeV2Tools(env, createV2Tools(env, new V2Session()));
+        const upNames = exp.tools.map((t) => t.name);
+        if (decl.scope === "edit") expect(upNames.length, label).toBeLessThanOrEqual(20);
+        for (const ct of coreTools) expect(upNames, `${label} missing ${ct}`).toContain(ct);
+        const cards = knowledgeCards(p, p.startMapId, task, label, { model: "gemini-3.8-flash", canGenerateImages: true }).join("\n");
+        expect(cards, `${label} missing 6-paradigm guidance`).toContain("recommend_opening_engine");
+        expect(cards, `${label} missing compose_3d_opening`).toContain("compose_3d_opening");
+        expect(cards, `${label} missing make_opening_storybook`).toContain("make_opening_storybook");
+        if (decl.scope === "edit") expect(cards, `${label} missing openingTierCard`).toContain("Choosing an opening method");
+      } finally {
+        clearTurnDeclaration(task);
+      }
+    }
+
+    // 2) v1 / narrow-window sessionToolExposure & capabilityEscalation co-expose all 6 paradigms even if intent only named set_opening
+    const v1Sent = buildSessionRegistryTools({
+      requestText: "새 게임 오프닝 만들어 줘",
+      intent: { source: "llm", tools: ["set_opening"] } as never,
+      contextWindow: 128_000,
+    }).map((t) => t.function.name);
+    for (const ct of coreTools) expect(v1Sent, `v1 narrow-window missing ${ct}`).toContain(ct);
+    const escalated = capabilityEscalatedToolNames("새 게임 오프닝 만들어 줘", new Set());
+    expect(escalated).toEqual(expect.arrayContaining(["recommend_opening_engine", "compose_3d_opening", "compose_opening", "author_opening_stage", "make_opening_storybook"]));
+
+    // 3) compose_3d_opening normalizes cross-tool args (durationMs, camera.{from,to}, captions, natural-language module synonyms, omitted title)
+    const p3d = liteClone(sharedBlank);
+    p3d.system.titleScreen = { ...(p3d.system.titleScreen ?? {}), title: "부유섬의 연대기" };
+    compose3dTool.run(p3d, {
+      spec: {
+        engine: "voxel-baked-ao",
+        modules: [
+          { kind: "floating-island", x: 0, y: 0, z: 0, radius: 14 },
+          { kind: "castle", x: 0, y: 3, z: -2 },
+          { kind: "sakura", x: 4, y: 2, z: 3 },
+        ],
+        shots: [
+          { durationMs: 4500, camera: { from: [0, 14, 24], to: [3, 11, 18], lookFrom: [0, 2, 0], lookTo: [0, 3, 0] }, captions: ["구름 위 오래된 성채가 잠에서 깨어난다."] },
+          { duration: 4000, camFrom: [3, 11, 18], camTo: [0, 8, 12], caption: "바람을 타고 첫 종소리가 울렸다.", showTitle: true },
+        ],
+      },
+    });
+    expect(assessOpeningQuality(p3d.system.opening).ok).toBe(true);
+    expect(p3d.system.opening?.scenes[0]?.composition?.engine3d?.title).toBe("부유섬의 연대기");
+
+    // 4) author_opening_stage strips untouched factory kingdom-prologue, passes assessOpeningQuality, review_opening, advisor, romance & jrpg checks
+    const pStageBefore = liteClone(sharedBlank);
+    const pStage = liteClone(pStageBefore);
+    getTool("author_opening_stage")!.run(pStage, {
+      mapId: pStage.startMapId,
+      beats: [{ kind: "say", speaker: "파수꾼", text: "성문 앞 안개가 걷히고 있군!" }],
+    });
+    expect(pStage.system.opening?.scenes.length).toBe(0);
+    expect(pStage.system.opening?.stage).toBeTruthy();
+    expect(assessOpeningQuality(pStage.system.opening).ok).toBe(true);
+    expect(openingAuthoringStatus(pStage).configuredToPlay).toBe(true);
+    const stageReview = getTool("review_opening")!.run(pStage, {});
+    expect((stageReview.warnings ?? []).join(" ")).not.toContain("재생되지 않습니다");
+    expect(summarizeProjectDiff(pStageBefore, pStage)).toContain("라이브 무대");
+    expect(romanceCompletionGaps(pStage).some((g) => g.includes("오프닝"))).toBe(false);
+    expect(jrpgCompletionGaps(pStage).some((g) => g.includes("오프닝"))).toBe(false);
+
+    // Custom text scene appended on top of factory opening is preserved when author_opening_stage strips factory scenes
+    const pStageWithText = liteClone(sharedBlank);
+    getTool("edit_opening")!.run(pStageWithText, {
+      op: "append",
+      scene: { id: "custom_intro_line", kind: "text", narration: "그날 밤 등대의 종이 세 번 울렸다.", durationMs: 3200 },
+    });
+    getTool("author_opening_stage")!.run(pStageWithText, {
+      mapId: pStageWithText.startMapId,
+      beats: [{ kind: "wait", ms: 400 }],
+    });
+    expect(pStageWithText.system.opening?.scenes.map((s) => s.id)).toEqual(["custom_intro_line"]);
+
+    // 5) make_opening_storybook (both confirm AND auto, with resourceId alias, omitted id, and invitation role) passes quality & completion checks
+    const pBookConfirm = liteClone(sharedBlank);
+    getTool("make_opening_storybook")!.run(pBookConfirm, {
+      slides: [
+        { role: "world", resourceId: "oprn-still-harbor", text: "오래전 등대섬에는 꺼지지 않는 푸른 불꽃이 있었다." },
+        { role: "rupture", text: "폭풍이 몰아치던 밤 마지막 불씨가 바다로 흩어졌다." },
+        { role: "invitation", text: "누군가 다시 탑 꼭대기에 올라 종을 울려야만 했다." },
+        { role: "handoff", text: "이제 어린 등대지기가 부싯돌을 쥐고 문을 연다." },
+      ],
+    });
+    expect(openingAuthoringStatus(pBookConfirm).hasStorybook).toBe(true);
+    expect(romanceCompletionGaps(pBookConfirm).some((g) => g.includes("오프닝"))).toBe(false);
+    expect(jrpgCompletionGaps(pBookConfirm).some((g) => g.includes("오프닝"))).toBe(false);
+
+    const pBookAuto = liteClone(sharedBlank);
+    getTool("make_opening_storybook")!.run(pBookAuto, {
+      progression: "auto",
+      slides: [
+        { role: "world", text: "오래전 등대섬에는 꺼지지 않는 푸른 불꽃이 있었다." },
+        { role: "rupture", text: "폭풍이 몰아치던 밤 마지막 불씨가 바다로 흩어졌다." },
+        { role: "stakes", text: "항로가 닫히자 섬의 배들은 어디로도 떠나지 못했다." },
+        { role: "handoff", text: "이제 어린 등대지기가 부싯돌을 쥐고 문을 연다." },
+      ],
+    });
+    expect(assessOpeningQuality(pBookAuto.system.opening).ok).toBe(true);
   });
 });

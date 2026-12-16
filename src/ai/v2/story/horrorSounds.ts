@@ -28,7 +28,22 @@ export const HORROR_SOUNDS: readonly Preset[] = [
     patch: { duration: 0.22, layers: [L("noise", 0, 0.06, 300, 300, 0.45, 0.002, 0.05), L("sine", 0, 0.12, 120, 70, 0.8, 0.002, 0.1), L("noise", 0.015, 0.09, 1800, 1800, 0.12, 0.002, 0.07)] } },
 ];
 
+const HORROR_QUERY_ALIASES: ReadonlyArray<{ readonly key: string; readonly match: RegExp }> = [
+  { key: "scream", match: /^(?:scream|shriek|비명|비명\s*소리|절규|깜짝\s*비명)$/iu },
+  { key: "heartbeat", match: /^(?:heartbeat|heart\s*beat|pulse|심장|심장\s*고동|심장\s*박동|심장박동|심장\s*소리|두근거림)$/iu },
+  { key: "creak", match: /^(?:creak|creaking|삐걱|삐걱임|삐걱거림|문\s*삐걱|마루\s*삐걱)$/iu },
+  { key: "drip", match: /^(?:drip|water\s*drip|지하\s*물방울|떨어지는\s*물방울)$/iu },
+  { key: "drone", match: /^(?:drone|low\s*drone|웅웅|웅웅거림|낮은\s*웅웅거림|불길한\s*저음)$/iu },
+  { key: "whisper", match: /^(?:whisper|whispers|whispering|속삭임|속삭이는\s*소리|귓속말)$/iu },
+  { key: "bang", match: /^(?:bang|loud\s*bang|공포\s*쾅|둔탁한\s*충격)$/iu },
+  { key: "footsteps", match: /^(?:footsteps|approaching\s*footsteps|다가오는\s*발소리|복도\s*발소리|무거운\s*발소리)$/iu },
+  { key: "step", match: /^(?:single\s*step|발소리\s*한\s*걸음)$/iu },
+];
+
 export function horrorSoundFor(query: string): Preset | undefined {
   const key = query.trim().toLowerCase();
-  return HORROR_SOUNDS.find((s) => s.key === key);
+  const exact = HORROR_SOUNDS.find((s) => s.key === key);
+  if (exact) return exact;
+  const alias = HORROR_QUERY_ALIASES.find((entry) => entry.match.test(key));
+  return alias ? HORROR_SOUNDS.find((s) => s.key === alias.key) : undefined;
 }

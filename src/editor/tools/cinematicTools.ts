@@ -471,21 +471,24 @@ const getOpening: ToolDefinition = {
       return { summary: "오프닝 시네마틱이 아직 없습니다(새 게임 시작 시 재생되는 연출 없음).", data: { opening: null, sceneCount: 0, generatedStills } };
     }
     const warnings: string[] = [];
-    if (!opening.enabled && opening.scenes.length > 0) {
+    if (!opening.enabled && (opening.scenes.length > 0 || Boolean(opening.stage))) {
       warnings.push("오프닝 사용이 꺼져 있어 실제 게임에서는 재생되지 않습니다.");
     }
     const isKnown = catalogLookup(project);
     const missing = opening.scenes
       .flatMap(scene => [
-        ...((scene.kind === "image" || scene.kind === "video") ? [[scene.kind === "video" ? "movie" : "image", scene.resourceId] as const] : scene.kind === "animatic" ? scene.composition.layers.filter(l => l.kind === "image").map(l => ["image", l.resourceId!] as const) : []),
+        ...((scene.kind === "image" || scene.kind === "video") ? [[scene.kind === "video" ? "movie" : "image", scene.resourceId] as const] : scene.kind === "animatic" ? animaticResourceIds(scene.composition).map(id => ["image", id] as const) : []),
         ...(scene.narrationAudioResourceId ? [["sound", scene.narrationAudioResourceId] as const] : []),
       ])
       .filter(([kind, id]) => kind === "image" ? !hasOpeningImage(project, id) : !isKnown(kind, id))
       .map(([, id]) => id);
     if (opening.musicResourceId && !isKnown("music", opening.musicResourceId)) missing.push(opening.musicResourceId);
     if (missing.length > 0) warnings.push(`프로젝트에서 찾을 수 없는 미디어 참조가 있습니다: ${[...new Set(missing)].join(", ")}`);
+    const stageDesc = opening.stage ? `, 라이브 무대 ${opening.stage.mapId}:${opening.stage.eventId}` : "";
+    const bookDesc = project.meta.oprnOpeningBook ? `, 넘김형 그림책(${project.meta.oprnOpeningBook.ink})` : "";
+    const kindDesc = countByKind(opening);
     return {
-      summary: `오프닝 장면 ${opening.scenes.length}개(${countByKind(opening)}), 사용 ${opening.enabled ? "켜짐" : "꺼짐"}, 건너뛰기 ${opening.skippable ? "가능" : "불가"}`
+      summary: `오프닝 장면 ${opening.scenes.length}개${kindDesc ? `(${kindDesc})` : ""}${stageDesc}${bookDesc}, 사용 ${opening.enabled ? "켜짐" : "꺼짐"}, 건너뛰기 ${opening.skippable ? "가능" : "불가"}`
         + `${opening.musicResourceId ? `, 배경음악 ${opening.musicResourceId}` : ", 배경음악 없음"}.`,
       data: {
         opening,
@@ -578,6 +581,7 @@ const removeOpening: ToolDefinition = {
     }
     const scenes = draft.system.opening.scenes.length;
     delete draft.system.opening;
+    delete draft.meta.oprnOpeningBook;
     return { summary: `오프닝 시퀀스(장면 ${scenes}개)를 제거했습니다.`, data: { removed: true, sceneCount: scenes } };
   },
 };
@@ -827,7 +831,7 @@ const editOpening: ToolDefinition = {
     warnings.push(...review.warnings);
     return {
       summary: `${summary} 새 게임 오프닝 재생 ${sequence.enabled ? "켜짐" : "꺼짐"}.`,
-      data: { opening: sequence, sceneCount: sequence.scenes.length, sceneIds: sequence.scenes.map(scene => scene.id), authoringStatus: openingAuthoringStatus(draft), review },
+      data: { opening: draft.system.opening, sceneCount: sequence.scenes.length, sceneIds: sequence.scenes.map(scene => scene.id), authoringStatus: openingAuthoringStatus(draft), review },
       ...(warnings.length > 0 ? { warnings } : {}),
     };
   },

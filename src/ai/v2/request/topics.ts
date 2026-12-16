@@ -87,7 +87,20 @@ const SMALL_BY_TOPIC: Readonly<Partial<Record<GameTopic, readonly string[]>>> = 
   items: ["upsert_item"],
   gates: ["upsert_item"],
   hero: ["upsert_actor"],
-  opening: ["set_title_screen", "set_project_settings", "generate_art"],
+  opening: [
+    "recommend_opening_engine",
+    "compose_3d_opening",
+    "compose_opening",
+    "author_opening_stage",
+    "make_opening_storybook",
+    "get_opening",
+    "edit_opening",
+    "preview_opening_animatic",
+    "review_opening",
+    "list_opening_media",
+    "set_title_screen",
+    "generate_art",
+  ],
   rename: ["set_map_properties", "replace_text_in_project", "upsert_actor"],
   chase: ["make_chase_scene"],
   script: ["author_script", "edit_script"],
@@ -120,7 +133,7 @@ export function smallJobTools(topics: readonly GameTopic[], facets: JobFacets, g
   // 주제마다 첫 도구(그 일을 하는 도구)를 먼저 모으고 받침 도구는 그 뒤에 — 주제가 여럿이어도 상자의 place_chest 가 다른 주제의 받침 도구에 밀리지 않는다.
   // 장치 주제(DEVICE_TOPICS)의 도구는 사건 쓰기(upsert_event, 1.2만 자)보다 먼저다 — 그 장치를 한 호출로 짓는 도구가 글자 상한에서 밀리면 모델은 이벤트 명령으로 손 조립한다.
   // 돌아다니는 적(fieldEnemy)도 한 호출로 짓는 도구(place_field_enemy)가 있어 이 순서만 같이 탄다 — 장소 가르기(DEVICE_TOPICS)는 그대로.
-  const oneCall = (key: GameTopic): boolean => DEVICE_TOPICS.has(key) || key === "fieldEnemy";
+  const oneCall = (key: GameTopic): boolean => DEVICE_TOPICS.has(key) || key === "fieldEnemy" || key === "opening";
   const device = SMALL_TOPIC_ORDER.filter((key) => topics.includes(key) && oneCall(key)).flatMap((key) => SMALL_BY_TOPIC[key]!);
   const lists = SMALL_TOPIC_ORDER.filter((key) => topics.includes(key) && !oneCall(key)).map((key) => SMALL_BY_TOPIC[key]!);
   const byTopic = [...(combat.encounters ? ["set_encounter_table"] : []), ...(facets.sells ? ["set_shop_stock"] : []), ...lists.flatMap((list) => list.slice(0, 1)), ...lists.flatMap((list) => list.slice(1))];
@@ -135,6 +148,8 @@ export function smallJobTools(topics: readonly GameTopic[], facets: JobFacets, g
   const logic = facets.logic ? SMALL_LOGIC : [];
   // 소리를 말한 요청은 소리 도구가 주제 도구보다 먼저다 — 「엔딩 크레딧 음악 넣고 …」에서 곡 찾기·걸기가 글자 상한에 밀리지 않게.
   const records = topics.some((key) => RECORD_WORK.has(key)) ? ["get_database_records"] : [];
-  const want = [...SMALL_BASE, ...(facets.edits ? SMALL_EDIT : []), ...device, ...logic.slice(0, 2), ...sound, ...records, ...declaredKits, ...byTopic, ...dress, ...terrain, ...(facets.people ? SMALL_PEOPLE : []), ...logic.slice(2), ...store, "create_transfer_pair"];
+  const openingLead = topics.includes("opening") ? ["inspect", "read_specs", "ask_user"] : SMALL_BASE;
+  const trailingBase = topics.includes("opening") ? SMALL_BASE.filter((name) => !openingLead.includes(name)) : [];
+  const want = [...openingLead, ...(facets.edits ? SMALL_EDIT : []), ...device, ...logic.slice(0, 2), ...sound, ...records, ...declaredKits, ...byTopic, ...trailingBase, ...dress, ...terrain, ...(facets.people ? SMALL_PEOPLE : []), ...logic.slice(2), ...store, "create_transfer_pair"];
   return [...new Set(want)].slice(0, SMALL_MAX);
 }

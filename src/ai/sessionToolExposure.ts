@@ -113,6 +113,17 @@ function schemasForIntent(intent: IntentDeclaration | null): OpenAiTool[] {
   if (declared.some(n => ["set_encounter_table", "tune_field_enemies", "place_field_enemy"].includes(n))) {
     names.push("set_encounter_table", "tune_field_enemies", "place_field_enemy", "upsert_troop");
   }
+  if (names.some(n => [
+    "recommend_opening_engine", "compose_3d_opening", "compose_opening", "author_opening_stage",
+    "make_opening_storybook", "set_opening", "edit_opening", "get_opening", "plan_opening",
+    "create_opening_animatic_shot", "generate_opening_image",
+  ].includes(n))) {
+    names.push(
+      "recommend_opening_engine", "compose_3d_opening", "compose_opening", "author_opening_stage",
+      "make_opening_storybook", "get_opening", "edit_opening", "preview_opening_animatic",
+      "review_opening", "list_opening_media",
+    );
+  }
   return toolSchemasForNames(names) as OpenAiTool[];
 }
 

@@ -388,11 +388,20 @@ export const vqaClean = (round: VqaRound): boolean => !round.problem && round.de
 /**
  * 이 결함을 고치는 대상별 구조 안내 — title/opening 만 안내하고 map 결함은 조수가 직접 적합한 도구를 고르도록 비워 둔다.
  */
-export function vqaFixCall(d: VqaDefect, _project?: Project): string | undefined {
+export function vqaFixCall(d: VqaDefect, project?: Project): string | undefined {
   const kind = d.target?.kind;
   const ref = d.target?.ref;
   if (kind === "title") return "set_title_screen{backgroundResourceId} with a picture of this story's place (list_resources{kind:\"backdrop\"}), or generate_art{target:\"title\"}";
-  if (kind === "opening") return "restage the opening on the real map with author_opening_stage{mapId, x, y, beats} (people walk and talk there); do not turn the opening off";
+  if (kind === "opening") {
+    const op = project?.system?.opening;
+    if (op?.scenes?.some((sc) => sc.kind === "animatic" && Boolean(sc.composition?.engine3d))) {
+      return "refine camera framing, lighting, or placements with compose_3d_opening (or switch paradigm via recommend_opening_engine); do not turn the opening off";
+    }
+    if (op?.stage) {
+      return "restage or refine the opening scene on the map with author_opening_stage{mapId, x, y, beats}; do not turn the opening off";
+    }
+    return "fix the opening scene with edit_opening / compose_opening / compose_3d_opening / author_opening_stage / make_opening_storybook (do not turn the opening off)";
+  }
   if (kind === "map" && ref && d.category === "terrain") {
     return `audit_terrain({ mapId: "${ref}" }) → repair_terrain({ mapId: "${ref}" }) then verify with inspect`;
   }

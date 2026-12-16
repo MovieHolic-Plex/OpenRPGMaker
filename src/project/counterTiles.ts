@@ -1,25 +1,26 @@
 // project/counterTiles.ts
-// 카운터 속성(RPG Maker 「카운터」 플래그). 주인공 정면 칸이 카운터·탁자면 조사 버튼이 그 너머 칸의 이벤트에 닿는다 —
-// 상점 주인을 카운터 뒤에 세우고, 식탁 건너편에 앉은 사람에게 말을 걸 수 있게 한다(2026-10-22 사용자 요청).
+// 탁자·책상 너머 대화 속성(구 「카운터」 플래그). 주인공 정면 칸이 '테이블'·'탁자'·'책상'이면 조사 버튼이 그 너머 칸의 이벤트에 닿는다.
+// 일반 오브젝트(상자·선반·진열대·조리대·작업대·상점 계산대/카운터 등) 너머 대화는 허용하지 않으며, 오직 테이블·탁자·책상에만 한정한다.
 //
-// 데이터 계약: `TilesetDef.counterTiles` = 카운터 속성을 가진 타일 번호 목록. 통행과는 별개다(카운터 칸은 보통 막힘).
-//   - undefined = 저자가 정한 적 없음. 이름표(카운터·탁자·책상·식탁·counter·table·desk) + 막힘 통행에서 고른 기본값을 쓴다
-//     (`deriveCounterTiles`). 번들 칩셋(손 도트 실내 v5·버들항·jp_city …)과 옛 저장본·내보낸 게임이 모두 손대지 않고 동작한다.
-//   - 배열 = 저자(편집기 「카운터」 칸·조수 set_tile_rules counter)가 정한 목록. [] 이면 카운터 없음.
-// 판정은 칸의 1~4층 중 하나라도 목록에 있으면 카운터다(단, 위층에 벽·천장·지붕 타일이 덮여 있으면 제외).
+// 데이터 계약: `TilesetDef.counterTiles` = 너머 대화 속성을 가진 타일 번호 목록(테이블·탁자·책상 타일만 유효).
+//   - undefined = 저자가 정한 적 없음. 이름표(테이블·탁자·책상·식탁·원탁·좌탁·데스크·table·desk) + 막힘 통행에서 고른 기본값을 쓴다
+//     (`deriveCounterTiles`).
+//   - 배열 = 저자(편집기·조수 set_tile_rules)가 정한 목록이지만, 테이블·탁자·책상이 아닌 타일은 런타임·편집기 모두에서 제외된다. [] 이면 없음.
+// 판정은 칸의 1~4층 중 하나라도 유효 목록에 있으면 적용된다(단, 위층에 벽·천장·지붕 타일이 덮여 있으면 제외).
 
 import type { Command, Dir, EventPage, FootprintRect, GameEvent, GameMap, TilesetDef } from "./types";
 import { nestedCommandLists } from "./authoredCommandIndex";
 import { cellLayerTiles } from "./mapLayers";
 
-/** 조사 버튼이 연속한 카운터 칸을 몇 칸까지 넘는가. 2×2 탁자·두 줄 카운터까지 넘고, 그 너머 한 칸을 본다. */
+/** 조사 버튼이 연속한 테이블·탁자·책상 칸을 몇 칸까지 넘는가. 2×2 탁자까지 넘고, 그 너머 한 칸을 본다. */
 export const MAX_COUNTER_REACH = 2;
 
-type CounterSource = Pick<TilesetDef, "counterTiles" | "passability" | "tileMeta" | "count"> & Partial<Pick<TilesetDef, "priority">>;
+type CounterSource = Pick<TilesetDef, "counterTiles" | "passability" | "tileMeta" | "count">
+  & Partial<Pick<TilesetDef, "priority" | "structureKits">>;
 
-const explicitSets = new WeakMap<readonly number[], ReadonlySet<number>>();
-/** 기본값은 타일셋 객체마다 한 번 고른다. 통행·이름표 배열이 바뀌면(편집기 수정은 새 배열) 다시 고른다. */
-const derivedSets = new WeakMap<object, { passability: unknown; tileMeta: unknown; priority: unknown; solid: ReadonlySet<number>; overhang: ReadonlySet<number> }>();
+const explicitSets = new WeakMap<object, { list: readonly number[]; tileMeta: unknown; structureKits: unknown; set: ReadonlySet<number> }>();
+/** 기본값은 타일셋 객체마다 한 번 고른다. 통행·이름표·기물 배열이 바뀌면(편집기 수정은 새 배열) 다시 고른다. */
+const derivedSets = new WeakMap<object, { passability: unknown; tileMeta: unknown; priority: unknown; structureKits: unknown; solid: ReadonlySet<number>; overhang: ReadonlySet<number> }>();
 
 const WALL_OR_CEILING_LABEL = /벽면|^벽\b|(?:^|[\s·:_-])벽(?:$|[\s·:_-])|천장|지붕|ceiling|roof|(?:^|[\s.:_-])wall(?:$|[\s.:_-])/iu;
 
@@ -34,14 +35,27 @@ function isWallOrCeilingTile(tileset: CounterSource, tile: number): boolean {
 }
 
 function getDerived(tileset: CounterSource): { solid: ReadonlySet<number>; overhang: ReadonlySet<number> } | null {
-  if (!tileset.tileMeta || tileset.tileMeta.length === 0) return null;
+  if ((!tileset.tileMeta || tileset.tileMeta.length === 0) && (!tileset.structureKits || tileset.structureKits.length === 0)) return null;
   const cached = derivedSets.get(tileset);
-  if (cached && cached.passability === tileset.passability && cached.tileMeta === tileset.tileMeta && cached.priority === tileset.priority) {
+  if (
+    cached
+    && cached.passability === tileset.passability
+    && cached.tileMeta === tileset.tileMeta
+    && cached.priority === tileset.priority
+    && cached.structureKits === tileset.structureKits
+  ) {
     return cached;
   }
   const solid = new Set(deriveCounterTiles(tileset));
   const overhang = new Set(deriveCounterOverhangTiles(tileset));
-  const next = { passability: tileset.passability, tileMeta: tileset.tileMeta, priority: tileset.priority, solid, overhang };
+  const next = {
+    passability: tileset.passability,
+    tileMeta: tileset.tileMeta,
+    priority: tileset.priority,
+    structureKits: tileset.structureKits,
+    solid,
+    overhang,
+  };
   derivedSets.set(tileset, next);
   return next;
 }
@@ -50,12 +64,13 @@ function counterSet(tileset: CounterSource): ReadonlySet<number> | null {
   const list = tileset.counterTiles;
   if (list) {
     if (list.length === 0) return null;
-    let set = explicitSets.get(list);
-    if (!set) {
-      set = new Set(list);
-      explicitSets.set(list, set);
+    const cached = explicitSets.get(tileset);
+    if (cached && cached.list === list && cached.tileMeta === tileset.tileMeta && cached.structureKits === tileset.structureKits) {
+      return cached.set.size > 0 ? cached.set : null;
     }
-    return set;
+    const filtered = new Set(list.filter((tile) => isTableOrDeskTile(tileset, tile)));
+    explicitSets.set(tileset, { list, tileMeta: tileset.tileMeta, structureKits: tileset.structureKits, set: filtered });
+    return filtered.size > 0 ? filtered : null;
   }
   const derived = getDerived(tileset);
   return derived && derived.solid.size ? derived.solid : null;
@@ -277,68 +292,115 @@ export function isCounterTalkablePage(
   return true;
 }
 
-const COUNTER_LABEL = /카운터|계산대|탁자|책상|식탁|접수대|테이블|작업대|조리대|배식대|교탁|매대|판매대|진열대|창구|좌탁|찻상|소반|서안|잔칫상|주안상|팔선탁|차부다이|자타쿠|평대|안내대|데스크|(?<![a-z])(?:counter|table|desk|register|workbench|reception|lectern|podium)s?(?![a-z])/iu;
-/** 탁자 위에 얹는 물건·의자·무덤·모이대·지붕 등 이름에 탁자/카운터 낱말이 들어가도 카운터가 아닌 것. */
-const NOT_COUNTER_LABEL = /의자|걸상|스툴|방석|stool|chair|탁상 물건|탁자 위|on table|무덤|tomb|모이대|feeder|계수기|로프트 침대|벽난로|화로|말뚝|수납장|옷장|벤치|지붕|아케이드|처마|roof|선반(?!\s*&)/iu;
-/** 이름표가 명백한 비-탁자 가구인데 태그에만 탁자·카운터가 붙은 오탐 차단. */
-const NON_COUNTER_LABEL_IF_TAG_ONLY = /선반|수납장|서랍장|벽난로|화로|벤치|말뚝|무덤|모이대|침대|소파|책장|옷장|기둥|촛불|울타리|화분/iu;
-const COUNTER_ROLE = /furniture|object|prop|detail|decor|decoration|가구|기물/iu;
+const TABLE_OR_DESK_LABEL = /테이블|탁자|책상|식탁|원탁|좌탁|데스크|(?<![a-z])(?:table|desk)s?(?![a-z])/iu;
+/** 탁자 위에 얹는 물건·의자·무덤·모이대·선반·카운터 등 테이블/탁자/책상이 아닌 오브젝트 제외. */
+const NOT_TABLE_OR_DESK_LABEL = /(?:책상|식탁|탁자|테이블|데스크)\s*(?:의자|걸상|스툴|방석|벤치)|(?:^|[\s·:_-])(?:바\s*)?(?:의자|스툴|방석|벤치|stool|chair)s?(?:$|[\s·:(_-])|탁상\s*물건|탁자\s*위|테이블\s*위|책상\s*위|on\s+(?:the\s+)?(?:table|desk)|tabletop|무덤|tomb|모이대|feeder|계수기|로프트\s*침대|침대|소파|벽난로|화로|말뚝|수납장|서랍장|옷장|책장|선반|진열대|작업대|조리대|배식대|계산대|카운터|매대|판매대|창구|교탁|독서대|지붕|아케이드|처마|roof|(?<![a-z])(?:counter|register|workbench|reception|lectern|podium|shelf|shelves|rack|stall)s?(?![a-z])/iu;
+const TABLE_OR_DESK_ROLE = /furniture|object|prop|detail|decor|decoration|가구|기물/iu;
 
-function matchesCounterMeta(m: NonNullable<TilesetDef["tileMeta"]>[number] | undefined): boolean {
-  if (!m) return false;
-  if (m.role && !COUNTER_ROLE.test(m.role)) return false;
-  const label = m.label ?? "";
-  const text = `${label} ${(m.tags ?? []).join(" ")}`;
-  if (!COUNTER_LABEL.test(text) || NOT_COUNTER_LABEL.test(text)) return false;
-  if (!COUNTER_LABEL.test(label) && NON_COUNTER_LABEL_IF_TAG_ONLY.test(label)) return false;
-  return true;
+/** 이름표가 '테이블'·'탁자'·'책상'(식탁·원탁·좌탁·데스크·table·desk 포함) 기물을 가리키는가. */
+export function isTableOrDeskLabel(label: string | undefined): boolean {
+  const text = (label ?? "").trim();
+  if (!text) return false;
+  return TABLE_OR_DESK_LABEL.test(text) && !NOT_TABLE_OR_DESK_LABEL.test(text);
+}
+
+const kitTableTilesCache = new WeakMap<object, { structureKits: unknown; tiles: ReadonlySet<number> }>();
+
+function kitTableTileSet(
+  tileset: Partial<Pick<TilesetDef, "structureKits">>,
+): ReadonlySet<number> {
+  const kits = tileset.structureKits;
+  if (!kits || kits.length === 0) return new Set<number>();
+  const cached = kitTableTilesCache.get(tileset);
+  if (cached && cached.structureKits === kits) return cached.tiles;
+  const tiles = new Set<number>();
+  for (const kit of kits) {
+    if (kit.kind !== "section" || !isTableOrDeskLabel(kit.name)) continue;
+    for (const row of kit.rows ?? []) {
+      for (const t of row.tiles ?? []) if (t >= 0) tiles.add(t);
+      for (const t of row.upperTiles ?? []) if (t >= 0) tiles.add(t);
+    }
+  }
+  kitTableTilesCache.set(tileset, { structureKits: kits, tiles });
+  return tiles;
+}
+
+/** 타일이 너머 대화가 허용되는 '테이블'·'탁자'·'책상' 타일인가. 태그(tags)는 보지 않고 실제 이름표(또는 소속 기물 이름)만 본다. */
+export function isTableOrDeskTile(
+  tileset: Pick<TilesetDef, "tileMeta"> & Partial<Pick<TilesetDef, "structureKits">> | null | undefined,
+  tile: number,
+): boolean {
+  if (!tileset || tile < 0) return false;
+  const m = tileset.tileMeta?.[tile];
+  const label = (m?.label ?? "").trim();
+  if (kitTableTileSet(tileset).has(tile)) {
+    return !label || !NOT_TABLE_OR_DESK_LABEL.test(label);
+  }
+  if (m?.role && !TABLE_OR_DESK_ROLE.test(m.role)) return false;
+  return Boolean(label && isTableOrDeskLabel(label));
+}
+
+/** 구조물 기물(SectionStructureKitDef)이 '테이블'·'탁자'·'책상' 기물인가. */
+export function isTableOrDeskKit(
+  tileset: (Pick<TilesetDef, "tileMeta"> & Partial<Pick<TilesetDef, "structureKits">>) | null | undefined,
+  kit: { readonly name?: string; readonly rows?: readonly { readonly tiles: readonly number[]; readonly upperTiles?: readonly number[] }[] } | null | undefined,
+): boolean {
+  if (!kit) return false;
+  if (isTableOrDeskLabel(kit.name)) return true;
+  if (!tileset) return false;
+  for (const row of kit.rows ?? []) {
+    for (const t of row.upperTiles ?? []) if (t >= 0 && isTableOrDeskTile(tileset, t)) return true;
+    for (const t of row.tiles ?? []) if (t >= 0 && isTableOrDeskTile(tileset, t)) return true;
+  }
+  return false;
 }
 
 /**
- * 이름표와 통행에서 막힌 카운터 칸을 고른다: 막힘(네 방향 모두 닫힘) + 가구·이름에 카운터/탁자/책상 낱말.
- * 카운터 윗면처럼 지나갈 수 있는 칸(★·통과)은 넣지 않는다 — 그 칸은 `deriveCounterOverhangTiles` 가 따로 본다.
+ * 이름표와 통행에서 막힌 테이블·탁자·책상 칸을 고른다: 막힘(네 방향 모두 닫힘) + 테이블/탁자/책상 이름표.
+ * 윗면처럼 지나갈 수 있는 칸(★·통과)은 넣지 않는다 — 그 칸은 `deriveCounterOverhangTiles` 가 따로 본다.
  */
-export function deriveCounterTiles(tileset: Pick<TilesetDef, "passability" | "tileMeta" | "count">): number[] {
+export function deriveCounterTiles(
+  tileset: Pick<TilesetDef, "passability" | "tileMeta" | "count"> & Partial<Pick<TilesetDef, "structureKits">>,
+): number[] {
   const out: number[] = [];
-  const meta = tileset.tileMeta ?? [];
   const count = Math.min(tileset.count, tileset.passability.length);
   for (let tile = 0; tile < count; tile += 1) {
     const pass = tileset.passability[tile];
     if (!pass || pass.up || pass.down || pass.left || pass.right) continue;
-    if (!matchesCounterMeta(meta[tile])) continue;
+    if (!isTableOrDeskTile(tileset, tile)) continue;
     out.push(tile);
   }
   return out;
 }
 
 /**
- * 2행 카운터·탁자의 통과 가능한 윗줄(상판·오버행) 타일을 고른다.
- * 3/4 시점에서 주인이 카운터 윗줄 바로 북쪽 바닥에 서 있거나, 플레이어가 북쪽에서 남쪽으로 말을 걸 때
+ * 2행 테이블·탁자·책상의 통과 가능한 윗줄(상판·오버행) 타일을 고른다.
+ * 3/4 시점에서 상대가 탁자 윗줄 바로 북쪽 바닥에 서 있거나, 플레이어가 북쪽에서 남쪽으로 말을 걸 때
  * 막힌 아랫줄과 함께 건너갈 수 있게 한다.
  */
 export function deriveCounterOverhangTiles(
-  tileset: Pick<TilesetDef, "passability" | "tileMeta" | "count"> & Partial<Pick<TilesetDef, "priority">>,
+  tileset: Pick<TilesetDef, "passability" | "tileMeta" | "count"> & Partial<Pick<TilesetDef, "priority" | "structureKits">>,
 ): number[] {
   const out: number[] = [];
-  const meta = tileset.tileMeta ?? [];
   const priority = tileset.priority;
   const count = Math.min(tileset.count, tileset.passability.length);
   for (let tile = 0; tile < count; tile += 1) {
     const pass = tileset.passability[tile];
     if (!pass || (!pass.up && !pass.down && !pass.left && !pass.right)) continue;
     if (priority && priority[tile] === "lower") continue;
-    if (!matchesCounterMeta(meta[tile])) continue;
+    if (!isTableOrDeskTile(tileset, tile)) continue;
     out.push(tile);
   }
   return out;
 }
 
 /**
- * 편집기·조수 공용: 한 타일의 카운터 속성을 켜고 끈다. 처음 고치면 기본값을 목록으로 굳힌 뒤 그 한 칸만 바꾼다
- * (나머지 기본 카운터가 사라지지 않게). 바뀌었으면 true.
+ * 편집기·조수 공용: 한 타일의 탁자·책상 너머 대화 속성을 켜고 끈다.
+ * '테이블'·'탁자'·'책상'이 아닌 일반 오브젝트 타일은 켤 수 없다(false 반환).
  */
 export function setCounterTile(tileset: TilesetDef, tile: number, on: boolean): boolean {
-  const list = tileset.counterTiles ?? effectiveCounterTiles(tileset);
+  if (on && !isTableOrDeskTile(tileset, tile)) return false;
+  const list = tileset.counterTiles ? tileset.counterTiles.filter((t) => isTableOrDeskTile(tileset, t)) : effectiveCounterTiles(tileset);
   const has = list.includes(tile);
   if (has === on) return false;
   tileset.counterTiles = on ? [...list, tile].sort((a, b) => a - b) : list.filter((t) => t !== tile);
