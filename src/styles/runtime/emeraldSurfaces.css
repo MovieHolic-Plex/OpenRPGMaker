@@ -880,7 +880,7 @@
 .dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"] .dialogue-box.has-speaker { padding-top: 12px; }
 /* GBA 포켓몬 대사창: 회색 흐림 페이드인 대신 선명한 먹색으로 즉각 타닥타닥 출력한다. */
 .dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"] .dialogue-char { animation: none !important; transition: none !important; }
-/* 화자 이름표: 대사 상자 윗선에 찰싹 붙는 GBA 픽셀 리본(초상화가 있으면 오른쪽 옆, 없으면 좌측 12px). */
+/* 화자 이름표: 대사 상자 윗선에 찰싹 붙는 GBA 픽셀 리본(상단 대사창일 때는 상자 아래선에 붙여 화면 잘림 방지). */
 .dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"] .speaker-nameplate {
   display: inline-flex;
   align-items: center;
@@ -901,6 +901,12 @@
   letter-spacing: 0.02em;
   text-shadow: 1px 1px 0 #1c2c26;
   white-space: nowrap;
+}
+.dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"].position-top .speaker-nameplate {
+  top: calc(100% + 2px);
+  bottom: auto;
+  border-top: 0;
+  border-bottom: 2px solid #243832;
 }
 .dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"] .dialogue-box:has(.dialogue-face-bust) .speaker-nameplate { left: 114px; }
 .dialogue-overlay[data-dialogue-style="handheld"][data-monster-style="emerald"] .dialogue-box:has(.dialogue-face-bust[data-bust-large="1"]) .speaker-nameplate { left: 152px; }
@@ -1173,11 +1179,12 @@
 /* 글자 단위 출력: 아직 안 나온 글자는 자리만 차지한다(줄바꿈이 출력 중에 흔들리지 않는다). */
 .battle-message-untyped { visibility: hidden; }
 
-/* 필드 안내(지역 이름·「Z 조사」·목표): 무대가 480×320 이라 CSS px = 화면 px 다. Galmuri9 18px(정확히 2배), 테두리 2px. 비도트 폴백(system-ui 9px)이 섞이던 결함(시각 QA D08 · 격자 계약). */
+/* 필드 안내(지역 이름·토스트·목표): GBA 포켓몬 스타일에서는 NPC 옆 대형 「Z 대화 · 이름」 흰 막대를 숨겨 순수한 필드를 유지한다. */
 .zone-feedback[data-monster-style="emerald"] { font-family: var(--font-pixel-small); font-size: 18px; text-shadow: none; }
-.zone-feedback[data-monster-style="emerald"] :is(.zone-feedback-banner, .zone-feedback-toast, .zone-feedback-objective, .zone-feedback-prompt) {
+.zone-feedback[data-monster-style="emerald"] :is(.zone-feedback-banner, .zone-feedback-toast, .zone-feedback-objective) {
   font: 18px/24px var(--font-pixel-small); border: 2px solid #384946; border-radius: 0; padding: 2px 8px; background: #f7f5df; color: #334940; box-shadow: none;
 }
+.zone-feedback[data-monster-style="emerald"] .zone-feedback-prompt { display: none; }
 
 /* 불러오기 패널(에메랄드): 어두운 유리창 대신 타이틀 메뉴와 같은 크림색 창·진한 청록 글자·굵은 테두리. 색은 이름 색/color-mix 만 쓴다. */
 .player-layout.system-shell .oprn-load-panel[data-monster-style="emerald"] .oprn-load-window {

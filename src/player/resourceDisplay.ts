@@ -1,6 +1,10 @@
 import { store } from "@/project/store";
 import type { AudioChannel, AudioTrackState } from "@/project/session";
 import { audioChannelForCommand } from "@/player/audio/audioResources";
+import { isEmeraldMonsterStyle } from "@/project/emeraldMonsterStyle";
+
+const indicatorTimers = new WeakMap<object, ReturnType<typeof setTimeout>>();
+const AUDIO_INDICATOR_AUTO_HIDE_MS = 2800;
 
 export function resourceDisplayName(resourceId: string | undefined, fallback: string): string {
   if (!resourceId) return fallback;
@@ -24,14 +28,33 @@ export function audioIndicatorText(resourceId: string | undefined): string | und
   return uploadedName && uploadedName !== id ? uploadedName : undefined;
 }
 
-/** 루프 BGM만 이름을 띄운다. 이름 없는 곡이 시작하면 이전 곡의 배너를 걷는다. */
+/** 루프 BGM만 이름을 띄운다. 이름 없는 곡이 시작하거나 에메랄드 스타일이면 배너를 걷고, 표시된 배너도 일정 시간 뒤 자동으로 사라진다. */
 export function showAudioIndicator(
   scene: { showRuntimeOverlay(testId: string, text: string): void; clearRuntimeOverlay(testId: string): void },
   track: Pick<AudioTrackState, "resourceId" | "loop"> & { channel?: AudioChannel },
 ): void {
   const channel = track.channel ?? audioChannelForCommand(track.loop);
   if (channel !== "bgm" || !track.loop) return;
+  const prev = indicatorTimers.get(scene);
+  if (prev !== undefined) {
+    clearTimeout(prev);
+    indicatorTimers.delete(scene);
+  }
+  if (isEmeraldMonsterStyle(store.getCurrent())) {
+    scene.clearRuntimeOverlay("audio-indicator");
+    return;
+  }
   const label = audioIndicatorText(track.resourceId);
-  if (label) scene.showRuntimeOverlay("audio-indicator", label);
-  else scene.clearRuntimeOverlay("audio-indicator");
+  if (label) {
+    scene.showRuntimeOverlay("audio-indicator", label);
+    indicatorTimers.set(
+      scene,
+      setTimeout(() => {
+        indicatorTimers.delete(scene);
+        scene.clearRuntimeOverlay("audio-indicator");
+      }, AUDIO_INDICATOR_AUTO_HIDE_MS),
+    );
+  } else {
+    scene.clearRuntimeOverlay("audio-indicator");
+  }
 }

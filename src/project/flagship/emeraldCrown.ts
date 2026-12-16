@@ -1178,7 +1178,13 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     simplePage("cap_post", [text("남은 캡슐 하나가 조용히 놓여 있다. 한별 박사님이 아끼는 녀석인가 보다.")], { conditions: [cond(SW.starter)] }),
   ]);
 
-  // 연구소 라이벌 나루 1차전 — 상성 카운터 스타터 자동 분기
+  // 연구소 라이벌 나루 1차전 — 상성 카운터 스타터 자동 분기 (문 앞 시야 포착 + 배틀 후 퇴장해 출구 개방)
+  const restoreLabBgm: Command[] = [{ kind: "playAudio", resourceId: AUDIO.town, channel: "bgm", loop: true }];
+  const naruLeaveLab: Command[] = [
+    { kind: "moveEvent", eventId: "ah_lab_rival", route: { moves: [{ kind: "move", dir: "down" }, { kind: "move", dir: "down" }], repeat: false, wait: true, skippable: true } },
+    se("cc0-sound-monster-ui-confirm"),
+    sw(SW.labRivalWon),
+  ];
   const buildLabRivalBattle = (troopId: string, rivalPickLine: string): Command[] => [
     text(rivalPickLine, "나루"),
     setBattleBgm(AUDIO.trainerBattle),
@@ -1187,45 +1193,48 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
       troopId,
       canEscape: false,
       canLose: true,
+      branchOnResult: true,
       victoryBranch: [
         setBattleBgm(),
-        sw(SW.labRivalWon),
         { kind: "recoverAll" },
         gain("item_capture_orb", 5),
         text("으악! 상성 유리한데 왜 지는 건데?\n방금 건 손풀기야, 손풀기!", "나루"),
         text("캡처볼 5개 나눠 줄게!\n솔바람 체육관 먼저 따는 쪽이 승자다!", "나루"),
+        ...restoreLabBgm,
+        ...naruLeaveLab,
       ],
       defeatBranch: [
         setBattleBgm(),
-        sw(SW.labRivalWon),
         { kind: "recoverAll" },
         gain("item_capture_orb", 5),
         text("크하하! 역시 내 감이 한 수 위지?\n상성 차이도 있으니 봐줄게!", "나루"),
         text("캡처볼 5개 받아!\n솔바람 마을에서 제대로 다시 붙자!", "나루"),
+        ...restoreLabBgm,
+        ...naruLeaveLab,
       ],
+      escapeBranch: [setBattleBgm(), ...restoreLabBgm],
     },
   ];
-  addEvent(lab, "ah_lab_rival", "나루", { x: 7, y: 7 }, [
-    simplePage(
-      "ah_lab_rival_vs_grass",
-      buildLabRivalBattle(trLabRivalFire, "토리프 골랐어? 난 숯꼬미로 간다!\n첫 승부는 기세지, 바로 붙자!"),
-      { conditions: [cond(SW.starter), cond(SW.starterGrass), cond(SW.labRivalWon, false)], graphic: castChip(1, "up") },
-    ),
-    simplePage(
-      "ah_lab_rival_vs_fire",
-      buildLabRivalBattle(trLabRivalWater, "숯꼬미? 좋아, 난 아가핀 챙긴다!\n첫 배틀은 내가 이겨 줄게, 덤벼!"),
-      { conditions: [cond(SW.starter), cond(SW.starterFire), cond(SW.labRivalWon, false)], graphic: castChip(1, "up") },
-    ),
-    simplePage(
-      "ah_lab_rival_vs_water",
-      buildLabRivalBattle(trLabRivalGrass, "아가핀 골랐어? 난 토리프로 맞선다!\n갓 받은 파트너끼리 바로 붙자!"),
-      { conditions: [cond(SW.starter), cond(SW.starterWater), cond(SW.labRivalWon, false)], graphic: castChip(1, "up") },
-    ),
-    simplePage(
-      "ah_lab_rival_post",
-      [text("뭐해, 빨리 1번 도로로 출발 안 하고? 솔바람 마을에서 기다리고 있을게!", "나루")],
-      { conditions: [cond(SW.labRivalWon)], graphic: castChip(1, "up") },
-    ),
+  const makeLabRivalPage = (id: string, troopId: string, line: string, starterCond: EventPageCondition): EventPage => {
+    const page = simplePage(id, buildLabRivalBattle(troopId, line), {
+      conditions: [cond(SW.starter), starterCond, cond(SW.labRivalWon, false)],
+      graphic: castChip(1, "up"),
+      trigger: { kind: "action" },
+      priority: "same",
+    });
+    page.detectionEncounter = {
+      sight: { range: 2, lineOfSight: true, facing: "forward" },
+      emote: "exclamation",
+      emoteMs: 550,
+      approachSpeed: 4,
+    };
+    return page;
+  };
+  addEvent(lab, "ah_lab_rival", "나루", { x: 7, y: 8 }, [
+    makeLabRivalPage("ah_lab_rival_vs_grass", trLabRivalFire, "토리프 골랐어? 난 숯꼬미로 간다!\n첫 승부는 기세지, 바로 붙자!", cond(SW.starterGrass)),
+    makeLabRivalPage("ah_lab_rival_vs_fire", trLabRivalWater, "숯꼬미? 좋아, 난 아가핀 챙긴다!\n첫 배틀은 내가 이겨 줄게, 덤벼!", cond(SW.starterFire)),
+    makeLabRivalPage("ah_lab_rival_vs_water", trLabRivalGrass, "아가핀 골랐어? 난 토리프로 맞선다!\n갓 받은 파트너끼리 바로 붙자!", cond(SW.starterWater)),
+    simplePage("ah_lab_rival_gone", [], { conditions: [cond(SW.labRivalWon)], graphic: INVISIBLE, priority: "below" }),
   ]);
 
   // ── 5) 몬스터 센터 & 프렌들리숍 ────────────────────────────────────────
@@ -1404,6 +1413,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
               troopId,
               canEscape: false,
               canLose: true,
+              branchOnResult: true,
               victoryBranch: [
                 setBattleBgm(),
                 sw(SW.silvanaRivalMet),
@@ -1675,6 +1685,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
       troopId,
       canEscape: false,
       canLose: false,
+      branchOnResult: true,
       victoryBranch: [
         setBattleBgm(),
         sw(SW.ending),

@@ -59,7 +59,8 @@
   transform: translateY(-50%);
   z-index: 3;
 }
-.rm-title-screen .rm-title-press-start.rm-title-press-start-go { animation: rm-title-press-go 400ms ease-out both; }
+.rm-title-screen .rm-title-press-start.rm-title-press-start-go { animation: rm-title-press-go 260ms ease-out both; }
+.rm-title-screen[data-press-start="open"] .rm-title-press-start { opacity: 0; visibility: hidden; pointer-events: none; }
 @keyframes rm-title-press-in { from { opacity: 0; } }
 @keyframes rm-title-press-blink { 0%, 66% { opacity: 1; } 67%, 100% { opacity: 0.28; } }
 @keyframes rm-title-press-go {
