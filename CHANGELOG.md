@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.655.0 — 2026-12-16
+
+### 주요 변경
+
+- **terrain** — S-tier 38 packs, N-height walls, 12 pillars & 138 H=3 wall bays across all 20 walls (#6014) (`1d72a39`)
+
+### 기능
+
+- **terrain** — S-tier 38 packs, N-height walls, 12 pillars & 138 H=3 wall bays across all 20 walls (#6014) (`1d72a39`)
+
 ## 0.654.1 — 2026-12-16
 
 ### 주요 변경
