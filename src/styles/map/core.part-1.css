@@ -131,6 +131,10 @@ button.btn:disabled {
   -webkit-touch-callout: none;
   user-select: none;
 }
+/* Phaser WebGL 첫 프레임 이전의 검정 버퍼가 리로드·부팅 중 1초간 깜빡이는 현상 차단(Round 7 VQA). */
+.editor-layout .canvas-area .phaser-container[aria-busy="true"] > canvas {
+  visibility: hidden;
+}
 
 /* 도구별 캔버스 커서.
    예전에는 캔버스에 cursor 규칙이 하나도 없어 지금이 연필인지 채우기인지 스포이드인지

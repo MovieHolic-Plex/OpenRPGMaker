@@ -1434,6 +1434,12 @@
   bottom: calc(100% + 4px);
   max-width: 240px;
 }
+/* 차례 순서 줄(좌상단)이 켜진 2~3인 적 전투에서는 머리 위 이름표가 턴 아이콘·상단 메시지 배너와 충돌하므로
+   체력 막대 모드와 동일하게 적 발밑으로 내려 겹침을 원천 차단한다(Round 7 VQA). */
+.battle-scene[data-battle-motion="retro"][data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-layout="sideview"][data-look-turns="on"][data-look-names="on"] .battle-enemy:not(.defeated) .battle-enemy-chrome {
+  top: calc(100% + 2px);
+  bottom: auto;
+}
 .battle-scene[data-battle-motion="retro"][data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-layout="sideview"][data-look-names="on"]:has(.battle-command-menu > .battle-submenu-header) .battle-enemy:not(.defeated) .battle-enemy-chrome {
   display: none;
 }
