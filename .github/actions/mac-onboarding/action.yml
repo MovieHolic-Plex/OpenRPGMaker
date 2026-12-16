@@ -1,0 +1,28 @@
+name: Mac onboarding checks
+description: Install dependencies and run the macOS launcher and setup contracts
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      if: runner.environment == 'github-hosted'
+      with:
+        node-version: 24
+        cache: npm
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      if: runner.environment == 'self-hosted'
+      with:
+        node-version: 24
+    - shell: bash
+      run: npm ci
+    - name: Syntax and executable wrapper
+      shell: bash
+      run: |
+        /bin/bash -n 'Start RPG Maker.command'
+        test -x 'Start RPG Maker.command'
+        node --check scripts/mac-launch.mjs
+        node --check scripts/setup-local.mjs
+    - name: mac:launch and setup:local contracts (no secrets or live database)
+      shell: bash
+      run: npm run test:mac-onboarding
+    - shell: bash
+      run: npm run typecheck:app

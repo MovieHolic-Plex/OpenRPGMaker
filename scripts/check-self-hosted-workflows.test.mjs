@@ -165,6 +165,39 @@ test("requires a single expression and a JSON array with self-hosted and mdc2", 
   assert.equal(isAllowedRunsOn([safeExpression]), false);
 });
 
+const ownerMac = ["self-hosted", "macOS", "ARM64", "mac-owner"];
+const trustedOnly = "${{ contains(fromJSON('[\"push\",\"workflow_dispatch\",\"schedule\"]'), github.event_name) }}";
+
+test("allows the owner Mac labels only behind a trusted-event allowlist condition", () => {
+  assert.equal(isAllowedRunsOn(ownerMac, trustedOnly), true);
+  assert.equal(isAllowedRunsOn(ownerMac, "contains(fromJSON('[\"workflow_dispatch\"]'), github.event_name) && github.ref == 'refs/heads/main'"), true);
+  const [{ value, condition }] = runsOnValues(`jobs:\n  mac:\n    if: ${trustedOnly}\n    runs-on: [self-hosted, macOS, ARM64, mac-owner]\n`);
+  assert.equal(isAllowedRunsOn(value, condition), true);
+});
+
+test("rejects owner Mac labels that fork-controlled events can reach", () => {
+  assert.equal(isAllowedRunsOn(ownerMac), false);
+  assert.equal(isAllowedRunsOn(ownerMac, "github.event_name != 'pull_request'"), false);
+  assert.equal(isAllowedRunsOn(ownerMac, trustedOnly.replace('\"schedule\"', '\"pull_request\"')), false);
+  assert.equal(isAllowedRunsOn(ownerMac, trustedOnly.replace('\"schedule\"', '\"issue_comment\"')), false);
+  assert.equal(isAllowedRunsOn(ownerMac, trustedOnly.replace('[\"push\",\"workflow_dispatch\",\"schedule\"]', "[]")), false);
+  assert.equal(isAllowedRunsOn(ownerMac, trustedOnly.replace(" }}", " || github.event_name == 'pull_request' }}")), false);
+  assert.equal(isAllowedRunsOn(ownerMac, trustedOnly.replace("${{ ", "${{ github.event_name == 'pull_request' || ")), false);
+  assert.equal(isAllowedRunsOn([...ownerMac, "mdc2"], trustedOnly), false);
+  assert.equal(isAllowedRunsOn(["self-hosted", "macOS", "ARM64"], trustedOnly), false);
+  assert.equal(isAllowedRunsOn(["mac-owner"], trustedOnly), false);
+});
+
+test("mac-onboarding sends pull requests to hosted macOS and trusted events to the owner Mac", () => {
+  const workflow = load(workflowSource("mac-onboarding"));
+  const jobs = Object.fromEntries(runsOnValues(workflowSource("mac-onboarding")).map((entry) => [entry.job, entry]));
+  assert.equal(jobs["launcher-and-private-setup"].value, "macos-latest");
+  assert.equal(jobs["launcher-and-private-setup"].condition, "github.event_name == 'pull_request'");
+  assert.deepEqual(jobs["owner-mac"].value, ownerMac);
+  assert.equal(isAllowedRunsOn(jobs["owner-mac"].value, jobs["owner-mac"].condition), true);
+  assert.ok(!Object.hasOwn(workflow.on, "pull_request_target"));
+});
+
 test("allows an optional repo kill-switch (vars.* != '...') or matrix switch only as extra AND terms", () => {
   assert.equal(isAllowedRunsOn(ciFastRunner), true);
   assert.equal(isAllowedRunsOn(ciFastRunner.replace("vars.CI_MDC2 != 'off' &&", "vars.CI_MDC2 != 'off' ||")), false);

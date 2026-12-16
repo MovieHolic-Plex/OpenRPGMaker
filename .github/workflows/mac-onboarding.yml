@@ -1,10 +1,13 @@
 name: Mac onboarding
 
-# Dormant while repository Actions are disabled. This is not evidence of Mac QA.
+# PR 은 GitHub 호스티드 macOS 에서, main push·수동 실행은 소유자 맥(mac-owner)에서 돈다.
+# 소유자 맥은 포크 코드를 돌리지 않는다 — job if 의 신뢰 이벤트 허용 목록을
+# scripts/check-self-hosted-workflows.mjs 가 집행한다.
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
+  push:
+    branches: [main]
+    paths: &mac-paths
       - 'Start RPG Maker.command'
       - 'scripts/mac-launch.mjs'
       - 'scripts/setup-local.mjs'
@@ -13,27 +16,29 @@ on:
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/mac-onboarding.yml'
+      - '.github/actions/mac-onboarding/action.yml'
+  pull_request:
+    paths: *mac-paths
 
 permissions:
   contents: read
 
 jobs:
   launcher-and-private-setup:
+    if: github.event_name == 'pull_request'
     runs-on: macos-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - name: Syntax and executable wrapper
-        run: |
-          /bin/bash -n 'Start RPG Maker.command'
-          test -x 'Start RPG Maker.command'
-          node --check scripts/mac-launch.mjs
-          node --check scripts/setup-local.mjs
-      - name: mac:launch and setup:local contracts (no secrets or live database)
-        run: npm run test:mac-onboarding
-      - run: npm run typecheck:app
+      - uses: ./.github/actions/mac-onboarding
+
+  owner-mac:
+    if: ${{ contains(fromJSON('["push","workflow_dispatch"]'), github.event_name) }}
+    runs-on: [self-hosted, macOS, ARM64, mac-owner]
+    timeout-minutes: 20
+    steps:
+      - name: 이전 작업 공간 비우기
+        if: runner.environment == 'self-hosted'
+        run: find "$GITHUB_WORKSPACE" -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: ./.github/actions/mac-onboarding
