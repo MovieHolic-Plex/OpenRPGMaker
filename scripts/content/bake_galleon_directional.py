@@ -55,26 +55,50 @@ PARTS: list[dict[str, Any]] = [
     {"id": "pi-qd-w-helm", "name": "서향 황동 조타륜·나침반대(2×2)", "mode": "solid_upper", "tags": ["ship", "galleon", "west", "helm"]},
     {"id": "pi-gal-w-mast", "name": "서향 일체형 슈라우드·해골 주마스트(6×9)", "mode": "integrated_mast", "gunwale_rows": [3, 4], "base_cols": [2, 3], "tags": ["ship", "galleon", "west", "mast"]},
     {"id": "pi-gal-w-foremast", "name": "서향 일체형 슈라우드·축범 앞마스트(4×8)", "mode": "integrated_mast", "gunwale_rows": [2, 3], "base_cols": [1, 2], "tags": ["ship", "galleon", "west", "mast"]},
-    # --- VERTICAL (North/South shared) deck, rails, broadside cannons ---
+    # --- VERTICAL (North/South shared, VW=16 tiles) deck, rails, broadside cannons ---
     {"id": "pi-gal-v-deck-planks", "name": "세로향 해적선 티크 갑판 널빤지(4×4)", "mode": "all_lower", "tags": ["ship", "galleon", "vertical", "deck"]},
-    {"id": "pi-gal-v-rail-w", "name": "세로향 좌현 뱃전 곡면 난간(2×2)", "mode": "solid_upper", "tags": ["ship", "galleon", "vertical", "bulwark"]},
-    {"id": "pi-gal-v-rail-e", "name": "세로향 우현 뱃전 곡면 난간(2×2)", "mode": "solid_upper", "tags": ["ship", "galleon", "vertical", "bulwark"]},
-    {"id": "pi-gal-v-qd-w", "name": "세로향 고물 쿼터덱 좌현 난간(2×2)", "mode": "solid_upper", "tags": ["ship", "galleon", "vertical", "quarterdeck"]},
-    {"id": "pi-gal-v-qd-e", "name": "세로향 고물 쿼터덱 우현 난간(2×2)", "mode": "solid_upper", "tags": ["ship", "galleon", "vertical", "quarterdeck"]},
-    {"id": "pi-gal-v-cannon-w", "name": "세로향 좌현 포문 함포·포가(3×2)", "mode": "solid_upper", "tags": ["ship", "galleon", "vertical", "cannon"]},
-    {"id": "pi-gal-v-cannon-e", "name": "세로향 우현 포문 함포·포가(3×2)", "mode": "solid_upper", "tags": ["ship", "galleon", "vertical", "cannon"]},
-    # --- NORTH (^) curved galleon hull & masts ---
-    {"id": "pi-gal-n-bow", "name": "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9)", "mode": "hull", "extra_walk": {(7, 6), (7, 7), (8, 6), (8, 7)}, "tags": ["ship", "galleon", "north", "bow"]},
-    {"id": "pi-gal-n-bulk", "name": "북향 쿼터덱 격벽·쌍계단·선장실문(14×3)", "mode": "v_bulk", "door": {"dx": 6, "dy": 1, "w": 2, "h": 1}, "tags": ["ship", "galleon", "north", "bulkhead"]},
-    {"id": "pi-gal-n-stern", "name": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7)", "mode": "hull", "tags": ["ship", "galleon", "north", "stern"]},
-    {"id": "pi-gal-n-mast", "name": "북향 가로형 해골 주마스트·돛(8×6)", "mode": "v_mast", "base_cols": [3, 4], "tags": ["ship", "galleon", "north", "mast"]},
-    {"id": "pi-gal-n-foremast", "name": "북향 가로형 축범 앞마스트(8×5)", "mode": "v_mast", "base_cols": [3, 4], "tags": ["ship", "galleon", "north", "mast"]},
-    # --- SOUTH (v) curved galleon hull & masts ---
-    {"id": "pi-gal-s-stern", "name": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6)", "mode": "hull", "tags": ["ship", "galleon", "south", "stern"]},
-    {"id": "pi-gal-s-bulk", "name": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3)", "mode": "v_bulk", "door": {"dx": 6, "dy": 2, "w": 2, "h": 1}, "tags": ["ship", "galleon", "south", "bulkhead"]},
-    {"id": "pi-gal-s-bow", "name": "남향 갤리온 곡선 선수루·함수·활대(14×9)", "mode": "hull", "extra_walk": {(0, 6), (0, 7), (1, 6), (1, 7)}, "tags": ["ship", "galleon", "south", "bow"]},
-    {"id": "pi-gal-s-mast", "name": "남향 가로형 해골 주마스트·돛(8×6)", "mode": "v_mast", "base_cols": [3, 4], "tags": ["ship", "galleon", "south", "mast"]},
-    {"id": "pi-gal-s-foremast", "name": "남향 가로형 축범 앞마스트(8×5)", "mode": "v_mast", "base_cols": [3, 4], "tags": ["ship", "galleon", "south", "mast"]},
+    {"id": "pi-gal-v-rail-w", "name": "세로향 좌현 뱃전 곡면 난간(4×2)", "mode": "solid_upper", "tags": ["ship", "galleon", "vertical", "bulwark"]},
+    {"id": "pi-gal-v-rail-e", "name": "세로향 우현 뱃전 곡면 난간(4×2)", "mode": "solid_upper", "tags": ["ship", "galleon", "vertical", "bulwark"]},
+    {"id": "pi-gal-v-qd-w", "name": "세로향 고물 쿼터덱 좌현 난간(4×2)", "mode": "solid_upper", "tags": ["ship", "galleon", "vertical", "quarterdeck"]},
+    {"id": "pi-gal-v-qd-e", "name": "세로향 고물 쿼터덱 우현 난간(4×2)", "mode": "solid_upper", "tags": ["ship", "galleon", "vertical", "quarterdeck"]},
+    {"id": "pi-gal-v-cannon-w", "name": "세로향 좌현 포문 함포·포가(4×2)", "mode": "solid_upper", "tags": ["ship", "galleon", "vertical", "cannon"]},
+    {"id": "pi-gal-v-cannon-e", "name": "세로향 우현 포문 함포·포가(4×2)", "mode": "solid_upper", "tags": ["ship", "galleon", "vertical", "cannon"]},
+    # --- NORTH (^) curved galleon hull & integrated overhanging masts (16 tiles wide) ---
+    {
+        "id": "pi-gal-n-bow",
+        "name": "북향 갤리온 곡선 선수루·황금 선수상·활대(16×8)",
+        "mode": "hull",
+        "extra_walk": {(6, 7), (6, 8), (7, 7), (7, 8), (4, 5), (4, 6), (4, 9), (4, 10), (5, 5), (5, 6), (5, 7), (5, 8), (5, 9), (5, 10)},
+        "tags": ["ship", "galleon", "north", "bow"],
+    },
+    {"id": "pi-gal-n-bulk", "name": "북향 쿼터덱 격벽·쌍계단·선장실문(16×3)", "mode": "v_bulk", "door": {"dx": 7, "dy": 1, "w": 2, "h": 1}, "tags": ["ship", "galleon", "north", "bulkhead"]},
+    {
+        "id": "pi-gal-n-stern",
+        "name": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(16×7)",
+        "mode": "hull",
+        "extra_walk": {(0, 4), (0, 5), (0, 6), (0, 9), (0, 10), (0, 11), (1, 4), (1, 5), (1, 6), (1, 9), (1, 10), (1, 11)},
+        "tags": ["ship", "galleon", "north", "stern"],
+    },
+    {"id": "pi-gal-n-mast", "name": "북향 통합형 대형 해골 주마스트·돛(16×8)", "mode": "v_mast", "rail_rows": [2, 3, 4, 5], "base_cols": [7, 8], "tags": ["ship", "galleon", "north", "mast"]},
+    {"id": "pi-gal-n-foremast", "name": "북향 통합형 축범 앞마스트(16×6)", "mode": "v_mast", "rail_rows": [2, 3], "base_cols": [7, 8], "tags": ["ship", "galleon", "north", "mast"]},
+    # --- SOUTH (v) curved galleon hull & integrated overhanging masts (16 tiles wide) ---
+    {
+        "id": "pi-gal-s-stern",
+        "name": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(16×5)",
+        "mode": "hull",
+        "extra_walk": {(2, 4), (2, 5), (2, 6), (2, 9), (2, 10), (2, 11), (3, 4), (3, 5), (3, 6), (3, 9), (3, 10), (3, 11), (4, 4), (4, 5), (4, 6), (4, 9), (4, 10), (4, 11)},
+        "tags": ["ship", "galleon", "south", "stern"],
+    },
+    {"id": "pi-gal-s-bulk", "name": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(16×3)", "mode": "v_bulk", "door": {"dx": 7, "dy": 2, "w": 2, "h": 1}, "tags": ["ship", "galleon", "south", "bulkhead"]},
+    {
+        "id": "pi-gal-s-bow",
+        "name": "남향 갤리온 곡선 선수루·함수·활대(16×9)",
+        "mode": "hull",
+        "extra_walk": {(0, 7), (0, 8), (1, 7), (1, 8), (2, 5), (2, 6), (2, 9), (2, 10), (3, 5), (3, 6), (3, 7), (3, 8), (3, 9), (3, 10)},
+        "tags": ["ship", "galleon", "south", "bow"],
+    },
+    {"id": "pi-gal-s-mast", "name": "남향 통합형 대형 해골 주마스트·돛(16×8)", "mode": "v_mast", "rail_rows": [2, 3, 4, 5], "base_cols": [7, 8], "tags": ["ship", "galleon", "south", "mast"]},
+    {"id": "pi-gal-s-foremast", "name": "남향 통합형 축범 앞마스트(16×6)", "mode": "v_mast", "rail_rows": [2, 3], "base_cols": [7, 8], "tags": ["ship", "galleon", "south", "mast"]},
 ]
 
 
@@ -214,7 +238,7 @@ def main() -> int:
                     else:
                         cell_layer, is_pass = "lower", True
                 elif mode == "v_bulk":
-                    if rx in (2, 3, 10, 11):
+                    if rx in (4, 5, 10, 11):
                         cell_layer, is_pass = "lower", True
                     else:
                         cell_layer, is_pass = "upper", False
@@ -229,9 +253,12 @@ def main() -> int:
                     else:
                         is_pass = rx not in b_cols
                 elif mode == "v_mast":
-                    b_cols = set(p.get("base_cols", [5, 6]))
+                    b_cols = set(p.get("base_cols", [7, 8]))
+                    r_rows = set(p.get("rail_rows", [2, 3, 4, 5]))
                     cell_layer = "upper"
-                    is_pass = not (ry == h - 1 and rx in b_cols)
+                    is_rail_cell = ry in r_rows and (rx <= 3 or rx >= 12)
+                    is_trunk_step = ry == h - 1 and rx in b_cols
+                    is_pass = not (is_rail_cell or is_trunk_step)
                 else:
                     cell_layer, is_pass = "upper", False
 

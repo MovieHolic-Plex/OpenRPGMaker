@@ -1445,8 +1445,8 @@ function scatterOceanEscort(
 }
 
 /**
- * 세로 쌍선 접현 전투 갑판(`boarding`, 북향 ↑ / 남향 ↓):
- * 좌측 아군 곡선 범선(14칸 폭)과 우측 적선 곡선 해적선(14칸 폭)이 4칸 해협을 사이에 두고 나란히 항해하며
+ * 세로 쌍선 접현 전투 갑판(`boarding`, 북향 ↑ / 남향 ↓, 16칸 유선형 곡선 선체 + 통합 오버행 돛대):
+ * 좌측 아군 곡선 범선(16칸 폭)과 우측 적선 곡선 해적선(16칸 폭)이 해협을 사이에 두고 나란히 항해하며
  * 2개의 가로형 나무 접현 판자 다리로 연결된다.
  */
 function composeVerticalBoardingDeck(
@@ -1464,29 +1464,36 @@ function composeVerticalBoardingDeck(
   const bulkKit = isNorth ? "gal-n-bulk" : "gal-s-bulk";
   const sternKit = isNorth ? "gal-n-stern" : "gal-s-stern";
   const foreKit = isNorth ? "gal-n-foremast" : "gal-s-foremast";
-  const fixedH = isNorth ? 19 : 18;
-  const waistH = Hd >= fixedH + 10 ? 8 : 6;
+  const bowH = isNorth ? 8 : 9;
+  const sternH = isNorth ? 7 : 5;
+  const bulkH = 3;
+  const fixedH = bowH + bulkH + sternH; // north=18, south=17
+  const waistH = Hd >= fixedH + 8 ? 8 : 6;
   const totalH = fixedH + waistH;
   const yBase = Math.max(0, Math.floor((Hd - totalH) / 2));
-  const gapW = Wd >= 36 ? 4 : 2;
-  const xW = Math.max(1, Math.floor((Wd - (14 * 2 + gapW)) / 2));
-  const xE = xW + 14 + gapW;
 
-  const waistY = isNorth ? yBase + 9 : yBase + 9; // north: bow(9)+waist | south: stern(6)+bulk(3)+waist
-  const bulkY = isNorth ? waistY + waistH : yBase + 6;
-  const bowY = isNorth ? yBase : waistY + waistH;
-  const sternY = isNorth ? bulkY + 3 : yBase;
+  const shipW = 16;
+  const gapW = Wd >= 36 ? 2 : 0; // v-rail 외곽 1칸 투명 여백 포함 → 체감 4칸 해협!
+  const xW = Math.max(1, Math.floor((Wd - (shipW * 2 + gapW)) / 2));
+  const xE = xW + shipW + gapW;
+
+  const bowY = isNorth ? yBase : yBase + sternH + bulkH + waistH;
+  const waistY = isNorth ? yBase + bowH : yBase + sternH + bulkH;
+  const bulkY = isNorth ? waistY + waistH : yBase + sternH;
+  const sternY = isNorth ? bulkY + bulkH : yBase;
 
   const plank1Y = waistY;
-  const plank2Y = waistY + Math.max(2, waistH - 2);
+  const plank2Y = waistY + Math.max(4, waistH - 2);
+  const useForeMast = b.has(foreKit) && (isNorth || waistH >= 8);
+  const mastRowSet = new Set<number>(useForeMast ? [waistY + 2] : []); // foremast(16×6 at waistY) 통합 난간 행(dy=2..3)
 
   for (const sx of [xW, xE]) {
-    b.rect(sx + 2, waistY, 10, waistH, "d");
-    b.rect(sx + 2, bulkY, 10, 3, "d");
+    b.rect(sx + 4, waistY, 8, waistH, "d");
+    b.rect(sx + 3, bulkY, 10, bulkH, "d");
   }
-  // 좌측 함선 우현(xW+11) ↔ 우측 함선 좌현(xE+2) 사이 가로 판자 다리 2개
+  // 좌측 함선 우현(xW+11) ↔ 우측 함선 좌현(xE+4) 사이 가로 판자 다리 2개
   for (const py of [plank1Y, plank2Y]) {
-    b.rect(xW + 11, py, (xE + 3) - (xW + 11), 2, "d");
+    b.rect(xW + 11, py, (xE + 5) - (xW + 11), 2, "d");
   }
   paintDeckSeaAndPlanks(b, xW, yBase, true);
 
@@ -1494,12 +1501,13 @@ function composeVerticalBoardingDeck(
     b.stamp(bowKit, sx, bowY, "wall");
     for (let dy = 0; dy < waistH; dy += 2) {
       const y = waistY + dy;
-      if (!openWestYs.includes(y)) {
-        if (cannonW && dy === 2 && b.has("gal-v-cannon-w")) b.stamp("gal-v-cannon-w", sx, y, "wall");
+      const inMast = useForeMast && mastRowSet.has(y);
+      if (!inMast && !openWestYs.includes(y)) {
+        if (cannonW && dy === 4 && b.has("gal-v-cannon-w")) b.stamp("gal-v-cannon-w", sx, y, "wall");
         else b.stamp("gal-v-rail-w", sx, y, "wall");
       }
-      if (!openEastYs.includes(y)) {
-        if (cannonE && dy === 2 && b.has("gal-v-cannon-e")) b.stamp("gal-v-cannon-e", sx + 11, y, "wall");
+      if (!inMast && !openEastYs.includes(y)) {
+        if (cannonE && dy === 4 && b.has("gal-v-cannon-e")) b.stamp("gal-v-cannon-e", sx + 12, y, "wall");
         else b.stamp("gal-v-rail-e", sx + 12, y, "wall");
       }
     }
@@ -1511,44 +1519,51 @@ function composeVerticalBoardingDeck(
   stampVerticalShell(xW, [plank1Y, plank2Y], [], true, false);
   stampVerticalShell(xE, [], [plank1Y, plank2Y], false, true);
 
-  const spawn: Pt = { x: xW + 6, y: isNorth ? bulkY - 1 : waistY + 1 };
+  const spawn: Pt = { x: xW + 5, y: isNorth ? bulkY - 1 : waistY + 1 };
   const must: Pt[] = [
     spawn,
-    { x: xW + 6, y: isNorth ? bowY + 6 : bowY + 2 },
-    { x: xW + 3, y: isNorth ? sternY + 1 : sternY + 4 },
-    { x: xW + 13, y: plank1Y },
-    { x: xE + 1, y: plank1Y },
-    { x: xW + 13, y: plank2Y },
-    { x: xE + 1, y: plank2Y },
-    { x: xE + 6, y: waistY + 2 },
-    { x: xE + 6, y: isNorth ? bowY + 6 : bowY + 2 },
-    { x: xE + 3, y: isNorth ? sternY + 1 : sternY + 4 },
+    { x: xW + 7, y: isNorth ? bowY + 5 : bowY + 3 },
+    { x: xW + 5, y: isNorth ? sternY + 1 : sternY + 3 },
+    { x: xW + 14, y: plank1Y },
+    { x: xE + 2, y: plank1Y },
+    { x: xW + 14, y: plank2Y },
+    { x: xE + 2, y: plank2Y },
+    { x: xE + 5, y: waistY + 1 },
+    { x: xE + 7, y: isNorth ? bowY + 5 : bowY + 3 },
+    { x: xE + 5, y: isNorth ? sternY + 1 : sternY + 3 },
   ];
   b.prune(spawn, must);
 
-  if (b.has(foreKit)) {
-    b.stampSafe(foreKit, xW + 3, waistY, spawn, must, "wall");
-    b.stampSafe(foreKit, xE + 3, waistY + Math.max(0, waistH - 5), spawn, must, "wall");
+  // 양쪽 함선 통합 오버행 앞마스트(16×6 at sx+0, waistY) — 실패 시 통합 난간 자동 보충
+  if (useForeMast) {
+    for (const sx of [xW, xE]) {
+      if (!b.stampSafe(foreKit, sx, waistY, spawn, must, "wall")) {
+        for (const ry of mastRowSet) {
+          b.stamp("gal-v-rail-w", sx, ry, "wall");
+          b.stamp("gal-v-rail-e", sx + 12, ry, "wall");
+        }
+      }
+    }
   }
   if (b.has("ship-cargo-hatch")) {
-    b.stampSafe("ship-cargo-hatch", xW + 4, waistY + 2, spawn, must);
-    b.stampSafe("ship-cargo-hatch", xE + 8, waistY + 2, spawn, must);
+    b.stampSafe("ship-cargo-hatch", xW + 5, waistY + Math.max(1, waistH - 3), spawn, must);
+    b.stampSafe("ship-cargo-hatch", xE + 9, waistY + Math.max(1, waistH - 3), spawn, must);
   }
   const hoardId = b.has("ogv2-overflowing-doubloon-chest-pile") ? "ogv2-overflowing-doubloon-chest-pile" : "treasure-heap";
-  if (b.has(hoardId)) b.stampSafe(hoardId, xE + 4, waistY + Math.max(2, waistH - 3), spawn, must);
-  if (b.has("ogv2-rum-barrel-pyramid-tap")) b.stampSafe("ogv2-rum-barrel-pyramid-tap", xW + 4, waistY + Math.max(2, waistH - 3), spawn, must);
+  if (b.has(hoardId)) b.stampSafe(hoardId, xE + 5, waistY + Math.max(2, waistH - 2), spawn, must);
+  if (b.has("ogv2-rum-barrel-pyramid-tap")) b.stampSafe("ogv2-rum-barrel-pyramid-tap", xW + 5, waistY + 1, spawn, must);
 
   const lampId = b.has("ship-deck-lantern") ? "ship-deck-lantern" : "lantern-post";
   if (b.stampSafe(lampId, xW + 10, plank1Y + 2, spawn, must)) lamps.push({ x: xW + 10, y: plank1Y + 2 });
-  if (b.stampSafe(lampId, xE + 3, plank2Y - 1, spawn, must)) lamps.push({ x: xE + 3, y: plank2Y - 1 });
-  lamps.push({ x: xW + 6, y: bulkY }, { x: xE + 6, y: bulkY });
+  if (b.stampSafe(lampId, xE + 5, plank2Y - 1, spawn, must)) lamps.push({ x: xE + 5, y: plank2Y - 1 });
+  lamps.push({ x: xW + 7, y: bulkY }, { x: xE + 7, y: bulkY });
 
-  areas.push({ name: "아군 곡선 함선 선장실", x: xW + 1, y: sternY, w: 12, h: 7, tag: "ship-stern-cabin", door: { x: xW + 6, y: isNorth ? bulkY + 1 : bulkY + 2 }, access: spawn });
-  areas.push({ name: "접현 판자 다리(북)", x: xW + 12, y: plank1Y, w: gapW + 2, h: 2, tag: "boarding-plank", access: { x: xW + 13, y: plank1Y } });
-  areas.push({ name: "접현 판자 다리(남)", x: xW + 12, y: plank2Y, w: gapW + 2, h: 2, tag: "boarding-plank", access: { x: xW + 13, y: plank2Y } });
-  areas.push({ name: "적선 곡선 함선 갑판", x: xE + 2, y: waistY, w: 10, h: waistH, tag: "enemy-ship", access: { x: xE + 6, y: waistY + 2 } });
+  areas.push({ name: "아군 곡선 함선 선장실", x: xW + 2, y: sternY, w: 12, h: sternH, tag: "ship-stern-cabin", door: { x: xW + 7, y: isNorth ? bulkY + 1 : bulkY + 2 }, access: spawn });
+  areas.push({ name: "접현 판자 다리(북)", x: xW + 12, y: plank1Y, w: gapW + 8, h: 2, tag: "boarding-plank", access: { x: xW + 14, y: plank1Y } });
+  areas.push({ name: "접현 판자 다리(남)", x: xW + 12, y: plank2Y, w: gapW + 8, h: 2, tag: "boarding-plank", access: { x: xW + 14, y: plank2Y } });
+  areas.push({ name: "적선 곡선 함선 갑판", x: xE + 4, y: waistY, w: 8, h: waistH, tag: "enemy-ship", access: { x: xE + 5, y: waistY + 1 } });
 
-  scatterOceanEscort(b, "boarding", { x0: xW, y0: yBase, x1: xE + 14, y1: yBase + totalH });
+  scatterOceanEscort(b, "boarding", { x0: xW, y0: yBase, x1: xE + shipW, y1: yBase + totalH });
   applyShipAtmosphere(b.map, weather, lamps, false);
   return { areas, spawn };
 }
@@ -1739,9 +1754,9 @@ function composeBoardingDeck(b: Board, weather: PirateShipWeather, facing: Pirat
 }
 
 /**
- * 세로향(북향 ↑ / 남향 ↓) 단독 곡선 갤리온 갑판:
- * 폭 14칸, 아키타입별 허리·고물 길이(22~35칸), 양현(좌/우) 함포, 가로형 해골 돛대,
- * 5창 발광 고물 성채(북향) / 정면 선장실 격벽 + 3/4 함수 선체(남향)를 완벽 지원한다.
+ * 세로향(북향 ↑ / 남향 ↓) 단독 곡선 갤리온 갑판 (Carbon Medium 16칸 유선형 + 통합 오버행 246px 돛대):
+ * 폭 16칸, 허리·고물 가변 길이(23~32칸), 양현(좌/우) 4×2 함포, 선체 밖으로 뻗는 2단 바람 돛대,
+ * 5창 진홍 발란스 고물 성채(북향) / 곡선 라운드턱 고물 + 3/4 함수 선체(남향)를 완벽 지원한다.
  */
 function composeVerticalDeck(
   b: Board,
@@ -1755,28 +1770,33 @@ function composeVerticalDeck(
   b.grid.fill("~");
 
   const isNorth = facing === "north";
-  const bowH = 9;
+  const bowH = isNorth ? 8 : 9;
   const bulkH = 3;
-  const sternH = isNorth ? 7 : 6;
-  const fixedH = bowH + bulkH + sternH; // north=19, south=18
-  const availExtra = Math.max(4, Math.floor((Hd - fixedH) / 2) * 2);
+  const sternH = isNorth ? 7 : 5;
+  const fixedH = bowH + bulkH + sternH; // north=18, south=17
+  const availExtra = Math.max(6, Math.floor((Hd - fixedH) / 2) * 2);
 
   const specByStyle: Readonly<Record<Exclude<PirateShipStyle, "boarding">, { waistH: number; qdH: number; shiftX: number }>> = {
-    sloop:     { waistH: 4,  qdH: 0, shiftX: -3 },
-    ghost:     { waistH: 6,  qdH: 2, shiftX: 3 },
-    merchant:  { waistH: 8,  qdH: 0, shiftX: -2 },
-    pirate:    { waistH: 8,  qdH: 2, shiftX: 2 },
-    passenger: { waistH: 6,  qdH: 4, shiftX: 0 },
-    navy:      { waistH: 10, qdH: 2, shiftX: 0 },
+    sloop:     { waistH: isNorth ? 6 : 8,  qdH: 0, shiftX: -3 }, // 쾌속 앞마스트 슬루프(남향은 계단 앞 2칸 확보)
+    ghost:     { waistH: isNorth ? 8 : 10, qdH: 2, shiftX: 3 },  // 유령 갤리온(대형 2단 돛)
+    merchant:  { waistH: isNorth ? 8 : 10, qdH: 0, shiftX: -2 }, // 대형 화물 상선
+    pirate:    { waistH: isNorth ? 8 : 10, qdH: 2, shiftX: 2 },  // 해적 갤리온
+    passenger: { waistH: isNorth ? 8 : 10, qdH: 2, shiftX: 0 },  // 호화 여객선
+    navy:      { waistH: 10,               qdH: 2, shiftX: 0 },  // 해군 중무장 기함
   };
   const spec = specByStyle[shipStyle];
-  let qdH = Math.min(spec.qdH, Math.max(0, availExtra - 4));
-  let waistH = Math.min(spec.waistH, Math.max(4, availExtra - qdH));
-  if (qdH + waistH > availExtra) qdH = Math.max(0, availExtra - waistH);
+  const minWaistForMast = isNorth ? 6 : 8;
+  let waistH = Math.min(spec.waistH, Math.max(6, availExtra));
+  let qdH = Math.min(spec.qdH, Math.max(0, availExtra - waistH));
+  if (waistH < minWaistForMast && availExtra >= minWaistForMast) {
+    waistH = minWaistForMast;
+    qdH = Math.min(spec.qdH, Math.max(0, availExtra - waistH));
+  }
   const totalH = fixedH + waistH + qdH;
 
-  const maxShiftX = Math.max(0, Math.floor((Wd - 18) / 2));
-  const x0 = Math.max(2, Math.floor((Wd - 14) / 2) + Math.max(-maxShiftX, Math.min(maxShiftX, spec.shiftX)));
+  const shipW = 16;
+  const maxShiftX = Math.max(0, Math.floor((Wd - shipW - 4) / 2));
+  const x0 = Math.max(2, Math.floor((Wd - shipW) / 2) + Math.max(-maxShiftX, Math.min(maxShiftX, spec.shiftX)));
   const y0 = Math.max(0, Math.floor((Hd - totalH) / 2));
 
   const bowY = isNorth ? y0 : y0 + sternH + qdH + bulkH + waistH;
@@ -1785,135 +1805,155 @@ function composeVerticalDeck(
   const qdY = isNorth ? bulkY + bulkH : y0 + sternH;
   const sternY = isNorth ? qdY + qdH : y0;
 
-  b.rect(x0 + 2, waistY, 10, waistH, "d");
-  b.rect(x0 + 2, bulkY, 10, bulkH, "d");
-  if (qdH > 0) b.rect(x0 + 2, qdY, 10, qdH, "d");
+  // Carbon Medium 계약: 허리 갑판 x0+4..x0+11(8칸), 쿼터덱·격벽 x0+3..x0+12(10칸)
+  b.rect(x0 + 4, waistY, 8, waistH, "d");
+  b.rect(x0 + 3, bulkY, 10, bulkH, "d");
+  if (qdH > 0) b.rect(x0 + 3, qdY, 10, qdH, "d");
   paintDeckSeaAndPlanks(b, x0, y0, true);
+
+  // 통합 오버행 돛대 선택 및 통합 난간 행(skipRailRows) 사전 계산
+  // 남향(!isNorth)은 마스트 밑동(ry=mastH-1, rx=7..8)이 선수루 계단(bowY, rx=7..8)을 막지 않게 최소 2칸 여유 유지!
+  const mainMastId = isNorth ? "gal-n-mast" : "gal-s-mast";
+  const foreMastId = isNorth ? "gal-n-foremast" : "gal-s-foremast";
+  const canUseMain = shipStyle !== "sloop" && b.has(mainMastId) && (isNorth ? waistH >= 8 : waistH >= 10);
+  const canUseFore = b.has(foreMastId) && (isNorth ? waistH >= 6 : waistH >= 8);
+  const useMainMast = canUseMain;
+  const mastId = useMainMast ? mainMastId : (canUseFore ? foreMastId : "");
+  const mastH = useMainMast ? 8 : 6;
+  const maxMastOffset = isNorth ? Math.max(0, waistH - mastH) : Math.max(0, waistH - mastH - 2);
+  const mastY = waistY + Math.floor(maxMastOffset / 4) * 2;
+  const integratedRailRows = new Set<number>();
+  if (mastId) {
+    if (useMainMast) {
+      integratedRailRows.add(mastY + 2);
+      integratedRailRows.add(mastY + 4);
+    } else {
+      integratedRailRows.add(mastY + 2);
+    }
+  }
 
   // 1) 선수루·격벽·고물 성채 곡선 선체
   b.stamp(isNorth ? "gal-n-bow" : "gal-s-bow", x0, bowY, "wall");
   b.stamp(isNorth ? "gal-n-bulk" : "gal-s-bulk", x0, bulkY, "wall");
   b.stamp(isNorth ? "gal-n-stern" : "gal-s-stern", x0, sternY, "wall");
 
-  // 2) 고물 쿼터덱 좌·우 난간
+  // 2) 고물 쿼터덱 좌·우 난간 (uniform 4×2 at x0 / x0+12)
   for (let dy = 0; dy < qdH; dy += 2) {
     b.stamp("gal-v-qd-w", x0, qdY + dy, "wall");
     b.stamp("gal-v-qd-e", x0 + 12, qdY + dy, "wall");
   }
 
-  // 3) 허리갑판 좌현·우현 난간 및 아키타입별 양현 포열(0~6문)
+  // 3) 허리갑판 좌현·우현 난간(4×2) 및 아키타입별 양현 포열(통합 돛대 행 제외!)
   const cannonRows = new Set<number>(
     shipStyle === "navy"
       ? [0, 2, 4, 6, 8]
       : shipStyle === "pirate"
-        ? [2, 6]
+        ? [0, 6]
         : shipStyle === "ghost"
-          ? [2]
+          ? [0, 6]
           : shipStyle === "sloop"
-            ? [2]
+            ? [4]
             : [], // merchant·passenger 는 비무장
   );
   for (let dy = 0; dy < waistH; dy += 2) {
     const y = waistY + dy;
+    if (integratedRailRows.has(y)) continue;
     if (cannonRows.has(dy) && b.has("gal-v-cannon-w") && b.has("gal-v-cannon-e")) {
       b.stamp("gal-v-cannon-w", x0, y, "wall");
-      b.stamp("gal-v-cannon-e", x0 + 11, y, "wall");
-      areas.push({ name: "좌현 함포", x: x0, y, w: 3, h: 2, tag: "cannon" });
-      areas.push({ name: "우현 함포", x: x0 + 11, y, w: 3, h: 2, tag: "cannon" });
+      b.stamp("gal-v-cannon-e", x0 + 12, y, "wall");
+      areas.push({ name: "좌현 함포", x: x0, y, w: 4, h: 2, tag: "cannon" });
+      areas.push({ name: "우현 함포", x: x0 + 12, y, w: 4, h: 2, tag: "cannon" });
     } else {
       b.stamp("gal-v-rail-w", x0, y, "wall");
       b.stamp("gal-v-rail-e", x0 + 12, y, "wall");
     }
   }
 
-  const cabinDoor = { x: x0 + 6, y: isNorth ? bulkY + 1 : bulkY + 2 };
-  const cabinAccess = { x: x0 + 5, y: isNorth ? bulkY - 1 : waistY };
+  const cabinDoor = { x: x0 + 7, y: isNorth ? bulkY + 1 : bulkY + 2 };
+  const cabinAccess = { x: x0 + 6, y: isNorth ? bulkY - 1 : waistY };
   b.markClear(cabinAccess.x, cabinAccess.y, 4, 2);
   areas.push({
     name: `${PIRATE_SHIP_STYLE_KO[shipStyle]} ${PIRATE_SHIP_FACING_KO[facing]} 선장실`,
-    x: x0 + 1, y: sternY, w: 12, h: sternH + qdH,
+    x: x0 + 2, y: sternY, w: 12, h: sternH + qdH,
     tag: "ship-stern-cabin", door: cabinDoor, access: cabinAccess,
   });
 
-  const spawn: Pt = { x: x0 + 4, y: isNorth ? Math.max(waistY, bulkY - 1) : Math.min(waistY + waistH - 1, waistY + 1) };
+  const spawn: Pt = { x: x0 + 5, y: isNorth ? Math.max(waistY, bulkY - 1) : Math.min(waistY + waistH - 1, waistY + 1) };
   const must: Pt[] = [
     spawn,
     cabinAccess,
-    { x: x0 + 6, y: isNorth ? bowY + 6 : bowY + 2 },
-    { x: x0 + 3, y: isNorth ? sternY + 1 : sternY + 4 },
-    { x: x0 + 10, y: isNorth ? sternY + 1 : sternY + 4 },
-    { x: x0 + 3, y: bulkY + 1 },
-    { x: x0 + 10, y: bulkY + 1 },
+    { x: x0 + 7, y: isNorth ? bowY + 5 : bowY + 3 },
+    { x: x0 + 5, y: isNorth ? sternY + 1 : sternY + 3 },
+    { x: x0 + 10, y: isNorth ? sternY + 1 : sternY + 3 },
+    { x: x0 + 4, y: bulkY + 1 },
+    { x: x0 + 11, y: bulkY + 1 },
   ];
   b.prune(spawn, must);
 
-  // 4) 가로형 해골 주마스트 / 축범 앞마스트(8칸 폭으로 양현 포문과 0충돌, 돛 아래 보행 가능!)
-  const mainMastId = isNorth ? "gal-n-mast" : "gal-s-mast";
-  const foreMastId = isNorth ? "gal-n-foremast" : "gal-s-foremast";
-  if ((shipStyle === "sloop" || waistH <= 6) && b.has(foreMastId)) {
-    const fy = waistH <= 4 ? waistY - 1 : waistY;
-    if (b.stampSafe(foreMastId, x0 + 3, fy, spawn, must, "wall")) {
-      areas.push({ name: shipStyle === "sloop" ? "단일 쾌속 마스트" : "가로형 앞마스트", x: x0 + 3, y: fy, w: 8, h: 5, tag: "foremast" });
-    }
-  } else if (b.has(mainMastId)) {
-    const my = waistY + Math.max(0, Math.floor((waistH - 6) / 2));
-    if (b.stampSafe(mainMastId, x0 + 3, my, spawn, must, "wall")) {
-      areas.push({ name: "주마스트", x: x0 + 3, y: my, w: 8, h: 6, tag: "mainmast" });
+  // 4) 선체 밖으로 뻗는 통합형 2단 바람 돛대(16×8 주마스트 / 16×6 앞마스트, 돛 아래 보행 가능!)
+  // 실패 시 생략된 통합 난간 행을 자동 보충해 선체 측면에 빈 구멍이 남지 않게 보장
+  if (mastId) {
+    if (b.stampSafe(mastId, x0, mastY, spawn, must, "wall")) {
+      areas.push({ name: useMainMast ? "주마스트" : "단일 쾌속 마스트", x: x0, y: mastY, w: 16, h: mastH, tag: useMainMast ? "mainmast" : "foremast" });
+    } else {
+      for (const ry of integratedRailRows) {
+        b.stamp("gal-v-rail-w", x0, ry, "wall");
+        b.stamp("gal-v-rail-e", x0 + 12, ry, "wall");
+      }
     }
   }
 
-  // 5) 아키타입별 갑판·쿼터덱 드레싱
+  // 5) 아키타입별 갑판·쿼터덱 드레싱 (허리 갑판 안쪽 x0+4..x0+11, 쿼터덱 x0+4..x0+11)
   if (shipStyle === "merchant") {
     if (b.has("ship-cargo-hatch")) {
-      b.stampSafe("ship-cargo-hatch", x0 + 4, waistY + 1, spawn, must);
-      b.stampSafe("ship-cargo-hatch", x0 + 8, waistY + Math.max(2, waistH - 3), spawn, must);
+      b.stampSafe("ship-cargo-hatch", x0 + 5, waistY, spawn, must);
+      b.stampSafe("ship-cargo-hatch", x0 + 9, waistY + Math.max(2, waistH - 2), spawn, must);
     }
-    for (const [kid, dx, dy] of [["ogv2-harbor-crane-cargo-net", 4, waistH - 3], ["cargo-barrels", 8, 1], ["crates", 4, 3]] as const) {
+    for (const [kid, dx, dy] of [["ogv2-harbor-crane-cargo-net", 5, waistH - 2], ["cargo-barrels", 9, 0], ["crates", 5, 2]] as const) {
       if (b.has(kid)) b.stampSafe(kid, x0 + dx, waistY + Math.max(0, Math.min(waistH - 2, dy)), spawn, must);
     }
   } else if (shipStyle === "passenger") {
-    if (qdH >= 2 && b.has("rug-tavern")) b.stampSafe("rug-tavern", x0 + 6, qdY, spawn, must);
-    for (const [dx, dy] of [[3, 1], [9, 1], [3, waistH - 2], [9, waistH - 2]] as const) {
+    if (qdH >= 2 && b.has("rug-tavern")) b.stampSafe("rug-tavern", x0 + 7, qdY, spawn, must);
+    for (const [dx, dy] of [[4, 0], [10, 0], [4, waistH - 2], [10, waistH - 2]] as const) {
       if (b.has("tavern-table-round")) b.stampSafe("tavern-table-round", x0 + dx, waistY + Math.max(0, dy), spawn, must);
     }
     if (b.has("candelabra")) {
-      if (b.stampSafe("candelabra", x0 + 4, isNorth ? sternY : sternY + 3, spawn, must)) lamps.push({ x: x0 + 4, y: sternY + 1 });
-      if (b.stampSafe("candelabra", x0 + 9, isNorth ? sternY : sternY + 3, spawn, must)) lamps.push({ x: x0 + 9, y: sternY + 1 });
+      if (b.stampSafe("candelabra", x0 + 5, isNorth ? sternY : sternY + 2, spawn, must)) lamps.push({ x: x0 + 5, y: sternY + 1 });
+      if (b.stampSafe("candelabra", x0 + 10, isNorth ? sternY : sternY + 2, spawn, must)) lamps.push({ x: x0 + 10, y: sternY + 1 });
     }
   } else if (shipStyle === "ghost") {
     for (const [kid, dx, dy] of [
-      ["pi05-skull-torch-brazier", 3, 1], ["pi05-skull-torch-brazier", 9, 1],
-      ["ogv2-kraken-tentacle-totem-stone", 4, waistH - 2], ["ogv2-driftwood-skull-lantern-post", 9, waistH - 2],
+      ["pi05-skull-torch-brazier", 4, 0], ["pi05-skull-torch-brazier", 10, 0],
+      ["ogv2-kraken-tentacle-totem-stone", 5, waistH - 2], ["ogv2-driftwood-skull-lantern-post", 10, waistH - 2],
     ] as const) {
       if (b.has(kid) && b.stampSafe(kid, x0 + dx, waistY + Math.max(0, dy), spawn, must)) {
         if (kid.includes("torch") || kid.includes("lantern")) lamps.push({ x: x0 + dx, y: waistY + Math.max(0, dy) });
       }
     }
   } else if (shipStyle === "sloop") {
-    if (b.has("pi05-sharkjaw-fishing-net-rack")) b.stampSafe("pi05-sharkjaw-fishing-net-rack", x0 + 4, waistY + 1, spawn, must);
-    if (b.has("w01-dck-net")) b.stampSafe("w01-dck-net", x0 + 8, waistY + 1, spawn, must);
+    if (b.has("pi05-sharkjaw-fishing-net-rack")) b.stampSafe("pi05-sharkjaw-fishing-net-rack", x0 + 5, waistY, spawn, must);
+    if (b.has("w01-dck-net")) b.stampSafe("w01-dck-net", x0 + 9, waistY, spawn, must);
   } else if (shipStyle === "navy") {
-    if (b.has("ship-cargo-hatch")) b.stampSafe("ship-cargo-hatch", x0 + 6, waistY + Math.max(1, waistH - 3), spawn, must);
+    if (b.has("ship-cargo-hatch")) b.stampSafe("ship-cargo-hatch", x0 + 7, waistY + Math.max(1, waistH - 2), spawn, must);
     if (b.has("cannonballs")) {
-      b.stampSafe("cannonballs", x0 + 4, waistY + 2, spawn, must);
-      b.stampSafe("cannonballs", x0 + 9, waistY + 2, spawn, must);
+      b.stampSafe("cannonballs", x0 + 5, waistY + 1, spawn, must);
+      b.stampSafe("cannonballs", x0 + 10, waistY + 1, spawn, must);
     }
     if (b.has("ogv2-captain-globe-sextant-table") && qdH >= 2) b.stampSafe("ogv2-captain-globe-sextant-table", x0 + 4, qdY, spawn, must);
   } else {
-    // pirate
-    if (b.has("ship-cargo-hatch")) b.stampSafe("ship-cargo-hatch", x0 + 4, waistY + Math.max(1, waistH - 3), spawn, must);
-    if (b.has("ogv2-overflowing-doubloon-chest-pile")) b.stampSafe("ogv2-overflowing-doubloon-chest-pile", x0 + 8, waistY + Math.max(1, waistH - 3), spawn, must);
-    if (b.has("ogv2-rum-barrel-pyramid-tap")) b.stampSafe("ogv2-rum-barrel-pyramid-tap", x0 + 4, waistY + 1, spawn, must);
+    if (b.has("ship-cargo-hatch")) b.stampSafe("ship-cargo-hatch", x0 + 5, waistY + Math.max(1, waistH - 2), spawn, must);
+    if (b.has("ogv2-overflowing-doubloon-chest-pile")) b.stampSafe("ogv2-overflowing-doubloon-chest-pile", x0 + 9, waistY + Math.max(1, waistH - 2), spawn, must);
+    if (b.has("ogv2-rum-barrel-pyramid-tap")) b.stampSafe("ogv2-rum-barrel-pyramid-tap", x0 + 5, waistY, spawn, must);
   }
 
   const lampId = shipStyle === "ghost" && b.has("ogv2-driftwood-skull-lantern-post") ? "ogv2-driftwood-skull-lantern-post" : "ship-deck-lantern";
   if (b.has(lampId)) {
-    if (b.stampSafe(lampId, x0 + 3, isNorth ? bowY + 6 : bowY + 2, spawn, must)) lamps.push({ x: x0 + 3, y: bowY + 4 });
-    if (b.stampSafe(lampId, x0 + 10, isNorth ? bowY + 6 : bowY + 2, spawn, must)) lamps.push({ x: x0 + 10, y: bowY + 4 });
+    if (b.stampSafe(lampId, x0 + 5, isNorth ? bowY + 5 : bowY + 3, spawn, must)) lamps.push({ x: x0 + 5, y: bowY + 4 });
+    if (b.stampSafe(lampId, x0 + 10, isNorth ? bowY + 5 : bowY + 3, spawn, must)) lamps.push({ x: x0 + 10, y: bowY + 4 });
   }
   lamps.push(cabinAccess);
 
-  scatterOceanEscort(b, shipStyle, { x0, y0, x1: x0 + 14, y1: y0 + totalH });
+  scatterOceanEscort(b, shipStyle, { x0, y0, x1: x0 + shipW, y1: y0 + totalH });
   applyShipAtmosphere(b.map, weather, lamps, shipStyle === "ghost");
   return { areas, spawn };
 }

@@ -116,116 +116,116 @@
       "height": 64
     },
     {
-      "pixelSha256": "8275a3c39c5d35761f7f302d25a708e30d0e01eba2ae482a2a36513f43818394",
+      "pixelSha256": "36f4c52754014aeb732700456b124d80a15e7c6a33fdc5fde1855bd5c87f6461",
       "kind": "structure",
       "label": "pirate_isles/pi-gal-v-rail-w",
-      "width": 32,
+      "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "782b1568114e1203bdd3e083ece3ae0269978129ed3cde6ba4bb1c50e7264a62",
+      "pixelSha256": "072615f6f63dcb3091af34a154a2aa995354fd2d8acddf5e8493463cf7a16549",
       "kind": "structure",
       "label": "pirate_isles/pi-gal-v-rail-e",
-      "width": 32,
+      "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "4b223587c6cc515008292f897397379d9b852657acd05b4ec66d029032c2cf01",
+      "pixelSha256": "4d800b9d951a70d16d8ba64380fdad1b406206e4c2125296f7efcde7198b4757",
       "kind": "structure",
       "label": "pirate_isles/pi-gal-v-qd-w",
-      "width": 32,
+      "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "f3b46a038f10f27190d02b6c6bf9d98a0af0ea3f2e92cf28e1864f614a953a4f",
+      "pixelSha256": "650e11436957ed829762b815ee13da0bd1984a3de11ea1e1b1dfc86a95be7a30",
       "kind": "structure",
       "label": "pirate_isles/pi-gal-v-qd-e",
-      "width": 32,
+      "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "39cd13d6c0e1707d6366d1556bc81ee4231bf646282c837c0b2df61ced6bcae5",
+      "pixelSha256": "3480cbe001f9c1aa3e2678f1e0678a642cf9e481e199eb8a2ab48f5d1d08f806",
       "kind": "structure",
       "label": "pirate_isles/pi-gal-v-cannon-w",
-      "width": 48,
+      "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "3e64590d5e3b42ee8ef0e5a0da8ec8e4df6554cc2be9c17b0aec17c25db4a91b",
+      "pixelSha256": "4c39f0d6897a39443c481c4d9ef397ba8c14d2ee5279f515cfa7e033fe9540d9",
       "kind": "structure",
       "label": "pirate_isles/pi-gal-v-cannon-e",
-      "width": 48,
+      "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "83553c70d921adde887372be2ba47cc9ece1661630d32653888be9599e97b2f5",
+      "pixelSha256": "ae6fedc0bec6d2c10ef252f3f9f639f2794fe81acd16a980f89553962cea3f98",
       "kind": "structure",
       "label": "pirate_isles/pi-gal-n-bow",
-      "width": 224,
-      "height": 144
+      "width": 256,
+      "height": 128
     },
     {
-      "pixelSha256": "32844576219ba8f38c93e7b7d2639b5635854855ed6f37dc114bb2750dcad2ac",
+      "pixelSha256": "193abe1d16da091762541c82607a2f30c0e7f7dade8a0583b436d22561291943",
       "kind": "structure",
       "label": "pirate_isles/pi-gal-n-bulk",
-      "width": 224,
+      "width": 256,
       "height": 48
     },
     {
-      "pixelSha256": "09f3c3a44e7319075853186000da7d4a59613a930b4ea76028bbc12c746018e5",
+      "pixelSha256": "7e9feaa7be62dfc6c52c4d6c9e511c251f544e276768be9b538a4c8ede9825e7",
       "kind": "structure",
       "label": "pirate_isles/pi-gal-n-stern",
-      "width": 224,
+      "width": 256,
       "height": 112
     },
     {
-      "pixelSha256": "a4509dda23decdd1593364be41799fc3e59eecd2e0e955d1d82f81dfcb198f2a",
+      "pixelSha256": "4bbd64595790c176bcb1a8a5d68928c4f376624f981cfeefb10c73e4636e6f71",
       "kind": "structure",
       "label": "pirate_isles/pi-gal-n-mast",
-      "width": 128,
+      "width": 256,
+      "height": 128
+    },
+    {
+      "pixelSha256": "098086a10799afd569b7e5a897df29f72594346f480884aa34ac1d0929eedcc3",
+      "kind": "structure",
+      "label": "pirate_isles/pi-gal-n-foremast",
+      "width": 256,
       "height": 96
     },
     {
-      "pixelSha256": "20e35ac718aa7e7ec452ff54c4d35ad54b8db88d94f42b1ac8fa644631642e53",
+      "pixelSha256": "69ed56fd4c84b21fd8853403bdfcad0c9e6499f469109781cd243e98b287d826",
       "kind": "structure",
-      "label": "pirate_isles/pi-gal-n-foremast",
-      "width": 128,
+      "label": "pirate_isles/pi-gal-s-stern",
+      "width": 256,
       "height": 80
     },
     {
-      "pixelSha256": "b7fc3dd356d3f34222f21c8d591e4b938b16dadbb520923047e57027a78b40ca",
-      "kind": "structure",
-      "label": "pirate_isles/pi-gal-s-stern",
-      "width": 224,
-      "height": 96
-    },
-    {
-      "pixelSha256": "d5a715dbf630983891b5ee02a633bfe3414e166abfa8378408c0c631eb1ccd8c",
+      "pixelSha256": "7ecb548f90b86cf5ecf72cb1747e82831ac6b4a50439b33d09e833413f0b1b5d",
       "kind": "structure",
       "label": "pirate_isles/pi-gal-s-bulk",
-      "width": 224,
+      "width": 256,
       "height": 48
     },
     {
-      "pixelSha256": "667f691914047396d0eac14b65493bdd98fbcdf2c5f8c084d14800d53f472eb7",
+      "pixelSha256": "37e74003969d7e3b37db8a49dd70b0f9f7b3b83a6e0148ed04b06e4bbd832f63",
       "kind": "structure",
       "label": "pirate_isles/pi-gal-s-bow",
-      "width": 224,
+      "width": 256,
       "height": 144
     },
     {
-      "pixelSha256": "7a8e39d8a1b2607b4ddf6492526acb47aab07b6be1209fd4617d730f8a8bf733",
+      "pixelSha256": "41744fc9638de1943fc05b6ed71103d9c28c1a55f80b40323b44c210b05a59b4",
       "kind": "structure",
       "label": "pirate_isles/pi-gal-s-mast",
-      "width": 128,
-      "height": 96
+      "width": 256,
+      "height": 128
     },
     {
-      "pixelSha256": "78ae0791f6f3e71a88205e10d1354984a049eec0ec3b052e36bb3cf932420a4e",
+      "pixelSha256": "2b1fb73a4f3ceca76709a9b4cd977991034d0938059f60de8d6c5d568706c74d",
       "kind": "structure",
       "label": "pirate_isles/pi-gal-s-foremast",
-      "width": 128,
-      "height": 80
+      "width": 256,
+      "height": 96
     }
   ]
 }
