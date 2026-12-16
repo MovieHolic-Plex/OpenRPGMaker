@@ -10,6 +10,7 @@ import { OPRN_MONSTER_CHARSET_ASSETS } from "@/assets/oprnMonsterCharsets";
 import { SCARLOXY_CHARSET_ASSETS } from "@/assets/scarloxyPack";
 import { HEROES_CHARSET_ASSETS } from "@/assets/heroesCharsets";
 import { FANTASY_PEOPLE_CHARSET_ASSETS } from "@/assets/fantasyPeopleCharsets";
+import { ASTRA_MASTER_CHARSET_ASSETS } from "@/assets/astraMasterCharsets";
 import { MODERN_CHARSET_ASSETS } from "@/assets/modernCharsets";
 import { MODERN_SCHOOL_CHARSET_ASSETS } from "@/assets/modernSchoolCharsets";
 import { MODERN_CITY_CHARSET_ASSETS } from "@/assets/modernCityCharsets";
@@ -47,6 +48,7 @@ export const CHARSET_ASSETS: readonly EasyRpgCharsetAsset[] = [
   ...SCARLOXY_PEOPLE_CHARSET_ASSETS,
   ...FALLEN_MIRROR_CHARSET_ASSETS,
   ...ACTOR_POSES_CHARSET_ASSETS,
+  ...ASTRA_MASTER_CHARSET_ASSETS,
 ];
 
 /**

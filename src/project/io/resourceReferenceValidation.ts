@@ -25,6 +25,7 @@ import { FARMING_RESOURCE_IDS } from "@/assets/farmingSprites";
 import { OPRN_MONSTER_CHARSET_RESOURCE_IDS } from "@/assets/oprnMonsterCharsets";
 import { HEROES_CHARSET_RESOURCE_IDS } from "@/assets/heroesCharsets";
 import { FANTASY_PEOPLE_CHARSET_RESOURCE_IDS } from "@/assets/fantasyPeopleCharsets";
+import { ASTRA_MASTER_CHARSET_RESOURCE_IDS } from "@/assets/astraMasterCharsets";
 import { MODERN_CHARSET_RESOURCE_IDS } from "@/assets/modernCharsets";
 import { MODERN_SCHOOL_CHARSET_RESOURCE_IDS } from "@/assets/modernSchoolCharsets";
 import { MODERN_CITY_CHARSET_RESOURCE_IDS } from "@/assets/modernCityCharsets";
@@ -108,6 +109,7 @@ function staticBuiltinResourceIds(): ReadonlySet<string> {
   for (const id of JOSEON_CHARSET_RESOURCE_IDS) ids.add(id);
   for (const id of HEROES_CHARSET_RESOURCE_IDS) ids.add(id);
   for (const id of FANTASY_PEOPLE_CHARSET_RESOURCE_IDS) ids.add(id);
+  for (const id of ASTRA_MASTER_CHARSET_RESOURCE_IDS) ids.add(id);
   for (const id of MODERN_CHARSET_RESOURCE_IDS) ids.add(id);
   for (const id of MODERN_SCHOOL_CHARSET_RESOURCE_IDS) ids.add(id);
   for (const id of MODERN_CITY_CHARSET_RESOURCE_IDS) ids.add(id);

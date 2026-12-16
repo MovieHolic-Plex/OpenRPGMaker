@@ -9,6 +9,7 @@ import type { CharsetLabelOverride } from "@/project/types";
 import { sharedCharacterSemantics } from '@/project/sharedCharacters';
 import { GIANT_BOSS_CHARSET_SEMANTICS } from "@/assets/giantBossCharsets";
 import { GIANT_AIRSHIP_CHARSET_SEMANTICS } from "@/assets/giantAirshipCharsets";
+import { astraMasterCategoryOf } from "@/assets/astraMasterCharsets";
 
 type CharsetCategory = "actor" | "animal" | "monster" | "object" | "people" | "vehicle" | "pose";
 
@@ -179,6 +180,8 @@ const HEROES_FIRST_BONUS = 150;
 
 function categoryOf(entry: CharsetSemanticEntry): CharsetCategory {
   if (entry.spriteType === 'uploaded') return entry.tags.includes('몬스터') ? 'monster' : entry.tags.includes('동물') ? 'animal' : 'people';
+  const astraCat = astraMasterCategoryOf(entry.textureKey, entry.characterIndex);
+  if (astraCat) return astraCat;
   if (entry.textureKey.startsWith('tex_oprn_charset_actor_poses')) return 'pose';
   if (entry.textureKey.startsWith('tex_scarloxy_charset_people') || entry.textureKey.startsWith('tex_oprn_charset_scarloxy_people')) return 'people';
   // 현대 연애 칩(Modern1~3)은 전부 사람이다. 이게 빠지면 "villager"/"npc" 같은 일반 질의가 0건이 된다.
@@ -211,6 +214,16 @@ function directPackMatches(normalized: string, catalog: readonly CharsetSemantic
     [/^undead[-_ ]?boss(\d*)$/u, "tex_oprn_boss_charset_undead"],
     [/^undead(\d*)$/u, "tex_oprn_charset_undead"],
     [/^actor[-_ ]?poses(\d*)$/u, "tex_oprn_charset_actor_poses"],
+    [/^astra[-_ ]?fantasy(\d*)$/u, "tex_oprn_charset_astrafantasy"],
+    [/^astra[-_ ]?modern(\d*)$/u, "tex_oprn_charset_astramodern"],
+    [/^astra[-_ ]?eastern(\d*)$/u, "tex_oprn_charset_astraeastern"],
+    [/^astra[-_ ]?sci[-_ ]?fi(\d*)$/u, "tex_oprn_charset_astrascifi"],
+    [/^astra[-_ ]?living(\d*)$/u, "tex_oprn_charset_astraliving"],
+    [/^astra[-_ ]?mecha(\d*)$/u, "tex_oprn_charset_astramecha"],
+    [/^astra[-_ ]?baram(\d*)$/u, "tex_oprn_charset_astrabaram"],
+    [/^astra[-_ ]?animals?(\d*)$/u, "tex_oprn_charset_astraanimals"],
+    [/^astra[-_ ]?monsters?(\d*)$/u, "tex_oprn_charset_astramonsters"],
+    [/^astra[-_ ]?creatures?(\d*)$/u, "tex_oprn_charset_astracreatures"],
   ];
   for (const [re, prefix] of packRules) {
     const m = re.exec(normalized);

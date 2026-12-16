@@ -35,8 +35,8 @@ export const V2_TOOL_EN: Readonly<Record<string, ToolTextEn>> = {
   list_endings: { d: "List the project's endings with condition clashes and priority-shadow warnings." },
   read_npc_layout: { d: "Read real NPC positions, graphics, movement and blocked paths on a map. Read before placing people." },
   list_npc_graphics: {
-    d: "Show character-sheet candidates (picture + name, look, selectionId, nativeGraphic, paired face & bust/full portraitOptions; includes FantasyPeople 200, ScarloxyPeople 126, Wizarding 35, Heroes1 8, Modern 24, Undead 16 & RTP). Copy selectionId. Top 20.",
-    p: { query: "Role or look (e.g. 'blacksmith', 'alchemist', 'old woman', '대장장이', '약초사', '성기사'). Empty = mixed NPC candidates." },
+    d: "Show character-sheet candidates (picture + name, look, selectionId, nativeGraphic, paired face & bust/full portraitOptions; includes FantasyPeople 200, Astra Master 4,112 across fantasy/modern/eastern/scifi/mecha/baram/animals/monsters/creatures, ScarloxyPeople 126, Wizarding 35, Heroes1 8, Modern 24, Undead 16 & RTP). Copy selectionId. Top 20.",
+    p: { query: "Role, species, or look (e.g. 'blacksmith', 'android', 'shiba', 'dragon', '대장장이', '시바견', '다람쥐', '안드로이드', '슬라임', '청룡'). Empty = mixed NPC candidates." },
   },
   list_resources: {
     d: "Search resources. kind: tile|charset|monster|backdrop|bgm|se (semantic), picture (name/id substring, English words work), faceset (faces, busts, full portraits). kind:'tile' searches the tileset of mapId/tilesetId (default: start map).",
