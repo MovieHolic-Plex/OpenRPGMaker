@@ -360,10 +360,18 @@ describe("characterDepthYSort", () => {
       map.upperTiles.fill(-1);
       map.upperTiles[4 * map.width + 2] = 264; // severed chair top
       map.upperTiles[1 * map.width + 5] = 266; // architectural elevator header (must NOT be pruned even if severed)
+      map.upperTiles[3 * map.width + 7] = 266; // intact elevator top sharing tile 265 with chair
+      map.upperTiles[4 * map.width + 7] = 265; // intact elevator bottom (shared tile 265 must NOT be pruned)
+      map.upperTiles[3 * map.width + 9] = 264; // intact chair top
+      map.upperTiles[4 * map.width + 9] = 265; // intact chair bottom
       expect(starSortsWithRowOnMap(map, ts, 2, 4)).toBe(true);
       expect(pruneSeveredMultiRowUpperTiles(ts, map)).toBe(1);
       expect(map.upperTiles[4 * map.width + 2]).toBe(-1);
       expect(map.upperTiles[1 * map.width + 5]).toBe(266);
+      expect(map.upperTiles[3 * map.width + 7]).toBe(266);
+      expect(map.upperTiles[4 * map.width + 7]).toBe(265);
+      expect(map.upperTiles[3 * map.width + 9]).toBe(264);
+      expect(map.upperTiles[4 * map.width + 9]).toBe(265);
     });
   });
 });

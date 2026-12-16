@@ -131,12 +131,18 @@ interface MultiRowCoordEntry {
   readonly row: number;
   readonly hasAbove: boolean;
   readonly hasBelow: boolean;
+  readonly exempt?: boolean;
+}
+
+interface ParsedMultiRowTable {
+  readonly obligations: ReadonlyMap<number, readonly MultiRowCoordEntry[]>;
+  readonly prefixesByTile: ReadonlyMap<number, ReadonlySet<string>>;
 }
 
 interface MultiRowCacheRecord {
   readonly tileMeta: unknown;
   readonly structureKits: unknown;
-  readonly table: ReadonlyMap<number, MultiRowCoordEntry>;
+  readonly parsed: ParsedMultiRowTable;
 }
 
 const ARCHITECTURAL_MULTIROW_RE =
@@ -144,17 +150,31 @@ const ARCHITECTURAL_MULTIROW_RE =
 const multiRowMetaCache = new WeakMap<object, MultiRowCacheRecord>();
 const COORD_LABEL_RE = /^(.+?)\s*(?:\((\d+)\s*,\s*(\d+)\)|(\d+)\s*,\s*(\d+))(?:\s*#f\d+)?$/u;
 
-function parseMultiRowTable(tileset: TilesetDef): ReadonlyMap<number, MultiRowCoordEntry> {
+function parseMultiRowTable(tileset: TilesetDef): ParsedMultiRowTable {
   const metaList = tileset.tileMeta;
   const kits = tileset.structureKits;
-  if ((!metaList || metaList.length === 0) && (!kits || kits.length === 0)) return new Map();
+  if ((!metaList || metaList.length === 0) && (!kits || kits.length === 0)) {
+    return { obligations: new Map(), prefixesByTile: new Map() };
+  }
   const cached = multiRowMetaCache.get(tileset);
-  if (cached && cached.tileMeta === metaList && cached.structureKits === kits) return cached.table;
+  if (cached && cached.tileMeta === metaList && cached.structureKits === kits) return cached.parsed;
 
-  const out = new Map<number, MultiRowCoordEntry>();
+  const obligations = new Map<number, MultiRowCoordEntry[]>();
+  const prefixesByTile = new Map<number, Set<string>>();
+  const addObligation = (tile: number, entry: MultiRowCoordEntry): void => {
+    let pset = prefixesByTile.get(tile);
+    if (!pset) {
+      pset = new Set();
+      prefixesByTile.set(tile, pset);
+    }
+    pset.add(entry.prefix);
+    const list = obligations.get(tile);
+    if (list) list.push(entry);
+    else obligations.set(tile, [entry]);
+  };
 
   if (metaList && metaList.length > 0) {
-    const raw = new Map<number, { prefix: string; col: number; row: number }>();
+    const raw = new Map<number, { prefix: string; col: number; row: number; exempt: boolean }>();
     const coordsByPrefix = new Map<string, Set<string>>();
 
     for (let tile = 0; tile < metaList.length; tile += 1) {
@@ -165,11 +185,12 @@ function parseMultiRowTable(tileset: TilesetDef): ReadonlyMap<number, MultiRowCo
       const hit = COORD_LABEL_RE.exec(m.label.trim());
       if (!hit) continue;
       const prefix = hit[1]!.trim();
-      if (!prefix || OVERHEAD_LABEL_RE.test(prefix) || ARCHITECTURAL_MULTIROW_RE.test(prefix)) continue;
+      if (!prefix || OVERHEAD_LABEL_RE.test(prefix)) continue;
+      const exempt = ARCHITECTURAL_MULTIROW_RE.test(prefix);
       const col = Number(hit[2] ?? hit[4]);
       const row = Number(hit[3] ?? hit[5]);
       if (!Number.isInteger(col) || !Number.isInteger(row)) continue;
-      raw.set(tile, { prefix, col, row });
+      raw.set(tile, { prefix, col, row, exempt });
       let set = coordsByPrefix.get(prefix);
       if (!set) {
         set = new Set();
@@ -183,58 +204,60 @@ function parseMultiRowTable(tileset: TilesetDef): ReadonlyMap<number, MultiRowCo
       const hasAbove = set.has(`${info.col},${info.row - 1}`);
       const hasBelow = set.has(`${info.col},${info.row + 1}`);
       if (hasAbove || hasBelow) {
-        out.set(tile, { ...info, hasAbove, hasBelow });
+        addObligation(tile, { ...info, hasAbove, hasBelow });
       }
     }
   }
 
   if (kits && kits.length > 0) {
-    const standaloneUpper = new Set<number>();
-    for (const kit of kits) {
-      if (kit.kind !== "section") continue;
-      const rows = kit.rows ?? [];
-      if (rows.length <= 1) {
-        for (const r of rows) {
-          for (const t of r.upperTiles ?? []) if (t >= 0) standaloneUpper.add(t);
-        }
-      }
-    }
     for (const kit of kits) {
       if (kit.kind !== "section") continue;
       const name = (kit.name ?? "").trim();
-      if (!name || OVERHEAD_LABEL_RE.test(name) || ARCHITECTURAL_MULTIROW_RE.test(name)) continue;
+      if (!name || OVERHEAD_LABEL_RE.test(name)) continue;
       const rows = kit.rows ?? [];
-      if (rows.length < 2) continue;
       const prefix = `kit:${kit.id || name}`;
+      if (rows.length <= 1) {
+        for (const r of rows) {
+          for (const t of r.upperTiles ?? []) {
+            if (t >= 0) addObligation(t, { prefix, col: 0, row: 0, hasAbove: false, hasBelow: false, exempt: true });
+          }
+        }
+        continue;
+      }
+      const exempt = ARCHITECTURAL_MULTIROW_RE.test(name);
       for (let r = 0; r < rows.length; r += 1) {
         const upperRow = rows[r]?.upperTiles ?? [];
         for (let c = 0; c < upperRow.length; c += 1) {
           const tile = upperRow[c] ?? -1;
-          if (tile < 0 || standaloneUpper.has(tile) || out.has(tile)) continue;
+          if (tile < 0) continue;
           const aboveTile = r > 0 ? (rows[r - 1]?.upperTiles?.[c] ?? -1) : -1;
           const belowTile = r + 1 < rows.length ? (rows[r + 1]?.upperTiles?.[c] ?? -1) : -1;
           const hasAbove = aboveTile >= 0;
           const hasBelow = belowTile >= 0;
           if (hasAbove || hasBelow) {
-            out.set(tile, { prefix, col: c, row: r, hasAbove, hasBelow });
+            addObligation(tile, { prefix, col: c, row: r, hasAbove, hasBelow, exempt });
+          } else {
+            addObligation(tile, { prefix, col: c, row: r, hasAbove: false, hasBelow: false, exempt: true });
           }
         }
       }
     }
   }
 
-  multiRowMetaCache.set(tileset, { tileMeta: metaList, structureKits: kits, table: out });
-  return out;
+  const parsed: ParsedMultiRowTable = { obligations, prefixesByTile };
+  multiRowMetaCache.set(tileset, { tileMeta: metaList, structureKits: kits, parsed });
+  return parsed;
 }
 
 /**
  * 2행 이상인 가구·기물(`보안 게이트 0,0`+`0,1`, `사무 의자 0,0`+`0,1` 등)에서 한 줄만 덮어쓰거나 지워
  * 위쪽 또는 아래쪽 짝 칸의 상층이 완전히 비어 버린 고아 반쪽 타일을 정리한다.
+ * 여러 기물이 같은 타일 ID 를 공유할 때는 어느 한 기물 관계라도 온전하거나 면제(건축/1행) 기물이면 보존한다.
  */
 export function pruneSeveredMultiRowUpperTiles(tileset: TilesetDef | undefined, map: GameMap): number {
   if (!tileset) return 0;
-  const table = parseMultiRowTable(tileset);
-  if (table.size === 0) return 0;
+  const { obligations, prefixesByTile } = parseMultiRowTable(tileset);
+  if (obligations.size === 0) return 0;
   const w = map.width;
   const h = map.height;
   const isBlockedLowerAt = (x: number, y: number): boolean => {
@@ -249,7 +272,7 @@ export function pruneSeveredMultiRowUpperTiles(tileset: TilesetDef | undefined, 
     const i = y * w + x;
     for (const arr of [map.upperTiles, map.upperOverlayTiles]) {
       const t = arr?.[i] ?? -1;
-      if (t >= 0 && table.get(t)?.prefix === prefix) return true;
+      if (t >= 0 && prefixesByTile.get(t)?.has(prefix)) return true;
     }
     return false;
   };
@@ -263,11 +286,15 @@ export function pruneSeveredMultiRowUpperTiles(tileset: TilesetDef | undefined, 
         if (!arr) continue;
         const tile = arr[i] ?? -1;
         if (tile < 0) continue;
-        const entry = table.get(tile);
-        if (!entry) continue;
-        const missingBelow = entry.hasBelow && !hasSamePrefixNeighbor(x, y + 1, entry.prefix);
-        const missingAbove = entry.hasAbove && !hasSamePrefixNeighbor(x, y - 1, entry.prefix);
-        if (missingBelow || missingAbove) {
+        const entries = obligations.get(tile);
+        if (!entries || entries.length === 0) continue;
+        const anyValid = entries.some((entry) => {
+          if (entry.exempt) return true;
+          const okBelow = !entry.hasBelow || hasSamePrefixNeighbor(x, y + 1, entry.prefix);
+          const okAbove = !entry.hasAbove || hasSamePrefixNeighbor(x, y - 1, entry.prefix);
+          return okBelow && okAbove;
+        });
+        if (!anyValid) {
           arr[i] = -1;
           removed += 1;
         }

@@ -3,7 +3,7 @@
 // 무대 = system.opening.stage(src/project/openingStage.ts). 새 게임이 무대 맵의 그 칸에서 열리고, 무대 컷신(자동 실행·한 번·건너뛰기 가능)이
 // 맵의 조명·날씨·BGM 그대로 인물을 이동 경로로 걷게 하며, 끝(건너뛰기로도)은 프로젝트 시작 위치로 옮긴다.
 import { clearOpeningStageCommand } from "@/project/openingStage";
-import { isLeftoverDefaultOpening } from "@/project/blueprintAssembly";
+import { defaultOpeningSequence } from "@/project/defaults/defaultOpeningSequence";
 import { inBounds, isPassable } from "@/project/collision";
 import { compileCutscene, type CutsceneBeat } from "@/editor/cutscene";
 import { resolveWhere } from "@/ai/v2/place/where";
@@ -95,13 +95,23 @@ const authorOpeningStage: ToolDefinition = {
     const lastTransfer = page.commands.map((command) => command.kind).lastIndexOf("transfer");
     page.commands.splice(lastTransfer + 1);
     const opening = draft.system.opening ?? { enabled: true, skippable: true, scenes: [] };
-    // 끝맺음이 스스로 깐 맵 조각 장면(bp-open-*)과 손대지 않은 프로젝트 공장 기본 왕국 오프닝은 무대가 대신한다.
-    const dropFactory = isLeftoverDefaultOpening(draft);
-    const scenes = dropFactory
-      ? []
-      : opening.scenes.filter((scene) =>
-        !String(scene.id ?? "").startsWith(BLUEPRINT_OPENING_SHOT_PREFIX)
-        && !(scene as { isDefault?: boolean }).isDefault);
+    // 끝맺음이 스스로 깐 맵 조각 장면(bp-open-*)과 프로젝트 공장 기본 왕국 오프닝 장면만 걷어내고, 사용자가 덧붙인 글·타이틀·그림 장면은 보존한다.
+    const sceneSig = (sc: (typeof opening.scenes)[number]): string =>
+      JSON.stringify([sc.kind, "resourceId" in sc ? sc.resourceId ?? null : null, sc.narration ?? ""]);
+    const candidateTitles = new Set<string>([
+      "새 프로젝트",
+      "새 게임",
+      ...(draft.meta?.title ? [draft.meta.title] : []),
+      ...(draft.system?.titleScreen?.title ? [draft.system.titleScreen.title] : []),
+    ]);
+    const factorySceneSigs = new Set<string>();
+    for (const t of candidateTitles) {
+      for (const sc of defaultOpeningSequence(t).scenes) factorySceneSigs.add(sceneSig(sc));
+    }
+    const scenes = opening.scenes.filter((scene) =>
+      !String(scene.id ?? "").startsWith(BLUEPRINT_OPENING_SHOT_PREFIX)
+      && !(scene as { isDefault?: boolean }).isDefault
+      && !factorySceneSigs.has(sceneSig(scene)));
     const replaced = opening.scenes.length - scenes.length;
     draft.system.opening = { ...opening, scenes, enabled: true, stage: { mapId: map.id, x, y, eventId } };
     delete draft.meta.oprnOpeningBook;

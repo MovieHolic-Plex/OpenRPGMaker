@@ -81,7 +81,13 @@ beforeEach(() => {
   mapId = store.getCurrent().startMapId;
   tilesetId = store.getCurrent().maps[mapId]!.tilesetId;
   store.update((project) => {
-    project.tilesets[tilesetId]!.structureKits = [structuredClone(BREAD_RACK), structuredClone(WOODEN_TABLE)];
+    const ts = project.tilesets[tilesetId]!;
+    ts.structureKits = [structuredClone(BREAD_RACK), structuredClone(WOODEN_TABLE)];
+    if (ts.tileMeta) {
+      for (const tid of [421, 422, 431, 432]) {
+        ts.tileMeta[tid] = { ...(ts.tileMeta[tid] ?? {}), role: "furniture", label: "원목 테이블" };
+      }
+    }
   });
   editorState.set({
     currentMapId: mapId,

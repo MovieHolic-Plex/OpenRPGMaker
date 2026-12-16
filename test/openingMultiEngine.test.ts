@@ -519,6 +519,18 @@ describe("OPRN Multi-Engine Opening System (5 Core Engines × 14 Archetypes)", (
     expect(romanceCompletionGaps(pStage).some((g) => g.includes("오프닝"))).toBe(false);
     expect(jrpgCompletionGaps(pStage).some((g) => g.includes("오프닝"))).toBe(false);
 
+    // Custom text scene appended on top of factory opening is preserved when author_opening_stage strips factory scenes
+    const pStageWithText = liteClone(sharedBlank);
+    getTool("edit_opening")!.run(pStageWithText, {
+      op: "append",
+      scene: { id: "custom_intro_line", kind: "text", narration: "그날 밤 등대의 종이 세 번 울렸다.", durationMs: 3200 },
+    });
+    getTool("author_opening_stage")!.run(pStageWithText, {
+      mapId: pStageWithText.startMapId,
+      beats: [{ kind: "wait", ms: 400 }],
+    });
+    expect(pStageWithText.system.opening?.scenes.map((s) => s.id)).toEqual(["custom_intro_line"]);
+
     // 5) make_opening_storybook (both confirm AND auto, with resourceId alias, omitted id, and invitation role) passes quality & completion checks
     const pBookConfirm = liteClone(sharedBlank);
     getTool("make_opening_storybook")!.run(pBookConfirm, {
