@@ -257,7 +257,13 @@
     "gm:bridge:gothic-stone-bridge:h_r": 7749,
     "gm:bridge:gothic-stone-bridge:v_t": 7750,
     "gm:bridge:gothic-stone-bridge:v_m": 7751,
-    "gm:bridge:gothic-stone-bridge:v_b": 7752
+    "gm:bridge:gothic-stone-bridge:v_b": 7752,
+    "gm:portal:portal-gothic-crypt:t_0_0": 7753,
+    "gm:portal:portal-gothic-crypt:t_1_0": 7754,
+    "gm:portal:portal-gothic-crypt:t_2_0": 7755,
+    "gm:portal:portal-gothic-crypt:t_0_1": 7756,
+    "gm:portal:portal-gothic-crypt:t_1_1": 7757,
+    "gm:portal:portal-gothic-crypt:t_2_1": 7758
   },
   "baseCount": 7497
 }

@@ -26,21 +26,27 @@ import {
   WORLD_BRIDGE_SETS,
   WORLD_CLIFF_SETS,
   WORLD_FENCE_AUTOTILES,
+  WORLD_PILLAR_SETS,
   WORLD_PORTAL_SETS,
   WORLD_ROAD_AUTOTILES,
   WORLD_TRACK_AUTOTILES,
+  WORLD_WALL_BAY_SETS,
   WORLD_WATER_AUTOTILES,
   WORLD_WATERFALL_SETS,
   preferredWorldCliffFacadeKitId,
+  preferredWorldPillarKitId,
   resolveWorldBiomeAutotile,
   resolveWorldBridgeSet,
   resolveWorldCliffSet,
   resolveWorldFenceAutotile,
+  resolveWorldPillarSet,
   resolveWorldPortalSet,
   resolveWorldRoadAutotile,
   resolveWorldTrackAutotile,
+  resolveWorldWallBaySet,
   resolveWorldWaterAutotile,
   resolveWorldWaterfallSet,
+  wallBaysForWall,
 } from "../src/project/worldTerrainPacks";
 
 const TILESETS: Record<ExpandedTerrainWorldSlug, TilesetDef> = {
@@ -65,9 +71,9 @@ const TILESETS: Record<ExpandedTerrainWorldSlug, TilesetDef> = {
   "modern-campus": modernCampusTileset as unknown as TilesetDef,
 };
 
-describe("object-gen-v5 all-19-world + RPG 90-pack Astra v3 terrain expansion", () => {
-  it("bakes all 34 non-repeating 48x32 3-variant cliff/dungeon-wall sets across 19 worlds with 5x2 wide facade & walkable stairs", () => {
-    expect(WORLD_CLIFF_SETS).toHaveLength(26 + 8);
+describe("object-gen-v5 all-19-world + RPG 128-pack Astra v3 terrain expansion", () => {
+  it("bakes all 46 non-repeating 48x32 3-variant cliff/dungeon/interior-wall sets across 19 worlds with 5x2 wide facade & walkable stairs", () => {
+    expect(WORLD_CLIFF_SETS).toHaveLength(26 + 20);
     for (const def of WORLD_CLIFF_SETS) {
       const ts = TILESETS[def.world];
       const surface = tilesetSurface(ts);
@@ -116,8 +122,8 @@ describe("object-gen-v5 all-19-world + RPG 90-pack Astra v3 terrain expansion", 
     }
   });
 
-  it("bakes all 21 4-way 16-mask upper-layer fences across 18 worlds", () => {
-    expect(WORLD_FENCE_AUTOTILES).toHaveLength(21);
+  it("bakes all 29 4-way 16-mask upper-layer fences & interior partitions across 19 worlds", () => {
+    expect(WORLD_FENCE_AUTOTILES).toHaveLength(21 + 8);
     for (const def of WORLD_FENCE_AUTOTILES) {
       const ts = TILESETS[def.world];
       const autotilesById = new Map((ts.autotileGroups ?? []).map((g) => [g.id, g]));
@@ -138,9 +144,9 @@ describe("object-gen-v5 all-19-world + RPG 90-pack Astra v3 terrain expansion", 
     }
   });
 
-  it("bakes all 111 8-way 47-blob water/chasm/forest/road/biome/interior/gimmick/boss autotiles with 4x4 interior variants", () => {
+  it("bakes all 121 8-way 47-blob water/chasm/forest/road/biome/interior/gimmick/boss autotiles with 4x4 interior variants", () => {
     expect(WORLD_WATER_AUTOTILES).toHaveLength(17 + 14);
-    expect(WORLD_ROAD_AUTOTILES).toHaveLength(17);
+    expect(WORLD_ROAD_AUTOTILES).toHaveLength(17 + 10);
     expect(WORLD_BIOME_AUTOTILES).toHaveLength(17 + 46);
     for (const def of [...WORLD_WATER_AUTOTILES, ...WORLD_ROAD_AUTOTILES, ...WORLD_BIOME_AUTOTILES]) {
       const ts = TILESETS[def.world];
@@ -238,7 +244,7 @@ describe("object-gen-v5 all-19-world + RPG 90-pack Astra v3 terrain expansion", 
     }
   });
 
-  it("bakes all 5 walkable 16-mask tracks, 4 3x3 waterfalls, and 1 3x2 cliff cave portal", () => {
+  it("bakes all 5 walkable 16-mask tracks, 4 3x3 waterfalls, and 9 3x2 cliff/dungeon entrance portals", () => {
     expect(WORLD_TRACK_AUTOTILES).toHaveLength(5);
     for (const def of WORLD_TRACK_AUTOTILES) {
       const ts = TILESETS[def.world];
@@ -263,7 +269,7 @@ describe("object-gen-v5 all-19-world + RPG 90-pack Astra v3 terrain expansion", 
       expect(kitsById.get(def.midStripKitId)?.height).toBe(1);
     }
 
-    expect(WORLD_PORTAL_SETS).toHaveLength(1);
+    expect(WORLD_PORTAL_SETS).toHaveLength(9);
     for (const def of WORLD_PORTAL_SETS) {
       const ts = TILESETS[def.world];
       const kit = (ts.structureKits ?? []).find((k) => k.id === def.portalKitId);
@@ -277,9 +283,124 @@ describe("object-gen-v5 all-19-world + RPG 90-pack Astra v3 terrain expansion", 
     expect(resolveWorldTrackAutotile("광차레일")?.slug).toBe("track-minecart-rail");
     expect(resolveWorldWaterfallSet("계곡폭포")?.slug).toBe("waterfall-clear-valley");
     expect(resolveWorldPortalSet("동굴입구")?.slug).toBe("cliff-cave-portals");
+    expect(resolveWorldPortalSet("얼음동굴입구")?.slug).toBe("portal-ice-cavern");
+    expect(resolveWorldPortalSet("피라미드입구")?.slug).toBe("portal-pyramid-tomb");
+    expect(resolveWorldPortalSet("차원문")?.slug).toBe("portal-arcane-gate");
+    expect(resolveWorldCliffSet("여관벽")?.slug).toBe("int-inn-timber-wall");
+    expect(resolveWorldCliffSet("왕궁벽")?.slug).toBe("int-palace-marble-wall");
+    expect(resolveWorldFenceAutotile("감옥철창")?.slug).toBe("int-prison-bars");
+    expect(resolveWorldFenceAutotile("선술집카운터")?.slug).toBe("int-tavern-counter");
+    expect(resolveWorldRoadAutotile("판석대로")?.slug).toBe("road-royal-flagstone");
+    expect(resolveWorldRoadAutotile("레드카펫")?.slug).toBe("road-royal-red-walk");
     expect(resolveWorldWaterAutotile("활엽수림")?.slug).toBe("forest-oak-thicket");
     expect(resolveWorldWaterAutotile("심연구멍")?.slug).toBe("dungeon-abyss-chasm");
     expect(resolveWorldBiomeAutotile("다다미")?.slug).toBe("int-tatami-mat");
     expect(resolveWorldBiomeAutotile("마왕성바닥")?.slug).toBe("boss-obsidian-rift");
+  });
+
+  it("bakes 20 variable-height (3-tile & 4-tile) cliffs/walls and 12 freestanding walk-behind pillars", () => {
+    const extCliffs = WORLD_CLIFF_SETS.filter((c) => c.extensibleHeight);
+    expect(extCliffs).toHaveLength(20);
+    for (const def of extCliffs) {
+      const ts = TILESETS[def.world];
+      const groupsById = new Map((ts.tileGroups ?? []).map((g) => [g.id, g]));
+      const kitsById = new Map((ts.structureKits ?? []).map((k) => [k.id, k]));
+      expect(groupsById.get(def.midGroupId!)?.tileIds).toHaveLength(6);
+      expect(kitsById.get(def.tall3WideFacadeKitId!)?.height).toBe(3);
+      expect(kitsById.get(def.tall4WideFacadeKitId!)?.height).toBe(4);
+      expect(kitsById.get(def.tall3StairKitId!)?.height).toBe(3);
+      expect(kitsById.get(def.tall4StairKitId!)?.height).toBe(4);
+      expect(preferredWorldCliffFacadeKitId(def, 5, 3)).toBe(def.tall3WideFacadeKitId);
+      expect(preferredWorldCliffFacadeKitId(def, 5, 4)).toBe(def.tall4WideFacadeKitId);
+    }
+
+    expect(WORLD_PILLAR_SETS).toHaveLength(12);
+    for (const def of WORLD_PILLAR_SETS) {
+      const ts = TILESETS[def.world];
+      const kitsById = new Map((ts.structureKits ?? []).map((k) => [k.id, k]));
+      const h3 = kitsById.get(def.h3KitId);
+      const h4 = kitsById.get(def.h4KitId);
+      const broken = kitsById.get(def.brokenKitId);
+      expect(h3?.width).toBe(def.width);
+      expect(h3?.height).toBe(3);
+      expect(h4?.height).toBe(4);
+      expect(broken?.height).toBe(2);
+      expect(preferredWorldPillarKitId(def, 4)).toBe(def.h4KitId);
+      // Base blocks feet (priority=lower), upper shaft & cap allow walk-behind (priority=upper)
+      for (const tid of h3!.rows[2]!.upperTiles!) {
+        expect(ts.passability[tid]).toEqual({ up: false, down: false, left: false, right: false });
+        expect(ts.priority[tid]).toBe("lower");
+      }
+      for (const tid of [...h3!.rows[0]!.upperTiles!, ...h3!.rows[1]!.upperTiles!]) {
+        expect(ts.passability[tid]).toEqual({ up: true, down: true, left: true, right: true });
+        expect(ts.priority[tid]).toBe("upper");
+      }
+    }
+    expect(resolveWorldPillarSet("대리석기둥")?.slug).toBe("pillar-palace-marble");
+    expect(resolveWorldPillarSet("거대기둥")?.slug).toBe("pillar-grand-temple-2w");
+  });
+
+  it("bakes 138 modular H=3 drop-in wall feature bays across all 20 H=3 cliffs/walls with 3x3/4x3 centerpieces & spacious 2x3/3x3 doors", () => {
+    expect(WORLD_WALL_BAY_SETS).toHaveLength(138);
+    const extCliffSlugs = new Set(WORLD_CLIFF_SETS.filter((c) => c.extensibleHeight).map((c) => c.slug));
+    const coveredWalls = new Set(WORLD_WALL_BAY_SETS.map((b) => b.parentWall));
+    // Every single one of the 20 extensible H=3 cliffs/walls has dedicated drop-in bays
+    for (const slug of extCliffSlugs) {
+      expect(coveredWalls.has(slug), `H=3 wall missing feature bays: ${slug}`).toBe(true);
+    }
+
+    for (const def of WORLD_WALL_BAY_SETS) {
+      const ts = TILESETS[def.world];
+      const groupsById = new Map((ts.tileGroups ?? []).map((g) => [g.id, g]));
+      const kitsById = new Map((ts.structureKits ?? []).map((k) => [k.id, k]));
+
+      const tg = groupsById.get(def.tileGroupId);
+      const kit = kitsById.get(def.bayKitId);
+      expect(tg, `${def.world}: missing ${def.tileGroupId}`).toBeDefined();
+      expect(tg!.tileIds).toHaveLength(def.width * 3);
+      expect(kit, `${def.world}: missing ${def.bayKitId}`).toBeDefined();
+      expect(kit!.width).toBe(def.width);
+      expect(kit!.height).toBe(3);
+
+      // Every door bay must be at least 2 tiles wide (spacious for 24x32 RPG characters)
+      if (def.bayKind === "door") {
+        expect(def.width).toBeGreaterThanOrEqual(2);
+      }
+      for (const row of kit!.rows) {
+        expect(row.tiles).toHaveLength(def.width);
+        for (const tid of row.tiles) {
+          expect(ts.passability[tid]).toEqual({ up: false, down: false, left: false, right: false });
+          expect(ts.priority[tid]).toBe("lower");
+        }
+      }
+    }
+
+    expect(wallBaysForWall("int-inn-timber-wall")).toHaveLength(10);
+    expect(wallBaysForWall("int-palace-marble-wall")).toHaveLength(8);
+    expect(wallBaysForWall("int-cathedral-stone-wall")).toHaveLength(8);
+    expect(wallBaysForWall("dungeon-stone-wall")).toHaveLength(11);
+    expect(wallBaysForWall("cave-limestone-wall")).toHaveLength(9);
+    expect(wallBaysForWall("int-manor-wallpaper-wall")).toHaveLength(6);
+    expect(wallBaysForWall("int-gothic-wainscot-wall")).toHaveLength(6);
+    expect(wallBaysForWall("int-library-wood-wall")).toHaveLength(6);
+    expect(wallBaysForWall("int-modern-clinic-wall")).toHaveLength(6);
+    expect(wallBaysForWall("meadow-limestone")).toHaveLength(5);
+    expect(wallBaysForWall("castle-rampart")).toHaveLength(5);
+    expect(wallBaysForWall("alpine-frost-cliff")).toHaveLength(5);
+
+    expect(resolveWorldWallBaySet("왕궁대문")?.slug).toBe("bay-palace-grand-door");
+    expect(resolveWorldWallBaySet("왕좌캐노피")?.width).toBe(4);
+    expect(resolveWorldWallBaySet("파이프오르간")?.width).toBe(4);
+    expect(resolveWorldWallBaySet("네온전광판")?.width).toBe(4);
+    expect(resolveWorldWallBaySet("함교스크린")?.width).toBe(4);
+    expect(resolveWorldWallBaySet("보스방문")?.slug).toBe("bay-dungeon-boss-gate");
+    expect(resolveWorldWallBaySet("황금병풍")?.slug).toBe("bay-eastern-shogun-screen");
+    expect(resolveWorldWallBaySet("성문")?.slug).toBe("bay-castle-portcullis");
+    expect(resolveWorldWallBaySet("교실칠판")?.slug).toBe("bay-clinic-chalkboard");
+    expect(resolveWorldWallBaySet("대형책장")?.slug).toBe("bay-library-mega-bookcase");
+    expect(resolveWorldWallBaySet("여관문")?.width).toBe(2);
+    expect(resolveWorldWallBaySet("장지문")?.slug).toBe("bay-eastern-shoji-door");
+    expect(resolveWorldWallBaySet("방폭문")?.slug).toBe("bay-sf-blast-door");
+    expect(resolveWorldWallBaySet("동굴폭포")?.slug).toBe("bay-cave-waterfall-seep");
   });
 });

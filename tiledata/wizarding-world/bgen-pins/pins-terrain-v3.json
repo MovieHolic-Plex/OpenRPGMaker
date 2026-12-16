@@ -204,7 +204,13 @@
     "wz:bridge:arcane-stone-bridge:h_r": 10615,
     "wz:bridge:arcane-stone-bridge:v_t": 10616,
     "wz:bridge:arcane-stone-bridge:v_m": 10617,
-    "wz:bridge:arcane-stone-bridge:v_b": 10618
+    "wz:bridge:arcane-stone-bridge:v_b": 10618,
+    "wz:portal:portal-arcane-gate:t_0_0": 10619,
+    "wz:portal:portal-arcane-gate:t_1_0": 10620,
+    "wz:portal:portal-arcane-gate:t_2_0": 10621,
+    "wz:portal:portal-arcane-gate:t_0_1": 10622,
+    "wz:portal:portal-arcane-gate:t_1_1": 10623,
+    "wz:portal:portal-arcane-gate:t_2_1": 10624
   },
   "baseCount": 10416
 }

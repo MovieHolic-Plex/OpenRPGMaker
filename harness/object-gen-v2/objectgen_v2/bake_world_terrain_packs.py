@@ -36,6 +36,11 @@ from .terrain_packs import (
 BRIDGE_TILE_NAMES: tuple[str, ...] = ("h_l", "h_m", "h_r", "v_t", "v_m", "v_b")
 WATERFALL_TILE_NAMES: tuple[str, ...] = ("top_l", "top_m", "top_r", "mid_l", "mid_m", "mid_r", "bot_l", "bot_m", "bot_r")
 PORTAL_TILE_NAMES: tuple[str, ...] = ("t_0_0", "t_1_0", "t_2_0", "t_0_1", "t_1_1", "t_2_1")
+CLIFF_MID_TILE_NAMES: tuple[str, ...] = ("face_mid_l", "face_mid_m0", "face_mid_m1", "face_mid_m2", "face_mid_r", "stair_mid")
+PILLAR_1W_TILE_NAMES: tuple[str, ...] = ("cap", "shaft_a", "shaft_b", "base", "broken_top")
+PILLAR_2W_TILE_NAMES: tuple[str, ...] = (
+    "cap_l", "cap_r", "shaft_a_l", "shaft_a_r", "shaft_b_l", "shaft_b_r", "base_l", "base_r", "broken_l", "broken_r",
+)
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 RPG_MANIFEST_JSON = REPO_ROOT / "tiledata/rpg_terrain_v3_manifest.json"
@@ -1352,6 +1357,8 @@ def _merge_rpg_manifest_specs() -> None:
         "track": "tracks",
         "waterfall": "waterfalls",
         "portal": "portals",
+        "pillar": "pillars",
+        "wall_bay": "wallBays",
     }
     for item in mdata.get("packs") or []:
         w = item["world"]
@@ -1363,7 +1370,7 @@ def _merge_rpg_manifest_specs() -> None:
             continue
         tags = list(item.get("tags") or [])
         kws = list(tags) + [item["slug"], item["name"]]
-        lst.append({
+        entry: dict[str, Any] = {
             "slug": item["slug"],
             "dir": item["dir"],
             "name": item["name"],
@@ -1373,7 +1380,18 @@ def _merge_rpg_manifest_specs() -> None:
             "tags": [w, item["category"], item["pillar"]] + tags,
             "keywords": kws[:8],
             "pillar": item["pillar"],
-        })
+        }
+        if item.get("width") is not None:
+            entry["width"] = int(item["width"])
+        if item.get("height") is not None:
+            entry["height"] = int(item["height"])
+        if item.get("parentWall"):
+            entry["parentWall"] = str(item["parentWall"])
+        if item.get("bayKind"):
+            entry["bayKind"] = str(item["bayKind"])
+        if item.get("extensibleHeight"):
+            entry["extensibleHeight"] = True
+        lst.append(entry)
 
 
 _merge_rpg_manifest_specs()
@@ -1399,6 +1417,7 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
     # 1. Verify every pack folder strictly against its palette
     errors: list[str] = []
     cliff_loaded: dict[str, dict[str, Image.Image]] = {}
+    cliff_mid_loaded: dict[str, dict[str, Image.Image]] = {}
     for spec in cfg.get("cliffs", []):
         rdir = REPO_ROOT / spec["dir"]
         ok, _m, errs = verify_terrain_pack_dir(rdir, kind="cliff", palette_path=_spec_pal_path(spec))
@@ -1415,6 +1434,23 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
                 errors.append(f"{p}: expected 16x16, got {im.size}")
             imgs[f"{name}.png"] = im
         cliff_loaded[spec["slug"]] = imgs
+        if (rdir / "face_mid_l.png").is_file():
+            allowed_pal = _spec_pal_set(spec)
+            mid_imgs: dict[str, Image.Image] = {}
+            for mname in CLIFF_MID_TILE_NAMES:
+                mp = rdir / f"{mname}.png"
+                if not mp.is_file():
+                    errors.append(f"Missing {mp}")
+                    continue
+                mim = Image.open(mp).convert("RGBA")
+                if mim.size != (T, T):
+                    errors.append(f"{mp}: expected 16x16, got {mim.size}")
+                    continue
+                res = verify_sprite(mp, allowed_pal, forbid_pure_black=True)
+                if res.errors:
+                    errors.append(f"{mp}: {'; '.join(res.errors)}")
+                mid_imgs[f"{mname}.png"] = mim
+            cliff_mid_loaded[spec["slug"]] = mid_imgs
 
     fence_loaded: dict[str, dict[str, Image.Image]] = {}
     for spec in cfg.get("fences", []):
@@ -1537,6 +1573,55 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
             imgs[f"{pname}.png"] = im
         portal_loaded[spec["slug"]] = imgs
 
+    pillar_loaded: dict[str, dict[str, Image.Image]] = {}
+    for spec in cfg.get("pillars", []):
+        rdir = REPO_ROOT / spec["dir"]
+        allowed_pal = _spec_pal_set(spec)
+        pw = int(spec.get("width", 1))
+        names = PILLAR_2W_TILE_NAMES if pw == 2 else PILLAR_1W_TILE_NAMES
+        imgs = {}
+        for pname in names:
+            p = rdir / f"{pname}.png"
+            if not p.is_file():
+                errors.append(f"Missing {p}")
+                continue
+            im = Image.open(p).convert("RGBA")
+            if im.size != (T, T):
+                errors.append(f"{p}: expected 16x16, got {im.size}")
+                continue
+            res = verify_sprite(p, allowed_pal, forbid_pure_black=True)
+            if res.errors:
+                errors.append(f"{p}: {'; '.join(res.errors)}")
+            imgs[f"{pname}.png"] = im
+        pillar_loaded[spec["slug"]] = imgs
+
+    wall_bay_loaded: dict[str, dict[str, Image.Image]] = {}
+    for spec in cfg.get("wallBays", []):
+        rdir = REPO_ROOT / spec["dir"]
+        allowed_pal = _spec_pal_set(spec)
+        bw = int(spec.get("width", 1))
+        bh = int(spec.get("height", 3))
+        imgs = {}
+        for r in range(bh):
+            for c in range(bw):
+                pname = f"t_{c}_{r}"
+                p = rdir / f"{pname}.png"
+                if not p.is_file():
+                    errors.append(f"Missing {p}")
+                    continue
+                im = Image.open(p).convert("RGBA")
+                if im.size != (T, T):
+                    errors.append(f"{p}: expected 16x16, got {im.size}")
+                    continue
+                if np.any(np.asarray(im)[:, :, 3] != 255):
+                    errors.append(f"{p}: wall_bay tile must be opaque (alpha==255)")
+                    continue
+                res = verify_sprite(p, allowed_pal, forbid_pure_black=True)
+                if res.errors:
+                    errors.append(f"{p}: {'; '.join(res.errors)}")
+                imgs[f"{pname}.png"] = im
+        wall_bay_loaded[spec["slug"]] = imgs
+
     if errors:
         raise RuntimeError(f"Verification failed for {world_slug}:\n" + "\n".join(errors[:25]))
 
@@ -1558,11 +1643,22 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
     owned_kit_ids: set[str] = set()
     for s in cfg["cliffs"]:
         slug = s["slug"]
-        owned_tg_ids.update({f"{pfx}:cliff-{slug}", f"{pfx}:cliff-{slug}-variants", f"{pfx}:stair-{slug}"})
+        owned_tg_ids.update({
+            f"{pfx}:cliff-{slug}",
+            f"{pfx}:cliff-{slug}-variants",
+            f"{pfx}:stair-{slug}",
+            f"{pfx}:cliff-{slug}-mid",
+        })
         owned_kit_ids.update({
             f"{pfx}-cliff-{slug}-facade",
             f"{pfx}-cliff-{slug}-facade-wide",
             f"{pfx}-stair-{slug}-section",
+            f"{pfx}-cliff-{slug}-facade-tall3",
+            f"{pfx}-cliff-{slug}-facade-wide-tall3",
+            f"{pfx}-stair-{slug}-tall3",
+            f"{pfx}-cliff-{slug}-facade-tall4",
+            f"{pfx}-cliff-{slug}-facade-wide-tall4",
+            f"{pfx}-stair-{slug}-tall4",
         })
     for s in cfg["fences"]:
         slug = s["slug"]
@@ -1589,6 +1685,19 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
         slug = s["slug"]
         owned_tg_ids.add(f"{pfx}:portal-{slug}")
         owned_kit_ids.add(f"{pfx}-portal-{slug}")
+    for s in cfg.get("pillars", []):
+        slug = s["slug"]
+        owned_tg_ids.add(f"{pfx}:pillar-{slug}")
+        owned_kit_ids.update({
+            f"{pfx}-pillar-{slug}-h2",
+            f"{pfx}-pillar-{slug}-h3",
+            f"{pfx}-pillar-{slug}-h4",
+            f"{pfx}-pillar-{slug}-broken",
+        })
+    for s in cfg.get("wallBays", []):
+        slug = s["slug"]
+        owned_tg_ids.add(f"{pfx}:wall-bay-{slug}")
+        owned_kit_ids.add(f"{pfx}-wall-bay-{slug}")
 
     prev_own = json.loads(pins_path.read_text(encoding="utf-8")) if pins_path.is_file() else {}
     if prev_own.get("baseCount") is not None and int(prev_own["baseCount"]) <= count0 and prev_own.get("cells"):
@@ -1840,6 +1949,120 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
                 },
             },
         ])
+
+        if slug in cliff_mid_loaded:
+            mimgs = cliff_mid_loaded[slug]
+            mtmap: dict[str, int] = {}
+            mid_tids: list[int] = []
+            for mname in CLIFF_MID_TILE_NAMES:
+                is_stair_mid = mname == "stair_mid"
+                pkey = f"{pfx}:cliff:{slug}:{mname}"
+                mobj = {
+                    "label": f"{cname} ({mname})",
+                    "description": f"{cname}({spec['en']}) 가변 높이 N칸 세로 확장 중단 타일.",
+                    "role": "path" if is_stair_mid else "edge",
+                    "passage": "passable" if is_stair_mid else "solid",
+                    "defaultLayer": "lower",
+                    "tags": _sanitize_tags(ctags + (["계단", "stairs", "stair"] if is_stair_mid else ["variable-height", "tall-wall"]), world_slug),
+                    "source": "bundled-default",
+                    "confidence": "high",
+                    "repeatability": "repeat",
+                }
+                tid = alloc_slot(pkey, mimgs[f"{mname}.png"], mobj, PASS if is_stair_mid else BLOCK, "lower")
+                mtmap[mname] = tid
+                mid_tids.append(tid)
+            new_groups.append({
+                "id": f"{pfx}:cliff-{slug}-mid",
+                "name": f"{cname} · N칸 확장 중단",
+                "role": "edge",
+                "defaultLayer": "lower",
+                "layerHome": "lower",
+                "tileIds": mid_tids,
+                "description": f"{cname} 3·4·5·N칸 세로 확장용 중단 암벽/벽면(l/m0/m1/m2/r) 및 중단 계단 타일 묶음.",
+                "placementRules": "face_top과 face_bot 사이에 원하는 높이만큼 세로 반복 배치한다(3칸=1줄, 4칸=2줄, N칸=N-2줄).",
+                "source": "bundled-default",
+                "confidence": "high",
+            })
+            row_top3 = {"tiles": [tmap["face_top_l"], tmap["face_top_m"], tmap["face_top_r"]], "upperTiles": [-1, -1, -1]}
+            row_mid3 = {"tiles": [mtmap["face_mid_l"], mtmap["face_mid_m0"], mtmap["face_mid_r"]], "upperTiles": [-1, -1, -1]}
+            row_bot3 = {"tiles": [tmap["face_bot_l"], tmap["face_bot_m"], tmap["face_bot_r"]], "upperTiles": [-1, -1, -1]}
+            row_top5 = {"tiles": [tmap["face_top_l"], tmap["face_top_m"], vtmap["face_top_m1"], vtmap["face_top_m2"], tmap["face_top_r"]], "upperTiles": [-1, -1, -1, -1, -1]}
+            row_mid5 = {"tiles": [mtmap["face_mid_l"], mtmap["face_mid_m0"], mtmap["face_mid_m1"], mtmap["face_mid_m2"], mtmap["face_mid_r"]], "upperTiles": [-1, -1, -1, -1, -1]}
+            row_bot5 = {"tiles": [tmap["face_bot_l"], tmap["face_bot_m"], vtmap["face_bot_m1"], vtmap["face_bot_m2"], tmap["face_bot_r"]], "upperTiles": [-1, -1, -1, -1, -1]}
+            for h_val, mid_count in ((3, 1), (4, 2)):
+                h_tag = f"tall{h_val}"
+                new_kits.extend([
+                    {
+                        "id": f"{pfx}-cliff-{slug}-facade-{h_tag}",
+                        "kind": "section",
+                        "name": f"{cname} 절벽면 (3×{h_val})",
+                        "width": 3,
+                        "height": h_val,
+                        "tileSize": T,
+                        "rows": [row_top3] + [dict(row_mid3) for _ in range(mid_count)] + [row_bot3],
+                        "learnedFrom": "db-authored",
+                        "ai": {
+                            "description": f"{cname}({spec['en']}) {h_val}칸 높이 고천장/대절벽 단면(3×{h_val}).",
+                            "placementRules": f"1층(lower). {h_val}칸 높이 벽·절벽에 배치. 더 높이려면 mid 행을 세로 반복한다.",
+                            "tags": _sanitize_tags(ctags + [h_tag, "variable-height"], world_slug),
+                            "role": "edge",
+                            "repeatability": "repeat",
+                            "layerHome": "lower",
+                            "themes": [theme],
+                            "origin": "ai",
+                            "confidence": "high",
+                            "growthAxis": "horizontal",
+                        },
+                    },
+                    {
+                        "id": f"{pfx}-cliff-{slug}-facade-wide-{h_tag}",
+                        "kind": "section",
+                        "name": f"{cname} 무반복 절벽면 (5×{h_val})",
+                        "width": 5,
+                        "height": h_val,
+                        "tileSize": T,
+                        "rows": [row_top5] + [dict(row_mid5) for _ in range(mid_count)] + [row_bot5],
+                        "learnedFrom": "db-authored",
+                        "ai": {
+                            "description": f"{cname}({spec['en']}) {h_val}칸 높이 3-변주 무반복 단면(5×{h_val}).",
+                            "placementRules": f"1층(lower). 넓은 {h_val}칸 고천장·대협곡 단차에 5×{h_val} 단위로 배치.",
+                            "tags": _sanitize_tags(ctags + ["wide-cliff", h_tag, "variable-height"], world_slug),
+                            "role": "edge",
+                            "repeatability": "repeat",
+                            "layerHome": "lower",
+                            "themes": [theme],
+                            "origin": "ai",
+                            "confidence": "high",
+                            "growthAxis": "horizontal",
+                        },
+                    },
+                    {
+                        "id": f"{pfx}-stair-{slug}-{h_tag}",
+                        "kind": "section",
+                        "name": f"{cname} 계단 (1×{h_val})",
+                        "width": 1,
+                        "height": h_val,
+                        "tileSize": T,
+                        "rows": (
+                            [{"tiles": [tmap["stair_top"]], "upperTiles": [-1]}]
+                            + [{"tiles": [mtmap["stair_mid"]], "upperTiles": [-1]} for _ in range(mid_count)]
+                            + [{"tiles": [tmap["stair_bot"]], "upperTiles": [-1]}]
+                        ),
+                        "learnedFrom": "db-authored",
+                        "ai": {
+                            "description": f"{cname}({spec['en']}) {h_val}칸 높이 절벽·벽체 전용 1×{h_val} 계단.",
+                            "placementRules": f"1층(lower). {h_val}칸 절벽면에 끼워 통행 가능한 긴 계단을 만든다.",
+                            "tags": _sanitize_tags(ctags + ["계단", "stairs", "stair", h_tag], world_slug),
+                            "role": "path",
+                            "repeatability": "repeat",
+                            "layerHome": "lower",
+                            "themes": [theme],
+                            "origin": "ai",
+                            "confidence": "high",
+                            "growthAxis": "horizontal",
+                        },
+                    },
+                ])
 
     # 4. Bake Fences (4-way 16-mask upper-layer solid)
     for spec in cfg["fences"]:
@@ -2311,6 +2534,175 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
                 "themes": [theme],
                 "origin": "ai",
                 "confidence": "high",
+            },
+        })
+
+    # 10. Bake Variable-Height Freestanding Pillars (1xN & 2xN; base blocks, shaft/cap priority='upper' walk-behind)
+    for spec in cfg.get("pillars", []):
+        slug = spec["slug"]
+        tg_id = f"{pfx}:pillar-{slug}"
+        pname_ko = spec["name"]
+        ptags = _sanitize_tags(list(spec["tags"]), world_slug)
+        kw_str = " · ".join(spec["keywords"])
+        pw = int(spec.get("width", 1))
+        names = PILLAR_2W_TILE_NAMES if pw == 2 else PILLAR_1W_TILE_NAMES
+        desc = (
+            f"{pname_ko} ({spec['en']}) — 키워드: {kw_str}. "
+            f"{pw}칸 폭 자유 높이(2·3·4·N칸) 독립 기둥 모듈(주초 통행 차단, 기둥몸·주두 priority=upper 뒤로 지나감)."
+        )
+        imgs = pillar_loaded[slug]
+        pmap: dict[str, int] = {}
+        ptids: list[int] = []
+        for piece in names:
+            is_base = piece.startswith("base")
+            pkey = f"{pfx}:pillar:{slug}:{piece}"
+            mobj = {
+                "label": f"{pname_ko} ({piece})",
+                "description": desc,
+                "role": "prop",
+                "passage": "solid" if is_base else "star",
+                "defaultLayer": "upper",
+                "tags": ptags,
+                "source": "bundled-default",
+                "confidence": "high",
+                "repeatability": "repeat" if piece.startswith("shaft") else "fixed",
+            }
+            tid = alloc_slot(
+                pkey,
+                imgs[f"{piece}.png"],
+                mobj,
+                BLOCK if is_base else PASS,
+                "lower" if is_base else "upper",
+            )
+            pmap[piece] = tid
+            ptids.append(tid)
+        new_groups.append({
+            "id": tg_id,
+            "name": pname_ko,
+            "role": "prop",
+            "defaultLayer": "upper",
+            "layerHome": "upper",
+            "tileIds": ptids,
+            "description": desc,
+            "placementRules": "상위 레이어에 base(하단 1칸 차단) + shaft×(H-2) + cap(상단, priority=upper) 순으로 쌓아 2~N칸 자유 높이 기둥을 세운다.",
+            "source": "bundled-default",
+            "confidence": "high",
+        })
+        def _prow(prefix_name: str) -> dict[str, Any]:
+            if pw == 2:
+                return {"tiles": [-1, -1], "upperTiles": [pmap[f"{prefix_name}_l"], pmap[f"{prefix_name}_r"]]}
+            p_key = "broken_top" if prefix_name == "broken" else prefix_name
+            return {"tiles": [-1], "upperTiles": [pmap[p_key]]}
+
+        for h_suffix, h_label, row_seq in [
+            ("h2", f"{pw}×2", ["cap", "base"]),
+            ("h3", f"{pw}×3", ["cap", "shaft_a", "base"]),
+            ("h4", f"{pw}×4", ["cap", "shaft_a", "shaft_b", "base"]),
+            ("broken", f"{pw}×2 폐허", ["broken", "base"]),
+        ]:
+            new_kits.append({
+                "id": f"{pfx}-pillar-{slug}-{h_suffix}",
+                "kind": "section",
+                "name": f"{pname_ko} ({h_label})",
+                "width": pw,
+                "height": len(row_seq),
+                "tileSize": T,
+                "rows": [_prow(r) for r in row_seq],
+                "learnedFrom": "db-authored",
+                "ai": {
+                    "description": f"{pname_ko}({spec['en']}) {h_label} 독립 기둥 키트.",
+                    "placementRules": "상위 레이어에 배치. 바닥 1칸만 통행을 막고 상단 기둥몸·주두 뒤로 캐릭터가 통과한다.",
+                    "tags": _sanitize_tags(ptags + [h_suffix, "variable-height"], world_slug),
+                    "role": "prop",
+                    "repeatability": "repeat",
+                    "layerHome": "upper",
+                    "themes": [theme],
+                    "origin": "ai",
+                    "confidence": "high",
+                    "growthAxis": "vertical",
+                },
+            })
+
+    # 11. Bake Modular H=3 Drop-In Wall Feature Bays (1x3 / 2x3 / 3x3 plain, door, window, feature modules)
+    for spec in cfg.get("wallBays", []):
+        slug = spec["slug"]
+        tg_id = f"{pfx}:wall-bay-{slug}"
+        bname_ko = spec["name"]
+        bw = int(spec.get("width", 1))
+        bh = int(spec.get("height", 3))
+        parent_wall = str(spec.get("parentWall", ""))
+        bay_kind = str(spec.get("bayKind", "feature"))
+        btags = _sanitize_tags(
+            list(spec["tags"]) + [f"parent:{parent_wall}", bay_kind, "wall-bay", f"{bw}x{bh}", "H3"],
+            world_slug,
+        )
+        kw_str = " · ".join(spec["keywords"])
+        desc = (
+            f"{bname_ko} ({spec['en']}) — 키워드: {kw_str}. "
+            f"`{parent_wall}` 3칸 높이 벽면에 이음새 없이 삽입하는 {bw}×{bh} {bay_kind} 벽면 모듈."
+        )
+        imgs = wall_bay_loaded[slug]
+        bmap: dict[tuple[int, int], int] = {}
+        btids: list[int] = []
+        for r in range(bh):
+            for c in range(bw):
+                piece = f"t_{c}_{r}"
+                pkey = f"{pfx}:wall-bay:{slug}:{piece}"
+                mobj = {
+                    "label": f"{bname_ko} ({piece})",
+                    "description": desc,
+                    "role": "edge",
+                    "passage": "solid",
+                    "defaultLayer": "lower",
+                    "tags": btags,
+                    "source": "bundled-default",
+                    "confidence": "high",
+                    "repeatability": "repeat" if bay_kind == "plain" else "fixed",
+                }
+                tid = alloc_slot(pkey, imgs[f"{piece}.png"], mobj, BLOCK, "lower")
+                bmap[(c, r)] = tid
+                btids.append(tid)
+        if bay_kind == "plain":
+            prules = f"1층(lower). `{parent_wall}` 3칸 높이 벽면의 60~70%를 차분한 평벽으로 채워 창·문·기능 베이가 돋보이게 한다."
+        elif bay_kind == "door":
+            prules = f"1층(lower). `{parent_wall}` 3칸 높이 평벽 사이에 {bw}×{bh} 넓은 출입문을 삽입하고, 바로 앞 바닥 칸(y+{bh})에 상호작용/맵 이동 이벤트를 연결한다."
+        else:
+            prules = f"1층(lower). `{parent_wall}` 3칸 높이 평벽 사이에 {bw}×{bh} 벽면 기능 베이({bay_kind})를 자연스러운 간격으로 끼워 넣는다."
+        new_groups.append({
+            "id": tg_id,
+            "name": bname_ko,
+            "role": "edge",
+            "defaultLayer": "lower",
+            "layerHome": "lower",
+            "tileIds": btids,
+            "description": desc,
+            "placementRules": prules,
+            "source": "bundled-default",
+            "confidence": "high",
+        })
+        new_kits.append({
+            "id": f"{pfx}-wall-bay-{slug}",
+            "kind": "section",
+            "name": f"{bname_ko} ({bw}×{bh})",
+            "width": bw,
+            "height": bh,
+            "tileSize": T,
+            "rows": [
+                {"tiles": [bmap[(c, r)] for c in range(bw)], "upperTiles": [-1] * bw}
+                for r in range(bh)
+            ],
+            "learnedFrom": "db-authored",
+            "ai": {
+                "description": desc,
+                "placementRules": prules,
+                "tags": btags,
+                "role": "edge",
+                "repeatability": "repeat" if bay_kind == "plain" else "fixed",
+                "layerHome": "lower",
+                "themes": [theme],
+                "origin": "ai",
+                "confidence": "high",
+                "growthAxis": "horizontal" if bay_kind == "plain" else "none",
             },
         })
 

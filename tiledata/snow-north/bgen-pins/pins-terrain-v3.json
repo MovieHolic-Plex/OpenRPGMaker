@@ -310,7 +310,13 @@
     "sn:bridge:frost-timber-bridge:h_r": 7795,
     "sn:bridge:frost-timber-bridge:v_t": 7796,
     "sn:bridge:frost-timber-bridge:v_m": 7797,
-    "sn:bridge:frost-timber-bridge:v_b": 7798
+    "sn:bridge:frost-timber-bridge:v_b": 7798,
+    "sn:portal:portal-ice-cavern:t_0_0": 7799,
+    "sn:portal:portal-ice-cavern:t_1_0": 7800,
+    "sn:portal:portal-ice-cavern:t_2_0": 7801,
+    "sn:portal:portal-ice-cavern:t_0_1": 7802,
+    "sn:portal:portal-ice-cavern:t_1_1": 7803,
+    "sn:portal:portal-ice-cavern:t_2_1": 7804
   },
   "baseCount": 7490
 }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 90,
+  "count": 278,
   "packs": [
     {
       "pillar": "P0-dungeon",
@@ -17,7 +17,8 @@
         "지하감옥벽",
         "석조던전"
       ],
-      "prompt": "Weathered medieval grey-slate dungeon ashlar wall with mossy mortar joints, iron torch sconce brackets, damp stone rim & worn stone dungeon stairs"
+      "prompt": "Weathered medieval grey-slate dungeon ashlar wall with mossy mortar joints, iron torch sconce brackets, damp stone rim & worn stone dungeon stairs",
+      "extensibleHeight": true
     },
     {
       "pillar": "P0-dungeon",
@@ -34,7 +35,8 @@
         "자연동굴",
         "암벽"
       ],
-      "prompt": "Organic sculpted rocky cavern wall with layered limestone strata, mineral ledges, subtle stalactite crevices & carved rock cave stairs"
+      "prompt": "Organic sculpted rocky cavern wall with layered limestone strata, mineral ledges, subtle stalactite crevices & carved rock cave stairs",
+      "extensibleHeight": true
     },
     {
       "pillar": "P0-dungeon",
@@ -51,7 +53,8 @@
         "빙벽",
         "빙하동굴"
       ],
-      "prompt": "Crystalline faceted pale-blue glacial ice wall with snow-dusted ledge rim, frozen icicle facets & carved ice cavern steps"
+      "prompt": "Crystalline faceted pale-blue glacial ice wall with snow-dusted ledge rim, frozen icicle facets & carved ice cavern steps",
+      "extensibleHeight": true
     },
     {
       "pillar": "P0-dungeon",
@@ -68,7 +71,8 @@
         "용암동굴",
         "현무암벽"
       ],
-      "prompt": "Jagged dark volcanic basalt cavern rock face laced with glowing orange magma hairline fissures & dark carved basalt steps"
+      "prompt": "Jagged dark volcanic basalt cavern rock face laced with glowing orange magma hairline fissures & dark carved basalt steps",
+      "extensibleHeight": true
     },
     {
       "pillar": "P0-dungeon",
@@ -85,7 +89,8 @@
         "사막던전",
         "유적석실"
       ],
-      "prompt": "Sun-baked sandstone temple block wall with carved desert frieze relief bands, weathered golden cornice rim & sandstone steps"
+      "prompt": "Sun-baked sandstone temple block wall with carved desert frieze relief bands, weathered golden cornice rim & sandstone steps",
+      "extensibleHeight": true
     },
     {
       "pillar": "P0-dungeon",
@@ -1511,6 +1516,3878 @@
         "무림결투장"
       ],
       "prompt": "Luminous pale-jade & cream carved martial-arts arena stone tiles bordered with carved cloud stone trim; outer=mountain stone"
+    },
+    {
+      "pillar": "S1-int-walls",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "int-inn-timber-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-inn-timber-wall",
+      "name": "여관·민가 목조 반목벽",
+      "en": "Inn & Tavern Half-Timber Interior Wall",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "실내벽",
+        "여관벽",
+        "목조벽",
+        "반목벽",
+        "민가벽"
+      ],
+      "prompt": "Warm cozy medieval inn interior 3/4 wall: dark oak ceiling-cut rim, cream-plaster upper wall with vertical oak timber studs, warm wood wainscot dado & baseboard, plus matching wooden interior staircase",
+      "extensibleHeight": true
+    },
+    {
+      "pillar": "S1-int-walls",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "int-manor-wallpaper-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-manor-wallpaper-wall",
+      "name": "귀족 저택 벽지·몰딩 벽",
+      "en": "Noble Manor Striped Wallpaper & Wainscot Wall",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "저택벽",
+        "귀족벽",
+        "벽지벽",
+        "웨인스코팅",
+        "실내벽"
+      ],
+      "prompt": "Refined noble manor interior 3/4 wall: mahogany ceiling trim rim, muted sage/burgundy damask vertical-stripe wallpaper upper half, carved walnut wainscot lower paneling, plus carpeted manor staircase",
+      "extensibleHeight": true
+    },
+    {
+      "pillar": "S1-int-walls",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "int-palace-marble-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-palace-marble-wall",
+      "name": "왕궁 백대리석·금장 기둥 벽",
+      "en": "Royal Palace Ivory Marble & Gilded Pilaster Wall",
+      "palette": "harness/object-gen-v2/palettes/sky-island.json",
+      "passable": false,
+      "tags": [
+        "왕궁벽",
+        "궁전벽",
+        "대리석벽",
+        "신전내부벽",
+        "실내벽"
+      ],
+      "prompt": "Grand royal palace interior 3/4 wall: pale ivory marble top cornice rim, fluted marble pilasters with subtle gold-leaf trim molding and recessed alabaster panels, plus ceremonial marble interior stairs",
+      "extensibleHeight": true
+    },
+    {
+      "pillar": "S1-int-walls",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "int-eastern-plaster-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-eastern-plaster-wall",
+      "name": "동양 회벽·목조 격자 벽",
+      "en": "Eastern Ryokan Plaster & Cedar Lattice Wall",
+      "palette": "harness/object-gen-v2/palettes/sengoku-edo.json",
+      "passable": false,
+      "tags": [
+        "동양실내벽",
+        "료칸벽",
+        "객잔벽",
+        "한옥내벽",
+        "회벽"
+      ],
+      "prompt": "Traditional Eastern inn & dojo interior 3/4 wall: dark cedar top beam rim, warm white lime-plaster panels framed by dark hinoki timber posts and subtle lattice transom, plus polished cedar staircase",
+      "extensibleHeight": true
+    },
+    {
+      "pillar": "S1-int-walls",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "int-desert-adobe-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-desert-adobe-wall",
+      "name": "사막 궁전 아도비·아치 니치 벽",
+      "en": "Desert Palace Carved Adobe & Arch Niche Wall",
+      "palette": "harness/object-gen-v2/chipsets/desert_east/palette.json",
+      "passable": false,
+      "tags": [
+        "사막실내벽",
+        "아도비벽",
+        "사막궁전벽",
+        "오아시스내벽"
+      ],
+      "prompt": "Ornate desert palace interior 3/4 wall: warm ochre sandstone top cornice rim, sunlit plastered adobe wall with shallow pointed-arch alcoves and turquoise mosaic dado band, plus sandstone stairs",
+      "extensibleHeight": true
+    },
+    {
+      "pillar": "S1-int-walls",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "int-modern-clinic-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-modern-clinic-wall",
+      "name": "현대 병원·학교 청결 타일 벽",
+      "en": "Modern Clean Clinic & School Interior Wall",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "병원벽",
+        "학교벽",
+        "교실벽",
+        "현대실내벽"
+      ],
+      "prompt": "Clean modern hospital & school interior 3/4 wall: slate-grey wall-cap rim, crisp off-white painted drywall upper half with soft mint/blue-grey hygienic wainscot rail & trim baseboard, plus modern tiled stairs",
+      "extensibleHeight": true
+    },
+    {
+      "pillar": "S1-int-walls",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "int-modern-shop-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-modern-shop-wall",
+      "name": "현대 편의점·매장 인테리어 벽",
+      "en": "Modern Retail Shop & Cafe Interior Wall",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "편의점벽",
+        "상점벽",
+        "매장벽",
+        "카페벽",
+        "현대실내벽"
+      ],
+      "prompt": "Modern retail shop & cafe interior 3/4 wall: dark charcoal ceiling-cut rim, warm cream panel wall with horizontal accent stripe and brick/tile lower kickplate, plus clean modern shop stairs",
+      "extensibleHeight": true
+    },
+    {
+      "pillar": "S1-int-walls",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "int-cyber-neon-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-cyber-neon-wall",
+      "name": "사이버 바·아케이드 네온 벽",
+      "en": "Cyberpunk Club Concrete & Neon Strip Wall",
+      "palette": "harness/object-gen-v2/chipsets/cyberpunk_city/palette.json",
+      "passable": false,
+      "tags": [
+        "사이버실내벽",
+        "클럽벽",
+        "네온벽",
+        "아케이드벽"
+      ],
+      "prompt": "Cyberpunk nightclub & arcade interior 3/4 wall: dark steel ceiling-cut rim, ribbed dark concrete wall panels with slim horizontal cyan/magenta neon accent light tube and riveted kickplate, plus metal grid stairs",
+      "extensibleHeight": true
+    },
+    {
+      "pillar": "S1-int-walls",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "int-sf-corridor-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-sf-corridor-wall",
+      "name": "SF 함선 복도 패널 격벽",
+      "en": "Sci-Fi Starship Corridor Panel Bulkhead",
+      "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+      "passable": false,
+      "tags": [
+        "SF실내벽",
+        "함선벽",
+        "우주선복도벽",
+        "격벽"
+      ],
+      "prompt": "Sleek sci-fi starship corridor interior 3/4 wall: dark hull-frame top rim, brushed cool-steel beveled bulkhead plates with recessed cyan status-light strips and hazard kickplate, plus alloy corridor stairs",
+      "extensibleHeight": true
+    },
+    {
+      "pillar": "S1-int-walls",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "int-gothic-wainscot-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-gothic-wainscot-wall",
+      "name": "고딕 저택 다크우드·자주 벽지 벽",
+      "en": "Gothic Manor Darkwood & Plum Damask Wall",
+      "palette": "harness/object-gen-v2/palettes/gothic-manor.json",
+      "passable": false,
+      "tags": [
+        "고딕실내벽",
+        "뱀파이어저택벽",
+        "다크우드벽",
+        "고딕벽"
+      ],
+      "prompt": "Atmospheric gothic manor interior 3/4 wall: deep slate-ebony cornice rim, moody plum/violet damask wallpaper upper half with carved dark-oak gothic arch wainscoting below, plus dark wood manor stairs",
+      "extensibleHeight": true
+    },
+    {
+      "pillar": "S1-int-walls",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "int-cathedral-stone-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-cathedral-stone-wall",
+      "name": "성당 고딕 석조·아치 기둥 벽",
+      "en": "Cathedral Dressed Stone & Gothic Arch Wall",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "성당벽",
+        "교회벽",
+        "신전벽",
+        "석조실내벽"
+      ],
+      "prompt": "Grand medieval cathedral interior 3/4 wall: pale limestone cornice rim, finely dressed warm-grey ashlar stonework with pointed blind-arch bays and slender carved stone pilasters, plus dressed limestone stairs",
+      "extensibleHeight": true
+    },
+    {
+      "pillar": "S1-int-walls",
+      "world": "atlas-biome-interior",
+      "category": "cliff",
+      "slug": "int-library-wood-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/cliffs/int-library-wood-wall",
+      "name": "서재·길드 원목 몰딩 벽",
+      "en": "Library & Guild Hall Carved Wood Panel Wall",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "서재벽",
+        "길드벽",
+        "도서관벽",
+        "원목벽"
+      ],
+      "prompt": "Classic RPG guild hall & library interior 3/4 wall: deep walnut cornice rim, full-height coffered dark-oak wood paneling with brass sconce trim and warm ochre frieze band, plus polished oak guild stairs",
+      "extensibleHeight": true
+    },
+    {
+      "pillar": "S1-int-fences",
+      "world": "atlas-biome-interior",
+      "category": "fence",
+      "slug": "int-prison-bars",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/fences/int-prison-bars",
+      "name": "감옥 철창 창살 격벽",
+      "en": "Dungeon Iron Prison Cell Bars",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "감옥철창",
+        "철창",
+        "창살",
+        "지하감옥난간"
+      ],
+      "prompt": "16-mask transparent 3/4 dungeon iron prison cell bars: heavy dark-iron vertical bars with top/bottom crossbars, stone corner posts at junctions, crisp transparent cutouts between bars"
+    },
+    {
+      "pillar": "S1-int-fences",
+      "world": "atlas-biome-interior",
+      "category": "fence",
+      "slug": "int-dungeon-chain",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/fences/int-dungeon-chain",
+      "name": "던전 석주·쇠사슬 난간",
+      "en": "Dungeon Stone Bollard & Iron Chain Railing",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "쇠사슬난간",
+        "던전난간",
+        "석주난간",
+        "절벽난간"
+      ],
+      "prompt": "16-mask transparent 3/4 dungeon safety railing: weathered carved stone bollards linked by sagging forged-iron chains along cardinal directions, ideal for chasm walkways and arenas"
+    },
+    {
+      "pillar": "S1-int-fences",
+      "world": "atlas-biome-interior",
+      "category": "fence",
+      "slug": "int-marble-balustrade",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/fences/int-marble-balustrade",
+      "name": "왕궁·신전 대리석 발코니 난간",
+      "en": "Palace & Temple Ivory Marble Balustrade",
+      "palette": "harness/object-gen-v2/palettes/sky-island.json",
+      "passable": false,
+      "tags": [
+        "대리석난간",
+        "발코니난간",
+        "왕궁난간",
+        "신전난간"
+      ],
+      "prompt": "16-mask transparent 3/4 royal palace indoor balustrade: sculpted ivory-white marble balusters, smooth top handrail with subtle gold accents, square pedestal posts at corners"
+    },
+    {
+      "pillar": "S1-int-fences",
+      "world": "atlas-biome-interior",
+      "category": "fence",
+      "slug": "int-laser-barrier",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/fences/int-laser-barrier",
+      "name": "SF·사이버 레이저 보안 방벽",
+      "en": "Sci-Fi & Cyber Laser Security Barrier",
+      "palette": "harness/object-gen-v2/chipsets/cyberpunk_city/palette.json",
+      "passable": false,
+      "tags": [
+        "레이저방벽",
+        "보안방벽",
+        "SF난간",
+        "사이버방벽"
+      ],
+      "prompt": "16-mask transparent 3/4 sci-fi laser security fence: compact metallic emitter pylons projecting crisp horizontal glowing cyan/magenta energy beams with dark-metal bases"
+    },
+    {
+      "pillar": "S1-int-fences",
+      "world": "atlas-biome-interior",
+      "category": "fence",
+      "slug": "int-tavern-counter",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/fences/int-tavern-counter",
+      "name": "선술집·상점 원목 카운터 파티션",
+      "en": "Tavern & Shop Polished Oak Counter Partition",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "카운터",
+        "상점카운터",
+        "선술집카운터",
+        "길드접수대"
+      ],
+      "prompt": "16-mask transparent 3/4 RPG shop & tavern counter: warm polished oak bar countertop on top, paneled dark wood front skirt below, seamless L/T/cross counter layouts"
+    },
+    {
+      "pillar": "S1-int-fences",
+      "world": "atlas-biome-interior",
+      "category": "fence",
+      "slug": "int-chapel-railing",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/fences/int-chapel-railing",
+      "name": "성당·저택 조각 원목 난간",
+      "en": "Chapel & Manor Carved Wood Railing",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "성당난간",
+        "나무난간",
+        "실내난간",
+        "저택난간"
+      ],
+      "prompt": "16-mask transparent 3/4 medieval chapel & manor interior wood balustrade: warm carved walnut spindles, smooth molded wooden handrail, sturdy finial corner posts"
+    },
+    {
+      "pillar": "S1-int-fences",
+      "world": "atlas-biome-interior",
+      "category": "fence",
+      "slug": "int-lab-glass-wall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/fences/int-lab-glass-wall",
+      "name": "현대·SF 연구소 강화유리 파티션",
+      "en": "Modern & Sci-Fi Lab Tempered Glass Partition",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "유리파티션",
+        "연구소유리",
+        "현대칸막이",
+        "사무실칸막이"
+      ],
+      "prompt": "16-mask transparent 3/4 modern office & laboratory partition: brushed steel base kickplate and slim aluminum posts holding light-cyan tinted glass panels with crisp diagonal reflection sheen"
+    },
+    {
+      "pillar": "S1-int-fences",
+      "world": "atlas-biome-interior",
+      "category": "fence",
+      "slug": "int-eastern-screen",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/fences/int-eastern-screen",
+      "name": "동양 창호지 격자·병풍 칸막이",
+      "en": "Eastern Shoji Lattice & Folding Screen Partition",
+      "palette": "harness/object-gen-v2/palettes/sengoku-edo.json",
+      "passable": false,
+      "tags": [
+        "창호지칸막이",
+        "병풍",
+        "동양칸막이",
+        "격자문"
+      ],
+      "prompt": "16-mask transparent 3/4 traditional Eastern interior partition: dark cedar wooden frame with fine lattice bars over warm ivory rice-paper shoji panels and lacquered lower kickboard"
+    },
+    {
+      "pillar": "S2-portals",
+      "world": "snow-north",
+      "category": "portal",
+      "slug": "portal-ice-cavern",
+      "dir": "tiledata/snow-north/terrain_packs_v3/portals/portal-ice-cavern",
+      "name": "빙하 얼음 동굴 입구 포털",
+      "en": "Glacial Ice Cavern Entrance Portal",
+      "palette": "harness/object-gen-v2/palettes/snow-north.json",
+      "passable": true,
+      "tags": [
+        "얼음동굴입구",
+        "빙하동굴",
+        "동굴입구",
+        "설원던전입구"
+      ],
+      "prompt": "3x2 (48x32) 3/4 glacial ice-cliff cave entrance: snow-draped faceted ice arch with hanging icicles framing a deep dark blue-indigo cavern tunnel opening at bottom-center"
+    },
+    {
+      "pillar": "S2-portals",
+      "world": "prehistoric",
+      "category": "portal",
+      "slug": "portal-volcano-cave",
+      "dir": "tiledata/prehistoric/terrain_packs_v3/portals/portal-volcano-cave",
+      "name": "화산 현무암 용암굴 입구 포털",
+      "en": "Volcanic Basalt Magma Cave Entrance Portal",
+      "palette": "harness/object-gen-v2/palettes/prehistoric.json",
+      "passable": true,
+      "tags": [
+        "화산동굴입구",
+        "용암굴입구",
+        "화산던전입구",
+        "동굴입구"
+      ],
+      "prompt": "3x2 (48x32) 3/4 volcanic basalt cave entrance: jagged dark obsidian rock arch with warm glowing ember cracks framing a deep scorched magma-cavern entrance at bottom-center"
+    },
+    {
+      "pillar": "S2-portals",
+      "world": "desert-east",
+      "category": "portal",
+      "slug": "portal-pyramid-tomb",
+      "dir": "tiledata/desert-east/terrain_packs_v3/portals/portal-pyramid-tomb",
+      "name": "사막 피라미드 석실 신전 입구",
+      "en": "Desert Pyramid Sandstone Tomb Entrance Portal",
+      "palette": "harness/object-gen-v2/chipsets/desert_east/palette.json",
+      "passable": true,
+      "tags": [
+        "피라미드입구",
+        "사막유적입구",
+        "신전입구",
+        "던전입구"
+      ],
+      "prompt": "3x2 (48x32) 3/4 ancient desert pyramid entrance: stepped golden sandstone temple pylon lintel with carved winged-sun motif and battered flanking pillars framing a dark stone tomb doorway"
+    },
+    {
+      "pillar": "S2-portals",
+      "world": "gothic-manor",
+      "category": "portal",
+      "slug": "portal-gothic-crypt",
+      "dir": "tiledata/gothic-manor/terrain_packs_v3/portals/portal-gothic-crypt",
+      "name": "고딕 지하묘지·납골당 입구",
+      "en": "Gothic Catacomb Crypt Entrance Portal",
+      "palette": "harness/object-gen-v2/palettes/gothic-manor.json",
+      "passable": true,
+      "tags": [
+        "지하묘지입구",
+        "납골당입구",
+        "카타콤입구",
+        "고딕던전입구"
+      ],
+      "prompt": "3x2 (48x32) 3/4 gothic crypt entrance: weathered dark-slate pointed stone arch with gothic finials, wrought-iron open gate leaves on sides, and shadowed stone stairs descending into the crypt"
+    },
+    {
+      "pillar": "S2-portals",
+      "world": "beodeul-city",
+      "category": "portal",
+      "slug": "portal-mine-shaft",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/portals/portal-mine-shaft",
+      "name": "목조 버팀목 광산 갱도 입구",
+      "en": "Timber-Braced Mine Shaft Entrance Portal",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "광산입구",
+        "갱도입구",
+        "폐광입구",
+        "동굴입구"
+      ],
+      "prompt": "3x2 (48x32) 3/4 hillside mine shaft portal: mossy cliff rock face reinforced with sturdy notched oak timber beams, hanging warm brass lantern on left post, and deep dark mine tunnel opening"
+    },
+    {
+      "pillar": "S2-portals",
+      "world": "beodeul-city",
+      "category": "portal",
+      "slug": "portal-sewer-sluice",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/portals/portal-sewer-sluice",
+      "name": "하수도 아치 철격자 수문 입구",
+      "en": "Mossy Stone Sewer Sluice Gate Portal",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "하수도입구",
+        "수문입구",
+        "배수구입구",
+        "지하수로입구"
+      ],
+      "prompt": "3x2 (48x32) 3/4 mossy stone embankment sewer portal: rounded mossy brick archway with raised iron portcullis teeth at top and damp shadowed drainage tunnel entrance at bottom-center"
+    },
+    {
+      "pillar": "S2-portals",
+      "world": "sf-station",
+      "category": "portal",
+      "slug": "portal-sf-airlock",
+      "dir": "tiledata/sf-station/terrain_packs_v3/portals/portal-sf-airlock",
+      "name": "SF 지하 벙커·격벽 에어락 입구",
+      "en": "Sci-Fi Reinforced Bunker Airlock Portal",
+      "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+      "passable": true,
+      "tags": [
+        "SF입구",
+        "에어락입구",
+        "벙커입구",
+        "연구소입구"
+      ],
+      "prompt": "3x2 (48x32) 3/4 sci-fi reinforced bunker airlock portal: chamfered titanium blast-door frame with amber/cyan status LEDs and open blast aperture leading into dark alloy interior"
+    },
+    {
+      "pillar": "S2-portals",
+      "world": "wizarding-world",
+      "category": "portal",
+      "slug": "portal-arcane-gate",
+      "dir": "tiledata/wizarding-world/terrain_packs_v3/portals/portal-arcane-gate",
+      "name": "고대 룬 석조 차원문 포털",
+      "en": "Ancient Runic Stone Arcane Gate Portal",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "차원문",
+        "룬포털",
+        "마법게이트",
+        "유적입구"
+      ],
+      "prompt": "3x2 (48x32) 3/4 ancient carved-stone arcane portal arch: mossy monolith pillars inscribed with glowing cyan-gold runes framing a swirling magical violet-blue threshold at bottom-center"
+    },
+    {
+      "pillar": "S2-roads",
+      "world": "beodeul-city",
+      "category": "road",
+      "slug": "road-country-dirt",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/roads/road-country-dirt",
+      "name": "시골 다져진 흙길",
+      "en": "Countryside Packed Dirt Road",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "흙길",
+        "시골길",
+        "마을길",
+        "비포장도로"
+      ],
+      "prompt": "Calm SNES JRPG packed warm-ochre country dirt road (47-blob) transitioning softly to grassy meadow border; gentle compacted earth grain, occasional tiny pebble, low contrast interior"
+    },
+    {
+      "pillar": "S2-roads",
+      "world": "beodeul-city",
+      "category": "road",
+      "slug": "road-gravel-lane",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/roads/road-gravel-lane",
+      "name": "마을 자갈·잔돌길",
+      "en": "Village Pebbled Gravel Lane",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "자갈길",
+        "잔돌길",
+        "마을도로",
+        "오솔길"
+      ],
+      "prompt": "Calm warm-grey speckled gravel road (47-blob) with softly tucked stone-dust edges bordering meadow grass; fine low-contrast river-pebble texture suitable for RPG villages and roads"
+    },
+    {
+      "pillar": "S2-roads",
+      "world": "beodeul-city",
+      "category": "road",
+      "slug": "road-royal-flagstone",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/roads/road-royal-flagstone",
+      "name": "왕도 밝은 대형 판석대로",
+      "en": "Royal Capital Pale Limestone Flagstone Avenue",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "왕도도로",
+        "판석대로",
+        "성도돌길",
+        "판석길"
+      ],
+      "prompt": "Grand royal capital dressed pale-limestone flagstone road (47-blob) with neat cut-stone curb borders bordering turf; calm sunlit warm-grey stone slabs with soft hairline mortar seams"
+    },
+    {
+      "pillar": "S2-roads",
+      "world": "beodeul-city",
+      "category": "road",
+      "slug": "road-cobble-plaza",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/roads/road-cobble-plaza",
+      "name": "중세 광장 둥근 조약돌 포장",
+      "en": "Medieval Town Rounded Cobblestone Paving",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "조약돌길",
+        "광장포장",
+        "중세도로",
+        "돌포장"
+      ],
+      "prompt": "Classic European medieval town cobblestone plaza paving (47-blob) with stone curb edges; gently varied warm-slate and buff rounded cobbles kept calm and readable under RPG sprites"
+    },
+    {
+      "pillar": "S2-roads",
+      "world": "beodeul-city",
+      "category": "road",
+      "slug": "road-forest-trail",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/roads/road-forest-trail",
+      "name": "숲속 낙엽·이끼 오솔길",
+      "en": "Woodland Leaf-Dappled Forest Trail",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "숲길",
+        "숲오솔길",
+        "산길",
+        "낙엽길"
+      ],
+      "prompt": "Shaded woodland loam footpath (47-blob) bordered by mossy forest grass; soft rich umber-brown trail with sparse tiny golden fallen leaves and gentle dappled shade"
+    },
+    {
+      "pillar": "S2-roads",
+      "world": "beodeul-city",
+      "category": "road",
+      "slug": "road-mossy-ruin-way",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/roads/road-mossy-ruin-way",
+      "name": "고대 이끼 낀 유적 석판길",
+      "en": "Overgrown Ancient Mossy Ruin Stoneway",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "유적길",
+        "이끼돌길",
+        "고대석판길",
+        "폐허도로"
+      ],
+      "prompt": "Weathered ancient temple flagstone causeway (47-blob) with mossy emerald tufts creeping into worn cracks and broken stone borders blending naturally into meadow turf"
+    },
+    {
+      "pillar": "S2-roads",
+      "world": "beodeul-city",
+      "category": "road",
+      "slug": "road-timber-boardwalk",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/roads/road-timber-boardwalk",
+      "name": "습지·항구 목조 판자 보드워크",
+      "en": "Wetland & Harbor Timber Plank Boardwalk",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "보드워크",
+        "목조길",
+        "부두데크",
+        "나무판자길"
+      ],
+      "prompt": "Elevated weathered oak plank boardwalk & harbor deck (47-blob) with nailed side stringer curbs over mossy ground; warm golden-brown timber boards with calm low-contrast grain"
+    },
+    {
+      "pillar": "S2-roads",
+      "world": "beodeul-city",
+      "category": "road",
+      "slug": "road-brick-promenade",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/roads/road-brick-promenade",
+      "name": "성하마을 붉은 벽돌 산책로",
+      "en": "Castle-Town Terracotta Brick Promenade",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "벽돌길",
+        "산책로",
+        "적벽돌도로",
+        "광장벽돌"
+      ],
+      "prompt": "Warm castle-town herringbone terracotta brick walkway (47-blob) framed by pale limestone curbs bordering grass; soft sun-faded clay brick tones with calm mortar lines"
+    },
+    {
+      "pillar": "S2-roads",
+      "world": "beodeul-city",
+      "category": "road",
+      "slug": "road-mountain-slate",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/roads/road-mountain-slate",
+      "name": "산악 협곡 점판암 돌길",
+      "en": "Highland Mountain Slate Stone Path",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "산악길",
+        "점판암길",
+        "협곡도로",
+        "바위길"
+      ],
+      "prompt": "Cool blue-grey mountain slate stone-paved pass road (47-blob) with rough dry-stone curb edge bordering highland turf; flat layered slate flagstones kept calm for sprites"
+    },
+    {
+      "pillar": "S2-roads",
+      "world": "atlas-biome-interior",
+      "category": "road",
+      "slug": "road-royal-red-walk",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/roads/road-royal-red-walk",
+      "name": "왕궁·성당 레드카펫 보행로",
+      "en": "Royal Throne-Room Red Carpet Runner",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": true,
+      "tags": [
+        "레드카펫",
+        "왕궁카펫길",
+        "성당카펫",
+        "양탄자길"
+      ],
+      "prompt": "Ornate crimson-red velvet carpet runner road (47-blob) with woven gold-brocade border trim lying over pale ivory marble floor outer border; regal calm woven interior"
+    },
+    {
+      "pillar": "V1-pillars",
+      "world": "atlas-biome-interior",
+      "category": "pillar",
+      "width": 1,
+      "slug": "pillar-palace-marble",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-palace-marble",
+      "name": "왕궁 백대리석·금장 원주 기둥",
+      "en": "Royal Palace Fluted Marble Pillar",
+      "palette": "harness/object-gen-v2/palettes/sky-island.json",
+      "passable": false,
+      "tags": [
+        "대리석기둥",
+        "왕궁기둥",
+        "신전기둥",
+        "원주",
+        "기둥"
+      ],
+      "prompt": "1xN variable-height royal fluted ivory marble column with gold-leaf capital, seamless fluted shaft, stepped marble plinth base, and weathered broken top variant"
+    },
+    {
+      "pillar": "V1-pillars",
+      "world": "atlas-biome-interior",
+      "category": "pillar",
+      "width": 1,
+      "slug": "pillar-cathedral-stone",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-cathedral-stone",
+      "name": "성당 고딕 석조 다발 기둥",
+      "en": "Cathedral Gothic Clustered Stone Pillar",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "성당기둥",
+        "석조기둥",
+        "고딕석주",
+        "기둥"
+      ],
+      "prompt": "1xN variable-height medieval cathedral dressed-limestone clustered stone column with carved capital, ribbed vertical stone shaft, beveled plinth base, and broken ruin top"
+    },
+    {
+      "pillar": "V1-pillars",
+      "world": "atlas-biome-interior",
+      "category": "pillar",
+      "width": 1,
+      "slug": "pillar-dungeon-ashlar",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-dungeon-ashlar",
+      "name": "던전 이끼 석조 사각 기둥",
+      "en": "Mossy Dungeon Ashlar Square Pillar",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "던전기둥",
+        "석주",
+        "이끼기둥",
+        "지하기둥"
+      ],
+      "prompt": "1xN variable-height weathered dungeon ashlar square stone pillar with iron ring bracket, mossy mortar joints, heavy square stone base, and crumbled broken top"
+    },
+    {
+      "pillar": "V1-pillars",
+      "world": "atlas-biome-interior",
+      "category": "pillar",
+      "width": 1,
+      "slug": "pillar-inn-oak-beam",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-inn-oak-beam",
+      "name": "여관·길드 원목 대들보 기둥",
+      "en": "Inn & Guild Hewn Oak Support Pillar",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "목조기둥",
+        "나무기둥",
+        "여관기둥",
+        "대들보"
+      ],
+      "prompt": "1xN variable-height sturdy medieval tavern & guild hewn oak timber column with iron banding & bracketed top capital, wood grain shaft, stone-footed base, and snapped timber top"
+    },
+    {
+      "pillar": "V1-pillars",
+      "world": "atlas-biome-interior",
+      "category": "pillar",
+      "width": 1,
+      "slug": "pillar-eastern-vermilion",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-eastern-vermilion",
+      "name": "동양 주칠·금장 사원 기둥",
+      "en": "Eastern Vermilion Lacquer Temple Pillar",
+      "palette": "harness/object-gen-v2/palettes/sengoku-edo.json",
+      "passable": false,
+      "tags": [
+        "동양기둥",
+        "주칠기둥",
+        "사원기둥",
+        "궁궐기둥"
+      ],
+      "prompt": "1xN variable-height traditional Eastern vermilion-lacquered cylindrical temple pillar with carved dark-wood bracket capital, glossy red lacquer shaft, carved granite base, and broken top"
+    },
+    {
+      "pillar": "V1-pillars",
+      "world": "atlas-biome-interior",
+      "category": "pillar",
+      "width": 1,
+      "slug": "pillar-desert-sandstone",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-desert-sandstone",
+      "name": "사막 사암 연꽃 주두 기둥",
+      "en": "Desert Sandstone Lotus-Capital Pillar",
+      "palette": "harness/object-gen-v2/chipsets/desert_east/palette.json",
+      "passable": false,
+      "tags": [
+        "사막기둥",
+        "사암기둥",
+        "피라미드기둥",
+        "오아시스기둥"
+      ],
+      "prompt": "1xN variable-height ancient desert palace sandstone column with turquoise-inlaid lotus capital, hieroglyph-etched golden shaft, battered stone base, and weathered broken ruin top"
+    },
+    {
+      "pillar": "V1-pillars",
+      "world": "atlas-biome-interior",
+      "category": "pillar",
+      "width": 1,
+      "slug": "pillar-gothic-obsidian",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-gothic-obsidian",
+      "name": "고딕 다크스톤 첨탑 기둥",
+      "en": "Gothic Dark-Slate Carved Spire Pillar",
+      "palette": "harness/object-gen-v2/palettes/gothic-manor.json",
+      "passable": false,
+      "tags": [
+        "고딕기둥",
+        "암흑기둥",
+        "저택기둥",
+        "마왕성기둥"
+      ],
+      "prompt": "1xN variable-height atmospheric gothic manor dark-slate stone pillar with pointed arch molding capital, plum-accented ribbed shaft, heavy gothic plinth base, and fractured top"
+    },
+    {
+      "pillar": "V1-pillars",
+      "world": "atlas-biome-interior",
+      "category": "pillar",
+      "width": 1,
+      "slug": "pillar-sf-alloy",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-sf-alloy",
+      "name": "SF 함선 티타늄·시안 LED 지주",
+      "en": "Sci-Fi Titanium Conduit Support Pillar",
+      "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+      "passable": false,
+      "tags": [
+        "SF기둥",
+        "함선기둥",
+        "티타늄지주",
+        "에너지기둥"
+      ],
+      "prompt": "1xN variable-height sleek sci-fi starship titanium structural column with ceiling flange capital, vertical cyan LED energy conduit shaft, bolted steel deck base, and sheared-off damaged top"
+    },
+    {
+      "pillar": "V1-pillars",
+      "world": "atlas-biome-interior",
+      "category": "pillar",
+      "width": 2,
+      "slug": "pillar-grand-temple-2w",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-temple-2w",
+      "name": "대신전 2칸 백대리석 거대 원주",
+      "en": "Grand Temple 2-Wide Monumental Marble Column",
+      "palette": "harness/object-gen-v2/palettes/sky-island.json",
+      "passable": false,
+      "tags": [
+        "거대기둥",
+        "대신전기둥",
+        "2칸기둥",
+        "대리석거대원주"
+      ],
+      "prompt": "2-tile-wide (32px) variable-height monumental ivory marble temple column with ornate gilded Corinthian capital, deeply fluted cylindrical shaft, stepped marble plinth, and ruined broken top"
+    },
+    {
+      "pillar": "V1-pillars",
+      "world": "atlas-biome-interior",
+      "category": "pillar",
+      "width": 2,
+      "slug": "pillar-grand-dungeon-2w",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-dungeon-2w",
+      "name": "지하 대궁전 2칸 흑석 거대 기둥",
+      "en": "Grand Cavern 2-Wide Ancient Stone Colossal Pillar",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "던전거대기둥",
+        "흑석기둥",
+        "2칸기둥",
+        "보스방기둥"
+      ],
+      "prompt": "2-tile-wide (32px) variable-height colossal ancient subterranean palace stone pillar with carved relief bands, iron chain ring, mossy ashlar blocks, massive base, and crumbled broken top"
+    },
+    {
+      "pillar": "V1-pillars",
+      "world": "atlas-biome-interior",
+      "category": "pillar",
+      "width": 2,
+      "slug": "pillar-grand-crystal-2w",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-crystal-2w",
+      "name": "수정 궁전 2칸 에테르 크리스탈 기둥",
+      "en": "Crystal Palace 2-Wide Aether Crystal Column",
+      "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+      "passable": false,
+      "tags": [
+        "수정기둥",
+        "크리스탈기둥",
+        "에테르기둥",
+        "2칸기둥"
+      ],
+      "prompt": "2-tile-wide (32px) variable-height luminous faceted cyan-sapphire aether crystal column set in ornate silver-slate rings, glowing faceted shaft, carved pedestal base, and jagged crystal broken top"
+    },
+    {
+      "pillar": "V1-pillars",
+      "world": "atlas-biome-interior",
+      "category": "pillar",
+      "width": 2,
+      "slug": "pillar-grand-cyber-2w",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/pillars/pillar-grand-cyber-2w",
+      "name": "사이버 메가홀 2칸 네온 강철 기둥",
+      "en": "Cyberpunk Megahall 2-Wide Neon Steel Column",
+      "palette": "harness/object-gen-v2/chipsets/cyberpunk_city/palette.json",
+      "passable": false,
+      "tags": [
+        "사이버기둥",
+        "네온기둥",
+        "강철거대기둥",
+        "2칸기둥"
+      ],
+      "prompt": "2-tile-wide (32px) variable-height cyberpunk megahall heavy steel structural column with vertical cyan & magenta neon light ribs, riveted armor plates, industrial bolted base, and torn cable broken top"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "int-inn-timber-wall",
+      "bayKind": "plain",
+      "slug": "bay-inn-plain",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-plain",
+      "name": "여관 회반죽 평벽",
+      "en": "Inn Calm Plaster Plain Wall",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "여관평벽",
+        "선술집평벽",
+        "회반죽벽",
+        "inn-plain"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (plain) seamlessly matching int-inn-timber-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-inn-timber-wall",
+      "bayKind": "window",
+      "slug": "bay-inn-window",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-window",
+      "name": "여관 목재 격자창",
+      "en": "Inn Timber Mullioned Window",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "여관창문",
+        "선술집창",
+        "격자창",
+        "inn-window"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (window) seamlessly matching int-inn-timber-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-inn-timber-wall",
+      "bayKind": "feature",
+      "slug": "bay-inn-fireplace",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-fireplace",
+      "name": "여관 돌벽난로",
+      "en": "Inn Stone Hearth Fireplace",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "벽난로",
+        "여관벽난로",
+        "선술집난로",
+        "fireplace"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching int-inn-timber-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-inn-timber-wall",
+      "bayKind": "feature",
+      "slug": "bay-inn-bookshelf",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-bookshelf",
+      "name": "여관 붙박이 책장·술선반",
+      "en": "Inn Built-in Bookshelf & Bottle Shelf",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "여관책장",
+        "술선반",
+        "붙박이선반",
+        "inn-bookshelf"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching int-inn-timber-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-inn-timber-wall",
+      "bayKind": "door",
+      "slug": "bay-inn-door",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-door",
+      "name": "여관 아치 목재 넓은 문",
+      "en": "Inn Wide Arched Oak Door",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "여관문",
+        "선술집문",
+        "목재문",
+        "넓은문",
+        "inn-door"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (door) seamlessly matching int-inn-timber-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "int-inn-timber-wall",
+      "bayKind": "feature",
+      "slug": "bay-inn-shield-sconce",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-shield-sconce",
+      "name": "여관 방패 문장·벽촛대",
+      "en": "Inn Heraldic Shield & Wall Sconce",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "방패장식",
+        "벽촛대",
+        "여관문장",
+        "inn-sconce"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (feature) seamlessly matching int-inn-timber-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "int-palace-marble-wall",
+      "bayKind": "plain",
+      "slug": "bay-palace-plain",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-palace-plain",
+      "name": "왕궁 백대리석 평벽",
+      "en": "Royal Palace Marble Plain Wall",
+      "palette": "harness/object-gen-v2/palettes/sky-island.json",
+      "passable": false,
+      "tags": [
+        "왕궁평벽",
+        "대리석평벽",
+        "신전평벽",
+        "palace-plain"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (plain) seamlessly matching int-palace-marble-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "int-palace-marble-wall",
+      "bayKind": "feature",
+      "slug": "bay-palace-banner",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-palace-banner",
+      "name": "왕궁 왕실 휘장 태피스트리",
+      "en": "Royal Palace Heraldic Banner",
+      "palette": "harness/object-gen-v2/palettes/sky-island.json",
+      "passable": false,
+      "tags": [
+        "왕실휘장",
+        "왕궁깃발",
+        "태피스트리",
+        "palace-banner"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (feature) seamlessly matching int-palace-marble-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-palace-marble-wall",
+      "bayKind": "window",
+      "slug": "bay-palace-arch-win",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-palace-arch-win",
+      "name": "왕궁 아치 전망창",
+      "en": "Royal Palace Tall Arched Window",
+      "palette": "harness/object-gen-v2/palettes/sky-island.json",
+      "passable": false,
+      "tags": [
+        "왕궁창문",
+        "궁전아치창",
+        "palace-window"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (window) seamlessly matching int-palace-marble-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 3,
+      "height": 3,
+      "parentWall": "int-palace-marble-wall",
+      "bayKind": "door",
+      "slug": "bay-palace-grand-door",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-palace-grand-door",
+      "name": "왕궁 3×3 대양개문",
+      "en": "Royal Palace Grand Double Door",
+      "palette": "harness/object-gen-v2/palettes/sky-island.json",
+      "passable": false,
+      "tags": [
+        "왕궁대문",
+        "궁전양개문",
+        "알현실문",
+        "grand-door",
+        "palace-door"
+      ],
+      "prompt": "3x3 modular H=3 wall bay (door) seamlessly matching int-palace-marble-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "int-cathedral-stone-wall",
+      "bayKind": "plain",
+      "slug": "bay-cathedral-plain",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cathedral-plain",
+      "name": "성당 고딕 석조 평벽",
+      "en": "Cathedral Gothic Ashlar Plain Wall",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "성당평벽",
+        "교회평벽",
+        "고딕석벽",
+        "cathedral-plain"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (plain) seamlessly matching int-cathedral-stone-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-cathedral-stone-wall",
+      "bayKind": "window",
+      "slug": "bay-cathedral-stained",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cathedral-stained",
+      "name": "성당 장미 스테인드글라스",
+      "en": "Cathedral Rose Stained-Glass Window",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "스테인드글라스",
+        "성당창문",
+        "장미창",
+        "stained-glass"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (window) seamlessly matching int-cathedral-stone-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "int-cathedral-stone-wall",
+      "bayKind": "feature",
+      "slug": "bay-cathedral-alcove",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cathedral-alcove",
+      "name": "성당 기사 석상 벽감",
+      "en": "Cathedral Knight Statue Alcove",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "석상벽감",
+        "성당조각",
+        "성상감실",
+        "cathedral-alcove"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (feature) seamlessly matching int-cathedral-stone-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-cathedral-stone-wall",
+      "bayKind": "door",
+      "slug": "bay-cathedral-door",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cathedral-door",
+      "name": "성당 고딕 양개문",
+      "en": "Cathedral Gothic Pointed Double Door",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "성당문",
+        "교회문",
+        "고딕양개문",
+        "cathedral-door"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (door) seamlessly matching int-cathedral-stone-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "dungeon-stone-wall",
+      "bayKind": "window",
+      "slug": "bay-dungeon-grate",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-grate",
+      "name": "던전 쇠창살 환기구",
+      "en": "Dungeon Iron Barred Grate",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "던전창살",
+        "감옥환기구",
+        "쇠창살",
+        "dungeon-grate"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (window) seamlessly matching dungeon-stone-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "dungeon-stone-wall",
+      "bayKind": "feature",
+      "slug": "bay-dungeon-crack-vine",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-crack-vine",
+      "name": "던전 이끼 균열·덩굴 석벽",
+      "en": "Dungeon Cracked Stone & Hanging Vines",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "균열벽",
+        "이끼덩굴벽",
+        "폐허석벽",
+        "dungeon-vine"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching dungeon-stone-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "dungeon-stone-wall",
+      "bayKind": "feature",
+      "slug": "bay-dungeon-torch-niche",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-torch-niche",
+      "name": "던전 벽감 횃불 화로",
+      "en": "Dungeon Recessed Torch Niche",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "던전횃불",
+        "벽감화로",
+        "토치",
+        "dungeon-torch"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (feature) seamlessly matching dungeon-stone-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "dungeon-stone-wall",
+      "bayKind": "door",
+      "slug": "bay-dungeon-iron-door",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-iron-door",
+      "name": "던전 양개 철창문",
+      "en": "Dungeon Wide Double Iron Gate",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "던전철문",
+        "감옥문",
+        "철창양개문",
+        "dungeon-door"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (door) seamlessly matching dungeon-stone-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "dungeon-stone-wall",
+      "bayKind": "feature",
+      "slug": "bay-dungeon-rune-tablet",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-rune-tablet",
+      "name": "던전 발광 고대 룬 석판",
+      "en": "Dungeon Glowing Ancient Rune Tablet",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "룬석판",
+        "마법비석",
+        "퍼즐석판",
+        "rune-tablet"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching dungeon-stone-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "dungeon-stone-wall",
+      "bayKind": "feature",
+      "slug": "bay-dungeon-chains",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-chains",
+      "name": "던전 벽걸이 족쇄·쇠사슬",
+      "en": "Dungeon Wall Chains & Shackles",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "던전쇠사슬",
+        "족쇄",
+        "감옥벽",
+        "dungeon-chains"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (feature) seamlessly matching dungeon-stone-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "cave-limestone-wall",
+      "bayKind": "feature",
+      "slug": "bay-cave-waterfall-seep",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-waterfall-seep",
+      "name": "동굴 절벽 폭포수 낙하",
+      "en": "Cave Limestone Waterfall Seep",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "동굴폭포",
+        "절벽샘물",
+        "암벽낙수",
+        "cave-waterfall"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching cave-limestone-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "cave-limestone-wall",
+      "bayKind": "feature",
+      "slug": "bay-cave-crystal-vein",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-crystal-vein",
+      "name": "동굴 발광 수정 광맥",
+      "en": "Cave Glowing Crystal Vein",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "수정광맥",
+        "크리스탈벽",
+        "동굴보석",
+        "cave-crystal"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching cave-limestone-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "cave-limestone-wall",
+      "bayKind": "feature",
+      "slug": "bay-cave-ivy-overhang",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-ivy-overhang",
+      "name": "동굴 덩굴·이끼 암벽",
+      "en": "Cave Moss & Ivy Overhang",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "동굴덩굴",
+        "절벽이끼",
+        "암벽수풀",
+        "cave-ivy"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching cave-limestone-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "cave-limestone-wall",
+      "bayKind": "door",
+      "slug": "bay-cave-fissure-passage",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-fissure-passage",
+      "name": "동굴 암반 넓은 입구 통로",
+      "en": "Cave Wide Natural Fissure Passage",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "동굴입구",
+        "암반통로",
+        "비밀동굴",
+        "cave-passage"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (door) seamlessly matching cave-limestone-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "cave-limestone-wall",
+      "bayKind": "feature",
+      "slug": "bay-cave-timber-brace",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-timber-brace",
+      "name": "동굴 광산 목재 지주·등불",
+      "en": "Cave Mine Timber Brace & Lantern",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "광산지주",
+        "갱도등불",
+        "동굴기둥",
+        "mine-brace"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching cave-limestone-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "cave-limestone-wall",
+      "bayKind": "feature",
+      "slug": "bay-cave-fossil-strata",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-fossil-strata",
+      "name": "동굴 고대 암모나이트 화석 벽",
+      "en": "Cave Ancient Fossil & Rock Strata",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "동굴화석",
+        "암모나이트",
+        "지층암벽",
+        "cave-fossil"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (feature) seamlessly matching cave-limestone-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "int-eastern-plaster-wall",
+      "bayKind": "plain",
+      "slug": "bay-eastern-plain",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-eastern-plain",
+      "name": "동양 회반죽 평벽",
+      "en": "Eastern Shikkui Plaster Plain Wall",
+      "palette": "harness/object-gen-v2/palettes/sengoku-edo.json",
+      "passable": false,
+      "tags": [
+        "동양평벽",
+        "한옥평벽",
+        "에도평벽",
+        "eastern-plain"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (plain) seamlessly matching int-eastern-plaster-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-eastern-plaster-wall",
+      "bayKind": "door",
+      "slug": "bay-eastern-shoji-door",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-eastern-shoji-door",
+      "name": "동양 넓은 미닫이 장지문",
+      "en": "Eastern Wide Sliding Shoji Double Door",
+      "palette": "harness/object-gen-v2/palettes/sengoku-edo.json",
+      "passable": false,
+      "tags": [
+        "장지문",
+        "미닫이문",
+        "동양문",
+        "shoji-door"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (door) seamlessly matching int-eastern-plaster-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-eastern-plaster-wall",
+      "bayKind": "feature",
+      "slug": "bay-eastern-tokonoma",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-eastern-tokonoma",
+      "name": "동양 도코노마 족자·분재 벽감",
+      "en": "Eastern Tokonoma Scroll & Bonsai Alcove",
+      "palette": "harness/object-gen-v2/palettes/sengoku-edo.json",
+      "passable": false,
+      "tags": [
+        "도코노마",
+        "족자벽감",
+        "동양족자",
+        "tokonoma"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching int-eastern-plaster-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "int-desert-adobe-wall",
+      "bayKind": "plain",
+      "slug": "bay-desert-plain",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-desert-plain",
+      "name": "사막 사암 회벽 평벽",
+      "en": "Desert Sandstone Adobe Plain Wall",
+      "palette": "harness/object-gen-v2/chipsets/desert_east/palette.json",
+      "passable": false,
+      "tags": [
+        "사막평벽",
+        "오아시스평벽",
+        "사암벽",
+        "desert-plain"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (plain) seamlessly matching int-desert-adobe-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 3,
+      "height": 3,
+      "parentWall": "int-desert-adobe-wall",
+      "bayKind": "door",
+      "slug": "bay-desert-horseshoe-door",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-desert-horseshoe-door",
+      "name": "사막 궁전 3×3 말굽아치 대문",
+      "en": "Desert Palace Grand Horseshoe Double Door",
+      "palette": "harness/object-gen-v2/chipsets/desert_east/palette.json",
+      "passable": false,
+      "tags": [
+        "사막대문",
+        "말굽아치문",
+        "아라비아대문",
+        "desert-door"
+      ],
+      "prompt": "3x3 modular H=3 wall bay (door) seamlessly matching int-desert-adobe-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-desert-adobe-wall",
+      "bayKind": "window",
+      "slug": "bay-desert-lattice-win",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-desert-lattice-win",
+      "name": "사막 마슈라비야 격자창·등불",
+      "en": "Desert Mashrabiya Lattice Window & Lantern",
+      "palette": "harness/object-gen-v2/chipsets/desert_east/palette.json",
+      "passable": false,
+      "tags": [
+        "사막창문",
+        "격자아치창",
+        "마슈라비야",
+        "desert-window"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (window) seamlessly matching int-desert-adobe-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "int-modern-shop-wall",
+      "bayKind": "plain",
+      "slug": "bay-modern-plain",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-modern-plain",
+      "name": "현대 실내 민무늬 평벽",
+      "en": "Modern Interior Clean Plain Wall",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "현대평벽",
+        "매장평벽",
+        "학교평벽",
+        "modern-plain"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (plain) seamlessly matching int-modern-shop-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-modern-shop-wall",
+      "bayKind": "door",
+      "slug": "bay-modern-glass-door",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-modern-glass-door",
+      "name": "현대 넓은 유리 양개문",
+      "en": "Modern Wide Glass Double Entrance",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "유리문",
+        "현대자동문",
+        "매장입구",
+        "modern-door"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (door) seamlessly matching int-modern-shop-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "int-cyber-neon-wall",
+      "bayKind": "plain",
+      "slug": "bay-cyber-plain",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cyber-plain",
+      "name": "사이버 메탈 패널 평벽",
+      "en": "Cyberpunk Brushed-Alloy Plain Wall",
+      "palette": "harness/object-gen-v2/chipsets/cyberpunk_city/palette.json",
+      "passable": false,
+      "tags": [
+        "사이버평벽",
+        "네온평벽",
+        "철판벽",
+        "cyber-plain"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (plain) seamlessly matching int-cyber-neon-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-cyber-neon-wall",
+      "bayKind": "feature",
+      "slug": "bay-cyber-holo-display",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cyber-holo-display",
+      "name": "사이버 홀로그램 대형 모니터",
+      "en": "Cyberpunk Neon Holo-Screen Wall Bay",
+      "palette": "harness/object-gen-v2/chipsets/cyberpunk_city/palette.json",
+      "passable": false,
+      "tags": [
+        "홀로그램모니터",
+        "사이버전광판",
+        "네온화면",
+        "cyber-holo"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching int-cyber-neon-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 3,
+      "height": 3,
+      "parentWall": "int-sf-corridor-wall",
+      "bayKind": "door",
+      "slug": "bay-sf-blast-door",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-sf-blast-door",
+      "name": "SF 3×3 기밀 슬라이딩 방폭문",
+      "en": "Sci-Fi Grand Bulkhead Blast Door",
+      "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+      "passable": false,
+      "tags": [
+        "방폭문",
+        "우주선문",
+        "SF대문",
+        "sf-blast-door"
+      ],
+      "prompt": "3x3 modular H=3 wall bay (door) seamlessly matching int-sf-corridor-wall"
+    },
+    {
+      "pillar": "W1-wall-bays",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-sf-corridor-wall",
+      "bayKind": "window",
+      "slug": "bay-sf-viewport",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-sf-viewport",
+      "name": "SF 우주선 행성 전망창",
+      "en": "Sci-Fi Starship Observation Viewport",
+      "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+      "passable": false,
+      "tags": [
+        "우주전망창",
+        "함교창",
+        "SF창문",
+        "sf-viewport"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (window) seamlessly matching int-sf-corridor-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "int-manor-wallpaper-wall",
+      "bayKind": "plain",
+      "slug": "bay-manor-plain",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-manor-plain",
+      "name": "저택 다마스크 벽지 평벽",
+      "en": "Noble Manor Damask Plain Wall",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "저택평벽",
+        "벽지평벽",
+        "manor-plain"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (plain) seamlessly matching int-manor-wallpaper-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-manor-wallpaper-wall",
+      "bayKind": "window",
+      "slug": "bay-manor-curtain-win",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-manor-curtain-win",
+      "name": "저택 붉은 커튼 정원창",
+      "en": "Noble Manor Curtained Garden Window",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "저택창문",
+        "커튼창",
+        "manor-window"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (window) seamlessly matching int-manor-wallpaper-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-manor-wallpaper-wall",
+      "bayKind": "feature",
+      "slug": "bay-manor-fireplace",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-manor-fireplace",
+      "name": "저택 대리석 벽난로·거울",
+      "en": "Noble Manor Marble Fireplace & Mirror",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "저택벽난로",
+        "거울난로",
+        "manor-fireplace"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching int-manor-wallpaper-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-manor-wallpaper-wall",
+      "bayKind": "feature",
+      "slug": "bay-manor-portrait",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-manor-portrait",
+      "name": "저택 금테 가문 초상화",
+      "en": "Noble Manor Gilded Ancestral Portrait",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "가문초상화",
+        "저택그림",
+        "manor-portrait"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching int-manor-wallpaper-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "int-manor-wallpaper-wall",
+      "bayKind": "feature",
+      "slug": "bay-manor-clock",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-manor-clock",
+      "name": "저택 대형 괘종시계",
+      "en": "Noble Manor Mahogany Grandfather Clock",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "괘종시계",
+        "저택시계",
+        "manor-clock"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (feature) seamlessly matching int-manor-wallpaper-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 3,
+      "height": 3,
+      "parentWall": "int-manor-wallpaper-wall",
+      "bayKind": "door",
+      "slug": "bay-manor-double-door",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-manor-double-door",
+      "name": "저택 3×3 마호가니 양개문",
+      "en": "Noble Manor Grand Parlor Double Door",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "저택대문",
+        "응접실문",
+        "manor-door"
+      ],
+      "prompt": "3x3 modular H=3 wall bay (door) seamlessly matching int-manor-wallpaper-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "int-gothic-wainscot-wall",
+      "bayKind": "plain",
+      "slug": "bay-gothic-plain",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-gothic-plain",
+      "name": "고딕 성 어두운 평벽",
+      "en": "Gothic Castle Dark Wainscot Plain Wall",
+      "palette": "harness/object-gen-v2/palettes/gothic-manor.json",
+      "passable": false,
+      "tags": [
+        "고딕평벽",
+        "흡혈귀성벽",
+        "gothic-plain"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (plain) seamlessly matching int-gothic-wainscot-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-gothic-wainscot-wall",
+      "bayKind": "window",
+      "slug": "bay-gothic-moon-win",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-gothic-moon-win",
+      "name": "고딕 보름달 첨두창",
+      "en": "Gothic Full-Moon Lancet Window",
+      "palette": "harness/object-gen-v2/palettes/gothic-manor.json",
+      "passable": false,
+      "tags": [
+        "보름달창",
+        "고딕창문",
+        "gothic-window"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (window) seamlessly matching int-gothic-wainscot-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-gothic-wainscot-wall",
+      "bayKind": "feature",
+      "slug": "bay-gothic-drape",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-gothic-drape",
+      "name": "고딕 진홍 벨벳 휘장",
+      "en": "Gothic Crimson Velvet Drapery",
+      "palette": "harness/object-gen-v2/palettes/gothic-manor.json",
+      "passable": false,
+      "tags": [
+        "진홍커튼",
+        "고딕휘장",
+        "gothic-drape"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching int-gothic-wainscot-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-gothic-wainscot-wall",
+      "bayKind": "feature",
+      "slug": "bay-gothic-portrait",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-gothic-portrait",
+      "name": "고딕 흡혈귀 영주 초상화",
+      "en": "Gothic Dark-Lord Oil Portrait",
+      "palette": "harness/object-gen-v2/palettes/gothic-manor.json",
+      "passable": false,
+      "tags": [
+        "영주초상화",
+        "흡혈귀초상화",
+        "gothic-portrait"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching int-gothic-wainscot-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "int-gothic-wainscot-wall",
+      "bayKind": "feature",
+      "slug": "bay-gothic-candelabra",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-gothic-candelabra",
+      "name": "고딕 3구 연철 촛대",
+      "en": "Gothic Wrought-Iron Candelabra",
+      "palette": "harness/object-gen-v2/palettes/gothic-manor.json",
+      "passable": false,
+      "tags": [
+        "고딕촛대",
+        "벽걸이촛대",
+        "gothic-candelabra"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (feature) seamlessly matching int-gothic-wainscot-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 3,
+      "height": 3,
+      "parentWall": "int-gothic-wainscot-wall",
+      "bayKind": "door",
+      "slug": "bay-gothic-double-door",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-gothic-double-door",
+      "name": "고딕 3×3 철장식 대양개문",
+      "en": "Gothic Iron-Bound Grand Double Door",
+      "palette": "harness/object-gen-v2/palettes/gothic-manor.json",
+      "passable": false,
+      "tags": [
+        "고딕대문",
+        "마성문",
+        "gothic-door"
+      ],
+      "prompt": "3x3 modular H=3 wall bay (door) seamlessly matching int-gothic-wainscot-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "int-library-wood-wall",
+      "bayKind": "plain",
+      "slug": "bay-library-plain",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-library-plain",
+      "name": "도서관 원목 패널 평벽",
+      "en": "Library Wood-Paneled Plain Wall",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "도서관평벽",
+        "길드평벽",
+        "library-plain"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (plain) seamlessly matching int-library-wood-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 3,
+      "height": 3,
+      "parentWall": "int-library-wood-wall",
+      "bayKind": "feature",
+      "slug": "bay-library-mega-bookcase",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-library-mega-bookcase",
+      "name": "도서관 3×3 이동사다리 대형 책장",
+      "en": "Library 3x3 Mega Bookcase & Rolling Ladder",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "대형책장",
+        "도서관사다리",
+        "마도서책장",
+        "library-bookcase"
+      ],
+      "prompt": "3x3 modular H=3 wall bay (feature) seamlessly matching int-library-wood-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-library-wood-wall",
+      "bayKind": "feature",
+      "slug": "bay-library-potion-cabinet",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-library-potion-cabinet",
+      "name": "도서관 포션·두루마리 진열장",
+      "en": "Library Arcane Potion & Scroll Cabinet",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "포션장",
+        "마법진열장",
+        "library-cabinet"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching int-library-wood-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-library-wood-wall",
+      "bayKind": "feature",
+      "slug": "bay-library-quest-board",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-library-quest-board",
+      "name": "길드 모험가 의뢰 게시판",
+      "en": "Adventurer Guild Quest Notice Board",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "의뢰게시판",
+        "길드게시판",
+        "quest-board"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching int-library-wood-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-library-wood-wall",
+      "bayKind": "window",
+      "slug": "bay-library-arch-win",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-library-arch-win",
+      "name": "도서관 아치 서재창",
+      "en": "Library Arched Study Window",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "도서관창문",
+        "서재창",
+        "library-window"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (window) seamlessly matching int-library-wood-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-library-wood-wall",
+      "bayKind": "door",
+      "slug": "bay-library-double-door",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-library-double-door",
+      "name": "도서관 아치 원목 양개문",
+      "en": "Library Wide Oak Double Door",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "도서관문",
+        "서재문",
+        "library-door"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (door) seamlessly matching int-library-wood-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "int-modern-clinic-wall",
+      "bayKind": "plain",
+      "slug": "bay-clinic-plain",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-clinic-plain",
+      "name": "학교·병원 깔끔한 평벽",
+      "en": "School & Clinic Clean Plain Wall",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "학교평벽",
+        "병원평벽",
+        "clinic-plain"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (plain) seamlessly matching int-modern-clinic-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 3,
+      "height": 3,
+      "parentWall": "int-modern-clinic-wall",
+      "bayKind": "feature",
+      "slug": "bay-clinic-chalkboard",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-clinic-chalkboard",
+      "name": "교실 3×3 칠판·벽시계",
+      "en": "Classroom 3x3 Chalkboard & Wall Clock",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "교실칠판",
+        "학교칠판",
+        "chalkboard"
+      ],
+      "prompt": "3x3 modular H=3 wall bay (feature) seamlessly matching int-modern-clinic-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-modern-clinic-wall",
+      "bayKind": "feature",
+      "slug": "bay-clinic-lockers",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-clinic-lockers",
+      "name": "학교·병원 철제 사물함 3열",
+      "en": "School & Clinic Steel Locker Bank",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "사물함",
+        "학교라커",
+        "clinic-lockers"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching int-modern-clinic-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-modern-clinic-wall",
+      "bayKind": "window",
+      "slug": "bay-clinic-tall-win",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-clinic-tall-win",
+      "name": "학교·병원 대형 유리창",
+      "en": "School & Clinic Tall Sky Window",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "교실창문",
+        "병원창문",
+        "clinic-window"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (window) seamlessly matching int-modern-clinic-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-modern-clinic-wall",
+      "bayKind": "feature",
+      "slug": "bay-clinic-notice-board",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-clinic-notice-board",
+      "name": "학교·보건실 유리 게시판",
+      "en": "School & Clinic Glass Bulletin Board",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "학교게시판",
+        "보건실안내판",
+        "clinic-board"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching int-modern-clinic-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-modern-clinic-wall",
+      "bayKind": "door",
+      "slug": "bay-clinic-sliding-door",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-clinic-sliding-door",
+      "name": "학교·병원 미닫이 넓은 문",
+      "en": "School & Clinic Wide Sliding Door",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "교실문",
+        "병원문",
+        "미닫이문",
+        "clinic-door"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (door) seamlessly matching int-modern-clinic-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "cave-ice-wall",
+      "bayKind": "feature",
+      "slug": "bay-ice-frozen-falls",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-ice-frozen-falls",
+      "name": "빙하 동굴 얼어붙은 폭포",
+      "en": "Ice Cave Frozen Glacier Waterfall",
+      "palette": "harness/object-gen-v2/palettes/snow-north.json",
+      "passable": false,
+      "tags": [
+        "빙폭",
+        "얼음폭포",
+        "ice-waterfall"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching cave-ice-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "cave-ice-wall",
+      "bayKind": "door",
+      "slug": "bay-ice-cavern-passage",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-ice-cavern-passage",
+      "name": "빙하 동굴 2×3 빙벽 통로",
+      "en": "Ice Cave Wide Arch Cavern Passage",
+      "palette": "harness/object-gen-v2/palettes/snow-north.json",
+      "passable": false,
+      "tags": [
+        "얼음동굴입구",
+        "빙벽통로",
+        "ice-passage"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (door) seamlessly matching cave-ice-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 3,
+      "height": 3,
+      "parentWall": "cave-ice-wall",
+      "bayKind": "feature",
+      "slug": "bay-ice-frozen-fossil",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-ice-frozen-fossil",
+      "name": "빙하 3×3 빙결 고대룡 화석",
+      "en": "Ice Cave 3x3 Frozen Ancient Dragon Skull",
+      "palette": "harness/object-gen-v2/palettes/snow-north.json",
+      "passable": false,
+      "tags": [
+        "빙결화석",
+        "얼음용뼈",
+        "ice-fossil"
+      ],
+      "prompt": "3x3 modular H=3 wall bay (feature) seamlessly matching cave-ice-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "cave-ice-wall",
+      "bayKind": "feature",
+      "slug": "bay-ice-icicle-veil",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-ice-icicle-veil",
+      "name": "빙하 고드름 커튼 암벽",
+      "en": "Ice Cave Hanging Icicle Veil",
+      "palette": "harness/object-gen-v2/palettes/snow-north.json",
+      "passable": false,
+      "tags": [
+        "고드름벽",
+        "빙하오버행",
+        "ice-icicles"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching cave-ice-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "cave-ice-wall",
+      "bayKind": "feature",
+      "slug": "bay-ice-crystal-cluster",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-ice-crystal-cluster",
+      "name": "빙하 마력 얼음 수정 군락",
+      "en": "Ice Cave Sapphire Frost Crystal Cluster",
+      "palette": "harness/object-gen-v2/palettes/snow-north.json",
+      "passable": false,
+      "tags": [
+        "얼음수정",
+        "빙하크리스탈",
+        "ice-crystal"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching cave-ice-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "cave-lava-wall",
+      "bayKind": "feature",
+      "slug": "bay-lava-magma-fall",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-lava-magma-fall",
+      "name": "화산 동굴 용암 폭포 낙하",
+      "en": "Volcanic Cave Molten Magma Fall",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "용암폭포",
+        "마그마낙하",
+        "lava-fall"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching cave-lava-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "cave-lava-wall",
+      "bayKind": "door",
+      "slug": "bay-lava-forge-passage",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-lava-forge-passage",
+      "name": "화산 동굴 2×3 흑요석 통로",
+      "en": "Volcanic Cave Wide Obsidian Passage",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "화산동굴입구",
+        "용암통로",
+        "lava-passage"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (door) seamlessly matching cave-lava-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "cave-lava-wall",
+      "bayKind": "feature",
+      "slug": "bay-lava-ember-fissure",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-lava-ember-fissure",
+      "name": "화산 암벽 분기 용암 균열",
+      "en": "Volcanic Branching Magma Fissure",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "용암균열",
+        "화산틈새",
+        "lava-fissure"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching cave-lava-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "cave-lava-wall",
+      "bayKind": "feature",
+      "slug": "bay-lava-chain-brazier",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-lava-chain-brazier",
+      "name": "화산 쇠사슬 대형 화로",
+      "en": "Volcanic Chained Iron Wall Brazier",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "화산화로",
+        "용암화덕",
+        "lava-brazier"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching cave-lava-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "cave-lava-wall",
+      "bayKind": "feature",
+      "slug": "bay-lava-steam-vent",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-lava-steam-vent",
+      "name": "화산 유황 증기 분출구",
+      "en": "Volcanic Sulfur Steam Vent",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "증기분출구",
+        "유황구멍",
+        "lava-vent"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (feature) seamlessly matching cave-lava-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "dungeon-pyramid-wall",
+      "bayKind": "plain",
+      "slug": "bay-pyramid-plain",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-pyramid-plain",
+      "name": "피라미드 사암 평벽",
+      "en": "Pyramid Weathered Sandstone Plain Wall",
+      "palette": "harness/object-gen-v2/chipsets/desert_east/palette.json",
+      "passable": false,
+      "tags": [
+        "피라미드평벽",
+        "사암신전벽",
+        "pyramid-plain"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (plain) seamlessly matching dungeon-pyramid-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 3,
+      "height": 3,
+      "parentWall": "dungeon-pyramid-wall",
+      "bayKind": "feature",
+      "slug": "bay-pyramid-mural",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-pyramid-mural",
+      "name": "피라미드 3×3 황금 파라오 벽화",
+      "en": "Pyramid 3x3 Golden Pharaoh & Winged Sun Mural",
+      "palette": "harness/object-gen-v2/chipsets/desert_east/palette.json",
+      "passable": false,
+      "tags": [
+        "파라오벽화",
+        "피라미드부조",
+        "pyramid-mural"
+      ],
+      "prompt": "3x3 modular H=3 wall bay (feature) seamlessly matching dungeon-pyramid-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 3,
+      "height": 3,
+      "parentWall": "dungeon-pyramid-wall",
+      "bayKind": "door",
+      "slug": "bay-pyramid-double-door",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-pyramid-double-door",
+      "name": "피라미드 3×3 스카라베 봉인 대문",
+      "en": "Pyramid 3x3 Scarab-Sealed Grand Double Door",
+      "palette": "harness/object-gen-v2/chipsets/desert_east/palette.json",
+      "passable": false,
+      "tags": [
+        "피라미드대문",
+        "스카라베문",
+        "pyramid-door"
+      ],
+      "prompt": "3x3 modular H=3 wall bay (door) seamlessly matching dungeon-pyramid-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "dungeon-pyramid-wall",
+      "bayKind": "feature",
+      "slug": "bay-pyramid-hieroglyph-torch",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-pyramid-hieroglyph-torch",
+      "name": "피라미드 상형문자 석판·횃불",
+      "en": "Pyramid Hieroglyph Tablet & Flame Torch",
+      "palette": "harness/object-gen-v2/chipsets/desert_east/palette.json",
+      "passable": false,
+      "tags": [
+        "상형문자석판",
+        "피라미드횃불",
+        "pyramid-tablet"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching dungeon-pyramid-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "dungeon-pyramid-wall",
+      "bayKind": "feature",
+      "slug": "bay-pyramid-sand-breach",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-pyramid-sand-breach",
+      "name": "피라미드 모래 유출 균열벽",
+      "en": "Pyramid Crumbling Sand-Pour Breach",
+      "palette": "harness/object-gen-v2/chipsets/desert_east/palette.json",
+      "passable": false,
+      "tags": [
+        "모래유출벽",
+        "붕괴사암벽",
+        "pyramid-sand"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching dungeon-pyramid-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "dungeon-pyramid-wall",
+      "bayKind": "feature",
+      "slug": "bay-pyramid-jackal-niche",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-pyramid-jackal-niche",
+      "name": "피라미드 아누비스 수호상 벽감",
+      "en": "Pyramid Jackal Guardian Statue Niche",
+      "palette": "harness/object-gen-v2/chipsets/desert_east/palette.json",
+      "passable": false,
+      "tags": [
+        "아누비스석상",
+        "피라미드벽감",
+        "pyramid-jackal"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (feature) seamlessly matching dungeon-pyramid-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "beodeul-city",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "meadow-limestone",
+      "bayKind": "feature",
+      "slug": "bay-meadow-waterfall",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/wall_bays/bay-meadow-waterfall",
+      "name": "초원 절벽 샘물 폭포",
+      "en": "Meadow Cliff Cascading Waterfall",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "절벽폭포",
+        "초원폭포",
+        "meadow-waterfall"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching meadow-limestone"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "beodeul-city",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "meadow-limestone",
+      "bayKind": "feature",
+      "slug": "bay-meadow-climb-vine",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/wall_bays/bay-meadow-climb-vine",
+      "name": "초원 절벽 수직 등반 덩굴",
+      "en": "Meadow Cliff Climbable Vine Ladder",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "등반덩굴",
+        "절벽덩굴",
+        "climb-vine"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (feature) seamlessly matching meadow-limestone"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "beodeul-city",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "meadow-limestone",
+      "bayKind": "door",
+      "slug": "bay-meadow-cave-entry",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/wall_bays/bay-meadow-cave-entry",
+      "name": "초원 절벽 2×3 이끼 동굴 입구",
+      "en": "Meadow Cliff Wide Mossy Cave Entrance",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "절벽동굴입구",
+        "초원동굴",
+        "meadow-cave"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (door) seamlessly matching meadow-limestone"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "beodeul-city",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "meadow-limestone",
+      "bayKind": "feature",
+      "slug": "bay-meadow-shrine-niche",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/wall_bays/bay-meadow-shrine-niche",
+      "name": "초원 절벽 석등 산신당 벽감",
+      "en": "Meadow Cliffside Stone Lantern Shrine",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "절벽신당",
+        "석등벽감",
+        "meadow-shrine"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching meadow-limestone"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "beodeul-city",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "meadow-limestone",
+      "bayKind": "feature",
+      "slug": "bay-meadow-root-ledge",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/wall_bays/bay-meadow-root-ledge",
+      "name": "초원 절벽 고목 뿌리·야생화",
+      "en": "Meadow Cliff Gnarled Roots & Wildflowers",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "절벽나무뿌리",
+        "야생화절벽",
+        "meadow-roots"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching meadow-limestone"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "beodeul-city",
+      "category": "wall_bay",
+      "width": 3,
+      "height": 3,
+      "parentWall": "castle-rampart",
+      "bayKind": "door",
+      "slug": "bay-castle-portcullis",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/wall_bays/bay-castle-portcullis",
+      "name": "성채 3×3 철격자 성문",
+      "en": "Castle Rampart 3x3 Iron Portcullis Gate",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "성문",
+        "철격자문",
+        "castle-portcullis"
+      ],
+      "prompt": "3x3 modular H=3 wall bay (door) seamlessly matching castle-rampart"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "beodeul-city",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "castle-rampart",
+      "bayKind": "feature",
+      "slug": "bay-castle-banner",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/wall_bays/bay-castle-banner",
+      "name": "성채 왕국 문장 대형 깃발",
+      "en": "Castle Rampart Royal Heraldic Banner",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "성벽깃발",
+        "왕국휘장",
+        "castle-banner"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (feature) seamlessly matching castle-rampart"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "beodeul-city",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "castle-rampart",
+      "bayKind": "feature",
+      "slug": "bay-castle-arrow-brazier",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/wall_bays/bay-castle-arrow-brazier",
+      "name": "성채 총안구·성벽 화로",
+      "en": "Castle Rampart Arrow-Slits & Brazier",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "성벽총안구",
+        "성벽화로",
+        "castle-brazier"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching castle-rampart"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "beodeul-city",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "castle-rampart",
+      "bayKind": "feature",
+      "slug": "bay-castle-ivy-breach",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/wall_bays/bay-castle-ivy-breach",
+      "name": "성채 덩굴·풍화 균열 성벽",
+      "en": "Castle Rampart Overgrown Ivy Breach",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "성벽덩굴",
+        "오래된성벽",
+        "castle-ivy"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching castle-rampart"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "beodeul-city",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "castle-rampart",
+      "bayKind": "door",
+      "slug": "bay-castle-sally-door",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/wall_bays/bay-castle-sally-door",
+      "name": "성채 2×3 아치 철징 쪽문",
+      "en": "Castle Rampart Wide Arched Sally-Port Door",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "성벽쪽문",
+        "성채문",
+        "castle-door"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (door) seamlessly matching castle-rampart"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "beodeul-city",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "alpine-frost-cliff",
+      "bayKind": "feature",
+      "slug": "bay-alpine-frozen-falls",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/wall_bays/bay-alpine-frozen-falls",
+      "name": "설산 절벽 빙결 폭포",
+      "en": "Alpine Cliff Frozen Glacier Stream",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "설산빙폭",
+        "설산폭포",
+        "alpine-falls"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching alpine-frost-cliff"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "beodeul-city",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "alpine-frost-cliff",
+      "bayKind": "door",
+      "slug": "bay-alpine-cave-entry",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/wall_bays/bay-alpine-cave-entry",
+      "name": "설산 절벽 2×3 눈동굴 입구",
+      "en": "Alpine Cliff Wide Snowy Cave Entrance",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "설산동굴입구",
+        "눈동굴",
+        "alpine-cave"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (door) seamlessly matching alpine-frost-cliff"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "beodeul-city",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "alpine-frost-cliff",
+      "bayKind": "feature",
+      "slug": "bay-alpine-crystal-ledge",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/wall_bays/bay-alpine-crystal-ledge",
+      "name": "설산 절벽 서리 수정 선반",
+      "en": "Alpine Cliff Frost Crystal Ledge",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "설산수정",
+        "서리결정",
+        "alpine-crystal"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching alpine-frost-cliff"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "beodeul-city",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "alpine-frost-cliff",
+      "bayKind": "feature",
+      "slug": "bay-alpine-trail-shrine",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/wall_bays/bay-alpine-trail-shrine",
+      "name": "설산 절벽 목조 등불 사당",
+      "en": "Alpine Cliff Snow-Capped Trail Shrine",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "설산사당",
+        "산길등불",
+        "alpine-shrine"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching alpine-frost-cliff"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "beodeul-city",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "alpine-frost-cliff",
+      "bayKind": "feature",
+      "slug": "bay-alpine-icicle-cornice",
+      "dir": "tiledata/beodeul-city/terrain_packs_v3/wall_bays/bay-alpine-icicle-cornice",
+      "name": "설산 절벽 눈처마·고드름",
+      "en": "Alpine Cliff Snow Cornice & Icicles",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "눈처마",
+        "설산고드름",
+        "alpine-icicle"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching alpine-frost-cliff"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 4,
+      "height": 3,
+      "parentWall": "int-palace-marble-wall",
+      "bayKind": "feature",
+      "slug": "bay-palace-throne-canopy",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-palace-throne-canopy",
+      "name": "왕궁 4×3 왕좌 캐노피·태양 휘장",
+      "en": "Royal Palace 4x3 Grand Throne Canopy",
+      "palette": "harness/object-gen-v2/palettes/sky-island.json",
+      "passable": false,
+      "tags": [
+        "왕좌캐노피",
+        "알현실배경",
+        "왕좌벽",
+        "throne-canopy"
+      ],
+      "prompt": "4x3 modular H=3 wall bay (feature) seamlessly matching int-palace-marble-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-palace-marble-wall",
+      "bayKind": "feature",
+      "slug": "bay-palace-portrait-gallery",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-palace-portrait-gallery",
+      "name": "왕궁 금장 국왕·여왕 초상화",
+      "en": "Royal Palace Gilded Sovereign Portrait",
+      "palette": "harness/object-gen-v2/palettes/sky-island.json",
+      "passable": false,
+      "tags": [
+        "국왕초상화",
+        "여왕초상화",
+        "palace-portrait"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching int-palace-marble-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-palace-marble-wall",
+      "bayKind": "window",
+      "slug": "bay-palace-balcony-arch",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-palace-balcony-arch",
+      "name": "왕궁 하늘 전망 아치 발코니",
+      "en": "Royal Palace Open Sky Loggia Balcony",
+      "palette": "harness/object-gen-v2/palettes/sky-island.json",
+      "passable": false,
+      "tags": [
+        "왕궁발코니",
+        "열린아치창",
+        "palace-balcony"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (window) seamlessly matching int-palace-marble-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "int-palace-marble-wall",
+      "bayKind": "feature",
+      "slug": "bay-palace-armor-niche",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-palace-armor-niche",
+      "name": "왕궁 은빛 의장 갑옷 벽감",
+      "en": "Royal Palace Ceremonial Armor Niche",
+      "palette": "harness/object-gen-v2/palettes/sky-island.json",
+      "passable": false,
+      "tags": [
+        "갑옷벽감",
+        "기사갑옷장식",
+        "palace-armor"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (feature) seamlessly matching int-palace-marble-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 4,
+      "height": 3,
+      "parentWall": "int-cathedral-stone-wall",
+      "bayKind": "feature",
+      "slug": "bay-cathedral-pipe-organ",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cathedral-pipe-organ",
+      "name": "성당 4×3 대형 파이프 오르간",
+      "en": "Cathedral 4x3 Grand Pipe Organ",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "파이프오르간",
+        "성당오르간",
+        "pipe-organ"
+      ],
+      "prompt": "4x3 modular H=3 wall bay (feature) seamlessly matching int-cathedral-stone-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 3,
+      "height": 3,
+      "parentWall": "int-cathedral-stone-wall",
+      "bayKind": "window",
+      "slug": "bay-cathedral-triptych",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cathedral-triptych",
+      "name": "성당 3×3 제단 삼면 스테인드글라스",
+      "en": "Cathedral 3x3 Altar Stained-Glass Triptych",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "삼면스테인드글라스",
+        "제단창",
+        "cathedral-triptych"
+      ],
+      "prompt": "3x3 modular H=3 wall bay (window) seamlessly matching int-cathedral-stone-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-cathedral-stone-wall",
+      "bayKind": "feature",
+      "slug": "bay-cathedral-confessional",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cathedral-confessional",
+      "name": "성당 목조 고해소 벽감",
+      "en": "Cathedral Oak Confessional Booth",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "고해소",
+        "성당부스",
+        "confessional"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching int-cathedral-stone-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "int-cathedral-stone-wall",
+      "bayKind": "feature",
+      "slug": "bay-cathedral-candle-shrine",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cathedral-candle-shrine",
+      "name": "성당 기도 촛불·십자가 벽감",
+      "en": "Cathedral Votive Candle Shrine Alcove",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "기도촛불",
+        "성당제단벽감",
+        "candle-shrine"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (feature) seamlessly matching int-cathedral-stone-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-inn-timber-wall",
+      "bayKind": "feature",
+      "slug": "bay-inn-liquor-rack",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-liquor-rack",
+      "name": "선술집 술통·병 진열 선반",
+      "en": "Tavern Ale Cask & Liquor Bottle Rack",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "술진열장",
+        "선술집술통",
+        "liquor-rack"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching int-inn-timber-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-inn-timber-wall",
+      "bayKind": "feature",
+      "slug": "bay-inn-bounty-board",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-bounty-board",
+      "name": "선술집 단검 꽂힌 현상수배판",
+      "en": "Tavern Quest & Bounty Notice Board",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "현상수배판",
+        "선술집게시판",
+        "bounty-board"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching int-inn-timber-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-inn-timber-wall",
+      "bayKind": "feature",
+      "slug": "bay-inn-stag-trophy",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-stag-trophy",
+      "name": "선술집 사슴 뿔·교차검 장식",
+      "en": "Tavern Antlered Stag Trophy & Crossed Swords",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "사슴박제",
+        "선술집장식",
+        "stag-trophy"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching int-inn-timber-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-inn-timber-wall",
+      "bayKind": "door",
+      "slug": "bay-inn-cellar-arch",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-inn-cellar-arch",
+      "name": "선술집 2×3 와인 지하창고 아치",
+      "en": "Tavern Wide Wine Cellar Archway",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "지하창고아치",
+        "술창고입구",
+        "cellar-arch"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (door) seamlessly matching int-inn-timber-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 3,
+      "height": 3,
+      "parentWall": "dungeon-stone-wall",
+      "bayKind": "door",
+      "slug": "bay-dungeon-boss-gate",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-boss-gate",
+      "name": "던전 3×3 해골 아치 보스 대문",
+      "en": "Dungeon 3x3 Horned-Skull Boss Double Gate",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "보스방문",
+        "해골대문",
+        "boss-gate"
+      ],
+      "prompt": "3x3 modular H=3 wall bay (door) seamlessly matching dungeon-stone-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "dungeon-stone-wall",
+      "bayKind": "feature",
+      "slug": "bay-dungeon-secret-crack",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-secret-crack",
+      "name": "던전 폭파 가능 비밀 금간 벽",
+      "en": "Dungeon Bombable Secret Cracked Wall",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "비밀벽",
+        "금간벽",
+        "secret-crack"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching dungeon-stone-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "dungeon-stone-wall",
+      "bayKind": "feature",
+      "slug": "bay-dungeon-drain-grate",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-drain-grate",
+      "name": "던전 배수 철창·물줄기 수로",
+      "en": "Dungeon Mossy Water Drain Culvert",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "배수구",
+        "던전수로창살",
+        "drain-grate"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching dungeon-stone-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "dungeon-stone-wall",
+      "bayKind": "feature",
+      "slug": "bay-dungeon-lever-gear",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-lever-gear",
+      "name": "던전 톱니바퀴·벽 레버 장치",
+      "en": "Dungeon Bronze Gear & Red Wall Lever",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "벽레버",
+        "기믹장치",
+        "dungeon-lever"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (feature) seamlessly matching dungeon-stone-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "dungeon-stone-wall",
+      "bayKind": "feature",
+      "slug": "bay-dungeon-rubble-breach",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-dungeon-rubble-breach",
+      "name": "던전 무너진 석벽·잔해 단면",
+      "en": "Dungeon Collapsed Masonry Rubble Breach",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "무너진벽",
+        "잔해벽",
+        "rubble-breach"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching dungeon-stone-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 3,
+      "height": 3,
+      "parentWall": "cave-limestone-wall",
+      "bayKind": "feature",
+      "slug": "bay-cave-dragon-ribcage",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-dragon-ribcage",
+      "name": "동굴 3×3 거대 고대룡 해골·갈비뼈",
+      "en": "Cave 3x3 Ancient Dragon Skull & Ribcage Fossil",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "용화석",
+        "거대해골벽",
+        "dragon-fossil"
+      ],
+      "prompt": "3x3 modular H=3 wall bay (feature) seamlessly matching cave-limestone-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "cave-limestone-wall",
+      "bayKind": "feature",
+      "slug": "bay-cave-mushroom-grotto",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-mushroom-grotto",
+      "name": "동굴 발광 청록 버섯 군락",
+      "en": "Cave Bioluminescent Glowing Mushroom Grotto",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "발광버섯",
+        "동굴버섯벽",
+        "mushroom-grotto"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching cave-limestone-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "cave-limestone-wall",
+      "bayKind": "feature",
+      "slug": "bay-cave-rope-ladder",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cave-rope-ladder",
+      "name": "동굴 절벽 수직 밧줄 사다리",
+      "en": "Cave Vertical Wooden Rope Ladder",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "밧줄사다리",
+        "동굴사다리",
+        "rope-ladder"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (feature) seamlessly matching cave-limestone-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 3,
+      "height": 3,
+      "parentWall": "int-eastern-plaster-wall",
+      "bayKind": "feature",
+      "slug": "bay-eastern-shogun-screen",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-eastern-shogun-screen",
+      "name": "동양 3×3 황금 병풍·청룡 소나무",
+      "en": "Eastern 3x3 Golden Shogun Byobu Screen",
+      "palette": "harness/object-gen-v2/palettes/sengoku-edo.json",
+      "passable": false,
+      "tags": [
+        "황금병풍",
+        "쇼군병풍",
+        "용병풍",
+        "shogun-screen"
+      ],
+      "prompt": "3x3 modular H=3 wall bay (feature) seamlessly matching int-eastern-plaster-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-eastern-plaster-wall",
+      "bayKind": "window",
+      "slug": "bay-eastern-moon-win",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-eastern-moon-win",
+      "name": "동양 대나무 둥근 달창",
+      "en": "Eastern Round Bamboo Moon Window",
+      "palette": "harness/object-gen-v2/palettes/sengoku-edo.json",
+      "passable": false,
+      "tags": [
+        "둥근창",
+        "달창",
+        "마루마도",
+        "moon-window"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (window) seamlessly matching int-eastern-plaster-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-eastern-plaster-wall",
+      "bayKind": "feature",
+      "slug": "bay-eastern-katana-rack",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-eastern-katana-rack",
+      "name": "동양 가문 문장·쌍도 거치대",
+      "en": "Eastern Twin Katana Rack & Crest Alcove",
+      "palette": "harness/object-gen-v2/palettes/sengoku-edo.json",
+      "passable": false,
+      "tags": [
+        "일본도거치대",
+        "검장식",
+        "katana-rack"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching int-eastern-plaster-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-eastern-plaster-wall",
+      "bayKind": "feature",
+      "slug": "bay-eastern-torii-shrine",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-eastern-torii-shrine",
+      "name": "동양 실내 주홍 토리이 신단",
+      "en": "Eastern Indoor Vermilion Torii Kamidana",
+      "palette": "harness/object-gen-v2/palettes/sengoku-edo.json",
+      "passable": false,
+      "tags": [
+        "실내신단",
+        "토리이벽감",
+        "torii-shrine"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching int-eastern-plaster-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-eastern-plaster-wall",
+      "bayKind": "door",
+      "slug": "bay-eastern-fusuma-panel",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-eastern-fusuma-panel",
+      "name": "동양 2×3 수묵 산수화 후스마문",
+      "en": "Eastern Wide Painted Fusuma Double Doors",
+      "palette": "harness/object-gen-v2/palettes/sengoku-edo.json",
+      "passable": false,
+      "tags": [
+        "후스마문",
+        "산수화문",
+        "fusuma-door"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (door) seamlessly matching int-eastern-plaster-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 3,
+      "height": 3,
+      "parentWall": "int-desert-adobe-wall",
+      "bayKind": "feature",
+      "slug": "bay-desert-sultan-fountain",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-desert-sultan-fountain",
+      "name": "사막 3×3 사자상 모자이크 벽분수",
+      "en": "Desert Palace 3x3 Lion Mosaic Wall Fountain",
+      "palette": "harness/object-gen-v2/chipsets/desert_east/palette.json",
+      "passable": false,
+      "tags": [
+        "사막벽분수",
+        "술탄분수",
+        "sultan-fountain"
+      ],
+      "prompt": "3x3 modular H=3 wall bay (feature) seamlessly matching int-desert-adobe-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-desert-adobe-wall",
+      "bayKind": "feature",
+      "slug": "bay-desert-silk-alcove",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-desert-silk-alcove",
+      "name": "사막 진홍 비단 커튼 벽감",
+      "en": "Desert Palace Crimson Silk Curtain Alcove",
+      "palette": "harness/object-gen-v2/chipsets/desert_east/palette.json",
+      "passable": false,
+      "tags": [
+        "비단벽감",
+        "사막커튼",
+        "silk-alcove"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching int-desert-adobe-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-desert-adobe-wall",
+      "bayKind": "feature",
+      "slug": "bay-desert-rug-tapestry",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-desert-rug-tapestry",
+      "name": "사막 페르시안 기하학 벽걸이 융단",
+      "en": "Desert Woven Persian Wall Tapestry",
+      "palette": "harness/object-gen-v2/chipsets/desert_east/palette.json",
+      "passable": false,
+      "tags": [
+        "페르시안융단",
+        "사막태피스트리",
+        "desert-tapestry"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching int-desert-adobe-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "int-desert-adobe-wall",
+      "bayKind": "feature",
+      "slug": "bay-desert-lamp-niche",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-desert-lamp-niche",
+      "name": "사막 황동 아라비안 등불 벽감",
+      "en": "Desert Brass Arabian Oil-Lamp Niche",
+      "palette": "harness/object-gen-v2/chipsets/desert_east/palette.json",
+      "passable": false,
+      "tags": [
+        "아라비안등불",
+        "사막등잔",
+        "lamp-niche"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (feature) seamlessly matching int-desert-adobe-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-desert-adobe-wall",
+      "bayKind": "window",
+      "slug": "bay-desert-balcony-arch",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-desert-balcony-arch",
+      "name": "사막 오아시스 전망 발코니 아치",
+      "en": "Desert Open Oasis Dune Balcony Arch",
+      "palette": "harness/object-gen-v2/chipsets/desert_east/palette.json",
+      "passable": false,
+      "tags": [
+        "사막발코니",
+        "오아시스창",
+        "desert-balcony"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (window) seamlessly matching int-desert-adobe-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 3,
+      "height": 3,
+      "parentWall": "int-modern-shop-wall",
+      "bayKind": "feature",
+      "slug": "bay-modern-cooler-bank",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-modern-cooler-bank",
+      "name": "편의점 3×3 3열 음료 냉장 진열대",
+      "en": "Modern Shop 3x3 Refrigerated Drink Cooler Bank",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "편의점냉장고",
+        "음료진열대",
+        "cooler-bank"
+      ],
+      "prompt": "3x3 modular H=3 wall bay (feature) seamlessly matching int-modern-shop-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-modern-shop-wall",
+      "bayKind": "feature",
+      "slug": "bay-modern-vending",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-modern-vending",
+      "name": "현대 쌍둥이 음료·스낵 자판기",
+      "en": "Modern Dual Drink & Snack Vending Machines",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "자판기",
+        "현대자판기",
+        "vending-machine"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching int-modern-shop-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-modern-shop-wall",
+      "bayKind": "feature",
+      "slug": "bay-modern-showcase",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-modern-showcase",
+      "name": "현대 매장 유리 상품 진열장",
+      "en": "Modern Boutique Illuminated Glass Showcase",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "상품진열장",
+        "쇼케이스",
+        "shop-showcase"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching int-modern-shop-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-modern-shop-wall",
+      "bayKind": "feature",
+      "slug": "bay-modern-cafe-menu",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-modern-cafe-menu",
+      "name": "현대 카페 원목 칠판 메뉴판",
+      "en": "Modern Cafe Chalkboard Menu & Coffee Shelf",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "카페메뉴판",
+        "커피칠판",
+        "cafe-menu"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching int-modern-shop-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-modern-shop-wall",
+      "bayKind": "door",
+      "slug": "bay-modern-staff-door",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-modern-staff-door",
+      "name": "현대 2×3 비상구·직원전용 문",
+      "en": "Modern Wide Staff & Exit Door",
+      "palette": "harness/object-gen-v2/palettes/fable-city.json",
+      "passable": false,
+      "tags": [
+        "비상구문",
+        "직원전용문",
+        "staff-door"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (door) seamlessly matching int-modern-shop-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 4,
+      "height": 3,
+      "parentWall": "int-cyber-neon-wall",
+      "bayKind": "feature",
+      "slug": "bay-cyber-neon-billboard",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cyber-neon-billboard",
+      "name": "사이버 4×3 네온 시티 대형 전광판",
+      "en": "Cyberpunk 4x3 Mega Neon Skyline Billboard",
+      "palette": "harness/object-gen-v2/chipsets/cyberpunk_city/palette.json",
+      "passable": false,
+      "tags": [
+        "네온전광판",
+        "사이버빌보드",
+        "neon-billboard"
+      ],
+      "prompt": "4x3 modular H=3 wall bay (feature) seamlessly matching int-cyber-neon-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-cyber-neon-wall",
+      "bayKind": "door",
+      "slug": "bay-cyber-airlock-door",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cyber-airlock-door",
+      "name": "사이버 2×3 네온 보안 슬라이딩문",
+      "en": "Cyberpunk Wide Neon Security Sliding Door",
+      "palette": "harness/object-gen-v2/chipsets/cyberpunk_city/palette.json",
+      "passable": false,
+      "tags": [
+        "사이버문",
+        "보안슬라이딩문",
+        "cyber-door"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (door) seamlessly matching int-cyber-neon-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-cyber-neon-wall",
+      "bayKind": "feature",
+      "slug": "bay-cyber-server-rack",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cyber-server-rack",
+      "name": "사이버 메인프레임 서버랙",
+      "en": "Cyberpunk Dual-Fan Mainframe Server Rack",
+      "palette": "harness/object-gen-v2/chipsets/cyberpunk_city/palette.json",
+      "passable": false,
+      "tags": [
+        "서버랙",
+        "메인프레임",
+        "server-rack"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching int-cyber-neon-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-cyber-neon-wall",
+      "bayKind": "feature",
+      "slug": "bay-cyber-vending-kiosk",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cyber-vending-kiosk",
+      "name": "사이버 네온 무인 키오스크 자판기",
+      "en": "Cyberpunk Neon Synth-Drink Vending Kiosk",
+      "palette": "harness/object-gen-v2/chipsets/cyberpunk_city/palette.json",
+      "passable": false,
+      "tags": [
+        "사이버자판기",
+        "네온키오스크",
+        "cyber-kiosk"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching int-cyber-neon-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 1,
+      "height": 3,
+      "parentWall": "int-cyber-neon-wall",
+      "bayKind": "feature",
+      "slug": "bay-cyber-plasma-pipe",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-cyber-plasma-pipe",
+      "name": "사이버 발광 플라즈마 냉각관",
+      "en": "Cyberpunk Glowing Cyan Plasma Conduit Pipe",
+      "palette": "harness/object-gen-v2/chipsets/cyberpunk_city/palette.json",
+      "passable": false,
+      "tags": [
+        "플라즈마파이프",
+        "사이버배관",
+        "plasma-pipe"
+      ],
+      "prompt": "1x3 modular H=3 wall bay (feature) seamlessly matching int-cyber-neon-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 4,
+      "height": 3,
+      "parentWall": "int-sf-corridor-wall",
+      "bayKind": "feature",
+      "slug": "bay-sf-bridge-screen",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-sf-bridge-screen",
+      "name": "SF 4×3 함교 대형 성계 홀로스크린",
+      "en": "Sci-Fi 4x3 Starship Bridge Holo-Viewscreen",
+      "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+      "passable": false,
+      "tags": [
+        "함교스크린",
+        "우주선메인화면",
+        "bridge-screen"
+      ],
+      "prompt": "4x3 modular H=3 wall bay (feature) seamlessly matching int-sf-corridor-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-sf-corridor-wall",
+      "bayKind": "feature",
+      "slug": "bay-sf-cryo-pods",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-sf-cryo-pods",
+      "name": "SF 쌍둥이 냉동 수면 캡슐",
+      "en": "Sci-Fi Twin Cryo-Sleep Stasis Pods",
+      "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+      "passable": false,
+      "tags": [
+        "냉동캡슐",
+        "동면포드",
+        "cryo-pods"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching int-sf-corridor-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-sf-corridor-wall",
+      "bayKind": "feature",
+      "slug": "bay-sf-bio-tank",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-sf-bio-tank",
+      "name": "SF 연구소 생체 배양 수조",
+      "en": "Sci-Fi Lab Illuminated Bio-Specimen Tank",
+      "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+      "passable": false,
+      "tags": [
+        "생체배양조",
+        "실험실수조",
+        "bio-tank"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching int-sf-corridor-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-sf-corridor-wall",
+      "bayKind": "feature",
+      "slug": "bay-sf-console-bay",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-sf-console-bay",
+      "name": "SF 우주선 레이더 제어 콘솔",
+      "en": "Sci-Fi Shipboard Radar Control Console",
+      "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+      "passable": false,
+      "tags": [
+        "제어콘솔",
+        "우주선컴퓨터",
+        "sf-console"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (feature) seamlessly matching int-sf-corridor-wall"
+    },
+    {
+      "pillar": "W2-wall-bays-100",
+      "world": "atlas-biome-interior",
+      "category": "wall_bay",
+      "width": 2,
+      "height": 3,
+      "parentWall": "int-sf-corridor-wall",
+      "bayKind": "door",
+      "slug": "bay-sf-emergency-hatch",
+      "dir": "tiledata/atlas-biome-interior/terrain_packs_v3/wall_bays/bay-sf-emergency-hatch",
+      "name": "SF 2×3 비상 에어록 해치문",
+      "en": "Sci-Fi Wide Emergency Airlock Hatch Door",
+      "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+      "passable": false,
+      "tags": [
+        "에어록문",
+        "비상해치",
+        "sf-hatch"
+      ],
+      "prompt": "2x3 modular H=3 wall bay (door) seamlessly matching int-sf-corridor-wall"
     }
   ]
 }

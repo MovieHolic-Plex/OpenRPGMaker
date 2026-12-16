@@ -204,7 +204,13 @@
     "sf:bridge:hardlight-deck-bridge:h_r": 6722,
     "sf:bridge:hardlight-deck-bridge:v_t": 6723,
     "sf:bridge:hardlight-deck-bridge:v_m": 6724,
-    "sf:bridge:hardlight-deck-bridge:v_b": 6725
+    "sf:bridge:hardlight-deck-bridge:v_b": 6725,
+    "sf:portal:portal-sf-airlock:t_0_0": 6726,
+    "sf:portal:portal-sf-airlock:t_1_0": 6727,
+    "sf:portal:portal-sf-airlock:t_2_0": 6728,
+    "sf:portal:portal-sf-airlock:t_0_1": 6729,
+    "sf:portal:portal-sf-airlock:t_1_1": 6730,
+    "sf:portal:portal-sf-airlock:t_2_1": 6731
   },
   "baseCount": 6523
 }
