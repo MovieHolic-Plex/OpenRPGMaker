@@ -54,10 +54,12 @@ export function makeWorldmapBrushShelf(t: TilesetDef, layer: 'lower' | 'upper', 
     const brushes = background==='auto' ? [...allBrushes].sort((a,b)=>(order.includes(a.kind)?order.indexOf(a.kind):100)-(order.includes(b.kind)?order.indexOf(b.kind):100)) : allBrushes;
     const extra=el('details');extra.append(el('summary',{text:'다른 지형',attrs:{style:'font-size:12px;cursor:pointer;margin:10px 0'}}));
     const extraGrid=el('div',{attrs:{style:'display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px'}});
+    const v2Details=el('details',{attrs:{open:''}});v2Details.append(el('summary',{text:'v2 오버월드 지형 (16종)',attrs:{style:'font-size:12px;font-weight:600;cursor:pointer;margin:10px 0 6px'}}));
+    const v2Grid=el('div',{attrs:{style:'display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px'}});
     for (const brush of brushes) {
         if (background!=='auto' && brush.layer !== layer)
             continue;
-        if (background!=='auto' && layer === 'lower' && brush.background !== background && brush.background !== 'water')
+        if (background!=='auto' && layer === 'lower' && brush.background !== background && brush.background !== 'water' && brush.background !== 'any')
             continue;
         if (background!=='auto' && brush.background === 'water' && background !== 'sea' && background !== 'grass')
             continue;
@@ -69,10 +71,16 @@ export function makeWorldmapBrushShelf(t: TilesetDef, layer: 'lower' | 'upper', 
         if (!group)
             continue;
         const auto = t.autotileGroups?.find(g => g.id === brush.id);
-        const tile = auto?.variantMap['0'] ?? group.tileIds[0]!;
-        (background==='auto' && !order.includes(brush.kind) ? extraGrid : grid).append(button(brush.id, background==='auto' ? brush.name.replace(' 해안','') : brush.name, tile));
+        const isV2 = brush.kind.startsWith('wm_v2_');
+        const tile = isV2 && brush.layer === 'lower' && brush.neighborhood === 8
+            ? (auto?.variantMap['255'] ?? auto?.variantMap['0'] ?? group.tileIds[0]!)
+            : (auto?.variantMap['0'] ?? group.tileIds[0]!);
+        const targetGrid = isV2 ? v2Grid : (background==='auto' && !order.includes(brush.kind) ? extraGrid : grid);
+        const label = isV2 ? brush.name.replace(/^v2\s+/u, '') : (background==='auto' ? brush.name.replace(' 해안','') : brush.name);
+        targetGrid.append(button(brush.id, label, tile));
     }
     root.append(grid);
+    if(v2Grid.childElementCount) {v2Details.append(v2Grid);root.append(v2Details);}
     if(extraGrid.childElementCount) {extra.append(extraGrid);root.append(extra);}
     if (background==='auto' || layer === 'lower') {
         const height = el('div', { attrs: { style: 'display:flex;flex-wrap:wrap;gap:4px;margin-top:10px' } });

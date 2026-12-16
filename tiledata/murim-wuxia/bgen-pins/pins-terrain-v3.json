@@ -220,7 +220,13 @@
     "mu:at-biome:bamboo-courtyard:v:2": 8498,
     "mu:at-biome:bamboo-courtyard:v:3": 8499,
     "mu:at-biome:bamboo-courtyard:v:4": 8500,
-    "mu:at-biome:bamboo-courtyard:outer": 8501
+    "mu:at-biome:bamboo-courtyard:outer": 8501,
+    "mu:bridge:jade-pavilion-bridge:h_l": 8502,
+    "mu:bridge:jade-pavilion-bridge:h_m": 8503,
+    "mu:bridge:jade-pavilion-bridge:h_r": 8504,
+    "mu:bridge:jade-pavilion-bridge:v_t": 8505,
+    "mu:bridge:jade-pavilion-bridge:v_m": 8506,
+    "mu:bridge:jade-pavilion-bridge:v_b": 8507
   },
   "baseCount": 8283
 }

@@ -153,7 +153,13 @@
     "bd:at-fence:garden-hedge:m:12": 94191,
     "bd:at-fence:garden-hedge:m:13": 94192,
     "bd:at-fence:garden-hedge:m:14": 94193,
-    "bd:at-fence:garden-hedge:m:15": 94194
+    "bd:at-fence:garden-hedge:m:15": 94194,
+    "bd:bridge:stone-arch-bridge:h_l": 94195,
+    "bd:bridge:stone-arch-bridge:h_m": 94196,
+    "bd:bridge:stone-arch-bridge:h_r": 94197,
+    "bd:bridge:stone-arch-bridge:v_t": 94198,
+    "bd:bridge:stone-arch-bridge:v_m": 94199,
+    "bd:bridge:stone-arch-bridge:v_b": 94200
   },
   "baseCount": 94043
 }

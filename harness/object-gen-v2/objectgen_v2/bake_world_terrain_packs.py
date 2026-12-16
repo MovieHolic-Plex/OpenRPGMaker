@@ -22,6 +22,7 @@ from typing import Any
 import numpy as np
 from PIL import Image
 
+from .palette import load_palette, verify_sprite
 from .terrain_pack_cliffs import CLIFF_TILE_NAMES, CLIFF_VARIANT_TILE_NAMES
 from .terrain_packs import (
     CANON_MASKS,
@@ -31,6 +32,8 @@ from .terrain_packs import (
     canon_mask,
     verify_terrain_pack_dir,
 )
+
+BRIDGE_TILE_NAMES: tuple[str, ...] = ("h_l", "h_m", "h_r", "v_t", "v_m", "v_b")
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 PASS = {"up": True, "down": True, "left": True, "right": True}
@@ -154,6 +157,16 @@ WORLD_TERRAIN_SPECS: dict[str, dict[str, Any]] = {
             },
         ],
         "waters": [],
+        "bridges": [
+            {
+                "slug": "stone-arch-bridge",
+                "dir": "tiledata/beodeul-city/terrain_packs_v3/bridges/stone-arch-bridge",
+                "name": "버들항 석조 아치 다리",
+                "en": "Beodeul Stone Arch Water Bridge",
+                "tags": ["beodeul", "bridge", "다리", "석조다리", "아치교"],
+                "keywords": ["석조다리", "아치다리", "강다리"],
+            },
+        ],
     },
     "murim-wuxia": {
         "prefix": "mu",
@@ -222,6 +235,16 @@ WORLD_TERRAIN_SPECS: dict[str, dict[str, Any]] = {
                 "passable": True,
                 "tags": ["murim", "biome", "대숲정원", "이끼안뜰", "무림마당"],
                 "keywords": ["대숲바닥", "문파안뜰", "이끼정원"],
+            },
+        ],
+        "bridges": [
+            {
+                "slug": "jade-pavilion-bridge",
+                "dir": "tiledata/murim-wuxia/terrain_packs_v3/bridges/jade-pavilion-bridge",
+                "name": "무림 비취·주칠 목교",
+                "en": "Murim Jade & Lacquer Pavilion Bridge",
+                "tags": ["murim", "bridge", "다리", "목교", "주칠다리", "연못다리"],
+                "keywords": ["무림다리", "주칠목교", "연못다리"],
             },
         ],
     },
@@ -294,6 +317,16 @@ WORLD_TERRAIN_SPECS: dict[str, dict[str, Any]] = {
                 "keywords": ["모자이크바닥", "사막안뜰", "오아시스광장"],
             },
         ],
+        "bridges": [
+            {
+                "slug": "sandstone-canal-bridge",
+                "dir": "tiledata/desert-east/terrain_packs_v3/bridges/sandstone-canal-bridge",
+                "name": "사막 사암 아치 운하교",
+                "en": "Desert Sandstone Canal Arch Bridge",
+                "tags": ["desert", "bridge", "다리", "사암다리", "오아시스다리"],
+                "keywords": ["사암다리", "사막운하교", "오아시스교량"],
+            },
+        ],
     },
     "sengoku-edo": {
         "prefix": "se",
@@ -362,6 +395,16 @@ WORLD_TERRAIN_SPECS: dict[str, dict[str, Any]] = {
                 "passable": True,
                 "tags": ["sengoku", "edo", "biome", "자갈정원", "가레산스이", "사찰정원"],
                 "keywords": ["자갈정원", "선종정원", "고산수바닥"],
+            },
+        ],
+        "bridges": [
+            {
+                "slug": "vermilion-taiko-bridge",
+                "dir": "tiledata/sengoku-edo/terrain_packs_v3/bridges/vermilion-taiko-bridge",
+                "name": "에도 주홍 타이코바시 목교",
+                "en": "Edo Vermilion Taiko-Bashi Bridge",
+                "tags": ["sengoku", "edo", "bridge", "다리", "타이코바시", "해자다리"],
+                "keywords": ["타이코바시", "주홍목교", "에도다리"],
             },
         ],
     },
@@ -434,6 +477,16 @@ WORLD_TERRAIN_SPECS: dict[str, dict[str, Any]] = {
                 "keywords": ["그레이팅", "철망통로", "메가데크"],
             },
         ],
+        "bridges": [
+            {
+                "slug": "neon-steel-bridge",
+                "dir": "tiledata/cyberpunk-city/terrain_packs_v3/bridges/neon-steel-bridge",
+                "name": "사이버 네온 강철 보도교",
+                "en": "Cyberpunk Neon Steel Footbridge",
+                "tags": ["cyberpunk", "bridge", "다리", "네온다리", "강철보도교"],
+                "keywords": ["네온보도교", "사이버다리", "운하철교"],
+            },
+        ],
     },
     "steampunk-city": {
         "prefix": "sp",
@@ -502,6 +555,16 @@ WORLD_TERRAIN_SPECS: dict[str, dict[str, Any]] = {
                 "passable": True,
                 "tags": ["steampunk", "biome", "보일러데크", "황동바닥", "기관실바닥"],
                 "keywords": ["보일러실바닥", "황동판데크", "공장바닥"],
+            },
+        ],
+        "bridges": [
+            {
+                "slug": "brass-rivet-bridge",
+                "dir": "tiledata/steampunk-city/terrain_packs_v3/bridges/brass-rivet-bridge",
+                "name": "스팀펑크 황동 리벳 철교",
+                "en": "Steampunk Brass Riveted Canal Bridge",
+                "tags": ["steampunk", "bridge", "다리", "황동철교", "증기운하교"],
+                "keywords": ["황동철교", "리벳다리", "운하철교"],
             },
         ],
     },
@@ -1321,6 +1384,33 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
                 imgs[fname] = im
             blob_loaded[cat_key][spec["slug"]] = imgs
 
+    bridge_loaded: dict[str, dict[str, Image.Image]] = {}
+    if cfg.get("bridges"):
+        allowed_pal = load_palette(pal_path)
+        for spec in cfg.get("bridges", []):
+            rdir = REPO_ROOT / spec["dir"]
+            imgs = {}
+            for bname in BRIDGE_TILE_NAMES:
+                p = rdir / f"{bname}.png"
+                if not p.is_file():
+                    errors.append(f"Missing {p}")
+                    continue
+                im = Image.open(p).convert("RGBA")
+                if im.size != (T, T):
+                    errors.append(f"{p}: expected 16x16, got {im.size}")
+                    continue
+                res = verify_sprite(p, allowed_pal)
+                if res.palette_violations > 0:
+                    errors.append(f"{p}: pv={res.palette_violations}")
+                if res.alpha_violations > 0:
+                    errors.append(f"{p}: av={res.alpha_violations}")
+                arr = np.asarray(im)
+                blk = int(((arr[:, :, 3] > 0) & (arr[:, :, 0] == 0) & (arr[:, :, 1] == 0) & (arr[:, :, 2] == 0)).sum())
+                if blk > 0:
+                    errors.append(f"{p}: pure_black={blk}")
+                imgs[f"{bname}.png"] = im
+            bridge_loaded[spec["slug"]] = imgs
+
     if errors:
         raise RuntimeError(f"Verification failed for {world_slug}:\n" + "\n".join(errors[:25]))
 
@@ -1357,6 +1447,10 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
             slug = s["slug"]
             owned_at_ids.add(f"{pfx}-at-{id_mid}-{slug}")
             owned_tg_ids.update({f"{pfx}:at-{id_mid}-{slug}", f"{pfx}:at-{id_mid}-outer-{slug}"})
+    for s in cfg.get("bridges", []):
+        slug = s["slug"]
+        owned_tg_ids.add(f"{pfx}:bridge-{slug}")
+        owned_kit_ids.update({f"{pfx}-bridge-{slug}-h", f"{pfx}-bridge-{slug}-v"})
 
     prev_own = json.loads(pins_path.read_text(encoding="utf-8")) if pins_path.is_file() else {}
     if prev_own.get("baseCount") is not None and int(prev_own["baseCount"]) <= count0 and prev_own.get("cells"):
@@ -1771,6 +1865,103 @@ def bake_world(world_slug: str, *, dry: bool = False) -> dict[str, Any]:
                 "source": "bundled-default",
                 "confidence": "high",
             })
+
+    # 6. Bake Walkable Water Bridges (upper-layer priority='lower' overriding impassable water below)
+    for spec in cfg.get("bridges", []):
+        slug = spec["slug"]
+        tg_id = f"{pfx}:bridge-{slug}"
+        bname_ko = spec["name"]
+        btags = _sanitize_tags(list(spec["tags"]), world_slug)
+        kw_str = " · ".join(spec["keywords"])
+        desc = (
+            f"{bname_ko} ({spec['en']}) — 키워드: {kw_str}. "
+            "투명 배경 상위 레이어(upper) 통행 가능 수상 교량(가로 3×1 · 세로 1×3 킷)."
+        )
+        imgs = bridge_loaded[slug]
+        bmap: dict[str, int] = {}
+        btids: list[int] = []
+        for piece in BRIDGE_TILE_NAMES:
+            pkey = f"{pfx}:bridge:{slug}:{piece}"
+            mobj = {
+                "label": f"{bname_ko} ({piece})",
+                "description": desc,
+                "role": "path",
+                "passage": "passable",
+                "defaultLayer": "upper",
+                "tags": btags,
+                "source": "bundled-default",
+                "confidence": "high",
+                "repeatability": "repeat",
+            }
+            # MZ top-down collision: upperTiles with priority='lower' + PASS overrides impassable water on lowerTiles
+            tid = alloc_slot(pkey, imgs[f"{piece}.png"], mobj, PASS, "lower")
+            bmap[piece] = tid
+            btids.append(tid)
+
+        new_groups.append({
+            "id": tg_id,
+            "name": bname_ko,
+            "role": "path",
+            "defaultLayer": "upper",
+            "layerHome": "upper",
+            "tileIds": btids,
+            "description": desc,
+            "placementRules": "물(하위 레이어) 위의 상위 레이어(upper)에 놓아 통행 가능한 다리를 만든다.",
+            "source": "bundled-default",
+            "confidence": "high",
+        })
+        new_kits.extend([
+            {
+                "id": f"{pfx}-bridge-{slug}-h",
+                "kind": "section",
+                "name": f"{bname_ko} 가로 (3×1)",
+                "width": 3,
+                "height": 1,
+                "tileSize": T,
+                "rows": [
+                    {"tiles": [-1, -1, -1], "upperTiles": [bmap["h_l"], bmap["h_m"], bmap["h_r"]]},
+                ],
+                "learnedFrom": "db-authored",
+                "ai": {
+                    "description": f"{bname_ko}({spec['en']}) 가로 3×1 수상 통행 교량.",
+                    "placementRules": "상위 레이어(upper). 수로·연못·운하 위를 가로질러 배치하며, 하위 물 타일을 지우지 않고 통행 가능하게 덮는다.",
+                    "tags": btags,
+                    "role": "path",
+                    "repeatability": "repeat",
+                    "layerHome": "upper",
+                    "themes": [theme],
+                    "origin": "ai",
+                    "confidence": "high",
+                    "growthAxis": "horizontal",
+                },
+            },
+            {
+                "id": f"{pfx}-bridge-{slug}-v",
+                "kind": "section",
+                "name": f"{bname_ko} 세로 (1×3)",
+                "width": 1,
+                "height": 3,
+                "tileSize": T,
+                "rows": [
+                    {"tiles": [-1], "upperTiles": [bmap["v_t"]]},
+                    {"tiles": [-1], "upperTiles": [bmap["v_m"]]},
+                    {"tiles": [-1], "upperTiles": [bmap["v_b"]]},
+                ],
+                "learnedFrom": "db-authored",
+                "ai": {
+                    "description": f"{bname_ko}({spec['en']}) 세로 1×3 수상 통행 교량.",
+                    "placementRules": "상위 레이어(upper). 수로·연못·운하 위를 세로로 건너게 배치하며, 하위 물 타일을 지우지 않고 통행 가능하게 덮는다.",
+                    "tags": btags,
+                    "role": "path",
+                    "repeatability": "repeat",
+                    "layerHome": "upper",
+                    "themes": [theme],
+                    "origin": "ai",
+                    "confidence": "high",
+                    "growthAxis": "vertical",
+                },
+            },
+        ])
 
     rows_n = math.ceil(count / cols)
     final_h = max(sheet0.height, rows_n * T)

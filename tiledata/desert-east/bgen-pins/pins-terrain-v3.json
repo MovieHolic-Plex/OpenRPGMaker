@@ -220,7 +220,13 @@
     "de:at-biome:mosaic-courtyard:v:2": 7111,
     "de:at-biome:mosaic-courtyard:v:3": 7112,
     "de:at-biome:mosaic-courtyard:v:4": 7113,
-    "de:at-biome:mosaic-courtyard:outer": 7114
+    "de:at-biome:mosaic-courtyard:outer": 7114,
+    "de:bridge:sandstone-canal-bridge:h_l": 7115,
+    "de:bridge:sandstone-canal-bridge:h_m": 7116,
+    "de:bridge:sandstone-canal-bridge:h_r": 7117,
+    "de:bridge:sandstone-canal-bridge:v_t": 7118,
+    "de:bridge:sandstone-canal-bridge:v_m": 7119,
+    "de:bridge:sandstone-canal-bridge:v_b": 7120
   },
   "baseCount": 6896
 }

@@ -59,13 +59,63 @@ export const WORLDMAP_TERRAIN_V2_BRUSHES: readonly WorldmapTerrainV2Def[] = [
   wmDef("wm-v2-red-canyon-peaks", "wm_v2_red_canyon_peaks", "desert", "upper", 8, false, "v2 붉은 사암 메사 산맥", "Overworld Red Sandstone Mesa Range", ["red-canyon-peaks", "사암산맥", "메사산맥", "협곡산맥"]),
   // Modern / Cyberpunk / SF (3)
   wmDef("wm-v2-megacity-sprawl", "wm_v2_megacity_sprawl", "modern-sf", "upper", 8, true, "v2 현대·사이버 메가시티 구역", "Overworld Megacity Urban Sprawl", ["megacity-sprawl", "메가시티", "도심구획", "현대도시구역"]),
-  wmDef("wm-v2-highway-network", "wm_v2_highway_network", "modern-sf", "lower", 4, true, "v2 광역 고속도로·간선망", "Overworld Continental Highway Network", ["highway-network", "고속도로", "간선도로", "광역도로"]),
+  wmDef("wm-v2-highway-network", "wm_v2_highway_network", "modern-sf", "upper", 4, true, "v2 광역 고속도로·간선망", "Overworld Continental Highway Network", ["highway-network", "고속도로", "간선도로", "광역도로"]),
   wmDef("wm-v2-wasteland-crater", "wm_v2_wasteland_crater", "modern-sf", "lower", 8, true, "v2 황무지·분화구 대지", "Overworld Wasteland Ash & Crater", ["wasteland-crater", "황무지대지", "분화구대지", "화산재대지"]),
   // Gothic / Sky-Island / Arcane (3)
   wmDef("wm-v2-cloud-sea", "wm_v2_cloud_sea", "arcane", "lower", 8, false, "v2 하늘섬 뭉게구름 바다", "Overworld Celestial Cloud Sea", ["cloud-sea", "구름바다", "뭉게구름바다", "운해"]),
   wmDef("wm-v2-crystal-peaks", "wm_v2_crystal_peaks", "arcane", "upper", 8, false, "v2 마력·에테르 수정 산맥", "Overworld Arcane Crystal Spires", ["crystal-peaks", "수정산맥", "마력산맥", "에테르산맥"]),
   wmDef("wm-v2-blighted-mire", "wm_v2_blighted_mire", "arcane", "upper", 8, true, "v2 고딕 저주받은 가시숲", "Overworld Gothic Blighted Briarwood", ["blighted-mire", "가시숲", "저주받은숲", "고딕숲"]),
 ];
+
+export interface WorldmapV2LandmarkDef {
+  readonly id: string;
+  readonly kitId: `wmi-v2-${string}`;
+  readonly slug: string;
+  readonly family: WorldmapTerrainFamily;
+  readonly ko: string;
+  readonly en: string;
+  readonly aliases: readonly string[];
+}
+
+function wmLandmark(
+  id: string,
+  slug: string,
+  family: WorldmapTerrainFamily,
+  ko: string,
+  en: string,
+  aliases: readonly string[],
+): WorldmapV2LandmarkDef {
+  return { id, kitId: `wmi-v2-${id}`, slug, family, ko, en, aliases };
+}
+
+export const WORLDMAP_V2_LANDMARKS: readonly WorldmapV2LandmarkDef[] = [
+  wmLandmark("v2-pagoda-citadel", "wm-v2-landmark-pagoda", "eastern", "동양 오층탑 · 무림 본산", "Eastern Pagoda Citadel", ["pagoda", "오층탑", "무림본산", "동양성채"]),
+  wmLandmark("v2-oasis-citadel", "wm-v2-landmark-oasis-citadel", "desert", "사막 오아시스 성채 도시", "Desert Oasis Citadel", ["oasis-citadel", "오아시스성채", "사막도시", "사막성채"]),
+  wmLandmark("v2-cyber-spire", "wm-v2-landmark-cyber-spire", "modern-sf", "사이버 메가코프 첨탑 본부", "Cyber Megacorp Spire", ["cyber-spire", "메가코프", "사이버첨탑", "사이버도시"]),
+  wmLandmark("v2-steam-clocktower", "wm-v2-landmark-steam-clocktower", "modern-sf", "스팀펑크 시계탑 공업도시", "Steampunk Clocktower City", ["steam-clocktower", "시계탑도시", "스팀펑크도시", "공업도시"]),
+  wmLandmark("v2-sky-sanctuary", "wm-v2-landmark-sky-sanctuary", "arcane", "하늘섬 천공 백대리석 신전", "Sky Marble Sanctuary", ["sky-sanctuary", "하늘섬신전", "천공신전", "백대리석신전"]),
+  wmLandmark("v2-gothic-castle", "wm-v2-landmark-gothic-castle", "arcane", "고딕 첨탑 암흑 성채", "Gothic Spire Castle", ["gothic-castle", "고딕성채", "암흑성채", "흡혈귀성"]),
+];
+
+export function resolveWorldmapV2Landmark(query: string | undefined): WorldmapV2LandmarkDef | null {
+  if (!query) return null;
+  const raw = query.trim().toLowerCase();
+  const norm = raw.replace(/[\s_]+/g, "-");
+  if (!norm) return null;
+  for (const lm of WORLDMAP_V2_LANDMARKS) {
+    if (
+      lm.id === norm ||
+      lm.kitId === norm ||
+      lm.slug === norm ||
+      lm.ko.toLowerCase() === raw ||
+      lm.en.toLowerCase() === raw ||
+      lm.aliases.some((a) => a.toLowerCase() === raw || a.toLowerCase().replace(/[\s_]+/g, "-") === norm)
+    ) {
+      return lm;
+    }
+  }
+  return null;
+}
 
 const THEME_FAMILY_MAP: Record<string, readonly WorldmapTerrainFamily[]> = {
   fantasy: ["fantasy", "arcane"],

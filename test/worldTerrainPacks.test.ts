@@ -22,12 +22,14 @@ import type { TilesetDef } from "../src/project/types";
 import {
   type ExpandedTerrainWorldSlug,
   WORLD_BIOME_AUTOTILES,
+  WORLD_BRIDGE_SETS,
   WORLD_CLIFF_SETS,
   WORLD_FENCE_AUTOTILES,
   WORLD_ROAD_AUTOTILES,
   WORLD_WATER_AUTOTILES,
   preferredWorldCliffFacadeKitId,
   resolveWorldBiomeAutotile,
+  resolveWorldBridgeSet,
   resolveWorldCliffSet,
   resolveWorldFenceAutotile,
   resolveWorldRoadAutotile,
@@ -194,5 +196,37 @@ describe("object-gen-v5 all-18-world Astra v3 terrain expansion packs", () => {
     expect(resolveWorldBiomeAutotile("보일러데크")?.slug).toBe("brass-boiler-deck");
     expect(resolveWorldBiomeAutotile("대연회장바닥")?.slug).toBe("great-hall-flagstone");
     expect(resolveWorldBiomeAutotile("밭흙")?.slug).toBe("plowed-crop-soil");
+    expect(resolveWorldBridgeSet("석조다리", "beodeul-city")?.slug).toBe("stone-arch-bridge");
+    expect(resolveWorldBridgeSet("주칠목교", "murim-wuxia")?.slug).toBe("jade-pavilion-bridge");
+    expect(resolveWorldBridgeSet("타이코바시", "sengoku-edo")?.slug).toBe("vermilion-taiko-bridge");
+    expect(resolveWorldBridgeSet("네온보도교", "cyberpunk-city")?.slug).toBe("neon-steel-bridge");
+    expect(resolveWorldBridgeSet("황동철교", "steampunk-city")?.slug).toBe("brass-rivet-bridge");
+  });
+
+  it("bakes all 6 multi-genre walkable upper-layer water bridge kits (3x1 H & 1x3 V, priority='lower')", () => {
+    expect(WORLD_BRIDGE_SETS).toHaveLength(6);
+    for (const def of WORLD_BRIDGE_SETS) {
+      const ts = TILESETS[def.world];
+      const groupsById = new Map((ts.tileGroups ?? []).map((g) => [g.id, g]));
+      const kitsById = new Map((ts.structureKits ?? []).map((k) => [k.id, k]));
+
+      const tg = groupsById.get(def.tileGroupId);
+      const hk = kitsById.get(def.horizontalKitId);
+      const vk = kitsById.get(def.verticalKitId);
+      expect(tg, `${def.world}: missing ${def.tileGroupId}`).toBeDefined();
+      expect(tg!.tileIds).toHaveLength(6);
+      expect(hk, `${def.world}: missing ${def.horizontalKitId}`).toBeDefined();
+      expect(hk!.width).toBe(3);
+      expect(hk!.height).toBe(1);
+      expect(vk, `${def.world}: missing ${def.verticalKitId}`).toBeDefined();
+      expect(vk!.width).toBe(1);
+      expect(vk!.height).toBe(3);
+
+      for (const tid of tg!.tileIds) {
+        expect(ts.passability[tid]).toEqual({ up: true, down: true, left: true, right: true });
+        expect(ts.priority[tid]).toBe("lower");
+        expect(ts.tileMeta?.[tid]?.defaultLayer).toBe("upper");
+      }
+    }
   });
 });

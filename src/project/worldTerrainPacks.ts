@@ -86,6 +86,17 @@ export interface WorldBiomeAutotileDef {
   readonly aliases: readonly string[];
 }
 
+export interface WorldBridgeSetDef {
+  readonly world: ExpandedTerrainWorldSlug;
+  readonly slug: string;
+  readonly tileGroupId: string;
+  readonly horizontalKitId: `${string}-h`;
+  readonly verticalKitId: `${string}-v`;
+  readonly ko: string;
+  readonly en: string;
+  readonly aliases: readonly string[];
+}
+
 function cliffDef(
   world: ExpandedTerrainWorldSlug,
   pfx: string,
@@ -188,6 +199,26 @@ function biomeDef(
     tileGroupId: `${pfx}:at-biome-${slug}`,
     outerGroupId: `${pfx}:at-biome-outer-${slug}`,
     passable,
+    ko,
+    en,
+    aliases,
+  };
+}
+
+function bridgeDef(
+  world: ExpandedTerrainWorldSlug,
+  pfx: string,
+  slug: string,
+  ko: string,
+  en: string,
+  aliases: readonly string[],
+): WorldBridgeSetDef {
+  return {
+    world,
+    slug,
+    tileGroupId: `${pfx}:bridge-${slug}`,
+    horizontalKitId: `${pfx}-bridge-${slug}-h`,
+    verticalKitId: `${pfx}-bridge-${slug}-v`,
     ko,
     en,
     aliases,
@@ -312,6 +343,15 @@ export const WORLD_BIOME_AUTOTILES: readonly WorldBiomeAutotileDef[] = [
   biomeDef("modern-campus", "mcmp", "lecture-wood-floor", "강의동 원목 마루 바닥", "University Lecture-Hall Wood Floor", ["lecture-wood-floor", "강의실바닥", "교실마루", "원목복도"]),
 ];
 
+export const WORLD_BRIDGE_SETS: readonly WorldBridgeSetDef[] = [
+  bridgeDef("beodeul-city", "bd", "stone-arch-bridge", "버들항 석조 아치 다리", "Beodeul Stone Arch Water Bridge", ["stone-arch-bridge", "beodeul-bridge", "석조다리", "아치교", "강다리"]),
+  bridgeDef("murim-wuxia", "mu", "jade-pavilion-bridge", "무림 비취·주칠 목교", "Murim Jade & Lacquer Pavilion Bridge", ["jade-pavilion-bridge", "murim-bridge", "무림다리", "주칠목교", "연못다리"]),
+  bridgeDef("desert-east", "de", "sandstone-canal-bridge", "사막 사암 아치 운하교", "Desert Sandstone Canal Arch Bridge", ["sandstone-canal-bridge", "desert-bridge", "사암다리", "오아시스다리", "사막운하교"]),
+  bridgeDef("sengoku-edo", "se", "vermilion-taiko-bridge", "에도 주홍 타이코바시 목교", "Edo Vermilion Taiko-Bashi Bridge", ["vermilion-taiko-bridge", "taiko-bridge", "타이코바시", "에도다리", "해자다리"]),
+  bridgeDef("cyberpunk-city", "cp", "neon-steel-bridge", "사이버 네온 강철 보도교", "Cyberpunk Neon Steel Footbridge", ["neon-steel-bridge", "cyber-bridge", "네온보도교", "사이버다리", "운하철교"]),
+  bridgeDef("steampunk-city", "sp", "brass-rivet-bridge", "스팀펑크 황동 리벳 철교", "Steampunk Brass Riveted Canal Bridge", ["brass-rivet-bridge", "steampunk-bridge", "황동철교", "리벳다리", "증기운하교"]),
+];
+
 function resolveWorldItem<
   T extends { readonly world: ExpandedTerrainWorldSlug; readonly slug: string; readonly aliases: readonly string[]; readonly ko: string; readonly en: string },
 >(items: readonly T[], query: string | undefined, world?: ExpandedTerrainWorldSlug): T | null {
@@ -375,3 +415,8 @@ export const resolveWorldBiomeAutotile = (
   query: string | undefined,
   world?: ExpandedTerrainWorldSlug,
 ): WorldBiomeAutotileDef | null => resolveWorldItem(WORLD_BIOME_AUTOTILES, query, world);
+
+export const resolveWorldBridgeSet = (
+  query: string | undefined,
+  world?: ExpandedTerrainWorldSlug,
+): WorldBridgeSetDef | null => resolveWorldItem(WORLD_BRIDGE_SETS, query, world);

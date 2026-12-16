@@ -220,7 +220,13 @@
     "se:at-biome:zen-raked-gravel:v:2": 8628,
     "se:at-biome:zen-raked-gravel:v:3": 8629,
     "se:at-biome:zen-raked-gravel:v:4": 8630,
-    "se:at-biome:zen-raked-gravel:outer": 8631
+    "se:at-biome:zen-raked-gravel:outer": 8631,
+    "se:bridge:vermilion-taiko-bridge:h_l": 8632,
+    "se:bridge:vermilion-taiko-bridge:h_m": 8633,
+    "se:bridge:vermilion-taiko-bridge:h_r": 8634,
+    "se:bridge:vermilion-taiko-bridge:v_t": 8635,
+    "se:bridge:vermilion-taiko-bridge:v_m": 8636,
+    "se:bridge:vermilion-taiko-bridge:v_b": 8637
   },
   "baseCount": 8413
 }

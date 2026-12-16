@@ -220,7 +220,13 @@
     "cp:at-biome:grated-catwalk-deck:v:2": 9881,
     "cp:at-biome:grated-catwalk-deck:v:3": 9882,
     "cp:at-biome:grated-catwalk-deck:v:4": 9883,
-    "cp:at-biome:grated-catwalk-deck:outer": 9884
+    "cp:at-biome:grated-catwalk-deck:outer": 9884,
+    "cp:bridge:neon-steel-bridge:h_l": 9885,
+    "cp:bridge:neon-steel-bridge:h_m": 9886,
+    "cp:bridge:neon-steel-bridge:h_r": 9887,
+    "cp:bridge:neon-steel-bridge:v_t": 9888,
+    "cp:bridge:neon-steel-bridge:v_m": 9889,
+    "cp:bridge:neon-steel-bridge:v_b": 9890
   },
   "baseCount": 9666
 }

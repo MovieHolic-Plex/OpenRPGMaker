@@ -220,7 +220,13 @@
     "sp:at-biome:brass-boiler-deck:v:2": 13861,
     "sp:at-biome:brass-boiler-deck:v:3": 13862,
     "sp:at-biome:brass-boiler-deck:v:4": 13863,
-    "sp:at-biome:brass-boiler-deck:outer": 13864
+    "sp:at-biome:brass-boiler-deck:outer": 13864,
+    "sp:bridge:brass-rivet-bridge:h_l": 13865,
+    "sp:bridge:brass-rivet-bridge:h_m": 13866,
+    "sp:bridge:brass-rivet-bridge:h_r": 13867,
+    "sp:bridge:brass-rivet-bridge:v_t": 13868,
+    "sp:bridge:brass-rivet-bridge:v_m": 13869,
+    "sp:bridge:brass-rivet-bridge:v_b": 13870
   },
   "baseCount": 13646
 }

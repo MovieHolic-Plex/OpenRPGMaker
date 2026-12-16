@@ -71,3 +71,15 @@ PYTHONPATH=harness/object-gen-v2 python3 -m objectgen_v2.bake_modern_city_terrai
 ```
 - 핀 잠금 파일: `tiledata/modern-city/bgen-pins/pins-terrain-packs-{a-d,e-f}.json`
 - 런타임 카탈로그·해석기: `src/project/modernCityTerrainPacks.ts` · 거리 구성기 연동: `src/project/modernCityStreetComposer.ts`
+
+## 전 19개 필드 세계관 + 월드맵 오버월드 v2 통합 지형 카탈로그 (`object-gen-v5` / Astra 6.3 Medium v3)
+
+- **전 18개 확장 세계관 (`beodeul-city` + 17개 장르 세계관)**: `src/project/worldTerrainPacks.ts` · 굽기 스크립트 `harness/object-gen-v2/objectgen_v2/bake_world_terrain_packs.py`
+  - **48×32 3-변주 무반복 절벽 26종 (`WORLD_CLIFF_SETS`)**: 모든 절벽이 `3×2` (`-facade`) + **`5×2` 무반복 확장 (`-facade-wide`)** + `1×2` 통행 가능 계단(`-section`) 키트를 제공한다. 스팬 ≥ 5칸이면 `preferredWorldCliffFacadeKitId(def, span)` / `preferredModernCliffFacadeKitId(def, span)`로 5×2 무반복 킷을 우선 배치한다.
+  - **4방 16-마스크 상위 레이어 울타리 21종 (`WORLD_FENCE_AUTOTILES`)**, **8방 47-블롭 수계 17종 (`WORLD_WATER_AUTOTILES`)**, **도로 17종 (`WORLD_ROAD_AUTOTILES`)**, **바이옴·실내 바닥 17종 (`WORLD_BIOME_AUTOTILES`)**.
+  - **다장르 수상 통행 교량 6종 (`WORLD_BRIDGE_SETS`)**: `beodeul-city` 석조 아치교, `murim-wuxia` 비취·주칠 목교, `desert-east` 사암 아치교, `sengoku-edo` 주홍 타이코바시, `cyberpunk-city` 네온 강철 보도교, `steampunk-city` 황동 리벳 철교. 모두 투명 배경 `upperTiles` + `priority: "lower"` + `PASS`로 구워져 하위 통행 불가 수계 위를 그대로 걸어 건널 수 있다(`3×1` 가로 `-h`, `1×3` 세로 `-v` 킷).
+- **월드맵 오버월드 지형 v2 (`worldmap-terrain-v2`, 16종 + `32×32` 거점 랜드마크 6종)**: `src/project/worldmapTerrainV2.ts` · 굽기 `harness/object-gen-v2/objectgen_v2/bake_worldmap_terrain_v2.py`
+  - `public/assets/worldmap-icons/worldmap-authoring.png` append-only(`3,823 → 4,568`타일, `pinDiffs=0`) + 에디터 `worldmapBrushShelf.ts` 전용 `v2 오버월드 지형 (16종)` 및 **「거점」** 탭 `wmi-v2-*` 6종(`동양 오층탑`, `사막 오아시스 성채`, `사이버 메가코프 첨탑`, `스팀펑크 시계탑 공업도시`, `하늘섬 백대리석 신전`, `고딕 첨탑 암흑 성채`) 자동 노출.
+  - 5대 장르군(`fantasy`·`eastern`·`desert`·`modern-sf`·`arcane`): 심해·에메랄드 평원·고원 숲·알파인 산맥·벚꽃숲·카르스트 산맥·계단식 논·황금 모래언덕·산호초 해역·붉은 메사 산맥·메가시티·고속도로망(`upper` 투명 오버레이)·황무지 분화구·하늘섬 운해·수정 산맥·저주받은 가시숲.
+- **AI 조수 도구 직접 연동 (`src/editor/tools/v3/constructionTools.ts`, `src/project/worldmapAutoBrush.ts`)**:
+  - `fill_region` / `lay_path`에 자연어 별칭(예: `"청석길"`, `"에도가도"`, `"가레산스이"`, `"홀로그램방벽"`, `"보일러데크"`, `"벚꽃숲"`, `"고속도로망"`, `"운해"`)을 그대로 넘기면 현재 맵 타일셋에 구워진 해당 오토타일 그룹으로 직접 해석된다.

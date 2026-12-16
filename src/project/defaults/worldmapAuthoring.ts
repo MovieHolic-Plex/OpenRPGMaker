@@ -118,6 +118,49 @@ export function attachWorldmapAuthoringBrushes(t: TilesetDef): boolean {
             before.tileIds = g.tileIds; changed = true;
         }
     }
+    const v2Landmarks = (sheet as { landmarks?: readonly { id: string; name: string; en: string; family: string; width: number; height: number; rows: readonly (readonly number[])[] }[] }).landmarks ?? [];
+    if (v2Landmarks.length) {
+        t.structureKits ??= [];
+        for (const lm of v2Landmarks) {
+            const rows = lm.rows.map((row, dy) => row.map((srcTile, dx) => {
+                const target = remap(srcTile), bottom = dy === lm.height - 1, entrance = bottom && dx === Math.floor(lm.width / 2), walk = !bottom || entrance;
+                t.passability[target] = { up: walk, down: walk, left: walk, right: walk };
+                t.priority[target] = 'upper';
+                t.terrain[target] = 0;
+                t.tileMeta![target] = {
+                    label: entrance ? `${lm.name} 입구` : lm.name,
+                    description: `${lm.name} (${lm.en})`,
+                    defaultLayer: 'upper',
+                    passage: !bottom ? 'star' : entrance ? 'passable' : 'solid',
+                    tags: entrance ? ['worldmap-icon', 'worldmap-v2', lm.family, '입구'] : ['worldmap-icon', 'worldmap-v2', lm.family],
+                    source: 'bundled-default',
+                };
+                return target;
+            }));
+            const kitId = 'wmi-v2-' + lm.id;
+            if (!t.structureKits.some(k => k.id === kitId)) {
+                t.structureKits.push({
+                    id: kitId,
+                    name: lm.name,
+                    kind: 'section',
+                    tileSize: 16,
+                    width: lm.width,
+                    height: lm.height,
+                    rows: rows.map(row => ({ tiles: row.map(() => -1), upperTiles: row })),
+                    learnedFrom: 'db-authored',
+                    ai: {
+                        role: 'prop',
+                        repeatability: 'fixed',
+                        layerHome: 'upper',
+                        description: `${lm.name} (${lm.en})`,
+                        placementRules: '열린 육지 위에 전체 키트로 놓는다. 이동 이벤트는 별도.',
+                        tags: ['worldmap-icon', 'worldmap-v2', lm.family],
+                    },
+                });
+                changed = true;
+            }
+        }
+    }
     return ensureWaterFlags(t) || changed;
 }
 export function createWorldmapAuthoringTileset(): TilesetDef {

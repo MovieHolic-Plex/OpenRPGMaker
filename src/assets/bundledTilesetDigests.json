@@ -12,7 +12,7 @@
     "count": 336
   },
   "beodeul_city": {
-    "digest": "8552017e377430f8f082090f3a217e251d060557eb3b0ef459dc240b057cddd3",
+    "digest": "7b5d1217ad8db93cd7b29377d9c5403024ca5c02990232eb295bcd3bae3c6862",
     "count": 108544
   },
   "beodeul_door": {
@@ -56,12 +56,12 @@
     "count": 15770
   },
   "cyberpunk_city": {
-    "digest": "0dc9d14246497a9b80b5a6f71423a6cd3ecea28569b66be35994b3a4ef2ad1da",
-    "count": 9885
+    "digest": "d8d6efcf4b6437264a292fd9306535a0789e15822fb3d2dc3a1b9e5344867359",
+    "count": 9891
   },
   "desert_east": {
-    "digest": "51acd92cfdb1cd39731c67f4ef824ba011c33310d3c79d01df4d0cd4ef692059",
-    "count": 7115
+    "digest": "b238365672737104da2ea2e5d28373718c851964e93c3a5a37d949c99267793c",
+    "count": 7121
   },
   "emerald_monster_climate": {
     "digest": "c8ad3067e336155edf1903dddab7e0fb24e134d9f60e0abae596ba5b8db50cc4",
@@ -148,8 +148,8 @@
     "count": 2096
   },
   "murim_wuxia": {
-    "digest": "1b5dd68b5cd78d45c01705c7cb07843400d589734f9a7e148a368961a0a4dd12",
-    "count": 8502
+    "digest": "54c52fe9d86b10132af33ca6d0b695797b1756829e16ea31379d3208a65633a5",
+    "count": 8508
   },
   "occult_zombie": {
     "digest": "8f8d80159169c36cbd15edfd98973bf9e057dbc9df402f27d9f7356593b818b9",
@@ -180,8 +180,8 @@
     "count": 480
   },
   "sengoku_edo": {
-    "digest": "cc80b72fe2cb0bc7d27ac113244870fb9af94699ce8259a7fbecf21b4ab4f7f3",
-    "count": 8632
+    "digest": "a9318da896974fce033ed6c18a99067301599878054dd629d85ebb4b41edb90e",
+    "count": 8638
   },
   "sf_station": {
     "digest": "c129bbaa068ab6bb9259055ddf5c6da04d3f37887361c2610408c011954d37e6",
@@ -196,8 +196,8 @@
     "count": 7687
   },
   "steampunk_city": {
-    "digest": "26d297bc3d380958217795a778107c9868d14314f12e149d49274f544a0fb23e",
-    "count": 13865
+    "digest": "cd91e64e71fa263273fc520a3fcf5bf7e6e306c1bced305b86aed3adf1e20701",
+    "count": 13871
   },
   "wasteland_ruins": {
     "digest": "0eb5807b6b93d5443f1219e896015325aa22b8d476fee8b52a6bd687f109342c",
@@ -212,8 +212,8 @@
     "count": 10613
   },
   "worldmap_authoring": {
-    "digest": "6cf5b2fdb32705e8bc64469fec708e74465fe0f0d2c41e9e559eee32225cdfe9",
-    "count": 4836
+    "digest": "ce16112b440a740a994cc1319cefb31e31c89151fa4b0915d0aaccf6a9ea8d8a",
+    "count": 4860
   },
   "worldmap_selected": {
     "digest": "c34ebe514bdabd3dcfdbe35d57db7086ccdd3dc2b1bc6aa203915fbd02d688b5",

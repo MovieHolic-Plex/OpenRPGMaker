@@ -175,7 +175,7 @@ WORLDMAP_V2_SPECS: list[dict[str, Any]] = [
         "name": "v2 광역 고속도로·간선망",
         "en": "Overworld Continental Highway Network",
         "family": "modern-sf",
-        "layer": "lower",
+        "layer": "upper",
         "walkable": True,
         "neighborhood": 4,
         "verifyKind": "track",
@@ -228,6 +228,57 @@ WORLDMAP_V2_SPECS: list[dict[str, Any]] = [
         "walkable": True,
         "neighborhood": 8,
         "verifyKind": "upper_blob",
+        "palette": "harness/object-gen-v2/palettes/gothic-manor.json",
+    },
+]
+
+WORLDMAP_V2_LANDMARKS: list[dict[str, Any]] = [
+    {
+        "slug": "wm-v2-landmark-pagoda",
+        "id": "v2-pagoda-citadel",
+        "name": "동양 오층탑 · 무림 본산",
+        "en": "Eastern Pagoda Citadel",
+        "family": "eastern",
+        "palette": "harness/object-gen-v2/palettes/sengoku-edo.json",
+    },
+    {
+        "slug": "wm-v2-landmark-oasis-citadel",
+        "id": "v2-oasis-citadel",
+        "name": "사막 오아시스 성채 도시",
+        "en": "Desert Oasis Citadel",
+        "family": "desert",
+        "palette": "harness/object-gen-v2/chipsets/desert_east/palette.json",
+    },
+    {
+        "slug": "wm-v2-landmark-cyber-spire",
+        "id": "v2-cyber-spire",
+        "name": "사이버 메가코프 첨탑 본부",
+        "en": "Cyber Megacorp Spire",
+        "family": "modern-sf",
+        "palette": "harness/object-gen-v2/chipsets/cyberpunk_city/palette.json",
+    },
+    {
+        "slug": "wm-v2-landmark-steam-clocktower",
+        "id": "v2-steam-clocktower",
+        "name": "스팀펑크 시계탑 공업도시",
+        "en": "Steampunk Clocktower City",
+        "family": "modern-sf",
+        "palette": "harness/object-gen-v2/palettes/fable-city.json",
+    },
+    {
+        "slug": "wm-v2-landmark-sky-sanctuary",
+        "id": "v2-sky-sanctuary",
+        "name": "하늘섬 천공 백대리석 신전",
+        "en": "Sky Marble Sanctuary",
+        "family": "arcane",
+        "palette": "harness/object-gen-v2/palettes/sky-island.json",
+    },
+    {
+        "slug": "wm-v2-landmark-gothic-castle",
+        "id": "v2-gothic-castle",
+        "name": "고딕 첨탑 암흑 성채",
+        "en": "Gothic Spire Castle",
+        "family": "arcane",
         "palette": "harness/object-gen-v2/palettes/gothic-manor.json",
     },
 ]
@@ -296,6 +347,35 @@ def bake_worldmap_v2(*, dry: bool = False) -> dict[str, Any]:
                 else:
                     errors.append(f"Missing {p}")
         loaded[slug] = imgs
+
+    landmark_loaded: dict[str, list[list[Image.Image]]] = {}
+    from .palette import load_palette as _load_pal, verify_sprite as _verify_sp
+
+    for lm in WORLDMAP_V2_LANDMARKS:
+        slug = lm["slug"]
+        rdir = REPO_ROOT / "tiledata/worldmap-editor/landmarks_v2" / slug
+        pal = _load_pal(REPO_ROOT / lm["palette"])
+        rows_im: list[list[Image.Image]] = []
+        for dy in range(2):
+            row_im: list[Image.Image] = []
+            for dx in range(2):
+                p = rdir / f"t_{dx}_{dy}.png"
+                if not p.is_file():
+                    errors.append(f"Missing landmark crop {p}")
+                    continue
+                im = Image.open(p).convert("RGBA")
+                if im.size != (T, T):
+                    errors.append(f"{p}: expected 16x16, got {im.size}")
+                res = _verify_sp(p, pal)
+                if res.palette_violations > 0 or res.alpha_violations > 0:
+                    errors.append(f"{slug}/{p.name}: pv={res.palette_violations} av={res.alpha_violations}")
+                arr = np.asarray(im)
+                blk = int(((arr[:, :, 3] > 0) & (arr[:, :, 0] == 0) & (arr[:, :, 1] == 0) & (arr[:, :, 2] == 0)).sum())
+                if blk > 0:
+                    errors.append(f"{slug}/{p.name}: pure_black={blk}")
+                row_im.append(im)
+            rows_im.append(row_im)
+        landmark_loaded[slug] = rows_im
 
     if errors:
         raise RuntimeError("Worldmap v2 verification failed:\n" + "\n".join(errors[:25]))
@@ -383,13 +463,45 @@ def bake_worldmap_v2(*, dry: bool = False) -> dict[str, Any]:
             "variantMap": variants,
         })
 
+    new_landmarks: list[dict[str, Any]] = []
+    for lm in WORLDMAP_V2_LANDMARKS:
+        slug = lm["slug"]
+        rows_im = landmark_loaded[slug]
+        rows_tids: list[list[int]] = []
+        for dy in range(2):
+            row_tids: list[int] = []
+            for dx in range(2):
+                bottom = dy == 1
+                entrance = bottom and dx == 1
+                walk = (not bottom) or entrance
+                pkey = f"wm2:lm:{slug}:{dx}:{dy}"
+                tmeta = {
+                    "kind": "worldmap_v2_landmark",
+                    "background": "any",
+                    "label": f"{lm['name']} 입구" if entrance else lm["name"],
+                    "layer": "upper",
+                    "walkable": walk,
+                }
+                row_tids.append(alloc_slot(pkey, rows_im[dy][dx], tmeta))
+            rows_tids.append(row_tids)
+        new_landmarks.append({
+            "id": lm["id"],
+            "slug": slug,
+            "name": lm["name"],
+            "en": lm["en"],
+            "family": lm["family"],
+            "width": 2,
+            "height": 2,
+            "rows": rows_tids,
+        })
+
     rows_n = math.ceil(count / COLS)
     final_h = max(sheet0.height, rows_n * T)
     assert final_h <= 8192, f"worldmap-authoring.png height {final_h} exceeds WebGL 8192px limit"
     added = count - base_count
     print(
         f"[bake_worldmap_v2] baseCount={base_count} -> newCount={count} (+{added} tiles), "
-        f"{len(new_brushes)} v2 brushes, sheet={COLS*T}x{final_h}px"
+        f"{len(new_brushes)} v2 brushes, {len(new_landmarks)} v2 landmarks, sheet={COLS*T}x{final_h}px"
     )
 
     if dry:
@@ -399,6 +511,7 @@ def bake_worldmap_v2(*, dry: bool = False) -> dict[str, Any]:
             "newCount": count,
             "addedTiles": added,
             "brushes": len(new_brushes),
+            "landmarks": len(new_landmarks),
             "sheetHeightPx": final_h,
         }
 
@@ -436,6 +549,7 @@ def bake_worldmap_v2(*, dry: bool = False) -> dict[str, Any]:
     data["count"] = count
     data["tiles"] = tiles_meta
     data["brushes"] = all_brushes
+    data["landmarks"] = new_landmarks
     data["sha256"] = hashlib.sha256(SHEET_PNG.read_bytes()).hexdigest()
     SHEET_JSON.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
@@ -463,6 +577,7 @@ def bake_worldmap_v2(*, dry: bool = False) -> dict[str, Any]:
         "addedTiles": added,
         "brushes": len(new_brushes),
         "totalBrushes": len(all_brushes),
+        "landmarks": len(new_landmarks),
         "sheetHeightPx": final_h,
         "pinDiffs": pin_diffs,
     }

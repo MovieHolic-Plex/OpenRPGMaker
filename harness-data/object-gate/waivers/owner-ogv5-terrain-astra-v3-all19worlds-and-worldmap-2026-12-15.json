@@ -10,9 +10,11 @@
     "modernCityPacks": 64,
     "expandedWorldPacks": 98,
     "worldmapV2Brushes": 16,
-    "totalTerrainPacks": 178,
-    "totalPngFiles": 6182,
-    "uniqueSha256": 6024
+    "totalTerrainPacks": 190,
+    "totalPngFiles": 6248,
+    "uniqueSha256": 6090,
+    "multiGenreBridges": 6,
+    "worldmapV2Landmarks": 6
   },
   "hashes": {
     "cbbab44ecf6cf55880ec8998be464790f0c8bc938fba10272e75d0d19fa3bde4": {
@@ -30132,6 +30134,336 @@
     },
     "272107bad1056aa171fa259db2a56eb62913761d89016f5ab7ff0cd0210d8c4d": {
       "path": "tiledata/wizarding-world/terrain_packs_v3/waters/enchanted-lake/v_4.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "51ece2e413fd28a9d5144cc85676c4d1c319e792d63406868a7000a04791adac": {
+      "path": "tiledata/beodeul-city/terrain_packs_v3/bridges/stone-arch-bridge/h_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ccad0c902ab4779984d97f19b97ac304802ce07683e22fb9743cc67fd8696918": {
+      "path": "tiledata/beodeul-city/terrain_packs_v3/bridges/stone-arch-bridge/h_m.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7b9ab55cefe2b5c8edc1f7a7dd2a432e1e908937d0a26cdd6fdf5f682f9712bb": {
+      "path": "tiledata/beodeul-city/terrain_packs_v3/bridges/stone-arch-bridge/h_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4306d532819b81978138f8e1630a40a81dc0d74a8fda8c351e4ac0787eb5ea9a": {
+      "path": "tiledata/beodeul-city/terrain_packs_v3/bridges/stone-arch-bridge/v_b.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "bb25e375faa885db885f2975b4ab6b33f79f9bcbc8b237ea230551783c956266": {
+      "path": "tiledata/beodeul-city/terrain_packs_v3/bridges/stone-arch-bridge/v_m.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b3951f4a91df424ea55f068baac959f0bd6a5101f9b2f416e2cd59cfbd6aacd0": {
+      "path": "tiledata/beodeul-city/terrain_packs_v3/bridges/stone-arch-bridge/v_t.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "641bea3bfb3049970b3acb4fe67893b517485399aeaf3ca596307e8bbf51c2d4": {
+      "path": "tiledata/cyberpunk-city/terrain_packs_v3/bridges/neon-steel-bridge/h_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "65cac1e98ae38982522d797eb4771e300c94e2c5b15534e8fde3bdea40f83623": {
+      "path": "tiledata/cyberpunk-city/terrain_packs_v3/bridges/neon-steel-bridge/h_m.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b1819ac294cd42528819dc5d56bdc7f4780a765d52fd6657df00145d437b4c7b": {
+      "path": "tiledata/cyberpunk-city/terrain_packs_v3/bridges/neon-steel-bridge/h_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e39bbb023c53183c666a2c337d8ac9698cdb248228ac6243b9e89c02cbacddf8": {
+      "path": "tiledata/cyberpunk-city/terrain_packs_v3/bridges/neon-steel-bridge/v_b.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "934c81af363e269aee95c06345c9e06a61910fb34e641f9ab2cb6e3f250e5454": {
+      "path": "tiledata/cyberpunk-city/terrain_packs_v3/bridges/neon-steel-bridge/v_m.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d21638152f819cb361e4f67de176a8a1fb5b9925b7bec5b59175405ac69cf89f": {
+      "path": "tiledata/cyberpunk-city/terrain_packs_v3/bridges/neon-steel-bridge/v_t.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "56d786cf3b3ff5282690cfa74c79e7cf5165ff2d38c22e66dc7ad9632636da07": {
+      "path": "tiledata/desert-east/terrain_packs_v3/bridges/sandstone-canal-bridge/h_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "91a7f7eb1bdf15b8accc7d6d5e32a29447709ab8042d426d1beb19444d3ddf49": {
+      "path": "tiledata/desert-east/terrain_packs_v3/bridges/sandstone-canal-bridge/h_m.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "706958b94aad7d696717624dd905a7f30fe2961d6c33f411b9dd5d409fc408a6": {
+      "path": "tiledata/desert-east/terrain_packs_v3/bridges/sandstone-canal-bridge/h_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "d810666dd5e5a30a17c589f99a4e749ae2967a8f4e6f014304a680b8114be36a": {
+      "path": "tiledata/desert-east/terrain_packs_v3/bridges/sandstone-canal-bridge/v_b.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2f0c757cf0372e0d6bfbcc7da716ba8461e9db7a037c2f1ea1cea2183ebd9511": {
+      "path": "tiledata/desert-east/terrain_packs_v3/bridges/sandstone-canal-bridge/v_m.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "94c026e50ed88ab869052d9fc7463ccc60b7897e1718a99b7c8bad9251df0cf0": {
+      "path": "tiledata/desert-east/terrain_packs_v3/bridges/sandstone-canal-bridge/v_t.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a07a69e12775e2510dd0136cdc9d39ff7b2b154e070105976bbbb0121e465aaa": {
+      "path": "tiledata/murim-wuxia/terrain_packs_v3/bridges/jade-pavilion-bridge/h_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "b81b3f27febba8c68650145a9442f24a4b9d93925a2c9cc2c3040dfc389c3f0a": {
+      "path": "tiledata/murim-wuxia/terrain_packs_v3/bridges/jade-pavilion-bridge/h_m.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "63743a3e75a2cb8a13c7bfe701cdd43db8ede28930e83776586e682fff2cf8ca": {
+      "path": "tiledata/murim-wuxia/terrain_packs_v3/bridges/jade-pavilion-bridge/h_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "16cec227a6489f552ef85e0912255490163907227a3305c4b56c1ef6dc94c2d4": {
+      "path": "tiledata/murim-wuxia/terrain_packs_v3/bridges/jade-pavilion-bridge/v_b.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "16e3d829de0f643ac6d7a7e3ac0ab3711ed693fef674d0214b3049ac92436d44": {
+      "path": "tiledata/murim-wuxia/terrain_packs_v3/bridges/jade-pavilion-bridge/v_m.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "546399afe098fdba03441f7e049aa66c6565ddf91edb9c30026124b2f933427a": {
+      "path": "tiledata/murim-wuxia/terrain_packs_v3/bridges/jade-pavilion-bridge/v_t.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c0ddb0e14ee4c251e553dcb5844c6770506cf8c405b345c3f59b34602313c938": {
+      "path": "tiledata/sengoku-edo/terrain_packs_v3/bridges/vermilion-taiko-bridge/h_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6aedccb6e4426a5d90f228689dc034c973a636e015ee1df0a1bfe9c8795d6a4c": {
+      "path": "tiledata/sengoku-edo/terrain_packs_v3/bridges/vermilion-taiko-bridge/h_m.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "96f8535102326e8f377be2faad02e8e952107ff707017b446f427774e23c40fd": {
+      "path": "tiledata/sengoku-edo/terrain_packs_v3/bridges/vermilion-taiko-bridge/h_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "addf5e6fe79200860cdbff3ee047f320e63d3de05bdbc8c3d5abf6b361d5594c": {
+      "path": "tiledata/sengoku-edo/terrain_packs_v3/bridges/vermilion-taiko-bridge/v_b.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "710a931282869647c6f0998a1a40ae94576f76c45a2725cbe3751631dcf798f5": {
+      "path": "tiledata/sengoku-edo/terrain_packs_v3/bridges/vermilion-taiko-bridge/v_m.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "7c60be35d73dafdc14e1557a6442345f3e7da2804de287e40ccea949b334a7b6": {
+      "path": "tiledata/sengoku-edo/terrain_packs_v3/bridges/vermilion-taiko-bridge/v_t.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "fdd42cf43591c148d7cfdc448bd140c5a60fc5c6fdeb12a21acd6216d10f1b16": {
+      "path": "tiledata/steampunk-city/terrain_packs_v3/bridges/brass-rivet-bridge/h_l.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "33afbe64dd187e8759d80a4075cdf800b4527eaa30e34457ab7d3e80f64ea028": {
+      "path": "tiledata/steampunk-city/terrain_packs_v3/bridges/brass-rivet-bridge/h_m.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5aa92bcd70b82d76ea137c50c730c81548ac4bc0921101f32c2e312bf7663751": {
+      "path": "tiledata/steampunk-city/terrain_packs_v3/bridges/brass-rivet-bridge/h_r.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "29c69a790baab1f469b1f33b4b846ab49108a9b0de06fc77f792913fbdea6f6a": {
+      "path": "tiledata/steampunk-city/terrain_packs_v3/bridges/brass-rivet-bridge/v_b.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e99570be996e3ed8448d25dc92809dae9b32e4773b0d11517a02b0ea6a92b849": {
+      "path": "tiledata/steampunk-city/terrain_packs_v3/bridges/brass-rivet-bridge/v_m.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1e3920bcee8eae250e34b5b22ecf738957fd0f48fa12747492411f959fbd4b4b": {
+      "path": "tiledata/steampunk-city/terrain_packs_v3/bridges/brass-rivet-bridge/v_t.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "1a59422e1adc5680f498f436144dadb60c01ce4e72ae5308939580d5191a98a7": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-cyber-spire/landmark.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "ae8a1c8770a3e0d676b6f5583ed1db06c8eee1a7a228ee34812328c8194709ca": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-cyber-spire/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a683d461ec9ee34525a3508e06d2ddf2349a2f4d5bd772934a2edc51d4331f14": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-cyber-spire/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "55f13021531ebef61598fef64bc142c46f12bcd7e69ca6a8ba3f83d64339ece0": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-cyber-spire/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "0a2882f60e7fe8ac10b06fa4249294383c6570742b3a4106d3248d7c0c670d58": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-cyber-spire/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "16d4b9bea5e893ed770b5c1c5abcc484203ca134bf30ada8aeef4bd2e967ff27": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-gothic-castle/landmark.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "01d218035724e0f37a7a0e1c7f7c4bd5ecde0dfe9129730b79b35a60bc0229be": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-gothic-castle/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "e189f2f3ebda3613173720bbca94af551c06d0184754d6bf93c82a4ff7cd28f8": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-gothic-castle/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3c1dd12056ff9fea3e07740a6e0bdf0d090febd3d3eb2d715ea12a34b10a1484": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-gothic-castle/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "48bf551b3a46077499f5a1b769b55ba8a254fef7022cceefd92b6c35463c9d8d": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-gothic-castle/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "de9b3b04c6f6130c096e7ab9f9d63f30309a36be9bdff2aa8706643d4db3ae90": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-oasis-citadel/landmark.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "4c491c1c4dd55df3e445e720f3419a6e3117438a6e2c0c32a3400954ee240919": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-oasis-citadel/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "2fc6210f89430c414d49a476e1fe74e5f9fdcfdfda152fa5729b238051111fa6": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-oasis-citadel/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "a1fffb0d20a1f77c5f3b0a9f2d52d814c5211de7ecfb480ae49ac623599309ca": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-oasis-citadel/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "712634c0b48496f8f119b0bf39c4e93592312fa645f551daad5fde43758b3be2": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-oasis-citadel/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3bca00cbce051acfc43ef546c32866907c4d5e804739688470fad4bf8ebcc555": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-pagoda/landmark.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "10ae0fd77e7636cc212af55354e460af552ee8086117929170c39c1208a86b3c": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-pagoda/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "44feee2b8ab3922449b25b1c25d925e6110c35123446cbb93aaefc793b99e6cb": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-pagoda/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "feca3ea46e82e11f5276491ff48de8f6f9d30c6815c9a788a7f54a50b86fa9f0": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-pagoda/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "49ce12c0da262eec985323cf35a8bfe52dd95580ebdac1e789acc49401994b4e": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-pagoda/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5c04848471b995f89924e09c71938210aa8617904463d12291fa445bc104d775": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-sky-sanctuary/landmark.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "6d160687b89a4fca7af741c05f0cb0f310d6c65a90572755d762a0fa88707290": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-sky-sanctuary/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "5f0ece725d0a16b8b28f20ccbdfd04f986ae28979c0510d1c00529151781d437": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-sky-sanctuary/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "bdb690f92c81f93e723e31bd8fd7f88d399679003e0fdf639197f57437693333": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-sky-sanctuary/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8db5aff420723c45db0369efebd898bffdc56d96e7db5dd4d2655f52dbaaf9b4": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-sky-sanctuary/t_1_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3b16e608937d33a50c38bc5ec6b815c8b3703623c924de658ebd4fba4d66f89d": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-steam-clocktower/landmark.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "8326667d7deece2e59ac29e5939d287588660867d1fc8b4bca35eecd9a22a5fa": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-steam-clocktower/t_0_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "c9c9880fc655514e9df3429332e34fcf1c3f958cdc49a1cfbe53775c54975236": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-steam-clocktower/t_0_1.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "3ef74a6fc2ca7e482045633f5dd540b7957f5aeb6c3d05d2e749ef0614aef936": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-steam-clocktower/t_1_0.png",
+      "kind": "tileset",
+      "generator": "object-gen-v5/astra-6.3-medium-v3"
+    },
+    "dbaa24ab801d53cbd7d7ad5124556b367bae8aea0228c3f8be0abe30a676c0be": {
+      "path": "tiledata/worldmap-editor/landmarks_v2/wm-v2-landmark-steam-clocktower/t_1_1.png",
       "kind": "tileset",
       "generator": "object-gen-v5/astra-6.3-medium-v3"
     }

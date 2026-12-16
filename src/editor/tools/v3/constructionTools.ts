@@ -7,6 +7,18 @@
 
 import { autotileGroupsForTileset } from "@/project/defaults/autotileGroups";
 import { resolveModernRoadCondition } from "@/project/modernCityRoadAutotiles";
+import {
+  resolveModernBiomeAutotile,
+  resolveModernFenceAutotile,
+  resolveModernTrackAutotile,
+  resolveModernWaterAutotile,
+} from "@/project/modernCityTerrainPacks";
+import {
+  resolveWorldBiomeAutotile,
+  resolveWorldFenceAutotile,
+  resolveWorldRoadAutotile,
+  resolveWorldWaterAutotile,
+} from "@/project/worldTerrainPacks";
 import { worldmapAutoTile, worldmapEraseTile, worldmapMaterialGroup } from '@/project/worldmapAutoBrush';
 import { autotileGroupLayer, shapeAllAutotileGroupsAround } from "@/project/defaults/autotileEngine";
 import { isPassable, tilePassability } from "@/project/collision";
@@ -727,6 +739,49 @@ function autotileGroupForVocab(tileset: TilesetDef, group: TileGroupMetadata): A
   return best;
 }
 
+/**
+ * Resolve natural-language Korean/English terrain aliases for all 19 baked Astra v3 field worlds
+ * (roads, waters, biomes/indoor floors, 16-mask fences & tracks), returning a group ONLY when
+ * that exact baked tileGroupId exists on the active tileset with a matching autotile group.
+ */
+function directExpandedTerrainGroup(
+  tileset: TilesetDef,
+  material: unknown,
+  kinds: readonly ("road" | "water" | "biome" | "fence" | "track")[],
+): TileGroupMetadata | undefined {
+  if (typeof material !== "string" || !material.trim()) return undefined;
+  const groups = tileset.tileGroups ?? [];
+  if (groups.length === 0) return undefined;
+  const findPresent = (groupId: string | undefined): TileGroupMetadata | undefined => {
+    if (!groupId) return undefined;
+    const hit = groups.find((g) => g.id === groupId);
+    return hit && autotileGroupForVocab(tileset, hit) ? hit : undefined;
+  };
+  for (const kind of kinds) {
+    if (kind === "road") {
+      const hit = findPresent(resolveModernRoadCondition(material)?.tileGroupId)
+        ?? findPresent(resolveWorldRoadAutotile(material)?.tileGroupId);
+      if (hit) return hit;
+    } else if (kind === "water") {
+      const hit = findPresent(resolveWorldWaterAutotile(material)?.tileGroupId)
+        ?? findPresent(resolveModernWaterAutotile(material)?.tileGroupId);
+      if (hit) return hit;
+    } else if (kind === "biome") {
+      const hit = findPresent(resolveWorldBiomeAutotile(material)?.tileGroupId)
+        ?? findPresent(resolveModernBiomeAutotile(material)?.tileGroupId);
+      if (hit) return hit;
+    } else if (kind === "fence") {
+      const hit = findPresent(resolveWorldFenceAutotile(material)?.tileGroupId)
+        ?? findPresent(resolveModernFenceAutotile(material)?.tileGroupId);
+      if (hit) return hit;
+    } else if (kind === "track") {
+      const hit = findPresent(resolveModernTrackAutotile(material)?.tileGroupId);
+      if (hit) return hit;
+    }
+  }
+  return undefined;
+}
+
 const layPath: ToolDefinition = {
   name: "lay_path",
   description:
@@ -751,14 +806,16 @@ const layPath: ToolDefinition = {
     const { map, tileset } = requireMapContext(draft, args, PATH_EXAMPLE);
     const points = coercePointArray(args.points, "points", PATH_EXAMPLE);
     if (points.length < 2) failWithExample("points는 경유점 2개 이상이어야 합니다", PATH_EXAMPLE);
-    const roadCond = typeof args.material === "string" ? resolveModernRoadCondition(args.material) : undefined;
-    const directRoadGroup = roadCond ? (tileset.tileGroups ?? []).find((g) => g.id === roadCond.tileGroupId) : undefined;
-    const { group, softConfirm } = directRoadGroup && autotileGroupForVocab(tileset, directRoadGroup)
+    const directRoadGroup = directExpandedTerrainGroup(tileset, args.material, ["road", "track"]);
+    const { group, softConfirm } = directRoadGroup
       ? { group: directRoadGroup, softConfirm: undefined }
       : requireMaterialGroup(tileset, args.material, PATH_EXAMPLE, { preferRoles: ["terrain"], requireAutotileGroup: true });
     const autotile = autotileGroupForVocab(tileset, group);
     const worldmapAuto = worldmapMaterialGroup(tileset, args.material)?.id === group.id;
-    if (!autotile || (autotile.neighborhood ?? 4) !== 8 && !group.id.startsWith('worldmap-brush-road-')) {
+    const allowFourWayPath = group.id.startsWith("worldmap-brush-road-")
+      || group.id === "worldmap-brush-wm_v2_highway_network-any"
+      || group.id.includes(":at-track-");
+    if (!autotile || (autotile.neighborhood ?? 4) !== 8 && !allowFourWayPath) {
       throw new ToolError(
         `길 어휘 '${group.name}'(${group.id})에 8-이웃 variantMap 오토타일 정의가 없습니다. 승인 시 오토타일 정의가 필요합니다(inner corner 마감용) — 타일셋 오토타일 편집기에서 8방향 그룹을 정의하세요. — 다시 보낼 형식 예시: ${JSON.stringify(PATH_EXAMPLE)}`,
         { code: "path-needs-autotile", mapId: map.id }
@@ -778,9 +835,14 @@ const layPath: ToolDefinition = {
     const inLockRegion = (x: number, y: number): boolean =>
       !lockActive || (x >= lock!.x && y >= lock!.y && x < lock!.x + lock!.width && y < lock!.y + lock!.height);
     const painted: Point[] = [];
+    const upperPath = autotileGroupLayer(autotile) === "upper";
     for (const cell of repair.cells) {
       if (!inMapBounds(map, cell.x, cell.y) || !inLockRegion(cell.x, cell.y)) continue;
-      paintRoadGround(map, tileset, cell.x, cell.y, worldmapAuto ? worldmapAutoTile(map, tileset, body, cell.x, cell.y, repair.cells) : body);
+      if (upperPath) {
+        setUpper(map, cell.x, cell.y, body);
+      } else {
+        paintRoadGround(map, tileset, cell.x, cell.y, worldmapAuto ? worldmapAutoTile(map, tileset, body, cell.x, cell.y, repair.cells) : body);
+      }
       painted.push(cell);
     }
     if (painted.length === 0) {
@@ -1142,7 +1204,11 @@ const fillRegion: ToolDefinition = {
     // 「물」·「호수」·「연못」은 라벨 검색에 맡기지 않는다 — 화산 시트는 물 칸 라벨이 「용암 · 물 오토타일」이라 「물」이
     // 단일 타일로 잡혀 fill-needs-group 으로 실패했다(2026-09-27 실측). 시트의 물 오토타일 그룹으로 바로 간다.
     const waterGroup = plainWaterMaterialGroup(tileset, args.material);
+    const expandedGroup = waterGroup
+      ? undefined
+      : directExpandedTerrainGroup(tileset, args.material, ["water", "biome", "road", "fence", "track"]);
     const { group, softConfirm } = waterGroup ? { group: waterGroup, softConfirm: undefined }
+      : expandedGroup ? { group: expandedGroup, softConfirm: undefined }
       : requireMaterialGroup(tileset, args.material, shapeExample, { preferRoles: ["water", "terrain", "road"], requireAutotileGroup: true });
     const autotile = autotileGroupForVocab(tileset, group);
     // 겹침 오토타일(울타리·주차선)은 3층이 집이다 — layer 를 안 주면 거기에 깐다(바닥을 지우지 않는다).
