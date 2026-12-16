@@ -63,7 +63,7 @@ LegacyDb 설정은 과거 데이터 이관에만 필요하다. 제거 현황은 
 ## 1a. Mac / 개인 로컬 실행 (2026-09-21)
 
 Node.js 24 LTS와 npm을 설치하고, 본인에게 쓰기 권한이 있는 체크아웃에서 실행한다.
-`Start RPG Maker.command` 또는 `npm run mac:launch`는 SQLite 저장 브리지가 있는 로컬 호스트를 연다.
+`npm run mac:launch`(내부 체크아웃에는 같은 일을 하는 `Start RPG Maker.command` 도 있다 — 공개 저장소에서는 `scripts/oss/publicSet.mjs` 가 뺀다)는 SQLite 저장 브리지가 있는 로컬 호스트를 연다.
 처음에는 프로젝트 폴더를 선택한다. 기존 `project.sqlite` 폴더는 열고, 없는 새 폴더는 초기화한다.
 기존 일반 폴더에는 빈 프로젝트를 덮어 만들지 않는다.
 
