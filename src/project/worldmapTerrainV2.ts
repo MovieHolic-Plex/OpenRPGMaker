@@ -1,7 +1,6 @@
 // project/worldmapTerrainV2.ts
 // `worldmap-terrain-v2` (object-gen-v5 Astra 6.3 Medium v3 전면 리메이크 오버월드 카탈로그 & 해석기).
-// 29종 오버월드 연결 붓 + 6종 수상 통행 오버월드 교량 + 164종 장르 거점·탑 랜드마크(3x3·2x3·2x2) + 66종 1x1 해양·대륙 소품을 통합 제공한다.
-import objectsCatalog from "../assets/worldmapV2ObjectsCatalog.json";
+// 29종 오버월드 연결 붓 + 6종 수상 통행 오버월드 교량 + 24종 장르 거점 랜드마크 + 6종 해양·대륙 소품을 통합 제공한다.
 
 export type WorldmapTerrainFamily = "fantasy" | "eastern" | "desert" | "modern-sf" | "arcane";
 export type WorldmapBrushCategory = "water" | "land" | "cover" | "route";
@@ -165,19 +164,6 @@ export const WORLDMAP_V2_LANDMARKS: readonly WorldmapV2LandmarkDef[] = [
   wmLandmark("v2-volcano-citadel", "wm-v2-landmark-volcano-citadel", "arcane", 2, 2, "화산 분화구 마왕성", "Volcanic Demon Lord Citadel", ["volcano-citadel", "마왕성", "화산성채", "용암요새"]),
   wmLandmark("v2-swamp-ruins", "wm-v2-landmark-swamp-ruins", "arcane", 2, 2, "저주받은 늪지 고대 폐허", "Cursed Bog Sunken Ruins", ["swamp-ruins", "늪지폐허", "저주폐허", "수몰유적"]),
   wmLandmark("v2-megalith-altar", "wm-v2-landmark-megalith-altar", "desert", 2, 2, "선사 거석 환상열석 제단", "Prehistoric Megalith Stone Circle", ["megalith-altar", "거석제단", "환상열석", "선사유적"]),
-  // WM-200 Expansion: 140 additional 3x3 / 2x3 / 2x2 overworld capitals, towers & landmarks
-  ...objectsCatalog.landmarks.map((o) =>
-    wmLandmark(
-      o.id,
-      o.slug,
-      o.family as WorldmapTerrainFamily,
-      o.width,
-      o.height,
-      o.ko,
-      o.en,
-      [o.slug, o.ko.replace(/\s+/g, ""), o.en.toLowerCase()],
-    ),
-  ),
 ];
 
 export interface WorldmapV2PropDef {
@@ -208,17 +194,6 @@ export const WORLDMAP_V2_PROPS: readonly WorldmapV2PropDef[] = [
   wmProp("v2-prop-sea-reefs", "desert", false, "해안 암초 군락", "Coastal Sea Reefs", ["암초", "해안암초", "reefs"]),
   wmProp("v2-prop-wooden-pier", "fantasy", true, "항구 목조 부두", "Coastal Timber Pier", ["목조부두", "선착장", "pier"]),
   wmProp("v2-prop-ancient-obelisk", "arcane", false, "고대 웨이포인트 오벨리스크", "Ancient Waypoint Obelisk", ["오벨리스크", "웨이포인트", "obelisk"]),
-  // WM-200 Expansion: 60 additional 1x1 miniature camps, ships, vehicles, shrines & waypoints
-  ...objectsCatalog.props.map((o) =>
-    wmProp(
-      o.id,
-      o.family as WorldmapTerrainFamily,
-      o.walkable,
-      o.ko,
-      o.en,
-      [o.id.replace(/^v2-obj-/, ""), o.ko.replace(/\s+/g, ""), o.en.toLowerCase()],
-    ),
-  ),
 ];
 
 const THEME_FAMILY_MAP: Record<string, readonly WorldmapTerrainFamily[]> = {
