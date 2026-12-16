@@ -7,10 +7,13 @@ import {
   PIRATE_DEFAULT_SIZE,
   PIRATE_MAP_KINDS,
   PIRATE_MIN_SIZE,
+  PIRATE_SHIP_FACINGS,
   PIRATE_SHIP_STYLES,
   PIRATE_SHIP_WEATHERS,
+  pirateShipFacingFromText,
   pirateShipStyleFromText,
   type PirateMapKind,
+  type PirateShipFacing,
   type PirateShipStyle,
   type PirateShipWeather,
 } from "@/project/pirateIslesComposer";
@@ -50,6 +53,7 @@ export const COMPOSE_PIRATE_ISLES_MAP_TOOL: ToolDefinition = {
       kind: { type: "string", enum: [...PIRATE_MAP_KINDS], description: "맵 종류" },
       seed: { type: "integer", minimum: 0, description: "씨앗 — 다른 값이면 다른 배치. 생략하면 맵별 자동 분산 시드" },
       shipStyle: { type: "string", enum: ["auto", ...PIRATE_SHIP_STYLES], description: "선박 아키타입(kind: deck|ship 전용). auto 면 맵 이름 추론 또는 미사용 스타일 자동 선택" },
+      shipFacing: { type: "string", enum: ["auto", ...PIRATE_SHIP_FACINGS], description: "선박 항해 방향(kind: deck 전용): east(→)|west(←)|north(↑)|south(↓). auto 면 맵 이름 추론 또는 미사용 방향 자동 분산" },
       weather: { type: "string", enum: ["auto", ...PIRATE_SHIP_WEATHERS], description: "항해 기후·조명(kind: deck 전용): clear|sunset|storm|mist|night" },
       replace: { type: "boolean", description: "이미 칠한 맵을 지우고 다시 짠다" },
       exits: EXIT_SIDES_SCHEMA,
@@ -81,6 +85,11 @@ export const COMPOSE_PIRATE_ISLES_MAP_TOOL: ToolDefinition = {
     const shipStyle: PirateShipStyle | undefined = isShipKind
       ? (explicitStyle ?? pirateShipStyleFromText(map.name) ?? pickNonRepeatingTagStyle(draft, mapId, PIRATE_SHIP_STYLES, seed, "ship-style:"))
       : undefined;
+    const rawFacing = typeof args.shipFacing === "string" ? args.shipFacing.trim() : "auto";
+    const explicitFacing = (PIRATE_SHIP_FACINGS as readonly string[]).includes(rawFacing) ? (rawFacing as PirateShipFacing) : undefined;
+    const shipFacing: PirateShipFacing | undefined = kind === "deck"
+      ? (explicitFacing ?? pirateShipFacingFromText(map.name) ?? pickNonRepeatingTagStyle(draft, mapId, PIRATE_SHIP_FACINGS, seed + 17, "ship-facing:"))
+      : undefined;
     const rawWeather = typeof args.weather === "string" ? args.weather.trim() : "auto";
     const weather: PirateShipWeather | "auto" = (PIRATE_SHIP_WEATHERS as readonly string[]).includes(rawWeather)
       ? (rawWeather as PirateShipWeather)
@@ -91,11 +100,12 @@ export const COMPOSE_PIRATE_ISLES_MAP_TOOL: ToolDefinition = {
     const result = composePirateIslesMap(next, tileset, kind, seed, undefined, {
       ...(exits.length ? { exits } : {}),
       ...(shipStyle ? { shipStyle } : {}),
+      ...(shipFacing ? { shipFacing } : {}),
       ...(kind === "deck" ? { weather } : {}),
     });
     if (result.placed.length < 4) throw new ToolError(`맵을 짜지 못했다 — 기물 ${result.placed.length}개만 놓였다. 맵을 더 크게 하거나 다른 seed 를 준다`, { code: "compose-failed", mapId });
     compactMapLayers(next);
-    const labels = labelPirateAreas(next, result.areas, result.shipStyle);
+    const labels = labelPirateAreas(next, result.areas, result.shipStyle, result.shipFacing);
     const moved: string[] = [];
     for (const ev of next.events ?? []) {
       if (isPassable(draft, next, ev.x, ev.y)) continue;
@@ -117,6 +127,7 @@ export const COMPOSE_PIRATE_ISLES_MAP_TOOL: ToolDefinition = {
       data: {
         mapId, kind, seed,
         ...(result.shipStyle ? { shipStyle: result.shipStyle } : {}),
+        ...(result.shipFacing ? { shipFacing: result.shipFacing } : {}),
         ...(result.weather ? { weather: result.weather } : {}),
         areas: result.areas, spawn: result.spawn, placed: result.placed.length, skipped: result.skipped, unreachable: result.unreachable,
         ...(exits.length ? { exits: result.exits, exitsMissing: result.exitsMissing } : {}),

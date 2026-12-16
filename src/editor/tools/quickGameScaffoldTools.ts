@@ -5,10 +5,13 @@
 // qa-game check 막힘 0·경고 0으로 즉시 플레이 가능한 게임 골격을 만든다.
 import { isPassable } from "@/project/collision";
 import {
+  PIRATE_SHIP_FACINGS,
   PIRATE_SHIP_STYLES,
   PIRATE_SHIP_WEATHERS,
   PIRATE_SHIP_STYLE_KO,
+  pirateShipFacingFromText,
   pirateShipStyleFromText,
+  type PirateShipFacing,
   type PirateShipStyle,
   type PirateShipWeather,
 } from "@/project/pirateIslesComposer";
@@ -376,6 +379,7 @@ export const SCAFFOLD_QUICK_GAME_TOOL: ToolDefinition = {
       seed: { type: "integer", minimum: 0, description: "변주 시드(생략 시 제목·장르 기반 자동 분산)" },
       world: { type: "string", description: "세계관 지정(선택: snow_north|desert_east|sengoku_edo|gothic|wizarding|wasteland|sf_station|occult_zombie|sky_island|murim_wuxia|prehistoric|pirate_isles)" },
       shipStyle: { type: "string", enum: ["auto", ...PIRATE_SHIP_STYLES], description: "voyage 장르 선박 아키타입(7종)" },
+      shipFacing: { type: "string", enum: ["auto", ...PIRATE_SHIP_FACINGS], description: "voyage 장르 선박 항해 방향(4방위: east|west|north|south)" },
       weather: { type: "string", enum: ["auto", ...PIRATE_SHIP_WEATHERS], description: "voyage 장르 항해 기후·조명(5종)" },
       uiLook: { type: "string", enum: [...UI_LOOK_IDS], description: "UI 룩 강제 지정(생략 시 세계관 자동 선택)" },
       heroName: { type: "string", description: "주인공 이름(선택)" },
@@ -425,12 +429,17 @@ export const SCAFFOLD_QUICK_GAME_TOOL: ToolDefinition = {
     // 1. 맵 1 & 맵 2 생성 (실제 create_map / compose_pirate_isles_map 구성기 경로 사용)
     if (genre === "voyage" && pirateTool && chosenShipStyle) {
       const rawWeather = typeof args.weather === "string" ? args.weather.trim() : "auto";
+      const rawFacing = typeof args.shipFacing === "string" ? args.shipFacing.trim() : "auto";
+      const explicitFacing: PirateShipFacing | "auto" = (PIRATE_SHIP_FACINGS as readonly string[]).includes(rawFacing)
+        ? (rawFacing as PirateShipFacing)
+        : (pirateShipFacingFromText(rawTitle) ?? "auto");
       createMapTool.run(draft, { id: map1Id, name: bp.map1Name, width: 46, height: 30, tilesetId: "pirate_isles", bgm: { mode: "none" } });
       const deckRes = pirateTool.run(draft, {
         mapId: map1Id,
         kind: "deck",
         seed,
         shipStyle: chosenShipStyle,
+        shipFacing: explicitFacing,
         weather: (PIRATE_SHIP_WEATHERS as readonly string[]).includes(rawWeather) ? rawWeather : "auto",
       });
       chosenWeather = (deckRes.data as { weather?: PirateShipWeather } | undefined)?.weather;

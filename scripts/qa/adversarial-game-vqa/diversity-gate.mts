@@ -14,7 +14,7 @@ import {
 import { createBlankMap } from "../../../src/project/defaults/defaultMaps.ts";
 import { createPirateIslesTileset, PIRATE_ISLES_ID } from "../../../src/project/defaults/pirateIsles.ts";
 import { layerTileAt } from "../../../src/project/mapLayers.ts";
-import { PIRATE_SHIP_STYLES, type PirateShipStyle } from "../../../src/project/pirateIslesComposer.ts";
+import { PIRATE_SHIP_FACINGS, PIRATE_SHIP_STYLES, type PirateShipFacing, type PirateShipStyle } from "../../../src/project/pirateIslesComposer.ts";
 import { COMPOSE_PIRATE_ISLES_MAP_TOOL } from "../../../src/editor/tools/pirateIslesTools.ts";
 import type { GameMap, Project } from "../../../src/project/types.ts";
 
@@ -60,6 +60,7 @@ interface ShipRecord {
   index: number;
   mapId: string;
   shipStyle: PirateShipStyle;
+  shipFacing: PirateShipFacing;
   weather: string;
   seed: number;
   placed: number;
@@ -72,23 +73,25 @@ const shipsDir = resolve(outRoot, "ships");
 mkdirSync(shipsDir, { recursive: true });
 const shipRecords: ShipRecord[] = [];
 const renderPayload: Record<string, unknown>[] = [];
+const ARROW: Record<PirateShipFacing, string> = { east: "->", west: "<-", north: "^", south: "v" };
 
 for (let i = 1; i <= 7; i++) {
   const m = createBlankMap(`항해 선박 ${i}`, 46, 30, PIRATE_ISLES_ID, 16, pirateTs);
   shipProject.maps[m.id] = m;
-  // Intentionally omit seed & shipStyle to test default non-repeating behavior!
+  // Intentionally omit seed, shipStyle & shipFacing to test default non-repeating behavior!
   const res = COMPOSE_PIRATE_ISLES_MAP_TOOL.run(shipProject, { mapId: m.id, kind: "deck" });
-  const d = res.data as { shipStyle: PirateShipStyle; weather: string; seed: number; placed: number; unreachable: number };
+  const d = res.data as { shipStyle: PirateShipStyle; shipFacing: PirateShipFacing; weather: string; seed: number; placed: number; unreachable: number };
   const built = shipProject.maps[m.id]!;
   const cells: string[] = [];
   for (let k = 0; k < built.width * built.height; k++) {
     cells.push(`${built.lowerTiles[k]}:${layerTileAt(built, 2, k)}:${layerTileAt(built, 3, k)}:${layerTileAt(built, 4, k)}`);
   }
-  const pngPath = resolve(shipsDir, `ship-${i}-${d.shipStyle}.png`);
+  const pngPath = resolve(shipsDir, `ship-${i}-${d.shipStyle}-${d.shipFacing}.png`);
   shipRecords.push({
     index: i,
     mapId: m.id,
     shipStyle: d.shipStyle,
+    shipFacing: d.shipFacing,
     weather: d.weather,
     seed: d.seed,
     placed: d.placed,
@@ -97,13 +100,13 @@ for (let i = 1; i <= 7; i++) {
     pngPath,
   });
   renderPayload.push({
-    label: `#${i} ${d.shipStyle} (${d.weather})`,
+    label: `#${i} ${d.shipStyle} [${d.shipFacing} ${ARROW[d.shipFacing]}] (${d.weather})`,
     pngPath,
     tilesPerRow: pirateTs.tilesPerRow,
     tileSize: pirateTs.tileSize,
     ...serializeMapLayers(built),
   });
-  console.log(`  [#${i}] style=${d.shipStyle.padEnd(9)} weather=${d.weather.padEnd(6)} seed=${String(d.seed).padStart(5)} placed=${d.placed} unreachable=${d.unreachable}`);
+  console.log(`  [#${i}] style=${d.shipStyle.padEnd(9)} facing=${d.shipFacing.padEnd(5)} ${ARROW[d.shipFacing]} weather=${d.weather.padEnd(6)} seed=${String(d.seed).padStart(5)} placed=${d.placed} unreachable=${d.unreachable}`);
 }
 
 // Compute pairwise tile-grid difference
@@ -125,6 +128,7 @@ for (let a = 0; a < shipRecords.length; a++) {
 }
 const avgTileDiff = sumTileDiff / Math.max(1, pairCount);
 const uniqueStyles = new Set(shipRecords.map((r) => r.shipStyle)).size;
+const uniqueFacings = new Set(shipRecords.map((r) => r.shipFacing)).size;
 const totalUnreachable = shipRecords.reduce((s, r) => s + r.unreachable, 0);
 
 // Render pixel-accurate PNGs + contact sheet + visual pixel diff via Python Pillow
@@ -212,13 +216,13 @@ print(json.dumps({"minVisualDiffPct": round(min_vis, 2), "avgVisualDiffPct": rou
 `], { encoding: "utf8" }).trim();
 
 const visStats = JSON.parse(pyOut) as { minVisualDiffPct: number; avgVisualDiffPct: number };
-console.log(`  Ship Diversity: uniqueStyles=${uniqueStyles}/${PIRATE_SHIP_STYLES.length}, minTileDiff=${minTileDiff.toFixed(1)}%, avgTileDiff=${avgTileDiff.toFixed(1)}%, minVisualDiff=${visStats.minVisualDiffPct}%, avgVisualDiff=${visStats.avgVisualDiffPct}%`);
+console.log(`  Ship Diversity: uniqueStyles=${uniqueStyles}/${PIRATE_SHIP_STYLES.length}, uniqueFacings=${uniqueFacings}/${PIRATE_SHIP_FACINGS.length}, minTileDiff=${minTileDiff.toFixed(1)}%, avgTileDiff=${avgTileDiff.toFixed(1)}%, minVisualDiff=${visStats.minVisualDiffPct}%, avgVisualDiff=${visStats.avgVisualDiffPct}%`);
 
 // ── PART B: 5-Genre (+2 Ship Archetype) B-Grade One-Click Game Factory + QA Gate ─
 console.log("\n═══ PART B: 6 B-Grade Games via scaffold_quick_game + qa-game check ═══");
 const factoryJobs: { id: string; args: Record<string, unknown> }[] = [
-  { id: "01-voyage-boarding", args: { genre: "voyage", shipStyle: "boarding", title: "접현 전투! 두 척의 바다", seed: 401 } },
-  { id: "02-voyage-ghost", args: { genre: "voyage", shipStyle: "ghost", title: "안개 속 저주받은 유령선", seed: 402 } },
+  { id: "01-voyage-boarding", args: { genre: "voyage", shipStyle: "boarding", shipFacing: "north", title: "북상 접현 전투! 두 척의 바다", seed: 401 } },
+  { id: "02-voyage-ghost", args: { genre: "voyage", shipStyle: "ghost", shipFacing: "west", title: "서쪽 안개 속 유령선", seed: 402 } },
   { id: "03-village-desert", args: { genre: "village-dungeon", world: "desert_east", title: "황금 오아시스와 모래의 왕", seed: 403 } },
   { id: "04-mystery-gothic", args: { genre: "mystery", world: "gothic", title: "황혼 저택의 암호", seed: 404 } },
   { id: "05-survival-sf", args: { genre: "survival", world: "sf_station", title: "오르빗 섹터 9 탈출", seed: 405 } },
@@ -302,6 +306,7 @@ for (const job of factoryJobs) {
 // ── Gate Assertions ────────────────────────────────────────────────────────────
 const gateChecks = {
   uniqueShipStylesAll7: uniqueStyles === PIRATE_SHIP_STYLES.length,
+  uniqueShipFacingsAll4: uniqueFacings === PIRATE_SHIP_FACINGS.length,
   zeroUnreachableShips: totalUnreachable === 0,
   minTileDiffPass: minTileDiff >= 20,
   minVisualDiffPass: visStats.minVisualDiffPct >= 15,
@@ -317,7 +322,8 @@ const report = {
   shipDiversity: {
     count: shipRecords.length,
     uniqueStyles,
-    styles: shipRecords.map((r) => ({ index: r.index, shipStyle: r.shipStyle, weather: r.weather, seed: r.seed, placed: r.placed, unreachable: r.unreachable, pngPath: r.pngPath })),
+    uniqueFacings,
+    styles: shipRecords.map((r) => ({ index: r.index, shipStyle: r.shipStyle, shipFacing: r.shipFacing, weather: r.weather, seed: r.seed, placed: r.placed, unreachable: r.unreachable, pngPath: r.pngPath })),
     minTileDiffPct: Number(minTileDiff.toFixed(2)),
     avgTileDiffPct: Number(avgTileDiff.toFixed(2)),
     ...visStats,
