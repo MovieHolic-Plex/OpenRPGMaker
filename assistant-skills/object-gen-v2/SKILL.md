@@ -12,9 +12,10 @@ description: "Batch-produce authentic 16px-grid 3/4 top-down RPG objects, furnit
 
 기존 v2/v3 의 화풍 불일치를 없애기 위해 **글로벌 픽셀아트 문법(고정)** 과 **칩셋별 색감·분위기(가변)** 를 분리하고, 모든 워커에게 정확히 **3장 레퍼런스 팩**을 공급한다:
 
-- **축 1 · 글로벌 고정 (전 칩셋 100% 동일):**
+- **축 1 · 글로벌 고정 (전 칩셋 100% 동일, `--craft-spine` 선택):**
   - **IMG 1 (기하·3/4 시점):** `harness-data/object-gate/view34-pairs.png` (실제 픽셀아트 WRONG/RIGHT 8쌍)
-  - **IMG 2 (OPRN 화풍 기준):** `harness/object-gen-v2/references/guides/house-craft-sheet.png` — ① 재질 sel-out(`#000000` 0px) ② 좌상단 45° 광원 + 1px 앞베벨 + 1px 처마 그림자 ③ 2~4px 픽셀 클러스터(평면 `fillRect` 금지) ④ 2px 불투명 접지 그림자 ⑤ `24×32` 캐릭터 스케일 앵커 + 비건물 골드 6종.
+  - **IMG 2 (OPRN 화풍 기준 — 기본 `oprn-beodeul`):** `harness/object-gen-v2/references/guides/house-craft-sheet.png` — ① 재질 sel-out(`#000000` 0px) ② 좌상단 45° 광원 + 1px 앞베벨 + 1px 처마 그림자 ③ 2~4px 픽셀 클러스터(평면 `fillRect` 금지) ④ 2px 불투명 접지 그림자 ⑤ `24×32` 캐릭터 스케일 앵커 + 비건물 골드 6종.
+  - **IMG 2 (GBA/DS 포켓몬 라이크 — `--craft-spine gba-pokemon`):** 밝은 맑은 날 파스텔·셀셰이딩 포켓몬 타운/야생/실내 칩셋(Scarloxy 등)은 `house-craft-sheet.png` 대신 `harness/object-gen-v2/references/guides/pokemon-craft-sheet.png` + `palettes/gba-pokemon.json` (`hk>=0.58`, `dc<=0.10`)과 전용 스킬 `assistant-skills/pokemon-tile-gen/SKILL.md` 를 사용한다.
 - **축 2 · 칩셋별 가변 (색 팔레트를 단일 마스터에 묶지 않음):**
   - **IMG 3 (칩셋 스타일시트):** `harness/object-gen-v2/chipsets/<chipset>/style-sheet.png` (해당 칩셋 비건물 골드 앵커 4~6개 + 색상 스와치 바) + `chipsets/<chipset>/palette.json` (또는 장르별 `palettes/<genre>.json`).
   - **Phase 0 (자유색 시드):** 신규 칩셋은 `--phase 0` + `verify --free-palette --check-craft` 로 IMG 1+2 만 보고 자유색 골드 앵커 4~6개를 먼저 제작 → 사람/검수 OK 후 `chipset-sheet <chipset> <anchors...> --extract-palette` 로 해당 칩셋의 `style-sheet.png` 와 `palette.json` 을 동결한다.
