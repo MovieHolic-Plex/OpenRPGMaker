@@ -64,7 +64,7 @@ export function showNumberInput(
     clearChildren(overlay);
     helpers.resetOverlay(overlay);
     const box = el("form", {
-      class: "dialogue-box number-input-box",
+      class: `dialogue-box number-input-box${request.showPad ? " has-pad" : ""}`,
       dataset: { testid: "runtime-input-number" },
       attrs: {
         role: "dialog",
@@ -273,16 +273,16 @@ export function showNumberInput(
 
     if (request.showPad) {
       children.push(buildNumberPad(digits, () => value, setValue, finish));
+    } else {
+      children.push(
+        el("button", {
+          class: "number-input-ok",
+          text: NUMBER_INPUT_CONFIRM_LABEL,
+          attrs: { type: "submit" },
+          dataset: { testid: "runtime-input-number-ok" },
+        })
+      );
     }
-
-    children.push(
-      el("button", {
-        class: "number-input-ok",
-        text: NUMBER_INPUT_CONFIRM_LABEL,
-        attrs: { type: "submit" },
-        dataset: { testid: "runtime-input-number-ok" },
-      })
-    );
 
     box.append(...children);
     installConfirmPressTracker();
@@ -310,6 +310,7 @@ function buildNumberPad(
       class: `number-input-pad-key${key === NUMBER_INPUT_CONFIRM_LABEL ? " ok" : ""}${key === "←" ? " back" : ""}`,
       text: key,
       attrs: { type: "button", ...(key === "←" ? { "aria-label": "한 자리 지우기" } : {}) },
+      ...(key === NUMBER_INPUT_CONFIRM_LABEL ? { dataset: { testid: "runtime-input-number-ok" } } : {}),
     });
     btn.addEventListener("click", (event) => {
       event.preventDefault();

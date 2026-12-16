@@ -141,8 +141,27 @@ async function driveKey(page, key, holdMs = 220, waitMs = 120) {
   await page.waitForTimeout(waitMs);
 }
 
+async function handleNumberInputIfOpen(page) {
+  const numOpen = await page.evaluate(() => Boolean(document.querySelector('[data-testid="runtime-input-number"]'))).catch(() => false);
+  if (!numOpen) return false;
+  if (!stills.keypad) {
+    await page.waitForTimeout(450);
+    await page.screenshot({ path: resolve(outDir, 'still-5b-keypad.png') });
+    stills.keypad = resolve(outDir, 'still-5b-keypad.png');
+  }
+  for (const digit of ['1', '2', '3']) {
+    await page.keyboard.press(digit);
+    await page.waitForTimeout(160);
+  }
+  await page.waitForTimeout(250);
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(450);
+  return true;
+}
+
 async function drainOverlays(page, maxSteps = 10) {
   for (let d = 0; d < maxSteps; d++) {
+    if (await handleNumberInputIfOpen(page)) continue;
     const state = await page.evaluate(() => ({
       dlg: Boolean(document.querySelector('.dialogue-overlay .dialogue-box, .dialogue-overlay.choices-active, .dialogue-overlay.balloon-active')),
       modal: Boolean(document.querySelector('.runtime-shop-overlay, .runtime-commerce-overlay, [data-testid="main-menu"], [data-testid="status-menu"]')),
@@ -273,7 +292,8 @@ try {
       await page.waitForTimeout(1400);
       await page.screenshot({ path: resolve(outDir, 'still-5-dialogue-map2.png') });
       stills.map2Dialogue = resolve(outDir, 'still-5-dialogue-map2.png');
-      for (let k = 0; k < 3; k++) {
+      for (let k = 0; k < 4; k++) {
+        if (await handleNumberInputIfOpen(page)) continue;
         await page.keyboard.press('Enter');
         await page.waitForTimeout(1000);
       }
@@ -346,6 +366,7 @@ try {
         await playBattleTurn();
         break;
       }
+      if (await handleNumberInputIfOpen(page)) continue;
       await page.keyboard.press('Enter');
     }
   }

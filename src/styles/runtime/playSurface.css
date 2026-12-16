@@ -188,6 +188,12 @@
   min-height: min(var(--runtime-choice-panel-height, 26%), var(--play-visible-height));
   max-height: calc(var(--play-visible-height) - 8px);
 }
+.player-layout .play-stage > .dialogue-overlay:has(> .number-input-box.has-pad) {
+  bottom: auto;
+  min-height: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
 /* 고정 틀 선택지(dialogue.css 끝): 대사 상자와 같은 높이를 지키고, 선택지 칸만 그 위에 뜬다. */
 .player-layout .play-stage > .dialogue-overlay.choices-active.choices-framed.position-bottom,
 .player-layout .play-stage > .dialogue-overlay.choices-active.choices-framed.position-top {

@@ -1,5 +1,16 @@
 import { resolveAssetResourceUrl } from "@/assets/generatedAssetResourceResolver";
 import { warmTransparentColorKeyBackground } from "@/assets/transparentColorKeyBackground";
+
+const PRELOADED_PARTY_FACE_IMAGES = new Map<string, HTMLImageElement>();
+
+function preloadPartyFaceImage(faceUrl: string): void {
+  if (typeof Image === "undefined" || PRELOADED_PARTY_FACE_IMAGES.has(faceUrl)) return;
+  const img = new Image();
+  img.decoding = "async";
+  img.src = faceUrl;
+  PRELOADED_PARTY_FACE_IMAGES.set(faceUrl, img);
+  void img.decode?.().catch(() => undefined);
+}
 import { LOCALE_CHANGED_EVENT } from "@/i18n";
 import { RUNTIME_LOCALE_CHANGED_EVENT } from "@/player/runtimeUiStrings";
 import { syncSessionWithDeviceRecords } from "@/player/deviceRecords";
@@ -363,12 +374,7 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
       if (spriteUrl) warmTransparentColorKeyBackground(spriteUrl);
       const actor = project.database.actors.find((entry) => entry.id === actorId);
       const faceUrl = actor?.faceResourceId ? resolveAssetResourceUrl(actor.faceResourceId, { project }) : undefined;
-      if (faceUrl && typeof Image !== "undefined") {
-        const pre = new Image();
-        pre.decoding = "async";
-        pre.src = faceUrl;
-        void pre.decode?.().catch(() => undefined);
-      }
+      if (faceUrl) preloadPartyFaceImage(faceUrl);
     }
     this.loadMap(this.session.currentMapId, { preserveErasedEvents: true, applyDefaultLighting: false, applyMapBgm: false });
     this.recoverFailedPreloadChipsets(project);
@@ -923,12 +929,7 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
       if (spriteUrl) warmTransparentColorKeyBackground(spriteUrl);
       const actor = project.database.actors.find((entry) => entry.id === actorId);
       const faceUrl = actor?.faceResourceId ? resolveAssetResourceUrl(actor.faceResourceId, { project }) : undefined;
-      if (faceUrl && typeof Image !== "undefined") {
-        const pre = new Image();
-        pre.decoding = "async";
-        pre.src = faceUrl;
-        void pre.decode?.().catch(() => undefined);
-      }
+      if (faceUrl) preloadPartyFaceImage(faceUrl);
     }
     this.loadMap(this.session.currentMapId, { preserveErasedEvents: true, applyDefaultLighting: false, applyMapBgm: false });
     this.recoverFailedPreloadChipsets(project);
