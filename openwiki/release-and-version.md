@@ -126,6 +126,11 @@ gh release upload v0.3.0 dist-packages/OPRN\ Studio-0.3.0.*
   `desktop-release.yml` 은 Electron·렌더러 빌드, 세 패키지 타깃(AppImage·NSIS·Portable, 각 독립 출력·TMPDIR), 9개 자산 업로드(최대 4병렬 + 자산별 3회 재시도)를 병렬화하되
   초안 생성 → 업로드 → 9개 자산 이름·크기 검증 → 발행(최고 태그만 latest) 순서 계약은 그대로 유지한다.
   수동 복구에는 저장소 브랜치·태그 이름이나 기본 브랜치 이력의 SHA 를 `source_ref` 로 쓸 수 있다.
+  **맥 dmg (2026-12-16, 오너 «서명없이 배포하자»):** 워크플로는 `plan`(대상·모자란 자산) → `packages`(리눅스·윈도, mdc2) | `mac`(소유자 맥북 `mac-owner`)
+  → `publish`(둘 다 올린 뒤 검증·발행) 네 job 이다. 0.652.1 부터 `OPRN.Studio-mac-arm64.dmg`·`OPRN.Studio-mac-x64.dmg` 와 버전 이름 둘이 더 있어야 발행한다
+  (jq `mac()`, 리눅스·윈도와 따로 판정해 모자란 쪽만 굽는다). Apple 개발자 서명·공증은 없고 ad-hoc 봉인(`mac.identity: "-"`)만 한다 —
+  봉인 없이 내면 macOS 가 «손상됨»으로 막아 «그래도 열기»가 없다. 발행 단계가 본문 끝에 맥 설치 안내를 한 번 붙인다(`<!-- oprn-mac-install -->`).
+  맥북이 꺼져 있으면 `mac` 이 러너를 기다리는 동안 발행도 멈춘다(초안 유지, latest 는 직전 판). 맥북에는 gh 가 없어 업로드는 curl 로 한다.
   **윈도우 zip 은 2026-11-23 에 버렸다**(app-size). zip 과 portable exe 가 둘 다 무설치 실행이라 같은 앱을
   1GB 씩 두 번 올렸다. 그 뒤 릴리스에서는 `releases/latest/download/OPRN.Studio-windows.zip` 이 404 다 — README 배지를 빼고,
   옛 릴리스(v0.416.0 까지)의 zip 은 그대로 남는다. 로컬 `scripts/release-desktop.mjs` 는

@@ -2,8 +2,8 @@
 // 포크 PR 과 pull_request_target 이 호스티드 러너로 가는지 검사하는 게이트.
 //
 // 모든 워크플로의 `runs-on` 에서 호스티드 라벨과 포크를 거르는 mdc2 선택식만 허용한다.
-// 예외 하나: 소유자 맥(`mac-owner`) 고정 라벨은 job `if` 가 신뢰 이벤트(push·workflow_dispatch·schedule)
-// 허용 목록으로 시작할 때만 허용한다. PR·pull_request_target·issue_comment 같은 외부 이벤트는 그 맥에 닿지 않는다.
+// 예외 하나: 소유자 맥(`mac-owner`) 고정 라벨은 job `if` 가 신뢰 이벤트(push·workflow_dispatch·schedule·release)
+// 허용 목록으로 시작할 때만 허용한다. release 는 저장소 쓰기 권한자만 만들고 기본 브랜치 워크플로로 돈다(데스크톱 맥 dmg). PR·pull_request_target·issue_comment 같은 외부 이벤트는 그 맥에 닿지 않는다.
 //
 // 사용: node scripts/check-self-hosted-workflows.mjs
 import { readFileSync, readdirSync } from "node:fs";
@@ -36,7 +36,7 @@ const MDC2_EXPRESSION = new RegExp([
 ].join(String.raw`\s*`));
 
 const OWNER_MAC_LABELS = new Set(["self-hosted", "macos", "arm64", "mac-owner"]);
-const TRUSTED_EVENTS = new Set(["push", "workflow_dispatch", "schedule"]);
+const TRUSTED_EVENTS = new Set(["push", "workflow_dispatch", "schedule", "release"]);
 // `contains(fromJSON('["push",...]'), github.event_name)` 로 시작하고, 뒤에는 `||` 없는 AND 항만 붙을 수 있다.
 const OWNER_MAC_CONDITION = new RegExp([
   String.raw`^(?:\$\{\{)?`,
@@ -125,7 +125,7 @@ function main() {
     console.error(`\n러너 선택 계약 위반 ${violations.length}건:\n`);
     for (const violation of violations) console.error(`  ${violation}`);
     console.error("\n호스티드 라벨 또는 ci-fast.yml 과 같이 포크 PR 과 pull_request_target 을 호스티드로 보내는 mdc2 선택식을 써야 한다.");
-    console.error("소유자 맥은 runs-on: [self-hosted, macOS, ARM64, mac-owner] 와 if: contains(fromJSON('[\"push\",\"workflow_dispatch\",\"schedule\"]'), github.event_name) 로만 쓴다.");
+    console.error("소유자 맥은 runs-on: [self-hosted, macOS, ARM64, mac-owner] 와 if: contains(fromJSON('[\"push\",\"workflow_dispatch\",\"schedule\",\"release\"]'), github.event_name) 로만 쓴다.");
     return 1;
   }
 
