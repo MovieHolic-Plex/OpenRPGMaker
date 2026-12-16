@@ -1,16 +1,16 @@
 [
   {
     "theme": "overworld",
-    "count": 2192,
+    "count": 2400,
     "width": 256,
-    "height": 2192,
-    "pixelBoundsChecked": 2192,
+    "height": 2400,
+    "pixelBoundsChecked": 2400,
     "lostTiles": 0,
     "lostOpaqueBacking": 0,
     "namedIndicesChecked": 400,
-    "nativeNamesChecked": 1868,
+    "nativeNamesChecked": 1892,
     "indexMismatches": 0,
-    "changedPixels": 187408,
+    "changedPixels": 305867,
     "definitionSource": "monsterKitSheets.generated.ts",
     "preserved": [
       "tileSize",
@@ -24,7 +24,8 @@
       "autotileGroups",
       "structureKits",
       "ledgeDirections",
-      "slideTiles"
+      "slideTiles",
+      "tailTileAnimations"
     ],
     "samples": [
       "cave",
@@ -37,20 +38,20 @@
       "room-mart",
       "route"
     ],
-    "sha256": "a2d2b50f928cab1347c761bb0332b6d2798b83d49823bda3f46c93a2353b9cb6"
+    "sha256": "5d9eb07322dd6ee45f88237b9f925c8823f744de9093c2e2eef2302abe1ddd1c"
   },
   {
     "theme": "wild",
-    "count": 2048,
+    "count": 2096,
     "width": 256,
-    "height": 2048,
-    "pixelBoundsChecked": 2048,
+    "height": 2096,
+    "pixelBoundsChecked": 2096,
     "lostTiles": 0,
     "lostOpaqueBacking": 0,
     "namedIndicesChecked": 674,
     "nativeNamesChecked": 1817,
     "indexMismatches": 0,
-    "changedPixels": 207273,
+    "changedPixels": 381575,
     "definitionSource": "monsterKitSheets.generated.ts",
     "preserved": [
       "tileSize",
@@ -64,7 +65,8 @@
       "autotileGroups",
       "structureKits",
       "ledgeDirections",
-      "slideTiles"
+      "slideTiles",
+      "tailTileAnimations"
     ],
     "samples": [
       "forest_maze",
@@ -73,20 +75,20 @@
       "garden",
       "river"
     ],
-    "sha256": "8a97c368a9a00f4b4b3ec13f82316ab3d9e0b8e9463409218e81f8e05e8fc81b"
+    "sha256": "6f3073670548e94161797315d007835371efe3034a8fdd58d038f93ccbe4f198"
   },
   {
     "theme": "coast",
-    "count": 2528,
+    "count": 2816,
     "width": 256,
-    "height": 2528,
-    "pixelBoundsChecked": 2528,
+    "height": 2816,
+    "pixelBoundsChecked": 2816,
     "lostTiles": 0,
     "lostOpaqueBacking": 0,
     "namedIndicesChecked": 576,
     "nativeNamesChecked": 2115,
     "indexMismatches": 0,
-    "changedPixels": 239754,
+    "changedPixels": 424505,
     "definitionSource": "monsterKitSheets.generated.ts",
     "preserved": [
       "tileSize",
@@ -100,7 +102,8 @@
       "autotileGroups",
       "structureKits",
       "ledgeDirections",
-      "slideTiles"
+      "slideTiles",
+      "tailTileAnimations"
     ],
     "samples": [
       "port",
@@ -108,20 +111,20 @@
       "city",
       "catalog"
     ],
-    "sha256": "dc0c400f3d73807c0be95081d348a1f5c9c0d038adc64122f5298c2269c2ff43"
+    "sha256": "76bf48e81a3cd1f5086ddb350293c413619ef743651884a2791bac89f8fd0546"
   },
   {
     "theme": "climate",
-    "count": 2560,
+    "count": 2576,
     "width": 256,
-    "height": 2560,
-    "pixelBoundsChecked": 2560,
+    "height": 2576,
+    "pixelBoundsChecked": 2576,
     "lostTiles": 0,
     "lostOpaqueBacking": 0,
     "namedIndicesChecked": 628,
     "nativeNamesChecked": 2247,
     "indexMismatches": 0,
-    "changedPixels": 119358,
+    "changedPixels": 384064,
     "definitionSource": "monsterKitSheets.generated.ts",
     "preserved": [
       "tileSize",
@@ -135,7 +138,8 @@
       "autotileGroups",
       "structureKits",
       "ledgeDirections",
-      "slideTiles"
+      "slideTiles",
+      "tailTileAnimations"
     ],
     "samples": [
       "snow_town",
@@ -143,20 +147,20 @@
       "desert",
       "ash_town"
     ],
-    "sha256": "1bec5f8f137081211f7ba22b696c620df1461ec894cf3ddff6bfbd51ec0f0d57"
+    "sha256": "c1e1d0d0ba523aeab9d8dbd18bbd10057af03a0c1dd94bf81eed25037ece578c"
   },
   {
     "theme": "rooms",
-    "count": 1136,
+    "count": 1648,
     "width": 256,
-    "height": 1136,
-    "pixelBoundsChecked": 1136,
+    "height": 1648,
+    "pixelBoundsChecked": 1648,
     "lostTiles": 0,
     "lostOpaqueBacking": 0,
     "namedIndicesChecked": 255,
     "nativeNamesChecked": 1000,
     "indexMismatches": 0,
-    "changedPixels": 22335,
+    "changedPixels": 54345,
     "definitionSource": "monsterKitSheets.generated.ts",
     "preserved": [
       "tileSize",
@@ -170,7 +174,8 @@
       "autotileGroups",
       "structureKits",
       "ledgeDirections",
-      "slideTiles"
+      "slideTiles",
+      "tailTileAnimations"
     ],
     "samples": [
       "lab",
@@ -186,20 +191,20 @@
       "league_dark",
       "league_champ"
     ],
-    "sha256": "17d780cd93ecb9353fb0e49880634186f9fb63bbafcb946cf2cca0aadc6f546e"
+    "sha256": "1eba1c9851f113b2e0a73440bf12ed6ccf5d600dc96fc2edc5ae46dae26f742f"
   },
   {
     "theme": "dungeon",
-    "count": 1920,
+    "count": 2096,
     "width": 256,
-    "height": 1920,
-    "pixelBoundsChecked": 1920,
+    "height": 2096,
+    "pixelBoundsChecked": 2096,
     "lostTiles": 0,
     "lostOpaqueBacking": 0,
     "namedIndicesChecked": 748,
     "nativeNamesChecked": 1440,
     "indexMismatches": 0,
-    "changedPixels": 48118,
+    "changedPixels": 253337,
     "definitionSource": "monsterKitSheets.generated.ts",
     "preserved": [
       "tileSize",
@@ -213,7 +218,8 @@
       "autotileGroups",
       "structureKits",
       "ledgeDirections",
-      "slideTiles"
+      "slideTiles",
+      "tailTileAnimations"
     ],
     "samples": [
       "ice_cave",
@@ -223,20 +229,20 @@
       "ruins",
       "sea_cave"
     ],
-    "sha256": "93c0224e34ca8094a03c11535c456ad7640c33c1f92cb53edb0d1247d8091443"
+    "sha256": "78785afc0d6f3b91aefd5c5965d3d1ee9e839c1c4bb5b80baf499469b2f88390"
   },
   {
     "theme": "gyms",
-    "count": 2144,
+    "count": 2304,
     "width": 256,
-    "height": 2144,
-    "pixelBoundsChecked": 2144,
+    "height": 2304,
+    "pixelBoundsChecked": 2304,
     "lostTiles": 0,
     "lostOpaqueBacking": 0,
     "namedIndicesChecked": 1183,
     "nativeNamesChecked": 2020,
     "indexMismatches": 0,
-    "changedPixels": 19655,
+    "changedPixels": 17642,
     "definitionSource": "monsterKitSheets.generated.ts",
     "preserved": [
       "tileSize",
@@ -250,7 +256,8 @@
       "autotileGroups",
       "structureKits",
       "ledgeDirections",
-      "slideTiles"
+      "slideTiles",
+      "tailTileAnimations"
     ],
     "samples": [
       "gym_water",
@@ -268,6 +275,6 @@
       "gym_dragon",
       "gym_dragon_after"
     ],
-    "sha256": "f4a1e2419c4a2573082431654f9d8a9bdf9f40c620b3b27cda890e8b165d66ad"
+    "sha256": "73c08802eef224e807a13800cc41b047078bb299750699b803be106393eb200b"
   }
 ]
