@@ -798,6 +798,57 @@ export function canonicalizeCommandFieldAlias(raw: unknown): string | undefined 
     }
     if (cfFixes.length > 0) return `changeFace 의 ${cfFixes.join("·")} 필드를 정리했습니다.`;
   }
+  // recoverAll 은 actorId?(선택)만 받는다 — 모델이 {kind:"recoverAll", target:"party"} 처럼 target 을 보내면 런타임 경고가 쌓인다.
+  if (command.kind === "recoverAll" && "target" in command) {
+    const rawTarget = typeof command.target === "string" ? command.target.trim() : "";
+    if (rawTarget && !/^(?:party|all|entire|everyone|전원|파티)$/iu.test(rawTarget) && typeof command.actorId !== "string") {
+      command.actorId = rawTarget;
+    }
+    delete command.target;
+    return "recoverAll 의 target 필드를 정본(파티 전원/actorId)으로 정리했습니다.";
+  }
+  // addLight 는 {kind:"addLight", source:{id, at, radius, color, intensity, flicker}} 꼴이 정본이다.
+  // 모델이 평탄한 필드({kind:"addLight", id, x, y, color, radius, intensity})를 보내면 런타임이 통째로 무시한다 — source 로 묶고 픽셀 착각 반경(>20)도 칸으로 환산한다.
+  if (command.kind === "addLight") {
+    if (!isRecordValue(command.source) && isRecordValue(command.light)) {
+      command.source = command.light;
+      delete command.light;
+      if (typeof (command.source as RecordValue).radius === "number" && ((command.source as RecordValue).radius as number) > 20) {
+        (command.source as RecordValue).radius = Math.max(2, Math.min(12, Math.round(((command.source as RecordValue).radius as number) / 16)));
+      }
+      return "addLight.light 를 정본 source 로 옮겼습니다.";
+    }
+    const FLAT_KEYS = ["id", "at", "x", "y", "eventId", "radius", "intensity", "color", "flicker", "edge", "cone"] as const;
+    const hasFlat = FLAT_KEYS.some((k) => k in command);
+    if (!isRecordValue(command.source) && hasFlat) {
+      const at = isRecordValue(command.at)
+        ? command.at
+        : typeof command.eventId === "string" && command.eventId.trim()
+          ? { eventId: command.eventId.trim() }
+          : typeof command.x === "number" && typeof command.y === "number"
+            ? { x: command.x, y: command.y }
+            : { kind: "player" };
+      const rawRadius = typeof command.radius === "number" && Number.isFinite(command.radius) ? Math.max(0, command.radius) : 4;
+      const radius = rawRadius > 20 ? Math.max(2, Math.min(12, Math.round(rawRadius / 16))) : rawRadius;
+      const source: RecordValue = {
+        id: typeof command.id === "string" && command.id.trim() ? command.id.trim() : "light",
+        at,
+        radius,
+        ...(typeof command.intensity === "number" && Number.isFinite(command.intensity) ? { intensity: Math.max(0, Math.min(1, command.intensity)) } : {}),
+        ...(typeof command.color === "string" && command.color.trim() ? { color: command.color.trim() } : {}),
+        ...(command.flicker === true ? { flicker: true } : {}),
+        ...(command.edge === "hard" ? { edge: "hard" } : {}),
+        ...(isRecordValue(command.cone) ? { cone: command.cone } : {}),
+      };
+      for (const k of FLAT_KEYS) delete command[k];
+      command.source = source;
+      return "addLight 의 평탄 필드를 정본 source 객체로 정리했습니다.";
+    }
+    if (isRecordValue(command.source) && typeof command.source.radius === "number" && command.source.radius > 20) {
+      command.source.radius = Math.max(2, Math.min(12, Math.round(command.source.radius / 16)));
+      return "addLight.source.radius 의 픽셀 단위 착각 값을 타일 반경으로 보정했습니다.";
+    }
+  }
   return undefined;
 }
 

@@ -134,7 +134,7 @@ function pageCsp(nonce: string): string {
     "img-src 'self' data: blob: https://cdn.openrpgmaker.com",
     "media-src 'self' data: blob:",
     "font-src 'self' data:",
-    "connect-src 'self'",
+    "connect-src 'self' blob:",
     "worker-src 'self' blob:",
     "base-uri 'none'",
     "object-src 'none'",

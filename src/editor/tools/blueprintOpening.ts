@@ -287,7 +287,10 @@ export function applyBlueprintOpening(project: Project): string[] {
   const named = new Set<string>();
   shots.forEach((shot, i) => {
     if (captions.has(i)) return;
-    const name = [shot.map.name?.trim(), blueprint.title.trim()].find((text) => !!text && !named.has(text));
+    const isPlaceholderMapName = (text: string | undefined): boolean =>
+      !text || /^(?:빈\s*맵|blank\s*map|map_blank_start)$/iu.test(text.trim());
+    const mapLabel = isPlaceholderMapName(shot.map.name) ? undefined : shot.map.name?.trim();
+    const name = [mapLabel, blueprint.title.trim()].find((text) => !!text && !named.has(text));
     if (!name) return;
     named.add(name);
     captions.set(i, [name]);

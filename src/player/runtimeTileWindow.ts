@@ -4,7 +4,8 @@ import type { CullViewport } from './playSceneTileCulling';
 export function runtimeCameraTileView(camera: {
   worldView: CullViewport; scrollX?: number; scrollY?: number;
   width?: number; height?: number; zoomX?: number; zoomY?: number;
-}): CullViewport {
+} | undefined | null): CullViewport {
+  if (!camera) return { x: 0, y: 0, width: 0, height: 0 };
   const { scrollX, scrollY, width, height, zoomX, zoomY } = camera;
   if (scrollX === undefined || scrollY === undefined || width === undefined || height === undefined
     || !zoomX || !zoomY) return camera.worldView;

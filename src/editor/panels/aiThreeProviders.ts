@@ -79,6 +79,7 @@ const FAMILY_META: Readonly<Record<CoreProviderFamily, FamilyMeta>> = {
     defaultEffort: ASSISTANT_CHATGPT_EFFORT,
     models: [
       { id: ASSISTANT_CHATGPT_MODEL, label: "GPT-6.2 Sol" },
+      { id: "gpt-6.3-astra", label: "GPT-6.3 Astra" },
       { id: "gpt-6.2-astra", label: "GPT-6.2 Astra" },
       { id: "gpt-6.1-sol", label: "GPT-6.1 Sol" },
     ],

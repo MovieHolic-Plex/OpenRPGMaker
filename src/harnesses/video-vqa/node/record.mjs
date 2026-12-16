@@ -182,8 +182,8 @@ const bootStart = Date.now();
 const browser = await chromium.launch({ headless: true });
 try {
   const context = await browser.newContext({
-    viewport: { width: 960, height: 540 },
-    recordVideo: { dir: rawDir, size: { width: 960, height: 540 } },
+    viewport: { width: 1280, height: 720 },
+    recordVideo: { dir: rawDir, size: { width: 1280, height: 720 } },
   });
   const page = await context.newPage();
   page.on('pageerror', e => errors.push(`pageerror: ${e.message}`));
@@ -204,10 +204,13 @@ try {
   await page.screenshot({ path: resolve(outDir, 'still-1-title.png') });
   stills.title = resolve(outDir, 'still-1-title.png');
 
-  // New Game -> Opening -> Wait until opening AND initial auto-cutscene (ev_v2cut_start) finish completely
+  // New Game -> Opening -> Capture Opening still & watch full opening beats before advancing
   await page.keyboard.press('Enter');
-  await page.waitForTimeout(2000);
-  for (let i = 0; i < 20; i++) {
+  await page.waitForTimeout(1600);
+  await page.screenshot({ path: resolve(outDir, 'still-1b-opening.png') });
+  stills.opening = resolve(outDir, 'still-1b-opening.png');
+  await page.waitForTimeout(1400);
+  for (let i = 0; i < 24; i++) {
     const state = await page.evaluate(() => {
       const st = window.__oprnDebug?.readState?.();
       const opening = Boolean(document.querySelector('.cinematic-sequence'));
@@ -216,7 +219,12 @@ try {
       return { free: Boolean(st?.currentMapId) && !opening && !dlg && !cutHint, cutHint, dlg, opening };
     }).catch(() => ({ free: false, cutHint: false, dlg: false, opening: false }));
     if (state.free) break;
-    if (state.cutHint && !state.dlg && !state.opening && i >= 8) {
+    if (state.opening && i < 6) {
+      // Let staged opening animation / camera / beats play naturally so VQA can judge real opening direction!
+      await page.waitForTimeout(1100);
+      continue;
+    }
+    if (state.cutHint && !state.dlg && !state.opening && i >= 12) {
       // Wait/pan cutscene still running without dialogue — double-Escape skips cleanly to cutscene_end
       await page.keyboard.press('Escape');
       await page.waitForTimeout(180);
@@ -224,7 +232,7 @@ try {
       await page.waitForTimeout(600);
     } else {
       await page.keyboard.press('Enter');
-      await page.waitForTimeout(700);
+      await page.waitForTimeout(900);
     }
   }
   await page.waitForTimeout(1200);

@@ -24,6 +24,7 @@ const DISABLED_FEATURES = [
 
 const FALLBACK_MODELS: LocalCliModel[] = [
   { id: ASSISTANT_CHATGPT_MODEL, label: "GPT-6.2 Sol (권장)", roles: ["routine", "deep"] },
+  { id: "gpt-6.3-astra", label: "GPT-6.3 Astra" },
   { id: "gpt-6.2-astra", label: "GPT-6.2 Astra" },
   { id: "gpt-6.1-sol", label: "GPT-6.1 Sol" },
   { id: "gpt-6-luna", label: "GPT-6 Luna (빠름·가벼움)" },
