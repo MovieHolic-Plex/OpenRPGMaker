@@ -1,3 +1,5 @@
+import { resolveAssetResourceUrl } from "@/assets/generatedAssetResourceResolver";
+import { warmTransparentColorKeyBackground } from "@/assets/transparentColorKeyBackground";
 import { LOCALE_CHANGED_EVENT } from "@/i18n";
 import { RUNTIME_LOCALE_CHANGED_EVENT } from "@/player/runtimeUiStrings";
 import { syncSessionWithDeviceRecords } from "@/player/deviceRecords";
@@ -354,6 +356,12 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     // zoneFeedback 과 동일하게 update 에서 host 를 다시 해석해 붙인다.
     this.syncHandSlotChip();
     this.playerSprite = resolvePlayerSpriteResource(project, this.session);
+    // ESC 메뉴·상점을 처음 열 때도 워커 스프라이트가 0ms 즉시 표시되도록 파티 걷기 칩 색상 키를 백그라운드로 미리 워밍한다.
+    for (const actorId of this.session.partyActorIds) {
+      const sp = resolvePlayerSpriteResource(project, { ...this.session, vehicle: undefined, partyActorIds: [actorId] });
+      const spriteUrl = resolveAssetResourceUrl(sp.resourceId, { project });
+      if (spriteUrl) warmTransparentColorKeyBackground(spriteUrl);
+    }
     this.loadMap(this.session.currentMapId, { preserveErasedEvents: true, applyDefaultLighting: false, applyMapBgm: false });
     this.recoverFailedPreloadChipsets(project);
     this.tileX = this.session.x;
@@ -900,6 +908,12 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     this.input_.dropPendingEdgesOnNextUpdate();
     const project = store.getCurrent();
     this.playerSprite = resolvePlayerSpriteResource(project, this.session);
+    // ESC 메뉴·상점을 처음 열 때도 워커 스프라이트가 0ms 즉시 표시되도록 파티 걷기 칩 색상 키를 백그라운드로 미리 워밍한다.
+    for (const actorId of this.session.partyActorIds) {
+      const sp = resolvePlayerSpriteResource(project, { ...this.session, vehicle: undefined, partyActorIds: [actorId] });
+      const spriteUrl = resolveAssetResourceUrl(sp.resourceId, { project });
+      if (spriteUrl) warmTransparentColorKeyBackground(spriteUrl);
+    }
     this.loadMap(this.session.currentMapId, { preserveErasedEvents: true, applyDefaultLighting: false, applyMapBgm: false });
     this.recoverFailedPreloadChipsets(project);
     void this.syncMinimap();

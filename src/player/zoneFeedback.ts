@@ -140,6 +140,20 @@ function speaks(commands: readonly Command[]): boolean {
   return commands.some((command) => (command.kind === "text" && typeof command.speaker === "string" && command.speaker.trim() !== "") || nestedCommandLists(command).some(speaks));
 }
 
+/** 오브젝트·상자·문·스위치·기물 그래픽은 대사 speaker 가 있어도 «사람과의 대화»가 아니라 «조사/이동» 대상이다. */
+function isInanimateObjectPage(page: EventPage, event?: GameEvent): boolean {
+  const sprite = page.graphic?.sprite;
+  if (sprite?.type === "bundled" || sprite?.type === "uploaded") {
+    const id = sprite.id.toLowerCase();
+    if (id.includes("object") || id.startsWith("fx:prop") || id.includes("chest") || id.includes("door")) return true;
+  }
+  const evName = (event?.name ?? "").trim();
+  if (/^(?:보급\s*상자|보물\s*상자|비밀\s*기록함|잠긴\s*문|최종\s*암호\s*장치|첫\s*번째\s*단서|두\s*번째\s*단서)$/u.test(evName)) {
+    return true;
+  }
+  return false;
+}
+
 /**
  * 조사 키 안내의 낱말. `event` 를 주면 그 이벤트의 다른 페이지도 본다 — 어느 페이지에서든 이름 붙은 대사로 말하는 보이는 인물은 사람이라,
  * 서술 한 줄만 남은 페이지(«(…와는 이미 이야기를 마쳤다.)»)에서도 «Z 대화» 다(같은 사람 앞의 안내가 «대화» 였다가 «조사» 로 바뀌지 않는다).
@@ -152,12 +166,13 @@ export function interactionPromptLabel(page: EventPage | undefined, event?: Game
   if (page.commands.some((command) => command.kind === "checkpointSave")) return "Z 휴식";
   if (page.commands.some((command) => command.kind === "battleProcessing")) return "Z 전투";
   // 보이는 인물이 이름 붙은 대사로 말하면 사람이다 — 「조사」가 아니라 「대화」(첫사랑 VQA 1차: 사람 앞에 「Z 조사」).
-  // 대화 끝에 장면을 넘기는(transfer) 인물도 사람이다 — 옮기기 검사보다 먼저 본다(첫사랑 r2: 탕비실 지후 앞에 「Z 오르기」).
+  // 단, 상자·문·기물 오브젝트는 대사 창에 이름표가 붙더라도 «Z 대화»가 아닌 «Z 이동/Z 조사»로 안내한다.
   const visible = page.graphic && !page.graphic.transparent && page.graphic.sprite;
-  if (visible && speaks(page.commands)) return "Z 대화";
+  const inanimate = isInanimateObjectPage(page, event);
+  if (visible && !inanimate && speaks(page.commands)) return "Z 대화";
   // 문·계단·엘리베이터 — 모두 「오르기」가 아니다. 어디로 가는지 모르니 중립 낱말.
   if (page.commands.some((command) => command.kind === "transfer")) return "Z 이동";
-  if (visible && event?.pages?.some((other) => speaks(other.commands))) return "Z 대화";
+  if (visible && !inanimate && event?.pages?.some((other) => speaks(other.commands))) return "Z 대화";
   return "Z 조사";
 }
 

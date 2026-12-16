@@ -3,6 +3,7 @@
 // 5대 장르 뼈대(voyage · village-dungeon · mystery · survival · expedition) × 12+ 세계관 × 7종 선박 아키타입 × UI 룩을
 // 1회 호출로 조립해, 오프닝→타이틀→맵1(NPC/상점/회복/단서)→포털→맵2(상자/보스 또는 수수께끼)→엔딩까지
 // qa-game check 막힘 0·경고 0으로 즉시 플레이 가능한 게임 골격을 만든다.
+import { charsetFrameIndex, type CharsetDirection } from "@/assets/easyrpgRtp";
 import { isPassable } from "@/project/collision";
 import {
   PIRATE_SHIP_FACINGS,
@@ -300,22 +301,45 @@ function charPage(
   resourceId: string,
   characterIndex: number,
   commands: Command[],
-  extra?: Partial<EventPage>,
+  extra?: Partial<EventPage> & { direction?: CharsetDirection },
 ): EventPage {
   const isObject = resourceId.includes("object");
+  const dir: CharsetDirection = extra?.direction ?? "down";
+  const baseGraphic = charsetGraphic(resourceId, characterIndex);
+  const graphic = dir === "down"
+    ? baseGraphic
+    : {
+        ...baseGraphic,
+        direction: dir,
+        pattern: charsetFrameIndex({ characterIndex, direction: dir, pattern: 1 }),
+      };
+  const { direction: _dir, ...restExtra } = extra ?? {};
   return {
     id,
     name,
     conditions: [],
-    graphic: charsetGraphic(resourceId, characterIndex),
+    graphic,
     animationType: isObject ? "fixedGraphic" : "step",
+    directionFix: isObject,
     trigger: { kind: "action" },
     priority: "same",
     overlapForbidden: true,
     movement: { type: "fixed", speed: 3, frequency: 3 },
     commands,
-    ...extra,
+    ...restExtra,
   } as unknown as EventPage;
+}
+
+/**
+ * 로컬 public/assets/cc0/audio/catalog/ 에 번들된 검증 CC0 BGM만 배정해
+ * 오프라인·패키지 내보내기(CDN 미설정)에서도 HTTP 404 에러 0건으로 실제 음악이 재생되게 보장한다.
+ */
+function bundledBgmForGenre(genre: QuickGameGenre, worldId: string): { map1: string; map2: string } {
+  if (genre === "voyage") return { map1: "cc0-bgm-rtp-sea-001", map2: "cc0-bgm-rtp-rst-001" };
+  if (genre === "mystery" || worldId.includes("gothic")) return { map1: "cc0-bgm-rtp-rst-001", map2: "cc0-bgm-rtp-pon-001" };
+  if (genre === "survival" || worldId.includes("sf") || worldId.includes("wasteland")) return { map1: "cc0-bgm-rtp-wks-001", map2: "cc0-bgm-rtp-rad-002" };
+  if (genre === "expedition") return { map1: "cc0-bgm-rtp-fld-003", map2: "cc0-bgm-rtp-pon-001" };
+  return { map1: "cc0-bgm-rtp-fld-003", map2: "cc0-bgm-rtp-rst-001" };
 }
 
 function buildVoyageBlueprint(shipStyle: PirateShipStyle, seed: number): WorldBlueprint {
@@ -460,6 +484,10 @@ export const SCAFFOLD_QUICK_GAME_TOOL: ToolDefinition = {
     if (!map1 || !map2) {
       throw new ToolError("스캐폴드 맵 생성 후 맵을 찾지 못했습니다.", { code: "scaffold-map-missing" });
     }
+    // 일부 테마 구성기(gothic 등)가 CDN 전용 미번들 BGM을 강제 주입해 오프라인 404를 유발하는 문제를 근본 차단.
+    const safeBgm = bundledBgmForGenre(genre, bp.id);
+    map1.bgm = { mode: "custom", resourceId: safeBgm.map1 };
+    map2.bgm = { mode: "custom", resourceId: safeBgm.map2 };
 
     // 빈 기본 시작 맵 정리
     for (const staleId of ["map_blank_start", "map_001"]) {
@@ -510,7 +538,8 @@ export const SCAFFOLD_QUICK_GAME_TOOL: ToolDefinition = {
     if (enemy) {
       enemy.name = bp.bossName;
       enemy.monsterResourceId = bp.bossBattleMonsterId;
-      enemy.stats = { ...enemy.stats, maxHp: 46, attack: 10, defense: 4 };
+      // 1타 즉사(maxHp=46) 방지: 2~3턴 공방이 성립하는 B급 보스 밸런스
+      enemy.stats = { ...enemy.stats, maxHp: 150, attack: 12, defense: 6 };
       enemy.rewards = { ...enemy.rewards, exp: 40, gold: 80 };
     }
     const troop = draft.database.troops[0];
@@ -574,55 +603,55 @@ export const SCAFFOLD_QUICK_GAME_TOOL: ToolDefinition = {
           ]),
         ]),
         makeEvent("ev_qg_clue1", "첫 번째 단서", s1[2]!.x, s1[2]!.y, [
-          charPage("ev_qg_clue1_p1", "미조사", "tex_easyrpg_charset_people2", 0, [
-            { kind: "text", speaker: "단서 쪽지", body: "낡은 일기장: '첫 번째 열쇠는 황혼의 종소리(3시)를 가리킨다.'" },
+          charPage("ev_qg_clue1_p1", "미조사", "tex_easyrpg_charset_object2", 0, [
+            { kind: "text", body: "낡은 일기장: '첫 번째 열쇠는 황혼의 종소리(3시)를 가리킨다.'" },
             { kind: "setSwitch", switchId: sw1, value: true },
             { kind: "setVariable", variableId: var0, op: "+=", value: 1 },
-          ]),
-          charPage("ev_qg_clue1_p2", "조사 완료", "tex_easyrpg_charset_people2", 0, [
-            { kind: "text", speaker: "단서 쪽지", body: "이미 확인한 단서다. '황혼의 종소리(3시)'." },
-          ], { conditions: [{ kind: "switch", switchId: sw1, value: true }] }),
+          ], { direction: "down" }),
+          charPage("ev_qg_clue1_p2", "조사 완료", "tex_easyrpg_charset_object2", 0, [
+            { kind: "text", body: "이미 확인한 단서다. '황혼의 종소리(3시)'." },
+          ], { direction: "up", conditions: [{ kind: "switch", switchId: sw1, value: true }] }),
         ]),
         makeEvent("ev_qg_clue2", "두 번째 단서", s1[3]!.x, s1[3]!.y, [
-          charPage("ev_qg_clue2_p1", "미조사", "tex_easyrpg_charset_people2", 2, [
-            { kind: "text", speaker: "봉인된 편지", body: "편지 조각: '두 번째 열쇠는 별빛 나침반의 북극성이다.'" },
+          charPage("ev_qg_clue2_p1", "미조사", "tex_easyrpg_charset_object2", 1, [
+            { kind: "text", body: "봉인된 편지: '두 번째 열쇠는 별빛 나침반의 북극성이다.'" },
             { kind: "setSwitch", switchId: sw2, value: true },
             { kind: "setVariable", variableId: var0, op: "+=", value: 1 },
-          ]),
-          charPage("ev_qg_clue2_p2", "조사 완료", "tex_easyrpg_charset_people2", 2, [
-            { kind: "text", speaker: "봉인된 편지", body: "이미 확인한 단서다. '별빛 나침반의 북극성'." },
-          ], { conditions: [{ kind: "switch", switchId: sw2, value: true }] }),
+          ], { direction: "down" }),
+          charPage("ev_qg_clue2_p2", "조사 완료", "tex_easyrpg_charset_object2", 1, [
+            { kind: "text", body: "이미 확인한 단서다. '별빛 나침반의 북극성'." },
+          ], { direction: "up", conditions: [{ kind: "switch", switchId: sw2, value: true }] }),
         ]),
         makeEvent("ev_qg_portal_to_2", `${bp.map2Name} 입구`, s1[4]!.x, s1[4]!.y, [
-          charPage("ev_qg_portal_locked", "잠김", "tex_easyrpg_charset_people1", 4, [
-            { kind: "text", speaker: "잠긴 문", body: "단단히 잠겨 있다. 주변에서 단서 두 개를 모두 찾아야 열릴 것 같다." },
-          ]),
-          charPage("ev_qg_portal_open", "열림", "tex_easyrpg_charset_people1", 4, [
-            { kind: "text", speaker: "문지기", body: "두 단서가 모두 모였습니다. 안쪽으로 들어가시지요." },
+          charPage("ev_qg_portal_locked", "잠김", "tex_easyrpg_charset_object1", 2, [
+            { kind: "text", body: "단단히 잠겨 있는 문이다. 주변에서 단서 두 개를 모두 찾아야 열릴 것 같다." },
+          ], { direction: "down" }),
+          charPage("ev_qg_portal_open", "열림", "tex_easyrpg_charset_object1", 2, [
+            { kind: "text", body: "두 단서의 봉인이 풀리며 문이 열렸다. 안쪽으로 들어간다." },
             { kind: "transfer", mapId: map2Id, x: s2[0]!.x, y: s2[0]!.y, direction: "up", fade: "black" },
-          ], { conditions: [{ kind: "variable", variableId: var0, op: ">=", value: 2 }] }),
+          ], { direction: "up", conditions: [{ kind: "variable", variableId: var0, op: ">=", value: 2 }] }),
         ]),
       ];
 
       map2.events = [
         makeEvent("ev_qg_portal_back", `${bp.map1Name}으로 돌아가기`, s2[1]!.x, s2[1]!.y, [
-          charPage("ev_qg_back_p1", "복귀", "tex_easyrpg_charset_people1", 4, [
+          charPage("ev_qg_back_p1", "복귀", "tex_easyrpg_charset_object1", 2, [
             { kind: "transfer", mapId: map1Id, x: s1[0]!.x, y: s1[0]!.y, direction: "down", fade: "black" },
-          ]),
+          ], { direction: "up" }),
         ]),
         makeEvent("ev_qg_chest", "비밀 기록함", s2[2]!.x, s2[2]!.y, [
           charPage("ev_qg_chest_p1", "닫힘", "tex_easyrpg_charset_object1", 6, [
-            { kind: "text", speaker: "비밀 기록함", body: "열쇠 꾸러미와 100G를 발견했다!" },
+            { kind: "text", body: "비밀 기록함에서 열쇠 꾸러미와 100G를 발견했다!" },
             { kind: "changeGold", op: "+=", amount: 100 },
             { kind: "setSelfSwitch", key: "A", value: true },
-          ]),
+          ], { direction: "down" }),
           charPage("ev_qg_chest_p2", "열림", "tex_easyrpg_charset_object1", 6, [
-            { kind: "text", speaker: "비밀 기록함", body: "비어 있다." },
-          ], { conditions: [{ kind: "selfSwitch", key: "A", value: true }] }),
+            { kind: "text", body: "비밀 기록함은 이미 비어 있다." },
+          ], { direction: "up", conditions: [{ kind: "selfSwitch", key: "A", value: true }] }),
         ]),
         makeEvent("ev_qg_riddle", "최종 암호 장치", s2[3]!.x, s2[3]!.y, [
-          charPage("ev_qg_riddle_p1", "추리 결말", "tex_easyrpg_charset_people1", 6, [
-            { kind: "text", speaker: "고대 암호 장치", body: "두 단서가 가리키는 진실의 조합을 선택하라." },
+          charPage("ev_qg_riddle_p1", "추리 결말", "tex_easyrpg_charset_object1", 7, [
+            { kind: "text", body: "고대 암호 장치에 문구가 떠오른다: '두 단서가 가리키는 진실의 조합을 선택하라.'" },
             {
               kind: "choices",
               prompt: "정답은 무엇인가?",
@@ -630,21 +659,21 @@ export const SCAFFOLD_QUICK_GAME_TOOL: ToolDefinition = {
                 {
                   text: "황혼의 종소리(3시) + 북극성",
                   branch: [
-                    { kind: "text", speaker: "고대 암호 장치", body: "정확하다! 봉인이 풀리며 진실이 드러난다." },
+                    { kind: "text", body: "정확하다! 봉인이 풀리며 숨겨진 진실이 드러난다." },
                     { kind: "triggerEnding", endingId },
                   ],
                 },
                 {
                   text: "한밤의 촛불 + 남십자성",
-                  branch: [{ kind: "text", speaker: "고대 암호 장치", body: "틀렸다. 정원의 두 단서를 다시 떠올려 보라." }],
+                  branch: [{ kind: "text", body: "틀렸다. 정원의 두 단서를 다시 떠올려 보자." }],
                 },
                 {
                   text: "새벽의 안개 + 초승달",
-                  branch: [{ kind: "text", speaker: "고대 암호 장치", body: "반응이 없다. 단서를 다시 확인하자." }],
+                  branch: [{ kind: "text", body: "반응이 없다. 단서를 다시 확인하자." }],
                 },
               ],
             } as Command,
-          ]),
+          ], { direction: "down" }),
         ]),
       ];
     } else {
@@ -701,14 +730,14 @@ export const SCAFFOLD_QUICK_GAME_TOOL: ToolDefinition = {
         ]),
         makeEvent("ev_qg_chest", "보급 상자", s2[2]!.x, s2[2]!.y, [
           charPage("ev_qg_chest_p1", "닫힘", "tex_easyrpg_charset_object1", 6, [
-            { kind: "text", speaker: "보급 상자", body: "회복약과 100G를 손에 넣었다!" },
+            { kind: "text", body: "보급 상자를 열어 회복약과 100G를 손에 넣었다!" },
             { kind: "changeItem", itemId, op: "+=", amount: 1 },
             { kind: "changeGold", op: "+=", amount: 100 },
             { kind: "setSelfSwitch", key: "A", value: true },
-          ]),
+          ], { direction: "down" }),
           charPage("ev_qg_chest_p2", "열림", "tex_easyrpg_charset_object1", 6, [
-            { kind: "text", speaker: "보급 상자", body: "이미 비어 있다." },
-          ], { conditions: [{ kind: "selfSwitch", key: "A", value: true }] }),
+            { kind: "text", body: "상자는 이미 비어 있다." },
+          ], { direction: "up", conditions: [{ kind: "selfSwitch", key: "A", value: true }] }),
         ]),
         makeEvent("ev_qg_boss", bp.bossName, s2[3]!.x, s2[3]!.y, [
           charPage("ev_qg_boss_p1", "결전", bp.bossFieldSheet, bp.bossFieldIndex, [

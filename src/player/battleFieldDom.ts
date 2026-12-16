@@ -1235,8 +1235,10 @@ function showDamageFeedback(field: HTMLElement, feedback: DamageFeedback): void 
         // zoom 1.33 에서 큰 적 머리 위 숫자가 배너 뒤로 잘렸다).
         const layerScale = layer.offsetHeight > 0 ? layerRect.height / layer.offsetHeight : 1;
         // 꼬리표(「약점 발견!」·「치명타!」)가 붙으면 숫자가 두 줄(높이 ~55px)이라 튀는 정점이 ~1.4배 위다 — 한 줄 기준 64 로는 윗줄이 걸렸다.
-        const lines = popup.querySelector(".battle-damage-popup-tag") ? 84 : 64;
-        const clearance = lines * layerScale * (POP_SCALE[anchor.dataset.hitIntensity ?? ""] ?? 1);
+        // 치명타 팝업(.battle-damage-popup-critical)은 자체 폰트 확대 + 바운스 정점이 높아 114px 여유를 확보해 상단 배너 잘림을 방지한다.
+        const hasTag = Boolean(popup.querySelector(".battle-damage-popup-tag"));
+        const lines = feedback.critical ? 114 : hasTag ? 92 : 68;
+        const clearance = lines * layerScale * Math.max(1, POP_SCALE[anchor.dataset.hitIntensity ?? ""] ?? 1);
         topPx = Math.max(topPx, bannerRect.bottom - layerRect.top + clearance);
       }
       if (topPx > headTopPx) popup.dataset.underBanner = "true";
