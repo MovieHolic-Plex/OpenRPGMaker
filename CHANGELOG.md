@@ -6,6 +6,25 @@
 
 <!-- releases -->
 
+## 0.652.0 — 2026-12-16
+
+### 주요 변경
+
+- **charsets** — upgrade FantasyPeople 200 & bundle 4,112 Astra 6.3 characters, mecha, animals & monsters (514 RM2000 sheets) (#6005) (`871e9fa`)
+
+### 기능
+
+- **charsets** — upgrade FantasyPeople 200 & bundle 4,112 Astra 6.3 characters, mecha, animals & monsters (514 RM2000 sheets) (#6005) (`871e9fa`)
+
+<details>
+<summary>개발</summary>
+
+### CI
+
+- 소유자 맥북을 mac-owner 러너로 (포크 PR 금지) (#6004) (`e7b562a`)
+
+</details>
+
 ## 0.651.2 — 2026-12-15
 
 ### 주요 변경
