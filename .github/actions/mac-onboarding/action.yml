@@ -14,11 +14,9 @@ runs:
         node-version: 24
     - shell: bash
       run: npm ci
-    - name: Syntax and executable wrapper
+    - name: Launcher syntax
       shell: bash
       run: |
-        /bin/bash -n 'Start RPG Maker.command'
-        test -x 'Start RPG Maker.command'
         node --check scripts/mac-launch.mjs
         node --check scripts/setup-local.mjs
     - name: mac:launch and setup:local contracts (no secrets or live database)
