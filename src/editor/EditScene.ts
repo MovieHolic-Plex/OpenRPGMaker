@@ -605,10 +605,10 @@ export class EditScene extends PhaserRuntime.Scene {
     host?.removeAttribute("aria-busy");
     this.initTextureRedraw();
     const initialProject = store.getCurrent();
-    registerBundledFrames(this, initialProject);
+    registerBundledFrames(this, initialProject, { onlyMapTilesets: true });
     // preload 진행 중 프로젝트 교체·정규화가 일어나거나 일시 로드 실패가 난 번들/업로드 칩셋을 즉시 보충한다.
     ensureUploadedTilesetTextures(this, initialProject, this.requestTextureRedraw, { onlyMapTilesets: true });
-    ensureBundledProjectTextures(this, initialProject, this.requestTextureRedraw);
+    ensureBundledProjectTextures(this, initialProject, this.requestTextureRedraw, { skipActorPoses: true });
     this.cameras.main.setBackgroundColor(readCanvasSurroundColor());
     this.detachCanvasSurround = watchCanvasSurroundColor((color) => {
       this.cameras.main.setBackgroundColor(color);

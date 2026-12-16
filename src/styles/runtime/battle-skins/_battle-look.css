@@ -56,7 +56,7 @@
   --look-muted: #b8ac95;
   --look-deep: #07060c;
   --look-hair: linear-gradient(90deg, transparent, var(--look-acc) 24%, var(--look-acc) 76%, transparent);
-  --look-panel: var(--look-hair) top / 100% 1px no-repeat, var(--look-hair) bottom / 100% 1px no-repeat, linear-gradient(90deg, transparent, rgba(8, 7, 13, 0.82) 14%, rgba(8, 7, 13, 0.82) 86%, transparent);
+  --look-panel: var(--look-hair) top / 100% 1px no-repeat, var(--look-hair) bottom / 100% 1px no-repeat, linear-gradient(90deg, transparent, rgba(8, 7, 13, 0.9) 8%, rgba(8, 7, 13, 0.9) 92%, transparent);
   --look-panel-frame: none;
   --look-radius: 0;
 }
@@ -71,9 +71,9 @@
   --look-radius: 2px;
 }
 .battle-scene[data-battle-motion="retro"][data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-layout="sideview"][data-battle-window="parch"] {
-  --look-acc: var(--battle-look-accent, #8a3b1c);
-  --look-text: #3b2a14;
-  --look-muted: #7a5a2e;
+  --look-acc: var(--battle-look-accent, #8a2e14);
+  --look-text: #22160a;
+  --look-muted: #593e1d;
   --look-deep: #1d140a;
   --look-text-shadow: none;
   --look-panel: linear-gradient(180deg, #f3e6c6, #dcc293);
@@ -295,9 +295,9 @@
     "name state hpnum mpnum tp"
     "name state hpbar mpbar tp";
   grid-template-columns: minmax(0, 1fr) auto 104px 60px 56px;
-  grid-template-rows: 23px 9px;
+  grid-template-rows: 25px 9px;
   column-gap: 10px;
-  padding: 0 0 0 18px;
+  padding: 2px 0 0 18px;
   border-bottom: 1px solid color-mix(in srgb, var(--look-acc) 16%, transparent);
 }
 .battle-scene[data-battle-motion="retro"][data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-layout="sideview"][data-battle-window-family="modern"][data-look-party="rows"] .battle-party .battle-actor-status:last-child {
@@ -311,8 +311,8 @@
 .battle-scene[data-battle-motion="retro"][data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-layout="sideview"][data-battle-window-family="modern"] .battle-party .battle-actor-hp,
 .battle-scene[data-battle-motion="retro"][data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-layout="sideview"][data-battle-window-family="modern"] .battle-party .battle-actor-mp {
   align-self: end;
-  font-size: 21px;
-  line-height: 22px;
+  font-size: 20px;
+  line-height: 24px;
   font-variant-numeric: lining-nums tabular-nums;
   justify-content: flex-end;
 }
@@ -349,6 +349,14 @@
 }
 .battle-scene[data-battle-motion="retro"][data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-layout="sideview"][data-battle-window="parch"] .battle-party .battle-stat-bar-hp::before {
   background: linear-gradient(90deg, #8a3b1c, #c2662f);
+}
+.battle-scene[data-battle-motion="retro"][data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-layout="sideview"][data-battle-window="parch"] .battle-party .battle-stat-bar-mp::before {
+  background: linear-gradient(90deg, #1d5785, #2e7cb8);
+}
+.battle-scene[data-battle-motion="retro"][data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-layout="sideview"][data-battle-window="parch"] .battle-party .battle-stat-bar-hp,
+.battle-scene[data-battle-motion="retro"][data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-layout="sideview"][data-battle-window="parch"] .battle-party .battle-stat-bar-mp,
+.battle-scene[data-battle-motion="retro"][data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-layout="sideview"][data-battle-window="parch"] .battle-party .battle-atb-bar {
+  background: rgba(72, 48, 22, 0.26);
 }
 .battle-scene[data-battle-motion="retro"][data-battle-ui-style="classic"][data-battle-skin-family="glass"][data-battle-layout="sideview"][data-battle-window-family="modern"] .battle-party .battle-stat-bar-hp[data-hp-state="mid"]::before {
   background: linear-gradient(90deg, #b88a3a, #f3cf78);
