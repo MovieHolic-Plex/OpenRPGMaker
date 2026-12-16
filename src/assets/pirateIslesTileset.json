@@ -5,8 +5,8 @@
   "family": "oprn-pirate",
   "tileSize": 16,
   "tilesPerRow": 48,
-  "count": 7835,
-  "libraryEnd": 7835,
+  "count": 7860,
+  "libraryEnd": 7860,
   "passability": [
     {
       "up": false,
@@ -44535,6 +44535,48 @@
       "right": false
     },
     {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
       "up": true,
       "down": true,
       "left": true,
@@ -44629,6 +44671,12 @@
       "down": true,
       "left": true,
       "right": true
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
     },
     {
       "up": false,
@@ -44677,6 +44725,24 @@
       "down": true,
       "left": true,
       "right": true
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
     },
     {
       "up": false,
@@ -44725,6 +44791,18 @@
       "down": true,
       "left": true,
       "right": true
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
     },
     {
       "up": false,
@@ -44785,6 +44863,36 @@
       "down": true,
       "left": true,
       "right": true
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
     },
     {
       "up": false,
@@ -45313,6 +45421,12 @@
       "down": false,
       "left": false,
       "right": false
+    },
+    {
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
     },
     {
       "up": true,
@@ -45541,12 +45655,6 @@
       "down": false,
       "left": false,
       "right": false
-    },
-    {
-      "up": true,
-      "down": true,
-      "left": true,
-      "right": true
     },
     {
       "up": true,
@@ -45751,6 +45859,12 @@
       "down": false,
       "left": false,
       "right": false
+    },
+    {
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
     },
     {
       "up": true,
@@ -45993,16 +46107,16 @@
       "right": false
     },
     {
-      "up": true,
-      "down": true,
-      "left": true,
-      "right": true
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
     },
     {
-      "up": true,
-      "down": true,
-      "left": true,
-      "right": true
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
     },
     {
       "up": false,
@@ -46053,6 +46167,18 @@
       "right": false
     },
     {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
       "up": true,
       "down": true,
       "left": true,
@@ -46083,10 +46209,16 @@
       "right": false
     },
     {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
+    },
+    {
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
     },
     {
       "up": false,
@@ -46195,8 +46327,20 @@
       "down": false,
       "left": false,
       "right": false
+    },
+    {
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
     },
     {
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
+    },
+    {
       "up": false,
       "down": false,
       "left": false,
@@ -46219,18 +46363,12 @@
       "down": false,
       "left": false,
       "right": false
-    },
-    {
-      "up": true,
-      "down": true,
-      "left": true,
-      "right": true
     },
     {
-      "up": true,
-      "down": true,
-      "left": true,
-      "right": true
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
     },
     {
       "up": false,
@@ -46273,6 +46411,18 @@
       "down": false,
       "left": false,
       "right": false
+    },
+    {
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
+    },
+    {
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
     },
     {
       "up": false,
@@ -46305,16 +46455,16 @@
       "right": false
     },
     {
-      "up": true,
-      "down": true,
-      "left": true,
-      "right": true
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
     },
     {
-      "up": true,
-      "down": true,
-      "left": true,
-      "right": true
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
     },
     {
       "up": false,
@@ -46839,16 +46989,16 @@
       "right": true
     },
     {
-      "up": true,
-      "down": true,
-      "left": true,
-      "right": true
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
     },
     {
-      "up": true,
-      "down": true,
-      "left": true,
-      "right": true
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
     },
     {
       "up": true,
@@ -46995,16 +47145,16 @@
       "right": true
     },
     {
-      "up": true,
-      "down": true,
-      "left": true,
-      "right": true
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
     },
     {
-      "up": true,
-      "down": true,
-      "left": true,
-      "right": true
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
     },
     {
       "up": true,
@@ -54441,39 +54591,6 @@
     "upper",
     "upper",
     "upper",
-    "lower",
-    "lower",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "lower",
-    "lower",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "lower",
-    "lower",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "lower",
-    "lower",
-    "upper",
     "upper",
     "upper",
     "upper",
@@ -54495,188 +54612,8 @@
     "upper",
     "upper",
     "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
-    "upper",
+    "lower",
+    "lower",
     "upper",
     "upper",
     "upper",
@@ -54686,6 +54623,7 @@
     "upper",
     "lower",
     "lower",
+    "upper",
     "upper",
     "upper",
     "upper",
@@ -54722,6 +54660,236 @@
     "upper",
     "upper",
     "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "lower",
+    "lower",
+    "upper",
+    "upper",
+    "upper",
+    "lower",
+    "lower",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "lower",
+    "lower",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
     "lower",
     "lower",
     "upper",
@@ -54738,6 +54906,13 @@
     "upper",
     "lower",
     "lower",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
+    "upper",
     "upper",
     "upper",
     "upper",
@@ -54857,6 +55032,31 @@
     "upper"
   ],
   "terrain": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
     0,
     0,
     0,
@@ -225992,6 +226192,28 @@
       "layerBacking": "none"
     },
     {
+      "label": "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9) (6,1)",
+      "description": "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "north",
+        "bow",
+        "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
       "label": "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9) (7,1)",
       "description": "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
@@ -226015,6 +226237,50 @@
     },
     {
       "label": "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9) (8,1)",
+      "description": "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "north",
+        "bow",
+        "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9) (9,1)",
+      "description": "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "north",
+        "bow",
+        "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9) (5,2)",
       "description": "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
       "passage": "solid",
@@ -226124,6 +226390,28 @@
       "layerBacking": "none"
     },
     {
+      "label": "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9) (10,2)",
+      "description": "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "north",
+        "bow",
+        "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
       "label": "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9) (6,3)",
       "description": "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
@@ -226191,6 +226479,28 @@
     },
     {
       "label": "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9) (9,3)",
+      "description": "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "north",
+        "bow",
+        "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9) (10,3)",
       "description": "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
       "passage": "solid",
@@ -226785,6 +227095,50 @@
     },
     {
       "label": "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9) (3,7)",
+      "description": "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "north",
+        "bow",
+        "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9) (4,7)",
+      "description": "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "north",
+        "bow",
+        "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9) (11,7)",
       "description": "북향 갤리온 곡선 선수루·황금 선수상·활대(14×9) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
       "passage": "solid",
@@ -227484,6 +227838,28 @@
       "layerBacking": "none"
     },
     {
+      "label": "북향 쿼터덱 격벽·쌍계단·선장실문(14×3) (1,1)",
+      "description": "북향 쿼터덱 격벽·쌍계단·선장실문(14×3) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "north",
+        "bulkhead",
+        "북향 쿼터덱 격벽·쌍계단·선장실문(14×3)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
       "label": "북향 쿼터덱 격벽·쌍계단·선장실문(14×3) (3,1)",
       "description": "북향 쿼터덱 격벽·쌍계단·선장실문(14×3) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "ground",
@@ -227658,6 +228034,72 @@
       "layerBacking": "none"
     },
     {
+      "label": "북향 쿼터덱 격벽·쌍계단·선장실문(14×3) (14,1)",
+      "description": "북향 쿼터덱 격벽·쌍계단·선장실문(14×3) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "north",
+        "bulkhead",
+        "북향 쿼터덱 격벽·쌍계단·선장실문(14×3)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "북향 쿼터덱 격벽·쌍계단·선장실문(14×3) (1,2)",
+      "description": "북향 쿼터덱 격벽·쌍계단·선장실문(14×3) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "north",
+        "bulkhead",
+        "북향 쿼터덱 격벽·쌍계단·선장실문(14×3)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "북향 쿼터덱 격벽·쌍계단·선장실문(14×3) (2,2)",
+      "description": "북향 쿼터덱 격벽·쌍계단·선장실문(14×3) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "north",
+        "bulkhead",
+        "북향 쿼터덱 격벽·쌍계단·선장실문(14×3)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
       "label": "북향 쿼터덱 격벽·쌍계단·선장실문(14×3) (3,2)",
       "description": "북향 쿼터덱 격벽·쌍계단·선장실문(14×3) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "ground",
@@ -227811,6 +228253,50 @@
     },
     {
       "label": "북향 쿼터덱 격벽·쌍계단·선장실문(14×3) (10,2)",
+      "description": "북향 쿼터덱 격벽·쌍계단·선장실문(14×3) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "north",
+        "bulkhead",
+        "북향 쿼터덱 격벽·쌍계단·선장실문(14×3)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "북향 쿼터덱 격벽·쌍계단·선장실문(14×3) (13,2)",
+      "description": "북향 쿼터덱 격벽·쌍계단·선장실문(14×3) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "north",
+        "bulkhead",
+        "북향 쿼터덱 격벽·쌍계단·선장실문(14×3)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "북향 쿼터덱 격벽·쌍계단·선장실문(14×3) (14,2)",
       "description": "북향 쿼터덱 격벽·쌍계단·선장실문(14×3) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
       "passage": "solid",
@@ -228094,7 +228580,51 @@
       "layerBacking": "none"
     },
     {
+      "label": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (1,1)",
+      "description": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "north",
+        "stern",
+        "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
       "label": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (2,1)",
+      "description": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "north",
+        "stern",
+        "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (3,1)",
       "description": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
       "passage": "solid",
@@ -228139,6 +228669,72 @@
     },
     {
       "label": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (8,1)",
+      "description": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "north",
+        "stern",
+        "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (13,1)",
+      "description": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "north",
+        "stern",
+        "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (14,1)",
+      "description": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "north",
+        "stern",
+        "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (1,2)",
       "description": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
       "passage": "solid",
@@ -228424,6 +229020,28 @@
       "layerBacking": "none"
     },
     {
+      "label": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (14,2)",
+      "description": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "north",
+        "stern",
+        "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
       "label": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (1,3)",
       "description": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
@@ -228579,6 +229197,28 @@
     },
     {
       "label": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (8,3)",
+      "description": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "north",
+        "stern",
+        "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (9,3)",
       "description": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
       "passage": "solid",
@@ -228952,28 +229592,6 @@
       "layerBacking": "none"
     },
     {
-      "label": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (12,4)",
-      "description": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "solid",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "north",
-        "stern",
-        "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
       "label": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (13,4)",
       "description": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
@@ -229239,28 +229857,6 @@
     },
     {
       "label": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (11,5)",
-      "description": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "solid",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "north",
-        "stern",
-        "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
-      "label": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (12,5)",
       "description": "북향 갤리온 고물 성채·5창 갤러리·랜턴·키(14×7) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
       "passage": "solid",
@@ -229854,28 +230450,6 @@
       "layerBacking": "none"
     },
     {
-      "label": "북향 가로형 해골 주마스트·돛(8×6) (3,1)",
-      "description": "북향 가로형 해골 주마스트·돛(8×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "passable",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "north",
-        "mast",
-        "북향 가로형 해골 주마스트·돛(8×6)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
       "label": "북향 가로형 해골 주마스트·돛(8×6) (4,1)",
       "description": "북향 가로형 해골 주마스트·돛(8×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
@@ -229921,28 +230495,6 @@
     },
     {
       "label": "북향 가로형 해골 주마스트·돛(8×6) (6,1)",
-      "description": "북향 가로형 해골 주마스트·돛(8×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "passable",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "north",
-        "mast",
-        "북향 가로형 해골 주마스트·돛(8×6)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
-      "label": "북향 가로형 해골 주마스트·돛(8×6) (1,2)",
       "description": "북향 가로형 해골 주마스트·돛(8×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
       "passage": "passable",
@@ -230514,6 +231066,28 @@
       "layerBacking": "none"
     },
     {
+      "label": "북향 가로형 해골 주마스트·돛(8×6) (3,5)",
+      "description": "북향 가로형 해골 주마스트·돛(8×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "passable",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "north",
+        "mast",
+        "북향 가로형 해골 주마스트·돛(8×6)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
       "label": "북향 가로형 해골 주마스트·돛(8×6) (4,5)",
       "description": "북향 가로형 해골 주마스트·돛(8×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
@@ -230537,6 +231111,28 @@
     },
     {
       "label": "북향 가로형 해골 주마스트·돛(8×6) (5,5)",
+      "description": "북향 가로형 해골 주마스트·돛(8×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "passable",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "north",
+        "mast",
+        "북향 가로형 해골 주마스트·돛(8×6)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "북향 가로형 해골 주마스트·돛(8×6) (6,5)",
       "description": "북향 가로형 해골 주마스트·돛(8×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
       "passage": "passable",
@@ -230646,6 +231242,28 @@
       "layerBacking": "none"
     },
     {
+      "label": "북향 가로형 해골 주마스트·돛(8×6) (3,6)",
+      "description": "북향 가로형 해골 주마스트·돛(8×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "passable",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "north",
+        "mast",
+        "북향 가로형 해골 주마스트·돛(8×6)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
       "label": "북향 가로형 해골 주마스트·돛(8×6) (4,6)",
       "description": "북향 가로형 해골 주마스트·돛(8×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
@@ -230672,6 +231290,28 @@
       "description": "북향 가로형 해골 주마스트·돛(8×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
       "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "north",
+        "mast",
+        "북향 가로형 해골 주마스트·돛(8×6)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "북향 가로형 해골 주마스트·돛(8×6) (6,6)",
+      "description": "북향 가로형 해골 주마스트·돛(8×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "passable",
       "defaultLayer": "upper",
       "tags": [
         "pi",
@@ -230734,50 +231374,6 @@
       "layerBacking": "none"
     },
     {
-      "label": "북향 가로형 축범 앞마스트(8×5) (2,1)",
-      "description": "북향 가로형 축범 앞마스트(8×5) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "passable",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "north",
-        "mast",
-        "북향 가로형 축범 앞마스트(8×5)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
-      "label": "북향 가로형 축범 앞마스트(8×5) (3,1)",
-      "description": "북향 가로형 축범 앞마스트(8×5) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "passable",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "north",
-        "mast",
-        "북향 가로형 축범 앞마스트(8×5)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
       "label": "북향 가로형 축범 앞마스트(8×5) (4,1)",
       "description": "북향 가로형 축범 앞마스트(8×5) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
@@ -230801,50 +231397,6 @@
     },
     {
       "label": "북향 가로형 축범 앞마스트(8×5) (5,1)",
-      "description": "북향 가로형 축범 앞마스트(8×5) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "passable",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "north",
-        "mast",
-        "북향 가로형 축범 앞마스트(8×5)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
-      "label": "북향 가로형 축범 앞마스트(8×5) (6,1)",
-      "description": "북향 가로형 축범 앞마스트(8×5) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "passable",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "north",
-        "mast",
-        "북향 가로형 축범 앞마스트(8×5)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
-      "label": "북향 가로형 축범 앞마스트(8×5) (7,1)",
       "description": "북향 가로형 축범 앞마스트(8×5) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
       "passage": "passable",
@@ -231218,6 +231770,28 @@
       "layerBacking": "none"
     },
     {
+      "label": "북향 가로형 축범 앞마스트(8×5) (1,4)",
+      "description": "북향 가로형 축범 앞마스트(8×5) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "passable",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "north",
+        "mast",
+        "북향 가로형 축범 앞마스트(8×5)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
       "label": "북향 가로형 축범 앞마스트(8×5) (2,4)",
       "description": "북향 가로형 축범 앞마스트(8×5) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
@@ -231416,6 +231990,28 @@
       "layerBacking": "none"
     },
     {
+      "label": "북향 가로형 축범 앞마스트(8×5) (3,5)",
+      "description": "북향 가로형 축범 앞마스트(8×5) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "passable",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "north",
+        "mast",
+        "북향 가로형 축범 앞마스트(8×5)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
       "label": "북향 가로형 축범 앞마스트(8×5) (4,5)",
       "description": "북향 가로형 축범 앞마스트(8×5) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
@@ -231442,6 +232038,28 @@
       "description": "북향 가로형 축범 앞마스트(8×5) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
       "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "north",
+        "mast",
+        "북향 가로형 축범 앞마스트(8×5)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "북향 가로형 축범 앞마스트(8×5) (6,5)",
+      "description": "북향 가로형 축범 앞마스트(8×5) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "passable",
       "defaultLayer": "upper",
       "tags": [
         "pi",
@@ -232076,6 +232694,204 @@
       "layerBacking": "none"
     },
     {
+      "label": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (1,3)",
+      "description": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "south",
+        "stern",
+        "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (2,3)",
+      "description": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "south",
+        "stern",
+        "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (3,3)",
+      "description": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "south",
+        "stern",
+        "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (4,3)",
+      "description": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "south",
+        "stern",
+        "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (5,3)",
+      "description": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "south",
+        "stern",
+        "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (10,3)",
+      "description": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "south",
+        "stern",
+        "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (11,3)",
+      "description": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "south",
+        "stern",
+        "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (12,3)",
+      "description": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "south",
+        "stern",
+        "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (14,3)",
+      "description": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "south",
+        "stern",
+        "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
       "label": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (1,4)",
       "description": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
@@ -232098,7 +232914,29 @@
       "layerBacking": "none"
     },
     {
-      "label": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (2,4)",
+      "label": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (4,4)",
+      "description": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "south",
+        "stern",
+        "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (5,4)",
       "description": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
       "passage": "solid",
@@ -232164,7 +233002,29 @@
       "layerBacking": "none"
     },
     {
-      "label": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (13,4)",
+      "label": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (10,4)",
+      "description": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "south",
+        "stern",
+        "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (11,4)",
       "description": "남향 갤리온 북측 곡선 고물·랜턴·조타륜(14×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
       "passage": "solid",
@@ -232340,6 +233200,28 @@
       "layerBacking": "none"
     },
     {
+      "label": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (1,1)",
+      "description": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "south",
+        "bulkhead",
+        "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
       "label": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (3,1)",
       "description": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "ground",
@@ -232382,117 +233264,7 @@
       "repeatability": "fixed"
     },
     {
-      "label": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (5,1)",
-      "description": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "solid",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "south",
-        "bulkhead",
-        "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
-      "label": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (6,1)",
-      "description": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "solid",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "south",
-        "bulkhead",
-        "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
-      "label": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (7,1)",
-      "description": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "solid",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "south",
-        "bulkhead",
-        "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
-      "label": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (8,1)",
-      "description": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "solid",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "south",
-        "bulkhead",
-        "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
-      "label": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (9,1)",
-      "description": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "solid",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "south",
-        "bulkhead",
-        "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
-      "label": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (10,1)",
+      "label": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (14,1)",
       "description": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
       "passage": "solid",
@@ -232600,50 +233372,6 @@
       "repeatability": "fixed"
     },
     {
-      "label": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (5,2)",
-      "description": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "solid",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "south",
-        "bulkhead",
-        "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
-      "label": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (6,2)",
-      "description": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "solid",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "south",
-        "bulkhead",
-        "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
       "label": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (7,2)",
       "description": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
@@ -232667,50 +233395,6 @@
     },
     {
       "label": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (8,2)",
-      "description": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "solid",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "south",
-        "bulkhead",
-        "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
-      "label": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (9,2)",
-      "description": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "solid",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "south",
-        "bulkhead",
-        "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
-      "label": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (10,2)",
       "description": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
       "passage": "solid",
@@ -232862,50 +233546,6 @@
       "repeatability": "fixed"
     },
     {
-      "label": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (5,3)",
-      "description": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "solid",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "south",
-        "bulkhead",
-        "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
-      "label": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (6,3)",
-      "description": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "solid",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "south",
-        "bulkhead",
-        "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
       "label": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (7,3)",
       "description": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
@@ -232929,50 +233569,6 @@
     },
     {
       "label": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (8,3)",
-      "description": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "solid",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "south",
-        "bulkhead",
-        "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
-      "label": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (9,3)",
-      "description": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "solid",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "south",
-        "bulkhead",
-        "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
-      "label": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (10,3)",
       "description": "남향 쿼터덱 정면 격벽·쌍계단·선장실문(14×3) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
       "passage": "solid",
@@ -233518,6 +234114,50 @@
       "repeatability": "fixed"
     },
     {
+      "label": "남향 갤리온 곡선 선수루·함수·활대(14×9) (9,2)",
+      "description": "남향 갤리온 곡선 선수루·함수·활대(14×9) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "south",
+        "bow",
+        "남향 갤리온 곡선 선수루·함수·활대(14×9)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "남향 갤리온 곡선 선수루·함수·활대(14×9) (10,2)",
+      "description": "남향 갤리온 곡선 선수루·함수·활대(14×9) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "south",
+        "bow",
+        "남향 갤리온 곡선 선수루·함수·활대(14×9)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
       "label": "남향 갤리온 곡선 선수루·함수·활대(14×9) (11,2)",
       "description": "남향 갤리온 곡선 선수루·함수·활대(14×9) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
@@ -233871,6 +234511,50 @@
     },
     {
       "label": "남향 갤리온 곡선 선수루·함수·활대(14×9) (5,4)",
+      "description": "남향 갤리온 곡선 선수루·함수·활대(14×9) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "south",
+        "bow",
+        "남향 갤리온 곡선 선수루·함수·활대(14×9)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "남향 갤리온 곡선 선수루·함수·활대(14×9) (6,4)",
+      "description": "남향 갤리온 곡선 선수루·함수·활대(14×9) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "south",
+        "bow",
+        "남향 갤리온 곡선 선수루·함수·활대(14×9)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "남향 갤리온 곡선 선수루·함수·활대(14×9) (9,4)",
       "description": "남향 갤리온 곡선 선수루·함수·활대(14×9) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
       "passage": "solid",
@@ -234618,6 +235302,28 @@
       "layerBacking": "none"
     },
     {
+      "label": "남향 갤리온 곡선 선수루·함수·활대(14×9) (5,8)",
+      "description": "남향 갤리온 곡선 선수루·함수·활대(14×9) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "south",
+        "bow",
+        "남향 갤리온 곡선 선수루·함수·활대(14×9)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
       "label": "남향 갤리온 곡선 선수루·함수·활대(14×9) (6,8)",
       "description": "남향 갤리온 곡선 선수루·함수·활대(14×9) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
@@ -234706,6 +235412,50 @@
       "layerBacking": "none"
     },
     {
+      "label": "남향 갤리온 곡선 선수루·함수·활대(14×9) (10,8)",
+      "description": "남향 갤리온 곡선 선수루·함수·활대(14×9) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "south",
+        "bow",
+        "남향 갤리온 곡선 선수루·함수·활대(14×9)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "남향 갤리온 곡선 선수루·함수·활대(14×9) (6,9)",
+      "description": "남향 갤리온 곡선 선수루·함수·활대(14×9) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "south",
+        "bow",
+        "남향 갤리온 곡선 선수루·함수·활대(14×9)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
       "label": "남향 갤리온 곡선 선수루·함수·활대(14×9) (7,9)",
       "description": "남향 갤리온 곡선 선수루·함수·활대(14×9) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
@@ -234765,116 +235515,6 @@
         "south",
         "bow",
         "남향 갤리온 곡선 선수루·함수·활대(14×9)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
-      "label": "남향 가로형 해골 주마스트·돛(8×6) (4,1)",
-      "description": "남향 가로형 해골 주마스트·돛(8×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "passable",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "south",
-        "mast",
-        "남향 가로형 해골 주마스트·돛(8×6)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
-      "label": "남향 가로형 해골 주마스트·돛(8×6) (5,1)",
-      "description": "남향 가로형 해골 주마스트·돛(8×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "passable",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "south",
-        "mast",
-        "남향 가로형 해골 주마스트·돛(8×6)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
-      "label": "남향 가로형 해골 주마스트·돛(8×6) (6,1)",
-      "description": "남향 가로형 해골 주마스트·돛(8×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "passable",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "south",
-        "mast",
-        "남향 가로형 해골 주마스트·돛(8×6)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
-      "label": "남향 가로형 해골 주마스트·돛(8×6) (1,2)",
-      "description": "남향 가로형 해골 주마스트·돛(8×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "passable",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "south",
-        "mast",
-        "남향 가로형 해골 주마스트·돛(8×6)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
-      "label": "남향 가로형 해골 주마스트·돛(8×6) (2,2)",
-      "description": "남향 가로형 해골 주마스트·돛(8×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "passable",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "south",
-        "mast",
-        "남향 가로형 해골 주마스트·돛(8×6)"
       ],
       "source": "bundled-default",
       "confidence": "high",
@@ -234949,50 +235589,6 @@
     },
     {
       "label": "남향 가로형 해골 주마스트·돛(8×6) (6,2)",
-      "description": "남향 가로형 해골 주마스트·돛(8×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "passable",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "south",
-        "mast",
-        "남향 가로형 해골 주마스트·돛(8×6)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
-      "label": "남향 가로형 해골 주마스트·돛(8×6) (7,2)",
-      "description": "남향 가로형 해골 주마스트·돛(8×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "passable",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "south",
-        "mast",
-        "남향 가로형 해골 주마스트·돛(8×6)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
-      "label": "남향 가로형 해골 주마스트·돛(8×6) (8,2)",
       "description": "남향 가로형 해골 주마스트·돛(8×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
       "passage": "passable",
@@ -235366,6 +235962,28 @@
       "layerBacking": "none"
     },
     {
+      "label": "남향 가로형 해골 주마스트·돛(8×6) (1,5)",
+      "description": "남향 가로형 해골 주마스트·돛(8×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "passable",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "south",
+        "mast",
+        "남향 가로형 해골 주마스트·돛(8×6)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
       "label": "남향 가로형 해골 주마스트·돛(8×6) (2,5)",
       "description": "남향 가로형 해골 주마스트·돛(8×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
@@ -235520,8 +236138,8 @@
       "layerBacking": "none"
     },
     {
-      "label": "남향 가로형 축범 앞마스트(8×5) (4,1)",
-      "description": "남향 가로형 축범 앞마스트(8×5) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "label": "남향 가로형 해골 주마스트·돛(8×6) (2,6)",
+      "description": "남향 가로형 해골 주마스트·돛(8×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
       "passage": "passable",
       "defaultLayer": "upper",
@@ -235534,7 +236152,7 @@
         "galleon",
         "south",
         "mast",
-        "남향 가로형 축범 앞마스트(8×5)"
+        "남향 가로형 해골 주마스트·돛(8×6)"
       ],
       "source": "bundled-default",
       "confidence": "high",
@@ -235542,8 +236160,8 @@
       "layerBacking": "none"
     },
     {
-      "label": "남향 가로형 축범 앞마스트(8×5) (5,1)",
-      "description": "남향 가로형 축범 앞마스트(8×5) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "label": "남향 가로형 해골 주마스트·돛(8×6) (3,6)",
+      "description": "남향 가로형 해골 주마스트·돛(8×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
       "passage": "passable",
       "defaultLayer": "upper",
@@ -235556,7 +236174,7 @@
         "galleon",
         "south",
         "mast",
-        "남향 가로형 축범 앞마스트(8×5)"
+        "남향 가로형 해골 주마스트·돛(8×6)"
       ],
       "source": "bundled-default",
       "confidence": "high",
@@ -235564,10 +236182,10 @@
       "layerBacking": "none"
     },
     {
-      "label": "남향 가로형 축범 앞마스트(8×5) (1,2)",
-      "description": "남향 가로형 축범 앞마스트(8×5) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "label": "남향 가로형 해골 주마스트·돛(8×6) (4,6)",
+      "description": "남향 가로형 해골 주마스트·돛(8×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
-      "passage": "passable",
+      "passage": "solid",
       "defaultLayer": "upper",
       "tags": [
         "pi",
@@ -235578,7 +236196,7 @@
         "galleon",
         "south",
         "mast",
-        "남향 가로형 축범 앞마스트(8×5)"
+        "남향 가로형 해골 주마스트·돛(8×6)"
       ],
       "source": "bundled-default",
       "confidence": "high",
@@ -235586,8 +236204,30 @@
       "layerBacking": "none"
     },
     {
-      "label": "남향 가로형 축범 앞마스트(8×5) (2,2)",
-      "description": "남향 가로형 축범 앞마스트(8×5) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "label": "남향 가로형 해골 주마스트·돛(8×6) (5,6)",
+      "description": "남향 가로형 해골 주마스트·돛(8×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "south",
+        "mast",
+        "남향 가로형 해골 주마스트·돛(8×6)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "남향 가로형 해골 주마스트·돛(8×6) (6,6)",
+      "description": "남향 가로형 해골 주마스트·돛(8×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
       "passage": "passable",
       "defaultLayer": "upper",
@@ -235600,7 +236240,29 @@
         "galleon",
         "south",
         "mast",
-        "남향 가로형 축범 앞마스트(8×5)"
+        "남향 가로형 해골 주마스트·돛(8×6)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "남향 가로형 해골 주마스트·돛(8×6) (7,6)",
+      "description": "남향 가로형 해골 주마스트·돛(8×6) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "passable",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "south",
+        "mast",
+        "남향 가로형 해골 주마스트·돛(8×6)"
       ],
       "source": "bundled-default",
       "confidence": "high",
@@ -235675,50 +236337,6 @@
     },
     {
       "label": "남향 가로형 축범 앞마스트(8×5) (6,2)",
-      "description": "남향 가로형 축범 앞마스트(8×5) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "passable",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "south",
-        "mast",
-        "남향 가로형 축범 앞마스트(8×5)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
-      "label": "남향 가로형 축범 앞마스트(8×5) (7,2)",
-      "description": "남향 가로형 축범 앞마스트(8×5) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
-      "role": "building",
-      "passage": "passable",
-      "defaultLayer": "upper",
-      "tags": [
-        "pi",
-        "building-gen-v2",
-        "galleon-4dir",
-        "modular-part",
-        "ship",
-        "galleon",
-        "south",
-        "mast",
-        "남향 가로형 축범 앞마스트(8×5)"
-      ],
-      "source": "bundled-default",
-      "confidence": "high",
-      "repeatability": "fixed",
-      "layerBacking": "none"
-    },
-    {
-      "label": "남향 가로형 축범 앞마스트(8×5) (8,2)",
       "description": "남향 가로형 축범 앞마스트(8×5) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
       "passage": "passable",
@@ -236071,6 +236689,138 @@
     },
     {
       "label": "남향 가로형 축범 앞마스트(8×5) (8,4)",
+      "description": "남향 가로형 축범 앞마스트(8×5) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "passable",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "south",
+        "mast",
+        "남향 가로형 축범 앞마스트(8×5)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "남향 가로형 축범 앞마스트(8×5) (2,5)",
+      "description": "남향 가로형 축범 앞마스트(8×5) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "passable",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "south",
+        "mast",
+        "남향 가로형 축범 앞마스트(8×5)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "남향 가로형 축범 앞마스트(8×5) (3,5)",
+      "description": "남향 가로형 축범 앞마스트(8×5) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "passable",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "south",
+        "mast",
+        "남향 가로형 축범 앞마스트(8×5)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "남향 가로형 축범 앞마스트(8×5) (4,5)",
+      "description": "남향 가로형 축범 앞마스트(8×5) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "south",
+        "mast",
+        "남향 가로형 축범 앞마스트(8×5)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "남향 가로형 축범 앞마스트(8×5) (5,5)",
+      "description": "남향 가로형 축범 앞마스트(8×5) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "solid",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "south",
+        "mast",
+        "남향 가로형 축범 앞마스트(8×5)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "남향 가로형 축범 앞마스트(8×5) (6,5)",
+      "description": "남향 가로형 축범 앞마스트(8×5) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
+      "role": "building",
+      "passage": "passable",
+      "defaultLayer": "upper",
+      "tags": [
+        "pi",
+        "building-gen-v2",
+        "galleon-4dir",
+        "modular-part",
+        "ship",
+        "galleon",
+        "south",
+        "mast",
+        "남향 가로형 축범 앞마스트(8×5)"
+      ],
+      "source": "bundled-default",
+      "confidence": "high",
+      "repeatability": "fixed",
+      "layerBacking": "none"
+    },
+    {
+      "label": "남향 가로형 축범 앞마스트(8×5) (7,5)",
       "description": "남향 가로형 축범 앞마스트(8×5) (3/4 관문 미통과 — 오너 면제 owner-galleon-4dir-v1-2026-12-16)",
       "role": "building",
       "passage": "passable",
@@ -307044,44 +307794,10 @@
             -1,
             -1,
             -1,
-            -1,
             7375,
             7376,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ]
-        },
-        {
-          "tiles": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "upperTiles": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
             7377,
             7378,
-            7379,
-            7380,
             -1,
             -1,
             -1,
@@ -307111,7 +307827,8 @@
             -1,
             -1,
             -1,
-            -1,
+            7379,
+            7380,
             7381,
             7382,
             7383,
@@ -307119,7 +307836,6 @@
             -1,
             -1,
             -1,
-            -1,
             -1
           ]
         },
@@ -307141,6 +307857,7 @@
             -1
           ],
           "upperTiles": [
+            -1,
             -1,
             -1,
             -1,
@@ -307150,7 +307867,6 @@
             7387,
             7388,
             7389,
-            7390,
             -1,
             -1,
             -1,
@@ -307177,16 +307893,50 @@
           "upperTiles": [
             -1,
             -1,
+            -1,
+            -1,
+            7390,
             7391,
             7392,
             7393,
             7394,
             7395,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "upperTiles": [
+            -1,
+            -1,
             7396,
             7397,
             7398,
             7399,
             7400,
+            7401,
+            7402,
+            7403,
+            7404,
+            7405,
             -1,
             -1
           ]
@@ -307210,53 +307960,19 @@
           ],
           "upperTiles": [
             -1,
-            7401,
-            7402,
-            7403,
-            7404,
-            -1,
-            -1,
-            -1,
-            -1,
-            7405,
             7406,
             7407,
             7408,
-            -1
-          ]
-        },
-        {
-          "tiles": [
-            -1,
-            -1,
-            -1,
-            7342,
-            7339,
-            7340,
-            7341,
-            7342,
-            7339,
-            7340,
-            7341,
-            -1,
-            -1,
-            -1
-          ],
-          "upperTiles": [
             7409,
+            -1,
+            -1,
+            -1,
+            -1,
             7410,
             7411,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
             7412,
             7413,
-            7414
+            -1
           ]
         },
         {
@@ -307265,32 +307981,66 @@
             -1,
             -1,
             -1,
-            -1,
-            -1,
-            7421,
-            7422,
-            -1,
-            -1,
+            7339,
+            7340,
+            7341,
+            7342,
+            7339,
+            7340,
             -1,
             -1,
             -1,
             -1
           ],
           "upperTiles": [
+            7414,
             7415,
             7416,
             7417,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
             7418,
             7419,
             7420,
+            7421
+          ]
+        },
+        {
+          "tiles": [
             -1,
             -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            7428,
+            7429,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "upperTiles": [
+            7422,
             7423,
             7424,
             7425,
             7426,
             7427,
-            7428
+            -1,
+            -1,
+            7430,
+            7431,
+            7432,
+            7433,
+            7434,
+            7435
           ]
         },
         {
@@ -307301,8 +308051,8 @@
             -1,
             -1,
             -1,
-            7435,
-            7436,
+            7442,
+            7443,
             -1,
             -1,
             -1,
@@ -307311,20 +308061,20 @@
             -1
           ],
           "upperTiles": [
-            7429,
-            7430,
-            7431,
-            7432,
-            7433,
-            7434,
-            -1,
-            -1,
+            7436,
             7437,
             7438,
             7439,
             7440,
             7441,
-            7442
+            -1,
+            -1,
+            7444,
+            7445,
+            7446,
+            7447,
+            7448,
+            7449
           ]
         }
       ],
@@ -307373,56 +308123,22 @@
           "tiles": [
             -1,
             -1,
-            7443,
-            7444,
+            7451,
+            7452,
             -1,
             -1,
             -1,
             -1,
             -1,
             -1,
-            7443,
-            7444,
+            7451,
+            7452,
             -1,
             -1
           ],
           "upperTiles": [
-            7347,
-            7348,
-            -1,
-            -1,
-            7445,
-            7446,
-            7447,
-            7448,
-            7449,
             7450,
-            -1,
-            -1,
-            7351,
-            7352
-          ]
-        },
-        {
-          "tiles": [
-            -1,
-            -1,
-            7451,
-            7452,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            7451,
-            7452,
-            -1,
-            -1
-          ],
-          "upperTiles": [
-            7357,
-            7358,
+            7350,
             -1,
             -1,
             7453,
@@ -307433,42 +308149,76 @@
             7458,
             -1,
             -1,
-            7361,
-            7362
+            7353,
+            7459
           ]
         },
         {
           "tiles": [
             -1,
             -1,
-            7461,
             7462,
+            7463,
             -1,
             -1,
             -1,
             -1,
             -1,
             -1,
-            7461,
             7462,
+            7463,
             -1,
             -1
           ],
           "upperTiles": [
-            7459,
             7460,
+            7461,
             -1,
             -1,
-            7463,
             7464,
             7465,
             7466,
             7467,
             7468,
-            -1,
-            -1,
             7469,
-            7470
+            -1,
+            -1,
+            7470,
+            7471
+          ]
+        },
+        {
+          "tiles": [
+            -1,
+            -1,
+            7474,
+            7475,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            7474,
+            7475,
+            -1,
+            -1
+          ],
+          "upperTiles": [
+            7472,
+            7473,
+            -1,
+            -1,
+            7476,
+            7477,
+            7478,
+            7479,
+            7480,
+            7481,
+            -1,
+            -1,
+            7482,
+            7483
           ]
         }
       ],
@@ -307528,7 +308278,7 @@
           "tiles": [
             -1,
             -1,
-            7333,
+            -1,
             7334,
             7331,
             7332,
@@ -307542,54 +308292,20 @@
             -1
           ],
           "upperTiles": [
-            7355,
-            7471,
-            -1,
-            -1,
-            -1,
-            -1,
-            7472,
-            7473,
-            -1,
-            -1,
-            -1,
-            -1,
-            7359,
-            7360
-          ]
-        },
-        {
-          "tiles": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "upperTiles": [
-            7357,
-            7474,
-            7475,
-            7476,
-            7477,
-            7478,
-            7479,
-            7480,
-            7481,
-            7482,
-            7483,
             7484,
             7485,
-            7362
+            7486,
+            -1,
+            -1,
+            -1,
+            7487,
+            7488,
+            -1,
+            -1,
+            -1,
+            -1,
+            7489,
+            7490
           ]
         },
         {
@@ -307610,46 +308326,40 @@
             -1
           ],
           "upperTiles": [
-            7486,
-            7487,
-            7488,
-            7489,
-            7490,
             7491,
             7492,
             7493,
-            7491,
             7494,
             7495,
             7496,
             7497,
-            7498
-          ]
-        },
-        {
-          "tiles": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "upperTiles": [
+            7498,
             7499,
             7500,
             7501,
             7502,
             7503,
-            7504,
+            7504
+          ]
+        },
+        {
+          "tiles": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "upperTiles": [
             7505,
             7506,
             7507,
@@ -307657,7 +308367,13 @@
             7509,
             7510,
             7511,
-            7512
+            7512,
+            7513,
+            7514,
+            7515,
+            7516,
+            7517,
+            7518
           ]
         },
         {
@@ -307678,12 +308394,6 @@
             -1
           ],
           "upperTiles": [
-            7513,
-            7514,
-            7515,
-            7516,
-            7517,
-            7518,
             7519,
             7520,
             7521,
@@ -307691,7 +308401,13 @@
             7523,
             7524,
             7525,
-            7526
+            7526,
+            7527,
+            7528,
+            7529,
+            7521,
+            7530,
+            7531
           ]
         },
         {
@@ -307712,12 +308428,6 @@
             -1
           ],
           "upperTiles": [
-            -1,
-            7527,
-            7528,
-            7529,
-            7530,
-            7531,
             7532,
             7533,
             7534,
@@ -307725,6 +308435,46 @@
             7536,
             7537,
             7538,
+            7539,
+            7540,
+            7541,
+            7542,
+            7534,
+            7543,
+            7544
+          ]
+        },
+        {
+          "tiles": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "upperTiles": [
+            -1,
+            7545,
+            7546,
+            7547,
+            7548,
+            7549,
+            7550,
+            7551,
+            7552,
+            7553,
+            7554,
+            7555,
+            7556,
             -1
           ]
         },
@@ -307747,18 +308497,18 @@
           ],
           "upperTiles": [
             -1,
-            7539,
-            7540,
-            7541,
-            7542,
-            7543,
-            7544,
-            7545,
-            7546,
-            7547,
-            7548,
-            7549,
-            7550,
+            7557,
+            7558,
+            7559,
+            7560,
+            7561,
+            7562,
+            7563,
+            7564,
+            7565,
+            7566,
+            7567,
+            7568,
             -1
           ]
         }
@@ -307818,56 +308568,12 @@
           "upperTiles": [
             -1,
             -1,
-            7551,
-            7552,
-            7553,
-            7554,
             -1,
-            -1
-          ]
-        },
-        {
-          "tiles": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "upperTiles": [
-            7555,
-            7556,
-            7557,
-            7558,
-            7559,
-            7560,
-            7561,
-            7562
-          ]
-        },
-        {
-          "tiles": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "upperTiles": [
-            7563,
-            7564,
-            7565,
-            7566,
-            7567,
-            7568,
             7569,
-            7570
+            7570,
+            7571,
+            -1,
+            -1
           ]
         },
         {
@@ -307882,7 +308588,7 @@
             -1
           ],
           "upperTiles": [
-            7571,
+            -1,
             7572,
             7573,
             7574,
@@ -307906,12 +308612,12 @@
           "upperTiles": [
             7579,
             7580,
-            -1,
             7581,
             7582,
-            -1,
             7583,
-            7584
+            7584,
+            7585,
+            7586
           ]
         },
         {
@@ -307926,14 +308632,58 @@
             -1
           ],
           "upperTiles": [
-            7585,
-            7586,
-            -1,
             7587,
             7588,
-            -1,
             7589,
-            7590
+            7590,
+            7591,
+            7592,
+            7593,
+            7594
+          ]
+        },
+        {
+          "tiles": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "upperTiles": [
+            7595,
+            7596,
+            7597,
+            7598,
+            7599,
+            7600,
+            7601,
+            7602
+          ]
+        },
+        {
+          "tiles": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "upperTiles": [
+            7603,
+            7604,
+            7605,
+            7606,
+            7607,
+            7608,
+            7609,
+            7610
           ]
         }
       ],
@@ -307991,57 +308741,13 @@
           ],
           "upperTiles": [
             -1,
-            7591,
-            7592,
-            7593,
-            7594,
-            7595,
-            7596,
-            -1
-          ]
-        },
-        {
-          "tiles": [
             -1,
             -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "upperTiles": [
-            7597,
-            7598,
-            7599,
-            7600,
-            7601,
-            7602,
-            7603,
-            7604
-          ]
-        },
-        {
-          "tiles": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "upperTiles": [
-            7605,
-            7606,
-            7607,
-            7608,
-            7609,
-            7610,
             7611,
-            7612
+            7612,
+            7571,
+            -1,
+            -1
           ]
         },
         {
@@ -308056,14 +308762,14 @@
             -1
           ],
           "upperTiles": [
-            -1,
             7613,
             7614,
             7615,
             7616,
             7617,
             7618,
-            7619
+            7619,
+            7620
           ]
         },
         {
@@ -308078,14 +308784,58 @@
             -1
           ],
           "upperTiles": [
-            7620,
             7621,
-            -1,
             7622,
             7623,
-            -1,
             7624,
-            7625
+            7625,
+            7626,
+            7627,
+            7628
+          ]
+        },
+        {
+          "tiles": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "upperTiles": [
+            7629,
+            7630,
+            7631,
+            7632,
+            7633,
+            7634,
+            7635,
+            7636
+          ]
+        },
+        {
+          "tiles": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "upperTiles": [
+            7637,
+            7638,
+            7639,
+            7640,
+            7641,
+            7642,
+            7643,
+            7644
           ]
         }
       ],
@@ -308149,121 +308899,121 @@
           ],
           "upperTiles": [
             -1,
-            7626,
-            7627,
-            7628,
-            7629,
-            7630,
-            7631,
-            7632,
-            7633,
-            7634,
-            7635,
-            7636,
-            7637,
-            -1
-          ]
-        },
-        {
-          "tiles": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "upperTiles": [
-            7638,
-            7639,
-            7640,
-            7641,
-            7642,
-            7643,
-            7644,
             7645,
             7646,
             7647,
             7648,
             7649,
             7650,
-            7651
-          ]
-        },
-        {
-          "tiles": [
-            -1,
-            -1,
-            7341,
-            7342,
-            7339,
-            7340,
-            7341,
-            7342,
-            7339,
-            7340,
-            7341,
-            7342,
-            -1,
-            -1
-          ],
-          "upperTiles": [
-            7459,
-            7460,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            7469,
-            7470
-          ]
-        },
-        {
-          "tiles": [
-            -1,
-            -1,
-            7345,
-            7346,
-            7343,
-            7344,
-            -1,
-            -1,
-            7343,
-            7344,
-            7345,
-            7346,
-            -1,
-            -1
-          ],
-          "upperTiles": [
+            7651,
             7652,
             7653,
-            -1,
-            -1,
-            -1,
-            -1,
             7654,
             7655,
-            -1,
-            -1,
-            -1,
-            -1,
             7656,
-            7657
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "upperTiles": [
+            7657,
+            7658,
+            7659,
+            7660,
+            7661,
+            7662,
+            7663,
+            7664,
+            7665,
+            7666,
+            7667,
+            7668,
+            7669,
+            7670
+          ]
+        },
+        {
+          "tiles": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            7340,
+            7341,
+            7342,
+            7339,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "upperTiles": [
+            7671,
+            7672,
+            7673,
+            7674,
+            7675,
+            -1,
+            -1,
+            -1,
+            -1,
+            7676,
+            7677,
+            7678,
+            7489,
+            7679
+          ]
+        },
+        {
+          "tiles": [
+            -1,
+            -1,
+            7345,
+            -1,
+            -1,
+            7344,
+            -1,
+            -1,
+            7343,
+            -1,
+            -1,
+            7346,
+            -1,
+            -1
+          ],
+          "upperTiles": [
+            7680,
+            7473,
+            -1,
+            7681,
+            7682,
+            -1,
+            7683,
+            7684,
+            -1,
+            7685,
+            7686,
+            -1,
+            7482,
+            7687
           ]
         },
         {
@@ -308284,20 +309034,20 @@
             -1
           ],
           "upperTiles": [
-            7658,
+            7688,
             7356,
             -1,
             -1,
             -1,
             -1,
-            7659,
-            7660,
+            7689,
+            7690,
             -1,
             -1,
             -1,
             -1,
             7359,
-            7661
+            7691
           ]
         },
         {
@@ -308318,7 +309068,7 @@
             -1
           ],
           "upperTiles": [
-            7662,
+            7692,
             7358,
             -1,
             -1,
@@ -308331,7 +309081,7 @@
             -1,
             -1,
             7361,
-            7663
+            7693
           ]
         }
       ],
@@ -308380,102 +309130,102 @@
           "tiles": [
             -1,
             -1,
-            7664,
-            7665,
+            7695,
+            7696,
             -1,
             -1,
             -1,
             -1,
             -1,
             -1,
-            7664,
-            7665,
-            -1,
-            -1
-          ],
-          "upperTiles": [
-            7355,
-            7356,
-            -1,
-            -1,
-            7666,
-            7667,
-            7668,
-            7669,
-            7670,
-            7671,
-            -1,
-            -1,
-            7359,
-            7360
-          ]
-        },
-        {
-          "tiles": [
-            -1,
-            -1,
-            7674,
-            7675,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            7674,
-            7675,
+            7695,
+            7696,
             -1,
             -1
           ],
           "upperTiles": [
-            7672,
-            7673,
-            -1,
-            -1,
-            7676,
-            7677,
-            7678,
-            7679,
-            7680,
-            7681,
-            -1,
-            -1,
-            7682,
-            7683
-          ]
-        },
-        {
-          "tiles": [
-            -1,
-            -1,
-            7686,
-            7687,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            7686,
-            7687,
-            -1,
-            -1
-          ],
-          "upperTiles": [
-            7684,
-            7685,
-            -1,
-            -1,
-            7688,
-            7689,
-            7690,
-            7691,
-            7692,
-            7693,
-            -1,
-            -1,
             7694,
-            7695
+            7358,
+            -1,
+            -1,
+            7453,
+            7454,
+            7455,
+            7456,
+            7457,
+            7458,
+            -1,
+            -1,
+            7361,
+            7697
+          ]
+        },
+        {
+          "tiles": [
+            -1,
+            -1,
+            7700,
+            7701,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            7700,
+            7701,
+            -1,
+            -1
+          ],
+          "upperTiles": [
+            7698,
+            7699,
+            -1,
+            -1,
+            7464,
+            7465,
+            7702,
+            7703,
+            7468,
+            7469,
+            -1,
+            -1,
+            7704,
+            7705
+          ]
+        },
+        {
+          "tiles": [
+            -1,
+            -1,
+            7708,
+            7709,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            7708,
+            7709,
+            -1,
+            -1
+          ],
+          "upperTiles": [
+            7706,
+            7707,
+            -1,
+            -1,
+            7476,
+            7477,
+            7710,
+            7711,
+            7480,
+            7481,
+            -1,
+            -1,
+            7712,
+            7713
           ]
         }
       ],
@@ -308539,8 +309289,8 @@
             -1,
             -1,
             -1,
-            7702,
-            7703,
+            7720,
+            7721,
             -1,
             -1,
             -1,
@@ -308549,20 +309299,20 @@
             -1
           ],
           "upperTiles": [
-            7696,
-            7697,
-            7698,
-            7699,
-            7700,
-            7701,
+            7714,
+            7715,
+            7716,
+            7717,
+            7718,
+            7719,
             -1,
             -1,
-            7704,
-            7705,
-            7706,
-            7707,
-            7708,
-            7709
+            7722,
+            7723,
+            7724,
+            7725,
+            7726,
+            7727
           ]
         },
         {
@@ -308573,8 +309323,8 @@
             -1,
             -1,
             -1,
-            7716,
-            7717,
+            7734,
+            7735,
             -1,
             -1,
             -1,
@@ -308583,20 +309333,20 @@
             -1
           ],
           "upperTiles": [
-            7710,
-            7711,
-            7712,
-            7713,
-            7714,
-            7715,
+            7728,
+            7729,
+            7730,
+            7731,
+            7732,
+            7733,
             -1,
             -1,
-            7714,
-            7715,
-            7718,
-            7719,
-            7720,
-            7721
+            7736,
+            7737,
+            7738,
+            7739,
+            7740,
+            7741
           ]
         },
         {
@@ -308617,88 +309367,20 @@
             -1
           ],
           "upperTiles": [
-            7722,
-            7723,
-            7724,
-            7725,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            7726,
-            7727,
-            7728,
-            7729
-          ]
-        },
-        {
-          "tiles": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            7344,
-            7345,
-            7346,
-            7343,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "upperTiles": [
-            7730,
-            7731,
-            7732,
-            7733,
-            7734,
-            -1,
-            -1,
-            -1,
-            -1,
-            7735,
-            7736,
-            7737,
-            7738,
-            7739
-          ]
-        },
-        {
-          "tiles": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "upperTiles": [
-            -1,
-            7740,
-            7741,
             7742,
             7743,
             7744,
             7745,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
             7746,
             7747,
             7748,
-            7749,
-            7750,
-            7751,
-            -1
+            7749
           ]
         },
         {
@@ -308709,8 +309391,8 @@
             -1,
             -1,
             -1,
-            -1,
-            -1,
+            7345,
+            7346,
             -1,
             -1,
             -1,
@@ -308719,20 +309401,20 @@
             -1
           ],
           "upperTiles": [
-            -1,
-            -1,
+            7750,
+            7751,
             7752,
             7753,
             7754,
             7755,
+            -1,
+            -1,
             7756,
             7757,
             7758,
             7759,
             7760,
-            7761,
-            -1,
-            -1
+            7761
           ]
         },
         {
@@ -308753,9 +309435,6 @@
             -1
           ],
           "upperTiles": [
-            -1,
-            -1,
-            -1,
             -1,
             7762,
             7763,
@@ -308763,40 +309442,111 @@
             7765,
             7766,
             7767,
-            -1,
-            -1,
-            -1,
-            -1
-          ]
-        },
-        {
-          "tiles": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "upperTiles": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
             7768,
             7769,
             7770,
             7771,
+            7772,
+            7773,
+            -1
+          ]
+        },
+        {
+          "tiles": [
             -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "upperTiles": [
+            -1,
+            -1,
+            7774,
+            7775,
+            7776,
+            7777,
+            7778,
+            7779,
+            7780,
+            7781,
+            7782,
+            7783,
+            -1,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "upperTiles": [
+            -1,
+            -1,
+            -1,
+            -1,
+            7784,
+            7785,
+            7786,
+            7787,
+            7788,
+            7789,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "upperTiles": [
+            -1,
+            -1,
+            -1,
+            -1,
+            7790,
+            7791,
+            7792,
+            7793,
+            7794,
+            7795,
             -1,
             -1,
             -1,
@@ -308826,10 +309576,10 @@
             -1,
             -1,
             -1,
-            -1,
-            7772,
-            7773,
-            7774,
+            7796,
+            7797,
+            7798,
+            7799,
             -1,
             -1,
             -1,
@@ -308894,9 +309644,9 @@
             -1,
             -1,
             -1,
-            7775,
-            7776,
-            7777,
+            7569,
+            7570,
+            7571,
             -1,
             -1
           ]
@@ -308913,80 +309663,36 @@
             -1
           ],
           "upperTiles": [
-            7778,
-            7779,
-            7780,
-            7781,
-            7782,
-            7783,
-            7784,
-            7785
-          ]
-        },
-        {
-          "tiles": [
             -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "upperTiles": [
-            7786,
-            7787,
-            7788,
-            7789,
-            7790,
-            7791,
-            7792,
-            7793
-          ]
-        },
-        {
-          "tiles": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "upperTiles": [
-            7794,
-            7795,
-            7796,
-            7797,
-            7798,
-            7799,
+            7572,
             7800,
-            7801
-          ]
-        },
-        {
-          "tiles": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "upperTiles": [
-            7579,
+            7801,
             7802,
             7803,
+            7577,
+            7578
+          ]
+        },
+        {
+          "tiles": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "upperTiles": [
             7804,
             7805,
             7806,
             7807,
-            7808
+            7808,
+            7809,
+            7810,
+            7811
           ]
         },
         {
@@ -309001,14 +309707,58 @@
             -1
           ],
           "upperTiles": [
-            7585,
-            7586,
+            7812,
+            7813,
+            7814,
+            7815,
+            7816,
+            7817,
+            7818,
+            7819
+          ]
+        },
+        {
+          "tiles": [
             -1,
-            7587,
-            7588,
             -1,
-            7589,
-            7590
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "upperTiles": [
+            7820,
+            7821,
+            7822,
+            7823,
+            7824,
+            7825,
+            7826,
+            7827
+          ]
+        },
+        {
+          "tiles": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "upperTiles": [
+            7603,
+            7828,
+            7829,
+            7830,
+            7831,
+            7832,
+            7833,
+            7610
           ]
         }
       ],
@@ -309068,9 +309818,9 @@
             -1,
             -1,
             -1,
-            7809,
-            7810,
-            7777,
+            7611,
+            7612,
+            7571,
             -1,
             -1
           ]
@@ -309087,14 +309837,14 @@
             -1
           ],
           "upperTiles": [
-            7811,
-            7812,
-            7813,
-            7814,
-            7815,
-            7816,
-            7817,
-            7818
+            7613,
+            7614,
+            7834,
+            7835,
+            7836,
+            7837,
+            7619,
+            7620
           ]
         },
         {
@@ -309109,14 +309859,14 @@
             -1
           ],
           "upperTiles": [
-            7819,
-            7820,
-            7821,
-            7822,
-            7823,
-            7824,
-            7825,
-            7826
+            7838,
+            7839,
+            7840,
+            7841,
+            7842,
+            7843,
+            7844,
+            7845
           ]
         },
         {
@@ -309131,14 +309881,14 @@
             -1
           ],
           "upperTiles": [
-            7827,
-            7828,
-            7829,
-            7830,
-            7831,
-            7832,
-            7833,
-            7834
+            7846,
+            7847,
+            7848,
+            7849,
+            7850,
+            7851,
+            7852,
+            7853
           ]
         },
         {
@@ -309153,14 +309903,14 @@
             -1
           ],
           "upperTiles": [
-            7620,
-            7621,
-            -1,
-            7622,
-            7623,
-            -1,
-            7624,
-            7625
+            7637,
+            7854,
+            7855,
+            7856,
+            7857,
+            7858,
+            7859,
+            7644
           ]
         }
       ],

@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
-"""4-Direction Curved 3/4 Top-Down 16-Bit JRPG Galleon Hull & Sail Generator v1.
+"""Studio-Grade 4-Direction Curved 3/4 Top-Down 16-Bit JRPG Galleon Generator v2.
 
-Generates West (<-), North (^), and South (v) curved modular galleon parts to pair
-with the existing East (->) parts (`galleon-hull-v2`, `galleon-quarterdeck-v2`,
-`galleon-sail-east-v2`), strictly locked to:
-  `harness/building-gen/palettes/pirate-isles.json` (`pv=0`, `av=0`, `#000000=0px`).
-
-Output: `tiledata/pirate-isles/galleon-directional-v1/parts/*.png`
-Preview: `tiledata/pirate-isles/galleon-directional-v1/sheet_4dirs_preview.png`
+Matches the exact visual craft, materials, lighting, and ornament of `EAST (->)`
+(`bgen_galleon_hull_v2.py` + `bgen_v2_galleon_quarterdeck.py` + `bgen_v2_galleon_sail_east.py`):
+  - Reuses `HULL.stamp_panoramic_gallery_window` (crimson velvet valances, gilt pilasters),
+    `HULL.stamp_gallery_window`, `HULL.stamp_lower_gunport`, `HULL.draw_stern_lantern`,
+    `SAIL.draw_mast_trunk`, `SAIL.draw_fife_rail_base`, `SAIL.draw_angled_yardarm`,
+    `SAIL.stamp_jolly_roger_emblem`, and `SAIL.fill_mesh_pinholes`.
+  - Round-tuck tapered stern corners (ZERO squared-off box tops/bottoms!).
+  - Baroque S-curve gilded hance scrolls where the +2px wider Quarterdeck steps up.
+  - 2-tier parametric 3D wind-swollen battle sails (Upper Topsail + Main Battle Sail
+    with arched foot clew, boltrope, crimson trim, 6 canvas seams & Jolly Roger emblem).
+  - 4px lapstrake oak hull planking, copper/moss waterline, and 5-tone frothy ocean wakes.
+  - Strictly locked to `harness/building-gen/palettes/pirate-isles.json` (`pv=0, av=0, blk=0`).
 """
 from __future__ import annotations
 
@@ -40,8 +45,9 @@ R = HULL.R
 Canvas = HULL.Canvas
 T = 16
 
-# Rotated 90-deg vertical teak deck planks (100% strictly within DECK_RGB!)
 VDECK_ARR = np.ascontiguousarray(np.rot90(HULL.DECK_ARR, 1))
+VW = 14 * T  # 224px
+VCX = VW // 2  # 112px
 
 
 def vdeck_px(x: int, y: int) -> RGBA:
@@ -54,7 +60,7 @@ def vgrain(x: int, y: int, salt: int = 0) -> int:
 
 
 # ==============================================================================
-# 1. WEST (<-) — Exact 3/4 Horizontal Mirror of East (->) Parts
+# 1. WEST (<-) — Pixel-Exact 3/4 Horizontal Mirror of High-Craft East (->)
 # ==============================================================================
 WEST_MIRRORS: list[tuple[Path, str]] = [
     (EAST_HULL_DIR / "pi-gal-stern-nw.png", "pi-gal-w-stern-ne"),
@@ -75,20 +81,15 @@ WEST_MIRRORS: list[tuple[Path, str]] = [
 
 
 def build_west_mirrors() -> list[tuple[str, Image.Image]]:
-    out: list[tuple[str, Image.Image]] = []
-    for src, pid in WEST_MIRRORS:
-        im = Image.open(src).convert("RGBA").transpose(Image.FLIP_LEFT_RIGHT)
-        out.append((pid, im))
-    return out
+    return [
+        (pid, Image.open(src).convert("RGBA").transpose(Image.FLIP_LEFT_RIGHT))
+        for src, pid in WEST_MIRRORS
+    ]
 
 
 # ==============================================================================
-# 2. Shared Vertical Ship Geometry (Width = 14 tiles = 224px, Center = 112)
+# 2. Shared Vertical Ship Craft Helpers (5-Tone Wake, Sculpted Gunwales, Stairs)
 # ==============================================================================
-VW = 14 * T  # 224px
-VCX = VW // 2  # 112px
-
-
 def build_v_deck_planks() -> Canvas:
     c = Canvas(64, 64)
     for y in range(64):
@@ -97,12 +98,39 @@ def build_v_deck_planks() -> Canvas:
     return c
 
 
-def draw_v_gunwale_row(c: Canvas, y: int, *, side: str, ornate: bool = False, x_outer: int = 8) -> None:
-    """Draw one horizontal slice of a vertical port/starboard gunwale wall.
+def draw_5tone_foam(c: Canvas, x: int, y: int, dist: float, max_d: float) -> None:
+    """Exact 5-tone East-galleon ocean wake palette (`wh[6]->cw[5]->gl[6]->gl[5]/tl[4]->gl[3]->gl[2]`)."""
+    wh = R["white"]
+    cw = R["coolwhite"]
+    gl = R["glass"]
+    tl = R["teal"]
+    if dist < 0 or dist > max_d:
+        return
+    t = dist / max(1.0, max_d)
+    if t < 0.22:
+        c.p(x, y, wh[6] if (x + y) % 3 != 0 else cw[5])
+    elif t < 0.48:
+        c.p(x, y, cw[5] if vgrain(x, y, 41) < 9 else gl[6])
+    elif t < 0.72:
+        c.p(x, y, gl[5] if (x + y) % 2 == 0 else tl[4])
+    elif t < 0.88:
+        if (x + y) % 2 == 0:
+            c.p(x, y, gl[3])
+    else:
+        if (x + y) % 3 == 0:
+            c.p(x, y, gl[2])
 
-    side='w': outer ocean on left (x < x_outer), caprail x_outer+6..x_outer+15, deck x >= 28.
-    side='e': exact mirror around VW - 1.
-    """
+
+def draw_v_gunwale_row(
+    c: Canvas,
+    y: int,
+    *,
+    side: str,
+    ornate: bool = False,
+    x_outer: int = 8,
+    y_phase: int = 0,
+) -> None:
+    """Rich 3/4 vertical gunwale with carved timber knees, iron rivets, gilded frieze & 5-tone lapping wake."""
     dw = R["darkwood"]
     wd = R["wood"]
     cd = R["cedar"]
@@ -110,67 +138,70 @@ def draw_v_gunwale_row(c: Canvas, y: int, *, side: str, ornate: bool = False, x_
     rd = R["red"]
     ch = R["cha"]
     yl = R["yellow"]
-    wh = R["white"]
-    gl = R["glass"]
+    st = R["steel"]
+    ms = R["moss"]
     tl = R["teal"]
 
     def put_sym(lx: int, col: RGBA) -> None:
-        if side == "w":
-            c.p(lx, y, col)
-        else:
-            c.p(VW - 1 - lx, y, col)
+        c.p(lx if side == "w" else (VW - 1 - lx), y, col)
 
-    g = vgrain(x_outer, y, 7 if not ornate else 19)
-    # Subtle outer hull sea-foam lapping along waterline
-    foam_wave = math.sin(y * 0.28 + (0.0 if side == "w" else 1.1))
-    if foam_wave > 0.35:
-        put_sym(x_outer - 2, wh[5] if foam_wave > 0.7 else gl[6])
-    if foam_wave > -0.15:
-        put_sym(x_outer - 1, wh[6] if foam_wave > 0.45 else tl[4])
+    yy = y + y_phase
+    g = vgrain(x_outer, yy, 11 if not ornate else 23)
+    w = HULL.wake_wave(yy, 32)
+    foam_d = 4.5 + w * 1.4
+    for fk in range(int(foam_d) + 2):
+        lx = x_outer - 1 - fk
+        if lx >= 0:
+            draw_5tone_foam(c, lx if side == "w" else (VW - 1 - lx), y, float(fk), foam_d)
 
-    # Outer hull cheek (x_outer .. x_outer+5)
+    # Outer curved lapstrake tumblehome & copper edge (x_outer .. x_outer+6)
     put_sym(x_outer, dw[0])
-    put_sym(x_outer + 1, wd[1] if g < 11 else dw[2])
-    put_sym(x_outer + 2, wd[2] if g < 10 else wd[3])
-    put_sym(x_outer + 3, rd[2] if ornate else (wd[3] if (y % 8 != 0) else dw[1]))
-    put_sym(x_outer + 4, ch[6] if ornate and (y % 4 != 0) else (rd[1] if ornate else wd[4]))
-    put_sym(x_outer + 5, dw[1])
-
-    # Heavy beveled oak caprail (x_outer+6 .. x_outer+15)
-    is_post = (y % 16) in (0, 1, 2)
+    put_sym(x_outer + 1, ms[1] if (yy % 5 == 0) else (tl[1] if (yy % 7 == 0) else dw[2]))
+    put_sym(x_outer + 2, dw[3] if (yy % 4 == 0) else wd[2])
+    put_sym(x_outer + 3, wd[3] if g < 11 else wd[2])
+    put_sym(x_outer + 4, rd[2] if ornate else (wd[4] if (yy % 8 != 0) else dw[1]))
+    put_sym(x_outer + 5, (yl[4] if yy % 4 == 0 else ch[6]) if ornate else (rd[1] if (yy % 16 < 12) else ch[5]))
     put_sym(x_outer + 6, dw[0])
-    put_sym(x_outer + 7, yl[4] if (ornate and is_post) else (cd[6] if g % 4 != 0 else fw[5]))
-    put_sym(x_outer + 8, ch[6] if (ornate and is_post) else (cd[5] if g < 11 else fw[4]))
-    put_sym(x_outer + 9, cd[5] if not is_post else ch[5])
-    put_sym(x_outer + 10, fw[4] if g < 11 else cd[4])
-    put_sym(x_outer + 11, cd[4] if g < 10 else wd[5])
-    put_sym(x_outer + 12, cd[3])
-    put_sym(x_outer + 13, wd[4] if not is_post else dw[2])
-    put_sym(x_outer + 14, dw[1])
 
-    # Inner gunwale timber + waterway shadow onto deck (x_outer+15 .. 27)
-    put_sym(x_outer + 15, wd[3] if (y % 16) not in (7, 8) else dw[1])
-    put_sym(x_outer + 16, wd[2] if (y % 16) not in (7, 8) else ch[4])
-    put_sym(x_outer + 17, dw[2])
+    # Thick beveled oak caprail with carved stanchions & brass cleats (x_outer+7 .. x_outer+14)
+    stanchion = (yy % 16) in (0, 1, 2)
+    pin_rack = (yy % 16) in (7, 8, 9)
+    put_sym(x_outer + 7, yl[5] if (ornate and stanchion) else (cd[6] if g % 4 != 0 else fw[5]))
+    put_sym(x_outer + 8, ch[6] if (ornate and stanchion) else (cd[5] if g < 11 else fw[4]))
+    put_sym(x_outer + 9, yl[4] if pin_rack and (yy % 16 == 8) else (cd[5] if not stanchion else ch[5]))
+    put_sym(x_outer + 10, ch[5] if pin_rack else (fw[4] if g < 11 else cd[4]))
+    put_sym(x_outer + 11, cd[4] if g < 10 else wd[5])
+    put_sym(x_outer + 12, cd[3] if not stanchion else wd[3])
+    put_sym(x_outer + 13, wd[3] if not stanchion else dw[2])
+    put_sym(x_outer + 14, dw[0])
+
+    # Recessed dark-oak inner bulwark wainscoting, hanging timber knee & cast deck shadow!
+    knee = (yy % 16) in (0, 1, 2, 15)
+    put_sym(x_outer + 15, cd[4] if knee else wd[3])
+    put_sym(x_outer + 16, wd[4] if knee else (ch[5] if pin_rack else wd[2]))
+    put_sym(x_outer + 17, wd[2] if knee else dw[3])
     put_sym(x_outer + 18, dw[1])
 
-    # Seamless inner deck edge up to tile boundary (x=28..31)
+    # Crisp 2px cast drop shadow onto seamless vertical teak deck planks (to tile edge x=31)
     for lx in range(x_outer + 19, 32):
-        dx = lx if side == "w" else (VW - 1 - lx)
-        col = vdeck_px(dx, y)
+        rx = lx if side == "w" else (VW - 1 - lx)
+        base = vdeck_px(rx, yy)
         if lx == x_outer + 19:
             col = dw[2]
+        elif lx == x_outer + 20:
+            col = wd[2] if base != dw[1] else dw[1]
+        else:
+            col = base
         put_sym(lx, col)
 
-    # Brass belaying pin / gunwale ring every 16px
-    if (y % 16) == 8:
-        put_sym(x_outer + 9, yl[4])
-        put_sym(x_outer + 10, ch[5])
-        put_sym(x_outer + 11, dw[1])
+    # Forged iron chainplate bolt & ring at gunwale rim
+    if (yy % 16) == 1:
+        put_sym(x_outer + 3, st[4])
+        put_sym(x_outer + 4, st[2])
+        put_sym(x_outer + 8, yl[5] if ornate else ch[6])
 
 
 def build_v_rail(side: str, ornate: bool = False) -> Canvas:
-    """2x2 (32x32) modular vertical gunwale rail (west or east)."""
     full = Canvas(VW, 32)
     x_out = 6 if ornate else 8
     for y in range(32):
@@ -179,11 +210,10 @@ def build_v_rail(side: str, ornate: bool = False) -> Canvas:
 
 
 def build_v_cannon(side: str) -> Canvas:
-    """3x2 (48x32) vertical gunwale with port/starboard broadside naval cannon."""
+    """3x2 (48x32) port/starboard broadside naval cannon with iron-bound carriage, recoil breeching rope & shot."""
     full = Canvas(VW, 32)
     for y in range(32):
         draw_v_gunwale_row(full, y, side=side, ornate=False, x_outer=8)
-        # Fill third tile (x=32..47 or VW-48..VW-33) with vertical deck planks
         for lx in range(32, 48):
             rx = lx if side == "w" else (VW - 1 - lx)
             full.p(rx, y, vdeck_px(rx, y))
@@ -195,62 +225,69 @@ def build_v_cannon(side: str) -> Canvas:
     ch = R["cha"]
     yl = R["yellow"]
     wd = R["wood"]
+    cr = R["cream"]
 
     def put_s(lx: int, y: int, col: RGBA) -> None:
         full.p(lx if side == "w" else (VW - 1 - lx), y, col)
 
-    # Cut brass-lined gunwale embrasure (y=9..22, x=13..26)
+    # Brass-trimmed gunport embrasure cut through gunwale (y=9..22, lx=13..27)
     for y in range(9, 23):
         for lx in range(13, 27):
-            put_s(lx, y, dw[1] if y in (9, 22) else wd[2])
-        put_s(14, y, ch[5] if y in (10, 21) else dw[0])
+            put_s(lx, y, dw[0] if y in (9, 22) else (rd[1] if y in (10, 21) else dw[2]))
+        put_s(14, y, ch[6] if y in (10, 21) else dw[0])
 
-    # Cast-iron barrel poking outward (lx = 1..30, cy = 15..16)
+    # Thick hemp breeching recoil ropes anchored to bulwark ringbolts
+    for ry0, ry1 in ((8, 12), (23, 19)):
+        for i in range(12):
+            put_s(24 + i, ry0 + int(round((ry1 - ry0) * i / 11.0)), cr[3] if i % 2 == 0 else ch[4])
+
+    # Cast-iron tapered naval barrel poking outward (lx=1..31, cy=15..16)
     for lx in range(2, 31):
-        # Taper slightly toward muzzle (lx=2..5 muzzle ring, lx=29..30 cascabel knob)
-        half_h = 3 if lx >= 16 else (2 if lx >= 5 else 3)
-        if lx in (2, 3):
-            half_h = 3
-        if lx == 30:
-            half_h = 2
+        half_h = 3 if (lx <= 4 or lx >= 17) else 2
+        if lx in (11, 22):
+            half_h += 1  # forged reinforce rings!
         for dy in range(-half_h, half_h + 1):
             y = 15 + dy
             if dy in (-half_h, half_h) or lx in (2, 30):
                 col = kr[0]
             elif dy == -half_h + 1:
-                col = st[5] if lx in (3, 12, 22) else st[4]
+                col = st[6] if lx in (3, 11, 22) else st[4]
             elif dy == 0:
-                col = st[3] if lx % 7 != 0 else st[4]
+                col = st[3] if lx % 5 != 0 else st[4]
             else:
                 col = st[1] if dy < half_h - 1 else kr[1]
             put_s(lx, y, col)
-    # Muzzle bore
     put_s(1, 14, kr[0])
     put_s(1, 15, dw[0])
     put_s(1, 16, dw[0])
     put_s(1, 17, kr[0])
-    # Cascabel brass touch-hole & knob
-    put_s(31, 15, ch[5])
-    put_s(31, 16, dw[1])
+    put_s(31, 15, yl[4])
+    put_s(31, 16, ch[5])
 
-    # Red-lacquered 4-wheel naval gun carriage inside deck (lx = 27..41, y = 9..22)
+    # Stepped crimson-lacquered 4-wheel naval carriage (lx=27..41, y=10..21)
     for y in range(10, 22):
         for lx in range(27, 41):
             if y in (10, 21) or lx in (27, 40):
                 put_s(lx, y, dw[0])
             elif y in (11, 12, 19, 20):
-                put_s(lx, y, rd[3] if y in (11, 19) else rd[1])
-            elif lx in (34, 35, 36, 37, 38, 39):
+                put_s(lx, y, rd[4] if y == 11 else (rd[3] if y == 19 else rd[1]))
+            elif lx >= 33:
                 put_s(lx, y, rd[2] if y < 16 else rd[1])
-    # 4 oak/iron carriage trucks (wheels)
+    # Iron cap-squares & elevation quoin wedge
+    for lx in (30, 31):
+        put_s(lx, 11, st[4])
+        put_s(lx, 20, st[2])
+    put_s(38, 15, ch[6])
+    put_s(38, 16, ch[5])
+    # 4 oak trucks (wheels)
     for wx in (29, 37):
         for wy in (9, 22):
             for dx in range(3):
-                put_s(wx + dx, wy, dw[0] if dx in (0, 2) else ch[4])
-                put_s(wx + dx, wy + (-1 if wy == 9 else 1), dw[1] if dx != 1 else yl[3])
-    # Small pyramid of 3 iron cannonballs tucked beside carriage (lx=42..45, y=18..22)
-    for bx, by in ((43, 20), (45, 20), (44, 18)):
-        put_s(bx, by, st[4])
+                put_s(wx + dx, wy, dw[0] if dx in (0, 2) else ch[5])
+                put_s(wx + dx, wy + (-1 if wy == 9 else 1), dw[1] if dx != 1 else yl[4])
+    # Cast-iron cannonball shot rack beside carriage
+    for bx, by in ((42, 19), (44, 19), (43, 17)):
+        put_s(bx, by, st[5])
         put_s(bx + 1, by, st[2])
         put_s(bx, by + 1, st[1])
         put_s(bx + 1, by + 1, kr[0])
@@ -258,70 +295,8 @@ def build_v_cannon(side: str) -> Canvas:
     return full.crop(0 if side == "w" else VW - 48, 0, 48, 32)
 
 
-def draw_glowing_window(c: Canvas, x0: int, y0: int, w: int, h: int) -> None:
-    """Warm candlelit leaded stern/cabin gallery window matching East galleon style."""
-    dw = R["darkwood"]
-    ch = R["cha"]
-    yl = R["yellow"]
-    og = R["orange"]
-    wd = R["wood"]
-
-    for dy in range(h):
-        for dx in range(w):
-            x, y = x0 + dx, y0 + dy
-            if dx in (0, w - 1) or dy in (0, h - 1):
-                c.p(x, y, dw[0])
-            elif dx in (1, w - 2) or dy in (1, h - 2):
-                c.p(x, y, ch[5] if dy == 1 else wd[4])
-            else:
-                # Leaded cross mullions
-                is_mid_x = dx == w // 2
-                is_mid_y = dy == h // 2
-                if is_mid_x or is_mid_y:
-                    c.p(x, y, dw[2])
-                else:
-                    # Warm candlelit amber-gold glow gradient
-                    if dy < h // 2:
-                        c.p(x, y, yl[5] if (dx + dy) % 3 != 0 else yl[4])
-                    else:
-                        c.p(x, y, og[5] if dx < w // 2 else og[4])
-
-
-def draw_stern_lantern(c: Canvas, cx: int, cy: int) -> None:
-    """Overhanging wrought-iron & gilded brass ship lantern (9x13)."""
-    dw = R["darkwood"]
-    ch = R["cha"]
-    yl = R["yellow"]
-    og = R["orange"]
-    st = R["steel"]
-
-    # Iron bracket & spire cap
-    c.p(cx, cy - 6, dw[0])
-    c.hline(cx - 1, cx + 1, cy - 5, ch[5])
-    c.hline(cx - 2, cx + 2, cy - 4, ch[6])
-    c.hline(cx - 3, cx + 3, cy - 3, dw[1])
-    # Glowing faceted glass lantern cage
-    for dy in range(-2, 4):
-        hw = 3 if dy <= 1 else 2
-        for dx in range(-hw, hw + 1):
-            if dx in (-hw, hw):
-                c.p(cx + dx, cy + dy, dw[0])
-            elif dx == 0:
-                c.p(cx + dx, cy + dy, yl[5] if dy <= 0 else og[5])
-            elif abs(dx) == 1:
-                c.p(cx + dx, cy + dy, yl[4] if dy <= 1 else og[4])
-            else:
-                c.p(cx + dx, cy + dy, ch[5])
-    # Brass base & finial
-    c.hline(cx - 2, cx + 2, cy + 4, ch[5])
-    c.hline(cx - 1, cx + 1, cy + 5, ch[4])
-    c.p(cx, cy + 6, dw[1])
-    # Subtle wrought-iron bracket arm
-    c.p(cx, cy - 7, st[2])
-
-
-def draw_wooden_stairs_v(c: Canvas, x0: int, y0: int, w: int, h: int, *, ascend: str) -> None:
-    """Walkable 3/4 vertical teak companionway stairs (warm teak palette matching deck)."""
+def draw_stairs_v_rich(c: Canvas, x0: int, y0: int, w: int, h: int, *, ascend: str) -> None:
+    """Rich 3/4 carved teak companionway flight with mahogany handrails, brass newel posts & wood grain."""
     dw = R["darkwood"]
     wd = R["wood"]
     cd = R["cedar"]
@@ -335,21 +310,24 @@ def draw_wooden_stairs_v(c: Canvas, x0: int, y0: int, w: int, h: int, *, ascend:
         local = dy % step_h
         for dx in range(w):
             x = x0 + dx
+            g = vgrain(x, y, 71)
             if dx in (0, w - 1):
                 c.p(x, y, dw[0])
             elif dx in (1, 2, w - 3, w - 2):
-                if dy in (0, 1, h - 2, h - 1):
-                    c.p(x, y, yl[4] if dx in (1, w - 2) else ch[5])
+                # Mahogany handrail stringer + carved brass newel post caps at top & bottom!
+                is_newel = dy in (0, 1, 2, h - 3, h - 2, h - 1)
+                if is_newel:
+                    c.p(x, y, yl[5] if (dy in (0, h - 3) and dx in (1, w - 2)) else (ch[6] if dx in (1, w - 2) else ch[4]))
                 else:
-                    c.p(x, y, cd[4] if dx in (1, w - 3) else wd[2])
+                    c.p(x, y, cd[5] if dx in (1, w - 3) else (wd[3] if dy % 4 != 0 else dw[1]))
             else:
                 if ascend == "south":
                     if local == 0:
                         c.p(x, y, dw[0])
                     elif local == 1:
-                        c.p(x, y, ch[6] if (dx + dy) % 5 != 0 else fw[4])
+                        c.p(x, y, fw[4] if g < 11 else cd[5])
                     elif local in (2, 3):
-                        c.p(x, y, fw[3] if (dx * 3 + dy) % 7 != 0 else wd[4])
+                        c.p(x, y, fw[3] if g < 10 else wd[4])
                     elif local == 4:
                         c.p(x, y, wd[3])
                     else:
@@ -358,53 +336,62 @@ def draw_wooden_stairs_v(c: Canvas, x0: int, y0: int, w: int, h: int, *, ascend:
                     if local == step_h - 1:
                         c.p(x, y, dw[0])
                     elif local == 0:
-                        c.p(x, y, ch[6] if (dx + dy) % 5 != 0 else fw[4])
+                        c.p(x, y, fw[4] if g < 11 else cd[5])
                     elif local in (1, 2, 3):
-                        c.p(x, y, fw[3] if (dx * 3 + dy) % 7 != 0 else wd[4])
+                        c.p(x, y, fw[3] if g < 10 else wd[4])
                     else:
                         c.p(x, y, wd[2])
 
 
-def draw_helm_v(c: Canvas, cx: int, cy: int) -> None:
-    """Brass & mahogany ship's wheel + binnacle compass pedestal (~26x24)."""
+def draw_helm_ornate(c: Canvas, cx: int, cy: int) -> None:
+    """Detailed 3/4 mahogany & brass ship's wheel + glowing binnacle compass stand."""
     dw = R["darkwood"]
     wd = R["wood"]
     cd = R["cedar"]
     ch = R["cha"]
     yl = R["yellow"]
+    og = R["orange"]
+    rt = R["rooftile"]
     gl = R["glass"]
 
-    # Pedestal timber base
-    c.rect(cx - 7, cy + 3, cx + 7, cy + 9, dw[0])
-    c.rect(cx - 6, cy + 4, cx + 6, cy + 8, wd[3])
-    c.hline(cx - 5, cx + 5, cy + 4, cd[5])
-    # Binnacle brass compass housing
-    c.rect(cx - 3, cy - 8, cx + 3, cy - 3, dw[0])
-    c.rect(cx - 2, cy - 7, cx + 2, cy - 4, ch[6])
-    c.rect(cx - 1, cy - 6, cx + 1, cy - 5, gl[5])
-    c.p(cx, cy - 6, yl[5])
-    # Wheel rim & 8 spokes (seen in crisp 3/4 oval!)
-    for a in range(36):
-        rad = a * math.pi * 2.0 / 36.0
-        wx = int(round(cx + math.cos(rad) * 10.0))
-        wy = int(round(cy + math.sin(rad) * 6.5))
-        c.p(wx, wy, dw[0])
-        wx2 = int(round(cx + math.cos(rad) * 8.5))
-        wy2 = int(round(cy + math.sin(rad) * 5.2))
-        c.p(wx2, wy2, ch[6] if wy2 <= cy else ch[4])
+    # Cast drop shadow on deck
+    c.ellipse(cx, cy + 8, 12.0, 4.0, dw[1])
+    # Heavy mahogany helm pedestal box
+    c.rect(cx - 8, cy + 2, cx + 8, cy + 9, dw[0])
+    c.rect(cx - 7, cy + 3, cx + 7, cy + 8, wd[3])
+    c.hline(cx - 6, cx + 6, cy + 3, cd[5])
+    c.hline(cx - 6, cx + 6, cy + 7, dw[2])
+    c.p(cx - 6, cy + 4, ch[5])
+    c.p(cx + 6, cy + 4, ch[5])
+
+    # Glowing brass binnacle hood in front of wheel
+    c.rect(cx - 4, cy - 11, cx + 4, cy - 4, dw[0])
+    c.rect(cx - 3, cy - 10, cx + 3, cy - 5, ch[6])
+    c.hline(cx - 2, cx + 2, cy - 10, yl[5])
+    c.rect(cx - 2, cy - 8, cx + 2, cy - 6, gl[5])
+    c.p(cx, cy - 7, rt[6])
+    c.p(cx - 1, cy - 7, og[5])
+
+    # 8-spoke wheel with turned brass handles
     for sp in range(8):
         rad = sp * math.pi / 4.0
-        x1 = int(round(cx + math.cos(rad) * 12.0))
-        y1 = int(round(cy + math.sin(rad) * 8.0))
-        c.line(cx, cy, x1, y1, ch[5], 1)
+        x1 = int(round(cx + math.cos(rad) * 13.0))
+        y1 = int(round(cy + math.sin(rad) * 8.5))
+        c.line(cx, cy, x1, y1, dw[0], 2)
+        c.line(cx, cy, x1, y1, ch[6], 1)
         c.p(x1, y1, yl[5])
-    # Center brass hub
-    c.rect(cx - 2, cy - 1, cx + 2, cy + 1, dw[0])
-    c.rect(cx - 1, cy - 1, cx + 1, cy, yl[5])
+    for a in range(48):
+        rad = a * math.pi * 2.0 / 48.0
+        for r_scale, col in ((1.0, dw[0]), (0.86, ch[6]), (0.76, wd[3])):
+            wx = int(round(cx + math.cos(rad) * 10.5 * r_scale))
+            wy = int(round(cy + math.sin(rad) * 6.8 * r_scale))
+            c.p(wx, wy, yl[4] if (r_scale == 0.86 and wy < cy) else col)
+    c.ellipse(cx, cy, 3.0, 2.2, dw[0])
+    c.ellipse(cx, cy, 2.0, 1.4, yl[5])
 
 
-def draw_pirate_flag(c: Canvas, x0: int, y0: int, direction: int = 1) -> None:
-    """Small fluttering black-and-skull crimson-trimmed pirate flag on brass staff."""
+def draw_pirate_ensign(c: Canvas, x0: int, y0: int, direction: int = 1) -> None:
+    """Waving black & crimson-trimmed Jolly Roger stern ensign on gilded staff."""
     dw = R["darkwood"]
     kr = R["kuro"]
     rd = R["red"]
@@ -412,306 +399,89 @@ def draw_pirate_flag(c: Canvas, x0: int, y0: int, direction: int = 1) -> None:
     wh = R["white"]
     ch = R["cha"]
 
-    # Staff
-    c.vline(x0, y0, y0 + 18, dw[0])
-    c.vline(x0 + 1, y0 + 1, y0 + 17, ch[5])
+    c.vline(x0, y0, y0 + 20, dw[0])
+    c.vline(x0 + 1, y0 + 1, y0 + 19, ch[5])
     c.p(x0, y0 - 1, yl[5])
-    # Pennant cloth fluttering right (+1) or left (-1)
-    for dx in range(1, 18):
-        wave = int(round(math.sin(dx * 0.45) * 1.3))
+    c.p(x0 + 1, y0 - 1, ch[6])
+    for dx in range(1, 21):
+        wave = int(round(math.sin(dx * 0.38) * 1.6))
         fx = x0 + dx * direction
-        for dy in range(0, 9):
+        for dy in range(0, 11):
             fy = y0 + 1 + dy + wave
-            if dy in (0, 8) or dx == 17:
-                c.p(fx, fy, rd[3] if dy == 0 else dw[0])
+            if dy in (0, 10) or dx == 20:
+                c.p(fx, fy, dw[0])
+            elif dy in (1, 9):
+                c.p(fx, fy, rd[4] if dy == 1 else rd[2])
             else:
-                c.p(fx, fy, kr[1] if (dx + dy) % 5 != 0 else kr[2])
-    # Tiny crisp white skull emblem
-    sx = x0 + 8 * direction
-    sy = y0 + 5
-    c.rect(sx - 1, sy - 1, sx + 1, sy + 1, wh[5])
-    c.p(sx - 1, sy, dw[0])
-    c.p(sx + 1, sy, dw[0])
+                c.p(fx, fy, kr[2] if (dx + dy) % 5 < 2 else kr[1])
+    sx = x0 + 9 * direction
+    sy = y0 + 6
+    c.rect(sx - 2, sy - 2, sx + 2, sy + 1, wh[6])
+    c.p(sx - 1, sy - 1, dw[0])
+    c.p(sx + 1, sy - 1, dw[0])
+    c.hline(sx - 2, sx + 2, sy - 2, rd[4])
 
 
-# ==============================================================================
-# 3. NORTH-FACING GALLEON (^) — Bow UP, Towering Stern Transom at BOTTOM
-# ==============================================================================
-def build_north_bow() -> Canvas:
-    """14x9 (224x144) Symmetric parabolic curved cutwater bow pointing NORTH (^)."""
-    c = Canvas(VW, 9 * T)
+def draw_golden_figurehead_v(c: Canvas, cx: int, y0: int, *, south: bool = False) -> None:
+    """Sculpted 18x28 gilded sea-lion figurehead with flowing golden mane, crown & trailboard scrollwork."""
     dw = R["darkwood"]
-    wd = R["wood"]
-    cd = R["cedar"]
-    fw = R["floorwood"]
-    rd = R["red"]
     ch = R["cha"]
     yl = R["yellow"]
-    st = R["steel"]
-    kr = R["kuro"]
+    og = R["orange"]
+    rt = R["rooftile"]
     wh = R["white"]
-    gl = R["glass"]
-    tl = R["teal"]
 
-    # Sleek pointed tall-ship ogive curve from y=34 (sharp prow tip) down to y=132 (waist junction)
-    y_prow = 34
-    y_join = 132
-
-    def outer_half_w(y: int) -> float:
-        if y < y_prow:
-            return 0.0
-        if y >= y_join:
-            return float(VCX - 8)  # 104.0 -> x = 8..215 (0px seam with pi-gal-v-rail-w/e!)
-        t = (y - y_prow) / float(y_join - y_prow)
-        # Razor-sleek galleon pointed ogive bow curve!
-        curve = math.sin(t * math.pi * 0.5) ** 1.25
-        return 4.0 + (float(VCX - 8) - 4.0) * curve
-
-    # 1) Curling V-shaped foaming white bow-wave wake along outer curved hull
-    for y in range(y_prow - 6, 9 * T):
-        hw = outer_half_w(max(y_prow, y))
-        wave = math.sin(y * 0.25) * 2.0
-        spread = 3.0 + max(0.0, (y - y_prow) * 0.08)
-        for sgn in (-1, 1):
-            base_x = VCX + sgn * (hw + 2.0)
-            for k in range(int(spread + 4)):
-                px = int(round(base_x + sgn * (k + wave * 0.4)))
-                if y < y_prow and abs(px - VCX) > (y_prow - y) * 1.4 + 4:
-                    continue
-                if k == 0:
-                    c.p(px, y, wh[6])
-                elif k <= 2:
-                    c.p(px, y, wh[5] if (px + y) % 3 != 0 else gl[6])
-                elif k <= 4 and (px + y) % 2 == 0:
-                    c.p(px, y, tl[4] if (px * 3 + y) % 4 != 0 else gl[5])
-
-    # 2) Curved Parabolic Bow Hull, Gunwales & Raised Forecastle Deck
-    for y in range(y_prow, 9 * T):
-        hw = outer_half_w(y)
-        x_l = int(round(VCX - hw))
-        x_r = int(round(VCX + hw)) - 1
-        for x in range(x_l, x_r + 1):
-            d_edge = min(x - x_l, x_r - x)
-            g = vgrain(x, y, 23)
-            if y >= y_join:
-                # Smoothly match vertical gunwale profile (x_outer=8, caprail 14..23, deck 28..195)
-                if d_edge >= 20:
-                    c.p(x, y, vdeck_px(x, y))
-                continue
-            # Parabolic hull rim & beveled caprail (d_edge = 0..19)
-            if d_edge == 0:
-                c.p(x, y, dw[0])
-            elif d_edge <= 2:
-                c.p(x, y, wd[1] if d_edge == 1 else wd[2])
-            elif d_edge == 3:
-                c.p(x, y, rd[2] if y < y_join - 4 else wd[3])
-            elif d_edge == 4:
-                c.p(x, y, ch[6] if (y % 4 != 0) else yl[4])
-            elif d_edge == 5:
-                c.p(x, y, dw[1])
-            elif d_edge == 6:
-                c.p(x, y, dw[0])
-            elif d_edge <= 12:
-                # Top wooden caprail
-                if d_edge == 7:
-                    c.p(x, y, cd[6] if g % 4 != 0 else fw[5])
-                elif d_edge <= 10:
-                    c.p(x, y, cd[5] if g < 11 else fw[4])
-                else:
-                    c.p(x, y, cd[3])
-            elif d_edge == 13:
-                c.p(x, y, dw[1])
-            elif d_edge <= 16:
-                c.p(x, y, wd[3] if d_edge == 14 else wd[2])
-            elif d_edge == 17:
-                c.p(x, y, dw[1])
-            else:
-                # Inside raised forecastle deck!
-                if y < y_prow + 26:
-                    # Forward beakhead wooden grating (cross-hatched oak lattice)
-                    if (x % 4 == 0) or (y % 4 == 0):
-                        c.p(x, y, wd[3] if (x + y) % 2 == 0 else dw[2])
-                    else:
-                        c.p(x, y, dw[0])
-                else:
-                    c.p(x, y, vdeck_px(x, y))
-
-    # Seamless lower waist junction rows (y = y_join .. 143)
-    for y in range(y_join, 9 * T):
-        draw_v_gunwale_row(c, y, side="w", ornate=False, x_outer=8)
-        draw_v_gunwale_row(c, y, side="e", ornate=False, x_outer=8)
-
-    # 3) Raised Forecastle Rear Rail Divider (y = 122..130) + Central Walkable Companionway Stairs!
-    for y in range(122, 131):
-        for x in range(28, VW - 28):
-            if 96 <= x < 128:
-                continue  # Central 2-tile stairs gap
-            if y in (122, 130):
-                c.p(x, y, dw[0])
-            elif y == 123:
-                c.p(x, y, cd[6] if x % 4 != 0 else yl[4])
-            elif y == 124:
-                c.p(x, y, fw[4])
-            elif y == 125:
-                c.p(x, y, ch[5] if x % 6 != 0 else rd[3])
-            elif y <= 128:
-                c.p(x, y, wd[3] if (x % 6) in (2, 3) else dw[2])
-            else:
-                c.p(x, y, dw[1])
-    # Brass stanchions flanking forecastle stairs
-    for sx in (94, 128):
-        c.rect(sx - 1, 120, sx + 1, 130, dw[0])
-        c.rect(sx, 121, sx, 129, ch[6])
-        c.p(sx, 120, yl[5])
-    draw_wooden_stairs_v(c, 96, 122, 32, 22, ascend="north")
-
-    # 4) Hanging Forged-Iron Bower Anchors on Port & Starboard Bow Cheeks
+    # Flowing gilded trailboard scrollwork sweeping symmetrically along both bow cheeks
     for sgn in (-1, 1):
-        ay = 84
-        ax = int(round(VCX + sgn * (outer_half_w(ay) + 1)))
-        c.vline(ax, ay - 6, ay + 6, st[4])
-        c.vline(ax + sgn, ay - 5, ay + 5, st[2])
-        c.hline(ax - 3, ax + 3, ay - 4, ch[5])  # wooden anchor stock
-        c.hline(ax - 3, ax + 3, ay + 5, st[3])  # anchor fluke bar
-        c.p(ax - 3, ay + 4, st[5])
-        c.p(ax + 3, ay + 4, st[5])
+        for i in range(18):
+            t = i / 17.0
+            sx = int(round(cx + sgn * (4 + t * 22)))
+            sy = y0 + (int(round(12 - t * 14)) if south else int(round(14 + t * 14)))
+            c.p(sx, sy - 1, dw[0])
+            c.p(sx, sy, yl[5] if i % 3 == 0 else ch[6])
+            c.p(sx, sy + 1, ch[4])
+            if i in (6, 12):
+                c.p(sx, sy + (2 if not south else -2), yl[4])
 
-    # 5) Sculpted Golden Sea-Lion Figurehead (cx=112, y=32..50)
-    for y in range(32, 51):
-        hw = 4 if y < 44 else 3
+    # Sculpted golden lion torso, flowing mane & regal prow crown
+    for dy in range(26):
+        y = y0 + dy
+        ny = (25 - dy) / 25.0 if south else dy / 25.0  # 0 at tip/head, 1 at chest/base
+        if ny < 0.22:
+            hw = 3 + int(ny * 14)
+        elif ny < 0.55:
+            hw = 6 - int((ny - 0.22) * 3)
+        else:
+            hw = 5 - int((ny - 0.55) * 4)
+        hw = max(2, hw)
         for dx in range(-hw, hw + 1):
-            if abs(dx) == hw or y in (32, 50):
-                c.p(VCX + dx, y, dw[0])
-            elif dx <= -1:
-                c.p(VCX + dx, y, yl[5] if y < 40 else ch[6])
-            elif dx == 0:
-                c.p(VCX + dx, y, yl[4] if y % 3 != 0 else ch[7])
+            if abs(dx) == hw or dy in (0, 25):
+                c.p(cx + dx, y, dw[0])
+            elif dx <= -hw + 2:
+                c.p(cx + dx, y, yl[5] if (dy % 3 != 0) else wh[6])
+            elif dx <= 0:
+                c.p(cx + dx, y, rt[6] if ny < 0.35 else (yl[4] if dy % 2 == 0 else ch[7]))
+            elif dx <= hw - 2:
+                c.p(cx + dx, y, og[5] if ny < 0.45 else ch[6])
             else:
-                c.p(VCX + dx, y, ch[5] if y < 44 else ch[4])
-    # Gilded figurehead crest highlights
-    c.p(VCX - 1, 34, wh[6])
-    c.p(VCX, 34, yl[5])
-
-    # 6) Long Tapered Central Bowsprit + Angled Spritsail Yardarm + Stays (y=2..66)
-    # Taut hemp bobstays & shrouds from bowsprit tip to bow cheeks
-    c.line(VCX, 8, VCX - 38, 62, ch[4], 1)
-    c.line(VCX, 8, VCX + 38, 62, ch[4], 1)
-    c.line(VCX, 24, VCX - 46, 70, ch[3], 1)
-    c.line(VCX, 24, VCX + 46, 70, ch[3], 1)
-
-    # Spritsail yardarm & charcoal/crimson triangular jib-spritsail (y=12..34)
-    c.hline(VCX - 30, VCX + 30, 22, dw[0])
-    c.hline(VCX - 29, VCX + 29, 21, cd[5])
-    c.hline(VCX - 29, VCX + 29, 20, dw[0])
-    for sy in range(11, 21):
-        span = int(6 + (sy - 11) * 2.4)
-        for dx in range(-span, span + 1):
-            if abs(dx) == span or sy == 11:
-                c.p(VCX + dx, sy, rd[3] if sy == 11 else dw[0])
-            else:
-                shade = kr[3] if dx < -span // 3 else (kr[2] if dx < span // 3 else kr[1])
-                c.p(VCX + dx, sy, shade)
-
-    # Coopered cedar bowsprit spar pointing straight UP (y=2..64)
-    for y in range(2, 65):
-        hw = 1 if y < 16 else (2 if y < 44 else 3)
-        is_band = (y % 11) == 0
-        for dx in range(-hw, hw + 1):
-            if abs(dx) == hw or y == 2:
-                c.p(VCX + dx, y, dw[0])
-            elif is_band:
-                c.p(VCX + dx, y, st[4] if dx <= 0 else st[2])
-            elif dx < 0:
-                c.p(VCX + dx, y, cd[6] if dx == -hw + 1 else fw[4])
-            elif dx == 0:
-                c.p(VCX + dx, y, cd[4])
-            else:
-                c.p(VCX + dx, y, wd[3])
-
-    return c
+                c.p(cx + dx, y, ch[4])
+    # Sculpted eyes & gleaming gilded crown jewel
+    ey = y0 + (19 if south else 6)
+    c.p(cx - 2, ey, dw[0])
+    c.p(cx + 2, ey, dw[0])
+    c.p(cx, ey + (2 if south else -2), wh[6])
 
 
-def build_north_bulkhead() -> Canvas:
-    """14x3 (224x48) Stepped Quarterdeck Bulkhead (waist north -> raised QD south)."""
-    c = Canvas(VW, 3 * T)
-    dw = R["darkwood"]
-    wd = R["wood"]
-    cd = R["cedar"]
-    fw = R["floorwood"]
-    rd = R["red"]
-    ch = R["cha"]
-    yl = R["yellow"]
+def draw_grand_cabin_bulkhead(c: Canvas, *, facing: str) -> Canvas:
+    """Shared studio-grade Quarterdeck Bulkhead (`14x3`, `224x48`) matching `bgen_v2_galleon_quarterdeck.py`!
 
-    # Fill deck background
-    for y in range(3 * T):
-        for x in range(28, VW - 28):
-            c.p(x, y, vdeck_px(x, y))
-        draw_v_gunwale_row(c, y, side="w", ornate=(y >= 16), x_outer=6 if y >= 16 else 8)
-        draw_v_gunwale_row(c, y, side="e", ornate=(y >= 16), x_outer=6 if y >= 16 else 8)
-
-    # Central stepped cabin bulkhead wall (dx=4..9 -> x=64..159, y=4..44)
-    for y in range(4, 45):
-        for x in range(64, 160):
-            g = vgrain(x, y, 31)
-            if y in (4, 44) or x in (64, 159):
-                c.p(x, y, dw[0])
-            elif y == 5:
-                c.p(x, y, cd[6] if x % 4 != 0 else yl[4])
-            elif y in (6, 7):
-                c.p(x, y, fw[4] if g < 11 else cd[4])
-            elif y == 8:
-                c.p(x, y, dw[1])
-            elif y == 9:
-                c.p(x, y, ch[6] if x % 3 != 0 else yl[5])
-            elif y in (10, 11):
-                c.p(x, y, rd[3] if y == 10 else rd[1])
-            elif y == 12:
-                c.p(x, y, dw[1])
-            elif y <= 41:
-                # Vertical oak cabin paneling
-                if (x - 64) % 8 == 0:
-                    c.p(x, y, dw[1])
-                elif (x - 64) % 8 == 1:
-                    c.p(x, y, cd[4])
-                else:
-                    c.p(x, y, wd[3] if g < 10 else wd[2])
-            else:
-                # Base trim molding
-                c.p(x, y, wd[4] if y == 42 else dw[1])
-
-    # Twin glowing cabin windows (x=70..88 and x=135..153, y=16..34)
-    draw_glowing_window(c, 70, 16, 18, 18)
-    draw_glowing_window(c, 136, 16, 18, 18)
-
-    # Central arched Captain's Cabin double door (dx=6..7 -> x=98..125, y=14..43)
-    for y in range(14, 44):
-        for x in range(98, 126):
-            if x in (98, 125) or y == 14:
-                c.p(x, y, dw[0])
-            elif x in (99, 124) or y == 15:
-                c.p(x, y, ch[5])
-            elif x in (111, 112):
-                c.p(x, y, dw[0] if x == 111 else dw[1])
-            elif y in (27, 28):
-                c.p(x, y, ch[4])
-            else:
-                c.p(x, y, cd[3] if (x + y) % 5 != 0 else wd[3])
-    # Glowing upper transom panes inside double doors
-    draw_glowing_window(c, 101, 17, 9, 9)
-    draw_glowing_window(c, 114, 17, 9, 9)
-    # Brass ring handles
-    c.rect(108, 32, 109, 34, yl[5])
-    c.rect(114, 32, 115, 34, yl[5])
-
-    # Twin walkable vertical stairs ascending south onto quarterdeck (dx=2..3 and dx=10..11)
-    draw_wooden_stairs_v(c, 32, 2, 32, 44, ascend="south")
-    draw_wooden_stairs_v(c, 160, 2, 32, 44, ascend="south")
-    return c
-
-
-def build_north_stern() -> Canvas:
-    """14x7 (224x112) Towering 3/4 South-Facing Stern Transom Castle + Rudder + Wake."""
-    c = Canvas(VW, 7 * T)
+    Features:
+      - Baroque gilded S-curve hance volutes stepping +2px out from waist to quarterdeck!
+      - Turned mahogany upper balustrade cornice + royal crimson & gold frieze
+      - Grand recessed arched Captain's Cabin double door with brass knockers & candlelit transom
+      - Flanking `HULL.stamp_gallery_window` ornate gilded arched cabin windows!
+      - Twin walkable carved teak companionway flights with mahogany handrails & brass newel posts!
+    """
     dw = R["darkwood"]
     wd = R["wood"]
     cd = R["cedar"]
@@ -720,294 +490,118 @@ def build_north_stern() -> Canvas:
     ch = R["cha"]
     yl = R["yellow"]
     og = R["orange"]
-    st = R["steel"]
-    kr = R["kuro"]
-    ms = R["moss"]
-    wh = R["white"]
-    gl = R["glass"]
-    tl = R["teal"]
+    rt = R["rooftile"]
 
-    # 1) Upper walkable quarterdeck (y=0..31) with ornate side rails
-    for y in range(32):
-        for x in range(28, VW - 28):
-            c.p(x, y, vdeck_px(x, y))
-        draw_v_gunwale_row(c, y, side="w", ornate=True, x_outer=6)
-        draw_v_gunwale_row(c, y, side="e", ornate=True, x_outer=6)
+    is_north = facing == "north"
 
-    # Central brass ship's wheel & binnacle compass on quarterdeck (y=6..26)
-    draw_helm_v(c, VCX, 16)
-
-    # 2) Curved Upper Rear Taffrail Balustrade (y=28..43)
-    for x in range(6, VW - 6):
-        dx_norm = abs(x - VCX) / float(VCX - 6)
-        arch = int(round((1.0 - dx_norm * dx_norm) * 5.0))  # gentle graceful crown curve!
-        yt = 33 - arch
-        for dy in range(13):
-            y = yt + dy
-            if dy == 0:
-                c.p(x, y, dw[0])
-            elif dy == 1:
-                c.p(x, y, cd[6] if x % 4 != 0 else yl[4])
-            elif dy == 2:
-                c.p(x, y, fw[5] if x % 3 != 0 else cd[5])
-            elif dy == 3:
-                c.p(x, y, dw[1])
-            elif dy == 4:
-                c.p(x, y, ch[6] if x % 3 != 0 else yl[5])
-            elif dy in (5, 6):
-                c.p(x, y, rd[3] if dy == 5 else rd[1])
-            elif dy == 7:
-                c.p(x, y, dw[1])
-            else:
-                # Turned balusters
-                if (x % 8) in (2, 3, 4):
-                    c.p(x, y, fw[4] if (x % 8) == 2 else (cd[3] if (x % 8) == 3 else wd[2]))
-                else:
-                    c.p(x, y, dw[2] if dy % 2 == 0 else wd[2])
-
-    # 3) Towering 3/4 South-Facing Exterior Stern Transom Wall (y=41..93)
-    for y in range(41, 94):
-        # Taper gently inward toward the waterline (classic baroque galleon tumblehome!)
-        t = (y - 41) / 52.0
-        inset = int(round(6 + t * 18))
-        x_l = inset
-        x_r = VW - 1 - inset
-        for x in range(x_l, x_r + 1):
-            g = vgrain(x, y, 47)
-            if x in (x_l, x_r) or y == 93:
-                c.p(x, y, dw[0])
-            elif x in (x_l + 1, x_r - 1):
-                c.p(x, y, ch[5] if y < 74 else wd[2])
-            elif y <= 46:
-                # Upper crimson & gilded frieze band
-                if y == 41:
-                    c.p(x, y, dw[0])
-                elif y == 42:
-                    c.p(x, y, yl[4] if x % 4 != 0 else ch[6])
-                elif y in (43, 44):
-                    c.p(x, y, rd[3] if y == 43 else rd[1])
-                elif y == 45:
-                    c.p(x, y, ch[5])
-                else:
-                    c.p(x, y, dw[1])
-            elif y <= 67:
-                # Captain's Gallery mahogany window surround
-                c.p(x, y, wd[3] if (x % 6) != 0 else dw[1])
-            elif y <= 71:
-                # Gilded lower gallery sill & scrollwork
-                c.p(x, y, ch[6] if y == 68 else (yl[4] if y == 69 and (x % 3 != 0) else (rd[2] if y == 70 else dw[1])))
-            elif y <= 85:
-                # Lower dark-oak lapstrake gundeck stern planking
-                if y % 4 == 0:
-                    c.p(x, y, dw[1])
-                elif y % 4 == 1:
-                    c.p(x, y, wd[3] if g < 10 else wd[2])
-                else:
-                    c.p(x, y, wd[2] if g < 11 else dw[3])
-            else:
-                # Verdigris copper/moss waterline sheathing
-                c.p(x, y, ms[2] if (x + y) % 3 != 0 else ms[1])
-
-    # 5 Glowing Candlelit Leaded Captain's Gallery Windows across Stern Transom!
-    win_xs = (34, 62, 90, 118, 146)
-    for wx in win_xs:
-        w = 22 if wx == 90 else 20
-        draw_glowing_window(c, wx + (1 if wx == 90 else 4), 48, w, 18)
-
-    # Stern-chaser gunports on lower transom
-    for gx in (54, 152):
-        c.rect(gx, 74, gx + 12, 83, dw[0])
-        c.rect(gx + 1, 75, gx + 11, 82, kr[0])
-        c.hline(gx + 1, gx + 11, 75, rd[2])
-        c.rect(gx + 4, 77, gx + 8, 81, st[3])
-        c.p(gx + 5, 78, st[5])
-
-    # Carved golden stern crest emblem at center lower transom
-    c.rect(VCX - 7, 73, VCX + 7, 83, dw[0])
-    c.rect(VCX - 6, 74, VCX + 6, 82, rd[2])
-    c.rect(VCX - 4, 75, VCX + 4, 81, ch[6])
-    c.rect(VCX - 2, 76, VCX + 2, 80, yl[5])
-
-    # Central bronze-strapped Rudder descending into wake (y=86..104)
-    for y in range(86, 105):
-        for dx in range(-4, 5):
-            if abs(dx) == 4 or y == 104:
-                c.p(VCX + dx, y, dw[0])
-            elif y in (90, 96, 101):
-                c.p(VCX + dx, y, ch[5] if dx <= 0 else ch[4])
-            else:
-                c.p(VCX + dx, y, wd[3] if dx <= 0 else wd[1])
-
-    # Foaming white V-plume Ocean Wake churning behind Stern Transom (y=91..111)
-    for x in range(20, VW - 20):
-        wave = math.sin(x * 0.22) * 2.0 + math.cos(x * 0.45)
-        y0 = 92 + int(round(wave * 0.7))
-        plume = 9 if abs(x - VCX) < 36 else 5
-        for dy in range(plume):
-            y = y0 + dy
-            if y >= 7 * T:
-                break
-            if dy <= 1:
-                c.p(x, y, wh[6])
-            elif dy <= 3:
-                c.p(x, y, wh[5] if (x + y) % 2 == 0 else gl[6])
-            elif (x + y * 2) % 3 != 0:
-                c.p(x, y, tl[4] if dy < plume - 2 else gl[5])
-
-    # 3 Overhanging Wrought-Iron & Gold Stern Lanterns + Pirate Flag!
-    draw_stern_lantern(c, 36, 40)
-    draw_stern_lantern(c, VCX, 37)
-    draw_stern_lantern(c, VW - 37, 40)
-    draw_pirate_flag(c, 22, 16, direction=1)
-    return c
-
-
-# ==============================================================================
-# 4. SOUTH-FACING GALLEON (v) — Stern Castle at TOP, Parabolic Bow at BOTTOM
-# ==============================================================================
-def build_south_stern() -> Canvas:
-    """14x6 (224x96) Curved North Stern Castle Taffrail + Lanterns + Raised Quarterdeck."""
-    c = Canvas(VW, 6 * T)
-    dw = R["darkwood"]
-    wd = R["wood"]
-    cd = R["cedar"]
-    fw = R["floorwood"]
-    rd = R["red"]
-    ch = R["cha"]
-    yl = R["yellow"]
-    wh = R["white"]
-    gl = R["glass"]
-    tl = R["teal"]
-
-    # Subtle trailing white wake behind north transom (y=0..18)
-    for x in range(18, VW - 18):
-        wave = math.sin(x * 0.2) * 2.0
-        y_top = int(round(5 + wave + abs(x - VCX) * 0.08))
-        for y in range(max(0, y_top), min(24, y_top + 7)):
-            if y - y_top <= 1:
-                c.p(x, y, wh[5] if (x + y) % 2 == 0 else gl[6])
-            elif (x + y) % 2 == 0:
-                c.p(x, y, tl[4])
-
-    # Curved stern outer taffrail sweeping across top (y=12..34)
-    for x in range(6, VW - 6):
-        dx_norm = abs(x - VCX) / float(VCX - 6)
-        arch = int(round((1.0 - dx_norm * dx_norm) * 8.0))
-        y_top = 20 - arch
-        for y in range(y_top, 36):
-            dy = y - y_top
-            if dy == 0:
-                c.p(x, y, dw[0])
-            elif dy == 1:
-                c.p(x, y, cd[6] if x % 4 != 0 else yl[4])
-            elif dy == 2:
-                c.p(x, y, fw[5] if x % 3 != 0 else cd[5])
-            elif dy == 3:
-                c.p(x, y, dw[1])
-            elif dy == 4:
-                c.p(x, y, ch[6] if x % 3 != 0 else yl[5])
-            elif dy in (5, 6):
-                c.p(x, y, rd[3] if dy == 5 else rd[1])
-            elif dy == 7:
-                c.p(x, y, dw[1])
-            elif dy <= 13:
-                if (x % 8) in (2, 3, 4):
-                    c.p(x, y, fw[4] if (x % 8) == 2 else (cd[3] if (x % 8) == 3 else wd[2]))
-                else:
-                    c.p(x, y, dw[2])
-            else:
-                c.p(x, y, vdeck_px(x, y))
-
-    # Walkable quarterdeck planks + ornate side rails (y=28..95)
-    for y in range(28, 6 * T):
-        for x in range(28, VW - 28):
-            if y >= 35:
-                c.p(x, y, vdeck_px(x, y))
-        draw_v_gunwale_row(c, y, side="w", ornate=True, x_outer=6)
-        draw_v_gunwale_row(c, y, side="e", ornate=True, x_outer=6)
-
-    # Central brass ship's wheel facing south + 3 stern lanterns + pirate flag
-    draw_helm_v(c, VCX, 60)
-    draw_stern_lantern(c, 36, 15)
-    draw_stern_lantern(c, VCX, 10)
-    draw_stern_lantern(c, VW - 37, 15)
-    draw_pirate_flag(c, 16, 4, direction=1)
-    return c
-
-
-def build_south_bulkhead() -> Canvas:
-    """14x3 (224x48) 3/4 South-Facing Quarterdeck Bulkhead + Glowing Door + Twin Stairs."""
-    c = Canvas(VW, 3 * T)
-    dw = R["darkwood"]
-    wd = R["wood"]
-    cd = R["cedar"]
-    fw = R["floorwood"]
-    rd = R["red"]
-    ch = R["cha"]
-    yl = R["yellow"]
-
+    # 1) Deck base + stepped S-curve gilded hance side rails (waist x_outer=8 -> QD x_outer=6!)
     for y in range(3 * T):
         for x in range(28, VW - 28):
             c.p(x, y, vdeck_px(x, y))
-        draw_v_gunwale_row(c, y, side="w", ornate=(y < 24), x_outer=6 if y < 24 else 8)
-        draw_v_gunwale_row(c, y, side="e", ornate=(y < 24), x_outer=6 if y < 24 else 8)
+        t = (y / 47.0) if is_north else (1.0 - y / 47.0)
+        s = t * t * (3.0 - 2.0 * t)
+        x_out = int(round(8.0 - 2.0 * s))
+        ornate = s >= 0.45
+        draw_v_gunwale_row(c, y, side="w", ornate=ornate, x_outer=x_out, y_phase=16)
+        draw_v_gunwale_row(c, y, side="e", ornate=ornate, x_outer=x_out, y_phase=16)
 
-    # Full 3/4 south-facing Captain's Cabin front facade (x=64..159, y=2..45)
-    for y in range(2, 46):
+    # Golden baroque hance volute spirals at both side rail step-ups!
+    for sx in (15, VW - 16):
+        c.ellipse(sx, 24, 3.5, 3.5, dw[0])
+        c.ellipse(sx, 24, 2.2, 2.2, yl[4])
+        c.p(sx, 24, ch[6])
+
+    # 2) Central Captain's Cabin Bulkhead Facade (`dx=4..9 -> x=64..159`, `y=3..44`)
+    for y in range(3, 45):
         for x in range(64, 160):
-            g = vgrain(x, y, 53)
-            if y in (2, 45) or x in (64, 159):
+            g = vgrain(x, y, 83)
+            if y in (3, 44) or x in (64, 159):
                 c.p(x, y, dw[0])
-            elif y == 3:
-                c.p(x, y, cd[6] if x % 4 != 0 else yl[4])
-            elif y in (4, 5):
+            elif y == 4:
+                c.p(x, y, cd[6] if x % 4 != 0 else yl[5])
+            elif y in (5, 6):
                 c.p(x, y, fw[5] if g < 11 else cd[5])
-            elif y == 6:
-                c.p(x, y, dw[1])
             elif y == 7:
-                c.p(x, y, ch[6] if x % 3 != 0 else yl[5])
-            elif y in (8, 9):
-                c.p(x, y, rd[3] if y == 8 else rd[1])
-            elif y == 10:
                 c.p(x, y, dw[1])
-            elif y <= 42:
-                if (x - 64) % 8 == 0:
+            elif y == 8:
+                c.p(x, y, yl[4] if x % 3 != 0 else ch[6])
+            elif y in (9, 10):
+                c.p(x, y, rd[3] if y == 9 else rd[1])
+            elif y == 11:
+                c.p(x, y, dw[0])
+            elif y == 12:
+                # Overhang cornice drop shadow
+                c.p(x, y, dw[1])
+            elif y <= 41:
+                # Rich oak vertical wainscoted paneling with carved pilasters
+                if x in (65, 66, 94, 95, 128, 129, 157, 158):
+                    c.p(x, y, yl[4] if (y in (14, 40) and x in (65, 94, 128, 157)) else ch[5])
+                elif (x - 64) % 8 == 0:
                     c.p(x, y, dw[1])
                 elif (x - 64) % 8 == 1:
                     c.p(x, y, cd[4])
                 else:
-                    c.p(x, y, wd[3] if g < 10 else wd[2])
+                    stave = (y // 4) % 2
+                    c.p(x, y, wd[4] if (stave == 0 and g < 10) else wd[3])
             else:
-                c.p(x, y, wd[4] if y == 43 else dw[1])
+                c.p(x, y, wd[4] if y == 42 else dw[1])
 
-    # Twin glowing cabin windows & central arched double door facing south!
-    draw_glowing_window(c, 70, 15, 18, 18)
-    draw_glowing_window(c, 136, 15, 18, 18)
-    for y in range(13, 44):
-        for x in range(98, 126):
-            if x in (98, 125) or y == 13:
+    # Crisp 3px cast drop shadow below bulkhead onto deck
+    for x in range(64, 160):
+        for sy in (45, 46):
+            c.p(x, sy, dw[1] if sy == 45 else dw[2])
+
+    # 3) Flanking Ornate Arched Gilded Gallery Windows (`HULL.stamp_gallery_window`!)
+    HULL.stamp_gallery_window(c, 73, 16, w=15, h=19)
+    HULL.stamp_gallery_window(c, 136, 16, w=15, h=19)
+
+    # 4) Grand Recessed Arched Captain's Cabin Double-Door (`x=97..126, y=14..43`)
+    for y in range(14, 44):
+        for x in range(97, 127):
+            # Rounded baroque arch corners at top
+            if (y == 14 and x in (97, 98, 125, 126)) or (y == 15 and x in (97, 126)):
+                continue
+            if x in (97, 126) or y == 14:
                 c.p(x, y, dw[0])
-            elif x in (99, 124) or y == 14:
-                c.p(x, y, ch[5])
+            elif x in (98, 125) or y == 15:
+                c.p(x, y, yl[4] if y <= 20 or x == 98 else ch[5])
+            elif x in (99, 124) or y == 16:
+                c.p(x, y, dw[1])
             elif x in (111, 112):
-                c.p(x, y, dw[0] if x == 111 else dw[1])
-            elif y in (27, 28):
-                c.p(x, y, ch[4])
+                c.p(x, y, dw[0] if x == 111 else ch[5])
+            elif y in (27, 28, 39):
+                c.p(x, y, ch[5] if y == 28 else dw[1])
             else:
-                c.p(x, y, cd[3] if (x + y) % 5 != 0 else wd[3])
-    draw_glowing_window(c, 101, 16, 9, 9)
-    draw_glowing_window(c, 114, 16, 9, 9)
-    c.rect(108, 32, 109, 34, yl[5])
-    c.rect(114, 32, 115, 34, yl[5])
+                # Raised mahogany door panels
+                c.p(x, y, wd[4] if (x in (102, 103, 115, 116) and y > 29) else wd[3])
+    # Keystone ornament at door arch crown
+    c.rect(111, 13, 112, 15, yl[5])
+    # Candlelit leaded upper transom panes inside both door leaves
+    for dx0 in (101, 114):
+        for py in range(18, 26):
+            for px in range(dx0, dx0 + 9):
+                if px == dx0 + 4 or py == 22:
+                    c.p(px, py, dw[2])
+                elif abs(px - (dx0 + 4)) <= 2 and abs(py - 22) <= 2:
+                    c.p(px, py, rt[6])
+                else:
+                    c.p(px, py, og[5] if py < 23 else og[4])
+    # Gleaming brass lion-ring door knockers
+    for kx in (108, 115):
+        c.rect(kx, 32, kx + 1, 34, yl[5])
+        c.p(kx, 35, ch[5])
 
-    # Twin walkable stairs descending south onto main waist (dx=2..3 and dx=10..11)
-    draw_wooden_stairs_v(c, 32, 2, 32, 44, ascend="north")
-    draw_wooden_stairs_v(c, 160, 2, 32, 44, ascend="north")
+    # 5) Twin Walkable Carved Teak Companionway Flights (`dx=2..3` and `dx=10..11`)
+    draw_stairs_v_rich(c, 32, 1, 32, 46, ascend="south" if is_north else "north")
+    draw_stairs_v_rich(c, 160, 1, 32, 46, ascend="south" if is_north else "north")
     return c
 
 
-def build_south_bow() -> Canvas:
-    """14x9 (224x144) Symmetric parabolic 3/4 cutwater bow pointing SOUTH (v)."""
+# ==============================================================================
+# 3. NORTH-FACING GALLEON (^) — Sculpted Curved Bow + Towering Baroque Stern
+# ==============================================================================
+def build_north_bow() -> Canvas:
+    """14x9 (224x144) Studio-grade parabolic cutwater bow, gilded figurehead, spritsail & 5-tone bow wave."""
     c = Canvas(VW, 9 * T)
     dw = R["darkwood"]
     wd = R["wood"]
@@ -1018,14 +612,502 @@ def build_south_bow() -> Canvas:
     yl = R["yellow"]
     st = R["steel"]
     kr = R["kuro"]
+    ap = R["asphalt"]
+    ink = R["ink"]
+    cr = R["cream"]
+
+    y_prow = 34
+    y_join = 132
+
+    def outer_half_w(y: int) -> float:
+        if y < y_prow:
+            return 0.0
+        if y >= y_join:
+            return float(VCX - 8)
+        t = (y - y_prow) / float(y_join - y_prow)
+        # Graceful galleon ogive curve (tapered, sweeping shoulders — zero boxy pinch!)
+        curve = math.sin(t * math.pi * 0.5) ** 1.32
+        return 4.0 + (float(VCX - 8) - 4.0) * curve
+
+    # 1) Multi-layered 5-Tone Frothy V-Shaped Bow Wave Spray curling dramatically outward!
+    for y in range(y_prow - 8, 9 * T):
+        hw = outer_half_w(max(y_prow, y))
+        w = HULL.wake_wave(y, 32)
+        max_d = (5.0 + max(0.0, (y - y_prow) * 0.09) + w * 1.4) if y < y_join else (4.5 + w * 1.4)
+        for sgn in (-1, 1):
+            base_x = VCX + sgn * (hw + 1.0)
+            for k in range(int(max_d) + 3):
+                px = int(round(base_x + sgn * k))
+                if y < y_prow and abs(px - VCX) > (y_prow - y) * 1.6 + 5:
+                    continue
+                draw_5tone_foam(c, px, y, float(k), max_d)
+
+    # 2) Sculpted Parabolic Cutwater Bow Hull, Crimson/Gold Frieze, Beveled Oak Rail & Forecastle Deck
+    for y in range(y_prow, 9 * T):
+        hw = outer_half_w(y)
+        x_l = int(round(VCX - hw))
+        x_r = int(round(VCX + hw)) - 1
+        for x in range(x_l, x_r + 1):
+            d_edge = min(x - x_l, x_r - x)
+            g = vgrain(x, y, 23)
+            if y >= y_join:
+                if d_edge >= 20:
+                    c.p(x, y, vdeck_px(x, y))
+                continue
+            if d_edge == 0:
+                c.p(x, y, dw[0])
+            elif d_edge <= 2:
+                c.p(x, y, dw[3] if y % 4 == 0 else (wd[2] if d_edge == 1 else wd[3]))
+            elif d_edge == 3:
+                c.p(x, y, rd[3] if y % 3 != 0 else rd[2])
+            elif d_edge == 4:
+                c.p(x, y, yl[4] if (y % 5 == 0) else ch[6])
+            elif d_edge == 5:
+                c.p(x, y, dw[0])
+            elif d_edge <= 12:
+                is_stanchion = (y % 14) in (0, 1)
+                if d_edge == 6:
+                    c.p(x, y, yl[5] if is_stanchion else (cd[6] if g % 4 != 0 else fw[5]))
+                elif d_edge <= 9:
+                    c.p(x, y, ch[6] if is_stanchion else (cd[5] if g < 11 else fw[4]))
+                elif d_edge <= 11:
+                    c.p(x, y, cd[4] if g < 10 else cd[3])
+                else:
+                    c.p(x, y, dw[0])
+            elif d_edge <= 16:
+                c.p(x, y, wd[3] if d_edge <= 14 else dw[3])
+            elif d_edge == 17:
+                c.p(x, y, dw[1])
+            elif d_edge in (18, 19):
+                # Cast drop shadow onto forecastle deck
+                c.p(x, y, dw[2] if d_edge == 18 else wd[2])
+            else:
+                if y < y_prow + 28:
+                    # Beakhead carved oak grating lattice
+                    if (x % 4 == 0) or (y % 4 == 0):
+                        c.p(x, y, wd[4] if (x + y) % 2 == 0 else wd[2])
+                    else:
+                        c.p(x, y, dw[0])
+                else:
+                    c.p(x, y, vdeck_px(x, y))
+
+    # Seamless waist junction (y = y_join .. 143)
+    for y in range(y_join, 9 * T):
+        draw_v_gunwale_row(c, y, side="w", ornate=False, x_outer=8)
+        draw_v_gunwale_row(c, y, side="e", ornate=False, x_outer=8)
+
+    # 3) Raised Forecastle Carved Balustrade Rail + Brass Newels + Walkable Central Companionway Stairs
+    for y in range(120, 131):
+        for x in range(28, VW - 28):
+            if 96 <= x < 128:
+                continue
+            if y in (120, 130):
+                c.p(x, y, dw[0])
+            elif y == 121:
+                c.p(x, y, cd[6] if x % 4 != 0 else yl[4])
+            elif y == 122:
+                c.p(x, y, fw[5] if x % 3 != 0 else cd[5])
+            elif y == 123:
+                c.p(x, y, dw[1])
+            elif y == 124:
+                c.p(x, y, yl[4] if x % 3 != 0 else ch[6])
+            elif y == 125:
+                c.p(x, y, rd[3] if x % 2 == 0 else rd[2])
+            elif y <= 129:
+                c.p(x, y, fw[4] if (x % 7) in (2, 3) else (wd[3] if (x % 7) == 4 else dw[2]))
+    # Cast shadow below forecastle rail
+    for x in range(28, VW - 28):
+        if not (96 <= x < 128):
+            c.p(x, 131, dw[1])
+            c.p(x, 132, dw[2])
+    for sx in (94, 129):
+        c.rect(sx - 1, 118, sx + 1, 130, dw[0])
+        c.rect(sx, 119, sx, 129, ch[6])
+        c.p(sx, 118, yl[5])
+    draw_stairs_v_rich(c, 96, 120, 32, 24, ascend="north")
+
+    # 4) Forged-Iron Bower Anchors tucked flush against the curved Port & Starboard Bow Cheeks
+    for sgn in (-1, 1):
+        ay = 84
+        ax = int(round(VCX + sgn * (outer_half_w(ay) - 2)))
+        c.vline(ax, ay - 5, ay + 7, st[5])
+        c.vline(ax + sgn, ay - 4, ay + 6, st[2])
+        c.hline(ax - 3, ax + 3, ay - 4, ch[5])
+        c.hline(ax - 3, ax + 3, ay + 6, st[3])
+        c.p(ax - 3, ay + 4, st[5])
+        c.p(ax + 3, ay + 4, st[5])
+
+    # 5) Sculpted Golden Sea-Lion Figurehead + Gilded Trailboard Scrollwork!
+    draw_golden_figurehead_v(c, VCX, 30, south=False)
+
+    # 6) Long Tapered Bowsprit + Curved Billowing Spritsail + Cream Hemp Stays!
+    for sgn in (-1, 1):
+        c.line(VCX, 6, VCX + sgn * 44, 62, cr[2], 1)
+        c.line(VCX, 20, VCX + sgn * 52, 72, cr[1], 1)
+
+    # Parametric curved billowing charcoal/crimson spritsail (`y=8..25`)!
+    sprit_buf: dict[tuple[int, int], tuple[float, float]] = {}
+    for iv in range(45):
+        v = iv / 44.0
+        for iu in range(85):
+            u = iu / 84.0
+            nx = (u - 0.5) * 2.0
+            bell = 1.0 - nx * nx
+            half_span = 14.0 + v * 22.0
+            sx = int(round(VCX + nx * half_span))
+            sy = int(round(10.0 + v * 14.0 - bell * (4.0 * math.sin(v * math.pi + 0.3))))
+            sprit_buf[(sx, sy)] = (u, v)
+    SAIL.fill_mesh_pinholes(sprit_buf)
+    for (sx, sy), (u, v) in sprit_buf.items():
+        edge = (sx - 1, sy) not in sprit_buf or (sx + 1, sy) not in sprit_buf or (sx, sy - 1) not in sprit_buf or (sx, sy + 1) not in sprit_buf
+        trim = not edge and ((sx - 2, sy) not in sprit_buf or (sx + 2, sy) not in sprit_buf or (sx, sy + 2) not in sprit_buf)
+        if edge:
+            c.p(sx, sy, ink[0])
+        elif trim:
+            c.p(sx, sy, rd[3])
+        else:
+            lit = math.sin(u * math.pi) * (0.4 + 0.6 * math.sin(v * math.pi))
+            c.p(sx, sy, kr[4] if lit > 0.65 else (kr[3] if lit > 0.38 else kr[2]))
+
+    # Tapered oak spritsail yardarm (`SAIL.draw_angled_yardarm`!)
+    SAIL.draw_angled_yardarm(c, VCX - 36, 22, VCX + 36, 22, thick=3)
+
+    # Coopered cedar bowsprit spar with iron woolding bands pointing straight UP (`y=1..66`)
+    for y in range(1, 67):
+        hw = 1 if y < 14 else (2 if y < 44 else 3)
+        is_band = (y % 10) == 0
+        for dx in range(-hw, hw + 1):
+            if abs(dx) == hw or y == 1:
+                c.p(VCX + dx, y, dw[0])
+            elif is_band:
+                c.p(VCX + dx, y, st[5] if dx <= 0 else st[2])
+            elif dx < 0:
+                c.p(VCX + dx, y, cd[6] if dx == -hw + 1 else fw[4])
+            elif dx == 0:
+                c.p(VCX + dx, y, cd[4])
+            else:
+                c.p(VCX + dx, y, wd[3])
+    c.p(VCX, 0, yl[5])
+    return c
+
+
+def build_north_bulkhead() -> Canvas:
+    return draw_grand_cabin_bulkhead(Canvas(VW, 3 * T), facing="north")
+
+
+def draw_vertical_stern_lantern(c: Canvas, cx: int, cy: int, grand: bool = False) -> None:
+    """Symmetric vertical-mounted hexagonal gilded brass stern lantern (zero sideways hook artifact!)."""
+    dw = R["darkwood"]
+    ch = R["cha"]
+    yl = R["yellow"]
+    og = R["orange"]
+    rt = R["rooftile"]
+
+    rx = 5 if grand else 4
+    ry = 7 if grand else 5
+    # Conical gilded dome roof & finial spire
+    c.p(cx, cy - ry - 3, yl[5])
+    c.vline(cx, cy - ry - 2, cy - ry, ch[6])
+    for dy in range(3):
+        hw = 1 + dy + (1 if grand and dy == 2 else 0)
+        c.hline(cx - hw, cx + hw, cy - ry + dy, yl[4] if dy == 1 else ch[5])
+        c.p(cx - hw, cy - ry + dy, dw[1])
+        c.p(cx + hw, cy - ry + dy, dw[1])
+    y_top = cy - ry + 3
+    y_bot = cy + ry - 2
+    for py in range(y_top, y_bot + 1):
+        t = (py - y_top) / max(1.0, float(y_bot - y_top))
+        hw = int(round(rx - t * 1.2))
+        for px in range(cx - hw, cx + hw + 1):
+            if px in (cx - hw, cx + hw):
+                c.p(px, py, dw[0])
+            elif px == cx:
+                c.p(px, py, ch[5] if py % 3 != 0 else yl[5])
+            else:
+                d = abs(px - cx) / max(1.0, float(hw))
+                dy_n = abs(py - (y_top + y_bot) * 0.45) / max(1.0, (y_bot - y_top) * 0.55)
+                rad = math.hypot(d * 0.8, dy_n * 0.85)
+                c.p(px, py, rt[6] if rad < 0.48 else (og[5] if rad < 0.78 else og[4]))
+    # Gilded pedestal post anchored cleanly down onto taffrail
+    c.hline(cx - (rx - 1), cx + (rx - 1), y_bot + 1, ch[5])
+    c.hline(cx - (rx - 2), cx + (rx - 2), y_bot + 2, dw[1])
+    c.vline(cx, y_bot + 2, y_bot + 5, dw[0])
+    c.p(cx, y_bot + 2, yl[4])
+    c.p(cx, y_bot + 3, ch[5])
+
+
+def build_north_stern() -> Canvas:
+    """14x7 (224x112) Showstopper Baroque 3/4 South-Facing Stern Transom Castle!
+
+    Reuses `HULL.stamp_panoramic_gallery_window`, `HULL.stamp_gallery_window`,
+    `HULL.stamp_lower_gunport`, `HULL.draw_stern_lantern`, 4px lapstrake oak hull,
+    copper/moss waterline, bronze rudder & 5-tone frothy V-plume ocean wake!
+    """
+    c = Canvas(VW, 7 * T)
+    dw = R["darkwood"]
+    wd = R["wood"]
+    cd = R["cedar"]
+    fw = R["floorwood"]
+    rd = R["red"]
+    ch = R["cha"]
+    yl = R["yellow"]
     ms = R["moss"]
-    wh = R["white"]
-    gl = R["glass"]
     tl = R["teal"]
 
+    # 1) Walkable upper Quarterdeck (`y=0..29`) with ornate side rails & ornate brass helm
+    for y in range(30):
+        for x in range(28, VW - 28):
+            c.p(x, y, vdeck_px(x, y))
+        draw_v_gunwale_row(c, y, side="w", ornate=True, x_outer=6, y_phase=32)
+        draw_v_gunwale_row(c, y, side="e", ornate=True, x_outer=6, y_phase=32)
+    draw_helm_ornate(c, VCX, 14)
+
+    # 2) Round-Tuck Curved Rear Taffrail Balustrade (`y=24..40`, seamlessly meets transom wall at y=38!)
+    for x in range(6, VW - 6):
+        dx_n = abs(x - VCX) / float(VCX - 6)
+        arch = int(round((1.0 - dx_n * dx_n) * 6.0))
+        yt = 30 - arch
+        for y in range(yt, 40):
+            dy = y - yt
+            if dy == 0:
+                c.p(x, y, dw[0])
+            elif dy == 1:
+                c.p(x, y, yl[5] if (x % 5 == 0) else cd[6])
+            elif dy == 2:
+                c.p(x, y, fw[5] if x % 3 != 0 else cd[5])
+            elif dy == 3:
+                c.p(x, y, dw[1])
+            elif dy == 4:
+                c.p(x, y, yl[4] if x % 3 != 0 else ch[6])
+            elif dy in (5, 6):
+                c.p(x, y, rd[3] if dy == 5 else rd[1])
+            elif dy == 7:
+                c.p(x, y, dw[1])
+            else:
+                if (x % 8) in (2, 3, 4):
+                    c.p(x, y, fw[4] if (x % 8) == 2 else (cd[3] if (x % 8) == 3 else wd[2]))
+                else:
+                    c.p(x, y, dw[2] if dy % 2 == 0 else wd[2])
+
+    # 3) Towering Baroque 3/4 South-Facing Exterior Stern Transom Wall (`y=38..94`)
+    # Exact East-galleon 4px lapstrake oak courses, gilded frieze & copper/moss waterline!
+    for y in range(38, 95):
+        t = (y - 38) / 56.0
+        # Graceful galleon tumblehome taper (widest at upper gallery overhang, curves inward to keel)
+        inset = int(round(6.0 + 22.0 * (t ** 1.35)))
+        x_l = inset
+        x_r = VW - 1 - inset
+        for x in range(x_l, x_r + 1):
+            g = vgrain(x, y, 47)
+            if x in (x_l, x_r) or y == 94:
+                c.p(x, y, dw[0])
+            elif x in (x_l + 1, x_r - 1):
+                c.p(x, y, yl[4] if (y < 70 and y % 4 == 0) else (ch[5] if y < 72 else dw[2]))
+            elif y <= 43:
+                # Upper crimson & gilded baroque cornice frieze
+                if y == 38:
+                    c.p(x, y, dw[0])
+                elif y == 39:
+                    c.p(x, y, yl[5] if x % 4 != 0 else ch[6])
+                elif y in (40, 41):
+                    c.p(x, y, rd[3] if y == 40 else rd[1])
+                elif y == 42:
+                    c.p(x, y, ch[6] if x % 2 == 0 else yl[4])
+                else:
+                    c.p(x, y, dw[0])
+            elif y <= 67:
+                # Captain's State-Room Gallery mahogany surround with gilded pilasters
+                c.p(x, y, wd[3] if (x % 6 != 0) else dw[1])
+            elif y <= 72:
+                # Gilded lower gallery sill, crimson ribbon & molded wale
+                if y == 68:
+                    c.p(x, y, yl[4] if x % 3 != 0 else ch[6])
+                elif y == 69:
+                    c.p(x, y, rd[3])
+                elif y == 70:
+                    c.p(x, y, rd[1])
+                elif y == 71:
+                    c.p(x, y, ch[5])
+                else:
+                    c.p(x, y, dw[0])
+            elif y <= 88:
+                # Exact 4px lapstrake dark-oak hull plank courses (matches HULL.qd_hull_s_col!)
+                ry = (y - 73) % 4
+                course = (y - 73) // 4
+                if ry == 3:
+                    c.p(x, y, dw[1])
+                elif course <= 1:
+                    c.p(x, y, wd[4] if (ry == 0 and g < 11) else (wd[3] if ry == 1 else dw[4]))
+                elif course == 2:
+                    c.p(x, y, dw[5] if (ry == 0 and g < 10) else (dw[4] if ry == 1 else dw[3]))
+                else:
+                    c.p(x, y, dw[3] if ry == 0 else dw[2])
+            else:
+                # Verdigris copper/moss waterline sheathing (`y=89..93`)
+                if y == 89:
+                    c.p(x, y, ms[0] if g < 9 else dw[1])
+                elif y in (90, 91):
+                    c.p(x, y, tl[1] if (g + x) % 3 == 0 else ms[1])
+                else:
+                    c.p(x, y, tl[2] if g < 9 else ms[2])
+
+    # 4) Grand State-Room Gallery Windows (CENTER Panoramic 4-Pane + 4 Flanking Arched Windows!)
+    HULL.stamp_panoramic_gallery_window(c, VCX - 13, 45, w=26, h=20)
+    HULL.stamp_gallery_window(c, VCX - 38, 46, w=18, h=19)
+    HULL.stamp_gallery_window(c, VCX + 20, 46, w=18, h=19)
+    HULL.stamp_gallery_window(c, VCX - 60, 47, w=16, h=18)
+    HULL.stamp_gallery_window(c, VCX + 44, 47, w=16, h=18)
+    # Gilded pilasters between gallery windows
+    for px in (VCX - 42, VCX - 18, VCX + 16, VCX + 40):
+        c.vline(px, 44, 67, yl[4])
+        c.vline(px + 1, 44, 67, ch[5])
+        c.vline(px + 2, 44, 67, dw[1])
+
+    # 5) Twin Iron-Bound Lower Stern-Chaser Gunports (`HULL.stamp_lower_gunport`!) + Royal Golden Crest!
+    HULL.stamp_lower_gunport(c, VCX - 52, 74)
+    HULL.stamp_lower_gunport(c, VCX + 40, 74)
+    # Ornate carved royal golden transom escutcheon crest at center (`VCX-10..VCX+10, y=73..85`)
+    c.ellipse(VCX, 79, 10.0, 6.2, dw[0])
+    c.ellipse(VCX, 79, 8.6, 5.0, rd[2])
+    c.ellipse(VCX, 79, 6.4, 3.6, ch[6])
+    c.ellipse(VCX, 78, 4.0, 2.2, yl[5])
+    c.p(VCX, 78, R["white"][6])
+
+    # 6) Central Bronze-Strapped Rudder & 5-Tone Frothy V-Plume Ocean Wake (`y=88..111`)
+    for x in range(22, VW - 22):
+        w = HULL.wake_wave(x, 32)
+        y0 = 92 + int(round(w * 0.8))
+        plume = 15.0 if abs(x - VCX) < 34 else (10.0 if abs(x - VCX) < 62 else 7.0)
+        for dy in range(int(plume) + 3):
+            y = y0 + dy
+            if y < 7 * T:
+                draw_5tone_foam(c, x, y, float(dy), plume)
+    for y in range(88, 106):
+        for dx in range(-4, 5):
+            if abs(dx) == 4 or y == 105:
+                c.p(VCX + dx, y, dw[0])
+            elif y in (91, 97, 102):
+                c.p(VCX + dx, y, yl[4] if dx <= 0 else ch[5])
+            else:
+                c.p(VCX + dx, y, wd[3] if dx <= 0 else wd[1])
+
+    # 7) 3 Symmetric Hexagonal Brass Stern Lanterns + Pirate Ensign!
+    draw_vertical_stern_lantern(c, 34, 37, grand=False)
+    draw_vertical_stern_lantern(c, VCX, 33, grand=True)
+    draw_vertical_stern_lantern(c, VW - 35, 37, grand=False)
+    draw_pirate_ensign(c, 16, 12, direction=1)
+    return c
+
+
+# ==============================================================================
+# 4. SOUTH-FACING GALLEON (v) — Round-Tuck Stern at TOP, Sculpted 3/4 Bow at BOTTOM
+# ==============================================================================
+def build_south_stern() -> Canvas:
+    """14x6 (224x96) Round-tuck curved baroque Stern Castle Taffrail + 3 Lanterns + Skylights + Helm."""
+    c = Canvas(VW, 6 * T)
+    dw = R["darkwood"]
+    wd = R["wood"]
+    cd = R["cedar"]
+    fw = R["floorwood"]
+    rd = R["red"]
+    ch = R["cha"]
+    yl = R["yellow"]
+    gl = R["glass"]
+
+    # Round-tuck tapered curve at NW & NE stern corners (ZERO squared-off box corners!)
+    def stern_top_y(x: int) -> int:
+        dx_n = abs(x - VCX) / float(VCX - 6)
+        # Gracefully sweeps back by 18px at the outer corners!
+        return int(round(12.0 + 18.0 * (dx_n ** 2.3)))
+
+    # 1) Soft trailing 5-tone ocean wake behind curved stern
+    for x in range(14, VW - 14):
+        yt = stern_top_y(x)
+        w = HULL.wake_wave(x, 32)
+        max_d = 9.0 + w * 1.4
+        for dy in range(int(max_d) + 3):
+            y = yt - 1 - dy
+            if y >= 0:
+                draw_5tone_foam(c, x, y, float(dy), max_d)
+
+    # 2) Curved Baroque Stern Taffrail & Walkable Quarterdeck
+    for x in range(6, VW - 6):
+        yt = stern_top_y(x)
+        for y in range(yt, 6 * T):
+            dy = y - yt
+            if dy == 0:
+                c.p(x, y, dw[0])
+            elif dy == 1:
+                c.p(x, y, yl[5] if x % 5 == 0 else cd[6])
+            elif dy == 2:
+                c.p(x, y, fw[5] if x % 3 != 0 else cd[5])
+            elif dy == 3:
+                c.p(x, y, dw[1])
+            elif dy == 4:
+                c.p(x, y, yl[4] if x % 3 != 0 else ch[6])
+            elif dy in (5, 6):
+                c.p(x, y, rd[3] if dy == 5 else rd[1])
+            elif dy == 7:
+                c.p(x, y, dw[0])
+            elif dy <= 14:
+                if (x % 8) in (2, 3, 4):
+                    c.p(x, y, fw[4] if (x % 8) == 2 else (cd[3] if (x % 8) == 3 else wd[2]))
+                else:
+                    c.p(x, y, dw[2] if dy % 2 == 0 else wd[2])
+            elif dy == 15:
+                c.p(x, y, dw[1])
+            elif dy in (16, 17):
+                c.p(x, y, dw[2] if dy == 16 else wd[2])
+            else:
+                if 28 <= x < VW - 28:
+                    c.p(x, y, vdeck_px(x, y))
+
+    # Seamless ornate vertical side rails starting smoothly from curved stern corners!
+    for y in range(28, 6 * T):
+        draw_v_gunwale_row(c, y, side="w", ornate=True, x_outer=6)
+        draw_v_gunwale_row(c, y, side="e", ornate=True, x_outer=6)
+
+    # Twin brass deck skylights flanking the ornate brass helm!
+    for sx in (52, VW - 76):
+        c.rect(sx, 50, sx + 22, 62, dw[0])
+        c.rect(sx + 1, 51, sx + 21, 61, ch[5])
+        c.hline(sx + 1, sx + 21, 51, yl[4])
+        for sy in range(53, 60):
+            for px in range(sx + 3, sx + 20):
+                c.p(px, sy, ch[5] if px in (sx + 8, sx + 14) else (gl[5] if sy < 56 else gl[3]))
+
+    draw_helm_ornate(c, VCX, 60)
+    draw_vertical_stern_lantern(c, 38, 16, grand=False)
+    draw_vertical_stern_lantern(c, VCX, 11, grand=True)
+    draw_vertical_stern_lantern(c, VW - 39, 16, grand=False)
+    draw_pirate_ensign(c, 16, 4, direction=1)
+    return c
+
+
+def build_south_bulkhead() -> Canvas:
+    return draw_grand_cabin_bulkhead(Canvas(VW, 3 * T), facing="south")
+
+
+def build_south_bow() -> Canvas:
+    """14x9 (224x144) Studio-grade 3/4 Front-Above Cutwater Bow, Lapstrake Hull, Figurehead & Spritsail!"""
+    c = Canvas(VW, 9 * T)
+    dw = R["darkwood"]
+    wd = R["wood"]
+    cd = R["cedar"]
+    fw = R["floorwood"]
+    rd = R["red"]
+    ch = R["cha"]
+    yl = R["yellow"]
+    st = R["steel"]
+    kr = R["kuro"]
+    ink = R["ink"]
+    ms = R["moss"]
+    tl = R["teal"]
+    cr = R["cream"]
+
     y_join = 12
-    y_prow = 92   # sharp pointed prow deck tip
-    y_hull_bot = 116  # 3/4 visible darkwood cutwater underbelly below prow!
+    y_prow = 90
+    y_hull_bot = 118
 
     def deck_half_w(y: int) -> float:
         if y <= y_join:
@@ -1033,52 +1115,47 @@ def build_south_bow() -> Canvas:
         if y >= y_prow:
             return 4.0
         t = (y - y_join) / float(y_prow - y_join)
-        curve = math.cos(t * math.pi * 0.5) ** 1.25
+        curve = math.cos(t * math.pi * 0.5) ** 1.32
         return 4.0 + (float(VCX - 8) - 4.0) * curve
 
-    # 1) Foaming V-shaped white bow wave spray wrapping around the lower 3/4 hull
-    for y in range(y_join, y_hull_bot + 16):
-        hw = deck_half_w(min(y_prow, max(y_join, y - 24)))
+    # 1) Multi-layered 5-Tone Frothy V-Shaped Bow Wave Spray wrapping below 3/4 cutwater hull!
+    for y in range(y_join, y_hull_bot + 18):
+        hw = deck_half_w(min(y_prow, max(y_join, y - 26)))
         if y > y_hull_bot:
-            hw = max(2.0, 22.0 - (y - y_hull_bot) * 1.4)
-        wave = math.sin(y * 0.25) * 1.8
+            hw = max(2.0, 20.0 - (y - y_hull_bot) * 1.15)
+        w = HULL.wake_wave(y, 32)
+        max_d = 7.5 + w * 1.4
         for sgn in (-1, 1):
-            bx = VCX + sgn * (hw + 1.0)
-            for k in range(6):
-                px = int(round(bx + sgn * (k + wave * 0.5)))
-                if k <= 1:
-                    c.p(px, y, wh[6])
-                elif k <= 3:
-                    c.p(px, y, wh[5] if (px + y) % 2 == 0 else gl[6])
-                elif (px + y) % 2 == 0:
-                    c.p(px, y, tl[4])
+            bx = VCX + sgn * (hw + 0.5)
+            for k in range(int(max_d) + 3):
+                px = int(round(bx + sgn * k))
+                draw_5tone_foam(c, px, y, float(k), max_d)
 
-    # 2) 3/4 Front-Above Darkwood Cutwater Exterior Hull Underbelly (below curved gunwale!)
+    # 2) Rich 4px Lapstrake 3/4 Darkwood Cutwater Hull Underbelly (`y_join+10 .. y_hull_bot`)
     for y in range(y_join + 10, y_hull_bot + 1):
-        # Hull drops ~26px below the deck rim in 3/4 perspective
-        y_rim_equiv = max(y_join, y - 26)
-        hw_top = deck_half_w(y_rim_equiv)
-        # Slight inward tumblehome toward keel
-        hw = max(3.0, hw_top - (y - y_rim_equiv) * 0.16)
+        y_rim_eq = max(y_join, y - 28)
+        hw = max(3.0, deck_half_w(y_rim_eq) - (y - y_rim_eq) * 0.14)
         x_l = int(round(VCX - hw))
         x_r = int(round(VCX + hw)) - 1
         for x in range(x_l, x_r + 1):
-            # Only draw where below the deck curve
-            y_curve_here = y_prow
             g = vgrain(x, y, 61)
+            # Distance down from curved rim above this x
             dist_bot = y_hull_bot - y
             if x in (x_l, x_r) or y == y_hull_bot:
                 c.p(x, y, dw[0])
-            elif dist_bot <= 5:
-                c.p(x, y, ms[2] if (x + y) % 3 != 0 else ms[1])
-            elif dist_bot <= 14:
-                c.p(x, y, dw[2] if y % 4 == 0 else (wd[2] if g < 11 else wd[1]))
-            elif dist_bot <= 17:
-                c.p(x, y, ch[6] if dist_bot == 16 and x % 3 != 0 else rd[2])
+            elif dist_bot <= 4:
+                c.p(x, y, tl[2] if (x + y) % 3 == 0 else ms[2])
+            elif dist_bot <= 7:
+                c.p(x, y, ms[1] if g < 10 else ms[0])
+            elif dist_bot <= 19:
+                ry = dist_bot % 4
+                c.p(x, y, dw[1] if ry == 0 else (dw[4] if ry == 3 else (wd[3] if g < 10 else wd[2])))
+            elif dist_bot <= 22:
+                c.p(x, y, yl[4] if (dist_bot == 21 and x % 3 != 0) else (rd[3] if dist_bot == 20 else ch[6]))
             else:
                 c.p(x, y, wd[3] if y % 4 != 0 else dw[1])
 
-    # 3) Parabolic Curved Forecastle Deck & Gunwales (y=0..y_prow)
+    # 3) Parabolic Curved Forecastle Deck & Gunwales (`y=0..y_prow`)
     for y in range(0, y_prow + 1):
         hw = deck_half_w(y)
         x_l = int(round(VCX - hw))
@@ -1093,129 +1170,141 @@ def build_south_bow() -> Canvas:
             if d_edge == 0:
                 c.p(x, y, dw[0])
             elif d_edge <= 2:
-                c.p(x, y, wd[1] if d_edge == 1 else wd[2])
+                c.p(x, y, dw[3] if y % 4 == 0 else (wd[2] if d_edge == 1 else wd[3]))
             elif d_edge == 3:
-                c.p(x, y, rd[2])
+                c.p(x, y, rd[3] if y % 3 != 0 else rd[2])
             elif d_edge == 4:
-                c.p(x, y, ch[6] if y % 4 != 0 else yl[4])
+                c.p(x, y, yl[4] if y % 5 == 0 else ch[6])
             elif d_edge == 5:
-                c.p(x, y, dw[1])
-            elif d_edge == 6:
                 c.p(x, y, dw[0])
             elif d_edge <= 12:
-                if d_edge == 7:
-                    c.p(x, y, cd[6] if g % 4 != 0 else fw[5])
-                elif d_edge <= 10:
-                    c.p(x, y, cd[5] if g < 11 else fw[4])
+                is_st = (y % 14) in (0, 1)
+                if d_edge == 6:
+                    c.p(x, y, yl[5] if is_st else (cd[6] if g % 4 != 0 else fw[5]))
+                elif d_edge <= 9:
+                    c.p(x, y, ch[6] if is_st else (cd[5] if g < 11 else fw[4]))
+                elif d_edge <= 11:
+                    c.p(x, y, cd[4] if g < 10 else cd[3])
                 else:
-                    c.p(x, y, cd[3])
-            elif d_edge == 13:
-                c.p(x, y, dw[1])
+                    c.p(x, y, dw[0])
             elif d_edge <= 16:
-                c.p(x, y, wd[3] if d_edge == 14 else wd[2])
+                c.p(x, y, wd[3] if d_edge <= 14 else dw[3])
             elif d_edge == 17:
                 c.p(x, y, dw[1])
+            elif d_edge in (18, 19):
+                c.p(x, y, dw[2] if d_edge == 18 else wd[2])
             else:
-                if y > y_prow - 22:
+                if y > y_prow - 24:
                     if (x % 4 == 0) or (y % 4 == 0):
-                        c.p(x, y, wd[3] if (x + y) % 2 == 0 else dw[2])
+                        c.p(x, y, wd[4] if (x + y) % 2 == 0 else wd[2])
                     else:
                         c.p(x, y, dw[0])
                 else:
                     c.p(x, y, vdeck_px(x, y))
 
-    # Seamless upper waist junction rows (y=0..y_join)
+    # Seamless upper waist junction (`y=0..y_join`)
     for y in range(0, y_join):
         draw_v_gunwale_row(c, y, side="w", ornate=False, x_outer=8)
         draw_v_gunwale_row(c, y, side="e", ornate=False, x_outer=8)
 
-    # Forecastle divider rail & walkable central companionway stairs (y=4..18)
-    for y in range(8, 17):
+    # Raised Forecastle Balustrade + Walkable Central Companionway Stairs
+    for y in range(7, 17):
         for x in range(28, VW - 28):
             if 96 <= x < 128:
                 continue
-            if y in (8, 16):
+            if y in (7, 16):
                 c.p(x, y, dw[0])
-            elif y == 9:
+            elif y == 8:
                 c.p(x, y, cd[6] if x % 4 != 0 else yl[4])
+            elif y == 9:
+                c.p(x, y, fw[5])
             elif y == 10:
-                c.p(x, y, fw[4])
+                c.p(x, y, yl[4] if x % 3 != 0 else ch[6])
             elif y == 11:
-                c.p(x, y, ch[5] if x % 6 != 0 else rd[3])
+                c.p(x, y, rd[3] if x % 2 == 0 else rd[2])
             else:
-                c.p(x, y, wd[3] if (x % 6) in (2, 3) else dw[2])
-    draw_wooden_stairs_v(c, 96, 0, 32, 20, ascend="south")
+                c.p(x, y, fw[4] if (x % 7) in (2, 3) else dw[2])
+    for sx in (94, 129):
+        c.rect(sx - 1, 5, sx + 1, 17, dw[0])
+        c.rect(sx, 6, sx, 16, ch[6])
+        c.p(sx, 5, yl[5])
+    draw_stairs_v_rich(c, 96, 0, 32, 22, ascend="south")
 
-    # Hanging Forged-Iron Anchors on lower bow hull cheeks
+    # Hanging Forged-Iron Bower Anchors on lower cutwater bow hull
     for sgn in (-1, 1):
-        ay = 72
-        ax = int(round(VCX + sgn * (deck_half_w(56) - 2)))
-        c.vline(ax, ay - 6, ay + 6, st[4])
-        c.vline(ax + sgn, ay - 5, ay + 5, st[2])
-        c.hline(ax - 3, ax + 3, ay - 4, ch[5])
-        c.hline(ax - 3, ax + 3, ay + 5, st[3])
-        c.p(ax - 3, ay + 4, st[5])
-        c.p(ax + 3, ay + 4, st[5])
+        ay = 76
+        ax = int(round(VCX + sgn * (deck_half_w(54) - 2)))
+        c.vline(ax, ay - 6, ay + 8, st[5])
+        c.vline(ax + sgn, ay - 5, ay + 7, st[2])
+        c.hline(ax - 4, ax + 4, ay - 4, ch[5])
+        c.hline(ax - 4, ax + 4, ay + 7, st[3])
+        c.p(ax - 4, ay + 5, st[5])
+        c.p(ax + 4, ay + 5, st[5])
 
-    # Sculpted Golden Sea-Lion Figurehead thrusting SOUTH (y=84..102)
-    for y in range(84, 103):
-        hw = 3 if y < 90 else 4
-        for dx in range(-hw, hw + 1):
-            if abs(dx) == hw or y in (84, 102):
-                c.p(VCX + dx, y, dw[0])
-            elif dx <= -1:
-                c.p(VCX + dx, y, yl[5] if y > 92 else ch[6])
-            elif dx == 0:
-                c.p(VCX + dx, y, yl[4] if y % 3 != 0 else ch[7])
-            else:
-                c.p(VCX + dx, y, ch[5] if y > 90 else ch[4])
+    # Sculpted Golden Sea-Lion Figurehead + Gilded Trailboards!
+    draw_golden_figurehead_v(c, VCX, 84, south=True)
 
-    # Long Downward Bowsprit + Cross Spritsail Yardarm + Stays (y=76..141)
-    c.line(VCX, 134, VCX - 36, 82, ch[4], 1)
-    c.line(VCX, 134, VCX + 36, 82, ch[4], 1)
-    c.line(VCX, 118, VCX - 46, 74, ch[3], 1)
-    c.line(VCX, 118, VCX + 46, 74, ch[3], 1)
+    # Cream Stays + Parametric Curved Billowing Spritsail + Tapered Downward Bowsprit!
+    for sgn in (-1, 1):
+        c.line(VCX, 136, VCX + sgn * 44, 80, cr[2], 1)
+        c.line(VCX, 122, VCX + sgn * 52, 72, cr[1], 1)
 
-    c.hline(VCX - 30, VCX + 30, 120, dw[0])
-    c.hline(VCX - 29, VCX + 29, 121, cd[5])
-    c.hline(VCX - 29, VCX + 29, 122, dw[0])
-    for sy in range(123, 133):
-        span = int(28 - (sy - 123) * 2.4)
-        for dx in range(-span, span + 1):
-            if abs(dx) == span or sy == 132:
-                c.p(VCX + dx, sy, rd[3] if sy == 132 else dw[0])
-            else:
-                shade = kr[3] if dx < -span // 3 else (kr[2] if dx < span // 3 else kr[1])
-                c.p(VCX + dx, sy, shade)
+    sprit_buf: dict[tuple[int, int], tuple[float, float]] = {}
+    for iv in range(45):
+        v = iv / 44.0
+        for iu in range(85):
+            u = iu / 84.0
+            nx = (u - 0.5) * 2.0
+            bell = 1.0 - nx * nx
+            half_span = 36.0 - v * 22.0
+            sx = int(round(VCX + nx * half_span))
+            sy = int(round(120.0 + v * 14.0 + bell * (4.0 * math.sin(v * math.pi + 0.3))))
+            sprit_buf[(sx, sy)] = (u, v)
+    SAIL.fill_mesh_pinholes(sprit_buf)
+    for (sx, sy), (u, v) in sprit_buf.items():
+        edge = (sx - 1, sy) not in sprit_buf or (sx + 1, sy) not in sprit_buf or (sx, sy - 1) not in sprit_buf or (sx, sy + 1) not in sprit_buf
+        trim = not edge and ((sx - 2, sy) not in sprit_buf or (sx + 2, sy) not in sprit_buf or (sx, sy - 2) not in sprit_buf)
+        if edge:
+            c.p(sx, sy, ink[0])
+        elif trim:
+            c.p(sx, sy, rd[3])
+        else:
+            lit = math.sin(u * math.pi) * (0.4 + 0.6 * math.sin(v * math.pi))
+            c.p(sx, sy, kr[4] if lit > 0.65 else (kr[3] if lit > 0.38 else kr[2]))
 
-    for y in range(74, 142):
+    SAIL.draw_angled_yardarm(c, VCX - 36, 120, VCX + 36, 120, thick=3)
+
+    for y in range(74, 143):
         hw = 3 if y < 96 else (2 if y < 126 else 1)
-        is_band = (y % 11) == 0
+        is_band = (y % 10) == 0
         for dx in range(-hw, hw + 1):
-            if abs(dx) == hw or y == 141:
+            if abs(dx) == hw or y == 142:
                 c.p(VCX + dx, y, dw[0])
             elif is_band:
-                c.p(VCX + dx, y, st[4] if dx <= 0 else st[2])
+                c.p(VCX + dx, y, st[5] if dx <= 0 else st[2])
             elif dx < 0:
                 c.p(VCX + dx, y, cd[6] if dx == -hw + 1 else fw[4])
             elif dx == 0:
                 c.p(VCX + dx, y, cd[4])
             else:
                 c.p(VCX + dx, y, wd[3])
-
+    c.p(VCX, 143, yl[5])
     return c
 
 
 # ==============================================================================
-# 5. Horizontal Square-Rigged Battle Masts for North (^) and South (v) Ships
+# 5. Studio-Grade 2-Tier Parametric 3D Billowing Tall-Ship Masts (`north` / `south`)
 # ==============================================================================
 def build_vertical_ship_mast(facing: str, *, fore: bool = False) -> Canvas:
-    """Horizontal square-rigged Jolly Roger mast for North (^) or South (v) galleons.
+    """2-Tier 3D Billowing Square-Rigged Tall-Ship Mast (`8x6` Mainmast, `8x5` Foremast).
 
-    Mainmast: 8x6 (128x96) | Foremast: 8x5 (128x80) — fits cleanly at x0+3..x0+10
-    between BOTH port & starboard rails AND broadside cannon carriages!
-    Only the bottom center 2x1 mast-step cells are solid; the wide sail canopy floats
-    overhead (`passable`) so the player walks freely under the billowing battle sail!
+    Matches `bgen_v2_galleon_sail_east.py` quality:
+      - Upper Topsail + Main Battle Sail via parametric 3D mesh (`fill_mesh_pinholes`)
+      - Lush 5-tone cylindrical canvas belly (`kr[1..5]`), 6 vertical panel seams,
+        rope boltrope (`ch[5]`), crimson inner trim (`rd[3]`), clewline sheets (`cr[2..3]`)
+      - Authentic `SAIL.draw_mast_trunk`, `SAIL.draw_fife_rail_base` (octagonal oak collar,
+        brass belaying pins & coiled rope), `SAIL.draw_angled_yardarm`, ribbed Crow's Nest,
+        streaming swallowtail crimson pennant, and `SAIL.stamp_jolly_roger_emblem`!
     """
     w_tiles = 8
     h_tiles = 5 if fore else 6
@@ -1224,131 +1313,172 @@ def build_vertical_ship_mast(facing: str, *, fore: bool = False) -> Canvas:
     c = Canvas(W, H)
 
     dw = R["darkwood"]
-    wd = R["wood"]
     cd = R["cedar"]
-    fw = R["floorwood"]
     rd = R["red"]
     ch = R["cha"]
     yl = R["yellow"]
-    st = R["steel"]
     kr = R["kuro"]
+    ap = R["asphalt"]
+    ink = R["ink"]
+    cr = R["cream"]
     wh = R["white"]
 
-    # 1) Port & Starboard taut hemp shrouds angling down from crow's nest
-    yard_y = 26 if not fore else 22
-    base_y = H - 8
-    shroud_span = (W // 2 - 4) if not fore else (W // 2 - 12)
+    is_north = facing == "north"
+    base_y = H - 5
+    nest_y = 19 if not fore else 15
+    top_yard_y = 22 if not fore else 18
+    main_yard_y = 39 if not fore else 31
+
+    # 1) Port & Starboard Cream Hemp Ratline Shrouds angling cleanly down from Crow's Nest!
+    shroud_span = (W // 2 - 4) if not fore else (W // 2 - 11)
     for sgn in (-1, 1):
+        for ry in range(nest_y + 6, base_y - 10, 5):
+            u = (ry - nest_y) / float(base_y - nest_y)
+            x_out = int(round(cx + sgn * (5 + (shroud_span - 5) * u)))
+            x_in = int(round(cx + sgn * (5 + (shroud_span - 19) * u)))
+            c.hline(min(x_in, x_out), max(x_in, x_out), ry, cr[1])
         for k in range(3):
-            c.line(cx + sgn * 5, 14, cx + sgn * (shroud_span - k * 6), base_y - 4, ch[4], 1)
-        for ry in range(28, base_y - 10, 7):
-            frac = (ry - 14) / float(base_y - 18)
-            x_out = int(round(cx + sgn * (5 + (shroud_span - 5) * frac)))
-            x_in = int(round(cx + sgn * (5 + (shroud_span - 17) * frac)))
-            c.hline(min(x_in, x_out), max(x_in, x_out), ry, ch[3])
+            c.line(cx + sgn * (4 + k), nest_y + 2, cx + sgn * (shroud_span - k * 6), base_y - 6, cr[3] if k == 0 else cr[2], 1)
 
-    # 2) Coopered Cedar Mast Trunk + Base Fife Rail Collar
+    # 2) Coopered Cedar Mast Trunk + Authentic `SAIL.draw_fife_rail_base` (octagonal collar + pins + rope!)
     half_m = 4 if not fore else 3
-    SAIL.draw_mast_trunk(c, cx, 8, base_y, half_m)
-    c.ellipse(cx, base_y + 1, 11.0 if not fore else 9.0, 5.2, dw[0])
-    c.ellipse(cx, base_y, 9.5 if not fore else 7.5, 4.0, cd[5])
-    c.ellipse(cx, base_y - 1, 6.0 if not fore else 4.5, 2.4, wd[3])
+    SAIL.draw_mast_trunk(c, cx, 7, base_y - 4, half_m)
+    SAIL.draw_fife_rail_base(c, cx, base_y, half_m)
 
-    # 3) Horizontal Square-Rigged Yardarm
-    y_half = (W // 2 - 3) if not fore else (W // 2 - 12)
-    for y in range(yard_y - 2, yard_y + 3):
-        for x in range(cx - y_half, cx + y_half + 1):
-            taper = 1 if abs(x - cx) > y_half - 14 else 2
-            if abs(y - yard_y) > taper:
-                continue
-            if abs(y - yard_y) == taper or abs(x - cx) == y_half:
-                c.p(x, y, dw[0])
-            elif y < yard_y:
-                c.p(x, y, cd[6] if (x % 9 != 0) else st[4])
-            elif y == yard_y:
-                c.p(x, y, fw[4])
-            else:
-                c.p(x, y, wd[3])
-
-    # 4) Billowing Charcoal & Crimson-Trimmed Square Battle Sail (column-by-column -> ZERO scanline gaps!)
-    sail_w = y_half - 2
-    sail_h = 36 if not fore else 28
-    # North-facing: wind inflates sail UPWARD into a proud wind-filled crescent;
-    # South-facing: wind inflates sail DOWNWARD toward the camera!
-    for dx in range(-sail_w, sail_w + 1):
-        nx = dx / float(max(1, sail_w))
-        bell = 1.0 - nx * nx  # 1 at center, 0 at yardarm clews
-        if facing == "north":
-            y_top = int(round(yard_y - 2 - bell * 10.0))
-            y_bot = int(round(yard_y + sail_h - 4 - bell * 8.0))
+    # 3) Upper Topsail Billowing 3D Canvas (`top_yard_y .. main_yard_y`)
+    top_half = (W // 2 - 18) if not fore else (W // 2 - 22)
+    top_h = 16 if not fore else 12
+    top_buf: dict[tuple[int, int], tuple[float, float]] = {}
+    for iv in range(45):
+        v = iv / 44.0
+        for iu in range(91):
+            u = iu / 90.0
+            nx = (u - 0.5) * 2.0
+            bell = math.sin(u * math.pi)
+            width_v = top_half * (0.78 + 0.24 * v)
+            sx = int(round(cx + nx * width_v))
+            wind_shift = (-5.5 if is_north else 5.5) * math.sin(v * math.pi) * bell
+            foot_arch = -3.0 * bell * (v ** 2)
+            sy = int(round(top_yard_y + v * top_h + wind_shift + foot_arch))
+            if 10 <= sy <= H - 14:
+                top_buf[(sx, sy)] = (u, v)
+    SAIL.fill_mesh_pinholes(top_buf)
+    for (sx, sy), (u, v) in top_buf.items():
+        edge = (sx - 1, sy) not in top_buf or (sx + 1, sy) not in top_buf or (sx, sy - 1) not in top_buf or (sx, sy + 1) not in top_buf
+        trim = not edge and ((sx - 2, sy) not in top_buf or (sx + 2, sy) not in top_buf or (sx, sy + 2) not in top_buf)
+        if edge:
+            c.p(sx, sy, ink[0])
+        elif trim:
+            c.p(sx, sy, rd[3] if u > 0.4 else rd[2])
         else:
-            y_top = int(round(yard_y + 1 + bell * 3.0))
-            y_bot = int(round(yard_y + sail_h - 2 + bell * 11.0))
-        y_top = max(15, y_top)
-        y_bot = min(H - 13, y_bot)
-        x = cx + dx
-        h_col = max(1, y_bot - y_top)
-        for sy in range(y_top, y_bot + 1):
-            frac_y = (sy - y_top) / float(h_col)
-            is_edge = abs(dx) >= sail_w - 1 or sy in (y_top, y_bot)
-            is_trim = abs(dx) == sail_w - 2 or sy in (y_top + 1, y_bot - 1)
-            if is_edge:
-                c.p(x, sy, dw[0])
-            elif is_trim:
-                c.p(x, sy, rd[4] if sy == y_top + 1 else rd[2])
+            lit = math.sin(u * math.pi) * (0.35 + 0.65 * math.sin(v * math.pi))
+            if any(abs(u - k / 5.0) < 0.012 for k in range(1, 5)):
+                c.p(sx, sy, ap[1])
+            elif lit > 0.68:
+                c.p(sx, sy, kr[4])
+            elif lit > 0.42:
+                c.p(sx, sy, kr[3])
             else:
-                seam = (abs(dx) % 16) == 0
-                # Lush 3/4 wind-swollen canvas light curve across the sail belly
-                light = 0.85 * bell + 0.35 * (1.0 - abs(frac_y - (0.32 if facing == "north" else 0.48)) * 1.6) - nx * 0.14
-                if seam:
-                    c.p(x, sy, kr[1])
-                elif light > 0.85:
-                    c.p(x, sy, kr[4])
-                elif light > 0.56:
-                    c.p(x, sy, kr[3])
-                elif light > 0.28:
-                    c.p(x, sy, kr[2])
-                else:
-                    c.p(x, sy, kr[1])
+                c.p(sx, sy, kr[2])
+    SAIL.draw_angled_yardarm(c, cx - top_half - 2, top_yard_y, cx + top_half + 2, top_yard_y, thick=3)
 
-    # Bold Pirate Jolly Roger Emblem centered on the billowing sail!
-    ey = (yard_y + sail_h // 2 - 9) if facing == "north" else (yard_y + sail_h // 2 + 6)
+    # 4) Main Battle Sail Parametric 3D Wind-Swollen Mesh (`main_yard_y .. base_y - 10`)!
+    main_half = (W // 2 - 5) if not fore else (W // 2 - 12)
+    sail_drop = 38.0 if not fore else 30.0
+    sail_buf: dict[tuple[int, int], tuple[float, float]] = {}
+    for iv in range(111):
+        v = iv / 110.0
+        for iu in range(151):
+            u = iu / 150.0
+            nx = (u - 0.5) * 2.0
+            bell = math.sin(u * math.pi)
+            # Slight graceful trapezoidal flare at bottom clews + wind-inflated curved belly!
+            span_v = main_half * (0.94 + 0.07 * math.sin(v * math.pi * 0.8))
+            sx = int(round(cx + nx * span_v))
+            wind_dy = (-9.5 if is_north else 10.5) * math.sin(v * math.pi * 0.92) * (0.35 + 0.65 * bell)
+            # Iconic JRPG arched concave foot cut so mast trunk & deck peek beneath the sail belly!
+            foot_cut = -7.0 * bell * (v ** 1.6)
+            sy = int(round(main_yard_y + 1.0 + v * sail_drop + wind_dy + foot_cut))
+            if 18 <= sy <= H - 11:
+                sail_buf[(sx, sy)] = (u, v)
+    SAIL.fill_mesh_pinholes(sail_buf)
+
+    for (sx, sy), (u, v) in sail_buf.items():
+        is_edge = (
+            (sx - 1, sy) not in sail_buf
+            or (sx + 1, sy) not in sail_buf
+            or (sx, sy - 1) not in sail_buf
+            or (sx, sy + 1) not in sail_buf
+        )
+        is_trim = (
+            not is_edge
+            and (
+                (sx - 2, sy) not in sail_buf
+                or (sx + 2, sy) not in sail_buf
+                or (sx, sy + 2) not in sail_buf
+            )
+        )
+        if is_edge:
+            c.p(sx, sy, ch[5] if v > 0.90 else ink[0])
+        elif is_trim:
+            c.p(sx, sy, rd[3] if u > 0.35 else rd[2])
+        elif v < 0.07:
+            c.p(sx, sy, ink[0] if v < 0.035 else kr[1])
+        else:
+            seam = any(abs(u - k / 6.0) < 0.010 for k in range(1, 6))
+            lu = 1.0 - ((u - 0.46) / 0.56) ** 2
+            lv = 1.0 - ((v - (0.38 if is_north else 0.50)) / 0.58) ** 2
+            lit = max(0.0, lu) * max(0.0, lv)
+            if seam:
+                c.p(sx, sy, kr[2] if lit > 0.42 else kr[1])
+            elif lit > 0.84:
+                c.p(sx, sy, kr[5])
+            elif lit > 0.60:
+                c.p(sx, sy, kr[4])
+            elif lit > 0.36:
+                c.p(sx, sy, kr[3])
+            elif lit > 0.16:
+                c.p(sx, sy, kr[2])
+            else:
+                c.p(sx, sy, kr[1])
+
+    # Authentic `SAIL.stamp_jolly_roger_emblem` (crimson pirate bandana skull & crossed cutlasses!)
+    ey = main_yard_y + (12 if is_north else 22) if not fore else main_yard_y + (10 if is_north else 17)
     if not fore:
-        # Crossed white cutlasses behind skull
-        c.line(cx - 15, ey + 9, cx + 15, ey - 9, wh[4], 2)
-        c.line(cx - 15, ey - 9, cx + 15, ey + 9, wh[4], 2)
-        # Crisp pixel-art skull
-        c.ellipse(cx, ey - 2, 8.0, 6.5, dw[0])
-        c.ellipse(cx, ey - 2, 6.5, 5.2, wh[6])
-        c.rect(cx - 4, ey + 3, cx + 4, ey + 7, wh[5])
-        c.hline(cx - 4, cx + 4, ey + 8, dw[0])
-        # Eye sockets & nose & crimson bandana!
-        c.rect(cx - 4, ey - 2, cx - 2, ey, dw[0])
-        c.rect(cx + 2, ey - 2, cx + 4, ey, dw[0])
-        c.p(cx, ey + 1, dw[0])
-        c.hline(cx - 6, cx + 6, ey - 6, rd[4])
-        c.hline(cx - 5, cx + 5, ey - 5, rd[3])
-        for tx in (-2, 0, 2):
-            c.vline(cx + tx, ey + 4, ey + 7, dw[0])
+        SAIL.stamp_jolly_roger_emblem(c, cx, ey)
     else:
-        # Foremast crossed sabers emblem
-        c.line(cx - 11, ey + 6, cx + 11, ey - 6, wh[5], 2)
-        c.line(cx - 11, ey - 6, cx + 11, ey + 6, wh[5], 2)
-        c.rect(cx - 2, ey - 2, cx + 2, ey + 2, rd[3])
+        # Foremast crossed gleaming sabers + crimson medallion
+        for s in range(-9, 10):
+            c.p(cx + s, ey + int(round(s * 0.58)), wh[5] if abs(s) < 7 else yl[4])
+            c.p(cx + s, ey + int(round(s * 0.58)) + 1, ink[0])
+            c.p(cx + s, ey - int(round(s * 0.58)), wh[5] if abs(s) < 7 else yl[4])
+            c.p(cx + s, ey - int(round(s * 0.58)) + 1, ink[0])
+        c.ellipse(cx, ey, 3.0, 2.5, rd[3])
         c.p(cx, ey, yl[5])
 
-    # 5) Ribbed Oak Crow's Nest + Streaming Crimson Pennant at Masthead
-    cn_y = 14 if not fore else 12
-    c.ellipse(cx, cn_y, 10.0 if not fore else 8.0, 4.0, dw[0])
-    c.ellipse(cx, cn_y - 1, 8.5 if not fore else 6.5, 3.0, cd[5])
-    c.ellipse(cx, cn_y - 1, 6.0 if not fore else 4.5, 1.8, dw[2])
-    # Streaming crimson masthead pennant
-    for dx in range(1, 22):
-        wy = 4 + int(round(math.sin(dx * 0.4) * 1.4))
-        ph = max(1, 4 - dx // 6)
+    # Tapered main oak yardarm with iron bands & brass yard tips (drawn over sail head!)
+    SAIL.draw_angled_yardarm(c, cx - main_half - 2, main_yard_y, cx + main_half + 2, main_yard_y, thick=4)
+
+    # Taut cream clewline sheets tying lower sail corners inward to mast fife rail
+    clew_y = main_yard_y + int(sail_drop) - (5 if is_north else 0)
+    c.line(cx - main_half + 2, min(H - 12, clew_y), cx - 7, base_y - 3, cr[2], 1)
+    c.line(cx + main_half - 2, min(H - 12, clew_y), cx + 7, base_y - 3, cr[2], 1)
+
+    # 5) Ribbed Oak Crow's Nest + Streaming Swallowtail Crimson Masthead Pennant!
+    c.ellipse(cx, nest_y, 11.0 if not fore else 9.0, 4.5, dw[0])
+    c.ellipse(cx, nest_y - 1, 9.5 if not fore else 7.5, 3.5, cd[5])
+    c.ellipse(cx, nest_y - 1, 7.0 if not fore else 5.2, 2.2, dw[2])
+    for rx in range(cx - 8, cx + 9, 4):
+        c.p(rx, nest_y + 1, ch[5])
+    for dx in range(1, 26):
+        wy = 4 + int(round(math.sin(dx * 0.36) * 1.5))
+        ph = max(1, 5 - dx // 6)
         for dy in range(ph):
-            c.p(cx + dx, wy + dy, rd[4] if dy == 0 else rd[2])
+            if dx > 21 and dy == ph // 2:
+                continue  # swallowtail fork!
+            c.p(cx + dx, wy + dy, rd[4] if dy == 0 else (rd[3] if dy == 1 else rd[1]))
     c.p(cx, 3, yl[5])
+    c.p(cx, 4, ch[6])
     return c
 
 
