@@ -15,14 +15,23 @@
   position: absolute;
   width: 192px;
   height: 40px;
-  /* 발판은 전투 지형 색(emeraldSurfaces.css 의 --emerald-base*)을 따른다 — 사막 전투에서도 소개 발판만 연두였다. */
-  background: var(--emerald-base, #b8d098);
-  border: 4px solid var(--emerald-base-rim, #90b078);
-  border-radius: 50%;
-  box-shadow: inset 0 4px var(--emerald-base-light, #d0e0a8);
+  /* 네이티브 1:1 GBA 도트 지면 발판(emeraldSurfaces.css 와 동일 PNG) */
+  background: var(--emerald-pad-enemy, url("/assets/emerald-monster/battle/pads/grass-enemy.png")) center / 100% 100% no-repeat;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  image-rendering: pixelated;
 }
-.battle-scene[data-monster-style="emerald"] .emerald-trainer-intro::before { left: 6px; top: 196px; width: 208px; }
+.battle-scene[data-monster-style="emerald"] .emerald-trainer-intro::before {
+  left: 6px;
+  top: 196px;
+  width: 208px;
+  background-image: var(--emerald-pad-player, url("/assets/emerald-monster/battle/pads/grass-player.png"));
+}
 .battle-scene[data-monster-style="emerald"] .emerald-trainer-intro::after { right: 29px; top: 111px; }
+/* 1) 소개 단계: 트레이너뿐 아니라 지면 발판도 양쪽에서 함께 슬라이드인 (정통 GBA 포켓몬 연출) */
+.battle-scene[data-monster-style="emerald"] .emerald-trainer-intro[data-phase="intro"]::before { animation: emerald-trainer-arrive-left 560ms steps(14, end) both; }
+.battle-scene[data-monster-style="emerald"] .emerald-trainer-intro[data-phase="intro"]::after { animation: emerald-trainer-arrive-right 560ms steps(14, end) both; }
 .battle-scene[data-monster-style="emerald"] .emerald-trainer-intro img {
   position: absolute;
   width: 128px;
@@ -109,20 +118,21 @@
 }
 .battle-scene[data-monster-style="emerald"] .emerald-sendout-flash {
   position: absolute;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff 0 34%, rgba(255, 248, 208, 0.7) 35% 56%, transparent 57%);
+  width: 72px;
+  height: 72px;
+  border-radius: 0;
+  background: url("/assets/emerald-monster/battle/pads/sendout-burst.png") 0 0 / 400% 100% no-repeat;
+  image-rendering: pixelated;
   visibility: hidden;
   z-index: 2;
   pointer-events: none;
 }
-.battle-scene[data-monster-style="emerald"] .emerald-sendout-flash-hero { left: 82px; top: 172px; }
-.battle-scene[data-monster-style="emerald"] .emerald-sendout-flash-foe { left: 327px; top: 90px; }
+.battle-scene[data-monster-style="emerald"] .emerald-sendout-flash-hero { left: 74px; top: 164px; }
+.battle-scene[data-monster-style="emerald"] .emerald-sendout-flash-foe { left: 319px; top: 82px; }
 .battle-scene[data-monster-style="emerald"] .emerald-trainer-intro[data-phase="hero"][data-hero-throw="true"] .emerald-sendout-orb-hero { animation: emerald-orb-hero 220ms steps(11, end) var(--orb-hero-start, 320ms) forwards; }
-.battle-scene[data-monster-style="emerald"] .emerald-trainer-intro[data-phase="hero"][data-hero-throw="true"] .emerald-sendout-flash-hero { animation: emerald-orb-flash 200ms steps(5, end) calc(var(--orb-hero-start, 320ms) + 220ms) forwards; }
+.battle-scene[data-monster-style="emerald"] .emerald-trainer-intro[data-phase="hero"][data-hero-throw="true"] .emerald-sendout-flash-hero { animation: emerald-orb-flash 260ms steps(3, end) calc(var(--orb-hero-start, 320ms) + 210ms) forwards; }
 .battle-scene[data-monster-style="emerald"] .emerald-trainer-intro[data-phase="foe"] .emerald-sendout-orb-foe { animation: emerald-orb-foe 220ms steps(11, end) 560ms forwards; }
-.battle-scene[data-monster-style="emerald"] .emerald-trainer-intro[data-phase="foe"] .emerald-sendout-flash-foe { animation: emerald-orb-flash 200ms steps(5, end) 780ms forwards; }
+.battle-scene[data-monster-style="emerald"] .emerald-trainer-intro[data-phase="foe"] .emerald-sendout-flash-foe { animation: emerald-orb-flash 260ms steps(3, end) 770ms forwards; }
 /* 내 쪽 출발점: 허리 잘린 뒷모습(아랫변 = 글상자)이면 상자 위 112px, 아니면 102px. 구슬 중심 = 그림 왼쪽 46 + 120, 위 + 30. */
 @keyframes emerald-orb-hero {
   0% { visibility: visible; left: 158px; top: 124px; }
@@ -144,9 +154,76 @@
   100% { visibility: hidden; left: 347px; top: 110px; }
 }
 @keyframes emerald-orb-flash {
-  0% { visibility: visible; transform: scale(0.3); opacity: 1; }
-  99% { visibility: visible; transform: scale(1.3); opacity: 0.2; }
-  100% { visibility: hidden; }
+  0% { visibility: visible; background-position-x: 0%; opacity: 1; }
+  96% { visibility: visible; background-position-x: 100%; opacity: 1; }
+  100% { visibility: hidden; background-position-x: 100%; opacity: 0; }
+}
+/* 포켓몬 하트골드/플래티넘식 보스·라이벌·관장 VS 컷인 스트립 (전투 진입 시 1.15초 강렬하게 슬라이드 인/아웃) */
+.battle-scene[data-monster-style="emerald"] .emerald-vs-cutin {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 72px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px 0 18px;
+  background: repeating-linear-gradient(
+    -24deg,
+    var(--vs-bg-a, #1d364a) 0 10px,
+    var(--vs-bg-b, #284b66) 10px 20px
+  );
+  border-top: 4px solid #f8f0c8;
+  border-bottom: 4px solid #f8f0c8;
+  box-shadow: 0 -4px 0 #1c2430, 0 4px 0 #1c2430, 0 8px 0 rgba(16, 20, 28, 0.55);
+  z-index: 20;
+  pointer-events: none;
+  overflow: hidden;
+  animation: emerald-vs-cutin-run 1180ms steps(22, end) forwards;
+}
+.battle-scene[data-monster-style="emerald"] .emerald-vs-cutin[data-vs-theme="naru"] { --vs-bg-a: #7a2628; --vs-bg-b: #a43434; }
+.battle-scene[data-monster-style="emerald"] .emerald-vs-cutin[data-vs-theme="yurim"] { --vs-bg-a: #1e5638; --vs-bg-b: #2e784c; }
+.battle-scene[data-monster-style="emerald"] .emerald-vs-cutin[data-vs-theme="muyeong"] { --vs-bg-a: #342458; --vs-bg-b: #50387c; }
+.battle-scene[data-monster-style="emerald"] .emerald-vs-cutin[data-vs-theme="agent"] { --vs-bg-a: #2c3448; --vs-bg-b: #444e68; }
+.battle-scene[data-monster-style="emerald"] .emerald-vs-cutin-badge {
+  font: 28px/28px var(--runtime-pixel-font);
+  color: #ffe058;
+  text-shadow: 3px 3px 0 #1c2430, -2px -2px 0 #1c2430, 2px -2px 0 #1c2430, -2px 2px 0 #1c2430;
+  letter-spacing: 0.06em;
+  flex: none;
+}
+.battle-scene[data-monster-style="emerald"] .emerald-vs-cutin-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-left: 12px;
+  margin-right: auto;
+}
+.battle-scene[data-monster-style="emerald"] .emerald-vs-cutin-role {
+  font: 13px/14px var(--runtime-pixel-font);
+  color: #f8e4a0;
+  text-shadow: 2px 2px 0 #141c28;
+}
+.battle-scene[data-monster-style="emerald"] .emerald-vs-cutin-name {
+  font: 22px/24px var(--runtime-pixel-font);
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #141c28;
+}
+.battle-scene[data-monster-style="emerald"] .emerald-vs-cutin-bust {
+  width: 112px;
+  height: 112px;
+  margin-top: 22px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(-3px 0 0 #1c2430) drop-shadow(3px 0 0 #f8f0c8);
+  flex: none;
+}
+@keyframes emerald-vs-cutin-run {
+  0% { transform: translateX(480px); opacity: 1; }
+  14% { transform: translateX(0); opacity: 1; }
+  84% { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(-480px); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .battle-scene[data-monster-style="emerald"] .emerald-trainer-intro :is(img, .emerald-trainer-throw) { animation: none; }

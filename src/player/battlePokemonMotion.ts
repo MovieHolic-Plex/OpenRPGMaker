@@ -500,6 +500,25 @@ function impactBurst(field: HTMLElement, at: Vec, color: string, hit: PokemonHit
     { transform: `rotate(${spin}deg)`, opacity: 1 },
     { transform: `rotate(${spin}deg)`, opacity: 0 },
   ], { duration: 8 * GBA_FRAME_MS, easing: "steps(1, end)" });
+
+  // GBA 포켓몬 스타일 픽셀 속성 스파크 파편(8방위 정수 2px 격자 입자): 물리·속성 타격마다 즉각 손맛 강화
+  const sparkCount = hit.critical ? 10 : 8;
+  const radius = (hit.critical ? 34 : 26) + Math.round(hit.power * 10);
+  for (let i = 0; i < sparkCount; i += 1) {
+    const ang = (Math.PI * 2 * i) / sparkCount + (i % 2 === 0 ? 0.14 : -0.14);
+    const dx = Math.round((Math.cos(ang) * radius) / 2) * 2;
+    const dy = Math.round((Math.sin(ang) * radius) / 2) * 2;
+    const spark = document.createElement("span");
+    const sz = i % 2 === 0 ? 6 : 4;
+    const col = i % 3 === 0 ? "#ffffff" : (i % 3 === 1 ? rim : "#ffe058");
+    spark.style.cssText = `position:absolute;left:${Math.round(at.x - sz / 2)}px;top:${Math.round(at.y - sz / 2)}px;width:${sz}px;height:${sz}px;background:${col};box-shadow:0 0 0 2px #241c34;pointer-events:none;z-index:26;`;
+    field.append(spark);
+    play(spark, [
+      { transform: "translate(0px, 0px) scale(1)", opacity: 1 },
+      { transform: `translate(${Math.round(dx * 0.6)}px, ${Math.round(dy * 0.6)}px) scale(1)`, opacity: 1, offset: 0.55 },
+      { transform: `translate(${dx}px, ${dy}px) scale(0.5)`, opacity: 0 },
+    ], { duration: 14 * GBA_FRAME_MS, easing: "steps(4, end)" });
+  }
 }
 
 /** 착탄 정지 비트 — 접촉 자리에서 찌그러졌다 펴진다. 앞 비트에 돌진이 없었으면(예고 0) 여기서 짧게 덮친다. */
