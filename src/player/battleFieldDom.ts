@@ -2693,13 +2693,19 @@ export function playCaptureCinematic(field: HTMLElement, targetId: string, succe
       const startedAt = performance.now();
       sheet.onload = () => {
         if (sheet.naturalHeight <= 0 || sheet.naturalWidth < sheet.naturalHeight * 2) return;
-        at(() => {
-          if (!thrower) return;
-          thrower.src = sheet.src;
-          thrower.style.objectFit = "cover";
-          thrower.style.objectPosition = "100% 100%";
-          thrower.dataset.throwFrame = "last";
-        }, Math.max(0, lead - (performance.now() - startedAt)));
+        const frames = Math.max(2, Math.round(sheet.naturalWidth / sheet.naturalHeight));
+        const stepMs = Math.max(55, Math.floor(lead / frames));
+        for (let fi = 0; fi < frames; fi += 1) {
+          const pct = frames > 1 ? (fi * 100) / (frames - 1) : 100;
+          const fireAt = Math.max(0, fi * stepMs - (performance.now() - startedAt));
+          at(() => {
+            if (!thrower) return;
+            thrower.src = sheet.src;
+            thrower.style.objectFit = "cover";
+            thrower.style.objectPosition = `${pct.toFixed(2)}% 100%`;
+            if (fi === frames - 1) thrower.dataset.throwFrame = "last";
+          }, fireAt);
+        }
       };
       sheet.src = sheetUrl;
     }

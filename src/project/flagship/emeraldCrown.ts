@@ -930,7 +930,8 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     "battle-scenery-sky-shrine",
   );
 
-  // ── 3개 생태계 야생 조우 테이블 ───────────────────────────────────────
+  // ── 3개 생태계 야생 조우 테이블 + 조우율 ──────────────────────────────
+  route1.encounterRate = 95;
   route1.encounterTable = makeWildEncounterTable(project, "ah_r1", [
     { speciesId: "mx_species_gustchick", level: 4, weight: 28 },
     { speciesId: "mx_species_pipbug", level: 4, weight: 26 },
@@ -938,6 +939,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     { speciesId: "mx_species_zaptoe", level: 5, weight: 16 },
     { speciesId: "mx_species_gritnose", level: 5, weight: 10 },
   ], true, "battle-scenery-plains");
+  woods.encounterRate = 90;
   woods.encounterTable = makeWildEncounterTable(project, "ah_wd", [
     { speciesId: "mx_species_wickworm", level: 7, weight: 28 },
     { speciesId: "mx_species_rootpig", level: 7, weight: 24 },
@@ -945,6 +947,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
     { speciesId: "mx_species_gustchick", level: 8, weight: 16 },
     { speciesId: "mx_species_threadimp", level: 8, weight: 12 },
   ], true, "battle-scenery-forest");
+  seaCave.encounterRate = 45;
   seaCave.encounterTable = makeWildEncounterTable(project, "ah_cv", [
     { speciesId: "mx_species_coralpin", level: 9, weight: 26 },
     { speciesId: "mx_species_miretail", level: 9, weight: 24 },
@@ -1234,6 +1237,7 @@ export function createEmeraldCrownFlagshipDemo(): FlagshipDemoBuildResult {
       greeting: "몬스터 센터에 어서 오세요!\n지친 파트너들을 회복해 드릴까요?",
       checkpointLabel: label,
       machineCells: [{ x: 5, y: 2 }, { x: 6, y: 2 }],
+      nurseEventId: `${idPrefix}_center_nurse`,
       audio: { me: AUDIO.victory },
     });
     addEvent(map, `${idPrefix}_center_nurse`, "센터 직원", { x: 7, y: 3 }, [

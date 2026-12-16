@@ -46,6 +46,8 @@ export interface MonsterCenterRecipeOptions {
   readonly machineCells?: readonly { readonly x: number; readonly y: number }[];
   /** 프로젝트에 이 전투 애니메이션이 있으면 볼이 놓일 때 함께 재생한다(없으면 파티클만). */
   readonly ballAnimationId?: string;
+  /** 접수대 투명 트리거에서 실행할 때 실제 보이는 간호사 이벤트 ID(기계 쪽 회전·인사·하트 이모트 대상). */
+  readonly nurseEventId?: string;
   readonly audio?: Partial<MonsterCenterAudio>;
 }
 
@@ -60,12 +62,17 @@ function m2(title: string, fields: M2CommandFields): Command {
 }
 
 /**
- * 간호사가 꾸벅 인사한다 — 타일을 옮기지 않는 제자리 폴짝(이벤트 자신, 끝날 때까지 기다린다).
+ * 간호사가 꾸벅 인사한다 — 타일을 옮기지 않는 제자리 폴짝(끝날 때까지 기다린다).
  * jump 는 dx=dy=0 이면 「바라보는 쪽으로 두 칸」이라 간호사가 손님을 넘어 걸어 나간다(2026-10-16 QA) — dropIn 이 제자리 리프트다.
  */
-const bow = (): Command => ({
-  kind: "moveEvent", eventId: "",
-  route: { moves: [{ kind: "dropIn", heightPx: 6, durationMs: 300 }], repeat: false, wait: true },
+const bow = (eventId = ""): Command => ({
+  kind: "moveEvent", eventId,
+  route: { moves: [{ kind: "dropIn", heightPx: 6, durationMs: 280 }], repeat: false, wait: true },
+});
+
+const turnNurse = (eventId: string, dir: "left" | "down"): Command => ({
+  kind: "moveEvent", eventId,
+  route: { moves: [{ kind: "turn", dir }], repeat: false, wait: true },
 });
 
 /** 볼 하나가 놓이는 연출 — 소리 + 반짝임(+ 있으면 애니메이션). */
@@ -107,19 +114,22 @@ export function monsterCenterCommands(options: MonsterCenterRecipeOptions = {}):
   const slotCells = Array.from({ length: MONSTER_CENTER_MAX_PARTY }, (_, slot) => (cells.length ? cells[Math.min(slot, cells.length - 1)] : undefined));
   const greeting = options.greeting === undefined ? "몬스터 센터에 어서 오세요! 동료들을 건강하게 해 드릴까요?" : options.greeting;
 
+  const nurseId = options.nurseEventId ?? "";
   const ritual: Command[] = [
     text("그럼 동료들을 잠시 맡을게요.", speaker),
-    bow(),
+    turnNurse(nurseId, "left"),
     ...Array.from({ length: MONSTER_CENTER_MAX_PARTY }, (_, slot) => placeBall(slot, audio, slotCells[slot], options.ballAnimationId)),
-    wait(700),
+    wait(450),
     // 회복 음악은 번쩍임과 함께 시작한다 — 볼이 다 놓인 뒤 기계가 켜지는 순간.
     { kind: "playAudio", resourceId: audio.me, channel: "me", loop: false },
     ...Array.from({ length: FLASH_COUNT }, () => pulse(audio, slotCells)).flat(),
     // 화면이 번쩍이는 사이 몬스터 전원이 회복된다 — 체력·상태·기술 횟수.
     { kind: "recoverAll" },
     se(audio.doneSe),
-    wait(450),
-    bow(),
+    wait(360),
+    turnNurse(nurseId, "down"),
+    bow(nurseId),
+    ...(nurseId ? [{ kind: "showEmote", target: { eventId: nurseId }, emote: "heart", durationMs: 850 } as Command] : []),
     text("기다리셨습니다! 동료들이 모두 건강해졌어요.", speaker),
     ...(options.checkpointLabel ? [{ kind: "checkpointSave", label: options.checkpointLabel } as Command] : []),
     text("또 힘들면 언제든 들러 주세요. 안녕히 가세요!", speaker),
