@@ -147,17 +147,17 @@
 
 ## ダウンロード
 
-Windows・Linux のデスクトップ版は各[リリース](https://github.com/MovieHolic-Plex/OpenRPGMaker/releases)に添付されています。上のボタンはいちばん新しいビルドをダウンロードします。
+Windows・Linux・macOS のデスクトップ版は各[リリース](https://github.com/MovieHolic-Plex/OpenRPGMaker/releases)に添付されています。上のボタンはいちばん新しいビルドをダウンロードします。
 
 - **Windows** —— インストーラー(`OPRN.Studio-windows-setup.exe`)を実行してください。管理者権限なしで自分のユーザーにだけインストールし、そのままアプリを開きます。次回からはすぐ起動します。インストール不要の[ポータブル EXE](https://github.com/MovieHolic-Plex/OpenRPGMaker/releases/latest/download/OPRN.Studio-windows.exe)もありますが、起動のたびに自己展開するためかなり遅くなります。
 - **Linux** —— AppImage に `chmod +x` で実行権限を付けてから実行してください。
-- **macOS** —— パッケージ版はまだありません。下のソースからの起動を使ってください。
+- **macOS** —— [Apple Silicon 版 DMG](https://github.com/MovieHolic-Plex/OpenRPGMaker/releases/latest/download/OPRN.Studio-mac-arm64.dmg) または [Intel 版 DMG](https://github.com/MovieHolic-Plex/OpenRPGMaker/releases/latest/download/OPRN.Studio-mac-x64.dmg) をダウンロードし、アプリを「アプリケーション」フォルダへドラッグしてください。Apple の署名・公証がないため、初回起動時に警告が出ます。警告を閉じてから **システム設定 > プライバシーとセキュリティ** で **このまま開く** を押してください(macOS 15 以降は右クリック「開く」では回避できません)。
 
 ボタンを押して「Not Found」と出たら、新しいリリースをアップロード中です。[リリース一覧](https://github.com/MovieHolic-Plex/OpenRPGMaker/releases)から一つ前のものを選んでください。
 
 ## クイックスタート
 
-macOS の方、またはソースから動かす場合です。[Node.js 24 LTS](https://nodejs.org/) が必要です。
+ソースから動かす場合です。[Node.js 24 LTS](https://nodejs.org/) が必要です。
 
 ```bash
 npm ci

@@ -50,7 +50,19 @@ export default {
   icon: "build/icon.png",
   // 맥을 먼저 낸다(설계서 7.5). 리눅스는 서명이 필요 없는 AppImage 로 도그푸딩한다.
   // 맥은 판을 깐 icon-mac.png 를 쓴다. macOS 26 은 투명 아이콘을 회색 판에 줄여 넣는다.
-  mac: { target: ["dmg", "zip"], category: "public.app-category.developer-tools", icon: "build/icon-mac.png", files: APP_FILES },
+  // 릴리스는 desktop-release 의 mac job 이 소유자 맥북에서 dmg(arm64·x64)만 굽는다. Apple 개발자 서명·공증은 없다.
+  // identity "-" 는 인증서 없는 ad-hoc 봉인이다. Electron 원본은 리소스 봉인 없는 링커 서명뿐이라 이름을 바꾼 앱을 그대로(null) 내면
+  // 내려받은 앱을 macOS 가 «손상됨»으로 막고 «그래도 열기»도 없다(2026-12-16 macOS 27 실측). ad-hoc 봉인은 «확인할 수 없는 개발자» 경고로 끝난다.
+  // hardenedRuntime 은 ad-hoc 봉인과 함께면 라이브러리 검사로 실행이 멈출 수 있어 끈다. 자동 업데이트는 맥에서 꺼져 있어 zip 을 만들지 않는다.
+  mac: {
+    target: ["dmg"],
+    category: "public.app-category.developer-tools",
+    icon: "build/icon-mac.png",
+    identity: "-",
+    hardenedRuntime: false,
+    artifactName: "OPRN.Studio-${version}-${arch}.${ext}",
+    files: APP_FILES,
+  },
   // 다른 OS 의 워커·애드온(각 약 150~200MB)을 뺀다. 제외 패턴만 주면 빌더가 «무엇이든 포함»(`**/*`)으로
   // 읽어 저장소 전체를 싣는다(실측: app.asar 4.9GB, AppImage 3.5GB) — 그래서 APP_FILES 를 펼친다.
   linux: {
