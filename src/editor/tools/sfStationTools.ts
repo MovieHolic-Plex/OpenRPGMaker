@@ -6,6 +6,7 @@ import { isSfStationTileset, SF_STATION_FAMILY, SF_STATION_ID } from "@/project/
 import { isPassable } from "@/project/collision";
 import type { GameMap, Project } from "@/project/types";
 import { requireMap } from "./mapHelpers";
+import { resolveComposerSeed } from "./composerSeed";
 import { ToolError, type ToolDefinition, type ToolExecResult } from "./types";
 
 function isUntouched(map: GameMap): boolean {
@@ -53,7 +54,7 @@ export const COMPOSE_SF_STATION_MAP_TOOL: ToolDefinition = {
       throw new ToolError(`맵이 작다(${map.width}×${map.height}) — ${KIND_KO[kind]} 은 ${min.w}×${min.h} 이상이 필요하다. resize_map 으로 ${rec.w}×${rec.h} 로 키운 뒤 부른다`, { code: "map-too-small", mapId });
     }
     if (!isUntouched(map) && args.replace !== true) throw new ToolError("이미 칠한 맵이다 — 지우고 다시 짜려면 replace:true 를 준다(이벤트는 남는다)", { code: "map-not-blank", mapId });
-    const seed = typeof args.seed === "number" && Number.isInteger(args.seed) && args.seed >= 0 ? args.seed : 0;
+    const seed = resolveComposerSeed(draft, map, args.seed, kind);
 
     // 복제본에서 짠 뒤 성공하면 반영한다 — 중간 실패로 반쯤 지운 맵이 남지 않게.
     const next = structuredClone(map);

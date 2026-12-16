@@ -17,6 +17,7 @@ import {
 } from "@/project/snowNorthComposer";
 import type { GameEvent, GameMap, MapId, Project } from "@/project/types";
 import { readMapsValues, readOnlyTilesetsView } from "./changeset";
+import { resolveComposerSeed } from "./composerSeed";
 import { requireMap } from "./mapHelpers";
 import { ToolError, type ToolDefinition, type ToolExecResult } from "./types";
 
@@ -81,7 +82,6 @@ export const COMPOSE_SNOW_NORTH_MAP_TOOL: ToolDefinition = {
     const tileset = readTileset(draft.tilesets, SNOW_NORTH_TILESET_ID);
     if (!tileset || !isSnowNorthTilesetDef(tileset)) throw new ToolError("이 프로젝트에 북방 설원 칩셋(snow_north)이 없다", { code: "tileset-not-found" });
     const min = SNOW_NORTH_MIN_SIZE[style];
-    const seed = typeof args.seed === "number" && Number.isInteger(args.seed) ? args.seed : 0;
     const pal = snowNorthPaletteFromTileset(tileset);
     const parentId = typeof args.mapId === "string" && args.mapId.trim() ? args.mapId.trim() : "";
     const nm = args.newMap as { name?: unknown; width?: unknown; height?: unknown } | undefined;
@@ -101,6 +101,7 @@ export const COMPOSE_SNOW_NORTH_MAP_TOOL: ToolDefinition = {
     if (!created && !isSnowNorthTilesetDef(readTileset(draft.tilesets, map.tilesetId))) throw new ToolError(`맵 '${map.name}'(${mapId}) 의 칩셋 '${map.tilesetId}' 은 북방 설원 칩셋(snow_north)이 아니다 — newMap:{name} 을 주면 새 북방 설원 맵을 만들어 짓는다`, { code: "wrong-tileset", mapId });
     if (map.width < min.w || map.height < min.h) throw new ToolError(`맵이 작다(${map.width}×${map.height}) — ${style} 는 ${min.w}×${min.h} 이상이어야 한다. resize_map 하거나 newMap 으로 새로 만든다`, { code: "map-too-small", mapId });
     if (!created && !isUntouched(map) && args.replace !== true) throw new ToolError("이미 칠한 맵이다 — 지우고 다시 깔려면 replace:true 를 준다(이벤트는 남는다)", { code: "map-not-blank", mapId });
+    const seed = resolveComposerSeed(draft, map, args.seed, style);
     let r;
     const exits = exitSidesArg(args.exits);
     try { r = composeSnowNorth({ width: map.width, height: map.height, style, seed, ...(exits.length ? { exits } : {}) }, pal); }

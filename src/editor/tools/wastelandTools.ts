@@ -6,6 +6,7 @@ import { isWastelandRuinsTileset, WASTELAND_RUINS_FAMILY, WASTELAND_RUINS_ID } f
 import { isPassable } from "@/project/collision";
 import type { GameMap, Project } from "@/project/types";
 import { requireMap } from "./mapHelpers";
+import { resolveComposerSeed } from "./composerSeed";
 import { claimStartIfBlank } from "./composerStart";
 import { ToolError, type ToolDefinition, type ToolExecResult } from "./types";
 
@@ -54,7 +55,7 @@ export const COMPOSE_WASTELAND_MAP_TOOL: ToolDefinition = {
       throw new ToolError(`맵이 작다(${map.width}×${map.height}) — ${WASTELAND_KIND_KO[kind]} 은 ${min.w}×${min.h} 이상이 필요하다. resize_map 으로 ${rec.w}×${rec.h} 로 키운 뒤 부른다`, { code: "map-too-small", mapId });
     }
     if (!isUntouched(map) && args.replace !== true) throw new ToolError("이미 칠한 맵이다 — 지우고 다시 짜려면 replace:true 를 준다(이벤트는 남는다)", { code: "map-not-blank", mapId });
-    const seed = typeof args.seed === "number" && Number.isInteger(args.seed) && args.seed >= 0 ? args.seed : 0;
+    const seed = resolveComposerSeed(draft, map, args.seed, kind);
 
     const next = structuredClone(map);
     const result = composeWastelandMap(next, tileset, kind, seed);

@@ -18,6 +18,7 @@ import { PROGRAM_ROLE_TAG, needTag, programArg, programSchema, roleTag, type Set
 import type { GameEvent, GameMap, MapId, Project, StructurePlacement, TilesetDef } from "@/project/types";
 import { claimStartIfBlank } from "./composerStart";
 import { requireMap } from "./mapHelpers";
+import { resolveComposerSeed } from "./composerSeed";
 import { ToolError, type ToolDefinition, type ToolExecResult } from "./types";
 
 type Cell = { readonly x: number; readonly y: number };
@@ -99,7 +100,7 @@ export const COMPOSE_DESERT_EAST_MAP_TOOL: ToolDefinition = {
     if (map.width < min.w || map.height < min.h) throw new ToolError(`맵이 작다(${map.width}×${map.height}) — ${DESERT_KIND_LABEL[kind]}는 ${program ? "이 목적표에서 " : ""}${min.w}×${min.h} 이상이어야 한다. resize_map 한 뒤 부른다`, { code: "map-too-small", mapId });
     if (map.width > min.w + 24 || map.height > min.h + 20) throw new ToolError(`맵이 너무 크다(${map.width}×${map.height}) — 빈 모래가 남는다. ${DESERT_KIND_LABEL[kind]}는 ${min.w + 24}×${min.h + 20} 이하로 resize_map 한다`, { code: "map-too-large", mapId });
     if (!isUntouched(map) && args.replace !== true) throw new ToolError("이미 칠한 맵이다 — 지우고 다시 깔려면 replace:true 를 준다(이벤트는 남는다)", { code: "map-not-blank", mapId });
-    const seed = typeof args.seed === "number" && Number.isInteger(args.seed) ? args.seed : 0;
+    const seed = resolveComposerSeed(draft, map, args.seed, kind);
     const pal = desertPaletteFromTileset(tileset, pieces);
     let r;
     const exits = exitSidesArg(args.exits);
@@ -170,7 +171,7 @@ export const COMPOSE_DESERT_EAST_ROOM_TOOL: ToolDefinition = {
     if (map.width < min.w || map.height < min.h || map.width > DESERT_ROOM_MAX.w || map.height > DESERT_ROOM_MAX.h)
       throw new ToolError(`맵 크기 ${map.width}×${map.height} — ${DESERT_ROOM_LABEL[kind]}는 ${min.w}×${min.h} 이상 ${DESERT_ROOM_MAX.w}×${DESERT_ROOM_MAX.h} 이하로 resize_map 한다`, { code: "map-size", mapId });
     if (!isUntouched(map) && args.replace !== true) throw new ToolError("이미 칠한 맵이다 — 다시 짜려면 replace:true", { code: "map-not-blank", mapId });
-    const seed = typeof args.seed === "number" && Number.isInteger(args.seed) ? args.seed : 0;
+    const seed = resolveComposerSeed(draft, map, args.seed, kind);
     let r;
     try { r = composeDesertRoom({ width: map.width, height: map.height, kind, seed }, desertPaletteFromTileset(tileset, pieces)); }
     catch (e) { throw new ToolError(`${DESERT_ROOM_LABEL[kind]}를 짜지 못했다 — ${(e as Error).message}`, { code: "compose-failed", mapId }); }

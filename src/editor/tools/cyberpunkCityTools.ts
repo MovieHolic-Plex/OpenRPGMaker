@@ -19,6 +19,7 @@ import {
 } from "@/project/cyberpunkCityComposer";
 import { claimStartIfBlank } from "./composerStart";
 import { requireMap } from "./mapHelpers";
+import { resolveComposerSeed } from "./composerSeed";
 import { ToolError, type ToolDefinition, type ToolExecResult } from "./types";
 
 type Cell = { readonly x: number; readonly y: number };
@@ -116,7 +117,7 @@ export const COMPOSE_CYBERPUNK_CITY_MAP_TOOL: ToolDefinition = {
     const min = CYBERPUNK_MIN_SIZE[style], def = CYBERPUNK_DEFAULT_SIZE[style];
     const small = map.width < min.w || map.height < min.h;
     if (small && !untouched) throw new ToolError(`맵이 작다(${map.width}×${map.height}) — ${style} 는 ${min.w}×${min.h} 이상이어야 한다`, { code: "map-too-small", mapId });
-    const seed0 = typeof args.seed === "number" && Number.isInteger(args.seed) && args.seed >= 0 ? args.seed : 0;
+    const seed0 = resolveComposerSeed(draft, map, args.seed, style);
     const pal = cyberpunkPaletteFromTileset(tileset!);
     const next = structuredClone(draft);
     const target = next.maps[mapId]!;

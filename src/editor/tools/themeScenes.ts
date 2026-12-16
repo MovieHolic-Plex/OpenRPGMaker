@@ -8,6 +8,8 @@
 //   3. check_map_emptiness 도구와 완료 가드.
 // 새 테마 구성기를 만들면 여기 한 줄을 더한다. 도구 이름은 레지스트리에 실제로 있어야 한다(없으면 create_map 이 거절한다).
 
+import { resolveComposerSeed } from "./composerSeed";
+
 export interface ThemeScene {
   readonly id: string;
   readonly label: string;
@@ -59,7 +61,7 @@ export const THEME_SCENES: readonly ThemeScene[] = [
     about: "공중 마을·신전·비행선 부두·군도", keywords: ["천공", "하늘", "공중", "비공정", "sky", "floating"] },
   { id: "prehistoric", label: "선사 시대", tilesetId: "prehistoric", tool: "compose_prehistoric_map", styleParam: "style", styles: ["village", "swamp", "volcano", "fossil"], defaultStyle: "village",
     about: "원시 마을·늪·화산·화석 지대", keywords: ["선사", "원시", "공룡", "석기", "prehistoric", "stone age"] },
-  { id: "pirate_isles", label: "해적 섬", tilesetId: "pirate_isles", tool: "compose_pirate_isles_map", styleParam: "kind", styles: ["harbor", "deck", "beach", "fort", "wreck", "field"], defaultStyle: "harbor",
+  { id: "pirate_isles", label: "해적 섬", tilesetId: "pirate_isles", tool: "compose_pirate_isles_map", styleParam: "kind", styles: ["harbor", "deck", "ship", "beach", "fort", "wreck", "field"], defaultStyle: "harbor",
     about: "해적 항구·해적선 갑판·해변·요새·난파선·해안 들판", keywords: ["해적", "항구", "갑판", "해적선", "선원", "pirate", "harbor", "deck", "난파"] },
   { id: "sengoku_edo", label: "센고쿠·에도", tilesetId: "sengoku_edo", tool: "compose_sengoku_edo_map", styleParam: "style", styles: ["castle_town", "inn_street", "samurai", "castle", "temple", "village"], defaultStyle: "castle_town",
     about: "성하 마을·여관 거리·무사 저택·성·절·마을", keywords: ["센고쿠", "에도", "사무라이", "무사", "닌자", "sengoku", "edo", "samurai"] },
@@ -109,7 +111,7 @@ const SIZES: Readonly<Record<string, Readonly<Record<string, readonly [number, n
   occult_zombie: { quarantine_district: [52, 40], shaman_cursed_village: [48, 38], hospital_shrine_interior: [18, 16] },
   sky_island: { village: [50, 34], shrine: [46, 40], dock: [52, 30], archipelago: [54, 42] },
   prehistoric: { village: [48, 36], swamp: [44, 34], volcano: [44, 34], fossil: [46, 34] },
-  pirate_isles: { harbor: [56, 40], deck: [46, 30], beach: [52, 40], fort: [48, 40], wreck: [46, 36], field: [48, 34] },
+  pirate_isles: { harbor: [56, 40], deck: [46, 30], ship: [36, 26], beach: [52, 40], fort: [48, 40], wreck: [46, 36], field: [48, 34] },
   sengoku_edo: { castle_town: [56, 48], inn_street: [56, 40], samurai: [52, 36], castle: [44, 38], temple: [54, 38], village: [54, 42] },
   sf_station: { station: [44, 32], street: [48, 30], lab: [40, 30], moonbase: [48, 32] },
   wasteland: { settlement: [50, 38], "ruined-city": [52, 38], shanty: [48, 36] },
@@ -186,19 +188,22 @@ export function runThemedMap(draft: Project, scene: ThemeScene, request: ThemedM
   let mapId = request.id ?? "";
   let createdSummary = "";
   let composerArgs: Record<string, unknown>;
+  const effectiveSeed = request.seed !== undefined
+    ? request.seed
+    : resolveComposerSeed(draft, { id: request.id ?? request.name, name: request.name, tilesetId: scene.tilesetId }, undefined, `${scene.id}:${style ?? ""}`);
   if (sceneBuildsOwnMap(scene)) {
     composerArgs = { name: request.name };
     if (scene.styleParam && style !== undefined) composerArgs[scene.styleParam] = style;
-    if (request.seed !== undefined) composerArgs.seed = request.seed;
+    if (scene.tool !== "build_wizarding_space" && scene.tool !== "compose_modern_city_street") composerArgs.seed = effectiveSeed;
     if (request.width !== undefined) composerArgs.width = request.width;
     if (request.height !== undefined) composerArgs.height = request.height;
     if (request.id) composerArgs[scene.tool === "build_wizarding_space" || scene.tool === "build_gothic_place" ? "mapId" : "id"] = request.id;
   } else {
-    const created = createMapRun(draft, { name: request.name, width, height, tilesetId: scene.tilesetId, ...(request.id ? { id: request.id } : {}), ...(request.seed !== undefined ? { seed: request.seed } : {}) });
+    const created = createMapRun(draft, { name: request.name, width, height, tilesetId: scene.tilesetId, ...(request.id ? { id: request.id } : {}), seed: effectiveSeed });
     mapId = (created.data as { mapId?: string } | undefined)?.mapId ?? mapId;
     if (!mapId || !draft.maps[mapId]) throw new ToolError("themeScene 맵 생성에 실패했습니다.", { code: "create-map-failed" });
     createdSummary = created.summary;
-    composerArgs = themeSceneToolArgs(scene, style, mapId, { width, height }, request.seed);
+    composerArgs = themeSceneToolArgs(scene, style, mapId, { width, height }, effectiveSeed);
   }
   const result = tool.run(draft, composerArgs);
   const composerData = (result.data ?? {}) as { mapId?: string };

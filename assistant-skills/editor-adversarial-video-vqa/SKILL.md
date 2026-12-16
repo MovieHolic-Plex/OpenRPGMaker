@@ -85,3 +85,14 @@ npm run harness -- video-vqa report \
   --title "Editor & Engine Adversarial Video VQA (Before → After)"
 ```
 - 생성된 HTML 리포트(또는 커스텀 이미지 리치 비교 카드)를 `html_preview`로 높이 검증 후 `html_render`로 인라인 출력한다.
+
+## B급 게임 5분 고속 생산 & 선박·맵 다양성 게이트 (STEP 1~3)
+- **선박 7종 아키타입 + 5종 기후 자동 변주**: `compose_pirate_isles_map({ kind: "deck" | "ship", shipStyle, weather, seed })`
+  - `shipStyle`: `pirate`(해적 갤리온) · `merchant`(대형 상선) · `navy`(해군 전함) · `ghost`(유령선) · `passenger`(여객·연회선) · `sloop`(소형 슬루프/어선) · `boarding`(쌍선 접현 전투 갑판). 생략 시 맵 이름 추론 또는 프로젝트 내 미사용 스타일 자동 분산 + FNV-1a 자동 시드(`src/editor/tools/composerSeed.ts`).
+- **원클릭 B급 게임 스캐폴드**: `scaffold_quick_game({ genre, title, seed, world, shipStyle, weather, uiLook })`
+  - 5대 장르(`voyage` · `village-dungeon` · `mystery` · `survival` · `expedition`) × 12+ 세계관 × 7종 선박을 1회 호출로 `qa-game check` 막힘 0 · 경고 0 · 엔딩 도달 가능 상태로 조립한다.
+- **자동 다양성 + B급 공장 QA 게이트**:
+```bash
+bun scripts/qa/adversarial-game-vqa/diversity-gate.mts --out qa-runs/step3-diversity
+```
+  - 7연속 기본 선박 생성 시 고유 스타일 7/7, `unreachable=0`, 쌍별 타일 차이 ≥ 20%, 렌더 픽셀 차이 ≥ 15%, 6종 B급 게임 전부 `blocker=0 · warning=0 · endingReached=true`를 기계 검증한다.
