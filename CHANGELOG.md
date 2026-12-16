@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.654.1 — 2026-12-16
+
+### 주요 변경
+
+- **player,ai** — fix speech balloons, table-only counter talk, NPC head Y-sort, SE curation & all-LLM 6-paradigm openings (#6013) (`d223110`)
+
+### 수정
+
+- **player,ai** — fix speech balloons, table-only counter talk, NPC head Y-sort, SE curation & all-LLM 6-paradigm openings (#6013) (`d223110`)
+
 ## 0.654.0 — 2026-12-16
 
 ### 주요 변경
