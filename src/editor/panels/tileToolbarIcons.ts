@@ -276,6 +276,8 @@ const ICONS: Record<SvgIconName, readonly SvgNodeSpec[]> = {
 export function buildSvgIcon(nodes: readonly SvgNodeSpec[]): SVGSVGElement {
   const svg = document.createElementNS(SVG_NS, "svg");
   svg.setAttribute("viewBox", "0 0 22 22");
+  svg.setAttribute("width", "22");
+  svg.setAttribute("height", "22");
   svg.setAttribute("fill", "none");
   svg.setAttribute("stroke", "currentColor");
   svg.setAttribute("stroke-width", "1.8");
